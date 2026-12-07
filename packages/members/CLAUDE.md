@@ -61,6 +61,65 @@ os pais não escolheram.
   faixa da idade. `ParentControlsService.zappyInTools`.
 
 
+## Sem o bootstrap da Jornada Kids e o código órfão (07/12/2026, trilhas por faixa, lote FC2)
+
+- **Admissão sem a política:** `registerKidsProfileOn` (`kids-journey.repository.ts`) grava só o
+  REGISTRO do perfil (a linha em `kids_journey_earned`), sem ler a política Kids. Perfil novo nasce
+  vazio (`noob`, sem capacidades nem acessos, `policy_version` 1, o número do recibo); a linha que
+  já existe não muda (histórico; as ferramentas vêm do `ToolAccessService`, nunca dela). Recusa (erro, sem escrita) o
+  perfil cujo registro ou perfil de gamificação Kids é de outra conta; trava só a gamificação do
+  perfil (o chamador segura as do sujeito). Usam: a admissão pela conta (`initializeProfile`, que
+  continua 202 para o perfil já canônico e recusa a origem da escola), a V2
+  (`materializeLearnerV2`, que agora sempre completa o checkpoint), a admissão do crachá
+  (`school-learning-admission.repository.ts`) e a do perfil assumido da escola
+  (`institutional-family-admission.ts`, que não devolve mais `null` por política em preparação).
+- **Recibo:** `policyVersion` = `KIDS_PROFILE_REGISTRY_VERSION` (1, `kids-journey-repository.port.ts`):
+  o contrato do Auth exige inteiro positivo. O recibo V2 já gravado devolve o número de antes.
+- **A porta encolheu** para `initializeProfile`/`initializeLearner`/`initializeLearnerV2`/`listOwners`.
+  Saíram `readSnapshot`, `freezeEarned`, o seed/captura/baseline/publicação (`initializeSeed` …
+  `publishPrepared`, inclusive o `advancePreparation` e os testes de banco dele),
+  `beginLockedKidsJourneyMilestone`, `readKidsJourneySnapshot`, `kids-journey-facts.ts`,
+  `kids-journey-catalog-fence.ts`, `KidsJourneyBootstrapService`, `KidsSeedCaptureService`, a porta e
+  o gateway da coorte do Auth, `scripts/bootstrap-kids-journey.ts` (e o `journey:bootstrap`, a linha
+  do Dockerfile e a do `qa/image-smoke.mjs`) e os erros `KIDS_JOURNEY_INITIALIZING`/`_CONFLICT`/
+  `_PREPARATION_MISSING`. As tabelas `kids_journey_policy`/`_preparations`/`_preparation_owners`/
+  `_revisions` ficam como histórico (a purga continua apagando a coorte da conta).
+- **Onda de deploy:** `scripts/ci/kids-journey-rollout.mjs` (staging e produção) virou só a barreira
+  da ordem: Members no ar e antigos `REMOVED` (o preDeploy já rodou o `db:migrate`) → Auth no ar e
+  antigos `REMOVED` → apps (`{ status: 'deployed' }`); onda só de apps: preflight readonly + o
+  Members ativo único, saudável e versionado (`verifyActive`, `{ status: 'verified' }`). Saíram
+  `scripts/release/kids-journey-bootstrap.mjs` (e o teste) e a porta `remote` (migrate/initialize/
+  advance/publish/verify por SSH). `stagingJourney`/`uuidPattern` moram em
+  `scripts/release/kids-journey-targets.mjs`. A produção registra `backendBarrier` no lugar de
+  `publishedVersion`.
+- **Órfãos que saíram:** `listQualifyingJourneySlots`/`listJourneyCourseState` (os selos ficam em
+  `listCourseMilestones`; `tests/db/course-milestones-sql.test.ts` prova o SQL dele) e o
+  `JourneyCourseState`; `domain/gamification/levels.ts` (e o `JourneyCourseLevel`); o leitor dos
+  fatos das Maestrias (`mastery-journey-facts.ts`, os dois); o `DrizzleAdultJourneyRepository`
+  inteiro e `adult-journey-capture.ts` (sobra `syncAdultJourneyCurriculum`, da conversão J5);
+  `creator-journey-seed.ts` e `config/creator-journey-curriculum.json`; o script
+  `finalize-first-steps-rollout.ts` (e o `career:finalize-first-steps`, a linha do Dockerfile) com o
+  teste `journey-snapshot-release`; o seed de QA `seed-kids-49.mjs`; o bootstrap da pilha de QA
+  (`tests/e2e/adult-parity-stack.mjs`, o manifesto perdeu `policyVersion`) e da pilha local
+  (`scripts/local-studio-stack/setup.ts`).
+- **Ficam de propósito:** o `'journey'` do `CourseAccessReason` (é o acesso pela licença Kids, ainda
+  produzido pelo catálogo, meus cursos e acesso); a conversão J5 (`jornada-unica-historico.ts`, script
+  de operador ainda vivo: não usa o leitor das Maestrias, só `syncAdultJourneyCurriculum` e a fonte
+  do currículo); `journey-history-review*`, os domínios de origem e a checagem de
+  `kids_journey_earned` em `unanchored-subject-history.ts` (a virada das criações).
+- A recusa de `sharedJourneyAnchor` agora diz que a origem do curso canônico não muda e que faixas e
+  trilhas decidem quem o vê (o editor do currículo não existe mais).
+- **Testes:** o fake `InMemoryKidsJourneySnapshots` lê só `owners` (como o real); o `admitSession`
+  grava a conta do perfil de gamificação Kids quando ele existe (a sessão de outra conta é recusada)
+  e não admite o perfil de gamificação sem conta. Teste que chama o serviço direto registra com
+  `kidsJourneySnapshots.owners.set(perfil, conta)`. Os testes de banco não publicam mais a política
+  (`kids-journey-seed-fixture.ts` saiu). Testes: `tests/db/kids-journey.repository.test.ts`
+  (registro sem a política), `canonical-learner-admission`, `learner-materialization-v2`,
+  `kids-journey-publication-purge`, `user-data-purge`, `adult-removal-peer`,
+  `journey-survives-access-end`, `course-milestones-sql`, `course-distribution`;
+  `scripts/ci/kids-journey-rollout.test.ts`, `kids-journey-production.test.ts`,
+  `production-release.test.ts`.
+
 ## O curso sem a Jornada (07/12/2026, trilhas por faixa, lote FC1)
 
 - **Contrato do curso:** saíram `careerSlot`, `journeyRole`, `curriculum`, `careerLock` (e
@@ -129,7 +188,7 @@ os pais não escolheram.
   nada de produção grava em `adult_journey_grants` (`savePolicy`/`freezeGranted` seguem sem chamador
   de produção, só nos testes de banco). Saiu `scripts/seed-creator-journey.ts` (e o script do
   `package.json`, a linha do Dockerfile e a conferência do `qa/image-smoke.mjs`).
-  ⚠️ **Fica `scripts/bootstrap-kids-journey.ts`**: a onda de deploy (`scripts/ci/kids-journey-rollout.mjs`
+  ⚠️ (Saiu no lote FC2.) **Fica `scripts/bootstrap-kids-journey.ts`**: a onda de deploy (`scripts/ci/kids-journey-rollout.mjs`
   e `scripts/release/kids-journey-bootstrap.mjs`) roda `migrate`/`initialize`/`verify` por ele, e a
   admissão dos perfis e o `courseCurriculum` ainda exigem a política Kids publicada num banco novo.
 - **O posto saiu das vistas (Kids e adulto):** `/gamification/me` e a inspeção do Admin sem `level`,
@@ -5391,7 +5450,7 @@ materializada de "o que o aluno PODE acessar agora") e **conteúdo+progresso**
    (medido: literal, cast explícito e subquery do `pg_enum`, os três recusados; só a COMPARAÇÃO
    `::text` passa) e o drizzle roda TODAS as migrações pendentes numa transação só — logo a
    migration não consegue re-etiquetar o curso sozinha. **Passo obrigatório do deploy:** com o kids
-   em manutenção e depois do commit da `0063`, executar `career:finalize-first-steps --course-slug
+   em manutenção e depois do commit da `0063`, executar (o script saiu no lote FC2) `career:finalize-first-steps --course-slug
    <slug> --confirm`. O comando move o curso e RECONGELA os dois marcos na mesma transação; não use o
    admin para separar as duas operações. Sem a finalização, o curso-base vira etapa futura e pode dar
    423, portanto a janela não é cosmética. Provado contra Postgres em
@@ -5511,7 +5570,6 @@ src/
 | `bun test` | testes (rode com **sandbox off** — gotcha do monorepo) |
 | `bun run db:generate` / `db:migrate` | migrations (Drizzle) |
 | `bun run db:seed [--slug <s>] [--grant-user <userId>]` | popula curso (idempotente) + matrícula de teste |
-| `bun run career:finalize-first-steps --course-slug <s> --confirm` | rollout único: move o curso-base e recongela os marcos |
 | `bun run check` / `check:fix` | Biome |
 
 **Sempre** rode `typecheck` + `bun test` + `check` antes de concluir.

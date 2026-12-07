@@ -1,11 +1,9 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import { initialKidsJourneyPolicy } from '@sistemazero/core/journey'
 import { studioUnlockRevision } from '../../src/domain/gamification/studio-unlock-revision'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleGamificationRepository } from '../../src/infrastructure/persistence/drizzle/gamification.repository'
 import { DrizzleKidsJourneyRepository } from '../../src/infrastructure/persistence/drizzle/kids-journey.repository'
-import { kidsJourneyPolicy } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleStudioUnlockRepository } from '../../src/infrastructure/persistence/drizzle/studio-unlock.repository'
 import { openKidsJourneyTestDatabase } from './kids-journey-database'
 
@@ -16,16 +14,6 @@ describe.skipIf(!target)(
     let connection: DbConnection
     beforeAll(async () => {
       connection = await openKidsJourneyTestDatabase(target!)
-      await connection.db
-        .insert(kidsJourneyPolicy)
-        .values({
-          id: 'kids',
-          phase: 'published',
-          version: 1,
-          policy: initialKidsJourneyPolicy(),
-          updatedAt: new Date(),
-        })
-        .onConflictDoNothing()
     }, 60000)
     afterAll(async () => {
       await connection?.close()

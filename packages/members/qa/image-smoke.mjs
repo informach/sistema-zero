@@ -158,7 +158,6 @@ const graph = await Bun.build({
   entrypoints: [
     '/app/packages/members/src/index.ts',
     '/app/scripts/release/start.mjs',
-    '/app/scripts/release/kids-journey-bootstrap.mjs',
     ...operations,
   ],
   target: 'bun',

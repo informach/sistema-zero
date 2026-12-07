@@ -1,5 +1,4 @@
 import { describe, expect, test } from 'bun:test'
-import { runRemoteBootstrap } from '../release/kids-journey-bootstrap.mjs'
 import { kidsJourneyTargets } from '../release/kids-journey-targets.mjs'
 import { createRailwayPorts, runKidsJourneyRollout } from './kids-journey-rollout.mjs'
 
@@ -10,31 +9,13 @@ const ids = {
   members: ['11111111-1111-4111-8111-111111111111', '22222222-2222-4222-8222-222222222222'],
   auth: ['33333333-3333-4333-8333-333333333333', '44444444-4444-4444-8444-444444444444'],
 }
-const preparationId = '55555555-5555-4555-8555-555555555555'
 const localEnv = {
   RAILWAY_TOKEN: 'inert-test-only',
   RAILWAY_PROJECT_ID: target.project,
   RAILWAY_ENVIRONMENT_ID: target.environment,
 }
-const remoteEnv = {
-  RAILWAY_PROJECT_ID: target.project,
-  RAILWAY_ENVIRONMENT_ID: target.environment,
-  RAILWAY_SERVICE_ID: target.members,
-  RAILWAY_DEPLOYMENT_ID: ids.members[1],
-  RAILWAY_GIT_COMMIT_SHA: sha,
-  DATABASE_URL: 'inert-only',
-  AUTH_BASE_URL: 'inert-only',
-  AUTH_INTERNAL_TOKEN: 'inert-only',
-  MEMBERS_PROFILE_ADMISSION_TOKEN: 'inert-only',
-}
-
 function fixture(
-  options: {
-    retire?: boolean
-    wrongContext?: boolean
-    wrongAck?: boolean
-    wrongProjectProbe?: boolean
-  } = {},
+  options: { retire?: boolean; wrongContext?: boolean; wrongProjectProbe?: boolean } = {},
 ) {
   const retire = options.retire !== false
   const calls: Array<{ query: string; variables: Record<string, unknown> }> = []
@@ -42,7 +23,6 @@ function fixture(
   const order: string[] = []
   const deployed = new Set<string>()
   let clock = 0
-  let initializations = 0
   const ports = createRailwayPorts(sha, localEnv, '/inert-existing-identity', {
     target: 'production',
     now: () => clock,
@@ -70,39 +50,8 @@ function fixture(
           },
         })
       }
-      expect(cmd.slice(0, 4)).toEqual([
-        'bun',
-        'scripts/release/kids-journey-bootstrap.mjs',
-        '--target',
-        'production',
-      ])
-      const [action, , , nonce] = cmd.slice(4)
-      order.push(action)
-      if (action === 'initialize') initializations++
-      const result =
-        action === 'migrate'
-          ? { status: 'migrated' }
-          : action === 'initialize'
-            ? initializations > 1
-              ? { status: 'already-published', version: 1 }
-              : { status: 'initializing', version: 0, preparationId }
-            : action === 'advance'
-              ? {
-                  status: 'advanced',
-                  phase: 'ready',
-                  preparationId,
-                  processed: 1,
-                  progress: 'c'.repeat(64),
-                }
-              : { status: 'published', version: 1 }
-      return JSON.stringify({
-        kind: 'kids-journey-rollout',
-        nonce,
-        target: options.wrongAck ? 'staging' : 'production',
-        project: target.project,
-        environment: target.environment,
-        ...result,
-      })
+      // Lote FC2: a onda não roda mais comando remoto além da sonda readonly acima.
+      throw new Error('Unexpected remote command')
     },
     async fetch(_url: string, request: { body: string }) {
       const { query, variables } = JSON.parse(request.body)
@@ -152,21 +101,12 @@ function fixture(
 }
 
 describe('explicit production canonical backend boundary, without remote I/O', () => {
-  test('same algorithm keeps Members/init before Auth retirement/capture/publish and uses only actual production IDs', async () => {
+  test('same algorithm keeps Members retired before Auth, with no Kids bootstrap, using only actual production IDs', async () => {
     const f = fixture()
     expect(await runKidsJourneyRollout({ mode: 'deploy', sha }, f.ports)).toEqual({
-      status: 'published',
-      version: 1,
+      status: 'deployed',
     })
-    expect(f.order).toEqual([
-      'deploy-members',
-      'migrate',
-      'initialize',
-      'deploy-auth',
-      'advance',
-      'publish',
-      'initialize',
-    ])
+    expect(f.order).toEqual(['deploy-members', 'deploy-auth'])
     for (const { variables } of f.calls) {
       if (variables.e) expect(variables.e).toBe(target.environment)
       if (variables.input)
@@ -202,7 +142,7 @@ describe('explicit production canonical backend boundary, without remote I/O', (
     )
     expect(f.calls.some((call) => call.query.startsWith('mutation'))).toBe(false)
   })
-  test('old production deployment still blocks the exact same algorithm before migration/capture', async () => {
+  test('old production deployment still blocks the exact same algorithm before the new Auth', async () => {
     const f = fixture({ retire: false })
     await expect(runKidsJourneyRollout({ mode: 'deploy', sha }, f.ports)).rejects.toThrow(
       'não retirados',
@@ -216,60 +156,16 @@ describe('explicit production canonical backend boundary, without remote I/O', (
     )
     expect(f.calls.some((call) => call.query.startsWith('mutation'))).toBe(false)
   })
-  test('production never treats a staging bootstrap receipt as its own barrier', async () => {
-    const f = fixture({ wrongAck: true })
-    await expect(runKidsJourneyRollout({ mode: 'deploy', sha }, f.ports)).rejects.toThrow(
-      'ACK bootstrap de produção',
-    )
-    expect(f.order).toEqual(['deploy-members', 'migrate'])
-  })
-  test.each([
-    'RAILWAY_PROJECT_ID',
-    'RAILWAY_ENVIRONMENT_ID',
-    'RAILWAY_SERVICE_ID',
-    'RAILWAY_DEPLOYMENT_ID',
-    'RAILWAY_GIT_COMMIT_SHA',
-  ])('remote production refuses wrong actual %s before any command', async (key) => {
-    let called = false
-    await expect(
-      runRemoteBootstrap(
-        {
-          target: 'production',
-          action: 'migrate',
-          sha,
-          deployment: ids.members[1],
-          nonce: 'b'.repeat(32),
-        },
-        { ...remoteEnv, [key]: 'wrong' },
-        {
-          exec: () => {
-            called = true
-            return ''
-          },
-        },
-      ),
-    ).rejects.toThrow('divergente')
-    expect(called).toBe(false)
-  })
-  test('explicit production wrapper binds a real valid target in its closed receipt', async () => {
-    const result = await runRemoteBootstrap(
-      {
-        target: 'production',
-        action: 'migrate',
-        sha,
-        deployment: ids.members[1],
-        nonce: 'b'.repeat(32),
-      },
-      remoteEnv,
-      { exec: () => '' },
-    )
-    expect(result).toEqual({
-      kind: 'kids-journey-rollout',
-      nonce: 'b'.repeat(32),
-      target: 'production',
-      project: target.project,
-      environment: target.environment,
-      status: 'migrated',
+  test('app-only production wave verifies the versioned Members without any mutation', async () => {
+    const f = fixture()
+    expect(await runKidsJourneyRollout({ mode: 'verify', sha }, f.ports)).toEqual({
+      status: 'verified',
     })
+    expect(f.order).toEqual([])
+    expect(f.calls.some((call) => call.query.startsWith('mutation'))).toBe(false)
+    const drift = fixture({ wrongContext: true })
+    await expect(runKidsJourneyRollout({ mode: 'verify', sha }, drift.ports)).rejects.toThrow(
+      'divergente',
+    )
   })
 })

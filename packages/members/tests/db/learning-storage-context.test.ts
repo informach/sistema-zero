@@ -240,7 +240,6 @@ import {
   openKidsJourneyTestDatabase,
   waitForKidsJourneyTestDatabaseDisconnect,
 } from './kids-journey-database'
-import { publishKidsSeedForTest } from './kids-journey-seed-fixture'
 import { openOwnedKidsJourneyTestDatabase } from './owned-kids-journey-database'
 
 /** Trilhas por faixa (U2): as trilhas do filho no resumo (aqui, sem trilha na faixa). */
@@ -384,7 +383,6 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     created = true
     url.pathname = `/${name}`
     connection = await openKidsJourneyTestDatabase(url.toString())
-    await publishKidsSeedForTest(connection.db)
     await activateEmptyConversationSourceFixture(connection.db, clock)
   }, 60_000)
   afterAll(async () => {
@@ -546,7 +544,6 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       const url = new URL(target)
       url.pathname = '/kids_journey_history_source'
       historicalConnection = await openOwnedKidsJourneyTestDatabase(url.toString())
-      await publishKidsSeedForTest(historicalConnection.db)
     }, 60000)
     afterAll(async () => {
       await historicalConnection?.close()
@@ -10688,12 +10685,6 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
     const [control] = await current().db.select().from(conversationSourceControls)
     if (control?.mode !== 'canonical')
       await activateEmptyConversationSourceFixture(current().db, clock)
-    if (
-      !(
-        await current().db.select().from(kidsJourneyPolicy).where(eq(kidsJourneyPolicy.id, 'kids'))
-      )[0]
-    )
-      await publishKidsSeedForTest(current().db)
     const c = child(true),
       fixture = await submissionFixture('pinta'),
       itemId = randomUUID(),
@@ -11993,12 +11984,6 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
   })
 
   test('composição E1 preserva matrícula V1 factual C e guarda navegação/resposta/tentativa na origem A com B e C', async () => {
-    if (
-      !(
-        await current().db.select().from(kidsJourneyPolicy).where(eq(kidsJourneyPolicy.id, 'kids'))
-      )[0]
-    )
-      await publishKidsSeedForTest(current().db)
     const c = child(),
       fixture = await nativeActivityFixture(),
       rights = new DrizzleAccessRightsRepository(current().db),

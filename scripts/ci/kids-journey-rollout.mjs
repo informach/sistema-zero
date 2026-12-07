@@ -13,11 +13,12 @@ import {
 import { homedir, tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
-import { stagingJourney, uuidPattern } from '../release/kids-journey-bootstrap.mjs'
 import {
   initialProductionApplicationIds,
   productionApplicationIds,
   resolveKidsJourneyTarget,
+  stagingJourney,
+  uuidPattern,
 } from '../release/kids-journey-targets.mjs'
 import { railwayReadQuery } from './railway-read-query.mjs'
 
@@ -93,7 +94,16 @@ function failureDetails(error, reason = 'operation-failed') {
   )
 }
 
-/** The returned value is the only barrier that authorizes the caller to deploy apps. */
+/**
+ * The returned value is the only barrier that authorizes the caller to deploy apps.
+ *
+ * Lote FC2 (07/12/2026): a admissão dos perfis Kids não depende mais da política da Jornada Kids,
+ * então a onda não roda mais o bootstrap (migrate/initialize/advance/publish/verify por SSH). Sobra
+ * a barreira da ordem: Members novo no ar e os antigos retirados (o preDeploy do Railway já rodou o
+ * `db:migrate` antes do deployment ficar SUCCESS), depois o Auth novo no ar e os antigos retirados,
+ * e só então os apps. No modo `verify` (só apps), depois do preflight readonly, o Members ativo
+ * precisa ser único, saudável e versionado (a mesma régua da leitura remota de antes).
+ */
 export async function runKidsJourneyRollout(input, ports) {
   const { sha, mode } = input
   if (!/^[a-f0-9]{40}$/.test(sha ?? '') || !['deploy', 'verify', 'preflight'].includes(mode))
@@ -113,74 +123,16 @@ export async function runKidsJourneyRollout(input, ports) {
   await bounded(() => ports.preflight(deadline))
   if (mode === 'preflight') return { status: 'preflight' }
   if (mode === 'verify') {
-    const state = await bounded(() => ports.remote('verify', 'active', {}, deadline))
-    if (state.status !== 'published' || !Number.isSafeInteger(state.version) || state.version < 1)
-      throw new Error('Jornada ainda não publicada')
-    return state
+    await bounded(() => ports.verifyActive(deadline))
+    return { status: 'verified' }
   }
   ports.log({ stage: 'members-deploy', sha })
   const members = await bounded(() => ports.deploy('members', deadline))
   await bounded(() => ports.waitRetired('members', members, deadline))
-  ports.log({ stage: 'members-migrate-initialize', deployment: members })
-  await bounded(() => ports.remote('migrate', members, {}, deadline))
-  const initial = await bounded(() => ports.remote('initialize', members, {}, deadline))
-  if (!['initializing', 'already-published'].includes(initial.status))
-    throw new Error('Inicialização inválida')
   ports.log({ stage: 'auth-deploy-and-retire', sha })
   const auth = await bounded(() => ports.deploy('auth', deadline))
   await bounded(() => ports.waitRetired('auth', auth, deadline))
-  if (initial.status === 'already-published') {
-    if (!Number.isSafeInteger(initial.version) || initial.version < 1)
-      throw new Error('Versão inválida')
-    const confirmed = await bounded(() => ports.remote('verify', members, {}, deadline))
-    if (
-      confirmed.status !== 'published' ||
-      !Number.isSafeInteger(confirmed.version) ||
-      confirmed.version < 1
-    )
-      throw new Error('Publicação canônica ainda não confirmada')
-    return confirmed
-  }
-  const preparationId = initial.preparationId
-  if (initial.version !== 0 || !uuidPattern.test(preparationId ?? ''))
-    throw new Error('Identificador de preparação inválido')
-  let ready = false
-  ports.log({ stage: 'canonical-capture', preparationId })
-  let progress
-  for (let index = 0; index < (input.maxAdvances ?? 10000); index++) {
-    checkTime()
-    await bounded(() => ports.waitRetired('auth', auth, deadline))
-    const next = await bounded(() => ports.remote('advance', members, { preparationId }, deadline))
-    if (next.preparationId !== preparationId)
-      throw new Error('Identificador de preparação divergente')
-    if (
-      !['advanced', 'ready', 'published'].includes(next.status) ||
-      !['capturing', 'preparing', 'ready', 'published'].includes(next.phase)
-    )
-      throw new Error('Preparação interrompida; não publicar')
-    ports.log({ preparationId, phase: next.phase, processed: next.processed })
-    if (next.phase === 'ready' || next.phase === 'published') {
-      ready = true
-      break
-    }
-    if (!/^[a-f0-9]{64}$/.test(next.progress ?? '') || next.progress === progress)
-      throw new Error('Preparação sem progresso canônico; retome explicitamente')
-    progress = next.progress
-  }
-  if (!ready) throw new Error('Preparação excedeu o limite; retome o mesmo identificador')
-  checkTime()
-  await bounded(() => ports.waitRetired('auth', auth, deadline))
-  ports.log({ stage: 'publish', preparationId })
-  await bounded(() => ports.remote('publish', members, { preparationId }, deadline))
-  const confirmed = await bounded(() => ports.remote('initialize', members, {}, deadline))
-  if (
-    confirmed.status !== 'already-published' ||
-    !Number.isSafeInteger(confirmed.version) ||
-    confirmed.version < 1
-  )
-    throw new Error('Publicação canônica ainda não confirmada')
-  await bounded(() => ports.waitRetired('auth', auth, deadline))
-  return { status: 'published', version: confirmed.version }
+  return { status: 'deployed' }
 }
 
 /**
@@ -208,7 +160,7 @@ export function validateBackendRolloutPlan(plan) {
     )
   )
     throw new Error(
-      'Mudança IaC Auth/Members/apps exige onda operacional própria; apply não pode antecipar bootstrap',
+      'Mudança IaC Auth/Members/apps exige onda operacional própria; apply não pode antecipar a onda Auth/Members',
     )
 }
 
@@ -489,7 +441,7 @@ export function createRailwayPorts(sha, env, identity, options = {}) {
     const rows = await active(service, deadline)
     // A CLI pode ter publicado o artefato anterior de staging por upload, sem metadados Git.
     // Só o preflight readonly aceita essa origem explícita, provando o contexto pela API e
-    // pelo SSH. verify/remote e todo artefato novo continuam exigindo o commit versionado.
+    // pelo SSH. A barreira dos apps e todo artefato novo continuam exigindo o commit versionado.
     const uploadedBaseline =
       baseline &&
       targetName === 'staging' &&
@@ -632,7 +584,7 @@ export function createRailwayPorts(sha, env, identity, options = {}) {
         if (reason !== 'ssh-connection-failed' || attempt >= 2) throw error
         checkTime(deadline)
         log({ stage: 'ssh-readonly-retry', service, attempt: attempt + 2, reason })
-        // Só o bun -e acima é readonly. Bootstrap, migrations e disparos nunca passam aqui.
+        // Só o bun -e acima é readonly. Migrations e disparos nunca passam aqui.
         await sleep(Math.min(1000 * 2 ** attempt, deadline - now()))
       }
     }
@@ -723,6 +675,18 @@ export function createRailwayPorts(sha, env, identity, options = {}) {
           await probe(service, current, false, deadline)
           checkTime(deadline)
         }
+      } catch (error) {
+        throw rolloutFailure(error, { step, ...failureDetails(error) })
+      }
+    },
+    /** Readonly: o Members ativo é único, saudável e versionado (o upload sem commit não libera apps). */
+    async verifyActive(deadline = Number.POSITIVE_INFINITY) {
+      let step = 'members-active-verify'
+      try {
+        checkTime(deadline)
+        await single('members', deadline)
+        checkTime(deadline)
+        step = 'members-active-verified'
       } catch (error) {
         throw rolloutFailure(error, { step, ...failureDetails(error) })
       }
@@ -914,47 +878,6 @@ export function createRailwayPorts(sha, env, identity, options = {}) {
           ...(deploymentStatus ? { deploymentStatus } : {}),
         })
       }
-    },
-    async remote(action, id, input = {}, deadline = Number.POSITIVE_INFINITY) {
-      checkTime(deadline)
-      const current = await single('members', deadline)
-      checkTime(deadline)
-      if (id !== 'active' && (current.id !== id || current.meta.commitHash !== sha))
-        throw new Error('Members mudou durante bootstrap')
-      const nonce = randomBytes(16).toString('hex')
-      const args = [
-        'bun',
-        'scripts/release/kids-journey-bootstrap.mjs',
-        ...(targetName === 'production' ? ['--target', 'production'] : []),
-        action,
-        current.meta.commitHash,
-        current.id,
-        nonce,
-      ]
-      if (input.preparationId) {
-        if (!uuidPattern.test(input.preparationId)) throw new Error('Preparação inválida')
-        args.push(input.preparationId)
-      }
-      const reply = JSON.parse(ssh('members', args).trim())
-      checkTime(deadline)
-      if (reply.kind !== 'kids-journey-rollout' || reply.nonce !== nonce)
-        throw new Error('ACK bootstrap remoto inválido')
-      if (
-        targetName === 'production' &&
-        (reply.target !== 'production' ||
-          reply.project !== target.project ||
-          reply.environment !== target.environment)
-      )
-        throw new Error('ACK bootstrap de produção divergente')
-      const {
-        kind: _,
-        nonce: __,
-        target: ___,
-        project: ____,
-        environment: _____,
-        ...result
-      } = reply
-      return result
     },
   }
 }

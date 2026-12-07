@@ -16,7 +16,6 @@ import {
 import { journeyHistoryReviewFixture } from '../support/journey-history-review-fixture'
 import { learningCreationContextFixture } from '../support/learning-creation-context-fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
-import { publishKidsSeedForTest } from './kids-journey-seed-fixture'
 
 describe.skipIf(!accessRightsDatabaseUrl)(
   'revisão explícita da Jornada histórica, PostgreSQL real',
@@ -24,7 +23,6 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     let database: Awaited<ReturnType<typeof openAccessRightsDatabase>>
     beforeAll(async () => {
       database = await openAccessRightsDatabase()
-      await publishKidsSeedForTest(database.connection.db)
     }, 60000)
     afterAll(async () => {
       await database?.close()

@@ -1,9 +1,9 @@
 import type { InstitutionalProfileAdmissionCommand } from '@sistemazero/core/profile-admission/institutional-admission'
 import { sql } from 'drizzle-orm'
 import { CreationHistoryUnavailableError } from '../../../domain/creations/creation-history'
-import { KidsJourneyInitializingError } from '../../../domain/kids-journey/kids-journey.errors'
 import { LearnerProfileConflictError } from '../../../domain/learning/learner-profile.errors'
 import type { InstitutionalFamilyAdmissionStore } from '../../../domain/ports/institutional-family-admission.port'
+import { KIDS_PROFILE_REGISTRY_VERSION } from '../../../domain/ports/kids-journey-repository.port'
 import {
   INSTITUTIONAL_ADMISSION_DOMAINS,
   InstitutionalFamilyAdmissionContext,
@@ -13,7 +13,7 @@ import { readCreationSourceState } from './creation-source-control'
 import { readCreationSubjectGenerationOn } from './creation-subject-generation-sql'
 import type { Database } from './db'
 import { institutionalProfileProvenance } from './institutional-profile-provenance'
-import { initializeQualifiedKidsProfileOn } from './kids-journey.repository'
+import { registerKidsProfileOn } from './kids-journey.repository'
 import type { LearningStorageSqlBudget } from './learning-storage-context'
 import { withPrivateLearningStorage } from './private-learning-storage'
 import { initializeEmptySubjectDomainOn } from './subject-domain-origin'
@@ -26,8 +26,8 @@ import {
  * A admissão do perfil que a família assumiu da escola (C3): o mesmo perfil, com a origem
  * institucional original e a conta criadora nula, nasce (ou já está) no armazenamento canônico.
  * Faz o mesmo que a admissão do crachá (`DrizzleSchoolLearningAdmissionRepository`), na mesma
- * ordem de travas (perfil → quota → origem das criações → domínios → gamificação → política):
- * o registro canônico, a âncora da geração, os cinco recibos dos domínios vazios e a Jornada Kids.
+ * ordem de travas (perfil → quota → origem das criações → domínios → gamificação):
+ * o registro canônico, a âncora da geração, os cinco recibos dos domínios vazios e o registro Kids.
  * Repetir devolve o mesmo resultado. O crachá que admitiu antes deixa tudo pronto e esta admissão
  * só confere. Recusa (conflito) a geração divergente, a origem de outra matrícula, o histórico V1
  * de arquivos e os fatos sem âncora: nada é adotado pela dona de agora. A conta que assumiu nunca
@@ -79,13 +79,9 @@ export async function materializeInstitutionalFamilyAdmission(
       if (state.mode === 'frozen') throw new CreationHistoryUnavailableError()
       for (const domain of INSTITUTIONAL_ADMISSION_DOMAINS)
         await initializeEmptySubjectDomainOn(tx, context, domain, budget)
-      const policyVersion = await initializeQualifiedKidsProfileOn(
-        tx,
-        { userId: identity.profileId, accountId: null },
-        beforeSql,
-      )
+      await registerKidsProfileOn(tx, { userId: identity.profileId, accountId: null }, beforeSql)
       context.assertCurrent()
-      return { policyVersion }
+      return { policyVersion: KIDS_PROFILE_REGISTRY_VERSION }
     }),
   )
 }
@@ -98,13 +94,8 @@ export class DrizzleInstitutionalFamilyAdmissionRepository
     private readonly clock: () => Date,
   ) {}
 
-  /** A política em preparação devolve `null` (o Auth tenta de novo); o resto sobe. */
+  /** Lote FC2: sem a política da Jornada Kids, a admissão não fica mais pendente por ela. */
   async initialize(command: InstitutionalProfileAdmissionCommand) {
-    try {
-      return await materializeInstitutionalFamilyAdmission(this.db, command, this.clock)
-    } catch (error) {
-      if (error instanceof KidsJourneyInitializingError) return null
-      throw error
-    }
+    return materializeInstitutionalFamilyAdmission(this.db, command, this.clock)
   }
 }

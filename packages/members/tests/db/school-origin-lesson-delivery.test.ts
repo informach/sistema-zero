@@ -73,7 +73,6 @@ import {
 } from '../support/learning-creation-context-fixture'
 import { schoolExecutionRequestFixture } from '../support/school-execution-request-fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
-import { publishKidsSeedForTest } from './kids-journey-seed-fixture'
 
 type ProfileDeliveryActor = Extract<LearningDeliveryActor, { kind: 'learner_profile' }>
 
@@ -116,7 +115,6 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       database = await openAccessRightsDatabase(accessRightsDatabaseUrl)
       const db = database.connection.db,
         at = new Date('2026-12-05T10:00:00Z')
-      await publishKidsSeedForTest(db)
       await activateEmptyConversationSourceFixture(db, () => at)
       await db.insert(courses).values({
         id: courseId,

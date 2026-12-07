@@ -489,6 +489,13 @@ fast-forward, sem push.
   ambientes aceita e descarta os campos antigos nesta versão (saem na seguinte). Fica para o FC2: o
   bootstrap da Jornada Kids e o código órfão.
 
+### FC2 · Sem o bootstrap da Jornada Kids (07/12)
+- A admissão dos perfis Kids grava só o registro do perfil, sem a política da Jornada publicada; o
+  bootstrap saiu da onda de deploy (staging e produção: Members → Auth retirados → apps), do CI, do
+  smoke e do Dockerfile do members. Saiu o código órfão (leitores antigos do ledger, `levels.ts`,
+  repositório adulto, seed do currículo, `finalize-first-steps-rollout`, seed de QA 49). Detalhes no
+  `packages/members/CLAUDE.md` (lote FC2).
+
 ### Integração na staging (para o lote F)
 - Ordem da promoção (revisão do U4): o members sobe ANTES do Admin, do Kids, do Família e do Escola.
   O indicador de aprendizagem trocou `journeyLevels` por `bandCounts` num schema estrito (com o

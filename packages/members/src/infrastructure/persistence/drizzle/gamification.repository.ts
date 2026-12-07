@@ -22,7 +22,6 @@ import {
   sql,
   sum,
 } from 'drizzle-orm'
-import { alias } from 'drizzle-orm/pg-core'
 import type { CourseAudience, CourseLevel, CourseTrack } from '../../../domain/course/course'
 import type { BadgeSlug } from '../../../domain/gamification/badges'
 import {
@@ -54,11 +53,6 @@ import {
   wentBeyondBadgeSlugs,
 } from '../../../domain/gamification/gamification'
 import {
-  courseTier,
-  emptyQualifyingByTier,
-  type QualifyingByTier,
-} from '../../../domain/gamification/levels'
-import {
   monthBoundsUtc,
   monthlyPeriodKey,
   weeklyPeriodKey,
@@ -76,7 +70,6 @@ import {
   type GamificationRankingEntry,
   type GamificationRankingPage,
   type GamificationRepository,
-  type JourneyCourseState,
   type LeagueMembershipRecord,
   type ListGamificationRankingInput,
   MAX_STREAK_FREEZES,
@@ -972,62 +965,6 @@ export class DrizzleGamificationRepository implements GamificationRepository {
     return rows
   }
 
-  async listQualifyingJourneySlots(
-    userId: string,
-    audience: CourseAudience,
-  ): Promise<QualifyingByTier> {
-    // INTERSEÇÃO dos marcos `course_complete` ∩ `course_showcased` (mesmo curso, mesma
-    // vitrine). O degrau (dificuldade × eixo) vem do SNAPSHOT congelado no ledger
-    // (`source_level`/`source_track`) — o curso ao vivo é só FALLBACK p/ linhas legadas
-    // sem snapshot; o track legado sem curso cai em `'2d'` (literal final do coalesce,
-    // deliberado: re-taggear um curso 3D no admin corrige os marcos legados sozinho).
-    // Assim o RANK NUNCA REGRIDE quando o curso é re-nivelado depois. O self-join
-    // cruza os dois marcos pelo mesmo curso e o agrupamento devolve cada posição
-    // qualificada uma vez. `courses` é LEFT join: curso APAGADO ainda conta pelo snapshot.
-    const showcased = alias(xpEvents, 'sc')
-    const level = sql<CourseLevel>`coalesce(${showcased.sourceLevel}, ${xpEvents.sourceLevel}, ${courses.level})`
-    const track = sql<CourseTrack>`coalesce(${showcased.sourceTrack}, ${xpEvents.sourceTrack}, ${courses.track}, '2d')`
-    const careerSlot = sql<
-      number | null
-    >`coalesce(${showcased.sourceCareerSlot}, ${xpEvents.sourceCareerSlot}, ${courses.careerSlot})`
-    await this.beforeSql()
-    const rows = await this.db
-      .select({ level, track, careerSlot })
-      .from(xpEvents)
-      .leftJoin(courses, eq(courses.id, xpEvents.sourceId))
-      .innerJoin(
-        showcased,
-        and(
-          eq(showcased.userId, xpEvents.userId),
-          eq(showcased.audience, xpEvents.audience),
-          eq(showcased.sourceType, 'course_showcased'),
-          eq(showcased.sourceId, xpEvents.sourceId),
-        ),
-      )
-      .where(
-        and(
-          eq(xpEvents.userId, userId),
-          eq(xpEvents.audience, audience),
-          eq(xpEvents.sourceType, 'course_complete'),
-        ),
-      )
-      .groupBy(level, track, careerSlot)
-    const result = emptyQualifyingByTier()
-    // `level` nunca é null na prática (todo marco pós-deploy tem snapshot); o guard
-    // descarta uma linha residual sem dificuldade (curso apagado + snapshot legado null).
-    for (const row of rows) {
-      // `lenda` é FORA da jornada (também teria careerSlot null) → nunca conta.
-      if (!row.level || row.level === 'lenda' || !row.track || row.careerSlot === null) continue
-      const tier = courseTier(row.level, row.track)
-      // Par que não é degrau da jornada (só existe `primeiros-passos-2d`) não conta.
-      if (!tier) continue
-      const slots = result[tier]
-      const slot = Number(row.careerSlot)
-      if (!slots.includes(slot)) slots.push(slot)
-    }
-    return result
-  }
-
   async listCourseMilestones(
     userId: string,
     audience: CourseAudience,
@@ -1052,80 +989,10 @@ export class DrizzleGamificationRepository implements GamificationRepository {
     return milestones
   }
 
-  /** Uma consulta, um snapshot: a trava e os selos nunca observam versões diferentes do ledger. */
-  async listJourneyCourseState(
-    userId: string,
-    audience: CourseAudience,
-  ): Promise<JourneyCourseState> {
-    const rows = await this.db
-      .select({
-        sourceId: xpEvents.sourceId,
-        sourceType: xpEvents.sourceType,
-        sourceLevel: xpEvents.sourceLevel,
-        sourceTrack: xpEvents.sourceTrack,
-        sourceCareerSlot: xpEvents.sourceCareerSlot,
-        courseLevel: courses.level,
-        courseTrack: courses.track,
-        courseJourneySlot: courses.careerSlot,
-      })
-      .from(xpEvents)
-      .leftJoin(courses, eq(courses.id, xpEvents.sourceId))
-      .where(
-        and(
-          eq(xpEvents.userId, userId),
-          eq(xpEvents.audience, audience),
-          inArray(xpEvents.sourceType, ['course_complete', 'course_showcased']),
-        ),
-      )
-
-    type JourneyEventRow = (typeof rows)[number]
-    const byCourse = new Map<
-      string,
-      {
-        milestones: CourseMilestones
-        complete?: JourneyEventRow
-        showcased?: JourneyEventRow
-      }
-    >()
-    for (const row of rows) {
-      const current = byCourse.get(row.sourceId) ?? {
-        milestones: { completed: false, showcased: false },
-      }
-      if (row.sourceType === 'course_complete') {
-        current.milestones.completed = true
-        current.complete = row
-      } else if (row.sourceType === 'course_showcased') {
-        current.milestones.showcased = true
-        current.showcased = row
-      }
-      byCourse.set(row.sourceId, current)
-    }
-
-    const qualified = emptyQualifyingByTier()
-    const milestones = new Map<string, CourseMilestones>()
-    for (const [courseId, state] of byCourse) {
-      milestones.set(courseId, state.milestones)
-      const { complete, showcased } = state
-      if (!complete || !showcased) continue
-      const level = showcased.sourceLevel ?? complete.sourceLevel ?? complete.courseLevel
-      const track = showcased.sourceTrack ?? complete.sourceTrack ?? complete.courseTrack ?? '2d'
-      const careerSlot =
-        showcased.sourceCareerSlot ?? complete.sourceCareerSlot ?? complete.courseJourneySlot
-      if (!level || level === 'lenda' || careerSlot === null) continue
-      const tier = courseTier(level, track)
-      if (!tier) continue
-      const slot = Number(careerSlot)
-      if (!qualified[tier].includes(slot)) qualified[tier].push(slot)
-    }
-
-    return { qualified, milestones }
-  }
-
   /**
    * Recorded Kids courses with a position need completion + Mural; bonus Kids and Adult
    * need completion. Live courses need their own live_course_complete, without Mural.
-   * ⚠️ `courses` entra por INNER join (≠ do `listQualifyingJourneySlots`, que usa LEFT):
-   * aqui o dado vem do curso VIVO, então curso apagado simplesmente não contribui —
+   * ⚠️ `courses` entra por INNER join: aqui o dado vem do curso VIVO, então curso apagado simplesmente não contribui —
    * quem impede a perda é o snapshot em `studio_block_grants`. Bônus e `lenda` CONTAM
    * (todo curso pode ensinar ferramenta; só a JORNADA os ignora).
    */

@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { pathToFileURL } from 'node:url'
 import { STAGING_GATED_SERVICES, stagingGateState } from '../../.railway/staging-gates.mjs'
-import { stagingJourney, uuidPattern } from '../release/kids-journey-bootstrap.mjs'
+import { stagingJourney, uuidPattern } from '../release/kids-journey-targets.mjs'
 import { railwayReadQuery } from './railway-read-query.mjs'
 import { configuredServiceIds } from './staging-deploy-baseline.mjs'
 

@@ -73,7 +73,6 @@ import { authoringFixture } from '../fakes/studio-authoring-policy'
 import { activateEmptyConversationSourceFixture } from '../support/conversation-cutover-fixture'
 import { schoolExecutionRequestFixture } from '../support/school-execution-request-fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
-import { publishKidsSeedForTest } from './kids-journey-seed-fixture'
 
 const failure = (work: Promise<unknown>) =>
   work.then(
@@ -128,7 +127,6 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       fixture = await authoringFixture('python', 'classic')
       const db = database.connection.db,
         at = new Date('2026-12-05T10:00:00Z')
-      await publishKidsSeedForTest(db)
       await activateEmptyConversationSourceFixture(db, () => at)
       await db.insert(courses).values({
         id: courseId,

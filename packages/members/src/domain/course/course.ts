@@ -23,14 +23,12 @@ export type CourseAudience = (typeof COURSE_AUDIENCES)[number]
 
 /**
  * Nível pedagógico (dificuldade) do curso. Default `iniciante`. Definido pelo
- * professor no admin; as 3 dificuldades alimentam o NÍVEL DO ALUNO
- * (domain/gamification/levels.ts): um curso concluído E publicado no Mural conta
- * para o nível conforme esta dificuldade.
+ * professor no admin. O NÍVEL DO ALUNO que ele alimentava (o posto da Jornada) saiu nos
+ * lotes FK e FC2; a dificuldade segue no catálogo e no retrato dos marcos do ledger.
  *
  * `lenda` é uma categoria À PARTE, FORA da jornada: cursos bônus "de formatura"
  * que aparecem só na trilha da Lenda (kids). NÃO vira degrau (level×track), NÃO
- * conta para o nível, NÃO recebe trava de curso-base. Por isso não entra em
- * `JourneyCourseLevel`/`courseTier`. Lote FC1 (07/12/2026): a posição na Jornada
+ * conta para o nível, NÃO recebe trava de curso-base. Lote FC1 (07/12/2026): a posição na Jornada
  * (`career_slot`/`journey_role`) saiu do domínio; as colunas ficam no banco como histórico.
  */
 export const COURSE_LEVELS = [
@@ -43,15 +41,6 @@ export const COURSE_LEVELS = [
   'lenda',
 ] as const
 export type CourseLevel = (typeof COURSE_LEVELS)[number]
-
-/** Níveis que MAPEIAM para um degrau da jornada (as 3 dificuldades; exclui `lenda`). */
-export type JourneyCourseLevel = Exclude<CourseLevel, 'lenda'>
-export const JOURNEY_COURSE_LEVELS = [
-  'primeiros-passos',
-  'iniciante',
-  'intermediario',
-  'avancado',
-] as const
 
 /**
  * Eixo 2D/3D do curso (ortogonal à dificuldade). O par (level, track) é o DEGRAU

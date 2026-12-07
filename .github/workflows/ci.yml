@@ -539,7 +539,6 @@ jobs:
           STUDIO_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/studio_test_ci
           ZAPPY_QA_DATABASE_URL: postgres://postgres:postgres@localhost:55432/studio_test_zappy_135
           KIDS_JOURNEY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_ci
-          ADULT_JOURNEY_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_adult_repository_ci
           KIDS_JOURNEY_PURGE_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_purge_ci
           CREATOR_REWARDS_TEST_DATABASE_URL: postgres://postgres:postgres@127.0.0.1:55432/kids_journey_creator_rewards_ci
           # Pinta causal, paletas e Estúdio selado: cada arquivo cria e migra o próprio banco
@@ -1567,8 +1566,9 @@ jobs:
             unset 'WANT[api-gateway]' 'DEP[api-gateway]'
           fi
 
-          # O wrapper é a barreira canônica: migrations/V0 -> Auth novo e antigos
-          # REMOVED -> captura/baseline/V1. /readyz sozinho não libera os apps.
+          # O wrapper é a barreira canônica: Members novo (o preDeploy roda as migrations) e
+          # antigos REMOVED -> Auth novo e antigos REMOVED. Lote FC2: sem o bootstrap da
+          # Jornada Kids. /readyz sozinho não libera os apps.
           # Erro/cancelamento preserva dados e exige retomada explícita, sem fallback.
           if [ -n "${WANT[members]:-}" ] || [ -n "${WANT[auth]:-}" ]; then
             node scripts/ci/kids-journey-rollout.mjs deploy "$GITHUB_SHA"
