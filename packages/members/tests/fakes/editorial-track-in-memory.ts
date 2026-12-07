@@ -100,6 +100,12 @@ export class InMemoryEditorialTrackRepository implements EditorialTrackRepositor
     return true
   }
 
+  /** Trilhas da autoria por faixa (T6): a tela antiga não troca os itens delas. */
+  managed = new Set<string>()
+  async managedByBands(id: string): Promise<boolean> {
+    return this.managed.has(id)
+  }
+
   async startCounts(courseIds: readonly string[]): Promise<EditorialTrackStartCounts> {
     let started = 0
     let continued = 0

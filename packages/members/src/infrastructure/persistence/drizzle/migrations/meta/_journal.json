@@ -2052,6 +2052,13 @@
       "when": 1796609252267,
       "tag": "0292_band_authoring",
       "breakpoints": true
+    },
+    {
+      "idx": 293,
+      "version": "7",
+      "when": 1796610211671,
+      "tag": "0293_band_tracks",
+      "breakpoints": true
     }
   ]
 }

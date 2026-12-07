@@ -1724,6 +1724,8 @@ export async function createApplication(env: Env): Promise<Application> {
     lessons: learningExecution,
     sections: learnerSections,
   })
+  // Trilhas por faixa (T5/T6): faixas, áreas, marcações e trilhas.
+  const bandAuthoringRepository = new DrizzleBandAuthoringRepository(db)
   // Trilhas por faixa (T4): a faixa efetiva e a varredura dos retratos (learner-band.composition.ts).
   const learnerBands = createLearnerBands({ db, sql: connection.sql, env, clock, logger })
   // P1-09: bolsas próprias (módulo próprio; ver scholarships.composition.ts).
@@ -1891,7 +1893,12 @@ export async function createApplication(env: Env): Promise<Application> {
     },
     // Trilhas por faixa (T5): faixas, áreas e marcações dos cursos.
     bandAuthoring: {
-      bands: new BandAuthoringService(new DrizzleBandAuthoringRepository(db)),
+      bands: new BandAuthoringService(bandAuthoringRepository),
+      tracks: new BandTrackService({
+        tracks: new DrizzleBandTrackRepository(db),
+        areas: bandAuthoringRepository,
+        clock,
+      }),
       internalToken: env.INTERNAL_API_TOKEN,
       requireAdminEnabled: env.REQUIRE_ADMIN,
     },
@@ -2661,6 +2668,7 @@ import { createActivityLibrary } from './activity-library.composition'
 import { createActivityPlayer } from './activity-player.composition'
 import { createAdminLearningHistory } from './admin-learning-history.composition'
 import { BandAuthoringService } from './application/band-authoring/band-authoring.service'
+import { BandTrackService } from './application/band-tracks/band-track.service'
 import { CourseHealthService } from './application/editorial/course-health.service'
 import { EditorialService } from './application/editorial/editorial.service'
 import { EditorialTrackService } from './application/editorial/editorial-track.service'
@@ -2687,6 +2695,7 @@ import { createOwnParentSessionHttpGateway } from './infrastructure/gateways/own
 import { createOwnRegularSessionHttpGateway } from './infrastructure/gateways/own-regular-session-http.gateway'
 import { createStaffLearningPreviewHttpGateway } from './infrastructure/gateways/staff-learning-preview-http.gateway'
 import { DrizzleBandAuthoringRepository } from './infrastructure/persistence/drizzle/band-authoring.repository'
+import { DrizzleBandTrackRepository } from './infrastructure/persistence/drizzle/band-track.repository'
 import { DrizzleCourseHealthRepository } from './infrastructure/persistence/drizzle/course-health.repository'
 import {
   DrizzleEditorialRepository,

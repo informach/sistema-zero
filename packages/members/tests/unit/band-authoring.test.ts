@@ -88,6 +88,10 @@ class MemoryBandAuthoring implements BandAuthoringRepository {
         return course ? [course] : []
       })
   }
+  tracksOutside = 0
+  async tracksOutsideArea() {
+    return this.tracksOutside
+  }
   async coursesOutsideArea(
     slug: string,
     span: { fromBand: AgeBand; toBand: AgeBand; archived: boolean },

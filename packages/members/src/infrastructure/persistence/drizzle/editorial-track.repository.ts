@@ -14,7 +14,7 @@ import type {
 import type { Database } from './db'
 import {
   courses,
-  editorialTrackCourses,
+  editorialTrackItems,
   editorialTracks,
   learningLessonSubjects,
   lessonCompletions,
@@ -32,23 +32,24 @@ export class DrizzleEditorialTrackRepository implements EditorialTrackRepository
     rows: readonly TrackRow[],
   ): Promise<EditorialTrackView[]> {
     if (rows.length === 0) return []
+    // A vista antiga mostra só os cursos (a atividade e o desafio são da autoria por faixa).
     const links = await executor
       .select({
-        trackId: editorialTrackCourses.trackId,
-        courseId: editorialTrackCourses.courseId,
-        position: editorialTrackCourses.position,
+        trackId: editorialTrackItems.trackId,
+        courseId: courses.id,
+        position: editorialTrackItems.position,
         title: courses.title,
         status: courses.status,
       })
-      .from(editorialTrackCourses)
-      .innerJoin(courses, eq(courses.id, editorialTrackCourses.courseId))
+      .from(editorialTrackItems)
+      .innerJoin(courses, eq(courses.id, editorialTrackItems.courseId))
       .where(
         inArray(
-          editorialTrackCourses.trackId,
+          editorialTrackItems.trackId,
           rows.map((row) => row.id),
         ),
       )
-      .orderBy(asc(editorialTrackCourses.position))
+      .orderBy(asc(editorialTrackItems.position))
     return rows.map((row) => ({
       id: row.id,
       name: row.name,
@@ -65,12 +66,33 @@ export class DrizzleEditorialTrackRepository implements EditorialTrackRepository
     }))
   }
 
+  /**
+   * A troca da lista pela tela antiga: só cabe em trilha sem atividade e sem desafio (o serviço
+   * recusa antes as trilhas da autoria por faixa, `managedByBands`).
+   */
   private async replaceCourses(executor: Executor, trackId: string, courseIds: readonly string[]) {
-    await executor.delete(editorialTrackCourses).where(eq(editorialTrackCourses.trackId, trackId))
+    await executor.delete(editorialTrackItems).where(eq(editorialTrackItems.trackId, trackId))
     if (courseIds.length > 0)
-      await executor
-        .insert(editorialTrackCourses)
-        .values(courseIds.map((courseId, position) => ({ trackId, courseId, position })))
+      await executor.insert(editorialTrackItems).values(
+        courseIds.map((courseId, position) => ({
+          trackId,
+          kind: 'course' as const,
+          courseId,
+          position,
+          challenge: false,
+        })),
+      )
+  }
+
+  async managedByBands(id: string): Promise<boolean> {
+    const [row] = await this.db.execute<{ managed: boolean }>(sql`
+      select exists (
+        select 1 from ${editorialTracks} t where t.id = ${id}
+          and (t.area_slug is not null or t.status = 'draft'
+            or exists (select 1 from ${editorialTrackItems} i
+              where i.track_id = t.id and (i.kind = 'activity' or i.challenge)))
+      ) as managed`)
+    return Boolean(row?.managed)
   }
 
   async list(): Promise<EditorialTrackView[]> {
@@ -228,7 +250,13 @@ export class DrizzleEditorialTrackRepository implements EditorialTrackRepository
     const rows = await this.db
       .select()
       .from(editorialTracks)
-      .where(and(eq(editorialTracks.audience, audience), isNull(editorialTracks.archivedAt)))
+      .where(
+        and(
+          eq(editorialTracks.audience, audience),
+          isNull(editorialTracks.archivedAt),
+          eq(editorialTracks.status, 'published'),
+        ),
+      )
       .orderBy(
         desc(editorialTracks.featured),
         asc(editorialTracks.sortOrder),
@@ -238,19 +266,19 @@ export class DrizzleEditorialTrackRepository implements EditorialTrackRepository
     if (rows.length === 0) return []
     const links = await this.db
       .select({
-        trackId: editorialTrackCourses.trackId,
+        trackId: editorialTrackItems.trackId,
         courseId: courses.id,
         slug: courses.slug,
         title: courses.title,
         subtitle: courses.subtitle,
         coverImageUrl: courses.coverImageUrl,
       })
-      .from(editorialTrackCourses)
-      .innerJoin(courses, eq(courses.id, editorialTrackCourses.courseId))
+      .from(editorialTrackItems)
+      .innerJoin(courses, eq(courses.id, editorialTrackItems.courseId))
       .where(
         and(
           inArray(
-            editorialTrackCourses.trackId,
+            editorialTrackItems.trackId,
             rows.map((row) => row.id),
           ),
           eq(courses.status, 'published'),
@@ -261,7 +289,7 @@ export class DrizzleEditorialTrackRepository implements EditorialTrackRepository
           eq(courses.modality, 'recorded'),
         ),
       )
-      .orderBy(asc(editorialTrackCourses.position))
+      .orderBy(asc(editorialTrackItems.position))
     return rows
       .map((row) => ({
         id: row.id,

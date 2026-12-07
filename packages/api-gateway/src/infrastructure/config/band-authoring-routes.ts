@@ -20,6 +20,11 @@ export function bandAuthoringGatewayRoutes(transforms: Route['transforms']): Rou
     ['learning-area-update', 'PATCH', 'learning-areas/:slug', admin, 60, 2_048],
     ['course-band-markings-read', 'GET', 'courses/:id/band-markings', team, 240, 0],
     ['course-band-markings-write', 'PUT', 'courses/:id/band-markings', admin, 60, 4_096],
+    // Trilhas por faixa (T6): a matriz e cada trilha (até 80 itens e 8 metas).
+    ['band-tracks-read', 'GET', 'band-tracks', team, 120, 0],
+    ['band-track-create', 'POST', 'band-tracks', admin, 30, 16_384],
+    ['band-track-read', 'GET', 'band-tracks/:id', team, 240, 0],
+    ['band-track-update', 'PATCH', 'band-tracks/:id', admin, 60, 16_384],
   ]
   const teamRoutes = routes.map<Route>(([id, method, path, roles, limit, maxBodyBytes]) => ({
     id: `members-band-${id}`,

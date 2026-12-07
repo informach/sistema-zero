@@ -18,6 +18,7 @@ import {
   courseCurriculumRefs,
   courseSocioSkills,
   courses,
+  editorialTracks,
   learningAreas,
   lessonCurriculumRefs,
   lessons,
@@ -178,6 +179,27 @@ export class DrizzleBandAuthoringRepository implements BandAuthoringRepository {
   async courseBrief(courseId: string): Promise<BandCourseBrief | null> {
     const [row] = await this.db.select(BRIEF).from(courses).where(eq(courses.id, courseId))
     return row ?? null
+  }
+
+  async tracksOutsideArea(
+    slug: string,
+    span: { fromBand: AgeBand; toBand: AgeBand; archived: boolean },
+  ): Promise<number> {
+    const covered = AGE_BANDS.slice(
+      AGE_BANDS.indexOf(span.fromBand),
+      AGE_BANDS.indexOf(span.toBand) + 1,
+    )
+    const outside = span.archived
+      ? sql`true`
+      : sql`(${editorialTracks.ageBand} is not null and ${editorialTracks.ageBand} not in (${sql.join(
+          covered.map((band) => sql`${band}`),
+          sql`, `,
+        )}))`
+    const [row] = await this.db
+      .select({ count: sql<number>`count(*)::int` })
+      .from(editorialTracks)
+      .where(and(eq(editorialTracks.areaSlug, slug), isNull(editorialTracks.archivedAt), outside))
+    return Number(row?.count ?? 0)
   }
 
   async courseMarkings(courseId: string): Promise<StoredCourseBandMarkings | null> {

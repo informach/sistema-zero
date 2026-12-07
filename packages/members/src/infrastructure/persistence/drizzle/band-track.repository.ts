@@ -1,0 +1,333 @@
+import type { AgeBand } from '@sistemazero/core/age-bands'
+import type {
+  BandTrackAudience,
+  BandTrackItemKind,
+  BandTrackItemState,
+  BandTrackItemView,
+  BandTrackMatrixView,
+  BandTrackSummary,
+  BandTrackView,
+} from '@sistemazero/core/band-tracks'
+import type { CourseOrigin } from '@sistemazero/core/course/distribution'
+import { and, asc, eq, inArray, sql } from 'drizzle-orm'
+import type {
+  BandTrackBrief,
+  BandTrackItemRef,
+  BandTrackRecord,
+  BandTrackRepository,
+} from '../../../domain/band-tracks/band-tracks'
+import type { Database } from './db'
+import { courses, editorialTrackItems, editorialTracks } from './schema'
+
+type TrackRow = typeof editorialTracks.$inferSelect
+type Executor = Pick<Database, 'select' | 'update' | 'insert' | 'delete' | 'execute'>
+
+/** O título, o estado e a faixa de cada item de atividade: a revisão no ar ou o rascunho. */
+const ACTIVITY_FACTS = sql`
+  select a.id,
+    coalesce(r.title, d.content ->> 'title', '') as title,
+    case when a.current_revision_id is null then 'draft' else 'live' end as state,
+    r.content -> 'record' ->> 'ageBand' as age_band
+  from members.activities a
+  left join members.activity_revisions r on r.id = a.current_revision_id
+  left join members.activity_drafts d on d.activity_id = a.id`
+
+/** Trilhas por faixa (T6): as trilhas e os itens em `editorial_tracks` e `editorial_track_items`. */
+export class DrizzleBandTrackRepository implements BandTrackRepository {
+  constructor(private readonly db: Database) {}
+
+  private async items(executor: Executor, trackIds: readonly string[]) {
+    if (trackIds.length === 0) return new Map<string, BandTrackItemView[]>()
+    const rows = await executor.execute<{
+      track_id: string
+      kind: BandTrackItemKind
+      id: string
+      title: string
+      state: BandTrackItemState
+      age_band: AgeBand | null
+      all_ages: boolean
+      challenge: boolean
+      position: number
+    }>(sql`
+      select i.track_id, i.kind, coalesce(i.course_id, i.activity_id) as id,
+        coalesce(c.title, f.title, '') as title,
+        case when i.kind = 'course' then
+          case c.status::text when 'published' then 'live' else c.status::text end
+        else f.state end as state,
+        coalesce(c.age_band, f.age_band) as age_band,
+        coalesce(c.all_ages, false) as all_ages,
+        i.challenge, i.position
+      from members.editorial_track_items i
+      left join members.courses c on c.id = i.course_id
+      left join (${ACTIVITY_FACTS}) f on f.id = i.activity_id
+      where i.track_id in (${sql.join(
+        trackIds.map((id) => sql`${id}::uuid`),
+        sql`, `,
+      )})
+      order by i.track_id, i.position`)
+    const byTrack = new Map<string, BandTrackItemView[]>()
+    for (const row of rows) {
+      const list = byTrack.get(row.track_id) ?? []
+      list.push({
+        kind: row.kind,
+        id: row.id,
+        title: row.title,
+        state: row.state,
+        ageBand: row.age_band,
+        allAges: row.all_ages,
+        challenge: row.challenge,
+        position: Number(row.position),
+      })
+      byTrack.set(row.track_id, list)
+    }
+    return byTrack
+  }
+
+  private view(row: TrackRow, items: readonly BandTrackItemView[]): BandTrackView {
+    return {
+      id: row.id,
+      name: row.name,
+      objective: row.objective,
+      audience: row.audience,
+      areaSlug: row.areaSlug,
+      ageBand: row.ageBand,
+      nextTrackId: row.nextTrackId,
+      goals: row.goals,
+      status: row.status,
+      featured: row.featured,
+      archived: row.archivedAt !== null,
+      sortOrder: row.sortOrder,
+      version: row.version,
+      updatedAt: row.updatedAt.toISOString(),
+      items,
+    }
+  }
+
+  async summaries(): Promise<BandTrackSummary[]> {
+    const counts = this.db
+      .select({
+        trackId: editorialTrackItems.trackId,
+        items: sql<number>`count(*)::int`.as('items'),
+        challenges: sql<number>`(count(*) filter (where ${editorialTrackItems.challenge}))::int`.as(
+          'challenges',
+        ),
+      })
+      .from(editorialTrackItems)
+      .groupBy(editorialTrackItems.trackId)
+      .as('counts')
+    const rows = await this.db
+      .select({
+        id: editorialTracks.id,
+        name: editorialTracks.name,
+        audience: editorialTracks.audience,
+        areaSlug: editorialTracks.areaSlug,
+        ageBand: editorialTracks.ageBand,
+        status: editorialTracks.status,
+        archivedAt: editorialTracks.archivedAt,
+        items: counts.items,
+        challenges: counts.challenges,
+      })
+      .from(editorialTracks)
+      .leftJoin(counts, eq(counts.trackId, editorialTracks.id))
+      .orderBy(
+        asc(editorialTracks.audience),
+        asc(editorialTracks.sortOrder),
+        asc(editorialTracks.name),
+        asc(editorialTracks.id),
+      )
+    return rows.map(({ archivedAt, items, challenges, ...row }) => ({
+      ...row,
+      archived: archivedAt !== null,
+      items: Number(items ?? 0),
+      challenges: Number(challenges ?? 0),
+    }))
+  }
+
+  async itemsWithoutTrack(limit: number): Promise<BandTrackMatrixView['itemsWithoutTrack']> {
+    const rows = await this.db.execute<{
+      kind: BandTrackItemKind
+      id: string
+      title: string
+      age_band: AgeBand | null
+    }>(sql`
+      select * from (
+        select 'course' as kind, c.id, c.title, c.age_band
+        from members.courses c
+        where c.status = 'published' and c.modality = 'recorded'
+          and not exists (select 1 from members.editorial_track_items i where i.course_id = c.id)
+        union all
+        select 'activity' as kind, f.id, f.title, f.age_band
+        from (${ACTIVITY_FACTS}) f
+        where f.state = 'live'
+          and not exists (select 1 from members.editorial_track_items i where i.activity_id = f.id)
+      ) as items
+      order by title, id
+      limit ${limit}`)
+    return rows.map((row) => ({
+      kind: row.kind,
+      id: row.id,
+      title: row.title,
+      ageBand: row.age_band,
+    }))
+  }
+
+  async get(id: string): Promise<BandTrackView | null> {
+    const [row] = await this.db.select().from(editorialTracks).where(eq(editorialTracks.id, id))
+    if (!row) return null
+    return this.view(row, (await this.items(this.db, [row.id])).get(row.id) ?? [])
+  }
+
+  async brief(id: string): Promise<BandTrackBrief | null> {
+    const [row] = await this.db
+      .select({
+        id: editorialTracks.id,
+        audience: editorialTracks.audience,
+        areaSlug: editorialTracks.areaSlug,
+        ageBand: editorialTracks.ageBand,
+      })
+      .from(editorialTracks)
+      .where(eq(editorialTracks.id, id))
+    return row ?? null
+  }
+
+  async pointingTo(id: string): Promise<BandTrackBrief[]> {
+    return this.db
+      .select({
+        id: editorialTracks.id,
+        audience: editorialTracks.audience,
+        areaSlug: editorialTracks.areaSlug,
+        ageBand: editorialTracks.ageBand,
+      })
+      .from(editorialTracks)
+      .where(eq(editorialTracks.nextTrackId, id))
+  }
+
+  async itemRefs(
+    items: readonly { kind: BandTrackItemKind; id: string }[],
+  ): Promise<BandTrackItemRef[]> {
+    const courseIds = items.filter((item) => item.kind === 'course').map((item) => item.id)
+    const activityIds = items.filter((item) => item.kind === 'activity').map((item) => item.id)
+    const [courseRows, activityRows] = await Promise.all([
+      courseIds.length === 0
+        ? []
+        : this.db
+            .select({
+              id: courses.id,
+              audience: courses.audience,
+              learner: courses.learner,
+              modality: courses.modality,
+              origin: courses.origin,
+              ageBand: courses.ageBand,
+              allAges: courses.allAges,
+            })
+            .from(courses)
+            .where(inArray(courses.id, courseIds)),
+      activityIds.length === 0
+        ? []
+        : this.db.execute<{ id: string; age_band: AgeBand | null }>(sql`
+            select f.id, f.age_band from (${ACTIVITY_FACTS}) f
+            where f.id in (${sql.join(
+              activityIds.map((id) => sql`${id}::uuid`),
+              sql`, `,
+            )})`),
+    ])
+    const courseBy = new Map(courseRows.map((row) => [row.id, row]))
+    const activityBy = new Map([...activityRows].map((row) => [row.id, row]))
+    return items.flatMap((item): BandTrackItemRef[] => {
+      if (item.kind === 'course') {
+        const row = courseBy.get(item.id)
+        return row ? [{ kind: 'course', ...row, origin: row.origin as CourseOrigin }] : []
+      }
+      const row = activityBy.get(item.id)
+      return row ? [{ kind: 'activity', id: row.id, ageBand: row.age_band }] : []
+    })
+  }
+
+  private async replaceItems(
+    executor: Executor,
+    trackId: string,
+    items: BandTrackRecord['items'],
+  ): Promise<void> {
+    await executor.delete(editorialTrackItems).where(eq(editorialTrackItems.trackId, trackId))
+    if (items.length > 0)
+      await executor.insert(editorialTrackItems).values(
+        items.map((item, position) => ({
+          trackId,
+          kind: item.kind,
+          courseId: item.kind === 'course' ? item.id : null,
+          activityId: item.kind === 'activity' ? item.id : null,
+          position,
+          challenge: item.challenge,
+        })),
+      )
+  }
+
+  private fields(record: BandTrackRecord, now: Date) {
+    return {
+      name: record.name,
+      objective: record.objective,
+      areaSlug: record.areaSlug,
+      ageBand: record.ageBand,
+      nextTrackId: record.nextTrackId,
+      goals: [...record.goals],
+      status: record.status,
+      featured: record.featured,
+      archivedAt: record.archived ? now : null,
+      updatedAt: now,
+    }
+  }
+
+  create(
+    audience: BandTrackAudience,
+    record: BandTrackRecord,
+    actorId: string,
+    now: Date,
+  ): Promise<BandTrackView> {
+    return this.db.transaction(async (tx) => {
+      const [last] = await tx
+        .select({ max: sql<number>`coalesce(max(${editorialTracks.sortOrder}), -1)::int` })
+        .from(editorialTracks)
+        .where(eq(editorialTracks.audience, audience))
+      const [row] = await tx
+        .insert(editorialTracks)
+        .values({
+          ...this.fields(record, now),
+          audience,
+          sortOrder: Number(last?.max ?? -1) + 1,
+          createdByUserId: actorId,
+          createdAt: now,
+        })
+        .returning()
+      if (!row) throw new Error('band track insert returned no row')
+      await this.replaceItems(tx, row.id, record.items)
+      return this.view(row, (await this.items(tx, [row.id])).get(row.id) ?? [])
+    })
+  }
+
+  update(
+    id: string,
+    version: number,
+    record: BandTrackRecord,
+    now: Date,
+  ): Promise<BandTrackView | null> {
+    return this.db.transaction(async (tx) => {
+      const [current] = await tx
+        .select({ archivedAt: editorialTracks.archivedAt })
+        .from(editorialTracks)
+        .where(eq(editorialTracks.id, id))
+      const [row] = await tx
+        .update(editorialTracks)
+        .set({
+          ...this.fields(record, now),
+          // Arquivar guarda o instante da primeira vez.
+          archivedAt: record.archived ? (current?.archivedAt ?? now) : null,
+          version: sql`${editorialTracks.version} + 1`,
+        })
+        .where(and(eq(editorialTracks.id, id), eq(editorialTracks.version, version)))
+        .returning()
+      if (!row) return null
+      await this.replaceItems(tx, id, record.items)
+      return this.view(row, (await this.items(tx, [id])).get(id) ?? [])
+    })
+  }
+}

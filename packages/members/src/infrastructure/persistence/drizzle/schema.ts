@@ -79,6 +79,7 @@ import {
   LEARNING_AREA_AUDIENCES,
   type LearningAreaAudience,
 } from '@sistemazero/core/band-authoring'
+import type { BandTrackItemKind, BandTrackStatus } from '@sistemazero/core/band-tracks'
 import type { CourseLearner } from '@sistemazero/core/course/learner'
 import type { CourseModality } from '@sistemazero/core/course/modality'
 import type { ModuleAnimation } from '@sistemazero/core/course/module-animation'
@@ -7621,9 +7622,30 @@ export const editorialTracks = members.table(
     createdByUserId: uuid('created_by_user_id').notNull(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+    // Trilhas por faixa (T6, migration 0293): a área e a faixa da trilha (faixa nula = livre, para
+    // todas as idades), a trilha seguinte (de onde saem os desafios desta faixa), as metas ("nesta
+    // trilha você vai") e o estado de publicação. Os itens moram em `editorial_track_items`.
+    areaSlug: text('area_slug').references(() => learningAreas.slug, { onDelete: 'restrict' }),
+    ageBand: text('age_band').$type<AgeBand>(),
+    nextTrackId: uuid('next_track_id').references((): AnyPgColumn => editorialTracks.id, {
+      onDelete: 'set null',
+    }),
+    goals: jsonb('goals').$type<string[]>().notNull().default([]),
+    status: text('status').$type<BandTrackStatus>().notNull().default('published'),
   },
   (t) => [
     check('editorial_tracks_audience_check', sql`${t.audience} in ('kids','adult')`),
+    check(
+      'editorial_tracks_age_band_check',
+      sql`${t.ageBand} is null or (${t.ageBand} in (${sqlList(AGE_BANDS)}) and (${t.audience} = 'adult') = (${t.ageBand} = 'realizador'))`,
+    ),
+    check('editorial_tracks_status_check', sql`${t.status} in ('draft','published')`),
+    check(
+      'editorial_tracks_goals_check',
+      sql`jsonb_typeof(${t.goals}) = 'array' and jsonb_array_length(${t.goals}) <= 8`,
+    ),
+    check('editorial_tracks_next_check', sql`${t.nextTrackId} is distinct from ${t.id}`),
+    index('editorial_tracks_band_idx').on(t.audience, t.ageBand, t.status),
     check('editorial_tracks_name_check', sql`char_length(${t.name}) between 3 and 120`),
     check('editorial_tracks_objective_check', sql`char_length(${t.objective}) between 10 and 500`),
     check('editorial_tracks_order_check', sql`${t.sortOrder} >= 0 and ${t.version} >= 1`),
@@ -7647,6 +7669,45 @@ export const editorialTrackCourses = members.table(
     uniqueIndex('editorial_track_courses_position_uq').on(t.trackId, t.position),
     index('editorial_track_courses_course_idx').on(t.courseId),
     check('editorial_track_courses_position_check', sql`${t.position} >= 0`),
+  ],
+)
+
+/**
+ * Trilhas por faixa (T6, migration 0293): os itens de cada trilha, em ordem: um curso ou uma
+ * atividade da biblioteca, por referência (um curso, um progresso em todas as trilhas). `challenge`
+ * = o item vale como desafio para a faixa anterior à da trilha. Substitui `editorial_track_courses`
+ * (copiada aqui na 0293; a tabela antiga sai no lote final).
+ */
+export const editorialTrackItems = members.table(
+  'editorial_track_items',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    trackId: uuid('track_id')
+      .notNull()
+      .references(() => editorialTracks.id, { onDelete: 'cascade' }),
+    kind: text('kind').$type<BandTrackItemKind>().notNull(),
+    courseId: uuid('course_id').references(() => courses.id, { onDelete: 'cascade' }),
+    activityId: uuid('activity_id').references((): AnyPgColumn => activities.id, {
+      onDelete: 'cascade',
+    }),
+    position: integer('position').notNull(),
+    challenge: boolean('challenge').notNull().default(false),
+  },
+  (t) => [
+    uniqueIndex('editorial_track_items_position_uq').on(t.trackId, t.position),
+    uniqueIndex('editorial_track_items_course_uq')
+      .on(t.trackId, t.courseId)
+      .where(sql`${t.courseId} is not null`),
+    uniqueIndex('editorial_track_items_activity_uq')
+      .on(t.trackId, t.activityId)
+      .where(sql`${t.activityId} is not null`),
+    index('editorial_track_items_course_idx').on(t.courseId),
+    index('editorial_track_items_activity_idx').on(t.activityId),
+    check(
+      'editorial_track_items_kind_check',
+      sql`(${t.kind} = 'course' and ${t.courseId} is not null and ${t.activityId} is null) or (${t.kind} = 'activity' and ${t.activityId} is not null and ${t.courseId} is null)`,
+    ),
+    check('editorial_track_items_position_check', sql`${t.position} >= 0`),
   ],
 )
 

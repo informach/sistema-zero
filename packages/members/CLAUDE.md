@@ -1,5 +1,32 @@
 # CLAUDE.md — @sistemazero/members
 
+## As trilhas por faixa: modelo e autoria (07/12/2026, trilhas por faixa, lote T6a, migration 0293)
+
+- **Modelo:** `editorial_tracks` ganhou `area_slug`, `age_band` (nula = livre, "para todas as
+  idades"; CHECK: Realizador ⇔ público adulto), `next_track_id` (de onde saem os desafios desta
+  faixa), `goals` e `status` (`draft`/`published`). Itens em `editorial_track_items` (curso OU
+  atividade, posição, `challenge` = vale como desafio para a faixa anterior), por referência.
+- **Migração 0293:** copia `editorial_track_courses` (a tabela antiga sai no lote final), põe as
+  trilhas de adulto no Realizador (as do Kids ficam livres) e cria a trilha livre "Cursos da Jornada
+  do Criador" nos dois públicos (área Criação de Jogos, em destaque, no topo) com os cursos
+  `shared_journey` publicados na ordem da Jornada. Sem curso da Jornada publicado, nada é criado.
+- **Autoria** (`BandTrackService`, rotas `GET/POST /members/admin/band-tracks`, `GET/PATCH
+  /members/admin/band-tracks/:id`, guarda da Publicação, escrita só da administração): nasce em
+  rascunho; publicar exige item; a trilha de faixa tem área em uso que cobre a faixa (a dos pais só
+  nos adultos); o item existe, é gravado e cabe no app (Kids: curso Kids para a criança; adulto:
+  adulto, para pais ou da Jornada compartilhada); na trilha das crianças com faixa, o item é da
+  faixa (ou "todas as idades"); desafio só com faixa anterior; a trilha seguinte é da mesma área e
+  da faixa seguinte, e quem aponta para uma trilha impede mudar a área ou a faixa dela (409).
+  Área: estreitar ou arquivar também conta as trilhas (`tracksOutsideArea`).
+- **A tela antiga** (`/members/admin/editorial/tracks`, `EditorialTrackService`) segue funcionando
+  sobre os itens até as telas novas (lotes U), mas recusa trocar os itens de uma trilha da autoria
+  por faixa (`managedByBands`: com área, em rascunho, com atividade ou desafio). A vitrine antiga só
+  lista trilhas publicadas.
+- ⚠️ Drizzle: coluna dentro de `sql` no `select({...})` sai SEM o nome da tabela (numa subconsulta,
+  casa com a coluna de dentro). Use junção com contagens agrupadas (`summaries`).
+- Testes: `tests/unit/band-tracks.test.ts`, `tests/db/band-tracks.test.ts` (a 0293 sobre dados de
+  antes, pela preparação `beforeTag` de `openAccessRightsDatabase`) e `core/src/band-tracks`.
+
 ## Faixas, áreas e marcações dos cursos (07/12/2026, trilhas por faixa, lote T5, migration 0292)
 
 - **Tabelas** (`schema.ts`, junto de `courses`): `learning_areas` (slug permanente; área não se

@@ -22,6 +22,7 @@ import {
   ActivityPublicationRefusedError,
 } from '../../domain/activity-library/errors'
 import { BAND_AUTHORING_ERROR_STATUS } from '../../domain/band-authoring/band-authoring'
+import { BAND_TRACK_ERROR_STATUS } from '../../domain/band-tracks/band-tracks'
 import {
   CenarioArquivoAusenteError,
   CenarioArquivoSaindoError,
@@ -69,6 +70,7 @@ const DOMAIN_STATUS: Record<string, number> = {
   ...ACTIVITY_LIBRARY_ERROR_STATUS,
   ...EDITORIAL_ERROR_STATUS,
   ...BAND_AUTHORING_ERROR_STATUS,
+  ...BAND_TRACK_ERROR_STATUS,
   ...LESSON_QUESTION_ERROR_STATUS,
   MORADA_INVALID: 400,
   CENARIOS_FECHADOS: 403,

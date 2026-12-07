@@ -96,6 +96,11 @@ export interface BandAuthoringRepository {
     slug: string,
     span: { fromBand: AgeBand; toBand: AgeBand; archived: boolean },
   ): Promise<number>
+  /** O mesmo para as trilhas (T6) que usam a área (as arquivadas não contam). */
+  tracksOutsideArea(
+    slug: string,
+    span: { fromBand: AgeBand; toBand: AgeBand; archived: boolean },
+  ): Promise<number>
   courseMarkings(courseId: string): Promise<StoredCourseBandMarkings | null>
   /**
    * Troca as marcações inteiras do curso numa transação. `'missing-reference'` quando o curso de

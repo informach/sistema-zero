@@ -131,3 +131,13 @@ fast-forward, sem push.
   "todas as idades"; aulas arquivadas e rascunhos fora da posição e da BNCC; faixa campo por campo,
   com volta ao padrão. Provas SQL: 3 da autoria e 22 da sincronização num Postgres descartável.
 
+### T6a · Members: trilhas por faixa, modelo e autoria (07/12)
+- Core `@sistemazero/core/band-tracks`; members: colunas novas da trilha, `editorial_track_items`,
+  migration 0293 com a cópia dos itens e a trilha livre "Cursos da Jornada do Criador" nos dois
+  públicos; autoria (matriz, criar, mudar, publicar) com as regras de área, faixa, público, desafio e
+  trilha seguinte.
+- **Decisão (expandir e contrair):** a tela antiga de trilhas e a vitrine antiga continuam sobre os
+  itens até os lotes U; `editorial_track_courses` fica parada e sai no lote final.
+- **Decisão:** a trilha livre da Jornada existe nos dois públicos, porque o curso da Jornada
+  compartilhada serve a criança e o adulto. A faixa da atividade vem da revisão no ar.
+

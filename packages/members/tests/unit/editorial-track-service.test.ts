@@ -178,4 +178,19 @@ describe('trilhas editoriais', () => {
       'Trilha A',
     ])
   })
+
+  test('trilhas por faixa (T6): a tela antiga não troca os itens de uma trilha da autoria por faixa', async () => {
+    const { repository, service, vilao } = setup()
+    const track = await service.create(admin, { ...base, courseIds: [vilao.id] })
+    repository.managed.add(track.id)
+    await expect(
+      service.update(admin, track.id, { version: track.version, courseIds: [] }),
+    ).rejects.toThrow('Os itens desta trilha são editados em Faixas e trilhas.')
+    // O resto (nome, destaque) segue pela tela antiga.
+    const renamed = await service.update(admin, track.id, {
+      version: track.version,
+      name: 'Família sem pressa',
+    })
+    expect(renamed.courses.map((course) => course.courseId)).toEqual([vilao.id])
+  })
 })

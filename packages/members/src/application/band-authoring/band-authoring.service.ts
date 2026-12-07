@@ -114,10 +114,17 @@ export class BandAuthoringService {
       next.fromBand !== current.fromBand ||
       next.toBand !== current.toBand
     if (narrows) {
-      const outside = await this.repository.coursesOutsideArea(current.slug, next)
+      const [outside, tracks] = await Promise.all([
+        this.repository.coursesOutsideArea(current.slug, next),
+        this.repository.tracksOutsideArea(current.slug, next),
+      ])
       if (outside > 0)
         throw conflict(
           `${outside} ${plural(outside, 'curso tem', 'cursos têm')} esta área numa faixa que ela deixaria de cobrir. Mude a área desses cursos antes.`,
+        )
+      if (tracks > 0)
+        throw conflict(
+          `${tracks} ${plural(tracks, 'trilha está', 'trilhas estão')} nesta área numa faixa que ela deixaria de cobrir. Mude essas trilhas antes.`,
         )
     }
     await this.repository.updateArea(next, actor.userId)

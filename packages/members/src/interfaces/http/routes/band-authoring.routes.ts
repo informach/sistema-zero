@@ -1,11 +1,14 @@
 import { UnauthorizedError } from '@sistemazero/core/http'
 import { Elysia, t } from 'elysia'
 import type { BandAuthoringService } from '../../../application/band-authoring/band-authoring.service'
+import type { BandTrackService } from '../../../application/band-tracks/band-track.service'
 import { assertInternalCaller, resolveUserId } from '../auth'
 import { editorialActor, type Headers } from './editorial.routes'
 
 export interface BandAuthoringRoutesDeps {
   bands: BandAuthoringService
+  /** Trilhas por faixa (T6): a autoria das trilhas. */
+  tracks: BandTrackService
   internalToken: string | undefined
   requireAdminEnabled: boolean
 }
@@ -69,6 +72,40 @@ export function bandAuthoringRoutes(deps: BandAuthoringRoutesDeps) {
         ({ headers, params, body }) => {
           actor(headers)
           return deps.bands.updateCourseMarkings(params.id, body)
+        },
+        { params: t.Object({ id: Uuid }), body: Body },
+      )
+      // Trilhas por faixa (T6): a matriz, uma trilha, criar e mudar (publicar é mudar o estado).
+      .get('/members/admin/band-tracks', ({ headers }) => {
+        actor(headers)
+        return deps.tracks.matrix()
+      })
+      .post(
+        '/members/admin/band-tracks',
+        ({ headers, body, set }) => {
+          const who = actor(headers)
+          set.status = 201
+          return deps.tracks.create({ userId: who.userId, role: who.role }, body)
+        },
+        { body: Body },
+      )
+      .get(
+        '/members/admin/band-tracks/:id',
+        ({ headers, params }) => {
+          actor(headers)
+          return deps.tracks.get(params.id.toLowerCase())
+        },
+        { params: t.Object({ id: Uuid }) },
+      )
+      .patch(
+        '/members/admin/band-tracks/:id',
+        ({ headers, params, body }) => {
+          const who = actor(headers)
+          return deps.tracks.update(
+            { userId: who.userId, role: who.role },
+            params.id.toLowerCase(),
+            body,
+          )
         },
         { params: t.Object({ id: Uuid }), body: Body },
       )

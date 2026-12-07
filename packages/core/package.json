@@ -8,6 +8,7 @@
   "exports": {
     "./age-bands": "./src/age-bands/index.ts",
     "./band-authoring": "./src/band-authoring/index.ts",
+    "./band-tracks": "./src/band-tracks/index.ts",
     "./bncc": "./src/bncc/index.ts",
     "./creator-tools": "./src/creator-tools/index.ts",
     "./hub-showcase-delivery": "./src/hub-showcase-delivery/index.ts",

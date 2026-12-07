@@ -1,0 +1,162 @@
+import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
+import { DrizzleBandTrackRepository } from '../../src/infrastructure/persistence/drizzle/band-track.repository'
+import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
+import { DrizzleEditorialTrackRepository } from '../../src/infrastructure/persistence/drizzle/editorial-track.repository'
+import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
+
+/**
+ * Trilhas por faixa (T6): a migração 0293 sobre um banco com trilhas e cursos de antes (os itens
+ * copiados, as trilhas de adulto no Realizador e a trilha livre da Jornada nos dois públicos) e o
+ * repositório das trilhas novas. Opt-in por `ACCESS_RIGHTS_TEST_DATABASE_URL`.
+ */
+describe.skipIf(!accessRightsDatabaseUrl)('as trilhas por faixa no Postgres', () => {
+  let database: Awaited<ReturnType<typeof openAccessRightsDatabase>>
+  let connection: DbConnection
+  let tracks: DrizzleBandTrackRepository
+  const legacy = { kids: randomUUID(), adult: randomUUID() }
+  const jornada = {
+    base: randomUUID(),
+    bonus: randomUUID(),
+    tres: randomUUID(),
+    rascunho: randomUUID(),
+  }
+  const avulso = randomUUID()
+  const adulto = randomUUID()
+
+  beforeAll(async () => {
+    database = await openAccessRightsDatabase(undefined, {
+      beforeTag: '0293_band_tracks',
+      run: async (db) => {
+        const curso = (
+          id: string,
+          title: string,
+          extra: { origin?: string; level?: string; track?: string; status?: string },
+          audience = 'kids',
+          destination: string | null = 'kids',
+        ) =>
+          db.sql.unsafe(
+            `insert into members.courses (id, slug, title, audience, origin, destination, level, track, status, created_at, updated_at)
+             values ($1, $2, $3, $4, $5, $6, $7::members.course_level, $8::members.course_track, $9::members.course_status, now(), now())`,
+            [
+              id,
+              `c-${id}`,
+              title,
+              audience,
+              extra.origin ?? 'app_specific',
+              extra.origin === 'shared_journey' ? null : destination,
+              extra.level ?? 'iniciante',
+              extra.track ?? '2d',
+              extra.status ?? 'published',
+            ],
+          )
+        await curso(jornada.tres, 'Três D', { origin: 'shared_journey', track: '3d' })
+        await curso(jornada.bonus, 'Bônus', { origin: 'shared_journey', level: 'intermediario' })
+        await curso(jornada.base, 'Base', { origin: 'shared_journey', level: 'primeiros-passos' })
+        await curso(jornada.rascunho, 'Rascunho', {
+          origin: 'shared_journey',
+          status: 'draft',
+        })
+        await curso(avulso, 'Avulso', {})
+        await curso(adulto, 'Adulto', {}, 'adult', 'familia')
+        for (const [id, audience, course] of [
+          [legacy.kids, 'kids', avulso],
+          [legacy.adult, 'adult', adulto],
+        ] as const) {
+          await db.sql.unsafe(
+            `insert into members.editorial_tracks (id, name, objective, audience, sort_order, created_by_user_id)
+             values ($1, $2, 'Uma trilha de antes da faixa.', $3, 0, $4)`,
+            [id, `Antiga ${audience}`, audience, randomUUID()],
+          )
+          await db.sql.unsafe(
+            'insert into members.editorial_track_courses (track_id, course_id, position) values ($1, $2, 0)',
+            [id, course],
+          )
+        }
+      },
+    })
+    connection = database.connection
+    tracks = new DrizzleBandTrackRepository(connection.db)
+  }, 180_000)
+
+  afterAll(async () => {
+    await database?.close()
+  })
+
+  test('a migração: itens copiados, adulto no Realizador e a trilha livre da Jornada na ordem', async () => {
+    const summaries = await tracks.summaries()
+    const antiga = (id: string) => summaries.find((track) => track.id === id)
+    expect(antiga(legacy.kids)).toMatchObject({ ageBand: null, status: 'published', items: 1 })
+    expect(antiga(legacy.adult)).toMatchObject({ ageBand: 'realizador', items: 1 })
+    const livres = summaries.filter((track) => track.name === 'Cursos da Jornada do Criador')
+    expect(livres.map((track) => track.audience).sort()).toEqual(['adult', 'kids'])
+    for (const livre of livres) {
+      const view = await tracks.get(livre.id)
+      expect(view).toMatchObject({
+        areaSlug: 'criacao-de-jogos',
+        ageBand: null,
+        status: 'published',
+        featured: true,
+        sortOrder: 0,
+      })
+      // Degrau (primeiros passos, iniciante, intermediário), 2D antes de 3D; o rascunho fica fora.
+      expect(view?.items.map((item) => item.id)).toEqual([
+        jornada.base,
+        jornada.tres,
+        jornada.bonus,
+      ])
+    }
+    // A vista antiga continua lendo os cursos pelos itens.
+    const legado = new DrizzleEditorialTrackRepository(connection.db)
+    expect((await legado.get(legacy.kids))?.courses.map((course) => course.courseId)).toEqual([
+      avulso,
+    ])
+    expect(await legado.managedByBands(legacy.kids)).toBe(false)
+    expect(await legado.managedByBands(livres[0]?.id ?? '')).toBe(true)
+  })
+
+  test('o repositório: criar, mudar com versão, itens sem trilha e referências', async () => {
+    const quem = randomUUID()
+    const record = {
+      name: 'Criação de Jogos · Explorador',
+      objective: 'Fazer os primeiros jogos com sequência e repetição.',
+      areaSlug: 'criacao-de-jogos',
+      ageBand: 'explorador' as const,
+      nextTrackId: null,
+      goals: ['Mover o herói'],
+      items: [{ kind: 'course' as const, id: avulso, challenge: true }],
+      status: 'draft' as const,
+      featured: false,
+      archived: false,
+    }
+    const created = await tracks.create('kids', record, quem, new Date())
+    expect(created).toMatchObject({
+      audience: 'kids',
+      ageBand: 'explorador',
+      goals: ['Mover o herói'],
+      version: 1,
+      items: [{ kind: 'course', id: avulso, challenge: true, state: 'live', title: 'Avulso' }],
+    })
+    expect(await tracks.update(created.id, 9, record, new Date())).toBeNull()
+    const updated = await tracks.update(
+      created.id,
+      1,
+      { ...record, items: [], archived: true },
+      new Date(),
+    )
+    expect([updated?.version, updated?.items, updated?.archived]).toEqual([2, [], true])
+    expect(await tracks.pointingTo(created.id)).toEqual([])
+    const refs = await tracks.itemRefs([
+      { kind: 'course', id: jornada.base },
+      { kind: 'course', id: randomUUID() },
+      { kind: 'activity', id: randomUUID() },
+    ])
+    expect(refs).toEqual([
+      expect.objectContaining({ kind: 'course', id: jornada.base, origin: 'shared_journey' }),
+    ])
+    // Sem trilha: só o que está no ar e ainda não está em trilha nenhuma.
+    const semTrilha = (await tracks.itemsWithoutTrack(50)).map((item) => item.id)
+    expect(semTrilha).not.toContain(jornada.base)
+    expect(semTrilha).not.toContain(jornada.rascunho)
+  })
+})

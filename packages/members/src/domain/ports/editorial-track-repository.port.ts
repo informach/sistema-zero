@@ -34,6 +34,11 @@ export interface EditorialTrackRepository {
   reorder(audience: 'kids' | 'adult', trackIds: readonly string[], now: Date): Promise<boolean>
   startCounts(courseIds: readonly string[]): Promise<EditorialTrackStartCounts>
   /**
+   * Trilhas por faixa (T6): a trilha é da autoria por faixa (tem área, está em rascunho, tem
+   * atividade ou desafio). A tela antiga não troca os itens dela: perderia o que ela não mostra.
+   */
+  managedByBands(id: string): Promise<boolean>
+  /**
    * Trilhas ativas com cursos gravados e publicados, sem trilha vazia. Curso parental pertence
    * à vitrine adulta, preservando seu cadastro original; oficina ao vivo fica de fora.
    */
