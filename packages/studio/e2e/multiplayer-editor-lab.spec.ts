@@ -123,7 +123,10 @@ test('Jogo 2D Avançado: o personagem da criança vira o jogador nas quatro tela
   await expect(page.locator('iframe[data-player]')).toHaveCount(0)
 })
 
-test('Jogo 3D: o objeto da criança vira o jogador nas quatro telas', async ({ page }) => {
+// `@webgl`: no Firefox do CI, roda com janela sob o xvfb (ver o job `studio-e2e-firefox`).
+test('Jogo 3D: o objeto da criança vira o jogador nas quatro telas', { tag: '@webgl' }, async ({
+  page,
+}) => {
   test.setTimeout(180_000)
   // Os erros das telas e o detalhe do laboratório entram na falha: o motor 3D carrega em módulo,
   // e sem eles a falha diria só que a fase não chegou a "playing".
