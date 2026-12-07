@@ -40,7 +40,7 @@ import {
 import type { BlockDefinition } from './blocks/types'
 import { type SocketShadow, socketInputsFor } from './blocks/valueSockets'
 import { CATEGORY_DISPLAY_NAMES } from './categoryNames'
-import { offeredExtensionAreaFrames } from './extensionAreas'
+import { isExtensionAreaFrame, offeredExtensionAreaFrames } from './extensionAreas'
 import { paletteEntryFor } from './paletteEntries'
 import {
   isEventProgrammingDefinition,
@@ -741,8 +741,9 @@ export function buildCoreToolbox(
   }
   collectTypes(contents)
   const extensionFrames = offeredExtensionAreaFrames(offeredTypes)
-  if (offeredAreas.size === 0 && paletteHasBlocks && extensionFrames.length === 0)
-    offeredAreas.add('start')
+  // Os chapéus de extensão (Cena Viva) já são o começo do programa: dispensam o piso também.
+  const extensionRoots = extensionFrames.length > 0 || [...offeredTypes].some(isExtensionAreaFrame)
+  if (offeredAreas.size === 0 && paletteHasBlocks && !extensionRoots) offeredAreas.add('start')
 
   for (const { area, frame } of AREA_FRAMES) {
     if (offeredAreas.has(area)) projectAreas.contents.push({ kind: 'block', type: frame })

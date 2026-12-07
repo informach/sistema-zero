@@ -68,7 +68,7 @@ import {
 import { getSuperName } from './blocks/extendsMutator'
 import { GAP_BLOCK_TYPE } from './blocks/gap'
 import { getParamNames } from './blocks/paramsMutator'
-import { EXTENSION_AREA_SETS } from './extensionAreas'
+import { collectExtensionRoots } from './extensionAreas'
 
 export { SHADOW_PRESETS } from '../codecs/web/cssBlockToIR'
 /** Tipos das seis Áreas do projeto. */
@@ -129,14 +129,14 @@ export function buildIRFromWorkspace(workspace: Blockly.Workspace): SZIRV2 {
   if (events) ir.behavior.events.push(...getStatementChildren(events, 'CHILDREN', seen))
   const loops = firstOf(FRAME_LOOPS)
   if (loops) ir.behavior.loops.push(...getStatementChildren(loops, 'CHILDREN', seen))
-  // Áreas de extensão (Jogo de Treino): as molduras viram UM statement da seção "start".
-  for (const set of EXTENSION_AREA_SETS) {
-    const frames = set.frames.map(firstOf)
-    if (frames.some(Boolean))
-      ir.behavior.start.push(
-        set.toStatement(frames.map((f) => (f ? getStatementChildren(f, 'CHILDREN', seen) : []))),
-      )
-  }
+  // Raízes de extensão (áreas do Jogo de Treino, chapéus da Cena Viva): UM statement em "start".
+  ir.behavior.start.push(
+    ...collectExtensionRoots(tops, {
+      areaChildren: (frame) => getStatementChildren(frame, 'CHILDREN', seen),
+      hatFields: namedFieldValues,
+      hatBody: (hat) => statementChain(hat.getNextBlock(), seen),
+    }),
+  )
 
   // ⚠️ A chave só entra quando há molde: sem ela, um projeto que nunca usou a
   // área tem a IR com a forma EXATA de antes de a área existir.
@@ -200,6 +200,17 @@ type RoutedNode =
   | { kind: 'css'; value: CSSEntry }
   | { kind: 'js'; value: JSStatement }
 
+/** Os campos nomeados de um bloco (os de um chapéu de extensão viram parte do programa). */
+function namedFieldValues(block: Blockly.Block): Record<string, string> {
+  return Object.fromEntries(
+    block.inputList.flatMap((input) =>
+      input.fieldRow.flatMap((field) =>
+        field.name ? [[field.name, String(field.getValue() ?? '')] as const] : [],
+      ),
+    ),
+  )
+}
+
 function f(block: Blockly.Block, name: string): string {
   return String(block.getFieldValue(name) ?? '')
 }
@@ -260,10 +271,13 @@ function getStatementChildren(
   name: string,
   seen: Set<string>,
 ): JSStatement[] {
-  const input = block.getInputTargetBlock(name)
-  if (!input) return []
+  return statementChain(block.getInputTargetBlock(name), seen)
+}
+
+/** Os statements de uma pilha, a partir do primeiro bloco (o de um encaixe ou o de baixo). */
+function statementChain(first: Blockly.Block | null, seen: Set<string>): JSStatement[] {
   const out: JSStatement[] = []
-  let cur: Blockly.Block | null = input
+  let cur: Blockly.Block | null = first
   while (cur) {
     if (cur.isInsertionMarker()) {
       cur = cur.getNextBlock()

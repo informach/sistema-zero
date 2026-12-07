@@ -30,7 +30,7 @@ import { HTML_BLOCKS } from './blocks/html'
 import { SOM_BLOCKS } from './blocks/som'
 import { SVG_BLOCKS } from './blocks/svg'
 import type { BlockDefinition, BlockPlacement } from './blocks/types'
-import { isExtensionAreaFrame } from './extensionAreas'
+import { isExtensionSingleAreaFrame } from './extensionAreas'
 import { palettePathOf } from './paletteMap'
 import { PROGRAMMING_CATALOG_GROUPS } from './programmingContract'
 import { PROJECT_AREA_BY_FRAME } from './projectAreas'
@@ -54,6 +54,7 @@ interface BlockLike {
   type: string
   message0?: string
   hidden?: boolean
+  tooltip?: string
 }
 
 export interface ServerBlockCatalogEntry extends BlockCatalogEntry {
@@ -167,7 +168,10 @@ const LABEL_OVERRIDES: Record<string, string> = {
   sz_js_image_onload: 'Quando a imagem terminar de carregar',
 }
 
-/** Texto do bloco sem os placeholders `%N` — vira o rótulo do picker. */
+/**
+ * Texto do bloco sem os placeholders `%N` — vira o rótulo do picker. Um bloco feito só de figura
+ * (a Cena Viva, para quem ainda não lê) não tem texto: o rótulo é a dica dele.
+ */
 function labelOf(b: BlockLike): string {
   const override = LABEL_OVERRIDES[b.type]
   if (override) return override
@@ -178,7 +182,22 @@ function labelOf(b: BlockLike): string {
     .replace(/%\d+/g, ' ') // placeholders de argumento (%1, %2…)
     .replace(/\s+/g, ' ')
     .trim()
-  return clean || b.type
+  return clean || (typeof b.tooltip === 'string' && b.tooltip.trim()) || b.type
+}
+
+/**
+ * As opções de uma lista, como `[rótulo, valor]`. Uma opção com figura (`{ src, alt }`, o menu
+ * com imagem do Blockly) usa o texto alternativo como rótulo: é o que o professor e o Zappy leem.
+ */
+function dropdownOptions(raw: unknown): [string, string][] | undefined {
+  if (!Array.isArray(raw)) return undefined
+  return raw.flatMap((item): [string, string][] => {
+    if (!Array.isArray(item) || item.length !== 2 || typeof item[1] !== 'string') return []
+    const [label, value] = item as [unknown, string]
+    if (typeof label === 'string') return [[label, value]]
+    const alt = (label as { alt?: unknown } | null)?.alt
+    return typeof alt === 'string' && alt ? [[alt, value]] : []
+  })
 }
 
 // Cada array de blocos sob o RÓTULO de categoria que o aluno vê (DOM = Página e Eventos;
@@ -209,7 +228,7 @@ const GROUPS: readonly (readonly [string, readonly BlockLike[]])[] = [
   ['Multiplayer', multiplayerBlocks],
   // As molduras de área do jogo entram sozinhas na paleta quando ela oferece os blocos da
   // extensão (`offeredExtensionAreaFrames`): o picker lista só os blocos.
-  ['Jogo de Treino', trainingGameBlocks.filter((b) => !isExtensionAreaFrame(b.type))],
+  ['Jogo de Treino', trainingGameBlocks.filter((b) => !isExtensionSingleAreaFrame(b.type))],
 ]
 
 /**
@@ -354,6 +373,7 @@ export const SERVER_BLOCK_CATALOG: readonly ServerBlockCatalogEntry[] = GROUPS.f
                 'field_asset_picker',
                 'field_model_clip_picker',
                 'field_scene_region_picker',
+                'field_actor_picker',
               ].includes(String(data.type))
             )
               return []
@@ -376,15 +396,7 @@ export const SERVER_BLOCK_CATALOG: readonly ServerBlockCatalogEntry[] = GROUPS.f
               VX: 'Velocidade horizontal',
               VY: 'Velocidade vertical',
             }
-            const options = Array.isArray(data.options)
-              ? data.options.filter(
-                  (item): item is [string, string] =>
-                    Array.isArray(item) &&
-                    item.length === 2 &&
-                    typeof item[0] === 'string' &&
-                    typeof item[1] === 'string',
-                )
-              : undefined
+            const options = dropdownOptions(data.options)
             return [
               {
                 name: arg.name,

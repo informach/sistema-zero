@@ -20,7 +20,7 @@ import { SVG_BLOCKS, SVG_GROUPS } from './blocks/svg'
 import type { BlockDefinition } from './blocks/types'
 import { VALUE_BLOCKS } from './blocks/values'
 import { CATEGORY_DISPLAY_NAMES } from './categoryNames'
-import { EXTENSION_AREA_FRAME_TYPES } from './extensionAreas'
+import { EXTENSION_SINGLE_AREA_FRAME_TYPES } from './extensionAreas'
 import {
   isEventProgrammingDefinition,
   PROGRAMMING_CONDITION_VALUE_TYPES,
@@ -100,7 +100,7 @@ function assignGrouped(
 }
 
 // 🗂️ Áreas do projeto — sempre visíveis, fora do catálogo, mas a criança as vê.
-for (const type of [...PROJECT_AREA_FRAME_TYPES, ...EXTENSION_AREA_FRAME_TYPES]) {
+for (const type of [...PROJECT_AREA_FRAME_TYPES, ...EXTENSION_SINGLE_AREA_FRAME_TYPES]) {
   assign(type, ['🗂️ Áreas do projeto'])
 }
 

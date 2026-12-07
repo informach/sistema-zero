@@ -64,7 +64,8 @@ import {
   getBlockContract,
 } from './blockContracts'
 import { isGuidedDomAttributeName, isGuidedDomProperty } from './domSafety'
-import { extensionAreaChildren, inExtensionArea } from './extensionAreas'
+import { type ExtensionRootSplit, extensionAreaChildren, inExtensionArea } from './extensionAreas'
+import { hatToBlock, layoutHatStacks } from './extensionHatBlocks'
 import { paletteShadowType } from './paletteEntries'
 
 const ELEMENT_EVENT_BLOCK_TYPES: Partial<Record<EventKind, string>> = {
@@ -213,6 +214,9 @@ export function buildWorkspaceStateFromIR(
   // não para o ⚙️ Ao iniciar. Projeto sem a extensão não tem esse statement: nada muda.
   const startStatements: JSStatement[] = []
   const extensionAreaStatements: Array<[string, JSStatement[]]> = []
+  // Os chapéus de uma extensão (Cena Viva) voltam como pilhas soltas no canvas, cada uma com os
+  // campos dela, e os dados do palco voltam para a chave do serializador da extensão.
+  let hatSplit: Extract<ExtensionRootSplit, { kind: 'hats' }> | null = null
   // O buildIR emite as áreas depois do Ao iniciar. Só podemos separar o statement final:
   // mover um jogo anterior para o fim inverteria a ordem e até qual jogo fica ativo.
   // Os demais ficam como código avançado no lugar original, sem perder comportamento.
@@ -220,6 +224,7 @@ export function buildWorkspaceStateFromIR(
     const split =
       index === normalized.behavior.start.length - 1 ? extensionAreaChildren(statement) : null
     if (!split) startStatements.push(statement)
+    else if (split.kind === 'hats') hatSplit = split
     else {
       for (const [index, frame] of split.set.frames.entries())
         extensionAreaStatements.push([frame, split.children[index] ?? []])
@@ -230,6 +235,7 @@ export function buildWorkspaceStateFromIR(
   let eventChildren: SerializedBlocklyBlock[]
   let loopChildren: SerializedBlocklyBlock[]
   let extensionAreaChildrenBlocks: Array<[string, SerializedBlocklyBlock[]]>
+  let hatBlocks: SerializedBlocklyBlock[] = []
   try {
     moldChildren = statementsToBlocks(moldStatements, true)
     startChildren = statementsToBlocks(startStatements, true)
@@ -237,6 +243,8 @@ export function buildWorkspaceStateFromIR(
       frame,
       inExtensionArea(frame, () => statementsToBlocks(statements, true)),
     ])
+    const split = hatSplit
+    if (split) hatBlocks = split.hats.map((hat) => hatToBlock(hat, split.set, statementsToBlocks))
     eventChildren = statementsToBlocks(normalized.behavior.events, true)
     loopChildren = statementsToBlocks(normalized.behavior.loops, true)
   } finally {
@@ -278,8 +286,13 @@ export function buildWorkspaceStateFromIR(
       ),
     )
   }
+  // Os chapéus ficam abaixo de tudo, em duas colunas (o espaço de blocos de um tablet).
+  const hatsTop = startY + rowGap * (frameSpecs.some(([, c]) => c.length > 0) ? 2 : 0)
+  blocks.push(...layoutHatStacks(hatBlocks, startX, hatsTop))
 
-  return { blocks: { languageVersion: 0, blocks } }
+  const state: SerializedBlocklyWorkspace = { blocks: { languageVersion: 0, blocks } }
+  const dataKey = hatSplit?.set.data?.key
+  return dataKey && hatSplit?.data !== undefined ? { ...state, [dataKey]: hatSplit.data } : state
 }
 
 /**
