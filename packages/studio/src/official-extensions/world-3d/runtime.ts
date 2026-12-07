@@ -1,5 +1,6 @@
 import { buildProjectRunContextRuntime } from '#extensions'
 import { withGameRules3DRuntime } from '../game3dRules/runtime'
+import { withNativeHostHooks } from '../nativeHostHooks'
 import { compactOfficialRuntimeSource } from '../runtimeSource'
 import {
   PAUSED_FLAG_ENGINE,
@@ -44,6 +45,7 @@ import { WORLD_3D_WITHOUT_SCENE_VARIANT } from './sceneVariant'
  */
 const world3DRuntimeSource = `import * as THREE from 'three';
 (function () {
+  /*__SZ_WORLD_3D_MULTIPLAYER_DECLARE__*/
   var _szGameUIFont = (window.SZGameUIFont && window.SZGameUIFont.family) || 'sans-serif';
   // ⚠️ Defensivo de propósito: a família deixou de vir embutida no runtime e passou
   // a ser publicada por quem MONTA o documento. Se algum caminho de montagem
@@ -3426,7 +3428,9 @@ const world3DRuntimeSource = `import * as THREE from 'three';
     try {
       var st = styleOf();
 
+      /*__SZ_WORLD_3D_MULTIPLAYER_RENDERER_TRY__*/
       renderer = new THREE.WebGLRenderer({ antialias: true, canvas: canvasEl });
+      /*__SZ_WORLD_3D_MULTIPLAYER_RENDERER_CATCH__*/
       // A régua (config.w/h) não muda com a janela; o orçamento põe o pixel ratio que leva
       // a régua ao tamanho REAL do canvas na tela (nítido em tela grande, leve no celular).
       renderBudget.resize();
@@ -8499,6 +8503,7 @@ const world3DRuntimeSource = `import * as THREE from 'three';
     if (dt > 1 / 30) dt = 1 / 30;
     currentDt = dt;
     _rectBox = null;
+    /*__SZ_WORLD_3D_MULTIPLAYER_FRAME__*/
     /*__SZ_3D_INVESTIGAR_QUADRO__*/
     var hostRun = !_paused && !_hostPaused;
     if (hostRun) playTime += dt;
@@ -8641,6 +8646,7 @@ const world3DRuntimeSource = `import * as THREE from 'three';
   function disposeAll() {
     if (disposed) return;
     disposed = true;
+    /*__SZ_WORLD_3D_MULTIPLAYER_DISPOSED__*/
     // A execução gerenciada do projeto acaba PRIMEIRO: nenhum timer, quadro ou evento do
     // código gerado dispara enquanto o mundo é desmontado (nova carga = documento novo).
     try {
@@ -9404,6 +9410,7 @@ const world3DRuntimeSource = `import * as THREE from 'three';
       // com personagem, o passeio COMEÇA a pé
       driving = false;
       if (worldReady) buildPerson();
+      /*__SZ_WORLD_3D_MULTIPLAYER_PERSON__*/
     }),
     personStats: guard('personStats', function (walk, run, jump) {
       if (!personCfg) {
@@ -9415,6 +9422,7 @@ const world3DRuntimeSource = `import * as THREE from 'three';
       personCfg.jump = clamp(num(jump, 7), 0, 20);
     }),
     personPlace: guard('personPlace', function (x, z, deg) {
+      /*__SZ_WORLD_3D_MULTIPLAYER_PERSON_PLACE__*/
       if (!personCfg) {
         warn('leve o personagem DEPOIS de "Criar o personagem a pé"');
         return;
@@ -10033,6 +10041,7 @@ const world3DRuntimeSource = `import * as THREE from 'three';
   } else if (typeof globalThis !== 'undefined') {
     globalThis.SZWorld3D = api;
   }
+  /*__SZ_WORLD_3D_MULTIPLAYER_HOST__*/
 })();
 `
 
@@ -10050,20 +10059,55 @@ const WORLD_3D_INVESTIGATION: ThreeInvestigationEngine = {
   scene: 'scene',
 }
 
-function composeWorld3DRuntime(sceneSource: string, investigate = false): string {
+/**
+ * Os ganchos privados da variante Multiplayer (`multiplayerHost.ts`, Etapa 3.4): cada um entra no
+ * lugar do seu marcador (`../nativeHostHooks.ts`). Sem eles (o jogo individual, a exportação, as
+ * cópias Pro), a linha inteira de cada marcador sai e o texto é exatamente o de sempre. Este módulo
+ * não importa os ganchos: quem os passa é a variante (`multiplayerRuntime.ts`).
+ */
+export interface World3DNativeHostHooks {
+  readonly declare: string
+  readonly rendererTry: string
+  readonly rendererCatch: string
+  readonly frame: string
+  readonly disposed: string
+  readonly person: string
+  readonly personPlace: string
+  readonly shown: string
+  readonly host: string
+}
+
+export const WORLD_3D_MULTIPLAYER_MARKERS: Readonly<Record<keyof World3DNativeHostHooks, string>> =
+  Object.freeze({
+    declare: '/*__SZ_WORLD_3D_MULTIPLAYER_DECLARE__*/',
+    rendererTry: '/*__SZ_WORLD_3D_MULTIPLAYER_RENDERER_TRY__*/',
+    rendererCatch: '/*__SZ_WORLD_3D_MULTIPLAYER_RENDERER_CATCH__*/',
+    frame: '/*__SZ_WORLD_3D_MULTIPLAYER_FRAME__*/',
+    disposed: '/*__SZ_WORLD_3D_MULTIPLAYER_DISPOSED__*/',
+    person: '/*__SZ_WORLD_3D_MULTIPLAYER_PERSON__*/',
+    personPlace: '/*__SZ_WORLD_3D_MULTIPLAYER_PERSON_PLACE__*/',
+    shown: '/*__SZ_WORLD_3D_MULTIPLAYER_SHOWN__*/',
+    host: '/*__SZ_WORLD_3D_MULTIPLAYER_HOST__*/',
+  })
+
+function composeWorld3DRuntime(
+  sceneSource: string,
+  investigate = false,
+  multiplayer: World3DNativeHostHooks | null = null,
+): string {
+  const source = withNativeHostHooks(
+    withThreeInvestigation(world3DRuntimeSource, investigate ? WORLD_3D_INVESTIGATION : null)
+      .replace('__SZ_WORLD_SCENE_RUNTIME__', () => sceneSource)
+      .replace('  /*__SZ_WORLD_3D_HOST_RUNTIME__*/', () => world3DHostRuntimeSource),
+    WORLD_3D_MULTIPLAYER_MARKERS,
+    multiplayer,
+    'Mundo 3D',
+  )
   return compactOfficialRuntimeSource(
     withThreeRenderBudgetRuntime(
       withThreePostProcessingRuntime(
         withThreeModelsRuntime(
-          withGameRules3DRuntime(
-            withThreeInvestigation(
-              world3DRuntimeSource,
-              investigate ? WORLD_3D_INVESTIGATION : null,
-            )
-              .replace('__SZ_WORLD_SCENE_RUNTIME__', () => sceneSource)
-              .replace('  /*__SZ_WORLD_3D_HOST_RUNTIME__*/', () => world3DHostRuntimeSource),
-            sceneSource !== world3DSceneAbsentRuntime,
-          ),
+          withGameRules3DRuntime(source, sceneSource !== world3DSceneAbsentRuntime),
         ),
       ),
     ),
@@ -10095,11 +10139,24 @@ export function world3DRuntimeForVariant(variant: string): string {
   const key = `${withoutScene}+${investigate}`
   let composed = composedByVariant.get(key)
   if (composed === undefined) {
-    composed = composeWorld3DRuntime(
-      withoutScene ? world3DSceneAbsentRuntime : world3DSceneRuntime,
-      investigate,
-    )
+    composed = composeWorld3DRuntimeForVariant(variant, null)
     composedByVariant.set(key, composed)
   }
   return composed
+}
+
+/**
+ * A mesma variante com os ganchos da apresentação nativa do Multiplayer (`multiplayerRuntime.ts`,
+ * que guarda o cache). Com `null`, é o runtime individual.
+ */
+export function composeWorld3DRuntimeForVariant(
+  variant: string,
+  multiplayer: World3DNativeHostHooks | null,
+): string {
+  const parts = new Set(variant.split('+'))
+  return composeWorld3DRuntime(
+    parts.has(WORLD_3D_WITHOUT_SCENE_VARIANT) ? world3DSceneAbsentRuntime : world3DSceneRuntime,
+    parts.has(THREE_INVESTIGATION_VARIANT),
+    multiplayer,
+  )
 }
