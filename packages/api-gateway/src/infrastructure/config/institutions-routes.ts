@@ -133,6 +133,8 @@ export const INSTITUTIONS_CONSUMER_ROUTE_IDS = [
  * - A delegação de educador das oficinas da escola (oficinas E-2, 06/12/2026), no mesmo espaço:
  *   `…/school/educator-delegations*` (gestão e coordenação). A autoridade atual
  *   (`POST /institutions/internal/school-workshops/authority`) é só do consumidor HMAC `members`.
+ * - Trilhas por faixa (T3, 07/12/2026): `POST /institutions/internal/profile-class-bands` (a turma
+ *   vigente e a faixa da última turma terminada de cada perfil) é só do consumidor HMAC `members`.
  * - O aluno da escola, o bilhete, o tablet e o crachá (E5, 04/12/2026): no espaço, os bilhetes e os
  *   crachás da turma (`…/school/classes/:classId/tickets|badges`) e os tablets (`…/school/devices`,
  *   `…/devices/codes`, `…/devices/:deviceId/revoke`); as rotas do aluno no tablet
@@ -1132,6 +1134,18 @@ export function institutionsGateway(opts: {
         auth: { required: true, mode: 'any', strategies: ['hmac'], allowedConsumers: ['members'] },
         transforms: opts.transforms,
         maxBodyBytes: 4 * 1024,
+        rateLimit: { max: 1200, windowMs: 60_000, by: 'principal' },
+      },
+      // Trilhas por faixa (T3): a turma vigente e o piso de cada perfil (até 100 uuids), em todas as
+      // escolas, para o members compor a faixa efetiva. Só o HMAC do members.
+      {
+        id: 'institutions-internal-profile-class-bands',
+        methods: ['POST'],
+        pathPattern: '/institutions/internal/profile-class-bands',
+        service: 'institutions',
+        auth: { required: true, mode: 'any', strategies: ['hmac'], allowedConsumers: ['members'] },
+        transforms: opts.transforms,
+        maxBodyBytes: 8 * 1024,
         rateLimit: { max: 1200, windowMs: 60_000, by: 'principal' },
       },
       // Revisão do C2: a aula da Jornada que a professora mandou abre fora da sequência no tablet

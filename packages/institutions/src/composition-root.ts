@@ -19,6 +19,7 @@ import { InstitutionSchoolStudentsService } from './application/institution-scho
 import { InstitutionSchoolWallService } from './application/institution-school-wall.service'
 import { InstitutionSchoolWorkshopsService } from './application/institution-school-workshops.service'
 import { type MuralSyncCycleHandle, startMuralSyncCycle } from './application/mural-sync-cycle'
+import { ProfileClassBandsService } from './application/profile-class-bands.service'
 import { SchoolLicenseSyncService } from './application/school-license-sync.service'
 import type { Env } from './infrastructure/config/env'
 import {
@@ -43,6 +44,7 @@ import {
   muralTenantFactory,
   tenantRepositoryFactory,
 } from './infrastructure/persistence/drizzle/institution.repository'
+import { DrizzleProfileClassBandsRepository } from './infrastructure/persistence/drizzle/profile-class-bands.repository'
 import {
   DrizzleSchoolStaffRepository,
   schoolTenantFactory,
@@ -220,6 +222,12 @@ export function createApplication(env: Env): Application {
     logger,
   })
 
+  // Trilhas por faixa (T3): a turma vigente e o piso de cada aluno, lidos pelo members em todas as
+  // escolas (porta do sistema).
+  const profileClassBands = new ProfileClassBandsService(
+    new DrizzleProfileClassBandsRepository(connection.db),
+  )
+
   const app = createServer({
     logger,
     service,
@@ -235,6 +243,7 @@ export function createApplication(env: Env): Application {
     schoolPeople,
     schoolWorkshops,
     schoolWall,
+    profileClassBands,
     requireAdminEnabled: env.REQUIRE_ADMIN,
     internalToken: env.INTERNAL_API_TOKEN,
     metricsToken: env.METRICS_TOKEN,

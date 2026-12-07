@@ -8,6 +8,7 @@
  * Sem zod e sem nada de servidor: roda no navegador.
  */
 
+import type { AgeBand } from '../age-bands'
 import type { SchoolMonthlyPrice, SchoolPriceBand } from '../school-pricing'
 import type { InstitutionGrade, InstitutionStaffRole, InstitutionStatus } from './index'
 import type { SchoolSeatsView } from './school-students'
@@ -132,6 +133,25 @@ export const SCHOOL_ZAPPY_RULE_LABELS: Readonly<Record<SchoolZappyRule, string>>
 
 export function isSchoolZappyRule(value: unknown): value is SchoolZappyRule {
   return includes(SCHOOL_ZAPPY_RULES, value)
+}
+
+/**
+ * A faixa etária da turma (trilhas por faixa): quem cria a turma escolhe, e ela vale para cada aluno
+ * enquanto a turma está vigente, em casa também, mesmo que ele faça aniversário. A faixa Realizador
+ * (adultos) não existe em turma.
+ */
+export const SCHOOL_CLASS_AGE_BANDS = [
+  'faisca',
+  'explorador',
+  'construtor',
+  'inventor',
+  'arquiteto',
+  'visionario',
+] as const satisfies readonly AgeBand[]
+export type SchoolClassAgeBand = (typeof SCHOOL_CLASS_AGE_BANDS)[number]
+
+export function isSchoolClassAgeBand(value: unknown): value is SchoolClassAgeBand {
+  return includes(SCHOOL_CLASS_AGE_BANDS, value)
 }
 
 /** As séries do ensino médio: só nelas a turma escolhe a regra do Zappy. */
@@ -447,6 +467,10 @@ export interface SchoolClassView {
   zappyRule: SchoolZappyRule | null
   /** A regra que vale (`schoolClassZappyRule`). */
   zappy: SchoolZappyRule
+  /** A faixa etária escolhida para a turma (vale para os alunos enquanto a turma está vigente). */
+  ageBand: SchoolClassAgeBand
+  /** O ranking da turma aparece nos tablets (a família que desligou o ranking continua fora). */
+  rankingEnabled: boolean
   teachers: SchoolClassTeacherView[]
   /** Alunos na turma: as matrículas abertas (solicitadas e ativas), as que contam no limite. */
   students: number

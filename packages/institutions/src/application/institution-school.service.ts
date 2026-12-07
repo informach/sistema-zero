@@ -1,6 +1,7 @@
 import {
   isHighSchoolGrade,
   isInstitutionGrade,
+  isSchoolClassAgeBand,
   isSchoolClassShift,
   isSchoolClassTeacherRole,
   isSchoolDay,
@@ -21,6 +22,7 @@ import {
   schoolRecordsDeleteAfter,
   schoolSeatsView,
   schoolYearTransitionAllowed,
+  suggestedSchoolClassAgeBand,
 } from '@sistemazero/core/institutions'
 import type { Logger } from '@sistemazero/core/logging'
 import { SCHOOL_MAX_TEACHERS, schoolMonthlyPrice } from '@sistemazero/core/school-pricing'
@@ -73,6 +75,8 @@ const MESSAGES = {
   capacityStudents: 'A turma já tem mais alunos do que isso.',
   zappy: 'Até o 9º ano, a conversa com o Zappy segue o ano escolar.',
   zappyRule: 'Escolha como fica a conversa com o Zappy.',
+  ageBand: 'Escolha a faixa etária da turma.',
+  ranking: 'Diga se o ranking da turma aparece nos tablets.',
   classClosed: 'Esta turma já foi encerrada.',
   teacherRole: 'Só professores e a coordenação da escola dão aula numa turma.',
   classStudents:
@@ -102,6 +106,14 @@ export interface SchoolClassInput {
   shift?: string
   capacity?: number
   zappyRule?: string | null
+  /** Trilhas por faixa: sem dizer, vale a faixa sugerida pelo ano escolar. */
+  ageBand?: string
+  rankingEnabled?: boolean
+}
+
+function rankingOf(value: unknown): boolean {
+  if (typeof value !== 'boolean') throw new SchoolInvalidError(MESSAGES.ranking)
+  return value
 }
 
 function capacityOf(value: unknown): number {
@@ -394,6 +406,9 @@ export class InstitutionSchoolService {
     const zappyRule = zappyOf(input.zappyRule ?? null)
     if (zappyRule !== null && !isHighSchoolGrade(grade))
       throw new SchoolInvalidError(MESSAGES.zappy)
+    const ageBand = input.ageBand === undefined ? suggestedSchoolClassAgeBand(grade) : input.ageBand
+    if (!isSchoolClassAgeBand(ageBand)) throw new SchoolInvalidError(MESSAGES.ageBand)
+    const rankingEnabled = rankingOf(input.rankingEnabled ?? false)
     const schoolYearId = input.schoolYearId?.toLowerCase() ?? ''
     const view = await this.access.write(institutionId, actor, async (tx) => {
       const year = await tx.findYear(schoolYearId, 'share')
@@ -406,6 +421,8 @@ export class InstitutionSchoolService {
         shift,
         capacity,
         zappyRule,
+        ageBand,
+        rankingEnabled,
       })
       return this.classView(tx, created)
     })
@@ -439,6 +456,11 @@ export class InstitutionSchoolService {
     }
     if (input.capacity !== undefined) patch.capacity = capacityOf(input.capacity)
     if (input.zappyRule !== undefined) patch.zappyRule = zappyOf(input.zappyRule)
+    if (input.ageBand !== undefined) {
+      if (!isSchoolClassAgeBand(input.ageBand)) throw new SchoolInvalidError(MESSAGES.ageBand)
+      patch.ageBand = input.ageBand
+    }
+    if (input.rankingEnabled !== undefined) patch.rankingEnabled = rankingOf(input.rankingEnabled)
     const view = await this.access.write(institutionId, actor, async (tx) => {
       if (patch.capacity !== undefined) await tx.lockSeats()
       const current = await this.findClass(tx, classId)

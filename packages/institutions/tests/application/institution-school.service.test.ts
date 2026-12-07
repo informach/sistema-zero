@@ -387,6 +387,8 @@ describe('as turmas', () => {
       status: 'ativa',
       zappyRule: null,
       zappy: 'desligado',
+      ageBand: 'construtor',
+      rankingEnabled: false,
       teachers: [],
       students: 0,
       libraryCovered: false,
@@ -464,6 +466,57 @@ describe('as turmas', () => {
     expect((await service.updateClass(A, medio.id, { zappyRule: null }, gestao)).zappy).toBe(
       'em_aula',
     )
+    // Trilhas por faixa: a faixa sugerida pelo ano escolar, a escolhida e o ranking da turma.
+    expect([sexto.ageBand, sexto.rankingEnabled]).toEqual(['inventor', false])
+    expect(medio.ageBand).toBe('visionario')
+    const faisca = await service.createClass(
+      A,
+      {
+        schoolYearId: ano.id,
+        name: '2º Faísca',
+        grade: 'ef2',
+        shift: 'tarde',
+        ageBand: 'faisca',
+        rankingEnabled: true,
+      },
+      gestao,
+    )
+    expect([faisca.ageBand, faisca.rankingEnabled]).toEqual(['faisca', true])
+    for (const ageBand of ['realizador', 'adulto', ''])
+      expect(
+        await falha(() =>
+          service.createClass(
+            A,
+            { schoolYearId: ano.id, name: '2º X', grade: 'ef2', shift: 'tarde', ageBand },
+            gestao,
+          ),
+        ),
+      ).toBeInstanceOf(SchoolInvalidError)
+    expect(
+      await falha(() =>
+        service.createClass(
+          A,
+          {
+            schoolYearId: ano.id,
+            name: '2º X',
+            grade: 'ef2',
+            shift: 'tarde',
+            rankingEnabled: 'sim' as unknown as boolean,
+          },
+          gestao,
+        ),
+      ),
+    ).toBeInstanceOf(SchoolInvalidError)
+    const mudou = await service.updateClass(
+      A,
+      faisca.id,
+      { ageBand: 'explorador', rankingEnabled: false },
+      coordenacao,
+    )
+    expect([mudou.ageBand, mudou.rankingEnabled, mudou.grade]).toEqual(['explorador', false, 'ef2'])
+    expect(
+      await falha(() => service.updateClass(A, faisca.id, { ageBand: 'realizador' }, gestao)),
+    ).toBeInstanceOf(SchoolInvalidError)
     // Encerrar: repetir devolve igual; a encerrada não muda.
     const encerrada = await service.closeClass(A, sexto.id, gestao)
     expect([encerrada.status, encerrada.endedAt]).toEqual([

@@ -24,6 +24,7 @@ import type { InstitutionSchoolPeopleService } from '../../application/instituti
 import type { InstitutionSchoolStudentsService } from '../../application/institution-school-students.service'
 import type { InstitutionSchoolWallService } from '../../application/institution-school-wall.service'
 import type { InstitutionSchoolWorkshopsService } from '../../application/institution-school-workshops.service'
+import type { ProfileClassBandsService } from '../../application/profile-class-bands.service'
 import {
   AssignmentGradingNotAllowedError,
   AssignmentInstitutionUnavailableError,
@@ -75,6 +76,7 @@ import { assignmentRoutes } from './assignment.routes'
 import { enrollmentRoutes } from './enrollment.routes'
 import { invitationRoutes } from './invitation.routes'
 import { muralRoutes } from './mural.routes'
+import { profileClassBandsRoutes } from './profile-class-bands.routes'
 import { schoolRoutes } from './school.routes'
 import {
   schoolAccessRoutes,
@@ -139,6 +141,8 @@ export interface HttpDeps {
   schoolWorkshops?: InstitutionSchoolWorkshopsService
   /** C4: o mural da escola (o aluno no tablet e a equipe no app Escola, com `schoolAccess`). */
   schoolWall?: InstitutionSchoolWallService
+  /** Trilhas por faixa (T3): a turma vigente e o piso de cada perfil, para o members. */
+  profileClassBands?: ProfileClassBandsService
   requireAdminEnabled?: boolean
   internalToken?: string
   /** Token do `/metrics`. Sem ele, a rota não existe (nunca aberta). */
@@ -414,6 +418,11 @@ export function createServer(deps: HttpDeps) {
   }
   if (deps.schoolPeople) {
     app.use(schoolPeopleRoutes({ people: deps.schoolPeople, internalToken: deps.internalToken }))
+  }
+  if (deps.profileClassBands) {
+    app.use(
+      profileClassBandsRoutes({ bands: deps.profileClassBands, internalToken: deps.internalToken }),
+    )
   }
   if (deps.schoolWorkshops) {
     app.use(

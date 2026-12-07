@@ -1236,6 +1236,19 @@ describe('Instituições no gateway', () => {
       transforms: tokenInterno,
       maxBodyBytes: 4096,
     })
+    // Trilhas por faixa (T3): a turma vigente e o piso de cada perfil, só do HMAC members.
+    expect(
+      registry.resolve('POST', '/institutions/internal/profile-class-bands', 'v1')?.route,
+    ).toMatchObject({
+      id: 'institutions-internal-profile-class-bands',
+      service: 'institutions',
+      auth: { required: true, mode: 'any', strategies: ['hmac'], allowedConsumers: ['members'] },
+      transforms: tokenInterno,
+      maxBodyBytes: 8192,
+    })
+    expect(registry.resolve('GET', '/institutions/internal/profile-class-bands', 'v1')).toBe(
+      undefined,
+    )
     // E-3: os cursos aptos e as ofertas no espaço; as leituras do Members só do HMAC institutions.
     const OFERTA = '99999999-9999-4999-8999-999999999999'
     for (const [metodo, caminho, id] of [

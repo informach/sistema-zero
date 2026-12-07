@@ -16,6 +16,9 @@ Frente em `docs/implantacao/trilhas-faixas/README.md`. Quatro módulos puros:
   Contrato S2S do Auth: `ProfileAgeBandsRequestSchema` (1 a 100 uuids, estrito) e
   `ProfileAgeBandsResponseSchema` `{ today, bands: [{ profileId, band }] }` via `profileAgeBandFact`.
   ⚠️ Sem o dia da próxima mudança: com a faixa, ele revelaria a data de nascimento.
+  A faixa da TURMA mora em `institutions`: `SCHOOL_CLASS_AGE_BANDS` (sem `realizador`),
+  `isSchoolClassAgeBand`, `suggestedSchoolClassAgeBand(grade)` e o contrato S2S
+  `ProfileClassBandsRequestSchema/ResponseSchema` (`school-age-bands.ts`: a turma vigente e o piso).
 - `creator-tools`: `CREATOR_CAPABILITIES` (as nove da Jornada + `pinta-complete`), dependências,
   `effectiveCapabilities({ band, retained, legacyJourney })` e `CreatorCapabilitySetSchema`, que
   recusa conjunto com dependência faltando. `retained` = o que alguma faixa já liberou e o members

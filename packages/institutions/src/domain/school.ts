@@ -8,6 +8,7 @@ import {
   type SchoolChargeSpaceView,
   type SchoolChargeStatus,
   type SchoolChargeView,
+  type SchoolClassAgeBand,
   type SchoolClassShift,
   type SchoolClassStatus,
   type SchoolClassTeacherView,
@@ -160,6 +161,10 @@ export interface SchoolClassRecord {
   shift: SchoolClassShift
   capacity: number
   zappyRule: SchoolZappyRule | null
+  /** Trilhas por faixa: a faixa etária da turma. */
+  ageBand: SchoolClassAgeBand
+  /** O ranking da turma aparece nos tablets. */
+  rankingEnabled: boolean
   status: SchoolClassStatus
   endedAt: string | null
   createdAt: string
@@ -273,6 +278,8 @@ export interface NewSchoolClass {
   shift: SchoolClassShift
   capacity: number
   zappyRule: SchoolZappyRule | null
+  ageBand: SchoolClassAgeBand
+  rankingEnabled: boolean
 }
 
 export interface SchoolClassPatch {
@@ -280,6 +287,8 @@ export interface SchoolClassPatch {
   shift?: SchoolClassShift
   capacity?: number
   zappyRule?: SchoolZappyRule | null
+  ageBand?: SchoolClassAgeBand
+  rankingEnabled?: boolean
 }
 
 export interface NewContract {
@@ -691,6 +700,8 @@ export function schoolClassView(
     status: record.status,
     zappyRule: record.zappyRule,
     zappy: schoolClassZappyRule(record.grade, record.zappyRule),
+    ageBand: record.ageBand,
+    rankingEnabled: record.rankingEnabled,
     teachers,
     students: ctx.students.get(record.id) ?? 0,
     libraryCovered: libraryCovers(ctx.contract, record.id),

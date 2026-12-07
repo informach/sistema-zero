@@ -72,3 +72,24 @@ fast-forward, sem push.
   (zod do core no serviço); o caminho HTTP inteiro testado (401, 400, 200, arquivado); documentado que
   o perfil com admissão pendente e o provisório da escola voltam sem faixa.
 - Os CLAUDE.md do auth, do core e do institutions deixaram de descrever a rota de idades apagada no E1b.
+
+### T3 · Institutions (07/12)
+- `classes.age_band` (obrigatória, CHECK sem `realizador`) e `classes.ranking_enabled` (padrão falso),
+  migration `0036`: as turmas que já existem recebem a faixa pelo ano escolar (a régua do core, provada
+  por teste que lê o SQL). Índice parcial `class_enrollments_profile_idx` para a leitura por perfil.
+- Criar turma: sem dizer, vale `suggestedSchoolClassAgeBand(grade)`; a gestão escolhe outra faixa e
+  liga o ranking da turma. Editar (`PATCH`) muda os dois. O app Escola repassa `ageBand` e
+  `rankingEnabled` (o PATCH do app só mexe nesses dois).
+- `POST /institutions/internal/profile-class-bands` (HMAC só do members, rota no gateway): a turma
+  vigente (matrícula ativa, turma ativa, ano letivo ativo e no prazo, escola não encerrada) e a faixa
+  da última turma terminada (o piso). Contrato `ProfileClassBands*Schema` em
+  `@sistemazero/core/institutions`. Porta do sistema (`withStaff`), só `select`.
+- **Decisão (uma turma por aluno):** dentro da escola, o banco já garante uma matrícula aberta por
+  cadastro (`class_enrollments_open_uq`). Entre escolas, sem trava no banco: uma recusa revelaria a
+  outra escola. Na leitura, vale a matrícula ativada por último (a transferência ainda sem fim na
+  escola antiga não confunde a faixa).
+- Testes: o serviço e a rota (`tests/application/profile-class-bands.service.test.ts`), as turmas
+  (faixa sugerida, escolhida, recusada e o ranking), o app Escola e a bateria SQL opt-in
+  (`tests/db/profile-class-bands.test.ts`: vigente, piso, duas escolas, solicitada, prazo vencido,
+  turma encerrada e escola encerrada).
+

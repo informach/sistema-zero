@@ -1,11 +1,13 @@
 import type { GuardianAuthorizationRequest } from '@sistemazero/core/family-identity'
-import type {
-  AssignmentStatus,
-  InstitutionGrade,
-  SchoolContentRef,
-  SchoolEnrollmentStatus,
-  SchoolStaffRole,
-  SchoolZappyRule,
+import {
+  type AssignmentStatus,
+  type InstitutionGrade,
+  type SchoolClassAgeBand,
+  type SchoolContentRef,
+  type SchoolEnrollmentStatus,
+  type SchoolStaffRole,
+  type SchoolZappyRule,
+  suggestedSchoolClassAgeBand,
 } from '@sistemazero/core/institutions'
 import type { GatewayResult, LessonEvidenceCall } from '../../src/domain/invitation'
 import {
@@ -173,7 +175,13 @@ export class InMemoryActivitiesWorld {
 
   addClass(
     institutionId: string,
-    input: { name?: string; grade?: InstitutionGrade; zappyRule?: SchoolZappyRule | null } = {},
+    input: {
+      name?: string
+      grade?: InstitutionGrade
+      zappyRule?: SchoolZappyRule | null
+      ageBand?: SchoolClassAgeBand
+      rankingEnabled?: boolean
+    } = {},
     teacherIds: string[] = [],
   ): string {
     const id = this.id()
@@ -187,6 +195,8 @@ export class InMemoryActivitiesWorld {
       shift: 'tarde',
       capacity: 40,
       zappyRule: input.zappyRule ?? null,
+      ageBand: input.ageBand ?? suggestedSchoolClassAgeBand(input.grade ?? 'ef5'),
+      rankingEnabled: input.rankingEnabled ?? false,
       status: 'ativa',
       endedAt: null,
       createdAt: at,

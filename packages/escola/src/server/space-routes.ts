@@ -240,6 +240,21 @@ export const SPACE_ROUTES: readonly SpaceRoute[] = [
               ? b.capacity
               : null,
         zappyRule: (b) => text(b, 'zappyRule', 20, false),
+        ageBand: (b) => text(b, 'ageBand', 20, false),
+        rankingEnabled: optionalFlag('rankingEnabled'),
+      }),
+  },
+  {
+    // Trilhas por faixa: a faixa da turma e o ranking da turma nos tablets. Nada mais da turma muda
+    // por aqui (o serviço das escolas valida a faixa).
+    method: 'PATCH',
+    pattern: ['turmas', ':id'],
+    upstream: ({ id }) => `/classes/${id}`,
+    roles: ORGANIZAR,
+    body: (raw) =>
+      pick(raw, {
+        ageBand: (b) => text(b, 'ageBand', 20, false),
+        rankingEnabled: optionalFlag('rankingEnabled'),
       }),
   },
   {

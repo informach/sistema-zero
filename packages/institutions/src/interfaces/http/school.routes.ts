@@ -28,12 +28,16 @@ const classBody = t.Object({
   shift: t.String({ maxLength: 20 }),
   capacity: t.Optional(t.Number()),
   zappyRule: t.Optional(t.Nullable(t.String({ maxLength: 20 }))),
+  ageBand: t.Optional(t.String({ maxLength: 20 })),
+  rankingEnabled: t.Optional(t.Boolean()),
 })
 const classPatchBody = t.Object({
   name: t.Optional(t.String({ maxLength: 200 })),
   shift: t.Optional(t.String({ maxLength: 20 })),
   capacity: t.Optional(t.Number()),
   zappyRule: t.Optional(t.Nullable(t.String({ maxLength: 20 }))),
+  ageBand: t.Optional(t.String({ maxLength: 20 })),
+  rankingEnabled: t.Optional(t.Boolean()),
 })
 const classesQuery = t.Object({ yearId: t.Optional(uuid) })
 const emptyBody = t.Optional(t.Object({}))

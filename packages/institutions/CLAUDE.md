@@ -1,5 +1,30 @@
 # CLAUDE.md — @sistemazero/institutions
 
+## A faixa etária da turma (07/12/2026, trilhas por faixa, lote T3)
+
+Frente em `docs/implantacao/trilhas-faixas/README.md`.
+- **Colunas:** `classes.age_band` (obrigatória; CHECK `classes_age_band_check` com
+  `SCHOOL_CLASS_AGE_BANDS`, sem `realizador`) e `classes.ranking_enabled` (padrão falso). Migration
+  `0036`: coluna nula, preenchimento pelo ano escolar (a régua de `suggestedSchoolClassAgeBand`, que um
+  teste confere lendo o SQL) e só então `NOT NULL`. ⚠️ Todo `insert` cru em `classes` (bateria SQL)
+  precisa dizer `age_band`.
+- **Serviço:** `createClass` usa a faixa sugerida quando não vem; `ageBand`/`rankingEnabled` errados
+  dão 400 `SCHOOL_INVALID`. `updateClass` muda os dois. A faixa vale para o aluno enquanto a turma
+  está vigente, em casa também (o members compõe com `effectiveAgeBand`).
+- **Leitura do members:** `POST /institutions/internal/profile-class-bands`
+  (`profile-class-bands.routes.ts`, `requireInternalConsumer('members')`, `private, no-store`; gateway
+  `institutions-internal-profile-class-bands`, HMAC só do members). `ProfileClassBandsService` valida
+  com o zod do core e responde na ordem pedida; `DrizzleProfileClassBandsRepository` (`withStaff`,
+  índice parcial `class_enrollments_profile_idx`):
+  - vigente = matrícula `ativa`, turma `ativa`, ano `ativo` com `ends_on >= hoje` (São Paulo) e escola
+    não `encerrada`; em duas escolas, a ativada por último;
+  - piso = a matrícula que chegou a ser ativada e não está mais vigente; vale a que terminou por
+    último. O fim de cada uma é o primeiro que aconteceu (`least` entre o fim da matrícula, o fim da
+    turma e o dia seguinte ao fim do ano).
+  - Só ids e a faixa saem: nunca nome, turma por nome ou escola por nome.
+- Entre escolas não há trava de uma matrícula por aluno (a recusa revelaria a outra escola); dentro
+  da escola, `class_enrollments_open_uq` já garante uma aberta por cadastro.
+
 ## Gravação das turmas online (06/12/2026, oficinas da escola E-8)
 
 - **Coluna:** `workshop_schedules.recording_retention_days`, migration `0035`.
