@@ -27,7 +27,14 @@ await runEscolaScreenBrowser(
   async ({ page, origin, capture }) => {
     await page.getByRole('heading', { name: 'Relatórios' }).waitFor()
     await page.getByText('EF04CO01').waitFor()
-    await page.getByText('2 de 24').waitFor()
+    // U3d: cada habilidade com os itens, quem concluiu sozinho e quem concluiu com apoio.
+    await page.getByRole('columnheader', { name: 'Concluíram sozinhos' }).waitFor()
+    const cells = await page
+      .getByRole('row')
+      .filter({ hasText: 'EF04CO01' })
+      .getByRole('cell')
+      .allTextContents()
+    assert.deepEqual([cells[0], cells[2], cells[3], cells[4]], ['EF04CO01', '1', '1', '0'])
     await capture('relatorios-bncc')
     await page.getByRole('button', { name: 'Baixar em PDF' }).click()
     await page
