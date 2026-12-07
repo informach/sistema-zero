@@ -2354,6 +2354,10 @@ política, migração/comparação em sombra e a integração dos guards. A cont
 
 Contrato: `docs/familias-e-escolas/contratos/lote-19-area.md`, seções 6 e 15.2. Sem migration e
 sem escrita: tudo é `select` pelos índices de sempre.
+> ⚠️ HISTÓRICO: a rota `journey-levels` abaixo, o `JourneyLevelsService`, o leitor e o teste
+> `tests/integration/journey-levels.test.ts` saíram junto com a área de clínica e parceira (E1a). As
+> evidências (`timelineSince`, `skillsSince`) seguem valendo.
+
 - **`POST /members/internal/journey-levels`** (`lesson-sets.routes.ts`, a guarda das leituras do
   `institutions`: token interno e `x-consumer-id === 'institutions'`, `private, no-store`; sem o
   serviço, 424): corpo `JourneyLevelsBody`, régua `parseJourneyLevelsRequest` do core (1 a 60 uuids

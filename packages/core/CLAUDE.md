@@ -13,6 +13,9 @@ Frente em `docs/implantacao/trilhas-faixas/README.md`. Quatro módulos puros:
   encerrada e a idade > nada. O Auth guarda a data, o institutions a faixa da turma; o members compõe.
   `AGE_BAND_DEFAULT_CAPABILITIES` é o valor inicial da política (cada faixa contém a anterior; Pensa e
   Zappy juntos no Construtor, porque `pensa` depende de `ai`).
+  Contrato S2S do Auth: `ProfileAgeBandsRequestSchema` (1 a 100 uuids, estrito) e
+  `ProfileAgeBandsResponseSchema` `{ today, bands: [{ profileId, band }] }` via `profileAgeBandFact`.
+  ⚠️ Sem o dia da próxima mudança: com a faixa, ele revelaria a data de nascimento.
 - `creator-tools`: `CREATOR_CAPABILITIES` (as nove da Jornada + `pinta-complete`), dependências,
   `effectiveCapabilities({ band, retained, legacyJourney })` e `CreatorCapabilitySetSchema`, que
   recusa conjunto com dependência faltando. `retained` = o que alguma faixa já liberou e o members

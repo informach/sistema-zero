@@ -15,7 +15,10 @@ import {
   laterAgeBand,
   nextAgeBand,
   nextAgeBandChangeOn,
+  ProfileAgeBandsRequestSchema,
+  ProfileAgeBandsResponseSchema,
   previousAgeBand,
+  profileAgeBandFact,
   rankingVisibleByDefault,
   suggestedAgeBandForGrade,
 } from './index'
@@ -227,5 +230,39 @@ describe('recursos padrão das faixas', () => {
     expect(ordered('arquiteto')).toEqual(arquiteto)
     expect(ordered('visionario')).toEqual(arquiteto)
     expect(ordered('realizador')).toEqual(arquiteto)
+  })
+})
+
+describe('contrato da faixa etária do Auth', () => {
+  const ID = '8F14E45F-CEEA-467A-9575-1B2C3D4E5F60'
+
+  test('pedido: 1 a 100 uuids, estrito, em minúsculas', () => {
+    expect(ProfileAgeBandsRequestSchema.parse({ profileIds: [ID] })).toEqual({
+      profileIds: [ID.toLowerCase()],
+    })
+    expect(ProfileAgeBandsRequestSchema.safeParse({ profileIds: [] }).success).toBe(false)
+    const many = Array.from({ length: 101 }, () => crypto.randomUUID())
+    expect(ProfileAgeBandsRequestSchema.safeParse({ profileIds: many }).success).toBe(false)
+    expect(ProfileAgeBandsRequestSchema.safeParse({ profileIds: many.slice(0, 100) }).success).toBe(
+      true,
+    )
+    expect(ProfileAgeBandsRequestSchema.safeParse({ profileIds: [ID], extra: 1 }).success).toBe(
+      false,
+    )
+    expect(ProfileAgeBandsRequestSchema.safeParse({ profileIds: ['x'] }).success).toBe(false)
+  })
+
+  test('fato: só a faixa, sem a data nem o dia da mudança', () => {
+    const fact = profileAgeBandFact(ID.toLowerCase(), '2018-05-14', '2026-12-07')
+    expect(fact).toEqual({ profileId: ID.toLowerCase(), band: 'explorador' })
+    expect(profileAgeBandFact(ID, null, '2026-12-07').band).toBeNull()
+    const response = { today: '2026-12-07', bands: [fact] }
+    expect(ProfileAgeBandsResponseSchema.parse(response)).toEqual(response)
+    expect(
+      ProfileAgeBandsResponseSchema.safeParse({
+        today: '2026-12-07',
+        bands: [{ ...fact, nextChangeOn: '2027-05-14' }],
+      }).success,
+    ).toBe(false)
   })
 })

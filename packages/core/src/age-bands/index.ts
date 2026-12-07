@@ -291,8 +291,11 @@ export const EffectiveAgeBandSchema = z.discriminatedUnion('source', [
 ])
 
 // ── Leitura S2S da faixa pela data de nascimento (Auth → members) ──────────────────────────────
-// O Auth guarda a data e nunca a devolve aqui: responde só a faixa pela idade e o dia em que ela
-// muda. Perfis desconhecidos, arquivados ou sem data voltam com `band: null`.
+// O Auth guarda a data e nunca a devolve aqui: responde SÓ a faixa pela idade. O dia da próxima
+// mudança fica de fora de propósito: junto com a faixa, ele revelaria a data de nascimento. O members
+// recalcula a faixa todo dia. Perfil desconhecido, arquivado, sem data, com admissão pendente ou
+// provisório da escola volta com `band: null` (na escola, vale a faixa da turma). O `profileId` volta
+// em minúsculas.
 
 export const PROFILE_AGE_BANDS_MAX = 100
 
@@ -306,7 +309,6 @@ const CalendarDaySchema = z.string().refine(isCalendarDay, 'Dia inválido.')
 export const ProfileAgeBandFactSchema = z.strictObject({
   profileId: IdentityUuidSchema,
   band: AgeBandSchema.nullable(),
-  nextChangeOn: CalendarDaySchema.nullable(),
 })
 export type ProfileAgeBandFact = z.infer<typeof ProfileAgeBandFactSchema>
 
@@ -317,15 +319,11 @@ export const ProfileAgeBandsResponseSchema = z.strictObject({
 })
 export type ProfileAgeBandsResponse = z.infer<typeof ProfileAgeBandsResponseSchema>
 
-/** O fato que o Auth publica para um perfil: a faixa pela idade e a próxima mudança. */
+/** O fato que o Auth publica para um perfil: só a faixa pela idade. */
 export function profileAgeBandFact(
   profileId: string,
   birthDate: string | null,
   today: string,
 ): ProfileAgeBandFact {
-  return {
-    profileId,
-    band: ageBandForBirthDate(birthDate, today),
-    nextChangeOn: nextAgeBandChangeOn(birthDate, today),
-  }
+  return { profileId, band: ageBandForBirthDate(birthDate, today) }
 }

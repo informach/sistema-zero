@@ -62,7 +62,13 @@ fast-forward, sem push.
   só o EI03 entra na Faísca; testes com a tabela exata.
 
 ### T2 · Auth (07/12)
-- `POST /auth/internal/profiles/age-bands` (S2S direto do members, token interno): devolve
-  `{ today, bands: [{ profileId, band, nextChangeOn }] }` e nunca a data. Contrato
-  `ProfileAgeBandsRequestSchema/ResponseSchema` em `@sistemazero/core/age-bands`.
+- `POST /auth/internal/profiles/age-bands`: devolve `{ today, bands: [{ profileId, band }] }` e nunca
+  a data. Contrato `ProfileAgeBandsRequestSchema/ResponseSchema` em `@sistemazero/core/age-bands`.
+- **Decisão:** o members chama o Auth S2S DIRETO (como já faz nas outras leituras de fato), sem rota
+  no gateway. A guarda é a das leituras de fato (`requireInternalFactSource`) mais o consumidor
+  `members` obrigatório.
+- Revisão: saiu o `nextChangeOn` (o dia da próxima mudança, junto com a faixa, revelava a data de
+  nascimento; o members recalcula a faixa todo dia); guarda mais rígida; um contrato de entrada só
+  (zod do core no serviço); o caminho HTTP inteiro testado (401, 400, 200, arquivado); documentado que
+  o perfil com admissão pendente e o provisório da escola voltam sem faixa.
 - Os CLAUDE.md do auth, do core e do institutions deixaram de descrever a rota de idades apagada no E1b.

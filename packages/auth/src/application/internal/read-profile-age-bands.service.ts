@@ -9,9 +9,11 @@ import type { ProfileRepository } from '../../domain/ports/profile-repository.po
 
 /**
  * Faixa etária pela data de nascimento, em lote, para o members (trilhas por faixa). O Auth é dono
- * da data e não a entrega: devolve só a faixa e o dia em que ela muda. Perfil desconhecido ou
- * arquivado volta com `band: null`, igual a perfil sem data, para o members não distinguir
- * existência de perfil por esta rota.
+ * da data e não a entrega: devolve só a faixa (nem o dia da próxima mudança, que revelaria a data).
+ * `listActiveByIds` só traz perfis ativos, com admissão pronta e conta dona: o arquivado, o
+ * inexistente, o de admissão pendente e o provisório da escola voltam `band: null`, igual ao perfil
+ * sem data, para o members não distinguir existência de perfil por esta rota. Na escola, vale a faixa
+ * da turma (institutions).
  */
 export class ReadProfileAgeBandsService {
   constructor(
