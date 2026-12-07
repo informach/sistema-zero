@@ -265,9 +265,9 @@ export class CreationSourceCutService {
         continue
       }
       if (classification.reason !== 'unclassified') {
-        // A decision exists: a reconcile may still prove it (binding/generation recorded later).
+        // Já há decisão: o motivo vai para o relatório e a chave fica como está. Reconciliar de
+        // novo a cada rodada só empilharia revisões iguais no manifesto.
         bump(report.pending, classification.reason)
-        if (classification.reason !== 'retained_review') toReconcile.push(item)
         continue
       }
       const facts = await this.withAuthority(actor, [item.key.userId], async (authority) =>

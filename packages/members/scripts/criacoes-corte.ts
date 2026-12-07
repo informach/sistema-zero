@@ -46,7 +46,6 @@ import { DrizzleCreationSubjectAnchoringStore } from '../src/infrastructure/pers
 import { createDbConnection } from '../src/infrastructure/persistence/drizzle/db'
 import { DrizzleJourneyHistoryReviewRepository } from '../src/infrastructure/persistence/drizzle/journey-history-review.repository'
 import {
-  CRIACOES_CORTE_STEP_COMMANDS,
   CRIACOES_CORTE_USAGE,
   type CriacoesCorteCommand,
   type CriacoesCorteStepCommand,
@@ -83,8 +82,7 @@ async function main(): Promise<number> {
     return 0
   }
   if (options.command === 'qualify') return qualify(options)
-  if ((CRIACOES_CORTE_STEP_COMMANDS as readonly string[]).includes(options.command))
-    return step(options as CriacoesCorteStepCommand)
+  if (options.command !== 'inventory') return step(options)
   for (const file of [options.json, options.list])
     if (file && existsSync(file)) {
       console.error(`O arquivo ${file} já existe. Escolha um arquivo novo. Nada foi lido.`)
