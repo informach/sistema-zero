@@ -1,5 +1,9 @@
 import { Sha256Schema } from '@sistemazero/core/contracts'
 import {
+  type CreationHistoryObjectMeasurement,
+  CreationHistoryObjectMeasurementSchema,
+} from '@sistemazero/core/creations/creation-history-import-wire'
+import {
   type CreationHistoryKey,
   CreationHistoryKeySchema,
   creationHistoryKeyText,
@@ -208,18 +212,11 @@ export function creationHistoryObjectPlanHash(objects: readonly CreationHistoryI
   )
 }
 
-/** O que o trabalhador do member-shell mede: os dois lados, depois de copiar. */
-export const CreationHistoryObjectMeasurementSchema = z.strictObject({
-  sourceGzipSha256: Sha256Schema,
-  targetGzipSha256: Sha256Schema,
-  sourceJsonSha256: Sha256Schema,
-  targetJsonSha256: Sha256Schema,
-  sourceBytes: z.number().int().min(1).max(2147483647),
-  targetBytes: z.number().int().min(1).max(2147483647),
-})
-export type CreationHistoryObjectMeasurement = z.infer<
-  typeof CreationHistoryObjectMeasurementSchema
->
+/** O que o trabalhador do member-shell mede (o contrato privado fica no core). */
+export {
+  type CreationHistoryObjectMeasurement,
+  CreationHistoryObjectMeasurementSchema,
+} from '@sistemazero/core/creations/creation-history-import-wire'
 
 export class CreationHistoryObjectMismatchError extends DomainError {
   readonly code = 'CREATION_HISTORY_OBJECT_MISMATCH'
