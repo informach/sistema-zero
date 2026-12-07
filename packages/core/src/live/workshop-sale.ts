@@ -1,5 +1,10 @@
 import { addCalendarDays } from './policy'
-import { liveFormationMinimumIssue } from './workshop-formation'
+import {
+  type LiveCohortFormation,
+  liveFormationDecisionAt,
+  liveFormationMinimumIssue,
+  liveFormationState,
+} from './workshop-formation'
 
 /**
  * Venda avulsa da oficina oficial do Sistema Zero às famílias (proposta Família, Etapa 4; proposta
@@ -150,6 +155,32 @@ export function liveFormationTermsSentence(input: {
     timeZone: input.timeZone,
   }).format(at)
   return `A turma acontece com pelo menos ${input.minimumPaidSeats} crianças com o ingresso pago. Se não completar até ${day}, às ${hour}, ela é cancelada e o valor volta inteiro para quem pagou.`
+}
+
+/**
+ * O aviso da vaga para a família (técnica 08, seção 11): a turma com mínimo que ainda está formando
+ * (o mínimo, o prazo e a devolução) ou que foi cancelada por não formar. Confirmada ou sem mínimo,
+ * nada.
+ */
+export function liveFormationNotice(input: {
+  minimumPaidSeats?: number | null
+  formation?: LiveCohortFormation | null
+  firstStartsAt: string | null
+  timeZone: string
+}): string | null {
+  if (!input.minimumPaidSeats) return null
+  const state = liveFormationState({
+    minimumPaidSeats: input.minimumPaidSeats,
+    formation: input.formation,
+  })
+  if (state === 'canceled')
+    return 'Esta turma foi cancelada por não juntar o mínimo de crianças. O valor volta inteiro para quem pagou.'
+  if (state !== 'forming' || !input.firstStartsAt) return null
+  return `A turma ainda está se formando. ${liveFormationTermsSentence({
+    minimumPaidSeats: input.minimumPaidSeats,
+    decisionAt: liveFormationDecisionAt(input.firstStartsAt),
+    timeZone: input.timeZone,
+  })}`
 }
 
 /** Mudou o texto da turma exclusiva? Suba a versão. */

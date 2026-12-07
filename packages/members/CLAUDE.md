@@ -138,8 +138,10 @@
   `cohortsForming()` e `cohortsCanceledSince()`.
 - **Texto do ingresso:** a reserva (`holdView`) leva `formation` (mínimo e prazo), e o funil põe no
   texto a frase `liveFormationTermsSentence` (versão `oficina-ingresso-2026-12-v2`).
-- **Fora:** a transferência para outra turma, só com escolha expressa, fica com a equipe; o Família ainda
-  não mostra "aguardando a turma formar" na vaga paga; o Admin não mostra o estado da formação.
+- **Família:** a vaga paga mostra se a turma ainda está formando ou foi cancelada
+  (`liveFormationNotice` do Core, no catálogo dos pais do member-shell).
+- **Fora:** a transferência para outra turma, só com escolha expressa, fica com a equipe; o Admin
+  não mostra o estado da formação.
 - **Testes:** Core `tests/live-workshop-formation.test.ts`; members
   `tests/unit/live-workshop-formation.test.ts`, a vitrine em `tests/unit/live-cohort-offers.test.ts`
   e a busca no Postgres em `tests/db/live-seat-hold.test.ts`.

@@ -5,6 +5,7 @@ import {
   liveCohortSaleOf,
   liveFormationDecision,
   liveFormationDecisionAt,
+  liveFormationNotice,
   liveFormationSellable,
   liveFormationState,
 } from '../src/live'
@@ -70,5 +71,23 @@ describe('formação da turma oficial (técnica 08, seção 11)', () => {
     expect(liveCohortSaleOf({ occurrencePriceCents: 8990, minimumPaidSeats: null })).toEqual({
       occurrencePriceCents: 8990,
     })
+  })
+})
+
+describe('o aviso da vaga para a família', () => {
+  const base = {
+    minimumPaidSeats: 4,
+    firstStartsAt: '2026-11-14T17:00:00.000Z',
+    timeZone: 'America/Sao_Paulo',
+  }
+  test('formando: o mínimo, o prazo e a devolução; cancelada: a devolução; confirmada: nada', () => {
+    expect(liveFormationNotice({ ...base, formation: null })).toBe(
+      'A turma ainda está se formando. A turma acontece com pelo menos 4 crianças com o ingresso pago. Se não completar até 11 de novembro, às 14:00, ela é cancelada e o valor volta inteiro para quem pagou.',
+    )
+    expect(liveFormationNotice({ ...base, formation: { state: 'canceled' } })).toBe(
+      'Esta turma foi cancelada por não juntar o mínimo de crianças. O valor volta inteiro para quem pagou.',
+    )
+    expect(liveFormationNotice({ ...base, formation: { state: 'confirmed' } })).toBeNull()
+    expect(liveFormationNotice({ ...base, minimumPaidSeats: null })).toBeNull()
   })
 })
