@@ -9,7 +9,9 @@ import { gunzipSync, gzipSync } from 'node:zlib'
 import { canonicalJson } from '@sistemazero/core/creations'
 import {
   createMigratingLessonDraftCloud,
+  createSubjectLessonDraftCloud,
   creationSourceFromServer,
+  lessonDraftCloudForSource,
 } from '../src/lib/canonical-creations-cloud'
 import type { FetchLike } from '../src/lib/creations-cloud'
 import { createMemorySyncedMarks } from '../src/lib/creations-sync'
@@ -94,6 +96,8 @@ function fakeServer(initial: { mode: 'legacy' | 'frozen' | 'canonical'; revision
       })
     }
     if (url.startsWith('/api/creations/lesson-')) {
+      // A leitura V1: nada na conta (o bloco sobe o que está neste aparelho).
+      if (url.endsWith('/download')) return json(404, { error: { code: 'CREATION_NOT_FOUND' } })
       if (state.mode === 'frozen') return pause()
       if (state.mode === 'canonical')
         return json(409, {
@@ -336,5 +340,78 @@ describe('o rascunho do Estúdio importado do V1 abre pela régua da nuvem V1', 
     const loaded = (await (await cloud.studio.peek(BLOCK))?.load()) as { assets: unknown[] }
     expect(loaded.assets).toEqual([asset])
     await cloud.dispose()
+  })
+})
+
+describe('a nuvem que segue a fonte nos dois sentidos (revisão)', () => {
+  test('a leitura canônica recusada com `legacy` volta ao V1 e lê de novo lá', async () => {
+    const server = fakeServer({ mode: 'legacy', revision: 2 })
+    const cloud = createSubjectLessonDraftCloud({
+      lessonId: LESSON,
+      viewerId: VIEWER,
+      fetch: server.fetch,
+      marks: marksFor(),
+      source: 'canonical',
+    })
+    expect(await cloud.molda?.peek(BLOCK)).toBeNull()
+    expect(server.calls.map((call) => call.url)).toEqual([
+      `${canonicalBase}/lesson-molda/${BLOCK}`,
+      `/api/creations/lesson-molda/${BLOCK}/download`,
+    ])
+    // A subida seguinte já vai ao V1, com a base das marcas.
+    cloud.molda?.enqueue(BLOCK, molda(700))
+    await cloud.molda?.confirm(BLOCK, 4000)
+    expect(server.calls.some((call) => call.url.endsWith('/reservar'))).toBe(false)
+    expect(server.state.revision).toBe(3)
+    await cloud.dispose()
+  })
+
+  test('a escrita canônica recusada com `legacy` sobe de novo no V1, sem perder o trabalho', async () => {
+    const server = fakeServer({ mode: 'legacy', revision: 2 })
+    const marks = marksFor()
+    marks.molda.set(BLOCK, 100, 2)
+    const cloud = createSubjectLessonDraftCloud({
+      lessonId: LESSON,
+      viewerId: VIEWER,
+      fetch: server.fetch,
+      marks,
+      source: 'canonical',
+    })
+    cloud.molda?.enqueue(BLOCK, molda(800))
+    for (let i = 0; i < 100 && marks.molda.revision(BLOCK) !== 3; i += 1) await settle()
+    expect(marks.molda.revision(BLOCK)).toBe(3)
+    expect(cloud.unsaved()).toBe(false)
+    await cloud.dispose()
+  })
+
+  test('na pausa, trocar de aula não descarta a fila: o envio sobe quando a pausa acaba', async () => {
+    const server = fakeServer({ mode: 'frozen', revision: 1 })
+    const realFetch = globalThis.fetch
+    globalThis.fetch = Object.assign(server.fetch, { preconnect: realFetch.preconnect })
+    try {
+      const first = lessonDraftCloudForSource('migrating', { lessonId: LESSON, viewerId: VIEWER })
+      first.molda?.enqueue(BLOCK, molda(900))
+      await new Promise((resolve) => setTimeout(resolve, 1300))
+      expect(first.molda?.getState(BLOCK)).toMatchObject({ status: 'saving', migrating: true })
+      // A criança vai para a próxima aula: a nuvem da aula anterior ainda tem trabalho a guardar.
+      const next = lessonDraftCloudForSource('migrating', {
+        lessonId: '77777777-7777-4777-8777-777777777777',
+        viewerId: VIEWER,
+      })
+      expect(next).not.toBe(first)
+      // A pausa acaba (a virada volta atrás): a fila da aula anterior sobe sozinha.
+      server.state.mode = 'legacy'
+      for (let i = 0; i < 150 && server.state.revision < 2; i += 1) await settle()
+      expect(server.state.revision).toBe(2)
+      expect(
+        server.calls.filter((call) => call.url === `/api/creations/lesson-molda/${BLOCK}/commit`),
+      ).toHaveLength(1)
+      // A mesma aula devolve a mesma nuvem (a coleção é do sujeito).
+      expect(lessonDraftCloudForSource('migrating', { lessonId: LESSON, viewerId: VIEWER })).toBe(
+        first,
+      )
+    } finally {
+      globalThis.fetch = realFetch
+    }
   })
 })

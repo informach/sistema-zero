@@ -85,6 +85,11 @@ interface DraftTransport {
    * resolve as partes. O envelope v2 (o que este transporte grava) segue a conferência por hash.
    */
   v1StudioDocuments?: boolean
+  /**
+   * Virada, lote V6 (revisão): a recusa que diz onde as criações moram (`details.creationSource`),
+   * nas leituras e nas escritas. Quem monta a nuvem troca de transporte (a volta ao V1).
+   */
+  onCreationSource?: (source: 'canonical_subject' | 'legacy') => void
 }
 
 /** Virada, lote V6: a pausa da virada sem `retry-after` espera o mesmo do Members (30 s). */
@@ -323,14 +328,21 @@ function canalEscola(
       error?: { code?: string }
       details?: Record<string, unknown>
     } | null
-    if (!response.ok)
+    if (!response.ok) {
+      hinted(body?.details?.creationSource)
       throw new SchoolDraftHttpError(
         response.status,
         body?.error?.code ?? 'UPSTREAM_ERROR',
         body?.details ?? {},
         retryAfterOf(response),
       )
+    }
     return body as T
+  }
+  /** Lote V6 (revisão): avisa a fonte que a recusa indicou. */
+  function hinted(source: unknown) {
+    if (source === 'canonical_subject' || source === 'legacy')
+      options.transport.onCreationSource?.(source)
   }
   function setState(
     blockId: string,
@@ -459,7 +471,9 @@ function canalEscola(
       item?: Parameters<typeof remote>[0] | null
       pintaLessonStorage?: unknown
       error?: { code?: string }
+      details?: { creationSource?: unknown }
     } | null
+    if (!response.ok) hinted(body?.details?.creationSource)
     if (!response.ok)
       throw new SchoolDraftHttpError(
         response.status,
@@ -1021,6 +1035,8 @@ export interface CanonicalSubjectLessonDraftOptions
   /** O sujeito desta aba (`x-sz-viewer`): o perfil do Kids ou a conta adulta. */
   viewerId: string
   audience?: 'kids' | 'adult'
+  /** Lote V6 (revisão): a recusa que diz a fonte (quem monta troca de transporte). */
+  onCreationSource?: (source: 'canonical_subject' | 'legacy') => void
 }
 
 /**
@@ -1036,7 +1052,10 @@ export function createCanonicalSubjectLessonDraftCloud(
   options: CanonicalSubjectLessonDraftOptions,
 ): SchoolLessonDraftCloud {
   return createLessonDraftCloudOver(
-    canonicalSubjectTransport(options.lessonId, options.viewerId),
+    {
+      ...canonicalSubjectTransport(options.lessonId, options.viewerId),
+      ...(options.onCreationSource ? { onCreationSource: options.onCreationSource } : {}),
+    },
     (ferramenta) =>
       options.marks?.[ferramenta] ??
       createStoredSyncedMarks(
@@ -1044,30 +1063,6 @@ export function createCanonicalSubjectLessonDraftCloud(
       ),
     { ...options, fetch: options.fetch ?? sessionFetch },
   )
-}
-
-/** Uma nuvem por sujeito e aula, fora do React (StrictMode e troca de página). */
-export function canonicalSubjectLessonDraftCloudFor(input: {
-  lessonId: string
-  viewerId: string
-  audience?: 'kids' | 'adult'
-}): SchoolLessonDraftCloud {
-  const KEY = Symbol.for('sz.canonical-subject-lesson-drafts')
-  const store = globalThis as unknown as Record<symbol, Map<string, SchoolLessonDraftCloud>>
-  store[KEY] ??= new Map()
-  const clouds = store[KEY],
-    id = `${input.audience ?? 'kids'}:${input.viewerId}:${input.lessonId}`
-  for (const [other, old] of clouds) {
-    if (other === id) continue
-    clouds.delete(other)
-    void old.dispose()
-  }
-  let cloud = clouds.get(id)
-  if (!cloud) {
-    cloud = createCanonicalSubjectLessonDraftCloud(input)
-    clouds.set(id, cloud)
-  }
-  return cloud
 }
 
 /**
@@ -1081,11 +1076,17 @@ export async function disposeSchoolOriginLessonDraftCloudsForTests(): Promise<vo
     Map<string, SchoolLessonDraftCloud> | undefined
   >
   const all: SchoolLessonDraftCloud[] = []
-  for (const key of ['sz.kids.school-origin-lesson-drafts', 'sz.canonical-subject-lesson-drafts']) {
+  for (const key of ['sz.kids.school-origin-lesson-drafts']) {
     const clouds = store[Symbol.for(key)]
     if (!clouds) continue
     all.push(...clouds.values())
     clouds.clear()
   }
-  await Promise.all(all.map((cloud) => cloud.dispose()))
+  // Lote V6: as nuvens da família e do adulto pela fonte (uma coleção por sujeito, uma por aula).
+  const subjects = (globalThis as unknown as Record<symbol, unknown>)[
+    Symbol.for('sz.subject-lesson-drafts')
+  ] as { clouds: Map<string, { dispose(): Promise<void> }> } | undefined
+  const subjectClouds = subjects ? [...subjects.clouds.values()] : []
+  subjects?.clouds.clear()
+  await Promise.all([...all, ...subjectClouds].map((cloud) => cloud.dispose()))
 }

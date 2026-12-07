@@ -23,10 +23,7 @@ import {
   type KidsLessonDraftCloud,
   lessonDraftCloudFor,
 } from './lesson-draft-transport'
-import {
-  canonicalSubjectLessonDraftCloudFor,
-  createCanonicalSubjectLessonDraftCloud,
-} from './school-lesson-draft-transport'
+import { createCanonicalSubjectLessonDraftCloud } from './school-lesson-draft-transport'
 
 /**
  * Virada, lote V6: a porta dos clientes. As criações de um sujeito moram no V1 (`legacy`), estão em
@@ -261,89 +258,126 @@ export interface SubjectLessonDraftInput {
   marks?: Partial<Record<LessonTool, SyncedMarks>>
 }
 
+/** A nuvem do rascunho da aula que segue a fonte: sabe dizer se ainda há trabalho por guardar. */
+export interface SubjectLessonDraftCloud extends KidsLessonDraftCloud {
+  /** Algum bloco ainda não chegou à conta (na fila, na pausa ou recusado). */
+  unsaved(): boolean
+  /** Alinha com a fonte que uma leitura nova da aula disse (o transporte da fonte). */
+  follow(source: CreationSource): void
+}
+
 /**
- * Virada, lote V6: o rascunho da aula na pausa da virada (`lessonDraftSource: 'migrating'`). Começa
- * na nuvem V1 (as leituras V1 seguem na pausa), com a pílula "migrando" e a fila que espera neste
- * aparelho. Se a pausa acaba com a virada desfeita, a fila esvazia no V1. Se acaba com a virada
- * ativa, o gravador V1 recusa dizendo `canonical_subject`: os blocos que ainda esperam passam ao
- * transporte canônico da aula, com as mesmas marcas (a base certa).
+ * Virada, lote V6: o rascunho da aula da família e do adulto que SEGUE a fonte que o servidor diz.
+ *
+ * - `canonical`: começa no transporte de todo sujeito (`createCanonicalSubjectLessonDraftCloud`).
+ * - `migrating`: começa na nuvem V1 (as leituras V1 seguem na pausa), com a pílula "migrando" e a
+ *   fila que espera neste aparelho.
+ * - A recusa que diz a fonte (`details.creationSource`), numa leitura ou numa escrita, e a leitura V1
+ *   que diz `canonical_subject` passam a nuvem ao outro transporte. Os blocos que ainda não chegaram
+ *   à conta sobem de novo lá, com as mesmas marcas (a base certa). Vale nos dois sentidos: a ativação
+ *   e a volta ao V1 depois de uma desativação.
  */
-export function createMigratingLessonDraftCloud(
+export function createSubjectLessonDraftCloud(
   input: SubjectLessonDraftInput & {
-    /** Só testes: onde a nuvem canônica nasce. */
+    source: Exclude<CreationSource, 'legacy'>
+    /** Só testes: onde cada transporte nasce. */
+    legacy?: () => KidsLessonDraftCloud
     canonical?: () => KidsLessonDraftCloud
   },
-): KidsLessonDraftCloud {
+): SubjectLessonDraftCloud {
   const audience = input.audience ?? 'kids'
-  let current: KidsLessonDraftCloud
-  let moved = false
+  const shared = {
+    viewerId: input.viewerId,
+    audience,
+    ...(input.fetch ? { fetch: input.fetch } : {}),
+    ...(input.marks ? { marks: input.marks } : {}),
+  }
+  const inners: Partial<Record<'legacy' | 'canonical', KidsLessonDraftCloud>> = {}
+  let side: 'legacy' | 'canonical' = input.source === 'canonical' ? 'canonical' : 'legacy'
+  /** Quantas trocas já houve: uma leitura que viu a troca no meio repete no lado novo. */
+  let moves = 0
+  const hint = (source: 'canonical_subject' | 'legacy') =>
+    queueMicrotask(() => moveTo(source === 'canonical_subject' ? 'canonical' : 'legacy'))
+  function make(which: 'legacy' | 'canonical'): KidsLessonDraftCloud {
+    const existing = inners[which]
+    if (existing) return existing
+    const made =
+      which === 'legacy'
+        ? (input.legacy?.() ??
+          createLessonDraftCloud({
+            ...shared,
+            ...(input.source === 'migrating' ? { migrating: true } : {}),
+            onCreationSource: hint,
+          }))
+        : (input.canonical?.() ??
+          createCanonicalSubjectLessonDraftCloud({
+            ...shared,
+            lessonId: input.lessonId,
+            onCreationSource: hint,
+          }))
+    inners[which] = made
+    return made
+  }
   const producers: Record<LessonTool, Map<string, Parameters<LessonDraftChannel['enqueue']>>> = {
     studio: new Map(),
     pinta: new Map(),
     molda: new Map(),
   }
   const listeners = new Map<() => void, Array<() => void>>()
-  const legacy = createLessonDraftCloud({
-    viewerId: input.viewerId,
-    audience,
-    migrating: true,
-    ...(input.fetch ? { fetch: input.fetch } : {}),
-    ...(input.marks ? { marks: input.marks } : {}),
-    onCreationSource: (source) => {
-      if (source === 'canonical_subject') queueMicrotask(moveToCanonical)
-    },
-  })
-  current = legacy
   function channelOf(cloud: KidsLessonDraftCloud, tool: LessonTool): LessonDraftChannel {
     const channel = tool === 'molda' ? cloud.molda : cloud[tool]
     if (!channel) throw new Error('A ferramenta não guarda rascunho da aula.')
     return channel
   }
-  function moveToCanonical() {
-    if (moved) return
-    moved = true
-    const next =
-      input.canonical?.() ??
-      createCanonicalSubjectLessonDraftCloud({
-        lessonId: input.lessonId,
-        viewerId: input.viewerId,
-        audience,
-        ...(input.fetch ? { fetch: input.fetch } : {}),
-        ...(input.marks ? { marks: input.marks } : {}),
-      })
-    for (const tool of LESSON_TOOLS) {
-      const before = channelOf(legacy, tool)
-      for (const [blockId, args] of producers[tool]) {
-        const state = before.getState(blockId)
-        // Só o que ainda não chegou à conta passa: o resto já está guardado.
-        if (state.status !== 'saved' && state.status !== 'idle')
-          channelOf(next, tool).enqueue(...args)
-      }
-    }
-    current = next
+  const current = () => make(side)
+  function pending(cloud: KidsLessonDraftCloud, tool: LessonTool, blockId: string) {
+    const status = channelOf(cloud, tool).getState(blockId).status
+    return status !== 'saved' && status !== 'idle'
+  }
+  function moveTo(target: 'legacy' | 'canonical') {
+    if (target === side) return
+    const before = current()
+    side = target
+    moves += 1
+    const next = current()
+    // Só o que ainda não chegou à conta passa: o resto já está guardado.
+    for (const tool of LESSON_TOOLS)
+      for (const [blockId, args] of producers[tool])
+        if (pending(before, tool, blockId)) channelOf(next, tool).enqueue(...args)
     for (const [listener, subscriptions] of listeners)
       for (const tool of LESSON_TOOLS) subscriptions.push(channelOf(next, tool).subscribe(listener))
     for (const listener of listeners.keys()) listener()
-    void legacy.dispose()
   }
   const proxy = (tool: LessonTool): LessonDraftChannel => ({
     get supported() {
-      return channelOf(current, tool).supported
+      return channelOf(current(), tool).supported
     },
-    mark: (blockId) => channelOf(current, tool).mark(blockId),
-    setMark: (blockId, mark) => channelOf(current, tool).setMark(blockId, mark),
-    peek: (blockId, options) => channelOf(current, tool).peek(blockId, options),
+    mark: (blockId) => channelOf(current(), tool).mark(blockId),
+    setMark: (blockId, mark) => channelOf(current(), tool).setMark(blockId, mark),
+    async peek(blockId, options) {
+      const seen = moves
+      try {
+        const remote = await channelOf(current(), tool).peek(blockId, options)
+        // A leitura V1 disse que a fonte virou: lê de novo no transporte novo.
+        if (moves === seen) return remote
+      } catch (error) {
+        // A leitura recusada que diz a fonte: espera a troca e lê de novo no lado novo.
+        await Promise.resolve()
+        if (moves === seen) throw error
+      }
+      return channelOf(current(), tool).peek(blockId, options)
+    },
     enqueue(...args) {
       producers[tool].set(args[0], args)
-      channelOf(current, tool).enqueue(...args)
+      channelOf(current(), tool).enqueue(...args)
     },
-    flush: (timeoutMs) => channelOf(current, tool).flush(timeoutMs),
-    confirm: (blockId, timeoutMs) => channelOf(current, tool).confirm(blockId, timeoutMs),
-    getState: (blockId) => channelOf(current, tool).getState(blockId),
+    flush: (timeoutMs) => channelOf(current(), tool).flush(timeoutMs),
+    confirm: (blockId, timeoutMs) => channelOf(current(), tool).confirm(blockId, timeoutMs),
+    getState: (blockId) => channelOf(current(), tool).getState(blockId),
     subscribe(listener) {
       const subscriptions = listeners.get(listener) ?? []
       listeners.set(listener, subscriptions)
-      subscriptions.push(channelOf(current, tool).subscribe(listener))
+      subscriptions.push(channelOf(current(), tool).subscribe(listener))
       return () => {
         for (const unsubscribe of listeners.get(listener) ?? []) unsubscribe()
         listeners.delete(listener)
@@ -358,48 +392,78 @@ export function createMigratingLessonDraftCloud(
     pinta,
     molda,
     ...createLessonDraftCoordinator({ studio, pinta, molda }),
-    flushAll: (timeoutMs) => current.flushAll(timeoutMs),
+    flushAll: (timeoutMs) => current().flushAll(timeoutMs),
+    unsaved: () =>
+      LESSON_TOOLS.some((tool) =>
+        [...producers[tool].keys()].some((blockId) => pending(current(), tool, blockId)),
+      ),
+    follow(source) {
+      if (source === 'canonical') moveTo('canonical')
+      else moveTo('legacy')
+    },
     async dispose() {
-      await current.dispose()
-      if (current !== legacy) await legacy.dispose()
+      await Promise.all(Object.values(inners).map((inner) => inner?.dispose()))
     },
   }
 }
 
-/** Uma nuvem da pausa por sujeito e aula, fora do React (StrictMode e troca de página). */
-export function migratingLessonDraftCloudFor(input: {
+/** A nuvem da pausa (`migrating`): a nuvem que segue a fonte, começando no V1. */
+export function createMigratingLessonDraftCloud(
+  input: SubjectLessonDraftInput & {
+    legacy?: () => KidsLessonDraftCloud
+    canonical?: () => KidsLessonDraftCloud
+  },
+): SubjectLessonDraftCloud {
+  return createSubjectLessonDraftCloud({ ...input, source: 'migrating' })
+}
+
+/**
+ * Uma coleção por SUJEITO, como a nuvem V1 (`lessonDraftCloudFor`), com uma nuvem por aula (o
+ * endereço canônico leva a aula). Trocar de sujeito descarta as do anterior. Trocar de aula nunca
+ * descarta uma nuvem com trabalho por guardar (a pausa continua esperando e sobe depois); só as já
+ * guardadas saem.
+ */
+export function subjectLessonDraftCloudFor(input: {
   lessonId: string
   viewerId: string
   audience?: 'kids' | 'adult'
-}): KidsLessonDraftCloud {
-  const KEY = Symbol.for('sz.migrating-lesson-drafts')
-  const store = globalThis as unknown as Record<symbol, Map<string, KidsLessonDraftCloud>>
-  store[KEY] ??= new Map()
-  const clouds = store[KEY],
-    id = `${input.audience ?? 'kids'}:${input.viewerId}:${input.lessonId}`
-  for (const [other, old] of clouds) {
-    if (other === id) continue
-    clouds.delete(other)
-    void old.dispose()
+  source: Exclude<CreationSource, 'legacy'>
+}): SubjectLessonDraftCloud {
+  const KEY = Symbol.for('sz.subject-lesson-drafts')
+  const store = globalThis as unknown as Record<
+    symbol,
+    { subject: string; clouds: Map<string, SubjectLessonDraftCloud> } | undefined
+  >
+  const subject = `${input.audience ?? 'kids'}:${input.viewerId}`
+  let current = store[KEY]
+  if (current?.subject !== subject) {
+    for (const old of current?.clouds.values() ?? []) void old.dispose()
+    current = { subject, clouds: new Map() }
+    store[KEY] = current
   }
-  let cloud = clouds.get(id)
-  if (!cloud) {
-    cloud = createMigratingLessonDraftCloud(input)
-    clouds.set(id, cloud)
+  for (const [lessonId, cloud] of current.clouds) {
+    if (lessonId === input.lessonId || cloud.unsaved()) continue
+    current.clouds.delete(lessonId)
+    void cloud.dispose()
+  }
+  let cloud = current.clouds.get(input.lessonId)
+  if (cloud) cloud.follow(input.source)
+  else {
+    cloud = createSubjectLessonDraftCloud(input)
+    current.clouds.set(input.lessonId, cloud)
   }
   return cloud
 }
 
 /**
  * A fábrica dos rascunhos da aula da família e do adulto, pela fonte que a leitura da aula disse:
- * `canonical` (o transporte de todo sujeito), `migrating` (a nuvem da pausa) ou `legacy` (a nuvem
- * V1 de sempre, `lessonDraftCloudFor`). O perfil da escola segue nos transportes dele (C3b).
+ * `canonical` e `migrating` (a nuvem que segue a fonte) ou `legacy` (a nuvem V1 de sempre,
+ * `lessonDraftCloudFor`). O perfil da escola segue nos transportes dele (C3b).
  */
 export function lessonDraftCloudForSource(
   source: CreationSource,
   input: { lessonId: string; viewerId: string; audience?: 'kids' | 'adult' },
 ): KidsLessonDraftCloud {
-  if (source === 'canonical') return canonicalSubjectLessonDraftCloudFor(input)
-  if (source === 'migrating') return migratingLessonDraftCloudFor(input)
-  return lessonDraftCloudFor(input.viewerId, input.audience ?? 'kids')
+  if (source === 'legacy') return lessonDraftCloudFor(input.viewerId, input.audience ?? 'kids')
+  return subjectLessonDraftCloudFor({ ...input, source })
 }

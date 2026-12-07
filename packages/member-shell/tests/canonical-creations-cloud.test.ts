@@ -507,3 +507,41 @@ describe('os editores pela fonte da página', () => {
     }
   })
 })
+
+describe('as leituras também seguem a fonte (a volta ao V1)', () => {
+  test('a lista e a baixa canônicas recusadas com `legacy` voltam ao fio V1 e leem de novo', async () => {
+    const server = fakeServer('legacy')
+    const cloud = molda('canonical', server)
+    const listed = await cloud.list()
+    expect(listed[0]?.revision).toBe(4)
+    expect(server.calls.map((call) => call.url)).toEqual([
+      '/api/criacoes/livres/molda',
+      '/api/creations/molda',
+    ])
+    expect((await cloud.peek('pedra'))?.summary.revision).toBe(4)
+    expect(server.calls.at(-1)?.url).toBe('/api/creations/molda/pedra/download')
+    cloud.dispose()
+  })
+
+  test('sem a indicação, a recusa da leitura segue como erro (a nuvem V1 de sempre não troca)', async () => {
+    const seen: string[] = []
+    const cloud = createCreationsCloud({
+      tool: 'molda',
+      fetch: async (input) => {
+        seen.push(String(input))
+        return json(409, { error: { code: 'CREATION_REOPEN_REQUIRED' } })
+      },
+      idleMs: 0,
+      wait: noWait,
+    })
+    let failed: unknown = null
+    try {
+      await cloud.list()
+    } catch (error) {
+      failed = error
+    }
+    expect((failed as { code?: string }).code).toBe('CREATION_REOPEN_REQUIRED')
+    expect(seen).toEqual(['/api/creations/molda'])
+    cloud.dispose()
+  })
+})

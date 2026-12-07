@@ -860,10 +860,24 @@ export function createCreationsCloud(options: {
    * acabou. Só a nuvem da fábrica (com os dois fios) segue a indicação.
    */
   function observeSource(indicated: unknown): boolean {
+    if (indicated === 'canonical_subject') options.onCreationSource?.('canonical_subject')
     if (!wires) return false
     if (indicated === 'canonical_subject') return switchWire('canonical')
     markMigrating(indicated === 'migrating')
     return false
+  }
+  /**
+   * Virada, lote V6 (revisão): uma leitura recusada com `CREATION_REOPEN_REQUIRED` que diz a fonte
+   * também troca o fio (a volta ao V1 depois de uma desativação, e o V1 que já virou). `true`: leia
+   * de novo pelo fio novo. Sem os dois fios, nada muda. Avisa quem montou a nuvem (o rascunho da
+   * aula).
+   */
+  function followRefusal(error: unknown): boolean {
+    const err = error as CloudError | null
+    const hint = err?.details?.creationSource
+    if (err?.status !== 409 || err.code !== 'CREATION_REOPEN_REQUIRED' || !hint) return false
+    options.onCreationSource?.(hint)
+    return switchWire(hint === 'canonical_subject' ? 'canonical' : 'legacy')
   }
   function markMigrating(on: boolean): void {
     if (on) {
@@ -880,7 +894,14 @@ export function createCreationsCloud(options: {
     let cursor: string | null = null
     for (let page = 0; page < 100; page += 1) {
       const path: string = cursor ? `?cursor=${encodeURIComponent(cursor)}` : ''
-      const body: CloudListPage = await listPage(path, page, options)
+      let body: CloudListPage
+      try {
+        body = await listPage(path, page, options)
+      } catch (error) {
+        // A leitura recusada que diz a fonte: a lista recomeça pelo fio indicado.
+        if (followRefusal(error)) return list(options)
+        throw error
+      }
       // A lista V1 disse que as criações moram no canônico: o que ela trouxe não vale, a lista
       // recomeça no fio canônico.
       if (observeSource(body.creationSource)) return list(options)
@@ -1317,6 +1338,7 @@ export function createCreationsCloud(options: {
       return ticket
     } catch (error) {
       if ((error as CloudError).status === 404) return null
+      if (followRefusal(error)) return fetchTicket(itemId, options)
       throw error
     }
   }
@@ -1339,12 +1361,18 @@ export function createCreationsCloud(options: {
     }
   }
 
-  async function readPalette(options?: { signal?: AbortSignal }) {
+  async function readPalette(options?: {
+    signal?: AbortSignal
+  }): Promise<{ head: PintaPaletteHead; download: CloudDownload | null }> {
     const response = await request(
       `/${PINTA_PALETTE_LIBRARY_ITEM_ID}${wire.suffix.download}?paletteWrite=${PINTA_PALETTE_WRITE_PROTOCOL}`,
       { signal: options?.signal, cache: 'no-store' },
     )
-    if (!response.ok && response.status !== 404) throw await readError(response)
+    if (!response.ok && response.status !== 404) {
+      const error = await readError(response)
+      if (followRefusal(error)) return readPalette(options)
+      throw error
+    }
     const ticket = (await response.json()) as DownloadTicket & { paletteHead?: unknown }
     const head = PintaPaletteHeadSchema.parse(ticket.paletteHead)
     if (response.status === 404 && !head.exists) return { head, download: null }

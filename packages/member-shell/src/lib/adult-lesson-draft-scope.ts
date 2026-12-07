@@ -1,9 +1,8 @@
-import { type CreationSource, createMigratingLessonDraftCloud } from './canonical-creations-cloud'
+import { type CreationSource, createSubjectLessonDraftCloud } from './canonical-creations-cloud'
 import type { FetchLike } from './creations-cloud'
 import { createStoredSyncedMarks, type SyncedMarks } from './creations-sync'
 import type { LessonDraftChannel, LessonDraftRemote } from './lesson-draft-cloud'
 import { createLessonDraftCloud, type KidsLessonDraftCloud } from './lesson-draft-transport'
-import { createCanonicalSubjectLessonDraftCloud } from './school-lesson-draft-transport'
 
 function changed(): never {
   throw Object.assign(new Error('A sessão mudou. Abra esta aula novamente.'), {
@@ -70,16 +69,15 @@ export function createAdultLessonDraftScope(options: {
         fetch: sourceFetch,
         marks: scopedMarks,
       })
-    : options.source === 'canonical'
-      ? createCanonicalSubjectLessonDraftCloud(subject)
-      : options.source === 'migrating'
-        ? createMigratingLessonDraftCloud(subject)
-        : createLessonDraftCloud({
-            viewerId: options.viewerId,
-            audience: 'adult',
-            fetch: sourceFetch,
-            marks: scopedMarks,
-          })
+    : options.source === 'canonical' || options.source === 'migrating'
+      ? // Lote V6 (revisão): a nuvem que segue a fonte, nos dois sentidos.
+        createSubjectLessonDraftCloud({ ...subject, source: options.source })
+      : createLessonDraftCloud({
+          viewerId: options.viewerId,
+          audience: 'adult',
+          fetch: sourceFetch,
+          marks: scopedMarks,
+        })
   const remote = (value: LessonDraftRemote): LessonDraftRemote => ({
     ...value,
     async load(assets) {
