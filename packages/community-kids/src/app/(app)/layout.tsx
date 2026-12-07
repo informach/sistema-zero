@@ -2,11 +2,6 @@ import type { CreativeToolId } from '@sistemazero/core/journey'
 import { PintaAccountSession } from '@sistemazero/member-shell/components/creator/pinta-account-session'
 import { ImpersonationBanner } from '@sistemazero/member-shell/components/impersonation-banner'
 import { AcessoSchema } from '@sistemazero/member-shell/lib/arquipelago-contracts'
-import {
-  isKidsStaffPreview,
-  kidsJourneyAccess,
-} from '@sistemazero/member-shell/lib/kids-journey-access'
-import { hasTool, learnerTools } from '@sistemazero/member-shell/lib/learner-tools'
 import { redirect } from 'next/navigation'
 import { cache, Suspense } from 'react'
 import { AppSidebar } from '@/components/kids/app-sidebar'
@@ -31,7 +26,7 @@ import { familiaHref } from '@/server/familia-url'
 import { getMyWallsReadonly } from '@/server/hub'
 import {
   ageBandsReadonly,
-  checkMoldaAccessReadonly,
+  bandTracksReadonly,
   checkStudioAccessReadonly,
   getAvatarReadonly,
   getGamificationReadonly,
@@ -162,8 +157,9 @@ async function TopbarChrome({ session }: { session: Session }) {
 }
 
 /**
- * Vigia as duas conquistas que chegam pelo servidor: **subir de nível** (rank) e **ganhar
- * ferramenta** no Estúdio (as gavetas que os cursos liberam). Só em sessão de PERFIL (kids).
+ * Vigia as conquistas que chegam pelo servidor: a **faixa nova**, a **trilha completa** e o
+ * **desafio** feito (trilhas por faixa, U1), e as **ferramentas** novas do Estúdio (as gavetas que
+ * os cursos liberam). Só em sessão de PERFIL (kids).
  * A gamificação vem deduplicada (mesma chave `{withRanking:true}` da chrome → 1 ida ao
  * gateway) e o watcher CLIENTE compara com o último visto (localStorage) e comemora.
  *
@@ -178,34 +174,30 @@ async function TopbarChrome({ session }: { session: Session }) {
  */
 async function CelebrationChrome({ session }: { session: Session }) {
   if (!session.activeProfile) return null
-  const [gam, studioRes] = await Promise.all([
+  const [gam, studioRes, view, catalog] = await Promise.all([
     getGamificationReadonly({ withRanking: true }),
     checkStudioAccessReadonly().catch(() => null),
+    // As trilhas e as faixas (cacheadas por request): os nomes nas festas das trilhas.
+    bandTracksReadonly().catch(() => null),
+    ageBandsReadonly().catch(() => null),
   ])
-  const access = kidsJourneyAccess(gam.status === 200 ? gam.body : null)
-  const journey = access && !isKidsStaffPreview(access) ? access : null
-  const toolsRevision = gam.status === 200 ? (gam.body?.studioUnlockRevision ?? null) : null
+  const gamification = gam.status === 200 ? (gam.body ?? null) : null
   const studioAccess = studioRes?.body?.access?.['estudio-completo']
   const ownsStudio =
     studioRes?.status === 200 && typeof studioAccess === 'boolean' ? studioAccess : null
-  // Só pergunta pelo Molda de quem o tem nas ferramentas da faixa (a equipe não comemora).
-  const tools = learnerTools(gam.status === 200 ? gam.body : null)
-  const moldaRes =
-    tools && tools.catalog === 'earned' && hasTool(tools, 'molda')
-      ? await checkMoldaAccessReadonly().catch(() => null)
-      : null
-  const ownsMolda =
-    moldaRes?.status === 200 && typeof moldaRes.body?.access?.molda === 'boolean'
-      ? moldaRes.body.access.molda
-      : null
   return (
     <CelebrationWatcher
       key={session.id}
-      journey={journey}
-      toolsRevision={toolsRevision}
-      ownsStudio={ownsStudio}
-      ownsMolda={ownsMolda}
       profileKey={session.id}
+      name={session.activeProfile.name ?? null}
+      toolsRevision={gamification?.studioUnlockRevision ?? null}
+      ownsStudio={ownsStudio}
+      bandCelebration={gamification?.bandCelebration ?? null}
+      trackRewards={gamification?.trackRewards}
+      badges={gamification?.badges}
+      view={view}
+      catalog={catalog}
+      rankingShown={rankingShownFor(gamification)}
     />
   )
 }
@@ -291,7 +283,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
             </div>
           </div>
         </FocusModeProvider>
-        {/* Comemoração de subida de nível (rank) — fora da chrome, sem fallback visível. */}
+        {/* As festas da faixa nova, das trilhas e das ferramentas — fora da chrome, sem fallback. */}
         <Suspense fallback={null}>
           <CelebrationChrome session={session} />
         </Suspense>
