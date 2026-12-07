@@ -181,10 +181,9 @@ describe('os blocos da aula (C7)', () => {
       allowed: (type) =>
         isPaletteBlockAllowed(type, { level: 'avancado-3d', revealed: false, allowBlocks }),
     })
-    expect(toolbox.contents.map((c) => c.name)).toEqual([
-      CENA_DRAWERS[0]?.name,
-      CENA_DRAWERS[1]?.name,
-    ])
+    expect(toolbox.contents.map((c) => c.name)).toEqual(
+      CENA_DRAWERS.slice(0, 2).map((drawer) => drawer.name),
+    )
     const types = toolbox.contents.flatMap((c) =>
       c.contents.map((entry) => ('type' in entry ? entry.type : '')),
     )
