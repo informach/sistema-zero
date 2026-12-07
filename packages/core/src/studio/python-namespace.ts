@@ -64,6 +64,7 @@ type Module = {
   state: 'initializing' | 'ready'
   facts: StudioPythonBindings | null
   history: Map<string, Set<string>>
+  importedValues: Map<string, Map<string, StudioPythonNamespaceValue>>
 }
 const unknown = (): StudioPythonNamespaceValue => ({ kind: 'unknown' })
 const cloneValue = (value: StudioPythonNamespaceValue): StudioPythonNamespaceValue => ({ ...value })
@@ -178,6 +179,14 @@ export function prepareStudioPythonNamespace(input: {
       storage: { module: module.id, file: module.file, name, binding, event },
       value,
     })
+    if (value.kind === 'module' || value.kind === 'external') {
+      let values = module.importedValues.get(name)
+      if (!values) {
+        values = new Map()
+        module.importedValues.set(name, values)
+      }
+      values.set(JSON.stringify(value), cloneValue(value))
+    }
     if (value.kind === 'module') {
       let history = module.history.get(name)
       if (!history) {
@@ -187,10 +196,16 @@ export function prepareStudioPythonNamespace(input: {
       history.add(value.module)
     }
   }
-  const make = (value: Omit<Module, 'slots' | 'history' | 'state'>) => {
+  const make = (value: Omit<Module, 'slots' | 'history' | 'importedValues' | 'state'>) => {
     spend()
     if (modules.size >= maxModules) throw new ProjectStructureAnalysisLimitError()
-    const module: Module = { ...value, slots: new Map(), history: new Map(), state: 'initializing' }
+    const module: Module = {
+      ...value,
+      slots: new Map(),
+      history: new Map(),
+      importedValues: new Map(),
+      state: 'initializing',
+    }
     modules.set(module.id, module)
     return module
   }
@@ -491,6 +506,62 @@ export function prepareStudioPythonNamespace(input: {
   project('__main__', entrypoint, entrypoint.slice(0, -3), 'module')
   for (const module of sourceModules)
     for (const path of module.facts?.namespace?.mutations ?? []) invalidate(module, path)
+  const importState = (
+    value: StudioPythonNamespaceValue,
+    path: readonly string[],
+    write: boolean,
+  ) => {
+    spend(path.length + 1)
+    let name: string, member: string | undefined
+    if (value.kind === 'module') {
+      const owner = modules.get(value.module) ?? unresolved()
+      if (path.some((part) => ['__path__', '__package__', '__spec__', '__loader__'].includes(part)))
+        unresolved()
+      if (owner.source !== 'sdk') return
+      name = owner.id
+      member = path[0]
+    } else if (value.kind === 'external') {
+      name = value.module
+      member = value.name
+    } else return
+    if (
+      name.split('.')[0] === 'importlib' ||
+      (name === 'sys' &&
+        member !== undefined &&
+        ['path', 'modules', 'meta_path', 'path_hooks', 'path_importer_cache'].includes(member)) ||
+      (name === 'builtins' &&
+        (write ||
+          (member !== undefined &&
+            [
+              '__import__',
+              'exec',
+              'eval',
+              'globals',
+              'locals',
+              'vars',
+              'setattr',
+              'delattr',
+              'compile',
+            ].includes(member))))
+    )
+      unresolved()
+  }
+  for (const module of sourceModules) {
+    const roots = new Map(
+      module.facts?.symbols
+        .filter((symbol) => symbol.scope === 's0')
+        .map((symbol) => [symbol.id, symbol.name]),
+    )
+    for (const call of module.facts?.calls ?? []) {
+      const name = call.binding === null ? undefined : roots.get(call.binding)
+      if (name)
+        for (const value of module.importedValues.get(name)?.values() ?? [])
+          importState(value, call.path, false)
+    }
+    for (const path of module.facts?.namespace?.mutations ?? [])
+      for (const value of module.importedValues.get(path[0] ?? '')?.values() ?? [])
+        importState(value, path.slice(1), true)
+  }
   // Resolve only fixed, already-reached records from here onward.
   return {
     modules: () =>

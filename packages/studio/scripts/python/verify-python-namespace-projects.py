@@ -167,6 +167,10 @@ case("sdk-explicit-empty-all-with-opaque-members",{"main.py":"from atlas import 
 case("sdk-main-injection-before-author-override",{"main.py":"saved=Actor\nActor=7\n"},[probe("saved","hero",args=["hero"],origin={"kind":"external","module":"actors","name":"Actor"}),probe("Actor",7,origin=origin("__main__","main.py","Actor"))],sdk_sources={"actors.py":"def Actor(name): return name\n"},modules=[sdk_module("actors",["Actor"])],main_globals=[{"name":"Actor","target":{"module":"actors","member":"Actor"}}])
 case("builtin-alias-before-module-shadow",{"main.py":"size=len\nlen=7\n"},[probe("size",2,args=[[1,2]],origin={"kind":"external","module":"builtins","name":"len"}),probe("len",7)],modules=[sdk_module("builtins",["len"],preloaded=True)],builtins=[{"name":"len","target":{"module":"builtins","member":"len"}}])
 
+case("root-sdk-alias-cannot-hide-import-state-change",{"main.py":"import sys\nhandle=sys\nhandle.path.append('unused-path')\nvalue=1\n"},[],modules=[sdk_module("sys",["path"],preloaded=True)],error=True)
+case("root-imported-builtin-alias-cannot-hide-exec",{"main.py":"from builtins import exec as run\nexecute=run\nexecute('value=1')\n"},[],modules=[sdk_module("builtins",["exec"],preloaded=True)],error=True)
+case("project-package-path-mutation-is-inconclusive",{"main.py":"import package as p\np.__path__.append('unused-path')\n","package/__init__.py":"value=1\n"},[],error=True)
+
 assert len(CASES)>=45
 pathlib.Path("python-namespace-project-fixtures.json").write_text(json.dumps(CASES,ensure_ascii=True,separators=(",",":")),encoding="utf-8")
 print(json.dumps({"nativeNamespaceProjects":len(CASES),"actualIsolatedLearnerExecutions":sum("observations" in value for value in CASES),"reports":sum("bindings" in file for value in CASES for file in value["input"]["files"])}))

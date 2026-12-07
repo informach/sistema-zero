@@ -114,12 +114,14 @@ test('compiler capability and original execution SDK pin are independent require
 test('only declared imports are reached; lookup cannot load an unused source or execute a stub', () => {
   const old = graph()
   delete old.namespace
+  const oldStub = graph()
+  delete oldStub.namespace
   const projected = prepareStudioPythonNamespace({
     ...input(),
     files: [
       ...input().files,
       { path: 'unused.py', bindings: old },
-      { path: 'stub.pyi', bindings: old },
+      { path: 'stub.pyi', bindings: oldStub },
       { path: 'assets/image.png' },
     ],
     directories: ['empty'],
