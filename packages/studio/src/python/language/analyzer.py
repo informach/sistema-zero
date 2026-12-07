@@ -873,7 +873,8 @@ class PythonBindingEvidence:
                 if binding and symbols[binding]["scope"] == self.root: unstable.add(binding)
             if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name == "__getattr__" and self.node_bindings.get(id(node)) == (root.get("__getattr__") or {}).get("id"):
                 issues.add("dynamic-namespace")
-            if isinstance(node, ast.Name) and node.id == "__all__": all_nodes.append(node)
+            if isinstance(node, ast.Name) and node.id == "__all__" and root.get("__all__") and self.node_bindings.get(id(node)) == root["__all__"]["id"]:
+                all_nodes.append(node)
             if isinstance(node, (ast.Attribute, ast.Subscript)) and isinstance(node.ctx, (ast.Store, ast.Del)):
                 target = node.value if isinstance(node, ast.Subscript) else node
                 path = access(target)

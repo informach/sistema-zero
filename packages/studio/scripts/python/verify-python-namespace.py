@@ -65,6 +65,17 @@ class NamespaceEvidence(unittest.TestCase):
                 self.assertEqual(facts["all"], expected)
                 self.assertNotIn("dynamic-exports", facts["issues"])
 
+    def test_local_same_named_export_list_does_not_change_module_exports(self):
+        _graph, facts = self.facts("__all__=['work']\ndef work():\n    __all__=['other']\n    __all__.append('local')\n    return __all__\n")
+        self.assertEqual(facts["all"], ["work"])
+        self.assertNotIn("dynamic-exports", facts["issues"])
+
+    def test_nested_import_occurrences_are_not_public_import_events(self):
+        graph, facts = self.facts("def work():\n    import math as local\nimport helpers as model\n")
+        self.assertEqual([event["index"] for event in facts["events"] if event["kind"] == "import"], [1])
+        self.assertNotEqual(graph["imports"][0]["scope"], "s0")
+        self.assertEqual(graph["imports"][1]["scope"], "s0")
+
     def test_computed_and_mutable_exports_are_inconclusive(self):
         for source in ["__all__=build()", "__all__=['x']; __all__.append('y')", "__all__=['x']; alias=__all__", "__all__=['x']; __all__[0]='y'", "__all__=['K']", "__all__=['not.an.identifier']"]:
             with self.subTest(source=source):
