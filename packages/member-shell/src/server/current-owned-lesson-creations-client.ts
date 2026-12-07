@@ -30,7 +30,13 @@ export class CurrentOwnedLessonClientError extends Error {
   constructor(
     readonly status: number,
     readonly code: string,
-    readonly details?: { currentRevision?: number; requiredVersion?: number; hashes?: string[] },
+    readonly details?: {
+      currentRevision?: number
+      requiredVersion?: number
+      hashes?: string[]
+      /** Virada, lote V6: de onde veio a recusa de reabrir (a nuvem troca de transporte). */
+      creationSource?: 'canonical_subject' | 'legacy'
+    },
     /** Virada, lote V1: o `retry-after` do 503 da fonte das criações pausada. */
     readonly retryAfter?: string,
   ) {
@@ -53,6 +59,7 @@ const failure = z.object({
         .array(z.string().regex(/^[a-f0-9]{64}$/))
         .max(128)
         .optional(),
+      creationSource: z.enum(['canonical_subject', 'legacy']).optional(),
     })
     .optional(),
 })
