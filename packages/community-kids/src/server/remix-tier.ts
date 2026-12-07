@@ -3,8 +3,10 @@ import { learnerTools } from '@sistemazero/member-shell/lib/learner-tools'
 import { pythonRemixCapabilities } from '@sistemazero/member-shell/lib/studio-python-remix'
 import type { StudioTier } from '@sistemazero/member-shell/lib/studio-tier'
 import { studioTierFromTools } from '@sistemazero/member-shell/server/studio-unlocks'
-import type { RemixTier } from '@/components/kids/kids-space-view-client'
+import { bandName } from '@/lib/band-tracks'
+import type { RemixTier } from '@/lib/remix-lock'
 import {
+  ageBandsReadonly,
   checkStudioAccessReadonly,
   getGamificationReadonly,
   getStudioUnlocksReadonly,
@@ -17,7 +19,7 @@ import {
  * qualquer leitura só esconde o botão (`null`), porque o produto é vendido à parte.
  */
 export async function loadRemixTier(): Promise<RemixTier | null> {
-  const [studioRes, gamRes, unlocksRes, python] = await Promise.all([
+  const [studioRes, gamRes, unlocksRes, python, catalog] = await Promise.all([
     checkStudioAccessReadonly().catch(() => null),
     getGamificationReadonly({ withRanking: true }).catch(() => null),
     // Paleta do CURRÍCULO: com ela o remix pergunta "o que você conquistou cobre este
@@ -26,6 +28,8 @@ export async function loadRemixTier(): Promise<RemixTier | null> {
     studioFreeOptionsReadonly()
       .then((response) => (response.status === 200 ? pythonRemixCapabilities(response.body) : []))
       .catch(() => []),
+    // Os nomes das faixas (o "na faixa Arquiteto" do cadeado).
+    ageBandsReadonly().catch(() => null),
   ])
   const ownsStudio =
     studioRes?.status === 200 && studioRes.body?.access?.['estudio-completo'] === true
@@ -33,8 +37,10 @@ export async function loadRemixTier(): Promise<RemixTier | null> {
   // conquistado, o botão importaria um projeto que ela nem consegue abrir. Ferramentas ou blocos
   // indisponíveis → sem tier → botão some. A equipe (`catalog: 'all'`) não precisa dos blocos.
   let tier: StudioTier | null = null
+  const tools = learnerTools(gamRes?.status === 200 ? gamRes.body : null)
+  // A faixa em que o código (o Estúdio Pro) chega, para o cadeado do jogo feito com código.
+  const codeBand = tools?.upcoming.find((step) => step.adds.includes('pro'))?.band ?? null
   if (ownsStudio) {
-    const tools = learnerTools(gamRes?.status === 200 ? gamRes.body : null)
     const unlockedBlocks = unlocksRes?.status === 200 ? (unlocksRes.body?.blocks ?? null) : null
     if (tools && (unlockedBlocks !== null || tools.catalog === 'all'))
       tier = studioTierFromTools(tools, unlockedBlocks ?? [])
@@ -45,6 +51,7 @@ export async function loadRemixTier(): Promise<RemixTier | null> {
         javascript: tier.allowBlocks === undefined || tier.allowBlocks.length > 0,
         allowedExtensions: [...tier.allowedExtensions],
         python,
+        codeBandName: codeBand ? bandName(codeBand, catalog) : null,
       }
     : null
 }

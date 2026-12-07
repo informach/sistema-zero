@@ -104,7 +104,7 @@ function contentProps(): KidsSpaceContentProps {
       onReport: noop,
       authorLabel: () => 'Colega',
       onRemix: null,
-      remixLockFor: () => false,
+      remixLockFor: () => null,
       canReply: true,
     },
     composer: {
@@ -342,18 +342,44 @@ describe('KidsSpaceContent — comportamento do boundary de apresentação', () 
       <KidsSpaceContent
         {...props}
         context={{ ...props.context, isWall: true }}
-        discussion={{ ...props.discussion, thread: showcase, onRemix, remixLockFor: () => true }}
+        discussion={{
+          ...props.discussion,
+          thread: showcase,
+          onRemix,
+          remixLockFor: () => ({ bandName: null }),
+        }}
       />,
     )
 
-    // O nome acessível diz que está trancado (o cadeado é só ícone) e por quê. As ferramentas
-    // vêm dos cursos, não de um nível: o selo não promete "no nível X".
+    // O nome acessível diz que está trancado (o cadeado é só ícone) e por quê, sem prometer nível.
     const botao = screen.getByRole('button', {
-      name: 'Fazer a minha versão (trancado: conclua mais cursos para ter as ferramentas deste jogo)',
+      name: 'Fazer a minha versão (trancado: as ferramentas deste jogo chegam nas trilhas)',
     })
     expect(screen.queryByText(/no nível/)).toBeNull()
     fireEvent.click(botao)
     expect(onRemix).toHaveBeenCalledWith(showcase)
+  })
+
+  test('jogo feito com código: o cadeado diz a faixa em que o código chega (prancha GK-Mural)', () => {
+    const props = contentProps()
+    const showcase = { ...thread, isShowcase: true, playId: 'play-1' }
+    render(
+      <KidsSpaceContent
+        {...props}
+        context={{ ...props.context, isWall: true }}
+        discussion={{
+          ...props.discussion,
+          thread: showcase,
+          onRemix: mock(() => {}),
+          remixLockFor: () => ({ bandName: 'Arquiteto' }),
+        }}
+      />,
+    )
+    expect(
+      screen.getByRole('button', {
+        name: 'Fazer a minha versão · na faixa Arquiteto (trancado: o código deste jogo chega nessa faixa)',
+      }),
+    ).toBeTruthy()
   })
 
   test('visitante do Mural pode ver e jogar, sem controles sociais ou de cópia', () => {

@@ -1,22 +1,15 @@
 'use client'
 
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
-import {
-  remixRequirementFromSnapshot,
-  type StudioRemixCapability,
-  studioRemixCovered,
-} from '@sistemazero/member-shell/lib/studio-tier'
+import { remixRequirementFromSnapshot } from '@sistemazero/member-shell/lib/studio-tier'
 import { useRouter } from 'next/navigation'
 import { useCallback, useLayoutEffect, useMemo, useRef } from 'react'
 import { toast } from 'sonner'
 import { apiGet, apiSend } from '@/lib/api'
+import { type RemixTier, remixLockMessage, remixLockOf } from '@/lib/remix-lock'
 import type { HubThreadView } from '@/lib/types'
 
 const enc = encodeURIComponent
-
-/** As ferramentas vêm das aventuras concluídas: o recado aponta para elas, nunca para um nível. */
-const REMIX_BLOCKED_MESSAGE =
-  'Esse jogo usa ferramentas que você ainda vai conquistar nos cursos. 🚀'
 
 /** Owns remix admission, retirement and persistence for the current Kids viewer. */
 export function useKidsStudioRemix({
@@ -27,7 +20,7 @@ export function useKidsStudioRemix({
 }: {
   viewerId: string
   slug: string
-  remixTier: StudioRemixCapability | null
+  remixTier: RemixTier | null
   canRemix: boolean
 }) {
   const router = useRouter()
@@ -77,8 +70,9 @@ export function useKidsStudioRemix({
       const isCurrent = () => currentRemixOwner.current === authority && !signal.aborted
       try {
         // Selo do post já diz que falta ferramenta → recado gentil sem nem baixar o jogo.
-        if (remixTier && t.studioMeta && !studioRemixCovered(remixTier, t.studioMeta)) {
-          toast.info(REMIX_BLOCKED_MESSAGE)
+        const lock = remixTier && t.studioMeta ? remixLockOf(remixTier, t.studioMeta) : null
+        if (lock) {
+          toast.info(remixLockMessage(lock))
           return
         }
         const res = await fetch(`/api/studio/play/${enc(t.playId)}`, { signal, cache: 'no-store' })
@@ -89,8 +83,9 @@ export function useKidsStudioRemix({
         // ferramentas REAIS do snapshot precisam caber no degrau — senão o projeto
         // importado nem abriria no Estúdio (trava de conquista) e viraria beco sem saída.
         const requirement = remixRequirementFromSnapshot(snapshot)
-        if (remixTier && !studioRemixCovered(remixTier, requirement)) {
-          toast.info(REMIX_BLOCKED_MESSAGE)
+        const realLock = remixTier ? remixLockOf(remixTier, requirement) : null
+        if (realLock) {
+          toast.info(remixLockMessage(realLock))
           return
         }
         if (requirement.programmingLanguage === 'python') {

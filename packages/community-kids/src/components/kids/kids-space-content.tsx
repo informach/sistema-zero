@@ -10,6 +10,7 @@ import { Dialog } from '@sistemazero/ui/dialog'
 import { Textarea } from '@sistemazero/ui/textarea'
 import { Bot, ChevronRight, MessageCircle, Plus, Send } from 'lucide-react'
 import { type ReactNode, useEffect, useRef } from 'react'
+import type { RemixLock } from '@/lib/remix-lock'
 import type {
   HubChannelView,
   HubCommentView,
@@ -82,8 +83,8 @@ type KidsSpaceDiscussion = {
   onReport: (target: 'threads' | 'comments', id: string) => void
   authorLabel: (item: AuthorItem) => ReactNode
   onRemix: ((thread: HubThreadView) => void) | null
-  /** O jogo usa ferramenta que a criança ainda não conquistou nos cursos? */
-  remixLockFor: (thread: HubThreadView) => boolean
+  /** O jogo usa ferramenta que a criança ainda não tem? (`null` = pode fazer a versão dela.) */
+  remixLockFor: (thread: HubThreadView) => RemixLock | null
   canReply: boolean
 }
 
