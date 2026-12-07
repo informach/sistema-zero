@@ -74,17 +74,17 @@ Nenhum contrato ou export do Core mudou.
 - `scripts/ci/railway-config.test.ts` e `scripts/ci/staging-native-autodeploy-guard.test.ts`, com os
   casos do portão do Multiplayer (passaram aqui, um arquivo por processo).
 - Biome sem erros nos arquivos mexidos.
-- **Revisão por agente (code-review, nível alto):** dez achados, quatro importantes, todos corrigidos em :
-  - quem já jogava e pedia o lugar de novo era rebaixado a reserva e saía da sala 30 s depois. Agora a reserva de troca de conexão não tira ninguém do lugar (0005 regenerada pelo , nunca aplicada antes);
+- **Revisão por agente (code-review, nível alto):** dez achados, quatro importantes, todos corrigidos em `f2db03cc45`:
+  - quem já jogava e pedia o lugar de novo era rebaixado a reserva e saía da sala 30 s depois. Agora a reserva de troca de conexão não tira ninguém do lugar (0005 regenerada pelo `db:generate`, nunca aplicada antes);
   - uma sala que falhasse na varredura travava as outras. Agora cada uma tem a própria transação e as falhas são contadas;
   - o anfitrião preso numa sala vencida de outro autor esperava a varredura. Agora sai na hora, na transação do autor dela;
   - o Redis descartável não esperava o servidor aceitar conexão;
-  - menores: chave de idempotência com outra revisão, conta do responsável na sessão de perfil, testes de banco opt-in (), CLAUDE.md do pacote e desligamento esperando a varredura.
+  - menores: chave de idempotência com outra revisão, conta do responsável na sessão de perfil, testes de banco opt-in (`dbTest`), CLAUDE.md do pacote e desligamento esperando a varredura.
   - Ficou em aberto, registrado no CLAUDE.md: a aplicação usa direto os repositórios transacionais; as portas de unidade de trabalho vêm quando a 6.2 precisar de outra implementação.
-- **CI completo:** run 47928251165 (ref ), sobre  mais um commit só de QA (o passo dos pacotes com , que não entra na branch, porque a falha do app Família pulava os passos seguintes).
-  - Verdes: os quatro grupos de tipos, o kernel, o passo  e o passo novo , com 55 testes passando e nenhum pulado. Também passaram os e2e do Estúdio, o Molda Cenários, o Kids e os demais jobs (17 verdes).
-  - Vermelhos de outras frentes, já na base :  (três casos) e o teste de banco do Members  (gravador das oficinas). O lote não mexe em  nem em .
-  - Rodadas anteriores: 47908350737 (, um erro de tipo no helper de teste, cancelada), 47910650203 (, o passo do serviço foi pulado pela falha do Família), 47918073088 (, dois testes meus passavam  ao SQL cru; corrigido em ).
+- **CI completo:** run 47928251165 (ref `qa/multiplayer-etapa6-1-d`), sobre `e413adaa3e` mais um commit só de QA (o passo dos pacotes com `continue-on-error`, que não entra na branch, porque a falha do app Família pulava os passos seguintes).
+  - Verdes: os quatro grupos de tipos, o kernel, o passo `Multiplayer (kernel, regras, cliente e paridade)` e o passo novo `Multiplayer (serviço de salas, banco e transporte reais)`, com 55 testes passando e nenhum pulado. Também passaram os e2e do Estúdio, o Molda Cenários, o Kids e os demais jobs (17 verdes).
+  - Vermelhos de outras frentes, já na base `922ca1034c`: `packages/familia/tests/guarded-parent-pages.test.ts` (três casos) e o teste de banco do Members `Regression: recorder reconciliation on local PostgreSQL > failed stop is retried after recorder recovery` (gravador das oficinas). O lote não mexe em `packages/familia` nem em `packages/members`.
+  - Rodadas anteriores: 47908350737 (`-a`, um erro de tipo no helper de teste, cancelada), 47910650203 (`-b`, o passo do serviço foi pulado pela falha do Família), 47918073088 (`-c`, dois testes meus passavam `Date` ao SQL cru; corrigido em `e413adaa3e`).
 
 ## O que ficou de fora
 
