@@ -5,7 +5,7 @@ import { BookOpen, Laptop, Lock, Play } from 'lucide-react'
 import Link from 'next/link'
 import { PageBand, PageBody } from '@/components/community/page'
 import { cn } from '@/lib/cn'
-import { FAMILIA_ROUTES } from '@/lib/familia-routes'
+import { FAMILIA_ROUTES, trilhaHref } from '@/lib/familia-routes'
 import { muralOpen } from '@/lib/package-lock'
 import { type CreativeToolKey, type ToolLockReason, toolLockReason } from '@/lib/tool-lock'
 import { getCreativeToolsState } from '@/server/creative-tools'
@@ -91,7 +91,7 @@ export default async function CriarPage() {
     <>
       <PageBand
         title="Criar"
-        lead="Suas ferramentas e tudo o que você já criou."
+        lead="Suas ferramentas de criação. Cada uma guarda o que você já criou nela."
         actions={
           nova ? (
             <Link href={nova.href} prefetch={false} className="sz-btn">
@@ -175,11 +175,7 @@ export default async function CriarPage() {
             <strong>Quer aprender a criar jogos?</strong> A trilha Criação de Jogos está em
             Aprender.{' '}
             <Link
-              href={
-                gamesTrack
-                  ? `${FAMILIA_ROUTES.aprender}/trilhas/${encodeURIComponent(gamesTrack.id)}`
-                  : FAMILIA_ROUTES.aprender
-              }
+              href={gamesTrack ? trilhaHref(gamesTrack.id) : FAMILIA_ROUTES.aprender}
               prefetch={false}
               className="sz-link font-bold"
             >

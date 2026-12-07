@@ -58,7 +58,7 @@ describe('os filhos nas telas do Aprender (U2)', () => {
     )
     expect(await screen.findByText('Guia da faixa Explorador')).toBeTruthy()
     expect(screen.getByText('7 e 8 anos · Theo e Sofia')).toBeTruthy()
-    expect(screen.getByText('9 e 10 anos · a próxima faixa deles')).toBeTruthy()
+    expect(screen.getByText('9 e 10 anos · a próxima faixa de Theo e Sofia')).toBeTruthy()
     expect(screen.queryByText('Guia da faixa Inventor') === null).toBe(true)
   })
 })

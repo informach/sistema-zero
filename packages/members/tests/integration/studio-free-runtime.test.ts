@@ -298,19 +298,17 @@ async function adultSetup(
   return { ...env, fixture, grant, body, request }
 }
 
-test('adult discovery, execution and analysis use adult journey/product/palette without requiring AI', async () => {
+test('adult discovery, execution and analysis use the adult product and palette; the Realizador band has every tool, without requiring AI', async () => {
   const f = await adultSetup()
+  // Trilhas por faixa (T8): o adulto é Realizador, a faixa com todas as ferramentas (a Ponte e o
+  // Pro incluídos), sem depender das concessões da Jornada que saiu.
+  f.adultJourneyRepository.grants.delete(ACCOUNT)
   const options = await f.request('free-options')
   expect(options.status).toBe(200)
   const discovery = StudioFreeOptionsSchema.parse(await options.json())
   expect(discovery.canCreatePython).toBe(true)
-  expect(discovery.canCreatePro).toBe(false)
-  expect(discovery.pythonCuration.allowedModes).toEqual(['blocks'])
-  f.adultJourneyRepository.grants.get(ACCOUNT)!.add('bridge')
-  expect(
-    StudioFreeOptionsSchema.parse(await (await f.request('free-options')).json()).pythonCuration
-      .allowedModes,
-  ).toEqual(['blocks', 'bridge'])
+  expect(discovery.canCreatePro).toBe(true)
+  expect(discovery.pythonCuration.allowedModes).toEqual(['blocks', 'bridge'])
   for (const path of ['free-runtime', 'python-analysis']) {
     const result = await f.request(path, {
       ...f.body,
@@ -370,15 +368,16 @@ test('adult staff opens and runs the free Studio with no license, no grants and 
   }
 })
 
-test('adult Pro follows adult Pro capability, independently of AI and Kids rank', async () => {
+test('adult Pro comes with the Realizador band: the adult license opens it with no journey grant', async () => {
   const f = await adultSetup('pro')
-  expect((await f.request()).status).toBe(403)
-  f.adultJourneyRepository.grants.get(ACCOUNT)!.add('pro')
+  f.adultJourneyRepository.grants.delete(ACCOUNT)
   expect((await f.request()).status).toBe(200)
   expect(
     StudioFreeOptionsSchema.parse(await (await f.request('free-options')).json()).canCreatePro,
   ).toBe(true)
-  f.adultJourneyRepository.grants.get(ACCOUNT)!.delete('pro')
+  // Sem a licença adulta, nada abre (a faixa não substitui a compra).
+  f.grant.revoke(NOW)
+  f.entitlements.seed(f.grant)
   expect((await f.request()).status).toBe(403)
 })
 

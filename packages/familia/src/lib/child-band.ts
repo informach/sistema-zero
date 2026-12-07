@@ -1,21 +1,5 @@
-import {
-  AGE_BAND_DEFINITIONS,
-  type AgeBand,
-  ageBandForBirthDate,
-  ageInFullYears,
-  type LearnerAgeBandView,
-  nextAgeBandChangeOn,
-} from '@sistemazero/core/age-bands'
-
-/** O nome da faixa como as telas mostram (o padrão do core). */
-export function bandLabel(band: AgeBand): string {
-  return AGE_BAND_DEFINITIONS[band].defaultName
-}
-
-/** A cor da faixa (fundo escuro com texto branco). */
-export function bandColor(band: AgeBand): string {
-  return AGE_BAND_DEFINITIONS[band].defaultColor
-}
+import { birthdayForAge, type LearnerAgeBandView, nextAgeBand } from '@sistemazero/core/age-bands'
+import { type BandNames, DEFAULT_BAND_NAMES } from './band-names'
 
 /** "da turma" quando a faixa vem da turma da escola (ou do piso depois dela). */
 export function bandFromClass(view: LearnerAgeBandView): boolean {
@@ -30,19 +14,39 @@ const dateBr = (day: string) => {
 /**
  * A frase da faixa na página do filho (prancha Fam-Progresso): "Faixa Explorador (7 e 8 anos). Passa
  * para a faixa Construtor em 14/05/2027, quando faz 9 anos." A data só sai da data de nascimento que
- * o responsável já tem, e só quando a faixa é a da idade: a da turma muda com a turma.
+ * o responsável já tem, e só quando a faixa é a da idade: a da turma muda com a turma. A próxima é a
+ * seguinte à faixa mostrada (nunca pula uma), e a data que já passou (o retrato ainda não virou) não
+ * aparece.
  */
 export function childBandLine(
   view: LearnerAgeBandView,
   birthDate: string | null,
   today: string,
+  names: BandNames = DEFAULT_BAND_NAMES,
 ): string | null {
   if (view.band === null) return null
-  const own = `Faixa ${bandLabel(view.band)} (${AGE_BAND_DEFINITIONS[view.band].ageLabel})`
+  const own = `Faixa ${names.label(view.band)} (${names.ageLabel(view.band)})`
   if (bandFromClass(view)) return `${own}, pela turma da escola.`
-  const changeOn = birthDate ? nextAgeBandChangeOn(birthDate, today) : null
-  const next = changeOn && birthDate ? ageBandForBirthDate(birthDate, changeOn) : null
-  const age = changeOn && birthDate ? ageInFullYears(birthDate, changeOn) : null
-  if (!changeOn || !next || next === view.band || age === null) return `${own}.`
-  return `${own}. Passa para a faixa ${bandLabel(next)} em ${dateBr(changeOn)}, quando faz ${age} anos.`
+  const next = nextAgeBand(view.band)
+  if (!birthDate || !next) return `${own}.`
+  const age = names.minAge(next)
+  const changeOn = birthdayForAge(birthDate, age)
+  if (changeOn <= today) return `${own}.`
+  return `${own}. Passa para a faixa ${names.label(next)} em ${dateBr(changeOn)}, quando faz ${age} anos.`
+}
+
+/**
+ * Sem faixa (revisão do U2): só diz que falta a data de nascimento quando a faixa foi lida agora
+ * (`stale: false`); se as fontes não responderam, diz isso. Pedir para informar a data só a quem
+ * pode editar o perfil.
+ */
+export function childBandMissingLine(
+  name: string,
+  view: LearnerAgeBandView,
+  options: { canEditDetails: boolean },
+): string {
+  if (view.stale) return `Não deu para ler a faixa de ${name} agora. Tente de novo daqui a pouco.`
+  return options.canEditDetails
+    ? `Sem a data de nascimento, ${name} vê só as trilhas livres. Informe a data em Perfil para as trilhas da faixa aparecerem.`
+    : `Sem a data de nascimento no perfil, ${name} vê só as trilhas livres. Quem cuida do perfil pode informar a data.`
 }

@@ -1,5 +1,4 @@
 import { CourseContentPreview } from '@sistemazero/member-shell/components/course-content-preview'
-import { CourseCurriculumContext } from '@sistemazero/member-shell/components/course-curriculum-context'
 import {
   courseAccessPeriodText,
   movedCourseFromBody,
@@ -7,6 +6,7 @@ import {
 import { Check, ChevronRight, Clock, FileText, Lock, Play } from 'lucide-react'
 import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
+import { CourseAccessNote } from '@/components/community/course-access-note'
 import { CourseRatingFlow } from '@/components/community/course-rating-flow'
 import { CourseCover, ProgressBar } from '@/components/community/courses/course-cover'
 import { BackLink } from '@/components/community/page'
@@ -80,11 +80,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
                 {lessonCountLabel(progress.totalLessons)}
               </span>
               <h1 className="sz-h1">{course.title}</h1>
-              <CourseCurriculumContext
-                placement={course.curriculum}
-                accessReason={course.accessReason}
-                skin="adult"
-              />
+              <CourseAccessNote reason={course.accessReason} />
               {course.subtitle ? <p className="sz-lead">{course.subtitle}</p> : null}
               {course.description ? (
                 <p className="text-muted-foreground">{course.description}</p>

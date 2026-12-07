@@ -6,8 +6,10 @@ import { useSearchParams } from 'next/navigation'
 import { type ReactNode, useCallback, useMemo, useState } from 'react'
 import { CatalogCourseCard } from '@/components/community/catalog-course-card'
 import { CatalogFilterBar } from '@/components/community/catalog-filter-bar'
+import { useBandNames } from '@/components/familia/band-names-provider'
 import { cn } from '@/lib/cn'
 import { lockedCourseLink } from '@/lib/continuity'
+import { trilhaHref } from '@/lib/familia-routes'
 import {
   type BandTrackCard,
   continueWatching,
@@ -17,6 +19,7 @@ import {
   readLearnTab,
   type SavedCourseRef,
   savedShelf,
+  trackItemsNoun,
 } from '@/lib/learn-shelves'
 import { type CatalogFilters, useCatalogFilters } from '@/lib/use-catalog-filters'
 import { Shelf, ShelfItem } from './shelf'
@@ -26,8 +29,6 @@ const TAB_LABELS: Record<LearnTab, string> = {
   todas: 'Todas as trilhas',
   'minha-lista': 'Minha lista',
 }
-
-const trackHref = (track: string) => `/aprender/trilhas/${encodeURIComponent(track)}`
 
 /** A capa de cada área (as cores das telas das trilhas). */
 const AREA_COLORS: Record<string, string> = {
@@ -233,13 +234,15 @@ export function LearnCatalog({
 
 /** "Trilhas para você" (prancha Fam-Aprender): um cartão por trilha, com a capa na cor da área. */
 function TracksForYou({ tracks }: { tracks: readonly BandTrackCard[] }) {
+  const names = useBandNames()
+  const ownBand = tracks.some((track) => track.ageBand === 'realizador')
   return (
     <section aria-labelledby="trilhas-para-voce" className="flex flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 id="trilhas-para-voce" className="sz-h2">
           Trilhas para você
         </h2>
-        <span className="sz-chip">Faixa Realizador</span>
+        {ownBand ? <span className="sz-chip">Faixa {names.label('realizador')}</span> : null}
       </div>
       <ul className="m-0 grid list-none gap-5 p-0 sm:grid-cols-2 xl:grid-cols-3">
         {tracks.map((track, index) => (
@@ -255,13 +258,16 @@ function TracksForYou({ tracks }: { tracks: readonly BandTrackCard[] }) {
               {track.name}
             </span>
             <strong className="font-extrabold">{track.name}</strong>
+            {track.ageBand === null ? (
+              <span className="sz-chip self-start">Para todas as idades</span>
+            ) : null}
             <span className="text-[0.9rem] text-muted-foreground">
               {track.objective ? `${track.objective} ` : ''}
-              {track.total === 1 ? '1 curso.' : `${track.total} cursos.`}
+              {`${track.total} ${trackItemsNoun(track.kinds, track.total)}.`}
               {track.done > 0 ? ` Você já fez ${track.done}.` : ''}
             </span>
             <Link
-              href={trackHref(track.id)}
+              href={trilhaHref(track.id)}
               prefetch={false}
               aria-label={`Ver a trilha ${track.name}`}
               className="sz-link mt-auto font-bold"

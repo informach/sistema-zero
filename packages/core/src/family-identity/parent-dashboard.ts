@@ -18,26 +18,39 @@ export const ParentDashboardSchema = z
     // Trilhas por faixa (U2): a faixa e as trilhas da criança no lugar da Jornada (versão 2).
     schemaVersion: z.literal(2),
     profileId: IdentityUuidSchema,
-    /** A faixa efetiva da criança (a da idade, a da turma ou o piso depois da turma). */
+    /**
+     * A faixa efetiva da criança (a da idade, a da turma ou o piso depois da turma). Sem faixa:
+     * `stale: false` = falta a data de nascimento; `stale: true` = não deu para ler agora.
+     */
     band: LearnerAgeBandViewSchema,
-    /** As trilhas da faixa dela: quantos itens feitos e o próximo, na ordem da autoria. */
-    tracks: z
-      .array(
-        z.strictObject({
-          id: IdentityUuidSchema,
-          name: z.string(),
-          areaSlug: z.string().nullable(),
-          ageBand: AgeBandSchema.nullable(),
-          done: Count,
-          total: Count,
-          /** O título do próximo item a fazer; `null` com a trilha completa. */
-          next: z.string().nullable(),
-        }),
-      )
-      .max(50)
-      .readonly(),
-    /** A trilha desafio (os itens da faixa seguinte); `null` sem desafio. */
-    challenges: z.strictObject({ band: AgeBandSchema, done: Count, total: Count }).nullable(),
+    /**
+     * As trilhas da faixa dela, lidas em melhor esforço: `unavailable` = não deu para ler a tempo
+     * (as fontes da faixa ou as trilhas), e o resto do resumo vale do mesmo jeito.
+     */
+    tracks: z.discriminatedUnion('state', [
+      z.strictObject({
+        state: z.literal('read'),
+        /** Quantos itens feitos e o próximo, na ordem da autoria. */
+        items: z
+          .array(
+            z.strictObject({
+              id: IdentityUuidSchema,
+              name: z.string(),
+              areaSlug: z.string().nullable(),
+              ageBand: AgeBandSchema.nullable(),
+              done: Count,
+              total: Count,
+              /** O título do próximo item a fazer; `null` com a trilha completa. */
+              next: z.string().nullable(),
+            }),
+          )
+          .max(50)
+          .readonly(),
+        /** A trilha desafio (os itens da faixa seguinte); `null` sem desafio. */
+        challenges: z.strictObject({ band: AgeBandSchema, done: Count, total: Count }).nullable(),
+      }),
+      z.strictObject({ state: z.literal('unavailable') }),
+    ]),
     gamification: z.discriminatedUnion('state', [
       z.strictObject({
         state: z.literal('recorded'),
@@ -93,7 +106,11 @@ export const ParentDashboardSchema = z
     limits: z.strictObject({ skills: z.boolean(), topics: z.boolean() }),
   })
   .superRefine((view, ctx) => {
-    if (view.tracks.some((track) => track.done > track.total))
+    if (
+      view.tracks.state === 'read' &&
+      (view.tracks.items.some((track) => track.done > track.total) ||
+        (view.tracks.challenges && view.tracks.challenges.done > view.tracks.challenges.total))
+    )
       ctx.addIssue({
         code: 'custom',
         path: ['tracks'],

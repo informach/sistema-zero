@@ -1,6 +1,6 @@
 'use client'
 
-import { AGE_BAND_DEFAULT_CAPABILITIES, AGE_BANDS, type AgeBand } from '@sistemazero/core/age-bands'
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import { type ParentChildSchoolView, parseParentChildSchool } from '@sistemazero/core/institutions'
 import type { ParentControls, ParentControlsPatch } from '@sistemazero/core/parent-controls'
 import { type ChildUsageView, formatUsageDuration } from '@sistemazero/core/usage-time'
@@ -17,8 +17,9 @@ import {
 } from 'lucide-react'
 import { type ReactNode, useEffect, useState } from 'react'
 import { toast } from 'sonner'
+import { useBandNames } from '@/components/familia/band-names-provider'
 import { SchoolZappyState } from '@/components/familia/school/school-agreements'
-import { bandLabel } from '@/lib/child-band'
+import type { BandNames } from '@/lib/band-names'
 import { schoolTurnsZappyOff, schoolZappyUnconfirmed } from '@/lib/child-school'
 import { ChildConsents } from './child-consents'
 
@@ -67,6 +68,8 @@ function ChildControlSettings({
   readUsage: boolean
   band: AgeBand | null
 }) {
+  const names = useBandNames()
+  const zappyNote = zappyArrives(band, names)
   const [controls, setControls] = useState<ParentControls | null>(null)
   /**
    * Trilhas por faixa (G1): o padrão do ranking pela faixa do filho (desligado na Faísca), que vale
@@ -225,9 +228,7 @@ function ChildControlSettings({
           busy={saving !== null}
           onChange={(on) => void save({ aiChat: on }, 'aiChat')}
         />
-        {zappyArrives(band) ? (
-          <p className="text-muted-foreground text-sm">{zappyArrives(band)}</p>
-        ) : null}
+        {zappyNote ? <p className="text-muted-foreground text-sm">{zappyNote}</p> : null}
         {/* Lote F: a regra da escola. A escola só desliga; a chave dos pais continua valendo para
             desligar também, nunca para ligar o que a escola desligou. */}
         {school ? (
@@ -415,11 +416,12 @@ function LimitSwitch({
 
 /**
  * O recado de quando o Zappy chega (prancha GF-Limites: "Na faixa Explorador o Zappy ainda não
- * aparece nas ferramentas. Chega na faixa Construtor."), pelas ferramentas padrão de cada faixa.
- * Na faixa que já tem o Zappy, ou sem faixa, nada.
+ * aparece nas ferramentas. Chega na faixa Construtor."), pelas ferramentas que cada faixa libera
+ * hoje (a política da autoria, do catálogo das faixas). Na faixa que já tem o Zappy, ou sem faixa,
+ * nada.
  */
-function zappyArrives(band: AgeBand | null): string | null {
-  if (!band || AGE_BAND_DEFAULT_CAPABILITIES[band].includes('ai')) return null
-  const from = AGE_BANDS.find((item) => AGE_BAND_DEFAULT_CAPABILITIES[item].includes('ai'))
-  return `Na faixa ${bandLabel(band)} o Zappy ainda não aparece nas ferramentas.${from ? ` Chega na faixa ${bandLabel(from)}.` : ''}`
+export function zappyArrives(band: AgeBand | null, names: BandNames): string | null {
+  if (!band || names.capabilities(band).includes('ai')) return null
+  const from = names.firstWith('ai')
+  return `Na faixa ${names.label(band)} o Zappy ainda não aparece nas ferramentas.${from ? ` Chega na faixa ${names.label(from)}.` : ''}`
 }

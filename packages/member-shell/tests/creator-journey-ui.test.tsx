@@ -1,7 +1,5 @@
 import { expect, test } from 'bun:test'
-import { renderToStaticMarkup } from 'react-dom/server'
 import { creatorSceneFixture } from '../qa/creator-journey-fixtures'
-import { CourseCurriculumContext } from '../src/components/course-curriculum-context'
 import {
   creatorEntryCard,
   creatorEntryNote,
@@ -41,15 +39,6 @@ test('a direct purchase opens its course while the trail is incomplete', () => {
   const extra = catalog.find((course) => course.accessReason === 'direct-purchase')!
   const entry = view.stages[0]!.extras.find((item) => item.courseId === extra.courseId)!
   expect(creatorEntryCard(entry, catalog, mine).href).toBe(`/cursos/${extra.courseSlug}`)
-  const context = renderToStaticMarkup(
-    <CourseCurriculumContext
-      placement={extra.curriculum}
-      accessReason={extra.accessReason}
-      skin="adult"
-    />,
-  )
-  expect(context).toContain('Seu curso avulso está liberado')
-  expect(context).toContain('sz-chip')
 })
 
 test('draft content keeps its real title and has no course link', () => {

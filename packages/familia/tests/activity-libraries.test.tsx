@@ -287,7 +287,7 @@ afterEach(() => {
 })
 
 describe('a aba das bibliotecas de um filho', () => {
-  test('pela faixa do filho: da faixa, os desafios (a seguinte) e todas as idades', async () => {
+  test('pela faixa do filho, no servidor: da faixa (com as livres), os desafios e todas', async () => {
     install({})
     const base = globalThis.fetch
     const item = (id: string, title: string, ageBand: string | null) => ({
@@ -301,25 +301,38 @@ describe('a aba das bibliotecas de um filho', () => {
       ageBand,
       learningArea: 'matematica',
     })
+    const all = [
+      item('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1', 'Loja de balas', 'explorador'),
+      item('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa2', 'Loja de figurinhas', 'construtor'),
+      item('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa3', 'Sem faixa', null),
+    ]
+    const asked: string[] = []
     globalThis.fetch = Object.assign(
       mock(async (input: RequestInfo | URL, init?: RequestInit) => {
         const path = String(input)
-        if (path === '/api/familia/children-stats')
-          return Response.json({ children: [{ ...parentDashboardFixture(THEO.id) }] })
-        if (path.includes('libraryId='))
+        // Só a faixa do filho escolhido (o resumo dele), nunca o de todos os filhos.
+        if (path === '/api/familia/children-stats') throw new Error('não deveria ler todos')
+        if (path === `/api/familia/children/${THEO.id}/dashboard`)
+          return Response.json(parentDashboardFixture(THEO.id))
+        if (path.includes('libraryId=')) {
+          const query = new URL(path, 'http://familia.test').searchParams
+          const band = query.get('band'),
+            mode = query.get('bandMode')
+          asked.push(`${band ?? '-'}:${mode ?? '-'}`)
+          // O servidor filtra: "faixa" = a faixa e as livres; "desafio" = só a faixa pedida.
+          const items = all.filter((activity) =>
+            !band
+              ? true
+              : mode === 'faixa'
+                ? activity.ageBand === band || activity.ageBand === null
+                : activity.ageBand === band,
+          )
           return Response.json({
             kind: 'activities',
             libraryId: LIBRARY,
-            page: {
-              items: [
-                item('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1', 'Loja de balas', 'explorador'),
-                item('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa2', 'Loja de figurinhas', 'construtor'),
-                item('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa3', 'Sem faixa', null),
-              ],
-              nextCursor: null,
-              hasMore: false,
-            },
+            page: { items, nextCursor: null, hasMore: false },
           })
+        }
         return base(input, init)
       }),
       { preconnect: originalFetch.preconnect },
@@ -335,12 +348,17 @@ describe('a aba das bibliotecas de um filho', () => {
     fireEvent.click(await screen.findByRole('button', { name: /Jogos de treino/ }))
     expect(await screen.findByText('Loja de balas')).toBeTruthy()
     expect(screen.getByText('Matemática · Explorador')).toBeTruthy()
+    expect(screen.getByText('Sem faixa')).toBeTruthy()
     expect(screen.queryByText('Loja de figurinhas') === null).toBe(true)
+    expect(screen.getByRole('group', { name: 'Quais atividades mostrar' })).toBeTruthy()
     fireEvent.click(screen.getByRole('button', { name: 'Desafios' }))
     expect(await screen.findByText('Loja de figurinhas')).toBeTruthy()
     expect(screen.getByText('Desafio')).toBeTruthy()
-    fireEvent.click(screen.getByRole('button', { name: 'Todas as idades' }))
-    expect(await screen.findByText('Sem faixa')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Todas as atividades' }))
+    expect(await screen.findByText('Loja de balas')).toBeTruthy()
+    expect(screen.getByText('Loja de figurinhas')).toBeTruthy()
+    // A primeira leitura já veio filtrada (esperou a faixa): a lista nunca encolhe.
+    expect(asked).toEqual(['explorador:faixa', 'construtor:desafio', '-:-'])
   })
 
   test('abre a biblioteca, lê o guia e sugere sem escolher a variante', async () => {

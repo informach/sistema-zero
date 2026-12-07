@@ -27,8 +27,9 @@ export const FAMILIA_ROUTES = {
 
 const segment = (value: string) => encodeURIComponent(value)
 
-/** A trilha de cursos (2D ou 3D, a régua de `lib/course-levels`). */
-export const trilhaHref = (track: string) => `${FAMILIA_ROUTES.aprender}/trilhas/${segment(track)}`
+/** Uma trilha por dentro (trilhas por faixa, U2: a Realizador ou uma livre), pelo id dela. */
+export const trilhaHref = (trackId: string) =>
+  `${FAMILIA_ROUTES.aprender}/trilhas/${segment(trackId)}`
 
 /** A compra de uma biblioteca avulsa, na condição escolhida na vitrine. */
 export const bibliotecaAvulsaHref = (item: { libraryId: string; slug: string }, plano: string) =>

@@ -8,6 +8,7 @@ import { ChildrenTrackCard } from '@/components/familia/learn/children-band-card
 import { cn } from '@/lib/cn'
 import { lockedCourseLink } from '@/lib/continuity'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
+import { trackItemsNoun } from '@/lib/learn-shelves'
 import { readFamilyChildren } from '@/server/family-children'
 import { listCatalog, listMyCourses } from '@/server/members'
 import { getSession } from '@/server/session'
@@ -18,13 +19,14 @@ const COVER_COLORS = ['#d97a00', '#1b5cf3', '#6b3fd1', '#0b7a3e', '#0e7c86'] as 
 /** Quantos itens a sequência mostra antes do "E mais N cursos" (a prancha mostra cinco). */
 const SHOWN = 5
 
-type Action = 'Revisar' | 'Continuar' | 'Começar' | 'Fazer de novo'
+type Action = 'Revisar' | 'Continuar' | 'Começar' | 'Ver na Biblioteca'
 
 function itemLine(item: LearnerTrackItemView): { line: string; action: Action } {
+  // A atividade mora na Biblioteca (o adulto a experimenta pelo contexto de um filho).
   if (item.kind === 'activity')
     return item.done
-      ? { line: 'Atividade · você já fez', action: 'Fazer de novo' }
-      : { line: 'Atividade', action: 'Começar' }
+      ? { line: 'Atividade da Biblioteca · você já fez', action: 'Ver na Biblioteca' }
+      : { line: 'Atividade da Biblioteca', action: 'Ver na Biblioteca' }
   const lessons = item.lessons ?? { done: 0, total: 0 }
   const aulas = lessons.total === 1 ? '1 aula' : `${lessons.total} aulas`
   if (item.done) return { line: `Curso · ${aulas} · você concluiu`, action: 'Revisar' }
@@ -75,6 +77,8 @@ export async function BandTrackPage({ trackId }: { trackId: string }) {
   const shown = track.items.slice(0, Math.max(SHOWN, currentIndex + 1))
   const rest = track.items.slice(shown.length)
   const percent = track.total > 0 ? Math.round((track.done / track.total) * 100) : 0
+  const kinds = track.items.map((item) => item.kind)
+  const noun = trackItemsNoun(kinds, 2)
 
   return (
     <>
@@ -99,7 +103,9 @@ export async function BandTrackPage({ trackId }: { trackId: string }) {
           <section aria-labelledby="sequencia" className="sz-card flex flex-col gap-5 p-6 md:p-7">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <span className="sz-kicker">Cursos concluídos</span>
+                <span className="sz-kicker">
+                  {noun.charAt(0).toUpperCase() + noun.slice(1)} concluídos
+                </span>
                 <p className="mt-1 font-extrabold text-[1.15rem]">
                   {track.done} de {track.total}
                 </p>
@@ -128,11 +134,13 @@ export async function BandTrackPage({ trackId }: { trackId: string }) {
                 const course = item.kind === 'course' ? access.get(item.id) : undefined
                 const locked = course ? !course.hasAccess : false
                 const href =
-                  item.kind === 'course' && item.slug
-                    ? locked && course
-                      ? lockedCourseLink(course).href
-                      : `/cursos/${encodeURIComponent(item.slug)}`
-                    : null
+                  item.kind === 'activity'
+                    ? FAMILIA_ROUTES.bibliotecas
+                    : item.slug
+                      ? locked && course
+                        ? lockedCourseLink(course).href
+                        : `/cursos/${encodeURIComponent(item.slug)}`
+                      : null
                 return (
                   <li
                     key={`${item.kind}:${item.id}`}
@@ -189,8 +197,12 @@ export async function BandTrackPage({ trackId }: { trackId: string }) {
             </ol>
             {rest.length > 0 ? (
               <p className="text-[0.9rem] text-muted-foreground">
-                E mais {rest.length === 1 ? '1 curso' : `${rest.length} cursos`}, até{' '}
-                {rest.at(-1)?.title}.
+                E mais {rest.length}{' '}
+                {trackItemsNoun(
+                  rest.map((item) => item.kind),
+                  rest.length,
+                )}
+                , até {rest.at(-1)?.title}.
               </p>
             ) : null}
           </section>

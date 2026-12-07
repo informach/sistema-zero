@@ -85,6 +85,36 @@ export type ActivityCataloguePage = z.infer<typeof ActivityCataloguePageSchema>
 export type ActivityCatalogueLibraryPage = z.infer<typeof ActivityCatalogueLibraryPageSchema>
 export type GuardianCataloguePage = z.infer<typeof GuardianCataloguePageSchema>
 
+/**
+ * O filtro das atividades de uma biblioteca pela faixa (trilhas por faixa, U2: prancha Fam-Sugerir),
+ * feito no servidor para a paginação valer: `faixa` = as atividades da faixa e as livres (sem faixa
+ * na ficha); `desafio` = só as da faixa pedida (a seguinte à da criança).
+ */
+export const ACTIVITY_BAND_FILTER_MODES = ['faixa', 'desafio'] as const
+export type ActivityBandFilterMode = (typeof ACTIVITY_BAND_FILTER_MODES)[number]
+export interface ActivityBandFilter {
+  band: z.infer<typeof AgeBandSchema>
+  mode: ActivityBandFilterMode
+}
+
 export const GuardianCatalogueQuerySchema = ActivityCatalogueQuerySchema.extend({
   libraryId: IdentityUuidSchema.optional(),
+  band: AgeBandSchema.optional(),
+  bandMode: z.enum(ACTIVITY_BAND_FILTER_MODES).optional(),
 })
+  .refine(
+    (query) => (query.band === undefined) === (query.bandMode === undefined),
+    'A faixa e o modo do filtro vêm juntos.',
+  )
+  .refine(
+    (query) => query.band === undefined || query.libraryId !== undefined,
+    'O filtro pela faixa vale só dentro de uma biblioteca.',
+  )
+
+/** O filtro pedido na página do responsável (`null` = todas as atividades). */
+export function activityBandFilterOf(query: {
+  band?: ActivityBandFilter['band']
+  bandMode?: ActivityBandFilterMode
+}): ActivityBandFilter | null {
+  return query.band && query.bandMode ? { band: query.band, mode: query.bandMode } : null
+}

@@ -171,29 +171,6 @@
   --topo-icone: var(--legenda-clara);
   --topo-vidro: var(--sz-familia-dark-glass);
 
-  /* A cor de cada etapa da jornada adulta (19/10/2026): a MESMA do nível de mesma posição no Kids
-     (`--level-*` de lá), fixa, sem seguir a cor escolhida pela pessoa. A cor vem da posição
-     (`lib/journey-stage.ts`); a última posição é sempre a Lenda. */
-  --etapa-1: oklch(0.55 0.02 255); /* cinza (o começo) */
-  --etapa-2: var(--sz-community-blue);
-  --etapa-3: var(--sz-community-orange);
-  --etapa-4: oklch(0.5 0.14 195); /* verde-azulado */
-  --etapa-5: oklch(0.5 0.2 300); /* violeta */
-  --etapa-6: oklch(0.48 0.16 356); /* rosa profundo */
-  --etapa-7: oklch(0.45 0.19 265); /* anil */
-  --etapa-lenda: oklch(0.66 0.16 75); /* dourado */
-  --etapa-lenda-tinta: var(--foreground);
-  /* O posto das CRIANÇAS na área da família (`levelInfo` do member-shell lê `--level-<slug>`): os
-     mesmos tons, pela mesma posição. Na aula o tema Kids redeclara com os mesmos valores. */
-  --level-noob: var(--etapa-1);
-  --level-coder: var(--etapa-2);
-  --level-hacker: var(--etapa-3);
-  --level-explorer: var(--etapa-4);
-  --level-elite: var(--etapa-5);
-  --level-architect: var(--etapa-6);
-  --level-champion: var(--etapa-7);
-  --level-god: var(--etapa-lenda);
-
   /* O ZERO da logo oficial (`@sistemazero/ui/brand-logo`): o degradê da marca, um por fundo.
      Os painéis internos e o funil leem os MESMOS nomes (o componente virou compartilhado em
      18/09/2026); lá eles vêm do `console.css` e do `global.css` do funil. */

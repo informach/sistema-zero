@@ -12,6 +12,7 @@ import {
   readLearnTab,
   savedShelf,
   shelfCourseState,
+  trackItemsNoun,
   withParentCourses,
 } from '../src/lib/learn-shelves'
 
@@ -68,6 +69,12 @@ describe('as trilhas do adulto (trilhas por faixa, U2)', () => {
   })
   test('sem a leitura, nenhum cartão', () => {
     expect(bandTrackCards(null)).toEqual([])
+  })
+  test('os itens da trilha pelo que ela tem: cursos, atividades ou itens', () => {
+    expect(trackItemsNoun(['course', 'course'], 2)).toBe('cursos')
+    expect(trackItemsNoun(['activity'], 1)).toBe('atividade')
+    expect(trackItemsNoun(['course', 'activity'], 3)).toBe('itens')
+    expect(trackItemsNoun([], 0)).toBe('cursos')
   })
 })
 

@@ -2,7 +2,8 @@
 
 import type { ParentDashboard } from '@sistemazero/core/family-identity/parent-dashboard'
 import type { ParentDashboardRead } from '@sistemazero/member-shell/server/parent-dashboard'
-import { bandLabel } from '@/lib/child-band'
+import { useBandNames } from '@/components/familia/band-names-provider'
+import { childBandMissingLine } from '@/lib/child-band'
 import { SkillsMonthCard } from './child-skills'
 import { GuardianGamesCard } from './guardian-games-card'
 import { ConversationCard } from './parent-progress-parts'
@@ -13,10 +14,13 @@ export function GuardedChildProgress({
   name,
   read,
   aside,
+  canEditDetails,
 }: {
   name: string
   read: ParentDashboardRead
   aside?: React.ReactNode
+  /** Quem vê pode editar o perfil (a data de nascimento)? Só então a tela pede para informá-la. */
+  canEditDetails: boolean
 }) {
   if (read.kind !== 'ok') {
     const message =
@@ -89,7 +93,7 @@ export function GuardedChildProgress({
             O mapa de habilidades mostra um recorte dos registros de prática disponíveis.
           </p>
         ) : null}
-        <ChildTracks name={name} view={view} />
+        <ChildTracks name={name} view={view} canEditDetails={canEditDetails} />
         <ConversationCard />
         <GuardianGamesCard key={view.profileId} profileId={view.profileId} />
       </div>
@@ -150,27 +154,38 @@ function ReportCounts({ rows }: { rows: readonly (readonly [string, number])[] }
  * As trilhas do filho (trilhas por faixa, U2: prancha Fam-Progresso): cada trilha da faixa com a
  * barra e o próximo item, e a trilha desafio, que é opcional ("fica para quando ele quiser ir além").
  */
-function ChildTracks({ name, view }: { name: string; view: ParentDashboard }) {
-  if (view.band.band === null)
+function ChildTracks({
+  name,
+  view,
+  canEditDetails,
+}: {
+  name: string
+  view: ParentDashboard
+  canEditDetails: boolean
+}) {
+  const names = useBandNames()
+  const tracks = view.tracks
+  if (tracks.state === 'unavailable' || view.band.band === null)
     return (
       <section className="sz-card flex flex-col gap-3 p-6" aria-label={`Trilhas de ${name}`}>
         <h2 className="sz-display text-xl">Trilhas de {name}</h2>
         <p className="text-muted-foreground text-sm">
-          Sem a data de nascimento no perfil, {name} vê só as trilhas livres. Informe a data em
-          Perfil para as trilhas da faixa aparecerem.
+          {tracks.state === 'unavailable'
+            ? `Não deu para ler as trilhas de ${name} agora. O resto do acompanhamento está aqui; as trilhas voltam quando você abrir de novo.`
+            : childBandMissingLine(name, view.band, { canEditDetails })}
         </p>
       </section>
     )
   return (
     <section className="sz-card flex flex-col gap-2 p-6" aria-label={`Trilhas de ${name}`}>
       <h2 className="sz-display text-xl">Trilhas de {name}</h2>
-      {view.tracks.length === 0 && !view.challenges ? (
+      {tracks.items.length === 0 && !tracks.challenges ? (
         <p className="text-muted-foreground text-sm">
-          A faixa {bandLabel(view.band.band)} ainda não tem trilha publicada.
+          A faixa {names.label(view.band.band)} ainda não tem trilha publicada.
         </p>
       ) : null}
       <ul className="m-0 flex list-none flex-col p-0">
-        {view.tracks.map((track) => {
+        {tracks.items.map((track) => {
           const percent = track.total > 0 ? Math.round((track.done / track.total) * 100) : 0
           return (
             <li
@@ -200,15 +215,15 @@ function ChildTracks({ name, view }: { name: string; view: ParentDashboard }) {
             </li>
           )
         })}
-        {view.challenges ? (
+        {tracks.challenges ? (
           <li className="flex flex-wrap items-center justify-between gap-4 border-(--border) border-t py-4">
             <span className="flex min-w-0 flex-col">
               <strong className="font-extrabold">
-                Desafio · faixa {bandLabel(view.challenges.band)}
+                Desafio · faixa {names.label(tracks.challenges.band)}
               </strong>
               <span className="text-muted-foreground text-sm">
-                {view.challenges.done > 0
-                  ? `${view.challenges.done} de ${view.challenges.total} feitos.`
+                {tracks.challenges.done > 0
+                  ? `${tracks.challenges.done} de ${tracks.challenges.total} feitos.`
                   : 'Ainda não começou.'}{' '}
                 Desafio é opcional: fica para quando {name} quiser ir além.
               </span>

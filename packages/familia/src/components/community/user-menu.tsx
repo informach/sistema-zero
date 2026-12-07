@@ -6,6 +6,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { cn } from '@/lib/cn'
 import type { SessionUserWithAvatar } from '@/lib/types'
 import { getUserDisplayName, getUserInitials } from '@/lib/user-display'
+import { useAdultGamification } from './gamification-provider'
 import { FOOTER_ITEMS, type NavItem, PROFILE_LINKS, visibleCommunityNav } from './nav'
 import { UnreadBadge, UnreadDot, unreadLabel } from './recados-badge'
 
@@ -69,6 +70,7 @@ export function UserMenu({
   const ref = useRef<HTMLDivElement>(null)
   const trigger = useRef<HTMLButtonElement>(null)
   const panelId = useId()
+  const progress = useAdultGamification()?.progress
   const name = getUserDisplayName(user.firstName, user.lastName, user.email)
 
   useEffect(() => {

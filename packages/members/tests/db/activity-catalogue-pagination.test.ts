@@ -431,5 +431,93 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect(next.predecessorAttemptId).toBe(first.id)
       expect(next.revisionId).toBe(nextId)
     }, 60_000)
+
+    test('U2: o filtro pela faixa roda no SQL (da faixa com as livres; desafio só a faixa pedida)', async () => {
+      // Duas atividades novas na biblioteca de destino, copiando a revisão de ficha dela, com a
+      // faixa na ficha; a original segue sem faixa (livre).
+      const [source] = await h.db
+        .select()
+        .from(activityRevisions)
+        .where(eq(activityRevisions.libraryId, targetLibrary))
+      const [preview] = source
+        ? await h.db
+            .select()
+            .from(activityPreviews)
+            .where(eq(activityPreviews.id, source.previewId))
+        : []
+      const [review] = source
+        ? await h.db
+            .select()
+            .from(activityEditorialReviews)
+            .where(eq(activityEditorialReviews.id, source.reviewId))
+        : []
+      if (!source || !preview || !review) throw new Error('Missing target revision')
+      const banded: Record<string, string> = {}
+      for (const band of ['explorador', 'construtor'] as const) {
+        const activityId = randomUUID(),
+          revisionId = randomUUID(),
+          previewId = randomUUID(),
+          reviewId = randomUUID()
+        banded[band] = activityId
+        const at = new Date(h.now().getTime() + 10_000)
+        await h.db.insert(activities).values({
+          id: activityId,
+          libraryId: targetLibrary,
+          currentRevisionId: null,
+          createdBy: h.author,
+          createdAt: at,
+          updatedAt: at,
+        })
+        await h.db.insert(activityPreviews).values({ ...preview, id: previewId })
+        await h.db.insert(activityEditorialReviews).values({ ...review, id: reviewId, previewId })
+        const content = source.content as { record?: Record<string, unknown> }
+        await h.db.insert(activityRevisions).values({
+          ...source,
+          id: revisionId,
+          activityId,
+          previewId,
+          reviewId,
+          content: { ...content, record: { ...content.record, ageBand: band } },
+        })
+        await h.db
+          .update(activities)
+          .set({ currentRevisionId: revisionId })
+          .where(eq(activities.id, activityId))
+      }
+      const kid = h.child(randomUUID()),
+        parent = h.parentOf(kid)
+      await h.grantLibrary(targetLibrary, kid.profileId)
+      async function ids(filter: string) {
+        const response = await h.call(
+          h.parentHeaders(parent),
+          'GET',
+          `/members/parents/children/${kid.profileId}/activity-libraries?libraryId=${targetLibrary}&limit=20${filter}`,
+        )
+        expect(response.status).toBe(200)
+        const page = GuardianCataloguePageSchema.parse(response.body)
+        return new Set(
+          z
+            .array(z.object({ activityId: z.string() }))
+            .parse(page.page.items)
+            .map((item) => item.activityId),
+        )
+      }
+      const all = await ids('')
+      expect(all.size).toBe(3)
+      const ofBand = await ids('&band=explorador&bandMode=faixa')
+      expect(ofBand.size).toBe(2)
+      expect(ofBand.has(banded.explorador ?? '')).toBe(true)
+      expect(ofBand.has(banded.construtor ?? '')).toBe(false)
+      expect([...(await ids('&band=construtor&bandMode=desafio'))]).toEqual([banded.construtor])
+      expect(
+        (
+          await h.call(
+            h.parentHeaders(parent),
+            'GET',
+            `/members/parents/children/${kid.profileId}/activity-libraries?band=explorador&bandMode=faixa`,
+          )
+        ).status,
+      ).toBe(400)
+    }, 60_000)
   },
 )

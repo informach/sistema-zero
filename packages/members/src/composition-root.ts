@@ -1178,6 +1178,7 @@ export async function createApplication(env: Env): Promise<Application> {
     reader: new DrizzleGuardianDashboardReader(db, clock),
     tracks: learnerTracks,
     clock,
+    logger,
   })
   const guardianChildrenStats = new GetGuardianChildrenStatsService(guardianDashboard)
   const guardianGames = new GetGuardianGamesService({

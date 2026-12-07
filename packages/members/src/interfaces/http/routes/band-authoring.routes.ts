@@ -159,12 +159,20 @@ export function bandAuthoringRoutes(deps: BandAuthoringRoutesDeps) {
         },
         { params: t.Object({ id: Uuid }) },
       )
-      // As faixas como as telas mostram (nome, cor, frase) e as áreas em uso. Qualquer sessão com
-      // conta lê: não há dado de pessoa.
+      // As faixas como as telas mostram (nome, cor, frase, as ferramentas em vigor) e as áreas em
+      // uso. Qualquer sessão com conta lê: não há dado de pessoa.
       .get('/members/age-bands', async ({ headers }) => {
         resolveUserId(headers)
-        const [bands, areas] = await Promise.all([deps.bands.bands(), deps.bands.areas()])
-        return { bands, areas: areas.filter((area) => !area.archived) }
+        const [bands, areas, tools] = await Promise.all([
+          deps.bands.bands(),
+          deps.bands.areas(),
+          deps.tools.policies(),
+        ])
+        const toolsOf = new Map(tools.map((item) => [item.band, item.capabilities]))
+        return {
+          bands: bands.map((band) => ({ ...band, capabilities: toolsOf.get(band.band) ?? [] })),
+          areas: areas.filter((area) => !area.archived),
+        }
       })
   )
 }

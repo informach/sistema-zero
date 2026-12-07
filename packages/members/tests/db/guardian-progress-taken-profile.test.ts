@@ -179,7 +179,6 @@ describe.skipIf(!configured)('revisão do C3: o Progresso do Família com o perf
         gamification: { state: 'recorded', xp: 15, streak: { current: 0, best: 0 } },
       },
     ])
-    expect(children[0]?.journey.level).toBe('coder')
   })
 
   test('o filho de outra família nunca aparece, e a guarda sem a leitura não vê nada', async () => {

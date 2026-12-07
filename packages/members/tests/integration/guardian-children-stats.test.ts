@@ -1,8 +1,6 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import type { LearnerTracksView } from '@sistemazero/core/band-tracks'
-import { projectKidsJourney } from '@sistemazero/core/journey'
-import { kidsJourneyInput } from '../../../core/tests/fixtures/kids-journey'
 import { parentDashboardFixture } from '../../../core/tests/fixtures/parent-dashboard'
 import { GetGuardianChildrenStatsService } from '../../src/application/children-stats/get-guardian-children-stats.service'
 import { GetGuardianDashboardService } from '../../src/application/guardians/get-guardian-dashboard.service'
@@ -72,10 +70,6 @@ function fixture() {
           afterRead()
           return {
             profileId: authorization.profileId,
-            journey: {
-              journey: projectKidsJourney(kidsJourneyInput({ policyVersion: 1 })),
-              milestones: [],
-            },
             gamification: null,
             badgesCount: 3,
             coursesInProgress: 2,

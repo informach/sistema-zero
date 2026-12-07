@@ -5,7 +5,10 @@ import { type ChildrenStats, statsFor } from './use-children-stats'
 
 export { ConversationCard } from './parent-progress-parts'
 
-/** Mesma apresentação factual para o perfil legado: autorização não depende de conta financeira. */
+/**
+ * Mesma apresentação factual para o perfil legado: autorização não depende de conta financeira. Quem
+ * abre esta página é a família dona do perfil, que edita os dados dele.
+ */
 export function ChildProgress({
   profileId,
   name = 'esta criança',
@@ -30,6 +33,7 @@ export function ChildProgress({
       name={name}
       read={child ? { kind: 'ok', value: child } : { kind: 'unavailable' }}
       aside={aside}
+      canEditDetails
     />
   )
 }

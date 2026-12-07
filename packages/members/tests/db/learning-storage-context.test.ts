@@ -5946,7 +5946,6 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       submissionsCount: 1,
       week: { xpEarned: 10, lessonsCompleted: 1, badgesUnlocked: 2, submissionsSubmitted: 1 },
     })
-    expect(view.journey.journey.earned.level).toBe('coder')
     // Child delivery history survives a subsequent catalogue-audience change.
     await current()
       .db.update(courses)

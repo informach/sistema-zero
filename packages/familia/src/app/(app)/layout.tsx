@@ -5,6 +5,7 @@ import { learnerIdentity } from '@sistemazero/member-shell/lib/learner-identity'
 import { redirect } from 'next/navigation'
 import { CommunityFrame } from '@/components/community/community-frame'
 import { AdultGamificationProvider } from '@/components/community/gamification-provider'
+import { BandNamesProvider } from '@/components/familia/band-names-provider'
 import { FamilyLockListener } from '@/components/familia/parents/family-lock-listener'
 import { actorLabel } from '@/lib/act'
 import { getAvatarReadonly } from '@/server/members'
@@ -24,7 +25,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
   // foto enviada saiu. Best-effort e SOMENTE-LEITURA (layout é Server Component: refresh/escrita
   // de cookie aqui LANÇA). Sem avatar, gateway fora ou access expirado → as iniciais.
   const ownAccount = isOwnAdultAccountSession(session)
-  const [avatar, gamification, acessoJogo, identity] = await Promise.all([
+  const [avatar, gamification, acessoJogo, identity, bandCatalog] = await Promise.all([
     getAvatarReadonly().catch(() => null),
     shell.members.getGamificationReadonly({ withRanking: true }).catch(() => null),
     shell.gateway
@@ -33,6 +34,8 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     // As boas-vindas (proposta Família, 1.8): o adulto escolhe o apelido antes de usar o app.
     // Só na conta própria; com o Auth fora (`null`), segue sem mandar para lá.
     ownAccount ? readPublicIdentityReadonly() : null,
+    // As faixas como a autoria editou (nome, cor, ferramentas): as telas dos filhos e do Aprender.
+    shell.members.ageBandsReadonly().catch(() => null),
   ])
   if (identity && identity.nickname === null) redirect('/boas-vindas')
   const acesso = AcessoSchema.safeParse(acessoJogo?.status === 200 ? acessoJogo.body : null)
@@ -66,7 +69,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         {/* Outra aba entregou este aparelho à criança: esta sai da área adulta na hora. */}
         <FamilyLockListener />
         <PintaAccountSession audience="adult" session={session}>
-          {children}
+          <BandNamesProvider catalog={bandCatalog}>{children}</BandNamesProvider>
         </PintaAccountSession>
       </CommunityFrame>
     </AdultGamificationProvider>

@@ -133,7 +133,7 @@ function TracksSection({ tracks }: { tracks: readonly BandTrackCard[] }) {
                 <span className="text-[0.9rem] text-muted-foreground">
                   {track.done} de {track.total} {track.total === 1 ? 'curso' : 'cursos'}
                   {/* As moedas sem número: passam pelo teto diário. A trilha completa não paga de novo. */}
-                  {track.done < track.total ? ' · completar dá 100 XP, moedas e o selo' : ''}
+                  {track.done < track.total ? ' · completar dá 100 XP e moedas' : ''}
                 </span>
               </span>
               <span

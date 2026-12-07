@@ -1,9 +1,9 @@
 'use client'
 
-import { AGE_BAND_DEFINITIONS, type AgeBand, nextAgeBand } from '@sistemazero/core/age-bands'
+import { type AgeBand, nextAgeBand } from '@sistemazero/core/age-bands'
 import Link from 'next/link'
 import { useChildrenStats } from '@/app/(app)/minha-familia/_components/use-children-stats'
-import { bandColor, bandLabel } from '@/lib/child-band'
+import { useBandNames } from '@/components/familia/band-names-provider'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 
 export interface FamilyChild {
@@ -31,7 +31,10 @@ export function ChildrenTrackCard({
   if (stats.state !== 'ready') return null
   const rows = family.flatMap((child) => {
     const dashboard = stats.children.find((item) => item.profileId === child.id)
-    const track = dashboard?.tracks.find((item) => item.areaSlug === areaSlug)
+    const track =
+      dashboard?.tracks.state === 'read'
+        ? dashboard.tracks.items.find((item) => item.areaSlug === areaSlug)
+        : undefined
     return track ? [{ child, track }] : []
   })
   if (rows.length === 0) return null
@@ -90,23 +93,30 @@ export function ChildrenBandGuides({
   guides: readonly BandGuide[]
 }) {
   const stats = useChildrenStats(family.length > 0 && guides.length > 0)
+  const names = useBandNames()
   if (stats.state !== 'ready') return null
   const byBand = new Map<AgeBand, string[]>()
   for (const child of family) {
     const band = stats.children.find((item) => item.profileId === child.id)?.band.band
     if (band) byBand.set(band, [...(byBand.get(band) ?? []), child.name])
   }
-  const current = new Set(byBand.keys())
-  const next = new Set(
-    [...current].flatMap((band) => {
-      const after = nextAgeBand(band)
-      return after && !current.has(after) ? [after] : []
-    }),
-  )
+  // A faixa seguinte de cada filho, com quem chega nela (a que já é a de outro filho fica como dele).
+  const byNext = new Map<AgeBand, string[]>()
+  for (const [band, names] of byBand) {
+    const after = nextAgeBand(band)
+    if (after && !byBand.has(after)) byNext.set(after, [...(byNext.get(after) ?? []), ...names])
+  }
   const cards = guides.flatMap((guide) => {
-    if (current.has(guide.band)) return [{ guide, line: joinNames(byBand.get(guide.band) ?? []) }]
-    if (next.has(guide.band))
-      return [{ guide, line: family.length > 1 ? 'a próxima faixa deles' : 'a próxima faixa' }]
+    const now = byBand.get(guide.band)
+    if (now) return [{ guide, line: joinNames(now) }]
+    const soon = byNext.get(guide.band)
+    if (soon)
+      return [
+        {
+          guide,
+          line: family.length > 1 ? `a próxima faixa de ${joinNames(soon)}` : 'a próxima faixa',
+        },
+      ]
     return []
   })
   if (cards.length === 0) return null
@@ -129,20 +139,20 @@ export function ChildrenBandGuides({
             <span
               aria-hidden="true"
               className="flex h-[4.5rem] w-[7.5rem] shrink-0 items-end rounded-[0.9rem] p-2.5 font-extrabold text-[0.8rem] text-white"
-              style={{ backgroundColor: bandColor(guide.band) }}
+              style={{ backgroundColor: names.color(guide.band) }}
             >
-              {bandLabel(guide.band)}
+              {names.label(guide.band)}
             </span>
             <span className="flex min-w-0 flex-1 flex-col">
-              <strong>Guia da faixa {bandLabel(guide.band)}</strong>
+              <strong>Guia da faixa {names.label(guide.band)}</strong>
               <span className="text-muted-foreground text-sm">
-                {AGE_BAND_DEFINITIONS[guide.band].ageLabel} · {line}
+                {names.ageLabel(guide.band)} · {line}
               </span>
             </span>
             <Link
               href={`/cursos/${encodeURIComponent(guide.slug)}`}
               prefetch={false}
-              aria-label={`Abrir o guia da faixa ${bandLabel(guide.band)}`}
+              aria-label={`Abrir o guia da faixa ${names.label(guide.band)}`}
               className="sz-btn-outline sz-btn-sm shrink-0"
             >
               Abrir

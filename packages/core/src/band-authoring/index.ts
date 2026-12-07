@@ -18,6 +18,7 @@ import {
   compareAgeBands,
 } from '../age-bands'
 import { bnccComponentLabel, bnccSkillsForBand, findBnccSkill } from '../bncc'
+import { CreatorCapabilitySchema } from '../creator-tools/capabilities'
 import { IdentityUuidSchema } from '../identity'
 import { INSTITUTION_GRADES, type InstitutionGrade } from '../institutions'
 import {
@@ -208,8 +209,9 @@ export interface AgeBandSettingsView {
 }
 
 /**
- * `GET /members/age-bands`: as faixas como as telas mostram (os nomes e cores editáveis) e as áreas
- * em uso. As telas validam a resposta por este contrato.
+ * `GET /members/age-bands`: as faixas como as telas mostram (os nomes e cores editáveis), as
+ * ferramentas que cada faixa libera hoje (a política da autoria, ou o padrão do core) e as áreas em
+ * uso. As telas validam a resposta por este contrato.
  */
 export const AgeBandsCatalogSchema = z.strictObject({
   bands: z.array(
@@ -223,6 +225,8 @@ export const AgeBandsCatalogSchema = z.strictObject({
       phrase: z.string(),
       suggestedGrades: z.array(z.enum(INSTITUTION_GRADES)),
       guideCourseId: z.string().nullable(),
+      /** As ferramentas da faixa em vigor (`bandTools`): o que a faixa libera, sem o já ganho. */
+      capabilities: z.array(CreatorCapabilitySchema),
     }),
   ),
   areas: z.array(

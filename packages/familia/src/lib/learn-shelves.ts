@@ -1,4 +1,5 @@
-import type { LearnerTracksView } from '@sistemazero/core/band-tracks'
+import type { AgeBand } from '@sistemazero/core/age-bands'
+import type { LearnerTrackItemView, LearnerTracksView } from '@sistemazero/core/band-tracks'
 import type { SavedCourseView } from '@sistemazero/core/learning-identity'
 import { isCourseDone } from '@/lib/course-levels'
 import type { CatalogCourseView, CourseProgress } from '@/lib/types'
@@ -115,8 +116,27 @@ export type BandTrackCard = {
   name: string
   objective: string
   areaSlug: string | null
+  /** `null` = trilha livre (para todas as idades). */
+  ageBand: AgeBand | null
   done: number
   total: number
+  /** O que a trilha tem (para dizer "cursos", "atividades" ou "itens"). */
+  kinds: readonly LearnerTrackItemView['kind'][]
+}
+
+/**
+ * Como chamar os itens de uma trilha: "curso(s)" quando todos são cursos, "atividade(s)" quando
+ * todos são atividades e "item(ns)" quando a trilha mistura os dois.
+ */
+export function trackItemsNoun(
+  kinds: readonly LearnerTrackItemView['kind'][],
+  count: number,
+): string {
+  const one = count === 1
+  const all = new Set(kinds)
+  if (all.size === 1 && all.has('activity')) return one ? 'atividade' : 'atividades'
+  if (all.size > 1) return one ? 'item' : 'itens'
+  return one ? 'curso' : 'cursos'
 }
 
 /**
@@ -135,8 +155,10 @@ export function bandTrackCards(view: LearnerTracksView | null): BandTrackCard[] 
         name: track.name,
         objective: track.objective,
         areaSlug: track.areaSlug,
+        ageBand: track.ageBand,
         done: track.done,
         total: track.total,
+        kinds: track.items.map((item) => item.kind),
       },
     ]
   })

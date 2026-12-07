@@ -67,6 +67,6 @@ describe('os endereços do Família (proposta de 03/12/2026)', () => {
   })
 
   test('os links com parâmetro escapam o segmento', () => {
-    expect(trilhaHref('2d')).toBe('/aprender/trilhas/2d')
+    expect(trilhaHref('a b')).toBe('/aprender/trilhas/a%20b')
   })
 })

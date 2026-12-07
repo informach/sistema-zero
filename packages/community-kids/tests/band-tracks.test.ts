@@ -79,6 +79,7 @@ const catalog: AgeBandsCatalog = {
       phrase: 'Frase',
       suggestedGrades: [],
       guideCourseId: null,
+      capabilities: ['studio', 'pinta', 'molda', 'pensa'],
     },
   ],
   areas: [
