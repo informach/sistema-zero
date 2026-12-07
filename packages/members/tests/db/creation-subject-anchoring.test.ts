@@ -184,9 +184,10 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     const persona = () => new DrizzleNativeOwnPersonaRepository(db(), clock, [photoPrefix])
 
     /** O que os leitores vivos devolvem para o sujeito (XP, moedas, insígnias, missões, persona). */
-    async function views(context: () => LearningCreationContext, audience: 'kids' | 'adult') {
+    // Lote FA: o público vem do próprio contexto (o adulto não tem mais a apresentação à parte).
+    async function views(context: () => LearningCreationContext) {
       return {
-        me: await outcome(gamification().me(context(), audience)),
+        me: await outcome(gamification().me(context())),
         missions: await outcome(gamification().missions(context(), true)),
         avatar: await outcome(persona().avatar(context())),
         room: await outcome(persona().room(context())),
@@ -553,16 +554,16 @@ describe.skipIf(!accessRightsDatabaseUrl)(
 
       const blocked = () => kidContext(ids.blockedKid, parent)
       const before = {
-        v2: await views(v2, 'kids'),
+        v2: await views(v2),
         v2Report: await parentReport(ids.v2Kid, ids.v2Creator),
         fullReport: await parentReport(ids.fullKid, parent),
         canonicalReport: await parentReport(ids.canonicalKid, ids.canonicalParent),
-        v1Kid: await views(() => kidContext(ids.v1Kid, ids.v1Parent), 'kids'),
-        v1Adult: await views(() => adultContext(ids.v1Adult), 'adult'),
-        reviewed: await views(() => kidContext(ids.reviewedKid, parent), 'kids'),
-        full: await views(() => kidContext(ids.fullKid, parent), 'kids'),
-        blockedKid: await views(blocked, 'kids'),
-        blockedAdult: await views(() => adultContext(ids.blockedAdult, draftBirth), 'adult'),
+        v1Kid: await views(() => kidContext(ids.v1Kid, ids.v1Parent)),
+        v1Adult: await views(() => adultContext(ids.v1Adult)),
+        reviewed: await views(() => kidContext(ids.reviewedKid, parent)),
+        full: await views(() => kidContext(ids.fullKid, parent)),
+        blockedKid: await views(blocked),
+        blockedAdult: await views(() => adultContext(ids.blockedAdult, draftBirth)),
         draft: await listDrafts(ids.draftAdult),
         blockedDraft: await listDrafts(ids.blockedAdult),
       }
@@ -670,16 +671,16 @@ describe.skipIf(!accessRightsDatabaseUrl)(
 
       // O mesmo dado antes e depois; o Bloqueio B passa a ver o próprio histórico (correção).
       const after = {
-        v2: await views(v2, 'kids'),
+        v2: await views(v2),
         v2Report: await parentReport(ids.v2Kid, ids.v2Creator),
         fullReport: await parentReport(ids.fullKid, parent),
         canonicalReport: await parentReport(ids.canonicalKid, ids.canonicalParent),
-        v1Kid: await views(() => kidContext(ids.v1Kid, ids.v1Parent), 'kids'),
-        v1Adult: await views(() => adultContext(ids.v1Adult), 'adult'),
-        reviewed: await views(() => kidContext(ids.reviewedKid, parent), 'kids'),
-        full: await views(() => kidContext(ids.fullKid, parent), 'kids'),
-        blockedKid: await views(blocked, 'kids'),
-        blockedAdult: await views(() => adultContext(ids.blockedAdult, draftBirth), 'adult'),
+        v1Kid: await views(() => kidContext(ids.v1Kid, ids.v1Parent)),
+        v1Adult: await views(() => adultContext(ids.v1Adult)),
+        reviewed: await views(() => kidContext(ids.reviewedKid, parent)),
+        full: await views(() => kidContext(ids.fullKid, parent)),
+        blockedKid: await views(blocked),
+        blockedAdult: await views(() => adultContext(ids.blockedAdult, draftBirth)),
         draft: await listDrafts(ids.draftAdult),
         blockedDraft: await listDrafts(ids.blockedAdult),
       }
