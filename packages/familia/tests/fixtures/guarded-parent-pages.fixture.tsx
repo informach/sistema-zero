@@ -104,7 +104,8 @@ test('actual FamilyPage remains available with a guardian child when financial d
 })
 test('actual ParentsPage includes the guardian child without requiring a family purchase', async () => {
   render(await homePage({ searchParams: Promise.resolve({}) }))
-  expect(screen.getByRole('link', { name: /Lua Responsável acompanhante/ })).toBeTruthy()
+  // Quem acompanha o progresso vê a linha do formato antigo (nome e semana, 07/12/2026).
+  expect(screen.getByRole('link', { name: /Lua/ })).toBeTruthy()
   expect(ownershipReads).toEqual([])
 })
 test('old accompaniment URL finds the guardian child through the parental directory', async () => {

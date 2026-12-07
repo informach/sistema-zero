@@ -42,12 +42,20 @@ export default async function FamilyPage({
     return <ProfilesUnavailable reason="allowance" />
   // As crianças dos dois formatos: a convertida para a guarda nova (07/12/2026) tem a mesma foto,
   // os mesmos aparelhos e os mesmos números do cartão antigo.
-  const ids = [...profiles.map((profile) => profile.id), ...guarded.map((p) => p.profileId)]
+  // A foto e os aparelhos da guarda nova só para o responsável principal (na família convertida,
+  // o titular): o acompanhante não dispara as leituras de quem é dono da família.
+  const ids = [
+    ...profiles.map((profile) => profile.id),
+    ...guarded.filter((p) => p.guardian.role === 'principal').map((p) => p.profileId),
+  ]
   // Lote F: a escola de cada filho (o selo do cartão); sem leitura, o cartão segue sem o selo.
   const [avatars, access, schools] = await Promise.all([
     ids.length ? listChildAvatarsReadonly(ids).catch(() => null) : null,
     listFamilyGrantsReadonly(ids),
-    readChildrenSchoolsReadonly(ids),
+    readChildrenSchoolsReadonly([
+      ...profiles.map((profile) => profile.id),
+      ...guarded.map((p) => p.profileId),
+    ]),
   ])
   const photos = Object.fromEntries(
     Object.entries(avatars?.status === 200 ? (avatars.body?.avatars ?? {}) : {}).map(
