@@ -1,13 +1,7 @@
 import { sql } from 'drizzle-orm'
 import type { Database } from './db'
 
-/**
- * Só inventaria. Virada, lote V2: a remoção adulta apaga as criações do adulto ANTES desta leitura
- * (o apagamento de um sujeito, com a retirada dos prefixos no R2), então os fatos canônicos do
- * adulto contam zero. Ficam, e contam: a âncora (`creation_subject_generations`), os recibos da
- * retirada canônica e o histórico da virada (planos, itens, cabeças e decisões), que são só chaves,
- * contagens e hashes; e os registros operacionais do perfil de UUID igual (outro sujeito).
- */
+/** Só inventaria. Objetos e conteúdo continuam pendentes da destinação R2. */
 export async function readAdultCreationInventory(
   tx: Pick<Database, 'execute'>,
   accountId: string,

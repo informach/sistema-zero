@@ -15,6 +15,27 @@ type Budget = () => Promise<void>
 export const LEGACY_CREATION_ERASURE_MAX_USERS = 64
 
 /**
+ * Virada, lote V2: os donos (`user_id`) das linhas V1 da conta, nas seis tabelas do gatilho 0219 e
+ * nas cópias da galeria. A purga apaga essas linhas por `account_id`, então um perfil que o Auth
+ * não listou também precisa do apagamento do sujeito e da retirada das pastas dele.
+ */
+export async function readLegacyCreationOwners(
+  tx: Pick<Database, 'execute'>,
+  accountId: string,
+): Promise<string[]> {
+  const rows = await tx.execute<{ id: string }>(sql`select distinct owner::text as id from (
+    select user_id as owner from members.creations where account_id=${accountId}::uuid
+    union select user_id from members.creation_inventory_floors where account_id=${accountId}::uuid
+    union select user_id from members.studio_sealed_heads where account_id=${accountId}::uuid
+    union select user_id from members.studio_sealed_objects where account_id=${accountId}::uuid
+    union select user_id from members.pinta_causal_units where account_id=${accountId}::uuid
+    union select user_id from members.pinta_causal_objects where account_id=${accountId}::uuid
+    union select user_id from members.gallery_copy_attempts where account_id=${accountId}::uuid
+  ) owners order by 1`)
+  return rows.map((row) => row.id)
+}
+
+/**
  * Virada, lote V2: grava (ou repete) a intenção de apagamento V1 da purga da conta NESTA
  * transação. Fora do `legacy`, o gatilho 0219 (por comando) só deixa passar um DELETE V1 com uma
  * intenção da transação atual, e o gatilho por linha da custom `legacy_creation_erasure_guard` só
@@ -72,6 +93,7 @@ export async function recordLegacyCreationErasureIntent(
  *
  * Pré-condições (quem chama, `DrizzleUserDataPurgeRepository`): travas `members-account` da conta
  * → `learner-profile` de cada id → `creation-quota` de cada id, em ordem; a cerca da conta gravada.
+ * Os ids: a lista do Auth mais os donos de linha V1 da conta (`readLegacyCreationOwners`).
  * O apagamento de cada sujeito toma as mesmas travas de novo (reentrantes), na mesma ordem.
  *
  * Cada sujeito ganha a linha de `creation_subject_erasures` (recibo e retirada dos prefixos V1 e

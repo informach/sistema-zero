@@ -243,3 +243,39 @@ test('another 503 keeps the old code and carries no retry-after', async () => {
   expect(refused).toMatchObject({ code: 'CHECKPOINT_UNAVAILABLE', status: 503 })
   expect((refused as { retryAfter?: string }).retryAfter).toBeUndefined()
 })
+
+// Limite registrado (lote V2): a pausa entre restore_prepare e restore_commit recebe o 503 no commit e
+// o BFF aborta a operação (o abort não grava no V1, então passa mesmo na pausa). A operação fica
+// cancelada e não vence sozinha; repetir o mesmo requestId recebe 409 e o Pensa começa outro pedido.
+test('the source pause on restore_commit aborts the waiting restore and keeps the pause code', async () => {
+  const context = pensaContext()
+  const calls: string[] = []
+  const members: Pick<PensaClient, 'pensaProtect'> = {
+    pensaProtect: async (_actor, _id, action) => {
+      calls.push(action.type)
+      if (action.type === 'restore_commit') return MIGRATING
+      return {
+        status: 200,
+        body:
+          action.type === 'prepare' || action.type === 'restore_prepare'
+            ? { id: action.id, files: [] }
+            : context.view,
+      }
+    },
+  }
+  let refused: unknown = null
+  try {
+    await restorePensaProject(
+      members,
+      PENSA_ACTOR,
+      context,
+      pensaId(45),
+      { requestId: pensaId(30), baseRevisionId: pensaId(31), saveRevision: '7' },
+      { refreshContext: async () => context, copyFiles: async () => {} },
+    )
+  } catch (error) {
+    refused = error
+  }
+  expect(refused).toMatchObject({ code: 'CREATION_SOURCE_MIGRATING', status: 503 })
+  expect(calls).toEqual(['prepare', 'commit', 'restore_prepare', 'restore_commit', 'abort'])
+})

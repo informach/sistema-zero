@@ -14,16 +14,23 @@
 - **Os crons de retirada fora do `legacy`.** O Members para quieto a retirada do Pinta causal e do
   Estúdio selado (nada arrendado, um aviso por passada). O worker não muda: recebe 204 ou o
   próximo job.
-- **A cópia e a restauração do Pensa na pausa.** Elas gravam no armazenamento antigo. Com a fonte
-  pausada, o Members devolve 503 `CREATION_SOURCE_MIGRATING`. O BFF (`server/pensa/protection.ts`,
-  `routes/pensa.ts`) repassa o código e o `retry-after`, como as outras rotas das criações desde o
-  lote V1; a frase continua a do passo. O cliente (`sendPensaWithSourcePause` em
-  `lib/pensa-restore-pending.ts`, usado pelo transporte de `components/creator/pensa-client.tsx`)
-  espera o `retry-after` (de 1 a 30 s, 30 s sem ele) e manda o mesmo pedido de novo, com o mesmo
-  `requestId`, até duas vezes. Depois, a recusa chega à tela e o Pensa guarda o mesmo `requestId`.
-  A marca da restauração deste aparelho só nasce da resposta que confirma. Nenhum texto novo.
-- **Testes:** `tests/creation-cleanup-routes.test.ts`, `tests/pensa-protection.test.ts`,
-  `tests/pensa-routes.test.ts` e `tests/pensa-source-pause.test.ts`.
+- **A restauração do Pensa na pausa.** Ela grava no armazenamento antigo (a reserva da revisão no
+  `restore_prepare` e o jogo no `restore_commit`). Com a fonte pausada, o Members devolve 503
+  `CREATION_SOURCE_MIGRATING`. O BFF (`server/pensa/protection.ts`, `routes/pensa.ts`) repassa o
+  código e o `retry-after`, como as outras rotas das criações desde o lote V1; a frase continua a do
+  passo. O cliente (`sendPensaWithSourcePause` em `lib/pensa-restore-pending.ts`, usado pelo
+  transporte de `components/creator/pensa-client.tsx`) espera o `retry-after` (de 1 a 30 s, 30 s sem
+  ele) e manda o mesmo pedido de novo, até duas vezes. Nenhum texto novo.
+  - A pausa no `restore_prepare`: nada foi gravado, e a repetição termina.
+  - ⚠️ A pausa entre o `restore_prepare` e o `restore_commit`: `copyAndCommit` aborta a operação em
+    espera (o abort não grava no V1, então passa na pausa). Ela fica cancelada e não vence sozinha;
+    a repetição com o mesmo `requestId` recebe 409 ("Este pedido já foi usado.") e o Pensa começa
+    outro pedido. A cópia de proteção já feita fica guardada.
+  - A cópia (`POST /checkpoints`) não grava no V1 (só `SELECT ... FOR UPDATE` no jogo): a espera para
+    ela é só defensiva.
+  - A marca da restauração deste aparelho só nasce da resposta que confirma.
+- **Testes:** `tests/creation-cleanup-routes.test.ts`, `tests/pensa-protection.test.ts` (com o
+  abort da pausa no `restore_commit`), `tests/pensa-routes.test.ts` e `tests/pensa-source-pause.test.ts`.
 
 ## O escopo `school` da sala ao vivo (06/12/2026, oficinas da escola E-9)
 
@@ -2545,7 +2552,8 @@ não prescrevem cliques, blocos ou código. ZERO orienta a experiência e não �
   antes de abort/limpeza. Commit revalida recursos e tokens; depois, resolver view nova,
   sem reutilizar observação anterior ao restore.
 - Na pausa da fonte das criações (503 `CREATION_SOURCE_MIGRATING`), o BFF repassa o
-  `retry-after` e o cliente repete o mesmo pedido depois da espera (lote V2, seção no topo).
+  `retry-after` e o cliente repete o mesmo pedido depois da espera. A pausa no meio da restauração
+  cancela a operação: aí a repetição recebe 409 (lote V2, seção no topo).
 - Narração usa referências tipadas de definição/draft/missão/mensagem, nunca texto livre
   do browser. Preservar voz opcional, autorização, cotas, cancelamento e privacidade.
 - O cron de limpeza existente também retoma recompensas pendentes; falha de prêmio é

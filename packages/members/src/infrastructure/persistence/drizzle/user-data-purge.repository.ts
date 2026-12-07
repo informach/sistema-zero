@@ -9,7 +9,7 @@ import { DrizzleActivityDemoPrivateRepository } from './activity-demo-private.re
 import { assertLegacyPurgeHasNoCanonicalLearners } from './canonical-learner-profile'
 import { withLegacyConversationMutation } from './conversation-source-control'
 import type { Database } from './db'
-import { eraseAccountCreationsOn } from './legacy-creation-erasure'
+import { eraseAccountCreationsOn, readLegacyCreationOwners } from './legacy-creation-erasure'
 import { purgeLiveAccount } from './live-purge'
 import { DrizzlePensaProjectRepository } from './pensa-project.repository'
 import { lockPensaAccount, releasePensaReservation } from './pensa-reservations'
@@ -191,12 +191,20 @@ export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
       // canonical scope again. A materialization may have committed while this purge waited.
       // Virada, lote V2: a ordem única das criações (conta → perfil → quota), a mesma do
       // apagamento de um sujeito que a purga chama abaixo: todos os `learner-profile` antes de
-      // qualquer `creation-quota` (nunca o perfil depois da quota). A conta entra sempre: o
-      // apagamento trata o id dela também como o perfil-padrão legado. Em minúsculas, como as
-      // chaves das travas do apagamento de um sujeito.
-      const owners = [
-        ...new Set([accountId, ...userIds].map((ownerId) => ownerId.toLowerCase())),
-      ].sort()
+      // qualquer `creation-quota` (nunca o perfil depois da quota). Os donos: a conta (o
+      // apagamento trata o id dela também como o perfil-padrão legado), a lista do Auth e todo
+      // dono de linha V1 da conta que a lista não trouxe (os DELETEs por `account_id` abaixo levam
+      // as linhas dele, então ele também ganha o apagamento e a retirada das pastas). Em
+      // minúsculas, como as chaves das travas do apagamento de um sujeito.
+      const readOwners = async () =>
+        [
+          ...new Set(
+            [accountId, ...userIds, ...(await readLegacyCreationOwners(tx, accountId))].map(
+              (ownerId) => ownerId.toLowerCase(),
+            ),
+          ),
+        ].sort()
+      const owners = await readOwners()
       for (const ownerId of owners) {
         await tx.execute(
           sql`select pg_advisory_xact_lock(hashtextextended(${`learner-profile:${ownerId}`}, 0))`,
@@ -207,7 +215,10 @@ export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
           sql`select pg_advisory_xact_lock(hashtextextended(${`creation-quota:${ownerId}`}, 0))`,
         )
       }
-      await assertLegacyPurgeHasNoCanonicalLearners(tx, accountId, userIds)
+      // Um dono novo gravou enquanto a purga esperava as travas: recomeça com ele na lista.
+      if ((await readOwners()).some((ownerId) => !owners.includes(ownerId)))
+        throw new Error('Creation owners changed during purge; retry the transaction')
+      await assertLegacyPurgeHasNoCanonicalLearners(tx, accountId, owners)
       const privateBudget = async () => {
         await tx.execute(sql`select set_config('statement_timeout','30000ms',true)`)
       }
