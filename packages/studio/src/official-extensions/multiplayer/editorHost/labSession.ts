@@ -477,6 +477,7 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
       const controller = new AbortController()
       slotControllers.push(controller)
       let attached = false
+      let mine: LocalMultiplayerExecution | null = null
       let refused: LabProblem | null = null
       let settle: { resolve(): void; reject(error: unknown): void } | null = null
       const entered = new Promise<void>((resolve, reject) => {
@@ -489,7 +490,10 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
             ? error
             : new LabProblem('python-screen', `Jogador ${slot}: ${String(error)}`))
         if (!attached) settle?.reject(problem)
-        else if (runs.length > 0) void fail(problem)
+        // A sala revogou esta execução (recomeço, fim): a tela encerra sozinha e não é falha; uma
+        // revogação de outro motivo já para a partida pelo `closed`.
+        else if (mine && runs.includes(mine) && !mine.signal.aborted && !controller.signal.aborted)
+          void fail(problem)
       }
       const admission: PythonMultiplayerAdmission = {
         signal: controller.signal,
@@ -515,6 +519,7 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
               throw new LabProblem('failed', 'O hash das regras da sala diverge do compilado.')
             }
             runs.push(execution)
+            mine = execution
             void execution.closed.then((reason) => {
               if (reason !== 'replaced' && runs.includes(execution))
                 void fail(new LabProblem('python-screen', `Jogador ${slot}: ${reason}`))

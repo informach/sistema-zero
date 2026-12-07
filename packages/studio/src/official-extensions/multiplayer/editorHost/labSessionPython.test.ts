@@ -272,6 +272,21 @@ describe('laboratório do Multiplayer: Turtle nas quatro telas', () => {
     expect(h.live.size).toBe(0)
   })
 
+  test('a tela que encerra porque o recomeço revogou a execução não derruba a partida nova', async () => {
+    const h = pythonHarness()
+    await h.session.start()
+    const old = new Map(h.reports)
+    await h.session.restart()
+    expect(h.session.state.phase).toBe('playing')
+    // O controlador antigo avisa depois: "Esta participação na partida foi encerrada."
+    for (const report of old.values())
+      report(new Error('Esta participação na partida foi encerrada.'))
+    await Bun.sleep(0)
+    await Bun.sleep(0)
+    expect(h.session.state.phase).toBe('playing')
+    expect(h.live.size).toBe(4)
+  })
+
   test('mudar o código durante a partida encerra; recomeçar remonta as quatro execuções', async () => {
     const h = pythonHarness()
     await h.session.start()

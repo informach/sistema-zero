@@ -153,8 +153,10 @@ test('o Turtle abre as quatro telas e a tartaruga da criança vira o jogador', a
   // O Jogador 1 anda pelo teclado da tela dele; a Tela 2 vê a tartaruga 1 andar pelo kernel.
   const one = await screen(page, 1)
   const two = await screen(page, 2)
+  // A Tela 3 segue a própria tartaruga, que não anda: lá a tartaruga 2 só mudaria se andasse.
+  const three = await screen(page, 3)
   const start = (await centroid(two, 1))!
-  const otherBefore = (await centroid(one, 2))!
+  const otherBefore = (await centroid(three, 2))!
   await one
     .locator('canvas')
     .first()
@@ -163,7 +165,7 @@ test('o Turtle abre as quatro telas e a tartaruga da criança vira o jogador', a
   await expect.poll(async () => (await centroid(two, 1))?.x ?? 0).toBeGreaterThan(start.x + 5)
   await page.keyboard.up('ArrowRight')
   // O teclado do Jogador 1 nunca move a tartaruga de outro jogador.
-  const otherAfter = (await centroid(one, 2))!
+  const otherAfter = (await centroid(three, 2))!
   expect(Math.abs(otherAfter.x - otherBefore.x)).toBeLessThan(1)
   expect(Math.abs(otherAfter.y - otherBefore.y)).toBeLessThan(1)
 
