@@ -108,6 +108,12 @@ export interface Game3dRuntimeHost extends Game3dRuntimeBridge {
   dispose(): void
 }
 
+interface WaitingReplica {
+  readonly handle: LocalEntityHandle
+  readonly entityId: number
+  view: AuthorizedEntityView
+}
+
 interface Replica {
   readonly handle: LocalEntityHandle
   readonly entityId: number
@@ -166,6 +172,14 @@ export function createGame3dRuntimeBridge(options: Game3dBridgeOptions): Game3dR
   /** O herói que a câmera de quem hospeda acompanha (por cima do modo de câmera do projeto). */
   let camera: { target: Replica } | null = null
   const replicas = new Map<number, Replica>()
+  /**
+   * Réplicas pedidas antes da primeira cena do projeto: na prévia Multiplayer, o motor entrega a
+   * porta (e a partida confirma o estado inicial) antes de o programa da criança criar a cena.
+   * Elas nascem na primeira cena com os mesmos handles, sem aviso `restart`.
+   */
+  const waiting = new Map<number, WaitingReplica>()
+  /** Já houve uma cena: depois dela, sem cena, a ponte recusa como antes (o recomeço recria). */
+  let adopted = false
   const byEntity = new Map<number, number>()
   const inputListeners = new Set<(input: PlayerInput) => void>()
   const lifecycleListeners = new Set<(event: RuntimeLifecycleEvent) => void>()
@@ -282,6 +296,7 @@ export function createGame3dRuntimeBridge(options: Game3dBridgeOptions): Game3dR
     if (camera) releaseCamera()
     if (layer?.alive()) for (const replica of replicas.values()) layer.remove(replica.root)
     replicas.clear()
+    waiting.clear()
     byEntity.clear()
     generation++
   }
@@ -292,11 +307,30 @@ export function createGame3dRuntimeBridge(options: Game3dBridgeOptions): Game3dR
    */
   function switchTo(next: Game3dScene | null, restarted: boolean) {
     if (next === scene && !restarted) return
+    if (!adopted && next !== null && !restarted) {
+      // A primeira cena do projeto: as réplicas que esperavam nascem nela, com os mesmos handles.
+      adopted = true
+      scene = next
+      layer = api.createPresentationLayer(next)
+      const pending = [...waiting.values()]
+      waiting.clear()
+      for (const entry of pending) {
+        try {
+          if (!layer) throw new PresentationError('DETACHED', 'A cena não aceitou a camada.')
+          replicas.set(entry.handle.localId, materialize(next, layer, entry))
+        } catch (error) {
+          byEntity.delete(entry.entityId)
+          report(error)
+        }
+      }
+      return
+    }
     const previous = scene
     // O dropAll devolve a câmera da cena anterior (se ela continua viva, o projeto a reencontra).
     dropAll()
     layer?.dispose()
     scene = next
+    if (next) adopted = true
     layer = next ? api.createPresentationLayer(next) : null
     if (previous !== null || restarted) emitLifecycle('restart')
   }
@@ -345,12 +379,7 @@ export function createGame3dRuntimeBridge(options: Game3dBridgeOptions): Game3dR
   }
 
   function place(replica: Replica, view: AuthorizedEntityView) {
-    if (
-      !view.position.every(Number.isFinite) ||
-      !view.rotation.every(Number.isFinite) ||
-      !(Math.hypot(...view.rotation) > 1e-9)
-    )
-      throw new PresentationError('STATE_INVALID', 'Transformação da entidade fora do formato.')
+    checkTransform(view)
     const appearance = options.appearance[replica.kind]!
     const [x, y, z] = view.position
     api.setPosition(replica.root, x, y, z)
@@ -443,6 +472,76 @@ export function createGame3dRuntimeBridge(options: Game3dBridgeOptions): Game3dR
     return replica
   }
 
+  /** A forma e a aparência aprovadas da definição, ou a recusa. */
+  function definitionOf(view: AuthorizedEntityView) {
+    const catalog = validatePresentation(view.presentation)
+    const kind = typeof catalog.kind === 'number' ? catalog.kind : -1
+    const appearance = options.appearance[kind]
+    const shape = shapes[kind]
+    if (!appearance || !shape)
+      throw new PresentationError('PRESENTATION_INVALID', 'Definição sem aparência aprovada.')
+    return { kind, appearance, shape }
+  }
+
+  function checkTransform(view: AuthorizedEntityView) {
+    if (
+      !view.position.every(Number.isFinite) ||
+      !view.rotation.every(Number.isFinite) ||
+      !(Math.hypot(...view.rotation) > 1e-9)
+    )
+      throw new PresentationError('STATE_INVALID', 'Transformação da entidade fora do formato.')
+  }
+
+  /** Os objetos de uma réplica na camada da cena, já na pose da vista. */
+  function materialize(
+    target: Game3dScene,
+    presentation: Game3dPresentationLayer,
+    entry: WaitingReplica,
+  ): Replica {
+    const { kind, appearance, shape } = definitionOf(entry.view)
+    const root = presentation.createModel()
+    if (!root)
+      throw new PresentationError(
+        'PRESENTATION_INVALID',
+        'A camada de apresentação da cena chegou ao limite de objetos.',
+      )
+    let parts: Object3D[]
+    try {
+      parts = buildParts(presentation, root, shape, appearance)
+    } catch (error) {
+      presentation.remove(root)
+      throw error
+    }
+    const replica: Replica = {
+      handle: entry.handle,
+      entityId: entry.entityId,
+      scene: target,
+      root,
+      parts,
+      kind,
+      // Vazio: o primeiro `place` pinta todas as peças, inclusive o cubo de reserva do modelo
+      // (que nasce cinza) e o GLB quando chegar (o motor lembra a cor pedida).
+      color: '',
+      hidden: false,
+      owned: false,
+    }
+    try {
+      place(replica, entry.view)
+    } catch (error) {
+      if (camera?.target === replica) releaseCamera()
+      presentation.remove(root)
+      throw error
+    }
+    return replica
+  }
+
+  /** A réplica que espera a primeira cena, pelo handle; `null` se o handle não é de uma delas. */
+  function waitingOf(handle: LocalEntityHandle): WaitingReplica | null {
+    if (adopted || handle.engineId !== 'game-3d' || handle.generation !== generation) return null
+    const entry = waiting.get(handle.localId)
+    return entry && entry.handle === handle ? entry : null
+  }
+
   events.addEventListener('keydown', onKeyDown)
   events.addEventListener('keyup', onKeyUp)
   events.addEventListener('blur', releaseAll)
@@ -451,73 +550,60 @@ export function createGame3dRuntimeBridge(options: Game3dBridgeOptions): Game3dR
   // Uma cena que já existe é adotada sem aviso: não havia réplica nenhuma.
   scene = api.currentScene()
   layer = scene ? api.createPresentationLayer(scene) : null
+  adopted = scene !== null
 
   const host: Game3dRuntimeHost = {
     engineId: 'game-3d',
     findBoundEntity(entityId) {
       alive()
+      const localId = byEntity.get(entityId)
+      // Antes da primeira cena, valem as réplicas que esperam por ela.
+      if (!adopted) return localId === undefined ? null : (waiting.get(localId)?.handle ?? null)
       // Consulta sem efeito: numa cena que mudou, nenhuma réplica vale.
       if (api.currentScene() !== scene) return null
-      const localId = byEntity.get(entityId)
       return localId === undefined ? null : (replicas.get(localId)?.handle ?? null)
     },
     createReplica(view) {
       alive()
-      const { scene: target, layer: presentation } = currentScene()
-      const catalog = validatePresentation(view.presentation)
       if (byEntity.has(view.entityId))
         throw new PresentationError(
           'ENTITY_ALREADY_BOUND',
           `A entidade ${view.entityId} já tem réplica.`,
         )
-      const kind = typeof catalog.kind === 'number' ? catalog.kind : -1
-      const appearance = options.appearance[kind]
-      const shape = shapes[kind]
-      if (!appearance || !shape)
-        throw new PresentationError('PRESENTATION_INVALID', 'Definição sem aparência aprovada.')
-      const root = presentation.createModel()
-      if (!root)
-        throw new PresentationError(
-          'PRESENTATION_INVALID',
-          'A camada de apresentação da cena chegou ao limite de objetos.',
-        )
-      let parts: Object3D[]
-      try {
-        parts = buildParts(presentation, root, shape, appearance)
-      } catch (error) {
-        presentation.remove(root)
-        throw error
+      if (!adopted) {
+        // Sem cena ainda: a réplica espera a primeira, já conferida, e nasce nela.
+        definitionOf(view)
+        checkTransform(view)
+        const handle: LocalEntityHandle = Object.freeze({
+          engineId: 'game-3d',
+          localId: nextLocalId++,
+          generation,
+        })
+        waiting.set(handle.localId, { handle, entityId: view.entityId, view })
+        byEntity.set(view.entityId, handle.localId)
+        return handle
       }
+      const { scene: target, layer: presentation } = currentScene()
       const handle: LocalEntityHandle = Object.freeze({
         engineId: 'game-3d',
         localId: nextLocalId++,
         generation,
       })
-      const replica: Replica = {
-        handle,
-        entityId: view.entityId,
-        scene: target,
-        root,
-        parts,
-        kind,
-        // Vazio: o primeiro `place` pinta todas as peças, inclusive o cubo de reserva do modelo
-        // (que nasce cinza) e o GLB quando chegar (o motor lembra a cor pedida).
-        color: '',
-        hidden: false,
-        owned: false,
-      }
-      try {
-        place(replica, view)
-      } catch (error) {
-        if (camera?.target === replica) releaseCamera()
-        presentation.remove(root)
-        throw error
-      }
+      const replica = materialize(target, presentation, { handle, entityId: view.entityId, view })
       replicas.set(handle.localId, replica)
       byEntity.set(view.entityId, handle.localId)
       return handle
     },
     applyReplica(handle, view) {
+      const pending = waitingOf(handle)
+      if (pending) {
+        definitionOf(view)
+        checkTransform(view)
+        if (view.entityId !== pending.entityId)
+          throw new PresentationError('UNKNOWN_HANDLE', 'Handle ligado a outra entidade.')
+        pending.view = view
+        return
+      }
       const replica = resolve(handle)
       validatePresentation(view.presentation)
       if (view.entityId !== replica.entityId)
@@ -525,6 +611,12 @@ export function createGame3dRuntimeBridge(options: Game3dBridgeOptions): Game3dR
       place(replica, view)
     },
     removeReplica(handle) {
+      const pending = waitingOf(handle)
+      if (pending) {
+        waiting.delete(handle.localId)
+        byEntity.delete(pending.entityId)
+        return
+      }
       const replica = resolve(handle)
       replicas.delete(handle.localId)
       byEntity.delete(replica.entityId)
@@ -533,7 +625,8 @@ export function createGame3dRuntimeBridge(options: Game3dBridgeOptions): Game3dR
     },
     presentEffect(effect: ConfirmedEffect) {
       alive()
-      currentScene()
+      // Antes da primeira cena, o placar já vale (é a camada de texto de quem hospeda).
+      if (scene !== null) currentScene()
       let text: string | null = null
       switch (effect.kind) {
         case 'score':

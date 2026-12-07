@@ -975,3 +975,30 @@ describe('MP-36 · revisão da integração', () => {
     }
   })
 })
+
+describe('ponte do Jogo 3D · antes da primeira cena (Etapa 3.2)', () => {
+  test('a réplica pedida antes da cena nasce nela com o mesmo handle, sem aviso de recomeço', async () => {
+    const window = newWindow()
+    const { bridge } = await setup({ window, run: false })
+    const events: string[] = []
+    bridge.subscribeLifecycle((event) => events.push(event))
+    const handle = bridge.createReplica(view(1, KIND.hero, [0, 1, 0]))
+    expect(bridge.findBoundEntity(1)).toBe(handle)
+    bridge.applyReplica(handle, view(1, KIND.hero, [2, 1, 0]))
+    expect(errorCode(() => bridge.createReplica(view(1, KIND.hero, [0, 1, 0])))).toBe(
+      'ENTITY_ALREADY_BOUND',
+    )
+    const other = bridge.createReplica(view(2, KIND.hero, [5, 1, 0]))
+    bridge.removeReplica(other)
+    expect(bridge.findBoundEntity(2)).toBeNull()
+    window.run()
+    await settle()
+    expect(events).toEqual([])
+    expect(replicaCount(window)).toBe(1)
+    expect(lastRoot(window).position.toArray()).toEqual([2, 1, 0])
+    expect(bridge.findBoundEntity(1)).toBe(handle)
+    bridge.applyReplica(handle, view(1, KIND.hero, [3, 1, 0]))
+    expect(lastRoot(window).position.toArray()).toEqual([3, 1, 0])
+    window.api.disposeAll()
+  })
+})

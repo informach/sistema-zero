@@ -125,12 +125,29 @@ test('Jogo 2D Avançado: o personagem da criança vira o jogador nas quatro tela
 
 test('Jogo 3D: o objeto da criança vira o jogador nas quatro telas', async ({ page }) => {
   test.setTimeout(180_000)
+  // Os erros das telas e o detalhe do laboratório entram na falha: o motor 3D carrega em módulo,
+  // e sem eles a falha diria só que a fase não chegou a "playing".
+  const errors: string[] = []
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(message.text())
+  })
+  page.on('pageerror', (error) => errors.push(error.message))
   await page.setViewportSize({ width: 1440, height: 1000 })
   await page.goto('/?multiplayer-lab=1')
   await importProject(page, threeDProject)
   await page.getByRole('tab', { name: 'Quatro jogadores' }).click()
   await page.getByRole('button', { name: 'Abrir as quatro telas' }).click()
-  await expect(phase(page)).toHaveAttribute('data-phase', 'playing', { timeout: 90_000 })
+  await expect(phase(page)).toHaveAttribute('data-phase', /playing|failed/, { timeout: 90_000 })
+  if ((await phase(page).getAttribute('data-phase')) !== 'playing') {
+    const detail = await page
+      .getByRole('dialog')
+      .locator('details pre')
+      .textContent()
+      .catch(() => null)
+    throw new Error(
+      `O laboratório parou: ${detail ?? '(sem detalhe)'}\n${errors.slice(-12).join('\n')}`,
+    )
+  }
   for (const slot of [1, 2, 3, 4]) {
     const body = page.frameLocator(`iframe[data-player="${slot}"]`).locator('body')
     await expect(body).toHaveAttribute('data-partida', 'pronta', { timeout: 30_000 })
