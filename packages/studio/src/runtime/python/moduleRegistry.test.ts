@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 import {
   judgePythonProjectExecution,
   preparePythonProjectExecution,
-} from '@sistemazero/core/learning/python-project-execution'
+} from '@sistemazero/core/learning'
 import {
   StudioPythonMissionProbeSchema,
   verifyStudioPythonMissionObservation,
