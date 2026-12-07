@@ -2,6 +2,8 @@ import { describe, expect, test } from 'bun:test'
 import {
   STUDIO_RECORDED_VOICE,
   STUDIO_RECORDED_VOICE_REFUSAL,
+  STUDIO_RECORDED_VOICE_TEAM_REFUSAL,
+  STUDIO_RECORDED_VOICE_VIEWER_REFUSAL,
   studioProjectHasRecordedVoice,
 } from './recorded-voice'
 
@@ -15,33 +17,29 @@ const sound = (name: string, extra: Record<string, unknown> = {}) => ({
 })
 
 describe('fala gravada pela criança', () => {
-  test('código e frase próprios, uma frase só para a criança e a família', () => {
+  test('código próprio e uma frase para quem publica, outra para quem vê e outra para a equipe', () => {
     expect(STUDIO_RECORDED_VOICE).toBe('STUDIO_RECORDED_VOICE')
     expect(STUDIO_RECORDED_VOICE_REFUSAL).toBe(
       'Este projeto tem a sua voz gravada. Para mostrar para todo mundo, tire as falas gravadas antes.',
     )
+    expect(STUDIO_RECORDED_VOICE_VIEWER_REFUSAL).toBe('Este jogo não pode ser aberto aqui.')
+    // Quem só vê o jogo nunca lê "a sua voz".
+    expect(STUDIO_RECORDED_VOICE_VIEWER_REFUSAL).not.toContain('voz')
+    expect(STUDIO_RECORDED_VOICE_TEAM_REFUSAL).toContain('modelo, exemplo ou desafio')
   })
 
-  test('reconhece a marca do microfone, mesmo depois de renomear a fala', () => {
-    expect(
-      studioProjectHasRecordedVoice({ assets: [sound('oi-gato', { capture: 'microphone' })] }),
-    ).toBe(true)
+  test('reconhece a marca do microfone, com qualquer nome e em qualquer linguagem', () => {
+    for (const project of [
+      { assets: [sound('fala-1', { capture: 'microphone' })] },
+      { assets: [sound('musica'), sound('oi-gato', { capture: 'microphone' })] },
+      { programmingLanguage: 'python', assets: [sound('voz', { capture: 'microphone' })] },
+      { kind: 'pro', assets: [sound('voz', { capture: 'microphone' })] },
+    ])
+      expect(studioProjectHasRecordedVoice(project)).toBe(true)
   })
 
-  test('reconhece o nome que o gravador dá, nos projetos gravados antes da marca', () => {
-    for (const name of ['fala-1', 'fala-27', 'fala-999', 'Fala-3'])
-      expect(studioProjectHasRecordedVoice({ assets: [sound(name)] })).toBe(true)
-    expect(
-      studioProjectHasRecordedVoice({
-        programmingLanguage: 'python',
-        assets: [sound('musica'), sound('fala-2')],
-      }),
-    ).toBe(true)
-    expect(studioProjectHasRecordedVoice({ kind: 'pro', assets: [sound('fala-4')] })).toBe(true)
-  })
-
-  test('outros sons, imagens com o mesmo nome e nomes parecidos não contam', () => {
-    for (const name of ['fala', 'fala-', 'fala-1000', 'fala-1a', 'minha-fala-1', 'falar-1'])
+  test('o nome sozinho não conta: o som `fala-1` enviado do computador é um som qualquer', () => {
+    for (const name of ['fala-1', 'fala-27', 'Fala-3', 'musica'])
       expect(studioProjectHasRecordedVoice({ assets: [sound(name)] })).toBe(false)
     expect(
       studioProjectHasRecordedVoice({
@@ -61,8 +59,8 @@ describe('fala gravada pela criança', () => {
       'fala-1',
       42,
       {},
-      { assets: 'fala-1' },
-      { assets: [null, 7, 'fala-1', { kind: 'audio', name: 9 }] },
+      { assets: 'microphone' },
+      { assets: [null, 7, 'microphone', { kind: 'audio', capture: 9 }] },
     ])
       expect(studioProjectHasRecordedVoice(value)).toBe(false)
   })

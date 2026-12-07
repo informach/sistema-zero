@@ -10,7 +10,10 @@ import {
 } from '@sistemazero/core/creations'
 import { canonicalLearnerLessonCreationObjectKey } from '@sistemazero/core/creations/lesson-creation-intent'
 import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
-import { STUDIO_RECORDED_VOICE_REFUSAL } from '@sistemazero/core/studio/recorded-voice'
+import {
+  STUDIO_RECORDED_VOICE_REFUSAL,
+  STUDIO_RECORDED_VOICE_VIEWER_REFUSAL,
+} from '@sistemazero/core/studio/recorded-voice'
 import { StudioSchoolWallRuntimeDecisionSchema } from '@sistemazero/core/studio/runtime-authorization'
 import { STUDIO_UNRELEASED_EXTENSION_REFUSAL } from '@sistemazero/core/studio/unreleased-extensions'
 import { documentFixture } from '../../studio/src/state/fixtures/projectDocuments'
@@ -626,7 +629,13 @@ describe('D2: a extensão em construção (o Multiplayer escondido) não vai ao 
 
 describe('a voz gravada da criança não vai ao mural da escola (proteção do menor, 07/12/2026)', () => {
   const voices = [
-    { id: 'fala-1', name: 'fala-1', kind: 'audio', dataUrl: 'data:audio/mpeg;base64,CCCC' },
+    {
+      id: 'fala-1',
+      name: 'fala-1',
+      kind: 'audio',
+      dataUrl: 'data:audio/mpeg;base64,CCCC',
+      capture: 'microphone',
+    },
     {
       id: 'oi',
       name: 'oi-gato',
@@ -636,6 +645,7 @@ describe('a voz gravada da criança não vai ao mural da escola (proteção do m
     },
   ]
   test('mandar, jogar, o ambiente e o Pro recusam com o código e a frase, sem ir ao Members', async () => {
+    // Quem só joga (o colega) lê a frase neutra; quem manda, a frase com "a sua voz" (abaixo).
     for (const kind of ['python', 'pro'] as const)
       for (const asset of voices) {
         const game = await sealedGame(kind, { asset })
@@ -650,7 +660,7 @@ describe('a voz gravada da criança não vai ao mural da escola (proteção do m
           expect([response.status, body.error.code, body.error.message]).toEqual([
             409,
             'SCHOOL_WALL_RECORDED_VOICE',
-            STUDIO_RECORDED_VOICE_REFUSAL,
+            STUDIO_RECORDED_VOICE_VIEWER_REFUSAL,
           ])
         }
         expect([h.hmacCalls.length, h.built.length]).toEqual([0, 0])
@@ -670,7 +680,12 @@ describe('a voz gravada da criança não vai ao mural da escola (proteção do m
         })
         const body = JSON.stringify({ lessonId: LESSON, blockId: BLOCK, requestId: randomUUID() })
         const sent = await routes.schoolWallSubmit.POST(req('/enviar', SESSION, body))
-        expect(await code(sent)).toEqual([409, 'SCHOOL_WALL_RECORDED_VOICE'])
+        const refusal = (await sent.json()) as { error: { code: string; message?: string } }
+        expect([sent.status, refusal.error.code, refusal.error.message]).toEqual([
+          409,
+          'SCHOOL_WALL_RECORDED_VOICE',
+          STUDIO_RECORDED_VOICE_REFUSAL,
+        ])
         expect(tabletCalls).toEqual([])
       }
   })

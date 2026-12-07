@@ -1175,6 +1175,11 @@ export async function createApplication(env: Env): Promise<Application> {
         (await learnerBands.service.readings([profileId])).get(profileId.toLowerCase())?.ageBand ??
         null,
     },
+    // Proteção do menor (07/12/2026): o Zappy nas ferramentas da criança, para a aba Limites.
+    {
+      zappyInTools: async (profileId) =>
+        (await toolAccess.capabilitiesOf({ kind: 'kids', profileId })).includes('ai'),
+    },
   )
   liveParentControls = parentControls
   // Tempo de uso da área da criança (Famílias e Escolas, lote 4).

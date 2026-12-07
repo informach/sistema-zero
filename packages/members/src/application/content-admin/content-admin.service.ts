@@ -31,6 +31,10 @@ import { isStudioProTemplateId, STUDIO_PROJECT_FORMAT_VERSION } from '@sistemaze
 import { StudioProjectDocumentSchema } from '@sistemazero/core/studio/project-document'
 import { STUDIO_PROJECT_SUPPORTED_FORMAT_VERSION } from '@sistemazero/core/studio/project-format'
 import {
+  STUDIO_RECORDED_VOICE_TEAM_REFUSAL,
+  studioProjectHasRecordedVoice,
+} from '@sistemazero/core/studio/recorded-voice'
+import {
   STUDIO_UNRELEASED_EXTENSION_REFUSAL,
   studioProjectUsesUnreleasedExtension,
 } from '@sistemazero/core/studio/unreleased-extensions'
@@ -752,6 +756,11 @@ function assertStudioBlockProject(
   // no formato 2 e no 3, no inicial e em cada exemplo, e por tabela na publicação do rascunho.
   if (studioProjectUsesUnreleasedExtension(project))
     throw new InvalidContentCommandError(STUDIO_UNRELEASED_EXTENSION_REFUSAL)
+  // Proteção do menor (07/12/2026): uma fala gravada no microfone do Estúdio não vira modelo nem
+  // exemplo de aula (chegaria a todas as crianças). Vale no rascunho, na publicação da aula e no
+  // portão da galeria de exemplos (`studio-examples-publication-gate.ts`, por `assertBlockCoherent`).
+  if (studioProjectHasRecordedVoice(project))
+    throw new InvalidContentCommandError(STUDIO_RECORDED_VOICE_TEAM_REFUSAL)
   if (JSON.stringify(project).length > MAX_STUDIO_PROJECT_CHARS)
     throw new InvalidContentCommandError('Projeto inicial excede o tamanho máximo permitido')
   if (

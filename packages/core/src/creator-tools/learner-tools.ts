@@ -7,7 +7,9 @@
  * - O Zappy (`ai`) que a política da faixa efetiva libera só vale se a política da faixa da IDADE
  *   também libera (`AGE_GATED_CAPABILITIES`, decisão de 07/12/2026, proteção do menor): a turma decide
  *   o conteúdo, a idade decide a conversa com IA. Sem data de nascimento, sem Zappy pela faixa. O que
- *   depende dele (o Pensa) sai junto. O guardado e a Jornada não passam por aqui.
+ *   depende dele (o Pensa) sai junto. A política da faixa da idade vale sempre (numa turma de faixa
+ *   menor também). O guardado chega já filtrado pela idade (o members lê só o guardado até a faixa
+ *   da idade); a Jornada antiga não passa por aqui.
  * - Adulto: Realizador (a política padrão do Realizador tem tudo).
  * - `upcoming`: cada faixa à frente que acrescenta algo, com o que ela acrescenta (a primeira que
  *   traz uma ferramenta é a do "chega na faixa X").
@@ -108,21 +110,25 @@ export function learnerToolsView(input: {
   const policyBand = input.band ?? (AGE_BANDS[0] as AgeBand)
   const blocked = ageBlockedCapabilities(input.policy, input.ageBand)
   const policyTools = bandTools(input.policy, policyBand)
+  // O que a faixa da IDADE libera vale sempre, também numa turma de faixa menor (é o que fica
+  // guardado para sempre; aqui vale já na primeira leitura, sem esperar a gravação).
+  const ageTools = input.ageBand === null ? [] : bandTools(input.policy, input.ageBand)
   const capabilities = effectiveCapabilities({
-    band: policyTools.filter((capability) => !blocked.has(capability)),
+    band: [...policyTools.filter((capability) => !blocked.has(capability)), ...ageTools],
     retained: input.retained,
     legacyJourney: input.legacyJourney,
   })
-  // Sem faixa conhecida nada é prometido: a criança não sabe em que faixa está. O que a faixa de
-  // agora já daria e a idade segurou também não: ele chega com a idade, não com a faixa seguinte.
+  // Sem faixa conhecida nada é prometido: a criança não sabe em que faixa está. O que a idade segura
+  // (`blocked`) chega com a IDADE, não com a faixa seguinte da turma: só é prometido quando a faixa
+  // que vale é a própria faixa da idade (a próxima faixa, então, só vem com a idade).
   const ahead = input.band === null ? [] : AGE_BANDS.slice(ageBandIndex(input.band) + 1)
-  const seen = new Set([
-    ...capabilities,
-    ...policyTools.filter((capability) => blocked.has(capability)),
-  ])
+  const promisesBlocked = input.band !== null && input.band === input.ageBand
+  const seen = new Set(capabilities)
   const upcoming: UpcomingBandTools[] = []
   for (const band of ahead) {
-    const adds = bandTools(input.policy, band).filter((capability) => !seen.has(capability))
+    const adds = bandTools(input.policy, band).filter(
+      (capability) => !seen.has(capability) && (promisesBlocked || !blocked.has(capability)),
+    )
     for (const capability of adds) seen.add(capability)
     if (adds.length > 0) upcoming.push({ band, adds })
   }

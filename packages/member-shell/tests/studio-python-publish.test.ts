@@ -1496,6 +1496,7 @@ for (const context of ['free', 'lesson', 'live'] as const)
         source: 'upload',
         dataUrl: 'data:audio/mpeg;base64,CCCC',
         proPath: 'assets/fala-1.mp3',
+        capture: 'microphone',
       },
     ]
     const refused = await f.publish()

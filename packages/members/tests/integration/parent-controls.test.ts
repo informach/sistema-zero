@@ -48,7 +48,12 @@ describe('chaves dos pais: leitura e gravação', () => {
       new Request(controlsUrl(profileId), { headers: parentHeaders(accountId) }),
     )
     expect(first.status).toBe(200)
-    expect(await first.json()).toEqual({ controls: DEFAULT_PARENT_CONTROLS, rankingDefault: true })
+    expect(await first.json()).toEqual({
+      controls: DEFAULT_PARENT_CONTROLS,
+      rankingDefault: true,
+      // Proteção do menor (07/12): o Zappy ainda não está nas ferramentas (a Faísca do teste).
+      zappyInTools: false,
+    })
 
     const saved = await ctx.app.handle(
       new Request(controlsUrl(profileId), {
@@ -64,10 +69,13 @@ describe('chaves dos pais: leitura e gravação', () => {
     })
     expect(ctx.parentControlsRepo.rows.get(profileId)?.updatedBy).toBe(accountId)
 
+    // Com o Zappy nas ferramentas da criança, a aba Limites recebe o booleano pronto.
+    ctx.kidsTools.push('ai', 'pensa')
     const again = await ctx.app.handle(
       new Request(controlsUrl(profileId), { headers: parentHeaders(accountId) }),
     )
-    expect((await again.json()).controls.aiChat).toBe(false)
+    const body = await again.json()
+    expect([body.controls.aiChat, body.zappyInTools]).toEqual([false, true])
   })
 
   test('o perfil-padrão das contas antigas (id igual ao da conta) também tem chaves', async () => {
@@ -155,6 +163,7 @@ describe('chaves dos pais: leitura e gravação', () => {
     expect(await res.json()).toEqual({
       controls: DEFAULT_PARENT_CONTROLS,
       rankingDefault: true,
+      zappyInTools: false,
       school: { aiChat: false, reason: 'faixa' },
     })
     expect(asked).toEqual([profileId])
@@ -180,7 +189,11 @@ describe('chaves dos pais: leitura e gravação', () => {
       new Request(controlsUrl(profileId), { headers: parentHeaders(accountId) }),
     )
     expect(res.status).toBe(200)
-    expect(await res.json()).toEqual({ controls: DEFAULT_PARENT_CONTROLS, rankingDefault: true })
+    expect(await res.json()).toEqual({
+      controls: DEFAULT_PARENT_CONTROLS,
+      rankingDefault: true,
+      zappyInTools: false,
+    })
   })
 
   test('revisão do lote F: a leitura da vaga que falha vira o estado indisponível, nunca "sem escola"', async () => {
@@ -201,6 +214,7 @@ describe('chaves dos pais: leitura e gravação', () => {
     expect(await res.json()).toEqual({
       controls: DEFAULT_PARENT_CONTROLS,
       rankingDefault: true,
+      zappyInTools: false,
       school: { aiChat: false, reason: 'indisponivel', seatUnavailable: true },
     })
   })

@@ -528,8 +528,11 @@ describe('fala gravada pela criança (proteção do menor, 07/12/2026)', () => {
     ...extra,
   })
 
-  test('o Estúdio livre e a aula recusam publicar a voz, pelo nome ou pela marca, sem tocar no hub', async () => {
-    for (const asset of [sound('fala-1'), sound('oi-gato', { capture: 'microphone' })])
+  test('o Estúdio livre e a aula recusam publicar a voz (a marca do microfone), sem tocar no hub', async () => {
+    for (const asset of [
+      sound('fala-1', { capture: 'microphone' }),
+      sound('oi-gato', { capture: 'microphone' }),
+    ])
       for (const publish of ['publishFree', 'publishLesson'] as const) {
         const f = fixture()
         f.state.project.assets = [sound('musica'), asset]
@@ -549,5 +552,13 @@ describe('fala gravada pela criança (proteção do menor, 07/12/2026)', () => {
     const f = fixture()
     f.state.project.assets = [sound('musica')]
     expect((await f.publishFree()).status).toBe(200)
+  })
+
+  test('o som `fala-1` enviado do computador, sem a marca, publica normalmente (criança e adulto)', async () => {
+    for (const audience of ['kids', 'adult'] as const) {
+      const f = fixture(audience)
+      f.state.project.assets = [sound('fala-1')]
+      expect((await f.publishFree()).status).toBe(200)
+    }
   })
 })

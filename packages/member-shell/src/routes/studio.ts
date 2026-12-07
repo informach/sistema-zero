@@ -26,6 +26,7 @@ import {
 import {
   STUDIO_RECORDED_VOICE,
   STUDIO_RECORDED_VOICE_REFUSAL,
+  STUDIO_RECORDED_VOICE_VIEWER_REFUSAL,
   studioProjectHasRecordedVoice,
 } from '@sistemazero/core/studio/recorded-voice'
 import {
@@ -173,9 +174,16 @@ const unreleasedExtension = () =>
  * jogar, remix). Entregar à professora e a galeria da aula não passam por aqui. A frase e o código
  * são os de todos os caminhos (`core/studio/recorded-voice`).
  */
-const recordedVoice = () =>
+const recordedVoice = (who: 'author' | 'viewer' = 'author') =>
   NextResponse.json(
-    { error: { code: STUDIO_RECORDED_VOICE, message: STUDIO_RECORDED_VOICE_REFUSAL } },
+    {
+      error: {
+        code: STUDIO_RECORDED_VOICE,
+        // Quem publica lê "a sua voz"; quem só abre o link (o visitante, o remix), a frase neutra.
+        message:
+          who === 'author' ? STUDIO_RECORDED_VOICE_REFUSAL : STUDIO_RECORDED_VOICE_VIEWER_REFUSAL,
+      },
+    },
     { status: 409 },
   )
 /** The client shows `error.message`; without it the author only saw a generic failure. */
@@ -1727,7 +1735,7 @@ export function createStudioRoutes(deps: {
         if (!project) throw new ProjectDocumentError('invalid-document', 'Projeto inválido.')
         // Segunda barreira da voz gravada da criança, sobre o que vai mesmo para jogar e copiar: a
         // versão ativa do serviço de versões (que pode ser uma reativada) ou o retrato antigo.
-        if (studioProjectHasRecordedVoice(project)) return recordedVoice()
+        if (studioProjectHasRecordedVoice(project)) return recordedVoice('viewer')
         const headers: Record<string, string> = {
           'Content-Type': 'application/json; charset=utf-8',
           'Cache-Control': 'private, no-store',

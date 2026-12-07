@@ -89,7 +89,9 @@ function latestFirst(a: ClassStudentRef, b: ClassStudentRef): number {
  *   turma), sem chamar o Members.
  * - **Ligado:** os alunos ativos da turma com perfil vão ao Members (até 60, o teto do contrato; a
  *   turma cabe 40, então passar disso é dado torto: 503 com log, nunca um corte calado). A ordem e
- *   as posições são as do Members (a chave dos pais, com o padrão da faixa, decide lá quem aparece).
+ *   as posições são as do Members (a chave dos pais, com o padrão pela faixa da IDADE desde
+ *   07/12/2026, decide lá quem aparece: a criança da Faísca pela idade numa turma Explorador, sem a
+ *   escolha dos pais, fica fora).
  *   O nome é o apelido do crachá (`schoolBadgeNickname`), como no mural; o tablet não recebe id de
  *   ninguém (só `isMe`), a equipe recebe a matrícula e o nome do cadastro, como na lista da turma.
  * - **Quem está fora do ranking:** a equipe recebe só quantos alunos ficaram de fora (`hiddenCount`).
@@ -186,7 +188,8 @@ export class InstitutionSchoolClassRankingService {
     const scope = result.value
     if (!scope) return { enabled: false }
     const ranked = await this.rank(institutionId, scope, me)
-    // Quem está fora do ranking (a chave dos pais ou o padrão da faixa) não vê a posição de ninguém.
+    // Quem está fora do ranking (a chave dos pais ou o padrão pela faixa da idade) não vê a posição de
+    // ninguém.
     if (!ranked.viewerShown) return { enabled: false }
     const { monthKey, rows } = ranked
     return {

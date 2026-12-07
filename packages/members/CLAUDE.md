@@ -1,5 +1,18 @@
 # CLAUDE.md — @sistemazero/members
 
+## Conteúdo da equipe sem a voz gravada de uma criança (proteção do menor, 07/12/2026)
+
+- `assertStudioBlockProject` (`content-admin.service.ts`, projeto inicial e cada exemplo da aula)
+  recusa um projeto com som marcado `capture: 'microphone'` (`studioProjectHasRecordedVoice` do
+  core), ao lado da extensão em construção, com `InvalidContentCommandError` (`VALIDATION_ERROR`) e
+  a frase da equipe (`STUDIO_RECORDED_VOICE_TEAM_REFUSAL`). Vale no rascunho, na publicação da aula
+  e no portão da galeria de exemplos (`studio-examples-publication-gate.ts`, que confere por
+  `assertBlockCoherent`).
+- Desafios do Arquipélago (`arquipelago-objectives.service.ts`): o projeto inicial e o gabarito com
+  fala gravada levantam o problema `STUDIO_RECORDED_VOICE` e o desafio não é conferido.
+- Só a marca conta: um som `fala-1` enviado do computador é um som qualquer.
+- Testes: `tests/unit/studio-authoring-policy.test.ts` e `tests/unit/arquipelago-objectives.service.test.ts`.
+
 ## Em casa, o Zappy e o padrão do ranking pela faixa da IDADE (07/12/2026, migration 0304)
 
 Decisão da Helena (proteção do menor): a faixa da TURMA decide o conteúdo (trilhas, o que aparece,
@@ -7,8 +20,8 @@ com quem a criança disputa); a faixa da IDADE decide o Zappy e se a criança ap
 os pais não escolheram.
 - **Retrato:** `learner_band_snapshots.age_band` (migration `0304_learner_age_band`) guarda a faixa
   pela idade que o Auth respondeu, em qualquer origem; nula sem data de nascimento. CHECKs:
-  `age_band` nas `AGE_BANDS` e, com origem `age`, `age_band is not distinct from band` (⚠️ todo
-  `insert` cru de teste com origem `age` diz `age_band`). A 0304 preenche os retratos com origem
+  `age_band` nas `AGE_BANDS` e, com origem `age`, `age_band` nula ou igual à faixa (a nula é o lado
+  fechado e deixa o members de antes da coluna gravar, na troca ou na volta de versão). A 0304 preenche os retratos com origem
   `age` (a faixa é a da idade) e apaga de `learner_retained_capabilities` o que foi guardado acima da
   faixa da idade, e tudo de quem não a tem (as próximas leituras guardam de novo o que a idade dá).
   Os retratos de turma ficam com a idade nula até a próxima leitura (o pedido do app depois de 15 min
@@ -18,8 +31,9 @@ os pais não escolheram.
   da idade NUNCA sai numa resposta (com a data da troca diria a idade): só o booleano.
 - **Ferramentas:** `learnerToolsView({ band, ageBand, ... })` do core tira o `ai` (e o `pensa`, que
   depende dele) que a política da faixa efetiva dá e a da idade não (`AGE_GATED_CAPABILITIES`); sem
-  idade, sem Zappy pela faixa. Vale no `ToolAccessService` e no `learnerToolCapabilitiesOn` (lê o
-  `age_band` do retrato). A retenção guarda a faixa da IDADE, qualquer que seja a origem.
+  idade, sem Zappy pela faixa; a política da faixa da idade vale sempre. Vale no `ToolAccessService`
+  e no `learnerToolCapabilitiesOn` (lê o `age_band` do retrato). A retenção guarda a faixa da IDADE,
+  qualquer que seja a origem.
 - **Padrão do ranking pela idade, em todos os lugares:** SQL `shownInRanking` (via
   `rankingDefaultOn`, que lê `age_band`), `ClassRankingService` (o leitor devolve `ageBand`),
   `assertShownInRanking` (liga e ranking: `RankingBandReader.bandsOf` devolve `{ band, ageBand }`; a
@@ -32,8 +46,19 @@ os pais não escolheram.
   `tests/integration/band-ranking.test.ts`, `tests/db/band-tools.test.ts`,
   `tests/db/admin-band-scoreboard.test.ts` e `tests/db/learner-band-snapshots.test.ts` (a 0304 por
   `beforeTag`).
-- A escola não muda: o Zappy no tablet e a regra da turma (`schoolAiChatControl`) seguem a faixa da
-  turma; em casa vale a mais restrita entre a idade, os pais e a escola.
+- **A escola:** no tablet não há Zappy. A regra do Zappy da turma (`schoolAiChatControl`, pela faixa
+  da turma) continua igual e só desliga; as ferramentas de QUALQUER sessão da criança passam pela
+  régua da idade. Em casa vale a mais restrita entre a idade, os pais e a escola.
+- **Consequência no ranking da turma (tablet e Escola):** o `ClassRankingService` também usa o padrão
+  pela idade, então a criança da Faísca pela idade numa turma Explorador, sem a escolha dos pais, não
+  aparece no ranking da turma (e não vê a posição de ninguém). Mantido de propósito: protege mais.
+- **O guardado também passa pela idade na LEITURA:** `retained(profileId, ageBand)` (repositório e
+  `learnerToolCapabilitiesOn`) só considera o que foi guardado até a faixa da idade de agora, pela
+  ordem das `AGE_BANDS`; nada sem ela. Uma linha gravada acima da idade (um members antigo, depois do
+  DELETE da 0304) nunca libera nada. O que a idade deu não sai: a idade só cresce.
+- **Aba Limites (Família):** o GET das chaves devolve também `zappyInTools` (`boolean | null`: o
+  Zappy está hoje nas ferramentas pelo `ToolAccessService`; `null` = não deu para ler), sem expor a
+  faixa da idade. `ParentControlsService.zappyInTools`.
 
 
 ## O curso sem a Jornada (07/12/2026, trilhas por faixa, lote FC1)

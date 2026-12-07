@@ -433,6 +433,8 @@ export function buildApp(
     opts.schoolZappy,
     // Trilhas por faixa (G1): a faixa pela idade do fake (sem entrada, a da faixa: Construtor).
     { ageBandOf: async (profileId) => gamification.ageBandOf(profileId) },
+    // Proteção do menor (07/12): o Zappy nas ferramentas do fake (`kidsTools`, mais abaixo).
+    { zappyInTools: async () => kidsTools.includes('ai') },
   )
   // Tempo de uso (lote 4): o relógio do teste anda com `clock`.
   const usageTimeRepo = new InMemoryUsageTimeRepository()

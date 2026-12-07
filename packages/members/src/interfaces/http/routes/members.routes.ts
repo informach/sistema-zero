@@ -1121,9 +1121,15 @@ export function membersRoutes(deps: MembersRoutesDeps) {
             parentActor(headers),
             params.profileId,
           )
-          // Trilhas por faixa (G1): o padrão do ranking pela faixa (`controls.ranking` nulo).
-          const rankingDefault = await parentControls.rankingDefault(params.profileId)
-          return school ? { controls, rankingDefault, school } : { controls, rankingDefault }
+          // Trilhas por faixa (G1): o padrão do ranking pela faixa da idade (`controls.ranking`
+          // nulo) e, desde 07/12/2026, se o Zappy está hoje nas ferramentas (só os booleanos).
+          const [rankingDefault, zappyInTools] = await Promise.all([
+            parentControls.rankingDefault(params.profileId),
+            parentControls.zappyInTools(params.profileId),
+          ])
+          return school
+            ? { controls, rankingDefault, zappyInTools, school }
+            : { controls, rankingDefault, zappyInTools }
         },
         { params: ParentChildParams },
       )

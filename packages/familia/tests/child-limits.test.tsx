@@ -42,14 +42,21 @@ describe('aba Limites', () => {
     const put = calls.find((call) => call.init?.method === 'PUT')
     expect(JSON.parse(String(put?.init?.body))).toEqual({ recordedVoices: true })
   })
-  test('o recado de quando o Zappy chega, pela faixa do filho', async () => {
-    serve(() => Response.json({ controls: DEFAULT_PARENT_CONTROLS }))
-    render(<ChildLimits profileId={PERFIL} name="Gabriel" readUsage={false} band="explorador" />)
+  test('o recado do Zappy pelo que o members diz das ferramentas (proteção do menor, 07/12)', async () => {
+    // A criança de 5 anos numa turma Construtor: a idade segura o Zappy.
+    serve(() => Response.json({ controls: DEFAULT_PARENT_CONTROLS, zappyInTools: false }))
+    render(<ChildLimits profileId={PERFIL} name="Gabriel" readUsage={false} />)
     expect(
       await screen.findByText(
-        'Na faixa Explorador o Zappy ainda não aparece nas ferramentas. Chega na faixa Construtor.',
+        'O Zappy ainda não aparece nas ferramentas. Chega com a idade, na faixa Construtor (9 e 10 anos).',
       ),
     ).toBeTruthy()
+  })
+  test('com o Zappy nas ferramentas (9 anos numa turma Explorador), nenhum recado de "ainda não"', async () => {
+    serve(() => Response.json({ controls: DEFAULT_PARENT_CONTROLS, zappyInTools: true }))
+    render(<ChildLimits profileId={PERFIL} name="Gabriel" readUsage={false} />)
+    await screen.findByRole('switch', { name: /conversar com o Zappy/ })
+    expect(screen.queryByText(/O Zappy ainda não aparece/) === null).toBe(true)
   })
   test('gerenciar limites não busca tempo de uso quando a guarda não permite ler progresso', async () => {
     const calls = serve(() => Response.json({ controls: DEFAULT_PARENT_CONTROLS }))

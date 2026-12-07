@@ -9,8 +9,13 @@ export interface ToolPolicyRepository {
 
 /** O que a criança já tem fora da faixa de agora. */
 export interface LearnerToolsRepository {
-  /** O que alguma faixa já liberou (guardado). */
-  retained(profileId: string): Promise<CreatorCapability[]>
+  /**
+   * O que a faixa da idade já liberou (guardado), só o que foi guardado até a faixa da idade de
+   * agora (`ageBand`), pela ordem das `AGE_BANDS`; nada sem ela. A régua na leitura protege da linha
+   * gravada por uma faixa acima (a turma, por um members antigo): ela nunca libera nada. O que a idade
+   * deu nunca sai, porque a idade só cresce.
+   */
+  retained(profileId: string, ageBand: AgeBand | null): Promise<CreatorCapability[]>
   /**
    * Guarda o que a faixa liberou (só acrescenta). Nunca grava para perfil apagado ou cercado para
    * apagar.

@@ -7,8 +7,11 @@
 
 ## A voz gravada da criança nunca fica pública (proteção do menor, 07/12/2026)
 
-Regra do core (`core/studio/recorded-voice`): projeto com som marcado `capture: 'microphone'` ou
-chamado `fala-<n>` não vira público. Recusa 409 `STUDIO_RECORDED_VOICE` com a frase do core.
+Regra do core (`core/studio/recorded-voice`): projeto com som marcado `capture: 'microphone'` não
+vira público (o nome do som não conta). Recusa 409 `STUDIO_RECORDED_VOICE`. A frase depende de quem
+lê: quem publica recebe `STUDIO_RECORDED_VOICE_REFUSAL` ("a sua voz"); quem só vê o jogo (o
+visitante do `/jogar`, o remix, o colega e a professora no mural) recebe
+`STUDIO_RECORDED_VOICE_VIEWER_REFUSAL` ("Este jogo não pode ser aberto aqui.").
 
 - **Publicar** (`routes/studio.ts`): `studioPublish` (aula) e `studioPublishStandalone` (Estúdio
   livre e o envio ao Mural pela oficina ao vivo) conferem ao lado da extensão em construção, antes
@@ -20,11 +23,13 @@ chamado `fala-<n>` não vira público. Recusa 409 `STUDIO_RECORDED_VOICE` com a 
   revisão (`operation: 'source'`) e confere. A fonte que não vem ou não abre como projeto também
   recusa (409 "Não deu para conferir esta versão, então ela não foi reativada."). Desativar não lê.
 - **Jogar e remixar** (`studioPlay`): segunda barreira sobre o projeto que vai mesmo para a página
-  (a versão ativa do serviço de versões ou o retrato antigo).
+  (a versão ativa do serviço de versões ou o retrato antigo), com a frase de quem vê
+  (`recordedVoice('viewer')`).
 - **Mural da escola** (`server/school-wall-files.ts`): `readSchoolWallProject` lança
-  `SchoolWallRecordedVoiceError` (`SCHOOL_WALL_RECORDED_VOICE`, 409, a frase do core) depois de
-  conferir a impressão. Cobre mandar, jogar, o ambiente Python e o Pro no Kids e no Escola
-  (`routes/school-wall.ts` `fileFailure`, `lib/school-wall-runtime-host.ts`).
+  `SchoolWallRecordedVoiceError` (`SCHOOL_WALL_RECORDED_VOICE`, 409) depois de conferir a
+  impressão. Cobre mandar, jogar, o ambiente Python e o Pro no Kids e no Escola. Quem responde
+  escolhe a frase: `fileFailure(req, cause, 'author')` só no mandar; jogar, ambiente e Pro usam a
+  frase de quem vê, como o `lib/school-wall-runtime-host.ts` e o Escola.
 - **Ficam livres** (não são públicos): entrega à professora, galeria da aula e a oficina ao vivo.
 - **Telas:** o `SchoolWallSend` do `studio-block.tsx` mostra a frase quando o projeto de agora tem
   fala (estado `hasRecordedVoice`, do `seed` e do `onChange`); o Compartilhar é a `Topbar` do Estúdio.
@@ -32,7 +37,9 @@ chamado `fala-<n>` não vira público. Recusa 409 `STUDIO_RECORDED_VOICE` com a 
   servidor) vira `recordedSpeechAllowed` no `StudioLesson`; `StudioFullClient` e `StudioFullEditor`
   recebem `recordedSpeechAllowed` e repassam ao `StudioEditor`; `ArquipelagoStudioConfig` ganhou o
   campo opcional (conferido como booleano no `arquipelago-host.tsx`).
-- Testes: `studio-wall-publish`, `studio-publication` (projeção, reativar, jogar), `studio-python-publish`
+- Testes: `studio-wall-publish` (com o `fala-1` sem marca publicando, criança e adulto),
+  `studio-publication` (projeção, reativar, jogar; o validador é carregado num `beforeAll`),
+  `studio-python-publish`
   (livre, aula e oficina), `school-wall-bff`, `school-wall-runtime-bff` e `school-wall-runtime-host`.
 
 ## Virada, lote V2: a limpeza da conta e a pausa do Pensa (07/12/2026)

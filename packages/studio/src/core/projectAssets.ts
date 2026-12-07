@@ -655,7 +655,7 @@ export function sanitizeProjectAssets(
       kind,
       dataUrl: a.dataUrl,
       source,
-      // A marca da fala gravada (só em som): sem ela, o servidor ainda reconhece pelo nome.
+      // A marca da fala gravada (só em som): é o único sinal da voz da criança que o servidor lê.
       ...(kind === 'audio' && a.capture === 'microphone' ? { capture: 'microphone' as const } : {}),
       ...(pintaImage ? { pintaImage } : {}),
       ...(regional ? { regional } : {}),

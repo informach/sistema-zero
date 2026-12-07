@@ -8,8 +8,10 @@ A4 a professora passa a fazer a aula no próprio Escola (Jornada do professor e 
 
 ## A voz gravada da criança não abre no mural da turma (proteção do menor, 07/12/2026)
 
-`server/school-wall-play.ts` responde 409 `SCHOOL_WALL_RECORDED_VOICE` com a frase do core quando a
-leitura do member-shell lança `SchoolWallRecordedVoiceError`. Teste: `tests/professor-bff.test.ts`.
+`server/school-wall-play.ts` responde 409 `SCHOOL_WALL_RECORDED_VOICE` quando a leitura do
+member-shell lança `SchoolWallRecordedVoiceError`, com a frase de quem só vê
+(`STUDIO_RECORDED_VOICE_VIEWER_REFUSAL`, "Este jogo não pode ser aberto aqui."): a professora não é
+a dona da voz. Teste: `tests/professor-bff.test.ts`.
 
 ## A faixa da turma até uma acima da sugerida (proteção do menor, 07/12/2026)
 

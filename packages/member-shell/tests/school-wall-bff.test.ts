@@ -480,7 +480,13 @@ describe('C4: o BFF do mural da escola no tablet', () => {
 
   test('proteção do menor: o jogo com a voz gravada da criança não vai à turma nem abre nela', async () => {
     const voices = [
-      { id: 'fala-3', name: 'fala-3', kind: 'audio', dataUrl: 'data:audio/mpeg;base64,CCCC' },
+      {
+        id: 'fala-3',
+        name: 'fala-3',
+        kind: 'audio',
+        dataUrl: 'data:audio/mpeg;base64,CCCC',
+        capture: 'microphone',
+      },
       {
         id: 'oi',
         name: 'oi-gato',
@@ -490,11 +496,13 @@ describe('C4: o BFF do mural da escola no tablet', () => {
       },
     ]
     for (const asset of voices) {
-      const expected = [
+      // Quem manda lê a frase com "a sua voz"; o colega que só joga, a frase neutra.
+      const toAuthor = [
         409,
         'SCHOOL_WALL_RECORDED_VOICE',
         'Este projeto tem a sua voz gravada. Para mostrar para todo mundo, tire as falas gravadas antes.',
       ]
+      const toViewer = [409, 'SCHOOL_WALL_RECORDED_VOICE', 'Este jogo não pode ser aberto aqui.']
       const read = async (response: Response) => {
         const body = (await response.json()) as { error: { code: string; message?: string } }
         return [response.status, body.error.code, body.error.message]
@@ -510,7 +518,7 @@ describe('C4: o BFF do mural da escola no tablet', () => {
         await read(
           await played.routes.schoolWallPlay.POST(req(`/${POST}/jogar`, { method: 'POST' }), ctx()),
         ),
-      ).toEqual(expected)
+      ).toEqual(toViewer)
       // Mandar: o serviço das escolas nem é chamado.
       const mine = await studioGame(PROFILE, { asset })
       const h = harness({ objects: mine.objects })
@@ -538,9 +546,27 @@ describe('C4: o BFF do mural da escola no tablet', () => {
       const body = JSON.stringify({ lessonId: LESSON, blockId: BLOCK, requestId: randomUUID() })
       expect(
         await read(await h.routes.schoolWallSubmit.POST(req('/enviar', { method: 'POST', body }))),
-      ).toEqual(expected)
+      ).toEqual(toAuthor)
       expect(h.tabletCalls).toEqual([])
     }
+    // O som `fala-1` enviado do computador, sem a marca, é um som qualquer: o jogo abre.
+    const plain = await studioGame(AUTHOR, {
+      asset: {
+        id: 'fala-1',
+        name: 'fala-1',
+        kind: 'audio',
+        dataUrl: 'data:audio/mpeg;base64,CCCC',
+      },
+    })
+    const opened = harness({ objects: plain.objects })
+    opened.answerTablet(() => ({
+      status: 200,
+      body: { post: postView(), download: plain.download },
+    }))
+    expect(
+      (await opened.routes.schoolWallPlay.POST(req(`/${POST}/jogar`, { method: 'POST' }), ctx()))
+        .status,
+    ).toBe(200)
   })
 
   test('tirar o envio e o jogo do mural pelo serviço', async () => {

@@ -342,9 +342,7 @@ export function ChildClient({
         aria-labelledby="tab-limites"
         hidden={tab !== 'limites'}
       >
-        {tab === 'limites' ? (
-          <ChildLimits profileId={profile.id} name={profile.name} band={child?.band.band ?? null} />
-        ) : null}
+        {tab === 'limites' ? <ChildLimits profileId={profile.id} name={profile.name} /> : null}
       </div>
       <div role="tabpanel" id="painel-jogo" aria-labelledby="tab-jogo" hidden={tab !== 'jogo'}>
         {tab === 'jogo' ? <ArquipelagoDoFilho perfilId={profile.id} nome={profile.name} /> : null}

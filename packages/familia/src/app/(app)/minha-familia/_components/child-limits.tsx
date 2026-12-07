@@ -1,6 +1,5 @@
 'use client'
 
-import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { BandNames } from '@sistemazero/core/band-authoring'
 import { type ParentChildSchoolView, parseParentChildSchool } from '@sistemazero/core/institutions'
 import type { ParentControls, ParentControlsPatch } from '@sistemazero/core/parent-controls'
@@ -35,13 +34,10 @@ export function ChildLimits({
   profileId,
   name,
   readUsage = true,
-  band = null,
 }: {
   profileId: string
   name: string
   readUsage?: boolean
-  /** A faixa do filho (do resumo dos pais): o recado de quando o Zappy chega. */
-  band?: AgeBand | null
 }) {
   return (
     <div className="flex flex-col gap-4">
@@ -50,7 +46,6 @@ export function ChildLimits({
         profileId={profileId}
         name={name}
         readUsage={readUsage}
-        band={band}
       />
       <ChildConsents key={`consents:${profileId}`} profileId={profileId} name={name} />
     </div>
@@ -61,15 +56,12 @@ function ChildControlSettings({
   profileId,
   name,
   readUsage,
-  band,
 }: {
   profileId: string
   name: string
   readUsage: boolean
-  band: AgeBand | null
 }) {
   const names = useBandNames()
-  const zappyNote = zappyArrives(band, names)
   const [controls, setControls] = useState<ParentControls | null>(null)
   /**
    * Trilhas por faixa (G1): o padrão do ranking pela faixa da IDADE do filho (desligado na Faísca e
@@ -77,6 +69,13 @@ function ChildControlSettings({
    * escolha dos pais (`controls.ranking` nulo). O members manda pronto.
    */
   const [rankingDefault, setRankingDefault] = useState(false)
+  /**
+   * Proteção do menor (07/12/2026): o Zappy está hoje nas ferramentas do filho? O members manda
+   * pronto (a faixa com a régua da idade, sem dizer a faixa da idade); `null` = não veio ou não deu
+   * para ler, e a tela não afirma nada.
+   */
+  const [zappyInTools, setZappyInTools] = useState<boolean | null>(null)
+  const zappyNote = zappyArrives(zappyInTools, names)
   /**
    * Lote F: a vaga da escola do filho, na mesma leitura (`null` = sem escola; a vaga que não deu
    * para ler chega como `seatUnavailable` e diz que não deu para conferir a regra).
@@ -98,10 +97,12 @@ function ChildControlSettings({
         const body = (await res.json()) as {
           controls: ParentControls
           rankingDefault?: boolean
+          zappyInTools?: boolean | null
           school?: unknown
         }
         setSchool(parseParentChildSchool(body.school))
         setRankingDefault(body.rankingDefault === true)
+        setZappyInTools(typeof body.zappyInTools === 'boolean' ? body.zappyInTools : null)
         setControls(body.controls)
       })
       .catch(() => {
@@ -416,13 +417,14 @@ function LimitSwitch({
 }
 
 /**
- * O recado de quando o Zappy chega (prancha GF-Limites: "Na faixa Explorador o Zappy ainda não
- * aparece nas ferramentas. Chega na faixa Construtor."), pelas ferramentas que cada faixa libera
- * hoje (a política da autoria, do catálogo das faixas). Na faixa que já tem o Zappy, ou sem faixa,
- * nada.
+ * O recado de quando o Zappy chega (prancha GF-Limites), pelo que o members diz das ferramentas do
+ * filho hoje (`zappyInTools`: a faixa com a régua da idade, decisão de 07/12/2026). A faixa da tela
+ * pode ser a da turma, que não traz o Zappy sozinha; por isso o recado não fala da faixa de agora,
+ * e sim da faixa de IDADE em que o Zappy chega (a primeira cuja política o libera, na autoria).
+ * Com o Zappy nas ferramentas, ou sem saber, nada.
  */
-export function zappyArrives(band: AgeBand | null, names: BandNames): string | null {
-  if (!band || names.capabilities(band).includes('ai')) return null
+export function zappyArrives(zappyInTools: boolean | null, names: BandNames): string | null {
+  if (zappyInTools !== false) return null
   const from = names.firstWith('ai')
-  return `Na faixa ${names.label(band)} o Zappy ainda não aparece nas ferramentas.${from ? ` Chega na faixa ${names.label(from)}.` : ''}`
+  return `O Zappy ainda não aparece nas ferramentas.${from ? ` Chega com a idade, na faixa ${names.label(from)} (${names.ageLabel(from)}).` : ''}`
 }

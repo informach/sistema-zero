@@ -27,7 +27,11 @@ fast-forward, sem push.
   sugerida pelo ano escolar (`allowedSchoolClassAgeBands`, no serviço das escolas e no Escola); só a
   faixa da IDADE fica guardada (o que só a turma liberou vale enquanto a turma vale); em casa, o Zappy
   e o padrão do ranking seguem a faixa da idade (`learner_band_snapshots.age_band`, migration members
-  `0304_learner_age_band`; sem idade conhecida, sem Zappy pela faixa e fora do ranking).
+  `0304_learner_age_band`; sem idade conhecida, sem Zappy pela faixa e fora do ranking). O que fica
+  guardado também passa pela idade na leitura. Consequência mantida de propósito: o ranking da turma
+  (tablet e Escola) também usa o padrão pela idade, e a criança da Faísca pela idade numa turma
+  Explorador, sem a escolha dos pais, não aparece nele. A aba Limites do Família recebe pronto se o
+  Zappy está nas ferramentas (`zappyInTools`).
 - Quem ganhou o Pinta pela Jornada continua com o Pinta completo
   (`LEGACY_JOURNEY_CAPABILITY_IMPLIES`); o Pinta liberado por faixa é o essencial.
 
@@ -450,10 +454,12 @@ fast-forward, sem push.
      meu-jogo-na-mesa-3d) à trilha Criação de Jogos · Faísca, conforme o Guia de Perfis Pedagógicos.
   2. Trava das falas gravadas antes de qualquer promoção: projeto com voz gravada pela criança
      (`fala-<n>`, `recordedSpeechAllowed`) não pode ser publicado nem compartilhado. **Feito
-     (07/12, sem commit):** o servidor recusa Mural, link de jogar, remix, reativar versão e mural
-     da escola (`core/studio/recorded-voice`, 409 `STUDIO_RECORDED_VOICE` /
-     `SCHOOL_WALL_RECORDED_VOICE`); a chave `recordedVoices` dos pais liga o gravador no Kids
-     (Estúdio livre, Pro, Arquipélago e aula). Detalhes no README da Cena Viva.
+     (07/12):** o servidor recusa Mural, link de jogar, remix, reativar versão, mural da escola e o
+     conteúdo da equipe (modelo, exemplos e desafios) com a voz marcada pelo gravador
+     (`capture: 'microphone'`; o nome `fala-<n>` não conta, revisão de 07/12). Código
+     `STUDIO_RECORDED_VOICE` / `SCHOOL_WALL_RECORDED_VOICE`; quem só vê lê "Este jogo não pode ser
+     aberto aqui.". A chave `recordedVoices` dos pais liga o gravador no Kids (Estúdio livre, Pro,
+     Arquipélago e aula). Detalhes no README da Cena Viva.
   3. A Faísca só no modo Blocos: a Ponte perde o `auto` das casas.
   4. `check-models-ready` das peças do Molda na mesa 3D antes de rodar.
   5. Teste num tablet de verdade (fica com a equipe; aqui, o que der em navegador).

@@ -4,12 +4,17 @@
 
 - `studio/recorded-voice.ts` (função pura, molde de `unreleased-extensions`):
   `studioProjectHasRecordedVoice(project)` é verdadeiro quando algum som (`kind: 'audio'`) tem a
-  marca do gravador do Estúdio (`capture: 'microphone'`) ou o nome que o gravador dá
-  (`STUDIO_RECORDED_VOICE_NAME`, `fala-<n>`, sem diferenciar maiúscula; cobre os projetos gravados
-  antes da marca). Código `STUDIO_RECORDED_VOICE` e a frase única `STUDIO_RECORDED_VOICE_REFUSAL`
+  marca do gravador do Estúdio (`capture: 'microphone'`). **Só a marca conta** (revisão de 07/12):
+  o nome `fala-<n>` dava falso positivo num som enviado do computador, e nenhuma tela ligava o
+  gravador antes da marca, então não há gravação sem ela fora do desenvolvimento.
+- Código `STUDIO_RECORDED_VOICE` e três frases: `STUDIO_RECORDED_VOICE_REFUSAL` para quem publica
   ("Este projeto tem a sua voz gravada. Para mostrar para todo mundo, tire as falas gravadas
-  antes."). Quem recusa: o BFF do member-shell (publicar, reativar versão, jogar/remix) e o mural da
-  escola (`SCHOOL_WALL_RECORDED_VOICE`). Entrega à professora e galeria da aula não conferem.
+  antes."), `STUDIO_RECORDED_VOICE_VIEWER_REFUSAL` para quem só vê ("Este jogo não pode ser aberto
+  aqui.": visitante do `/jogar`, remix, colega e professora no mural) e
+  `STUDIO_RECORDED_VOICE_TEAM_REFUSAL` para a equipe (modelo e exemplos da aula, desafios do jogo).
+- Quem recusa: o BFF do member-shell (publicar, reativar versão, jogar/remix), o mural da escola
+  (`SCHOOL_WALL_RECORDED_VOICE`) e o members (conteúdo da equipe). Entrega à professora e galeria
+  da aula não conferem.
 - `parent-controls`: `parentAllowsRecordedVoices(body)` liga o gravador só com
   `recordedVoices === true` (ao contrário das outras chaves, sem o campo fica desligado).
 - O arquivo novo em `studio/` mudou o `validation-profile.json` do studio-runtime (regenerado com
@@ -64,8 +69,10 @@ Frente em `docs/implantacao/trilhas-faixas/README.md`. Quatro módulos puros:
   Teste: `tests/institution-school-age-bands.test.ts`.
   **Em casa, a idade decide o Zappy e o ranking (07/12/2026):** `learnerToolsView` recebe `ageBand`
   e tira o que `AGE_GATED_CAPABILITIES` (`ai`) a faixa da idade não libera, com o que depende dele
-  (`ageBlockedCapabilities`: o `pensa`); sem idade, sem Zappy pela faixa, e o que a idade segurou não
-  é prometido em `upcoming`. `rankingVisibleByDefault`/`parentRankingShown` recebem a faixa pela
+  (`ageBlockedCapabilities`: o `pensa`); sem idade, sem Zappy pela faixa. A política da faixa da
+  idade vale sempre (a criança de 9 anos numa turma Explorador tem o Zappy já na primeira leitura).
+  Em `upcoming`, o que a idade segura só é prometido quando a faixa que vale é a própria faixa da
+  idade (aí a próxima faixa só vem com a idade); com a turma ou o piso acima, nunca. `rankingVisibleByDefault`/`parentRankingShown` recebem a faixa pela
   IDADE, nunca a efetiva.
 - `creator-tools`: `CREATOR_CAPABILITIES` (as nove da Jornada + `pinta-complete`), dependências,
   `effectiveCapabilities({ band, retained, legacyJourney })` e `CreatorCapabilitySetSchema`, que

@@ -1,4 +1,4 @@
-import { ADULT_AGE_BAND, type AgeBand } from '@sistemazero/core/age-bands'
+import { ADULT_AGE_BAND, AGE_BANDS, type AgeBand, ageBandIndex } from '@sistemazero/core/age-bands'
 import {
   CREATOR_CAPABILITIES,
   type CreatorCapability,
@@ -6,7 +6,7 @@ import {
   learnerToolsView,
 } from '@sistemazero/core/creator-tools'
 import type { LearningStorageIdentity } from '@sistemazero/core/learning-identity'
-import { eq, sql } from 'drizzle-orm'
+import { and, eq, inArray, sql } from 'drizzle-orm'
 import type {
   LearnerToolsRepository,
   ToolPolicyRepository,
@@ -44,12 +44,19 @@ export class DrizzleToolAccessRepository implements ToolPolicyRepository, Learne
       .onConflictDoUpdate({ target: ageBandToolPolicy.band, set: values })
   }
 
-  async retained(profileId: string): Promise<CreatorCapability[]> {
+  async retained(profileId: string, ageBand: AgeBand | null): Promise<CreatorCapability[]> {
+    // Sem a faixa da idade, nada guardado vale (proteção do menor, 07/12/2026).
+    if (ageBand === null) return []
     await this.beforeSql()
     const rows = await this.db
       .select({ capability: learnerRetainedCapabilities.capability })
       .from(learnerRetainedCapabilities)
-      .where(eq(learnerRetainedCapabilities.profileId, profileId))
+      .where(
+        and(
+          eq(learnerRetainedCapabilities.profileId, profileId),
+          inArray(learnerRetainedCapabilities.band, AGE_BANDS.slice(0, ageBandIndex(ageBand) + 1)),
+        ),
+      )
     return rows.map((row) => row.capability)
   }
 
@@ -123,7 +130,7 @@ export async function learnerToolCapabilitiesOn(
     .select({ band: learnerBandSnapshots.band, ageBand: learnerBandSnapshots.ageBand })
     .from(learnerBandSnapshots)
     .where(eq(learnerBandSnapshots.profileId, identity.profileId))
-  const retained = await repository.retained(identity.profileId)
+  const retained = await repository.retained(identity.profileId, snapshot?.ageBand ?? null)
   const legacyJourney = await repository.legacyJourney(identity.profileId)
   return learnerToolsView({
     band: snapshot?.band ?? null,

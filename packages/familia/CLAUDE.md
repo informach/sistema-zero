@@ -4,8 +4,9 @@
 
 - Aba Limites: o `rankingDefault` que o members devolve com as chaves é pela faixa da IDADE (a turma
   da escola não liga o ranking); o texto diz "desligada até os 6 anos e ligada a partir dos 7".
-  ⚠️ `zappyArrives` ainda usa a faixa efetiva (a da turma): para a criança mais nova numa turma
-  Construtor, o recado "o Zappy ainda não aparece" some, embora o Zappy esteja fora pela idade.
+  O recado do Zappy (`zappyArrives`) usa o `zappyInTools` que vem com as chaves (o Zappy está hoje
+  nas ferramentas, pela régua da idade; `null` = a tela não afirma nada), e nunca a faixa da tela,
+  que pode ser a da turma. O `ChildLimits` não recebe mais a faixa.
 
 
 ## O curso sem a Jornada (07/12/2026, trilhas por faixa, lote FC1)

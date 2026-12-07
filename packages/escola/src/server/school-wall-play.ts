@@ -5,6 +5,7 @@ import {
   type SchoolStaffRole,
   type SchoolWallReviewItemView,
 } from '@sistemazero/core/institutions'
+import { STUDIO_RECORDED_VOICE_VIEWER_REFUSAL } from '@sistemazero/core/studio/recorded-voice'
 import {
   SCHOOL_WALL_RUNTIME_DEADLINES,
   SCHOOL_WALL_TIMEOUT_CODE,
@@ -125,9 +126,10 @@ function failure(cause: unknown): Response {
   // D2: o jogo com a extensão em construção (o Multiplayer escondido), com a frase da regra.
   if (cause instanceof SchoolWallUnreleasedExtensionError)
     return errorResponse(cause.code, cause.message, 409)
-  // Proteção do menor: o jogo com a voz gravada da criança não abre para a turma, com a frase da regra.
+  // Proteção do menor: o jogo com a voz gravada da criança não abre para a turma. A professora só vê
+  // o jogo: a frase neutra do core, nunca "a sua voz".
   if (cause instanceof SchoolWallRecordedVoiceError)
-    return errorResponse(cause.code, cause.message, 409)
+    return errorResponse(cause.code, STUDIO_RECORDED_VOICE_VIEWER_REFUSAL, 409)
   if (cause instanceof SchoolWallRuntimeError) {
     if (cause.code === SCHOOL_WALL_TIMEOUT_CODE) return timedOut()
     return errorResponse(

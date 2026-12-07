@@ -55,10 +55,12 @@ export const learnerBandSnapshots = pgSchema('members').table(
       'learner_band_snapshots_age_band_check',
       sql`${t.ageBand} is null or ${t.ageBand} in (${list(AGE_BANDS)})`,
     ),
-    // Com origem `age`, a faixa efetiva É a da idade.
+    // Com origem `age`, a faixa efetiva É a da idade. A nula passa: é o lado fechado (sem Zappy pela
+    // faixa e fora do ranking), e o members de antes da coluna (na troca ou na volta de versão) grava
+    // o retrato sem ela.
     check(
       'learner_band_snapshots_age_source_check',
-      sql`${t.source} <> 'age' or ${t.ageBand} is not distinct from ${t.band}`,
+      sql`${t.source} <> 'age' or ${t.ageBand} is null or ${t.ageBand} = ${t.band}`,
     ),
     check(
       'learner_band_snapshots_source_check',

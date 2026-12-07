@@ -5,8 +5,9 @@
 - `ProjectAsset.capture?: 'microphone'`: o `SpeechRecorderDialog` grava a fala com a marca pelo
   `addAsset` (`NewAssetInput.capture`, só vale em `kind: 'audio'`). O saneador de lista fechada
   (`sanitizeProjectAssets`) preserva a marca só em som e o `renameAsset` a leva junto (copia o
-  asset). Sem ela, o servidor ainda reconhece a fala pelo nome `fala-<n>`
-  (`@sistemazero/core/studio/recorded-voice`).
+  asset). A marca é o ÚNICO sinal da voz da criança que os servidores leem
+  (`@sistemazero/core/studio/recorded-voice`): um som `fala-1` enviado do computador é um som
+  qualquer.
 - ⚠️ `assertProjectContentPreserved`: um Estúdio de antes desta versão recusa abrir um projeto com a
   marca (campo desconhecido some no saneador). Só nasce em projeto da Cena Viva, ainda em construção.
 - `Topbar`: com fala gravada, o Compartilhar fica inerte com a frase do core

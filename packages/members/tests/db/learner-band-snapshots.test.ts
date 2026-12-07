@@ -134,9 +134,15 @@ describe.skipIf(!accessRightsDatabaseUrl)('o retrato da faixa no Postgres', () =
       // Proteção do menor (0304): a faixa da idade fora das faixas, ou diferente com origem `age`.
       sql`insert into members.learner_band_snapshots (profile_id, band, source, age_band, computed_on) values (${id()}, null, 'none', 'bebe', '2026-06-10')`,
       sql`insert into members.learner_band_snapshots (profile_id, band, source, age_band, computed_on) values (${id()}, 'construtor', 'age', 'faisca', '2026-06-10')`,
-      sql`insert into members.learner_band_snapshots (profile_id, band, source, computed_on) values (${id()}, 'construtor', 'age', '2026-06-10')`,
     ])
       expect(await recusa(statement)).toBe('23514')
+    // A origem `age` sem a faixa da idade passa (o members de antes da coluna, na troca ou na volta
+    // de versão): nula é o lado fechado.
+    expect(
+      await recusa(
+        sql`insert into members.learner_band_snapshots (profile_id, band, source, computed_on) values (${id()}, 'construtor', 'age', '2026-06-10')`,
+      ),
+    ).toBeNull()
   })
 
   test('a faixa da idade vai e volta com a turma (proteção do menor, 0304)', async () => {
@@ -234,10 +240,17 @@ describe.skipIf(!accessRightsDatabaseUrl)('a migration 0304 (a faixa da idade)',
       select profile_id, capability from members.learner_retained_capabilities
       where profile_id in ${sql([pelaIdade, daFaisca, naTurma, semRetrato])}
       order by profile_id, capability`
-    expect(
-      guardadas
-        .map((row) => `${row.profile_id === pelaIdade ? 'idade' : 'faisca'}:${row.capability}`)
-        .sort(),
-    ).toEqual(['faisca:studio', 'idade:ai'])
+    const nome = new Map([
+      [pelaIdade, 'pelaIdade'],
+      [daFaisca, 'daFaisca'],
+      [naTurma, 'naTurma'],
+      [semRetrato, 'semRetrato'],
+    ])
+    // Fica o que a idade dá; sai o guardado acima da idade (o `bridge` do Inventor) e tudo de quem
+    // não tem a idade no retrato (na turma ou sem retrato).
+    expect(guardadas.map((row) => `${nome.get(row.profile_id)}:${row.capability}`).sort()).toEqual([
+      'daFaisca:studio',
+      'pelaIdade:ai',
+    ])
   })
 })

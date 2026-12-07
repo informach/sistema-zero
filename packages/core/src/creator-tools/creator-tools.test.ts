@@ -182,6 +182,29 @@ describe('as ferramentas de quem aprende (T8)', () => {
       state: 'band-locked',
       opensAt: null,
     })
+    // Faísca de 5 anos numa turma Explorador: a turma seguinte (Construtor) não traz o Zappy, que
+    // chega com a idade; nada de promessa. Na faixa da própria idade, a promessa continua.
+    const faiscaNoExplorador = learnerToolsView({
+      band: 'explorador',
+      ageBand: 'faisca',
+      policy: new Map(),
+      retained: [],
+      legacyJourney: [],
+    })
+    expect(faiscaNoExplorador.upcoming.flatMap((step) => step.adds)).not.toContain('ai')
+    expect(faiscaNoExplorador.upcoming.flatMap((step) => step.adds)).not.toContain('pensa')
+    expect(faiscaNoExplorador.upcoming[0]?.adds).toEqual(
+      expect.arrayContaining(['pinta-complete', 'molda-intermediate']),
+    )
+    const exploradorPelaIdade = learnerToolsView({
+      band: 'explorador',
+      ageBand: 'explorador',
+      policy: new Map(),
+      retained: [],
+      legacyJourney: [],
+    })
+    expect(exploradorPelaIdade.upcoming[0]).toMatchObject({ band: 'construtor' })
+    expect(exploradorPelaIdade.upcoming[0]?.adds).toEqual(expect.arrayContaining(['ai', 'pensa']))
     // Sem data de nascimento: sem Zappy pela faixa.
     expect(
       learnerToolsView({
@@ -201,6 +224,17 @@ describe('as ferramentas de quem aprende (T8)', () => {
       legacyJourney: [],
     })
     expect(noveAnos.capabilities).toEqual(expect.arrayContaining(['ai', 'pensa']))
+    // 9 anos numa turma Explorador: o que a idade dá (o Zappy e o Pensa), que a turma não daria.
+    const noveNoExplorador = learnerToolsView({
+      band: 'explorador',
+      ageBand: 'construtor',
+      policy: new Map(),
+      retained: [],
+      legacyJourney: [],
+    })
+    expect(noveNoExplorador.capabilities).toEqual(
+      expect.arrayContaining(['ai', 'pensa', 'molda-intermediate']),
+    )
     // A política da faixa da idade manda: liberada na autoria para a Explorador, o Zappy vale.
     expect([
       ...ageBlockedCapabilities(new Map([['explorador', ['studio', 'ai']]]), 'explorador'),

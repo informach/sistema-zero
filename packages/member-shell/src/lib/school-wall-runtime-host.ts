@@ -1,5 +1,5 @@
 import { isStudioProArtifact, type StudioProArtifact } from '@sistemazero/core/studio/pro-artifact'
-import { STUDIO_RECORDED_VOICE_REFUSAL } from '@sistemazero/core/studio/recorded-voice'
+import { STUDIO_RECORDED_VOICE_VIEWER_REFUSAL } from '@sistemazero/core/studio/recorded-voice'
 import { STUDIO_UNRELEASED_EXTENSION_REFUSAL } from '@sistemazero/core/studio/unreleased-extensions'
 import type {
   EditableStudioProject,
@@ -56,8 +56,9 @@ function refusal(reply: SchoolWallRuntimeReply): Error {
       ? SCHOOL_WALL_TIMEOUT_TEXT
       : reply.status === 409 && code === 'SCHOOL_WALL_UNRELEASED_EXTENSION'
         ? STUDIO_UNRELEASED_EXTENSION_REFUSAL
-        : reply.status === 409 && code === 'SCHOOL_WALL_RECORDED_VOICE'
-          ? STUDIO_RECORDED_VOICE_REFUSAL
+        : // Quem joga no mural só vê o jogo: a frase neutra, nunca "a sua voz".
+          reply.status === 409 && code === 'SCHOOL_WALL_RECORDED_VOICE'
+          ? STUDIO_RECORDED_VOICE_VIEWER_REFUSAL
           : FAILED
   return Object.assign(new Error(text), { status: reply.status })
 }
@@ -75,7 +76,7 @@ export function schoolWallRuntimeFailureText(error: unknown): string | null {
   const message = error instanceof Error ? error.message : null
   return message === SCHOOL_WALL_TIMEOUT_TEXT ||
     message === STUDIO_UNRELEASED_EXTENSION_REFUSAL ||
-    message === STUDIO_RECORDED_VOICE_REFUSAL
+    message === STUDIO_RECORDED_VOICE_VIEWER_REFUSAL
     ? message
     : null
 }

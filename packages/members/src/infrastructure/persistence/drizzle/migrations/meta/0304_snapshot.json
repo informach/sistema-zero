@@ -1,5 +1,5 @@
 {
-  "id": "445bf55f-fc76-4f55-a88b-498878e67a12",
+  "id": "09201b7b-0647-4306-84ad-2192f5040e69",
   "prevId": "15865947-fbb3-4235-9d16-696d5f39c09c",
   "version": "7",
   "dialect": "postgresql",
@@ -17123,7 +17123,7 @@
         },
         "learner_band_snapshots_age_source_check": {
           "name": "learner_band_snapshots_age_source_check",
-          "value": "\"members\".\"learner_band_snapshots\".\"source\" <> 'age' or \"members\".\"learner_band_snapshots\".\"age_band\" is not distinct from \"members\".\"learner_band_snapshots\".\"band\""
+          "value": "\"members\".\"learner_band_snapshots\".\"source\" <> 'age' or \"members\".\"learner_band_snapshots\".\"age_band\" is null or \"members\".\"learner_band_snapshots\".\"age_band\" = \"members\".\"learner_band_snapshots\".\"band\""
         },
         "learner_band_snapshots_source_check": {
           "name": "learner_band_snapshots_source_check",

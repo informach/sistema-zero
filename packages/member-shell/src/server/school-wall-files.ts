@@ -64,7 +64,9 @@ export class SchoolWallUnreleasedExtensionError extends Error {
 
 /**
  * Proteção do menor (07/12/2026): o jogo tem a voz gravada da criança (as falas da Cena Viva). Não
- * vai ao mural da escola nem abre nele: o mural é visto pela turma. A frase é a do core.
+ * vai ao mural da escola nem abre nele: o mural é visto pela turma. A mensagem é a frase de quem
+ * manda (a do core); quem só joga (o colega, a professora) recebe a frase neutra, escolhida por quem
+ * responde (`STUDIO_RECORDED_VOICE_VIEWER_REFUSAL`).
  */
 export class SchoolWallRecordedVoiceError extends Error {
   readonly code = 'SCHOOL_WALL_RECORDED_VOICE'

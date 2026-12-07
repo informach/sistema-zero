@@ -20,13 +20,20 @@ const IDENTIDADE = {
   creatorAccountSnapshotId: '44444444-4444-4444-8444-444444444444',
 }
 
-function setup(reading: LearnerBandReading, alreadyRetained: CreatorCapability[] = []) {
-  const kept = new Map<string, Set<CreatorCapability>>([[CRIANCA, new Set(alreadyRetained)]])
+function setup(
+  reading: LearnerBandReading,
+  policy: ReadonlyMap<AgeBand, CreatorCapability[]> = new Map(),
+) {
+  const kept = new Map<string, Set<CreatorCapability>>([[CRIANCA, new Set()]])
   const retains: { band: AgeBand; capabilities: readonly CreatorCapability[] }[] = []
+  const asked: (AgeBand | null)[] = []
   const service = new ToolAccessService({
-    policy: { policy: async () => new Map(), save: async () => {} },
+    policy: { policy: async () => new Map(policy), save: async () => {} },
     learners: {
-      retained: async (profileId) => [...(kept.get(profileId) ?? [])],
+      retained: async (profileId, ageBand) => {
+        asked.push(ageBand)
+        return [...(kept.get(profileId) ?? [])]
+      },
       retain: async (profileId, band, capabilities) => {
         retains.push({ band, capabilities })
         const set = kept.get(profileId) ?? new Set<CreatorCapability>()
@@ -39,7 +46,7 @@ function setup(reading: LearnerBandReading, alreadyRetained: CreatorCapability[]
     bands: { readings: async (ids) => new Map(ids.map((id) => [id, reading])) },
     logger: { warn: () => {} },
   })
-  return { service, retains, kept }
+  return { service, retains, kept, asked }
 }
 
 const reading = (
@@ -54,11 +61,19 @@ const reading = (
 const sorted = (values: Iterable<CreatorCapability>) => [...values].sort()
 
 describe('em casa, o Zappy e o que fica guardado seguem a faixa da idade', () => {
-  test('Faísca de 5 anos numa turma Explorador: sem Zappy, e nada da turma fica guardado', async () => {
-    const { service, retains, kept } = setup(reading('explorador', 'class', 'faisca'))
+  test('Faísca de 5 anos numa turma Explorador com o Zappy na autoria: sem Zappy, nada guardado da turma', async () => {
+    // A autoria liberou o Zappy (e o Pensa) na Explorador: a turma o daria; a idade (Faísca) não.
+    const explorador: CreatorCapability[] = ['studio', 'pinta', 'molda', 'ai', 'pensa']
+    const { service, retains, kept, asked } = setup(
+      reading('explorador', 'class', 'faisca'),
+      new Map([['explorador', explorador]]),
+    )
     const view = await service.ofProfile(CRIANCA)
     expect(view.band).toBe('explorador')
     expect(view.capabilities).not.toContain('ai')
+    expect(view.capabilities).not.toContain('pensa')
+    // O guardado é lido só até a faixa da idade.
+    expect(asked).toEqual(['faisca'])
     // Guarda só o que a Faísca (a idade) libera.
     expect(retains.map((retain) => [retain.band, sorted(retain.capabilities)])).toEqual([
       ['faisca', sorted(AGE_BAND_DEFAULT_CAPABILITIES.faisca)],
@@ -87,20 +102,21 @@ describe('em casa, o Zappy e o que fica guardado seguem a faixa da idade', () =>
     expect(retains).toEqual([])
   })
 
-  test('9 anos numa turma Construtor: o que a idade dá, e a idade fica guardada', async () => {
-    const { service, retains } = setup(reading('construtor', 'class', 'construtor'))
+  test('9 anos numa turma Explorador: o Zappy e o Pensa da idade, que a turma não daria', async () => {
+    const { service, retains } = setup(reading('explorador', 'class', 'construtor'))
     const view = await service.ofProfile(CRIANCA)
+    // A política padrão da Explorador não tem Zappy nem Pensa: vêm da idade (Construtor).
+    expect(AGE_BAND_DEFAULT_CAPABILITIES.explorador).not.toContain('ai')
     expect(sorted(view.capabilities)).toEqual(sorted(AGE_BAND_DEFAULT_CAPABILITIES.construtor))
     expect(retains.map((retain) => retain.band)).toEqual(['construtor'])
   })
 
-  test('12 anos numa turma Construtor: o que a idade dá continua (guardado pela idade)', async () => {
+  test('12 anos numa turma Construtor: a Ponte do Inventor (a idade) já na primeira leitura', async () => {
     const { service, retains } = setup(reading('construtor', 'class', 'inventor'))
+    expect(AGE_BAND_DEFAULT_CAPABILITIES.construtor).not.toContain('bridge')
     expect((await service.ofProfile(CRIANCA)).capabilities).toEqual(
-      expect.arrayContaining(['ai', 'pensa']),
+      expect.arrayContaining(['ai', 'pensa', 'bridge']),
     )
     expect(retains.map((retain) => retain.band)).toEqual(['inventor'])
-    // Na leitura seguinte, o que a faixa da idade guardou soma à da turma.
-    expect((await service.ofProfile(CRIANCA)).capabilities).toContain('bridge')
   })
 })

@@ -1,6 +1,7 @@
 import { expect, mock, test } from 'bun:test'
 import { moldaToolAccessFromTools } from '@sistemazero/member-shell/lib/learner-tools'
 import { PINTA_TOOL_PRESETS } from '@sistemazero/pinta/assets'
+import { studioRecordedSpeechAllowed } from '../../src/lib/recorded-speech'
 import { kidsTools, kidsToolsInBand } from '../learner-tools-fixtures'
 
 let perfil = true
@@ -9,6 +10,8 @@ let learner: ReturnType<typeof kidsTools> | null = null
 // Uma criança com o Molda básico: o intermediário e o profissional chegam em faixas à frente.
 const comMoldaBasico = kidsTools(['studio', 'pinta', 'molda'])
 let tools: Array<{ id: string; state: string; studioCurriculum?: string }> = []
+// A chave "Falas gravadas" dos pais na gamificação lida pela rota (proteção do menor, 07/12/2026).
+let recordedVoices = false
 mock.module('server-only', () => ({}))
 mock.module('@/server/session', () => ({
   getSession: async () =>
@@ -22,7 +25,11 @@ mock.module('@/server/session', () => ({
       : null,
 }))
 mock.module('@/server/creative-tools', () => ({
-  getCreativeTools: async () => ({ tools, learner }),
+  getCreativeTools: async () => ({
+    tools,
+    learner,
+    gamification: { parentControls: { recordedVoices } },
+  }),
 }))
 mock.module('@/server/members', () => ({
   getStudioUnlocksReadonly: async () => ({ status: 200, body: { blocks: [] } }),
@@ -31,7 +38,17 @@ mock.module('@/server/studio-gate', () => ({
   studioGate: () => ({ kind: 'open', tier: { freeStudio: true } }),
 }))
 mock.module('@/server/studio-services', () => ({
-  prepareStudioServices: () => async () => ({ zappyEnabled: false }),
+  // A regra real do gravador sobre o que a rota repassa (a sessão e a gamificação).
+  prepareStudioServices:
+    () =>
+    async (
+      session: Parameters<typeof studioRecordedSpeechAllowed>[0],
+      _learner: unknown,
+      gamification: Parameters<typeof studioRecordedSpeechAllowed>[1],
+    ) => ({
+      zappyEnabled: false,
+      recordedSpeechAllowed: studioRecordedSpeechAllowed(session, gamification),
+    }),
 }))
 const { GET } = await import('../../src/app/api/arquipelago/ferramentas/[ferramenta]/route')
 const requisitar = (ferramenta: string) =>
@@ -91,8 +108,18 @@ test('respeita as ferramentas da faixa, o produto, a paleta e a indisponibilidad
   learner = comMoldaBasico
   expect(await (await requisitar('estudio')).json()).toMatchObject({
     situacao: 'disponivel',
-    studioConfig: { viewerId: 'crianca', tier: { freeStudio: true } },
+    studioConfig: {
+      viewerId: 'crianca',
+      tier: { freeStudio: true },
+      recordedSpeechAllowed: false,
+    },
   })
+  // Com a chave dos pais ligada, o Estúdio do jogo recebe o gravador das falas.
+  recordedVoices = true
+  expect(await (await requisitar('estudio')).json()).toMatchObject({
+    studioConfig: { recordedSpeechAllowed: true },
+  })
+  recordedVoices = false
   learner = null
   tools = [{ id: 'pinta', state: 'unavailable' }]
   expect((await requisitar('pinta')).status).toBe(503)

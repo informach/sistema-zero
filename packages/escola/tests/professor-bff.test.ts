@@ -662,7 +662,7 @@ describe('D2: o Python e o Pro do mural da turma no BFF do Escola', () => {
   })
 
   test('proteção do menor: o jogo com a voz gravada da criança não abre para a turma, com o código e a frase', async () => {
-    const { STUDIO_RECORDED_VOICE_REFUSAL } = await import(
+    const { STUDIO_RECORDED_VOICE_VIEWER_REFUSAL } = await import(
       '@sistemazero/core/studio/recorded-voice'
     )
     const play = createWallPlay({
@@ -677,7 +677,8 @@ describe('D2: o Python e o Pro do mural da turma no BFF do Escola', () => {
     expect([res.status, body.error.code, body.error.message]).toEqual([
       409,
       'SCHOOL_WALL_RECORDED_VOICE',
-      STUDIO_RECORDED_VOICE_REFUSAL,
+      // A professora só vê o jogo: a frase neutra, nunca "a sua voz".
+      STUDIO_RECORDED_VOICE_VIEWER_REFUSAL,
     ])
   })
 })

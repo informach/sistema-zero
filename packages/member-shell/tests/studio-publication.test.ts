@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, mock, spyOn, test } from 'bun:test'
+import { afterEach, beforeAll, describe, expect, mock, spyOn, test } from 'bun:test'
 import { createHash } from 'node:crypto'
 import type { CreatorCapability } from '@sistemazero/core/creator-tools'
 import { STUDIO_PRO_TEMPLATE_IDS, type StudioProPublication } from '@sistemazero/core/studio'
@@ -503,12 +503,18 @@ describe('fala gravada pela criança (proteção do menor, 07/12/2026)', () => {
     ...createBlankProjectSnapshot('voz-da-crianca', 'Cena'),
     assets,
   })
+  const voice = (name = 'fala-2') => sound(name, { capture: 'microphone' })
+  // O validador do projeto carrega módulos sob demanda na primeira leitura (mais de 1 s numa máquina
+  // lenta): carrega antes, para o prazo de cada teste medir só o caminho dele.
+  beforeAll(async () => {
+    const { prepareEditableStudioProject } = await import(
+      '@sistemazero/studio/editable-project-validation'
+    )
+    await prepareEditableStudioProject({ forma: 'torta' }).catch(() => null)
+  }, 30_000)
 
-  test('a projeção pública recusa a fala pelo nome ou pela marca, com o código próprio', () => {
-    for (const project of [
-      withSounds(sound('fala-1')),
-      withSounds(sound('oi-gato', { capture: 'microphone' })),
-    ]) {
+  test('a projeção pública recusa a fala marcada pelo microfone, com o código próprio', () => {
+    for (const project of [withSounds(voice('fala-1')), withSounds(voice('oi-gato'))]) {
       let caught: unknown
       try {
         studioPublicProject(project)
@@ -519,6 +525,8 @@ describe('fala gravada pela criança (proteção do menor, 07/12/2026)', () => {
       expect(caught).toMatchObject({ status: 409, code: 'STUDIO_RECORDED_VOICE', message: REFUSAL })
     }
     expect(studioPublicProject(withSounds(sound('musica'))).assets).toHaveLength(1)
+    // O nome sozinho não é fala gravada: o som `fala-1` enviado do computador publica.
+    expect(studioPublicProject(withSounds(sound('fala-1'))).assets).toHaveLength(1)
   })
 
   const playId = '0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d'
@@ -596,7 +604,7 @@ describe('fala gravada pela criança (proteção do menor, 07/12/2026)', () => {
   }
 
   test('reativar uma versão com a voz da criança é recusado antes de mudar o link', async () => {
-    const r = runtime(JSON.stringify(withSounds(sound('fala-2'))))
+    const r = runtime(JSON.stringify(withSounds(voice())))
     const response = await r.activate()
     expect(response.status).toBe(409)
     expect(((await response.json()) as { error: unknown }).error).toEqual({
@@ -620,10 +628,10 @@ describe('fala gravada pela criança (proteção do menor, 07/12/2026)', () => {
         'Não deu para conferir esta versão, então ela não foi reativada.',
       )
       expect(r.operations).toEqual(['source'])
-    })
+    }, 15_000)
 
   test('desativar não torna nada público: segue sem ler a fonte', async () => {
-    const off = runtime(JSON.stringify(withSounds(sound('fala-2'))))
+    const off = runtime(JSON.stringify(withSounds(voice())))
     expect((await off.activate(true)).status).toBe(200)
     expect(off.operations).toEqual(['activate'])
   })
@@ -654,13 +662,13 @@ describe('fala gravada pela criança (proteção do menor, 07/12/2026)', () => {
         params: Promise.resolve({ id: playId }),
       })
     }
-    const refused = await play(
-      JSON.stringify(withSounds(sound('falou', { capture: 'microphone' }))),
-    )
+    const refused = await play(JSON.stringify(withSounds(voice('falou'))))
     expect(refused.status).toBe(409)
-    expect(((await refused.json()) as { error: { code: string } }).error.code).toBe(
-      'STUDIO_RECORDED_VOICE',
-    )
+    // Quem abre o link (o visitante, o remix) só vê o jogo: a frase neutra, nunca "a sua voz".
+    expect(((await refused.json()) as { error: unknown }).error).toEqual({
+      code: 'STUDIO_RECORDED_VOICE',
+      message: 'Este jogo não pode ser aberto aqui.',
+    })
     expect((await play(JSON.stringify(withSounds(sound('musica'))))).status).toBe(200)
   })
 })

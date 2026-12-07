@@ -81,7 +81,11 @@ describe.skipIf(!accessRightsDatabaseUrl)('as ferramentas por faixa no Postgres'
     const crianca = randomUUID()
     await tools.retain(crianca, 'construtor', ['pensa', 'ai'])
     await tools.retain(crianca, 'inventor', ['ai', 'bridge'])
-    expect((await tools.retained(crianca)).sort()).toEqual(['ai', 'bridge', 'pensa'])
+    expect((await tools.retained(crianca, 'inventor')).sort()).toEqual(['ai', 'bridge', 'pensa'])
+    // A leitura só considera o guardado até a faixa da idade de agora; sem ela, nada.
+    expect((await tools.retained(crianca, 'construtor')).sort()).toEqual(['ai', 'pensa'])
+    expect(await tools.retained(crianca, 'faisca')).toEqual([])
+    expect(await tools.retained(crianca, null)).toEqual([])
     const [ai] = await sql()`select band from members.learner_retained_capabilities
       where profile_id = ${crianca} and capability = 'ai'`
     expect(ai?.band).toBe('construtor')
@@ -90,14 +94,14 @@ describe.skipIf(!accessRightsDatabaseUrl)('as ferramentas por faixa no Postgres'
     await sql()`insert into members.learner_profile_erasure_fences (profile_id, operation_id, fenced_at)
       values (${apagada}, ${randomUUID()}, now())`
     await tools.retain(apagada, 'construtor', ['pensa'])
-    expect(await tools.retained(apagada)).toEqual([])
+    expect(await tools.retained(apagada, 'realizador')).toEqual([])
 
     // O perfil canônico apagado também não recebe nada.
     const removida = randomUUID()
     await sql()`insert into members.canonical_learner_profiles (profile_id, creator_account_snapshot_id, created_at, deleted_at)
       values (${removida}, ${randomUUID()}, now(), now())`
     await tools.retain(removida, 'construtor', ['pensa'])
-    expect(await tools.retained(removida)).toEqual([])
+    expect(await tools.retained(removida, 'realizador')).toEqual([])
   })
 
   test('a Jornada antiga: congelada na migração; a reprojeção depois não libera mais nada', async () => {
@@ -118,7 +122,8 @@ describe.skipIf(!accessRightsDatabaseUrl)('as ferramentas por faixa no Postgres'
   test('a leitura na transação: faixa do retrato, política, guardadas e a Jornada antiga', async () => {
     const crianca = veterana
     await snapshot(crianca, 'explorador')
-    await tools.retain(crianca, 'construtor', ['molda-intermediate'])
+    // Guardado pela faixa da idade (a Explorador), quando a política dela tinha o Molda intermediário.
+    await tools.retain(crianca, 'explorador', ['molda-intermediate'])
     const leitura = () =>
       connection.db.transaction((tx) =>
         learnerToolCapabilitiesOn(
@@ -202,12 +207,31 @@ describe.skipIf(!accessRightsDatabaseUrl)('as ferramentas por faixa no Postgres'
     expect([...(await leitura(nove))].sort()).toEqual(
       [...AGE_BAND_DEFAULT_CAPABILITIES.construtor].sort(),
     )
+    // Um members antigo grava, DEPOIS da 0304, o Zappy da turma Construtor da Faísca: a leitura só
+    // considera o guardado até a faixa da idade, e o Zappy não volta.
+    await sql()`insert into members.learner_retained_capabilities (profile_id, capability, band)
+      values (${faisca}, 'ai', 'construtor'), (${faisca}, 'pensa', 'construtor')`
+    const comLinhaAntiga = await leitura(faisca)
+    expect(comLinhaAntiga).not.toContain('ai')
+    expect(comLinhaAntiga).not.toContain('pensa')
+    await sql()`insert into members.learner_retained_capabilities (profile_id, capability, band)
+      values (${semData}, 'ai', 'construtor')`
+    expect(await leitura(semData)).not.toContain('ai')
     // O banco recusa o retrato com origem `age` e a faixa da idade diferente.
     expect(
       await failure(sql()`insert into members.learner_band_snapshots
               (profile_id, band, source, age_band, computed_on)
             values (${randomUUID()}, 'construtor', 'age', 'faisca', current_date)`),
     ).toContain('learner_band_snapshots_age_source_check')
+    // O members de antes da coluna grava a origem `age` sem a faixa da idade: aceito (nula é o lado
+    // fechado: sem Zappy pela faixa e fora do ranking até a próxima leitura).
+    const antigo = randomUUID()
+    expect(
+      await failure(sql()`insert into members.learner_band_snapshots
+              (profile_id, band, source, computed_on)
+            values (${antigo}, 'construtor', 'age', current_date)`),
+    ).toBeNull()
+    expect(await leitura(antigo)).not.toContain('ai')
   })
 
   test('lote FA: o adulto na transação é Realizador ∪ o que a Jornada adulta já tinha dado', async () => {

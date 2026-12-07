@@ -750,6 +750,7 @@ describe('Topbar × fala gravada pela criança (proteção do menor, 07/12/2026)
             source: 'upload',
             dataUrl: 'data:audio/webm;base64,AAAA',
             name: 'fala-1',
+            capture: 'microphone',
             ...asset,
           },
         ],
@@ -764,7 +765,18 @@ describe('Topbar × fala gravada pela criança (proteção do menor, 07/12/2026)
     fireEvent.click(botao)
     expect(screen.queryByRole('dialog') === null).toBe(true)
     act(() => {
-      comFala({ name: 'oi-gato', capture: 'microphone' })
+      comFala({ name: 'oi-gato' })
+    })
+    expect(screen.getByRole('button', { name: VOZ }).getAttribute('aria-disabled')).toBe('true')
+    // O som `fala-1` enviado do computador, sem a marca do microfone, não trava nada.
+    act(() => {
+      comFala({ capture: undefined })
+    })
+    expect(screen.getByRole('button', { name: 'Compartilhar' }).getAttribute('aria-disabled')).toBe(
+      'false',
+    )
+    act(() => {
+      comFala({})
     })
     expect(screen.getByRole('button', { name: VOZ }).getAttribute('aria-disabled')).toBe('true')
     act(() => {

@@ -200,14 +200,21 @@ públicos).
 - **Marca de origem:** o gravador põe `capture: 'microphone'` no som (`NewAssetInput.capture`); o
   saneador preserva só em som e renomear leva a marca junto.
 - **Regra única no core:** `studioProjectHasRecordedVoice` (`core/studio/recorded-voice.ts`): som
-  com a marca OU chamado `fala-<n>` (cobre o que foi gravado antes da marca). Código
-  `STUDIO_RECORDED_VOICE`, frase "Este projeto tem a sua voz gravada. Para mostrar para todo mundo,
-  tire as falas gravadas antes."
+  com a marca. Só a marca conta (revisão de 07/12): o nome `fala-<n>` dava falso positivo num som
+  enviado do computador, e o gravador nunca apareceu numa tela sem a marca. Código
+  `STUDIO_RECORDED_VOICE`; para quem publica, "Este projeto tem a sua voz gravada. Para mostrar
+  para todo mundo, tire as falas gravadas antes."; para quem só vê o jogo (visitante, remix,
+  colega, professora), "Este jogo não pode ser aberto aqui."; para a equipe, a frase de modelo,
+  exemplo ou desafio.
 - **Onde o servidor recusa (member-shell):** publicar pela aula e pelo Estúdio livre (também o envio
   da oficina ao Mural), a projeção pública (revisões clássica e Python, comparação do status),
   reativar uma versão (lê a fonte e confere; a que não dá para ler não é reativada), jogar e remixar
   (`studioPlay`, sobre a versão que vai mesmo para a página) e o mural da escola (mandar, jogar,
   ambiente Python e Pro, no Kids e no Escola: `SCHOOL_WALL_RECORDED_VOICE`).
+- **Conteúdo da equipe (members):** modelo e exemplos da aula (`assertStudioBlockProject`, que
+  também é o portão da galeria de exemplos na publicação) e projetos dos desafios do Arquipélago
+  (`arquipelago-objectives.service.ts`, problema `STUDIO_RECORDED_VOICE`): uma fala gravada não
+  chega a todas as crianças por um modelo.
 - **Hub:** sem segunda barreira. Ele só recebe o metadado que o mesmo BFF monta depois de conferir
   o projeto inteiro; um campo "tem voz" seria declarado por quem já recusou e não protegeria nada
   além. A barreira de bytes é o BFF (publicar e servir o `/jogar`).

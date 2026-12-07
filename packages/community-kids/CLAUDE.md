@@ -17,7 +17,11 @@
   dublê). Vai no `prepareStudioServices` (Estúdio livre, Pro e o Estúdio do Arquipélago, pelo
   `studioConfig`) e na aula (`recordedSpeech` do `LessonPlayer`).
 - **Mandar ao mural da escola:** `schoolWallSendText` traduz `SCHOOL_WALL_RECORDED_VOICE` na frase
-  do core. Teste: `tests/school-mural.test.tsx`.
+  do core (é a autora quem manda). Teste: `tests/school-mural.test.tsx`.
+- Testes do gravador: `tests/recorded-speech.test.ts` (a regra: suporte, crachá da escola, chave
+  ausente, desligada e ligada; e a página da aula repassando a chave, pelo fixture
+  `fixtures/lesson-recorded-speech.fixture.ts` em processo à parte) e o fixture do Arquipélago
+  (`fixtures/arquipelago-tool-access.ts`, o `studioConfig` com `recordedSpeechAllowed`).
 
 
 ## O curso sem a Jornada (07/12/2026, trilhas por faixa, lote FC1)

@@ -68,7 +68,7 @@ export class ToolAccessService {
     const id = profileId.toLowerCase()
     const [policy, retained, legacyJourney] = await Promise.all([
       this.deps.policy.policy(),
-      this.deps.learners.retained(id),
+      this.deps.learners.retained(id, reading.ageBand),
       this.deps.learners.legacyJourney(id),
     ])
     const view = learnerToolsView({
