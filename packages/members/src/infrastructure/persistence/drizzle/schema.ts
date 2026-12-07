@@ -6,6 +6,7 @@ import {
 import {
   creationSubjectErasures,
   learnerProfileErasureFences,
+  legacyCreationErasureIntents,
 } from './creation-subject-erasure.schema'
 import { creationToolEnum } from './creation-tool.schema'
 import { editorialItems } from './editorial.schema'
@@ -20,6 +21,7 @@ export {
 export {
   creationSubjectErasures,
   learnerProfileErasureFences,
+  legacyCreationErasureIntents,
 } from './creation-subject-erasure.schema'
 export { creationToolEnum } from './creation-tool.schema'
 export { learnerRemovalPeerReceipts } from './learner-removal-peer.schema'
@@ -7109,6 +7111,7 @@ export const schema = {
   activityAttemptObjects,
   creationSubjectErasures,
   learnerProfileErasureFences,
+  legacyCreationErasureIntents,
   learnerRemovalPeerReceipts,
   liveHomeCopyRetirements,
   activityDemoPrivateObjects,

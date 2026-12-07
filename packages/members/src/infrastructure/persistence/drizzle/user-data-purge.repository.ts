@@ -9,6 +9,7 @@ import { DrizzleActivityDemoPrivateRepository } from './activity-demo-private.re
 import { assertLegacyPurgeHasNoCanonicalLearners } from './canonical-learner-profile'
 import { withLegacyConversationMutation } from './conversation-source-control'
 import type { Database } from './db'
+import { eraseAccountCreationsOn } from './legacy-creation-erasure'
 import { purgeLiveAccount } from './live-purge'
 import { DrizzlePensaProjectRepository } from './pensa-project.repository'
 import { lockPensaAccount, releasePensaReservation } from './pensa-reservations'
@@ -188,7 +189,20 @@ export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
         .onConflictDoNothing()
       // Keep the capture-table fence first, then drain all target owners before checking
       // canonical scope again. A materialization may have committed while this purge waited.
-      for (const ownerId of [...new Set(userIds)].sort()) {
+      // Virada, lote V2: a ordem única das criações (conta → perfil → quota), a mesma do
+      // apagamento de um sujeito que a purga chama abaixo: todos os `learner-profile` antes de
+      // qualquer `creation-quota` (nunca o perfil depois da quota). A conta entra sempre: o
+      // apagamento trata o id dela também como o perfil-padrão legado. Em minúsculas, como as
+      // chaves das travas do apagamento de um sujeito.
+      const owners = [
+        ...new Set([accountId, ...userIds].map((ownerId) => ownerId.toLowerCase())),
+      ].sort()
+      for (const ownerId of owners) {
+        await tx.execute(
+          sql`select pg_advisory_xact_lock(hashtextextended(${`learner-profile:${ownerId}`}, 0))`,
+        )
+      }
+      for (const ownerId of owners) {
         await tx.execute(
           sql`select pg_advisory_xact_lock(hashtextextended(${`creation-quota:${ownerId}`}, 0))`,
         )
@@ -209,6 +223,14 @@ export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
             JSON.stringify({ accountId, purpose: 'legacy_account_private_removal_v1' }),
           ),
         },
+        privateBudget,
+      )
+      // Virada, lote V2: as criações nos dois armazenamentos, em qualquer modo da fonte. A
+      // intenção da purga (V1 fora do `legacy`), a cerca de cada perfil e o apagamento de cada
+      // sujeito (o adulto e cada perfil), com o recibo e a retirada dos prefixos V1 e canônicos.
+      await eraseAccountCreationsOn(
+        tx,
+        { operationId, accountId, userIds: owners, now: cleanup.createdAt },
         privateBudget,
       )
       if (projectIds.length)
@@ -617,6 +639,7 @@ export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
       // Índice das criações "guardadas na conta" (Estúdio Completo/Pinta). ⚠️ Só o
       // ÍNDICE: os blobs no R2 UGC ficam para o job durável acima (a chave leva o
       // perfil no prefixo, `creations/<perfil>/…`, então dá para varrer por prefixo).
+      // Fora do `legacy`, estes DELETEs V1 passam pela intenção da purga (lote V2).
       await tx
         .delete(creations)
         .where(or(inArray(creations.userId, userIds), eq(creations.accountId, accountId)))

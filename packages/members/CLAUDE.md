@@ -1,5 +1,73 @@
 # CLAUDE.md — @sistemazero/members
 
+## Apagar nos dois armazenamentos, em qualquer modo (virada, lote V2, 07/12/2026)
+
+> Migrations: a gerada `legacy_creation_erasure_intents` (a tabela da intenção, esquema em
+> `creation-subject-erasure.schema.ts`) e a custom `legacy_creation_erasure_guard` (a 0219 com um
+> bloco e o gatilho por linha). Geradas em cima da 0291.
+
+- **O problema.** Fora do `legacy`, o gatilho 0219 recusava qualquer DELETE V1 (PZ003). A purga da
+  conta e a remoção adulta quebravam, e o apagamento de um sujeito deixava o V1 pendente.
+- **A intenção.** Uma transação que apaga no V1 grava antes uma intenção com
+  `transaction_id = pg_current_xact_id()::text`:
+  - a purga da conta: uma linha em `legacy_creation_erasure_intents` (`scope = 'account_purge'`,
+    a conta e os `user_ids` da purga), uma por operação. A segunda purga repete a operação e grava
+    a transação nova (`recordLegacyCreationErasureIntent`);
+  - o apagamento de UM sujeito (o par da exclusão da criança, a remoção adulta e a própria purga):
+    a linha de `creation_subject_erasures` da peça 1 já é a intenção. Nada repetido.
+- **O gatilho por comando (0219).** Ganha um bloco: fora do `legacy`, o DELETE passa quando a
+  transação tem uma intenção (`legacy_creation_erasure_open()`). A trava compartilhada e o FOR SHARE
+  seguem iguais. INSERT, UPDATE, TRUNCATE e o DELETE sem intenção seguem com PZ003.
+- **O gatilho por linha.** `legacy_creation_erasure_guard`, BEFORE DELETE nas seis tabelas V1. No
+  `legacy` não faz nada. Fora dele, só aceita a linha coberta (`legacy_creation_erasure_covers`): o
+  sujeito apagado nesta transação (público `kids` do perfil, `adult` da conta, a régua da 0290) ou
+  a conta purgada (`account_id` da conta ou `user_id` entre os `user_ids`). Linha de outro dono:
+  PZ003. O nome vem antes das cercas por linha na ordem alfabética, então a recusa do dono vem
+  primeiro.
+- **As cercas não mudam.** As da 0290 (Estúdio selado, paleta e grafo do Pinta) já aceitam o DELETE
+  com a cerca da conta (a purga grava antes) ou com `creation_subject_erasures` da transação. A da
+  0291 não vale para DELETE.
+- **O apagamento de um sujeito** (`eraseCanonicalSubjectCreationsOn`, política
+  `members-creation-subject-erasure-v2`): apaga o V1 em qualquer modo. A pendência `legacy_rows`
+  só existe nos recibos v1. A assinatura não mudou.
+- **A purga da conta** (`DrizzleUserDataPurgeRepository`, `eraseAccountCreationsOn` em
+  `legacy-creation-erasure.ts`):
+  - travas: `members-account` da conta e dos pagadores do Pensa, a cerca da conta, todos os
+    `learner-profile` e depois todos os `creation-quota`, em ordem (nunca o perfil depois da quota);
+  - grava a intenção, a cerca `learner_profile_erasure_fences` de cada id e apaga cada sujeito:
+    cada perfil (só legado, criador nulo, inclusive o perfil-padrão com o id da conta) e o adulto.
+    Cada sujeito ganha o recibo e a retirada dos prefixos V1 e canônicos (com o da aula, pela
+    âncora);
+  - os DELETEs V1 de sempre da purga (por `user_id` ou `account_id`) passam pela intenção. Pegam
+    também o perfil da conta que o Auth não listou;
+  - `assertLegacyPurgeHasNoCanonicalLearners` continua: perfil canônico sai pela exclusão da
+    criança da Família;
+  - `PurgeUserDataService` põe no job da conta as pastas canônicas
+    (`accountCanonicalCreationPrefixes`): a de cada perfil e a do adulto. A da aula sai pela
+    retirada de cada sujeito.
+- **A remoção adulta** (`adult-removal-peer.repository.ts`): depois da operação privada
+  `adult_removal` (o namespace já fechado), apaga o sujeito adulto pela função da peça 1. As
+  contagens entram em `deleted`; as chaves de `retained` ficam as mesmas (o contrato da política
+  v5 no core exige todas) e contam zero. Seguem retidos, e contados: a âncora
+  (`creation_subject_generations`), os recibos da retirada canônica, o histórico da virada
+  (planos, itens, cabeças e decisões, só chaves e hashes) e os registros do perfil de UUID igual.
+  `subject_domain_origins`, `creation_profile_origins` e `creation_source_cut_items` também ficam:
+  são marcadores imutáveis e o livro da virada. A política segue `members-adult-namespace-v5`.
+- **Os crons de retirada** (Pinta causal e Estúdio selado: claim, complete e fail) param quietos
+  fora do `legacy` (`withLegacyCreationRetirement`), como a compactação das lápides: `null` ou
+  `false`, nada arrendado nem apagado. `DrizzleCreationCleanupRepository.claimDue` lê o modo antes,
+  registra `creation_retirement.paused` uma vez por passada e segue para o apagamento dos sujeitos.
+- **Riscos registrados.**
+  - A intenção vale pela txid. Restaurar o banco em outro cluster pode repetir um número de
+    transação antigo (o mesmo risco da peça 1 e das intenções das conversas).
+  - Na remoção adulta, uma cópia de galeria sem pasta derivável fica (`gallery_copy_unresolved` no
+    recibo do sujeito) e não entra em `retained` (fora do contrato).
+  - O aviso da pausa sai uma vez por passada do claim, então até 25 vezes por rodada do worker.
+- **Testes:** `tests/unit/legacy-creation-erasure-guard.test.ts` (a 0219 mais um bloco, o gatilho
+  por linha, a ordem dos nomes), `tests/unit/legacy-creation-erasure.test.ts` (a ordem da purga, os
+  prefixos do job, a retirada quieta) e, no banco real,
+  `tests/db/legacy-creation-erasure.test.ts`.
+
 ## Fonte das criações: os gravadores V1 obedecem o modo global (virada, lote V1, 06/12/2026, custom 0291)
 
 A fonte global é a linha `creation_source_controls` (`legacy`, `frozen` ou `canonical`). O gatilho
@@ -28,7 +96,7 @@ vira e acrescenta a cerca do perfil removido.
   paleta, Estúdio selado, Molda e os rascunhos da aula; o Pinta causal legado (`withPintaSqlStore`);
   a cópia e a restauração do Pensa (`DrizzlePensaCheckpointsRepository.protect`). Não gravam V1: as
   intenções numeradas e da aula (canônicas) e `gallery_copy_attempts` (registro dos dois caminhos,
-  sem os gatilhos). A purga, a remoção adulta e a limpeza ficam com o lote V2.
+  sem os gatilhos). A purga, a remoção adulta e os crons de retirada: ver o lote V2, acima.
   - ⚠️ **Dentro de `withPrivateLearningStorage`** (revisão do lote V1): esse embrulho troca todo erro
     que não seja de domínio por `LEARNING_STORAGE_UNAVAILABLE`, então `guarded` fica do lado de
     dentro dele (`inspectSubject`, `write`), nunca de fora. Antes, o rascunho da aula do adulto
@@ -118,13 +186,11 @@ vira e acrescenta a cerca do perfil removido.
   toma `learner-profile:<id>` (mesma ordem do apagamento) e recusa com a linha canônica cercada ou
   com `learner_profile_erasure_fences`; o adulto recusa com o namespace encerrado. Assim nenhum
   trabalho novo do construtor nasce depois do apagamento.
-- **Fonte das criações:** em `legacy`, DELETE simples no V1. Em `frozen`/`canonical` o gatilho 0219
-  recusaria: as linhas V1 (e os vínculos) são contadas e voltam em `pending` com
-  `reason: 'creation_source_paused'`. O canônico sai em qualquer modo. A intenção de apagamento do
-  V1 congelado (`legacy_creation_erasure_intents`) é lote posterior.
-  - A repetição depois que a fonte volta a `legacy` é limpa: se a transação anterior foi desfeita (a
-    Família devolve 503 sem o próprio recibo), é uma primeira chamada; se ficou gravada, a mesma
-    linha e a mesma lista (mesma versão) e o V1 sai agora, com `pending` vazio.
+- **Fonte das criações:** o V1 e o canônico saem em qualquer modo (lote V2). Em `frozen`/`canonical`,
+  a linha de `creation_subject_erasures` desta transação é a intenção que o gatilho 0219 e o
+  gatilho por linha aceitam (ver o lote V2, acima). A pendência `legacy_rows` só existe nos recibos
+  v1, de antes do lote V2.
+  - Repetir é limpo em qualquer modo: a mesma linha e a mesma lista (mesma versão), zero linhas.
 - **Registro e autorização:** `creation_subject_erasures` (0289), uma linha por sujeito, gravada
   ANTES dos DELETEs com `transaction_id = pg_current_xact_id()::text`. A 0290 (custom) reescreve as
   cinco cercas (`studio_sealed_head_fence`, `pinta_palette_generation_fence`,
@@ -151,7 +217,7 @@ vira e acrescenta a cerca do perfil removido.
     (`legacySweep: 'kids_tools_only'`). A cópia sem pasta derivável fica, com `pending`
     `gallery_copy_unresolved`. O adulto também agenda as cópias exatas dele (ficam fora de
     `creations/adult/`).
-  - Em `frozen`, os prefixos V1 também são agendados: os bytes saem e as linhas ficam pendentes.
+  - Em `frozen`, os prefixos V1 também são agendados, e as linhas V1 saem junto (lote V2).
 - **Retirada:** `DrizzleCreationSubjectErasureQueue` atende o escopo `subject-erasure` da fila de
   limpeza (`CREATION_CLEANUP_SCOPES`), depois de todas as filas antigas no `claimDue`. O job vai sem
   conta e sem perfis; o worker do member-shell confere os prefixos, apaga e confirma, sem finalizar.
@@ -164,8 +230,9 @@ vira e acrescenta a cerca do perfil removido.
   - Sem versão, essa fila nunca confirma. O fail sem versão (job malformado) ainda chega à linha
     pelo id, no fim da corrente das filas: solta o arrendamento e grava o erro.
 - **Limites registrados (06/12):**
-  - Em `frozen`, os bytes V1 saem e as linhas V1 ficam pendentes: a importação da virada tem de
-    pular o sujeito cercado.
+  - Resolvido no lote V2: em `frozen`, as linhas V1 também saem. A importação da virada ainda tem
+    de pular o sujeito cercado (`canonical_learner_profiles.deleted_at` ou
+    `creation_subject_erasures`).
   - No perfil com o UUID da conta, o Pensa e a voz da criança em `creations/<id>/` e as cópias de
     galeria anteriores a `gallery_copy_attempts` não são varridos. Se o estreitamento só aparece numa
     repetição, as cópias das tentativas já apagadas na primeira vez também ficam.
@@ -174,7 +241,7 @@ vira e acrescenta a cerca do perfil removido.
     ganhou o bloco da custom 0291 (ver "Fonte das criações: os gravadores V1 obedecem o modo
     global", acima).
 - **Recibo** (`CreationSubjectErasureReceipt`, também guardado na linha): `policy`
-  (`members-creation-subject-erasure-v1`), `erasureId`, `subject`, `sourceMode`, `deleted` por
+  (`members-creation-subject-erasure-v2` desde o lote V2; v1 antes), `erasureId`, `subject`, `sourceMode`, `deleted` por
   tabela, `kept`, `scheduled` (`prefixes`, `legacySweep`, `notBefore`, `revision`), `pending` e
   `erasedAt`.
 - **Testes:** `tests/unit/creation-subject-erasure.test.ts` (prefixos, cercas, ordem dos comandos,
@@ -5899,6 +5966,9 @@ pending_kind/pending_item_updated_at/pending_thumb` e o contador `last_reserved_
   do job; nunca apagada) — sem cerca, **409 sem apagar nada**. ⚠️ O finalize do HUB não tem a
   segunda trava (e ainda INSTALA a cerca dele). Testes: `tests/db/creation-cleanup.repository.test.ts`,
   `tests/db/user-data-purge.test.ts` e `tests/integration/creation-cleanup-routes.test.ts`.
+- **Virada, lote V2:** a purga também apaga as criações canônicas de cada sujeito e as linhas V1 em
+  qualquer modo da fonte, e o job da conta leva as pastas canônicas. Ver a seção do lote V2, no
+  topo.
 
 ## Admin (painel `@sistemazero/admin`)
 

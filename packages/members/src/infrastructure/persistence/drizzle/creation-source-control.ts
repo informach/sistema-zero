@@ -113,8 +113,11 @@ export async function lockFrozenCreationSource(
  */
 export const LEARNER_PROFILE_FENCE_SQLSTATE = 'PZ005'
 
-/** Só o modo, numa leitura curta fora da transação desfeita; `null` quando a leitura falha. */
-async function sourceModeAfterRollback(db: Database): Promise<string | null> {
+/**
+ * Só o modo, numa leitura curta e sem trava (fora da transação desfeita, ou antes de um cron);
+ * `null` quando a leitura falha.
+ */
+export async function readCreationSourceMode(db: Database): Promise<string | null> {
   try {
     const [row] = await db
       .select({ mode: creationSourceControls.mode })
@@ -138,7 +141,7 @@ export async function legacyCreationWriteFailure(db: Database, error: unknown): 
   if (sqlFailureMatches(error, [LEARNER_PROFILE_FENCE_SQLSTATE]))
     return new LearnerProfileRemovedError()
   if (sqlFailureMatches(error, ['PZ003']))
-    return (await sourceModeAfterRollback(db)) === 'canonical'
+    return (await readCreationSourceMode(db)) === 'canonical'
       ? new CreationReopenRequiredError()
       : new CreationSourceMigratingError()
   if (sqlFailureMatches(error, ['PZ004', '40001'])) return new CreationHistoryUnavailableError()
@@ -164,4 +167,27 @@ export function withLegacyCreationMutation<T>(
   work: (tx: CreationHistoryTransaction) => Promise<T>,
 ): Promise<T> {
   return withLegacyCreationWrite(db, () => db.transaction(work))
+}
+
+/**
+ * Virada, lote V2: os crons de retirada que gravam linhas V1 (o Pinta causal e o Estúdio selado:
+ * claim, complete e fail) param quietos fora do `legacy`, como a compactação das lápides. O
+ * gatilho 0219 segue a cerca: a recusa (PZ003) desfaz a transação inteira, nada é arrendado nem
+ * apagado, e o cron recebe `paused` em vez do erro cru. Os outros erros seguem.
+ */
+export async function withLegacyCreationRetirement<T>(
+  db: Database,
+  paused: T,
+  run: () => Promise<T>,
+): Promise<T> {
+  try {
+    return await withLegacyCreationWrite(db, run)
+  } catch (error) {
+    if (
+      error instanceof CreationSourceMigratingError ||
+      error instanceof CreationReopenRequiredError
+    )
+      return paused
+    throw error
+  }
 }

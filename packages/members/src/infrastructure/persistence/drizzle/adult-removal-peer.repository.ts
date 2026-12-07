@@ -24,6 +24,7 @@ import { DrizzleActivityDemoPrivateRepository } from './activity-demo-private.re
 import { assertAdultContactArtifacts, eraseAdultLegacyContacts } from './adult-contact-erasure'
 import { readAdultCreationInventory } from './adult-removal-creation-inventory'
 import { eraseAdultConversationsInTransaction } from './conversation-adult-erasure.repository'
+import { eraseCanonicalSubjectCreationsOn } from './creation-subject-erasure'
 import type { Database } from './db'
 import { withPrivateLearningStorage } from './private-learning-storage'
 import {
@@ -342,6 +343,9 @@ const DELETE_STEPS: Step[] = [
 /**
  * Adultos com arquivos no armazenamento ou histórico sob controle próprio (conversas pausadas,
  * Pensa compartilhado): só CONTA. Apagar exige limpeza de objetos e revisão própria (046003).
+ * Virada, lote V2: as criações do adulto (V1 e canônicas) saem antes desta contagem, pelo
+ * apagamento de um sujeito; as chaves continuam aqui (o contrato da política v5 exige todas) e
+ * contam zero, salvo linha que o apagamento não cobre.
  */
 const RETAINED_STEPS: Step[] = [
   ...LESSON_FACTS.map((step) => ({
@@ -643,6 +647,20 @@ export class DrizzleAdultRemovalPeerRepository implements AdultRemovalPeerReposi
             ...conversationEffects.retained,
             ...contacts.retained,
           }
+        // Virada, lote V2: as criações do adulto nos dois armazenamentos, em qualquer modo da
+        // fonte (o apagamento de um sujeito, peça 1: a operação privada `adult_removal` gravada
+        // acima já encerrou o namespace). Sai do inventário "retido" para apagado, com o recibo e
+        // a retirada dos prefixos no R2 (`creation_subject_erasures`). O perfil de UUID igual é
+        // outro sujeito e fica. As âncoras, os marcadores e o livro da virada seguem retidos.
+        assertPurposeCurrent()
+        const creations = await eraseCanonicalSubjectCreationsOn(
+          tx,
+          { kind: 'adult_account', accountId },
+          budget,
+          { now: this.clock(), accountIds: [accountId] },
+        )
+        for (const [table, value] of Object.entries(creations.deleted)) deleted[table] = value ?? 0
+        assertPurposeCurrent()
         for (const step of DELETE_STEPS) {
           assertPurposeCurrent()
           const rows = await tx

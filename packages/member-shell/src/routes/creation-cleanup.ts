@@ -54,6 +54,31 @@ const subjectErasurePrefixShapes: ReadonlyArray<readonly ['learner' | 'adult' | 
   ],
 ]
 
+const exactUuid = new RegExp(`^${uuid}$`)
+
+/**
+ * Virada, lote V2: a limpeza da CONTA (job sem escopo) também apaga as pastas canônicas da conta e
+ * dos perfis, nas formas que este worker já confere no apagamento de um sujeito:
+ * `subject-creations/v1/learner_profile/creations/<perfil>/` de cada id (inclusive o perfil-padrão
+ * legado com o id da conta) e `subject-creations/v1/adult_account/creations/adult/<conta>/`. O
+ * Members já manda essas pastas no job novo; aqui elas entram também para o job enfileirado antes
+ * (a união não repete). A pasta da aula depende da âncora e sai pela retirada de cada sujeito
+ * (`subject-erasure`). Só ids no formato UUID minúsculo do Members; o resto fica como veio.
+ */
+export function accountCleanupPrefixes(
+  job: Pick<CleanupJob, 'accountId' | 'userIds' | 'prefixes'>,
+) {
+  const ids = (value: unknown) =>
+    typeof value === 'string' && exactUuid.test(value) ? [value] : []
+  const canonical = [
+    ...(Array.isArray(job.userIds) ? job.userIds : [])
+      .flatMap(ids)
+      .map((id) => `subject-creations/v1/learner_profile/creations/${id}/`),
+    ...ids(job.accountId).map((id) => `subject-creations/v1/adult_account/creations/adult/${id}/`),
+  ]
+  return [...new Set([...job.prefixes, ...canonical])]
+}
+
 /** Nunca um prefixo largo (`creations/`) nem de outro sujeito: o job inteiro é recusado. */
 function subjectErasurePrefixesValid(prefixes: unknown): prefixes is string[] {
   if (!Array.isArray(prefixes) || prefixes.length === 0 || prefixes.length > 4096) return false
@@ -198,6 +223,9 @@ export function createCreationCleanupWorkerRoutes(deps: {
               )
                 throw new Error('Job de limpeza de objetos inválido')
               await (deps.deleteObjects ?? r2DeleteObjectsUgc)(job.objectKeys)
+            } else if (job.scope === undefined) {
+              // A limpeza da conta: as pastas do job mais as canônicas da conta e dos perfis.
+              await (deps.deletePrefixes ?? r2DeleteUgcPrefixes)(accountCleanupPrefixes(job))
             } else {
               await (deps.deletePrefixes ?? r2DeleteUgcPrefixes)(job.prefixes)
             }

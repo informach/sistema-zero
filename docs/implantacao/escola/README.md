@@ -4906,3 +4906,55 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
   (`native-free-creations-application` 3, `canonical-creations-budget` 2,
   `canonical-retirement-promotion-fence` 1, `cross-domain-generation-anchor` 3,
   `learning-canonical-creations` 8, `learning-pinta-causal` 7, `numbered-creation-intent` 10).
+
+### Virada, lote V2: apagar nos dois armazenamentos, em qualquer modo (commit local, até o gate)
+
+- **O que muda.** A purga da conta, a remoção adulta e o apagamento de um sujeito apagam as
+  criações no armazenamento antigo (V1) também com a fonte em `frozen` ou `canonical`. Antes, o
+  gatilho da fonte recusava (PZ003): a purga e a remoção adulta quebravam, e o apagamento de um
+  sujeito deixava o V1 pendente.
+- **Na staging, com a fonte em `legacy`.** Nada muda nos gravadores. A purga e a remoção adulta
+  passam a apagar também as criações canônicas (as tabelas `learning_*`, as intenções e as filas)
+  e agendam a retirada das pastas canônicas no R2, com recibo.
+- **A intenção de apagamento.** A transação que apaga grava antes uma intenção com o número dela.
+  A purga grava uma linha em `legacy_creation_erasure_intents` (a conta e os perfis da purga). O
+  apagamento de um sujeito usa a linha de `creation_subject_erasures` da peça 1, sem estado
+  repetido; a remoção adulta e a purga apagam cada sujeito por ele.
+- **Os gatilhos.** O gatilho por comando da fonte ganha um bloco: fora do `legacy`, o DELETE com
+  intenção passa. O resto é igual, com a mesma trava. INSERT, UPDATE, TRUNCATE e o DELETE sem
+  intenção seguem recusados. Um gatilho novo, por linha, nas seis tabelas V1, só aceita a linha
+  coberta pela intenção: o sujeito apagado ou a conta purgada. Linha de outro dono: PZ003. As
+  cercas do Estúdio selado, da paleta e do grafo do Pinta e a do perfil removido não mudam.
+- **A purga da conta.** Grava a intenção e a cerca de cada perfil, e apaga cada sujeito: cada
+  perfil (inclusive o perfil-padrão com o id da conta) e o adulto, cada um com recibo e com a
+  retirada das pastas V1 e canônicas, a da aula incluída. Os DELETEs V1 de sempre passam pela
+  intenção e levam também o perfil que o Auth não listou. O job da conta leva as pastas canônicas,
+  e o worker do member-shell as soma também ao job enfileirado antes. Perfil canônico continua
+  recusado: sai pela exclusão da criança.
+- **A remoção adulta.** Apaga as criações do adulto pelo apagamento de um sujeito. Elas saem do
+  inventário retido para o apagado, com o recibo. Ficam, e seguem contadas: a âncora do sujeito,
+  os recibos da retirada canônica e o histórico da virada (só chaves e hashes). As origens dos
+  domínios, as marcas de origem do perfil e o livro da virada também ficam: são marcadores
+  imutáveis. O perfil com o mesmo UUID da conta é outro sujeito e fica. A política do recibo segue
+  a v5 (as chaves retidas não mudaram).
+- **Os crons de retirada.** A retirada do Pinta causal e a do Estúdio selado param quietas fora do
+  `legacy`: nada arrendado, um aviso estruturado por passada, sem erro no cron.
+- **O Pensa na pausa.** A cópia e a restauração do jogo recebem o 503 da pausa com o
+  `retry-after`, como as outras rotas das criações. O cliente espera e manda o mesmo pedido de
+  novo, até duas vezes. Nenhum texto novo de tela.
+- **Migrations (geradas em cima da 0291).** A gerada `legacy_creation_erasure_intents` (a tabela da
+  intenção) e a custom `legacy_creation_erasure_guard` (o bloco na função da fonte, as funções da
+  intenção e os seis gatilhos por linha). A custom trava as seis tabelas sem esperar: um pre-deploy
+  ocupado falha e é repetido, como a 0285.
+- **Riscos em aberto.**
+  - A intenção vale pelo número da transação. Um banco restaurado em outro cluster pode repetir um
+    número antigo (o mesmo risco da peça 1).
+  - Na remoção adulta, uma cópia de galeria sem pasta conhecida fica, registrada só no recibo do
+    sujeito.
+  - O aviso da pausa dos crons sai uma vez por passada do claim (até 25 por rodada do worker).
+- **Testes até o gate.** Members: `legacy-creation-erasure-guard` (9: a função da fonte é a 0219
+  mais um bloco, o gatilho por linha nas seis tabelas e antes das cercas, a tabela da intenção),
+  `legacy-creation-erasure` (8: a ordem da purga, as pastas do job, a retirada quieta) e
+  `creation-subject-erasure` (27, com o V1 apagado em `frozen` e `canonical`). Member-shell:
+  `creation-cleanup-routes` (26), `pensa-protection` (9), `pensa-routes` (7) e
+  `pensa-source-pause` (4). No banco real, depois da geração: `legacy-creation-erasure`.

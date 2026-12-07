@@ -1,5 +1,29 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Virada, lote V2: a limpeza da conta e a pausa do Pensa (07/12/2026)
+
+- **Worker de limpeza** (`routes/creation-cleanup.ts`). A limpeza da CONTA (job sem `scope`) apaga
+  as pastas do job e também as canônicas da conta e dos perfis (`accountCleanupPrefixes`):
+  `subject-creations/v1/learner_profile/creations/<perfil>/` de cada id e
+  `subject-creations/v1/adult_account/creations/adult/<conta>/`. São as formas que o escopo
+  `subject-erasure` já confere. O Members já manda essas pastas no job novo; o worker as soma
+  também ao job enfileirado antes. Só ids no formato UUID do Members. A pasta da aula depende da
+  âncora e sai pela retirada de cada sujeito (`subject-erasure`), que a purga também agenda. A
+  limpeza de um plano (`pensa`) e a da galeria seguem só com as pastas delas. A ressalva do perfil
+  com o UUID da conta (peça 1) fica como estava.
+- **Os crons de retirada fora do `legacy`.** O Members para quieto a retirada do Pinta causal e do
+  Estúdio selado (nada arrendado, um aviso por passada). O worker não muda: recebe 204 ou o
+  próximo job.
+- **A cópia e a restauração do Pensa na pausa.** Elas gravam no armazenamento antigo. Com a fonte
+  pausada, o Members devolve 503 `CREATION_SOURCE_MIGRATING`. O BFF (`server/pensa/protection.ts`,
+  `routes/pensa.ts`) repassa o código e o `retry-after`, como as outras rotas das criações desde o
+  lote V1; a frase continua a do passo. O cliente (`sendPensaWithSourcePause` em
+  `lib/pensa-restore-pending.ts`, usado pelo transporte de `components/creator/pensa-client.tsx`)
+  espera o `retry-after` (de 1 a 30 s, 30 s sem ele) e manda o mesmo pedido de novo, com o mesmo
+  `requestId`, até duas vezes. Depois, a recusa chega à tela e o Pensa guarda o mesmo `requestId`.
+  A marca da restauração deste aparelho só nasce da resposta que confirma. Nenhum texto novo.
+- **Testes:** `tests/creation-cleanup-routes.test.ts`, `tests/pensa-protection.test.ts`,
+  `tests/pensa-routes.test.ts` e `tests/pensa-source-pause.test.ts`.
 
 ## O escopo `school` da sala ao vivo (06/12/2026, oficinas da escola E-9)
 
@@ -2520,6 +2544,8 @@ não prescrevem cliques, blocos ou código. ZERO orienta a experiência e não �
 - Proteção e restore preservam prepare/copy/verify/commit. Aguardar todas as cópias em voo
   antes de abort/limpeza. Commit revalida recursos e tokens; depois, resolver view nova,
   sem reutilizar observação anterior ao restore.
+- Na pausa da fonte das criações (503 `CREATION_SOURCE_MIGRATING`), o BFF repassa o
+  `retry-after` e o cliente repete o mesmo pedido depois da espera (lote V2, seção no topo).
 - Narração usa referências tipadas de definição/draft/missão/mensagem, nunca texto livre
   do browser. Preservar voz opcional, autorização, cotas, cancelamento e privacidade.
 - O cron de limpeza existente também retoma recompensas pendentes; falha de prêmio é
@@ -3542,6 +3568,8 @@ desce para o IndexedDB do A. Clients em `server/clients.ts` (`listCreations`,
 cada prefixo do R2 UGC relendo a primeira página até confirmar vazio e confirma/falha o job. A
 rota fica fora do proxy de sessão/anti-CSRF e deve ser acionada pelo scheduler a cada 5 min; a
 fila só libera o job após o TTL do PUT + margem. Produção do kids falha no boot sem o segredo.
+Desde o lote V2 da virada, a limpeza da conta também apaga as pastas canônicas (ver a seção no
+topo).
 
 ## Bloco de aula do PINTA (`pinta`, 15/08/2026)
 
