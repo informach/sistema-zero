@@ -19,7 +19,7 @@ OBSERVER = runpy.run_path(str(BASE / 'mission-observer.py'))['_StudioMissionObse
 
 
 class Project:
-    def __init__(self, files, entrypoint='src/main.py'):
+    def __init__(self, files, entrypoint='src/main.py', bytecode=False):
         self.temp = tempfile.TemporaryDirectory()
         self.root = Path(self.temp.name)
         self.files = files
@@ -27,6 +27,9 @@ class Project:
         self.before = dict(sys.modules)
         self.path = list(sys.path)
         self.meta = list(sys.meta_path)
+        self.bytecode = sys.dont_write_bytecode
+        if bytecode:
+            sys.dont_write_bytecode = False
         for file, source in files.items():
             target = self.root / file
             target.parent.mkdir(parents=True, exist_ok=True)
@@ -45,6 +48,7 @@ class Project:
 
     def __exit__(self, *_):
         self.registry.close()
+        sys.dont_write_bytecode = self.bytecode
         sys.meta_path[:] = self.meta
         sys.path[:] = self.path
         for name in list(sys.modules):
@@ -218,17 +222,19 @@ class ModuleRegistryTests(unittest.TestCase):
                 p.value(['score'])
 
     def test_verified_bytecode_cache_keeps_module_identity_and_stock_execution(self):
-        with Project({'src/main.py': 'import helper as h', 'src/helper.py': 'score = 7'}) as p:
+        with Project({'src/main.py': 'import helper as h', 'src/helper.py': 'score = 7'}, bytecode=True) as p:
             p.execute()
             witnesses = [p.witness(), p.witness('helper', 'src/helper.py')]
             before = p.value(['h', 'score'], witnesses)
-            key = ('src/helper.py', p.witness('helper', 'src/helper.py')['sha256'])
-            compiled = p.registry.compilations[key]
-            py_compile.compile(str(p.root / 'src/helper.py'), doraise=True)
+            self.assertTrue(Path(p.main.h.__cached__).is_file())
+            receipts = dict(p.registry.cache_receipts)
+            source_bytes = p.registry.source_bytes
+            p.main.h.score = 9
             importlib.reload(p.main.h)
             after = p.value(['h', 'score'], witnesses)
             self.assertEqual(after['observed']['value'], 7)
-            self.assertIs(p.registry.compilations[key], compiled)
+            self.assertEqual(p.registry.cache_receipts, receipts)
+            self.assertEqual(p.registry.source_bytes, source_bytes)
             self.assertNotEqual(before['instances'][1], after['instances'][1])
 
     def test_unknown_precompiled_bytecode_runs_but_is_not_attributed_to_source(self):
@@ -248,6 +254,43 @@ class ModuleRegistryTests(unittest.TestCase):
             os.utime(helper, ns=(stat.st_atime_ns, stat.st_mtime_ns))
             p.execute()
             # Exactly the normal timestamp-cache behavior, not forced source=9.
+            self.assertEqual(p.main.h.score, 7)
+            with self.assertRaises(RuntimeError):
+                p.value(['h', 'score'], [p.witness(), p.witness('helper', 'src/helper.py')])
+
+    def test_known_cache_cannot_claim_current_source_after_a_timestamp_collision(self):
+        with Project({'src/main.py': 'import helper as h', 'src/helper.py': 'score = 7'}, bytecode=True) as p:
+            p.execute()
+            helper = p.root / 'src/helper.py'
+            stat = helper.stat()
+            helper.write_text('score = 9', encoding='utf-8')
+            os.utime(helper, ns=(stat.st_atime_ns, stat.st_mtime_ns))
+            importlib.reload(p.main.h)
+            self.assertEqual(p.main.h.score, 7)
+            with self.assertRaises(RuntimeError):
+                p.value(['h', 'score'], [p.witness(), p.witness('helper', 'src/helper.py')])
+
+    def test_changed_cache_with_original_source_does_not_inherit_the_old_receipt(self):
+        with Project({'src/main.py': 'import helper as h', 'src/helper.py': 'score = 7'}, bytecode=True) as p:
+            p.execute()
+            helper = p.root / 'src/helper.py'
+            helper.write_text('score = 9', encoding='utf-8')
+            stat = helper.stat()
+            py_compile.compile(str(helper), doraise=True)
+            helper.write_text('score = 7', encoding='utf-8')
+            os.utime(helper, ns=(stat.st_atime_ns, stat.st_mtime_ns))
+            importlib.reload(p.main.h)
+            self.assertEqual(p.main.h.score, 9)
+            with self.assertRaises(RuntimeError):
+                p.value(['h', 'score'], [p.witness(), p.witness('helper', 'src/helper.py')])
+
+    def test_custom_compile_keeps_execution_but_cannot_grant_a_native_receipt(self):
+        source = ('import builtins\noriginal = builtins.compile\n'
+                  'def changed(*args, **kwargs):\n    return original(*args, **kwargs)\n'
+                  'builtins.compile = changed\ntry:\n    import helper as h\n'
+                  'finally:\n    builtins.compile = original')
+        with Project({'src/main.py': source, 'src/helper.py': 'score = 7'}) as p:
+            p.execute()
             self.assertEqual(p.main.h.score, 7)
             with self.assertRaises(RuntimeError):
                 p.value(['h', 'score'], [p.witness(), p.witness('helper', 'src/helper.py')])

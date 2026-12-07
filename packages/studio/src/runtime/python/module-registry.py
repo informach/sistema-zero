@@ -15,6 +15,7 @@ from importlib.machinery import PathFinder, SourceFileLoader
 
 
 _NATIVE_COMPILE = compile
+_SHA256 = hashlib.sha256
 
 
 class _StudioModuleIdentityError(RuntimeError):
@@ -36,27 +37,53 @@ class _RecordedSourceLoader(SourceFileLoader):
         super().__init__(original.name, original.path)
         self._registry = registry
         self._relative = relative
+        self._loading = False
+        self._compiled = None
+        self._cache_read = None
+        self._source_compiled = False
+
+    def get_data(self, path):
+        data = super().get_data(path)
+        if self._loading and path != self.path:
+            self._cache_read = _SHA256(data).hexdigest()
+        return data
 
     def source_to_code(self, data, path='<string>', **options):
+        native = builtins.compile is _NATIVE_COMPILE
+        if self._loading:
+            self._source_compiled = True
         code = super().source_to_code(data, path, **options)
-        # Capture the public compilation callback, not another compilation. A
-        # learner replacing compile() cannot grant a native source receipt.
-        if builtins.compile is _NATIVE_COMPILE:
-            self._compiled = (data, code)
+        if self._loading and native and builtins.compile is _NATIVE_COMPILE:
+            self._compiled = (self._registry.note_source(self._relative, data), code)
         return code
 
+    def set_data(self, path, data, **options):
+        super().set_data(path, data, **options)
+        if self._loading and self._compiled is not None:
+            # Opaque bytes produced by this stock loader after its native
+            # compilation. Never parse/normalize/reconstruct bytecode ourselves.
+            self._registry.remember_cache(self._relative, self._compiled[0], data)
+
     def exec_module(self, module):
-        self._compiled = None
-        # Reload reuses an object; a failed/unverified new load cannot retain its
-        # previous execution witness. Aliases to other old objects remain intact.
         self._registry.records.pop(id(module), None)
-        code = self.get_code(self.name)
-        receipt = self._compiled
+        self._loading = True
         self._compiled = None
+        self._cache_read = None
+        self._source_compiled = False
+        try:
+            code = self.get_code(self.name)
+            receipt = self._compiled
+            cache_read = self._cache_read
+            source_compiled = self._source_compiled
+        finally:
+            self._loading = False
+            self._compiled = None
+            self._cache_read = None
         if code is None:
             raise ImportError(f'cannot load module {self.name!r} when get_code() returns None', name=self.name)
         source_sha = self._registry.source_identity(
-            self._relative, self.path, code, receipt, self.get_data)
+            self._relative, self.path, code, receipt, cache_read,
+            source_compiled, self.get_data, self.path_stats)
         record = self._registry.register(module, self.name, self._relative, source_sha)
         try:
             exec(code, types.ModuleType.__getattribute__(module, '__dict__'))
@@ -78,8 +105,9 @@ class _StudioModuleRegistry:
         self.entrypoint = entrypoint
         self.sources = set()
         self.records = {}
-        self.compilations = {}
-        self.compilation_bytes = 0
+        self.source_receipts = set()
+        self.source_bytes = 0
+        self.cache_receipts = {}
         self.sequence = 0
         self.available = True
         self.installed = False
@@ -121,43 +149,62 @@ class _StudioModuleRegistry:
         self.installed = False
         self.available = False
         self.records.clear()
-        self.compilations.clear()
-        self.compilation_bytes = 0
+        self.source_receipts.clear()
+        self.source_bytes = 0
+        self.cache_receipts.clear()
         self.sources.clear()
 
-    def source_identity(self, relative, filename, code, receipt, read_data):
-        if not self.available or type(code) is not types.CodeType:
+    def note_source(self, relative, source):
+        if not self.available:
             return None
-        if receipt is not None and receipt[1] is code:
-            source = receipt[0]
-        else:
-            # The stock loader may execute a .pyc. Keep that behavior. It is
-            # attributable only when this same worker already compiled matching
-            # bytes into equivalent native code, never from mtime/size alone.
-            source = read_data(filename)
         if type(source) is not bytes or len(source) > self.MAX_FILE_BYTES:
             self.available = False
             return None
-        source_sha = hashlib.sha256(source).hexdigest()
+        source_sha = _SHA256(source).hexdigest()
         key = (relative, source_sha)
-        if receipt is not None and receipt[1] is code:
-            if key not in self.compilations:
-                self.compilation_bytes += len(source)
-                if self.compilation_bytes > self.MAX_SOURCE_BYTES:
-                    self.available = False
-                    return None
-            self.compilations[key] = code
-            return source_sha
-        known = self.compilations.get(key)
-        if known is not None and code.co_filename == filename:
-            try:
-                if code == known:
-                    return source_sha
-            except RecursionError:
-                # An uncomparable cache is unverified evidence. The original
-                # code still executes normally; it is not a learner load error.
+        if key not in self.source_receipts:
+            self.source_bytes += len(source)
+            if self.source_bytes > self.MAX_SOURCE_BYTES:
+                self.available = False
                 return None
-        return None
+            self.source_receipts.add(key)
+        return source_sha
+
+    def remember_cache(self, relative, source_sha, encoded):
+        if source_sha is None:
+            return
+        key = (relative, _SHA256(encoded).hexdigest())
+        if key not in self.cache_receipts and len(self.cache_receipts) >= self.MAX_INSTANCES:
+            self.available = False
+            return
+        self.cache_receipts[key] = source_sha
+
+    def source_identity(self, relative, filename, code, receipt, cache_read,
+                        source_compiled, read_data, path_stats):
+        if not self.available or type(code) is not types.CodeType:
+            return None
+        if receipt is not None and receipt[1] is code:
+            return receipt[0]
+        if source_compiled or cache_read is None:
+            return None
+        expected = self.cache_receipts.get((relative, cache_read))
+        if expected is None:
+            return None
+        # The loader executed exactly a previously witnessed bytecode buffer.
+        # Match current source too; a timestamp/size collision grants no receipt.
+        try:
+            if path_stats(filename)['size'] > self.MAX_FILE_BYTES:
+                self.available = False
+                return None
+            source = read_data(filename)
+        except OSError:
+            # Observation unavailable; the already loaded code still executes.
+            return None
+        if len(source) > self.MAX_FILE_BYTES:
+            self.available = False
+            return None
+        source_sha = _SHA256(source).hexdigest()
+        return source_sha if source_sha == expected else None
 
     def register(self, module, name, relative, source_sha):
         if not self.available or source_sha is None:
@@ -174,13 +221,13 @@ class _StudioModuleRegistry:
         return record
 
     def record_main(self, source):
-        if not self.available:
+        if not self.available or builtins.compile is not _NATIVE_COMPILE:
             return None
         if len(source) > self.MAX_FILE_BYTES:
             self.available = False
             return None
         return self.register(self.main, '__main__', self.entrypoint,
-                             hashlib.sha256(source).hexdigest())
+                             _SHA256(source).hexdigest())
 
     def invalidate_caches(self):
         PathFinder.invalidate_caches()
