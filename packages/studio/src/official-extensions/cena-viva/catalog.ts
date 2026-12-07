@@ -16,6 +16,8 @@ export const CENA_GLOBAL = 'SZCenaViva'
 export const CENA_EXTENSION_ID = 'cena-viva'
 export const CENA_BLOCK_PREFIX = 'sz_cv_'
 export const CENA_HAT_PREFIX = 'sz_frame_cv_'
+/** A extensão do Blockly que põe a palavra ao lado da figura (faixa Explorador, `blocklyWords.ts`). */
+export const CENA_WORDS_EXTENSION = 'sz_cv_palavra'
 /** O tipo de conexão dos comandos: só eles se encaixam embaixo de um "Quando" e no Repetir. */
 export const CENA_COMMAND_CHECK = 'CVCommand'
 

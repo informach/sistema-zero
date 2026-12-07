@@ -73,6 +73,7 @@ import {
 import { projectBlockTypes } from '../../core/projectDocument'
 import { useCrossHighlight } from '../../hooks/useCrossHighlight'
 import { useHostAppearanceRevision } from '../../hooks/useHostAppearanceRevision'
+import { chosenActorOf, faiscaToolbox } from '../../official-extensions/cena-viva/faisca'
 import { applyCenaStageRequestToWorkspace } from '../../official-extensions/cena-viva/stageWorkspace'
 import { blockGenerationInput } from '../../state/blockGenerationInput'
 import { getDisplayedSourceMap, primeCanonicalSourceMap } from '../../state/canonicalSourceMap'
@@ -98,6 +99,7 @@ import { Spinner } from '../layout/LoadingViews'
 import { STUDIO_COMPACT_MAX_PX } from '../layout/layoutBreakpoints'
 import { AssemblerPanel } from './AssemblerPanel'
 import { createBlocklyHistory, forgetBlocklyHistory } from './blocklyHistory'
+import { attachFaiscaEditor } from './faiscaEditor'
 import { openTutorCategory } from './tutorCategory'
 
 ensureBlocklyInitialized()
@@ -514,6 +516,10 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
   // Perfil de aprendizado: o professor fixa o nível (config); o aluno pode
   // revelar o avançado (settings), se o professor permitir.
   const studioConfig = useStudioConfig()
+  // O editor no jeito da faixa Faísca e as palavras do Explorador: fixados na montagem do editor
+  // (as opções do Blockly, como o raio de encaixe, só valem na injeção).
+  const faiscaRef = useRef(studioConfig.faisca)
+  const blockWordsRef = useRef(studioConfig.blockWords)
   // Atividade guiada (menu de autoria e montador por cartões), latchada por instância.
   const guided = useStudioGuided()
   const { isNarrow } = useStudioLayout()
@@ -549,7 +555,15 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
     [learning, revealAdvanced, projectTools, currentBlockTypesKey],
   )
 
-  const toolbox = useMemo(() => {
+  // Faísca: só as 6 gavetas da Cena Viva, com ícone. A paleta NÃO depende dos blocos do projeto
+  // (refazê-la fecharia a gaveta aberta a cada bloco novo); os chapéus nascem com o escolhido.
+  const cenaInstalled = installedIdsKey.split('\n').includes('cena-viva')
+  const chosenActor = useMemo(() => chosenActorOf(blocksState), [blocksState])
+  const faiscaPalette = useMemo(
+    () => (faiscaRef.current && cenaInstalled ? faiscaToolbox(chosenActor) : null),
+    [cenaInstalled, chosenActor],
+  )
+  const regularToolbox = useMemo(() => {
     const ids = installedIdsKey === '' ? [] : installedIdsKey.split('\n')
     const extras = ids
       .map((id) => findExtension(id))
@@ -571,6 +585,7 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
       ] as typeof core.contents,
     }
   }, [installedIdsKey, profile, offersMoreBlocks, t])
+  const toolbox = faiscaPalette ?? regularToolbox
   initialToolboxRef.current ??= toolbox
 
   // Regenera arquivos/IR a partir dos blocos. Só deve ser chamada para edições
@@ -1526,6 +1541,9 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
     ;(
       injected as unknown as { __szAddAsset?: (name: string, dataUrl: string) => string | null }
     ).__szAddAsset = (name, dataUrl) => projectStoreApi.getState().addAsset({ name, dataUrl })
+    // As palavras ao lado das figuras (faixa Explorador): lidas pelos blocos ao nascer.
+    ;(injected as unknown as { __szBlockWords?: boolean }).__szBlockWords = blockWordsRef.current
+    const detachFaisca = faiscaRef.current ? attachFaiscaEditor(injected) : () => {}
     // Miniaturas de sprite NO BLOCO: refresh automático quando um declarador de
     // sprite muda (watcher de eventos do workspace) e quando os ASSETS do projeto
     // mudam (renomear/trocar imagem na aba "Imagens" não gera evento Blockly —
@@ -1616,6 +1634,7 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
         pendingRegenerationWorkspaceRef.current = null
       }
       unsubscribeAssetsWatch()
+      detachFaisca()
       detachProjectAreaGuard()
       detachLockIcons()
       detachAnimNames()

@@ -1,0 +1,118 @@
+import { beforeAll, describe, expect, test } from 'bun:test'
+import * as Blockly from 'blockly/core'
+import { registerExtensionBlocks } from '../../../blockly/blocks'
+import { ensureBlocklyInitialized } from '../../../blockly/setup'
+import { resolveStudioConfig } from '../../../studio/config'
+import { cenaVivaBlocks } from '../blocks'
+import { CENA_DRAWERS } from '../catalog'
+import {
+  cenaBlockSpeech,
+  cenaDrawerCss,
+  cenaDrawerSpeech,
+  chosenActorOf,
+  faiscaToolbox,
+  isCenaCommandType,
+  isCenaHatType,
+} from '../faisca'
+
+beforeAll(() => {
+  ensureBlocklyInitialized()
+  registerExtensionBlocks(cenaVivaBlocks)
+})
+
+describe('editor no jeito da faixa Faísca', () => {
+  test('a configuração vem desligada e só liga quando o host pede', () => {
+    expect(resolveStudioConfig(undefined, undefined).faisca).toBe(false)
+    expect(resolveStudioConfig(undefined, undefined).blockWords).toBe(false)
+    expect(resolveStudioConfig({ faisca: true, blockWords: true }, undefined)).toMatchObject({
+      faisca: true,
+      blockWords: true,
+    })
+  })
+
+  test('a paleta é só as 6 gavetas, com ícone e sem Pesquisar, Áreas ou Mais blocos', () => {
+    const toolbox = faiscaToolbox()
+    expect(toolbox.contents.map((c) => ('name' in c ? c.name : c.kind))).toEqual(
+      CENA_DRAWERS.map((drawer) => drawer.name),
+    )
+    for (const [index, category] of toolbox.contents.entries()) {
+      if (category.kind !== 'category') throw new Error('gaveta esperada')
+      expect(category.cssconfig?.row).toContain(`sz-cv-gaveta--${CENA_DRAWERS[index]?.id}`)
+      // O nome continua no rótulo (escondido da vista): leitor de tela e "segurar para ouvir".
+      expect(category.cssconfig?.label).toContain('blocklyToolboxCategoryLabel')
+    }
+  })
+
+  test('os "Quando" nascem com o personagem escolhido na fileira do palco', () => {
+    const quando = faiscaToolbox('pronta:peixe').contents[0]
+    if (quando?.kind !== 'category') throw new Error('gaveta Quando esperada')
+    for (const entry of quando.contents)
+      expect('fields' in entry ? entry.fields : undefined).toEqual({ QUEM: 'pronta:peixe' })
+    const mover = faiscaToolbox('pronta:peixe').contents[1]
+    if (mover?.kind !== 'category') throw new Error('gaveta Mover esperada')
+    for (const entry of mover.contents) expect('fields' in entry).toBe(false)
+    expect(chosenActorOf({ szCenaViva: { escolhido: 'pronta:gato' } })).toBe('pronta:gato')
+    expect(chosenActorOf({ szCenaViva: { escolhido: '<b>' } })).toBeUndefined()
+  })
+
+  test('segurar para ouvir: a fala diz a ação com as escolhas e quem faz', () => {
+    expect(cenaBlockSpeech('sz_cv_andar', { SETA: 'direita', CASAS: '2' })).toBe(
+      'Andar, para a direita, duas casas.',
+    )
+    expect(cenaBlockSpeech('sz_frame_cv_tocar', { QUEM: 'pronta:lampada' })).toBe(
+      'Quando você toca no personagem, no palco. Quem faz: lâmpada.',
+    )
+    expect(cenaBlockSpeech('sz_cv_pular', {})).toBe('Pula e volta ao chão.')
+    expect(cenaBlockSpeech('sz_js_console_log_text', {})).toBeNull()
+    expect(cenaDrawerSpeech('Mover')).toBe('Mover: andar, pular e ir até.')
+    expect(cenaDrawerSpeech('Programação')).toBeNull()
+  })
+
+  test('tocar para encaixar reconhece chapéus e comandos', () => {
+    expect(isCenaHatType('sz_frame_cv_comecar')).toBe(true)
+    expect(isCenaCommandType('sz_frame_cv_comecar')).toBe(false)
+    expect(isCenaCommandType('sz_cv_fim')).toBe(true)
+    expect(isCenaHatType('sz_frame_start')).toBe(false)
+  })
+
+  test('o CSS das gavetas traz a cor e o ícone de cada uma, no escopo do modo Faísca', () => {
+    const css = cenaDrawerCss()
+    for (const drawer of CENA_DRAWERS) {
+      expect(css).toContain(`.sz-cv-gaveta--${drawer.id}{--sz-cv-cor:${drawer.colour}`)
+      expect(css).toContain(drawer.icon)
+    }
+    expect(css).toContain('[data-sz-faisca] .sz-cv-gaveta{')
+  })
+})
+
+describe('palavras ao lado das figuras (faixa Explorador)', () => {
+  const labels = (block: Blockly.Block) =>
+    block.inputList.flatMap((input) =>
+      input.fieldRow.flatMap((field) =>
+        field instanceof Blockly.FieldLabel ? [field.getValue()] : [],
+      ),
+    )
+
+  test('sem a opção, o bloco é só figura', () => {
+    const workspace = new Blockly.Workspace()
+    const block = workspace.newBlock('sz_cv_cara')
+    expect(labels(block)).toEqual([])
+    workspace.dispose()
+  })
+
+  test('com a opção, a palavra aparece e acompanha a escolha', async () => {
+    const workspace = new Blockly.Workspace() as Blockly.Workspace & { __szBlockWords?: boolean }
+    workspace.__szBlockWords = true
+    const face = workspace.newBlock('sz_cv_cara')
+    const hat = workspace.newBlock('sz_frame_cv_comecar')
+    expect(labels(face)).toEqual(['feliz'])
+    expect(labels(hat)).toEqual(['começar'])
+    face.setFieldValue('surpreso', 'CARA')
+    await new Promise((resolve) => setTimeout(resolve, 10))
+    expect(labels(face)).toEqual(['surpreso'])
+    // A palavra não é campo do programa: não é salva nem vira dado do chapéu.
+    const saved = Blockly.serialization.blocks.save(hat) as { fields?: Record<string, unknown> }
+    expect(Object.keys(saved.fields ?? {})).toEqual(['QUEM'])
+    workspace.dispose()
+  })
+})

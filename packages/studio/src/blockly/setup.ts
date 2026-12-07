@@ -6,6 +6,7 @@ import { installDrawerOriginShortcut } from './openingRender'
 import '@blockly/toolbox-search'
 import * as Blockly from 'blockly/core'
 import * as PtBr from 'blockly/msg/pt-br'
+import { registerCenaWordsExtension } from '../official-extensions/cena-viva/blocklyWords'
 import { hasClipboard, notifyWorkspace, runCopyBlocks, runPasteBlocks } from './blockClipboard'
 import { registerCoreBlocks } from './blocks'
 import { registerAddonModuleVisibilityExtension } from './blocks/addonModuleExtension'
@@ -327,6 +328,8 @@ export function ensureBlocklyInitialized(): void {
   registerFieldActorPicker()
   // Dados que extensões de chapéus guardam fora dos blocos (o palco da Cena Viva).
   registerExtensionWorkspaceSerializers()
+  // A palavra ao lado da figura dos blocos da Cena Viva (faixa Explorador). Antes dos blocos.
+  registerCenaWordsExtension()
   // Campos de seleção do Canvas 3D (three.js): addon (import → caminho auto) e classe
   // three. Mesma exigência de ordem: registrados antes dos blocos que os usam.
   registerFieldAddonPicker()

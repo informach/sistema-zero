@@ -1,0 +1,133 @@
+import type {
+  ToolboxBlockEntry,
+  ToolboxCategory,
+  ToolboxConfiguration,
+} from '../../blockly/toolbox'
+import { cenaReadyArt } from './art'
+import { cenaVivaToolboxCategory } from './blocks'
+import {
+  CENA_DRAWERS,
+  type CenaDrawer,
+  cenaEntryOfBlock,
+  cenaFieldParts,
+  cenaSpeech,
+  isCenaName,
+} from './catalog'
+
+/**
+ * O editor no jeito da faixa Faísca (C4): a paleta é SÓ a das 6 gavetas da Cena Viva, no topo,
+ * cada uma com a cor e o ÍCONE (o guia pede não depender só da cor), sem nome à vista. Módulo
+ * puro: o `BlocklyPanel` monta a paleta e injeta o CSS das gavetas.
+ */
+
+const drawerClass = (id: CenaDrawer) => `sz-cv-gaveta--${id}`
+
+/**
+ * A paleta da faixa Faísca. Os chapéus nascem com o personagem escolhido na fileira do palco
+ * (`escolhido`), como a prancha mostra: "o escolhido é o que aparece nos Quando".
+ */
+export function faiscaToolbox(escolhido?: string): ToolboxConfiguration {
+  const chosen = isCenaName(escolhido) ? escolhido : undefined
+  const contents = cenaVivaToolboxCategory.contents.flatMap((item, index): ToolboxCategory[] => {
+    if (item.kind !== 'category') return []
+    const drawer = CENA_DRAWERS[index]
+    if (!drawer) return []
+    return [
+      {
+        ...item,
+        cssconfig: {
+          row: `blocklyToolboxCategory sz-cv-gaveta ${drawerClass(drawer.id)}`,
+          label: 'blocklyToolboxCategoryLabel sz-cv-gaveta-nome',
+        },
+        contents: item.contents.flatMap((entry): ToolboxBlockEntry[] => {
+          if (entry.kind !== 'block') return []
+          const block: ToolboxBlockEntry = { kind: 'block', type: entry.type }
+          return [
+            chosen && cenaEntryOfBlock(entry.type)?.hat
+              ? { ...block, fields: { QUEM: chosen } }
+              : block,
+          ]
+        }),
+      },
+    ]
+  })
+  return { kind: 'categoryToolbox', contents }
+}
+
+/** O nome da gaveta (o texto escondido da categoria) → a fala ao segurar. */
+export function cenaDrawerSpeech(name: string): string | null {
+  return CENA_DRAWERS.find((drawer) => drawer.name === name)?.speech ?? null
+}
+
+/**
+ * O que a voz diz ao segurar um bloco: a ação com as escolhas de agora ("Andar, para a direita,
+ * duas casas."), e quem faz nos chapéus. Null para bloco que não é da Cena Viva.
+ */
+export function cenaBlockSpeech(
+  type: string,
+  values: Readonly<Record<string, string>>,
+): string | null {
+  const entry = cenaEntryOfBlock(type)
+  if (!entry) return null
+  const speech = cenaSpeech(entry, values)
+  if (!entry.hat) return speech
+  const who = values.QUEM ?? ''
+  const label = cenaReadyArt(who)?.label ?? who.replace(/^pronta:/, '')
+  return label ? `${speech} Quem faz: ${label}.` : speech
+}
+
+/** Os nomes dos campos de um bloco da Cena Viva (para quem lê os valores do bloco). */
+export function cenaBlockFieldNames(type: string): readonly string[] {
+  const entry = cenaEntryOfBlock(type)
+  return entry ? cenaFieldParts(entry).map((part) => part.name) : []
+}
+
+/**
+ * O CSS das gavetas: o quadrado colorido de 56 × 64 px com o ícone branco no meio (as medidas do
+ * protótipo), o nome escondido só da vista (leitor de tela e "segurar para ouvir" continuam com
+ * ele), e as palavras da faixa Explorador com 15 px. Escopo: o editor no modo Faísca.
+ */
+export function cenaDrawerCss(): string {
+  const scope = '[data-sz-faisca]'
+  const perDrawer = CENA_DRAWERS.map(
+    (drawer) =>
+      `${scope} .${drawerClass(drawer.id)}{--sz-cv-cor:${drawer.colour};--sz-cv-icone:url("${drawer.icon}")}`,
+  ).join('')
+  return [
+    `${scope} .sz-cv-gaveta{background:var(--sz-cv-cor)!important;border:0!important;border-radius:12px;min-height:64px;min-width:56px;margin:6px 4px;padding:0!important;display:flex;align-items:center;justify-content:center;box-shadow:none}`,
+    `${scope} .sz-cv-gaveta .blocklyTreeRowContentContainer{display:flex;align-items:center;justify-content:center;width:100%;height:64px}`,
+    `${scope} .sz-cv-gaveta .blocklyTreeRowContentContainer::before{content:"";display:block;width:44px;height:44px;background:var(--sz-cv-icone) center/contain no-repeat}`,
+    `${scope} .sz-cv-gaveta .blocklyToolboxCategoryIcon{display:none}`,
+    `${scope} .sz-cv-gaveta-nome{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}`,
+    `${scope} .blocklyToolboxSelected.sz-cv-gaveta{outline:4px solid #ffffff;outline-offset:-4px}`,
+    '.cv-palavra.blocklyText,.cv-palavra .blocklyText{font-size:15px!important;font-weight:800}',
+    perDrawer,
+  ].join('\n')
+}
+
+/** O personagem escolhido na fileira do palco, lido do estado salvo dos blocos (ou undefined). */
+export function chosenActorOf(blocksState: unknown): string | undefined {
+  const data = (blocksState as { szCenaViva?: { escolhido?: unknown } } | null | undefined)
+    ?.szCenaViva
+  return isCenaName(data?.escolhido) ? data.escolhido : undefined
+}
+
+/** O tipo é um chapéu ou um comando da Cena Viva (para o "tocar para encaixar"). */
+export function isCenaHatType(type: string): boolean {
+  return cenaEntryOfBlock(type)?.hat === true
+}
+export function isCenaCommandType(type: string): boolean {
+  const entry = cenaEntryOfBlock(type)
+  return entry !== undefined && !entry.hat
+}
+
+const DRAWER_STYLE_ID = 'sz-cena-viva-gavetas'
+
+/** Põe o CSS das gavetas na página uma vez (os menus do Blockly moram fora do Estúdio). */
+export function ensureCenaDrawerStyle(doc: Document = document): void {
+  if (doc.getElementById(DRAWER_STYLE_ID)) return
+  const style = doc.createElement('style')
+  style.id = DRAWER_STYLE_ID
+  style.textContent = cenaDrawerCss()
+  doc.head.appendChild(style)
+}

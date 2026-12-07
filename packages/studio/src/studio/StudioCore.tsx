@@ -727,6 +727,8 @@ function StudioCoreBody({
                                           ref={studioRootRef}
                                           data-editing-access={isObserver ? 'observer' : 'author'}
                                           data-sz-theme={effectiveTheme}
+                                          // O editor no jeito da faixa Faísca (gavetas com ícone, aviso do tablet).
+                                          data-sz-faisca={config.faisca ? '' : undefined}
                                           className={['h-full min-h-0', className]
                                             .filter(Boolean)
                                             .join(' ')}

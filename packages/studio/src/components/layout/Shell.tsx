@@ -18,6 +18,7 @@ import { useVisibleBottomTabs } from './bottomTabs'
 import { ClassicDock } from './ClassicDock'
 import { ConvertLegacyPrompt } from './ConvertLegacyPrompt'
 import { SectionErrorFallback } from './ErrorViews'
+import { FaiscaTabletNotice } from './FaiscaTabletNotice'
 import { FirstStepsTour } from './FirstStepsTour'
 import { proLayoutTier } from './layoutBreakpoints'
 import { ModeArea } from './ModeArea'
@@ -100,6 +101,7 @@ export function Shell({
             Studio só ganhar tamanho depois (ex.: montado oculto). */}
           {layout.width > 0 && (
             <>
+              {config.faisca ? <FaiscaTabletNotice narrow={layout.isNarrow} /> : null}
               <Topbar
                 onExit={onExit}
                 onPromoteToPro={onPromoteToPro}
@@ -127,7 +129,8 @@ export function Shell({
                   <div key={projectId} className="min-h-0 w-full flex-1">
                     <ModeArea projectMode={projectMode} projectId={projectId} />
                   </div>
-                  <ClassicDock />
+                  {/* Faísca: sem a barra de baixo (Mensagens, Problemas, Investigar…). */}
+                  {config.faisca ? null : <ClassicDock />}
                 </main>
               ) : (
                 <main className="flex min-h-0 flex-1 flex-col">

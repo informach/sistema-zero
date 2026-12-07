@@ -102,13 +102,16 @@ export interface ToolboxBlockEntry {
   type: string
   /** Sombras dos slots de valor, para o bloco já vir "preenchido" da paleta. */
   inputs?: Record<string, ShadowInput>
+  /** Valores com que os campos nascem na paleta (ex.: quem faz, nos chapéus da Cena Viva). */
+  fields?: Record<string, string | number>
 }
 
 export interface ToolboxCategory {
   kind: 'category'
   name: string
   colour: string
-  cssconfig?: { label?: string }
+  /** `row` também: as gavetas com ícone da faixa Faísca (o nome fica escondido da vista). */
+  cssconfig?: { label?: string; row?: string }
   // Aceita blocos, sub-categorias aninhadas OU sub-categorias dinâmicas (custom,
   // ex.: Funções/Classes dentro de "Programação").
   contents: (ToolboxBlockEntry | ToolboxCategory | ToolboxCustomCategory)[]

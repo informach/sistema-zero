@@ -10,6 +10,7 @@ import {
   CENA_BLOCKS,
   CENA_COMMAND_CHECK,
   CENA_DRAWERS,
+  CENA_WORDS_EXTENSION,
   type CenaBlockEntry,
   type CenaPart,
   cenaBlockType,
@@ -109,6 +110,8 @@ function blockOf(entry: CenaBlockEntry): BlockDefinition {
     args0: entry.parts.map((part) => field(part, entry)),
     inputsInline: true,
     tooltip: entry.tooltip,
+    // A palavra ao lado da figura, quando o editor pede (faixa Explorador).
+    extensions: [CENA_WORDS_EXTENSION],
   }
   if (entry.hat)
     return {
