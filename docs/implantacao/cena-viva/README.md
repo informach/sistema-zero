@@ -19,7 +19,7 @@ local `d997e2f89f`. Entrega por `merge --ff-only` na staging local, sem push, PR
 | C4 | Editor para quem ainda não lê (modo Faísca) e palavras do Explorador | feito e revisado |
 | C5 | Falas gravadas, a parte do Estúdio | feito e revisado |
 | C6 | Palco 3D | feito e revisado |
-| C7 | Exemplos das 8 aulas e manifestos dos 7 cursos (rascunho no admin) | a conferência de autoria embaixo dos chapéus está feita; o conteúdo, a fazer |
+| C7 | Exemplos das 8 aulas e manifestos dos 7 cursos (rascunho no admin) | feito: os 7 cursos (itens 2 a 8) em `docs/aulas-interativas/faixa-faisca/`; o item 1 é o curso do Pinta que já existe |
 | C7b | Ligação com a plataforma | espera a frente "trilhas por faixa" |
 
 ## Desenho
@@ -131,6 +131,20 @@ local `d997e2f89f`. Entrega por `merge --ff-only` na staging local, sem push, PR
 - A conferência de autoria (`projectCheckAuthoring.ts`) aceita um bloco alcançável embaixo de um
   chapéu de extensão (o catálogo do servidor informa o encaixe de baixo, `connections.next`), para
   objetivo sem área, como o core já conta.
+
+### Os cursos da trilha (C7)
+
+- `docs/aulas-interativas/faixa-faisca/<curso>/` (a pasta `faisca/` é do posto antigo da Jornada),
+  gerados por `docs/aulas-interativas-tecnico/qa/gerar-faixa-faisca-cena-viva.ts` a partir de
+  `faixa-faisca-cena-viva.ts`. Cada curso tem uma aula: Conheça o jogo (vídeo planejado, recado do
+  Zappy, jogo pronto) e Monte o seu (vídeo planejado, recado, Estúdio com projeto inicial,
+  gabarito, objetivos de estrutura e envio).
+- O teste `faixa-faisca-cena-viva.test.ts` confere o manifesto, o tamanho da importação, a autoria
+  de cada objetivo, o inicial que não cumpre, o gabarito que cumpre e os arquivos iguais ao gerado.
+- Os cursos ficam fora de `CURSOS_POR_PREFIXO` (os validadores de roteiro e de voz são para cursos
+  com roteiro gravado); entram lá quando a equipe escrever os roteiros.
+- Fica com a equipe: gravar e narrar os vídeos, as capas, o Passo a passo em PDF, a decisão sobre
+  experiência e quiz sem leitura na faixa Faísca, e o ensaio com crianças.
 
 ## Achados do mapeamento (para os próximos lotes)
 
