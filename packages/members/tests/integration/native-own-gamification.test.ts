@@ -256,6 +256,11 @@ test('disponibilidade Hub usa a janela original: false preserva regra; null/erro
           throw new Error('Não deve ler curso.')
         },
       },
+      bands: {
+        ofLearner: async () => {
+          throw new Error('Não deve ler a faixa.')
+        },
+      },
       store: {
         me: async () => {
           throw new Error('Não deve ler perfil.')

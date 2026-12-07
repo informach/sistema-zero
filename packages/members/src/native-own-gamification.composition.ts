@@ -1,5 +1,6 @@
 import type { AccessShadowService } from './application/access-rights/access-shadow.service'
 import { NativeOwnGamificationService } from './application/gamification/native-own-gamification.service'
+import type { LearnerBandService } from './application/learner-band/learner-band.service'
 import type { LearningCourseAuthorization } from './application/learning/learning-course-authorization'
 import type { HubGateway } from './domain/ports/hub-gateway.port'
 import { createCurrentLearningActorHttpGateway } from './infrastructure/gateways/current-learning-actor-http.gateway'
@@ -14,6 +15,7 @@ export function createNativeOwnGamification(input: {
   courses: Pick<LearningCourseAuthorization, 'course'>
   community: Pick<HubGateway, 'canUseAdultShowcase'>
   shadow: Pick<AccessShadowService, 'observeTools' | 'observeRecordedCourse'>
+  bands: Pick<LearnerBandService, 'ofLearner'>
 }) {
   return new NativeOwnGamificationService({
     actors: createCurrentLearningActorHttpGateway({
@@ -24,6 +26,7 @@ export function createNativeOwnGamification(input: {
     store: new DrizzleNativeOwnGamificationRepository(input.db, input.clock, input.shadow),
     courses: input.courses,
     community: input.community,
+    bands: input.bands,
     clock: input.clock,
   })
 }

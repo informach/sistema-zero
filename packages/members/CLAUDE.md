@@ -1,5 +1,34 @@
 # CLAUDE.md — @sistemazero/members
 
+## A faixa efetiva de quem aprende (07/12/2026, trilhas por faixa, lote T4, migration 0291)
+
+Frente em `docs/implantacao/trilhas-faixas/README.md`.
+- **Fontes:** a faixa pela idade no Auth, S2S direto (`profile-age-bands-http.gateway.ts`,
+  `AUTH_BASE_URL` + `AUTH_INTERNAL_TOKEN`, consumidor `members`), e a turma vigente e o piso no
+  serviço das escolas, pela borda (`profile-class-bands-http.gateway.ts`, HMAC `members`). Lotes de
+  até 100, um item por perfil na ordem pedida; qualquer dúvida = `null`. Sem a borda configurada
+  (dev), `createNoSchoolClassBandSource`: não há escola, a faixa segue a idade.
+- **`LearnerBandService`** (`application/learner-band/`): adulto = Realizador sem consulta; criança =
+  `nextLearnerBandSnapshot` (regra pura em `domain/learner-band/`) gravado em
+  `members.learner_band_snapshots`. ⚠️ Se QUALQUER fonte falha, vale o retrato guardado (`stale:
+  true`) e nada é gravado: uma fonte sozinha daria a faixa errada. Sem retrato, nenhuma faixa (só os
+  itens livres).
+- **Piso que nunca se perde:** `class_floor_band` = a última turma terminada que a escola informa;
+  sem informação (a escola apaga a matrícula encerrada em 90 dias e só liga o perfil às abertas), a
+  turma que estava vigente no retrato anterior e deixou de estar; senão, o guardado.
+- **Faixa celebrada** (`celebrated_band`, para o presente de faixa nova do G2): no primeiro retrato
+  vale a faixa de agora; o `save` só preenche quando está nula (`coalesce`), nunca troca.
+- **`/gamification/me`** ganhou `ageBand: LearnerAgeBandView` (core `age-bands`: `band`, `source`,
+  `classEndsOn`, `stale`), lido junto com o resto antes do `assertCurrent`.
+- **Varredura:** `learner-band.composition.ts`, lock de sessão `30792292938117763`, a cada
+  `LEARNER_BAND_SWEEP_INTERVAL_MS` (30 min) relê até `LEARNER_BAND_SWEEP_LIMIT` (1000) retratos de
+  antes de hoje (São Paulo).
+- **Apagamento:** `learner_band_snapshots` é `deleted` em `learner-removal-coverage.ts`, com passo
+  `byProfile` no par de remoção.
+- Testes: `tests/unit/learner-band.test.ts`, `tests/unit/profile-band-gateways.test.ts` e
+  `tests/db/learner-band-snapshots.test.ts` (banco novo com as migrations reais, opt-in por
+  `ACCESS_RIGHTS_TEST_DATABASE_URL`).
+
 ## Apagar as criações de um sujeito (virada, peça 1, 06/12/2026, migrations 0289 e 0290)
 
 > Migrations geradas em cima da 0288 da Família: `0289_creation_subject_erasures` (gerada pelo

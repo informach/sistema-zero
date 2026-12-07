@@ -2038,6 +2038,13 @@
       "when": 1796599441527,
       "tag": "0290_creation_subject_erasure_fences",
       "breakpoints": true
+    },
+    {
+      "idx": 291,
+      "version": "7",
+      "when": 1796606657283,
+      "tag": "0291_learner_band_snapshots",
+      "breakpoints": true
     }
   ]
 }

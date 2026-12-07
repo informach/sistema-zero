@@ -1,5 +1,6 @@
 /** Dublê de protocolo/HTTP. SQL atômico, Auth e origem financeira reais têm provas separadas. */
 import { randomUUID } from 'node:crypto'
+import { ADULT_LEARNER_AGE_BAND, UNKNOWN_LEARNER_AGE_BAND } from '@sistemazero/core/age-bands'
 import { isParentsCourse } from '@sistemazero/core/course/learner'
 import { isTeamRole } from '@sistemazero/core/identity'
 import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
@@ -200,6 +201,11 @@ export function nativeOwnGamificationFixture(input: {
   return new NativeOwnGamificationService({
     actors,
     store,
+    // Trilhas por faixa (T4): o adulto é Realizador; a criança sem as fontes fica sem faixa.
+    bands: {
+      ofLearner: async (identity) =>
+        identity.kind === 'adult_account' ? ADULT_LEARNER_AGE_BAND : UNKNOWN_LEARNER_AGE_BAND,
+    },
     clock: input.clock,
     community: input.community,
     courses: {

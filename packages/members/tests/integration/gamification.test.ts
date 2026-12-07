@@ -434,6 +434,8 @@ describe('Gamificação — GET /members/gamification/me', () => {
     expect(res.status).toBe(200)
     const body = await readJson(res)
     expect(body).toEqual({
+      // Trilhas por faixa (T4): o adulto é sempre Realizador.
+      ageBand: { band: 'realizador', source: 'adult', classEndsOn: null, stale: false },
       xp: 0,
       coins: { balance: 0 },
       journey: {

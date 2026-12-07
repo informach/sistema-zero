@@ -7460,6 +7460,7 @@ export { canonicalCreationRetirementReceipts } from './canonical-creation-retire
 export { learningMoldaObjects } from './canonical-molda-objects.schema'
 export { contentRoles, editorialChecks, editorialItems } from './editorial.schema'
 export { hubModerationDeliveryReceipts } from './hub-moderation-delivery.schema'
+export { learnerBandSnapshots } from './learner-band.schema'
 export {
   learningLessonCreationObjects,
   lessonCreationIntents,

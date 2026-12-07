@@ -1724,6 +1724,8 @@ export async function createApplication(env: Env): Promise<Application> {
     lessons: learningExecution,
     sections: learnerSections,
   })
+  // Trilhas por faixa (T4): a faixa efetiva e a varredura dos retratos (learner-band.composition.ts).
+  const learnerBands = createLearnerBands({ db, sql: connection.sql, env, clock, logger })
   // P1-09: bolsas próprias (módulo próprio; ver scholarships.composition.ts).
   const scholarships = createScholarships({
     db,
@@ -2019,6 +2021,7 @@ export async function createApplication(env: Env): Promise<Application> {
         courses: courseExecution.authorization,
         community: hub,
         shadow: accessRights.shadow,
+        bands: learnerBands.service,
       }),
       execution: learningExecution,
       courseExecution,
@@ -2530,6 +2533,7 @@ export async function createApplication(env: Env): Promise<Application> {
       publicationWorker?.start()
       accessRights.start()
       scholarships.start()
+      learnerBands.start()
       supportRouting.start()
       if (studioBuilder.executionAvailable || studioBuilder.adultExecutionAvailable)
         studioBuilderCoordinator.start()
@@ -2628,6 +2632,7 @@ export async function createApplication(env: Env): Promise<Application> {
       if (bootCycleTimer) clearTimeout(bootCycleTimer)
       await accessRights.stop()
       await scholarships.stop()
+      await learnerBands.stop()
       await supportRouting.stop()
       await studioBuilderCoordinator.stop()
       await stopLiveRecording?.()
@@ -2691,6 +2696,7 @@ import { DrizzleParentControlsRepository } from './infrastructure/persistence/dr
 import { DrizzleTeachingCourses } from './infrastructure/persistence/drizzle/teaching-courses.repository'
 import { DrizzleUsageTimeRepository } from './infrastructure/persistence/drizzle/usage-time.repository'
 import { createLearnerSubjectFactory } from './interfaces/http/learner-subject'
+import { createLearnerBands } from './learner-band.composition'
 import { createLearningCourseExecution } from './learning-course-execution.composition'
 import { createLearningExecution } from './learning-execution.composition'
 import { createLearningGalleryExecution } from './learning-gallery.composition'

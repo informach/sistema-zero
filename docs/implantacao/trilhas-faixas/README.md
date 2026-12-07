@@ -99,3 +99,14 @@ fast-forward, sem push.
   (`tests/db/profile-class-bands.test.ts`: vigente, piso, duas escolas, solicitada, prazo vencido,
   turma encerrada e escola encerrada).
 
+### T4 · Members: a faixa efetiva (07/12)
+- `LearnerBandService`: Auth (idade, S2S direto) + serviço das escolas (turma vigente e piso, pela
+  borda), compostos por `effectiveAgeBand` e guardados em `members.learner_band_snapshots`
+  (migration 0291). Adultos são Realizador, sem linha.
+- **Decisão:** se qualquer fonte falha, vale o último retrato (`stale`) e nada é gravado. Sem
+  retrato, a criança fica sem faixa (vê só os itens livres) até as fontes voltarem.
+- **Decisão:** o piso é guardado no retrato e nunca se perde (a escola esquece a matrícula encerrada
+  em 90 dias). Sem o dia da próxima mudança (o Auth não o entrega mais), a varredura relê os retratos
+  de antes de hoje a cada 30 minutos.
+- `/gamification/me` devolve `ageBand`. As leituras das trilhas usam o mesmo serviço no T6.
+

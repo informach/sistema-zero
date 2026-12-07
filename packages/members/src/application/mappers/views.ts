@@ -235,6 +235,11 @@ export interface LessonCompleteView extends CourseProgressView {
 
 /** Perfil de gamificação do aluno (widgets/perfil — `GET /members/gamification/me`). */
 export interface GamificationMeView {
+  /**
+   * Trilhas por faixa (T4): a faixa de quem aprende (criança: a efetiva; adulto: Realizador). O
+   * serviço sempre preenche; o repositório não a conhece.
+   */
+  ageBand?: import('@sistemazero/core/age-bands').LearnerAgeBandView
   journey?: import('@sistemazero/core/journey').AdultJourneyView
   kidsJourney?: import('@sistemazero/core/journey').KidsJourneyView
   kidsPreview?: import('@sistemazero/core/journey').KidsJourneyStaffPreview

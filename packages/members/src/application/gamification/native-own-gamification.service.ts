@@ -10,6 +10,7 @@ import { NativeOwnGamificationUnavailableError } from '../../domain/gamification
 import { captureLearningStorageWindow } from '../../domain/learning/learning-storage-window'
 import type { CurrentLearningActorAuthority } from '../../domain/ports/current-learning-actor-authority.port'
 import type { HubGateway } from '../../domain/ports/hub-gateway.port'
+import type { LearnerBandService } from '../learner-band/learner-band.service'
 import type {
   AuthorizedLearningCourse,
   LearningCourseAuthorization,
@@ -50,6 +51,8 @@ export class NativeOwnGamificationService {
       store: NativeOwnGamificationStore
       courses: Pick<LearningCourseAuthorization, 'course'>
       community: Pick<HubGateway, 'canUseAdultShowcase'>
+      /** Trilhas por faixa (T4): a faixa de quem está na sessão. */
+      bands: Pick<LearnerBandService, 'ofLearner'>
       clock: () => Date
     },
   ) {}
@@ -66,8 +69,12 @@ export class NativeOwnGamificationService {
   }
   async me(actor: LearningDeliveryActor, presentation?: CourseAudience, withRanking = false) {
     const context = await this.current(actor, presentation)
-    const view = await this.deps.store.me(context, presentation)
+    const [stored, ageBand] = await Promise.all([
+      this.deps.store.me(context, presentation),
+      this.deps.bands.ofLearner(context.identity),
+    ])
     context.assertCurrent()
+    const view: GamificationMeView = { ...stored, ageBand }
     // A coorte pendente não invalida a identidade, o histórico ou a Jornada já qualificados.
     // Nenhuma posição é inventada e nenhum leitor de ranking antigo é acionado.
     return withRanking &&

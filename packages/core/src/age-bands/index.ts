@@ -290,6 +290,38 @@ export const EffectiveAgeBandSchema = z.discriminatedUnion('source', [
   z.strictObject({ band: z.null(), source: z.literal('none') }),
 ])
 
+/**
+ * A faixa de quem aprende, como o members a publica (`/gamification/me`, trilhas, ferramentas).
+ * - Criança: a faixa efetiva (`effectiveAgeBand`), com a origem; `classEndsOn` é o último dia do ano
+ *   letivo da turma vigente (só com `source: 'class'`).
+ * - Adulto: sempre `realizador`, origem `adult`.
+ * - `stale`: as fontes não responderam e valeu o último retrato guardado.
+ */
+export type LearnerAgeBandSource = EffectiveAgeBandSource | 'adult'
+
+export interface LearnerAgeBandView {
+  readonly band: AgeBand | null
+  readonly source: LearnerAgeBandSource
+  readonly classEndsOn: string | null
+  readonly stale: boolean
+}
+
+/** A vista do adulto: o Realizador, sem turma. */
+export const ADULT_LEARNER_AGE_BAND: LearnerAgeBandView = Object.freeze({
+  band: ADULT_AGE_BAND,
+  source: 'adult',
+  classEndsOn: null,
+  stale: false,
+})
+
+/** A criança ainda sem retrato e sem fontes: nenhuma faixa (vê só os itens livres). */
+export const UNKNOWN_LEARNER_AGE_BAND: LearnerAgeBandView = Object.freeze({
+  band: null,
+  source: 'none',
+  classEndsOn: null,
+  stale: true,
+})
+
 // ── Leitura S2S da faixa pela data de nascimento (Auth → members) ──────────────────────────────
 // O Auth guarda a data e nunca a devolve aqui: responde SÓ a faixa pela idade. O dia da próxima
 // mudança fica de fora de propósito: junto com a faixa, ele revelaria a data de nascimento. O members
