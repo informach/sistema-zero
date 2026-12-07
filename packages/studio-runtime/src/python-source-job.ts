@@ -182,9 +182,9 @@ export class PythonSourceAnalysisJob extends DurableObject<Env> {
       const jobId = await this.address(scope)
       const existing = this.sameScope(scope)
       if (existing) {
+        this.sourceStore.requireState(existing.reference, ['uploading'])
         if (existing.configuration !== this.env.STUDIO_PYTHON_DISTRIBUTIONS_SHA256)
           throw new Error('A configuração do compilador mudou.')
-        this.sourceStore.requireState(existing.reference, ['uploading'])
         await this.schedule()
         this.sourceStore.requireState(existing.reference, ['uploading'])
         return reply(200, { ok: true, input: existing.reference })
@@ -439,6 +439,8 @@ export class PythonSourceAnalysisJob extends DurableObject<Env> {
   async cancel(raw: unknown): Promise<PythonSourceJobResponse> {
     try {
       const scope = StudioPythonSourceScopeSchema.parse(raw)
+      if (scope.issuedAt > Date.now() + 5000)
+        throw new PythonInputError(400, 'Horário privado inválido.')
       const jobId = await this.address(scope)
       let state = this.sameScope(scope)
       if (!state) {
