@@ -331,7 +331,7 @@ try {
   const terms = dialog.getByRole('region', { name: 'Termos da indicação' })
   await terms.getByText('6 meses', { exact: true }).waitFor()
   await terms.getByText('Até 2 renovações', { exact: false }).waitFor()
-  await terms.getByText('Todos os cursos da Jornada do Criador', { exact: true }).waitFor()
+  await terms.getByText('Todos os cursos das trilhas', { exact: true }).waitFor()
   assert.equal(programs[0].scope.periodMonths, 3)
   assert.equal(programs[0].renewal.kind, 'none')
   assert.equal((await terms.innerText()).includes('Arquipélago Vagalume'), false)

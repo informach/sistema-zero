@@ -32,9 +32,9 @@ afterEach(() => {
 describe('origem do curso no cadastro', () => {
   test('escolhe a Jornada compartilhada, volta ao padrão no ao vivo e vai no POST', async () => {
     const sent: Record<string, unknown>[] = []
-    globalThis.fetch = (async (url: string, init?: RequestInit) => {
+    globalThis.fetch = (async (_url: string, init?: RequestInit) => {
       if (init?.method === 'POST') sent.push(JSON.parse(String(init.body)))
-      return Response.json(String(url).includes('/journey/') ? { policy: {} } : {})
+      return Response.json({})
     }) as unknown as typeof fetch
     const container = document.createElement('div')
     document.body.append(container)
@@ -52,7 +52,6 @@ describe('origem do curso no cadastro', () => {
             open
             editing={null}
             prefill={{ audience: 'kids' }}
-            journeyCourses={[]}
             onClose={() => {}}
             onSaved={() => {}}
           />,
@@ -89,9 +88,9 @@ describe('origem do curso no cadastro', () => {
 
   test('a cópia antiga da Jornada não mostra a escolha e não manda o campo', async () => {
     const sent: Record<string, unknown>[] = []
-    globalThis.fetch = (async (url: string, init?: RequestInit) => {
+    globalThis.fetch = (async (_url: string, init?: RequestInit) => {
       if (init?.method === 'PATCH') sent.push(JSON.parse(String(init.body)))
-      return Response.json(String(url).includes('/journey/') ? { policy: {} } : {})
+      return Response.json({})
     }) as unknown as typeof fetch
     const container = document.createElement('div')
     document.body.append(container)
@@ -118,15 +117,7 @@ describe('origem do curso no cadastro', () => {
     } as unknown as Parameters<typeof CourseFormDialog>[0]['editing']
     try {
       await act(async () =>
-        root.render(
-          <CourseFormDialog
-            open
-            editing={copy}
-            journeyCourses={[]}
-            onClose={() => {}}
-            onSaved={() => {}}
-          />,
-        ),
+        root.render(<CourseFormDialog open editing={copy} onClose={() => {}} onSaved={() => {}} />),
       )
       expect(document.querySelector('#cdistribution') === null).toBe(true)
       expect(document.body.textContent).toContain('Cópia antiga de um curso da Jornada')
@@ -143,10 +134,7 @@ describe('origem do curso no cadastro', () => {
   })
 
   test('publicado, trocar a comunidade não muda a origem (o destino acompanha no banco)', async () => {
-    globalThis.fetch = (async (url: string) =>
-      Response.json(
-        String(url).includes('/journey/') ? { policy: {} } : {},
-      )) as unknown as typeof fetch
+    globalThis.fetch = (async () => Response.json({})) as unknown as typeof fetch
     const container = document.createElement('div')
     document.body.append(container)
     const root = createRoot(container)
@@ -174,13 +162,7 @@ describe('origem do curso no cadastro', () => {
     try {
       await act(async () =>
         root.render(
-          <CourseFormDialog
-            open
-            editing={published}
-            journeyCourses={[]}
-            onClose={() => {}}
-            onSaved={() => {}}
-          />,
+          <CourseFormDialog open editing={published} onClose={() => {}} onSaved={() => {}} />,
         ),
       )
       expect(select('cdistribution').disabled).toBe(true)

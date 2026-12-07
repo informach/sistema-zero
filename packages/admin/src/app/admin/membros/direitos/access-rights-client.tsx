@@ -100,7 +100,7 @@ const RESOURCES: { label: string; resource: Resource; actions: string[] }[] = [
     actions: ['start', 'continue', 'execute', 'read'],
   },
   {
-    label: 'Jornada Kids',
+    label: 'Cursos das trilhas (Kids)',
     resource: { kind: 'journey', audience: 'kids' },
     actions: ['start', 'continue', 'edit', 'execute', 'read', 'export'],
   },

@@ -16,16 +16,9 @@ import { Field } from '@sistemazero/ui/label'
 import { Select } from '@sistemazero/ui/select'
 import { Spinner } from '@sistemazero/ui/spinner'
 import { Textarea } from '@sistemazero/ui/textarea'
-import { TriangleAlert } from 'lucide-react'
-import { useRouter } from 'next/navigation'
-import { useCallback, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import { AdultCourseAccessContract } from '@/components/admin/adult-course-access-contract'
-import {
-  CourseCurriculumPlacement,
-  CurriculumLoadNotice,
-  useCreatorCurriculum,
-} from '@/components/admin/course-curriculum-placement'
 import { statusLabel } from '@/components/admin/status-badge'
 import { useConfirm } from '@/components/admin/use-confirm'
 import { ImageUploader } from '@/components/media/image-uploader'
@@ -39,8 +32,8 @@ import {
   distributionRefusal,
 } from '@/lib/course-distribution'
 import { courseSaveError } from '@/lib/course-errors'
+import { legacyJourneyExit } from '@/lib/course-legacy-journey'
 import { LIVE_MODALITY_HINT, modalityChangeWarning } from '@/lib/course-modality'
-import { loadAllPages } from '@/lib/load-all-pages'
 import { COMMUNITY_NAMES } from '@/lib/platform'
 import { slugify } from '@/lib/slug'
 import {
@@ -50,20 +43,16 @@ import {
   COURSE_STATUSES,
   COURSE_TIER_OPTIONS,
   type CourseView,
-  type Paginated,
 } from '@/lib/types'
 import { CourseSaleOfferField } from './course-sale-offer-field'
 
-/** Pré-preenchimento ao criar um curso já mirando uma posição da jornada. */
+/** Pré-preenchimento ao criar um curso a partir de um contexto (comunidade, Oficinas, pais). */
 export interface CoursePrefill {
   audience?: string
   /** Oficinas ao vivo: "Criar curso ao vivo" abre o formulário já em Ao vivo. */
   modality?: CourseModality
   /** "Cursos para pais" abre o formulário já em Para pais. */
   learner?: CourseLearner
-  level?: string
-  track?: string
-  careerSlot?: number
 }
 
 interface FormState {
@@ -77,14 +66,12 @@ interface FormState {
   salesOfferRef: string
   status: string
   audience: string
-  /** Gravado ou ao vivo. Ao vivo não ocupa posição na Jornada. */
+  /** Gravado ou ao vivo. */
   modality: CourseModality
-  /** Para quem (só Kids). Curso para pais é gravado e fica fora da Jornada. */
+  /** Para quem (só Kids). Curso para pais é gravado e não libera ferramentas do Estúdio. */
   learner: CourseLearner
   level: string
   track: string
-  careerSlot: string
-  journeyRole: 'positioned' | 'reward' | 'extra'
   sequentialLock: boolean
   /** A atividade da seção abre depois do vídeo (cursos de quem está começando). */
   videoBeforeActivity: boolean
@@ -117,8 +104,6 @@ const EMPTY: FormState = {
   // Padrão: todo curso nasce Iniciante 2D (espelha os defaults das colunas no members).
   level: 'iniciante',
   track: '2d',
-  careerSlot: '',
-  journeyRole: 'reward',
   // Padrão LIGADO (decisão da usuária): curso novo já trava as aulas em sequência.
   sequentialLock: true,
   // Padrão DESLIGADO: só os cursos de quem está começando ligam (decisão da usuária 03/10).
@@ -128,23 +113,6 @@ const EMPTY: FormState = {
   studioUnlockBlocks: [],
   // Curso Kids para a criança nasce específico do Kids; a Jornada é escolhida de propósito.
   distribution: 'kids',
-}
-
-/**
- * Nº de posições da etapa: **8 em todo degrau, exceto o de ENTRADA**, que tem 1 (o curso
- * que a Faísca faz). Espelha o CHECK do banco e o catálogo do core. Exportada SÓ p/ a
- * trava de conformance admin×core (`journey-tier-conformance`).
- */
-// ⚠️ `_track` fica na assinatura de propósito: o degrau do core é o PAR (nível, trilha), e a
-// conformance chama esta função com os dois. Hoje só o nível decide; se um degrau 3D voltar a
-// ter regra própria, o parâmetro já está aqui.
-export function slotsForTier(level: string, _track: string): number {
-  // ⚠️ O Iniciante 2D teve 7 por um dia (14/08 a 15/08): quando o curso-base saiu dele para
-  // o degrau de entrada, encolheram o degrau para o total da jornada continuar 48. A
-  // usuária desfez — o total é 49 e todo degrau que não é a entrada tem 8. O número vem do
-  // core, e o `journey-tier-conformance.test.ts` compara esta função com ele.
-  if (level === 'primeiros-passos') return 1
-  return 8
 }
 
 function formFromCourse(c: CourseView): FormState {
@@ -162,8 +130,6 @@ function formFromCourse(c: CourseView): FormState {
     learner: courseLearnerOf(c.learner),
     level: c.level ?? 'iniciante',
     track: c.track ?? '2d',
-    careerSlot: c.careerSlot == null ? '' : String(c.careerSlot),
-    journeyRole: c.journeyRole ?? (c.careerSlot == null ? 'reward' : 'positioned'),
     sequentialLock: c.sequentialLock ?? true,
     videoBeforeActivity: c.videoBeforeActivity ?? false,
     workloadHours: String(c.workloadHours ?? DEFAULT_WORKLOAD_HOURS),
@@ -188,10 +154,6 @@ function formFromPrefill(prefill: CoursePrefill | undefined): FormState {
     audience: prefill.audience ?? EMPTY.audience,
     modality: prefill.modality ?? EMPTY.modality,
     learner: prefill.learner ?? EMPTY.learner,
-    level: prefill.level ?? EMPTY.level,
-    track: prefill.track ?? EMPTY.track,
-    careerSlot: prefill.careerSlot != null ? String(prefill.careerSlot) : '',
-    journeyRole: prefill.careerSlot != null ? 'positioned' : 'reward',
     distribution: adjustedDistribution(
       {
         audience: prefill.audience ?? EMPTY.audience,
@@ -214,17 +176,14 @@ export function CourseFormDialog({
   onClose,
   editing,
   prefill,
-  journeyCourses,
   onSaved,
 }: {
   open: boolean
   onClose: () => void
   /** Curso em edição; `null` = criação. */
   editing: CourseView | null
-  /** Só na criação: mira uma etapa/posição da jornada (painel de prontidão). */
+  /** Só na criação: o contexto de onde o curso nasce (comunidade, Oficinas, pais). */
   prefill?: CoursePrefill
-  /** Lista de cursos Kids p/ mostrar a OCUPAÇÃO das posições; buscada sozinha se ausente. */
-  journeyCourses?: CourseView[]
   /** Recebe o curso salvo quando o servidor o devolve (as Oficinas levam ao editor dele). */
   onSaved: (saved?: CourseView) => void | Promise<void>
 }) {
@@ -232,8 +191,6 @@ export function CourseFormDialog({
   const [saving, setSaving] = useState(false)
   // Slug auto do título só na CRIAÇÃO; para quando o autor edita o slug à mão.
   const [slugDirty, setSlugDirty] = useState(false)
-  const [kidsCourses, setKidsCourses] = useState<CourseView[]>(journeyCourses ?? [])
-  const router = useRouter()
   const { confirm, confirmDialog } = useConfirm()
 
   // Reinicializa o formulário toda vez que o dialog abre (ou troca de alvo aberto).
@@ -248,42 +205,11 @@ export function CourseFormDialog({
     }
   }, [open, editing, prefill])
 
-  /**
-   * Re-busca a ocupação das posições da API e SOBRESCREVE o estado — a prop
-   * `journeyCourses` é só o seed inicial (num 409 de posição a lista da prop já
-   * está velha; sem o fetch o Select seguiria mentindo).
-   */
-  const refreshOccupancy = useCallback(async () => {
-    try {
-      const courses = await loadAllPages((pageOffset, limit) =>
-        apiGet<Paginated<CourseView>>(
-          `/api/members/courses?audience=kids&limit=${limit}&offset=${pageOffset}`,
-        ),
-      )
-      setKidsCourses(courses)
-    } catch {
-      /* ocupação é auxiliar — silencie a falha, o Select ainda funciona */
-    }
-  }, [])
-
-  // Ocupação das posições: usa a lista recebida (seed) ou busca os cursos Kids ao abrir.
-  useEffect(() => {
-    if (!open) return
-    if (journeyCourses) {
-      setKidsCourses(journeyCourses)
-      return
-    }
-    void refreshOccupancy()
-  }, [open, journeyCourses, refreshOccupancy])
-
   const isKids = form.audience === 'kids'
-  const curriculumState = useCreatorCurriculum(form.audience, open)
-  const curriculumActive = Boolean(curriculumState.curriculum)
-  // Curso ao vivo não entra na Jornada: sem posição e sem trava sequencial de aula.
+  // Curso ao vivo: a aula abre pela turma e pela data do encontro, sem trava sequencial.
   const isLive = form.modality === 'live'
-  // Curso para pais (14/11/2026): feito pelo responsável, fora da Jornada e do Estúdio da criança.
+  // Curso para pais (14/11/2026): feito pelo responsável, fora do Estúdio da criança.
   const isParents = isKids && form.learner === 'parents'
-  const offJourney = isLive || isParents
   // A origem muda só em rascunho (o Members recusa a troca num curso publicado).
   const distributionLocked = Boolean(editing && editing.status !== 'draft')
   // A escolha da pessoa fica guardada; a origem efetiva volta ao padrão do público só enquanto a
@@ -295,23 +221,10 @@ export function CourseFormDialog({
       : adjustedDistribution(form, form.distribution)
   const studioUnlockRule = isLive
     ? 'A conclusão da oficina concede estes blocos, sem exigir publicação no Mural. O uso no Estúdio Completo depende do acesso ao produto.'
-    : !isKids
-      ? 'O aluno adulto recebe estes blocos ao concluir o curso. A criação livre também verifica a etapa e a licença da ferramenta.'
-      : form.journeyRole === 'positioned' && !curriculumActive
-        ? 'Curso da jornada: a criança recebe as ferramentas quando conclui o curso e publica no Mural.'
-        : 'A criança recebe as ferramentas quando conclui todas as aulas.'
-  const maxSlot = slotsForTier(form.level, form.track)
-  const occupantBySlot = new Map<number, CourseView>()
-  for (const c of kidsCourses) {
-    if (
-      c.careerSlot != null &&
-      courseModalityOf(c.modality) === 'recorded' &&
-      c.level === form.level &&
-      (c.track ?? '2d') === form.track
-    ) {
-      occupantBySlot.set(c.careerSlot, c)
-    }
-  }
+    : isKids
+      ? // O members concede os blocos com o fato de conclusão do curso, sem pedir o Mural.
+        'A criança recebe as ferramentas quando conclui todas as aulas.'
+      : 'O aluno adulto recebe estes blocos ao concluir o curso. A criação livre também verifica a licença da ferramenta.'
 
   /**
    * Avisos PRÉ-SALVAR (informar, nunca bloquear além do que o server já bloqueia):
@@ -329,19 +242,6 @@ export function CourseFormDialog({
       if (!form.coverImageUrl.trim())
         warnings.push('O curso está sem imagem de capa: o cartão dele no catálogo fica sem arte.')
       if (!form.description.trim()) warnings.push('O curso está sem descrição.')
-      // Pré-aviso amigável do 409 NO_SHOWCASE_BLOCK (só quando dá pra saber: o campo
-      // `hasShowcaseBlock` vem na listagem — aberto pelo editor ele é undefined e o
-      // server cobre com o 409).
-      if (
-        !offJourney &&
-        !curriculumActive &&
-        form.careerSlot === '1' &&
-        editing?.hasShowcaseBlock === false
-      ) {
-        warnings.push(
-          'O curso de entrada ainda não tem aula publicada com um Estúdio que deixa publicar no Mural dos Criadores. A publicação vai ser recusada.',
-        )
-      }
     }
     // Mudança de AUDIÊNCIA de curso publicado: avisa quando há matrícula ativa
     // (fetch falhou → avisa sempre; limitação aceita: matrícula só por chave-mestra
@@ -372,10 +272,6 @@ export function CourseFormDialog({
   }
 
   async function save() {
-    if (!offJourney && curriculumState.status !== 'ready') {
-      toast.error('Carregue a política da jornada antes de salvar este curso.')
-      return
-    }
     const rewardIssue = pythonCourseUnlockIssue(form.studioUnlockBlocks)
     if (rewardIssue) {
       toast.error(rewardIssue)
@@ -391,16 +287,6 @@ export function CourseFormDialog({
     }
     if (form.salesPageUrl.trim() && !/^https?:\/\//i.test(form.salesPageUrl.trim())) {
       toast.error('A página de vendas precisa ser um endereço completo, começando com https://.')
-      return
-    }
-    if (
-      !offJourney &&
-      !curriculumActive &&
-      form.audience === 'kids' &&
-      form.journeyRole === 'positioned' &&
-      !form.careerSlot
-    ) {
-      toast.error('Escolha a posição do curso na Jornada do Criador.')
       return
     }
     setSaving(true)
@@ -427,15 +313,6 @@ export function CourseFormDialog({
   async function doSave() {
     setSaving(true)
     try {
-      const journey = offJourney
-        ? // ⚠️ Curso ao vivo ou para pais NUNCA leva posição nem papel na Jornada (o members
-          // recusa os dois): `careerSlot: null` limpa e `journeyRole` fica de fora.
-          { careerSlot: null }
-        : {
-            careerSlot:
-              form.audience === 'kids' && form.careerSlot ? Number(form.careerSlot) : null,
-            journeyRole: form.audience === 'kids' ? form.journeyRole : 'reward',
-          }
       const payload = {
         slug: form.slug.trim(),
         title: form.title.trim(),
@@ -456,7 +333,9 @@ export function CourseFormDialog({
         learner: isKids ? form.learner : 'child',
         level: form.level,
         track: form.track,
-        ...journey,
+        // A Jornada saiu: só o curso antigo que ainda guarda posição ou papel nela manda os
+        // campos, com o neutro, para sair dela (ver `legacyJourneyExit`).
+        ...legacyJourneyExit(editing),
         sequentialLock: form.sequentialLock,
         videoBeforeActivity: form.videoBeforeActivity,
         workloadHours: Number(form.workloadHours.trim()),
@@ -490,19 +369,7 @@ export function CourseFormDialog({
         apiErr.code,
         apiErr.message ?? 'Não foi possível salvar o curso. Tente de novo.',
       )
-      if (mapped.hint === 'showcase' && editing) {
-        // A correção acontece no editor de AULA — CTA leva ao conteúdo do curso.
-        toast.error(mapped.message, {
-          action: {
-            label: 'Abrir o curso',
-            onClick: () => router.push(`/admin/membros/cursos/${editing.id}`),
-          },
-          duration: 10000,
-        })
-      } else {
-        toast.error(mapped.message)
-      }
-      if (mapped.hint === 'occupancy') void refreshOccupancy()
+      toast.error(mapped.message)
       if (mapped.hint === 'reload') await onSaved() // a listagem re-busca por trás
     } finally {
       setSaving(false)
@@ -522,10 +389,7 @@ export function CourseFormDialog({
           <Button variant="outline" onClick={onClose} disabled={saving}>
             Cancelar
           </Button>
-          <Button
-            onClick={save}
-            disabled={saving || (!offJourney && curriculumState.status !== 'ready')}
-          >
+          <Button onClick={save} disabled={saving}>
             {saving ? <Spinner /> : null}
             Salvar
           </Button>
@@ -596,9 +460,6 @@ export function CourseFormDialog({
               setForm((f) => ({
                 ...f,
                 audience: e.target.value,
-                // Posição na jornada só existe p/ Kids; limpa ao virar adulto.
-                careerSlot: e.target.value === 'kids' ? f.careerSlot : '',
-                journeyRole: e.target.value === 'kids' ? f.journeyRole : 'reward',
                 // Curso para pais só existe no Kids.
                 learner: e.target.value === 'kids' ? f.learner : 'child',
               }))
@@ -615,7 +476,7 @@ export function CourseFormDialog({
           <Field
             label="Para quem"
             htmlFor="clearner"
-            hint="Curso para pais aparece só em Cursos para pais, na área dos pais. É gravado, fica fora da Jornada e não dá XP."
+            hint="Curso para pais aparece só em Cursos para pais, na área dos pais. É gravado e não dá XP."
           >
             <Select
               id="clearner"
@@ -625,10 +486,8 @@ export function CourseFormDialog({
                 setForm((f) => ({
                   ...f,
                   learner,
-                  // Curso para pais é gravado, sem posição na Jornada e sem ferramentas do Estúdio.
+                  // Curso para pais é gravado e sem ferramentas do Estúdio.
                   modality: learner === 'parents' ? 'recorded' : f.modality,
-                  careerSlot: learner === 'parents' ? '' : f.careerSlot,
-                  journeyRole: learner === 'parents' ? 'reward' : f.journeyRole,
                   studioUnlockBlocks: learner === 'parents' ? [] : f.studioUnlockBlocks,
                 }))
               }}
@@ -652,13 +511,7 @@ export function CourseFormDialog({
             value={form.modality}
             onChange={(e) => {
               const modality: CourseModality = e.target.value === 'live' ? 'live' : 'recorded'
-              setForm((f) => ({
-                ...f,
-                modality,
-                // Ao vivo não ocupa posição na Jornada: limpa ao trocar.
-                careerSlot: modality === 'live' ? '' : f.careerSlot,
-                journeyRole: modality === 'live' ? 'reward' : f.journeyRole,
-              }))
+              setForm((f) => ({ ...f, modality }))
             }}
           >
             <option value="recorded">{COURSE_MODALITY_LABELS.recorded}</option>
@@ -714,29 +567,15 @@ export function CourseFormDialog({
         <Field
           label="Nível do curso"
           htmlFor="clevel"
-          tooltip="A dificuldade (Iniciante, Intermediário, Avançado) e o tipo de jogo (2D ou 3D). Na Comunidade dos Criadores, terminar e publicar no Mural os cursos de cada nível, na ordem (2D antes do 3D), faz a criança subir de posto, da Faísca até a Lenda."
+          tooltip="A dificuldade (Iniciante, Intermediário, Avançado) e o tipo de jogo (2D ou 3D) do curso. A faixa etária e as marcações ficam na aba Faixa e marcações do curso."
         >
-          {/* UM select de 6 opções que escreve os DOIS campos (level + track). */}
+          {/* UM select que escreve os DOIS campos (level + track). */}
           <Select
             id="clevel"
             value={`${form.level}:${form.track}`}
             onChange={(e) => {
               const [level, track] = e.target.value.split(':')
-              setForm((f) => {
-                const nextLevel = level ?? f.level
-                const nextTrack = track ?? f.track
-                const max = slotsForTier(nextLevel, nextTrack)
-                const slotNum = f.careerSlot ? Number(f.careerSlot) : 0
-                return {
-                  ...f,
-                  level: nextLevel,
-                  track: nextTrack,
-                  // Trocar de etapa pode reduzir 6→5 posições: limpa se sobrar. Lenda
-                  // é FORA da jornada → nunca tem posição.
-                  careerSlot: nextLevel === 'lenda' || slotNum > max ? '' : f.careerSlot,
-                  journeyRole: nextLevel === 'lenda' || slotNum > max ? 'reward' : f.journeyRole,
-                }
-              })
+              setForm((f) => ({ ...f, level: level ?? f.level, track: track ?? f.track }))
             }}
           >
             {COURSE_TIER_OPTIONS.map((o) => (
@@ -744,85 +583,11 @@ export function CourseFormDialog({
                 {o.label}
               </option>
             ))}
-            {/* Lenda = categoria FORA da jornada (não é degrau; não entra em
-                COURSE_TIER_OPTIONS): cursos bônus que aparecem só na trilha da Lenda. */}
-            <option value="lenda:2d">
-              {curriculumActive
-                ? 'Lenda (classificação histórica)'
-                : 'Lenda (curso bônus da formatura)'}
-            </option>
+            {/* `lenda` continua no enum do members (cursos antigos), fora de COURSE_TIER_OPTIONS:
+                a opção existe para o curso classificado assim abrir e salvar sem perder o nível. */}
+            <option value="lenda:2d">Lenda (classificação histórica)</option>
           </Select>
         </Field>
-        {offJourney ? null : curriculumState.curriculum ? (
-          <CourseCurriculumPlacement
-            curriculum={curriculumState.curriculum}
-            courseId={editing?.id}
-            audience={form.audience}
-          />
-        ) : !curriculumState.loaded ? (
-          <CurriculumLoadNotice state={curriculumState} />
-        ) : form.level === 'lenda' ? (
-          <p className="rounded-lg bg-muted/50 px-3 py-2 text-muted-foreground text-xs">
-            Curso bônus da <strong>Lenda</strong> (formatura): fica fora da Jornada, sem posição,
-            não conta pontos e não tranca nada. Aparece só na Trilha Lenda, para quem já chegou ao
-            topo.
-          </p>
-        ) : (
-          <Field
-            label="Posição na Jornada do Criador"
-            htmlFor="journey-slot"
-            hint={
-              isKids
-                ? 'Extra abre para quem tem matrícula. Bônus abre quando a criança completa a trilha. Com posição, o curso segue a ordem da trilha, e a posição 1 é o curso de entrada.'
-                : 'Só para cursos da Comunidade dos Criadores.'
-            }
-          >
-            <Select
-              id="journey-slot"
-              value={form.journeyRole === 'positioned' ? form.careerSlot : form.journeyRole}
-              disabled={!isKids}
-              onChange={(e) =>
-                setForm((f) =>
-                  e.target.value === 'reward' || e.target.value === 'extra'
-                    ? { ...f, journeyRole: e.target.value as 'reward' | 'extra', careerSlot: '' }
-                    : { ...f, journeyRole: 'positioned', careerSlot: e.target.value },
-                )
-              }
-            >
-              <option value="reward">Sem posição: bônus (prêmio da trilha)</option>
-              {isKids && form.level !== 'lenda' ? (
-                <option value="extra">Sem posição: curso extra (abre com a matrícula)</option>
-              ) : null}
-              {Array.from({ length: maxSlot }, (_, i) => i + 1).map((slot) => {
-                const occ = occupantBySlot.get(slot)
-                const takenByOther = !!occ && occ.id !== editing?.id
-                const base =
-                  slot === 1 ? 'Posição 1: curso de entrada (abre os outros)' : `Posição ${slot}`
-                const suffix = occ
-                  ? occ.id === editing?.id
-                    ? ' (este curso)'
-                    : ` (já tem: ${occ.title})`
-                  : ''
-                return (
-                  <option key={slot} value={String(slot)} disabled={takenByOther}>
-                    {base + suffix}
-                  </option>
-                )
-              })}
-            </Select>
-            {/* Preventivo: já publicado OU prestes a publicar (o 409 do server cobre o resto). */}
-            {editing?.hasShowcaseBlock === false &&
-            form.careerSlot === '1' &&
-            (editing.status === 'published' || form.status === 'published') ? (
-              <p className="mt-1.5 flex items-start gap-1.5 text-destructive text-xs" role="alert">
-                <TriangleAlert className="mt-0.5 size-3.5 shrink-0" />
-                Este curso de entrada ainda não tem aula publicada com um Estúdio que deixa publicar
-                no Mural dos Criadores. Sem isso, a criança não completa a posição 1 e o resto da
-                trilha não abre.
-              </p>
-            ) : null}
-          </Field>
-        )}
         {!isKids ? (
           <AdultCourseAccessContract
             slug={form.slug}

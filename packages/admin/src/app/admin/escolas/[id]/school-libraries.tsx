@@ -145,8 +145,8 @@ export function SchoolLibraries({ schoolId, detail, canWrite, onChanged }: Schoo
           )}
           <p className="text-muted-foreground text-sm">
             Só os alunos das turmas cobertas recebem a Biblioteca Escolar no Kids. Tirar uma turma
-            solta a biblioteca dos alunos dela, e os professores dela atribuem só as aulas da
-            Jornada.
+            solta a biblioteca dos alunos dela, e os professores dela atribuem só as aulas dos
+            cursos das trilhas.
           </p>
           {editable && !editing ? (
             <Button variant="outline" disabled={!canWrite} onClick={startEditing}>

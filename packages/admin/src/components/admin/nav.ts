@@ -17,7 +17,6 @@ import {
   type LucideIcon,
   MessageSquareText,
   Package,
-  Route,
   School,
   ScrollText,
   ShieldCheck,
@@ -35,8 +34,8 @@ export interface NavItem {
   /** Prefixo p/ marcar ativo e resolver a seção (default = href). */
   match?: string
   /**
-   * Outros prefixos que também pertencem ao item: as telas que viraram abas dele. A Jornada
-   * tem duas telas (Kids e Família) e o Desafio do mês; as três acendem a Jornada.
+   * Outros prefixos que também pertencem ao item: as telas que viraram abas dele (o Tema do mês
+   * acende a Comunidade).
    */
   alsoMatch?: readonly string[]
   /** Destino por comunidade: o item leva à tela da comunidade escolhida no filtro. */
@@ -104,7 +103,6 @@ export const NAV_GROUPS: NavGroup[] = [
         icon: Inbox,
         alsoMatch: [
           '/admin/professor/entregas',
-          '/admin/professor/maestrias',
           '/admin/professor/lenda',
           '/admin/professor/recados',
           '/admin/atendimento',
@@ -174,23 +172,14 @@ export const NAV_GROUPS: NavGroup[] = [
       },
       // P1-10: bibliotecas de atividades (autoria, revisão editorial e publicação).
       { label: 'Bibliotecas', href: '/admin/bibliotecas', icon: Library },
-      // Jornada única (J6): um editor só, nas duas lentes.
-      {
-        label: 'Jornada',
-        href: '/admin/professor/jornada',
-        icon: Route,
-        alsoMatch: [
-          '/admin/professor/jornada-kids',
-          '/admin/professor/jornada-adulta',
-          '/admin/professor/desafio',
-        ],
-      },
       { label: 'Oficinas', href: '/admin/oficinas', icon: CalendarDays },
       {
         label: 'Comunidade',
         href: '/admin/comunidade/servidores',
         icon: MessageSquareText,
         match: '/admin/comunidade',
+        // Trilhas por faixa (U4): o Tema do mês (o desafio do Mural) mora nas abas da Comunidade.
+        alsoMatch: ['/admin/professor/desafio'],
         badgeKey: 'moderacao',
       },
       { label: 'Como fazer', href: '/admin/como-fazer', icon: LifeBuoy },
@@ -272,7 +261,7 @@ export const RESTRICTED_PATHS: readonly { prefix: string; roles: readonly string
   { prefix: '/admin/historico-aprendizagem', roles: ADMINISTRACAO },
 ]
 
-/** Destino do item para a comunidade do filtro (a Jornada muda de tela; os outros, não). */
+/** Destino do item para a comunidade do filtro (o item com `platformHref` muda de tela). */
 export function hrefForPlatform(item: NavItem, platform: Platform): string {
   return item.platformHref?.[platform] ?? item.href
 }
@@ -300,7 +289,6 @@ export interface SectionTab {
 export const CAIXA_TABS: readonly SectionTab[] = [
   { label: 'Caixa', href: '/admin/caixa' },
   { label: 'Projetos', href: '/admin/professor/entregas' },
-  { label: 'Maestrias', href: '/admin/professor/maestrias' },
   { label: 'Projetos da Lenda', href: '/admin/professor/lenda' },
   { label: 'Recados', href: '/admin/professor/recados' },
   // Lote 10: a triagem das dúvidas das aulas (grupos por minuto e assunto).
@@ -314,7 +302,7 @@ export const FAMILIAS_TABS: readonly SectionTab[] = [
   { label: 'Alunos', href: '/admin/membros' },
   { label: 'Pais', href: '/admin/membros/pais', platform: 'kids' },
   { label: 'Contas', href: '/admin/usuarios' },
-  { label: 'Nível e XP', href: '/admin/membros/ranking' },
+  { label: 'XP e liga', href: '/admin/membros/ranking' },
   { label: 'Bolsas', href: '/admin/bolsas' },
 ]
 
@@ -334,14 +322,10 @@ export const FAIXAS_TABS: readonly SectionTab[] = [
   { label: 'Cobertura da BNCC', href: '/admin/faixas/cobertura' },
 ]
 
-export const JORNADA_TABS: readonly SectionTab[] = [
-  { label: 'Jornada', href: '/admin/professor/jornada' },
-  { label: 'Tema do mês', href: '/admin/professor/desafio' },
-]
-
 export const COMUNIDADE_TABS: readonly SectionTab[] = [
   { label: 'Clube e espaços', href: '/admin/comunidade/servidores' },
   { label: 'Moderação', href: '/admin/comunidade/moderacao' },
+  { label: 'Tema do mês', href: '/admin/professor/desafio' },
 ]
 
 export const VENDAS_TABS: readonly SectionTab[] = [
@@ -549,8 +533,7 @@ const PLATFORM_SCOPED_PREFIXES = [
  * Encontros (e as salas) lê os encontros sem filtro de comunidade, então o selo diz
  * "Família e Kids juntos" e o filtro some (23/10/2026).
  */
-// A Jornada do Criador (J6) é uma só para o Kids, o Família e o Escola: não segue o filtro.
-const BOTH_COMMUNITIES_PREFIXES = ['/admin/professor/ao-vivo', '/admin/professor/jornada'] as const
+const BOTH_COMMUNITIES_PREFIXES = ['/admin/professor/ao-vivo'] as const
 
 /**
  * Telas compartilhadas que mesmo assim têm um pedaço por comunidade: em Custos de uso, o

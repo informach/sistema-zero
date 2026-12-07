@@ -2,13 +2,14 @@ import { describe, expect, test } from 'bun:test'
 import { ChartColumnBig, Library, School } from 'lucide-react'
 import {
   activeHref,
+  CAIXA_TABS,
+  COMUNIDADE_TABS,
   CURSOS_TABS,
   canAccessSection,
   FAIXAS_TABS,
   FAMILIAS_TABS,
   homeForRole,
   hrefFor,
-  hrefForPlatform,
   NAV_GROUPS,
   OFERTAS_TABS,
   ORIGEM_TABS,
@@ -56,7 +57,6 @@ describe('nav — as cinco partes do menu (proposta de melhoria do admin, 03/12/
         'Faixas e trilhas',
         'Cursos e trilhas',
         'Bibliotecas',
-        'Jornada',
         'Oficinas',
         'Comunidade',
         'Como fazer',
@@ -74,7 +74,6 @@ describe('nav — as cinco partes do menu (proposta de melhoria do admin, 03/12/
       ['/admin/professor/ao-vivo/s-1', '/admin/hoje'],
       ['/admin/caixa', '/admin/caixa'],
       ['/admin/professor/entregas', '/admin/caixa'],
-      ['/admin/professor/maestrias', '/admin/caixa'],
       ['/admin/professor/lenda', '/admin/caixa'],
       ['/admin/professor/recados', '/admin/caixa'],
       ['/admin/atendimento', '/admin/caixa'],
@@ -95,10 +94,8 @@ describe('nav — as cinco partes do menu (proposta de melhoria do admin, 03/12/
       ['/admin/membros/analises', '/admin/membros/cursos'],
       ['/admin/mapa-de-habilidades', '/admin/membros/cursos'],
       ['/admin/conjuntos', '/admin/membros/cursos'],
-      ['/admin/professor/jornada', '/admin/professor/jornada'],
-      ['/admin/professor/jornada-kids', '/admin/professor/jornada'],
-      ['/admin/professor/jornada-adulta', '/admin/professor/jornada'],
-      ['/admin/professor/desafio', '/admin/professor/jornada'],
+      // Trilhas por faixa (U4): a Jornada saiu; o Tema do mês acende a Comunidade.
+      ['/admin/professor/desafio', '/admin/comunidade/servidores'],
       ['/admin/comunidade/servidores/s-1', '/admin/comunidade/servidores'],
       ['/admin/comunidade/moderacao', '/admin/comunidade/servidores'],
       ['/admin/pagamentos/resumo', '/admin/pagamentos/resumo'],
@@ -140,11 +137,12 @@ describe('nav — as cinco partes do menu (proposta de melhoria do admin, 03/12/
     expect(sectionForPath('/fora-da-nav')).toBeNull()
   })
 
-  test('a Jornada tem um editor só, nas duas lentes (J6)', () => {
-    const jornada = item('Jornada')
-    expect(hrefForPlatform(jornada, 'kids')).toBe('/admin/professor/jornada')
-    expect(hrefForPlatform(jornada, 'adult')).toBe('/admin/professor/jornada')
-    expect(hrefFor(jornada, 'staff', 'adult')).toBe('/admin/professor/jornada')
+  test('trilhas por faixa (U4): a Jornada e as Maestrias saíram do menu e da Caixa', () => {
+    const labels = NAV_GROUPS.flatMap((group) => group.items.map((entry) => entry.label))
+    expect(labels.includes('Jornada')).toBe(false)
+    expect(CAIXA_TABS.some((tab) => tab.href === '/admin/professor/maestrias')).toBe(false)
+    expect(COMUNIDADE_TABS.map((tab) => tab.label)).toContain('Tema do mês')
+    expect(sectionForPath('/admin/professor/jornada')).toBeNull()
   })
 
   test('Hoje é a entrada de todo mundo', () => {
@@ -309,8 +307,6 @@ describe('nav — conteúdo', () => {
       ['Cobertura da BNCC', '/admin/faixas/cobertura'],
     ])
     expect(visibleTabs(FAIXAS_TABS, 'staff', 'kids')).toHaveLength(4)
-    // A Jornada continua no menu (sai depois, em outra frente).
-    expect(item('Jornada').href).toBe('/admin/professor/jornada')
   })
 
   test('Bibliotecas e Como fazer moram em Conteúdo e a equipe inteira vê', () => {

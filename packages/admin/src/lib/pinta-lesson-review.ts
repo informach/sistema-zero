@@ -12,7 +12,6 @@ export type PintaReviewScope =
       conversationId: string
       version?: 'current' | 'previous'
     }
-  | { kind: 'mastery'; userId: string; submissionId: string }
 
 /** Each URL identifies an authorized record. Neither the URL nor query contains storage keys. */
 export function pintaReviewURL(scope: PintaReviewScope, snapshot: PintaLessonDelivery) {
@@ -34,7 +33,7 @@ export function pintaReviewURL(scope: PintaReviewScope, snapshot: PintaLessonDel
       encodeURIComponent(scope.conversationId) +
       '/submission/pinta-document'
     query.set('version', scope.version ?? 'current')
-  } else if (scope.kind === 'submission') {
+  } else {
     path =
       '/api/members/blocks/' +
       encodeURIComponent(scope.blockId) +
@@ -42,11 +41,6 @@ export function pintaReviewURL(scope: PintaReviewScope, snapshot: PintaLessonDel
       encodeURIComponent(scope.userId) +
       '/pinta-document'
     query.set('version', scope.version ?? 'current')
-  } else {
-    path =
-      '/api/members/journey/masteries/submissions/' +
-      encodeURIComponent(scope.submissionId) +
-      '/pinta-document'
   }
   return `${path}?${query}`
 }

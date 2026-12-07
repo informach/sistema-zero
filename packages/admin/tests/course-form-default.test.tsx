@@ -28,61 +28,77 @@ const { createRoot } = await import('react-dom/client')
 const { CourseFormDialog } = await import('../src/app/admin/membros/cursos/course-form-dialog')
 const originalFetch = globalThis.fetch
 beforeEach(() => {
-  globalThis.fetch = (async (url) =>
-    new Response(JSON.stringify(String(url).includes('/journey/') ? { policy: {} } : {}), {
+  globalThis.fetch = (async () =>
+    new Response(JSON.stringify({}), {
       status: 200,
       headers: { 'content-type': 'application/json' },
-    })) as typeof fetch
+    })) as unknown as typeof fetch
 })
 afterEach(() => {
   globalThis.fetch = originalFetch
 })
 
+const button = (label: string) =>
+  [...document.querySelectorAll('button')].find((node) => node.textContent?.trim() === label)
+
+async function mount(node: React.ReactNode) {
+  const container = document.createElement('div')
+  document.body.append(container)
+  const root = createRoot(container)
+  await act(async () => root.render(node))
+  return async () => {
+    await act(async () => root.unmount())
+    container.remove()
+  }
+}
+
+/** Curso que o members devolve; `careerSlot`/`journeyRole` ainda vêm na resposta dele. */
+const course = (overrides: Record<string, unknown> = {}) =>
+  ({
+    id: '11111111-1111-1111-1111-111111111111',
+    version: 3,
+    slug: 'cade-todo-mundo',
+    title: 'Cadê Todo Mundo?',
+    subtitle: null,
+    description: null,
+    coverImageUrl: null,
+    salesPageUrl: null,
+    status: 'draft',
+    audience: 'kids',
+    level: 'iniciante',
+    track: '2d',
+    careerSlot: null,
+    journeyRole: 'reward',
+    sequentialLock: true,
+    videoBeforeActivity: false,
+    studioUnlockBlocks: [],
+    ...overrides,
+  }) as unknown as Parameters<typeof CourseFormDialog>[0]['editing']
+
 describe('cadastro de curso', () => {
-  test('falha da política não vira legado; só libera o salvamento depois de tentar novamente', async () => {
-    let failPolicy = true
-    globalThis.fetch = (async (url) => {
-      if (String(url).includes('/journey/')) {
-        return Response.json(failPolicy ? { error: { message: 'Indisponível' } } : { policy: {} }, {
-          status: failPolicy ? 503 : 200,
-        })
-      }
+  test('sem a Jornada: nada a consultar antes de salvar e nenhum campo de posição', async () => {
+    const urls: string[] = []
+    globalThis.fetch = (async (url: string) => {
+      urls.push(String(url))
       return Response.json({})
-    }) as typeof fetch
-    const container = document.createElement('div')
-    document.body.append(container)
-    const root = createRoot(container)
+    }) as unknown as typeof fetch
+    const unmount = await mount(
+      <CourseFormDialog
+        open
+        editing={null}
+        prefill={{ audience: 'kids' }}
+        onClose={() => {}}
+        onSaved={() => {}}
+      />,
+    )
     try {
-      await act(async () =>
-        root.render(
-          <CourseFormDialog
-            open
-            editing={null}
-            prefill={{ audience: 'kids' }}
-            journeyCourses={[]}
-            onClose={() => {}}
-            onSaved={() => {}}
-          />,
-        ),
-      )
-      const save = [...document.querySelectorAll('button')].find(
-        (button) => button.textContent?.trim() === 'Salvar',
-      )!
-      expect(save.disabled).toBe(true)
-      expect(document.querySelector('#journey-slot')).toBeNull()
-      expect(document.body.textContent).toContain(
-        'Não foi possível consultar a política da jornada',
-      )
-      failPolicy = false
-      const retry = [...document.querySelectorAll('button')].find(
-        (button) => button.textContent?.trim() === 'Tentar novamente',
-      )!
-      await act(async () => retry.click())
-      expect(save.disabled).toBe(false)
-      expect(document.querySelector('#journey-slot')).not.toBeNull()
+      expect(button('Salvar')?.disabled).toBe(false)
+      expect(document.querySelector('#journey-slot') === null).toBe(true)
+      expect(document.body.textContent?.includes('Posição na Jornada')).toBe(false)
+      expect(document.body.textContent?.includes('política da jornada')).toBe(false)
+      expect(urls.some((url) => url.includes('/journey/'))).toBe(false)
     } finally {
-      await act(async () => root.unmount())
-      container.remove()
+      await unmount()
     }
   })
 
@@ -90,34 +106,113 @@ describe('cadastro de curso', () => {
     ['kids', 'kids'],
     ['adult', 'adult'],
   ])('novo curso respeita a audiência %s do contexto', async (_label, audience) => {
-    const container = document.createElement('div')
-    document.body.append(container)
-    const root = createRoot(container)
-    await act(async () => {
-      root.render(
-        <CourseFormDialog
-          open
-          editing={null}
-          prefill={{ audience }}
-          journeyCourses={[]}
-          onClose={() => {}}
-          onSaved={() => {}}
-        />,
+    const unmount = await mount(
+      <CourseFormDialog
+        open
+        editing={null}
+        prefill={{ audience }}
+        onClose={() => {}}
+        onSaved={() => {}}
+      />,
+    )
+    try {
+      expect((document.querySelector('#caudience') as HTMLSelectElement | null)?.value).toBe(
+        audience,
       )
-    })
-
-    expect((document.querySelector('#caudience') as HTMLSelectElement | null)?.value).toBe(audience)
-    if (audience === 'kids') {
-      const role = document.querySelector('#journey-slot') as HTMLSelectElement | null
-      expect(role?.value).toBe('reward')
-      expect([...role!.options].map((option) => option.value)).toContain('extra')
-    } else {
-      const role = document.querySelector('#journey-slot') as HTMLSelectElement | null
-      expect([...role!.options].map((option) => option.value)).not.toContain('extra')
+      expect(document.querySelector('#journey-slot') === null).toBe(true)
+    } finally {
+      await unmount()
     }
+  })
 
-    await act(async () => root.unmount())
-    container.remove()
+  test('curso novo vai ao servidor sem posição nem papel na Jornada', async () => {
+    const posts: Record<string, unknown>[] = []
+    globalThis.fetch = (async (_url: string, init?: RequestInit) => {
+      if (init?.method === 'POST') posts.push(JSON.parse(String(init.body)))
+      return Response.json({})
+    }) as unknown as typeof fetch
+    const unmount = await mount(
+      <CourseFormDialog
+        open
+        editing={null}
+        prefill={{ audience: 'kids' }}
+        onClose={() => {}}
+        onSaved={() => {}}
+      />,
+    )
+    try {
+      const title = document.querySelector('#title') as HTMLInputElement
+      await act(async () => {
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(
+          title,
+          'Curso novo',
+        )
+        title.dispatchEvent(new Event('input', { bubbles: true }))
+      })
+      await act(async () => button('Salvar')?.click())
+      await act(async () => new Promise((r) => setTimeout(r, 0)))
+      expect(posts).toHaveLength(1)
+      expect(posts[0]).toMatchObject({ audience: 'kids', slug: 'curso-novo', title: 'Curso novo' })
+      expect(posts[0]).not.toHaveProperty('careerSlot')
+      expect(posts[0]).not.toHaveProperty('journeyRole')
+    } finally {
+      await unmount()
+    }
+  })
+
+  test.each([
+    ['com posição', { careerSlot: 3, journeyRole: 'positioned' }],
+    ['extra', { careerSlot: null, journeyRole: 'extra' }],
+  ])('curso antigo %s na Jornada sai dela ao salvar, com o neutro do members', async (_label, journey) => {
+    const patches: Record<string, unknown>[] = []
+    globalThis.fetch = (async (_url: string, init?: RequestInit) => {
+      if (init?.method === 'PATCH') patches.push(JSON.parse(String(init.body)))
+      return Response.json({})
+    }) as unknown as typeof fetch
+    const unmount = await mount(
+      <CourseFormDialog open editing={course(journey)} onClose={() => {}} onSaved={() => {}} />,
+    )
+    try {
+      // Trocar a modalidade com a posição preservada faria o members recusar com recado da Jornada.
+      const modality = document.querySelector('#cmodality') as HTMLSelectElement
+      await act(async () => {
+        modality.value = 'live'
+        modality.dispatchEvent(new Event('change', { bubbles: true }))
+      })
+      await act(async () => button('Salvar')?.click())
+      await act(async () => new Promise((r) => setTimeout(r, 0)))
+      await act(async () => button('Salvar mesmo assim')?.click())
+      await act(async () => new Promise((r) => setTimeout(r, 0)))
+      expect(patches).toHaveLength(1)
+      expect(patches[0]).toMatchObject({
+        modality: 'live',
+        careerSlot: null,
+        journeyRole: 'reward',
+        version: 3,
+      })
+    } finally {
+      await unmount()
+    }
+  })
+
+  test('curso que já está fora da Jornada não manda os campos dela no PATCH', async () => {
+    const patches: Record<string, unknown>[] = []
+    globalThis.fetch = (async (_url: string, init?: RequestInit) => {
+      if (init?.method === 'PATCH') patches.push(JSON.parse(String(init.body)))
+      return Response.json({})
+    }) as unknown as typeof fetch
+    const unmount = await mount(
+      <CourseFormDialog open editing={course()} onClose={() => {}} onSaved={() => {}} />,
+    )
+    try {
+      await act(async () => button('Salvar')?.click())
+      await act(async () => new Promise((r) => setTimeout(r, 0)))
+      expect(patches).toHaveLength(1)
+      expect(patches[0]).not.toHaveProperty('careerSlot')
+      expect(patches[0]).not.toHaveProperty('journeyRole')
+    } finally {
+      await unmount()
+    }
   })
 
   test('"Assistir ao vídeo antes da atividade": nasce desmarcada, carrega a do curso e vai no PATCH', async () => {
@@ -125,10 +220,7 @@ describe('cadastro de curso', () => {
     const fetchOriginal = globalThis.fetch
     globalThis.fetch = (async (_url: string, init?: RequestInit) => {
       if (init?.method === 'PATCH') enviados.push(JSON.parse(String(init.body)))
-      return new Response(
-        JSON.stringify(String(_url).includes('/journey/') ? { policy: {} } : {}),
-        { status: 200, headers: { 'content-type': 'application/json' } },
-      )
+      return Response.json({})
     }) as unknown as typeof fetch
     const caixa = () => document.querySelector('#cvideobeforeactivity') as HTMLInputElement
     try {
@@ -141,7 +233,6 @@ describe('cadastro de curso', () => {
             open
             editing={null}
             prefill={{ audience: 'kids' }}
-            journeyCourses={[]}
             onClose={() => {}}
             onSaved={() => {}}
           />,
@@ -173,13 +264,7 @@ describe('cadastro de curso', () => {
       const root2 = createRoot(container)
       await act(async () => {
         root2.render(
-          <CourseFormDialog
-            open
-            editing={curso}
-            journeyCourses={[]}
-            onClose={() => {}}
-            onSaved={() => {}}
-          />,
+          <CourseFormDialog open editing={curso} onClose={() => {}} onSaved={() => {}} />,
         )
       })
       expect(caixa().checked).toBe(true)

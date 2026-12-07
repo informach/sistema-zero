@@ -86,8 +86,6 @@ function capture(responder?: (method: string, url: string) => Response | null) {
     sent.push({ method, url, body: typeof init?.body === 'string' ? JSON.parse(init.body) : null })
     const custom = responder?.(method, url)
     if (custom) return custom
-    if (method === 'GET' && url.startsWith('/api/members/journey/'))
-      return Response.json({ policy: {} })
     if (method === 'GET') return Response.json({ items: [], total: 0, limit: 100, offset: 0 })
     return Response.json({ id: 'novo', title: 'Curso novo', slug: 'curso-novo' })
   }) as typeof fetch
@@ -119,15 +117,14 @@ const live = {
 
 describe('modalidade no formulário do curso', () => {
   test(
-    'curso novo nasce gravado, com a explicação de uma linha e a Jornada à vista',
+    'curso novo nasce gravado, com a explicação de uma linha e sem a Jornada',
     async () => {
-      capture()
+      const sent = capture()
       await mount(
         <CourseFormDialog
           open
           editing={null}
           prefill={{ audience: 'kids' }}
-          journeyCourses={[]}
           onClose={() => {}}
           onSaved={() => {}}
         />,
@@ -136,22 +133,24 @@ describe('modalidade no formulário do curso', () => {
       expect(document.body.textContent).toContain(
         'Ao vivo: os encontros acontecem em turmas e o curso só aparece em Oficinas.',
       )
-      expect(document.querySelector('#journey-slot') !== null).toBe(true)
+      // A Jornada saiu: nem o campo da posição, nem a consulta da política dela.
+      expect(document.querySelector('#journey-slot') === null).toBe(true)
+      expect(document.body.textContent?.includes('Jornada do Criador')).toBe(false)
+      expect(sent.some((call) => call.url.includes('/journey/'))).toBe(false)
       expect(document.querySelector('#csequentiallock') !== null).toBe(true)
     },
     UI_TIMEOUT,
   )
 
   test(
-    'ao vivo esconde a Jornada e vai ao servidor sem posição nem papel na Jornada',
+    'ao vivo esconde a trava das aulas e vai ao servidor sem posição nem papel na Jornada',
     async () => {
       const sent = capture()
       await mount(
         <CourseFormDialog
           open
           editing={null}
-          prefill={{ audience: 'kids', careerSlot: 3, level: 'iniciante', track: '2d' }}
-          journeyCourses={[]}
+          prefill={{ audience: 'kids' }}
           onClose={() => {}}
           onSaved={() => {}}
         />,
@@ -159,7 +158,6 @@ describe('modalidade no formulário do curso', () => {
       await act(async () =>
         choose(document.querySelector<HTMLSelectElement>('#cmodality')!, 'live'),
       )
-      expect(document.querySelector('#journey-slot') !== null).toBe(false)
       expect(document.querySelector('#csequentiallock') !== null).toBe(false)
       expect(document.querySelector('#cvideobeforeactivity') !== null).toBe(false)
       expect(document.querySelector('[aria-label="Linguagem das ferramentas"]')).not.toBeNull()
@@ -177,7 +175,9 @@ describe('modalidade no formulário do curso', () => {
       await settle()
       const post = sent.find((call) => call.method === 'POST')
       expect(post?.url).toBe('/api/members/courses')
-      expect(post?.body).toMatchObject({ modality: 'live', careerSlot: null, audience: 'kids' })
+      expect(post?.body).toMatchObject({ modality: 'live', audience: 'kids' })
+      // Curso novo nasce fora da Jornada no members: os campos dela não vão.
+      expect(post?.body).not.toHaveProperty('careerSlot')
       expect(post?.body).not.toHaveProperty('journeyRole')
       expect(post?.body).toHaveProperty('studioUnlockBlocks', ['sz_js_repeat'])
     },
@@ -209,7 +209,6 @@ describe('modalidade no formulário do curso', () => {
         <CourseFormDialog
           open
           editing={live as unknown as Editing}
-          journeyCourses={[]}
           onClose={() => {}}
           onSaved={() => {}}
         />,
@@ -237,12 +236,21 @@ describe('modalidade no formulário do curso', () => {
   )
 })
 
-describe('lista de cursos: selo, filtro e a Jornada só com gravados', () => {
+describe('lista de cursos: selo e filtro, sem a Jornada', () => {
   test(
-    'o selo "Ao vivo", o filtro repassado e o painel da Jornada sem o curso ao vivo',
+    'o selo "Ao vivo", o filtro repassado e nenhuma posição ou painel da Jornada',
     async () => {
       setPlatform('kids')
-      const recorded = { ...live, id: '2', slug: 'cade', title: 'Cadê', modality: 'recorded' }
+      // Curso antigo que ainda guarda posição na Jornada: a lista não mostra mais a posição.
+      const recorded = {
+        ...live,
+        id: '2',
+        slug: 'cade',
+        title: 'Cadê',
+        modality: 'recorded',
+        careerSlot: 1,
+        journeyRole: 'positioned',
+      }
       const sent = capture((method, url) => {
         if (method !== 'GET' || !url.startsWith('/api/members/courses')) return null
         const params = new URL(url, 'http://admin.local').searchParams
@@ -266,8 +274,15 @@ describe('lista de cursos: selo, filtro e a Jornada só com gravados', () => {
       )
       expect(liveRow?.textContent).toContain('Ao vivo')
       expect(liveRow?.textContent).toContain('As turmas ficam em')
-      // A Jornada pede só gravados.
-      expect(sent.some((call) => call.url.includes('audience=kids&modality=recorded'))).toBe(true)
+      const recordedRow = [...view.querySelectorAll('tr')].find((row) =>
+        row.textContent?.includes('Cadê'),
+      )
+      expect(recordedRow?.textContent?.includes('posição')).toBe(false)
+      expect(recordedRow?.textContent?.includes('Curso de entrada')).toBe(false)
+      // A Jornada saiu da lista: sem o painel, sem a política e sem a varredura dos gravados.
+      expect(view.textContent?.includes('Jornada do Criador')).toBe(false)
+      expect(sent.some((call) => call.url.includes('/journey/'))).toBe(false)
+      expect(sent.some((call) => call.url.includes('modality=recorded&learner=child'))).toBe(false)
       await act(async () =>
         choose(view.querySelector<HTMLSelectElement>('select[aria-label="Modalidade"]')!, 'live'),
       )
