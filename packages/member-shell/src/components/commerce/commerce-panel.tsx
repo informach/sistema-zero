@@ -82,7 +82,7 @@ export function CommercePanel({
   onUpdated?: () => void
   /** Fecha a janela (os botões "Fechar" do Pix e do "Pronto"). */
   onClose?: () => void
-  /** O botão que abriu a compra (`pais-inicio`, `pais-curso-fechado`...). O BFF confere. */
+  /** O botão que abriu a compra (`inicio`, `curso-fechado`...). O BFF confere. */
   place?: string
   imageUrl?: string
   next?: CommerceNextStep

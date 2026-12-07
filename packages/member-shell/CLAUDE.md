@@ -841,14 +841,11 @@ sob demanda (`molda-loader.ts`: three e a oficina só baixam com o bloco na tela
 Contrato: `docs/familias-e-escolas/contratos/lote-15-planos.md` (seções 4, 6, 8.9, 9 e 11.3). Só a
 área dos pais do Kids: no app adulto as origens novas e as rotas respondem 404. Quem cota, trava e
 recusa é o funil (`plan-options`, `plan-change` e as guardas das origens); aqui só se repassa.
-- **Mini checkout (`routes/commerce.ts`):** origens `{kind: 'family-plan', offerRef, changeId?}`
-  (a oferta precisa ser do grupo, `familyPlanGroupOf`) e `{kind: 'extra-profile', slot}` (a oferta é
-  sempre `EXTRA_PROFILE_OFFER_SLUG` com o SKU do perfil extra). As duas entram ANTES do último ramo
-  do `originConfig` (que lê `origin.offerRef` de promoção) e marcam `planos: true`: sem alternador
-  (`offerRef` diferente no corpo = 404), sem `plans` e SEM a elegibilidade local (o "já tem" e o
-  grupo de planos são do funil). Lugar `pais-planos` (`COMMERCE_PLACES.kids.planos`), só dessas
-  origens (pedido em outra origem é ignorado). Com a origem no adulto, 404
-  antes até do `recover`. O `planChange` do funil e os erros novos (9.3) passam como vieram.
+- **Mini checkout (`routes/commerce.ts`):** ⚠️ desde a camada 3b do corte (07/12/2026) as origens
+  `family-plan` e `extra-profile` (e o lugar `pais-planos`) saíram do BFF: a tela Planos era só do
+  Kids. Continuam no contrato do core e no funil, mas o BFF as recusa com 404 antes até do
+  `recover`, como a `institution-enrollment` (`isSellableOrigin`). `lib/family-plans.ts` ficou só
+  com `readPlanChange` (o `planChange` que o funil ainda devolve) e `upstreamError`.
   `commerceActorOf(user, audience)` (exportado) monta a conta que o funil recebe.
 - **Painel (`commerce-panel.tsx`, `purchase-form.tsx`):** `PurchaseView.planChange?`
   (`FamilyPlanCheckoutChange`, lido por `readPlanChange` de `lib/family-plans.ts`). Com ele o
@@ -1145,11 +1142,12 @@ Canvas `pais-checkout` (assinatura) e `pais-checkout-curso` (curso). Tudo em
   compra usa `bodyClassName="p-0"` (prop nova do `Dialog` do ui) e 900px.
 - **BFF (`routes/commerce.ts`)**: origem nova `{kind:'offer', offerRef}` (só a principal do produto,
   lida em `/catalog/products/by-sku/:sku`, ou oferta `content.pageSellable`; catálogo fora = 503);
-  `place` ao lado da origem, conferido em `COMMERCE_PLACES` (`pais-inicio|pais-cursos|
-  pais-curso-fechado`; adulto sem o `pais-`; aula = `aula`) e repassado ao funil; `offerRef` no corpo
+  `place` ao lado da origem, conferido em `COMMERCE_PLACES` (`inicio|cursos|curso-fechado`; aula =
+  `aula`; os `pais-*` do Kids saíram na camada 3b) e repassado ao funil; `offerRef` no corpo
   troca de plano só para a irmã do alternador (`siblingOffers`, mesmo produto); `inspect` devolve
   `plans`; ação `quote` vai ao funil (o BFF nunca cota no catálogo). As promoções trazem `offer` e
-  `plans`, e o destaque padrão da Comunidade Kids usa a copy do Canvas e `/ilustra/criando.webp`.
+  `plans`. O destaque padrão da Comunidade usa o nome da oferta (a copy do Kids saiu com a área dos
+  pais).
 - Testes: `tests/commerce-purchase-form.test.tsx`, `tests/commerce-routes.test.ts` (seção Lote 5) e
   a fixture `tests/fixtures/commerce-card.fixture.tsx` (destaque, curso, Pix, Pronto).
 - **Revisão do Lote 5 (25/11/2026):**

@@ -404,8 +404,25 @@ Os testes afetados passaram aqui, inclusive o de banco (Postgres real).
   suporte nos consentimentos recusa qualquer `x-auth-kids-*`), do member-shell (BFF, sessão do
   responsável, preparo do aparelho, download para pais; apagados `routes/family-plans.ts`,
   `server/family-plans.ts` e `routes/guardian-signup.ts`) e do app Kids.
-- **Falta (camada 3b):** o ator `parent_account` e o `sessionKind 'parent'` no Core
-  (`learning-identity`), os ramos `x-auth-kids-context: parent` nos serviços (members, arquipelago-api),
-  o comércio do público `kids` no member-shell (lugares `pais-*`, origens `family-plan`/`extra-profile`),
-  as rotas de aparelho (`studyGrants`/`studyForget`) e do OpenRouter que só funcionam no Família, e o
-  onboarding `parent` vestigial do Kids. Tudo isso é código que o Gateway não alcança mais.
+- **Camada 3b (07/12/2026), o código que o Gateway não alcançava mais:**
+  - **Core:** sem o ator `parent_account` (`LearningCourseDeliveryActor` = perfil ou conta regular)
+    e sem o `sessionKind 'parent'` da leitura própria. As origens `own_parent_*` ficam só para ler
+    as linhas antigas de `subject_domain_origins`.
+  - **members:** sem `parentSessionId`, o ator `own_parent` das criações de aula,
+    `OwnParentLessonCreationOrigin`, `OwnParentLearningContext` e o `sessionKind 'parent'`. O header
+    `x-auth-kids-context: parent` é recusado como contexto desconhecido. A porta
+    `OwnParentSessionAuthority` fica: o Auth a responde com a sessão regular do responsável.
+  - **arquipelago-api:** o responsável só pela sessão regular. Efeito: o suporte não lê mais as
+    permissões e o tempo da família (o portador regular recusa suporte).
+  - **member-shell:**
+    - o BFF de comércio recusa `family-plan`/`extra-profile` (404, como `institution-enrollment`);
+    - os lugares `pais-*`, os endereços `/pais/*` e a copy do Kids saíram;
+    - `lib/family-plans.ts` ficou só com o que o checkout ainda lê;
+    - o OpenRouter, sem caminho, usa os do Família.
+
+    As rotas de aparelho (`studyGrants`/`studyForget`) já eram só do Família, e o Kids não as monta.
+  - **Kids:** a telemetria do onboarding aceita só as ações e os passos da criança. O
+    `parent-guide.tsx` virou `guide-ui.tsx`, sem `onSkip` nem `GuideTargetItem`.
+  - **Fica (contrato e histórico):** as origens `family-plan`/`extra-profile` no core e no funil, e
+    os lugares `pais-*` na leitura da Origem das vendas do Admin. Ficam também os testes de hub,
+    institutions, helpdesk e Auth que mandam `parent` para conferir a recusa.
