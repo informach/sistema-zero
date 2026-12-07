@@ -4,6 +4,7 @@ import {
   Blocks,
   Box,
   CalendarDays,
+  ChartColumn,
   CircleHelp,
   CircleUserRound,
   Home,
@@ -17,7 +18,6 @@ import {
   Route,
   Sparkles,
   TreePalm,
-  Trophy,
   UserRound,
   Users,
 } from 'lucide-react'
@@ -110,13 +110,15 @@ export const NAV_ITEMS: NavItem[] = [
       { href: '/comunidade', label: 'Nossa turma', icon: Users },
       { href: '/mural-dos-criadores', label: 'Mural dos Criadores', icon: Sparkles },
       { href: '/clube-dos-criadores', label: 'Clube dos Criadores', icon: MessagesSquare },
-      { href: '/ranking', label: 'Ranking', icon: Trophy },
     ],
     // O perfil de OUTRA criança (`/crianca/<id>`) chega do Mural, do Clube e do Ranking.
     // Os Recados ficam fora dos filhos de propósito: já têm o sino no rodapé do menu.
     inner: ['/recados', '/crianca'],
     backLabel: 'Voltar à Comunidade',
   },
+  // Trilhas por faixa (U1, prancha GK-Ranking): o Ranking virou item do menu, entre Comunidade e Meu
+  // espaço. Some quando o ranking está desligado para a criança (`visibleNavItems`).
+  { href: '/ranking', label: 'Ranking', icon: ChartColumn, backLabel: 'Voltar ao ranking' },
   {
     href: '/perfil',
     label: 'Meu espaço',
@@ -132,9 +134,20 @@ export const NAV_ITEMS: NavItem[] = [
 
 export const MOBILE_NAV_ITEMS = NAV_ITEMS.filter((item) => !item.desktopOnly)
 
-/** O serviço do jogo decide se este perfil pode ver a entrada. */
-export function visibleNavItems(items: NavItem[], arquipelagoLiberado: boolean): NavItem[] {
-  return items.filter((item) => item.href !== '/arquipelago' || arquipelagoLiberado)
+/**
+ * As entradas que dependem de quem está na sessão: o serviço do jogo decide o Arquipélago, e o
+ * Ranking some quando o ranking está desligado para a criança (a escolha dos pais, o padrão da
+ * faixa ou fora do acesso da conta; ver `rankingShownFor`).
+ */
+export function visibleNavItems(
+  items: NavItem[],
+  { arquipelagoLiberado, rankingShown }: { arquipelagoLiberado: boolean; rankingShown: boolean },
+): NavItem[] {
+  return items.filter(
+    (item) =>
+      (item.href !== '/arquipelago' || arquipelagoLiberado) &&
+      (item.href !== '/ranking' || rankingShown),
+  )
 }
 
 /**

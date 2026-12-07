@@ -1,3 +1,4 @@
+import { parentRankingShown } from '@sistemazero/core/parent-controls'
 import type { GamificationMeView } from '@/lib/types'
 
 /**
@@ -17,4 +18,23 @@ export function profileMenuSubtitle(
   const xpLabel = `${gamification.xp} XP`
   const position = gamification.ranking?.position
   return position ? `${position}º no ranking · ${xpLabel}` : xpLabel
+}
+
+/**
+ * Trilhas por faixa (G1 e U1): o ranking está ligado para a criança? É a régua do item Ranking do
+ * menu e do "Meu perfil":
+ * - fora do acesso da conta (`rankingNotInPlan`) → não;
+ * - a escolha dos pais, ou o padrão da faixa quando eles não escolheram (desligado na Faísca);
+ * - a faixa que não respondeu, sem escolha dos pais, é placar em pausa e não "desligado": o item
+ *   fica, e a página diz que está em pausa.
+ * Sem gamificação (a leitura falhou) o item fica: um soluço de rede não encolhe o menu.
+ */
+export function rankingShownFor(gamification: GamificationMeView | null): boolean {
+  if (!gamification) return true
+  if (gamification.rankingNotInPlan) return false
+  const controls = gamification.parentControls
+  if (!controls) return true
+  const band = gamification.ageBand?.band ?? null
+  if (controls.ranking == null && band === null && gamification.ageBand?.stale) return true
+  return parentRankingShown(controls, band)
 }

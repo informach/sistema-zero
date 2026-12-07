@@ -96,6 +96,20 @@ export function mainTrack(view: LearnerTracksView): LearnerTrackView | null {
   )
 }
 
+/**
+ * As trilhas que a criança completou (as da faixa, as das faixas anteriores e as livres), uma vez
+ * cada: os selos do perfil e o número "trilhas completas". A régua é a da barra (feitos de total),
+ * a mesma do servidor para o prêmio da trilha completa.
+ */
+export function completedTracks(view: LearnerTracksView): LearnerTrackView[] {
+  const seen = new Set<string>()
+  return [...view.official, ...view.review, ...view.free].filter((track) => {
+    if (track.total === 0 || track.done < track.total || seen.has(track.id)) return false
+    seen.add(track.id)
+    return true
+  })
+}
+
 export interface ChallengeGroup {
   readonly trackId: string
   readonly trackName: string

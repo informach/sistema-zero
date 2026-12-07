@@ -22,12 +22,15 @@ import { PlatformRenovationNotice } from '@/components/kids/platform-renovation-
 import { SessionBoundary } from '@/components/kids/session-boundary'
 import { UsageChrome } from '@/components/kids/usage-chrome'
 import { actorLabel } from '@/lib/act'
+import { bandName } from '@/lib/band-tracks'
 import { getEnv } from '@/lib/env'
+import { rankingShownFor } from '@/lib/gamification-label'
 import { getMeReadonly } from '@/server/auth'
 import { getCreativeTools } from '@/server/creative-tools'
 import { familiaHref } from '@/server/familia-url'
 import { getMyWallsReadonly } from '@/server/hub'
 import {
+  ageBandsReadonly,
   checkMoldaAccessReadonly,
   checkStudioAccessReadonly,
   getAvatarReadonly,
@@ -53,10 +56,12 @@ async function loadChrome(session: Session) {
   const isProfile = Boolean(profileName)
   // A FOTO do avatar 3D só vale em sessão de PERFIL (a criança); na sessão da CONTA
   // (pais) cai na foto/iniciais. Best-effort (401/erro → null → personagem padrão).
-  const [me, gam, avatar] = await Promise.all([
+  const [me, gam, avatar, catalog] = await Promise.all([
     getMeReadonly(),
     getGamificationReadonly({ withRanking: true }),
     isProfile ? getAvatarReadonly() : Promise.resolve(null),
+    // Os nomes das faixas (editáveis no admin), para o cartão do menu.
+    isProfile ? ageBandsReadonly().catch(() => null) : Promise.resolve(null),
   ])
   const avatarUrl = me.status === 200 ? (me.body?.user?.avatarUrl ?? null) : null
   const gamification = gam.status === 200 ? (gam.body ?? null) : null
@@ -68,7 +73,9 @@ async function loadChrome(session: Session) {
     lastName: profileName ? '' : session.lastName,
     avatarUrl: profileName ? null : avatarUrl,
   }
-  return { user, gamification, avatarPhotoUrl }
+  const band = gamification?.ageBand?.band ?? null
+  const bandLabel = isProfile && band ? bandName(band, catalog) : null
+  return { user, gamification, avatarPhotoUrl, bandLabel }
 }
 
 /**
@@ -101,7 +108,7 @@ const jogoLiberado = cache(async (): Promise<boolean> => {
 })
 
 async function SidebarChrome({ session }: { session: Session }) {
-  const [{ user, gamification, avatarPhotoUrl }, tools, arquipelagoLiberado, walls] =
+  const [{ user, gamification, avatarPhotoUrl, bandLabel }, tools, arquipelagoLiberado, walls] =
     await Promise.all([loadChrome(session), menuTools(), jogoLiberado(), getMyWallsReadonly()])
   return (
     <AppSidebar
@@ -112,6 +119,7 @@ async function SidebarChrome({ session }: { session: Session }) {
       arquipelagoLiberado={arquipelagoLiberado}
       walls={navWallsOf(walls)}
       parentAreaHref={parentAreaHref()}
+      bandLabel={bandLabel}
     />
   )
 }
@@ -122,28 +130,33 @@ function parentAreaHref(): string {
 }
 
 async function TabbarChrome() {
-  const [tools, arquipelagoLiberado, walls] = await Promise.all([
+  const [tools, arquipelagoLiberado, walls, gam] = await Promise.all([
     menuTools(),
     jogoLiberado(),
     getMyWallsReadonly(),
+    // A mesma leitura da chrome (deduplicada por request): decide a aba do Ranking.
+    getGamificationReadonly({ withRanking: true }),
   ])
+  const gamification = gam.status === 200 ? (gam.body ?? null) : null
   return (
     <MobileTabbar
       tools={tools}
       arquipelagoLiberado={arquipelagoLiberado}
+      rankingShown={rankingShownFor(gamification)}
       walls={navWallsOf(walls)}
     />
   )
 }
 
 async function TopbarChrome({ session }: { session: Session }) {
-  const { user, gamification, avatarPhotoUrl } = await loadChrome(session)
+  const { user, gamification, avatarPhotoUrl, bandLabel } = await loadChrome(session)
   return (
     <MobileTopbar
       user={user}
       gamification={gamification}
       avatarPhotoUrl={avatarPhotoUrl}
       parentAreaHref={parentAreaHref()}
+      bandLabel={bandLabel}
     />
   )
 }

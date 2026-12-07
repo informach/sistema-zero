@@ -10,13 +10,11 @@ import { createPortal } from 'react-dom'
 import { toast } from 'sonner'
 import { cn } from '@/lib/cn'
 import { profileMenuSubtitle } from '@/lib/gamification-label'
-import { levelInfo } from '@/lib/level-info'
 import { endRenovationVisits } from '@/lib/platform-renovation-visit'
 import { leaveStudy, studyRequest } from '@/lib/study-access-client'
 import type { GamificationMeView, SessionUserWithAvatar } from '@/lib/types'
 import { getUserDisplayName } from '@/lib/user-display'
 import { AvatarWithAura } from './avatar-with-aura'
-import { LevelBadge } from './level-badge'
 
 /**
  * As iniciais do responsável (sessão da CONTA, sem foto) no `UserAvatar` do member-shell são
@@ -39,8 +37,8 @@ const AVATAR_SOBRE_O_ESCURO = '[&>span]:bg-primary [&>span]:text-primary-foregro
  * Duas roupas do MESMO botão, as duas sobre a âncora escura do Pen:
  *  - `avatar` (top bar do celular): só o círculo, abre para baixo;
  *  - `card` (rodapé do menu, telas-modelo de 11/09/2026): o cartão INTEIRO, em branco a
- *    8%, é o botão, com o avatar, o nome e o nível de verdade (`LEVEL_INFO`, nunca o
- *    rótulo da imagem), e o menu abre para cima, na largura do cartão.
+ *    8%, é o botão, com o avatar, o nome e a faixa (trilhas por faixa, U1), e o menu abre
+ *    para cima, na largura do cartão.
  */
 export function UserMenu({
   user,
@@ -49,6 +47,7 @@ export function UserMenu({
   direction = 'down',
   variant = 'avatar',
   parentAreaHref = '/login/responsavel',
+  bandLabel = null,
 }: {
   user: SessionUserWithAvatar
   gamification?: GamificationMeView | null
@@ -62,6 +61,8 @@ export function UserMenu({
    * ele, `/login/responsavel`, que explica onde fica.
    */
   parentAreaHref?: string
+  /** Trilhas por faixa (U1): o nome da faixa da criança, embaixo do nome (no lugar do posto). */
+  bandLabel?: string | null
 }) {
   const [open, setOpen] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -109,18 +110,12 @@ export function UserMenu({
   // troca nome/foto pelo perfil ativo). O subtítulo mostra ranking/XP (não o e-mail).
   const isProfile = Boolean(user.activeProfile)
   const subtitle = profileMenuSubtitle(gamification, isProfile)
-  const levelSlug = gamification?.level?.slug
   const displayName = user.firstName || 'Criador(a)'
   const card = variant === 'card'
 
   const avatar = (size: 'sm' | 'md') =>
     isProfile ? (
-      <AvatarWithAura
-        photoUrl={avatarPhotoUrl}
-        name={displayName}
-        levelSlug={levelSlug}
-        size={size}
-      />
+      <AvatarWithAura photoUrl={avatarPhotoUrl} name={displayName} size={size} />
     ) : (
       <UserAvatar
         avatarUrl={user.avatarUrl}
@@ -139,7 +134,7 @@ export function UserMenu({
           onClick={() => setOpen((v) => !v)}
           aria-haspopup="menu"
           aria-expanded={open}
-          // O cartão do rodapé do menu escuro do Pen: branco a 8%, nome em branco e o nível
+          // O cartão do rodapé do menu escuro do Pen: branco a 8%, nome em branco e a faixa
           // no cinza do menu.
           className="flex h-16 w-full items-center gap-3 rounded-2xl bg-(--menu-vidro) px-3 text-left text-white transition-colors hover:bg-white/12 focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
         >
@@ -151,7 +146,6 @@ export function UserMenu({
               <AvatarWithAura
                 photoUrl={avatarPhotoUrl}
                 name={displayName}
-                levelSlug={levelSlug}
                 size="sm"
                 className="size-10"
               />
@@ -163,9 +157,9 @@ export function UserMenu({
             <span className="block truncate font-extrabold text-[0.9375rem] leading-tight">
               {displayName}
             </span>
-            {isProfile && levelSlug ? (
+            {isProfile && bandLabel ? (
               <span className="mt-0.5 block truncate text-(--menu-icone) text-[0.8125rem]">
-                {levelInfo(levelSlug).label}
+                {bandLabel}
               </span>
             ) : subtitle ? (
               <span className="mt-0.5 block truncate text-(--menu-icone) text-[0.8125rem]">
@@ -204,7 +198,9 @@ export function UserMenu({
               <p className="truncate font-semibold text-sm">
                 {getUserDisplayName(user.firstName, user.lastName, user.email)}
               </p>
-              {isProfile ? <LevelBadge levelSlug={levelSlug} size="sm" className="mt-1" /> : null}
+              {isProfile && bandLabel ? (
+                <p className="mt-1 truncate font-bold text-xs">Faixa {bandLabel}</p>
+              ) : null}
               {subtitle ? (
                 <p className="mt-1 truncate text-muted-foreground text-xs">{subtitle}</p>
               ) : null}

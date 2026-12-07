@@ -11,7 +11,6 @@ describe('backToSection', () => {
   const casos: Array<[string, string, string]> = [
     ['/mural-dos-criadores', '/comunidade', 'Voltar à Comunidade'],
     ['/clube-dos-criadores', '/comunidade', 'Voltar à Comunidade'],
-    ['/ranking', '/comunidade', 'Voltar à Comunidade'],
     ['/recados', '/comunidade', 'Voltar à Comunidade'],
     ['/recados/conversa-1', '/comunidade', 'Voltar à Comunidade'],
     ['/crianca/perfil-1', '/comunidade', 'Voltar à Comunidade'],
@@ -47,7 +46,7 @@ describe('backToSection', () => {
     // O Início não tem páginas internas (a raiz só casa exata), então fica de fora.
     const secoes = NAV_ITEMS.filter((item) => item.href !== '/')
     // Lote K: Atividades (K7) entrou depois de Trilhas (antes Cursos) e Oficinas.
-    expect(secoes.length).toBe(7) // Trilhas, Oficinas, Atividades, Arquipélago, Criar, Comunidade, Meu espaço
+    expect(secoes.length).toBe(8) // Trilhas, Oficinas, Atividades, Arquipélago, Criar, Comunidade, Ranking, Meu espaço
     for (const item of secoes) {
       expect(backToSection(`${item.href}/interna`)).toEqual({
         href: item.href,
@@ -62,11 +61,9 @@ describe('backToSection', () => {
     // e a volta continuaria errada, em silêncio.
     const porHref = new Map(NAV_ITEMS.map((item) => [item.href, navMatch(item)]))
     expect(porHref.get('/criar')).toEqual(['/estudio', '/pinta', '/pensa', '/molda'])
-    expect(porHref.get('/comunidade')).toEqual([
-      '/mural-dos-criadores',
-      '/clube-dos-criadores',
-      '/ranking',
-    ])
+    expect(porHref.get('/comunidade')).toEqual(['/mural-dos-criadores', '/clube-dos-criadores'])
+    // O Ranking virou item do menu (trilhas por faixa, U1): é a página da própria parte, sem seta.
+    expect(backToSection('/ranking')).toBeNull()
     expect(porHref.get('/perfil')).toEqual(['/meu-avatar', '/quarto'])
     // A página da própria seção é um FILHO (o clique no grupo abre em vez de navegar),
     // mas não pode entrar no `match`: ela já acende pelo `href`.

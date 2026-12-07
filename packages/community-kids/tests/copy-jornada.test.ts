@@ -68,6 +68,7 @@ describe('o menu: Trilhas ao lado de Criar', () => {
       'Arquipélago',
       'Criar',
       'Comunidade',
+      'Ranking',
       'Meu espaço',
     ])
     expect(NAV_ITEMS.find((item) => item.label === 'Trilhas')?.href).toBe('/trilhas')

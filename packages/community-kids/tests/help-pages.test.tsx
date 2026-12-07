@@ -53,9 +53,7 @@ describe('HelpToolNotice: aviso factual, sem oferta', () => {
   })
 
   it('não promete posto futuro quando a política não o oferece', () => {
-    const { container } = render(
-      <HelpToolNotice tool="pensa" state="band-locked" opensAt={null} />,
-    )
+    const { container } = render(<HelpToolNotice tool="pensa" state="band-locked" opensAt={null} />)
     expect(container.textContent).toContain('ainda não está liberado neste perfil')
     expect(container.textContent).not.toContain('mais adiante')
     expect(screen.queryByRole('link')).toBeNull()

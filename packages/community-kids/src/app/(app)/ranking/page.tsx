@@ -5,9 +5,11 @@ import { redirect } from 'next/navigation'
 import { FocusRefresh } from '@/components/kids/focus-refresh'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import { backToSection } from '@/components/kids/nav'
+import { bandName } from '@/lib/band-tracks'
 import { canOpenFreeStudio } from '@/lib/studio-cta'
 import type { LeagueMeView, RankingLeaderboardView } from '@/lib/types'
 import {
+  ageBandsReadonly,
   checkStudioAccessReadonly,
   getGamificationReadonly,
   getLeagueReadonly,
@@ -24,7 +26,7 @@ export default async function RankingPage() {
   if (!session) redirect('/login')
   if (!session.activeProfile) redirect('/perfis')
 
-  const [rankingRes, leagueRes, studioRes, gamRes, unlocksRes] = await Promise.all([
+  const [rankingRes, leagueRes, studioRes, gamRes, unlocksRes, catalog] = await Promise.all([
     getRankingReadonly({ limit: 20 }).catch(() => null),
     getLeagueReadonly().catch(() => null),
     // O jogo publicado no Mural só aparece como fonte de XP para quem abre o Estúdio
@@ -34,6 +36,7 @@ export default async function RankingPage() {
     checkStudioAccessReadonly().catch(() => null),
     getGamificationReadonly({ withRanking: true }).catch(() => null),
     getStudioUnlocksReadonly().catch(() => null),
+    ageBandsReadonly().catch(() => null),
   ])
   // Lote 12: "fora do acesso desta conta" e "os pais desligaram o ranking" são recados neutros,
   // não "Placar em pausa".
@@ -41,9 +44,14 @@ export default async function RankingPage() {
   const leagueRead = readScoreboard<LeagueMeView>(leagueRes)
   const ranking = rankingRead.state === 'ok' ? rankingRead.data : null
   const league = leagueRead.state === 'ok' ? leagueRead.data : null
+  // Trilhas por faixa (G1): o placar é o da faixa de quem vê; o mês é o do ranking lido.
+  const gamification = gamRes?.status === 200 ? gamRes.body : null
+  const band = ranking?.band ?? league?.band ?? gamification?.ageBand?.band ?? null
+  const bandLabel = band ? bandName(band, catalog) : null
+  const month = monthName(ranking?.monthKey)
   const canPublish = canOpenFreeStudio(
     studioRes?.status === 200 && studioRes.body?.access?.['estudio-completo'] === true,
-    learnerTools(gamRes?.status === 200 ? gamRes.body : null),
+    learnerTools(gamification),
     unlocksRes,
   )
 
@@ -56,10 +64,10 @@ export default async function RankingPage() {
         header={
           <KidsPageHeader
             back={backToSection('/ranking')}
-            eyebrow="Placar da comunidade"
+            eyebrow={bandLabel ? `Placar da faixa ${bandLabel}` : 'Placar da sua faixa'}
             eyebrowIcon={Trophy}
             title="Ranking dos Criadores"
-            subtitle="O ranking é do mês, com as crianças da sua faixa. Na sua liga, a disputa recomeça toda semana."
+            subtitle={`No ranking do mês vale o XP de ${month ?? 'cada mês'}. Na sua liga, a disputa recomeça toda semana. Você disputa com quem também está na ${bandLabel ? `faixa ${bandLabel}` : 'sua faixa'}.`}
           />
         }
         initialRanking={ranking}
@@ -70,7 +78,16 @@ export default async function RankingPage() {
           rankingRead.state === 'hidden-by-parent' || leagueRead.state === 'hidden-by-parent'
         }
         canPublish={canPublish}
+        bandLabel={bandLabel}
       />
     </>
   )
+}
+
+/** O nome do mês do ranking (`m:2026-12` → "dezembro"); `null` sem a chave ou fora do formato. */
+function monthName(monthKey: string | undefined): string | null {
+  const match = /^m:(d{4})-(d{2})$/.exec(monthKey ?? '')
+  if (!match) return null
+  const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, 15))
+  return new Intl.DateTimeFormat('pt-BR', { month: 'long', timeZone: 'UTC' }).format(date)
 }

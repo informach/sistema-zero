@@ -48,7 +48,6 @@ export function AuthorBadge({
       <AvatarWithAura
         photoUrl={item.authorAvatarUrl}
         name={item.authorDisplayName ?? null}
-        levelSlug={item.authorLevel ?? undefined}
         size="sm"
         label={`Avatar de ${label}`}
       />

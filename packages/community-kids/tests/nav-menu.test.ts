@@ -44,7 +44,6 @@ describe('o que o menu oferece', () => {
       'Nossa turma',
       'Mural dos Criadores',
       'Clube dos Criadores',
-      'Ranking',
     ])
   })
 

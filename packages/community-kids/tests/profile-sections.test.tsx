@@ -1,16 +1,20 @@
-import { describe, expect, test } from 'bun:test'
-import { initialKidsJourneyPolicy, projectKidsJourney } from '@sistemazero/core/journey'
-import { render, screen } from '@testing-library/react'
+import { afterEach, describe, expect, test } from 'bun:test'
+import type { LearnerTracksView, LearnerTrackView } from '@sistemazero/core/band-tracks'
+import { DEFAULT_PARENT_CONTROLS } from '@sistemazero/core/parent-controls'
+import { cleanup, render, screen } from '@testing-library/react'
 import { BadgeShowcase } from '../src/components/kids/badge-showcase'
 import { BADGE_INFO, badgeTone } from '../src/components/kids/badges'
-import { JourneyTimeline } from '../src/components/kids/journey-timeline'
+import { bandSteps, MyBands } from '../src/components/kids/my-bands'
+import { completedTracks } from '../src/lib/band-tracks'
 import type { GamificationMeView } from '../src/lib/types'
 
 /**
- * As partes do Meu perfil no desenho das telas-modelo (11/09/2026). O que se prova aqui é o
- * que o desenho promete à criança: onde ela está, qual é o próximo passo, e quais
- * conquistas já são dela.
+ * As partes do Meu perfil (pranchas Kids-Perfil e GK-Perfil das propostas de 06/12/2026). O que se
+ * prova aqui é o que o desenho promete à criança: em que faixa ela está, o que já fez nas
+ * anteriores, o que já fez da próxima, e quais conquistas já são dela.
  */
+
+afterEach(cleanup)
 
 const conquistadas: Record<string, string> = {
   'first-lesson': '2026-10-02T12:00:00Z',
@@ -20,79 +24,130 @@ const conquistadas: Record<string, string> = {
 
 function gamificacao(): GamificationMeView {
   return {
-    kidsJourney: projectKidsJourney({
-      policy: initialKidsJourneyPolicy(),
-      policyVersion: 1,
-      catalog: [
-        {
-          id: '00000000-0000-4000-8000-000000000001',
-          audience: 'kids',
-          modality: 'recorded',
-          status: 'published',
-          graduationOnly: false,
-          tier: 'primeiros-passos-2d',
-          slot: 1,
-          journeyRole: 'positioned',
-          hasShowcaseBlock: true,
-        },
-      ],
-      milestones: [],
-      earned: {
-        level: 'noob',
-        capabilities: [],
-        courseAccess: { entry: [], expanded: [], reward: [] },
-      },
-    }),
     xp: 565,
     streak: { current: 10, best: 10, activeToday: true },
     badges: Object.keys(BADGE_INFO).map((slug) => ({
       slug,
       unlockedAt: conquistadas[slug] ?? null,
     })),
-    level: {
-      slug: 'noob',
-      next: 'coder',
-      remaining: {
-        any: 0,
-        'primeiros-passos-2d': 1,
-        'iniciante-2d': 0,
-        'iniciante-3d': 0,
-        'intermediario-2d': 0,
-        'intermediario-3d': 0,
-        'avancado-2d': 0,
-        'avancado-3d': 0,
-      },
-    },
+    level: null,
   }
 }
 
-describe('Minha jornada', () => {
-  test('marca o posto atual e só o seguinte como "Próximo nível"', () => {
-    // A seed publicada e o curso de entrada conhecido oferecem o próximo posto.
-    render(<JourneyTimeline gamification={gamificacao()} />)
-    expect(screen.getAllByText('Você está aqui')).toHaveLength(1)
-    expect(screen.getAllByText('Próximo nível')).toHaveLength(1)
-    // O nome do posto sai do LEVEL_INFO, nunca da tela-modelo.
-    expect(screen.getByText('Faísca')).toBeTruthy()
-    expect(screen.getByText('Construtor(a)')).toBeTruthy()
+function trilha(over: Partial<LearnerTrackView>): LearnerTrackView {
+  return {
+    id: 'trilha',
+    name: 'Criação de Jogos · Faísca',
+    objective: '',
+    areaSlug: 'criacao-de-jogos',
+    ageBand: 'faisca',
+    goals: [],
+    items: [],
+    done: 0,
+    total: 4,
+    ...over,
+  }
+}
+
+const VIEW: LearnerTracksView = {
+  band: { band: 'explorador', source: 'age', classEndsOn: null, stale: false },
+  official: [
+    trilha({
+      id: 'jogos-e',
+      name: 'Criação de Jogos · Explorador',
+      ageBand: 'explorador',
+      done: 2,
+    }),
+    trilha({ id: 'arte-e', name: 'Arte · Explorador', areaSlug: 'arte', ageBand: 'explorador' }),
+  ],
+  challenges: {
+    band: 'construtor',
+    items: [
+      {
+        kind: 'course',
+        id: 'c1',
+        slug: 'c1',
+        title: 'Desafio',
+        subtitle: null,
+        coverImageUrl: null,
+        ageBand: 'construtor',
+        done: true,
+        lessons: { done: 3, total: 3 },
+        activity: null,
+        trackId: 'jogos-c',
+        trackName: 'Criação de Jogos · Construtor',
+        trackAreaSlug: 'criacao-de-jogos',
+      },
+    ],
+  },
+  free: [],
+  allAges: [],
+  review: [
+    trilha({ id: 'jogos-f', done: 4 }),
+    trilha({ id: 'arte-f', name: 'Arte · Faísca', areaSlug: 'arte', done: 4 }),
+    trilha({ id: 'mat-f', name: 'Matemática · Faísca', areaSlug: 'matematica', done: 1 }),
+  ],
+}
+
+describe('Minhas faixas', () => {
+  test('as anteriores com as trilhas completas, a de agora e a próxima com os desafios feitos', () => {
+    expect(bandSteps(VIEW)).toEqual([
+      { band: 'faisca', state: 'past', line: '2 trilhas completas' },
+      { band: 'explorador', state: 'current', line: 'Você está aqui · 1 trilha começada' },
+      { band: 'construtor', state: 'next', line: 'A próxima faixa · 1 desafio dela feito' },
+    ])
   })
 
-  test('feitos universais e bônus dos apps em grupos separados', () => {
-    render(<JourneyTimeline gamification={gamificacao()} />)
-    expect(screen.getByText('Meus feitos')).toBeTruthy()
-    expect(screen.getByText('Bônus dos apps criativos')).toBeTruthy()
-    expect(screen.getByText('Semana em chamas')).toBeTruthy()
-    expect(screen.getByText('Ideia brilhante')).toBeTruthy()
+  test('sem faixa (sem data de nascimento), a parte some', () => {
+    const { container } = render(
+      <MyBands view={{ ...VIEW, band: { ...VIEW.band, band: null } }} catalog={null} />,
+    )
+    expect(container.textContent).toBe('')
+  })
+
+  test('a de agora é marcada como o passo atual', () => {
+    render(<MyBands view={VIEW} catalog={null} />)
+    const atual = screen.getByText('Explorador').closest('li')
+    expect(atual?.getAttribute('aria-current')).toBe('step')
   })
 })
 
 describe('Minhas conquistas', () => {
-  test('mostra o catálogo inteiro e data só nas conquistadas', () => {
-    render(<BadgeShowcase gamification={gamificacao()} />)
-    expect(screen.getAllByRole('listitem')).toHaveLength(Object.keys(BADGE_INFO).length)
+  test('os selos das trilhas completas e as medalhas ganhas, com as duas próximas apagadas', () => {
+    render(<BadgeShowcase gamification={gamificacao()} completedTracks={completedTracks(VIEW)} />)
+    expect(screen.getByText('Selos de trilha')).toBeTruthy()
+    expect(screen.getByText('Criação de Jogos · Faísca')).toBeTruthy()
+    expect(screen.getByText('Arte · Faísca')).toBeTruthy()
+    expect(screen.queryByText('Matemática · Faísca') === null).toBe(true)
+    // Três medalhas ganhas e as duas próximas.
     expect(screen.getAllByText(/^Conquistada em/)).toHaveLength(3)
-    expect(screen.getByText('565 XP')).toBeTruthy()
-    expect(screen.getByText(/Recorde: 10/)).toBeTruthy()
+    expect(screen.getAllByText(/^Ainda não ganhou/)).toHaveLength(2)
+  })
+
+  test('sem trilha completa, sem a parte dos selos', () => {
+    render(<BadgeShowcase gamification={gamificacao()} completedTracks={[]} />)
+    expect(screen.queryByText('Selos de trilha') === null).toBe(true)
+    expect(screen.getByText('Medalhas')).toBeTruthy()
+  })
+
+  test('a sequência escondida pelos pais tira as medalhas de dias seguidos', () => {
+    render(
+      <BadgeShowcase
+        gamification={{
+          ...gamificacao(),
+          parentControls: { ...DEFAULT_PARENT_CONTROLS, streak: false },
+        }}
+        completedTracks={[]}
+      />,
+    )
+    expect(screen.queryByText(BADGE_INFO['streak-7'].title) === null).toBe(true)
+  })
+})
+
+describe('trilhas completas', () => {
+  test('uma vez cada, pela régua da barra (feitos de total)', () => {
+    expect(completedTracks(VIEW).map((track) => track.id)).toEqual(['jogos-f', 'arte-f'])
+    expect(completedTracks({ ...VIEW, free: [VIEW.review[0] as LearnerTrackView] })).toHaveLength(2)
   })
 })
 

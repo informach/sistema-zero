@@ -40,19 +40,25 @@ test('canonical badge: missing or unknown identity is explicit and never becomes
   }
 })
 
-test('canonical badge: a public profile without an available rank keeps its name and XP without a fabricated rank', () => {
+test('perfil público: o nome e o XP, sem o posto da Jornada (saiu com as trilhas por faixa)', () => {
   render(<PublicProfileView profile={profile} />)
   expect(screen.getByRole('heading', { name: 'Ana' })).toBeTruthy()
   expect(screen.getByText('42 XP')).toBeTruthy()
   expect(screen.queryAllByText('Faísca').length).toBe(0)
-  expect(screen.getByText('Posto indisponível')).toBeTruthy()
+  expect(screen.queryByText('Posto indisponível') === null).toBe(true)
 })
 
-test('canonical badge: the profile menu cannot replace an unavailable journey with a new first rank', () => {
+test('menu do avatar: a faixa da criança no lugar do posto; sem a faixa, nada inventado', () => {
+  const view = render(<UserMenu user={child} gamification={null} bandLabel="Explorador" />)
+  fireEvent.click(screen.getByRole('button', { name: 'Conta' }))
+  expect(screen.getByText('Faixa Explorador')).toBeTruthy()
+  expect(screen.queryByText('Posto indisponível') === null).toBe(true)
+  view.unmount()
+
   render(<UserMenu user={child} gamification={null} />)
   fireEvent.click(screen.getByRole('button', { name: 'Conta' }))
+  expect(screen.queryAllByText(/^Faixa /).length).toBe(0)
   expect(screen.queryAllByText('Faísca').length).toBe(0)
-  expect(screen.getByText('Posto indisponível')).toBeTruthy()
 })
 
 test('canonical badge: all eight explicit rank identities are unchanged', () => {

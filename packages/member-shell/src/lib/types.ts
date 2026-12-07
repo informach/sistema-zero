@@ -1264,7 +1264,8 @@ export interface RankingEntryView {
   isMe: boolean
   firstName: string | null
   photoUrl: string | null
-  levelSlug: StudentLevelSlug | null
+  /** O posto da Jornada (o members ainda o manda; as telas não o mostram desde as trilhas por faixa). */
+  levelSlug?: StudentLevelSlug | null
   journeyUnavailable?: true
   /** Presente somente quando o perfil kids é público por opt-in dos pais. */
   profileId?: string
