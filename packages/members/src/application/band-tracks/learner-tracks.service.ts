@@ -79,13 +79,15 @@ export class LearnerTracksService {
     const deadline = new AbortController()
     const timer = setTimeout(() => deadline.abort(), Math.max(1, remaining - BAND_WINDOW_MARGIN_MS))
     try {
-      const views = await this.deps.bands.ofProfiles([learner.profileId], {
-        signal: deadline.signal,
-      })
-      return views.get(learner.profileId.toLowerCase()) ?? UNKNOWN_LEARNER_AGE_BAND
+      return await this.profileBand(learner.profileId, deadline.signal)
     } finally {
       clearTimeout(timer)
     }
+  }
+
+  private async profileBand(profileId: string, signal?: AbortSignal): Promise<LearnerAgeBandView> {
+    const views = await this.deps.bands.ofProfiles([profileId], signal ? { signal } : {})
+    return views.get(profileId.toLowerCase()) ?? UNKNOWN_LEARNER_AGE_BAND
   }
 
   private async done(
@@ -117,6 +119,19 @@ export class LearnerTracksService {
       source.identity.kind === 'learner_profile'
         ? { kind: 'learner_profile', profileId: source.identity.profileId }
         : { kind: 'adult_account', accountId: source.identity.accountId }
+    return this.compose(learner, this.band(learner, source), session, () => source.assertCurrent())
+  }
+
+  /**
+   * As trilhas de uma pessoa já conferida (a faixa, as trilhas e o feito de cada item). Quem chama
+   * decide a janela (`assertCurrent`): a sessão própria ou a autorização do responsável.
+   */
+  private async compose(
+    learner: TrackLearner,
+    bandRead: Promise<LearnerAgeBandView>,
+    session: CourseSession,
+    assertCurrent: () => void,
+  ): Promise<Reading> {
     const audience: BandTrackAudience = learner.kind === 'learner_profile' ? 'kids' : 'adult'
     const serves = (item: OpenableTrackItem) =>
       item.distribution === null || courseServesSession(item.distribution, session)
@@ -125,7 +140,7 @@ export class LearnerTracksService {
       items: track.items.filter(serves),
     })
     const [band, published, allAgesRaw] = await Promise.all([
-      this.band(learner, source),
+      bandRead,
       this.deps.reader.published(audience),
       this.deps.reader.allAgesCourses(audience),
     ])
@@ -164,7 +179,7 @@ export class LearnerTracksService {
       ...challengeItems.map(({ item }) => item),
       ...allAges,
     ])
-    source.assertCurrent()
+    assertCurrent()
     const itemView = (item: OpenableTrackItem): LearnerTrackItemView => ({
       kind: item.kind,
       id: item.id,
@@ -219,6 +234,31 @@ export class LearnerTracksService {
     session: CourseSession,
   ): Promise<LearnerTracksView> {
     return (await this.read(actor, session)).view
+  }
+
+  /**
+   * As trilhas de uma criança para o responsável (trilhas por faixa, U2: "faixa e trilhas do
+   * filho"). Só depois da autorização de quem chama (`read_progress`, conferida no serviço do
+   * resumo), que traz a própria janela. As trilhas são as que a criança vê no Kids.
+   */
+  async forChild(
+    profileId: string,
+    options: { signal?: AbortSignal; assertCurrent: () => void },
+  ): Promise<LearnerTracksView> {
+    const learner: TrackLearner = { kind: 'learner_profile', profileId }
+    const session: CourseSession = {
+      app: 'kids',
+      subjectKind: 'learner_profile',
+      schoolStaff: false,
+    }
+    return (
+      await this.compose(
+        learner,
+        this.profileBand(profileId, options.signal),
+        session,
+        options.assertCurrent,
+      )
+    ).view
   }
 
   /** Uma trilha, se ela aparece para a pessoa (oficial, livre, para relembrar ou de desafio). */

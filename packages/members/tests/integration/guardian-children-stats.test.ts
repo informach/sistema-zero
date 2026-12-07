@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import type { LearnerTracksView } from '@sistemazero/core/band-tracks'
 import { projectKidsJourney } from '@sistemazero/core/journey'
 import { kidsJourneyInput } from '../../../core/tests/fixtures/kids-journey'
 import { parentDashboardFixture } from '../../../core/tests/fixtures/parent-dashboard'
@@ -8,6 +9,16 @@ import { GetGuardianDashboardService } from '../../src/application/guardians/get
 import { ParentAuthorityUnavailableError } from '../../src/domain/parent-controls/errors'
 import type { GuardianDashboardFacts } from '../../src/domain/ports/guardian-dashboard-reader.port'
 import { buildApp } from '../helpers'
+
+/** Trilhas por faixa (U2): as trilhas do filho no resumo (aqui, sem trilha na faixa). */
+const CHILD_TRACKS = {
+  band: { band: 'explorador', source: 'age', classEndsOn: null, stale: false },
+  official: [],
+  challenges: null,
+  free: [],
+  allAges: [],
+  review: [],
+} satisfies LearnerTracksView
 
 const token = 'guardian-children-stats-test-token'
 const actor = { userId: randomUUID(), sessionId: randomUUID() }
@@ -55,6 +66,7 @@ function fixture() {
           }
         },
       },
+      tracks: { forChild: async () => CHILD_TRACKS },
       reader: {
         async read(authorization): Promise<GuardianDashboardFacts> {
           afterRead()

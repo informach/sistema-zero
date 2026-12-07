@@ -10,6 +10,7 @@ import {
 import { AsyncLocalStorage } from 'node:async_hooks'
 import { randomUUID } from 'node:crypto'
 import { gzipSync } from 'node:zlib'
+import type { LearnerTracksView } from '@sistemazero/core/band-tracks'
 import { pintaLessonDraftSealedKey } from '@sistemazero/core/creations/pinta-lesson-storage'
 import { ParentDashboardSchema } from '@sistemazero/core/family-identity/parent-dashboard'
 import { ForbiddenError } from '@sistemazero/core/http'
@@ -242,6 +243,16 @@ import {
 } from './kids-journey-database'
 import { publishKidsSeedForTest } from './kids-journey-seed-fixture'
 import { openOwnedKidsJourneyTestDatabase } from './owned-kids-journey-database'
+
+/** Trilhas por faixa (U2): as trilhas do filho no resumo (aqui, sem trilha na faixa). */
+const CHILD_TRACKS = {
+  band: { band: 'explorador', source: 'age', classEndsOn: null, stale: false },
+  official: [],
+  challenges: null,
+  free: [],
+  allAges: [],
+  review: [],
+} satisfies LearnerTracksView
 
 const target = process.env.ACCESS_RIGHTS_TEST_DATABASE_URL
 if (process.env.ACCESS_RIGHTS_TEST_REQUIRED === '1' && !target)
@@ -5981,6 +5992,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         },
       },
       reader: new DrizzleGuardianDashboardReader(current().db, clock),
+      tracks: { forChild: async () => CHILD_TRACKS },
       clock,
     })
     const view = await service.execute(selection.actor, c.profileId)

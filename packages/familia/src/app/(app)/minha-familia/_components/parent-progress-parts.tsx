@@ -1,12 +1,5 @@
 'use client'
-import type { CreatorJourneyView } from '@sistemazero/core/journey'
-import {
-  type CreatorChecklistItem,
-  creatorChecklistItems,
-  creatorCurrentStage,
-  creatorJourneyHint,
-  creatorStageChecklist,
-} from '@sistemazero/member-shell/lib/creator-journey-presentation'
+import type { CreatorChecklistItem } from '@sistemazero/member-shell/lib/creator-journey-presentation'
 import { Check, MessageCircle } from 'lucide-react'
 import { cn } from '@/lib/cn'
 
@@ -15,7 +8,7 @@ import { cn } from '@/lib/cn'
  * falta no amarelo (é onde a criança está) e o resto no cinza. O estado vai também no texto, para
  * quem não vê a cor. A régua dos itens é a mesma do Kids (`creatorChecklistItems`).
  */
-function ChecklistPills({ items }: { items: readonly CreatorChecklistItem[] }) {
+function _ChecklistPills({ items }: { items: readonly CreatorChecklistItem[] }) {
   const firstMissing = items.findIndex((item) => !item.done)
   return (
     <ul className="flex flex-wrap gap-2">
@@ -57,26 +50,5 @@ export function ConversationCard() {
       <p>O que precisou testar ou mudar para funcionar?</p>
       <p>O que gostaria de experimentar na próxima versão?</p>
     </section>
-  )
-}
-
-export function CurriculumProgress({ view }: { view: CreatorJourneyView }) {
-  const stage = creatorCurrentStage(view)
-  if (!stage) return <p className="text-muted-foreground text-sm">{creatorJourneyHint(view)}</p>
-  const list = creatorStageChecklist(stage)
-  return (
-    <div className="flex flex-col gap-2.5">
-      <p className="font-bold text-sm">
-        {list.complete
-          ? 'Tudo o que conta para a próxima conquista já está feito.'
-          : 'O que conta para a próxima conquista:'}
-      </p>
-      <ChecklistPills items={creatorChecklistItems(list, null)} />
-      <p className="text-muted-foreground text-sm">
-        {view.paused
-          ? creatorJourneyHint(view)
-          : 'Cada passo é um curso concluído. Extras e publicar no Mural são opcionais.'}
-      </p>
-    </div>
   )
 }

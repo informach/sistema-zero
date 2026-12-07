@@ -1163,9 +1163,20 @@ export async function createApplication(env: Env): Promise<Application> {
     reader: new DrizzleGuardianCourseProgressReader(db, clock),
     clock,
   })
+  // Trilhas por faixa (T6b e U2): as trilhas de quem está na sessão e as do filho no resumo dos pais.
+  const learnerTracks = new LearnerTracksService({
+    actors: createCurrentLearningActorHttpGateway({
+      baseUrl: env.AUTH_BASE_URL,
+      internalToken: env.AUTH_INTERNAL_TOKEN,
+      clock,
+    }),
+    reader: new DrizzleLearnerTrackReader(db),
+    bands: learnerBands.service,
+  })
   const guardianDashboard = new GetGuardianDashboardService({
     authority: guardianAuthority,
     reader: new DrizzleGuardianDashboardReader(db, clock),
+    tracks: learnerTracks,
     clock,
   })
   const guardianChildrenStats = new GetGuardianChildrenStatsService(guardianDashboard)
@@ -1952,15 +1963,7 @@ export async function createApplication(env: Env): Promise<Application> {
         clock,
       }),
       tools: toolAccess,
-      learnerTracks: new LearnerTracksService({
-        actors: createCurrentLearningActorHttpGateway({
-          baseUrl: env.AUTH_BASE_URL,
-          internalToken: env.AUTH_INTERNAL_TOKEN,
-          clock,
-        }),
-        reader: new DrizzleLearnerTrackReader(db),
-        bands: learnerBands.service,
-      }),
+      learnerTracks,
       internalToken: env.INTERNAL_API_TOKEN,
       requireAdminEnabled: env.REQUIRE_ADMIN,
     },

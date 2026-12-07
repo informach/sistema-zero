@@ -4,7 +4,6 @@ import type { SchoolFamilyChildView } from '@sistemazero/core/institutions'
 import { saoPauloDayKey } from '@sistemazero/core/time'
 import { UserAvatar } from '@sistemazero/member-shell/components/user-avatar'
 import { areaAdultaContinuarUrl } from '@sistemazero/member-shell/lib/kids-links'
-import { levelInfo } from '@sistemazero/member-shell/lib/level-info'
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -24,6 +23,7 @@ import { ChildSchoolPanel } from '@/components/familia/school/child-school-panel
 import { SchoolBadge } from '@/components/familia/school/school-badge'
 import { SchoolProgressFilter } from '@/components/familia/school/school-progress-filter'
 import { SchoolTabletsRow } from '@/components/familia/school/school-tablets-row'
+import { childBandLine } from '@/lib/child-band'
 import { mainEnrollment } from '@/lib/child-school'
 import { cn } from '@/lib/cn'
 import { profileAgeOn } from '@/lib/profile-age'
@@ -32,7 +32,7 @@ import { ArquipelagoDoFilho } from '../../_components/arquipelago-do-filho'
 import { ChildLimits } from '../../_components/child-limits'
 import { ChildProgress } from '../../_components/child-progress'
 import { ParentShell } from '../../_components/parent-shell'
-import { LevelChip, PRIMARY_ACTION, SECONDARY_ACTION } from '../../_components/parent-ui'
+import { ChildBandChip, PRIMARY_ACTION, SECONDARY_ACTION } from '../../_components/parent-ui'
 import { ProfileEditor } from '../../_components/profile-editor'
 import {
   archiveProfile,
@@ -96,7 +96,6 @@ export function ChildClient({
   })
   const stats = useChildrenStats()
   const child = statsFor(stats, profile.id)
-  const level = child ? levelInfo(child.journey.level) : null
   // O dia de São Paulo, igual no servidor e no navegador: a idade não muda na hidratação.
   const age = profileAgeOn(profile.birthDate, saoPauloDayKey())
   const [removing, setRemoving] = useState(false)
@@ -193,11 +192,14 @@ export function ChildClient({
         <div className="min-w-0 flex-1">
           <h1 className="sz-display break-words text-[2.25rem] leading-tight">{profile.name}</h1>
           <div className="mt-1 flex flex-wrap items-center gap-2">
-            {level ? (
-              <LevelChip label={level.label} color={level.colorVar} icon={level.icon} />
-            ) : null}
+            <ChildBandChip view={child?.band} />
             <span className="text-muted-foreground text-sm">{details.join(' · ')}</span>
           </div>
+          {child ? (
+            <p className="mt-2 text-muted-foreground text-sm">
+              {childBandLine(child.band, profile.birthDate ?? null, saoPauloDayKey())}
+            </p>
+          ) : null}
           <SchoolBadge enrollment={mainEnrollment(school)} className="mt-2" />
         </div>
         <button type="button" onClick={() => choose('perfil')} className={SECONDARY_ACTION}>

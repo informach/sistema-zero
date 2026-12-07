@@ -1,12 +1,12 @@
 'use client'
 
 import type { ParentDashboard } from '@sistemazero/core/family-identity/parent-dashboard'
-import { levelInfo } from '@sistemazero/member-shell/lib/level-info'
 import type { ParentDashboardRead } from '@sistemazero/member-shell/server/parent-dashboard'
+import { bandLabel } from '@/lib/child-band'
 import { SkillsMonthCard } from './child-skills'
 import { GuardianGamesCard } from './guardian-games-card'
-import { ConversationCard, CurriculumProgress } from './parent-progress-parts'
-import { LevelChip, SECONDARY_ACTION } from './parent-ui'
+import { ConversationCard } from './parent-progress-parts'
+import { SECONDARY_ACTION } from './parent-ui'
 
 /** Current read_progress result. A missing aggregate or refused source is never a zero report. */
 export function GuardedChildProgress({
@@ -46,8 +46,6 @@ export function GuardedChildProgress({
     )
   }
   const view = read.value
-  const level = levelInfo(view.journey.level)
-  const next = view.journey.nextLevel ? levelInfo(view.journey.nextLevel) : null
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
       <div className="flex min-w-0 flex-col gap-6">
@@ -91,26 +89,7 @@ export function GuardedChildProgress({
             O mapa de habilidades mostra um recorte dos registros de prática disponíveis.
           </p>
         ) : null}
-        <section className="sz-card flex flex-col gap-4 p-6" aria-label="Jornada do Criador">
-          <h2 className="sz-display text-xl">Jornada do Criador</h2>
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-muted-foreground text-sm">Hoje:</span>
-            <LevelChip label={level.label} color={level.colorVar} icon={level.icon} />
-            {next ? (
-              <>
-                <span className="text-muted-foreground text-sm">Próxima conquista:</span>
-                <LevelChip label={next.label} color={next.colorVar} icon={next.icon} />
-              </>
-            ) : null}
-          </div>
-          {view.journey.curriculum ? (
-            <CurriculumProgress view={view.journey.curriculum} />
-          ) : view.journey.mode === 'paused' ? (
-            <p className="text-muted-foreground text-sm">
-              A Jornada está pausada. As conquistas já registradas continuam preservadas.
-            </p>
-          ) : null}
-        </section>
+        <ChildTracks name={name} view={view} />
         <ConversationCard />
         <GuardianGamesCard key={view.profileId} profileId={view.profileId} />
       </div>
@@ -164,5 +143,82 @@ function ReportCounts({ rows }: { rows: readonly (readonly [string, number])[] }
         </div>
       ))}
     </dl>
+  )
+}
+
+/**
+ * As trilhas do filho (trilhas por faixa, U2: prancha Fam-Progresso): cada trilha da faixa com a
+ * barra e o próximo item, e a trilha desafio, que é opcional ("fica para quando ele quiser ir além").
+ */
+function ChildTracks({ name, view }: { name: string; view: ParentDashboard }) {
+  if (view.band.band === null)
+    return (
+      <section className="sz-card flex flex-col gap-3 p-6" aria-label={`Trilhas de ${name}`}>
+        <h2 className="sz-display text-xl">Trilhas de {name}</h2>
+        <p className="text-muted-foreground text-sm">
+          Sem a data de nascimento no perfil, {name} vê só as trilhas livres. Informe a data em
+          Perfil para as trilhas da faixa aparecerem.
+        </p>
+      </section>
+    )
+  return (
+    <section className="sz-card flex flex-col gap-2 p-6" aria-label={`Trilhas de ${name}`}>
+      <h2 className="sz-display text-xl">Trilhas de {name}</h2>
+      {view.tracks.length === 0 && !view.challenges ? (
+        <p className="text-muted-foreground text-sm">
+          A faixa {bandLabel(view.band.band)} ainda não tem trilha publicada.
+        </p>
+      ) : null}
+      <ul className="m-0 flex list-none flex-col p-0">
+        {view.tracks.map((track) => {
+          const percent = track.total > 0 ? Math.round((track.done / track.total) * 100) : 0
+          return (
+            <li
+              key={track.id}
+              className="flex flex-wrap items-center justify-between gap-4 border-(--border) border-t py-4 first:border-t-0"
+            >
+              <span className="flex min-w-0 flex-col">
+                <strong className="font-extrabold">{track.name}</strong>
+                <span className="text-muted-foreground text-sm">
+                  {track.done} de {track.total}
+                  {track.next ? ` · agora: ${track.next}` : ' · completa'}
+                </span>
+              </span>
+              <span
+                role="progressbar"
+                aria-label={`${track.name}: ${track.done} de ${track.total}`}
+                aria-valuemin={0}
+                aria-valuemax={Math.max(track.total, 1)}
+                aria-valuenow={Math.min(track.done, Math.max(track.total, 1))}
+                className="h-2.5 w-40 overflow-hidden rounded-full bg-muted"
+              >
+                <span
+                  className="block h-full rounded-full bg-(--pen-ok-texto)"
+                  style={{ width: `${percent}%` }}
+                />
+              </span>
+            </li>
+          )
+        })}
+        {view.challenges ? (
+          <li className="flex flex-wrap items-center justify-between gap-4 border-(--border) border-t py-4">
+            <span className="flex min-w-0 flex-col">
+              <strong className="font-extrabold">
+                Desafio · faixa {bandLabel(view.challenges.band)}
+              </strong>
+              <span className="text-muted-foreground text-sm">
+                {view.challenges.done > 0
+                  ? `${view.challenges.done} de ${view.challenges.total} feitos.`
+                  : 'Ainda não começou.'}{' '}
+                Desafio é opcional: fica para quando {name} quiser ir além.
+              </span>
+            </span>
+            <span className="rounded-full bg-(--sz-kids-amarelo,#ffc02e) px-3 py-1 font-extrabold text-[#0f1a33] text-xs">
+              Desafio
+            </span>
+          </li>
+        ) : null}
+      </ul>
+    </section>
   )
 }
