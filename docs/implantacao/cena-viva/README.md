@@ -14,12 +14,12 @@ local `d997e2f89f`. Entrega por `merge --ff-only` na staging local, sem push, PR
 | Lote | O quê | Estado |
 |---|---|---|
 | C1 | Base do Estúdio: chapéus de extensão que se repetem, menu com imagem no catálogo, campo de ator | feito e revisado (correções da revisão aplicadas) |
-| C2 | Extensão `cena-viva`: manifesto, catálogo, blocos, gavetas, codec, IR, exemplos, IA, registros | feito, em revisão |
-| C3 | Palco 2D (`SZCenaViva` compondo o Jogo 2D) | em andamento |
-| C4 | Editor para quem ainda não lê (modo Faísca) | a fazer |
-| C5 | Falas gravadas, a parte do Estúdio | a fazer |
-| C6 | Palco 3D | a fazer |
-| C7 | Exemplos das 8 aulas e manifestos dos 7 cursos (rascunho no admin) | a fazer |
+| C2 | Extensão `cena-viva`: manifesto, catálogo, blocos, gavetas, codec, IR, exemplos, IA, registros | feito e revisado |
+| C3 | Palco 2D (`SZCenaViva` compondo o Jogo 2D) | feito e revisado |
+| C4 | Editor para quem ainda não lê (modo Faísca) e palavras do Explorador | feito e revisado |
+| C5 | Falas gravadas, a parte do Estúdio | feito e revisado |
+| C6 | Palco 3D | feito, em revisão |
+| C7 | Exemplos das 8 aulas e manifestos dos 7 cursos (rascunho no admin) | a conferência de autoria embaixo dos chapéus está feita; o conteúdo, a fazer |
 | C7b | Ligação com a plataforma | espera a frente "trilhas por faixa" |
 
 ## Desenho
@@ -86,6 +86,50 @@ local `d997e2f89f`. Entrega por `merge --ff-only` na staging local, sem push, PR
 - Menu com imagem: o `field_dropdown` do Blockly com `{ src, alt }`. O catálogo do servidor
   (admin e Zappy) lê o texto alternativo como rótulo. Um bloco só de figura usa a dica como rótulo.
 
+### O editor da faixa Faísca e as palavras (C4)
+
+- `features.faisca` e `features.blockWords` (`studio/config.ts`) são fixados na injeção do editor:
+  o host remonta o Estúdio ao trocar a faixa. A raiz ganha `data-sz-faisca`.
+- Modo Faísca: só as 6 gavetas da Cena Viva, com ícone (`faiscaToolbox`); sem Pesquisar, Áreas
+  do projeto, Mais blocos, barra de baixo, Ponte, Zappy e menu ⋯; Desfazer sempre à vista; aviso
+  do tablet em pé (`FaiscaTabletNotice`).
+- `attachFaiscaEditor` (`components/blocks/faiscaEditor.ts`): raio de encaixe 48 (global no
+  Blockly, contado por editor aberto), segurar para ouvir (`blockly/holdToHear.ts`: 600 ms, a voz
+  do aparelho; cancela o gesto e o menu de texto do toque longo) e tocar para pôr
+  (`blockly/tapToAdd.ts`, a "alternativa ao arrastar" do guia).
+- Palavras do Explorador (`blocklyWords.ts`): a palavra ao lado da figura, trocando com a escolha.
+
+### Falas gravadas, a parte do Estúdio (C5)
+
+- Prop `recordedSpeechAllowed` (a escolha dos pais, guardada pela plataforma; vem desligada). Sem
+  ela, nem gravador nem o bloco "falar" nas paletas.
+- Com ela, o menu do "falar" oferece "gravar uma fala": uma opção-ação do campo de ator, que só
+  dispara pela escolha no menu e nunca fica no bloco. O gravador (`SpeechRecorderDialog`,
+  MediaRecorder, até 15 s) guarda o som como `fala-<n>` pelo `addAsset`; nada é transcrito nem
+  sai do aparelho. A gravação é sempre `fala-<n>` no codec e na IR.
+- Permissão `microphone` no manifesto: abrir projeto a aceita (`projectValidation.ts`, permissão
+  do editor com consentimento próprio); a prévia nunca recebe o microfone.
+
+### O palco 3D (C6)
+
+- O palco é uma casca comum (`runtimeStage.ts`: barra, placar, fileiras, arrastar, som, o palco
+  para o motor) com uma vista injetada: `runtimeView2D.ts` (canvas do Jogo 2D) ou
+  `runtimeView3D.ts` (three).
+- A mesa (prancha P2): as mesmas casas 6 × 4, câmera ortográfica fixa (isométrica, sem girar nem
+  aproximar), figuras em pé de frente para a câmera, peças do Molda pelo carregador compartilhado
+  (`createSzModels`), a moldura amarela do escolhido parado e o + "Trazer do Molda".
+- Variante `'3d'` do motor (`variant.ts`, lida do `palco: "3d"` do código): script de módulo com o
+  `import` do three. O registro das extensões ganhou `esmImportsByVariant`: só essa variante pede o
+  importmap, em todos os caminhos (prévia, capa, player, export); o palco 2D segue script clássico.
+- Quem escolhe o palco é o projeto (os dados do palco); a nova criação com a escolha "Na mesa 3D"
+  é da plataforma (C7b).
+
+### Objetivos das aulas (pendência do C7, feita)
+
+- A conferência de autoria (`projectCheckAuthoring.ts`) aceita um bloco alcançável embaixo de um
+  chapéu de extensão (o catálogo do servidor informa o encaixe de baixo, `connections.next`), para
+  objetivo sem área, como o core já conta.
+
 ## Achados do mapeamento (para os próximos lotes)
 
 - O motor 2D se compõe pelo molde do `map-2d/bootstrap.ts`: injetar no `gameTwoDRuntimeSource`
@@ -110,9 +154,15 @@ local `d997e2f89f`. Entrega por `merge --ff-only` na staging local, sem push, PR
 
 ## Pendências registradas
 
-- C7: a conferência de autoria dos objetivos (`projectCheckAuthoring.ts`) só percorre as áreas do
-  núcleo por encaixes; precisa chegar embaixo dos chapéus (catálogo do servidor com a conexão
-  `next` do chapéu) para os objetivos das aulas da Cena Viva publicarem.
+- Conferir em tablet de verdade (passo 6 da proposta): a primeira fala do "segurar para ouvir"
+  (o Chrome do Android e o iOS podem recusar a voz antes do primeiro gesto completo), o tamanho
+  dos alvos e o aviso do tablet em pé.
+- A conferência por execução (`studio-runtime/runtime/check-models-ready.mjs`) só espera os
+  modelos quando há `window.SZGame3D`: um objetivo que rode a mesa 3D com peça do Molda pode
+  conferir antes de a peça chegar. Os objetivos da Cena Viva são de estrutura; mexer nesse
+  arquivo muda o perfil de validação (gerar com Bun 1.3.11).
+- Sem o modo Faísca, a Cena Viva usa a paleta comum; com o modo Faísca e sem a Cena Viva
+  instalada, sai a paleta comum sem o menu ⋯ (a plataforma liga as duas juntas no C7b).
 
 ## O que a prancha pede e não dá para fazer igual
 
@@ -128,6 +178,16 @@ Registrado aqui e avisado à Helena no fim de cada lote.
   para acesa.
 - **Em construção:** a extensão fica `unlisted` até o lançamento (passo 6 da proposta, o teste com
   crianças); não é escolha da prancha, é a trava que já existe para extensões novas.
+- **Mesa 3D com 6 × 4 casas:** a prancha P2 desenha uma mesa 7 × 7. As casas são as do palco 2D
+  para o mesmo programa valer nos dois palcos (o curso 8 é "o mesmo jogo, no palco 3D").
+- **Tocar para pôr:** não está na prancha; é a "alternativa ao arrastar" que o guia pede para a
+  Faísca. Tocar num bloco da gaveta encaixa no fim do programa em que a criança mexeu por último.
+- **Arte nova no palco:** quem os blocos citam entra numa casa livre sozinho; a criança arrasta
+  depois (a prancha não diz onde ele nasce).
+- **Arrumar o palco não roda o programa:** a prévia abre parada depois de uma arrumação; o Rodar
+  do palco ou do Estúdio roda.
+- **Gravador próprio do Estúdio:** a proposta cita o gravador do member-shell, que transcreve e
+  não guarda áudio; a fala gravada precisa do som no projeto.
 
 ## Provas
 
