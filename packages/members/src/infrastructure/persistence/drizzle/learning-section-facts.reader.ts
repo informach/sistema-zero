@@ -17,6 +17,7 @@ import type {
 } from '../../../domain/ports/learning-section-facts-reader.port'
 import { learningCertificateRecord, readCertificateFact } from './certificate-store'
 import { readCreationDraftStateRows } from './creation-draft-state-store'
+import { subjectCreationReadSelection } from './creation-source-gate'
 import type { Database } from './db'
 import { readLearningProgress } from './learning-activity-store'
 import { assertLearningFactProvenance } from './learning-fact-provenance'
@@ -111,6 +112,9 @@ export async function readQualifiedLearningSectionFacts(
   if (certificate) learningCertificateRecord(certificate, metadata.identity)
   const drafts = new Map<string, CreationDraftState>()
   if (!completedAt) {
+    // Virada, lote V5: o "envio em dia" lê os rascunhos da aula do armazenamento da fonte (o V1
+    // em `legacy` e `frozen`, como hoje; o canônico em `canonical`, para a família e o adulto).
+    const selection = await subjectCreationReadSelection(tx, metadata.identity)
     const workspaces = [...sectionDraftWorkspaces(structure, lesson, records).values()]
     for (const [kind, tool] of [
       ['studio', 'lesson-studio'],
@@ -126,6 +130,7 @@ export async function readQualifiedLearningSectionFacts(
         tool,
         ids,
         learningAudience(metadata.identity.kind),
+        selection,
       )
       if (rows.some((row) => row.accountId !== owner.accountId)) throw new LearningConflictError()
       for (const row of rows)

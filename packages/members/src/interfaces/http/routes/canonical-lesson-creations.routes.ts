@@ -1,3 +1,4 @@
+import { ValidationError } from '@sistemazero/core/errors'
 import { UnauthorizedError } from '@sistemazero/core/http'
 import { LearningDeliveryActorSchema } from '@sistemazero/core/learning-identity'
 import { Elysia } from 'elysia'
@@ -15,8 +16,26 @@ const Params = z.strictObject({
   tool: z.enum(['lesson-studio', 'lesson-pinta', 'lesson-molda']),
   blockId: z.uuid(),
 })
-/** A sessão do perfil do Kids ou a do adulto (as claims que o BFF conferiu); o crachá não entra. */
-const Target = { actor: LearningDeliveryActorSchema, lessonId: z.uuid() }
+/**
+ * A sessão do perfil do Kids ou a do adulto (as claims que o BFF conferiu); o crachá não entra.
+ * `subjectId` repete o sujeito do ator (o perfil ou a conta) num campo só, para a borda limitar por
+ * sujeito; tem de ser igual ao do ator.
+ */
+const Target = { actor: LearningDeliveryActorSchema, subjectId: z.uuid(), lessonId: z.uuid() }
+type TargetBody = {
+  actor: z.infer<typeof LearningDeliveryActorSchema>
+  subjectId: string
+  lessonId: string
+}
+
+/** O alvo do serviço: o sujeito do corpo tem de ser o do ator (400 se não for). */
+function target(body: TargetBody, params: z.infer<typeof Params>) {
+  const { actor, subjectId, lessonId } = body
+  const expected = actor.kind === 'learner_profile' ? actor.actor.profileId : actor.accountId
+  if (subjectId.toLowerCase() !== expected.toLowerCase())
+    throw new ValidationError('O sujeito não corresponde ao ator.')
+  return { actor, lessonId, ...params }
+}
 
 export interface CanonicalLessonCreationsRoutesDeps {
   internalToken?: string
@@ -60,7 +79,7 @@ export function canonicalLessonCreationsRoutes(deps: CanonicalLessonCreationsRou
           set.status = 424
           return UNAVAILABLE
         }
-        return deps.service.read({ ...body, ...params })
+        return deps.service.read(target(body, params))
       },
       { params: Params, body: z.strictObject(Target) },
     )
@@ -71,7 +90,7 @@ export function canonicalLessonCreationsRoutes(deps: CanonicalLessonCreationsRou
           set.status = 424
           return UNAVAILABLE
         }
-        return deps.service.download({ ...body, ...params })
+        return deps.service.download(target(body, params))
       },
       { params: Params, body: z.strictObject(Target) },
     )
@@ -82,8 +101,8 @@ export function canonicalLessonCreationsRoutes(deps: CanonicalLessonCreationsRou
           set.status = 424
           return UNAVAILABLE
         }
-        const { request, ...target } = body
-        return deps.service.reserve({ ...target, ...params }, request)
+        const { request, ...rest } = body
+        return deps.service.reserve(target(rest, params), request)
       },
       { params: Params, body: z.strictObject({ ...Target, request: z.unknown() }) },
     )
@@ -94,8 +113,8 @@ export function canonicalLessonCreationsRoutes(deps: CanonicalLessonCreationsRou
           set.status = 424
           return UNAVAILABLE
         }
-        const { operationId, ...target } = body
-        return deps.service.intent({ ...target, ...params }, operationId)
+        const { operationId, ...rest } = body
+        return deps.service.intent(target(rest, params), operationId)
       },
       { params: Params, body: z.strictObject({ ...Target, operationId: z.uuid() }) },
     )
@@ -106,8 +125,8 @@ export function canonicalLessonCreationsRoutes(deps: CanonicalLessonCreationsRou
           set.status = 424
           return UNAVAILABLE
         }
-        const { proof, ...target } = body
-        return deps.service.confirm({ ...target, ...params }, proof)
+        const { proof, ...rest } = body
+        return deps.service.confirm(target(rest, params), proof)
       },
       { params: Params, body: z.strictObject({ ...Target, proof: z.unknown() }) },
     )
@@ -118,8 +137,8 @@ export function canonicalLessonCreationsRoutes(deps: CanonicalLessonCreationsRou
           set.status = 424
           return UNAVAILABLE
         }
-        const { baseRevision, maxFormatVersion, ...target } = body
-        return deps.service.remove({ ...target, ...params }, { baseRevision, maxFormatVersion })
+        const { baseRevision, maxFormatVersion, ...rest } = body
+        return deps.service.remove(target(rest, params), { baseRevision, maxFormatVersion })
       },
       {
         params: Params,

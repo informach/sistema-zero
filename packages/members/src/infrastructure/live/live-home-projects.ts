@@ -1,7 +1,7 @@
 import type { CreationStoragePartRef } from '@sistemazero/core/creations/studio-sealed-storage'
 import { resolveCreationPartKey } from '@sistemazero/core/creations/studio-sealed-storage'
 import type { LiveHomeCandidate } from '@sistemazero/core/live'
-import { and, desc, eq, isNotNull, isNull } from 'drizzle-orm'
+import { and, desc, eq, isNotNull, isNull, or, sql } from 'drizzle-orm'
 import type {
   LiveHomeCreation,
   LiveHomeCreationIndex,
@@ -73,6 +73,13 @@ export class DrizzleLiveHomeCreationIndex implements LiveHomeCreationIndex {
           eq(learningCreations.subjectKind, 'learner_profile'),
           eq(learningCreations.userId, learnerId),
           eq(learningCreations.tool, 'studio'),
+          // Virada, lote V5: a linha canônica da família só vale com a fonte em `canonical`. Em
+          // `legacy` e `frozen` só a do perfil da escola (sem conta criadora), como hoje: uma cópia
+          // importada no escuro (um corte abortado) nunca aparece antes da virada.
+          or(
+            isNull(learningCreations.accountId),
+            sql`exists (select 1 from members.creation_source_controls c where c.id = 'creations' and c.mode = 'canonical')`,
+          ),
           isNull(learningCreations.deletedAt),
           isNotNull(learningCreations.storageRef),
           ...(itemId ? [eq(learningCreations.itemId, itemId)] : []),

@@ -34,6 +34,7 @@ import {
 import { nativeFreeCreationsRoutes } from '../../src/interfaces/http/routes/native-free-creations.routes'
 import { buildApp } from '../helpers'
 import {
+  NATIVE_FREE_ID,
   nativeFreeActors,
   nativeFreeTransportFixture,
 } from '../support/native-free-creations-transport-fixture'
@@ -415,10 +416,23 @@ describe('as rotas dos rascunhos da aula para todo sujeito', () => {
         },
       }),
     )
+    // Os dois atores da fixture têm o mesmo sujeito (o perfil e a conta com o mesmo UUID).
     for (const actor of [nativeFreeActors.learner, nativeFreeActors.adult]) {
-      const response = await post(app, `${base}/read`, { actor, lessonId })
+      const response = await post(app, `${base}/read`, {
+        actor,
+        subjectId: NATIVE_FREE_ID,
+        lessonId,
+      })
       expect(response.status).toBe(200)
     }
+    expect(calls).toHaveLength(2)
+    // O sujeito do corpo (o campo do limite da borda) tem de ser o do ator.
+    const swapped = await post(app, `${base}/read`, {
+      actor: nativeFreeActors.adult,
+      subjectId: randomUUID(),
+      lessonId,
+    })
+    expect(swapped.status).toBe(400)
     expect(calls).toHaveLength(2)
     const badge = await post(app, `${base}/read`, {
       actor: {
@@ -426,12 +440,14 @@ describe('as rotas dos rascunhos da aula para todo sujeito', () => {
         school: { profileId: randomUUID() },
         sessionExpiresAt: '2026-12-05T13:10:00.000Z',
       },
+      subjectId: randomUUID(),
       lessonId,
     })
     expect(badge.status).toBe(400)
     const empty = isolated(canonicalLessonCreationsRoutes({ internalToken: TOKEN }))
     const unavailable = await post(empty, `${base}/read`, {
       actor: nativeFreeActors.adult,
+      subjectId: NATIVE_FREE_ID,
       lessonId,
     })
     expect(unavailable.status).toBe(424)
