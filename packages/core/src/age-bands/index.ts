@@ -355,6 +355,21 @@ export const BandCelebrationViewSchema = z.strictObject({
   at: z.iso.datetime({ offset: true }),
 })
 
+/**
+ * Um prêmio de trilha recente (`/gamification/me`): a trilha completa (`id` = a trilha) ou o item
+ * feito como desafio (`id` = o curso ou a atividade). A tela celebra cada um uma vez (guarda no
+ * aparelho os já vistos), qualquer que tenha sido o caminho da conclusão (aula, atividade, tablet).
+ */
+export interface TrackRewardView {
+  readonly kind: 'track_complete' | 'challenge'
+  readonly id: string
+  readonly xp: number
+  readonly at: string
+}
+
+/** Quantos dias um prêmio de trilha fica para celebrar. */
+export const TRACK_REWARD_CELEBRATION_DAYS = 14
+
 // ── Leitura S2S da faixa pela data de nascimento (Auth → members) ──────────────────────────────
 // O Auth guarda a data e nunca a devolve aqui: responde SÓ a faixa pela idade. O dia da próxima
 // mudança fica de fora de propósito: junto com a faixa, ele revelaria a data de nascimento. O members

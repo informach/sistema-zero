@@ -250,6 +250,8 @@ export interface GamificationMeView {
    * aniversário); `null` sem faixa nova. A tela celebra uma vez. Só no Kids.
    */
   bandCelebration?: import('@sistemazero/core/age-bands').BandCelebrationView | null
+  /** Trilhas por faixa (G2): os prêmios de trilha dos últimos dias, para celebrar uma vez. */
+  trackRewards?: import('@sistemazero/core/age-bands').TrackRewardView[]
   journey?: import('@sistemazero/core/journey').AdultJourneyView
   kidsJourney?: import('@sistemazero/core/journey').KidsJourneyView
   kidsPreview?: import('@sistemazero/core/journey').KidsJourneyStaffPreview

@@ -1,8 +1,12 @@
-import type { BandCelebrationView } from '@sistemazero/core/age-bands'
+import {
+  type BandCelebrationView,
+  TRACK_REWARD_CELEBRATION_DAYS,
+  type TrackRewardView,
+} from '@sistemazero/core/age-bands'
 import { isParentsCourse } from '@sistemazero/core/course/learner'
 import { isTeamRole } from '@sistemazero/core/identity'
 import { DEFAULT_PARENT_CONTROLS } from '@sistemazero/core/parent-controls'
-import { eq, sql } from 'drizzle-orm'
+import { and, desc, eq, gte, inArray, sql } from 'drizzle-orm'
 import type { AccessShadowService } from '../../../application/access-rights/access-shadow.service'
 import { AdultJourneyService } from '../../../application/adult-journey/adult-journey.service'
 import { RealizadorToolGate } from '../../../application/creator-tools/adult-tool-gate'
@@ -61,12 +65,49 @@ import {
 import { readNativeOwnMissionFacts } from './native-own-mission-facts'
 import { readParentControls } from './parent-controls.repository'
 import { withPrivateLearningStorage } from './private-learning-storage'
-import { courses } from './schema'
+import { courses, xpEvents } from './schema'
 import { requireSubjectDomainOriginOn } from './subject-domain-origin'
 import { DrizzleToolAccessRepository } from './tool-access.repository'
 import { trackCompletionReconcile } from './track-rewards.reader'
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
+
+/** Trilhas por faixa (G2): os prêmios de trilha dos últimos dias (o ledger), do mais novo. */
+async function recentTrackRewards(
+  tx: Tx,
+  userId: string,
+  audience: 'kids' | 'adult',
+  context: LearningCreationContext,
+  budget: LearningStorageSqlBudget,
+): Promise<TrackRewardView[]> {
+  const since = new Date(context.assertCurrent() - TRACK_REWARD_CELEBRATION_DAYS * 86_400_000)
+  await budget()
+  const rows = await tx
+    .select({
+      sourceType: xpEvents.sourceType,
+      sourceId: xpEvents.sourceId,
+      amount: xpEvents.amount,
+      createdAt: xpEvents.createdAt,
+    })
+    .from(xpEvents)
+    .where(
+      and(
+        eq(xpEvents.userId, userId),
+        eq(xpEvents.audience, audience),
+        inArray(xpEvents.sourceType, ['track_complete', 'challenge_bonus']),
+        gte(xpEvents.createdAt, since),
+      ),
+    )
+    .orderBy(desc(xpEvents.createdAt))
+    .limit(20)
+  return rows.map((row) => ({
+    kind:
+      row.sourceType === 'track_complete' ? ('track_complete' as const) : ('challenge' as const),
+    id: row.sourceId,
+    xp: row.amount,
+    at: row.createdAt.toISOString(),
+  }))
+}
 
 /** A faixa do retrato e a última celebração (G2): o que decide se há faixa nova. */
 function readBandCelebration(db: Pick<Database, 'select'>, profileId: string) {
@@ -232,10 +273,13 @@ export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamifica
             },
           },
         )
-      const result = await reader.execute(owner.userId, owner.accountId, {
-        audience,
-        privileged: context.identity.kind === 'adult_account' && isTeamRole(context.currentRole),
-      })
+      const result = {
+        ...(await reader.execute(owner.userId, owner.accountId, {
+          audience,
+          privileged: context.identity.kind === 'adult_account' && isTeamRole(context.currentRole),
+        })),
+        trackRewards: await recentTrackRewards(tx, owner.userId, audience, context, budget),
+      }
       if (
         presentation === 'kids' &&
         context.identity.kind === 'adult_account' &&
