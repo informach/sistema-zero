@@ -185,9 +185,7 @@ describe('Jogo 3D Avançado · vínculo nativo com a sala real', () => {
       const handle = native.runtime.findBoundEntity(entity.entityId)
       expect(handle?.localId ?? 0).toBeLessThan(0)
       expect(hero.mesh.visible).toBe(true)
-      const kind = (rules as { entities: { id: string }[] }).entities.findIndex(
-        (definition) => definition.id === entity.definitionId,
-      )
+      const kind = rules.entities.findIndex((definition) => definition.id === entity.definitionId)
       const shape = shapes[kind]
       if (!shape) throw new Error('Sem a forma do personagem.')
       const expected = game3dNativePose(
