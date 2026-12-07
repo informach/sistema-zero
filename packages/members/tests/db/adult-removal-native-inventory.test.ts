@@ -286,10 +286,8 @@ describe.skipIf(!accessRightsDatabaseUrl)('inventário adulto das criações por
     expect(receipt.retained.creation_subject_bindings).toBe(0)
     expect(receipt.retained.creation_history_adult_decisions).toBe(1)
     expect(receipt.retained.creation_child_operational_records).toBe(2)
-    expect(qualifyAdultRemovalPeerDestination(receipt)).toEqual({
-      state: 'review_required',
-      reason: 'unresolved_data',
-    })
+    // v6: a decisão da equipe fica como registro da equipe e não trava a remoção.
+    expect(qualifyAdultRemovalPeerDestination(receipt)).toEqual({ state: 'qualified' })
     const plans = await db.execute(
       sql`select id from members.creation_history_plans where id=${planId}::uuid`,
     )
