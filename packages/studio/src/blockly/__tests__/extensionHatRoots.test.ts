@@ -9,6 +9,7 @@ import {
   extensionAreaChildren,
   isExtensionAreaFrame,
 } from '../extensionAreas'
+import { EXTENSION_WORKSPACE_DATA_KEYS } from '../extensionDataKeys'
 import { hatToBlock, layoutHatStacks } from '../extensionHatBlocks'
 
 /**
@@ -146,5 +147,14 @@ describe('raízes de extensão registradas', () => {
         // O core conta os blocos destas raízes pelo nome (`project-structure.ts`).
         expect(frame).toMatch(/^sz_frame_[a-z0-9]+_[a-z0-9]+$/)
       }
+  })
+})
+
+describe('chaves de dados de extensão no estado salvo', () => {
+  it('o validador conhece exatamente as chaves dos conjuntos de chapéus registrados', () => {
+    const keys = EXTENSION_AREA_SETS.flatMap((set) =>
+      set.kind === 'hats' && set.data ? [set.data.key] : [],
+    )
+    expect([...EXTENSION_WORKSPACE_DATA_KEYS].sort()).toEqual(keys.sort())
   })
 })

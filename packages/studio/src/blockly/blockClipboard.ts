@@ -74,7 +74,8 @@ function extensionIdForBlockType(type: string): string | null {
   // O Multiplayer (complemento oculto na loja) NUNCA é ligado por colar: sem ele instalado,
   // o projeto recusa os blocos colados em vez de instalar um complemento sem motor.
   if (type.startsWith('sz_jt_') || type.startsWith('sz_frame_jt_')) return 'jogo-de-treino'
-  if (type.startsWith('sz_cv_') || type.startsWith('sz_frame_cv_')) return 'cena-viva'
+  // A Cena Viva (em construção, `unlisted`) também não: colar num projeto que já a usa funciona;
+  // num projeto sem ela, os blocos são recusados em vez de ligar uma extensão não lançada.
   return null
 }
 

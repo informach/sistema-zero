@@ -117,6 +117,8 @@ export interface ExtensionRootReader<B extends ExtensionRootBlock> {
   hatBody(hat: B): JSStatement[]
   /** Os dados que o conjunto guarda no workspace (`HatExtensionAreaSet.data`). */
   extensionData(set: HatExtensionAreaSet): unknown
+  /** Guarda no workspace os dados assentados (`HatExtensionAreaSet.settle`), sem evento. */
+  settleData?(set: HatExtensionAreaSet, data: unknown): void
 }
 
 /**
@@ -150,7 +152,10 @@ export function collectExtensionRoots<B extends ExtensionRootBlock>(
           body: reader.hatBody(b),
         }),
       )
-    const data = reader.extensionData(set)
+    const stored = reader.extensionData(set)
+    const settled = set.settle?.(hats, stored)
+    if (settled !== undefined) reader.settleData?.(set, settled)
+    const data = settled ?? stored
     if (hats.length > 0 || data !== undefined) out.push(set.toStatement(hats, data))
   }
   return out

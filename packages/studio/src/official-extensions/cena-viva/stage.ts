@@ -28,14 +28,27 @@ export interface CenaStage {
   inicio: string
   /** Quem está em cena e onde começa, na ordem da fileira de personagens. */
   elenco: CenaCastMember[]
+  /** O personagem escolhido na fileira do palco: é o que nasce nos "Quando" da paleta. */
+  escolhido?: string
+}
+
+/** Uma casa guardada: a que a criança escolheu, ou a que o Estúdio deu (`auto`). */
+export interface CenaStoredMember extends CenaCastMember {
+  /**
+   * O ator entrou em cena sozinho, porque um bloco o citou: a casa fica guardada (reorganizar o
+   * canvas não troca ninguém de lugar), e ele sai da cena quando nenhum bloco o citar mais.
+   */
+  auto?: true
 }
 
 /** O que o serializador guarda: só o que a criança arrumou (o resto se deduz dos blocos). */
 export interface CenaStageData {
   palco: CenaStageKind
   inicio: string
-  /** As casas que a criança escolheu, por ator, na ordem da fileira. */
-  casas: CenaCastMember[]
+  /** As casas guardadas, por ator, na ordem da fileira. */
+  casas: CenaStoredMember[]
+  /** O personagem escolhido na fileira do palco: é o que nasce nos "Quando" da paleta. */
+  escolhido?: string
 }
 
 export const CENA_DEFAULT_SCENE = 'pronta:praia'
@@ -66,7 +79,7 @@ export function normalizeCenaStageData(raw: unknown): CenaStageData {
   const palco = record.palco === '3d' ? '3d' : '2d'
   const inicio = isCenaName(record.inicio) ? record.inicio : fallback.inicio
   const seen = new Set<string>()
-  const casas: CenaCastMember[] = []
+  const casas: CenaStoredMember[] = []
   const list = Array.isArray(record.casas)
     ? record.casas
     : Array.isArray(record.elenco)
@@ -81,9 +94,11 @@ export function normalizeCenaStageData(raw: unknown): CenaStageData {
       quem: member.quem,
       coluna: member.coluna as number,
       linha: member.linha as number,
+      ...(member.auto === true ? { auto: true as const } : {}),
     })
   }
-  return { palco, inicio, casas }
+  const escolhido = isCenaName(record.escolhido) ? record.escolhido : undefined
+  return { palco, inicio, casas, ...(escolhido ? { escolhido } : {}) }
 }
 
 /**
@@ -124,7 +139,9 @@ export function actorsReferenced(
  * Determinístico: a mesma entrada dá sempre o mesmo palco (no editor, na prévia e na conferência).
  */
 export function resolveCenaStage(data: CenaStageData, referenced: readonly string[]): CenaStage {
-  const elenco: CenaCastMember[] = data.casas.slice(0, CENA_MAX_CAST).map((m) => ({ ...m }))
+  const elenco: CenaCastMember[] = data.casas
+    .slice(0, CENA_MAX_CAST)
+    .map((m) => ({ quem: m.quem, coluna: m.coluna, linha: m.linha }))
   const taken = new Set(elenco.map((m) => `${m.coluna},${m.linha}`))
   const free = (): [number, number] | null => {
     for (const cell of DEFAULT_CELLS) if (!taken.has(cell.join(','))) return cell
@@ -140,10 +157,44 @@ export function resolveCenaStage(data: CenaStageData, referenced: readonly strin
     taken.add(cell.join(','))
     elenco.push({ quem, coluna: cell[0], linha: cell[1] })
   }
-  return { palco: data.palco, inicio: data.inicio, elenco }
+  return {
+    palco: data.palco,
+    inicio: data.inicio,
+    elenco,
+    ...(data.escolhido ? { escolhido: data.escolhido } : {}),
+  }
 }
 
 /** O palco completo volta a ser só dados (todos os que estão em cena com a casa que têm). */
 export function cenaStageToData(stage: CenaStage): CenaStageData {
-  return normalizeCenaStageData({ palco: stage.palco, inicio: stage.inicio, casas: stage.elenco })
+  return normalizeCenaStageData({
+    palco: stage.palco,
+    inicio: stage.inicio,
+    casas: stage.elenco,
+    escolhido: stage.escolhido,
+  })
+}
+
+/**
+ * Assenta o palco depois de ler os blocos: quem um bloco cita e ainda não tinha casa ganha uma
+ * (guardada como `auto`), e quem entrou sozinho e não é mais citado sai. As casas que a criança
+ * escolheu ficam. Devolve undefined quando nada muda (e quando não há cena nenhuma).
+ */
+export function settleCenaStageData(
+  raw: unknown,
+  referenced: readonly string[],
+): CenaStageData | undefined {
+  if (raw === undefined && referenced.length === 0) return undefined
+  const data = normalizeCenaStageData(raw)
+  const kept = data.casas.filter((m) => !m.auto || referenced.includes(m.quem))
+  const stage = resolveCenaStage({ ...data, casas: kept }, referenced)
+  const explicit = new Set(kept.filter((m) => !m.auto).map((m) => m.quem))
+  const casas: CenaStoredMember[] = stage.elenco.map((m) =>
+    explicit.has(m.quem) ? { ...m } : { ...m, auto: true },
+  )
+  const settled: CenaStageData = { ...data, casas }
+  return raw !== undefined &&
+    JSON.stringify(normalizeCenaStageData(raw)) === JSON.stringify(settled)
+    ? undefined
+    : settled
 }

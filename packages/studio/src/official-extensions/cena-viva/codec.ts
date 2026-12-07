@@ -14,7 +14,11 @@ import {
   type CenaCommand,
   type CenaScene,
   type CenaScript,
+  type CenaStatement,
+  isCenaCommand,
+  isCenaScene,
   isCenaStatement,
+  onlyCenaCommands,
   validCenaCommand,
   validCenaScript,
 } from './ir'
@@ -165,10 +169,9 @@ function commandArgs(node: CenaCommand): string[] {
   })
 }
 
-export function cenaStatementToCode(node: JSStatement, tools: CenaCodeTools): string | undefined {
-  if (!isCenaStatement(node)) return undefined
+export function cenaStatementToCode(node: CenaStatement, tools: CenaCodeTools): string {
   const { pad } = tools
-  if (node.type === 'cv:command') {
+  if (isCenaCommand(node)) {
     const args = commandArgs(node)
     if (node.body) {
       const inner = tools.body(node.body, 1)
@@ -176,6 +179,8 @@ export function cenaStatementToCode(node: JSStatement, tools: CenaCodeTools): st
     }
     return `${pad}${SELF}.${node.method}(${args.join(', ')});`
   }
+  // A IR passou pelo esquema: o que não é comando é a cena. Um nó fora do formato é erro tipado.
+  if (!isCenaScene(node)) throw new Error('Nó da Cena Viva fora do formato')
   const cast = node.stage.elenco
     .map((m) => `${pad}    { quem: ${quote(m.quem)}, coluna: ${m.coluna}, linha: ${m.linha} },`)
     .join('\n')
@@ -198,6 +203,7 @@ export function cenaStatementToCode(node: JSStatement, tools: CenaCodeTools): st
     `${pad}${CENA_GLOBAL}.cena({`,
     `${pad}  palco: ${quote(node.stage.palco)},`,
     `${pad}  inicio: ${quote(node.stage.inicio)},`,
+    ...(node.stage.escolhido ? [`${pad}  escolhido: ${quote(node.stage.escolhido)},`] : []),
     cast ? `${pad}  elenco: [\n${cast}\n${pad}  ],` : `${pad}  elenco: [],`,
     scripts ? `${pad}  roteiros: [\n${scripts}\n${pad}  ],` : `${pad}  roteiros: [],`,
     `${pad}});`,
@@ -207,7 +213,7 @@ export function cenaStatementToCode(node: JSStatement, tools: CenaCodeTools): st
 /** Os statements de dentro de um nó da Cena Viva (para quem percorre a IR). */
 export function cenaChildStatements(node: JSStatement): JSStatement[] | undefined {
   if (!isCenaStatement(node)) return undefined
-  if (node.type === 'cv:scene') return node.scripts.flatMap((script) => script.body)
+  if (isCenaScene(node)) return node.scripts.flatMap((script) => script.body)
   return node.body ?? []
 }
 
@@ -235,8 +241,7 @@ export function cenaStatementToBlock(
   if (!isCenaStatement(node)) return undefined
   // Uma cena fora do fim do Ao iniciar (dentro de outro código, ou uma segunda cena): os chapéus
   // só existem no topo do canvas, então ela fica como código avançado.
-  if (node.type === 'cv:scene' || insideScript === 0 || !validCenaCommand(node))
-    return tools.raw(node)
+  if (!isCenaCommand(node) || insideScript === 0 || !validCenaCommand(node)) return tools.raw(node)
   const entry = cenaCommand(node.method)
   if (!entry) return tools.raw(node)
   const fields = Object.fromEntries(
@@ -340,29 +345,41 @@ function readScript(node: unknown, tools: CenaParserTools): CenaScript | null {
 
 function readScene(args: unknown[], tools: CenaParserTools): CenaScene | null {
   const props = args.length === 1 ? objectProperties(args[0]) : null
-  if (props?.size !== 4) return null
+  // `escolhido` é a única chave opcional (o personagem escolhido na fileira do palco).
+  const chosenNode = props?.get('escolhido')
+  if (!props || props.size !== (chosenNode === undefined ? 4 : 5)) return null
+  const escolhido = chosenNode === undefined ? undefined : literalText(chosenNode)
+  if (escolhido === null) return null
   const palco = literalText(props.get('palco'))
   const inicio = literalText(props.get('inicio'))
   const cast = arrayElements(props.get('elenco'))
   const scriptNodes = arrayElements(props.get('roteiros'))
   if (palco === null || inicio === null || !cast || !scriptNodes) return null
-  const casas = cast.map((member) => {
+  // Cada membro do elenco é exatamente { quem, coluna, linha } com literais: qualquer outra coisa
+  // (uma chave a mais, `coluna: x`, `1.5`) deixa a cena inteira como código avançado.
+  const casas: { quem: string; coluna: number; linha: number }[] = []
+  for (const member of cast) {
     const fields = objectProperties(member)
-    return {
-      quem: literalText(fields?.get('quem')),
-      coluna: Number(literalText(fields?.get('coluna'))),
-      linha: Number(literalText(fields?.get('linha'))),
-    }
-  })
+    const quem = literalText(fields?.get('quem'))
+    const coluna = literalText(fields?.get('coluna'))
+    const linha = literalText(fields?.get('linha'))
+    if (fields?.size !== 3 || quem === null || coluna === null || linha === null) return null
+    casas.push({ quem, coluna: Number(coluna), linha: Number(linha) })
+  }
   const scripts: CenaScript[] = []
   for (const scriptNode of scriptNodes) {
     const script = readScript(scriptNode, tools)
     if (!script) return null
     scripts.push(script)
   }
-  const data = normalizeCenaStageData({ palco, inicio, casas })
+  const data = normalizeCenaStageData({ palco, inicio, casas, escolhido })
   // O que a Ponte não reconhece inteiro fica como código avançado (nada se perde).
-  if (data.palco !== palco || data.inicio !== inicio || data.casas.length !== casas.length)
+  if (
+    data.palco !== palco ||
+    data.inicio !== inicio ||
+    data.casas.length !== casas.length ||
+    data.escolhido !== escolhido
+  )
     return null
   return buildCenaScene(scripts, data)
 }
@@ -387,6 +404,7 @@ export function cenaCallToIR(
     const fn = call.args[call.args.length - 1] as Node | undefined
     if (!tools.isInlineFunction(fn) || (fn?.params?.length ?? 0) !== 0) return null
     body = tools.bodyOfFn(fn)
+    if (!onlyCenaCommands(body)) return null
   }
   const command: CenaCommand = {
     type: 'cv:command',

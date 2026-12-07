@@ -19,7 +19,7 @@ export const cenaEngineSource = `
   var METHODS = ['andar', 'pular', 'irAte', 'voltar', 'cara', 'mostrar', 'tamanho', 'desenho', 'luz',
     'falar', 'som', 'nota', 'esperar', 'estrela', 'mudarCena', 'fim'];
   var STAGE_METHODS = ['mount', 'render', 'move', 'jump', 'face', 'visible', 'size', 'frame', 'light',
-    'scene', 'stars', 'sound', 'note', 'recording', 'celebrate', 'stop', 'dispose'];
+    'scene', 'stars', 'sound', 'note', 'recording', 'celebrate', 'stop', 'pause', 'resume', 'dispose'];
   var MAX_STARS = 3;
   var MIN_SIZE = 0.5, MAX_SIZE = 2, SIZE_STEP = 1.25;
 
@@ -35,7 +35,7 @@ export const cenaEngineSource = `
     return {
       stage: stage || NULL_STAGE, project: null, def: null, scripts: [], actors: {}, order: [],
       light: true, stars: 0, scene: '', ended: false, paused: false, disposed: false, started: false,
-      threads: [], timers: [], resumeQueue: [], touching: {}, generation: 0
+      threads: [], timers: [], touching: {}, generation: 0, waiting: false
     };
   }
   var S = fresh(null);
@@ -48,20 +48,25 @@ export const cenaEngineSource = `
   }
 
   // ---------------------------------------------------------------- tempo
-  function later(fn, ms) {
+  function clock() { return (window.performance && performance.now) ? performance.now() : Date.now(); }
+  /** Um tempo da partida: na pausa, guarda o que faltava; ao continuar, espera só isso. */
+  function arm(timer) {
     var generation = S.generation;
-    var handle = setTimeout(function () {
-      S.timers = S.timers.filter(function (t) { return t !== handle; });
+    timer.due = clock() + timer.left;
+    timer.handle = setTimeout(function () {
+      S.timers = S.timers.filter(function (t) { return t !== timer; });
       if (generation !== S.generation || S.disposed) return;
-      if (S.paused) { S.resumeQueue.push(fn); return; }
-      fn();
-    }, Math.max(0, ms));
-    S.timers.push(handle);
+      timer.fn();
+    }, timer.left);
+  }
+  function later(fn, ms) {
+    var timer = { fn: fn, left: Math.max(0, ms), due: 0, handle: null };
+    S.timers.push(timer);
+    if (!S.paused) arm(timer);
   }
   function clearTimers() {
-    S.timers.forEach(function (t) { clearTimeout(t); });
+    S.timers.forEach(function (t) { if (t.handle !== null) clearTimeout(t.handle); });
     S.timers = [];
-    S.resumeQueue = [];
   }
 
   // ---------------------------------------------------------------- gravação dos programas
@@ -148,7 +153,7 @@ export const cenaEngineSource = `
   }
 
   function fire(event, match) {
-    if (S.ended || S.disposed) return;
+    if (S.ended || S.disposed || S.waiting) return;
     S.scripts.forEach(function (script) {
       if (script.quando === event && (!match || match(script))) startScript(script);
     });
@@ -178,7 +183,9 @@ export const cenaEngineSource = `
         continue;
       }
       var duration = run(thread, step);
-      if (duration < 0 || !thread.alive) return;
+      // Mudar de cena e o fim encerram o programa que os chamou.
+      if (duration < 0) { finish(thread); return; }
+      if (!thread.alive) return;
       if (duration > 0 || thread.path.length) { schedule(thread, duration); return; }
       if (--budget <= 0) { schedule(thread, TICK_MS); return; }
     }
@@ -232,7 +239,11 @@ export const cenaEngineSource = `
         a.face = arg; call('face', name, arg); return 0;
       case 'mostrar':
         a.visible = arg !== 'sumir'; call('visible', name, a.visible);
-        if (a.visible) checkContacts(name);
+        // Quem some deixa de encostar: aparecer de novo na mesma casa é um encontro novo.
+        if (!a.visible) Object.keys(S.touching).forEach(function (key) {
+          if (key.split('|').indexOf(name) >= 0) delete S.touching[key];
+        });
+        else checkContacts(name);
         return 0;
       case 'tamanho':
         a.size = Math.max(MIN_SIZE, Math.min(MAX_SIZE, arg === 'diminuir' ? a.size / SIZE_STEP : a.size * SIZE_STEP));
@@ -263,7 +274,9 @@ export const cenaEngineSource = `
   }
 
   function changeScene(scene) {
-    if (!isName(scene)) return;
+    // Mudar para a cena em que já se está não recomeça nada (um "Quando cena X" que muda para X
+    // viraria um laço sem fim).
+    if (!isName(scene) || scene === S.scene) return;
     // A cena nova é a próxima parte da história: o que estava acontecendo para.
     stopAll();
     S.scene = scene;
@@ -289,13 +302,41 @@ export const cenaEngineSource = `
   function mountStage() {
     call('mount', {
       palco: S.def && S.def.palco === '3d' ? '3d' : '2d', cols: COLS, rows: ROWS,
-      scene: S.scene, light: S.light, stars: S.stars,
+      scene: S.scene, light: S.light, stars: S.stars, parado: S.waiting === true,
+      inicio: S.def && isName(S.def.inicio) ? S.def.inicio : S.scene,
+      escolhido: S.def && isName(S.def.escolhido) ? S.def.escolhido : '',
+      cenas: scenesUsed(),
       actors: S.order.map(function (name) { var a = S.actors[name]; return { quem: name, col: a.col, row: a.row }; })
     });
   }
 
+  /** As cenas que os programas usam (para a fileira de cenas do palco). */
+  function scenesUsed() {
+    var out = [];
+    function add(name) { if (isName(name) && out.indexOf(name) < 0) out.push(name); }
+    function visit(steps) {
+      steps.forEach(function (step) {
+        if (step.m === 'mudarCena') add(step.a && step.a[0]);
+        if (step.steps) visit(step.steps);
+      });
+    }
+    S.scripts.forEach(function (script) {
+      if (script.quando === 'cena') add(script.com[0]);
+      visit(script.steps);
+    });
+    return out;
+  }
+
   function begin() {
     S.started = true;
+    // O documento que nasceu de arrumar o palco abre PARADO (a dica do Estúdio vale uma vez):
+    // nada acontece até o Rodar.
+    if (window.__szCenaVivaParado === true) {
+      try { delete window.__szCenaVivaParado; } catch (e) { window.__szCenaVivaParado = false; }
+      S.waiting = true;
+      mountStage();
+      return;
+    }
     mountStage();
     fire('comecar');
     fire('cena', function (script) { return script.com[0] === S.scene; });
@@ -316,6 +357,12 @@ export const cenaEngineSource = `
   /** O programa inteiro: o palco e os programas de cada chapéu. Começa sozinho. */
   function api_cena (def) {
     if (S.disposed) return;
+    // Uma segunda cena no mesmo projeto SUBSTITUI a primeira: nada do que ela fazia continua.
+    if (S.started) {
+      var project = S.project;
+      reset(true);
+      S.project = project;
+    }
     setup(def || {});
     begin();
   };
@@ -340,13 +387,23 @@ export const cenaEngineSource = `
     S.ended = true;
     call('stop');
   };
-  function api_pause () { S.paused = true; };
+  function api_pause () {
+    if (S.paused) return;
+    S.paused = true;
+    var now = clock();
+    S.timers.forEach(function (t) {
+      if (t.handle === null) return;
+      clearTimeout(t.handle);
+      t.handle = null;
+      t.left = Math.max(0, t.due - now);
+    });
+    call('pause');
+  };
   function api_resume () {
     if (!S.paused) return;
     S.paused = false;
-    var queue = S.resumeQueue || [];
-    S.resumeQueue = [];
-    queue.forEach(function (fn) { later(fn, 0); });
+    S.timers.forEach(arm);
+    call('resume');
   };
   function api_disposeAll () {
     reset(false);

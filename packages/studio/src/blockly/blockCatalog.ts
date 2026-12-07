@@ -303,6 +303,27 @@ function areaFor(definition: BlockDefinition): ServerBlockCatalogEntry['area'] {
   return 'start'
 }
 
+/** Os nomes que o professor e o Zappy leem para os campos dos blocos da Cena Viva. */
+const CENA_FIELD_LABELS: Readonly<Record<string, string>> = {
+  QUEM: 'Quem faz',
+  EM: 'Com quem encosta',
+  ATE: 'Até quem',
+  N: 'Estrelas',
+  SETA: 'Direção',
+  CASAS: 'Casas',
+  CARA: 'Cara',
+  MODO: 'Aparecer ou sumir',
+  TAM: 'Crescer ou diminuir',
+  QUADRO: 'Desenho',
+  LUZ: 'Luz',
+  GRAV: 'Gravação',
+  SOM: 'Som',
+  NOTA: 'Nota',
+  VEZES: 'Vezes',
+  T: 'Espera',
+  CENA: 'Cena',
+}
+
 /**
  * Catálogo server-safe usado pelo Zappy. Este módulo importa somente definições
  * JSON/puras; não importa `blockly/core`, DOM, React, Monaco ou extensões em runtime.
@@ -400,6 +421,8 @@ export const SERVER_BLOCK_CATALOG: readonly ServerBlockCatalogEntry[] = GROUPS.f
               AMOUNT: 'Quantidade',
               VX: 'Velocidade horizontal',
               VY: 'Velocidade vertical',
+              // Os campos dos blocos com figura da Cena Viva (só neles: os nomes são curtos).
+              ...(extensionFor(block.type) === 'cena-viva' ? CENA_FIELD_LABELS : {}),
             }
             const options = dropdownOptions(data.options)
             return [

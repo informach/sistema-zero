@@ -96,7 +96,7 @@ export class FieldActorPicker extends Blockly.FieldDropdown {
     const all: ActorPickerOption[] =
       isActorPickerValue(current) && !listed
         ? [...options, { value: current, label: 'quem?', src: UNKNOWN_ACTOR_SRC }]
-        : options
+        : [...options]
     if (all.length === 0) all.push({ value: 'pronta:quem', label: 'quem?', src: UNKNOWN_ACTOR_SRC })
     // ⚠️ O Blockly chama o gerador já no construtor, antes de `size` existir.
     const size = this.thumbSize ?? DEFAULT_ACTOR_SIZE

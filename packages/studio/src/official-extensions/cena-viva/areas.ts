@@ -1,4 +1,4 @@
-import type { HatExtensionAreaSet } from '../../blockly/extensionAreaSet'
+import type { ExtensionHat, HatExtensionAreaSet } from '../../blockly/extensionAreaSet'
 import {
   CENA_BLOCK_PREFIX,
   CENA_EXTENSION_ID,
@@ -7,9 +7,17 @@ import {
   cenaHat,
   cenaHatArgParts,
 } from './catalog'
-import { buildCenaScene, cenaScriptFromHat, inCenaScript } from './codec'
+import { buildCenaScene, cenaActorsInScripts, cenaScriptFromHat, inCenaScript } from './codec'
 import type { CenaScene, CenaScript } from './ir'
-import { cenaStageToData } from './stage'
+import { cenaStageToData, settleCenaStageData } from './stage'
+
+/** Os programas dos chapéus que fecham (chapéu com campo mal formado fica de fora). */
+function scriptsOf(hats: readonly ExtensionHat[]): CenaScript[] {
+  return hats.flatMap((hat): CenaScript[] => {
+    const script = cenaScriptFromHat(hat.frame, hat.fields, hat.body, hat.id)
+    return script ? [script] : []
+  })
+}
 
 /** A chave dos dados do palco no estado salvo do Blockly. */
 export const CENA_STAGE_DATA_KEY = 'szCenaViva'
@@ -27,12 +35,9 @@ export const CENA_HAT_SET: HatExtensionAreaSet = {
   frames: CENA_HAT_TYPES,
   data: { key: CENA_STAGE_DATA_KEY },
   toStatement(hats, data) {
-    const scripts = hats.flatMap((hat): CenaScript[] => {
-      const script = cenaScriptFromHat(hat.frame, hat.fields, hat.body, hat.id)
-      return script ? [script] : []
-    })
-    return buildCenaScene(scripts, data)
+    return buildCenaScene(scriptsOf(hats), data)
   },
+  settle: (hats, data) => settleCenaStageData(data, cenaActorsInScripts(scriptsOf(hats))),
   fromStatement(statement) {
     if (statement.type !== 'cv:scene') return null
     const scene = statement as CenaScene

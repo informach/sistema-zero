@@ -55,6 +55,7 @@ describe('extensionsAdapter', () => {
       'game-3d-advanced',
       'world-3d',
       'jogo-de-treino',
+      'cena-viva',
     ]
     for (const id of ids) {
       const extension = findExtension(id)

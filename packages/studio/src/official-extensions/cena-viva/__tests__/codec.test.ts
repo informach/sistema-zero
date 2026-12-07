@@ -228,11 +228,74 @@ describe('blocos → IR → código → IR', () => {
   })
 })
 
+describe('o palco assentado', () => {
+  test('reorganizar o canvas não troca ninguém de casa; quem sai dos blocos sai da cena', () => {
+    const workspace = editorWorkspace()
+    try {
+      const cat = stack(workspace, 'sz_frame_cv_comecar', { QUEM: 'pronta:gato' })
+      cat.add('sz_cv_pular')
+      cat.hat.moveBy(0, 300)
+      const where = () =>
+        Object.fromEntries(
+          sceneOf(workspace).stage.elenco.map((m) => [m.quem, [m.coluna, m.linha]]),
+        )
+      expect(where()).toEqual({ 'pronta:gato': [1, 2] })
+      // Um chapéu do peixe ACIMA do gato no canvas: o gato continua na casa dele.
+      const fish = stack(workspace, 'sz_frame_cv_comecar', { QUEM: 'pronta:peixe' })
+      fish.add('sz_cv_pular')
+      expect(where()).toEqual({ 'pronta:gato': [1, 2], 'pronta:peixe': [4, 1] })
+      // O peixe sai de todos os blocos: sai da cena (entrou sozinho).
+      fish.hat.dispose(true)
+      expect(where()).toEqual({ 'pronta:gato': [1, 2] })
+    } finally {
+      workspace.dispose()
+    }
+  })
+
+  test('quem a criança pôs no palco fica, mesmo sem bloco', () => {
+    const workspace = editorWorkspace()
+    try {
+      setExtensionWorkspaceData(workspace, CENA_STAGE_DATA_KEY, {
+        palco: '2d',
+        inicio: 'pronta:praia',
+        casas: [{ quem: 'pronta:lampada', coluna: 5, linha: 0 }],
+      })
+      stack(workspace, 'sz_frame_cv_comecar', { QUEM: 'pronta:gato' }).add('sz_cv_pular')
+      expect(sceneOf(workspace).stage.elenco.map((m) => m.quem)).toEqual([
+        'pronta:lampada',
+        'pronta:gato',
+      ])
+    } finally {
+      workspace.dispose()
+    }
+  })
+})
+
 describe('Ponte: o que não é da Cena Viva continua igual', () => {
   test('eu.pular() fora de um programa é um método qualquer, não liga a extensão', () => {
     const ir = parseJS('const eu = { pular() {} };\neu.pular();')
     expect(JSON.stringify(ir)).not.toContain('cv:')
     expect(requiredRuntimeExtensions({ start: ir })).not.toContain('cena-viva')
+  })
+
+  test('código comum dentro de um programa deixa a cena como código avançado', () => {
+    for (const inside of [
+      'console.log("oi");',
+      'if (true) { eu.pular(); }',
+      'eu.repetir(2, function () { console.log(1); });',
+    ]) {
+      const ir = parseJS(
+        `SZCenaViva.cena({ palco: "2d", inicio: "pronta:praia", elenco: [], roteiros: [{ quando: "comecar", quem: "pronta:gato", com: [], fazer: function (eu) { ${inside} } }] });`,
+      )
+      expect(JSON.stringify(ir), inside).not.toContain('"cv:scene"')
+    }
+  })
+
+  test('a Ponte não reescreve uma casa que não é literal', () => {
+    const ir = parseJS(
+      'SZCenaViva.cena({ palco: "2d", inicio: "pronta:praia", elenco: [{ quem: "pronta:gato", coluna: x, linha: 0 }], roteiros: [] });',
+    )
+    expect(JSON.stringify(ir)).not.toContain('"cv:scene"')
   })
 
   test('uma cena com campo mal formado fica como código avançado (nada se perde)', () => {

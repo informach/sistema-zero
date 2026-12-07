@@ -73,6 +73,11 @@ export interface HatExtensionAreaSet extends ExtensionRootSetBase {
    * "start". Só é chamada quando há chapéu ou dados.
    */
   toStatement(hats: readonly ExtensionHat[], data: unknown): JSStatement
+  /**
+   * Os dados assentados depois de ler os chapéus (ex.: a casa de quem um bloco acabou de citar),
+   * para o workspace guardar e a leitura seguinte dar o MESMO palco. Undefined quando nada muda.
+   */
+  settle?(hats: readonly ExtensionHat[], data: unknown): unknown
   /** Reconhece o statement e devolve os chapéus e os dados (ou null). */
   fromStatement(statement: JSStatement): { hats: ExtensionHat[]; data?: unknown } | null
   /** Monta os blocos embaixo de um chapéu sabendo qual é (IR → blocos). */
