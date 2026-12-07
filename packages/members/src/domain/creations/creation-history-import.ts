@@ -1,10 +1,32 @@
-import type { CreationCutObjectReceipt } from '@sistemazero/core/creations/creation-source-cut'
+import { Sha256Schema } from '@sistemazero/core/contracts'
+import {
+  type CreationHistoryKey,
+  CreationHistoryKeySchema,
+  creationHistoryKeyText,
+} from '@sistemazero/core/creations/creation-history-key'
+import {
+  type CreationCutObjectReceipt,
+  CreationCutObjectReceiptSchema,
+  creationCutValueHash,
+} from '@sistemazero/core/creations/creation-source-cut'
+import { DomainError } from '@sistemazero/core/errors'
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
+import {
+  canonicalHistoryIdentityRecords,
+  type HistoryIdentityRecord,
+  type LearningStorageIdentity,
+} from '@sistemazero/core/learning-identity'
+import { sha256Hex } from '@sistemazero/core/security'
+import { z } from 'zod'
+import { deterministicSourceId } from '../gamification/source-id'
 
 /**
  * Virada, lote V4: o motor de importação do histórico V1 das criações para o armazenamento
  * canônico, no escuro. Nada vivo chama este módulo; nada é ativado; o V1 nunca muda.
  */
 export const CREATION_HISTORY_IMPORT_CONVERTER = 'creation-history-import-v1'
+/** A referência do atestado das decisões automáticas (só fatos exatos do Auth). */
+export const CREATION_HISTORY_AUTO_CLASSIFIER = 'creation-history-auto-classifier-v1'
 
 export type CreationHistoryImportCodec = CreationCutObjectReceipt['codec']
 export type CreationHistoryImportRowDisposition = 'imported' | 'adopted'
@@ -18,11 +40,251 @@ export const CREATION_HISTORY_IMPORT_TABLES = [
 ] as const
 export type CreationHistoryImportTable = (typeof CREATION_HISTORY_IMPORT_TABLES)[number]
 
+/** Sujeitos que a importação pula, nesta ordem, cada um com o motivo (só banco). */
+export const CREATION_HISTORY_IMPORT_SKIPS = {
+  fenced: 'cercado (exclusão do perfil ou conta encerrada)',
+  erased: 'apagamento registrado',
+  school_origin: 'perfil da escola',
+  conflicting_origin: 'origem em conflito no banco',
+  same_uuid: 'conta e perfil com o mesmo UUID',
+  not_anchored: 'sem a origem creations (lote V3)',
+} as const
+export type CreationHistoryImportSkip = keyof typeof CREATION_HISTORY_IMPORT_SKIPS
+
+/** Por que uma chave não entra agora. Nada é inferido para destravar. */
+export const CREATION_HISTORY_IMPORT_BLOCKS = {
+  subject_skipped: 'sujeito pulado',
+  item_not_anchored: 'item do manifesto sem âncora',
+  identity_changed: 'os fatos do Auth não conferem mais com a classificação',
+  objects_pending: 'arquivos ainda sem recibo medido (rode a pré-cópia)',
+  key_unmappable: 'chave V1 fora da régua canônica',
+  canonical_conflict: 'linha canônica nativa no mesmo lugar',
+  stale_previous_import: 'linha de um corte abortado diferente do V1',
+  source_changed: 'o V1 mudou desde a captura',
+} as const
+export type CreationHistoryImportBlock = keyof typeof CREATION_HISTORY_IMPORT_BLOCKS
+
+export class CreationHistoryImportBlockedError extends DomainError {
+  readonly code = 'CREATION_HISTORY_IMPORT_BLOCKED'
+  constructor(readonly reason: CreationHistoryImportBlock) {
+    super(`A importação desta chave está bloqueada: ${CREATION_HISTORY_IMPORT_BLOCKS[reason]}.`)
+  }
+}
+
+export class CreationSourceDeactivationRefusedError extends DomainError {
+  readonly code = 'CREATION_SOURCE_DEACTIVATION_REFUSED'
+}
+
+/** A volta da pausa só vale antes da ativação e com todo corte do freeze abortado. */
+export class CreationSourceUnfreezeRefusedError extends DomainError {
+  readonly code = 'CREATION_SOURCE_UNFREEZE_REFUSED'
+}
+
+export type CreationHistoryRetainReason =
+  | 'insufficient_provenance'
+  | 'conflicting_namespace'
+  | 'orphan'
+  | 'missing_current_identity'
+export type CreationHistoryAutoDecision =
+  | { kind: 'assign'; subject: LearningStorageIdentity }
+  | { kind: 'retain_review'; reason: CreationHistoryRetainReason }
+
+/**
+ * Classificação automática: só fatos exatos do Auth para o UUID físico da chave. A audiência
+ * nunca escolhe o tipo do sujeito; ela só confere a compatibilidade depois (o CHECK canônico exige
+ * `adult` para a conta e `kids` para o perfil). Qualquer dúvida fica em revisão, com o motivo.
+ * Perfis arquivados entram (decisão de 06/12); a conta precisa estar ativa e sem remoção marcada.
+ */
+export function classifyCreationHistoryKeyFromFacts(input: {
+  key: CreationHistoryKey
+  origins: readonly string[]
+  originCount: number
+  facts: HistoryIdentityRecord
+}): CreationHistoryAutoDecision {
+  const { key, facts } = input
+  if (facts.id !== key.userId) return { kind: 'retain_review', reason: 'insufficient_provenance' }
+  if (input.originCount > input.origins.length)
+    return { kind: 'retain_review', reason: 'conflicting_namespace' }
+  if (!facts.account && !facts.profile) return { kind: 'retain_review', reason: 'orphan' }
+  if (facts.account && facts.profile)
+    return { kind: 'retain_review', reason: 'conflicting_namespace' }
+  if (facts.account) {
+    if (facts.account.status !== 'active' || facts.account.removalMarked)
+      return { kind: 'retain_review', reason: 'missing_current_identity' }
+    if (
+      key.physicalAudience !== 'adult' ||
+      input.origins.some((origin) => origin !== facts.account?.id)
+    )
+      return { kind: 'retain_review', reason: 'conflicting_namespace' }
+    return { kind: 'assign', subject: { kind: 'adult_account', accountId: facts.account.id } }
+  }
+  const profile = facts.profile
+  if (!profile) return { kind: 'retain_review', reason: 'orphan' }
+  const creator = profile.recordCreatorAccountId
+  if (
+    key.physicalAudience !== 'kids' ||
+    input.origins.some((origin) => origin !== creator) ||
+    (facts.creation && facts.creation.creatorAccountId !== creator)
+  )
+    return { kind: 'retain_review', reason: 'conflicting_namespace' }
+  return {
+    kind: 'assign',
+    subject: { kind: 'learner_profile', profileId: profile.id, creatorAccountSnapshotId: creator },
+  }
+}
+
+/** O atestado é o próprio classificador: a regra, a chave, os fatos e a decisão, com hash. */
+export function creationHistoryAutoAttestation(input: {
+  key: CreationHistoryKey
+  facts: HistoryIdentityRecord
+  decision: CreationHistoryAutoDecision
+}) {
+  return {
+    kind: 'operator_attestation' as const,
+    reference: CREATION_HISTORY_AUTO_CLASSIFIER,
+    sha256: creationCutValueHash('auto_classification', {
+      rule: CREATION_HISTORY_AUTO_CLASSIFIER,
+      key: creationHistoryKeyText(CreationHistoryKeySchema.parse(input.key)),
+      factsSha256: sha256Hex(canonicalHistoryIdentityRecords([input.facts])),
+      decision: input.decision,
+    }),
+  }
+}
+
+/** Sorteado uma vez para este lote. Mudar trocaria os nonces de uma rodada em andamento. */
+const NONCE_NAMESPACE = '8e3b5f1a-2c47-4d9e-b6a1-7f0c2e9d4b53'
+/** Nonce determinístico por (rodada, passo, partes): repetir a rodada repete a operação (replay). */
+export function creationHistoryImportNonce(run: string, step: string, ...parts: string[]) {
+  return deterministicSourceId(
+    NONCE_NAMESPACE,
+    [IdentityUuidSchema.parse(run), step, ...parts].join(':'),
+  )
+}
+
+const codecs = [
+  'pinta_legacy',
+  'pinta_lesson8',
+  'pinta_causal',
+  'studio_legacy',
+  'studio_parts',
+  'studio_sealed',
+  'molda',
+] as const
+/** Um objeto do plano de bytes: a chave V1, a canônica, o papel, o codec esperado e os hashes. */
+export const CreationHistoryImportObjectSchema = z.strictObject({
+  sourceKey: z.string().min(1).max(1024),
+  targetKey: z.string().min(1).max(1024),
+  role: z.enum(['main', 'part']),
+  codec: z.enum(codecs),
+  planHash: Sha256Schema,
+  closureHash: Sha256Schema,
+})
+export type CreationHistoryImportObject = z.infer<typeof CreationHistoryImportObjectSchema>
+
+export function creationHistoryObjectEntryHash(input: {
+  sourceKey: string
+  targetKey: string
+  role: 'main' | 'part'
+  codec: CreationHistoryImportCodec
+}) {
+  return creationCutValueHash('import_object', {
+    converter: CREATION_HISTORY_IMPORT_CONVERTER,
+    sourceKey: input.sourceKey,
+    targetKey: input.targetKey,
+    role: input.role,
+    codec: input.codec,
+  })
+}
+export function creationHistoryObjectPlanHash(objects: readonly CreationHistoryImportObject[]) {
+  return creationCutValueHash(
+    'import_object_plan',
+    [...objects]
+      .sort((a, b) => (a.targetKey < b.targetKey ? -1 : a.targetKey > b.targetKey ? 1 : 0))
+      .map((entry) => ({
+        targetKey: entry.targetKey,
+        planHash: entry.planHash,
+        closureHash: entry.closureHash,
+      })),
+  )
+}
+
+/** O que o trabalhador do member-shell mede: os dois lados, depois de copiar. */
+export const CreationHistoryObjectMeasurementSchema = z.strictObject({
+  sourceGzipSha256: Sha256Schema,
+  targetGzipSha256: Sha256Schema,
+  sourceJsonSha256: Sha256Schema,
+  targetJsonSha256: Sha256Schema,
+  sourceBytes: z.number().int().min(1).max(2147483647),
+  targetBytes: z.number().int().min(1).max(2147483647),
+})
+export type CreationHistoryObjectMeasurement = z.infer<
+  typeof CreationHistoryObjectMeasurementSchema
+>
+
+export class CreationHistoryObjectMismatchError extends DomainError {
+  readonly code = 'CREATION_HISTORY_OBJECT_MISMATCH'
+  constructor() {
+    super('A cópia não é idêntica ao arquivo de origem. Nada foi registrado.')
+  }
+}
+
+/** Recibo só para bytes idênticos: o mesmo gzip, o mesmo JSON e o mesmo tamanho dos dois lados. */
+export function creationHistoryReceiptFromMeasurement(
+  entry: CreationHistoryImportObject,
+  input: CreationHistoryObjectMeasurement,
+  measuredAt: string,
+): CreationCutObjectReceipt {
+  const measurement = CreationHistoryObjectMeasurementSchema.parse(input)
+  if (
+    measurement.sourceGzipSha256 !== measurement.targetGzipSha256 ||
+    measurement.sourceJsonSha256 !== measurement.targetJsonSha256 ||
+    measurement.sourceBytes !== measurement.targetBytes
+  )
+    throw new CreationHistoryObjectMismatchError()
+  return CreationCutObjectReceiptSchema.parse({
+    sourceKeyHash: sha256Hex(entry.sourceKey),
+    targetKeyHash: sha256Hex(entry.targetKey),
+    ...measurement,
+    codec: entry.codec,
+    conversionPlanHash: entry.planHash,
+    closureHash: entry.closureHash,
+    measuredAt,
+  })
+}
+
+export const creationHistoryReceiptHash = (receipt: CreationCutObjectReceipt) =>
+  creationCutValueHash('object_receipt', CreationCutObjectReceiptSchema.parse(receipt))
+
+/** A raiz dos recibos de uma admissão, na ordem da chave de destino. */
+export function creationHistoryReceiptsRoot(receipts: readonly CreationCutObjectReceipt[]) {
+  return creationCutValueHash(
+    'object_receipts_root',
+    [...receipts]
+      .map(creationHistoryReceiptHash)
+      .sort()
+      .map((hash) => hash),
+  )
+}
+
+/** A virada nunca retira o V1: o plano de retirada é sempre vazio. */
+export const CREATION_HISTORY_RETIREMENT_PLAN_HASH = creationCutValueHash(
+  'import_retirement_plan',
+  { converter: CREATION_HISTORY_IMPORT_CONVERTER, retire: [] },
+)
+
+export const CreationSourceUnfreezeSchema = z.strictObject({
+  id: IdentityUuidSchema,
+  action: z.literal('unfreeze'),
+  freezeOperationId: IdentityUuidSchema,
+})
+export type CreationSourceUnfreeze = z.infer<typeof CreationSourceUnfreezeSchema>
 export interface CreationSourceUnfreezeRecord {
   version: 'creation-source-unfreeze-v1'
-  command: { id: string; action: 'unfreeze'; freezeOperationId: string }
+  command: CreationSourceUnfreeze
   actorId: string
   actorSessionId: string
   abortedCuts: string[]
   createdAt: string
 }
+export const creationSourceUnfreezeRecordHash = (record: CreationSourceUnfreezeRecord) =>
+  creationCutValueHash('source_unfreeze_record', record)

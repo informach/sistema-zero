@@ -124,12 +124,18 @@ export function creationCutSnapshot(
     (summary.origins.length > 0 && summary.origins.some((value) => value !== origin))
   )
     return pending('origin_unproven')
+  // Virada, lote V4: o vínculo de uma reserva nativa do MESMO sujeito (o rascunho da aula do adulto
+  // do FAM115 grava no V1 com a autoridade do sujeito) prova tanto quanto o da revisão.
+  const reviewedBinding =
+      row.reviewed === true &&
+      row.boundDecision === record.view.id &&
+      row.boundSourceHash === summary.sourceHash,
+    nativeBinding =
+      row.reviewed === false && row.boundDecision === null && row.boundSourceHash === null
   if (
     row.boundKind !== identity.kind ||
     row.boundOrigin !== origin ||
-    row.boundDecision !== record.view.id ||
-    row.boundSourceHash !== summary.sourceHash ||
-    row.reviewed !== true ||
+    !(reviewedBinding || nativeBinding) ||
     row.bindingValid !== true ||
     !row.bindingHash
   )

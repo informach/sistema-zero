@@ -1,0 +1,394 @@
+import { describe, expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
+import { canonicalCreationObjectKey } from '@sistemazero/core/creations/canonical-object-retirement'
+import { canonicalLessonCreationObjectKey } from '@sistemazero/core/creations/lesson-creation-intent'
+import type { HistoryIdentityRecord } from '@sistemazero/core/learning-identity'
+import { sha256Hex } from '@sistemazero/core/security'
+import {
+  CREATION_HISTORY_RETIREMENT_PLAN_HASH,
+  CreationHistoryImportBlockedError,
+  CreationHistoryObjectMismatchError,
+  classifyCreationHistoryKeyFromFacts,
+  creationHistoryAutoAttestation,
+  creationHistoryImportNonce,
+  creationHistoryReceiptFromMeasurement,
+  creationHistoryReceiptsRoot,
+} from '../../src/domain/creations/creation-history-import'
+import {
+  CREATION_IN_FLIGHT_COLUMNS,
+  canonicalImportObjectKey,
+  creationRowImportObjects,
+  planCreationHistoryKeyImport,
+  rewriteCreationHistoryKeys,
+} from '../../src/infrastructure/persistence/drizzle/creation-history-import-conversion'
+
+const kid = randomUUID(),
+  parent = randomUUID(),
+  adult = randomUUID(),
+  birth = '2026-11-01T12:00:00.123456Z'
+const kidTarget = {
+  identity: { kind: 'learner_profile' as const, profileId: kid, creatorAccountSnapshotId: parent },
+  generationCreatedAt: birth,
+}
+const adultTarget = {
+  identity: { kind: 'adult_account' as const, accountId: adult },
+  generationCreatedAt: birth,
+}
+const hash = (n: number) => n.toString(16).padStart(64, '0')
+function blocked(work: () => unknown) {
+  try {
+    work()
+    return null
+  } catch (error) {
+    return error instanceof CreationHistoryImportBlockedError ? error.reason : error
+  }
+}
+const key = (overrides: Partial<{ userId: string; physicalAudience: 'kids' | 'adult' }> = {}) => ({
+  userId: kid,
+  physicalAudience: 'kids' as const,
+  scope: 'item' as const,
+  tool: 'molda' as const,
+  scopeRef: 'm',
+  ...overrides,
+})
+const profileFacts = (
+  status: 'active' | 'archived' = 'active',
+  creator = parent,
+): HistoryIdentityRecord => ({
+  id: kid,
+  account: null,
+  profile: {
+    id: kid,
+    recordCreatorAccountId: creator,
+    createdAt: birth,
+    status,
+    detailsVersion: 1,
+  },
+  creation: null,
+})
+
+describe('virada, lote V4: as chaves V1 viram as canônicas pelas funções fixas', () => {
+  test('ferramentas livres, aula (com o nascimento) e adulto', () => {
+    const free = `creations/${kid}/molda/m/2.json.gz`
+    expect(canonicalImportObjectKey(kidTarget, free)).toBe(
+      canonicalCreationObjectKey(kidTarget.identity, free),
+    )
+    const lesson = `creations/${kid}/lesson-pinta/${randomUUID()}/1.json.gz`
+    expect(canonicalImportObjectKey(kidTarget, lesson)).toBe(
+      canonicalLessonCreationObjectKey(kidTarget.identity, birth, lesson),
+    )
+    const grown = `creations/adult/${adult}/studio/p/parts/${hash(1)}.3.gz`
+    expect(canonicalImportObjectKey(adultTarget, grown)).toBe(
+      `subject-creations/v1/adult_account/${grown}`,
+    )
+  })
+
+  test('chave de outro sujeito ou fora da régua bloqueia; nunca vira outra pessoa', () => {
+    expect(
+      blocked(() => canonicalImportObjectKey(kidTarget, `creations/${parent}/molda/m/1.json.gz`)),
+    ).toBe('key_unmappable')
+    expect(
+      blocked(() => canonicalImportObjectKey(kidTarget, `creations/${kid}/molda/m/x.txt`)),
+    ).toBe('key_unmappable')
+    expect(
+      blocked(() => canonicalImportObjectKey(adultTarget, `creations/${adult}/molda/m/1.json.gz`)),
+    ).toBe('key_unmappable')
+  })
+
+  test('o JSON com chaves V1 é reescrito; o resto do valor fica igual', () => {
+    const v1 = `creations/${kid}/pinta/d/units/${randomUUID()}/1.sealed.gz`
+    expect(
+      rewriteCreationHistoryKeys(kidTarget, {
+        receipt: { storageRef: v1, list: [v1, 'texto', 7, null] },
+        other: 'creations-nao-e-chave',
+      }),
+    ).toEqual({
+      receipt: {
+        storageRef: canonicalCreationObjectKey(kidTarget.identity, v1),
+        list: [canonicalCreationObjectKey(kidTarget.identity, v1), 'texto', 7, null],
+      },
+      other: 'creations-nao-e-chave',
+    })
+  })
+})
+
+describe('virada, lote V4: o plano de uma chave', () => {
+  const row = (overrides: Record<string, unknown> = {}) => ({
+    id: randomUUID(),
+    user_id: kid,
+    account_id: parent,
+    audience: 'kids',
+    tool: 'molda',
+    item_id: 'm',
+    revision: 2,
+    last_reserved_revision: 3,
+    storage_ref: `creations/${kid}/molda/m/2.json.gz`,
+    parts: [{ hash: hash(9), bytes: 10, rev: 1 }],
+    pending_revision: 3,
+    pending_bytes: 44,
+    palette_write_receipt: null,
+    studio_seal_receipt: null,
+    causal_manifest: null,
+    ...overrides,
+  })
+
+  test('objetos imutáveis com codec, fecho e hash por objeto; a reserva em voo não entra', () => {
+    const plan = planCreationHistoryKeyImport({
+      key: key(),
+      target: kidTarget,
+      rows: [{ source: 'creations', row: row(), digest: 'a'.repeat(64) }],
+    })
+    expect(plan.objects.map((entry) => [entry.role, entry.codec, entry.sourceKey])).toEqual([
+      ['main', 'molda', `creations/${kid}/molda/m/2.json.gz`],
+      ['part', 'molda', `creations/${kid}/molda/m/parts/${hash(9)}.1.gz`],
+    ])
+    expect(new Set(plan.objects.map((entry) => entry.closureHash)).size).toBe(1)
+    const conversion = plan.rows[0]
+    expect(conversion?.table).toBe('learning_creations')
+    for (const column of CREATION_IN_FLIGHT_COLUMNS) expect(conversion?.set[column]).toBeNull()
+    expect(conversion?.set.storage_ref).toBe(
+      canonicalCreationObjectKey(kidTarget.identity, `creations/${kid}/molda/m/2.json.gz`),
+    )
+    expect(conversion?.set).not.toHaveProperty('last_reserved_revision')
+    expect(conversion?.inFlight).toMatchObject({ pendingRevision: 3, pendingBytes: 44 })
+  })
+
+  test('mesmo V1, mesmo plano; outra linha V1, outros hashes', () => {
+    const fixed = row()
+    const a = planCreationHistoryKeyImport({
+      key: key(),
+      target: kidTarget,
+      rows: [{ source: 'creations', row: fixed, digest: 'a'.repeat(64) }],
+    })
+    const b = planCreationHistoryKeyImport({
+      key: key(),
+      target: kidTarget,
+      rows: [{ source: 'creations', row: fixed, digest: 'a'.repeat(64) }],
+    })
+    expect([b.conversionPlanHash, b.objectPlanHash, b.targetRecordHash]).toEqual([
+      a.conversionPlanHash,
+      a.objectPlanHash,
+      a.targetRecordHash,
+    ])
+    const c = planCreationHistoryKeyImport({
+      key: key(),
+      target: kidTarget,
+      rows: [{ source: 'creations', row: fixed, digest: 'b'.repeat(64) }],
+    })
+    expect(c.conversionPlanHash).not.toBe(a.conversionPlanHash)
+  })
+
+  test('lápide sem objeto; unidade em voo vira expirada; objetos das filas só trocam a chave', () => {
+    const tombstone = row({
+      storage_ref: null,
+      parts: [],
+      pending_revision: null,
+      pending_bytes: null,
+    })
+    expect(creationRowImportObjects(kidTarget, tombstone)).toEqual([])
+    const unit = randomUUID()
+    const plan = planCreationHistoryKeyImport({
+      key: { ...key(), scope: 'causal_unit', tool: 'pinta', scopeRef: unit },
+      target: kidTarget,
+      rows: [
+        {
+          source: 'pintaUnits',
+          row: { op_id: unit, state: 'reserved', intent: { op: 1 }, pages: [1], result: null },
+          digest: 'c'.repeat(64),
+        },
+      ],
+    })
+    expect(plan.rows[0]?.set).toEqual({ state: 'expired', intent: null, pages: null })
+    expect(plan.rows[0]?.inFlight).toEqual({ state: 'reserved' })
+    const objectKey = `creations/${kid}/pinta/d/units/${randomUUID()}/1.upload.gz`
+    const queue = planCreationHistoryKeyImport({
+      key: { ...key(), tool: 'pinta', scopeRef: 'd' },
+      target: kidTarget,
+      rows: [
+        {
+          source: 'pintaObjects',
+          row: { id: randomUUID(), object_key: objectKey },
+          digest: 'd'.repeat(64),
+        },
+      ],
+    })
+    expect(queue.rows[0]?.set).toEqual({
+      object_key: canonicalCreationObjectKey(kidTarget.identity, objectKey),
+    })
+    expect(queue.objects).toEqual([])
+  })
+
+  test('envio ainda preparado (`.upload.gz`) como objeto vivo bloqueia a chave', () => {
+    expect(
+      blocked(() =>
+        creationRowImportObjects(
+          kidTarget,
+          row({
+            tool: 'lesson-pinta',
+            storage_ref: `creations/${kid}/lesson-pinta/${randomUUID()}/1.upload.gz`,
+            parts: [],
+          }),
+        ),
+      ),
+    ).toBe('key_unmappable')
+  })
+})
+
+describe('virada, lote V4: classificação automática só por fatos exatos do Auth', () => {
+  test('perfil ativo ou arquivado com o mesmo criador em todas as origens', () => {
+    for (const status of ['active', 'archived'] as const)
+      expect(
+        classifyCreationHistoryKeyFromFacts({
+          key: key(),
+          origins: [parent],
+          originCount: 1,
+          facts: profileFacts(status),
+        }),
+      ).toEqual({ kind: 'assign', subject: kidTarget.identity })
+  })
+
+  test('adulto ativo só no público adulto e com a própria conta como origem', () => {
+    const account = {
+      id: adult,
+      createdAt: birth,
+      status: 'active' as const,
+      version: 1,
+      removalMarked: false,
+    }
+    const facts: HistoryIdentityRecord = { id: adult, account, profile: null, creation: null }
+    const adultKey = key({ userId: adult, physicalAudience: 'adult' })
+    expect(
+      classifyCreationHistoryKeyFromFacts({
+        key: adultKey,
+        origins: [adult],
+        originCount: 1,
+        facts,
+      }),
+    ).toEqual({ kind: 'assign', subject: adultTarget.identity })
+    // A audiência só confere: a mesma conta no público kids fica em revisão.
+    expect(
+      classifyCreationHistoryKeyFromFacts({
+        key: key({ userId: adult }),
+        origins: [adult],
+        originCount: 1,
+        facts,
+      }),
+    ).toEqual({ kind: 'retain_review', reason: 'conflicting_namespace' })
+    expect(
+      classifyCreationHistoryKeyFromFacts({
+        key: adultKey,
+        origins: [adult],
+        originCount: 1,
+        facts: { ...facts, account: { ...account, removalMarked: true } },
+      }),
+    ).toEqual({ kind: 'retain_review', reason: 'missing_current_identity' })
+  })
+
+  test('cada dúvida fica em revisão, com o motivo; nada é inferido', () => {
+    const decide = (facts: HistoryIdentityRecord, origins = [parent], originCount = 1) =>
+      classifyCreationHistoryKeyFromFacts({ key: key(), origins, originCount, facts })
+    expect(decide({ id: kid, account: null, profile: null, creation: null })).toEqual({
+      kind: 'retain_review',
+      reason: 'orphan',
+    })
+    expect(decide(profileFacts('active', randomUUID()))).toEqual({
+      kind: 'retain_review',
+      reason: 'conflicting_namespace',
+    })
+    expect(decide(profileFacts(), [parent, randomUUID()], 2)).toEqual({
+      kind: 'retain_review',
+      reason: 'conflicting_namespace',
+    })
+    expect(decide(profileFacts(), [parent], 65)).toEqual({
+      kind: 'retain_review',
+      reason: 'conflicting_namespace',
+    })
+    expect(
+      decide({
+        ...profileFacts(),
+        account: { id: kid, createdAt: birth, status: 'active', version: 1, removalMarked: false },
+      }),
+    ).toEqual({ kind: 'retain_review', reason: 'conflicting_namespace' })
+  })
+
+  test('o atestado leva a regra, a chave, os fatos e a decisão', () => {
+    const decision = { kind: 'assign' as const, subject: kidTarget.identity }
+    const one = creationHistoryAutoAttestation({ key: key(), facts: profileFacts(), decision })
+    expect(one.reference).toBe('creation-history-auto-classifier-v1')
+    expect(
+      creationHistoryAutoAttestation({ key: key(), facts: profileFacts('archived'), decision })
+        .sha256,
+    ).not.toBe(one.sha256)
+  })
+
+  test('nonces determinísticos por rodada e passo', () => {
+    const run = randomUUID()
+    expect(creationHistoryImportNonce(run, 'admission', 'a')).toBe(
+      creationHistoryImportNonce(run, 'admission', 'a'),
+    )
+    expect(creationHistoryImportNonce(run, 'admission', 'a')).not.toBe(
+      creationHistoryImportNonce(run, 'commit', 'a'),
+    )
+  })
+})
+
+describe('virada, lote V4: recibos dos bytes', () => {
+  const entry = {
+    sourceKey: `creations/${kid}/molda/m/2.json.gz`,
+    targetKey: canonicalCreationObjectKey(kidTarget.identity, `creations/${kid}/molda/m/2.json.gz`),
+    role: 'main' as const,
+    codec: 'molda' as const,
+    planHash: hash(1),
+    closureHash: hash(2),
+  }
+  const measurement = {
+    sourceGzipSha256: hash(3),
+    targetGzipSha256: hash(3),
+    sourceJsonSha256: hash(4),
+    targetJsonSha256: hash(4),
+    sourceBytes: 10,
+    targetBytes: 10,
+  }
+  test('só bytes idênticos viram recibo, com as chaves e o plano', () => {
+    const receipt = creationHistoryReceiptFromMeasurement(
+      entry,
+      measurement,
+      '2026-12-07T10:00:00.000Z',
+    )
+    expect(receipt).toMatchObject({
+      sourceKeyHash: sha256Hex(entry.sourceKey),
+      targetKeyHash: sha256Hex(entry.targetKey),
+      codec: 'molda',
+      conversionPlanHash: hash(1),
+      closureHash: hash(2),
+    })
+    for (const broken of [
+      { targetGzipSha256: hash(5) },
+      { targetJsonSha256: hash(5) },
+      { targetBytes: 11 },
+    ])
+      expect(
+        (() => {
+          try {
+            creationHistoryReceiptFromMeasurement(
+              entry,
+              { ...measurement, ...broken },
+              '2026-12-07T10:00:00.000Z',
+            )
+            return null
+          } catch (error) {
+            return error
+          }
+        })(),
+      ).toBeInstanceOf(CreationHistoryObjectMismatchError)
+    const other = creationHistoryReceiptFromMeasurement(
+      { ...entry, targetKey: `${entry.targetKey}x`, sourceKey: `${entry.sourceKey}x` },
+      measurement,
+      '2026-12-07T10:00:00.000Z',
+    )
+    expect(creationHistoryReceiptsRoot([receipt, other])).toBe(
+      creationHistoryReceiptsRoot([other, receipt]),
+    )
+    expect(CREATION_HISTORY_RETIREMENT_PLAN_HASH).toMatch(/^[0-9a-f]{64}$/)
+  })
+})

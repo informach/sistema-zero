@@ -1,0 +1,1542 @@
+import { canonicalJson } from '@sistemazero/core/creations'
+import {
+  type CreationCutImportAdmission,
+  CreationCutImportAdmissionSchema,
+  CreationCutImportCommitSchema,
+  type CreationCutObjectReceipt,
+  CreationCutObjectReceiptSchema,
+  type CreationCutView,
+  CreationCutViewSchema,
+  creationCutRequestHash,
+  creationCutValueHash,
+} from '@sistemazero/core/creations/creation-source-cut'
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
+import {
+  type HistoryIdentityRecord,
+  HistoryIdentityRecordSchema,
+  type LearningStorageIdentity,
+  type LearningSubject,
+} from '@sistemazero/core/learning-identity'
+import { sha256Hex } from '@sistemazero/core/security'
+import { and, eq, gt, type SQL, sql } from 'drizzle-orm'
+import { getTableConfig, type PgColumn, type PgTable } from 'drizzle-orm/pg-core'
+import { z } from 'zod'
+import {
+  CreationHistoryConflictError,
+  type CreationHistoryKey,
+  CreationHistorySummarySchema,
+} from '../../../domain/creations/creation-history'
+import {
+  CREATION_HISTORY_IMPORT_CONVERTER,
+  CREATION_HISTORY_RETIREMENT_PLAN_HASH,
+  type CreationHistoryImportBlock,
+  CreationHistoryImportBlockedError,
+  type CreationHistoryImportObject,
+  type CreationHistoryImportSkip,
+  type CreationHistoryObjectMeasurement,
+  CreationHistoryObjectMeasurementSchema,
+  CreationHistoryObjectMismatchError,
+  type CreationSourceUnfreeze,
+  type CreationSourceUnfreezeRecord,
+  CreationSourceUnfreezeRefusedError,
+  CreationSourceUnfreezeSchema,
+  creationHistoryReceiptFromMeasurement,
+  creationHistoryReceiptHash,
+  creationHistoryReceiptsRoot,
+  creationSourceUnfreezeRecordHash,
+} from '../../../domain/creations/creation-history-import'
+import {
+  CreationCutConflictError,
+  type CreationCutOperationRecord,
+  CreationCutOperationRecordSchema,
+  creationCutImportChainHash,
+  creationCutOperationRecordHash,
+} from '../../../domain/creations/creation-source-cut'
+import type {
+  CreationCutItemView,
+  CreationHistoryImportRepository,
+  CreationImportSelection,
+  CreationImportStatus,
+  CreationKeyImportState,
+  CreationNativeWriteProof,
+  CreationPrecopyEntry,
+  CreationPrecopyPlanResult,
+} from '../../../domain/ports/creation-history-import.port'
+import type { CreationHistoryAuthorityInput } from '../../../domain/ports/creation-history-repository.port'
+import { adultNamespaceClosed } from './adult-namespace-lifecycle'
+import {
+  type CreationHistoryContext,
+  type CreationHistoryTransaction,
+  creationHistoryAuditInstant,
+  withCreationHistoryAuthority,
+} from './creation-history-context'
+import {
+  creationHistoryImportRows,
+  creationHistoryPrecopies,
+  creationSourceUnfreezes,
+} from './creation-history-import.schema'
+import {
+  CREATION_HISTORY_CANONICAL_TABLES,
+  CREATION_HISTORY_V1_TABLES,
+  type CreationHistoryImportTarget,
+  type CreationHistoryKeyImportPlan,
+  type CreationHistoryRowConversion,
+  type CreationHistoryV1Row,
+  type CreationHistoryV1Source,
+  creationRowImportObjects,
+  planCreationHistoryKeyImport,
+} from './creation-history-import-conversion'
+import { readCreationHistoryKeys } from './creation-history-source'
+import { lockCreationSource, readCreationSourceState } from './creation-source-control'
+import { creationCutHeaderValues } from './creation-source-cut.repository'
+import {
+  creationSourceCutItems as cutItems,
+  creationSourceCuts as cuts,
+  creationSourceImportObjects as importObjects,
+  creationSourceCutOperations as operations,
+} from './creation-source-cut.schema'
+import {
+  checkedCreationCutItem,
+  creationCutItemColumns,
+  readCreationCut,
+  readCreationCutOperation,
+} from './creation-source-cut-records'
+import { creationAnchoringSelectionSql } from './creation-subject-anchoring'
+import type { Database } from './db'
+import { learningSubjectCoordinates } from './learning-subject-coordinates'
+import {
+  creationHistoryItems,
+  creationInventoryFloors,
+  creationSourceControls,
+  creations,
+  pintaCausalObjects,
+  pintaCausalUnits,
+  studioSealedHeads,
+  studioSealedObjects,
+} from './schema'
+import { readSubjectDomainOriginByKeyOn } from './subject-domain-origin'
+
+type Row = Record<string, unknown>
+type Tx = CreationHistoryTransaction
+const UTC6 = 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"'
+const digestOf = (alias: string) =>
+  sql.raw(`encode(sha256(convert_to(to_jsonb(${alias})::text,'UTF8')),'hex')`)
+const FINGERPRINT = sql`encode(sha256(convert_to(concat_ws(':',
+  (select system_identifier::text from pg_control_system()),
+  (select oid::text from pg_database where datname=current_database()),
+  current_database()),'UTF8')),'hex')`
+
+const V1_TABLES: Record<CreationHistoryV1Source, PgTable> = {
+  creations,
+  inventoryFloors: creationInventoryFloors,
+  studioHeads: studioSealedHeads,
+  studioObjects: studioSealedObjects,
+  pintaUnits: pintaCausalUnits,
+  pintaObjects: pintaCausalObjects,
+}
+
+/** As fontes V1 de uma chave, pela mesma definição do leitor do histórico (`creation-history-source`). */
+function keySources(key: CreationHistoryKey): CreationHistoryV1Source[] {
+  if (key.scope === 'inventory') return ['inventoryFloors']
+  if (key.scope === 'causal_unit') return key.tool === 'pinta' ? ['pintaUnits'] : []
+  if (key.tool === 'studio') return ['creations', 'studioHeads', 'studioObjects']
+  if (key.tool === 'pinta') return ['creations', 'pintaObjects']
+  return ['creations']
+}
+function keyPredicate(source: CreationHistoryV1Source, key: CreationHistoryKey): SQL {
+  const owner = sql`t.user_id=${key.userId}::uuid and t.audience=${key.physicalAudience}`
+  switch (source) {
+    case 'creations':
+      return sql`${owner} and t.tool=${key.tool}::members.creation_tool and t.item_id=${key.scopeRef}`
+    case 'inventoryFloors':
+      return sql`${owner} and t.tool=${key.tool}::members.creation_tool and ${key.scopeRef}=''`
+    case 'studioHeads':
+    case 'studioObjects':
+    case 'pintaObjects':
+      return sql`${owner} and t.item_id=${key.scopeRef}`
+    case 'pintaUnits':
+      return sql`${owner} and t.op_id::text=${key.scopeRef}`
+  }
+}
+async function readKeyRows(tx: Tx, key: CreationHistoryKey, beforeSql: () => Promise<void>) {
+  const rows: CreationHistoryV1Row[] = []
+  for (const source of keySources(key)) {
+    await beforeSql()
+    const found = await tx.execute<{ row: Row; digest: string }>(
+      sql`select to_jsonb(t) as row, ${digestOf('t')} as digest from members.${sql.identifier(CREATION_HISTORY_V1_TABLES[source])} t where ${keyPredicate(source, key)} order by 2`,
+    )
+    for (const entry of found) rows.push({ source, row: entry.row, digest: entry.digest })
+  }
+  return rows
+}
+
+const subjectIdOf = (identity: LearningStorageIdentity | LearningSubject) =>
+  identity.kind === 'adult_account' ? identity.accountId : identity.profileId
+const audienceOf = (kind: LearningSubject['kind']) => (kind === 'adult_account' ? 'adult' : 'kids')
+
+/** Os pulos de UM sujeito, pela mesma régua da seleção do lote V3 (só banco, na transação). */
+async function subjectSkipOn(
+  tx: Tx,
+  subject: LearningSubject,
+  beforeSql: () => Promise<void>,
+): Promise<CreationHistoryImportSkip | null> {
+  const id = subjectIdOf(subject),
+    kind = subject.kind,
+    other = kind === 'adult_account' ? 'kids' : 'adult'
+  const otherAudience = sql.join(
+    Object.values(CREATION_HISTORY_V1_TABLES).map(
+      (table) =>
+        sql`exists(select 1 from members.${sql.identifier(table)} v where v.user_id=${id}::uuid and v.audience=${other})`,
+    ),
+    sql` or `,
+  )
+  await beforeSql()
+  const [row] = await tx.execute<Row>(sql`select
+    ${kind === 'learner_profile' ? sql`members.learner_profile_creations_closed(${id}::uuid)` : adultNamespaceClosed(sql`${id}::uuid`)} as fenced,
+    exists(select 1 from members.creation_subject_erasures e where e.subject_kind=${kind} and e.subject_id=${id}::uuid) as erased,
+    (${kind}='learner_profile' and (exists(select 1 from members.creation_profile_origins po where po.profile_id=${id}::uuid and po.origin='institutional')
+      or exists(select 1 from members.canonical_learner_profiles cp where cp.profile_id=${id}::uuid and cp.creator_account_snapshot_id is null)
+      or exists(select 1 from members.creation_subject_generations g where g.subject_kind=${kind} and g.subject_id=${id}::uuid and g.creator_account_snapshot_id is null))) as school_origin,
+    (${otherAudience}) as same_uuid,
+    exists(select 1 from members.subject_domain_origins d where d.subject_kind=${kind} and d.subject_id=${id}::uuid and d.domain='creations') as creations_origin`)
+  if (row?.fenced === true) return 'fenced'
+  if (row?.erased === true) return 'erased'
+  if (row?.school_origin === true) return 'school_origin'
+  if (row?.same_uuid === true) return 'same_uuid'
+  if (row?.creations_origin !== true) return 'not_anchored'
+  return null
+}
+
+/** O sujeito da decisão continua com os mesmos fatos do Auth (o arquivado vale; nada vem da audiência). */
+function factsQualify(identity: LearningStorageIdentity, input: unknown): boolean {
+  const parsed = HistoryIdentityRecordSchema.safeParse(input)
+  if (!parsed.success) return false
+  const facts: HistoryIdentityRecord = parsed.data
+  if (facts.id !== subjectIdOf(identity)) return false
+  if (identity.kind === 'adult_account')
+    return (
+      facts.account?.id === identity.accountId &&
+      facts.account.status === 'active' &&
+      !facts.account.removalMarked &&
+      !facts.profile
+    )
+  return (
+    !!facts.profile &&
+    !facts.account &&
+    facts.profile.id === identity.profileId &&
+    (facts.profile.status === 'active' || facts.profile.status === 'archived') &&
+    facts.profile.recordCreatorAccountId === identity.creatorAccountSnapshotId &&
+    (!facts.creation || facts.creation.creatorAccountId === identity.creatorAccountSnapshotId)
+  )
+}
+
+async function lockSubject(
+  tx: Tx,
+  current: CreationHistoryContext,
+  identity: LearningStorageIdentity,
+) {
+  const id = subjectIdOf(identity)
+  if (identity.kind === 'learner_profile') {
+    await current.beforeSql(tx)
+    await tx.execute(
+      sql`select pg_advisory_xact_lock(hashtextextended(${`learner-profile:${id}`},0))`,
+    )
+  }
+  await current.beforeSql(tx)
+  await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${`creation-quota:${id}`},0))`)
+}
+
+async function readCurrentItem(
+  tx: Tx,
+  current: CreationHistoryContext,
+  cutId: string,
+  keyHash: string,
+) {
+  await current.beforeSql(tx)
+  const [row] = await tx
+    .select(creationCutItemColumns())
+    .from(cutItems)
+    .where(
+      and(eq(cutItems.cutId, cutId), eq(cutItems.keyHash, keyHash), eq(cutItems.isCurrent, true)),
+    )
+  return row ? checkedCreationCutItem(row) : null
+}
+
+async function readPrecopyReceipts(
+  tx: Tx,
+  objects: readonly CreationHistoryImportObject[],
+  beforeSql: () => Promise<void>,
+) {
+  if (!objects.length) return new Map<string, CreationCutObjectReceipt>()
+  await beforeSql()
+  const rows = await tx.execute<{
+    target: string
+    plan: string
+    receipt: unknown
+    hash: string | null
+  }>(
+    sql`select target_storage_key as target, plan_hash as plan, receipt, receipt_hash as hash from ${creationHistoryPrecopies}
+      where state='measured' and target_key_hash in (${sql.join(
+        objects.map((entry) => sql`${sha256Hex(entry.targetKey)}`),
+        sql`,`,
+      )})`,
+  )
+  const receipts = new Map<string, CreationCutObjectReceipt>()
+  for (const row of rows) {
+    const parsed = CreationCutObjectReceiptSchema.safeParse(row.receipt)
+    if (parsed.success && row.hash === creationHistoryReceiptHash(parsed.data))
+      receipts.set(`${row.target}\n${row.plan}`, parsed.data)
+  }
+  return receipts
+}
+
+/** O recibo da admissão: os bytes medidos na pré-cópia, com o fecho do plano desta admissão. */
+function admissionReceipt(
+  entry: CreationHistoryImportObject,
+  precopy: CreationCutObjectReceipt,
+): CreationCutObjectReceipt {
+  return CreationCutObjectReceiptSchema.parse({
+    ...precopy,
+    conversionPlanHash: entry.planHash,
+    closureHash: entry.closureHash,
+  })
+}
+
+/** Verified-writer markers of 0220, only for the statement that needs them. */
+async function setWriterMarkers(
+  tx: Tx,
+  conversion: CreationHistoryRowConversion,
+  row: Row,
+  beforeSql: () => Promise<void>,
+) {
+  const tool = row.tool
+  const studio =
+    (conversion.source === 'creations' && tool === 'studio') || conversion.source === 'studioHeads'
+  const palette =
+    (conversion.source === 'creations' &&
+      tool === 'pinta' &&
+      (row.item_id === 'sz-pinta-palettes' || row.kind === 'palette-library')) ||
+    (conversion.source === 'inventoryFloors' && row.palette_generation !== null)
+  const graph = conversion.source === 'creations' && tool === 'pinta' && !palette
+  await beforeSql()
+  await tx.execute(sql`select set_config('members.studio_sealed_writer',${studio ? 'studio-sealed-v1' : ''},true),
+    set_config('members.pinta_palette_writer',${palette ? 'palette-cas-v1' : ''},true),
+    set_config('members.pinta_graph_writer',${graph ? 'unit-v1' : ''},true)`)
+}
+
+function castValue(column: PgColumn, value: unknown): SQL {
+  const type = column.getSQLType()
+  if (value === null || value === undefined) return sql`null::${sql.raw(type)}`
+  if (type === 'jsonb') return sql`${JSON.stringify(value)}::jsonb`
+  return sql`${String(value)}::${sql.raw(type)}`
+}
+
+function rowPredicate(conversion: CreationHistoryRowConversion, key: CreationHistoryKey): SQL {
+  switch (conversion.source) {
+    case 'creations':
+    case 'studioObjects':
+    case 'pintaObjects':
+      return sql`t.id=${conversion.rowKey}::uuid`
+    case 'inventoryFloors':
+      return sql`t.user_id=${key.userId}::uuid and t.audience=${key.physicalAudience} and t.tool=${conversion.rowKey}::members.creation_tool`
+    case 'studioHeads':
+      return sql`t.user_id=${key.userId}::uuid and t.audience=${key.physicalAudience} and t.item_id=${conversion.rowKey}`
+    case 'pintaUnits':
+      return sql`t.user_id=${key.userId}::uuid and t.audience=${key.physicalAudience} and t.op_id=${conversion.rowKey}::uuid`
+  }
+}
+
+/** A linha canônica que ocuparia o mesmo lugar (chave primária ou única). */
+function canonicalTwinPredicate(
+  conversion: CreationHistoryRowConversion,
+  identity: LearningStorageIdentity,
+  row: Row,
+): SQL {
+  const owner = sql`c.subject_kind=${identity.kind} and c.subject_id=${subjectIdOf(identity)}::uuid`
+  switch (conversion.source) {
+    case 'creations':
+      return sql`(c.id=${conversion.rowKey}::uuid or (${owner} and c.tool=${String(row.tool)}::members.creation_tool and c.item_id=${String(row.item_id)}))`
+    case 'inventoryFloors':
+      return sql`${owner} and c.tool=${conversion.rowKey}::members.creation_tool`
+    case 'studioHeads':
+      return sql`${owner} and c.item_id=${conversion.rowKey}`
+    case 'studioObjects':
+    case 'pintaObjects':
+      return sql`(c.id=${conversion.rowKey}::uuid or c.object_key=${String(conversion.set.object_key)})`
+    case 'pintaUnits':
+      return sql`${owner} and c.op_id=${conversion.rowKey}::uuid`
+  }
+}
+
+type Admission = Extract<CreationCutOperationRecord['command'], { action: 'import_admission' }>
+type KeyEvaluation =
+  | Exclude<CreationKeyImportState, { state: 'ready' | 'admitted' | 'committed' }>
+  | {
+      plan: CreationHistoryKeyImportPlan
+      anchored: Extract<CreationCutItemView['snapshot']['classification'], { state: 'anchored' }>
+      origin: CreationCutImportAdmission['domainOrigin']
+    }
+type Commit = Extract<CreationCutOperationRecord['command'], { action: 'import_commit' }>
+
+/** Virada, lote V4 (escuro): admissão e commit por chave, pré-cópia e volta da pausa. */
+export class DrizzleCreationHistoryImportRepository implements CreationHistoryImportRepository {
+  constructor(
+    private readonly db: Database,
+    private readonly clock: () => Date,
+  ) {}
+
+  /** Uma fotografia só leitura: os donos V1 e os pulos, como a seleção do lote V3. */
+  select(): Promise<CreationImportSelection> {
+    return this.db.transaction(
+      async (tx) => {
+        await tx.execute(sql`set local time zone 'UTC'`)
+        const [meta] = await tx.execute<Row>(sql`select current_database() as database,
+          ${FINGERPRINT} as fingerprint, to_char(now() at time zone 'UTC',${UTC6}) as taken_at,
+          (select mode from members.creation_source_controls where id='creations') as mode,
+          (select operation_id::text from members.creation_source_controls where id='creations') as freeze,
+          (select jsonb_build_object('id',c.id,'revision',c.revision,'state',c.state) from ${cuts} c
+            join ${creationSourceControls} s on s.id='creations' and s.operation_id=c.freeze_operation_id
+            where c.state<>'aborted' limit 1) as open_cut`)
+        const rows = await tx.execute<Row>(creationAnchoringSelectionSql())
+        const mode = meta?.mode
+        const openCut = meta?.open_cut as { id: string; revision: number; state: string } | null
+        return {
+          database: String(meta?.database),
+          databaseFingerprint: String(meta?.fingerprint),
+          takenAt: String(meta?.taken_at),
+          sourceMode: mode === 'legacy' || mode === 'frozen' || mode === 'canonical' ? mode : null,
+          freezeOperationId: typeof meta?.freeze === 'string' ? meta.freeze : null,
+          openCut: openCut ?? null,
+          subjects: Array.from(rows).map((row) => {
+            const id = String(row.subject_id)
+            const subject: LearningSubject =
+              row.kind === 'adult_account'
+                ? { kind: 'adult_account', accountId: id }
+                : { kind: 'learner_profile', profileId: id }
+            const skip: CreationHistoryImportSkip | null =
+              row.fenced === true
+                ? 'fenced'
+                : row.erased === true
+                  ? 'erased'
+                  : row.school_origin === true
+                    ? 'school_origin'
+                    : row.conflicting === true
+                      ? 'conflicting_origin'
+                      : row.same_uuid === true
+                        ? 'same_uuid'
+                        : row.creations_origin !== true
+                          ? 'not_anchored'
+                          : null
+            return { subject, skip }
+          }),
+        }
+      },
+      { isolationLevel: 'repeatable read', accessMode: 'read only' },
+    )
+  }
+
+  listCutItems(
+    authority: CreationHistoryAuthorityInput,
+    cutId: string,
+    after: string | null,
+    limit: number,
+  ): Promise<CreationCutItemView[]> {
+    const id = IdentityUuidSchema.parse(cutId),
+      size = z.number().int().min(1).max(200).parse(limit)
+    return withCreationHistoryAuthority(
+      this.db,
+      authority,
+      this.clock,
+      false,
+      async (tx, current) => {
+        await current.beforeSql(tx)
+        const rows = await tx
+          .select(creationCutItemColumns())
+          .from(cutItems)
+          .where(
+            and(
+              eq(cutItems.cutId, id),
+              eq(cutItems.isCurrent, true),
+              after ? gt(cutItems.keyHash, after) : sql`true`,
+            ),
+          )
+          .orderBy(cutItems.keyHash)
+          .limit(size)
+        const checked = rows.map(checkedCreationCutItem)
+        if (!checked.length) return []
+        await current.beforeSql(tx)
+        const summaries = await tx.execute<{ plan: string; key: string; summary: unknown }>(
+          sql`select plan_id::text as plan, key_hash as key, summary from ${creationHistoryItems}
+            where (plan_id, key_hash) in (${sql.join(
+              checked.map((item) => sql`(${item.planId}::uuid, ${item.snapshot.keyHash})`),
+              sql`,`,
+            )})`,
+        )
+        const byKey = new Map(
+          Array.from(summaries).map(
+            (row) =>
+              [
+                `${row.plan}
+${row.key}`,
+                row.summary,
+              ] as const,
+          ),
+        )
+        return checked.map((item) => {
+          const summary = CreationHistorySummarySchema.safeParse(
+            byKey.get(`${item.planId}
+${item.snapshot.keyHash}`),
+          )
+          if (!summary.success || summary.data.sourceHash !== item.snapshot.sourceHash)
+            throw new CreationCutConflictError()
+          return {
+            key: item.snapshot.key,
+            keyHash: item.snapshot.keyHash,
+            itemHash: item.hash,
+            planId: item.planId,
+            snapshot: item.snapshot,
+            origins: [...summary.data.origins],
+            originCount: summary.data.originCount,
+          }
+        })
+      },
+    )
+  }
+
+  /** Com o legado vivo ou na pausa: só planeja os objetos imutáveis; nunca toca o V1. */
+  planPrecopy(
+    authority: CreationHistoryAuthorityInput,
+    input: { operationId: string; subject: LearningSubject; apply: boolean },
+  ): Promise<CreationPrecopyPlanResult> {
+    const operationId = IdentityUuidSchema.parse(input.operationId),
+      subject = input.subject,
+      id = subjectIdOf(subject)
+    return withCreationHistoryAuthority(
+      this.db,
+      authority,
+      this.clock,
+      input.apply,
+      async (tx, current, at) => {
+        const before = () => current.beforeSql(tx)
+        const result: CreationPrecopyPlanResult = {
+          rows: 0,
+          objects: 0,
+          planned: 0,
+          alreadyPlanned: 0,
+          measured: 0,
+          blocked: [],
+        }
+        const source = await readCreationSourceState(tx, current, 'snapshot')
+        if (source.mode === 'canonical') throw new CreationHistoryConflictError()
+        if (await subjectSkipOn(tx, subject, before)) {
+          result.blocked.push('subject_skipped')
+          return result
+        }
+        await before()
+        const [generation] = await tx.execute<{ creator: string | null; birth: string }>(
+          sql`select creator_account_snapshot_id::text as creator, to_char(auth_created_at at time zone 'UTC',${UTC6}) as birth
+            from members.creation_subject_generations where subject_kind=${subject.kind} and subject_id=${id}::uuid`,
+        )
+        if (!generation?.creator) {
+          result.blocked.push('subject_skipped')
+          return result
+        }
+        const target: CreationHistoryImportTarget = {
+          identity:
+            subject.kind === 'adult_account'
+              ? { kind: 'adult_account', accountId: id }
+              : {
+                  kind: 'learner_profile',
+                  profileId: id,
+                  creatorAccountSnapshotId: generation.creator,
+                },
+          generationCreatedAt: generation.birth,
+        }
+        await before()
+        const rows = await tx.execute<{ row: Row }>(
+          sql`select to_jsonb(t) as row from ${creations} t where t.user_id=${id}::uuid and t.audience=${audienceOf(subject.kind)} and t.storage_ref is not null`,
+        )
+        const entries: CreationHistoryImportObject[] = []
+        for (const { row } of rows) {
+          result.rows++
+          try {
+            entries.push(...creationRowImportObjects(target, row))
+          } catch (error) {
+            if (!(error instanceof CreationHistoryImportBlockedError)) throw error
+            result.blocked.push(error.reason)
+          }
+        }
+        result.objects = entries.length
+        if (!entries.length) return result
+        await before()
+        const existing = await tx.execute<{ target: string; state: string }>(
+          sql`select target_storage_key as target, state from ${creationHistoryPrecopies}
+            where target_key_hash in (${sql.join(
+              entries.map((entry) => sql`${sha256Hex(entry.targetKey)}`),
+              sql`,`,
+            )})`,
+        )
+        const known = new Map(Array.from(existing).map((row) => [row.target, row.state]))
+        for (const state of known.values()) {
+          result.alreadyPlanned++
+          if (state === 'measured') result.measured++
+        }
+        const fresh = entries.filter((entry) => !known.has(entry.targetKey))
+        if (!input.apply || !fresh.length) {
+          result.planned = input.apply ? 0 : fresh.length
+          return result
+        }
+        const plannedAt = creationHistoryAuditInstant(at)
+        await before()
+        const inserted = await tx
+          .insert(creationHistoryPrecopies)
+          .values(
+            fresh.map((entry) => ({
+              sourceKeyHash: sha256Hex(entry.sourceKey),
+              targetKeyHash: sha256Hex(entry.targetKey),
+              sourceStorageKey: entry.sourceKey,
+              targetStorageKey: entry.targetKey,
+              subjectKind: subject.kind,
+              subjectId: id,
+              creatorAccountSnapshotId: learningSubjectCoordinates(target.identity).accountId ?? id,
+              tool: String(
+                entry.sourceKey.split('/')[subject.kind === 'adult_account' ? 3 : 2],
+              ) as typeof creationHistoryPrecopies.$inferInsert.tool,
+              role: entry.role,
+              codec: entry.codec,
+              planHash: entry.planHash,
+              closureHash: entry.closureHash,
+              operationId,
+              plannedBy: current.audit.actorId,
+              plannedAt,
+              state: 'planned' as const,
+            })),
+          )
+          .onConflictDoNothing()
+          .returning({ target: creationHistoryPrecopies.targetStorageKey })
+        result.planned = inserted.length
+        current.assertCurrent()
+        return result
+      },
+    )
+  }
+
+  /** O trabalhador do member-shell pega os objetos ainda sem recibo, em ordem estável. */
+  async claimPrecopies(input: {
+    after: string | null
+    limit: number
+  }): Promise<CreationPrecopyEntry[]> {
+    const limit = z.number().int().min(1).max(100).parse(input.limit),
+      after = input.after
+        ? z
+            .string()
+            .regex(/^[0-9a-f]{64}:[0-9a-f]{64}$/)
+            .parse(input.after)
+        : null
+    const [sourceAfter, targetAfter] = after ? after.split(':') : ['', '']
+    const rows = await this.db.execute<{
+      source_key_hash: string
+      target_key_hash: string
+      source_storage_key: string
+      target_storage_key: string
+      tool: string
+      role: 'main' | 'part'
+      codec: string
+    }>(sql`select source_key_hash,target_key_hash,source_storage_key,target_storage_key,tool::text as tool,role,codec
+      from ${creationHistoryPrecopies} where state='planned'
+        and (source_key_hash,target_key_hash) > (${sourceAfter},${targetAfter})
+      order by source_key_hash,target_key_hash limit ${limit}`)
+    return Array.from(rows).map((row) => ({
+      sourceKeyHash: row.source_key_hash,
+      targetKeyHash: row.target_key_hash,
+      sourceKey: row.source_storage_key,
+      targetKey: row.target_storage_key,
+      tool: row.tool,
+      role: row.role,
+      codec: row.codec,
+    }))
+  }
+
+  /** Só bytes idênticos viram recibo; repetir o mesmo recibo devolve `replayed`. */
+  measurePrecopy(input: {
+    sourceKeyHash: string
+    targetKeyHash: string
+    measurement: CreationHistoryObjectMeasurement
+  }): Promise<{ state: 'measured' | 'replayed' }> {
+    const sourceKeyHash = z
+        .string()
+        .regex(/^[0-9a-f]{64}$/)
+        .parse(input.sourceKeyHash),
+      targetKeyHash = z
+        .string()
+        .regex(/^[0-9a-f]{64}$/)
+        .parse(input.targetKeyHash),
+      measurement = CreationHistoryObjectMeasurementSchema.parse(input.measurement)
+    return this.db.transaction(async (tx) => {
+      const [row] = await tx
+        .select()
+        .from(creationHistoryPrecopies)
+        .where(
+          and(
+            eq(creationHistoryPrecopies.sourceKeyHash, sourceKeyHash),
+            eq(creationHistoryPrecopies.targetKeyHash, targetKeyHash),
+          ),
+        )
+        .for('update')
+      if (!row) throw new CreationHistoryConflictError()
+      const entry: CreationHistoryImportObject = {
+        sourceKey: row.sourceStorageKey,
+        targetKey: row.targetStorageKey,
+        role: row.role,
+        codec: row.codec,
+        planHash: row.planHash,
+        closureHash: row.closureHash,
+      }
+      const at = this.clock()
+      const receipt = creationHistoryReceiptFromMeasurement(
+        entry,
+        measurement,
+        row.receipt?.measuredAt ?? at.toISOString(),
+      )
+      if (row.state === 'measured') {
+        if (
+          !row.receipt ||
+          canonicalJson({ ...row.receipt, measuredAt: '' }) !==
+            canonicalJson({ ...receipt, measuredAt: '' })
+        )
+          throw new CreationHistoryObjectMismatchError()
+        return { state: 'replayed' as const }
+      }
+      await tx
+        .update(creationHistoryPrecopies)
+        .set({
+          state: 'measured',
+          receipt,
+          receiptHash: creationHistoryReceiptHash(receipt),
+          measuredAt: creationHistoryAuditInstant(at),
+        })
+        .where(
+          and(
+            eq(creationHistoryPrecopies.sourceKeyHash, sourceKeyHash),
+            eq(creationHistoryPrecopies.targetKeyHash, targetKeyHash),
+            eq(creationHistoryPrecopies.state, 'planned'),
+          ),
+        )
+      return { state: 'measured' as const }
+    })
+  }
+
+  keyState(
+    authority: CreationHistoryAuthorityInput,
+    input: { cutId: string; keyHash: string },
+  ): Promise<CreationKeyImportState> {
+    const cutId = IdentityUuidSchema.parse(input.cutId),
+      keyHash = z
+        .string()
+        .regex(/^[0-9a-f]{64}$/)
+        .parse(input.keyHash)
+    return withCreationHistoryAuthority(
+      this.db,
+      authority,
+      this.clock,
+      false,
+      async (tx, current) => {
+        const cut = await readCreationCut(tx, current, cutId)
+        const item = await readCurrentItem(tx, current, cut.id, keyHash)
+        if (!item) throw new CreationCutConflictError()
+        const recorded = await this.recordedImport(tx, current, cut.id, keyHash)
+        if (recorded?.commit)
+          return {
+            state: 'committed',
+            admissionId: recorded.admission.command.id,
+            commitId: recorded.commit,
+          }
+        const evaluation = await this.evaluate(tx, current, authority, item.snapshot)
+        if ('state' in evaluation) return evaluation
+        if (recorded) {
+          const receipts = await this.admissionReceipts(tx, current, recorded.admission.command.id)
+          return {
+            state: 'admitted',
+            admissionId: recorded.admission.command.id,
+            admissionHash: recorded.admissionHash,
+            objectReceiptsRoot: creationHistoryReceiptsRoot(receipts),
+            targetRecordHash: evaluation.plan.targetRecordHash,
+            retirementPlanHash: CREATION_HISTORY_RETIREMENT_PLAN_HASH,
+            objects: receipts.length,
+          }
+        }
+        const missing = await this.missingPrecopies(tx, current, evaluation.plan.objects)
+        if (missing) return { state: 'blocked', reason: 'objects_pending' }
+        return {
+          state: 'ready',
+          admission: {
+            cutId: cut.id,
+            keyHash,
+            itemHash: item.hash,
+            sourceHash: item.snapshot.sourceHash,
+            decisionId: evaluation.anchored.decisionId,
+            decisionHash: evaluation.anchored.decisionHash,
+            target: evaluation.anchored.target,
+            domainOrigin: evaluation.origin,
+            conversionPlanHash: evaluation.plan.conversionPlanHash,
+            objectPlanHash: evaluation.plan.objectPlanHash,
+          },
+          targetRecordHash: evaluation.plan.targetRecordHash,
+          objects: evaluation.plan.objects.length,
+        }
+      },
+    )
+  }
+
+  admit(
+    authority: CreationHistoryAuthorityInput,
+    input: CreationCutImportAdmission,
+  ): Promise<{ state: 'recorded' | 'replayed'; operation: CreationCutOperationRecord }> {
+    const command = CreationCutImportAdmissionSchema.parse(input)
+    const identity = command.target.identity
+    return withCreationHistoryAuthority(
+      this.db,
+      authority,
+      this.clock,
+      true,
+      async (tx, current, at) => {
+        const requestHash = creationCutRequestHash(current.audit.actorId, command)
+        const replay = await this.replay(tx, current, command.id, requestHash)
+        if (replay) return replay
+        await lockSubject(tx, current, identity)
+        const before = await this.lockedCut(tx, current, command.cutId, command.expectedRevision)
+        await this.lockKey(tx, current, command.keyHash)
+        const item = await readCurrentItem(tx, current, before.id, command.keyHash)
+        if (!item || item.hash !== command.itemHash) throw new CreationCutConflictError()
+        if (await this.recordedImport(tx, current, before.id, command.keyHash))
+          throw new CreationCutConflictError()
+        const evaluation = await this.evaluate(tx, current, authority, item.snapshot)
+        if ('state' in evaluation)
+          throw new CreationHistoryImportBlockedError(
+            evaluation.state === 'skipped' ? 'subject_skipped' : evaluation.reason,
+          )
+        const { plan, anchored, origin } = evaluation
+        const creator = learningSubjectCoordinates(identity).accountId
+        if (!creator) throw new CreationHistoryImportBlockedError('subject_skipped')
+        if (
+          command.sourceHash !== item.snapshot.sourceHash ||
+          command.decisionId !== anchored.decisionId ||
+          command.decisionHash !== anchored.decisionHash ||
+          canonicalJson(command.target) !== canonicalJson(anchored.target) ||
+          canonicalJson(command.domainOrigin) !== canonicalJson(origin) ||
+          command.conversionPlanHash !== plan.conversionPlanHash ||
+          command.objectPlanHash !== plan.objectPlanHash
+        )
+          throw new CreationCutConflictError()
+        const precopies = await readPrecopyReceipts(tx, plan.objects, () => current.beforeSql(tx))
+        const receipts = plan.objects.map((entry) => {
+          const precopy = precopies.get(`${entry.targetKey}\n${entry.planHash}`)
+          if (!precopy) throw new CreationHistoryImportBlockedError('objects_pending')
+          return { entry, receipt: admissionReceipt(entry, precopy) }
+        })
+        const view = this.nextView(
+          before,
+          at,
+          creationCutImportChainHash(command, before.chainHash),
+        )
+        const operation = await this.record(tx, current, command, requestHash, before, view, {
+          keyHash: command.keyHash,
+          itemHash: command.itemHash,
+          sourceHash: command.sourceHash,
+          tool: item.snapshot.key.tool,
+          scopeRef: item.snapshot.key.scopeRef,
+          targetKind: identity.kind,
+          targetId: subjectIdOf(identity),
+          targetCreatorAccountSnapshotId: creator,
+          targetAuthCreatedAt: command.target.generationCreatedAt,
+          targetGenerationHash: command.target.generationHash,
+          targetDomain: 'creations',
+          targetDomainReceiptRef: command.domainOrigin.receiptRef,
+          targetDomainOriginHash: command.domainOrigin.originHash,
+        })
+        if (receipts.length) {
+          await current.beforeSql(tx)
+          await tx.insert(importObjects).values(
+            receipts.map(({ entry, receipt }) => ({
+              admissionId: command.id,
+              admissionKind: 'import_admission' as const,
+              cutId: before.id,
+              keyHash: command.keyHash,
+              itemHash: command.itemHash,
+              tool: item.snapshot.key.tool,
+              scopeRef: item.snapshot.key.scopeRef,
+              targetKind: identity.kind,
+              targetId: subjectIdOf(identity),
+              targetCreatorAccountSnapshotId: creator,
+              targetAuthCreatedAt: command.target.generationCreatedAt,
+              admissionHash: creationCutOperationRecordHash(operation),
+              sourceKeyHash: receipt.sourceKeyHash,
+              targetKeyHash: receipt.targetKeyHash,
+              sourceStorageKey: entry.sourceKey,
+              targetStorageKey: entry.targetKey,
+              role: entry.role,
+              state: 'measured' as const,
+              receipt,
+              receiptHash: creationHistoryReceiptHash(receipt),
+            })),
+          )
+        }
+        current.assertCurrent()
+        return { state: 'recorded' as const, operation }
+      },
+      [learningSubjectCoordinates(identity).accountId ?? subjectIdOf(identity)],
+    )
+  }
+
+  commit(
+    authority: CreationHistoryAuthorityInput,
+    input: Commit,
+  ): Promise<{ state: 'recorded' | 'replayed'; operation: CreationCutOperationRecord }> {
+    const command = CreationCutImportCommitSchema.parse(input)
+    return this.withAdmissionSubject(command.admissionId, (creator) =>
+      withCreationHistoryAuthority(
+        this.db,
+        authority,
+        this.clock,
+        true,
+        async (tx, current, at) => {
+          const requestHash = creationCutRequestHash(current.audit.actorId, command)
+          const replay = await this.replay(tx, current, command.id, requestHash)
+          if (replay) return replay
+          const admission = await readCreationCutOperation(tx, current, command.admissionId)
+          const admitted = admission?.command
+          if (
+            !admission ||
+            admitted?.action !== 'import_admission' ||
+            admitted.cutId !== command.cutId
+          )
+            throw new CreationCutConflictError()
+          if (creationCutOperationRecordHash(admission) !== command.admissionHash)
+            throw new CreationCutConflictError()
+          const identity = admitted.target.identity
+          await lockSubject(tx, current, identity)
+          const before = await this.lockedCut(tx, current, command.cutId, command.expectedRevision)
+          await this.lockKey(tx, current, admitted.keyHash)
+          const recorded = await this.recordedImport(tx, current, before.id, admitted.keyHash)
+          if (!recorded || recorded.admission.command.id !== admitted.id || recorded.commit)
+            throw new CreationCutConflictError()
+          const item = await readCurrentItem(tx, current, before.id, admitted.keyHash)
+          if (!item || item.hash !== admitted.itemHash) throw new CreationCutConflictError()
+          const evaluation = await this.evaluate(tx, current, authority, item.snapshot)
+          if ('state' in evaluation)
+            throw new CreationHistoryImportBlockedError(
+              evaluation.state === 'skipped' ? 'subject_skipped' : evaluation.reason,
+            )
+          const { plan } = evaluation
+          if (
+            plan.conversionPlanHash !== admitted.conversionPlanHash ||
+            plan.objectPlanHash !== admitted.objectPlanHash ||
+            plan.targetRecordHash !== command.targetRecordHash ||
+            command.retirementPlanHash !== CREATION_HISTORY_RETIREMENT_PLAN_HASH
+          )
+            throw new CreationCutConflictError()
+          const receipts = await this.admissionReceipts(tx, current, admitted.id)
+          if (
+            receipts.length !== plan.objects.length ||
+            creationHistoryReceiptsRoot(receipts) !== command.objectReceiptsRoot ||
+            plan.objects.some(
+              (entry) =>
+                !receipts.some(
+                  (receipt) =>
+                    receipt.targetKeyHash === sha256Hex(entry.targetKey) &&
+                    receipt.sourceKeyHash === sha256Hex(entry.sourceKey) &&
+                    receipt.codec === entry.codec &&
+                    receipt.conversionPlanHash === entry.planHash &&
+                    receipt.closureHash === entry.closureHash &&
+                    receipt.sourceGzipSha256 === receipt.targetGzipSha256 &&
+                    receipt.sourceJsonSha256 === receipt.targetJsonSha256 &&
+                    receipt.sourceBytes === receipt.targetBytes,
+                ),
+            )
+          )
+            throw new CreationCutConflictError()
+          // The canonical twins are checked BEFORE any write; adoption never rewrites a row.
+          const rows = await readKeyRows(tx, item.snapshot.key, () => current.beforeSql(tx))
+          const byKey = new Map(
+            rows.map((row) => [`${row.source}\n${rowKeyOf(row)}`, row.row] as const),
+          )
+          const decisions: { conversion: CreationHistoryRowConversion; adopt: string | null }[] = []
+          for (const conversion of plan.rows) {
+            const source = byKey.get(`${conversion.source}\n${conversion.rowKey}`)
+            if (!source) throw new CreationHistoryImportBlockedError('source_changed')
+            decisions.push({
+              conversion,
+              adopt: await this.adoption(tx, current, conversion, identity, source),
+            })
+          }
+          const view = this.nextView(
+            before,
+            at,
+            creationCutImportChainHash(command, before.chainHash),
+          )
+          const operation = await this.record(tx, current, command, requestHash, before, view, {
+            admissionId: admitted.id,
+            admissionKind: 'import_admission',
+            admissionHash: command.admissionHash,
+          })
+          const createdAt = creationHistoryAuditInstant(at)
+          const ledger: (typeof creationHistoryImportRows.$inferInsert)[] = []
+          for (const { conversion, adopt } of decisions) {
+            const source = byKey.get(`${conversion.source}\n${conversion.rowKey}`) ?? {}
+            const targetDigest =
+              adopt ??
+              (await this.insertCanonical(
+                tx,
+                current,
+                conversion,
+                item.snapshot.key,
+                identity,
+                admitted.id,
+                source,
+              ))
+            ledger.push({
+              commitId: command.id,
+              commitKind: 'import_commit',
+              admissionId: admitted.id,
+              admissionKind: 'import_admission',
+              cutId: before.id,
+              targetTable: conversion.table,
+              rowKey: conversion.rowKey,
+              sourceDigest: conversion.sourceDigest,
+              targetDigest,
+              disposition: adopt ? 'adopted' : 'imported',
+              inFlight: conversion.inFlight,
+              rewrites: conversion.rewrites,
+              converterVersion: CREATION_HISTORY_IMPORT_CONVERTER,
+              createdAt,
+            })
+          }
+          await this.resetWriterMarkers(tx, current)
+          if (ledger.length) {
+            await current.beforeSql(tx)
+            await tx.insert(creationHistoryImportRows).values(ledger)
+          }
+          current.assertCurrent()
+          return { state: 'recorded' as const, operation }
+        },
+        [creator],
+      ),
+    )
+  }
+
+  status(authority: CreationHistoryAuthorityInput, cutId: string): Promise<CreationImportStatus> {
+    const id = IdentityUuidSchema.parse(cutId)
+    return withCreationHistoryAuthority(
+      this.db,
+      authority,
+      this.clock,
+      false,
+      async (tx, current) => {
+        const cut = await readCreationCut(tx, current, id)
+        await current.beforeSql(tx)
+        const [counts] = await tx.execute<Row>(sql`select
+        (select count(*)::int from ${cutItems} i where i.cut_id=${id}::uuid and i.is_current and i.classification='anchored') as anchored,
+        (select coalesce(jsonb_object_agg(reason,n),'{}'::jsonb) from (select resolution_reason as reason,count(*)::int as n from ${cutItems} i
+          where i.cut_id=${id}::uuid and i.is_current and i.classification='needs_resolution' group by 1) r) as pending,
+        (select count(*)::int from ${operations} o where o.cut_id=${id}::uuid and o.kind='import_admission') as admissions,
+        (select count(*)::int from ${operations} o where o.cut_id=${id}::uuid and o.kind='import_commit') as commits,
+        (select count(*) filter (where state='measured')::int from ${importObjects} where cut_id=${id}::uuid) as measured,
+        (select count(*) filter (where state='planned')::int from ${importObjects} where cut_id=${id}::uuid) as planned,
+        (select coalesce(jsonb_object_agg(target_table,n),'{}'::jsonb) from (select target_table,count(*)::int as n from ${creationHistoryImportRows}
+          where cut_id=${id}::uuid and disposition='imported' group by 1) r) as imported,
+        (select count(*)::int from ${creationHistoryImportRows} where cut_id=${id}::uuid and disposition='adopted') as adopted,
+        (select count(*)::int from ${creationHistoryImportRows} where cut_id=${id}::uuid and in_flight is not null) as in_flight,
+        (select count(*) filter (where state='planned')::int from ${creationHistoryPrecopies}) as precopy_planned,
+        (select count(*) filter (where state='measured')::int from ${creationHistoryPrecopies}) as precopy_measured`)
+        return {
+          cut: {
+            id: cut.id,
+            state: cut.state,
+            revision: cut.revision,
+            itemCount: cut.itemCount,
+            unresolvedCount: cut.unresolvedCount,
+          },
+          items: {
+            anchored: Number(counts?.anchored ?? 0),
+            needsResolution: (counts?.pending ?? {}) as Record<string, number>,
+          },
+          admissions: Number(counts?.admissions ?? 0),
+          commits: Number(counts?.commits ?? 0),
+          objects: {
+            measured: Number(counts?.measured ?? 0),
+            planned: Number(counts?.planned ?? 0),
+          },
+          importedRows: (counts?.imported ?? {}) as Record<string, number>,
+          adoptedRows: Number(counts?.adopted ?? 0),
+          inFlightDropped: Number(counts?.in_flight ?? 0),
+          precopies: {
+            planned: Number(counts?.precopy_planned ?? 0),
+            measured: Number(counts?.precopy_measured ?? 0),
+          },
+        }
+      },
+    )
+  }
+
+  /** Antes da ativação: volta ao legado só com todo corte do freeze abortado. */
+  unfreeze(
+    authority: CreationHistoryAuthorityInput,
+    input: CreationSourceUnfreeze,
+  ): Promise<{ state: 'recorded' | 'replayed'; abortedCuts: number }> {
+    const command = CreationSourceUnfreezeSchema.parse(input)
+    return withCreationHistoryAuthority(
+      this.db,
+      authority,
+      this.clock,
+      true,
+      async (tx, current, at) => {
+        const requestHash = creationCutValueHash('source_unfreeze_request', {
+          actorId: current.audit.actorId,
+          command,
+        })
+        await current.beforeSql(tx)
+        await tx.execute(
+          sql`select pg_advisory_xact_lock(hashtextextended(${`creation-source-operation:${command.id}`},0))`,
+        )
+        await current.beforeSql(tx)
+        const [previous] = await tx
+          .select()
+          .from(creationSourceUnfreezes)
+          .where(eq(creationSourceUnfreezes.id, command.id))
+        if (previous) {
+          if (
+            previous.actorId !== current.audit.actorId ||
+            previous.requestHash !== requestHash ||
+            creationSourceUnfreezeRecordHash(previous.record) !== previous.recordHash
+          )
+            throw new CreationHistoryConflictError()
+          return { state: 'replayed' as const, abortedCuts: previous.record.abortedCuts.length }
+        }
+        await lockCreationSource(tx, current, 'exclusive')
+        const source = await readCreationSourceState(tx, current, 'update')
+        if (source.mode !== 'frozen' || source.operationId !== command.freezeOperationId)
+          throw new CreationSourceUnfreezeRefusedError(
+            'A fonte não está pausada por este freeze. Nada foi feito.',
+          )
+        await current.beforeSql(tx)
+        const open = await tx
+          .select({ id: cuts.id, state: cuts.state })
+          .from(cuts)
+          .where(eq(cuts.freezeOperationId, command.freezeOperationId))
+        if (open.some((cut) => cut.state !== 'aborted'))
+          throw new CreationSourceUnfreezeRefusedError(
+            'Há um corte deste freeze que não foi abortado. Aborte o corte antes de voltar ao legado.',
+          )
+        const record: CreationSourceUnfreezeRecord = {
+          version: 'creation-source-unfreeze-v1',
+          command,
+          actorId: current.audit.actorId,
+          actorSessionId: current.audit.actorSessionId,
+          abortedCuts: open.map((cut) => cut.id).sort(),
+          createdAt: creationHistoryAuditInstant(at),
+        }
+        await current.beforeSql(tx)
+        await tx.insert(creationSourceUnfreezes).values({
+          id: command.id,
+          freezeOperationId: command.freezeOperationId,
+          freezeMode: 'frozen',
+          freezeVersion: 1,
+          actorId: current.audit.actorId,
+          actorSessionId: current.audit.actorSessionId,
+          requestHash,
+          record,
+          recordHash: creationSourceUnfreezeRecordHash(record),
+          createdAt: record.createdAt,
+        })
+        await current.beforeSql(tx)
+        await tx
+          .update(creationSourceControls)
+          .set({ mode: 'legacy', version: 0, operationId: null })
+          .where(eq(creationSourceControls.id, 'creations'))
+        current.assertCurrent()
+        return { state: 'recorded' as const, abortedCuts: open.length }
+      },
+    )
+  }
+
+  /** A prova SQL de nenhuma escrita nativa (a desativação da V7 exige zero nas duas contagens). */
+  nativeWriteProof(authority: CreationHistoryAuthorityInput): Promise<CreationNativeWriteProof> {
+    return withCreationHistoryAuthority(
+      this.db,
+      authority,
+      this.clock,
+      false,
+      async (tx, current) => {
+        const tables = Object.values(CREATION_HISTORY_CANONICAL_TABLES)
+        await current.beforeSql(tx)
+        const native = sql.join(
+          tables.map(
+            (table) =>
+              sql`(select count(*) from members.${sql.identifier(table)} c where c.provenance='native_intent' and c.creator_account_snapshot_id is not null)`,
+          ),
+          sql`+`,
+        )
+        const imported = sql.join(
+          tables.map(
+            (table) =>
+              sql`(select count(*) from members.${sql.identifier(table)} c where c.provenance='history_import')`,
+          ),
+          sql`+`,
+        )
+        const changed = sql.join(
+          tables.map(
+            (
+              table,
+            ) => sql`(select count(*) from members.${sql.identifier(table)} c where c.provenance='history_import'
+            and not exists(select 1 from ${creationHistoryImportRows} r where r.target_table=${table}
+              and r.target_digest=${digestOf('c')}))`,
+          ),
+          sql`+`,
+        )
+        const [row] = await tx.execute<Row>(
+          sql`select (${native})::int as native,(${imported})::int as imported,(${changed})::int as changed`,
+        )
+        const familyAdultNativeRows = Number(row?.native ?? 0),
+          importedRowsChanged = Number(row?.changed ?? 0)
+        return {
+          familyAdultNativeRows,
+          importedRowsChanged,
+          importedRows: Number(row?.imported ?? 0),
+          zeroNativeWrites: familyAdultNativeRows === 0 && importedRowsChanged === 0,
+        }
+      },
+    )
+  }
+
+  // ---- in-transaction helpers -------------------------------------------------------------
+
+  private async replay(tx: Tx, current: CreationHistoryContext, id: string, requestHash: string) {
+    await current.beforeSql(tx)
+    await tx.execute(
+      sql`select pg_advisory_xact_lock(hashtextextended(${`creation-source-cut-operation:${id}`},0))`,
+    )
+    const previous = await readCreationCutOperation(tx, current, id)
+    if (!previous) return null
+    if (previous.actorId !== current.audit.actorId || previous.requestHash !== requestHash)
+      throw new CreationCutConflictError()
+    return { state: 'replayed' as const, operation: previous }
+  }
+
+  /** Conta → perfil → cota já tomadas; agora a fonte compartilhada e o cabeçalho do corte. */
+  private async lockedCut(
+    tx: Tx,
+    current: CreationHistoryContext,
+    cutId: string,
+    expectedRevision: number,
+  ): Promise<CreationCutView> {
+    await lockCreationSource(tx, current, 'shared')
+    const source = await readCreationSourceState(tx, current, 'share')
+    const before = await readCreationCut(tx, current, cutId, true)
+    if (
+      before.revision !== expectedRevision ||
+      before.state !== 'captured' ||
+      source.mode !== 'frozen' ||
+      source.version !== before.freeze.version ||
+      source.operationId !== before.freeze.operationId
+    )
+      throw new CreationCutConflictError()
+    return before
+  }
+
+  private async lockKey(tx: Tx, current: CreationHistoryContext, keyHash: string) {
+    await current.beforeSql(tx)
+    await tx.execute(
+      sql`select pg_advisory_xact_lock(hashtextextended(${`creation-history-key:${keyHash}`},0))`,
+    )
+  }
+
+  private nextView(before: CreationCutView, at: Date, chainHash: string): CreationCutView {
+    return CreationCutViewSchema.parse({
+      ...before,
+      revision: before.revision + 1,
+      updatedAt: creationHistoryAuditInstant(at),
+      chainHash,
+    })
+  }
+
+  private async record(
+    tx: Tx,
+    current: CreationHistoryContext,
+    command: Admission | Commit,
+    requestHash: string,
+    before: CreationCutView,
+    view: CreationCutView,
+    columns: Partial<typeof operations.$inferInsert>,
+  ) {
+    await current.beforeSql(tx)
+    const changed = await tx
+      .update(cuts)
+      .set(creationCutHeaderValues(view))
+      .where(and(eq(cuts.id, before.id), eq(cuts.revision, before.revision)))
+      .returning({ id: cuts.id })
+    if (changed.length !== 1) throw new CreationCutConflictError()
+    const operation = CreationCutOperationRecordSchema.parse({
+      version: 'creation-source-cut-operation-v1',
+      actorId: current.audit.actorId,
+      command,
+      requestHash,
+      beforeView: before,
+      result: { view, items: [] },
+      createdAt: view.updatedAt,
+    })
+    await current.beforeSql(tx)
+    await tx.insert(operations).values({
+      id: command.id,
+      kind: command.action,
+      cutId: view.id,
+      actorId: current.audit.actorId,
+      requestHash,
+      resultRevision: view.revision,
+      resultViewHash: creationCutValueHash('view', view),
+      record: operation,
+      recordHash: creationCutOperationRecordHash(operation),
+      createdAt: view.updatedAt,
+      ...columns,
+    })
+    return operation
+  }
+
+  /** A admissão (e o commit, se houver) desta chave neste corte. */
+  private async recordedImport(
+    tx: Tx,
+    current: CreationHistoryContext,
+    cutId: string,
+    keyHash: string,
+  ) {
+    await current.beforeSql(tx)
+    const [row] = await tx
+      .select({ id: operations.id, recordHash: operations.recordHash })
+      .from(operations)
+      .where(
+        and(
+          eq(operations.cutId, cutId),
+          eq(operations.kind, 'import_admission'),
+          eq(operations.keyHash, keyHash),
+        ),
+      )
+      .limit(1)
+    if (!row) return null
+    const admission = await readCreationCutOperation(tx, current, row.id)
+    if (admission?.command.action !== 'import_admission') throw new CreationCutConflictError()
+    await current.beforeSql(tx)
+    const [commit] = await tx
+      .select({ id: operations.id })
+      .from(operations)
+      .where(and(eq(operations.kind, 'import_commit'), eq(operations.admissionId, row.id)))
+      .limit(1)
+    return {
+      admission: admission as CreationCutOperationRecord & { command: Admission },
+      admissionHash: row.recordHash,
+      commit: commit?.id ?? null,
+    }
+  }
+
+  private async admissionReceipts(tx: Tx, current: CreationHistoryContext, admissionId: string) {
+    await current.beforeSql(tx)
+    const rows = await tx
+      .select({
+        state: importObjects.state,
+        receipt: importObjects.receipt,
+        receiptHash: importObjects.receiptHash,
+      })
+      .from(importObjects)
+      .where(eq(importObjects.admissionId, admissionId))
+    return rows.map((row) => {
+      const parsed = CreationCutObjectReceiptSchema.safeParse(row.receipt)
+      if (
+        row.state !== 'measured' ||
+        !parsed.success ||
+        row.receiptHash !== creationHistoryReceiptHash(parsed.data)
+      )
+        throw new CreationHistoryImportBlockedError('objects_pending')
+      return parsed.data
+    })
+  }
+
+  private async missingPrecopies(
+    tx: Tx,
+    current: CreationHistoryContext,
+    objects: readonly CreationHistoryImportObject[],
+  ) {
+    const receipts = await readPrecopyReceipts(tx, objects, () => current.beforeSql(tx))
+    return objects.some((entry) => !receipts.has(`${entry.targetKey}\n${entry.planHash}`))
+  }
+
+  /**
+   * Tudo o que a admissão e o commit recalculam sob a autoridade atual: o item ancorado, o sujeito
+   * não pulado, os fatos do Auth iguais, a origem `creations`, o V1 igual à captura e o plano.
+   */
+  private async evaluate(
+    tx: Tx,
+    current: CreationHistoryContext,
+    authority: CreationHistoryAuthorityInput,
+    snapshot: CreationCutItemView['snapshot'],
+  ): Promise<KeyEvaluation> {
+    const classification = snapshot.classification
+    const before = () => current.beforeSql(tx)
+    if (classification.state !== 'anchored') {
+      // Só para o relatório: o dono V1 pela régua da seleção do lote V3 (`adult` é a conta).
+      const owner: LearningSubject =
+        snapshot.key.physicalAudience === 'adult'
+          ? { kind: 'adult_account', accountId: snapshot.key.userId }
+          : { kind: 'learner_profile', profileId: snapshot.key.userId }
+      const skipped = await subjectSkipOn(tx, owner, before)
+      return skipped
+        ? { state: 'skipped', reason: skipped }
+        : { state: 'blocked', reason: 'item_not_anchored' }
+    }
+    const identity = classification.target.identity
+    const subject: LearningSubject =
+      identity.kind === 'adult_account'
+        ? { kind: 'adult_account', accountId: identity.accountId }
+        : { kind: 'learner_profile', profileId: identity.profileId }
+    const skip = await subjectSkipOn(tx, subject, before)
+    if (skip) return { state: 'skipped', reason: skip }
+    const ids = authority.expectedRequest.ids
+    const facts = authority.inspection.records.find((record) => record.id === subjectIdOf(identity))
+    if (!ids.includes(subjectIdOf(identity)) || !factsQualify(identity, facts))
+      return { state: 'blocked', reason: 'identity_changed' }
+    const origin = await readSubjectDomainOriginByKeyOn(
+      tx,
+      {
+        identity,
+        authCreatedAtUTC6: classification.target.generationCreatedAt,
+        domain: 'creations',
+      },
+      { before, after: () => current.assertCurrent() },
+    )
+    if (!origin) return { state: 'skipped', reason: 'not_anchored' }
+    await before()
+    const [summary] = await readCreationHistoryKeys(tx, [snapshot.key])
+    if (!summary || summary.sourceHash !== snapshot.sourceHash)
+      return { state: 'blocked', reason: 'source_changed' }
+    const rows = await readKeyRows(tx, snapshot.key, before)
+    try {
+      const plan = planCreationHistoryKeyImport({
+        key: snapshot.key,
+        target: { identity, generationCreatedAt: classification.target.generationCreatedAt },
+        rows,
+      })
+      return { plan, anchored: classification, origin }
+    } catch (error) {
+      if (error instanceof CreationHistoryImportBlockedError)
+        return { state: 'blocked', reason: error.reason as CreationHistoryImportBlock }
+      throw error
+    }
+  }
+
+  /**
+   * Uma linha canônica no mesmo lugar só é adotada quando veio de uma importação de um corte
+   * abortado, está igual ao livro e o V1 dela não mudou. Nativa ou diferente bloqueia a chave.
+   */
+  private async adoption(
+    tx: Tx,
+    current: CreationHistoryContext,
+    conversion: CreationHistoryRowConversion,
+    identity: LearningStorageIdentity,
+    source: Row,
+  ): Promise<string | null> {
+    await current.beforeSql(tx)
+    const twins = await tx.execute<{
+      provenance: string
+      admission: string | null
+      digest: string
+      adoptable: boolean
+    }>(sql`select c.provenance, c.import_admission_id::text as admission, ${digestOf('c')} as digest,
+      exists(select 1 from ${creationHistoryImportRows} r join ${cuts} k on k.id=r.cut_id and k.state='aborted'
+        where r.admission_id=c.import_admission_id and r.target_table=${conversion.table} and r.row_key=${conversion.rowKey}
+          and r.target_digest=${digestOf('c')} and r.source_digest=${conversion.sourceDigest}) as adoptable
+      from members.${sql.identifier(conversion.table)} c where ${canonicalTwinPredicate(conversion, identity, source)}`)
+    if (!twins.length) return null
+    const [twin, extra] = twins
+    if (!twin || extra) throw new CreationHistoryImportBlockedError('canonical_conflict')
+    if (twin.provenance !== 'history_import')
+      throw new CreationHistoryImportBlockedError('canonical_conflict')
+    if (!twin.adoptable) throw new CreationHistoryImportBlockedError('stale_previous_import')
+    return twin.digest
+  }
+
+  /** INSERT ... SELECT da própria linha V1 (datas exatas), com as trocas do plano e o hash conferido. */
+  private async insertCanonical(
+    tx: Tx,
+    current: CreationHistoryContext,
+    conversion: CreationHistoryRowConversion,
+    key: CreationHistoryKey,
+    identity: LearningStorageIdentity,
+    admissionId: string,
+    source: Row,
+  ): Promise<string> {
+    const v1 = V1_TABLES[conversion.source]
+    const columns = getTableConfig(v1).columns
+    const target = columns.map((column) =>
+      sql.identifier(
+        column.name === 'user_id'
+          ? 'subject_id'
+          : column.name === 'account_id'
+            ? 'creator_account_snapshot_id'
+            : column.name,
+      ),
+    )
+    const values = columns.map((column) =>
+      Object.hasOwn(conversion.set, column.name)
+        ? castValue(column, conversion.set[column.name])
+        : sql`t.${sql.identifier(column.name)}`,
+    )
+    await setWriterMarkers(tx, conversion, source, () => current.beforeSql(tx))
+    await current.beforeSql(tx)
+    const [inserted] = await tx.execute<{
+      digest: string
+    }>(sql`insert into members.${sql.identifier(conversion.table)} as c
+      (${sql.join(target, sql`,`)},subject_kind,provenance,import_admission_id)
+      select ${sql.join(values, sql`,`)},${identity.kind}::text,'history_import',${admissionId}::uuid
+      from members.${sql.identifier(CREATION_HISTORY_V1_TABLES[conversion.source])} t
+      where ${rowPredicate(conversion, key)} and ${digestOf('t')}=${conversion.sourceDigest}
+      returning ${digestOf('c')} as digest`)
+    if (!inserted) throw new CreationHistoryImportBlockedError('source_changed')
+    return inserted.digest
+  }
+
+  private async resetWriterMarkers(tx: Tx, current: CreationHistoryContext) {
+    await current.beforeSql(tx)
+    await tx.execute(sql`select set_config('members.studio_sealed_writer','',true),
+      set_config('members.pinta_palette_writer','',true),
+      set_config('members.pinta_graph_writer','',true)`)
+  }
+
+  /** O commit trava a conta do criador antes de abrir a transação (a ordem conta → perfil). */
+  private async withAdmissionSubject<T>(admissionId: string, run: (creator: string) => Promise<T>) {
+    const id = IdentityUuidSchema.parse(admissionId)
+    const [row] = await this.db
+      .select({
+        kind: operations.targetKind,
+        target: operations.targetId,
+        creator: operations.targetCreatorAccountSnapshotId,
+      })
+      .from(operations)
+      .where(and(eq(operations.id, id), eq(operations.kind, 'import_admission')))
+      .limit(1)
+    if (!row?.creator) throw new CreationCutConflictError()
+    return run(row.creator)
+  }
+}
+
+function rowKeyOf(entry: CreationHistoryV1Row): string {
+  const row = entry.row
+  switch (entry.source) {
+    case 'creations':
+    case 'studioObjects':
+    case 'pintaObjects':
+      return String(row.id)
+    case 'inventoryFloors':
+      return String(row.tool)
+    case 'studioHeads':
+      return String(row.item_id)
+    case 'pintaUnits':
+      return String(row.op_id)
+  }
+}

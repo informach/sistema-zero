@@ -161,7 +161,7 @@ export class DrizzleCreationSourceCutRepository implements CreationSourceCutRepo
             freezeMode: 'frozen',
             freezeVersion: 1,
             createdBy: current.audit.actorId,
-            ...headerValues(view),
+            ...creationCutHeaderValues(view),
             createdAt,
           })
         } else {
@@ -338,7 +338,7 @@ export class DrizzleCreationSourceCutRepository implements CreationSourceCutRepo
           await current.beforeSql(tx)
           const changed = await tx
             .update(cuts)
-            .set(headerValues(view))
+            .set(creationCutHeaderValues(view))
             .where(and(eq(cuts.id, before.id), eq(cuts.revision, before.revision)))
             .returning({ id: cuts.id })
           if (changed.length !== 1) throw new CreationCutConflictError()
@@ -375,7 +375,8 @@ export class DrizzleCreationSourceCutRepository implements CreationSourceCutRepo
 const keyText = (key: CreationHistoryKey | null) => (key ? creationHistoryKeyText(key) : null)
 const unresolved = (snapshots: readonly CreationCutItemSnapshot[]) =>
   snapshots.filter((item) => item.classification.state === 'needs_resolution').length
-function headerValues(view: CreationCutView) {
+/** As colunas do cabeçalho do corte para uma visão (usado também pela importação do lote V4). */
+export function creationCutHeaderValues(view: CreationCutView) {
   return {
     revision: view.revision,
     state: view.state,
