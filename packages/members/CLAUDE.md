@@ -762,6 +762,20 @@ Plano: `docs/propostas/sistema-zero-familia-2026-12-03/exclusao-da-crianca-plano
     - `journey_executions` e `activity_suggestions`.
   - **Recibo:** fica em `learner_removal_peer_receipts` (migration 0287), com as contagens `deleted`,
     `queued` e `retained`.
+  - **Em etapas retomáveis (07/12/2026, migration 0295):** `STAGES` divide o trabalho em sete
+    etapas, na ordem de antes: cerca + criações, tentativas, fatos de lição e gamificação, oficinas,
+    Pensa, o resto e, por último, o retido e os recados antigos.
+    - Cada etapa roda numa transação própria, com as travas tomadas de novo e a mesma janela do
+      propósito. A transação grava em `learner_removal_peer_progress` a próxima etapa e as contagens
+      somadas.
+    - A chamada faz quantas etapas couberem. Quando a janela acaba, o que já foi confirmado fica, e
+      o Auth chama de novo e continua da etapa seguinte, sem contar duas vezes.
+    - A última etapa grava o recibo e apaga o andamento. O hash de outro pedido, ou outro perfil na
+      mesma operação, dá conflito, tanto no andamento quanto no recibo.
+    - A cerca só confirma junto com as criações, na etapa 0. A pendência das criações desfaz as
+      duas, como antes. O perfil legado ambíguo vai direto ao recibo, sem etapa.
+    - Uma etapa sozinha maior que a janela ainda não termina. Se aparecer, o passo é dividir a
+      etapa ou apagar em lotes por tabela.
 - **Oficinas ao vivo (política `members-learner-v2`):** `purgeLiveLearner` (`live-purge.ts`) é o
   mesmo apagamento da conta (`purgeLiveAccount`), só com o perfil e sem a conta, para não levar os
   irmãos. Apaga a vaga, os acessos, os projetos da sala e as revisões, o progresso, as tentativas,
