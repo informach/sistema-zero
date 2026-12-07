@@ -77,6 +77,13 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       await sql()`insert into members.canonical_learner_profiles (profile_id,creator_account_snapshot_id,created_at,deleted_at)
       values (${profileId},${creator},${iso},${fenced ? iso : null})`
     }
+    /**
+     * Virada, lote V1 (0291): o perfil cercado não ganha mais linhas V1, então as criações entram
+     * antes da cerca, como na vida real (a exclusão chega depois do trabalho).
+     */
+    async function fenceProfile(profileId: string) {
+      await sql()`update members.canonical_learner_profiles set deleted_at=${iso} where profile_id=${profileId}`
+    }
 
     /** Criações das ferramentas nos dois armazenamentos (canônico só com âncora). */
     async function seed(kind: Kind, id: string, creator: string, canonical: boolean) {
@@ -236,9 +243,10 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       const account = randomUUID(),
         sibling = randomUUID()
       // O perfil-padrão legado com o id da conta, o adulto dessa conta e um irmão.
-      await canonicalProfile(account, account, true)
+      await canonicalProfile(account, account, false)
       await canonicalProfile(sibling, account, false)
       const child = await seed('learner_profile', account, account, true)
+      await fenceProfile(account)
       const adultSeed = await seed('adult_account', account, account, true)
       const siblingSeed = await seed('learner_profile', sibling, account, true)
       const beforeAdult = await counts(adultSeed),
@@ -405,8 +413,9 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     test('fonte pausada: o canônico sai, o V1 fica pendente sem erro; de volta ao legado, termina', async () => {
       const account = randomUUID(),
         profile = randomUUID()
-      await canonicalProfile(profile, account, true)
+      await canonicalProfile(profile, account, false)
       const seeded = await seed('learner_profile', profile, account, true)
+      await fenceProfile(profile)
       const operation = randomUUID()
       // Fixture de banco descartável: só o modo importa para o apagamento e para o gatilho 0219.
       await sql()`insert into members.creation_source_operations (id,actor_id,actor_session_id,request_hash,mode,version,record,record_hash,created_at)
@@ -456,8 +465,9 @@ describe.skipIf(!accessRightsDatabaseUrl)(
 
     test('fila: novo claim depois do prazo fecha com a mesma versão; lista nova sobe a versão', async () => {
       const account = randomUUID()
-      await canonicalProfile(account, account, true)
+      await canonicalProfile(account, account, false)
       const child = await seed('learner_profile', account, account, true)
+      await fenceProfile(account)
       const subject = {
         kind: 'learner_profile' as const,
         profileId: account,

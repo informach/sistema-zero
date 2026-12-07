@@ -10,6 +10,7 @@ import {
 } from '../../src/domain/creations/creation.errors'
 import { CreationHistoryUnavailableError } from '../../src/domain/creations/creation-history'
 import { LearningCreationContext } from '../../src/domain/creations/learning-creation-context'
+import { LearningIdentityUnavailableError } from '../../src/domain/learning/learning-identity.errors'
 import type { CreationsRepository } from '../../src/domain/ports/creations-repository.port'
 import {
   LEARNER_PROFILE_FENCE_SQLSTATE,
@@ -100,10 +101,22 @@ describe('embrulho único dos gravadores V1', () => {
     expect(log[2]).not.toContain('for share')
     const mapped = buildErrorResponse({ code: 'UNKNOWN', error, logger })
     expect(mapped.status).toBe(503)
-    expect(mapped.headers).toEqual({ 'retry-after': String(CREATION_SOURCE_RETRY_AFTER_SECONDS) })
+    // O marcador da pausa planejada tira este 503 (e só ele) da conta do disjuntor do gateway.
+    expect(mapped.headers).toEqual({
+      'retry-after': String(CREATION_SOURCE_RETRY_AFTER_SECONDS),
+      'x-sz-planned-pause': 'creation-source',
+    })
     expect(CREATION_SOURCE_RETRY_AFTER_SECONDS).toBe(30)
     expect(mapped.body.error.code).toBe('CREATION_SOURCE_MIGRATING')
     for (const leak of SQL_LEAKS) expect(JSON.stringify(mapped.body).includes(leak)).toBe(false)
+    // Outro 503 do Members não leva o marcador nem o retry-after: segue falha para o disjuntor.
+    const other = buildErrorResponse({
+      code: 'UNKNOWN',
+      error: new LearningIdentityUnavailableError(),
+      logger,
+    })
+    expect(other.status).toBe(503)
+    expect(other.headers).toBeUndefined()
   })
 
   test('canonical: 409 CREATION_REOPEN_REQUIRED, sem Retry-After', async () => {
@@ -223,7 +236,7 @@ describe('compactação das lápides fora do legacy', () => {
   })
 })
 
-describe('gravador canônico da família e do adulto obedece o modo global (Bloqueio A)', () => {
+describe('gravador canônico da família e do adulto na pausa (Bloqueio A, parte de agora)', () => {
   const now = Date.parse('2027-01-01T00:00:00.000Z')
   const clock = () => new Date(now)
 
@@ -244,7 +257,7 @@ describe('gravador canônico da família e do adulto obedece o modo global (Bloq
   test.each([
     ['learner_profile', 'perfil da família'],
     ['adult_account', 'adulto'],
-  ] as const)('%s (%s): em legacy recusa sem gravar, sob a trava compartilhada da fonte', async (kind) => {
+  ] as const)('%s (%s): em legacy segue chamável (a recusa em legacy volta com a V5), sob a trava compartilhada da fonte', async (kind) => {
     const context = LearningCreationContext.capture(freeToolActorFixture({ clock, kind }), clock)
     const { tx, log } = canonicalTx('legacy')
     let budget = 0
@@ -257,7 +270,8 @@ describe('gravador canônico da família e do adulto obedece o modo global (Bloq
         context,
       ),
     )
-    expect(error).toBeInstanceOf(CreationHistoryUnavailableError)
+    // A recusa em `frozen` (503) fica no banco real: o modo pausado exige o registro da operação.
+    expect(error).toBeNull()
     expect(log).toHaveLength(2)
     expect(log[0]).toContain(
       "pg_advisory_xact_lock_shared(hashtextextended('creation-source:creations',0))",

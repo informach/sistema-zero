@@ -1,5 +1,15 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## Pausa planejada não abre o disjuntor (06/12/2026, virada das criações, lote V1)
+
+Com a fonte antiga das criações pausada, o Members responde 503 `CREATION_SOURCE_MIGRATING` com
+`retry-after` e o marcador `x-sz-planned-pause: creation-source` (`PLANNED_PAUSE_HEADER` e
+`isPlannedPauseResponse` em `@sistemazero/core/http`). O `ProxyEngine` trata esse 503 como resposta
+de propósito: conta como sucesso no disjuntor e na saúde passiva e não entra no retry de
+502/503/504. Só os valores da lista do core valem; um 503 sem o marcador, ou com outro valor, segue
+falha. O marcador está em `INTERNAL_TRUST_HEADERS`: sai da entrada do cliente (e do log). Teste:
+`tests/unit/planned-pause-breaker.test.ts` (25 pausas não abrem; 25 503 comuns abrem).
+
 ## A galeria da aula na escola (06/12/2026, Sistema Zero Escola D3)
 
 `members-internal-school-lesson-delivery-gallery-{prepare,commit}` e

@@ -15,8 +15,8 @@ const MIGRATIONS = path.join(
   import.meta.dir,
   '../../src/infrastructure/persistence/drizzle/migrations',
 )
-/** O texto revisado da 0291; vai para a custom gerada por `db:generate --custom`. */
-const FENCE_0291 = path.join(import.meta.dir, '../../drizzle-pending/0291.sql')
+/** A custom 0291, gerada com `db:generate --custom` e preenchida com o texto revisado. */
+const FENCE_0291 = path.join(MIGRATIONS, '0291_legacy_creation_profile_erasure_fence.sql')
 const BLOCK_START = '-- 0291 learner_profile_fence:'
 const BLOCK_END = '-- /0291'
 

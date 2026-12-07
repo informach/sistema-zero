@@ -81,8 +81,8 @@ export async function withPintaSqlStore<T>(
       }
     }
     await qualifyCreationSubjectGeneration(tx, context, write, budget)
-    // Virada, lote V1 (Bloqueio A): o grafo canônico da família e do adulto só grava com a fonte
-    // global em `canonical`; o perfil institucional segue a regra de sempre (volta sem ler).
+    // Virada, lote V1 (Bloqueio A): o grafo canônico da família e do adulto não grava com a fonte
+    // global em `frozen`; o perfil institucional segue a regra de sempre (volta sem ler).
     if (write) await assertCanonicalCreationWrite(tx, budget, context)
     await budget()
     await assertCanonicalCreationProvenance(tx, selection.identity)

@@ -6,10 +6,12 @@ import { EDITORIAL_ERROR_STATUS } from '@sistemazero/core/editorial'
 import { DomainError } from '@sistemazero/core/errors'
 import type { HelpValidationIssue } from '@sistemazero/core/help'
 import {
+  CREATION_SOURCE_PLANNED_PAUSE,
   type ErrorEnvelope,
   envelope,
   ForbiddenError,
   PayloadTooLargeError,
+  PLANNED_PAUSE_HEADER,
   TooManyRequestsError,
   UnauthorizedError,
 } from '@sistemazero/core/http'
@@ -318,12 +320,16 @@ export function buildErrorResponse(input: {
 } {
   const { error, code } = input
 
-  // Virada, lote V1: a fonte antiga pausada. O cliente guarda na fila e espera o `retry-after`.
+  // Virada, lote V1: a fonte antiga pausada. O cliente guarda na fila e espera o `retry-after`; o
+  // marcador da pausa planejada tira este 503 da conta do disjuntor do gateway (só este 503).
   if (error instanceof CreationSourceMigratingError) {
     return {
       status: 503,
       body: envelope(error.code, error.message),
-      headers: { 'retry-after': String(error.retryAfterSeconds) },
+      headers: {
+        'retry-after': String(error.retryAfterSeconds),
+        [PLANNED_PAUSE_HEADER]: CREATION_SOURCE_PLANNED_PAUSE,
+      },
     }
   }
 

@@ -1,4 +1,4 @@
-import { awaitWithSignal } from '@sistemazero/core/http'
+import { awaitWithSignal, isPlannedPauseResponse } from '@sistemazero/core/http'
 import type { Logger } from '@sistemazero/core/logging'
 import type { LoadBalancer, UpstreamTarget } from '../../domain/load-balancing/load-balancer.port'
 import type { Forwarder } from '../../domain/proxy/forwarder.port'
@@ -188,13 +188,17 @@ export class ProxyEngine {
         // Efeito: least-connections subconta streams longos (aceitável; hoje cada
         // serviço tem 1 instância e o corpo já está fluindo fora do hot path).
         finishStats()
-        const ok = upstream.status < 500
+        // Pausa planejada (o 503 com `x-sz-planned-pause` de um valor conhecido, ver o core): o
+        // upstream respondeu de propósito, então não é falha para o disjuntor nem para a saúde, e
+        // não se tenta de novo na hora (o cliente espera o `retry-after`). Outro 503 segue falha.
+        const plannedPause = isPlannedPauseResponse(upstream)
+        const ok = upstream.status < 500 || plannedPause
         if (ok) this.deps.health.recordSuccess(target.id)
         else this.deps.health.recordFailure(target.id)
         await this.deps.breaker.onResult(serviceId, target.id, ok, decision.token)
         input.signal?.throwIfAborted()
 
-        if (RETRYABLE_STATUSES.has(upstream.status) && attempt < maxAttempts - 1) {
+        if (RETRYABLE_STATUSES.has(upstream.status) && !plannedPause && attempt < maxAttempts - 1) {
           lastError = upstream.status === 504 ? 'timeout' : 'bad_gateway'
           if (await this.maybeBackoff(attempt, retry, start)) {
             logger.warn('proxy.attempt_failed', {

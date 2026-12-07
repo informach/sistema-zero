@@ -817,8 +817,8 @@ class CreationSqlStore implements CreationsRepository {
             scope.qualified.identity.creatorAccountSnapshotId === null
           )
             await assertLessonCreationSource(tx, budget, true, scope.qualified)
-          // Virada, lote V1 (Bloqueio A): a família e o adulto só gravam no canônico com a fonte
-          // global em `canonical` (o institucional fica na regra acima).
+          // Virada, lote V1 (Bloqueio A): a família e o adulto não gravam no canônico com a fonte
+          // global em `frozen` (o institucional fica na regra acima; `legacy` volta com a V5).
           else if (scope.canonical)
             await assertCanonicalCreationWrite(tx, () => budget(), scope.qualified)
           await budget()

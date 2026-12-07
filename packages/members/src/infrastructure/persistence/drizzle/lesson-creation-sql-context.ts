@@ -43,13 +43,18 @@ export async function assertLessonCreationSource(
 }
 
 /**
- * Virada, lote V1 (Bloqueio A): o gravador canônico das ferramentas livres de um sujeito da família
- * (perfil com criador) ou adulto só grava com a fonte global em `canonical`. Em `legacy` a fonte é o
- * V1 (recusa tipada, nada gravado); em `frozen` a virada está em curso (503 com Retry-After). Depois
- * das travas de conta, perfil e quota: a mesma trava compartilhada e a mesma leitura do gatilho 0219
- * (o freeze não passa enquanto esta transação vive). O perfil institucional (sem criador) segue a
- * regra dele (`assertLessonCreationSource`) e os fluxos da aula seguem
- * `assertLessonCreationSqlContext`: aqui o institucional volta sem ler nada.
+ * Virada, lote V1 (Bloqueio A, parte de agora): o gravador canônico das ferramentas livres de um
+ * sujeito da família (perfil com criador) ou adulto recusa enquanto a fonte global está em
+ * `frozen` (503 com Retry-After, nada gravado). Em `legacy` e em `canonical` ele segue chamável:
+ * nada vivo o monta hoje, e a recusa em `legacy` volta com a V5, quando o NativeFree for montado.
+ * Depois das travas de conta, perfil e quota: a mesma trava compartilhada e a mesma leitura do
+ * gatilho 0219 (o freeze não passa enquanto esta transação vive). Pontos de entrada:
+ * `CreationSqlStore.writeSubject` com o store canônico livre (NativeFree,
+ * `DrizzleCanonicalLearningCreationsRepository`) e o ramo canônico de `withPintaSqlStore`
+ * (`DrizzleLearningPintaCausalRepository`). A importação do histórico da V4 grava pelo próprio
+ * repositório e não passa por aqui. O perfil institucional (sem criador) segue a regra dele
+ * (`assertLessonCreationSource`) e os fluxos da aula seguem `assertLessonCreationSqlContext`: aqui o
+ * institucional volta sem ler nada.
  */
 export async function assertCanonicalCreationWrite(
   tx: Tx,
@@ -66,9 +71,7 @@ export async function assertCanonicalCreationWrite(
   )
   const state = await readCreationSourceState(tx, { beforeSql: () => beforeSql() }, 'share')
   context.assertCurrent()
-  if (state.mode === 'canonical') return
   if (state.mode === 'frozen') throw new CreationSourceMigratingError()
-  throw new CreationHistoryUnavailableError()
 }
 /** After owner/profile/quota/generation; same publication lock order as the existing curriculum. */
 export async function assertLessonCreationSqlContext(

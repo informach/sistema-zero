@@ -50,6 +50,7 @@ describe('a fonte das criações pela borda do Members', () => {
     const response = await post(ctx, '/members/creations/studio/nave-zero/upload', upload)
     expect(response.status).toBe(503)
     expect(response.headers.get('retry-after')).toBe('30')
+    expect(response.headers.get('x-sz-planned-pause')).toBe('creation-source')
     const body = await response.json()
     expect(body.error.code).toBe('CREATION_SOURCE_MIGRATING')
     expect(JSON.stringify(body)).not.toContain('PZ003')
@@ -67,6 +68,7 @@ describe('a fonte das criações pela borda do Members', () => {
       const response = await post(ctx, '/members/creations/studio/nave-zero/upload', upload)
       expect({ code, status: response.status }).toEqual({ code, status })
       expect(response.headers.get('retry-after')).toBeNull()
+      expect(response.headers.get('x-sz-planned-pause')).toBeNull()
       expect((await response.json()).error.code).toBe(code)
     }
   })
