@@ -6,6 +6,7 @@ import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { parseParentControlsPatch } from '@sistemazero/core/parent-controls'
 import { isUsageTabId } from '@sistemazero/core/usage-time'
 import { captureCourseDownloadRead } from '../server/course-download-read'
+import { createFamilyLearnerList } from '../server/family-learner-list'
 import { createAvatarFileRoutes } from './avatar-files'
 import { createGalleryDeliveryRoutes } from './gallery-delivery'
 import { createLearningRoutes } from './learning'
@@ -1403,8 +1404,11 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     },
   }
 
+  // As crianças da família nos dois formatos (a convertida para a guarda nova também).
+  const familyLearnerList = createFamilyLearnerList({ session, gateway })
+
   const childrenStats = createParentChildrenStatsRoute({
-    listProfiles: () => profiles.list(),
+    listProfiles: familyLearnerList,
     readStats: (ids) => members.getChildrenStats(ids),
   })
 
@@ -1412,16 +1416,14 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
    * A foto do avatar 3D de cada filho da conta, para o menu da área dos pais (kids), que monta
    * a lista dos filhos no navegador. Antes de 21/11/2026 o menu mostrava só a inicial, enquanto
    * o Início e a Família, que leem as fotos no servidor, mostravam o rosto. Os ids saem da
-   * própria conta (`profiles.list()`), nunca do pedido. O shim do KIDS gateia com
+   * própria família (o diretório dos responsáveis, os dois formatos), nunca do pedido. O shim do KIDS gateia com
    * `requireParentGateAccountOnly`, como o children-stats.
    */
   const familyAvatars = {
     GET: async () => {
-      const list = await profiles.list()
-      if (list.status !== 200) {
-        return NextResponse.json(list.body ?? { avatars: {} }, { status: list.status })
-      }
-      const ids = (list.body?.profiles ?? []).map((profile) => profile.id)
+      const list = await familyLearnerList()
+      if (list.status !== 200) return NextResponse.json(list.body, { status: list.status })
+      const ids = list.body.profiles.map((profile) => profile.id)
       if (ids.length === 0) return NextResponse.json({ avatars: {} })
       const found = await members.listAvatarsByProfileIds(ids)
       if (found.status !== 200) {
