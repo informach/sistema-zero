@@ -58,7 +58,8 @@ describe.skipIf(!accessRightsDatabaseUrl)('exclusão da criança: as criações 
 
   test('perfil sem linha canônica: cercado, as criações saem e a retirada fica agendada', async () => {
     const { account, profile } = await seed()
-    const receipt = await purge(account, profile)
+    const operationId = randomUUID()
+    const receipt = await purge(account, profile, operationId)
 
     expect(receipt.deleted.creations).toBe(2)
     expect(receipt.deleted.private_narrations).toBe(1)
@@ -72,7 +73,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('exclusão da criança: as criações 
     expect(erasure?.prefixes).toContain(`creations/${profile}/`)
 
     // Repetir a mesma operação devolve o mesmo recibo.
-    expect(await purge(account, profile, receipt.operationId)).toEqual(receipt)
+    expect(await purge(account, profile, operationId)).toEqual(receipt)
   }, 120_000)
 
   test('fonte das criações pausada: nada muda, sem recibo, e o Auth tenta de novo', async () => {
