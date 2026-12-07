@@ -4,7 +4,16 @@ import { type ParentChildSchoolView, parseParentChildSchool } from '@sistemazero
 import type { ParentControls, ParentControlsPatch } from '@sistemazero/core/parent-controls'
 import { type ChildUsageView, formatUsageDuration } from '@sistemazero/core/usage-time'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
-import { BellRing, Clock, Flame, MessageCircle, MessagesSquare, Mic, Trophy } from 'lucide-react'
+import {
+  BellRing,
+  Clock,
+  Flame,
+  HeartHandshake,
+  MessageCircle,
+  MessagesSquare,
+  Mic,
+  Trophy,
+} from 'lucide-react'
 import { type ReactNode, useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import { SchoolZappyState } from '@/components/familia/school/school-agreements'
@@ -273,6 +282,16 @@ function ChildControlSettings({
           onChange={(on) => void save({ liveChat: on }, 'liveChat')}
         />
       </section>
+
+      <div className="sz-card flex items-start gap-3 p-5 text-sm">
+        <HeartHandshake className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
+        <p className="min-w-0">
+          <span className="block font-extrabold">{name} sabe que você acompanha</span>
+          <span className="mt-1 block text-muted-foreground">
+            {`No Início da área da criança aparece um aviso de que você vê o que ${name} faz aqui e quanto tempo usa.`}
+          </span>
+        </p>
+      </div>
     </div>
   )
 }

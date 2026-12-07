@@ -14,6 +14,7 @@ import {
 } from '@/components/kids/continue-hero'
 import { CourseCard } from '@/components/kids/course-card'
 import { CreatorJourneyCard } from '@/components/kids/creator-journey-card'
+import { FamilyWatchNotice } from '@/components/kids/family-watch-notice'
 import { FocusRefresh } from '@/components/kids/focus-refresh'
 import { KidsBand } from '@/components/kids/kids-band'
 import { KidsEmptyState } from '@/components/kids/kids-empty-state'
@@ -48,6 +49,8 @@ export default async function HomePage() {
   // Numa sessão de PERFIL a saudação é para a CRIANÇA (nome do perfil ativo); o
   // token carrega o nome da CONTA, então o perfil tem prioridade.
   const greetName = user?.activeProfile?.name ?? user?.firstName
+  // Só a criança (sessão de perfil) lê que os responsáveis acompanham; a conta e a equipe, não.
+  const familyNotice = Boolean(user?.activeProfile)
   // Gamificação + missões são best-effort (401/gateway fora → seções somem). A
   // gamificação pede `withRanking: true` p/ casar a chave do React.cache com a do
   // layout (clients.ts memoiza por esse booleano) — uma ÚNICA ida ao gateway por
@@ -189,9 +192,9 @@ export default async function HomePage() {
         ) : null}
       </KidsBand>
 
-      {/* O aviso "Seus responsáveis acompanham" (lote 3, tela C5) saiu em 07/12/2026, por decisão
-          da direção: a criança não precisa ler, a cada visita, que os pais acompanham. */}
-      {courses.length > 0 ? (
+      {/* O aviso de que os responsáveis acompanham (Famílias e Escolas, lote 3; tela C5) vem
+          logo depois da Jornada, como na tela, e só numa sessão de criança. */}
+      {courses.length > 0 || familyNotice ? (
         <KidsBand tone="menta">
           {courses.length > 0 ? (
             <CreatorJourneyCard
@@ -201,6 +204,9 @@ export default async function HomePage() {
               name={greetName ?? null}
               showcaseStats={showcaseStats}
             />
+          ) : null}
+          {familyNotice ? (
+            <FamilyWatchNotice className={courses.length > 0 ? 'mt-6' : undefined} />
           ) : null}
         </KidsBand>
       ) : null}

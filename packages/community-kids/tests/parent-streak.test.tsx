@@ -4,7 +4,7 @@ import { cleanup, render, screen } from '@testing-library/react'
 import type { GamificationDelta, GamificationMeView } from '../src/lib/types'
 
 // Famílias e Escolas, lote 3: a sequência sem compra nem aviso de perda, a tela da criança com a
-// sequência escondida pelos pais (o aviso "Seus responsáveis acompanham" saiu em 07/12/2026). A
+// sequência escondida pelos pais e o aviso, para a criança, de que os responsáveis acompanham. A
 // chave dos pais (aba Limites) mudou para o Família (`packages/familia/tests/parent-streak.test.tsx`).
 
 // O cartão do protetor usa `useRouter`. Mesma receita dos outros mocks do pacote: espalhe o módulo
@@ -17,6 +17,7 @@ mock.module('next/navigation', () => ({
 const { StreakProtection } = await import('../src/components/kids/streak-protection')
 const { StreakWidget } = await import('../src/components/kids/streak-widget')
 const { LessonCelebration } = await import('../src/components/kids/lesson-celebration')
+const { FamilyWatchNotice } = await import('../src/components/kids/family-watch-notice')
 const { BadgeShowcase } = await import('../src/components/kids/badge-showcase')
 
 afterEach(() => {
@@ -139,5 +140,15 @@ describe('proteção da sequência sem compra', () => {
     expect(container.textContent?.includes('moedas')).toBe(false)
     expect(container.textContent).toContain('nada do que você ganhou sai')
     expect(container.textContent).toContain('1 protetor')
+  })
+})
+
+describe('aviso de que os responsáveis acompanham', () => {
+  test('diz à criança quem acompanha e para quê', () => {
+    render(<FamilyWatchNotice />)
+    expect(screen.getByRole('heading', { name: 'Seus responsáveis acompanham' })).toBeTruthy()
+    expect(document.body.textContent).toContain(
+      'Eles veem o que você faz aqui e quanto tempo você usa.',
+    )
   })
 })

@@ -580,10 +580,9 @@ Famílias e Escolas, lote 3 (ECA Digital):
   comemoração e do quiz (o contexto do player leva `streakHidden`); ficam guardadas e voltam com a
   chave. Na aba Limites, uma chave grava por vez (duas gravações juntas podiam mostrar o que não
   foi salvo).
-- **Aviso para a criança:** SAIU em 07/12/2026, por decisão da direção. O "Seus responsáveis
-  acompanham" (tela C5) aparecia no Início a cada visita, e a criança não precisa ler isso o tempo
-  todo, como nos outros apps com controle dos pais. Saiu junto, no Família, o cartão "<nome> sabe
-  que você acompanha" da aba Limites.
+- **Aviso para a criança** (`family-watch-notice.tsx`, tela C5): no Início, logo depois da
+  Jornada e só em sessão de perfil, "Seus responsáveis acompanham". A frase só cita o tempo de uso
+  quando ele for gravado (lote 4). Na aba Limites, "<nome> sabe que você acompanha".
 - Testes: `tests/parent-streak.test.tsx`, `tests/child-limits.test.tsx` e o cartão em
   `tests/journey-canonical-ui.test.tsx`.
 
