@@ -145,6 +145,7 @@ export class DrizzleBandTrackRepository implements BandTrackRepository {
         audience: editorialTracks.audience,
         areaSlug: editorialTracks.areaSlug,
         ageBand: editorialTracks.ageBand,
+        nextTrackId: editorialTracks.nextTrackId,
         status: editorialTracks.status,
         archivedAt: editorialTracks.archivedAt,
         items: counts.items,

@@ -5,6 +5,7 @@ import {
   CalendarCheck,
   CalendarDays,
   ChartColumn,
+  ChartColumnBig,
   ClipboardCheck,
   Compass,
   CreditCard,
@@ -154,6 +155,10 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       // Melhoria do admin, Lote 8: a esteira de cada conteúdo, da pauta à publicação.
       { label: 'Publicação', href: '/admin/publicacao', icon: ClipboardCheck, teaching: {} },
+      // Trilhas por faixa (U4): as sete faixas, as áreas, a matriz de trilhas, os recursos das
+      // ferramentas e a cobertura da BNCC. Uma organização só para o Kids, o Família e o Escola:
+      // não segue o filtro de público. A equipe lê; a administração muda (o Members confere).
+      { label: 'Faixas e trilhas', href: '/admin/faixas', icon: ChartColumnBig },
       {
         label: 'Cursos e trilhas',
         teaching: { href: '/admin/meus-cursos' },
@@ -319,6 +324,14 @@ export const CURSOS_TABS: readonly SectionTab[] = [
   { label: 'Trilhas', href: '/admin/membros/trilhas' },
   { label: 'Mapa de habilidades', href: '/admin/mapa-de-habilidades' },
   { label: 'Cenários 3D', href: '/molda/cenarios', roles: ADMINISTRACAO },
+]
+
+/** Faixas e trilhas (trilhas por faixa, U4). A edição de uma trilha abre fora das abas. */
+export const FAIXAS_TABS: readonly SectionTab[] = [
+  { label: 'Faixas', href: '/admin/faixas' },
+  { label: 'Matriz de trilhas', href: '/admin/faixas/matriz' },
+  { label: 'Recursos das ferramentas', href: '/admin/faixas/recursos' },
+  { label: 'Cobertura da BNCC', href: '/admin/faixas/cobertura' },
 ]
 
 export const JORNADA_TABS: readonly SectionTab[] = [

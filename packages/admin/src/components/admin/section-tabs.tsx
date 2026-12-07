@@ -8,6 +8,7 @@ import {
   CAIXA_TABS,
   COMUNIDADE_TABS,
   CURSOS_TABS,
+  FAIXAS_TABS,
   FAMILIAS_TABS,
   JORNADA_TABS,
   OFERTAS_TABS,
@@ -71,6 +72,10 @@ export function FamiliasTabs() {
 
 export function CursosTabs() {
   return <SectionTabs tabs={CURSOS_TABS} label="Cursos e trilhas" />
+}
+
+export function FaixasTabs() {
+  return <SectionTabs tabs={FAIXAS_TABS} label="Faixas e trilhas" />
 }
 
 export function JornadaTabs() {

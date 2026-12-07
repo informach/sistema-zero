@@ -175,6 +175,8 @@ export interface BandTrackSummary {
   readonly audience: BandTrackAudience
   readonly areaSlug: string | null
   readonly ageBand: AgeBand | null
+  /** A trilha seguinte (de onde saem os desafios desta faixa); `null` sem seguinte. */
+  readonly nextTrackId: string | null
   readonly status: BandTrackStatus
   readonly archived: boolean
   readonly items: number

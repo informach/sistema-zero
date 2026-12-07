@@ -1,9 +1,10 @@
 import { describe, expect, test } from 'bun:test'
-import { Library, School } from 'lucide-react'
+import { ChartColumnBig, Library, School } from 'lucide-react'
 import {
   activeHref,
   CURSOS_TABS,
   canAccessSection,
+  FAIXAS_TABS,
   FAMILIAS_TABS,
   homeForRole,
   hrefFor,
@@ -52,6 +53,7 @@ describe('nav — as cinco partes do menu (proposta de melhoria do admin, 03/12/
       ['Famílias', 'Escolas'],
       [
         'Publicação',
+        'Faixas e trilhas',
         'Cursos e trilhas',
         'Bibliotecas',
         'Jornada',
@@ -111,6 +113,12 @@ describe('nav — as cinco partes do menu (proposta de melhoria do admin, 03/12/
       ['/admin/membros/direitos', '/admin/historico-aprendizagem'],
       ['/admin/equipe', '/admin/equipe'],
       ['/admin/publicacao', '/admin/publicacao'],
+      ['/admin/faixas', '/admin/faixas'],
+      ['/admin/faixas/matriz', '/admin/faixas'],
+      ['/admin/faixas/recursos', '/admin/faixas'],
+      ['/admin/faixas/cobertura', '/admin/faixas'],
+      ['/admin/faixas/trilhas/nova', '/admin/faixas'],
+      ['/admin/faixas/trilhas/t-1', '/admin/faixas'],
       ['/admin/membros/trilhas', '/admin/membros/cursos'],
       ['/admin/duvidas', '/admin/caixa'],
     ]
@@ -280,6 +288,31 @@ describe('nav — filtro de público (Família × Kids)', () => {
 })
 
 describe('nav — conteúdo', () => {
+  test('Faixas e trilhas: em Conteúdo, para a equipe toda, sem filtro de público', () => {
+    const faixas = item('Faixas e trilhas')
+    expect(faixas.icon).toBe(ChartColumnBig)
+    expect(faixas.href).toBe('/admin/faixas')
+    expect(faixas.roles).toBeUndefined()
+    expect(faixas.teaching).toBeUndefined()
+    expect(sectionForPath('/admin/faixas/matriz')).toBe('conteudo')
+    expect(pathIsRoleRestricted('/admin/faixas/trilhas/t-1')).toBe(false)
+    expect(canAccessSection('staff', '/admin/faixas/recursos')).toBe(true)
+    // O professor não abre (fica fora da lista de permitidos dele).
+    expect(canAccessSection('professor', '/admin/faixas')).toBe(false)
+    // Uma organização só para o Kids, o Família e o Escola.
+    expect(pathIsPlatformScoped('/admin/faixas')).toBe(false)
+    expect(pathIsPlatformScoped('/admin/faixas/trilhas/t-1')).toBe(false)
+    expect(FAIXAS_TABS.map((tab) => [tab.label, tab.href])).toEqual([
+      ['Faixas', '/admin/faixas'],
+      ['Matriz de trilhas', '/admin/faixas/matriz'],
+      ['Recursos das ferramentas', '/admin/faixas/recursos'],
+      ['Cobertura da BNCC', '/admin/faixas/cobertura'],
+    ])
+    expect(visibleTabs(FAIXAS_TABS, 'staff', 'kids')).toHaveLength(4)
+    // A Jornada continua no menu (sai depois, em outra frente).
+    expect(item('Jornada').href).toBe('/admin/professor/jornada')
+  })
+
   test('Bibliotecas e Como fazer moram em Conteúdo e a equipe inteira vê', () => {
     expect(item('Bibliotecas').icon).toBe(Library)
     expect(sectionForPath('/admin/bibliotecas')).toBe('conteudo')
