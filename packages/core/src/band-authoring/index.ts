@@ -160,15 +160,21 @@ export function learningAreaCoversBand(
 // ── Configurações das faixas ────────────────────────────────────────────────────────────────────
 
 export const AGE_BAND_COLOR_PATTERN = /^#[0-9a-f]{6}$/
+/** `null` em qualquer campo = volta ao padrão do core. */
 export const AgeBandSettingsPatchSchema = z
   .strictObject({
-    displayName: z.string().trim().min(2).max(30).optional(),
-    color: z.string().regex(AGE_BAND_COLOR_PATTERN, 'Cor no formato #rrggbb.').optional(),
-    phrase: z.string().trim().min(10).max(200).optional(),
+    displayName: z.string().trim().min(2).max(30).nullable().optional(),
+    color: z
+      .string()
+      .regex(AGE_BAND_COLOR_PATTERN, 'Cor no formato #rrggbb.')
+      .nullable()
+      .optional(),
+    phrase: z.string().trim().min(10).max(200).nullable().optional(),
     suggestedGrades: z
       .array(z.enum(INSTITUTION_GRADES))
       .max(INSTITUTION_GRADES.length)
       .refine((grades) => new Set(grades).size === grades.length, 'Cada ano aparece uma vez.')
+      .nullable()
       .optional(),
     /** O curso que é o guia da faixa para pais e professores; `null` tira. */
     guideCourseId: IdentityUuidSchema.nullable().optional(),

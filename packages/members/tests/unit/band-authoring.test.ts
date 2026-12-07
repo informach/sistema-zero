@@ -1,9 +1,10 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
-import type { AgeBand } from '@sistemazero/core/age-bands'
+import { AGE_BANDS, type AgeBand } from '@sistemazero/core/age-bands'
 import {
   type AgeBandSettingsOverride,
+  type AgeBandSettingsPatch,
   type CourseBandMarkings,
   DEFAULT_LEARNING_AREAS,
   type LearningAreaView,
@@ -17,6 +18,17 @@ import {
 } from '../../src/domain/band-authoring/band-authoring'
 
 const EQUIPE = { userId: '00000000-0000-4000-8000-0000000000ee' }
+function curso(id: string, title: string, ageBand: AgeBand | null): BandCourseBrief {
+  return {
+    id,
+    title,
+    ageBand,
+    learner: 'child',
+    audience: 'kids',
+    modality: 'recorded',
+    primaryArea: null,
+  }
+}
 const FAROL = '00000000-0000-4000-8000-000000000001'
 const MOEDAS = '00000000-0000-4000-8000-000000000002'
 const PAIS = '00000000-0000-4000-8000-000000000003'
@@ -30,10 +42,11 @@ class MemoryBandAuthoring implements BandAuthoringRepository {
   )
   overrides = new Map<AgeBand, AgeBandSettingsOverride>()
   courses = new Map<string, BandCourseBrief>([
-    [FAROL, { id: FAROL, title: 'A Chave do Farol', ageBand: null, learner: 'child' }],
-    [MOEDAS, { id: MOEDAS, title: 'Moedas no caminho', ageBand: 'faisca', learner: 'child' }],
-    [PAIS, { id: PAIS, title: 'Autismo no dia a dia', ageBand: null, learner: 'parents' }],
+    [FAROL, curso(FAROL, 'A Chave do Farol', null)],
+    [MOEDAS, curso(MOEDAS, 'Moedas no caminho', 'faisca')],
+    [PAIS, { ...curso(PAIS, 'Autismo no dia a dia', null), learner: 'parents' }],
   ])
+  supports = new Map<string, string>()
   markings = new Map<string, CourseBandMarkings>()
   async listAreas() {
     return [...this.areas.values()].sort((a, b) => a.sortOrder - b.sortOrder)
@@ -52,8 +65,42 @@ class MemoryBandAuthoring implements BandAuthoringRepository {
   async bandOverrides() {
     return new Map(this.overrides)
   }
-  async saveBandOverride(band: AgeBand, override: AgeBandSettingsOverride) {
-    this.overrides.set(band, override)
+  async patchBandOverride(band: AgeBand, patch: AgeBandSettingsPatch) {
+    const current = this.overrides.get(band)
+    const pick = <K extends keyof AgeBandSettingsOverride>(key: K) =>
+      (patch[key] === undefined
+        ? (current?.[key] ?? null)
+        : patch[key]) as AgeBandSettingsOverride[K]
+    this.overrides.set(band, {
+      displayName: pick('displayName'),
+      color: pick('color'),
+      phrase: pick('phrase'),
+      suggestedGrades: pick('suggestedGrades'),
+      guideCourseId: pick('guideCourseId'),
+    })
+    return 'ok' as const
+  }
+  async coursesSupportedBy(id: string) {
+    return [...this.supports.entries()]
+      .filter(([, support]) => support === id)
+      .flatMap(([dependent]) => {
+        const course = this.courses.get(dependent)
+        return course ? [course] : []
+      })
+  }
+  async coursesOutsideArea(
+    slug: string,
+    span: { fromBand: AgeBand; toBand: AgeBand; archived: boolean },
+  ) {
+    const order = AGE_BANDS
+    return [...this.courses.values()].filter(
+      (course) =>
+        course.primaryArea === slug &&
+        (span.archived ||
+          (course.ageBand !== null &&
+            (order.indexOf(course.ageBand) < order.indexOf(span.fromBand) ||
+              order.indexOf(course.ageBand) > order.indexOf(span.toBand)))),
+    ).length
   }
   async courseBrief(id: string) {
     return this.courses.get(id) ?? null
@@ -75,7 +122,15 @@ class MemoryBandAuthoring implements BandAuthoringRepository {
   async saveCourseMarkings(id: string, markings: CourseBandMarkings) {
     this.markings.set(id, markings)
     const course = this.courses.get(id)
-    if (course) this.courses.set(id, { ...course, ageBand: markings.ageBand })
+    if (course)
+      this.courses.set(id, {
+        ...course,
+        ageBand: markings.ageBand,
+        primaryArea: markings.primaryArea,
+      })
+    if (markings.supportCourseId) this.supports.set(id, markings.supportCourseId)
+    else this.supports.delete(id)
+    return 'ok' as const
   }
 }
 
@@ -129,7 +184,7 @@ describe('a autoria das faixas (T5)', () => {
     ).toStartWith('BAND_AUTHORING_INVALID')
     expect(
       await recusa(() => service.updateBand(EQUIPE, 'adulto', { color: '#123456' })),
-    ).toStartWith('BAND_AUTHORING_INVALID')
+    ).toStartWith('BAND_AUTHORING_NOT_FOUND')
   })
 
   test('as áreas: criar uma vez, mudar com as faixas conferidas, arquivar', async () => {
@@ -233,6 +288,61 @@ describe('a autoria das faixas (T5)', () => {
     expect(
       await recusa(() => service.courseMarkings('00000000-0000-4000-8000-0000000000ff')),
     ).toStartWith('BAND_AUTHORING_NOT_FOUND')
+  })
+
+  test('revisão: voltar ao padrão, área em uso, apoio dos dois lados, pais e id em maiúsculas', async () => {
+    const repo = new MemoryBandAuthoring()
+    const service = new BandAuthoringService(repo)
+    await service.updateBand(EQUIPE, 'faisca', { displayName: 'Faiscas', color: '#123456' })
+    const padrao = await service.updateBand(EQUIPE, 'faisca', { displayName: null })
+    expect([padrao.displayName, padrao.color]).toEqual(['Faísca', '#123456'])
+    expect(
+      await recusa(() => service.updateBand(EQUIPE, 'adulto', { color: '#123456' })),
+    ).toStartWith('BAND_AUTHORING_NOT_FOUND')
+    // Moedas (Faísca) apoia o Farol (Explorador): Moedas não pode subir para o Explorador.
+    await service.updateCourseMarkings(FAROL.toUpperCase(), marcacoes({ supportCourseId: MOEDAS }))
+    expect(
+      await recusa(() =>
+        service.updateCourseMarkings(MOEDAS, marcacoes({ ageBand: 'explorador' })),
+      ),
+    ).toStartWith('BAND_AUTHORING_CONFLICT: 1 curso usa este como apoio')
+    // Arte com um curso da Faísca não estreita nem arquiva.
+    await service.updateCourseMarkings(
+      MOEDAS,
+      marcacoes({ ageBand: 'faisca', primaryArea: 'arte' }),
+    )
+    expect(
+      await recusa(() => service.updateArea(EQUIPE, 'arte', { fromBand: 'explorador' })),
+    ).toStartWith('BAND_AUTHORING_CONFLICT: 1 curso tem esta área')
+    expect(await recusa(() => service.updateArea(EQUIPE, 'arte', { archived: true }))).toStartWith(
+      'BAND_AUTHORING_CONFLICT',
+    )
+    // A área que já estava no curso continua mesmo arquivada (aqui, depois de tirar o curso dela).
+    repo.areas.set('arte', { ...(repo.areas.get('arte') as LearningAreaView), archived: true })
+    expect(
+      (
+        await service.updateCourseMarkings(
+          MOEDAS,
+          marcacoes({ ageBand: 'faisca', primaryArea: 'arte', socioSkills: ['pedir-ajuda'] }),
+        )
+      ).socioSkills,
+    ).toEqual(['pedir-ajuda'])
+    // Apoio de outro aplicativo ou ao vivo não serve.
+    repo.courses.set(MOEDAS, { ...curso(MOEDAS, 'Moedas', 'faisca'), modality: 'live' })
+    expect(
+      await recusa(() =>
+        service.updateCourseMarkings(FAROL, marcacoes({ supportCourseId: MOEDAS })),
+      ),
+    ).toContain('curso gravado do mesmo aplicativo')
+    // Curso para pais não entra em "Para todas as idades".
+    expect(
+      await recusa(() =>
+        service.updateCourseMarkings(
+          PAIS,
+          marcacoes({ ageBand: 'realizador', primaryArea: 'para-pais', allAges: true }),
+        ),
+      ),
+    ).toContain('Para todas as idades')
   })
 
   test('a migração grava exatamente as áreas padrão do core', () => {

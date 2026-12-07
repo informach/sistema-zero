@@ -1,6 +1,5 @@
 import { type AgeBand, AgeBandSchema, compareAgeBands } from '@sistemazero/core/age-bands'
 import {
-  type AgeBandSettingsOverride,
   AgeBandSettingsPatchSchema,
   type AgeBandSettingsView,
   ageBandSettingsView,
@@ -41,6 +40,8 @@ function parse<T>(schema: z.ZodType<T>, input: unknown): T {
 }
 
 const courseNotFound = () => bandAuthoringNotFound('Não encontramos este curso.')
+const conflict = (message: string) => new BandAuthoringError('BAND_AUTHORING_CONFLICT', message)
+const plural = (count: number, one: string, many: string) => (count === 1 ? one : many)
 
 /**
  * Trilhas por faixa (T5): a autoria das faixas (o que muda além das idades), das áreas e das
@@ -62,23 +63,15 @@ export class BandAuthoringService {
     rawBand: string,
     input: unknown,
   ): Promise<AgeBandSettingsView> {
-    const band = parse(AgeBandSchema, rawBand)
+    const band = AgeBandSchema.safeParse(rawBand)
+    if (!band.success) throw bandAuthoringNotFound('Não encontramos esta faixa.')
     const patch = parse(AgeBandSettingsPatchSchema, input)
-    if (patch.guideCourseId) {
-      const guide = await this.repository.courseBrief(patch.guideCourseId)
-      if (!guide) throw bandAuthoringInvalid('O guia da faixa precisa ser um curso que existe.')
-    }
-    const current = (await this.repository.bandOverrides()).get(band) ?? null
-    const next: AgeBandSettingsOverride = {
-      displayName: patch.displayName ?? current?.displayName ?? null,
-      color: patch.color ?? current?.color ?? null,
-      phrase: patch.phrase ?? current?.phrase ?? null,
-      suggestedGrades: patch.suggestedGrades ?? current?.suggestedGrades ?? null,
-      guideCourseId:
-        patch.guideCourseId === undefined ? (current?.guideCourseId ?? null) : patch.guideCourseId,
-    }
-    await this.repository.saveBandOverride(band, next, actor.userId)
-    return ageBandSettingsView(band, next)
+    if (patch.guideCourseId && !(await this.repository.courseBrief(patch.guideCourseId)))
+      throw bandAuthoringInvalid('O guia da faixa precisa ser um curso que existe.')
+    if ((await this.repository.patchBandOverride(band.data, patch, actor.userId)) !== 'ok')
+      throw bandAuthoringInvalid('O guia da faixa precisa ser um curso que existe.')
+    const override = (await this.repository.bandOverrides()).get(band.data) ?? null
+    return ageBandSettingsView(band.data, override)
   }
 
   // ── Áreas ─────────────────────────────────────────────────────────────────────────────────────
@@ -116,13 +109,25 @@ export class BandAuthoringService {
     }
     const issue = learningAreaSpanIssue(next)
     if (issue) throw bandAuthoringInvalid(issue)
+    const narrows =
+      (next.archived && !current.archived) ||
+      next.fromBand !== current.fromBand ||
+      next.toBand !== current.toBand
+    if (narrows) {
+      const outside = await this.repository.coursesOutsideArea(current.slug, next)
+      if (outside > 0)
+        throw conflict(
+          `${outside} ${plural(outside, 'curso tem', 'cursos têm')} esta área numa faixa que ela deixaria de cobrir. Mude a área desses cursos antes.`,
+        )
+    }
     await this.repository.updateArea(next, actor.userId)
     return next
   }
 
   // ── Marcações do curso ────────────────────────────────────────────────────────────────────────
 
-  async courseMarkings(courseId: string): Promise<CourseBandMarkingsView> {
+  async courseMarkings(rawCourseId: string): Promise<CourseBandMarkingsView> {
+    const courseId = rawCourseId.toLowerCase()
     const stored = await this.repository.courseMarkings(courseId)
     if (!stored) throw courseNotFound()
     const support = stored.supportCourseId
@@ -141,16 +146,22 @@ export class BandAuthoringService {
     }
   }
 
-  async updateCourseMarkings(courseId: string, input: unknown): Promise<CourseBandMarkingsView> {
+  async updateCourseMarkings(rawCourseId: string, input: unknown): Promise<CourseBandMarkingsView> {
+    const courseId = rawCourseId.toLowerCase()
     const markings = parse(CourseBandMarkingsSchema, input)
     const course = await this.repository.courseBrief(courseId)
     if (!course) throw courseNotFound()
     const parents = course.learner === 'parents'
     if (parents && markings.ageBand !== null && markings.ageBand !== 'realizador')
       throw bandAuthoringInvalid('Curso para pais fica na faixa Realizador.')
+    if (parents && markings.allAges)
+      throw bandAuthoringInvalid('Curso para pais não entra em "Para todas as idades".')
     if (markings.primaryArea) {
       const area = await this.repository.findArea(markings.primaryArea)
-      if (!area || area.archived) throw bandAuthoringInvalid('Escolha uma área que está em uso.')
+      // A área arquivada que o curso já tinha continua (a equipe pode mexer no resto do curso).
+      const unchanged = markings.primaryArea === course.primaryArea
+      if (!area || (area.archived && !unchanged))
+        throw bandAuthoringInvalid('Escolha uma área que está em uso.')
       if ((area.audience === 'parents') !== parents)
         throw bandAuthoringInvalid(
           parents
@@ -165,10 +176,29 @@ export class BandAuthoringService {
         throw bandAuthoringInvalid('O curso de apoio é outro curso.')
       const support = await this.repository.courseBrief(markings.supportCourseId)
       if (!support) throw bandAuthoringInvalid('O curso de apoio precisa existir.')
+      if (
+        support.audience !== course.audience ||
+        support.learner !== 'child' ||
+        support.modality !== 'recorded'
+      )
+        throw bandAuthoringInvalid(
+          'O curso de apoio é um curso gravado do mesmo aplicativo, feito para a criança.',
+        )
       if (!markings.ageBand || !support.ageBand || !earlier(support.ageBand, markings.ageBand))
         throw bandAuthoringInvalid('O curso de apoio é de uma faixa anterior à deste curso.')
     }
-    await this.repository.saveCourseMarkings(courseId, markings)
+    // Quem usa este curso como apoio precisa continuar numa faixa depois da dele.
+    const dependents = await this.repository.coursesSupportedBy(courseId)
+    const broken = dependents.filter(
+      (dependent) =>
+        !markings.ageBand || !dependent.ageBand || !earlier(markings.ageBand, dependent.ageBand),
+    )
+    if (broken.length > 0)
+      throw conflict(
+        `${broken.length} ${plural(broken.length, 'curso usa', 'cursos usam')} este como apoio e ficaria${broken.length === 1 ? '' : 'm'} sem um apoio de faixa anterior. Troque o apoio deles antes.`,
+      )
+    if ((await this.repository.saveCourseMarkings(courseId, markings)) !== 'ok')
+      throw bandAuthoringInvalid('O curso de apoio ou a área não existem mais. Abra de novo.')
     return this.courseMarkings(courseId)
   }
 }

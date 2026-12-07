@@ -1,6 +1,7 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import type {
   AgeBandSettingsOverride,
+  AgeBandSettingsPatch,
   CourseBandMarkings,
   LearningAreaAudience,
   LearningAreaSlug,
@@ -42,6 +43,9 @@ export interface BandCourseBrief {
   readonly title: string
   readonly ageBand: AgeBand | null
   readonly learner: CourseLearner
+  readonly audience: 'kids' | 'adult'
+  readonly modality: 'recorded' | 'live'
+  readonly primaryArea: LearningAreaSlug | null
 }
 
 export interface StoredCourseBandMarkings {
@@ -72,9 +76,33 @@ export interface BandAuthoringRepository {
   createArea(area: LearningAreaRecord, actorId: string): Promise<boolean>
   updateArea(area: LearningAreaRecord, actorId: string): Promise<void>
   bandOverrides(): Promise<Map<AgeBand, AgeBandSettingsOverride>>
-  saveBandOverride(band: AgeBand, override: AgeBandSettingsOverride, actorId: string): Promise<void>
+  /**
+   * Muda só os campos enviados, numa gravação só (duas pessoas mudando campos diferentes não se
+   * desfazem). `null` = volta ao padrão. `'missing-course'` quando o guia sumiu antes de gravar.
+   */
+  patchBandOverride(
+    band: AgeBand,
+    patch: AgeBandSettingsPatch,
+    actorId: string,
+  ): Promise<'ok' | 'missing-course'>
   courseBrief(courseId: string): Promise<BandCourseBrief | null>
+  /** Os cursos que usam este como curso de apoio. */
+  coursesSupportedBy(courseId: string): Promise<BandCourseBrief[]>
+  /**
+   * Quantos cursos com esta área principal ficariam fora dela (com a área arquivada, todos; senão,
+   * os de faixa fora de `fromBand`..`toBand`).
+   */
+  coursesOutsideArea(
+    slug: string,
+    span: { fromBand: AgeBand; toBand: AgeBand; archived: boolean },
+  ): Promise<number>
   courseMarkings(courseId: string): Promise<StoredCourseBandMarkings | null>
-  /** Troca as marcações inteiras do curso numa transação. */
-  saveCourseMarkings(courseId: string, markings: CourseBandMarkings): Promise<void>
+  /**
+   * Troca as marcações inteiras do curso numa transação. `'missing-reference'` quando o curso de
+   * apoio ou a área sumiram entre a conferência e a gravação.
+   */
+  saveCourseMarkings(
+    courseId: string,
+    markings: CourseBandMarkings,
+  ): Promise<'ok' | 'missing-reference'>
 }

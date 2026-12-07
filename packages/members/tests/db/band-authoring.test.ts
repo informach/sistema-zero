@@ -66,38 +66,28 @@ describe.skipIf(!accessRightsDatabaseUrl)('a autoria das faixas no Postgres', ()
       ).toBe('23514')
   })
 
-  test('as faixas guardam só o que mudou', async () => {
+  test('as faixas guardam só o que mudou, campo por campo, e voltam ao padrão', async () => {
     const guia = await curso('Guia do Explorador')
     const quem = randomUUID()
-    await repository.saveBandOverride(
-      'explorador',
-      {
-        displayName: null,
-        color: '#123456',
-        phrase: null,
-        suggestedGrades: ['ef2'],
-        guideCourseId: guia,
-      },
-      quem,
-    )
-    await repository.saveBandOverride(
-      'explorador',
-      {
-        displayName: 'Exploradores',
-        color: '#123456',
-        phrase: null,
-        suggestedGrades: ['ef2'],
-        guideCourseId: guia,
-      },
-      quem,
-    )
+    expect(
+      await repository.patchBandOverride(
+        'explorador',
+        { color: '#123456', suggestedGrades: ['ef2'], guideCourseId: guia },
+        quem,
+      ),
+    ).toBe('ok')
+    await repository.patchBandOverride('explorador', { displayName: 'Exploradores' }, quem)
+    await repository.patchBandOverride('explorador', { color: null }, quem)
     expect((await repository.bandOverrides()).get('explorador')).toEqual({
       displayName: 'Exploradores',
-      color: '#123456',
+      color: null,
       phrase: null,
       suggestedGrades: ['ef2'],
       guideCourseId: guia,
     })
+    expect(
+      await repository.patchBandOverride('explorador', { guideCourseId: randomUUID() }, quem),
+    ).toBe('missing-course')
   })
 
   test('as marcações do curso e a posição das aulas (também as sem habilidade)', async () => {
@@ -120,6 +110,23 @@ describe.skipIf(!accessRightsDatabaseUrl)('a autoria das faixas no Postgres', ()
          values ($1, $2, $3, $4, $5, $6, now(), now())`,
         [id, mod, farol, `aula-${index}`, `Aula ${index + 1}`, order],
       )
+    // Uma aula arquivada e um rascunho no meio não contam na posição nem na BNCC.
+    for (const [index, extra] of [
+      [7, 'archived_at'],
+      [8, 'is_published'],
+    ] as const) {
+      const id = randomUUID()
+      await connection.sql.unsafe(
+        `insert into members.lessons (id, module_id, course_id, slug, title, sort_order, created_at, updated_at, ${extra})
+         values ($1, $2, $3, $4, 'Fora', $5, now(), now(), ${extra === 'archived_at' ? 'now()' : 'false'})`,
+        [id, m1, farol, `fora-${index}`, index === 7 ? 5 : 6],
+      )
+      await connection.sql.unsafe(
+        `insert into members.lesson_curriculum_refs (id, lesson_id, code, text, position, updated_by, created_at, updated_at)
+         values ($1, $2, 'EF03MA01', 'Fora', 0, $3, now(), now())`,
+        [randomUUID(), id, randomUUID()],
+      )
+    }
     // A aula 1 não tem habilidade; a 2 e a 3 têm.
     for (const [lesson, code] of [
       [aulas[1], 'EF03CO02'],
@@ -168,6 +175,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('a autoria das faixas no Postgres', ()
       socioSkills: [],
       supportCourseId: null,
     })
+    expect((await repository.coursesSupportedBy(moedas)).map((course) => course.id)).toEqual([])
     // A área em uso por um curso não se apaga (só arquiva).
     await repository.saveCourseMarkings(moedas, {
       ageBand: 'faisca',
@@ -177,6 +185,27 @@ describe.skipIf(!accessRightsDatabaseUrl)('a autoria das faixas no Postgres', ()
       bnccCodes: [],
       socioSkills: [],
     })
+    expect(
+      await repository.coursesOutsideArea('arte', {
+        fromBand: 'explorador',
+        toBand: 'visionario',
+        archived: false,
+      }),
+    ).toBe(1)
+    expect(
+      await repository.coursesOutsideArea('arte', {
+        fromBand: 'faisca',
+        toBand: 'visionario',
+        archived: false,
+      }),
+    ).toBe(0)
+    expect(
+      await repository.coursesOutsideArea('arte', {
+        fromBand: 'faisca',
+        toBand: 'visionario',
+        archived: true,
+      }),
+    ).toBe(1)
     expect(
       await connection.sql`delete from members.learning_areas where slug = 'arte'`.then(
         () => null,

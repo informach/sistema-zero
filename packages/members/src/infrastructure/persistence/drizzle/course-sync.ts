@@ -46,10 +46,20 @@ function withoutDistribution<T extends object>(row: T): T {
   const {
     origin: _origin,
     destination: _destination,
+    // Trilhas por faixa (T5): as marcações também são de cada banco e de cada aplicativo (a área e
+    // o curso de apoio podem nem existir no destino). A cópia nasce sem faixa; a equipe marca lá.
+    ageBand: _ageBand,
+    allAges: _allAges,
+    primaryAreaSlug: _primaryAreaSlug,
+    supportCourseId: _supportCourseId,
     ...content
   } = row as T & {
     origin?: unknown
     destination?: unknown
+    ageBand?: unknown
+    allAges?: unknown
+    primaryAreaSlug?: unknown
+    supportCourseId?: unknown
   }
   return content as T
 }

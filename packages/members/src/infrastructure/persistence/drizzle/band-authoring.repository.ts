@@ -1,10 +1,11 @@
-import type { AgeBand } from '@sistemazero/core/age-bands'
+import { AGE_BANDS, type AgeBand } from '@sistemazero/core/age-bands'
 import type {
   AgeBandSettingsOverride,
+  AgeBandSettingsPatch,
   CourseBandMarkings,
   LearningAreaView,
 } from '@sistemazero/core/band-authoring'
-import { asc, eq, sql } from 'drizzle-orm'
+import { and, asc, eq, isNull, sql } from 'drizzle-orm'
 import type {
   BandAuthoringRepository,
   BandCourseBrief,
@@ -22,6 +23,7 @@ import {
   lessons,
   modules,
 } from './schema'
+import { sqlFailureMatches } from './transient-sql-failure'
 
 type AreaRow = typeof learningAreas.$inferSelect
 
@@ -42,7 +44,17 @@ const BRIEF = {
   title: courses.title,
   ageBand: courses.ageBand,
   learner: courses.learner,
+  audience: courses.audience,
+  modality: courses.modality,
+  primaryArea: courses.primaryAreaSlug,
 }
+
+/** A aula que o aluno vê: publicada, fora do arquivo, num módulo fora do arquivo. */
+const LIVE_LESSON = and(
+  eq(lessons.isPublished, true),
+  isNull(lessons.archivedAt),
+  isNull(modules.archivedAt),
+)
 
 /** Trilhas por faixa (T5): faixas, áreas e marcações dos cursos. */
 export class DrizzleBandAuthoringRepository implements BandAuthoringRepository {
@@ -111,24 +123,56 @@ export class DrizzleBandAuthoringRepository implements BandAuthoringRepository {
     )
   }
 
-  async saveBandOverride(
+  async patchBandOverride(
     band: AgeBand,
-    override: AgeBandSettingsOverride,
+    patch: AgeBandSettingsPatch,
     actorId: string,
-  ): Promise<void> {
-    const values = {
-      displayName: override.displayName,
-      color: override.color,
-      phrase: override.phrase,
-      suggestedGrades: override.suggestedGrades ? [...override.suggestedGrades] : null,
-      guideCourseId: override.guideCourseId,
-      updatedBy: actorId,
-      updatedAt: new Date(),
+  ): Promise<'ok' | 'missing-course'> {
+    const fields = {
+      ...(patch.displayName !== undefined ? { displayName: patch.displayName } : {}),
+      ...(patch.color !== undefined ? { color: patch.color } : {}),
+      ...(patch.phrase !== undefined ? { phrase: patch.phrase } : {}),
+      ...(patch.suggestedGrades !== undefined
+        ? { suggestedGrades: patch.suggestedGrades ? [...patch.suggestedGrades] : null }
+        : {}),
+      ...(patch.guideCourseId !== undefined ? { guideCourseId: patch.guideCourseId } : {}),
     }
-    await this.db
-      .insert(ageBandSettings)
-      .values({ band, ...values })
-      .onConflictDoUpdate({ target: ageBandSettings.band, set: values })
+    const stamp = { updatedBy: actorId, updatedAt: new Date() }
+    try {
+      await this.db
+        .insert(ageBandSettings)
+        .values({ band, ...fields, ...stamp })
+        .onConflictDoUpdate({ target: ageBandSettings.band, set: { ...fields, ...stamp } })
+      return 'ok'
+    } catch (error) {
+      if (sqlFailureMatches(error, ['23503'])) return 'missing-course'
+      throw error
+    }
+  }
+
+  async coursesSupportedBy(courseId: string): Promise<BandCourseBrief[]> {
+    return this.db.select(BRIEF).from(courses).where(eq(courses.supportCourseId, courseId))
+  }
+
+  async coursesOutsideArea(
+    slug: string,
+    span: { fromBand: AgeBand; toBand: AgeBand; archived: boolean },
+  ): Promise<number> {
+    const covered = AGE_BANDS.slice(
+      AGE_BANDS.indexOf(span.fromBand),
+      AGE_BANDS.indexOf(span.toBand) + 1,
+    )
+    const outside = span.archived
+      ? sql`true`
+      : sql`(${courses.ageBand} is not null and ${courses.ageBand} not in (${sql.join(
+          covered.map((band) => sql`${band}`),
+          sql`, `,
+        )}))`
+    const [row] = await this.db
+      .select({ count: sql<number>`count(*)::int` })
+      .from(courses)
+      .where(and(eq(courses.primaryAreaSlug, slug), outside))
+    return Number(row?.count ?? 0)
   }
 
   async courseBrief(courseId: string): Promise<BandCourseBrief | null> {
@@ -141,7 +185,6 @@ export class DrizzleBandAuthoringRepository implements BandAuthoringRepository {
       .select({
         ...BRIEF,
         allAges: courses.allAges,
-        primaryArea: courses.primaryAreaSlug,
         supportCourseId: courses.supportCourseId,
       })
       .from(courses)
@@ -168,12 +211,13 @@ export class DrizzleBandAuthoringRepository implements BandAuthoringRepository {
             select count(*)::int from members.lessons l2
             join members.modules m2 on m2.id = l2.module_id
             where l2.course_id = ${lessons.courseId}
+              and l2.is_published and l2.archived_at is null and m2.archived_at is null
               and (m2.sort_order, l2.sort_order, l2.id) <= (${modules.sortOrder}, ${lessons.sortOrder}, ${lessons.id}))`,
         })
         .from(lessonCurriculumRefs)
         .innerJoin(lessons, eq(lessons.id, lessonCurriculumRefs.lessonId))
         .innerJoin(modules, eq(modules.id, lessons.moduleId))
-        .where(eq(lessons.courseId, courseId))
+        .where(and(eq(lessons.courseId, courseId), LIVE_LESSON))
         .orderBy(
           asc(modules.sortOrder),
           asc(lessons.sortOrder),
@@ -186,6 +230,9 @@ export class DrizzleBandAuthoringRepository implements BandAuthoringRepository {
         title: course.title,
         ageBand: course.ageBand,
         learner: course.learner,
+        audience: course.audience,
+        modality: course.modality,
+        primaryArea: course.primaryArea,
       },
       allAges: course.allAges,
       primaryArea: course.primaryArea,
@@ -196,7 +243,20 @@ export class DrizzleBandAuthoringRepository implements BandAuthoringRepository {
     }
   }
 
-  async saveCourseMarkings(courseId: string, markings: CourseBandMarkings): Promise<void> {
+  async saveCourseMarkings(
+    courseId: string,
+    markings: CourseBandMarkings,
+  ): Promise<'ok' | 'missing-reference'> {
+    try {
+      await this.writeMarkings(courseId, markings)
+      return 'ok'
+    } catch (error) {
+      if (sqlFailureMatches(error, ['23503'])) return 'missing-reference'
+      throw error
+    }
+  }
+
+  private async writeMarkings(courseId: string, markings: CourseBandMarkings): Promise<void> {
     await this.db.transaction(async (tx) => {
       await tx
         .update(courses)
