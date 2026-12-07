@@ -9,7 +9,7 @@ async function fixture() {
   const calls: string[] = [],
     reads: string[] = []
   let allowed = true
-  let handle = async (path: string) =>
+  let handle: (path: string) => Promise<unknown> = async (path: string) =>
     path.endsWith('/remove')
       ? { ok: true, retired: true, cleanupConfirmed: true }
       : path.endsWith('/analyze')

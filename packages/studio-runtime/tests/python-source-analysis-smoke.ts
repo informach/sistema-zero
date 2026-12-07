@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { chmod, copyFile, mkdir, readFile, stat, writeFile } from 'node:fs/promises'
+import { chmod, copyFile, mkdir, open, readFile, stat, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { studioPythonExecutionRevision } from '@sistemazero/core/studio/python-execution-content'
 import {
@@ -22,6 +22,8 @@ import {
   PYTHON_RELEASE_BUILD_OPTIONS,
 } from '../../studio/scripts/build-python-runtime'
 import { sha256 } from '../src/artifacts'
+import type { PythonInspectionSandbox } from '../src/python-inspection'
+import { runIsolatedPythonSourceAnalysis } from '../src/python-source-isolation'
 
 assert.equal(process.env.GITHUB_ACTIONS, 'true', 'Heavy exact-SDK proof runs in GitHub only.')
 const root = path.resolve(import.meta.dirname, '../../..')
@@ -65,7 +67,13 @@ const compiler = {
   pythonVersion: build.manifest.pythonVersion,
   pyodideVersion: build.manifest.pyodideVersion,
 }
-for (const scenario of ['valid', 'invalid-source', 'wrong-compiler', 'tampered-bytes'] as const) {
+for (const scenario of [
+  'valid',
+  'invalid-source',
+  'wrong-compiler',
+  'tampered-bytes',
+  'service-adapter',
+] as const) {
   const directory = path.join(outputRoot, scenario)
   await mkdir(directory, { recursive: true })
   const group = (await stat(directory)).gid
@@ -162,81 +170,169 @@ for (const scenario of ['valid', 'invalid-source', 'wrong-compiler', 'tampered-b
     inputs,
   })
   const originalRequest = JSON.stringify(request)
-  for (const file of studioPythonLogicalFiles(build.manifest)) {
-    const target = path.join(directory, 'runtime', file.path)
-    await mkdir(path.dirname(target), { recursive: true })
-    await copyFile(path.join(build.directory, file.path), target)
-  }
-  for (const [file, bytes] of files) {
-    const target = path.join(directory, 'sources', file)
-    await mkdir(path.dirname(target), { recursive: true })
+  if (scenario !== 'service-adapter') {
+    for (const file of studioPythonLogicalFiles(build.manifest)) {
+      const target = path.join(directory, 'runtime', file.path)
+      await mkdir(path.dirname(target), { recursive: true })
+      await copyFile(path.join(build.directory, file.path), target)
+    }
+    for (const [file, bytes] of files) {
+      const target = path.join(directory, 'sources', file)
+      await mkdir(path.dirname(target), { recursive: true })
+      await writeFile(
+        target,
+        scenario === 'tampered-bytes' && file === 'learner/main.py'
+          ? encoder.encode('changed')
+          : bytes,
+      )
+    }
+    // No project/asset directory exists. This cannot accidentally use the old full-snapshot adapter.
     await writeFile(
-      target,
-      scenario === 'tampered-bytes' && file === 'learner/main.py'
-        ? encoder.encode('changed')
-        : bytes,
+      path.join(directory, 'python-source-analysis-options.json'),
+      JSON.stringify({
+        version: 1,
+        sourceBatch: request,
+        runtimeManifestSha256: release.manifestSha256,
+        runtimeContentSecurityPolicy: pythonFrameContentSecurityPolicy(
+          `https://studio-python-runtime.invalid${studioPythonRuntimeRoute(release.manifestSha256)}`,
+        ),
+        runtimeFiles: studioPythonLogicalFiles(build.manifest),
+        runtimeDeployment: { release, distribution: build.manifest },
+      }),
     )
   }
-  // No project/asset directory exists. This cannot accidentally use the old full-snapshot adapter.
-  await writeFile(
-    path.join(directory, 'python-source-analysis-options.json'),
-    JSON.stringify({
-      version: 1,
-      sourceBatch: request,
-      runtimeManifestSha256: release.manifestSha256,
-      runtimeContentSecurityPolicy: pythonFrameContentSecurityPolicy(
-        `https://studio-python-runtime.invalid${studioPythonRuntimeRoute(release.manifestSha256)}`,
-      ),
-      runtimeFiles: studioPythonLogicalFiles(build.manifest),
-      runtimeDeployment: { release, distribution: build.manifest },
-    }),
-  )
   await writeFile(
     path.join(directory, 'trusted-guard.cjs'),
     `const fs=require('node:fs');if(process.getuid()!==1000)throw Error('UID1000 required');fs.accessSync(process.cwd(),fs.constants.W_OK);let denied=false;try{fs.writeFileSync('/opt/sz-runtime/write-probe','bad')}catch(e){if(!['EACCES','EROFS'].includes(e.code))throw e;denied=true}if(!denied)throw Error('Runtime is writable');`,
   )
-  const child: Bun.Subprocess<'ignore', 'pipe', 'pipe'> = Bun.spawn(
-    [
-      'docker',
-      'run',
-      '--rm',
-      '--name',
-      `sz-source-analysis-${runId}-${scenario}`,
-      '--group-add',
-      String(group),
-      '--network',
-      'none',
-      '--memory',
-      '1g',
-      '--cpus',
-      '1',
-      '--pids-limit',
-      '256',
-      '--read-only',
-      '--tmpfs',
-      '/tmp:rw,nosuid,nodev,size=256m',
-      '--mount',
-      `type=bind,source=${directory},target=/workspace/source-analysis`,
-      '--workdir',
-      '/workspace/source-analysis',
-      '--entrypoint',
-      'node',
-      'sistemazero-studio-runtime:verify',
-      '--require',
-      '/workspace/source-analysis/trusted-guard.cjs',
-      '/opt/sz-runtime/python-source-analysis.mjs',
-    ],
-    { windowsHide: true, stdout: 'pipe', stderr: 'pipe' },
-  )
-  const [exitCode, stdout, stderr]: [number, string, string] = await Promise.all([
-    child.exited,
-    new Response(child.stdout).text(),
-    new Response(child.stderr).text(),
-  ])
-  await writeFile(
-    path.join(directory, 'docker-output.json'),
-    JSON.stringify({ exitCode, stdout, stderr }),
-  )
+  const containerName = `sz-source-analysis-${runId}-${scenario}`
+  let running = false,
+    disposed = false
+  let exitCode = -1,
+    stdout = '',
+    stderr = ''
+  const execute = async (cwd: string) => {
+    running = true
+    const child: Bun.Subprocess<'ignore', 'pipe', 'pipe'> = Bun.spawn(
+      [
+        'docker',
+        'run',
+        '--rm',
+        '--name',
+        containerName,
+        '--group-add',
+        String(group),
+        '--network',
+        'none',
+        '--memory',
+        '1g',
+        '--cpus',
+        '1',
+        '--pids-limit',
+        '256',
+        '--read-only',
+        '--tmpfs',
+        '/tmp:rw,nosuid,nodev,size=256m',
+        '--mount',
+        `type=bind,source=${directory},target=${cwd}`,
+        '--workdir',
+        cwd,
+        '--entrypoint',
+        'node',
+        'sistemazero-studio-runtime:verify',
+        '--require',
+        `${cwd}/trusted-guard.cjs`,
+        '/opt/sz-runtime/python-source-analysis.mjs',
+      ],
+      { windowsHide: true, stdout: 'pipe', stderr: 'pipe' },
+    )
+    const output: [number, string, string] = await Promise.all([
+      child.exited,
+      new Response(child.stdout).text(),
+      new Response(child.stderr).text(),
+    ])
+    await writeFile(
+      path.join(directory, 'docker-output.json'),
+      JSON.stringify({ exitCode: output[0], stdout: output[1], stderr: output[2] }),
+    )
+    running = false
+    ;[exitCode, stdout, stderr] = output
+    return { success: exitCode === 0, stdout, stderr }
+  }
+
+  if (scenario === 'service-adapter') {
+    function target(input: string) {
+      if (!/^\/workspace\/python-source-analysis\/[a-f0-9]{32}(?:\/|$)/.test(input))
+        throw new Error('Unexpected private source workspace')
+      const relative = input.replace(/^\/workspace\/python-source-analysis\/[a-f0-9]{32}\/?/, '')
+      const resolved = path.resolve(directory, relative)
+      if (resolved !== directory && !resolved.startsWith(`${directory}${path.sep}`))
+        throw new Error('Private source workspace escape')
+      return resolved
+    }
+    const sandbox: PythonInspectionSandbox = {
+      async mkdir(input) {
+        await mkdir(target(input), { recursive: true })
+      },
+      async writeFile(input, body) {
+        if (typeof body === 'string') {
+          await writeFile(target(input), body, 'utf8')
+          return
+        }
+        const output = await open(target(input), 'w'),
+          reader = body.getReader()
+        try {
+          for (;;) {
+            const next = await reader.read()
+            if (next.done) break
+            let offset = 0
+            while (offset < next.value.byteLength) {
+              const result = await output.write(next.value, offset, next.value.byteLength - offset)
+              offset += result.bytesWritten
+            }
+          }
+        } finally {
+          reader.releaseLock()
+          await output.close()
+        }
+      },
+      async readFile(input) {
+        return { content: await readFile(target(input), 'utf8') }
+      },
+      async exec(command, options) {
+        assert.equal(command, 'node /opt/sz-runtime/python-source-analysis.mjs')
+        assert.equal(disposed, false)
+        return execute(options.cwd)
+      },
+      async destroy() {
+        disposed = true
+        if (running) {
+          const child = Bun.spawn(['docker', 'rm', '-f', containerName], {
+            windowsHide: true,
+            stdout: 'pipe',
+            stderr: 'pipe',
+          })
+          if ((await child.exited) !== 0)
+            throw new Error('Private source adapter container cleanup failed')
+        }
+      },
+    }
+    await runIsolatedPythonSourceAnalysis({
+      request,
+      approvedDeployment: { release, distribution: build.manifest },
+      signal: new AbortController().signal,
+      assertCurrent() {},
+      createSandbox: () => sandbox,
+      readRuntime: async (file) => Bun.file(path.join(build.directory, file)).stream(),
+      readSource: async (id, file) => new Blob([files.get(`${id}/${file}`)!]).stream(),
+    })
+    assert.equal(disposed, true)
+    assert.equal(running, false)
+    assert.equal(
+      await Bun.file(path.join(directory, 'sources/learner/private-image.png')).exists(),
+      false,
+    )
+  } else await execute('/workspace/source-analysis')
   if (scenario === 'wrong-compiler' || scenario === 'tampered-bytes') {
     assert.notEqual(exitCode, 0, 'Negative control must fail before producing evidence')
     assert.match(
@@ -269,14 +365,14 @@ for (const scenario of ['valid', 'invalid-source', 'wrong-compiler', 'tampered-b
   assert.deepEqual(report.compilation, { uniqueSources: unique.size, cacheHits: 12 - unique.size })
   assert.equal(
     report.inputs.find((input) => input.id === 'learner')!.status,
-    scenario === 'valid' ? 'passed' : 'failed',
+    scenario === 'valid' || scenario === 'service-adapter' ? 'passed' : 'failed',
   )
   assert(
     report.inputs
       .filter((input) => input.id !== 'learner')
       .every((input) => input.status === 'passed'),
   )
-  if (scenario === 'valid') {
+  if (scenario === 'valid' || scenario === 'service-adapter') {
     const source = (id: 'learner' | 'initial' | 'solution') =>
       report.inputs
         .find((input) => input.id === id)!

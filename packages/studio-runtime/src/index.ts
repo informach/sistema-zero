@@ -296,7 +296,13 @@ export function createStudioRuntimeHandler(
             jobLimiter = env.BUILD_RATE_LIMITER,
             token = env.INTERNAL_TOKEN
           if (!sourceJobs || !uploadLimiter || !context)
-            return json({ ok: false, code: 'PYTHON_SOURCE_ANALYSIS_UNAVAILABLE' }, 503)
+            return Response.json(
+              { ok: false, code: 'PYTHON_SOURCE_ANALYSIS_UNAVAILABLE' },
+              {
+                status: 503,
+                headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' },
+              },
+            )
           return handlePythonSourceRequest(request, {
             jobs: sourceJobs,
             assertCurrent() {

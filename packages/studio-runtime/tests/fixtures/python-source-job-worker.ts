@@ -10,6 +10,22 @@ import type { PythonInspectionSandbox } from '../../src/python-inspection'
 import { PythonSourceAnalysisJob } from '../../src/python-source-job'
 /** Controlled SDK transport; real DO/SQL/lifetime, not native Python qualification. */
 export class SourceJobProbe extends PythonSourceAnalysisJob {
+  constructor(ctx: DurableObjectState, env: import('../../src/index').Env) {
+    super(ctx, env)
+    // Diagnostics contain only synthetic test data; no equivalent endpoint/log exists in production.
+    for (const [name, method] of Object.entries(this.sourceStore)) {
+      Object.defineProperty(this.sourceStore, name, {
+        value: (...args: unknown[]) => {
+          try {
+            return Reflect.apply(method, this.sourceStore, args)
+          } catch (error) {
+            console.error('SOURCE_SQL_PROOF', name, String(error))
+            throw error
+          }
+        },
+      })
+    }
+  }
   private optionsJson = ''
   private releaseExec?: () => void
   private seed() {
@@ -19,7 +35,10 @@ export class SourceJobProbe extends PythonSourceAnalysisJob {
     ...args: Parameters<PythonSourceAnalysisJob['approveCompiler']>
   ) {
     args[3]()
-    const deployment = await verifyStudioPythonDeployment(this.seed().deployment)
+    const deployment = await verifyStudioPythonDeployment(this.seed().deployment).catch((error) => {
+      console.error('SOURCE_APPROVAL_PROOF', String(error))
+      throw error
+    })
     const registry = await createPythonDistributionRegistry({
       approvedDeployments: [deployment],
       parentOrigins: ['https://test.example'],
