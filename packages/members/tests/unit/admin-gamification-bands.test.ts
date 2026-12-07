@@ -67,14 +67,22 @@ function routesApp(overrides: Partial<Parameters<typeof adminGamificationBandsRo
     )
   const get = (path: string, headers: Record<string, string> = ADMIN) =>
     app.handle(new Request(`http://members.test${path}`, { headers }))
-  return { calls, get }
+  const send = (method: string, path: string) =>
+    app.handle(new Request(`http://members.test${path}`, { method, headers: ADMIN }))
+  return { calls, get, send }
 }
 const MISSING = '99999999-9999-4999-8999-999999999999'
 
 describe('rotas da equipe: placar da faixa e ficha da criança', () => {
   test('só a equipe, com o token interno, só GET; os parâmetros chegam ao serviço', async () => {
-    const { calls, get } = routesApp()
+    const { calls, get, send } = routesApp()
     const board = '/members/admin/gamification/band-scoreboard?band=explorador'
+    for (const method of ['POST', 'PUT', 'PATCH', 'DELETE']) {
+      expect((await send(method, board)).status).toBe(404)
+      expect((await send(method, `/members/admin/learners/${randomUUID()}/scorecard`)).status).toBe(
+        404,
+      )
+    }
     expect(
       (await get(board, { ...ADMIN, 'x-internal-token': 'outro-token-qualquer-16' })).status,
     ).toBe(401)
@@ -102,6 +110,8 @@ describe('rotas da equipe: placar da faixa e ficha da criança', () => {
       '?band=explorador&period=year',
       '?band=explorador&limit=101',
       '?band=explorador&limit=0',
+      '?band=explorador&limit=1.5',
+      '?band=explorador&offset=2.7',
     ]) {
       const res = await get(`/members/admin/gamification/band-scoreboard${query}`)
       expect(res.status === 400 || res.status === 422).toBe(true)
@@ -201,9 +211,11 @@ describe('AdminBandScoreboardService', () => {
       to: '2026-12-14T03:00:00.000Z',
     })
     expect(week.rankingDefault).toBe(false)
-    expect(queries.map((query) => [query.band, query.weekKey, query.limit, query.offset])).toEqual([
-      ['explorador', 'w:2026-12-07', 20, 0],
-      ['faisca', 'w:2026-12-07', 5, 10],
+    expect(
+      queries.map((query) => [query.band, query.kind, query.weekKey, query.limit, query.offset]),
+    ).toEqual([
+      ['explorador', 'month', 'w:2026-12-07', 20, 0],
+      ['faisca', 'week', 'w:2026-12-07', 5, 10],
     ])
   })
 })

@@ -128,11 +128,20 @@ export function rankingStateLabel(state: ScoreboardRankingState): string {
   return 'Desligado pelo padrão da faixa'
 }
 
-/** A posição do placar: a do ranking, "sem posição" para quem está fora, e quem não ganhou XP. */
+/**
+ * A posição do placar, a que a criança vê: no mês, a do ranking da faixa (quem não ganhou XP no mês
+ * fica sem); na semana, a da liga dentro da divisão (quem não entrou na liga fica sem). Quem está
+ * fora do ranking fica "sem posição".
+ */
 export function positionLabel(row: ScoreboardItemRaw, period: ScoreboardPeriod): string {
   if (row.position !== null) return `${row.position}º`
   if (row.ranking.state !== 'shown') return 'sem posição'
-  return period === 'month' ? 'sem XP no mês' : 'sem XP na semana'
+  return period === 'month' ? 'sem XP no mês' : 'sem liga nesta semana'
+}
+
+/** O título da coluna: na semana, a posição é dentro da divisão da liga. */
+export function positionHeader(period: ScoreboardPeriod): string {
+  return period === 'month' ? 'Posição' : 'Posição na divisão'
 }
 
 /** "Dezembro": o mês da chave do members (`m:2026-12`), com a inicial maiúscula. */
@@ -150,7 +159,7 @@ export function scoreboardCsvRows(
     [
       'Faixa',
       'Período',
-      'Posição',
+      positionHeader(options.period),
       'Criança',
       'Responsável',
       options.period === 'month' ? 'XP do mês' : 'XP da semana',

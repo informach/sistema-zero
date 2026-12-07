@@ -147,6 +147,14 @@ describe('Faixa e marcações do curso (U4)', () => {
       })
     const put = calls.find((call) => call.method === 'PUT')
     expect(put?.url).toBe(`/api/members/courses/${COURSE}/band-markings`)
+    // O curso de apoio sai dos cursos gravados da criança, lidos página por página.
+    const list = calls.find((call) => call.url.startsWith('/api/members/courses?'))
+    const params = new URL(list?.url ?? '/', 'http://admin.test').searchParams
+    expect([params.get('modality'), params.get('learner'), params.get('offset')]).toEqual([
+      'recorded',
+      'child',
+      '0',
+    ])
     expect(JSON.parse(put?.body ?? '{}').socioSkills).toEqual([
       'persistir-diante-do-erro',
       'pedir-ajuda',

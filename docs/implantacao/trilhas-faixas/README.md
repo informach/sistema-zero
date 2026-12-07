@@ -411,7 +411,24 @@ fast-forward, sem push.
   ficha; "Publicar e atualizar no adulto" aparece para todo curso Kids gravado (a leitura da
   política adulta saiu com a Jornada).
 
+- Revisão do U4 corrigida: a posição de "Esta semana" no placar é a da liga, dentro da divisão (a
+  mesma coorte e o mesmo empate do `GetLeagueService`, conferidos no Postgres), com a divisão mais
+  alta primeiro e a coluna "Posição na divisão"; `limit`/`offset` quebrados viram 422; o curso de
+  apoio lê todos os cursos gravados da criança (sem os para pais); a ficha da atividade usa os
+  nomes das faixas da autoria; os endereços antigos da Jornada e das Maestrias no Admin levam a
+  Faixas e trilhas (308); os textos do formulário de curso e dos direitos sem a Jornada.
+
 ### Integração na staging (para o lote F)
+- Ordem da promoção (revisão do U4): o members sobe ANTES do Admin, do Kids, do Família e do Escola.
+  O indicador de aprendizagem trocou `journeyLevels` por `bandCounts` num schema estrito (com o
+  Admin novo e o members antigo, a aba Aprendizagem fica em erro até os dois baterem), e a migration
+  de dados da trilha livre ordena os cursos por `career_slot` (o Admin novo zera a posição do curso
+  antigo que alguém salvar antes do `db:migrate`, e ele cairia para o fim da trilha).
+- Sobras das Maestrias para o lote F: a borda ainda tem o envio da criança
+  (`POST /members/journey/masteries/:areaId/levels/:level/submissions`), a revisão e o
+  `mastery-review-runtime`, e o member-shell ainda tem `components/mastery-submission.tsx` e
+  `routes/masteries.ts` sem ninguém usando. Saem com as rotas da Jornada no members; antes da
+  promoção, decidir o destino dos envios pendentes (a fila não aparece mais no Admin).
 - Combinado com a frente da virada das criações (07/12): ela fica com as migrations 0291 a 0293 do
   members. As desta frente (hoje 0291 a 0297) são geradas de novo, na ordem, pelo gerador oficial em
   cima da staging (`db:generate --name ...` nas de schema e `db:generate --custom --name ...` nas de

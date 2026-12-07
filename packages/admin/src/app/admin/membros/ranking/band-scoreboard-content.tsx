@@ -26,6 +26,7 @@ import {
   divisionLabel,
   leagueAbsenceLabel,
   monthLabel,
+  positionHeader,
   positionLabel,
   rankingStateLabel,
   type ScoreboardPage,
@@ -225,7 +226,7 @@ export function BandScoreboardContent() {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead className="w-32">Posição</TableHead>
+              <TableHead className="w-32">{positionHeader(period)}</TableHead>
               <TableHead>Criança</TableHead>
               <TableHead>{period === 'month' ? 'XP do mês' : 'XP da semana'}</TableHead>
               <TableHead>Liga</TableHead>

@@ -80,7 +80,8 @@ test('U4: a faixa, a área da trilha e as competências entram na ficha (e saem 
     Promise.resolve(
       new Response(
         JSON.stringify({
-          bands: [],
+          // A faixa renomeada na autoria aparece com o nome novo na ficha.
+          bands: [{ band: 'explorador', displayName: 'Exploradores' }],
           areas: [
             {
               slug: 'criacao-de-jogos',
@@ -126,6 +127,10 @@ test('U4: a faixa, a área da trilha e as competências entram na ficha (e saem 
     // A Realizador não é faixa de atividade da biblioteca.
     const bands = [...(select('record-band')?.options ?? [])].map((option) => option.value)
     expect(bands.includes('realizador')).toBe(false)
+    const explorador = [...(select('record-band')?.options ?? [])].find(
+      (option) => option.value === 'explorador',
+    )
+    expect(explorador?.textContent).toBe('Exploradores · 7 e 8 anos')
     await act(async () => choose(select('record-band')!, 'explorador'))
     await act(async () => choose(select('record-track-area')!, 'criacao-de-jogos'))
     const persistir = [...container.querySelectorAll('button[aria-pressed]')].find(

@@ -48,8 +48,11 @@ export function adminGamificationBandsRoutes(deps: AdminGamificationBandsRoutesD
         query: t.Object({
           band: t.Union(AGE_BANDS.map((band) => t.Literal(band))),
           period: t.Optional(t.Union(BAND_SCOREBOARD_PERIODS.map((p) => t.Literal(p)))),
-          limit: t.Optional(t.Numeric({ minimum: 1, maximum: ADMIN_BAND_SCOREBOARD_MAX_LIMIT })),
-          offset: t.Optional(t.Numeric({ minimum: 0, maximum: 1_000_000 })),
+          // Inteiros: o Postgres recusa `1.5` no LIMIT/OFFSET (seria 500 em vez de 422).
+          limit: t.Optional(
+            t.Numeric({ minimum: 1, maximum: ADMIN_BAND_SCOREBOARD_MAX_LIMIT, multipleOf: 1 }),
+          ),
+          offset: t.Optional(t.Numeric({ minimum: 0, maximum: 1_000_000, multipleOf: 1 })),
         }),
       },
     )

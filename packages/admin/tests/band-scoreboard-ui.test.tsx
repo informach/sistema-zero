@@ -228,9 +228,10 @@ describe('XP e liga', () => {
       ['faisca', 'week'],
       ['explorador', 'week'],
     ])
-    expect([...document.querySelectorAll('thead th')].map((th) => th.textContent)).toContain(
-      'XP da semana',
-    )
+    const headers = [...document.querySelectorAll('thead th')].map((th) => th.textContent)
+    // Na semana, a posição é a da liga, dentro da divisão (a que a criança vê no Kids).
+    expect(headers).toContain('XP da semana')
+    expect(headers).toContain('Posição na divisão')
     await act(async () => root.unmount())
   })
 

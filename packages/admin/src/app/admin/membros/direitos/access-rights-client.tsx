@@ -127,7 +127,7 @@ const OUTCOME: Record<string, string> = {
   license_unavailable: 'Licença indisponível',
 }
 const CLASS: Record<string, string> = {
-  kids_journey: 'Jornada Kids',
+  kids_journey: 'Cursos Kids (acesso da antiga Jornada)',
   kids_course: 'Curso Kids',
   kids_free_tool: 'Ferramenta livre Kids',
   adult_scope: 'Adulto (fora da fase 1)',

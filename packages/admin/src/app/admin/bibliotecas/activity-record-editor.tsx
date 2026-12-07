@@ -11,7 +11,7 @@ import {
   type ActivityAreaId,
 } from '@sistemazero/core/activity-library'
 import { AGE_BAND_DEFINITIONS, AGE_BANDS, type AgeBand } from '@sistemazero/core/age-bands'
-import type { LearningAreaView } from '@sistemazero/core/band-authoring'
+import type { AgeBandSettingsView, LearningAreaView } from '@sistemazero/core/band-authoring'
 import {
   SOCIOEMOTIONAL_SKILL_DEFINITIONS,
   SOCIOEMOTIONAL_SKILLS,
@@ -35,21 +35,39 @@ const AGES = Array.from(
 const ACTIVITY_BANDS = AGE_BANDS.filter((band) => band !== 'realizador')
 
 /**
- * As áreas das trilhas como a autoria editou (as em uso). Sem a leitura, o seletor some e a área já
- * gravada continua (nada é apagado por falta de leitura).
+ * As faixas e as áreas das trilhas como a autoria editou. Sem a leitura, o seletor de área some (a
+ * área já gravada continua: nada é apagado por falta de leitura) e as faixas usam os nomes do core.
  */
-function useTrackAreas(): LearningAreaView[] | null {
-  const [areas, setAreas] = useState<LearningAreaView[] | null>(null)
+function useBandAuthoring(): {
+  areas: LearningAreaView[] | null
+  bandName: (band: AgeBand) => string
+} {
+  const [catalog, setCatalog] = useState<{
+    areas: LearningAreaView[]
+    bands: AgeBandSettingsView[]
+  } | null>(null)
   useEffect(() => {
     const controller = new AbortController()
-    apiGet<{ areas: LearningAreaView[] }>('/api/members/faixas', { signal: controller.signal })
-      .then((data) => setAreas(data.areas.filter((area) => area.audience !== 'parents')))
+    apiGet<{ areas: LearningAreaView[]; bands: AgeBandSettingsView[] }>('/api/members/faixas', {
+      signal: controller.signal,
+    })
+      .then((data) =>
+        setCatalog({
+          areas: data.areas.filter((area) => area.audience !== 'parents'),
+          bands: data.bands ?? [],
+        }),
+      )
       .catch(() => {
-        if (!controller.signal.aborted) setAreas(null)
+        if (!controller.signal.aborted) setCatalog(null)
       })
     return () => controller.abort()
   }, [])
-  return areas
+  return {
+    areas: catalog?.areas ?? null,
+    bandName: (band) =>
+      catalog?.bands.find((item) => item.band === band)?.displayName ??
+      AGE_BAND_DEFINITIONS[band].defaultName,
+  }
 }
 
 function AreaOptions() {
@@ -79,7 +97,7 @@ export function ActivityRecordEditor({
   onChange: (next: EditableRecord | undefined) => void
   disabled: boolean
 }) {
-  const trackAreas = useTrackAreas()
+  const { areas: trackAreas, bandName } = useBandAuthoring()
   const change = (edit: (next: EditableRecord) => void) => {
     if (!record) return
     const next = structuredClone(record)
@@ -263,7 +281,7 @@ export function ActivityRecordEditor({
                   <option value="">Sem faixa (entra em trilha quando ganhar uma)</option>
                   {ACTIVITY_BANDS.map((band) => (
                     <option key={band} value={band}>
-                      {`${AGE_BAND_DEFINITIONS[band].defaultName} · ${AGE_BAND_DEFINITIONS[band].ageLabel}`}
+                      {`${bandName(band)} · ${AGE_BAND_DEFINITIONS[band].ageLabel}`}
                     </option>
                   ))}
                 </Select>

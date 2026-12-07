@@ -156,6 +156,22 @@ const nextConfig: NextConfig = {
       },
     ]
   },
+  // Trilhas por faixa (U4): os editores da Jornada e a fila das Maestrias saíram; os endereços
+  // guardados da equipe levam a Faixas e trilhas.
+  async redirects() {
+    return ADMIN_RETIRED_JOURNEY_SOURCES.map((source) => ({
+      source,
+      destination: '/admin/faixas',
+      permanent: true,
+    }))
+  },
 }
+
+const ADMIN_RETIRED_JOURNEY_SOURCES = [
+  '/admin/professor/jornada',
+  '/admin/professor/jornada-kids',
+  '/admin/professor/jornada-adulta',
+  '/admin/professor/maestrias',
+] as const
 
 export default nextConfig

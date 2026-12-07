@@ -1,10 +1,12 @@
-import { and, asc, desc, eq, gte, inArray, isNull, lt, sql } from 'drizzle-orm'
+import { and, asc, desc, eq, gte, inArray, isNull, lt, or, type SQLWrapper, sql } from 'drizzle-orm'
 import type {
   BandScoreboardPage,
   BandScoreboardQuery,
   BandScoreboardReader,
 } from '../../../application/gamification/admin-band-scoreboard.service'
 import type { ScorecardLearnerDirectory } from '../../../application/gamification/admin-learner-scorecard.service'
+import { LEAGUE_TIERS } from '../../../domain/gamification/league'
+import { weekBoundsUtc } from '../../../domain/gamification/missions'
 import { canonicalLearnerProfiles } from './canonical-learner-profile.schema'
 import type { Database } from './db'
 import {
@@ -29,9 +31,12 @@ import {
  * O placar usa a MESMA régua do `listRanking` com `band` e `period` (o ranking que as crianças
  * veem): perfil Kids de cliente (`privileged = false`), conta com acesso à vitrine
  * (`activeAudienceAccessPredicate`), a faixa do retrato guardado e `shownInRanking`; a posição é o
- * `rank()` do XP do período entre quem aparece e ganhou XP nele. A diferença: aqui também saem as
- * crianças fora do ranking (sem posição), com a escolha dos pais. `tests/db/admin-band-scoreboard`
- * confere as posições contra o `listRanking`.
+ * `rank()` do XP do período entre quem aparece e ganhou XP nele. Na semana, a posição é a da liga:
+ * a mesma coorte do `listLeagueCohort` (semana × divisão × faixa da inscrição, conta com acesso,
+ * `shownInRanking`, sem equipe) e o mesmo empate do `GetLeagueService` (competition ranking pelo XP
+ * da semana, quem não ganhou nada conta zero). A diferença: aqui também saem as crianças fora do
+ * ranking (sem posição), com a escolha dos pais. `tests/db/admin-band-scoreboard` confere as
+ * posições contra o `listRanking` e contra a liga.
  */
 export class DrizzleAdminBandScoreboardReader
   implements BandScoreboardReader, ScorecardLearnerDirectory
@@ -80,6 +85,57 @@ export class DrizzleAdminBandScoreboardReader
           )
           .groupBy(xpEvents.userId)
           .as('scoreboard_period_xp')
+        // A liga da semana (só no modo semana): a posição de cada inscrito dentro da coorte.
+        const week = weekBoundsUtc(query.weekKey)
+        const weekMembers = tx
+          .select({ userId: leagueMembership.userId })
+          .from(leagueMembership)
+          .where(
+            and(eq(leagueMembership.audience, 'kids'), eq(leagueMembership.weekKey, query.weekKey)),
+          )
+        const weekXp = tx
+          .select({
+            userId: xpEvents.userId,
+            amount: sql<number>`coalesce(sum(${xpEvents.amount}), 0)::int`.as('week_amount'),
+          })
+          .from(xpEvents)
+          .where(
+            and(
+              eq(xpEvents.audience, 'kids'),
+              gte(xpEvents.createdAt, week.from),
+              lt(xpEvents.createdAt, week.to),
+              inArray(xpEvents.userId, weekMembers),
+            ),
+          )
+          .groupBy(xpEvents.userId)
+          .as('scoreboard_week_xp')
+        const cohort = tx
+          .select({
+            userId: sql<string>`${leagueMembership.userId}`.as('cohort_user_id'),
+            leaguePosition:
+              sql<number>`(rank() over (partition by ${leagueMembership.tier}, ${leagueMembership.band} order by coalesce(${weekXp.amount}, 0) desc))::int`.as(
+                'cohort_position',
+              ),
+          })
+          .from(leagueMembership)
+          .leftJoin(
+            gamificationProfiles,
+            and(
+              eq(gamificationProfiles.userId, leagueMembership.userId),
+              eq(gamificationProfiles.audience, 'kids'),
+            ),
+          )
+          .leftJoin(weekXp, eq(weekXp.userId, leagueMembership.userId))
+          .where(
+            and(
+              eq(leagueMembership.audience, 'kids'),
+              eq(leagueMembership.weekKey, query.weekKey),
+              inArray(leagueMembership.accountId, accountsWithEntitlement),
+              shownInRanking(leagueMembership.userId, 'kids'),
+              or(isNull(gamificationProfiles.userId), eq(gamificationProfiles.privileged, false)),
+            ),
+          )
+          .as('scoreboard_cohort')
         // `shownInRanking` é sempre definido no Kids; o `coalesce` só fecha o tipo.
         const shown = sql<boolean>`coalesce(${shownInRanking(gamificationProfiles.userId, 'kids')}, false)`
         // Uma consulta com junções: as colunas saem com o nome da tabela (sem ambiguidade de
@@ -97,6 +153,7 @@ export class DrizzleAdminBandScoreboardReader
               shown: shown.as('sb_shown'),
               periodXp: sql<number>`coalesce(${periodXp.amount}, 0)::int`.as('sb_period_xp'),
               tier: sql<string | null>`${leagueMembership.tier}`.as('sb_tier'),
+              leaguePosition: sql<number | null>`${cohort.leaguePosition}`.as('sb_league_position'),
             })
             .from(gamificationProfiles)
             .leftJoin(parentControls, eq(parentControls.userId, gamificationProfiles.userId))
@@ -109,6 +166,7 @@ export class DrizzleAdminBandScoreboardReader
                 eq(leagueMembership.weekKey, query.weekKey),
               ),
             )
+            .leftJoin(cohort, eq(cohort.userId, gamificationProfiles.userId))
             .where(
               and(
                 eq(gamificationProfiles.audience, 'kids'),
@@ -118,8 +176,14 @@ export class DrizzleAdminBandScoreboardReader
               ),
             ),
         )
-        // Quem está no ranking da faixa no período: aparece e ganhou XP (como no `listRanking`).
+        // Quem está no ranking da faixa no mês: aparece e ganhou XP (como no `listRanking`).
         const ranked = sql<boolean>`(${base.shown} and ${base.periodXp} > 0)`
+        const position =
+          query.kind === 'week'
+            ? sql<number | null>`case when ${base.shown} then ${base.leaguePosition} else null end`
+            : sql<
+                number | null
+              >`case when ${ranked} then (rank() over (partition by ${ranked} order by ${base.periodXp} desc))::int else null end`
         const board = tx.$with('scoreboard').as(
           tx
             .select({
@@ -135,11 +199,7 @@ export class DrizzleAdminBandScoreboardReader
               division: sql<
                 string | null
               >`case when ${base.shown} then ${base.tier} else null end`.as('division'),
-              position: sql<
-                number | null
-              >`case when ${ranked} then (rank() over (partition by ${ranked} order by ${base.periodXp} desc))::int else null end`.as(
-                'position',
-              ),
+              position: position.as('position'),
             })
             .from(base),
         )
@@ -169,9 +229,16 @@ export class DrizzleAdminBandScoreboardReader
             .from(board),
         )
         // Primeiro o ranking (pela posição, como a lista das crianças: XP desc e id), depois quem
-        // está sem posição (fora do ranking ou sem XP no período), pelo XP do período.
+        // está sem posição (fora do ranking ou sem XP no período), pelo XP do período. Na semana, a
+        // posição é por divisão: a divisão mais alta primeiro.
+        const tierOrder = sql.raw(`array[${LEAGUE_TIERS.map((tier) => `'${tier}'`).join(',')}]`)
+        const divisionFirst = (division: SQLWrapper) =>
+          query.kind === 'week'
+            ? [sql`array_position(${tierOrder}, ${division}) desc nulls last`]
+            : []
         const pageOrder = [
           sql`${board.position} is null`,
+          ...divisionFirst(board.division),
           asc(board.position),
           desc(board.periodXp),
           asc(board.profileId),
@@ -219,6 +286,7 @@ export class DrizzleAdminBandScoreboardReader
           .leftJoin(page, sql<boolean>`true`)
           .orderBy(
             sql`${page.rowPosition} is null`,
+            ...divisionFirst(page.rowDivision),
             asc(page.rowPosition),
             desc(page.rowPeriodXp),
             asc(page.rowProfileId),

@@ -523,8 +523,8 @@ export function CourseFormDialog({
         {form.distribution === 'journey_copy' ? (
           <Field label="Origem do curso">
             <p className="text-sm text-muted-foreground">
-              Cópia antiga de um curso da Jornada, para os adultos. Ela sai do catálogo quando os
-              apps passam a ler o curso da Jornada, e a origem não muda.
+              Cópia antiga de um curso canônico, feita para os adultos. Ela sai do catálogo quando
+              os apps passam a ler o curso canônico, e a origem não muda.
             </p>
           </Field>
         ) : (
@@ -536,7 +536,7 @@ export function CourseFormDialog({
                 ? 'Para mudar a origem, deixe o curso em rascunho primeiro: quem já começou em um app perderia o acesso.'
                 : effectiveDistribution !== form.distribution
                   ? `${COURSE_DISTRIBUTION_LABELS[form.distribution]} não vale com este público, "Para quem" ou modalidade. Enquanto for assim, o curso fica como ${COURSE_DISTRIBUTION_LABELS[effectiveDistribution as CourseDistributionChoice].toLowerCase()}.`
-                  : 'O curso da Jornada compartilhada é um só para o Kids, o Família e o Escola: a criança estuda no Kids e o adulto no Família ou no Escola, cada um com o seu progresso. O curso específico aparece só no app dele.'
+                  : 'O curso canônico é um só para o Kids, o Família e o Escola: a criança estuda no Kids e o adulto no Família ou no Escola, cada um com o seu progresso. O curso específico aparece só no app dele.'
             }
           >
             <Select

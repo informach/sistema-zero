@@ -26,6 +26,7 @@ import { LoadError } from '@/components/admin/empty-state'
 import { ReadOnlyNotice } from '@/components/admin/read-only-notice'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
 import { cn } from '@/lib/cn'
+import { loadAllPages } from '@/lib/load-all-pages'
 import type { CourseView, Paginated } from '@/lib/types'
 
 /**
@@ -94,9 +95,19 @@ export function CourseBandPanel({
       apiGet<{ bands: AgeBandSettingsView[]; areas: LearningAreaView[] }>('/api/members/faixas', {
         signal: controller.signal,
       }),
-      apiGet<Paginated<CourseView>>(
-        `/api/members/courses?audience=${audience}&modality=recorded&limit=100&offset=0`,
-        { signal: controller.signal },
+      // O curso de apoio é um curso gravado do mesmo público, lido inteiro (página por página); no
+      // Kids, só os da criança (os cursos para pais não servem de apoio para ela).
+      loadAllPages<CourseView>((offset, limit) =>
+        apiGet<Paginated<CourseView>>(
+          `/api/members/courses?${new URLSearchParams({
+            audience,
+            modality: 'recorded',
+            ...(audience === 'kids' ? { learner: 'child' } : {}),
+            limit: String(limit),
+            offset: String(offset),
+          })}`,
+          { signal: controller.signal },
+        ),
       ),
     ])
       .then(([view, catalog, list]) => {
@@ -105,7 +116,7 @@ export function CourseBandPanel({
           view,
           bands: catalog.bands,
           areas: catalog.areas,
-          courses: list.items.filter((course) => course.id !== courseId),
+          courses: list.filter((course) => course.id !== courseId),
         })
         setDraft(markingsDraft(view))
       })

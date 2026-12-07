@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import type { AgeBand } from '@sistemazero/core/age-bands'
+import { leaguePosition } from '../../src/domain/gamification/league'
 import { monthBoundsUtc, weekBoundsUtc } from '../../src/domain/gamification/missions'
 import { DrizzleAdminBandScoreboardReader } from '../../src/infrastructure/persistence/drizzle/admin-band-scoreboard.reader'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
@@ -130,15 +131,16 @@ describe.skipIf(!accessRightsDatabaseUrl)('o placar da faixa no Postgres', () =>
     await join(k.lua, 'ouro', 'explorador')
     // A semana passada não conta como a liga desta semana.
     await join(k.empate, 'prata', 'explorador', 'w:2026-11-30')
-  })
+  }, 120_000)
 
   afterAll(async () => {
     await database?.close()
-  })
+  }, 30_000)
 
   test('as posições são as do ranking do mês por faixa; quem está fora vem sem posição', async () => {
     const page = await reader.scoreboard({
       band: 'explorador',
+      kind: 'month',
       period: MONTH,
       weekKey: WEEK,
       now: NOW,
@@ -195,34 +197,49 @@ describe.skipIf(!accessRightsDatabaseUrl)('o placar da faixa no Postgres', () =>
   test('a semana, a paginação e a Faísca (fora pelo padrão, a não ser que a família ligue)', async () => {
     const week = await reader.scoreboard({
       band: 'explorador',
+      kind: 'week',
       period: weekBoundsUtc(WEEK),
       weekKey: WEEK,
       now: NOW,
       limit: 2,
       offset: 0,
     })
-    expect(week.rows.map((row) => [row.profileId, row.position, row.periodXp])).toEqual([
-      [k.duda.profile, 1, 1000],
-      [k.raio.profile, 2, 690],
+    // Na semana, a posição é a da liga, dentro da divisão (a divisão mais alta primeiro): a Duda é
+    // a 1ª do Diamante; no Ouro, o Raio (690) é o 1º e o Cometa (sem XP na semana) o 2º.
+    expect(
+      week.rows.map((row) => [row.profileId, row.division, row.position, row.periodXp]),
+    ).toEqual([
+      [k.duda.profile, 'diamante', 1, 1000],
+      [k.raio.profile, 'ouro', 1, 690],
     ])
+    // A mesma régua do GetLeagueService: a coorte do Ouro da faixa e o XP da semana.
+    const { from, to } = weekBoundsUtc(WEEK)
+    const ouro = await repo.listLeagueCohort('kids', WEEK, 'ouro', NOW, 'explorador')
+    const ouroXp = await repo.sumWeeklyXp('kids', ouro, from, to)
+    expect(
+      [k.raio, k.cometa].map((who) =>
+        leaguePosition(who.profile, new Map(ouro.map((id) => [id, ouroXp.get(id) ?? 0]))),
+      ),
+    ).toEqual([1, 2])
     expect(week.counts.inBand).toBe(6)
     const second = await reader.scoreboard({
       band: 'explorador',
+      kind: 'week',
       period: weekBoundsUtc(WEEK),
       weekKey: WEEK,
       now: NOW,
       limit: 2,
       offset: 2,
     })
-    // Sem posição na semana: a Lua (fora, 810) e depois quem não ganhou XP nela, pelo id.
-    const zeroXp = [k.cometa, k.empate, k.semMes].map((who) => who.profile).sort()
+    // Depois o Cometa (2º do Ouro) e, sem posição, a Lua (fora do ranking, 810 na semana).
     expect(second.rows.map((row) => [row.profileId, row.position, row.periodXp])).toEqual([
+      [k.cometa.profile, 2, 0],
       [k.lua.profile, null, 810],
-      [zeroXp[0], null, 0],
     ])
 
     const faisca = await reader.scoreboard({
       band: 'faisca',
+      kind: 'month',
       period: MONTH,
       weekKey: WEEK,
       now: NOW,

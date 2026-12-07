@@ -13,6 +13,11 @@ export type BandScoreboardPeriod = (typeof BAND_SCOREBOARD_PERIODS)[number]
 
 export interface BandScoreboardQuery {
   band: AgeBand
+  /**
+   * `month`: a posição é a do ranking do mês da faixa (a lista das crianças). `week`: a posição é a
+   * da liga, dentro da divisão (a coorte semana × divisão × faixa que a criança vê no Kids).
+   */
+  kind: BandScoreboardPeriod
   /** A janela UTC do período (o mês ou a semana civil de São Paulo). */
   period: { from: Date; to: Date }
   /** A semana da liga (`w:YYYY-MM-DD`): a divisão de cada criança é a desta semana. */
@@ -24,8 +29,9 @@ export interface BandScoreboardQuery {
 
 /**
  * Uma criança da faixa no placar da equipe. `shown` é a régua do ranking que as crianças veem
- * (`shownInRanking`: a chave dos pais com o padrão da faixa). `position` é a do ranking da faixa no
- * período (a mesma da lista das crianças): só de quem aparece e ganhou XP no período.
+ * (`shownInRanking`: a chave dos pais com o padrão da faixa). `position` é a que a criança vê: no mês,
+ * a do ranking da faixa (só de quem aparece e ganhou XP no mês); na semana, a da liga dentro da
+ * divisão (só de quem aparece e entrou na liga da semana).
  */
 export interface BandScoreboardRow {
   profileId: string
@@ -119,6 +125,7 @@ export class AdminBandScoreboardService {
     const bounds = input.period === 'month' ? monthBoundsUtc(key) : weekBoundsUtc(key)
     const page = await this.deps.reader.scoreboard({
       band: input.band,
+      kind: input.period,
       period: bounds,
       weekKey,
       now,

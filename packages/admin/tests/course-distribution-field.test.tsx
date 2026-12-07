@@ -120,7 +120,7 @@ describe('origem do curso no cadastro', () => {
         root.render(<CourseFormDialog open editing={copy} onClose={() => {}} onSaved={() => {}} />),
       )
       expect(document.querySelector('#cdistribution') === null).toBe(true)
-      expect(document.body.textContent).toContain('Cópia antiga de um curso da Jornada')
+      expect(document.body.textContent).toContain('Cópia antiga de um curso canônico')
       const save = [...document.querySelectorAll('button')].find(
         (button) => button.textContent?.trim() === 'Salvar',
       )
