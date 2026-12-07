@@ -216,7 +216,9 @@ export const roomParticipants = multiplayer.table(
     ),
     strictCheck(
       'room_participant_reservation_shape',
-      sql`(${t.status} = 'reserved' and ${t.reservationId} is not null and ${t.reservationUntil} is not null) or (${t.status} <> 'reserved' and ${t.reservationId} is null and ${t.reservationUntil} is null)`,
+      // Quem já joga pode ter uma reserva de troca de conexão (outra aba, rede que voltou); vencida,
+      // ela some sem tirar o jogador do lugar.
+      sql`(${t.status} = 'reserved' and ${t.reservationId} is not null and ${t.reservationUntil} is not null) or (${t.status} = 'connected' and (${t.reservationId} is null) = (${t.reservationUntil} is null)) or (${t.status} in ('reconnecting','left') and ${t.reservationId} is null and ${t.reservationUntil} is null)`,
     ),
     uniqueIndex('room_participant_reservation_uq')
       .on(t.reservationId)

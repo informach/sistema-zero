@@ -39,13 +39,25 @@ describe('identidade da borda', () => {
       'Conta inativa',
     )
     for (const header of [
-      'x-auth-account-id',
       'x-auth-impersonator-id',
       'x-auth-kids-context',
       'x-auth-desktop-device-id',
     ])
       expect(actorFromGateway(gateway({ [header]: 'x' })).delegatedSession).toBe(true)
     expect(actorFromGateway(gateway()).delegatedSession).toBe(false)
+  })
+  test('na sessão de perfil, a conta é a do responsável e o lugar é do perfil', () => {
+    const guardian = '9b8c7d6e-5f4a-4b3c-9d2e-1f0a9b8c7d6e'
+    const actor = actorFromGateway(gateway({ 'x-auth-account-id': guardian }))
+    expect(actor).toEqual({
+      subjectId: USER,
+      accountId: guardian,
+      role: 'admin',
+      delegatedSession: true,
+    })
+    expect(() => actorFromGateway(gateway({ 'x-auth-account-id': 'nao-e-uuid' }))).toThrow(
+      'Autenticação necessária',
+    )
   })
 })
 

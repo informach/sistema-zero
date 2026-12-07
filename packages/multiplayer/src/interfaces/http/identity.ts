@@ -30,9 +30,13 @@ export function actorFromGateway(headers: Headers): MultiplayerActor {
     status = headers.get('x-auth-user-status')
   if (!id || !UUID.test(id) || !role || !status) throw new HttpAuthError(401)
   if (status !== 'active') throw new HttpAuthError(403)
+  // Na sessão de perfil, a borda põe a conta do responsável em `x-auth-account-id`; o perfil da
+  // criança continua sendo quem ocupa o lugar (`subjectId`).
+  const account = headers.get('x-auth-account-id')
+  if (account && !UUID.test(account)) throw new HttpAuthError(401)
   return {
     subjectId: id.toLowerCase(),
-    accountId: id.toLowerCase(),
+    accountId: (account ?? id).toLowerCase(),
     role,
     delegatedSession: DELEGATED_SESSION_HEADERS.some((name) => Boolean(headers.get(name))),
   }

@@ -58,7 +58,7 @@ export function createApplication(
   })
   let server: ReturnType<typeof Bun.serve> | undefined
   let sweep: ReturnType<typeof setInterval> | undefined
-  let sweeping = false
+  let sweeping: Promise<void> | undefined
   return {
     processId,
     rooms,
@@ -71,17 +71,17 @@ export function createApplication(
       })
       sweep = setInterval(() => {
         if (sweeping) return
-        sweeping = true
-        rooms
+        sweeping = rooms
           .sweepAbandoned()
-          .then((closed) => {
+          .then(({ closed, failed }) => {
             if (closed) log('rooms.reservations_expired', { closed })
+            if (failed) log('rooms.sweep_room_failed', { failed })
           })
           .catch((error) =>
             log('rooms.sweep_failed', { name: error instanceof Error ? error.name : 'unknown' }),
           )
           .finally(() => {
-            sweeping = false
+            sweeping = undefined
           })
       }, SWEEP_INTERVAL_MS)
       log('app.started', { port: server.port, processId })
@@ -89,6 +89,9 @@ export function createApplication(
     async stop() {
       if (sweep) clearInterval(sweep)
       await server?.stop(true)
+      // A varredura em curso termina antes de o banco fechar; prazo para não travar o desligamento.
+      if (sweeping)
+        await Promise.race([sweeping, new Promise((resolve) => setTimeout(resolve, 5_000))])
       await client.end({ timeout: 5 })
     },
   }

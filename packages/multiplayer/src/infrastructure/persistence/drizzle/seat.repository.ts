@@ -41,6 +41,17 @@ export class SeatRepository {
         ),
       )
       .returning()
+    // Reserva de troca de conexão vencida: some, e quem joga continua no lugar.
+    await c.db
+      .update(roomParticipants)
+      .set({ reservationId: null, reservationUntil: null })
+      .where(
+        and(
+          eq(roomParticipants.roomId, roomId),
+          eq(roomParticipants.status, 'connected'),
+          lte(roomParticipants.reservationUntil, now),
+        ),
+      )
     return lapsed.length + gone.length
   }
 
@@ -50,19 +61,25 @@ export class SeatRepository {
     return c.db.select().from(roomParticipants).where(eq(roomParticipants.roomId, roomId))
   }
 
-  /** Mantém lugar e época de quem já está na sala; só renova a reserva de conexão. */
+  /**
+   * Mantém lugar e época de quem já está na sala e renova só a reserva de conexão. Quem joga
+   * (`connected`) continua jogando: a reserva é a de trocar de conexão, e vencer não o tira do
+   * lugar. Quem estava reconectando volta a `reserved` no mesmo lugar.
+   */
   async refreshReservation(input: {
     roomId: string
     profileId: string
+    current: Participant['status']
     reservationId: string
     reservationUntil: Date
   }) {
     const c = this.context
     c.assertRoom(input.roomId)
+    if (input.current === 'left') throw new Error('Quem saiu ocupa um lugar novo, não renova.')
     const [row] = await c.db
       .update(roomParticipants)
       .set({
-        status: 'reserved',
+        status: input.current === 'connected' ? 'connected' : 'reserved',
         reconnectUntil: null,
         reservationId: input.reservationId,
         reservationUntil: input.reservationUntil,
@@ -71,6 +88,7 @@ export class SeatRepository {
         and(
           eq(roomParticipants.roomId, input.roomId),
           eq(roomParticipants.profileId, input.profileId),
+          eq(roomParticipants.status, input.current),
           ne(roomParticipants.status, 'left'),
         ),
       )

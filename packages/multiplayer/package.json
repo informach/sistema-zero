@@ -6,7 +6,8 @@
   "module": "src/index.ts",
   "scripts": {
     "start": "bun run src/index.ts",
-    "test": "bun --no-env-file ../../scripts/multiplayer/test-database.ts -- bun test packages/multiplayer/tests",
+    "test": "bun --no-env-file test",
+    "test:db": "bun --no-env-file ../../scripts/multiplayer/test-database.ts -- bun test packages/multiplayer/tests",
     "typecheck": "tsc --noEmit && tsc --project tsconfig.test.json --noEmit",
     "qualify": "bun --no-env-file ../../scripts/multiplayer/qualify.ts",
     "db:generate": "drizzle-kit generate",

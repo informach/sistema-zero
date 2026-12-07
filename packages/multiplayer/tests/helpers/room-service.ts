@@ -7,6 +7,7 @@ import type {
   PublicationResolution,
   PublicationResolver,
 } from '../../src/domain/ports/publication-resolver.port'
+import { RoomRefusal } from '../../src/domain/room-refusal'
 import { ConstructionTeamPolicy } from '../../src/infrastructure/policy/construction-team.policy'
 import type { MultiplayerRig } from './rig'
 
@@ -95,8 +96,7 @@ export async function refusalCode(operation: Promise<unknown>): Promise<string> 
   try {
     await operation
   } catch (error) {
-    if (error && typeof error === 'object' && 'code' in error && error.name === 'RoomRefusal')
-      return String(error.code)
+    if (error instanceof RoomRefusal) return error.code
     throw error
   }
   throw new Error('O serviço aceitou uma operação que deveria recusar.')

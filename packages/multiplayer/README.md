@@ -9,7 +9,7 @@ Serviço de salas das partidas do Sistema Zero (porta 3019). O progresso está n
   - Uma sala por anfitrião (`host_room_leases`).
   - Quatro lugares por sala, com reservas e reconexões contando entre os quatro (`room_participants`).
   - Tudo numa transação com locks do autor e dos anfitriões, nunca contar e depois inserir.
-  - A sala só reservada, sem processo dono, vence em 30 s e devolve o slot e a vaga do anfitrião.
+  - A sala só reservada, sem processo dono, vence em 30 s e devolve o slot e a vaga do anfitrião (na criação seguinte do autor ou do anfitrião, ou na varredura a cada 5 s).
 - **Ponto único da regra de quem pode jogar:** a porta `HostingPolicy` (`src/domain/ports/hosting-policy.port.ts`).
   - Durante a construção, a implementação é `ConstructionTeamPolicy`: só a equipe (`superadmin`, `admin`, `staff`), falando por si mesma, como no laboratório do editor.
   - Os direitos da Família, da Escola e dos convidados entram depois por essa mesma porta.
@@ -44,4 +44,4 @@ A qualificação abre uma porta efêmera em loopback, cria Redis exclusivo ident
 
 `db:generate` e `db:migrate` usam exclusivamente `MP_DATABASE_URL`, no schema próprio `multiplayer`, com o histórico em `drizzle.multiplayer_migrations`. Não há fallback para o banco de outro serviço. As migrations saem do `db:generate` oficial (a 0002, de travas do estado da sala, do `--custom`); nunca escrever `when` à mão.
 
-O runner `scripts/multiplayer/test-env.ts` exige URLs locais de teste, nome de banco `mp_test_<identificador>` e namespace correspondente. Ele substitui URLs herdadas por essas URLs verificadas e não repassa credenciais de serviços. `scripts/multiplayer/test-foundation.ts` sobe Postgres e Redis descartáveis em containers desta execução e roda `packages/multiplayer/tests`.
+O runner `scripts/multiplayer/test-env.ts` exige URLs locais de teste, nome de banco `mp_test_<identificador>` e namespace correspondente. Ele substitui URLs herdadas por essas URLs verificadas e não repassa credenciais de serviços. `scripts/multiplayer/test-foundation.ts` sobe Postgres e Redis descartáveis em containers desta execução e roda `packages/multiplayer/tests`. Sem esses serviços (`bun run test`), só os testes unitários rodam: os de banco pulam calados, como nos outros pacotes. As armadilhas do serviço estão no [CLAUDE.md](CLAUDE.md).

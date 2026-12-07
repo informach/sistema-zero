@@ -1,5 +1,5 @@
 {
-  "id": "04d50876-5e1b-408c-b0c0-b7803b1f99b4",
+  "id": "2be19351-20e8-42ff-bce0-5d16b5f4f964",
   "prevId": "5e69b03d-b83b-4c00-90d9-bdb5085fa182",
   "version": "7",
   "dialect": "postgresql",
@@ -2000,7 +2000,7 @@
         },
         "room_participant_reservation_shape": {
           "name": "room_participant_reservation_shape",
-          "value": "((\"multiplayer\".\"room_participants\".\"status\" = 'reserved' and \"multiplayer\".\"room_participants\".\"reservation_id\" is not null and \"multiplayer\".\"room_participants\".\"reservation_until\" is not null) or (\"multiplayer\".\"room_participants\".\"status\" <> 'reserved' and \"multiplayer\".\"room_participants\".\"reservation_id\" is null and \"multiplayer\".\"room_participants\".\"reservation_until\" is null)) is true"
+          "value": "((\"multiplayer\".\"room_participants\".\"status\" = 'reserved' and \"multiplayer\".\"room_participants\".\"reservation_id\" is not null and \"multiplayer\".\"room_participants\".\"reservation_until\" is not null) or (\"multiplayer\".\"room_participants\".\"status\" = 'connected' and (\"multiplayer\".\"room_participants\".\"reservation_id\" is null) = (\"multiplayer\".\"room_participants\".\"reservation_until\" is null)) or (\"multiplayer\".\"room_participants\".\"status\" in ('reconnecting','left') and \"multiplayer\".\"room_participants\".\"reservation_id\" is null and \"multiplayer\".\"room_participants\".\"reservation_until\" is null)) is true"
         }
       },
       "isRLSEnabled": false

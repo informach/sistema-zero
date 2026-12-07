@@ -49,11 +49,17 @@ export async function createQualificationRedis(): Promise<{
     const address = await docker(['port', id, '6379/tcp'])
     if (!/^127\.0\.0\.1:\d+$/.test(address))
       throw new Error('Redis de teste não está limitado ao loopback.')
-    for (let attempt = 0; attempt < 30; attempt++) {
-      if ((await docker(['exec', id, 'redis-cli', 'ping'])) === 'PONG') {
-        return { url: `redis://${address}/0`, namespace, dispose }
+    // Como o Postgres descartável: o servidor pode ainda não aceitar conexão logo depois do
+    // `docker run`, e o `redis-cli ping` recusado não é falha, é "ainda não".
+    for (let attempt = 0; attempt < 100; attempt++) {
+      let ready: boolean
+      try {
+        ready = (await docker(['exec', id, 'redis-cli', 'ping'])) === 'PONG'
+      } catch {
+        ready = false
       }
-      await Bun.sleep(50)
+      if (ready) return { url: `redis://${address}/0`, namespace, dispose }
+      await Bun.sleep(100)
     }
     throw new Error('Redis descartável não ficou pronto.')
   } catch (error) {

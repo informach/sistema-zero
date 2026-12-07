@@ -110,8 +110,14 @@ export class RoomService {
     if (!decision.allowed) return refuse(decision.reason)
 
     const keyHash = sha256(input.idempotencyKey)
-    const payloadHash = sha256(JSON.stringify([CREATE_OPERATION, input.publicationId]))
+    const payloadHash = sha256(
+      JSON.stringify([CREATE_OPERATION, input.publicationId, input.revision ?? null]),
+    )
     const host = actor.subjectId.toLowerCase()
+    // A vaga de anfitrião presa numa sala vencida de OUTRO autor sai antes, na transação do autor
+    // dela: os locks de dois autores nunca são tomados juntos, então não há ordem a quebrar.
+    const blocking = await this.hostAbandonedRoom(host, binding.profileId, now)
+    if (blocking) await this.closeIfAbandoned(blocking)
     // Leitura sem lock só para conhecer os anfitriões das salas abandonadas do autor; dentro da
     // transação tudo é conferido de novo sob os locks.
     const abandoned = await this.abandonedRooms(binding.profileId, now)
@@ -128,6 +134,7 @@ export class RoomService {
           payloadHash,
           now,
         })
+        // Mesma chave com outro pedido: 422, como o pedido que não atende ao contrato.
         if (previous.kind === 'conflict') return refuse('RULES_INVALID')
         if (previous.kind === 'replay') {
           const room = await context.lockRoom(previous.roomId)
@@ -235,10 +242,12 @@ export class RoomService {
         const reservationUntil = new Date(now.getTime() + MULTIPLAYER_LIMITS_V1.seatReservationMs)
         const mine = active.find((p) => p.profileId === profileId)
         if (mine) {
-          // Reconexão e reenvio conservam lugar e época; só a reserva de conexão é renovada.
+          // Reconexão e reenvio conservam lugar e época; só a reserva de conexão é renovada, e
+          // quem já joga continua jogando.
           const row = await seats.refreshReservation({
             roomId: room.id,
             profileId,
+            current: mine.status,
             reservationId,
             reservationUntil,
           })
@@ -284,8 +293,11 @@ export class RoomService {
     )
   }
 
-  /** Varredura das salas reservadas cujo processo dono nunca chegou. Devolve quantas fechou. */
-  async sweepAbandoned(): Promise<number> {
+  /**
+   * Varredura das salas reservadas cujo processo dono nunca chegou. Uma sala que falha não para
+   * as outras: cada uma tem a própria transação, e as falhas são contadas à parte.
+   */
+  async sweepAbandoned(): Promise<{ closed: number; failed: number }> {
     const now = this.deps.clock()
     const candidates = await this.deps.db
       .select({
@@ -298,20 +310,54 @@ export class RoomService {
       .orderBy(asc(rooms.id))
       .limit(100)
     let closed = 0
+    let failed = 0
     for (const candidate of candidates) {
-      closed += await withRoomTransaction(
-        this.deps.db,
-        { authorProfileId: candidate.authorProfileId, hostProfileIds: [candidate.hostProfileId] },
-        async (context) => {
-          const room = await context.lockRoom(candidate.id)
-          const at = this.deps.clock()
-          if (room?.status !== 'reserved' || room.leaseUntil > at) return 0
-          await this.closeLocked(context, room, 'reservation-expired', at)
-          return 1
-        },
-      )
+      try {
+        if (await this.closeIfAbandoned(candidate)) closed++
+      } catch {
+        failed++
+      }
     }
-    return closed
+    return { closed, failed }
+  }
+
+  private closeIfAbandoned(candidate: {
+    id: string
+    authorProfileId: string
+    hostProfileId: string
+  }): Promise<boolean> {
+    return withRoomTransaction(
+      this.deps.db,
+      { authorProfileId: candidate.authorProfileId, hostProfileIds: [candidate.hostProfileId] },
+      async (context) => {
+        const room = await context.lockRoom(candidate.id)
+        const at = this.deps.clock()
+        if (room?.status !== 'reserved' || room.leaseUntil > at) return false
+        await this.closeLocked(context, room, 'reservation-expired', at)
+        return true
+      },
+    )
+  }
+
+  /** A sala vencida que prende a vaga deste anfitrião, se for de outro autor. */
+  private async hostAbandonedRoom(host: string, authorProfileId: string, now: Date) {
+    const [room] = await this.deps.db
+      .select({
+        id: rooms.id,
+        authorProfileId: rooms.authorProfileId,
+        hostProfileId: rooms.hostProfileId,
+      })
+      .from(hostRoomLeases)
+      .innerJoin(rooms, eq(rooms.id, hostRoomLeases.roomId))
+      .where(
+        and(
+          eq(hostRoomLeases.hostProfileId, host),
+          eq(rooms.status, 'reserved'),
+          lte(rooms.leaseUntil, now),
+        ),
+      )
+    if (!room || room.authorProfileId === authorProfileId.toLowerCase()) return null
+    return room
   }
 
   private async abandonedRooms(authorProfileId: string, now: Date) {
