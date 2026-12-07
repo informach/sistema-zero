@@ -156,6 +156,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         .update(learnerMaterializationOperations)
         .set({ firstPolicyVersion: 7 })
         .where(eq(learnerMaterializationOperations.id, command.operationId))
+      if (!first) throw new Error('A primeira materialização devia ter recibo.')
       expect(await service.initializeLearnerV2(command)).toEqual({ ...first, policyVersion: 7 })
     })
     test('operação e âncora recusam geração divergente, mantendo o ACK original', async () => {

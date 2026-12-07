@@ -69,8 +69,11 @@ describe.skipIf(!target)('Kids profile registry / real migrations', () => {
   )
 
   async function registered(subject: KidsJourneyOwner) {
-    return conn.sql`select account_id, level, capabilities, entry_tiers, expanded_tiers,
-      reward_tiers, policy_version from members.kids_journey_earned where user_id=${subject.userId}`
+    // Uma lista simples (o resultado do postgres-js traz metadados que a comparação não quer).
+    return [
+      ...(await conn.sql`select account_id, level, capabilities, entry_tiers, expanded_tiers,
+      reward_tiers, policy_version from members.kids_journey_earned where user_id=${subject.userId}`),
+    ]
   }
   async function refusal(operation: () => Promise<unknown>, message?: string) {
     let caught: unknown
