@@ -50,6 +50,7 @@ import { ReadLearnerLegacyAccessOriginService } from '../../src/application/inte
 import { ReadOwnParentSessionService } from '../../src/application/internal/read-own-parent-session.service'
 import { ReadOwnRegularSessionService } from '../../src/application/internal/read-own-regular-session.service'
 import { ReadPensaParticipantFactsService } from '../../src/application/internal/read-pensa-participant-facts.service'
+import { ReadProfileAgeBandsService } from '../../src/application/internal/read-profile-age-bands.service'
 import { ReadProfileCohortService } from '../../src/application/internal/read-profile-cohort.service'
 import { ReadStaffRecipientDirectoryService } from '../../src/application/internal/read-staff-recipient-directory.service'
 import { WriteAuditLogService } from '../../src/application/internal/write-audit-log/write-audit-log.service'
@@ -469,6 +470,7 @@ function buildApp(
     readProfileCohort: new ReadProfileCohortService(
       new InMemoryProfileCohortRepository(profilesRepo),
     ),
+    readProfileAgeBands: new ReadProfileAgeBandsService(profilesRepo),
     profiles: {
       listSiblings: new ListSiblingsService(profilesRepo),
       listProfiles,

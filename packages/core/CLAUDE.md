@@ -669,9 +669,9 @@ adulta e o Kids programam contra eles).
   teste compara com `JOURNEY_LEVEL_SLUGS`): mudou a Jornada, mude aqui.
 - As vistas (`InstitutionSpaceSummaryView`, `…OverviewView`, `…ChildrenView` nas duas formas,
   `…ChildFileView`, `…ProfessionalsView`, `ChildPlanCardView`, `EnrollmentFollowUpView`) e as
-  guardas das leituras do auth e do members (`parseProfileAgesRequest/Response`,
-  `parseJourneyLevelsRequest/Response`: 1 a 60 uuids; perfil a mais, repetido ou faltando = `null`;
-  posto fora da lista recusa) e `ageOnDay` (29/02 faz aniversário em 1º/03). `InstitutionEnrollmentView`
+  guardas das leituras do auth e do members (`parseProfileAgesRequest/Response` e
+  `parseJourneyLevelsRequest/Response` saíram junto com as rotas no E1a/E1b; a faixa etária agora é
+  `ProfileAgeBandsRequestSchema/ResponseSchema` de `age-bands`) e `ageOnDay` (29/02 faz aniversário em 1º/03). `InstitutionEnrollmentView`
   ganhou `endedBy?` (opcional: o serviço antigo não manda).
 - Evidências (`@sistemazero/core/lesson-sets`): `parseLessonEvidenceRequest` devolve
   `ParsedLessonEvidenceRequest` (era `Required<LessonEvidenceRequest>`), com `timelineSince` e

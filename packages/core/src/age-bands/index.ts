@@ -9,6 +9,7 @@
  */
 import { z } from 'zod'
 import type { CreatorCapability } from '../creator-tools'
+import { IdentityUuidSchema } from '../identity'
 import type { InstitutionGrade } from '../institutions'
 
 export const AGE_BANDS = [
@@ -284,3 +285,43 @@ export const EffectiveAgeBandSchema = z.strictObject({
   band: AgeBandSchema.nullable(),
   source: z.enum(['age', 'class', 'class-floor', 'none']),
 })
+
+// ── Leitura S2S da faixa pela data de nascimento (Auth → members) ──────────────────────────────
+// O Auth guarda a data e nunca a devolve aqui: responde só a faixa pela idade e o dia em que ela
+// muda. Perfis desconhecidos, arquivados ou sem data voltam com `band: null`.
+
+export const PROFILE_AGE_BANDS_MAX = 100
+
+export const ProfileAgeBandsRequestSchema = z.strictObject({
+  profileIds: z.array(IdentityUuidSchema).min(1).max(PROFILE_AGE_BANDS_MAX),
+})
+export type ProfileAgeBandsRequest = z.infer<typeof ProfileAgeBandsRequestSchema>
+
+const CalendarDaySchema = z.string().refine(isCalendarDay, 'Dia inválido.')
+
+export const ProfileAgeBandFactSchema = z.strictObject({
+  profileId: IdentityUuidSchema,
+  band: AgeBandSchema.nullable(),
+  nextChangeOn: CalendarDaySchema.nullable(),
+})
+export type ProfileAgeBandFact = z.infer<typeof ProfileAgeBandFactSchema>
+
+export const ProfileAgeBandsResponseSchema = z.strictObject({
+  /** Dia (São Paulo) usado no cálculo. */
+  today: CalendarDaySchema,
+  bands: z.array(ProfileAgeBandFactSchema).max(PROFILE_AGE_BANDS_MAX),
+})
+export type ProfileAgeBandsResponse = z.infer<typeof ProfileAgeBandsResponseSchema>
+
+/** O fato que o Auth publica para um perfil: a faixa pela idade e a próxima mudança. */
+export function profileAgeBandFact(
+  profileId: string,
+  birthDate: string | null,
+  today: string,
+): ProfileAgeBandFact {
+  return {
+    profileId,
+    band: ageBandForBirthDate(birthDate, today),
+    nextChangeOn: nextAgeBandChangeOn(birthDate, today),
+  }
+}

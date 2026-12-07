@@ -50,6 +50,7 @@ import type { ReadOwnParentSessionService } from '../../application/internal/rea
 import type { ReadOwnRegularSessionService } from '../../application/internal/read-own-regular-session.service'
 import type { ReadPensaParticipantFactsService } from '../../application/internal/read-pensa-participant-facts.service'
 import type { ReadProfileAffiliationsService } from '../../application/internal/read-profile-affiliations.service'
+import type { ReadProfileAgeBandsService } from '../../application/internal/read-profile-age-bands.service'
 import type { ReadProfileCohortService } from '../../application/internal/read-profile-cohort.service'
 import type { ReadRankingCohortFactsService } from '../../application/internal/read-ranking-cohort-facts.service'
 import type { ReadSchoolLearningScopeService } from '../../application/internal/read-school-learning-scope.service'
@@ -270,6 +271,8 @@ export interface HttpDeps {
   /** Report dos pais (S2S members): identidade mínima em lote (users/emails + profiles/batch). */
   users: UserRepository
   profilesRepo: ProfileRepository
+  /** Faixa etária pela data de nascimento (S2S members, trilhas por faixa). */
+  readProfileAgeBands: ReadProfileAgeBandsService
   readProfileCohort: ReadProfileCohortService
   /** Gerenciamento de perfis (estilo Netflix) pelo responsável. */
   profiles: ProfilesRoutesDeps
@@ -772,6 +775,7 @@ export function createServer(deps: HttpDeps) {
         writeAuditLog: deps.writeAuditLog,
         users: deps.users,
         profiles: deps.profilesRepo,
+        readProfileAgeBands: deps.readProfileAgeBands,
         internalToken: deps.env.AUTH_INTERNAL_TOKEN,
       }),
     )

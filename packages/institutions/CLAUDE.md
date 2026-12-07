@@ -510,8 +510,8 @@ Contrato (fonte da verdade): `docs/familias-e-escolas/contratos/lote-19-area.md`
   `ended_by = 'instituicao'` com a autorização do mural zerada e o pedido de sincronização no mesmo
   UPDATE/transação (`DrizzleEnrollmentTenantRepository.endByInstitution`), e empurra o mural na
   clínica depois do commit. A vista da inscrição da família ganhou `endedBy`.
-- **A borda pelo serviço:** `profileAges` (`POST /auth/internal/profiles/ages`) e `journeyLevels`
-  (`POST /members/internal/journey-levels`), até 60 por chamada, conferidos pelas guardas do core;
+- **A borda pelo serviço:** `profileAges` e `journeyLevels` foram apagados no E1a/E1b (as rotas
+  `/auth/internal/profiles/ages` e `/members/internal/journey-levels` não existem mais);
   `lessonEvidence` manda `timelineSince`/`skillsSince` só quando vêm. Falha = dado ausente, nunca
   erro; o cliente nulo responde 502.
 - **Rotas** (`area.routes.ts`, prefixo `/institutions`, token interno e `private, no-store`; ids

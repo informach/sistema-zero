@@ -28,7 +28,7 @@ fast-forward, sem push.
 | Lote | O que entra | Estado |
 |---|---|---|
 | T1 | Core: `age-bands`, `creator-tools`, `socioemotional`, `bncc` (catálogo gerado de `docs/referencias/bncc-habilidades.json`) | feito |
-| T2 | Auth: leitura S2S da faixa pela data de nascimento | |
+| T2 | Auth: leitura S2S da faixa pela data de nascimento | feito |
 | T3 | Institutions: faixa e ranking na turma, leitura S2S da faixa da turma, uma matrícula ativa | |
 | T4 | Members: faixa efetiva e retrato da faixa | |
 | T5 | Members: áreas, configurações das faixas e marcações de cursos e atividades | |
@@ -54,3 +54,9 @@ fast-forward, sem push.
 - `@sistemazero/core/bncc`: 1.660 habilidades (BNCC 2018 e Computação 2022) e os anos de referência de
   cada faixa. `bun run --cwd packages/core gen:bncc` regenera; o CI confere com `--check`.
 - O módulo da Jornada (`core/src/journey`) não muda neste lote.
+
+### T2 · Auth (07/12)
+- `POST /auth/internal/profiles/age-bands` (S2S direto do members, token interno): devolve
+  `{ today, bands: [{ profileId, band, nextChangeOn }] }` e nunca a data. Contrato
+  `ProfileAgeBandsRequestSchema/ResponseSchema` em `@sistemazero/core/age-bands`.
+- Os CLAUDE.md do auth, do core e do institutions deixaram de descrever a rota de idades apagada no E1b.
