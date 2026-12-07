@@ -14,6 +14,7 @@
  */
 import { buildProjectRunContextRuntime } from '#extensions'
 import { withGameRules3DRuntime } from '../game3dRules/runtime'
+import { withNativeHostHooks } from '../nativeHostHooks'
 import { compactOfficialRuntimeSource } from '../runtimeSource'
 import {
   PAUSED_FLAG_ENGINE,
@@ -4933,17 +4934,7 @@ function withGameThreeDMultiplayer(
   source: string,
   hooks: GameThreeDNativeHostHooks | null,
 ): string {
-  let result = source
-  for (const key of Object.keys(
-    GAME_3D_MULTIPLAYER_MARKERS,
-  ) as (keyof GameThreeDNativeHostHooks)[]) {
-    const marker = GAME_3D_MULTIPLAYER_MARKERS[key].replace(/[/*]/g, (char) => `\\${char}`)
-    const line = new RegExp(`^[ \\t]*${marker}\\n`, 'gm')
-    if ((result.match(line) ?? []).length !== 1)
-      throw new Error(`o runtime do Jogo 3D precisa de UM marcador do Multiplayer: ${key}`)
-    result = result.replace(line, () => (hooks ? hooks[key] : ''))
-  }
-  return result
+  return withNativeHostHooks(source, GAME_3D_MULTIPLAYER_MARKERS, hooks, 'Jogo 3D')
 }
 
 function composeGameThreeDRuntime(
