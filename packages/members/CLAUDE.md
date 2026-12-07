@@ -22,6 +22,19 @@
   sobre os itens até as telas novas (lotes U), mas recusa trocar os itens de uma trilha da autoria
   por faixa (`managedByBands`: com área, em rascunho, com atividade ou desafio). A vitrine antiga só
   lista trilhas publicadas.
+- **Revisão do T6a:** o patch confere só o que mudou (arquivar, despublicar ou renomear sempre
+  passa; trilha de adulto migrada sem área segue editável); a trilha seguinte não pode estar
+  arquivada (rascunho pode: a leitura só usa as publicadas) e pode ser de outro público (o
+  Visionário tira desafio do Realizador, filtrado pelo que a criança abre); atividade não entra em
+  trilha de adulto; a atividade "no ar" usa a régua do catálogo (`ACTIVITY_REVISION_ACTIVE`: vigente,
+  não retirada, variante de casa, biblioteca publicada); a marcação do curso recusa mudar a faixa
+  (sem "todas as idades") se ele está numa trilha do Kids de outra faixa; mensagens próprias em
+  `BAND_TRACK_MESSAGES`. Vitrine antiga: o adulto vê os cursos da Jornada compartilhada; as trilhas
+  das faixas das crianças não aparecem nela; a tela antiga não lista rascunhos e não mexe em trilha
+  da autoria por faixa. Limites conhecidos: a conferência da trilha seguinte roda fora da
+  transação (a versão protege a própria trilha); posição repetida em criações simultâneas só empata
+  a ordem; a trilha livre da Jornada passa de 80 itens se a Jornada tiver mais de 80 cursos (o
+  patch sem itens segue valendo).
 - **O que quem aprende vê** (T6b, `LearnerTracksService`, `GET /members/band-tracks` e
   `/members/band-tracks/:id`, qualquer conta ativa; a criança pela sessão do perfil): a faixa do
   `LearnerBandService` (adulto = Realizador) e a regra do core `learnerTrackSections`: oficiais (a

@@ -5,7 +5,7 @@ import type {
   CourseBandMarkings,
   LearningAreaView,
 } from '@sistemazero/core/band-authoring'
-import { and, asc, eq, isNull, sql } from 'drizzle-orm'
+import { and, asc, eq, isNotNull, isNull, sql } from 'drizzle-orm'
 import type {
   BandAuthoringRepository,
   BandCourseBrief,
@@ -18,6 +18,7 @@ import {
   courseCurriculumRefs,
   courseSocioSkills,
   courses,
+  editorialTrackItems,
   editorialTracks,
   learningAreas,
   lessonCurriculumRefs,
@@ -179,6 +180,22 @@ export class DrizzleBandAuthoringRepository implements BandAuthoringRepository {
   async courseBrief(courseId: string): Promise<BandCourseBrief | null> {
     const [row] = await this.db.select(BRIEF).from(courses).where(eq(courses.id, courseId))
     return row ?? null
+  }
+
+  async kidsTrackBandsOfCourse(courseId: string): Promise<AgeBand[]> {
+    const rows = await this.db
+      .selectDistinct({ band: editorialTracks.ageBand })
+      .from(editorialTrackItems)
+      .innerJoin(editorialTracks, eq(editorialTracks.id, editorialTrackItems.trackId))
+      .where(
+        and(
+          eq(editorialTrackItems.courseId, courseId),
+          eq(editorialTracks.audience, 'kids'),
+          isNull(editorialTracks.archivedAt),
+          isNotNull(editorialTracks.ageBand),
+        ),
+      )
+    return rows.flatMap((row) => (row.band ? [row.band] : []))
   }
 
   async tracksOutsideArea(

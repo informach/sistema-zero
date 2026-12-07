@@ -6,6 +6,7 @@ import type {
   OpenableTrackItem,
   PublishedBandTrack,
 } from '../../../domain/band-tracks/band-tracks'
+import { ACTIVITY_REVISION_ACTIVE } from './activity-catalogue.reader'
 import type { Database } from './db'
 import { activityAttempts, xpEvents } from './schema'
 
@@ -18,9 +19,11 @@ function courseOpenable(audience: BandTrackAudience): SQL {
   return sql`(c.status = 'published' and c.modality = 'recorded' and ${fits})`
 }
 
-/** A atividade no ar (com revisão vigente); só o Kids joga atividade. */
+/** A atividade no ar (a régua do catálogo, com a biblioteca publicada); só o Kids joga atividade. */
 function activityOpenable(audience: BandTrackAudience): SQL {
-  return audience === 'kids' ? sql`a.current_revision_id is not null` : sql`false`
+  return audience === 'kids'
+    ? sql`(l.state = 'published' and ${ACTIVITY_REVISION_ACTIVE})`
+    : sql`false`
 }
 
 interface ItemRow {
@@ -76,7 +79,9 @@ export class DrizzleLearnerTrackReader implements LearnerTrackReader {
       from members.editorial_track_items i
       left join members.courses c on c.id = i.course_id
       left join members.activities a on a.id = i.activity_id
+      left join members.activity_libraries l on l.id = a.library_id
       left join members.activity_revisions r on r.id = a.current_revision_id
+      left join members.activity_revision_withdrawals w on w.revision_id = r.id
       where i.track_id in (${ids})
         and ((i.kind = 'course' and ${courseOpenable(viewer)})
           or (i.kind = 'activity' and ${activityOpenable(viewer)}))

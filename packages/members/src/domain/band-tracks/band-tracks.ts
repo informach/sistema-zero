@@ -60,6 +60,8 @@ export interface BandTrackBrief {
   readonly audience: BandTrackAudience
   readonly areaSlug: string | null
   readonly ageBand: AgeBand | null
+  readonly status: BandTrackStatus
+  readonly archived: boolean
 }
 
 /** A trilha inteira que o repositório grava (os itens na ordem). */

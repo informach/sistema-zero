@@ -5,6 +5,7 @@ import {
   learningAreaCoversBand,
 } from '@sistemazero/core/band-authoring'
 import {
+  BAND_TRACK_MESSAGES,
   type BandTrackAudience,
   BandTrackCreateSchema,
   type BandTrackItemInput,
@@ -33,17 +34,28 @@ export interface BandTrackActor {
 
 const MATRIX_UNASSIGNED_LIMIT = 50
 
+const OWN_MESSAGES = new Set<string>(Object.values(BAND_TRACK_MESSAGES))
+
+/** As regras e as mensagens próprias do core vão para a tela; a forma do zod vira o campo. */
 function parse<T>(schema: z.ZodType<T>, input: unknown): T {
   const parsed = schema.safeParse(input)
   if (parsed.success) return parsed.data
   const issue = parsed.error.issues[0]
-  if (issue?.code === 'custom') throw bandTrackInvalid(issue.message)
-  // As mensagens próprias do core (nome, objetivo, metas, teto) já falam português.
-  if (issue && !issue.message.startsWith('Invalid') && !issue.message.startsWith('Too '))
+  if (issue && (issue.code === 'custom' || OWN_MESSAGES.has(issue.message)))
     throw bandTrackInvalid(issue.message)
   const field = issue?.path.join('.') ?? ''
   throw bandTrackInvalid(field ? `Confira o campo ${field}.` : 'Confira o pedido.')
 }
+
+/** O que mudou num patch: só isso é conferido de novo (arquivar ou renomear sempre passa). */
+interface Changed {
+  readonly band: boolean
+  readonly area: boolean
+  readonly items: boolean
+  readonly next: boolean
+  readonly publish: boolean
+}
+const ALL_CHANGED: Changed = { band: true, area: true, items: true, next: true, publish: true }
 
 function assertAdmin(actor: BandTrackActor): void {
   if (!TEAM_ADMIN_ROLES.some((role) => role === actor.role))
@@ -126,7 +138,7 @@ export class BandTrackService {
       featured: false,
       archived: false,
     }
-    await this.assertRecord(null, track.audience, record)
+    await this.assertRecord(null, track.audience, record, ALL_CHANGED)
     return this.deps.tracks.create(track.audience, record, actor.userId, this.now())
   }
 
@@ -150,7 +162,13 @@ export class BandTrackService {
       featured: patch.featured ?? current.featured,
       archived: patch.archived ?? current.archived,
     }
-    await this.assertRecord(id, current.audience, record)
+    await this.assertRecord(id, current.audience, record, {
+      band: record.ageBand !== current.ageBand,
+      area: record.areaSlug !== current.areaSlug,
+      items: patch.items !== undefined,
+      next: record.nextTrackId !== current.nextTrackId,
+      publish: record.status === 'published' && current.status !== 'published',
+    })
     // Quem aponta para esta como trilha seguinte continua valendo (mesma área, faixa seguinte).
     if (record.areaSlug !== current.areaSlug || record.ageBand !== current.ageBand) {
       const pointing = await this.deps.tracks.pointingTo(id)
@@ -176,26 +194,35 @@ export class BandTrackService {
     id: string | null,
     audience: BandTrackAudience,
     record: BandTrackRecord,
+    changed: Changed,
   ): Promise<void> {
     const band = record.ageBand
-    const audienceIssue = bandTrackAudienceIssue(audience, band)
-    if (audienceIssue) throw bandTrackInvalid(audienceIssue)
-    const challengeIssue = bandTrackChallengeIssue(band, record.items)
-    if (challengeIssue) throw bandTrackInvalid(challengeIssue)
-    if (band !== null && record.areaSlug === null)
-      throw bandTrackInvalid('A trilha de uma faixa tem uma área.')
-    if (record.status === 'published' && record.items.length === 0)
-      throw bandTrackInvalid('Ponha pelo menos um item antes de publicar.')
-    if (record.areaSlug) {
-      const area = await this.deps.areas.findArea(record.areaSlug)
-      if (!area || area.archived) throw bandTrackInvalid('Escolha uma área que está em uso.')
-      if (area.audience === 'parents' && audience !== 'adult')
-        throw bandTrackInvalid('A área para pais é só das trilhas dos adultos.')
-      if (band && !learningAreaCoversBand(area, band))
-        throw bandTrackInvalid('Esta área não tem trilha nesta faixa.')
+    if (changed.band || changed.area) {
+      const audienceIssue = bandTrackAudienceIssue(audience, band)
+      if (audienceIssue) throw bandTrackInvalid(audienceIssue)
+      if (band !== null && record.areaSlug === null)
+        throw bandTrackInvalid('A trilha de uma faixa tem uma área.')
+      if (record.areaSlug) {
+        const area = await this.deps.areas.findArea(record.areaSlug)
+        if (!area || area.archived) throw bandTrackInvalid('Escolha uma área que está em uso.')
+        if (area.audience === 'parents' && audience !== 'adult')
+          throw bandTrackInvalid('A área para pais é só das trilhas dos adultos.')
+        if (band && !learningAreaCoversBand(area, band))
+          throw bandTrackInvalid('Esta área não tem trilha nesta faixa.')
+      }
     }
-    await this.assertItems(audience, band, record.items)
-    await this.assertNext(id, record)
+    if (changed.items || changed.band) {
+      const challengeIssue = bandTrackChallengeIssue(band, record.items)
+      if (challengeIssue) throw bandTrackInvalid(challengeIssue)
+      await this.assertItems(audience, band, record.items)
+    }
+    if (
+      (changed.publish || changed.items) &&
+      record.status === 'published' &&
+      record.items.length === 0
+    )
+      throw bandTrackInvalid('Ponha pelo menos um item antes de publicar.')
+    if (changed.next || changed.band || changed.area) await this.assertNext(id, record)
   }
 
   private async assertItems(
@@ -218,7 +245,11 @@ export class BandTrackService {
           throw bandTrackInvalid('Um dos cursos não é do aplicativo desta trilha.')
         if (checkBand && ref.ageBand !== band && !ref.allAges)
           throw bandTrackInvalid('Um dos cursos é de outra faixa (ou ainda não tem faixa).')
-      } else if (checkBand && ref.ageBand !== band)
+      } else if (audience === 'adult')
+        throw bandTrackInvalid(
+          'As atividades da biblioteca são jogadas no Kids: não entram na trilha dos adultos.',
+        )
+      else if (checkBand && ref.ageBand !== band)
         throw bandTrackInvalid('Uma das atividades é de outra faixa (ou não está no ar com faixa).')
     }
   }
@@ -227,6 +258,7 @@ export class BandTrackService {
     if (!record.nextTrackId) return
     if (record.nextTrackId === id) throw bandTrackInvalid('A trilha seguinte é outra trilha.')
     const next = await this.deps.tracks.brief(record.nextTrackId)
+    if (next?.archived) throw bandTrackInvalid('A trilha seguinte está arquivada.')
     const expected = record.ageBand ? nextAgeBand(record.ageBand) : null
     if (!next || !expected || next.ageBand !== expected || next.areaSlug !== record.areaSlug)
       throw bandTrackInvalid('A trilha seguinte é da mesma área, na faixa seguinte.')

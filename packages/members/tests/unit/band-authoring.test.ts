@@ -89,6 +89,10 @@ class MemoryBandAuthoring implements BandAuthoringRepository {
       })
   }
   tracksOutside = 0
+  trackBands = new Map<string, AgeBand[]>()
+  async kidsTrackBandsOfCourse(id: string) {
+    return this.trackBands.get(id) ?? []
+  }
   async tracksOutsideArea() {
     return this.tracksOutside
   }
@@ -338,6 +342,22 @@ describe('a autoria das faixas (T5)', () => {
         service.updateCourseMarkings(FAROL, marcacoes({ supportCourseId: MOEDAS })),
       ),
     ).toContain('curso gravado do mesmo aplicativo')
+    // O curso numa trilha do Construtor não muda de faixa (a não ser "para todas as idades").
+    repo.courses.set(FAROL, curso(FAROL, 'A Chave do Farol', 'construtor'))
+    repo.trackBands.set(FAROL, ['construtor'])
+    expect(
+      await recusa(() =>
+        service.updateCourseMarkings(FAROL, marcacoes({ ageBand: 'inventor', primaryArea: null })),
+      ),
+    ).toContain('trilha da faixa construtor')
+    expect(
+      (
+        await service.updateCourseMarkings(
+          FAROL,
+          marcacoes({ ageBand: 'inventor', primaryArea: null, allAges: true }),
+        )
+      ).allAges,
+    ).toBe(true)
     // Curso para pais não entra em "Para todas as idades".
     expect(
       await recusa(() =>

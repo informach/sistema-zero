@@ -152,4 +152,8 @@ fast-forward, sem push.
 - `GET /members/admin/band-coverage/:band`: por componente da BNCC (os anos de referência da faixa) e
   pelas seis competências socioemocionais, os itens das trilhas publicadas da faixa que trabalham
   cada uma. Os códigos de fora dos anos da faixa não contam.
+- Revisão do T6a: a Família vê a trilha livre da Jornada na vitrine antiga; a vitrine antiga não
+  mostra trilhas das faixas das crianças; o patch confere só o que mudou; trilha seguinte arquivada
+  é recusada; atividade só em trilha do Kids e "no ar" pela régua do catálogo; a faixa do curso não
+  muda se ele está numa trilha do Kids de outra faixa; mensagens sempre em português.
 

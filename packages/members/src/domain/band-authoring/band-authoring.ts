@@ -96,6 +96,8 @@ export interface BandAuthoringRepository {
     slug: string,
     span: { fromBand: AgeBand; toBand: AgeBand; archived: boolean },
   ): Promise<number>
+  /** As faixas das trilhas do Kids (com faixa, fora do arquivo) em que o curso está (T6). */
+  kidsTrackBandsOfCourse(courseId: string): Promise<AgeBand[]>
   /** O mesmo para as trilhas (T6) que usam a área (as arquivadas não contam). */
   tracksOutsideArea(
     slug: string,

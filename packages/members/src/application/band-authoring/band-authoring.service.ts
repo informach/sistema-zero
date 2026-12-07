@@ -194,6 +194,15 @@ export class BandAuthoringService {
       if (!markings.ageBand || !support.ageBand || !earlier(support.ageBand, markings.ageBand))
         throw bandAuthoringInvalid('O curso de apoio é de uma faixa anterior à deste curso.')
     }
+    // As trilhas do Kids com faixa em que o curso está continuam aceitando o curso.
+    if (!markings.allAges) {
+      const trackBands = await this.repository.kidsTrackBandsOfCourse(courseId)
+      const outside = trackBands.filter((band) => band !== markings.ageBand)
+      if (outside.length > 0)
+        throw conflict(
+          `Este curso está numa trilha da faixa ${outside[0]}: tire-o de lá ou marque "para todas as idades" antes de mudar a faixa.`,
+        )
+    }
     // Quem usa este curso como apoio precisa continuar numa faixa depois da dele.
     const dependents = await this.repository.coursesSupportedBy(courseId)
     const broken = dependents.filter(

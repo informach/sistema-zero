@@ -93,14 +93,13 @@ export class EditorialTrackService {
     const track = await this.repository.get(id)
     if (!track) throw trackNotFound()
     if (patch.version !== track.version) throw editorialConflict()
-    if (patch.courseIds) {
-      if (await this.repository.managedByBands(id))
-        throw new EditorialError(
-          'EDITORIAL_INPUT_INVALID',
-          'Os itens desta trilha são editados em Faixas e trilhas.',
-        )
-      await this.assertCourses(track.audience, patch.courseIds)
-    }
+    // A trilha da autoria por faixa só muda lá (as regras de lá valem para arquivar e destacar).
+    if (await this.repository.managedByBands(id))
+      throw new EditorialError(
+        'EDITORIAL_INPUT_INVALID',
+        'Esta trilha é editada em Faixas e trilhas.',
+      )
+    if (patch.courseIds) await this.assertCourses(track.audience, patch.courseIds)
     const updated = await this.repository.update(id, patch, this.clock())
     if (!updated) throw editorialConflict()
     return updated

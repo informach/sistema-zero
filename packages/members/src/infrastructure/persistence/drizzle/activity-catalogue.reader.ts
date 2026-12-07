@@ -33,7 +33,12 @@ type ActivityRow = {
 const exact = (column: SQL) =>
   sql<string>`to_char(${column} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`
 const homeVariant = sql`exists(select 1 from jsonb_array_elements(r.content->'variants') v where v->>'audience'='home')`
-const active = sql`r.id=a.current_revision_id and w.revision_id is null and ${homeVariant}`
+/**
+ * A revisão no ar da atividade (apelidos `a`, `r` e `w` da retirada): a vigente, não retirada e com a
+ * variante de casa. As trilhas por faixa (T6) usam a mesma régua, com a biblioteca publicada.
+ */
+export const ACTIVITY_REVISION_ACTIVE = sql`r.id=a.current_revision_id and w.revision_id is null and ${homeVariant}`
+const active = ACTIVITY_REVISION_ACTIVE
 
 function after(
   query: ActivityCatalogueQuery,

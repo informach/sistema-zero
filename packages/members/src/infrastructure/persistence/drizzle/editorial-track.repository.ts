@@ -96,9 +96,11 @@ export class DrizzleEditorialTrackRepository implements EditorialTrackRepository
   }
 
   async list(): Promise<EditorialTrackView[]> {
+    // A tela antiga não mostra os rascunhos da autoria por faixa (ela não sabe o que é rascunho).
     const rows = await this.db
       .select()
       .from(editorialTracks)
+      .where(eq(editorialTracks.status, 'published'))
       // A mesma ordem da vitrine: destaque primeiro, depois a posição, nome e id (desempate).
       .orderBy(
         asc(editorialTracks.audience),
@@ -255,6 +257,9 @@ export class DrizzleEditorialTrackRepository implements EditorialTrackRepository
           eq(editorialTracks.audience, audience),
           isNull(editorialTracks.archivedAt),
           eq(editorialTracks.status, 'published'),
+          // A vitrine antiga não sabe a faixa de quem vê: só as livres e as dos adultos (as das
+          // faixas das crianças aparecem pela leitura por faixa, `/members/band-tracks`).
+          or(isNull(editorialTracks.ageBand), eq(editorialTracks.ageBand, 'realizador')),
         ),
       )
       .orderBy(
@@ -283,8 +288,14 @@ export class DrizzleEditorialTrackRepository implements EditorialTrackRepository
           ),
           eq(courses.status, 'published'),
           // O cadastro parental antigo permanece no Kids, mas sua vitrine é da Família.
+          // Jornada única: o curso da Jornada compartilhada também é do adulto (a trilha livre da
+          // Jornada aparece na Família).
           audience === 'adult'
-            ? or(eq(courses.audience, 'adult'), eq(courses.learner, 'parents'))
+            ? or(
+                eq(courses.audience, 'adult'),
+                eq(courses.learner, 'parents'),
+                eq(courses.origin, 'shared_journey'),
+              )
             : and(eq(courses.audience, 'kids'), eq(courses.learner, 'child')),
           eq(courses.modality, 'recorded'),
         ),

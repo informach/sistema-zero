@@ -112,6 +112,12 @@ describe.skipIf(!accessRightsDatabaseUrl)('as trilhas por faixa no Postgres', ()
     expect((await legado.get(legacy.kids))?.courses.map((course) => course.courseId)).toEqual([
       avulso,
     ])
+    // A vitrine antiga: o adulto vê a trilha livre da Jornada (cursos da Jornada compartilhada).
+    expect(
+      (await legado.published('adult'))
+        .find((track) => track.name === 'Cursos da Jornada do Criador')
+        ?.courses.map((course) => course.courseId),
+    ).toEqual([jornada.base, jornada.tres, jornada.bonus])
     expect(await legado.managedByBands(legacy.kids)).toBe(false)
     expect(await legado.managedByBands(livres[0]?.id ?? '')).toBe(true)
   })
@@ -228,5 +234,8 @@ describe.skipIf(!accessRightsDatabaseUrl)('as trilhas por faixa no Postgres', ()
       },
     ])
     expect(await tracks.coverageFacts('inventor')).toEqual([])
+    // A vitrine antiga não mostra as trilhas das faixas das crianças.
+    const legado = new DrizzleEditorialTrackRepository(connection.db)
+    expect((await legado.published('kids')).some((item) => item.id === track.id)).toBe(false)
   })
 })

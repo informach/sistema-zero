@@ -48,7 +48,14 @@ class MemoryTracks implements BandTrackRepository {
   async brief(id: string) {
     const track = this.tracks.get(id)
     return track
-      ? { id, audience: track.audience, areaSlug: track.areaSlug, ageBand: track.ageBand }
+      ? {
+          id,
+          audience: track.audience,
+          areaSlug: track.areaSlug,
+          ageBand: track.ageBand,
+          status: track.status,
+          archived: track.archived,
+        }
       : null
   }
   async pointingTo(id: string) {
@@ -59,6 +66,8 @@ class MemoryTracks implements BandTrackRepository {
         audience: track.audience,
         areaSlug: track.areaSlug,
         ageBand: track.ageBand,
+        status: track.status,
+        archived: track.archived,
       }))
   }
   async itemRefs(items: readonly { kind: BandTrackItemKind; id: string }[]) {
@@ -283,5 +292,49 @@ describe('a autoria das trilhas por faixa (T6)', () => {
         .find((skill) => skill.code === 'EF03CO02')?.items,
     ).toEqual([{ kind: 'course', id: 'farol', title: 'A Chave do Farol' }])
     expect(await recusa(() => service.coverage('adulto'))).toStartWith('BAND_TRACK_NOT_FOUND')
+  })
+
+  test('revisão: arquivar passa mesmo com item de outra faixa; atividade fora do adulto; seguinte arquivada', async () => {
+    const { tracks, service, add } = montar()
+    const nave = add(curso('construtor'))
+    const track = await service.create(
+      ADMIN,
+      trilha({ items: [{ kind: 'course', id: nave.id, challenge: false }] }),
+    )
+    // O curso mudou de faixa depois (pela marcação): a trilha ainda arquiva e muda de nome.
+    tracks.refs.set(nave.id, { ...nave, ageBand: 'inventor' })
+    const renomeada = await service.update(ADMIN, track.id, {
+      version: track.version,
+      name: 'Outra trilha',
+    })
+    expect(
+      (await service.update(ADMIN, track.id, { version: renomeada.version, archived: true }))
+        .archived,
+    ).toBe(true)
+    const atividade = add({ kind: 'activity', id: randomUUID(), ageBand: null })
+    expect(
+      await recusa(() =>
+        service.create(
+          ADMIN,
+          trilha({
+            audience: 'adult',
+            ageBand: 'realizador',
+            items: [{ kind: 'activity', id: atividade.id, challenge: false }],
+          }),
+        ),
+      ),
+    ).toContain('jogadas no Kids')
+    const inventor = await service.create(ADMIN, trilha({ name: 'Inventor', ageBand: 'inventor' }))
+    await service.update(ADMIN, inventor.id, { version: inventor.version, archived: true })
+    expect(
+      await recusa(() => service.create(ADMIN, trilha({ nextTrackId: inventor.id }))),
+    ).toContain('arquivada')
+    // A mensagem do zod nunca sai em inglês.
+    expect(await recusa(() => service.create(ADMIN, { ...trilha(), extra: 1 }))).toBe(
+      'BAND_TRACK_INVALID: Confira o pedido.',
+    )
+    expect(await recusa(() => service.create(ADMIN, trilha({ name: 'ab' })))).toBe(
+      'BAND_TRACK_INVALID: Dê um nome de 3 a 120 letras.',
+    )
   })
 })

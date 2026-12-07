@@ -31,12 +31,33 @@ export type BandTrackItemKind = (typeof BAND_TRACK_ITEM_KINDS)[number]
 export const BAND_TRACK_MAX_ITEMS = 80
 export const BAND_TRACK_MAX_GOALS = 8
 
-const TrackNameSchema = z.string().trim().min(3, 'Dê um nome com pelo menos 3 letras.').max(120)
-const TrackObjectiveSchema = z.string().trim().min(10, 'Escreva o objetivo em uma frase.').max(500)
+/**
+ * As mensagens próprias dos contratos (as que podem ir para a tela). Qualquer outra falha de forma
+ * vira "Confira o campo X" em quem valida: a mensagem padrão do zod é em inglês.
+ */
+export const BAND_TRACK_MESSAGES = {
+  name: 'Dê um nome de 3 a 120 letras.',
+  objective: 'Escreva o objetivo em uma frase (até 500 letras).',
+  goal: 'Escreva cada meta em poucas palavras (de 3 a 120 letras).',
+  goals: `No máximo ${BAND_TRACK_MAX_GOALS} metas.`,
+  items: `Uma trilha tem no máximo ${BAND_TRACK_MAX_ITEMS} itens.`,
+  duplicate: 'O mesmo item aparece duas vezes na trilha.',
+} as const
+
+const TrackNameSchema = z
+  .string()
+  .trim()
+  .min(3, BAND_TRACK_MESSAGES.name)
+  .max(120, BAND_TRACK_MESSAGES.name)
+const TrackObjectiveSchema = z
+  .string()
+  .trim()
+  .min(10, BAND_TRACK_MESSAGES.objective)
+  .max(500, BAND_TRACK_MESSAGES.objective)
 /** "Nesta trilha você vai": uma linha por meta, a criança vê esta lista. */
 export const BandTrackGoalsSchema = z
-  .array(z.string().trim().min(3, 'Escreva cada meta em poucas palavras.').max(120))
-  .max(BAND_TRACK_MAX_GOALS, `No máximo ${BAND_TRACK_MAX_GOALS} metas.`)
+  .array(z.string().trim().min(3, BAND_TRACK_MESSAGES.goal).max(120, BAND_TRACK_MESSAGES.goal))
+  .max(BAND_TRACK_MAX_GOALS, BAND_TRACK_MESSAGES.goals)
 
 export const BandTrackItemInputSchema = z.strictObject({
   kind: z.enum(BAND_TRACK_ITEM_KINDS),
@@ -48,10 +69,10 @@ export type BandTrackItemInput = z.infer<typeof BandTrackItemInputSchema>
 
 export const BandTrackItemsSchema = z
   .array(BandTrackItemInputSchema)
-  .max(BAND_TRACK_MAX_ITEMS, `Uma trilha tem no máximo ${BAND_TRACK_MAX_ITEMS} itens.`)
+  .max(BAND_TRACK_MAX_ITEMS, BAND_TRACK_MESSAGES.items)
   .refine(
     (items) => new Set(items.map((item) => `${item.kind}:${item.id}`)).size === items.length,
-    'O mesmo item aparece duas vezes na trilha.',
+    BAND_TRACK_MESSAGES.duplicate,
   )
 
 /** A faixa combina com o público: Realizador só nos adultos; as das crianças, só no Kids. */

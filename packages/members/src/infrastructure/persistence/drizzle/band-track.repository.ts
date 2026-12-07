@@ -17,21 +17,43 @@ import type {
   BandTrackRecord,
   BandTrackRepository,
 } from '../../../domain/band-tracks/band-tracks'
+import { ACTIVITY_REVISION_ACTIVE } from './activity-catalogue.reader'
 import type { Database } from './db'
 import { courses, editorialTrackItems, editorialTracks } from './schema'
 
 type TrackRow = typeof editorialTracks.$inferSelect
 type Executor = Pick<Database, 'select' | 'update' | 'insert' | 'delete' | 'execute'>
 
-/** O título, o estado e a faixa de cada item de atividade: a revisão no ar ou o rascunho. */
+/**
+ * O título, o estado e a faixa de cada item de atividade: no ar = a régua do catálogo (revisão
+ * vigente, não retirada, com a variante de casa, biblioteca publicada); senão, rascunho.
+ */
 const ACTIVITY_FACTS = sql`
   select a.id,
     coalesce(r.title, d.content ->> 'title', '') as title,
-    case when a.current_revision_id is null then 'draft' else 'live' end as state,
+    case when l.state = 'published' and ${ACTIVITY_REVISION_ACTIVE} then 'live' else 'draft' end as state,
     r.content -> 'record' ->> 'ageBand' as age_band
   from members.activities a
+  join members.activity_libraries l on l.id = a.library_id
   left join members.activity_revisions r on r.id = a.current_revision_id
+  left join members.activity_revision_withdrawals w on w.revision_id = r.id
   left join members.activity_drafts d on d.activity_id = a.id`
+
+const BRIEF = {
+  id: editorialTracks.id,
+  audience: editorialTracks.audience,
+  areaSlug: editorialTracks.areaSlug,
+  ageBand: editorialTracks.ageBand,
+  status: editorialTracks.status,
+  archivedAt: editorialTracks.archivedAt,
+}
+
+function briefOf({
+  archivedAt,
+  ...row
+}: { archivedAt: Date | null } & Omit<BandTrackBrief, 'archived'>) {
+  return { ...row, archived: archivedAt !== null }
+}
 
 /** Trilhas por faixa (T6): as trilhas e os itens em `editorial_tracks` e `editorial_track_items`. */
 export class DrizzleBandTrackRepository implements BandTrackRepository {
@@ -180,27 +202,18 @@ export class DrizzleBandTrackRepository implements BandTrackRepository {
 
   async brief(id: string): Promise<BandTrackBrief | null> {
     const [row] = await this.db
-      .select({
-        id: editorialTracks.id,
-        audience: editorialTracks.audience,
-        areaSlug: editorialTracks.areaSlug,
-        ageBand: editorialTracks.ageBand,
-      })
+      .select(BRIEF)
       .from(editorialTracks)
       .where(eq(editorialTracks.id, id))
-    return row ?? null
+    return row ? briefOf(row) : null
   }
 
   async pointingTo(id: string): Promise<BandTrackBrief[]> {
-    return this.db
-      .select({
-        id: editorialTracks.id,
-        audience: editorialTracks.audience,
-        areaSlug: editorialTracks.areaSlug,
-        ageBand: editorialTracks.ageBand,
-      })
+    const rows = await this.db
+      .select(BRIEF)
       .from(editorialTracks)
       .where(eq(editorialTracks.nextTrackId, id))
+    return rows.map(briefOf)
   }
 
   async coverageFacts(band: AgeBand): Promise<BandCoverageFact[]> {
@@ -240,7 +253,10 @@ export class DrizzleBandTrackRepository implements BandTrackRepository {
           select jsonb_array_elements_text(coalesce(r.content -> 'record' -> 'socioSkills', '[]'::jsonb))
         ) as socio
       from items join members.activities a on a.id = items.activity_id
+      join members.activity_libraries l on l.id = a.library_id
       join members.activity_revisions r on r.id = a.current_revision_id
+      left join members.activity_revision_withdrawals w on w.revision_id = r.id
+      where l.state = 'published' and ${ACTIVITY_REVISION_ACTIVE}
       order by title, id`)
     return [...rows].map((row) => ({
       kind: row.kind,
