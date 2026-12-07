@@ -3,6 +3,9 @@ import type { StudioPythonSourceBatchRequest } from '@sistemazero/core/studio/py
 import {
   StudioPythonSourceJobStateSchema,
   StudioPythonSourceReferenceSchema,
+  studioPythonSourceJobId,
+  studioPythonSourceScope,
+  verifyStudioPythonSourceOpen,
 } from '@sistemazero/core/studio/python-source-service'
 import { pythonSourceTestReport } from '../../../core/tests/fixtures/python-source'
 import { createPythonDistributionRegistry } from '../../src/python-distributions'
@@ -24,6 +27,43 @@ export class SourceJobProbe extends PythonSourceAnalysisJob {
           }
         },
       })
+    }
+  }
+  override async open(raw: unknown) {
+    const response = await super.open(raw)
+    if (response.status !== 503) return response
+    let phase = 'request'
+    try {
+      const open = await verifyStudioPythonSourceOpen(raw)
+      phase = 'address'
+      const job = await studioPythonSourceJobId(studioPythonSourceScope(open))
+      const ns = this.env.PythonSourceAnalysisJobs
+      if (!ns || ns.idFromName(job).toString() !== this.ctx.id.toString())
+        throw new Error('address mismatch')
+      phase = 'configuration'
+      if (!this.env.STUDIO_PYTHON_DISTRIBUTIONS_SHA256) throw new Error('configuration missing')
+      phase = 'compiler'
+      await this.approveCompiler(
+        open.batch,
+        studioPythonSourceScope(open),
+        AbortSignal.timeout(5000),
+        () => {},
+      )
+      phase = 'fence'
+      if (ns !== this.env.PythonSourceAnalysisJobs) throw new Error('namespace identity changed')
+      phase = 'sql'
+      this.sourceStore.read()
+      phase = 'alarm'
+      await this.ctx.storage.setAlarm(open.expiresAt)
+      return {
+        status: 503,
+        bodyJson: JSON.stringify({
+          diagnostic: phase,
+          reason: 'preflight passed but admission failed',
+        }),
+      }
+    } catch (error) {
+      return { status: 503, bodyJson: JSON.stringify({ diagnostic: phase, reason: String(error) }) }
     }
   }
   private optionsJson = ''

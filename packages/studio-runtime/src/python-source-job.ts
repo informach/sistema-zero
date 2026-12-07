@@ -163,7 +163,14 @@ export class PythonSourceAnalysisJob extends DurableObject<Env> {
         this.destruction = undefined
         throw error
       })
-    await awaitWithSignal(() => this.destruction!, AbortSignal.timeout(limits.cleanupMs))
+    const attempt = this.destruction
+    try {
+      await awaitWithSignal(() => attempt, AbortSignal.timeout(limits.cleanupMs))
+    } catch (error) {
+      // A lost RPC response must not pin every later alarm to the same promise.
+      if (this.destruction === attempt) this.destruction = undefined
+      throw error
+    }
   }
 
   async open(raw: unknown): Promise<PythonSourceJobResponse> {
@@ -239,12 +246,14 @@ export class PythonSourceAnalysisJob extends DurableObject<Env> {
       const state = this.sourceStore.requireState(reference, ['uploading'])
       if (state.configuration !== this.env.STUDIO_PYTHON_DISTRIBUTIONS_SHA256)
         throw new Error('Catálogo privado mudou.')
+      const fence = this.fence(state.configuration!)
       const batch = await this.batch(reference)
       const file = batch.inputs
         .flatMap((input) => studioPythonAnalysisSources(input.snapshot))
         .find((file) => file.sha256 === hash)
       if (!file || bytes.byteLength !== file.byteLength || (await sha256(bytes)) !== hash)
         throw new PythonInputError(400, 'A fonte não pertence ao lote privado.')
+      fence()
       // No await separates this final retirement fence from the immutable write.
       this.sourceStore.putFile(reference, hash, bytes)
       return reply(200, { ok: true, file: { sha256: hash, bytes: bytes.byteLength } })

@@ -62,6 +62,7 @@ export function createPythonSourceStore(storage: PythonSourceStorage) {
   }
   function claim(raw: StudioPythonSourceJobState, batch?: unknown) {
     const state = StudioPythonSourceJobStateSchema.parse(raw)
+    if (state.stateVersion !== 1) throw new Error('A admissão privada exige a versão inicial.')
     const bytes = batch === undefined ? undefined : new TextEncoder().encode(JSON.stringify(batch))
     if (bytes && bytes.byteLength > STUDIO_PYTHON_SOURCE_ANALYSIS_LIMITS.requestBytes + 1024)
       throw new PythonInputError(413, 'Metadados excessivos na análise privada.')
@@ -215,8 +216,10 @@ export function createPythonSourceStore(storage: PythonSourceStorage) {
     return storage.transactionSync(() => {
       const current = read()
       if (
+        !Number.isSafeInteger(now) ||
         !current ||
         current.stateVersion !== expected.stateVersion ||
+        canonicalJson(current.reference) !== canonicalJson(expected.reference) ||
         !current.cleanupConfirmed ||
         now < current.reference.scope.expiresAt + PYTHON_SOURCE_SERVICE_LIMITS.retentionMs
       )
