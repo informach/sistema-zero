@@ -126,6 +126,14 @@ describe('Guarda dos template literals do gk (Jogo 2D Avançado)', () => {
           'gameKitVisualEffectsRuntime',
           'gameRuntimeDomains',
           'towerDefenseRuntime',
+          // Ganchos da variante Multiplayer: vazios no motor individual (multiplayerHost.test.ts).
+          'mpEngineDeclarations',
+          'mpCharacterCreated',
+          'mpEntityVisible',
+          'mpFramePrepare',
+          'mpFramePaint',
+          'mpFramePaintHud',
+          'nativeHost',
         ]),
       ),
     ).toEqual([])

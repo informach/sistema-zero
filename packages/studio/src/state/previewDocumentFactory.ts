@@ -64,20 +64,44 @@ export interface PreviewSlot<Value> {
   /** A prévia montada entrega o valor; a devolução o retira. */
   register(value: Value): () => void
   get(): Value | null
+  /**
+   * Avisa a cada troca do valor. A prévia registra uma fábrica nova quando os materiais do
+   * documento ficam prontos; o laboratório espera por esse aviso em vez de desistir.
+   */
+  subscribe(listener: () => void): () => void
 }
 
 export function createPreviewSlot<Value>(): PreviewSlot<Value> {
   let current: Value | null = null
+  const listeners = new Set<() => void>()
+  function notify() {
+    for (const listener of [...listeners]) {
+      try {
+        listener()
+      } catch (error) {
+        console.error('[preview] um observador da prévia falhou', error)
+      }
+    }
+  }
   return {
     register(value) {
       current = value
+      notify()
       return () => {
         // Uma prévia nova (o largo virando estreito remonta os painéis) pode ter registrado antes
         // de a antiga sair: a saída da antiga não derruba a nova.
-        if (current === value) current = null
+        if (current !== value) return
+        current = null
+        notify()
       }
     },
     get: () => current,
+    subscribe(listener) {
+      listeners.add(listener)
+      return () => {
+        listeners.delete(listener)
+      }
+    },
   }
 }
 

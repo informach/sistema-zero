@@ -56,6 +56,7 @@ import { loadGameStorage, writeGameStorage } from '../../state/gameStorage'
 import { useHighlightStoreApi } from '../../state/highlightStore'
 import { previewErrorLocation, useLogsStore } from '../../state/logsStore'
 import type { PreviewDocumentFactory } from '../../state/previewDocumentFactory'
+import { projectSourceKey } from '../../state/projectSourceKey'
 import { useProjectStore, useProjectStoreApi } from '../../state/projectStore'
 import { type ProRunActions, type ProRunState, useProRunApi } from '../../state/proRun'
 import {
@@ -1019,14 +1020,20 @@ export function PreviewIframe(): JSX.Element {
       const project = prepared.project
       if (!project) return { unavailable: prepared.failed ? 'unsaved' : 'loading' }
       if (multiplayer && lifetime) {
-        const { buildSavedGame2dMultiplayerDocument } = await import(
+        const { buildSavedMultiplayerDocument } = await import(
           '../../runtime/javascript/multiplayerDocument'
         )
-        return buildSavedGame2dMultiplayerDocument(
+        // A gravação que acabou de acontecer troca o objeto da store (a data muda) sem mudar o
+        // que roda: a partida só fica velha quando as fontes ou o projeto aberto mudam.
+        const sources = projectSourceKey(project)
+        return buildSavedMultiplayerDocument(
           project,
           request,
           lifetime.controller.signal,
-          () => projectStore.getState().project === project,
+          () => {
+            const open = projectStore.getState().project
+            return open === project || (open !== null && projectSourceKey(open) === sources)
+          },
           previewSecurity,
         )
       }

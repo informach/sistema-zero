@@ -10,20 +10,26 @@ import { expect, type Page, test } from '@playwright/test'
  */
 const repo = fileURLToPath(new URL('../../../', import.meta.url))
 let project = ''
+let advancedProject = ''
+
+const fixture = (name: string) =>
+  execFileSync('bun', ['--no-env-file', `packages/studio/e2e/fixtures/${name}/project.ts`], {
+    cwd: repo,
+    encoding: 'utf8',
+    windowsHide: true,
+    maxBuffer: 8 * 1024 * 1024,
+  })
 
 test.beforeAll(() => {
-  project = execFileSync(
-    'bun',
-    ['--no-env-file', 'packages/studio/e2e/fixtures/multiplayer-editor-lab/project.ts'],
-    { cwd: repo, encoding: 'utf8', windowsHide: true, maxBuffer: 8 * 1024 * 1024 },
-  )
+  project = fixture('multiplayer-editor-lab')
+  advancedProject = fixture('multiplayer-editor-lab-advanced')
 })
 
-async function importProject(page: Page) {
+async function importProject(page: Page, source = project) {
   await page.locator('input[name="project-import-file"]').setInputFiles({
     name: 'coleta.szproject.json',
     mimeType: 'application/json',
-    buffer: Buffer.from(project),
+    buffer: Buffer.from(source),
   })
   await expect(page).toHaveURL(/\/editor\//, { timeout: 30_000 })
 }
@@ -77,4 +83,40 @@ test('sem a liberação do host, o aluno não vê a aba das quatro telas', async
   // O projeto que já declara o Multiplayer abre como antes; só a aba do laboratório não existe.
   await expect(page.getByRole('tab', { name: 'Problemas' })).toBeVisible()
   await expect(page.getByRole('tab', { name: 'Quatro jogadores' })).toHaveCount(0)
+})
+
+test('Jogo 2D Avançado: o personagem da criança vira o jogador nas quatro telas', async ({
+  page,
+}) => {
+  test.setTimeout(180_000)
+  await page.setViewportSize({ width: 1440, height: 1000 })
+  await page.goto('/?multiplayer-lab=1')
+  await importProject(page, advancedProject)
+  await page.getByRole('tab', { name: 'Quatro jogadores' }).click()
+  await page.getByRole('button', { name: 'Abrir as quatro telas' }).click()
+  await expect(phase(page)).toHaveAttribute('data-phase', 'playing', { timeout: 90_000 })
+  for (const slot of [1, 2, 3, 4]) {
+    const body = page.frameLocator(`iframe[data-player="${slot}"]`).locator('body')
+    await expect(body).toHaveAttribute('data-partida', 'pronta', { timeout: 30_000 })
+    await expect(body).toHaveAttribute('data-vinculo', 'ok')
+  }
+
+  const element = await page.locator('iframe[data-player="1"]').elementHandle()
+  const frame = await element?.contentFrame()
+  if (!frame) throw new Error('A tela do Jogador 1 não abriu.')
+  const heroX = () => frame.evaluate(() => (window as unknown as { heroi: { x: number } }).heroi.x)
+  const before = await heroX()
+  // A escrita local da criança no personagem vinculado não move nada: a partida decide.
+  await frame.evaluate(() => {
+    ;(window as unknown as { heroi: { x: number } }).heroi.x = -500
+  })
+  expect(await heroX()).toBe(before)
+  // O teclado vira entrada da partida; o kernel move e a pose volta ao personagem nativo.
+  await page.locator('iframe[data-player="1"]').click()
+  await page.keyboard.down('ArrowRight')
+  await expect.poll(heroX, { timeout: 15_000 }).toBeGreaterThan(before)
+  await page.keyboard.up('ArrowRight')
+
+  await page.getByRole('button', { name: 'Encerrar' }).click()
+  await expect(page.locator('iframe[data-player]')).toHaveCount(0)
 })
