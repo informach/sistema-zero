@@ -127,11 +127,11 @@ em10 arquivos de código, sem ajustes/avisos e diff sem whitespace.
 
 ### Próxima sequência técnica
 
-1. Conectar o provedor/serviço Python qualificado ao julgamento após completar namespace/imports;
-   acrescentar os leitores concretos dos demais destinos. Conservar as conferências de autoridade,
-   revisão, ator, compilador e identidade original dos snapshots.
-2. Completar namespace/imports próprios e aliases/fluxo de valores; conceitos em escopos locais
+1. Completar namespace/imports próprios e aliases/fluxo de valores; conceitos em escopos locais
    continuam explicitamente pendentes em JS/Python. Não inferir equivalência por semelhança de nome.
+2. Conectar o provedor/serviço Python qualificado ao julgamento e acrescentar os leitores concretos
+   dos demais destinos. Conservar as conferências de autoridade, revisão, ator, compilador e
+   identidade original dos snapshots.
 3. Coordenar análise, resolução dos papéis, preparação dos cenários e execução real. O atestado
    deve evitar a inspeção fria redundante SOMENTE quando confirmado pelo coordenador atual;
    não fabricar um relatório que pareça ter sido produzido pelo SDK antigo.
