@@ -12,6 +12,7 @@ on:
       - packages/studio/scripts/python/verify-python-namespace.py
       - packages/studio/scripts/python/verify-python-namespace-projects.py
       - packages/studio/scripts/verify-python-namespace-projects.ts
+      - packages/studio/scripts/python-namespace-typecheck.tsconfig.json
       - packages/core/src/studio/python-symbol-roles*
       - packages/studio/scripts/verify-python-structure.ts
       - scripts/ci/verify-inspection-bind-mount.mjs
@@ -50,6 +51,7 @@ jobs:
       - run: node scripts/ci/verify-inspection-bind-mount.mjs
       - run: bun install --frozen-lockfile
       - run: node --max-old-space-size=8192 packages/studio/node_modules/typescript/bin/tsc --noEmit -p packages/core/tsconfig.json
+      - run: node --max-old-space-size=8192 packages/studio/node_modules/typescript/bin/tsc --noEmit -p packages/studio/scripts/python-namespace-typecheck.tsconfig.json
       - run: python -I -B packages/studio/scripts/python/verify-semantic-bindings.py
       - run: bun --no-env-file packages/studio/scripts/verify-python-bindings.ts python-bindings-fixtures.json
       - run: python -I -B packages/studio/scripts/python/verify-python-namespace.py

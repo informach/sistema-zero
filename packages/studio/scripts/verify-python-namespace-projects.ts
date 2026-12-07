@@ -68,6 +68,9 @@ const schema = z.array(
       .optional(),
   }),
 )
+type NativeObservation = NonNullable<
+  z.infer<typeof schema>[number]['observations']
+>['results'][number]
 const source = process.argv[2]
 assert(source, 'Usage: verify-python-namespace-projects.ts <native-project-fixtures.json>')
 const cases = schema.parse(JSON.parse(await readFile(source, 'utf8')))
@@ -102,7 +105,7 @@ for (const fixture of cases) {
     }
     const target = project.lookup(probe)
     assert.equal(target.status, probe.status, fixture.id)
-    const actual = fixture.observations.results[index]
+    const actual: NativeObservation | undefined = fixture.observations.results[index]
     assert(actual, fixture.id)
     if (target.status === 'missing-declaration') {
       assert.equal(actual.found, false, fixture.id)
@@ -157,21 +160,28 @@ for (const fixture of cases) {
         assert(isExecutionJson(value))
         return value
       })
-      const rule: SectionExecutionRule = args
-        ? {
-            type: 'functionReturns',
-            name: target.storage.name,
-            cases: [{ args, expected: answer }],
-          }
-        : {
-            type: 'behavior',
-            steps: [],
-            expect: {
-              target: { kind: 'value', path: probe.path.join('.') },
-              compare: 'equals',
-              value: answer,
-            },
-          }
+      let rule: SectionExecutionRule
+      if (args) {
+        rule = {
+          type: 'functionReturns',
+          name: target.storage.name,
+          cases: [{ args, expected: answer }],
+        }
+      } else {
+        assert(
+          typeof answer === 'string' || typeof answer === 'number' || typeof answer === 'boolean',
+          'Behavior fixtures require a scalar answer; JSON functions use functionReturns.',
+        )
+        rule = {
+          type: 'behavior',
+          steps: [],
+          expect: {
+            target: { kind: 'value', path: probe.path.join('.') },
+            compare: 'equals',
+            value: answer,
+          },
+        }
+      }
       const verdict = judgeExecutionObservation(
         rule,
         args
