@@ -1,0 +1,455 @@
+import { resolve } from 'node:path'
+import type { KernelFrame, MultiplayerErrorCode, PublicState } from '@sistemazero/core/multiplayer'
+import { MULTIPLAYER_ERRORS, parsePublicStateShape } from '@sistemazero/core/multiplayer'
+import {
+  type RoomKernel,
+  RoomKernelError,
+  type RoomKernelFactory,
+  type RoomKernelOpen,
+  type RoomKernelStep,
+} from '../../domain/ports/room-kernel.port'
+import {
+  encodeFrame,
+  FrameReader,
+  IPC_VERSION,
+  type KernelReply,
+  KernelReplySchema,
+  type KernelRequest,
+  MAX_REPLY_FRAME_BYTES,
+  MAX_REQUEST_FRAME_BYTES,
+  MAX_ROOMS_PER_PROCESS,
+  OpenResultSchema,
+  StepResultSchema,
+} from './ipc-protocol'
+import { exceedsWorkBudget, KERNEL_CONTROL_DEADLINE_MS, KERNEL_SETUP_DEADLINE_MS } from './watchdog'
+
+const DEFAULT_ENTRY = resolve(import.meta.dir, 'kernel-process.ts')
+const STDERR_TAIL_BYTES = 2048
+
+export type KernelPoolEvent =
+  | { type: 'process-started'; process: number }
+  | { type: 'process-lost'; process: number; reason: 'hung' | 'exited' | 'protocol' }
+  | { type: 'work-exceeded'; room: string; setupMs: number; stepMs: number }
+
+export interface KernelPoolOptions {
+  kernelPath: string
+  kernelHash: string
+  /** Só testes trocam o programa do processo (por exemplo, um kernel que trava de propósito). */
+  entry?: string
+  maxRoomsPerProcess?: number
+  maxProcesses?: number
+  onEvent?: (event: KernelPoolEvent) => void
+}
+
+/**
+ * Ambiente do processo do kernel: nenhuma variável do serviço (banco, token, segredo) passa para
+ * ele. No Windows ficam só as do sistema que o runtime exige para iniciar.
+ */
+export function kernelProcessEnvironment(
+  source: Record<string, string | undefined> = process.env,
+): Record<string, string> {
+  const env: Record<string, string> = { NODE_ENV: 'production' }
+  if (process.platform === 'win32')
+    for (const name of ['SystemRoot', 'WINDIR'])
+      if (source[name]) env[name] = source[name] as string
+  return env
+}
+
+interface Pending {
+  request: KernelRequest
+  resolve: (reply: KernelReply) => void
+  reject: (error: RoomKernelError) => void
+}
+
+const knownCode = (code: string): MultiplayerErrorCode =>
+  code in MULTIPLAYER_ERRORS ? (code as MultiplayerErrorCode) : 'SERVICE_UNAVAILABLE'
+
+const encoder = new TextEncoder()
+
+/** Um processo do kernel: um pedido em voo por vez, com o prazo de parede contado do envio. */
+class KernelProcess {
+  readonly rooms = new Set<string>()
+  #queue: Pending[] = []
+  #active: (Pending & { timer: ReturnType<typeof setTimeout> }) | null = null
+  #seq = 0
+  #lost = false
+  #stderr = ''
+  readonly #child: ReturnType<typeof Bun.spawn>
+  readonly #lostListeners = new Set<(code: MultiplayerErrorCode) => void>()
+
+  constructor(
+    readonly id: number,
+    options: KernelPoolOptions,
+    private readonly onLost: (reason: 'hung' | 'exited' | 'protocol') => void,
+  ) {
+    this.#child = Bun.spawn(
+      [
+        process.execPath,
+        '--no-env-file',
+        options.entry ?? DEFAULT_ENTRY,
+        options.kernelPath,
+        options.kernelHash,
+      ],
+      {
+        stdin: 'pipe',
+        stdout: 'pipe',
+        stderr: 'pipe',
+        env: kernelProcessEnvironment(),
+      },
+    )
+    void this.#read()
+    void this.#drainStderr()
+    void this.#child.exited.then(() => this.#lose('exited'))
+  }
+
+  get lost(): boolean {
+    return this.#lost
+  }
+  get inFlight(): number {
+    return (this.#active ? 1 : 0) + this.#queue.length
+  }
+
+  onRoomLost(listener: (code: MultiplayerErrorCode) => void): () => void {
+    this.#lostListeners.add(listener)
+    return () => this.#lostListeners.delete(listener)
+  }
+
+  request(input: Omit<KernelRequest, 'v' | 'seq'>): Promise<KernelReply> {
+    if (this.#lost) return Promise.reject(new RoomKernelError('SERVICE_UNAVAILABLE'))
+    this.#seq = (this.#seq + 1) % 0x1_0000_0000
+    const request = { v: IPC_VERSION, seq: this.#seq, ...input } as KernelRequest
+    return new Promise<KernelReply>((resolvePending, rejectPending) => {
+      this.#queue.push({ request, resolve: resolvePending, reject: rejectPending })
+      this.#dispatch()
+    })
+  }
+
+  #dispatch() {
+    if (this.#active || this.#lost) return
+    const next = this.#queue.shift()
+    if (!next) return
+    let frame: Uint8Array
+    try {
+      frame = encodeFrame(next.request, MAX_REQUEST_FRAME_BYTES)
+    } catch {
+      next.reject(new RoomKernelError('RULES_BUDGET_EXCEEDED'))
+      this.#dispatch()
+      return
+    }
+    const deadline =
+      next.request.op === 'step' ? KERNEL_CONTROL_DEADLINE_MS : KERNEL_SETUP_DEADLINE_MS
+    const timer = setTimeout(() => this.#lose('hung'), deadline)
+    this.#active = { ...next, timer }
+    const stdin = this.#child.stdin as import('bun').FileSink
+    stdin.write(frame)
+    stdin.flush()
+  }
+
+  async #read() {
+    const reader = new FrameReader(MAX_REPLY_FRAME_BYTES)
+    try {
+      for await (const chunk of this.#child.stdout as ReadableStream<Uint8Array>) {
+        for (const frame of reader.push(chunk)) this.#settle(frame)
+      }
+    } catch {
+      this.#lose('protocol')
+    }
+  }
+
+  async #drainStderr() {
+    try {
+      for await (const chunk of this.#child.stderr as ReadableStream<Uint8Array>) {
+        this.#stderr = (this.#stderr + new TextDecoder().decode(chunk)).slice(-STDERR_TAIL_BYTES)
+      }
+    } catch {
+      /* o processo saiu */
+    }
+  }
+
+  #settle(frame: unknown) {
+    const parsed = KernelReplySchema.safeParse(frame)
+    const active = this.#active
+    if (
+      !parsed.success ||
+      !active ||
+      parsed.data.seq !== active.request.seq ||
+      parsed.data.room !== active.request.room ||
+      parsed.data.generation !== active.request.generation
+    ) {
+      // Resposta sem pedido em voo, de outra sala ou de outra geração: o processo saiu do trilho.
+      this.#lose('protocol')
+      return
+    }
+    clearTimeout(active.timer)
+    this.#active = null
+    active.resolve(parsed.data)
+    this.#dispatch()
+  }
+
+  #lose(reason: 'hung' | 'exited' | 'protocol') {
+    if (this.#lost) return
+    this.#lost = true
+    try {
+      this.#child.kill('SIGKILL')
+    } catch {
+      /* já saiu */
+    }
+    const active = this.#active
+    this.#active = null
+    if (active) {
+      clearTimeout(active.timer)
+      // Só a chamada travada leva o código do orçamento; as outras perdem o processo.
+      active.reject(
+        new RoomKernelError(reason === 'hung' ? 'RUNTIME_BUDGET_EXCEEDED' : 'SERVICE_UNAVAILABLE'),
+      )
+    }
+    for (const pending of this.#queue.splice(0))
+      pending.reject(new RoomKernelError('SERVICE_UNAVAILABLE'))
+    for (const listener of [...this.#lostListeners]) listener('SERVICE_UNAVAILABLE')
+    this.#lostListeners.clear()
+    this.onLost(reason)
+  }
+
+  kill() {
+    this.#lose('exited')
+  }
+
+  get stderrTail(): string {
+    return this.#stderr
+  }
+  get exited(): Promise<number> {
+    return this.#child.exited
+  }
+}
+
+/** A rodada de uma sala no processo dela: uma chamada por vez, nunca reentrante. */
+class PooledKernel implements RoomKernel {
+  #busy = false
+  #closed = false
+  #state: PublicState
+
+  constructor(
+    private readonly owner: KernelProcess,
+    private readonly room: string,
+    private readonly generation: number,
+    state: PublicState,
+    private readonly onEvent: KernelPoolOptions['onEvent'],
+    private readonly release: () => void,
+  ) {
+    this.#state = state
+  }
+
+  get state(): PublicState {
+    return structuredClone(this.#state)
+  }
+
+  async #call(op: 'step' | 'dispose', payload: object): Promise<KernelReply> {
+    if (this.#closed) throw new RoomKernelError('STALE_GENERATION')
+    if (this.#busy) throw new RoomKernelError('RUNTIME_BUDGET_EXCEEDED')
+    this.#busy = true
+    try {
+      return await this.owner.request({
+        room: this.room,
+        generation: this.generation,
+        op,
+        payload,
+      } as Omit<KernelRequest, 'v' | 'seq'>)
+    } finally {
+      this.#busy = false
+    }
+  }
+
+  async step(frame: KernelFrame): Promise<RoomKernelStep> {
+    let reply: KernelReply
+    try {
+      reply = await this.#call('step', { frame })
+    } catch (error) {
+      this.#retire()
+      throw error instanceof RoomKernelError ? error : new RoomKernelError('SERVICE_UNAVAILABLE')
+    }
+    if (exceedsWorkBudget(reply.work)) {
+      this.onEvent?.({ type: 'work-exceeded', room: this.room, ...reply.work })
+      await this.dispose()
+      throw new RoomKernelError('RUNTIME_BUDGET_EXCEEDED')
+    }
+    if (!reply.ok) {
+      // O processo ainda pode guardar a sessão (frame recusado): ela sai junto com a sala.
+      await this.dispose()
+      throw new RoomKernelError(knownCode(reply.code))
+    }
+    const result = StepResultSchema.safeParse(reply.result)
+    if (!result.success) {
+      await this.dispose()
+      throw new RoomKernelError('PROTOCOL_MISMATCH')
+    }
+    const wire = result.data
+    const state = parsePublicStateShape(JSON.parse(wire.publicState))
+    if (!state.ok) {
+      await this.dispose()
+      throw new RoomKernelError('PROTOCOL_MISMATCH')
+    }
+    this.#state = state.value
+    return {
+      tick: wire.tick,
+      publicState: encoder.encode(wire.publicState),
+      privateStates: new Map(
+        wire.privateStates.map(([slot, json]) => [slot as 1 | 2 | 3 | 4, encoder.encode(json)]),
+      ),
+      effects: wire.effects as RoomKernelStep['effects'],
+      outcomes: wire.outcomes as RoomKernelStep['outcomes'],
+      eventOutcomes: wire.eventOutcomes as RoomKernelStep['eventOutcomes'],
+      diagnostics: wire.diagnostics as RoomKernelStep['diagnostics'],
+      publicHash: wire.publicHash,
+    }
+  }
+
+  #retire() {
+    if (this.#closed) return
+    this.#closed = true
+    this.release()
+  }
+
+  async dispose(): Promise<void> {
+    if (this.#closed) return
+    try {
+      if (!this.owner.lost) await this.#call('dispose', {})
+    } catch {
+      /* o processo perdido já levou a sala junto */
+    } finally {
+      this.#retire()
+    }
+  }
+}
+
+/**
+ * Pool de processos do kernel (MP-18): no máximo oito salas por processo, afinidade (a sala fica
+ * no processo onde abriu) e uma chamada em voo por sala. A thread do Colyseus nunca roda WASM.
+ * Processo travado é morto: a sala travada acaba por orçamento, as outras do mesmo processo
+ * perdem o processo, e resposta tardia não existe (o processo não volta).
+ */
+export class KernelProcessPool {
+  readonly kernelHash: string
+  #processes: KernelProcess[] = []
+  #nextId = 1
+  #disposed = false
+  readonly #maxRooms: number
+  readonly #maxProcesses: number
+
+  constructor(private readonly options: KernelPoolOptions) {
+    this.kernelHash = options.kernelHash
+    this.#maxRooms = Math.min(
+      options.maxRoomsPerProcess ?? MAX_ROOMS_PER_PROCESS,
+      MAX_ROOMS_PER_PROCESS,
+    )
+    this.#maxProcesses = options.maxProcesses ?? 4
+  }
+
+  #pick(): KernelProcess {
+    const open = this.#processes.filter((item) => !item.lost)
+    const candidate = open
+      .filter((item) => item.rooms.size < this.#maxRooms)
+      .sort((a, b) => a.rooms.size - b.rooms.size)[0]
+    if (candidate) return candidate
+    if (open.length >= this.#maxProcesses) throw new RoomKernelError('CAPACITY_REACHED')
+    const id = this.#nextId++
+    const started = new KernelProcess(id, this.options, (reason) => {
+      this.#processes = this.#processes.filter((item) => item !== started)
+      this.options.onEvent?.({ type: 'process-lost', process: id, reason })
+    })
+    this.#processes.push(started)
+    this.options.onEvent?.({ type: 'process-started', process: id })
+    return started
+  }
+
+  /** A fábrica de rodadas de uma sala, presa à geração dela. */
+  forRoom(input: { roomId: string; generation: number }): RoomKernelFactory & {
+    onLost(listener: (code: MultiplayerErrorCode) => void): () => void
+  } {
+    let round = 0
+    const lostListeners = new Set<(code: MultiplayerErrorCode) => void>()
+    const pool = this
+    return {
+      kernelHash: this.kernelHash,
+      onLost(listener) {
+        lostListeners.add(listener)
+        return () => lostListeners.delete(listener)
+      },
+      async open(open: RoomKernelOpen): Promise<RoomKernel> {
+        if (pool.#disposed) throw new RoomKernelError('SERVICE_UNAVAILABLE')
+        round++
+        const room = `${input.roomId.toLowerCase()}:${round}`
+        const owner = pool.#pick()
+        owner.rooms.add(room)
+        const stopListening = owner.onRoomLost((code) => {
+          for (const listener of [...lostListeners]) listener(code)
+        })
+        const release = () => {
+          owner.rooms.delete(room)
+          stopListening()
+        }
+        let reply: KernelReply
+        try {
+          reply = await owner.request({
+            room,
+            generation: input.generation,
+            op: 'open',
+            payload: {
+              rules: open.rules,
+              kernelHash: pool.kernelHash,
+              seed: open.seed,
+              simulationId: open.simulationId,
+              players: [...open.players],
+              hostSlot: open.hostSlot,
+            },
+          })
+        } catch (error) {
+          release()
+          throw error
+        }
+        const parsed = reply.ok ? OpenResultSchema.safeParse(reply.result) : null
+        const state = parsed?.success
+          ? parsePublicStateShape(JSON.parse(parsed.data.publicState))
+          : null
+        if (!reply.ok || !state?.ok || exceedsWorkBudget(reply.work)) {
+          if (reply.ok)
+            await owner
+              .request({ room, generation: input.generation, op: 'dispose', payload: {} })
+              .catch(() => undefined)
+          release()
+          throw new RoomKernelError(
+            !reply.ok
+              ? knownCode(reply.code)
+              : exceedsWorkBudget(reply.work)
+                ? 'RUNTIME_BUDGET_EXCEEDED'
+                : 'PROTOCOL_MISMATCH',
+          )
+        }
+        return new PooledKernel(
+          owner,
+          room,
+          input.generation,
+          state.value,
+          pool.options.onEvent,
+          release,
+        )
+      },
+    }
+  }
+
+  stats() {
+    return {
+      processes: this.#processes.filter((item) => !item.lost).length,
+      rooms: this.#processes.reduce((total, item) => total + item.rooms.size, 0),
+      roomsPerProcess: this.#processes.map((item) => item.rooms.size),
+      inFlight: this.#processes.reduce((total, item) => total + item.inFlight, 0),
+    }
+  }
+
+  async dispose(): Promise<void> {
+    this.#disposed = true
+    const processes = this.#processes
+    this.#processes = []
+    for (const item of processes) item.kill()
+    await Promise.all(processes.map((item) => item.exited.catch(() => 0)))
+  }
+}
