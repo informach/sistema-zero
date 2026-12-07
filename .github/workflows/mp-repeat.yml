@@ -1,0 +1,66 @@
+name: Multiplayer — e2e repetido sem nova tentativa (somente QA)
+
+on:
+  push:
+    branches: ['qa/multiplayer-etapa3-4-d*']
+
+jobs:
+  multiplayer-kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - uses: actions/cache@v4
+        id: kernel-cache
+        with:
+          path: |
+            .cache/multiplayer-sim/multiplayer_sim.wasm
+            .cache/multiplayer-sim/build-report.json
+          key: multiplayer-kernel-v1-${{ runner.os }}-${{ hashFiles('packages/multiplayer-sim/native/src/**', 'packages/multiplayer-sim/native/Cargo.toml', 'packages/multiplayer-sim/native/Cargo.lock', 'packages/multiplayer-sim/rust-toolchain.toml', 'packages/multiplayer-sim/Dockerfile.toolchain', 'packages/multiplayer-sim/scripts/build.ts', 'packages/multiplayer-sim/scripts/build-container.ts', 'packages/multiplayer/compatibility.lock.json') }}
+      - if: steps.kernel-cache.outputs.cache-hit != 'true'
+        run: bun --no-env-file run --cwd packages/multiplayer-sim verify:reproducibility
+      - run: |
+          bun --no-env-file scripts/multiplayer/qualified-kernel.ts
+          bun --no-env-file scripts/multiplayer/committed-kernel.ts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: multiplayer-kernel-${{ github.sha }}
+          path: |
+            .cache/multiplayer-sim/multiplayer_sim.wasm
+            .cache/multiplayer-sim/build-report.json
+          include-hidden-files: true
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 3
+
+  repeat-chromium:
+    needs: [multiplayer-kernel]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - run: bun install --frozen-lockfile
+      - working-directory: packages/studio
+        run: bunx playwright install --with-deps chromium
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts --no-audit --no-fund --prefix packages/studio-runtime/runtime
+      - uses: actions/download-artifact@v4
+        with:
+          name: multiplayer-kernel-${{ github.sha }}
+          path: .cache/multiplayer-sim
+      - run: bun --no-env-file scripts/multiplayer/qualified-kernel.ts
+      - name: O spec da MP-37 oito vezes no Chromium, sem nova tentativa
+        working-directory: packages/studio
+        run: bunx playwright test e2e/multiplayer-adapter-game3d-advanced.spec.ts --project=chromium --repeat-each=8 --retries=0 --workers=1
