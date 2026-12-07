@@ -64,8 +64,10 @@
   transação só de leitura e sem trava. As mesmas recusas da purga, pelas mesmas funções:
   `assertLegacyPurgeHasNoCanonicalLearners` com `readLegacyPurgeOwnersOn` (409),
   `assertLegacyCreationErasureOwnerLimit` (o erro sem código, 500) e a fonte de recados fora do
-  `legacy` (`assertLegacyConversationPurgeAllowed`, a regra do gatilho, 503). O Admin chama antes de
-  bloquear a conta no Auth. Detalhes: README da Escola, "Virada, lote V3b: exclusão sem trava".
+  `legacy` (`assertLegacyConversationPurgeAllowed`, espelho do gatilho
+  `guard_legacy_conversation_source`, 503; a paridade fica no teste de banco). O Admin chama depois
+  da conferência do Auth (`deletion/eligibility`, com os perfis que o `prepare` capturaria) e antes
+  de bloquear a conta. Detalhes: README da Escola, "Virada, lote V3b: exclusão sem trava".
 - **Os crons de retirada** (Pinta causal e Estúdio selado: claim, complete e fail) param quietos
   fora do `legacy` (`withLegacyCreationRetirement`), como a compactação das lápides: `null` ou
   `false`, nada arrendado nem apagado. `DrizzleCreationCleanupRepository.claimDue` lê o modo antes,

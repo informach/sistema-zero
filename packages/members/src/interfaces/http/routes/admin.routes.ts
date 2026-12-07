@@ -388,13 +388,10 @@ export function adminRoutes(deps: AdminRoutesDeps) {
         },
         { body: ManageEntitlementBody, params: IdParams },
       )
-      // Purga TODOS os dados do aluno (exclusão de usuário pelo painel). DESTRUTIVA:
-      // o gateway restringe a `superadmin`. `?profileIds=<csv>` cobre os perfis kids
-      // (dados keyados no id do perfil + na conta). 5 segmentos — não colide com
-      // `/members/admin/members/:userId`. Idempotente (DELETEs).
-      // Virada, lote V3b ("exclusão sem trava"): as recusas da purga acima, só lendo e sem trava.
-      // O Admin chama ANTES de bloquear a conta no Auth: a recusa volta igual (o mesmo status e
-      // código) e nada é bloqueado ou apagado. 6 segmentos; `?profileIds=` como a purga.
+      // Virada, lote V3b ("exclusão sem trava"): as recusas da purga abaixo, só lendo e sem trava.
+      // O Admin chama depois da conferência do Auth e ANTES de bloquear a conta, com os perfis que
+      // o Auth capturaria: a recusa volta igual (o mesmo status e código) e nada é bloqueado ou
+      // apagado. 6 segmentos; `?profileIds=` como a purga.
       .get(
         '/users/:id/data/deletion-preflight',
         async ({ params, query, headers }) => {
@@ -407,6 +404,10 @@ export function adminRoutes(deps: AdminRoutesDeps) {
         },
         { params: IdParams, query: MemberDetailQuery },
       )
+      // Purga TODOS os dados do aluno (exclusão de usuário pelo painel). DESTRUTIVA:
+      // o gateway restringe a `superadmin`. `?profileIds=<csv>` cobre os perfis kids
+      // (dados keyados no id do perfil + na conta). 5 segmentos — não colide com
+      // `/members/admin/members/:userId`. Idempotente (DELETEs).
       .delete(
         '/users/:id/data',
         async ({ params, query, headers, set }) => {

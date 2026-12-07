@@ -36,14 +36,6 @@ export async function readLegacyCreationOwners(
 }
 
 /**
- * Virada, lote V2: grava (ou repete) a intenção de apagamento V1 da purga da conta NESTA
- * transação. Fora do `legacy`, o gatilho 0219 (por comando) só deixa passar um DELETE V1 com uma
- * intenção da transação atual, e o gatilho por linha da custom `legacy_creation_erasure_guard` só
- * aceita a linha que ela cobre (`account_id` da conta ou `user_id` entre os `user_ids`). A mesma
- * operação (a segunda purga, depois do prazo) reaproveita a linha com a transação nova e os ids
- * desta chamada. Só SQL; quem chama já segura as travas da conta.
- */
-/**
  * O teto da intenção da purga: a conta mais os donos, sem repetição. Lote V3b: a mesma régua que a
  * gravação da intenção usa e que a conferência prévia da exclusão chama (sem cópia). Devolve os
  * ids normalizados e ordenados.
@@ -61,6 +53,14 @@ export function assertLegacyCreationErasureOwnerLimit(
   return { accountId, userIds }
 }
 
+/**
+ * Virada, lote V2: grava (ou repete) a intenção de apagamento V1 da purga da conta NESTA
+ * transação. Fora do `legacy`, o gatilho 0219 (por comando) só deixa passar um DELETE V1 com uma
+ * intenção da transação atual, e o gatilho por linha da custom `legacy_creation_erasure_guard` só
+ * aceita a linha que ela cobre (`account_id` da conta ou `user_id` entre os `user_ids`). A mesma
+ * operação (a segunda purga, depois do prazo) reaproveita a linha com a transação nova e os ids
+ * desta chamada. Só SQL; quem chama já segura as travas da conta.
+ */
 export async function recordLegacyCreationErasureIntent(
   tx: Tx,
   input: { operationId: string; accountId: string; userIds: readonly string[]; now: Date },

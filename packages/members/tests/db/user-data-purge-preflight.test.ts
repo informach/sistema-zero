@@ -9,6 +9,7 @@ import { PreflightUserDataPurgeService } from '../../src/application/admin/purge
 import { PurgeUserDataService } from '../../src/application/admin/purge-user-data/purge-user-data.service'
 import { ConversationSourceUnavailableError } from '../../src/domain/conversations/conversation-source-control'
 import { CanonicalAccountRemovalRequiredError } from '../../src/domain/learning/learner-profile.errors'
+import { institutionalProfileProvenance } from '../../src/infrastructure/persistence/drizzle/institutional-profile-provenance'
 import { DrizzleUserDataPurgeRepository } from '../../src/infrastructure/persistence/drizzle/user-data-purge.repository'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
@@ -131,14 +132,65 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect(await counts()).toEqual(before)
     })
 
-    test('fonte de recados sem a linha de controle (simulado; fica por último): as duas recusam com 503', async () => {
-      const account = randomUUID()
+    test('perfil assumido de uma escola (linha canônica sem criador): só a lista de perfis do Auth o mostra, e a conferência recusa como a purga', async () => {
+      const account = randomUUID(),
+        taken = randomUUID()
+      const provenance = {
+        kind: 'institution' as const,
+        institutionId: randomUUID(),
+        registrationId: randomUUID(),
+      }
+      const origin = institutionalProfileProvenance(
+        { kind: 'learner_profile', profileId: taken, creatorAccountSnapshotId: null, provenance },
+        '2026-11-01T12:00:00.123456Z',
+      )
+      await q()`insert into members.canonical_learner_profiles (profile_id,creator_account_snapshot_id,origin_institution_id,origin_registration_id,origin_auth_created_at,institution_origin_sha256,created_at)
+        values (${taken},null,${origin.originInstitutionId},${origin.originRegistrationId},${origin.originAuthCreatedAt},${origin.institutionOriginSha256},now())`
       await v1(randomUUID(), account)
-      await q()`delete from members.conversation_source_controls`
       const before = await counts()
-      expect(await failure(preflight(account))).toBeInstanceOf(ConversationSourceUnavailableError)
-      expect(await failure(purge(account))).toBeInstanceOf(ConversationSourceUnavailableError)
+      // Só pela conta, nada aparece: o perfil não tem a conta como criador nem linha V1.
+      expect(await failure(preflight(account))).toBeNull()
+      // Com a lista do Auth (como o `prepare` capturaria), a recusa aparece antes de qualquer efeito.
+      expect(await failure(preflight(account, [taken]))).toBeInstanceOf(
+        CanonicalAccountRemovalRequiredError,
+      )
+      expect(await counts()).toEqual(before)
+      expect(await failure(purge(account, [taken]))).toBeInstanceOf(
+        CanonicalAccountRemovalRequiredError,
+      )
       expect(await counts()).toEqual(before)
     })
+
+    test('donos demais só com os perfis do Auth: sem a lista passaria, com a lista recusa como a purga', async () => {
+      const account = randomUUID()
+      for (let index = 0; index < 60; index++) await v1(randomUUID(), account)
+      const authOnly = Array.from({ length: 5 }, () => randomUUID())
+      expect(await failure(preflight(account))).toBeNull()
+      const refused = await failure(preflight(account, authOnly))
+      expect((refused as Error)?.message).toBe('Perfis demais na purga das criações.')
+      expect(((await failure(purge(account, authOnly))) as Error)?.message).toBe(
+        'Perfis demais na purga das criações.',
+      )
+    })
+
+    // A regra da fonte de recados espelha o gatilho `guard_legacy_conversation_source`: a paridade
+    // com a purga de verdade em `frozen`, `canonical` e sem a linha. Simulado neste banco
+    // descartável (a chave estrangeira da operação sai); fica por último.
+    for (const mode of ['frozen', 'canonical', 'missing'] as const)
+      test(`fonte de recados ${mode}: a conferência e a purga recusam com o mesmo 503`, async () => {
+        const account = randomUUID()
+        await v1(randomUUID(), account)
+        await q().unsafe(
+          'alter table members.conversation_source_controls drop constraint if exists conversation_source_controls_operation_fk',
+        )
+        if (mode === 'missing') await q()`delete from members.conversation_source_controls`
+        else
+          await q()`update members.conversation_source_controls
+            set mode=${mode}, version=${mode === 'frozen' ? 1 : 2}, operation_id=${randomUUID()}`
+        const before = await counts()
+        expect(await failure(preflight(account))).toBeInstanceOf(ConversationSourceUnavailableError)
+        expect(await failure(purge(account))).toBeInstanceOf(ConversationSourceUnavailableError)
+        expect(await counts()).toEqual(before)
+      })
   },
 )

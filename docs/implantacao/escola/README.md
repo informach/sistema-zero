@@ -5205,45 +5205,61 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
   responsáveis e com `custodyKind` nulo) com uma criança que tem linha canônica, a purga recusava
   com `ACCOUNT_REMOVAL_REQUIRED`. A conta ficava bloqueada, os arquivos sumiam, as linhas do Members
   ficavam e não havia como terminar.
-- **O que mudou.** O primeiro passo da exclusão agora é uma conferência no Members, só lendo e sem
-  trava: `GET /members/admin/users/:id/data/deletion-preflight` (gateway
-  `members-admin-user-purge-preflight`, só superadmin, como a purga). Se a purga recusaria, a
-  resposta volta igual, com o mesmo status e o mesmo código, e nada é bloqueado nem apagado. A tela
-  segue a rota de antes (`ACCOUNT_REMOVAL_REQUIRED` leva à remoção adulta). Falha do Members (5xx ou
-  rede) também para tudo.
-- **As recusas cobertas,** na ordem da purga e pelas mesmas funções (sem cópia):
+- **O que mudou.** Antes de qualquer efeito, duas conferências só de leitura, na ordem em que os
+  efeitos viriam:
+  1. **Auth:** `GET /auth/admin/users/:id/deletion/eligibility` (gateway
+     `auth-admin-user-deletion-eligibility`, só superadmin, como o `prepare`). Responde o que o
+     `prepare` responderia, sem bloquear a conta nem gravar nada: a mesma recusa
+     (`assertLegacyAccountCascadeAllowed`, com o mesmo status e código), o mesmo `completed` (a
+     exclusão já concluída) e a mesma lista de perfis (`readDeletionProfileIds`: a lista já
+     gravada ou todo perfil da conta, arquivados e o perfil assumido de uma escola inclusive). O
+     `prepare` usa as mesmas funções e segue igual. A recusa volta intacta (a tela leva
+     `ACCOUNT_REMOVAL_REQUIRED` à remoção adulta, como antes), e `completed` dá 200, como antes.
+  2. **Members:** `GET /members/admin/users/:id/data/deletion-preflight?profileIds=…`, com a lista do
+     Auth (gateway `members-admin-user-purge-preflight`, só superadmin). Se a purga recusaria, a
+     resposta volta igual, com o mesmo status e código.
+
+  Só então o `prepare` bloqueia a conta, e o resto segue como antes. Falha de qualquer conferência
+  (5xx ou rede) para tudo, sem bloquear nem apagar.
+- **As recusas do Members,** na ordem da purga:
   - perfil canônico na conta: `assertLegacyPurgeHasNoCanonicalLearners`, com os donos da purga
-    (`readLegacyPurgeOwnersOn`: a conta, os perfis pedidos e os donos V1 da conta), 409
-    `ACCOUNT_REMOVAL_REQUIRED`;
+    (`readLegacyPurgeOwnersOn`: a conta, os perfis do Auth e os donos V1 da conta), 409
+    `ACCOUNT_REMOVAL_REQUIRED`. As duas usam as mesmas funções;
   - donos demais para a intenção das criações: `assertLegacyCreationErasureOwnerLimit` (mais de 64),
-    o mesmo erro sem código da purga, 500;
-  - a fonte de recados fora do `legacy`: a purga apaga `teacher_threads`, e o gatilho da fonte
-    recusa. A conferência lê o modo e aplica a mesma regra (`legacyConversationPurgeRefused`), 503
-    `CONVERSATION_SOURCE_UNAVAILABLE`.
-- **A purga não mudou.** Ela chama as mesmas funções de antes, agora extraídas para as duas usarem.
-  O gatilho da fonte de recados segue sendo a recusa dela.
-- **Os perfis da conferência.** Só a conta vai. Nenhuma leitura do Auth devolve os perfis da conta,
-  arquivados inclusive, sem bloquear: `GET /auth/admin/users/:id/profiles` lista só os ativos
-  legados, e a lista completa sai do `deletion/prepare`, que bloqueia. A conta basta para o caso
-  canônico. O Auth só deixa seguir a conta legada (sem família, responsável ou perfil com custódia),
-  e a linha canônica de uma criança dessa conta tem a conta como criador, que a recusa confere. O
-  Members junta os donos V1 da conta.
-- **A corrida que sobra.** Entre a conferência e o `prepare`, algo pode mudar: uma criança grava no
-  caminho nativo e ganha a linha canônica. Aí a recusa da própria purga segue sendo a última defesa,
-  e a conta ainda pode ficar bloqueada, como antes.
+    a mesma função da purga, o mesmo erro sem código, 500;
+  - a fonte de recados fora do `legacy`: a purga apaga `teacher_threads`, e o gatilho SQL
+    `guard_legacy_conversation_source` recusa. A conferência espelha esse gatilho: lê o modo e
+    aplica a mesma regra (`legacyConversationPurgeRefused`), 503 `CONVERSATION_SOURCE_UNAVAILABLE`.
+    A paridade com a purga de verdade em `frozen`, `canonical` e sem a linha está em
+    `tests/db/user-data-purge-preflight.test.ts`.
+- **A purga não mudou.** Ela chama as mesmas funções de antes, agora extraídas para as duas
+  usarem. O gatilho da fonte de recados segue sendo a recusa dela.
+- **A corrida que sobra.** Entre as conferências e o `prepare`, algo pode mudar: uma criança grava
+  no caminho nativo e ganha a linha canônica, ou um perfil novo entra na conta. Aí a recusa da
+  própria purga segue sendo a última defesa, e a conta ainda pode ficar bloqueada, como antes.
+- **A ordem do deploy na staging.** O `deploy-staging` sobe o Members e o Auth primeiro (a barreira
+  do `kids-journey-rollout`) e só depois o resto. O gateway e o Admin sobem juntos, na última onda.
+  Por alguns minutos, o Admin novo pode chamar as rotas novas antes de o gateway conhecê-las: a
+  exclusão responde 404 e fica indisponível nesse intervalo, sem bloquear nem apagar nada.
 - **O que fica para depois.**
   - O caso preso continua sem saída: a família legada com criança canônica não termina a exclusão.
     Precisa do item 2 (as famílias legadas passando ao modelo com responsáveis), da frente Família
     por decisão da Helena, pronto antes da V7.
   - A remoção adulta V2 fica fora deste lote.
   - As contas que já ficaram presas antes deste lote seguem presas.
-- **Testes.** Admin: `user-deletion` (6: a recusa da conferência volta intacta e nada é chamado
-  depois; 5xx, rede ou resposta estranha param tudo; com a conferência liberada, a sequência de
-  antes). Members: `user-data-purge-preflight-routes` (3: os alvos da purga, as recusas com o mesmo
-  status e código, só a equipe administrativa e só GET). Gateway: `route-registry` (a rota nova é GET
-  só do superadmin e não colide com a purga).
-- **No Postgres real:** `user-data-purge-preflight` (5: a família legada pode seguir e a purga segue;
-  a criança canônica é recusada só pela conta, sem gravar, e a purga recusa igual; a conferência não
-  espera as travas da purga; donos demais recusados nos dois; a fonte de recados sem controle recusa
-  nos dois com 503). A purga de antes: `user-data-purge` (4), `legacy-creation-erasure` (10) e, de
-  unidade, `legacy-creation-erasure` (8).
+- **Testes.** Auth: `delete-user` (9, com a conferência: os perfis do `prepare` sem bloquear, o
+  `completed` e os mesmos guards). Admin: `user-deletion` (7: a recusa do Auth volta intacta sem
+  chamar o Members; `completed` dá 200 sem chamar o Members; a recusa do Members, com os perfis do
+  Auth, volta intacta sem chamar o `prepare`; falhas param tudo; a sequência de antes; o `prepare`
+  que ainda recusa). Members: `user-data-purge-preflight-routes` (3). Gateway: `route-registry` (as
+  duas rotas novas são GET só do superadmin e não colidem com o `prepare` nem com a purga).
+- **No Postgres real.**
+  - Auth: `user-deletion-eligibility` (3: os perfis do `prepare`, arquivado inclusive, sem bloquear
+    nem gravar, e o `prepare` igual depois; a recusa do guard igual nos dois, sem mudar nada; a
+    exclusão concluída com o recibo). Também passou `repositories` (14).
+  - Members: `user-data-purge-preflight` (9: a família legada segue; a criança canônica é recusada,
+    sem gravar, e a purga recusa igual; a conferência não espera as travas da purga; donos demais
+    nos dois, também quando só os perfis do Auth passam do teto; o perfil assumido de uma escola,
+    com linha canônica sem criador, só aparece com a lista do Auth e é recusado; a paridade da fonte
+    de recados em `frozen`, `canonical` e sem a linha). A purga de antes: `user-data-purge` (4),
+    `legacy-creation-erasure` (10) e, de unidade, `legacy-creation-erasure` (8).

@@ -126,8 +126,9 @@ export function batchGetProfiles(
  * Exclui um usuário EM CASCATA (limpeza de contas de teste/lixo). Orquestra, via
  * gateway, a purga dos dados do aprendiz ANTES de apagar a identidade — a ordem
  * minimiza o estado órfão e mantém o retry seguro (todos os passos são idempotentes):
- *  0) confere no Members, só lendo, se a purga recusaria (virada, lote V3b): a recusa volta
- *     intacta e nada é bloqueado nem apagado;
+ *  0) confere, só lendo (virada, lote V3b), primeiro no Auth (a recusa e a lista de perfis que o
+ *     passo 1 daria; concluída → 200) e depois no Members com essa lista (a recusa da purga): a
+ *     recusa volta intacta e nada é bloqueado nem apagado;
  *  1) bloqueia a conta no Auth e captura todos os perfis, inclusive arquivados;
  *  2) tenta apagar no R2 os blobs `creations/<conta|perfil>/…` e `cenarios/<conta>/…` (best-effort);
  *  3) purga em members e instala, na mesma transação, a cerca + o job R2 pós-TTL (a recusa
