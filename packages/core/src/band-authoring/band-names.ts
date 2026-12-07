@@ -3,12 +3,12 @@ import {
   AGE_BAND_DEFINITIONS,
   AGE_BANDS,
   type AgeBand,
-} from '@sistemazero/core/age-bands'
-import type { AgeBandsCatalog } from '@sistemazero/core/band-authoring'
-import type { CreatorCapability } from '@sistemazero/core/creator-tools'
+} from '../age-bands'
+import type { CreatorCapability } from '../creator-tools/capabilities'
+import type { AgeBandsCatalog } from './index'
 
 /**
- * As faixas como as telas do Família mostram: o nome, a cor e as idades editados na autoria
+ * As faixas como as telas mostram (o Família e o Escola): o nome, a cor e as idades editados na autoria
  * (`GET /members/age-bands`) e as ferramentas que cada faixa libera hoje. Sem o catálogo (o members
  * fora), os padrões do core, para a tela nunca ficar sem nome.
  */

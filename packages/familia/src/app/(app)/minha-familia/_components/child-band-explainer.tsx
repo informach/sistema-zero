@@ -3,8 +3,8 @@ import {
   compareAgeBands,
   type LearnerAgeBandView,
 } from '@sistemazero/core/age-bands'
+import { type BandNames, DEFAULT_BAND_NAMES } from '@sistemazero/core/band-authoring'
 import { useBandNames } from '@/components/familia/band-names-provider'
-import { type BandNames, DEFAULT_BAND_NAMES } from '@/lib/band-names'
 import { childBandLine, childBandMissingLine } from '@/lib/child-band'
 
 const dateBr = (day: string) => {

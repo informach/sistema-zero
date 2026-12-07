@@ -1,6 +1,6 @@
 'use client'
 
-import { AGE_BAND_DEFINITIONS } from '@sistemazero/core/age-bands'
+import { type AgeBandsCatalog, bandNamesFrom } from '@sistemazero/core/band-authoring'
 import {
   INSTITUTION_GRADE_LABELS,
   INSTITUTION_GRADES,
@@ -107,10 +107,14 @@ export function CreateYearForm({ defaultLabel }: { defaultLabel: string }) {
 export function CreateClassForm({
   schoolYearId,
   teachers,
+  bandCatalog = null,
 }: {
   schoolYearId: string
   teachers: TeacherOption[] | null
+  /** As faixas como a autoria editou (`null`: os padrões do core). */
+  bandCatalog?: AgeBandsCatalog | null
 }) {
+  const names = bandNamesFrom(bandCatalog)
   const router = useRouter()
   const [name, setName] = useState('')
   const [grade, setGrade] = useState<InstitutionGrade>('ef5')
@@ -268,9 +272,9 @@ export function CreateClassForm({
                   onChange={() => setChosenBand(item)}
                 />
                 <span>
-                  <strong>{AGE_BAND_DEFINITIONS[item].defaultName}</strong>
+                  <strong>{names.label(item)}</strong>
                   <span className="escola-xs">
-                    {AGE_BAND_DEFINITIONS[item].ageLabel}
+                    {names.ageLabel(item)}
                     {item === suggested
                       ? ` · sugerida para o ${INSTITUTION_GRADE_LABELS[grade]}`
                       : ''}
@@ -317,7 +321,7 @@ export function CreateClassForm({
           </div>
         ) : null}
         <div className="escola-tip" data-tone="action">
-          <p className="escola-sm">{zappyTip(band)}</p>
+          <p className="escola-sm">{zappyTip(band, names)}</p>
         </div>
         <Alert message={message} />
         <button type="submit" className="escola-btn" data-tone="brand" disabled={loading}>

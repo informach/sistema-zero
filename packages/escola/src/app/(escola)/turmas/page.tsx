@@ -8,6 +8,7 @@ import {
   progressSummary,
   teacherAttention,
 } from '@/lib/teaching'
+import { readBandCatalog } from '@/server/band-catalog'
 import { readOpenLessons } from '@/server/course-reads'
 import { readSchoolUnit, requireEscolaSection } from '@/server/escola'
 import {
@@ -95,7 +96,11 @@ export default async function TurmasPage() {
       />
     )
   }
-  const [years, people] = await Promise.all([readYears(id), readPeople(id)])
+  const [years, people, bandCatalog] = await Promise.all([
+    readYears(id),
+    readPeople(id),
+    readBandCatalog(),
+  ])
   const year = years.ok ? currentYear(years.data.years) : null
   const classes = year ? await readClasses(id, year.id) : null
   return (
@@ -106,6 +111,7 @@ export default async function TurmasPage() {
         yearsRead: years.ok,
         classes: classes?.ok ? classes.data.classes : year ? null : [],
         teachers: people.ok ? teacherOptions(people.data.people) : null,
+        bandCatalog,
       }}
     />
   )

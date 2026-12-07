@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import type { AgeBandsCatalog } from '@sistemazero/core/band-authoring'
+import { bandNamesFrom, DEFAULT_BAND_NAMES } from '@sistemazero/core/band-authoring'
 import { zappyArrives } from '../src/app/(app)/minha-familia/_components/child-limits'
-import { bandNamesFrom, DEFAULT_BAND_NAMES } from '../src/lib/band-names'
 import { childBandLine } from '../src/lib/child-band'
 
 // A autoria renomeou a Explorador e liberou o Zappy (`ai`) já nela.

@@ -130,3 +130,31 @@ describe('as Trilhas do professor (U3)', () => {
     )
   })
 })
+
+describe('os nomes das faixas como a autoria editou (U3)', () => {
+  test('com o catálogo, o nome da autoria; sem ele, o padrão do core', async () => {
+    const { bandNamesFrom } = await import('@sistemazero/core/band-authoring')
+    const { bandName } = await import('../src/lib/school-band-tracks')
+    const { zappyTip } = await import('../src/lib/school-classes')
+    const names = bandNamesFrom({
+      bands: [
+        {
+          band: 'explorador',
+          displayName: 'Exploradores',
+          ageLabel: '7 e 8 anos',
+          minAge: 7,
+          maxAge: 8,
+          color: '#123456',
+          phrase: '',
+          suggestedGrades: [],
+          guideCourseId: null,
+          capabilities: [],
+        },
+      ],
+      areas: [],
+    })
+    expect(bandName('explorador', names)).toBe('Exploradores')
+    expect(bandName('explorador')).toBe('Explorador')
+    expect(zappyTip('explorador', names)).toContain('Na faixa Exploradores')
+  })
+})

@@ -1,4 +1,4 @@
-import { AGE_BAND_DEFINITIONS } from '@sistemazero/core/age-bands'
+import { type BandNames, DEFAULT_BAND_NAMES } from '@sistemazero/core/band-authoring'
 import {
   formatSchoolCsv,
   SCHOOL_ACTIVITY_CONTENT_KIND_LABELS,
@@ -178,11 +178,15 @@ const ZAPPY_PHRASES: Readonly<Record<SchoolZappyRule, string>> = {
 }
 
 /** "Escola Ipê Amarelo · tarde · Biblioteca Escolar contratada · conversa com o Zappy desligada". */
-export function classSubtitle(klass: SchoolClassView, schoolName: string | null): string {
+export function classSubtitle(
+  klass: SchoolClassView,
+  schoolName: string | null,
+  names: BandNames = DEFAULT_BAND_NAMES,
+): string {
   return [
     schoolName,
     SCHOOL_CLASS_SHIFT_LABELS[klass.shift].toLocaleLowerCase('pt-BR'),
-    `faixa ${AGE_BAND_DEFINITIONS[klass.ageBand].defaultName}`,
+    `faixa ${names.label(klass.ageBand)}`,
     klass.libraryCovered ? 'Biblioteca Escolar contratada' : 'sem a Biblioteca Escolar',
     ZAPPY_PHRASES[klass.zappy],
   ]

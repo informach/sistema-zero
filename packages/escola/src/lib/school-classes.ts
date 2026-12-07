@@ -1,4 +1,4 @@
-import { AGE_BAND_DEFINITIONS } from '@sistemazero/core/age-bands'
+import { type BandNames, DEFAULT_BAND_NAMES } from '@sistemazero/core/band-authoring'
 import {
   type InstitutionPersonView,
   type SchoolClassAgeBand,
@@ -16,8 +16,8 @@ import {
  * A dica do Zappy no formulário da turma, pela faixa da turma (decisão de 07/12/2026, pelo Guia de
  * Perfis Pedagógicos). A regra vale em qualquer aparelho, também em casa.
  */
-export function zappyTip(band: SchoolClassAgeBand): string {
-  const label = AGE_BAND_DEFINITIONS[band].defaultName
+export function zappyTip(band: SchoolClassAgeBand, names: BandNames = DEFAULT_BAND_NAMES): string {
+  const label = names.label(band)
   if (schoolClassChoosesZappy(band))
     return `Na faixa ${label}, a escola escolhe a regra da conversa com o Zappy de cada turma. A regra vale em qualquer aparelho, também em casa.`
   if (schoolClassZappyRule(band, null) === 'desligado')

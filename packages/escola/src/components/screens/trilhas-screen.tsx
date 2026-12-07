@@ -1,3 +1,4 @@
+import { type AgeBandsCatalog, bandNamesFrom } from '@sistemazero/core/band-authoring'
 import type {
   SchoolActivityView,
   SchoolBandTrackItemView,
@@ -42,6 +43,8 @@ export interface TrilhasData {
   all: boolean
   /** As atividades abertas e encerradas das turmas (o que as turmas fazem com cada item). */
   activities: SchoolActivityView[]
+  /** As faixas como a autoria editou (`null`: os padrões do core). */
+  bandCatalog?: AgeBandsCatalog | null
 }
 
 const SUBTITLE =
@@ -64,12 +67,14 @@ function Pills({ data }: { data: TrilhasData }) {
           href={trilhasHref({ faixa: band, turma: data.classId })}
           aria-current={band === data.band ? 'page' : undefined}
         >
-          {`${bandName(band)} · ${joinNames(classNames)}`}
+          {`${bandName(band, bandNamesFrom(data.bandCatalog))} · ${joinNames(classNames)}`}
         </a>
       ))}
       <details className="escola-pill-more" open={inOthers}>
         <summary className="escola-pill">
-          {inOthers ? `Outras faixas · ${bandName(data.band)}` : 'Outras faixas'}
+          {inOthers
+            ? `Outras faixas · ${bandName(data.band, bandNamesFrom(data.bandCatalog))}`
+            : 'Outras faixas'}
         </summary>
         <div className="escola-pills">
           {others.map((band) => (
@@ -79,7 +84,7 @@ function Pills({ data }: { data: TrilhasData }) {
               href={trilhasHref({ faixa: band, turma: data.classId })}
               aria-current={band === data.band ? 'page' : undefined}
             >
-              {bandName(band)}
+              {bandName(band, bandNamesFrom(data.bandCatalog))}
             </a>
           ))}
         </div>
@@ -271,7 +276,7 @@ export function TrilhasView({ data }: { data: TrilhasData }) {
       ) : null}
       {view.tracks.length === 0 ? (
         <EmptyCard
-          title={`A faixa ${bandName(data.band)} ainda não tem trilha publicada`}
+          title={`A faixa ${bandName(data.band, bandNamesFrom(data.bandCatalog))} ainda não tem trilha publicada`}
           text="As trilhas aparecem aqui assim que a equipe do Sistema Zero publicar. Enquanto isso, a Biblioteca Escolar tem atividades para atribuir."
           action={
             <a className="escola-btn2" href="/atividades">
@@ -357,7 +362,7 @@ export function TrilhasView({ data }: { data: TrilhasData }) {
                 <div className="escola-spread">
                   <h2 id="trilhas-desafios">Desafios desta faixa</h2>
                   <span className="escola-chip" data-tone="wait">
-                    {`Da trilha ${bandName(view.challenges.band)}`}
+                    {`Da trilha ${bandName(view.challenges.band, bandNamesFrom(data.bandCatalog))}`}
                   </span>
                 </div>
                 <p className="escola-sm escola-sub">
@@ -388,7 +393,7 @@ export function TrilhasView({ data }: { data: TrilhasData }) {
           <aside className="escola-narrow" aria-label="O item aberto e o guia da faixa">
             {opened ? <ItemCard data={data} item={opened} challenge={openedIsChallenge} /> : null}
             <section className="escola-card" aria-labelledby="trilhas-guia">
-              <h2 id="trilhas-guia">{`Guia da faixa ${bandName(data.band)}`}</h2>
+              <h2 id="trilhas-guia">{`Guia da faixa ${bandName(data.band, bandNamesFrom(data.bandCatalog))}`}</h2>
               <p className="escola-sm escola-sub">
                 O que observar na chegada, o que não exigir e como apoiar, para planejar com a
                 turma.

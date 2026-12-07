@@ -1,4 +1,5 @@
-import { AGE_BAND_DEFINITIONS, type AgeBand, compareAgeBands } from '@sistemazero/core/age-bands'
+import { type AgeBand, compareAgeBands } from '@sistemazero/core/age-bands'
+import { type BandNames, DEFAULT_BAND_NAMES } from '@sistemazero/core/band-authoring'
 import { bnccComponentLabel } from '@sistemazero/core/bncc'
 import type {
   SchoolActivityView,
@@ -17,9 +18,12 @@ import { toClasses } from './teaching'
  * a BNCC por componente e os endereços de fazer e de atribuir.
  */
 
-/** O nome da faixa (o padrão do core); a dos desafios do Visionário é a Realizador. */
-export function bandName(band: AgeBand): string {
-  return AGE_BAND_DEFINITIONS[band].defaultName
+/**
+ * O nome da faixa (o da autoria, do catálogo; sem catálogo, o padrão do core). A dos desafios do
+ * Visionário é a Realizador.
+ */
+export function bandName(band: AgeBand, names: BandNames = DEFAULT_BAND_NAMES): string {
+  return names.label(band)
 }
 
 /** As faixas das turmas, na ordem das faixas, com as turmas de cada uma ("Explorador · 3º A e 3º B"). */

@@ -1,4 +1,4 @@
-import { AGE_BAND_DEFINITIONS } from '@sistemazero/core/age-bands'
+import { type AgeBandsCatalog, bandNamesFrom } from '@sistemazero/core/band-authoring'
 import type { SchoolClassAgeBand } from '@sistemazero/core/institutions'
 import { formatDay } from '@/lib/escola-format'
 import { reportNotice, type SchoolReport } from '@/lib/school-report'
@@ -26,6 +26,8 @@ export interface ReportsData {
   report: SchoolReport | null
   /** `null` sem erro; senão a frase do que não carregou. */
   error: string | null
+  /** As faixas como a autoria editou (`null`: os padrões do core). */
+  bandCatalog?: AgeBandsCatalog | null
 }
 
 function href(
@@ -90,7 +92,7 @@ export function RelatoriosView({ data }: { data: ReportsData }) {
               aria-current={c.id === data.classId ? 'page' : undefined}
             >
               {c.id === data.classId
-                ? `${c.name} · ${AGE_BAND_DEFINITIONS[c.ageBand].defaultName}`
+                ? `${c.name} · ${bandNamesFrom(data.bandCatalog).label(c.ageBand)}`
                 : c.name}
             </a>
           ))}

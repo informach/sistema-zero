@@ -1,8 +1,8 @@
 'use client'
 
 import type { AgeBandsCatalog } from '@sistemazero/core/band-authoring'
+import { type BandNames, bandNamesFrom, DEFAULT_BAND_NAMES } from '@sistemazero/core/band-authoring'
 import { createContext, useContext, useMemo } from 'react'
-import { type BandNames, bandNamesFrom, DEFAULT_BAND_NAMES } from '@/lib/band-names'
 
 const BandNamesContext = createContext<BandNames>(DEFAULT_BAND_NAMES)
 

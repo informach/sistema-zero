@@ -1,6 +1,7 @@
 'use client'
 
 import type { AgeBand } from '@sistemazero/core/age-bands'
+import type { BandNames } from '@sistemazero/core/band-authoring'
 import { type ParentChildSchoolView, parseParentChildSchool } from '@sistemazero/core/institutions'
 import type { ParentControls, ParentControlsPatch } from '@sistemazero/core/parent-controls'
 import { type ChildUsageView, formatUsageDuration } from '@sistemazero/core/usage-time'
@@ -19,7 +20,6 @@ import { type ReactNode, useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import { useBandNames } from '@/components/familia/band-names-provider'
 import { SchoolZappyState } from '@/components/familia/school/school-agreements'
-import type { BandNames } from '@/lib/band-names'
 import { schoolTurnsZappyOff, schoolZappyUnconfirmed } from '@/lib/child-school'
 import { ChildConsents } from './child-consents'
 

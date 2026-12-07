@@ -1,5 +1,5 @@
 import { birthdayForAge, type LearnerAgeBandView, nextAgeBand } from '@sistemazero/core/age-bands'
-import { type BandNames, DEFAULT_BAND_NAMES } from './band-names'
+import { type BandNames, DEFAULT_BAND_NAMES } from '@sistemazero/core/band-authoring'
 
 /** "da turma" quando a faixa vem da turma da escola (ou do piso depois dela). */
 export function bandFromClass(view: LearnerAgeBandView): boolean {

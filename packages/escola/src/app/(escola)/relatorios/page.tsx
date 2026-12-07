@@ -1,5 +1,6 @@
 import { RelatoriosView, SOCIO_FILTER } from '@/components/screens/relatorios-screen'
 import { defaultPeriod, reportPeriods } from '@/lib/school-report'
+import { readBandCatalog } from '@/server/band-catalog'
 import { requireEscolaSection } from '@/server/escola'
 import { loadSchoolReport, readPeriod } from '@/server/report'
 import { currentYear, readClasses, readYears } from '@/server/school-reads'
@@ -23,7 +24,7 @@ export default async function RelatoriosPage({ searchParams }: { searchParams: P
   const text = (v: string | string[] | undefined) => (typeof v === 'string' ? v : null)
   const asked = text(params.componente)
   const filter = asked && (asked === SOCIO_FILTER || /^[\p{L} ]{1,40}$/u.test(asked)) ? asked : null
-  const years = await readYears(id)
+  const [years, bandCatalog] = await Promise.all([readYears(id), readBandCatalog()])
   const year = years.ok ? currentYear(years.data.years) : null
   const classes = year ? await readClasses(id, year.id) : null
   const list = !years.ok
@@ -53,6 +54,7 @@ export default async function RelatoriosPage({ searchParams }: { searchParams: P
         classId,
         ...period,
         filter,
+        bandCatalog,
         periods: year ? reportPeriods(new Date(), year.startsOn) : null,
         report: read?.ok ? read.report : null,
         error:

@@ -1,3 +1,4 @@
+import { type AgeBandsCatalog, bandNamesFrom } from '@sistemazero/core/band-authoring'
 import type {
   SchoolActivityResultsView,
   SchoolActivityView,
@@ -44,6 +45,8 @@ export interface TurmaData {
   wall?: SchoolWallReviewView | null
   /** Trilhas por faixa (U3): o ranking do mês, só na aba Combinados; `null` quando não carregou. */
   ranking?: SchoolClassRankingStaffView | null
+  /** As faixas como a autoria editou (`null`: os padrões do core). */
+  bandCatalog?: AgeBandsCatalog | null
 }
 
 const FAMILY_ONLY = [
@@ -61,7 +64,7 @@ export function TurmaView({ data }: { data: TurmaData }) {
       <PageHead
         crumb={{ href: '/turmas', label: 'Turmas' }}
         title={`${klass.name} · ${plural(klass.students, 'aluno', 'alunos')}`}
-        subtitle={classSubtitle(klass, data.schoolName)}
+        subtitle={classSubtitle(klass, data.schoolName, bandNamesFrom(data.bandCatalog))}
         actions={
           <a className="escola-btn" href={`${base}/aula`}>
             Começar a aula

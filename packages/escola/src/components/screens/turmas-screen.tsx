@@ -1,4 +1,8 @@
-import { AGE_BAND_DEFINITIONS } from '@sistemazero/core/age-bands'
+import {
+  type AgeBandsCatalog,
+  type BandNames,
+  bandNamesFrom,
+} from '@sistemazero/core/band-authoring'
 import {
   SCHOOL_CLASS_AGE_BANDS,
   SCHOOL_CLASS_SHIFT_LABELS,
@@ -23,9 +27,12 @@ export interface ClassesData {
   yearsRead: boolean
   classes: SchoolClassView[] | null
   teachers: TeacherOption[] | null
+  /** As faixas como a autoria editou (`null`: os padrões do core). */
+  bandCatalog?: AgeBandsCatalog | null
 }
 
 export function TurmasView({ data }: { data: ClassesData }) {
+  const names = bandNamesFrom(data.bandCatalog)
   const year = data.year
   if (!data.yearsRead)
     return (
@@ -89,7 +96,7 @@ export function TurmasView({ data }: { data: ClassesData }) {
                       <Chip tone="mute">{SCHOOL_CLASS_SHIFT_LABELS[klass.shift]}</Chip>
                     </div>
                     <Line label="Faixa da turma">
-                      <BandChip band={klass.ageBand} />
+                      <BandChip band={klass.ageBand} names={names} />
                     </Line>
                     <Line label="Quem dá aula">
                       {teachers.length ? joinNames(teachers) : 'Ninguém ainda'}
@@ -133,8 +140,12 @@ export function TurmasView({ data }: { data: ClassesData }) {
           </section>
         </div>
         <div className="escola-narrow">
-          <CreateClassForm schoolYearId={year.id} teachers={data.teachers} />
-          <BandsInUse classes={active} />
+          <CreateClassForm
+            schoolYearId={year.id}
+            teachers={data.teachers}
+            bandCatalog={data.bandCatalog ?? null}
+          />
+          <BandsInUse classes={active} names={names} />
         </div>
       </div>
     </>
@@ -142,19 +153,16 @@ export function TurmasView({ data }: { data: ClassesData }) {
 }
 
 /** O selo da faixa da turma, na cor dela. */
-function BandChip({ band }: { band: SchoolClassView['ageBand'] }) {
+function BandChip({ band, names }: { band: SchoolClassView['ageBand']; names: BandNames }) {
   return (
-    <span
-      className="escola-band-chip"
-      style={{ backgroundColor: AGE_BAND_DEFINITIONS[band].defaultColor }}
-    >
-      {AGE_BAND_DEFINITIONS[band].defaultName}
+    <span className="escola-band-chip" style={{ backgroundColor: names.color(band) }}>
+      {names.label(band)}
     </span>
   )
 }
 
 /** "Faixas em uso" (prancha Esc-Turmas): quantos alunos em cada faixa, nas turmas vigentes. */
-function BandsInUse({ classes }: { classes: readonly SchoolClassView[] }) {
+function BandsInUse({ classes, names }: { classes: readonly SchoolClassView[]; names: BandNames }) {
   const rows = SCHOOL_CLASS_AGE_BANDS.flatMap((band) => {
     const students = classes
       .filter((klass) => klass.ageBand === band)
@@ -166,7 +174,7 @@ function BandsInUse({ classes }: { classes: readonly SchoolClassView[] }) {
     <section className="escola-card" aria-labelledby="faixas-em-uso">
       <h2 id="faixas-em-uso">Faixas em uso</h2>
       {rows.map((row) => (
-        <Line key={row.band} label={<BandChip band={row.band} />}>
+        <Line key={row.band} label={<BandChip band={row.band} names={names} />}>
           {plural(row.students, 'aluno', 'alunos')}
         </Line>
       ))}

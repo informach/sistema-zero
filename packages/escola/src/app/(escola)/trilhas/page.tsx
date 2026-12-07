@@ -1,6 +1,7 @@
 import { isSchoolClassAgeBand } from '@sistemazero/core/institutions'
 import { TrilhasView } from '@/components/screens/trilhas-screen'
 import { classBands } from '@/lib/school-band-tracks'
+import { readBandCatalog } from '@/server/band-catalog'
 import { requireEscolaSection } from '@/server/escola'
 import { readActivities } from '@/server/school-reads'
 import { isUuid } from '@/server/space-bff'
@@ -36,10 +37,11 @@ export default async function TrilhasPage({
   const band = isSchoolClassAgeBand(asked) ? asked : (fromClass ?? bands?.[0]?.band ?? 'faisca')
   const area = one(query.area)
   const item = one(query.item)
-  const [tracks, opens, ended] = await Promise.all([
+  const [tracks, opens, ended, bandCatalog] = await Promise.all([
     readBandTracks(band),
     readActivities(institutionId, 'abertas'),
     readActivities(institutionId, 'encerradas'),
+    readBandCatalog(),
   ])
   return (
     <TrilhasView
@@ -51,6 +53,7 @@ export default async function TrilhasPage({
         item: item && isUuid(item) ? item.toLowerCase() : null,
         classId,
         all: one(query.todos) === '1',
+        bandCatalog,
         activities: [...(opens.ok ? opens.data.items : []), ...(ended.ok ? ended.data.items : [])],
       }}
     />

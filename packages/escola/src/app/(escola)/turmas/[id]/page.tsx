@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import { ErrorCard, PageHead } from '@/components/escola-ui'
 import { TurmaView } from '@/components/screens/turma-screen'
 import { openActivityByClass } from '@/lib/teaching'
+import { readBandCatalog } from '@/server/band-catalog'
 import { readSchoolUnit, requireEscolaSection } from '@/server/escola'
 import {
   readActivities,
@@ -52,7 +53,7 @@ export default async function TurmaPage({
         : query.parte === 'combinados'
           ? 'combinados'
           : 'atividades'
-  const [opens, drafts, ended, unit, students, wall, ranking] = await Promise.all([
+  const [opens, drafts, ended, unit, students, wall, ranking, bandCatalog] = await Promise.all([
     readActivities(institutionId, 'abertas', classId),
     readActivities(institutionId, 'rascunhos', classId),
     readActivities(institutionId, 'encerradas', classId, 20),
@@ -63,6 +64,7 @@ export default async function TurmaPage({
     tab === 'combinados' && klass.data.rankingEnabled
       ? readClassRanking(institutionId, classId)
       : null,
+    readBandCatalog(),
   ])
   const activity = opens.ok ? (openActivityByClass(opens.data.items).get(classId) ?? null) : null
   const results = activity ? await readResults(institutionId, activity.id) : null
@@ -78,6 +80,7 @@ export default async function TurmaPage({
         students: students?.ok ? students.data.students : null,
         wall: wall.ok ? wall.data : null,
         ranking: ranking === null ? { enabled: false } : ranking.ok ? ranking.data : null,
+        bandCatalog,
       }}
     />
   )
