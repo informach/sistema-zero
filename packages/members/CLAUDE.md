@@ -1,6 +1,45 @@
 # CLAUDE.md — @sistemazero/members
 
 
+## Fontes Python privadas dos objetivos — candidata isolada (07/12)
+
+`application/studio/python-objective-references.ts` prepara o lease privado para a análise
+semântica. `captureLessonPythonObjectiveReferences` lê apenas entrada/solução associadas à parte,
+por bloco/aula/revisão; registro inválido nunca vira ausência nem fallback de solução antiga.
+A ausência legítima pode usar o projeto inicial capturado. `assertContext(signal, expected)` deve
+conferir TODO o contexto fixado: permissão atual, estrutura, parte, workspace, critérios e
+baseline. Apenas conferir o acesso à aula não basta. A revisão escalar `isCurrent` no leitor
+Drizzle consulta só ID/revisão ativa; não recarrega gabaritos em cada transferência. O lease
+conserva dono (SHA da conta/perfil), finalidade, revisão e cópias privadas dos modelos.
+
+`PythonObjectiveSourceAnalysisService` recebe esse lease do host autorizado, captura projeto e
+critérios, admite um compilador ativo com análise em lote/grafo v2 pelo catálogo do host e
+confere os metadados do Worker (`/v1/runtime-deployments/<sha>`). Reusa o compilador do projeto
+se elegível; caso contrário, seleciona deterministicamente um compilador ativo da mesma versão
+CPython. Isso não muda o ambiente de EXECUÇÃO dos projetos. O leitor opcional de materiais
+protegidos precisa devolver o mesmo ID/configuração/lock/extensões; a cerca é conferida depois
+da preparação. Os snapshots completos conservam suas revisões; só `.py`/`.pyi` são enviados.
+
+O serviço verifica autoridade/revisão durante as etapas. Critérios e referências entram no
+contexto do lote; troca de conta/perfil, revisão, permissão ou revogação do compilador impede
+aceitar a evidência. Erro de compilação no modelo autoral é falha técnica; o erro da criança
+continua evidência de sintaxe, sem inventar aprovação. Buffers temporários são liberados ao
+encerrar. Metadados têm10s; preparação tem60s; a análise usa o limite próprio do cliente S2S.
+O atestado posterior usa o sinal original do solicitante, sem herdar o timeout já consumido
+na preparação. Chamadores precisam retirar o atestado por `retire()` ao terminar.
+
+**Não é grader nem DTO público.** `batch`/`report` incluem metadados/grafo dos modelos privados
+para consumo interno: nunca serializar o resultado como resposta ao aluno. Este serviço ainda
+não está ligado ao `PythonProjectCheckerService`/progresso/recompensas. Faltam namespace/imports,
+coordenação com execução e demais consumidores antes de integrar/promover o motor completo.
+`capturePythonObjectiveReferences` fornece a fronteira comum para autoria/missões/biblioteca;
+não significa que esses destinos já estejam integrados.
+
+Qualificação focal47786668510:17 testes,5 PostgreSQL reais, tipos Members e controle por mutação
+da cerca do SDK original. O mutador restaura o arquivo em `finally` e só roda no GitHub. Estado
+completo e matriz: `docs/superpowers/plans/2026-12-06-objetivos-semanticos.md`.
+
+
 ## Projeto de casa na oficina (proposta Família, Etapa 4, item 10, 06/12/2026)
 
 - **O que é:** o responsável traz um projeto do Estúdio da criança para a oficina.

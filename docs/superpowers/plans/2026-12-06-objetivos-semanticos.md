@@ -15,7 +15,7 @@ com limites explícitos de análise e indisponibilidade distinguível de erro do
 **Tecnologias:** Core TypeScript puro, IR/Blockly e AST JavaScript/Python, Members, Admin,
 studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos.
 
-## Estado atual — 07/12, serviço privado Python qualificado; motor completo pendente
+## Estado atual — 07/12, referências/preparação Python qualificadas; julgamento pendente
 
 **Ainda não integrar nem promover o motor completo.** A branch de implementação continua
 `feat/objectives-complete-20261206`, no worktree `D:/sz-jornada-hotfix-20261206`. A correção de
@@ -26,14 +26,14 @@ acesso da Jornada já está nas stagings; estes lotes semânticos continuam isol
 | Inventário |150 manifestos,1974 objetivos,64 fontes TS e zero falhas no inventário v3 | Confronto final com todos os cadastros/status e conteúdo local das outras frentes |
 | Papéis privados JS | IR, fonte JavaScript capturada e `rawJS`; dependências, funções equivalentes e aliases privados de entrada/solução qualificados em47702781197 | Fluxo geral, aliases de valores/importações, conceitos em escopos privados locais e demais destinos |
 | Conceitos JS | Declaração/chamada ligados ao vínculo léxico, com controles de sombra, propriedades e ausência | Integração do contrato em todos os destinos e migração dos critérios |
-| Referências de aula | Leitura privada JS por parte/revisão, PostgreSQL real, sem expor gabaritos no HTTP do aluno | Ligar referências ao fluxo Python e aos demais destinos |
+| Referências de aula | Leitura privada JS/Python por parte/revisão; lease de conta/perfil, consulta escalar e preparação no Members qualificados em47786668510/47786667892;5 testes PostgreSQL reais | Ligar o serviço ao julgamento e aos leitores concretos dos demais destinos |
 | Evidência Python | Grafo interno v2, imports/escopo de ocorrência; nativo47723446168 e imagem47723920255 aprovados | Admissão do compilador privado e aceites de projetos reais no fluxo integrado |
-| Resolvedor Python |26 cenários nativos,13 execuções e4 veredictos canônicos; caso de700 memórias, agregado alinhado ao lote e matriz1011 testes/cinco pacotes tipados aprovados | Namespace público/imports próprios e ligação ao grading ainda pendentes |
+| Resolvedor Python |26 cenários nativos,13 execuções e4 veredictos canônicos; caso de700 memórias, agregado alinhado ao lote e matriz1028 testes/cinco pacotes tipados aprovados | Namespace público/imports próprios e ligação ao grading ainda pendentes |
 | Análise privada Python | Kernel/SDK/CLI e adaptador de materialização para até3 projetos, uma sessão e cache de compilação; cinco cenários reais na imagem47779635167 aprovados | Provedores, namespace/imports, coordenação com execução e consumidores pendentes |
-| Serviço privado Python | Cliente/ingresso S2S, SQL próprio, retirada atômica, alarme/limpeza e atestado de compilação;22 testes focais e RPC/SQLite reais aprovados em47779639827 | Ainda não ligado aos provedores dos destinos nem ao julgamento; aceite hospedado após integração |
+| Serviço privado Python | Cliente/ingresso S2S, SQL próprio e ciclo de limpeza qualificados; preparação privada Members e admissão do compilador qualificadas em47786668510 | Julgamento e consumidores concretos ainda pendentes; aceite hospedado após integração |
 | Autoria, fonte e observador | Completo47705262430 e imagem47705265852 aprovados na fonte `0fefa3133e`:894 testes funcionais,4 PostgreSQL,3 inventário, cinco pacotes tipados, Chromium e imagem Linux | Python semântico, fluxo/aliases gerais, demais destinos e migração ainda impedem promoção |
 | Desempenho | Baseline e etapas medidas remotamente; nenhum ganho geral declarado | Primeira verificação3D ainda acima da meta de15s |
-| Integração/publicação | Não executadas para este motor | Namespace/imports, provedores S2S, scripts, critérios e desempenho; nova qualificação da fonte integrada |
+| Integração/publicação | Não executadas para este motor | Namespace/imports, consumidores/destinos, critérios e desempenho; nova qualificação da fonte integrada |
 
 A qualificação anterior completa47688093959 passou na fonte `e55e8e89fd`, incluindo tipos
 Core/Studio/Members. Ela não substitui a qualificação das alterações posteriores de autoria.
@@ -80,20 +80,56 @@ Não baixamos a imagem localmente nem mudamos catálogo, distribuição ativa ou
 Somente19 arquivos de código passaram pelo Biome local leve: zero ajustes/avisos; testes,
 compilação, geração de contratos e imagem foram executados no GitHub.
 
-### Lote em execução — referências protegidas e preparação do lote no Members
+### Lote qualificado — referências e preparação Python no Members (07/12)
 
-Implementar o lease privado de referências com leitura por parte/revisão e conferência escalar
-`isCurrent`, preparar snapshots originais e resolver o compilador pelo catálogo do host e pela
-metadata verificada do Worker. A autorização atual e a revisão acompanham toda a transferência;
-falhas na autoria privada são técnicas, sem fallback para um modelo diferente. O coordenador de
-análise permanece separado do julgamento até a conclusão de namespace/imports e do consumo do
-atestado na execução. Testes e banco somente no GitHub; nada é implantado por este lote.
+Implementados `captureLessonPythonObjectiveReferences`, o lease privado comum e
+`PythonObjectiveSourceAnalysisService`. A leitura de entrada/solução usa a associação da parte
+e a revisão do bloco, com consulta escalar de validade; não relê os gabaritos em cada etapa.
+A autorização recebe a tupla completa fixada de aula/bloco/parte/revisão/estrutura e precisa
+verificar também workspace, critérios e baseline. Uma permissão genérica de curso não basta.
+O lease está vinculado à conta/perfil e conserva cópias dos modelos; erros na autoria nunca
+viram ausência nem fallback de solução antiga. Só a ausência legítima pode usar o projeto inicial.
+
+O serviço seleciona um compilador ativo com as capacidades de lote/grafo v2, da mesma versão
+CPython, pelo catálogo do host. Confere a metadata verificada do Worker; nem projeto nem HTTP do
+aluno escolhem outro compilador. Os snapshots preservam ID, runtime, lock, extensões, revisão
+e assets; somente fontes Python são transferidas. Um leitor de materiais protegidos não pode
+reclassificar o snapshot como se usasse outro ambiente. Critérios/referências entram no contexto;
+retirada de permissão/revisão ou revogação do compilador interrompe o aceite. Erro de sintaxe no
+modelo da professora é técnico, sem devolver a evidência privada como erro da criança.
+
+Fonte `09b854d38e2795a7a84674f5878f75a12bfbf048`. Focal
+[47786668510](https://github.com/informach/sistema-zero/actions/runs/47786668510) APROVADO:
+17 testes,5 PostgreSQL reais e tipos Members. O controle por mutação retira a cerca de ambiente
+na cópia isolada do CI e exige a falha exata por promessa resolvida indevidamente; o arquivo é
+restaurado em `finally`. Com a cerca presente, o leitor que troca o SDK é recusado. Todos os testes
+e esse controle rodam só no GitHub. A matriz completa
+[47786667892](https://github.com/informach/sistema-zero/actions/runs/47786667892) também APROVADA
+na mesma fonte:1028 testes funcionais em24 grupos,5 PostgreSQL reais,3 de inventário,10 do
+observador/navegador/lifecycle, tipos dos cinco pacotes e dos testes do runtime, perfil/fronteiras.
+Os7 casos internos CDP não são somados novamente. A qualificação anterior47784919144, na fonte
+`9b275caaeb`, também passou; a nova rodada cobre a API de contexto completo e a cerca do leitor.
+
+O SDK oficial/imagem47779635167 continuam a prova do produtor: a árvore de runtime/Core/Snapshot
+incluída nessa imagem não mudou neste lote, conferida por diff e perfil; não reconstruir uma imagem
+idêntica apenas para qualificar os novos consumidores Members. Antes da implantação do motor
+integrado, qualificar novamente a imagem da fonte final e reconciliar as alterações das outras frentes.
+
+**Limites mantidos:** o serviço ainda não está ligado ao `PythonProjectCheckerService`, ao
+progresso ou às recompensas. A fronteira comum admite leases de autoria/missão/biblioteca, mas
+esses destinos ainda precisam dos seus leitores e conferências concretos. Namespace/imports,
+fluxo/aliases, consumo do atestado na execução e migração dos critérios seguem pendentes.
+Materiais regionais protegidos exigem o leitor autorizado do destino; o novo callback não prova,
+sozinho, seu aceite hospedado. Não houve integração, implantação, ativação de catálogo nem escrita
+em projetos, progresso ou prêmios de alunos. A meta de desempenho integral continua pendente;
+medir também custo de autorização/materialização, frio e repetição. Conferência local: Biome leve
+em10 arquivos de código, sem ajustes/avisos e diff sem whitespace.
 
 ### Próxima sequência técnica
 
-1. Ligar referências Python protegidas à revisão/contexto dos destinos; selecionar o compilador
-   admitido sem alterar o SDK de execução dos projetos. Revalidar a autoria/autoridade antes de
-   usar a evidência e tratar falha no modelo autoral como falha técnica, nunca erro da criança.
+1. Conectar o provedor/serviço Python qualificado ao julgamento após completar namespace/imports;
+   acrescentar os leitores concretos dos demais destinos. Conservar as conferências de autoridade,
+   revisão, ator, compilador e identidade original dos snapshots.
 2. Completar namespace/imports próprios e aliases/fluxo de valores; conceitos em escopos locais
    continuam explicitamente pendentes em JS/Python. Não inferir equivalência por semelhança de nome.
 3. Coordenar análise, resolução dos papéis, preparação dos cenários e execução real. O atestado

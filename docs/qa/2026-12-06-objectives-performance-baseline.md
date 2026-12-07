@@ -393,3 +393,48 @@ custo da autorização e da materialização no percurso integrado, incluindo fr
 contadores de compilação não comprovam a meta de15s nem resolvem por si a lentidão geral.
 Nenhum projeto, progresso ou recompensa foi alterado. Integração em staging e promoção continuam
 bloqueadas pela conclusão do motor e pela qualificação da fonte integrada final.
+
+
+## Referências e preparação Python no Members — contexto atual e SDK preservado (07/12)
+
+Fonte `09b854d38e2795a7a84674f5878f75a12bfbf048`. Focal
+[47786668510](https://github.com/informach/sistema-zero/actions/runs/47786668510) APROVADO:
+17 testes de captura/preparação/cliente/política,5 PostgreSQL reais e tipos Members. A leitura
+privada continua limitada à entrada/solução da parte, por revisão; a revalidação escalar devolve
+só existência/ID ativo, sem reler os snapshots. O teste com Python no PostgreSQL confirma também
+a remoção dos modelos da projeção pública e a retirada do lease após revisão/arquivamento.
+
+O lease captura modelos e contexto antes de esperas, vincula conta/perfil e exige autorização
+atual para estrutura, workspace, critérios e baseline. Referência inválida ou pendente não vira
+um modelo alternativo. O serviço Members resolve um compilador ativo do catálogo e confere a
+metadata imutável do Worker; snapshots mantêm seus IDs, pins/locks/extensões e revisões. Só fontes
+Python são transferidas; assets continuam no digest original, sem subir ao compilador. Erro no
+modelo autoral é indisponibilidade técnica, sem liberar diagnóstico privado como erro do aluno.
+
+Um controle por mutação retira somente a cerca de identidade/configuração do snapshot, na cópia
+descartável do CI. O leitor que repina o projeto passa indevidamente e o teste precisa falhar pelo
+motivo EXATO de promessa resolvida; qualquer falha operacional diferente não qualifica o controle.
+O arquivo é restaurado em `finally`. Com a cerca, o mesmo leitor é recusado antes do envio privado.
+A preparação tem orçamento próprio de60s e metadata de10s; o atestado posterior mantém o sinal
+do solicitante sem herdar o timeout consumido na preparação. A retirada independe da permissão.
+
+Matriz [47786667892](https://github.com/informach/sistema-zero/actions/runs/47786667892) APROVADA
+na mesma fonte:1028 testes funcionais em24 grupos,5 PostgreSQL,3 inventário,10 do
+observador/navegador/lifecycle e tipos Core/Studio/Members/Admin/runtime (incluindo os testes do
+runtime). Os7 casos internos CDP não são somados novamente. Perfil/fronteiras conferidos.
+A matriz47784919144 passou antes, na fonte9b275caaeb; a rodada final cobre a API completa de
+contexto e a proteção contra leitores que reclassificam o ambiente. Biome local leve em10 arquivos,
+sem ajustes/avisos; diff sem whitespace. Nenhum teste/compilador pesado rodou localmente.
+
+A árvore de bytes do produtor (Core/runtime/Dockerfile/scripts/SDK/snapshot) não mudou em relação
+à imagem47779635167; conferida por diff e pelo perfil. A alteração no fixture de distribuição
+acrescenta a capacidade de grafo v2 declarada pelo produtor, sem mudar SDKs ou distribuições reais.
+Não reconstruímos/baixamos uma imagem idêntica para testar apenas consumidores Members. A imagem
+anterior continua prova do produtor, NÃO um aceite hospedado deste serviço nem a imagem da futura
+integração completa; esta exigirá imagem nova da fonte final integrada.
+
+Ainda faltam namespace/imports e fluxo/aliases, julgamento, consumo do atestado para evitar nova
+inspeção fria, leitores concretos dos demais destinos, migração dos critérios e aceites reais. O
+serviço não foi ligado ao checker/progresso/recompensas, nem integrado ou implantado. Nenhuma
+escrita em projetos/progresso/prêmios reais. Os testes de transporte não comprovam latência integral:
+medir autorização, preparação, compilação, execução e frio/repetição antes de declarar ganho/meta15s.
