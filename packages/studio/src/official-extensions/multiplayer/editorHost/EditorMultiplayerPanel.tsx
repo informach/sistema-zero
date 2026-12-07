@@ -58,6 +58,7 @@ export function EditorMultiplayerPanel(): JSX.Element {
     if (!stores) return null
     return {
       factory: () => stores.previewDocument.get(),
+      subscribeFactory: (listener: () => void) => stores.previewDocument.subscribe(listener),
       currentProject: () => stores.project.getState().project,
       subscribeProject: (listener: () => void) => stores.project.subscribe(listener),
       loadKernel: (signal: AbortSignal) => loadCommittedKernel(undefined, signal),

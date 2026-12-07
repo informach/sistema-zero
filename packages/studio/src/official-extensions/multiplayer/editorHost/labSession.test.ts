@@ -141,6 +141,7 @@ function harness(overrides: Partial<LabSessionDeps> = {}) {
   const session = createLabSession(deps)
   return {
     session,
+    deps,
     log,
     live,
     mounted,
@@ -244,6 +245,54 @@ describe('laboratório do Multiplayer: sessão do editor', () => {
     const loading = harness({ factory: () => null })
     await loading.session.start()
     expect(loading.session.state.problem?.code).toBe('loading')
+  })
+
+  test('a prévia ainda carregando: o laboratório espera a fábrica pronta e segue', async () => {
+    const listeners = new Set<() => void>()
+    let ready = false
+    let calls = 0
+    const base = harness()
+    const realFactory = base.deps.factory()
+    if (!realFactory) throw new Error('Sem fábrica.')
+    const h = harness({
+      factory: () => async (request) => {
+        calls++
+        if (!ready) return { unavailable: 'loading' }
+        return realFactory(request)
+      },
+      subscribeFactory(listener) {
+        listeners.add(listener)
+        return () => listeners.delete(listener)
+      },
+    })
+    const started = h.session.start()
+    await new Promise((resolve) => setTimeout(resolve, 5))
+    expect(h.session.state.phase).toBe('preparing')
+    expect(listeners.size).toBe(1)
+    ready = true
+    for (const listener of [...listeners]) listener()
+    await started
+    expect(h.session.state.phase).toBe('playing')
+    expect(h.mounted).toEqual([1, 2, 3, 4])
+    expect(calls).toBe(5)
+    expect(listeners.size).toBe(0)
+  })
+
+  test('a espera pela prévia termina ao encerrar, sem ficar pendurada', async () => {
+    const listeners = new Set<() => void>()
+    const h = harness({
+      factory: () => async () => ({ unavailable: 'loading' }),
+      subscribeFactory(listener) {
+        listeners.add(listener)
+        return () => listeners.delete(listener)
+      },
+    })
+    const started = h.session.start()
+    await new Promise((resolve) => setTimeout(resolve, 5))
+    await h.session.stop()
+    await started
+    expect(listeners.size).toBe(0)
+    expect(h.mounted).toEqual([])
   })
 
   test('hash de regras divergente na sala é recusado', async () => {
