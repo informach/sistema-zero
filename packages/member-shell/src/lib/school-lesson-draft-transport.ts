@@ -869,3 +869,20 @@ export function schoolOriginLessonDraftCloudFor(input: {
   }
   return cloud
 }
+
+/**
+ * Só para testes: a nuvem de casa vive fora do React, então desmontar o player não a desliga. Sem
+ * isto, a nova tentativa de uma subida recusada (2, 5 e 15 s) saía no arquivo de teste seguinte,
+ * com o `fetch` dele (run 47756432413). Sobe o pendente com teto e desliga, como trocar de aula.
+ */
+export async function disposeSchoolOriginLessonDraftCloudsForTests(): Promise<void> {
+  const store = globalThis as unknown as Record<
+    symbol,
+    Map<string, SchoolLessonDraftCloud> | undefined
+  >
+  const clouds = store[Symbol.for('sz.kids.school-origin-lesson-drafts')]
+  if (!clouds) return
+  const all = [...clouds.values()]
+  clouds.clear()
+  await Promise.all(all.map((cloud) => cloud.dispose()))
+}

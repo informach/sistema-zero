@@ -10,6 +10,7 @@ import {
 } from '@sistemazero/core/creations/pinta-causal'
 import { awaitWithSignal } from '@sistemazero/core/http'
 import { z } from 'zod'
+import { retryAfterMs } from './retry-after'
 
 const endpoint = '/api/pinta/causal'
 const sha256 = z.string().regex(/^[0-9a-f]{64}$/)
@@ -46,11 +47,18 @@ export class PintaCausalRequestError extends Error {
     readonly status: number,
     readonly reason: string,
     readonly itemId?: string,
+    /** Virada, lote V1: a espera pedida pela fonte das criações pausada (`source-migrating`). */
+    readonly retryAfterMs?: number,
   ) {
     super('Não consegui guardar estas mudanças juntas na conta.')
     this.name = 'PintaCausalRequestError'
   }
 }
+
+/** Virada, lote V1: o motivo da fonte das criações pausada; a unidade fica na fila deste aparelho. */
+export const PINTA_CAUSAL_SOURCE_MIGRATING = 'source-migrating'
+/** Sem `retry-after`, o mesmo do Members (30 s); com ele, entre 1 s e 5 min. */
+const SOURCE_MIGRATING_RETRY = { defaultMs: 30_000, capMs: 5 * 60_000 }
 
 export interface PintaCloudSnapshot {
   epoch: string
@@ -157,7 +165,14 @@ export function createPintaCausalCloud(options: {
         value && typeof value === 'object' && 'itemId' in value && typeof value.itemId === 'string'
           ? value.itemId
           : undefined
-      throw new PintaCausalRequestError(response.status, reason, itemId)
+      const wait =
+        response.status === 503 && reason === PINTA_CAUSAL_SOURCE_MIGRATING
+          ? Math.max(
+              1000,
+              retryAfterMs(response.headers.get('retry-after'), SOURCE_MIGRATING_RETRY),
+            )
+          : undefined
+      throw new PintaCausalRequestError(response.status, reason, itemId, wait)
     }
     return value
   }

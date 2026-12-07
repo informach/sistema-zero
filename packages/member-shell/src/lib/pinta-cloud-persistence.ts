@@ -106,7 +106,11 @@ import {
   preparePintaOfflineRemap,
   stagePintaCausalWrite,
 } from './pinta-causal-authoring'
-import { PintaCausalRequestError, pintaCausalGzipHash } from './pinta-causal-cloud'
+import {
+  PINTA_CAUSAL_SOURCE_MIGRATING,
+  PintaCausalRequestError,
+  pintaCausalGzipHash,
+} from './pinta-causal-cloud'
 import { encodePintaObservedResources } from './pinta-causal-pins'
 import {
   discoverPintaCausalSnapshot,
@@ -353,6 +357,8 @@ const LIST_TIMEOUT_MS = 4000
 const RECONCILE_MIN_INTERVAL_MS = 60_000
 /** Teto da espera pela fila antes de uma reconciliação (um DELETE em voo sobe primeiro; igual ao Estúdio). */
 const FLUSH_BEFORE_PULL_MS = 3_000
+/** Virada, lote V1: a fonte pausada sem `retry-after` espera o mesmo do Members (30 s). */
+const CAUSAL_SOURCE_RETRY_MS = 30_000
 const MAX_NAME = PINTA_LIMITS.maxNameChars
 
 function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T | null> {
@@ -470,6 +476,22 @@ export function createCloudMirroredPintaPersistence(
     }))
   }
   let causalTimer: ReturnType<typeof setTimeout> | null = null
+  let causalRetryTimer: ReturnType<typeof setTimeout> | null = null
+  /** Até quando (relógio de parede) a fonte das criações pediu para esperar; 0 = sem pausa. */
+  let causalPausedUntil = 0
+  /**
+   * Virada, lote V1: a fonte pausada pediu espera (`retry-after`); depois dela a fila causal tenta
+   * de novo sozinha, sem esperar uma edição nova nem a galeria (uma reconciliação em voo adia).
+   */
+  function scheduleCausalRetry(delayMs: number): void {
+    if (!causalLocal || !causalCloud || causalSession.signal.aborted || causalRetryTimer) return
+    causalRetryTimer = setTimeout(() => {
+      causalRetryTimer = null
+      if (causalSession.signal.aborted) return
+      if (reconcileInFlight) scheduleCausalRetry(delayMs)
+      else startReconcile(() => local.listAllAssets())
+    }, delayMs)
+  }
   async function reportCausalQueue(error?: unknown): Promise<void> {
     if (error instanceof PintaCausalRecoveryNeedsFilesError) needsRetainedRecovery = true
     if (!causalLocal || !cloud.reportPintaQueue || causalSession.signal.aborted) return
@@ -497,7 +519,18 @@ export function createCloudMirroredPintaPersistence(
       }
     }
     if (!ids.size) cloud.reportPintaQueue([], recovered?.size ? 'device-only' : 'saved')
-    else if (typeof navigator !== 'undefined' && !navigator.onLine)
+    else if (
+      error instanceof PintaCausalRequestError &&
+      error.reason === PINTA_CAUSAL_SOURCE_MIGRATING
+    ) {
+      // Virada, lote V1: a fonte das criações está pausada (o servidor respondeu, então há rede).
+      // As unidades seguem na fila deste aparelho (nada foi descartado nem confirmado), o selo
+      // segue "guardando" e a fila volta sozinha depois do `retry-after`.
+      cloud.reportPintaQueue([...ids], 'saving')
+      const wait = error.retryAfterMs ?? CAUSAL_SOURCE_RETRY_MS
+      causalPausedUntil = Date.now() + wait
+      scheduleCausalRetry(wait)
+    } else if (typeof navigator !== 'undefined' && !navigator.onLine)
       cloud.reportPintaQueue([...ids], 'offline')
     else if (error)
       cloud.reportPintaQueue(
@@ -685,8 +718,19 @@ export function createCloudMirroredPintaPersistence(
   }
   function wakeCausal(): void {
     if (!causalLocal || !causalCloud || causalSession.signal.aborted || causalTimer) return
+    // Virada, lote V1 (revisão): durante a pausa da fonte (o `retry-after` do 503), a edição só fica
+    // na fila deste aparelho; a nova tentativa agendada leva tudo junto quando a espera acabar.
+    // A conferência vale também quando o acordar foi armado antes de a pausa chegar.
+    const deferToPause = () => {
+      const paused = causalPausedUntil - Date.now()
+      if (paused <= 0) return false
+      scheduleCausalRetry(paused)
+      return true
+    }
+    if (deferToPause()) return
     causalTimer = setTimeout(() => {
       causalTimer = null
+      if (deferToPause()) return
       if (reconcileInFlight) {
         wakeCausal()
         return
@@ -2298,6 +2342,7 @@ export function createCloudMirroredPintaPersistence(
     dispose() {
       causalSession.abort()
       if (causalTimer) clearTimeout(causalTimer)
+      if (causalRetryTimer) clearTimeout(causalRetryTimer)
       if (typeof window !== 'undefined') window.removeEventListener('online', wakeCausal)
       unsubscribeLocal?.()
       unsubscribeOpenState?.()

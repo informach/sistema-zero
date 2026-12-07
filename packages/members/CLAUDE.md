@@ -1,5 +1,77 @@
 # CLAUDE.md — @sistemazero/members
 
+## Fonte das criações: os gravadores V1 obedecem o modo global (virada, lote V1, 06/12/2026, custom 0291)
+
+A fonte global é a linha `creation_source_controls` (`legacy`, `frozen` ou `canonical`). O gatilho
+0219 (`guard_legacy_creation_source`, por comando, nas seis tabelas V1) recusa qualquer escrita V1
+fora do `legacy` com PZ003 (PZ004 sem a linha). O lote V1 não muda o gatilho; muda o que a recusa
+vira e acrescenta a cerca do perfil removido.
+
+- **Embrulho único** (`creation-source-control.ts`): `withLegacyCreationWrite(db, run)`, e
+  `withLegacyCreationMutation(db, work)`, que abre a transação. `run` contém a transação inteira,
+  então a tradução vem depois do rollback, sem causa nem SQL no erro:
+  - PZ003 com o modo relido `canonical`: `CreationReopenRequiredError` (409
+    `CREATION_REOPEN_REQUIRED`, o código que os clientes já conhecem);
+  - PZ003 com `frozen` (ou a releitura falhando, ou a fonte já de volta ao `legacy`):
+    `CreationSourceMigratingError` (503 `CREATION_SOURCE_MIGRATING`, `retry-after: 30`,
+    `CREATION_SOURCE_RETRY_AFTER_SECONDS`);
+  - PZ005 da 0291: `LearnerProfileRemovedError` (410 `LEARNER_PROFILE_REMOVED`);
+  - PZ004 e 40001: `CreationHistoryUnavailableError`, como antes.
+  A releitura é só a coluna `mode`, num comando curto fora da transação desfeita. O `onError`
+  global aplica os `headers` que `buildErrorResponse` devolve.
+- **Disjuntor do gateway:** o 503 da fonte pausada leva também `x-sz-planned-pause:
+  creation-source` (`PLANNED_PAUSE_HEADER` em `@sistemazero/core/http`). Só esse 503 leva o
+  marcador; o gateway não o conta como falha do upstream (disjuntor e saúde passiva) e não o
+  repete na hora. Qualquer outro 503 do Members segue falha.
+- **Quem passa por ele:** `CreationSqlStore` com o store V1 (`guarded`: o escopo legado e o rascunho
+  da aula do adulto, `currentOwnedLessonCreationStore`), que cobre reservar, confirmar, lixeira,
+  paleta, Estúdio selado, Molda e os rascunhos da aula; o Pinta causal legado (`withPintaSqlStore`);
+  a cópia e a restauração do Pensa (`DrizzlePensaCheckpointsRepository.protect`). Não gravam V1: as
+  intenções numeradas e da aula (canônicas) e `gallery_copy_attempts` (registro dos dois caminhos,
+  sem os gatilhos). A purga, a remoção adulta e a limpeza ficam com o lote V2.
+  - ⚠️ **Dentro de `withPrivateLearningStorage`** (revisão do lote V1): esse embrulho troca todo erro
+    que não seja de domínio por `LEARNING_STORAGE_UNAVAILABLE`, então `guarded` fica do lado de
+    dentro dele (`inspectSubject`, `write`), nunca de fora. Antes, o rascunho da aula do adulto
+    recebia 503 genérico na pausa e na virada. Gravador V1 novo atrás de um embrulho que esconde
+    erros segue a mesma ordem.
+  - **Leituras na pausa:** o gatilho 0219 vale por comando. A consulta `status` de uma unidade do
+    Pinta legado (também usada pelo `settle` do cliente) roda `expirePintaUnits` (UPDATE) antes de
+    responder, então recebe o 503 da pausa como uma escrita; o cliente trata como a pausa. As
+    leituras de galeria, item e lista seguem.
+- **Lápides:** `CompactCreationTombstonesService` devolve `{ compacted: 0 }` com a fonte pausada ou
+  virada, em vez de falhar a cada passada do cron.
+- **Bloqueio A (parte de agora):** `assertCanonicalCreationWrite` (`lesson-creation-sql-context.ts`)
+  recusa o gravador canônico das ferramentas livres da família e do adulto só com a fonte em
+  `frozen` (503 migrando). Em `legacy` e em `canonical` ele segue chamável: nada vivo o monta (o
+  composition root só monta os stores legados; `createNativeFreeCreations` e
+  `DrizzleLearningPintaCausalRepository` não são montados), e as provas dos gravadores preparados
+  seguem verdes. Toma a trava compartilhada e lê a fonte com `FOR SHARE`, depois das travas de
+  conta, perfil e quota.
+  - **Pontos de entrada:** `CreationSqlStore.writeSubject` com o store canônico livre (NativeFree,
+    `DrizzleCanonicalLearningCreationsRepository`, intenções numeradas, paleta e Estúdio selado
+    canônicos) e o ramo canônico de `withPintaSqlStore` (`DrizzleLearningPintaCausalRepository`).
+    A importação do histórico da V4 grava pelo próprio repositório e NÃO passa por aqui: a pausa
+    não a bloqueia. O perfil institucional e os fluxos da aula seguem as regras deles.
+  - ⚠️ **Pendente:** a recusa em `legacy` volta com a V5, quando o NativeFree for montado. Para as
+    provas desses gravadores rodarem com a fonte em `canonical`, a CHECK `frozen/1` das operações e o
+    leitor do registro V2 sobem para antes da V5 (hoje `canonical` não se grava).
+- **Cerca do perfil removido (custom 0291):** `legacy_creation_profile_fence` (0285) ganha um bloco
+  logo depois da conferência da tabela. INSERT ou UPDATE de linha V1 kids cujo dono tem
+  `learner_profile_erasure_fences` ou `canonical_learner_profiles.deleted_at`
+  (`learner_profile_creations_closed`) recusa com PZ005. O DELETE não passa por este gatilho. O
+  UPDATE que só solta a linha passa (`legacy_creation_release_only`: `locked_at`, `attempts` e
+  `not_before`; `pending_*` zerados; a unidade do Pinta para `expired` ou `aborted` com `intent` e
+  `pages` nulos), para a retirada do Pinta e do Estúdio seguir com o perfil cercado. O resto da
+  função é a 0285 byte a byte. Sem trava: os gravadores V1 rodam no isolamento padrão e seguram a
+  trava `creation-quota` do dono, a mesma da cerca e do apagamento. As seis tabelas V1 já tinham os
+  gatilhos 0219 e 0285; nenhum gatilho novo.
+- **Testes:** `tests/unit/creation-source-writer-guards.test.ts`,
+  `tests/unit/legacy-creation-profile-erasure-fence.test.ts`,
+  `tests/integration/creation-source-migrating-routes.test.ts` e, no banco real,
+  `tests/db/creation-source-writer-guards.test.ts` (legacy, frozen, canonical simulado, a cerca, a
+  retirada do Pinta no perfil cercado e o apagamento do sujeito). O disjuntor:
+  `packages/api-gateway/tests/unit/planned-pause-breaker.test.ts`.
+
 ## Apagar as criações de um sujeito (virada, peça 1, 06/12/2026, migrations 0289 e 0290)
 
 > Migrations geradas em cima da 0288 da Família: `0289_creation_subject_erasures` (gerada pelo
@@ -98,16 +170,9 @@
     galeria anteriores a `gallery_copy_attempts` não são varridos. Se o estreitamento só aparece numa
     repetição, as cópias das tentativas já apagadas na primeira vez também ficam.
   - A sonda do UUID igual é conservadora: qualquer sinal de conta com esse UUID estreita a varredura.
-  - ⚠️ Os gravadores V1 de um perfil ainda NÃO leem as cercas do perfil (`deleted_at` nem
-    `learner_profile_erasure_fences`); o escopo legado só olha a cerca da conta
-    (`accountClosed` em `creations.repository.ts`). Não há um ponto único na aplicação: os gravadores
-    estão em `creations.repository.ts`/`creation-sql-store.ts` (reservar, confirmar, apagar, paleta e
-    Estúdio selado), `creation-draft-state-store.ts` (rascunhos da aula), `pinta-causal-store.ts`,
-    `pinta-causal-units.repository.ts`, `pinta-causal-leases.ts`, `pinta-causal-scope.ts`,
-    `pinta-palette-write-state.ts` e `studio-sealed-write-state.ts`. O ponto único seria o gatilho
-    da 0285 (`legacy_creation_profile_fence`, INSERT/UPDATE das seis tabelas V1 do público Kids), que
-    não pode pegar a trava do perfil depois da trava de quota e precisa tratar transações RR. Lote
-    posterior.
+  - Os gravadores V1 de um perfil passaram a ler as cercas do perfil no lote V1: o gatilho da 0285
+    ganhou o bloco da custom 0291 (ver "Fonte das criações: os gravadores V1 obedecem o modo
+    global", acima).
 - **Recibo** (`CreationSubjectErasureReceipt`, também guardado na linha): `policy`
   (`members-creation-subject-erasure-v1`), `erasureId`, `subject`, `sourceMode`, `deleted` por
   tabela, `kept`, `scheduled` (`prefixes`, `legacySweep`, `notBefore`, `revision`), `pending` e
@@ -608,8 +673,10 @@ Plano: `docs/propostas/sistema-zero-familia-2026-12-03/exclusao-da-crianca-plano
     só as pastas das ferramentas Kids saem, e o recibo traz `retained.shared_creation_folder`, que
     manda à revisão.
   - `studio_builder_project_deletions` fica (`held`): cerca curta do construtor, vence sozinha.
-  - ⚠️ Os escritores V1 ainda não leem a cerca por perfil (`learner_profile_erasure_fences`): fica
-    para um lote próprio da frente Escola.
+  - Os escritores V1 leem a cerca por perfil desde a custom 0291 (virada, lote V1): INSERT ou
+    UPDATE de linha V1 kids de perfil com `learner_profile_erasure_fences` ou `deleted_at` recusa
+    com PZ005, que vira 410 `LEARNER_PROFILE_REMOVED`. O DELETE do apagamento passa, e o UPDATE
+    que só solta a linha também (retirada do Pinta e do Estúdio).
 - **Retido (a operação vai à revisão):** o Pensa canônico (`learning_pensa_*`, ainda sem escritor).
   - As âncoras imutáveis ficam: `creation_subject_generations`, `subject_domain_origins`,
     `creation_profile_origins` e `creation_source_cut_items`.

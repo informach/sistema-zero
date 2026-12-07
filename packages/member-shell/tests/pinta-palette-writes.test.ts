@@ -30,7 +30,15 @@ const library = {
   removed: [],
 }
 
-function fixture(options: { enabled?: boolean; account?: boolean; expired?: boolean } = {}) {
+function fixture(
+  options: {
+    enabled?: boolean
+    account?: boolean
+    expired?: boolean
+    /** Virada, lote V1: a reserva responde o 503 da fonte das criações pausada. */
+    paused?: { status: number; body: unknown; retryAfter?: string }
+  } = {},
+) {
   const content = gzipSync(JSON.stringify(library))
   const ticket = {
     protocol,
@@ -91,6 +99,7 @@ function fixture(options: { enabled?: boolean; account?: boolean; expired?: bool
       gatewayFetchHmac: async (path: string) => {
         const action = path.split('/').at(-1)!
         calls.push(action)
+        if (action === 'reserve' && options.paused) return options.paused
         if (action === 'reserve') return { status: 200, body: { ticket } }
         if (action === 'ticket')
           return {
@@ -261,4 +270,32 @@ test('an oversized upstream ticket fails before storage or proof', async () => {
   expect(refused.status).toBe(503)
   expect(f.calls).toEqual(['ticket'])
   expect(f.objects.size).toBe(0)
+})
+
+test('virada, lote V1: a reserva da paleta com a fonte pausada repassa o 503 e o retry-after', async () => {
+  const migrating = {
+    error: { code: 'CREATION_SOURCE_MIGRATING', message: 'Estamos organizando as criações.' },
+  }
+  const reserve = {
+    protocol,
+    baseGeneration: null,
+    baseRevision: 0,
+    bytes: 10,
+    itemUpdatedAt: now,
+  }
+  const paused = fixture({ paused: { status: 503, body: migrating, retryAfter: '12' } })
+  const response = await paused.routes.reserve(paused.req(), reserve)
+  expect(response.status).toBe(503)
+  expect(response.headers.get('retry-after')).toBe('12')
+  expect(await response.json()).toEqual(migrating)
+  const other = fixture({
+    paused: {
+      status: 503,
+      body: { error: { code: 'LEARNING_STORAGE_UNAVAILABLE', message: 'x' } },
+      retryAfter: '12',
+    },
+  })
+  const unavailable = await other.routes.reserve(other.req(), reserve)
+  expect(unavailable.status).toBe(503)
+  expect(unavailable.headers.get('retry-after')).toBeNull()
 })
