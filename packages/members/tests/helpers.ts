@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import {
   bandTools,
   CREATOR_CAPABILITIES,
@@ -446,12 +447,17 @@ export function buildApp(
   // Trilhas por faixa (T8): as ferramentas da criança nos testes (a faixa Faísca por padrão; o teste
   // troca `kidsTools`). O adulto é Realizador.
   const kidsTools: CreatorCapability[] = [...bandTools(new Map(), 'faisca')]
-  const realizadorTools = learnerToolsView({
-    band: 'realizador',
-    policy: new Map(),
-    retained: [],
-    legacyJourney: [],
-  })
+  // Lote FA: o adulto pela regra real do core — a política da faixa (editável no teste por
+  // `toolPolicy`) ∪ o que cada adulto já ganhou (`adultGranted`, a tabela adult_journey_grants).
+  const toolPolicy = new Map<AgeBand, readonly CreatorCapability[]>()
+  const adultGranted = new Map<string, CreatorCapability[]>()
+  const realizadorToolsOf = (userId: string) =>
+    learnerToolsView({
+      band: 'realizador',
+      policy: toolPolicy,
+      retained: [],
+      legacyJourney: adultGranted.get(userId) ?? [],
+    })
   const staffTools = {
     band: 'realizador' as const,
     capabilities: CREATOR_CAPABILITIES,
@@ -460,11 +466,18 @@ export function buildApp(
   }
   const toolAccessFake: Pick<
     ToolAccessService,
-    'capabilitiesOf' | 'ofProfile' | 'ofAdult' | 'ofStaff'
+    'capabilitiesOf' | 'ofProfile' | 'ofAdult' | 'ofStaff' | 'forSession'
   > = {
+    async forSession(identity, band, staff) {
+      if (staff) return staffTools
+      if (identity.kind === 'adult_account') return realizadorToolsOf(identity.accountId)
+      return learnerToolsView({ band, policy: toolPolicy, retained: [], legacyJourney: [] })
+    },
     async capabilitiesOf(learner) {
       if (learner.kind === 'staff') return CREATOR_CAPABILITIES
-      return learner.kind === 'kids' ? [...kidsTools] : realizadorTools.capabilities
+      return learner.kind === 'kids'
+        ? [...kidsTools]
+        : realizadorToolsOf(learner.userId).capabilities
     },
     ofStaff: () => staffTools,
     async ofProfile() {
@@ -475,8 +488,8 @@ export function buildApp(
         catalog: 'earned',
       }
     },
-    async ofAdult() {
-      return realizadorTools
+    async ofAdult(userId) {
+      return realizadorToolsOf(userId)
     },
   }
   // Lote FA: o portão das ferramentas do adulto (a faixa Realizador do fake).
@@ -1311,6 +1324,7 @@ export function buildApp(
         community: hub,
         creators: kidsJourneySnapshots.owners,
         authority: opts.ownGamificationAuthority,
+        tools: toolAccessFake,
       }),
       persona: nativeOwnPersonaFixture({
         avatar,
@@ -1635,6 +1649,8 @@ export function buildApp(
   quizFixtureCourses.set(app, courses)
   return {
     kidsTools,
+    toolPolicy,
+    adultGranted,
     legacyChildrenStats,
     learningExecution,
     learnerSections,

@@ -115,6 +115,12 @@ const expectedAdult = {
 
 test('adulto: assinatura vencida pela varredura (expireLapsed) mantém a faixa e a paleta; ferramenta volta a exigir licença', async () => {
   const f = await adultSetup()
+  // A faixa editada sem o Pro, e o Pro ganho antes (adult_journey_grants): o ganho segura o Pro.
+  f.ctx.toolPolicy.set(
+    'realizador',
+    CREATOR_CAPABILITIES.filter((capability) => capability !== 'pro'),
+  )
+  f.ctx.adultGranted.set(f.userId, ['pro'])
   expect((await f.upload()).status).toBe(200)
   expect(await f.state()).toEqual(expectedAdult)
 

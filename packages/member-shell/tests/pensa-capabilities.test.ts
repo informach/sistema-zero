@@ -243,12 +243,14 @@ test('Pensa uses each adult participant band without borrowing another participa
   const members = pensaContextMembers(context)
   const facts = (await members.pensaTeamCapabilities(PENSA_ACTOR, context.view.project.id)).body
   facts.base.project.audience = 'adult'
+  // Lote FA: o adulto não tem posto (o members manda `level: null`); as ferramentas decidem.
+  facts.code.level = null
   facts.code.tools = learnerToolsFixture(['molda', 'studio'], { band: 'realizador' })
   facts.code.access.molda = true
   facts.art = [
     {
       profileId: pensaId(72),
-      level: 'god',
+      level: null,
       access: { pinta: false, molda: true },
       tools: learnerToolsFixture(['molda', 'molda-intermediate', 'molda-professional']),
     },
@@ -267,6 +269,7 @@ test('Pensa uses each adult participant band without borrowing another participa
   const artist = actual.capabilities.participants.find(
     (person) => person.profileId === pensaId(72),
   )!
+  expect([programmer.rank, artist.rank]).toEqual([null, null])
   expect(programmer.moldaTools).toEqual(
     MOLDA_TOOL_FAMILIES.filter((tool) => tool.band === 'basic').map((tool) => tool.id),
   )

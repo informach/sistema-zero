@@ -251,3 +251,28 @@ test('no adulto, a foto em lote sai só a da própria pessoa (a dos outros vem p
   expect(Object.keys(body.avatars)).toEqual([userId])
   expect(body.avatars[userId]?.photoUrl).toBe('https://cdn.exemplo/eu.png')
 })
+
+test('a política editada da faixa Realizador vale para o adulto, e o que ele já ganhou nunca sai', async () => {
+  const ctx = buildApp()
+  grantLifetime(ctx.entitlements, { userId, courseRef: 'adult-estudio-completo' })
+  const consume = () =>
+    request(ctx, '/ai-usage/consume?audience=adult', 'POST', { feature: 'studio-describe' })
+  expect((await consume()).status).toBe(200)
+  // A equipe tira a IA do Realizador: o adulto com licença perde a porta.
+  ctx.toolPolicy.set(
+    'realizador',
+    CREATOR_CAPABILITIES.filter((capability) => capability !== 'ai'),
+  )
+  expect((await consume()).status).toBe(403)
+  const me = async () =>
+    (
+      (await (await request(ctx, '/gamification/me?audience=adult')).json()) as {
+        tools: { capabilities: string[] }
+      }
+    ).tools.capabilities
+  expect((await me()).includes('ai')).toBe(false)
+  // Quem já tinha ganho a IA (adult_journey_grants) continua com ela.
+  ctx.adultGranted.set(userId, ['ai'])
+  expect((await consume()).status).toBe(200)
+  expect((await me()).includes('ai')).toBe(true)
+})

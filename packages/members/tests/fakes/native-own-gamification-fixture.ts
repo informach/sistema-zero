@@ -1,4 +1,5 @@
 /** Dublê de protocolo/HTTP. SQL atômico, Auth e origem financeira reais têm provas separadas. */
+
 import { randomUUID } from 'node:crypto'
 import { ADULT_LEARNER_AGE_BAND, UNKNOWN_LEARNER_AGE_BAND } from '@sistemazero/core/age-bands'
 import { isParentsCourse } from '@sistemazero/core/course/learner'
@@ -7,6 +8,7 @@ import { isTeamRole } from '@sistemazero/core/identity'
 import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
 import type { CheckAccessService } from '../../src/application/access/check-access.service'
 import type { AccessCheckService } from '../../src/application/access-check/access-check.service'
+import type { ToolAccessService } from '../../src/application/creator-tools/tool-access.service'
 import { claimAssignedMissionReward } from '../../src/application/gamification/claim-mission-reward'
 import { GetGamificationService } from '../../src/application/gamification/get-gamification.service'
 import { resolveMissionAccess } from '../../src/application/gamification/mission-access'
@@ -54,6 +56,8 @@ export function nativeOwnGamificationFixture(input: {
   community: Pick<HubGateway, 'canUseAdultShowcase'>
   creators: ReadonlyMap<string, string>
   authority?: CurrentLearningActorAuthority
+  /** As ferramentas de quem aprende (o fake do `ToolAccessService` do harness); sem ele, o padrão. */
+  tools?: Pick<ToolAccessService, 'forSession'>
 }) {
   const actors: CurrentLearningActorAuthority = input.authority ?? {
     resolve: async (actor) =>
@@ -205,7 +209,7 @@ export function nativeOwnGamificationFixture(input: {
         identity.kind === 'adult_account' ? ADULT_LEARNER_AGE_BAND : UNKNOWN_LEARNER_AGE_BAND,
     },
     // Trilhas por faixa (T8): o adulto é Realizador; a criança sem faixa tem as da primeira faixa.
-    tools: {
+    tools: input.tools ?? {
       forSession: async (identity, band) =>
         learnerToolsView({
           band: identity.kind === 'adult_account' ? 'realizador' : band,

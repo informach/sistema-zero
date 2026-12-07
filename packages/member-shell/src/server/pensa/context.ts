@@ -185,7 +185,6 @@ export async function loadPensaContext(
     owned: boolean,
     profileId: string,
   ) => owned && hasTool(participantTools(profileId), tool === 'estudio-completo' ? 'studio' : tool)
-  if (adult && !facts.code.level) throw new PensaUnavailable('A jornada adulta está indisponível.')
   const tier = studioTierFromTools(participantTools(facts.code.profileId), facts.code.blocks)
   const catalog = pensaCatalog(tier, '3d')
   const moldaTools = (profileId: string) => {
@@ -216,10 +215,6 @@ export async function loadPensaContext(
   const participants = new Map<string, PensaParticipantCapabilities>([[code.profileId, code]])
   for (const artist of facts.art) {
     if (artist.profileId === code.profileId) continue
-    if (adult && !artist.level)
-      throw new PensaUnavailable(
-        'Não consegui conferir os recursos de uma pessoa das artes. Tente de novo.',
-      )
     participants.set(artist.profileId, {
       profileId: artist.profileId,
       rank: artist.level,

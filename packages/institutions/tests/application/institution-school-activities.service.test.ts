@@ -999,11 +999,13 @@ describe('a aula em sala e a janela do Zappy (E4, P6)', () => {
     expect(
       await service.classSessionStatus({ institutionId: A, profileId: perfil(4) }),
     ).toMatchObject({ classId: sexto, open: true, zappyOn: true })
-    expect(await service.classSessionStatus({ institutionId: A, classId: terceiro })).toMatchObject({
-      zappy: 'desligado',
-      open: false,
-      zappyOn: false,
-    })
+    expect(await service.classSessionStatus({ institutionId: A, classId: terceiro })).toMatchObject(
+      {
+        zappy: 'desligado',
+        open: false,
+        zappyOn: false,
+      },
+    )
     expect(
       await falha(() => service.classSessionStatus({ institutionId: B, classId: sexto })),
     ).toBeInstanceOf(SchoolNotFoundError)
