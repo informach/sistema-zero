@@ -36,6 +36,13 @@
       "when": 1796019158068,
       "tag": "0004_admission_room_binding",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796674058822,
+      "tag": "0005_participant_seat_reservation",
+      "breakpoints": true
     }
   ]
 }

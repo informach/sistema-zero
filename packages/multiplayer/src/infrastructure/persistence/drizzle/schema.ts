@@ -194,6 +194,9 @@ export const roomParticipants = multiplayer.table(
     joinedAt: instant('joined_at').notNull(),
     reconnectUntil: instant('reconnect_until'),
     leftAt: instant('left_at'),
+    /** A reserved seat is a lease: past `reservation_until` it no longer counts among the four. */
+    reservationId: uuid('reservation_id'),
+    reservationUntil: instant('reservation_until'),
   },
   (t) => [
     primaryKey({ columns: [t.roomId, t.profileId] }),
@@ -211,6 +214,13 @@ export const roomParticipants = multiplayer.table(
       'room_participant_reconnect_shape',
       sql`(${t.status} = 'reconnecting') = (${t.reconnectUntil} is not null)`,
     ),
+    strictCheck(
+      'room_participant_reservation_shape',
+      sql`(${t.status} = 'reserved' and ${t.reservationId} is not null and ${t.reservationUntil} is not null) or (${t.status} <> 'reserved' and ${t.reservationId} is null and ${t.reservationUntil} is null)`,
+    ),
+    uniqueIndex('room_participant_reservation_uq')
+      .on(t.reservationId)
+      .where(sql`${t.reservationId} is not null`),
     uniqueIndex('room_participant_active_slot_uq')
       .on(t.roomId, t.slot)
       .where(sql`${t.status} <> 'left'`),
