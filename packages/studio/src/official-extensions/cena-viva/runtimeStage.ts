@@ -1,24 +1,33 @@
 /**
- * O palco 2D da Cena Viva (prancha P1): desenha a cena sobre o motor do Jogo 2D (`SZGame2D`:
- * imagens do projeto e do Pinta, o laço de quadros que pausa com o anfitrião, as notas e os
- * efeitos de som) e se apresenta ao motor da linguagem com `SZCenaViva.usarPalco`.
+ * A casca dos dois palcos da Cena Viva (pranchas P1 e P2): tudo o que não é desenho. A barra de
+ * cima com Rodar e Parar grandes e o placar de três estrelas; embaixo, a fileira de personagens
+ * (o escolhido com a borda amarela, que é o que nasce nos "Quando") com o + que traz arte do
+ * Pinta (2D) ou do Molda (3D), e a fileira de cenas. Parado, a criança arrasta um personagem para
+ * a casa onde ele começa. Também o som, as falas gravadas e o palco que se apresenta ao motor da
+ * linguagem com `SZCenaViva.usarPalco`.
  *
- * O que a prancha mostra: a barra de cima com Rodar e Parar grandes e o placar de três estrelas;
- * o cenário com as casas tracejadas (6 × 4); embaixo, a fileira de personagens (o escolhido com a
- * borda amarela, que é o que nasce nos "Quando") com o + que traz desenhos do Pinta, e a fileira
- * de cenas. Parado, a criança arrasta um personagem para a casa onde ele começa.
+ * O desenho é de uma VISTA, injetada no marcador `__SZ_CENA_VIEW__` dentro do mesmo fecho
+ * (`runtimeView2D.ts` com o canvas do Jogo 2D, `runtimeView3D.ts` com o three). A vista define:
+ * - `VIEW` (`kind`, `title`, `addLabel`, `addAction`);
+ * - `viewBuild(box)`, que devolve o elemento que recebe o toque;
+ * - `viewDraw(t)` (a cada quadro), `viewActorAt(e)` e `viewCellAt(e)` (pelo ponto do toque);
+ * - `viewCelebrate()` e `viewDispose()`.
+ * Ela lê `P` (o estado), `actorCell(a, t)` (a casa de cada um, fracionária durante o passo, e a
+ * altura do pulo) e `P.drag` (quem a criança está arrastando e onde está o dedo).
  *
- * Os pedidos ao Estúdio (a casa nova, o escolhido, a cena do começo, "trazer do Pinta") saem pelo
- * aviso `__szCenaVivaReport` da prévia; fora do Estúdio (player, site exportado) ele não existe e
- * o palco só joga.
+ * Os pedidos ao Estúdio (a casa nova, o escolhido, a cena do começo, trazer arte) saem pelo aviso
+ * `__szCenaVivaReport` da prévia; fora do Estúdio (player, site exportado) ele não existe e o
+ * palco só joga.
  *
  * Regras do texto: JS ES5, SEM crase nem interpolação; o DOM nasce em `mount`.
  */
-export const cenaStage2DSource = `
+export const CENA_VIEW_MARKER = '/*__SZ_CENA_VIEW__*/'
+
+export const cenaStageShellSource = `
 (function () {
   var CV = window.SZCenaViva, G = window.SZGame2D;
-  if (!CV || !G || CV.__palco2d) return;
-  var W = 1180, H = 600, LEFT = 60, TOP = 40, CELL_W = 176, CELL_H = 130;
+  if (!CV || !G || CV.__palco) return;
+  var COLS = 6, ROWS = 4;
   var READY = /*__SZ_CENA_READY_ART__*/ {};
   var READY2 = /*__SZ_CENA_READY_ART_2__*/ {};
   var FACES = /*__SZ_CENA_FACES__*/ {};
@@ -29,8 +38,6 @@ export const cenaStage2DSource = `
 
   var P = null;
 
-  function cellX(col) { return LEFT + CELL_W * col + CELL_W / 2; }
-  function cellY(row) { return TOP + CELL_H * row + CELL_H / 2; }
   function isName(v) { return typeof v === 'string' && /^(pronta:)?[a-z0-9][a-z0-9-]{0,47}$/.test(v); }
   function imageUrl(name) {
     if (READY[name]) return READY[name];
@@ -49,6 +56,22 @@ export const cenaStage2DSource = `
   /** O tempo das animações: parado durante a pausa de quem hospeda. */
   function now() { return P && P.pausedAt ? P.pausedAt : clock(); }
   function ease(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+  /** Onde o personagem está agora: a casa (fracionária durante o passo) e a altura do pulo (0 a 1). */
+  function actorCell(a, t) {
+    var k = a.dur > 0 ? Math.min(1, (t - a.t0) / a.dur) : 1;
+    var e = ease(k);
+    var hop = 0;
+    if (a.jumpDur > 0) hop = Math.sin(Math.min(1, (t - a.jump0) / a.jumpDur) * Math.PI);
+    return { col: a.fromCol + (a.col - a.fromCol) * e, row: a.fromRow + (a.row - a.fromRow) * e, hop: hop };
+  }
+  /** Quem está na casa (inteira), menos o próprio. */
+  function occupant(col, row, except) {
+    for (var i = 0; i < P.order.length; i++) {
+      var b = P.actors[P.order[i]];
+      if (b !== except && b.col === col && b.row === row) return b;
+    }
+    return null;
+  }
 
   // ---------------------------------------------------------------- figuras (SVG da prancha)
   var STAR_PATH = 'M24 5l5.8 12 13.2 1.9-9.5 9.3 2.2 13.1L24 35l-11.7 6.3 2.2-13.1L5 18.9 18.2 17z';
@@ -61,6 +84,13 @@ export const cenaStage2DSource = `
   var FLAG_SVG = svg('<path d="M14 42V6" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M14 8h20l-5 7 5 7H14" fill="#fff"/>', 40);
   var STOP_SVG = svg('<rect x="10" y="10" width="28" height="28" rx="5" fill="#fff"/>', 34);
   var PLUS_SVG = svg('<path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.5"/>', 34, '0 0 24 24');
+  /** A miniatura de um modelo do Molda na fileira (o modelo não tem imagem pronta). */
+  var CUBE_SVG = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><path d="M24 6l16 9v18l-16 9-16-9V15z" fill="#9b7bff"/><path d="M24 6l16 9-16 9-16-9z" fill="#c4b0ff"/><path d="M24 24v18l16-9V15z" fill="#6a4fd0"/></svg>');
+
+  /** A vista do palco: o desenho (2D ou 3D) no mesmo fecho. */
+  /*__SZ_CENA_VIEW__*/
+
+  function thumbUrl(name) { return imageUrl(name) || (VIEW.models && VIEW.models(name) ? CUBE_SVG : null); }
 
   // ---------------------------------------------------------------- montagem
   function bigButton(parent, label, colour, shadow, icon, onPress) {
@@ -103,10 +133,10 @@ export const cenaStage2DSource = `
   }
 
   function build() {
-    P = { actors: {}, order: [], drag: null, parado: false, celebrate: 0, particles: [] };
+    P = { actors: {}, order: [], drag: null, parado: false, celebrate: 0 };
     document.body.style.cssText = 'margin:0;background:#121a30;font-family:' + FONT + ';height:100vh;overflow:hidden';
     var root = el('div', 'display:flex;flex-direction:column;height:100vh;background:#121a30', document.body);
-    root.setAttribute('data-sz-cena-viva', '2d');
+    root.setAttribute('data-sz-cena-viva', VIEW.kind);
     var bar = el('div', 'display:flex;align-items:center;justify-content:space-between;padding:14px 20px;gap:12px', root);
     var buttons = el('div', 'display:flex;gap:14px;align-items:center', bar);
     bigButton(buttons, 'Rodar', '#0b7a3e', '#075a2d', FLAG_SVG, function () {
@@ -120,24 +150,17 @@ export const cenaStage2DSource = `
       P.parado = true;
     });
     var title = el('span', 'color:#cbd4e8;font-weight:800;font-size:15px', bar);
-    title.textContent = 'Cena Viva · palco 2D';
+    title.textContent = VIEW.title;
     P.placar = el('div', 'display:flex;gap:8px', bar);
     P.placar.setAttribute('role', 'img');
-    var stageBox = el('div', 'flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;background:#0d1426', root);
-    var canvas = el('canvas', 'display:block;max-width:100%;max-height:100%;aspect-ratio:1180/600;touch-action:none', stageBox);
-    canvas.width = W;
-    canvas.height = H;
-    canvas.id = 'tela';
-    canvas.setAttribute('role', 'img');
-    canvas.setAttribute('aria-label', 'Palco da Cena Viva');
-    P.canvas = canvas;
-    P.ctx = canvas.getContext('2d');
+    var stageBox = el('div', 'position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;background:#0d1426', root);
+    P.surface = viewBuild(stageBox);
     P.strip = el('div', 'display:flex;gap:12px;align-items:center;padding:12px 18px;flex-wrap:wrap', root);
-    canvas.addEventListener('pointerdown', onPointerDown);
+    P.surface.addEventListener('pointerdown', onPointerDown);
     window.addEventListener('pointermove', onPointerMove);
     window.addEventListener('pointerup', onPointerUp);
     window.addEventListener('pointercancel', onPointerUp);
-    P.stopLoop = G.gameLoop(draw, '__sz-cena-viva-palco');
+    P.stopLoop = G.gameLoop(function () { if (P) viewDraw(now()); }, '__sz-cena-viva-palco');
   }
 
   /**
@@ -180,7 +203,7 @@ export const cenaStage2DSource = `
   function renderStrip() {
     P.strip.innerHTML = '';
     P.order.forEach(function (name) {
-      var t = thumb(P.strip, imageUrl(name), name.replace('pronta:', ''), name === P.escolhido);
+      var t = thumb(P.strip, thumbUrl(name), name.replace('pronta:', ''), name === P.escolhido);
       t.addEventListener('click', function () {
         P.escolhido = name;
         report({ acao: 'escolhido', quem: name });
@@ -189,9 +212,9 @@ export const cenaStage2DSource = `
     });
     var add = el('button', 'width:76px;height:76px;border-radius:16px;border:3px dashed #74829f;background:transparent;color:#cbd4e8;display:flex;align-items:center;justify-content:center;cursor:pointer', P.strip);
     add.type = 'button';
-    add.setAttribute('aria-label', 'Trazer do Pinta');
+    add.setAttribute('aria-label', VIEW.addLabel);
     add.innerHTML = PLUS_SVG;
-    add.addEventListener('click', function () { report({ acao: 'trazer' }); });
+    add.addEventListener('click', function () { report({ acao: VIEW.addAction }); });
     el('span', 'flex:1 1 auto', P.strip);
     stripScenes().forEach(function (name) {
       var t = thumb(P.strip, imageUrl(name), 'cena ' + name.replace('pronta:', ''), name === (P.info && P.info.inicio));
@@ -204,157 +227,28 @@ export const cenaStage2DSource = `
     });
   }
 
-  // ---------------------------------------------------------------- desenho
-  var images = {};
-  function image(name, frame) {
-    var key = name + '#' + frame;
-    if (images[key]) return images[key];
-    var url = frame === 2 && READY2[name] ? READY2[name] : imageUrl(name);
-    images[key] = url ? G.loadImage(url) : null;
-    return images[key];
-  }
-  /** O quadro 2 de um desenho do Pinta com dois quadros (folha), ou o próprio desenho. */
-  function frameRect(name, frame, img) {
-    var meta = META[name] && META[name].sprite;
-    if (!meta || !img || !meta.frameW || !meta.frameH) return null;
-    var cols = Math.max(1, Math.floor(img.naturalWidth / meta.frameW));
-    var rows = Math.max(1, Math.floor(img.naturalHeight / meta.frameH));
-    // Uma folha de um quadro só não tem desenho 2: fica o desenho 1.
-    var index = frame === 2 && cols * rows >= 2 ? 1 : 0;
-    return { sx: (index % cols) * meta.frameW, sy: Math.floor(index / cols) * meta.frameH, sw: meta.frameW, sh: meta.frameH };
-  }
-
-  function drawScene(ctx) {
-    var handle = image(P.scene, 1);
-    if (handle && handle.loaded && handle.img) {
-      var img = handle.img, scale = Math.max(W / img.naturalWidth, H / img.naturalHeight);
-      var dw = img.naturalWidth * scale, dh = img.naturalHeight * scale;
-      ctx.drawImage(img, (W - dw) / 2, (H - dh) / 2, dw, dh);
-    } else {
-      ctx.fillStyle = '#9fdcff';
-      ctx.fillRect(0, 0, W, H);
-    }
-  }
-  function drawGrid(ctx) {
-    ctx.save();
-    ctx.strokeStyle = 'rgba(255,255,255,0.55)';
-    ctx.lineWidth = 2;
-    ctx.setLineDash([6, 8]);
-    ctx.beginPath();
-    for (var c = 0; c <= 6; c++) { ctx.moveTo(LEFT + CELL_W * c, TOP); ctx.lineTo(LEFT + CELL_W * c, TOP + CELL_H * 4); }
-    for (var r = 0; r <= 4; r++) { ctx.moveTo(LEFT, TOP + CELL_H * r); ctx.lineTo(LEFT + CELL_W * 6, TOP + CELL_H * r); }
-    ctx.stroke();
-    ctx.restore();
-  }
-  function actorPos(a, t) {
-    var k = a.dur > 0 ? Math.min(1, (t - a.t0) / a.dur) : 1;
-    var e = ease(k);
-    var x = cellX(a.fromCol) + (cellX(a.col) - cellX(a.fromCol)) * e;
-    var y = cellY(a.fromRow) + (cellY(a.row) - cellY(a.fromRow)) * e;
-    if (a.jumpDur > 0) {
-      var j = Math.min(1, (t - a.jump0) / a.jumpDur);
-      y -= Math.sin(j * Math.PI) * 70;
-    }
-    if (P.drag && P.drag.quem === a.quem) { x = P.drag.x; y = P.drag.y; }
-    return { x: x, y: y };
-  }
-  function drawActor(ctx, a, t) {
-    if (!a.visible && !(P.drag && P.drag.quem === a.quem)) return;
-    var p = actorPos(a, t), size = 110 * a.size;
-    var handle = image(a.quem, a.frame), img = handle && handle.loaded ? handle.img : null;
-    ctx.save();
-    if (!a.visible) ctx.globalAlpha = 0.35;
-    if (img) {
-      var rect = frameRect(a.quem, a.frame, img);
-      var sw = rect ? rect.sw : img.naturalWidth, sh = rect ? rect.sh : img.naturalHeight;
-      var scale = size / Math.max(sw, sh), dw = sw * scale, dh = sh * scale;
-      if (rect) ctx.drawImage(img, rect.sx, rect.sy, rect.sw, rect.sh, p.x - dw / 2, p.y - dh / 2, dw, dh);
-      else ctx.drawImage(img, p.x - dw / 2, p.y - dh / 2, dw, dh);
-    } else {
-      ctx.fillStyle = 'rgba(255,255,255,0.7)';
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, size / 3, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    if (a.face && FACES[a.face]) {
-      var face = G.loadImage(FACES[a.face]);
-      var bx = p.x + size * 0.38, by = p.y - size * 0.42, br = 24;
-      ctx.fillStyle = '#7b4fd6';
-      ctx.beginPath();
-      ctx.arc(bx, by, br, 0, Math.PI * 2);
-      ctx.fill();
-      if (face && face.loaded && face.img) ctx.drawImage(face.img, bx - 18, by - 18, 36, 36);
-    }
-    if (P.parado && a.quem === P.escolhido) {
-      ctx.strokeStyle = '#ffc02e';
-      ctx.lineWidth = 4;
-      ctx.setLineDash([]);
-      ctx.strokeRect(p.x - CELL_W / 2 + 6, p.y - CELL_H / 2 + 6, CELL_W - 12, CELL_H - 12);
-    }
-    ctx.restore();
-  }
-  function drawParticles(ctx, t) {
-    if (!P.celebrate) return;
-    var age = t - P.celebrate;
-    P.particles.forEach(function (q) {
-      var x = q.x + q.vx * age / 16, y = q.y + q.vy * age / 16 + 0.0009 * age * age;
-      ctx.fillStyle = q.c;
-      ctx.beginPath();
-      ctx.arc(x, y, 7, 0, Math.PI * 2);
-      ctx.fill();
-    });
-  }
-  function draw() {
-    if (!P || !P.ctx) return;
-    var ctx = P.ctx, t = now();
-    ctx.setLineDash([]);
-    drawScene(ctx);
-    drawGrid(ctx);
-    P.order.forEach(function (name) { drawActor(ctx, P.actors[name], t); });
-    if (!P.light) {
-      // Luz e sombra: apagada, a cena escurece (os personagens continuam à vista).
-      ctx.fillStyle = 'rgba(5,10,30,0.55)';
-      ctx.fillRect(0, 0, W, H);
-    }
-    drawParticles(ctx, t);
-  }
-
   // ---------------------------------------------------------------- toque e arrastar
-  function logical(e) {
-    var r = P.canvas.getBoundingClientRect();
-    return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height };
-  }
-  function actorAt(pt) {
-    var t = now();
-    for (var i = P.order.length - 1; i >= 0; i--) {
-      var a = P.actors[P.order[i]];
-      if (!a.visible && !P.parado) continue;
-      var p = actorPos(a, t);
-      if (Math.abs(pt.x - p.x) <= CELL_W / 2 && Math.abs(pt.y - p.y) <= CELL_H / 2) return a;
-    }
-    return null;
-  }
   function onPointerDown(e) {
-    var pt = logical(e), a = actorAt(pt);
+    var name = viewActorAt(e), a = name ? P.actors[name] : null;
     if (!a) return;
     if (!P.parado) { CV.tocar(a.quem); return; }
-    P.drag = { quem: a.quem, x: pt.x, y: pt.y, id: e.pointerId };
-    try { P.canvas.setPointerCapture(e.pointerId); } catch (err) { /* sem captura */ }
+    P.drag = { quem: a.quem, id: e.pointerId, clientX: e.clientX, clientY: e.clientY };
+    try { P.surface.setPointerCapture(e.pointerId); } catch (err) { /* sem captura */ }
   }
   function onPointerMove(e) {
     if (!P || !P.drag || e.pointerId !== P.drag.id) return;
-    var pt = logical(e);
-    P.drag.x = pt.x;
-    P.drag.y = pt.y;
+    P.drag.clientX = e.clientX;
+    P.drag.clientY = e.clientY;
   }
   function onPointerUp(e) {
     if (!P || !P.drag || e.pointerId !== P.drag.id) return;
     var drag = P.drag, a = P.actors[drag.quem];
     P.drag = null;
-    var col = Math.max(0, Math.min(5, Math.floor((drag.x - LEFT) / CELL_W)));
-    var row = Math.max(0, Math.min(3, Math.floor((drag.y - TOP) / CELL_H)));
-    var taken = P.order.some(function (name) { var b = P.actors[name]; return b !== a && b.col === col && b.row === row; });
-    if (!a || taken || (a.col === col && a.row === row)) return;
+    var cell = viewCellAt(drag);
+    if (!a || !cell) return;
+    var col = Math.max(0, Math.min(COLS - 1, cell.col));
+    var row = Math.max(0, Math.min(ROWS - 1, cell.row));
+    if (occupant(col, row, a) || (a.col === col && a.row === row)) return;
     a.col = a.fromCol = a.startCol = col;
     a.row = a.fromRow = a.startRow = row;
     a.dur = 0;
@@ -405,10 +299,9 @@ export const cenaStage2DSource = `
     move: function (name, col, row, ms) {
       var a = P && P.actors[name];
       if (!a) return 0;
-      var t = now(), p = actorPos(a, t);
-      a.fromCol = (p.x - LEFT - CELL_W / 2) / CELL_W;
-      a.fromRow = (p.y - TOP - CELL_H / 2) / CELL_H;
-      if (a.jumpDur > 0) a.fromRow = a.row;
+      var t = now(), at = actorCell(a, t);
+      a.fromCol = at.col;
+      a.fromRow = at.row;
       a.col = col; a.row = row; a.t0 = t; a.dur = ms;
       return 0;
     },
@@ -431,10 +324,7 @@ export const cenaStage2DSource = `
     celebrate: function () {
       if (!P) return 0;
       P.celebrate = now();
-      P.particles = [];
-      var colours = ['#ffd34d', '#ff5a5a', '#4fc3f7', '#2fbf71', '#7b4fd6'];
-      for (var i = 0; i < 40; i++)
-        P.particles.push({ x: W / 2, y: H / 2, vx: Math.cos(i) * (2 + i % 5), vy: -3 - (i % 7), c: colours[i % colours.length] });
+      viewCelebrate();
       G.playFx('win');
       return 0;
     },
@@ -458,10 +348,11 @@ export const cenaStage2DSource = `
     dispose: function () {
       if (!P) return 0;
       if (typeof P.stopLoop === 'function') P.stopLoop();
+      viewDispose();
       return 0;
     }
   };
-  CV.__palco2d = true;
+  CV.__palco = VIEW.kind;
   CV.usarPalco(stage);
 })();
 `

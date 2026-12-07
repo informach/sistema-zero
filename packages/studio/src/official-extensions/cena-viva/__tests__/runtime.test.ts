@@ -1,8 +1,16 @@
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
+import { extensionEsmImports } from '../../../extensions/runtime'
 import { compileStatements } from '../../../generators/js'
 import { parseJS } from '../../../parsers/js'
 import { gameTwoDRuntime } from '../../game-2d/runtime'
-import { cenaVivaRuntime, cenaVivaRuntimeSource } from '../runtime'
+import { cenaVivaExtension } from '..'
+import {
+  cenaViva3DRuntime,
+  cenaVivaRuntime,
+  cenaVivaRuntimeForVariant,
+  cenaVivaRuntimeSource,
+} from '../runtime'
+import { cenaVivaRuntimeVariant } from '../variant'
 
 /**
  * O motor da linguagem rodando como na prévia (o texto inteiro, no escopo global), com um relógio
@@ -115,13 +123,40 @@ describe('motor da Cena Viva', () => {
   })
 
   test('o motor é o Jogo 2D inteiro mais uma camada pequena (catraca de tamanho)', () => {
-    // ⚠️ Catraca com piso: o teto é o tamanho medido em 07/12/2026 (35.036 caracteres, a maior
-    // parte nas figuras SVG das artes prontas e das caras) com folga pequena; o piso pega um
-    // motor que sumiu. Subir o teto só com o motivo escrito aqui.
+    // ⚠️ Catraca com piso: o teto é o tamanho medido em 07/12/2026 com folga pequena; o piso pega
+    // um motor que sumiu. Subir o teto só com o motivo escrito aqui.
+    // - 35.036: a primeira medida (a maior parte nas figuras SVG das artes prontas e das caras);
+    // - 38.433: a revisão do C3 (o Parar volta ao começo, o som para) e a casca comum aos dois
+    //   palcos (C6), com a vista 2D à parte.
     expect(cenaVivaRuntime.startsWith(gameTwoDRuntime)).toBe(true)
     const layer = cenaVivaRuntime.length - gameTwoDRuntime.length
-    expect(layer).toBeLessThanOrEqual(38_000)
+    expect(layer).toBeLessThanOrEqual(40_000)
     expect(layer).toBeGreaterThanOrEqual(19_000)
+  })
+
+  test('a mesa 3D é outra variante: módulo com o three, e só ela pede o importmap', () => {
+    const code3d = 'SZCenaViva.cena({\n  palco: "3d",\n  inicio: "pronta:praia",'
+    const code2d = 'SZCenaViva.cena({\n  palco: "2d",\n  inicio: "pronta:praia",'
+    expect(cenaVivaRuntimeVariant({ code: code3d })).toBe('3d')
+    expect(cenaVivaRuntimeVariant({ code: code2d })).toBe('')
+    expect(cenaVivaRuntimeVariant({ code: '// palco: "3d"' })).toBe('')
+    expect(cenaVivaRuntimeForVariant('3d')).toBe(cenaViva3DRuntime)
+    expect(cenaVivaRuntimeForVariant('')).toBe(cenaVivaRuntime)
+    // O 2D continua script clássico (sem importmap); o 3D pede o three e os addons do carregador.
+    expect(extensionEsmImports(cenaVivaExtension, { code: code2d })).toBeUndefined()
+    const imports3d = extensionEsmImports(cenaVivaExtension, { code: code3d }) ?? {}
+    expect(Object.keys(imports3d).sort()).toEqual([
+      'three',
+      'three/addons/loaders/GLTFLoader.js',
+      'three/addons/utils/SkeletonUtils.js',
+    ])
+    expect(cenaViva3DRuntime.startsWith("import * as THREE from 'three';\n")).toBe(true)
+    expect(cenaViva3DRuntime.includes('`')).toBe(false)
+    expect(cenaViva3DRuntime.includes('${')).toBe(false)
+    expect(cenaViva3DRuntime.split('function createSzModels(').length).toBe(2)
+    expect(cenaViva3DRuntime.includes('__SZ_THREE_MODELS_RUNTIME__')).toBe(false)
+    expect(cenaVivaRuntime.includes('createSzModels')).toBe(false)
+    expect(cenaVivaRuntime.includes('THREE.')).toBe(false)
   })
 
   test('começa sozinho e anda casa a casa, um passo de cada vez', () => {

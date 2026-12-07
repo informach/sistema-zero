@@ -1,29 +1,30 @@
 import type { BlockDefinition } from '../../blockly/blocks/types'
+import { extensionWorkspaceData } from '../../blockly/extensionWorkspaceStore'
 import {
   type ActorPickerOption,
   registerActorPickerSource,
 } from '../../blockly/fields/actorPickerSources'
 import type { ProjectAsset } from '../../core/projectAssets'
 import { buildExtensionPalette, flatFamily } from '../extensionPalette'
+import { CENA_STAGE_DATA_KEY } from './areas'
 import { CENA_READY_ART, cenaReadyArtOfKind, svgDataUrl } from './art'
 import {
   CENA_BLOCKS,
   CENA_COMMAND_CHECK,
   CENA_DRAWERS,
+  CENA_RECORDING_NAME,
   CENA_WORDS_EXTENSION,
   type CenaBlockEntry,
   type CenaPart,
   cenaBlockType,
+  isCenaName,
 } from './catalog'
-import { CENA_ICONS, RECORD_NEW_ICON, recordingIcon } from './icons'
+import { CENA_ICONS, MOLDA_PIECE_ICON, RECORD_NEW_ICON, recordingIcon } from './icons'
 
 /** As fontes do campo de ator (`field_actor_picker`) da Cena Viva. */
 export const CENA_ACTOR_SOURCE = 'cv-elenco'
 export const CENA_SCENE_SOURCE = 'cv-cenas'
 export const CENA_RECORDING_SOURCE = 'cv-falas'
-
-/** Uma fala gravada pela criança é um som do projeto chamado `fala-<n>` (o gravador do C5). */
-export const CENA_RECORDING_NAME = /^fala-(\d{1,3})$/
 
 const readyOptions = (kind: 'character' | 'scene'): ActorPickerOption[] =>
   cenaReadyArtOfKind(kind).map((art) => ({
@@ -40,12 +41,24 @@ const assetOption = (asset: ProjectAsset): ActorPickerOption => ({
 
 /**
  * Quem pode fazer: as artes prontas e os desenhos do projeto (vindos do Pinta). Um desenho do
- * Pinta Cenários (`asset.scene`) é cenário, não personagem.
+ * Pinta Cenários (`asset.scene`) é cenário, não personagem. Na mesa 3D, também as peças do Molda.
  */
-registerActorPickerSource(CENA_ACTOR_SOURCE, ({ assets }) => [
+registerActorPickerSource(CENA_ACTOR_SOURCE, ({ assets, workspace }) => [
   ...readyOptions('character'),
   ...assets.filter((asset) => asset.kind === 'image' && !asset.scene).map(assetOption),
+  ...(usesTableStage(workspace)
+    ? assets
+        .filter((asset) => asset.kind === 'model3d' && isCenaName(asset.name))
+        .map((asset) => ({ value: asset.name, label: asset.name, src: MOLDA_PIECE_ICON }))
+    : []),
 ])
+
+/** O projeto usa o palco 3D (a mesa)? Lido dos dados do palco no workspace. */
+function usesTableStage(workspace: unknown): boolean {
+  if (typeof workspace !== 'object' || workspace === null) return false
+  const data = extensionWorkspaceData(workspace, CENA_STAGE_DATA_KEY)
+  return Boolean(data && typeof data === 'object' && (data as { palco?: unknown }).palco === '3d')
+}
 registerActorPickerSource(CENA_SCENE_SOURCE, ({ assets }) => [
   ...readyOptions('scene'),
   ...assets.filter((asset) => asset.kind === 'image' && asset.scene).map(assetOption),

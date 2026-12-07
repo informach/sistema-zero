@@ -118,19 +118,26 @@ export class FieldActorPicker extends Blockly.FieldDropdown {
 
   /**
    * Aceita qualquer nome de ator bem formado, mesmo fora do elenco de agora. Uma opção que é ação
-   * ("gravar uma fala") não vira valor: a ação roda e o campo guarda o que ela escolher depois.
+   * ("gravar uma fala") nunca vira valor, venha de onde vier (carregar, colar, a Ponte): só a
+   * escolha no menu a dispara (`onItemSelected_`).
    */
   protected override doClassValidation_(newValue?: string): string | null {
     if (!isActorPickerValue(newValue)) return null
-    const action = this.thumbSize !== undefined ? this.actionFor(newValue) : undefined
-    if (action) {
-      action((chosen) => {
-        if (isActorPickerValue(chosen) && !this.getSourceBlock()?.isDisposed())
-          this.setValue(chosen)
-      })
-      return null
-    }
+    if (this.thumbSize !== undefined && this.actionFor(newValue)) return null
     return newValue
+  }
+
+  /** A criança escolheu no menu: uma ação roda, e o campo guarda o que ela escolher depois. */
+  protected override onItemSelected_(menu: Blockly.Menu, menuItem: Blockly.MenuItem): void {
+    const value = menuItem.getValue()
+    const action = typeof value === 'string' ? this.actionFor(value) : undefined
+    if (!action) {
+      super.onItemSelected_(menu, menuItem)
+      return
+    }
+    action((chosen) => {
+      if (isActorPickerValue(chosen) && !this.getSourceBlock()?.isDisposed()) this.setValue(chosen)
+    })
   }
 
   private actionFor(value: string): ActorPickerOption['action'] {

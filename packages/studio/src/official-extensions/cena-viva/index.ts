@@ -1,9 +1,11 @@
 import type { ExtensionDefinition } from '#extensions'
 import { CENA_VIVA_LIFECYCLE, defineExtensionExamples, validateManifest } from '#extensions'
+import { THREE_CDN } from '../../preview/coreImports'
 import { fullscreenConflictsFor } from '../fullscreenConflicts'
 import { cenaVivaPromptContext } from './ai'
 import { cenaVivaBlocks, cenaVivaToolboxCategory } from './blocks'
 import { cenaVivaManifest } from './manifest'
+import { CENA_VIVA_3D_VARIANT, cenaVivaRuntimeVariant } from './variant'
 
 validateManifest(cenaVivaManifest)
 
@@ -26,8 +28,22 @@ export const cenaVivaExtension: ExtensionDefinition = {
     toolboxCategory: cenaVivaToolboxCategory,
   },
   runtime: {
-    loadBootstrapScript: async () => (await import('./runtime')).cenaVivaRuntime,
+    // O palco 3D (variante '3d') só entra quando o projeto usa a mesa 3D; sem contexto, o 2D.
+    loadBootstrapScript: async (context) =>
+      (await import('./runtime')).cenaVivaRuntimeForVariant(
+        context ? cenaVivaRuntimeVariant(context) : '',
+      ),
+    bootstrapVariant: cenaVivaRuntimeVariant,
     lifecycle: CENA_VIVA_LIFECYCLE,
+    // Só a mesa 3D pede o three (as mesmas URLs pinadas do Jogo 3D: nada novo na CSP); o palco 2D
+    // continua script clássico. `?external=three` faz o addon usar o three do importmap.
+    esmImportsByVariant: {
+      [CENA_VIVA_3D_VARIANT]: {
+        three: THREE_CDN,
+        'three/addons/loaders/GLTFLoader.js': `${THREE_CDN}/examples/jsm/loaders/GLTFLoader.js?external=three`,
+        'three/addons/utils/SkeletonUtils.js': `${THREE_CDN}/examples/jsm/utils/SkeletonUtils.js?external=three`,
+      },
+    },
   },
   ai: {
     promptContext: cenaVivaPromptContext,

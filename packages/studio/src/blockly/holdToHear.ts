@@ -5,8 +5,10 @@ import * as Blockly from 'blockly/core'
  * gaveta da paleta, faz o Estúdio dizer o que ele faz com a voz do aparelho (`speechSynthesis`),
  * como o Jogo de Treino lê as perguntas. Mexer o dedo antes do tempo é arrastar, não ouvir.
  *
- * O toque longo do Blockly abre o menu de contexto aos 750 ms; a fala vem antes (600 ms) e
- * cancela esse menu, que tem texto e não serve a quem ainda não lê.
+ * O toque longo do Blockly abre o menu de contexto aos 750 ms; aos 600 ms este gancho cancela
+ * esse menu (tem texto e não serve a quem ainda não lê), em qualquer lugar da bancada. Quando a
+ * fala sai, o gesto do Blockly também é cancelado: soltar o dedo depois de ouvir não põe o bloco
+ * da gaveta no programa, não abre o menu do campo nem fecha a gaveta.
  */
 export interface HoldToHearOptions {
   /** O que dizer de um bloco (null: não fala). */
@@ -77,9 +79,11 @@ export function attachHoldToHear(
     start = { x: event.clientX, y: event.clientY, id: event.pointerId }
     timer = window.setTimeout(() => {
       timer = 0
+      Blockly.Touch.longStop()
       const text = holdTarget(workspace, target, options)
       if (!text) return
-      Blockly.Touch.longStop()
+      workspace.cancelCurrentGesture()
+      workspace.getFlyout()?.getWorkspace().cancelCurrentGesture()
       speak(text)
     }, HOLD_MS)
   }

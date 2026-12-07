@@ -57,6 +57,8 @@ export function SpeechRecorderDialog({ onClose, onSaved }: SpeechRecorderDialogP
   const [problem, setProblem] = useState<string | null>(null)
   const [elapsed, setElapsed] = useState(0)
   const audioRef = useRef<HTMLAudioElement | null>(null)
+  // A prévia "Ouvir" não continua tocando depois de guardar ou fechar.
+  useEffect(() => () => audioRef.current?.pause(), [])
 
   useEffect(() => {
     if (state.phase !== 'recording') return
@@ -68,7 +70,9 @@ export function SpeechRecorderDialog({ onClose, onSaved }: SpeechRecorderDialogP
     if (state.phase !== 'recorded') return
     const name = nextRecordingName(assets ?? [])
     if (!name) {
-      setProblem('Este projeto já tem falas demais. Apague uma nos materiais do jogo.')
+      setProblem(
+        'Não cabe mais nenhuma fala neste projeto. As falas já gravadas continuam no bloco falar.',
+      )
       return
     }
     const error = store.getState().addAsset({

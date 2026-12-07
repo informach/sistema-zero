@@ -153,3 +153,8 @@ export function recordingIcon(number: number): string {
 
 /** Microfone com o "+": gravar uma fala nova (só aparece com a autorização dos responsáveis). */
 export const RECORD_NEW_ICON = stroke(`${MIC}<path d="M38 34v10M33 39h10" stroke-width="3"/>`)
+
+/** Uma peça do Molda no menu "quem faz" (o modelo 3D não tem figura pronta). */
+export const MOLDA_PIECE_ICON = filled(
+  '<path d="M24 6l16 9v18l-16 9-16-9V15z" fill="#9b7bff"/><path d="M24 6l16 9-16 9-16-9z" fill="#c4b0ff"/><path d="M24 24v18l16-9V15z" fill="#6a4fd0"/>',
+)

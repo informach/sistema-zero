@@ -300,6 +300,15 @@ describe('Ponte: o que não é da Cena Viva continua igual', () => {
     expect(JSON.stringify(ir)).not.toContain('"cv:scene"')
   })
 
+  test('a gravação é sempre fala-<n>: "fala-nova" (a opção de gravar) não entra por código', () => {
+    const scene = (fala: string) =>
+      parseJS(
+        `SZCenaViva.cena({ palco: "2d", inicio: "pronta:praia", elenco: [], roteiros: [{ quando: "comecar", quem: "pronta:gato", com: [], fazer: function (eu) { eu.falar("${fala}"); } }] });`,
+      )
+    expect(JSON.stringify(scene('fala-3'))).toContain('"cv:scene"')
+    expect(JSON.stringify(scene('fala-nova'))).not.toContain('"cv:scene"')
+  })
+
   test('uma cena com campo mal formado fica como código avançado (nada se perde)', () => {
     const ir = parseJS(
       'SZCenaViva.cena({ palco: "2d", inicio: "pronta:praia", elenco: [], roteiros: [{ quando: "voar", quem: "pronta:gato", com: [], fazer: function (eu) {} }] });',

@@ -517,8 +517,18 @@ const BASELINE_PERMISSIONS = new Set<string>(STUDENT_BASELINE_PERMISSIONS)
 function declaresOnlyBaselinePermissions(id: string): boolean {
   const ext = findExtension(id)
   if (!ext) return false
-  return ext.manifest.permissions.every((p) => BASELINE_PERMISSIONS.has(p))
+  return ext.manifest.permissions.every(
+    (p) => BASELINE_PERMISSIONS.has(p) || EDITOR_CONSENTED_PERMISSIONS.has(p),
+  )
 }
+
+/**
+ * Permissões que valem só no EDITOR e já têm consentimento próprio, então abrir o projeto não
+ * liga nada sensível. `microphone`: o gravador das falas da Cena Viva só aparece com a
+ * autorização dos responsáveis (`recordedSpeechAllowed`, que vem desligada) e a prévia nunca
+ * recebe o microfone (`frame-permissions.ts` não o delega; o `permissionGuard` não o lista).
+ */
+const EDITOR_CONSENTED_PERMISSIONS = new Set<string>(['microphone'])
 
 /** Valida `installedExtensions` vindos de um JSON não confiável. */
 export function sanitizeImportedExtensions(raw: unknown): InstalledExtension[] {

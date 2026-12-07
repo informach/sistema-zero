@@ -105,11 +105,11 @@ export interface AssetsPanelProps {
    */
   captureThumb?: (project: Project) => Promise<boolean>
   /**
-   * Alguém de fora pediu "Trazer do Pinta" (o + do palco da Cena Viva): a janela abre o diálogo
-   * do Pinta e avisa que atendeu (`onPintaImportHandled`).
+   * Alguém de fora pediu para trazer do Pinta ou do Molda (o + do palco da Cena Viva): a janela
+   * abre o diálogo da biblioteca e avisa que atendeu (`onLibraryImportHandled`).
    */
-  pintaImportPending?: boolean
-  onPintaImportHandled?: () => void
+  libraryImportPending?: 'pinta' | 'molda' | null
+  onLibraryImportHandled?: () => void
 }
 
 const EMPTY_ASSETS: ProjectAsset[] = []
@@ -154,8 +154,8 @@ export function AssetsPanel({
   tab = 'images',
   onTabChange = () => {},
   captureThumb,
-  pintaImportPending = false,
-  onPintaImportHandled,
+  libraryImportPending = null,
+  onLibraryImportHandled,
 }: AssetsPanelProps): JSX.Element {
   const runtimeCapture = useStudioRuntimeCapture()
   const environment = useStudioRuntimeEnvironment()
@@ -284,19 +284,20 @@ export function AssetsPanel({
   // "✏️ editar desenho" de "No projeto" sem esperar o próximo focus).
   const pintaLibrary = useStudioPintaLibrary()
   const [pintaOpen, setPintaOpen] = useState(false)
-  // O pedido de fora (o + do palco) abre o diálogo uma vez e é limpo. Sem o Pinta ligado (aula,
-  // admin), a janela fica nas imagens e o pedido também é limpo.
-  useEffect(() => {
-    if (!open || !pintaImportPending) return
-    if (pintaLibrary) setPintaOpen(true)
-    onPintaImportHandled?.()
-  }, [open, pintaImportPending, pintaLibrary, onPintaImportHandled])
   const [pintaTarget, setPintaTarget] = useState<ProjectAsset | undefined>()
   // "Trazer do Molda" (modelos .glb, texturas .png, céus .hdr): mesma mecânica, outra
   // galeria. O import também grava na biblioteca pessoal (com `kind`), então a
   // re-listagem abaixo serve aos dois.
   const moldaLibrary = useStudioMoldaLibrary()
   const [moldaOpen, setMoldaOpen] = useState(false)
+  // O pedido de fora (o + do palco) abre o diálogo uma vez e é limpo. Sem a biblioteca ligada
+  // (aula, admin), a janela fica na aba e o pedido também é limpo.
+  useEffect(() => {
+    if (!open || !libraryImportPending) return
+    if (libraryImportPending === 'pinta' && pintaLibrary) setPintaOpen(true)
+    if (libraryImportPending === 'molda' && moldaLibrary) setMoldaOpen(true)
+    onLibraryImportHandled?.()
+  }, [open, libraryImportPending, pintaLibrary, moldaLibrary, onLibraryImportHandled])
   // "Trazer da equipe" (Pensa em equipe): as artes que as colegas entregaram nas missões
   // do plano. Sem o adapter (jogo fora do Pensa, plano solo, aula, admin) nem o botão existe.
   const teamLibrary = useStudioTeamLibrary()

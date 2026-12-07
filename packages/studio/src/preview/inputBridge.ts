@@ -178,7 +178,7 @@ function buildPreviewControlsRuntime(parentOrigin?: string, projectId?: string):
     }, _szReportOrigin);
   };
   // Cena Viva: o palco pede ao Estúdio o que é do projeto (a casa onde um personagem começa, o
-  // escolhido da fileira, a cena do começo, trazer um desenho do Pinta). Só nomes de ator ou de
+  // escolhido da fileira, a cena do começo, trazer arte do Pinta ou do Molda). Só nomes de ator ou de
   // cena e números de casa atravessam; o Estúdio confere de novo e aplica.
   var _szCenaName = /^(pronta:)?[a-z0-9][a-z0-9-]{0,47}$/;
   window.__szCenaVivaReport = function (info) {
@@ -193,7 +193,7 @@ function buildPreviewControlsRuntime(parentOrigin?: string, projectId?: string):
     } else if (acao === 'inicio') {
       if (!_szCenaName.test(String(info.cena))) return;
       out.cena = info.cena;
-    } else if (acao !== 'trazer' && acao !== 'rodar') return;
+    } else if (acao !== 'trazer' && acao !== 'trazer-molda' && acao !== 'rodar') return;
     window.parent.postMessage(out, _szReportOrigin);
   };
   var _szGameReadyReported = false;

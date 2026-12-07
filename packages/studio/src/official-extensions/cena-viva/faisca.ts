@@ -59,6 +59,27 @@ export function faiscaToolbox(
   return { kind: 'categoryToolbox', contents }
 }
 
+/**
+ * A categoria da Cena Viva na paleta comum (faixa Explorador, com palavras): sem a autorização
+ * dos responsáveis, sem o "falar", como na paleta da Faísca.
+ */
+export function cenaRegularCategory(options: { recordedSpeech?: boolean } = {}): ToolboxCategory {
+  if (options.recordedSpeech) return cenaVivaToolboxCategory
+  return {
+    ...cenaVivaToolboxCategory,
+    contents: cenaVivaToolboxCategory.contents.map((item) =>
+      item.kind === 'category'
+        ? {
+            ...item,
+            contents: item.contents.filter(
+              (entry) => !(entry.kind === 'block' && entry.type === 'sz_cv_falar'),
+            ),
+          }
+        : item,
+    ),
+  }
+}
+
 /** O nome da gaveta (o texto escondido da categoria) → a fala ao segurar. */
 export function cenaDrawerSpeech(name: string): string | null {
   return CENA_DRAWERS.find((drawer) => drawer.name === name)?.speech ?? null

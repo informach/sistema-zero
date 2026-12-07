@@ -436,10 +436,17 @@ export function isCenaName(value: unknown): value is string {
   return typeof value === 'string' && /^(?:pronta:)?[a-z0-9][a-z0-9-]{0,47}$/.test(value)
 }
 
-/** O argumento cabe na parte? (a escolha está no menu, ou é um nome bem formado) */
+/** Uma fala gravada pela criança é um som do projeto chamado `fala-<n>` (o gravador do C5). */
+export const CENA_RECORDING_NAME = /^fala-(\d{1,3})$/
+
+/**
+ * O argumento cabe na parte? (a escolha está no menu, ou é um nome bem formado; uma gravação é
+ * sempre `fala-<n>`, então a opção "gravar uma fala" nunca entra por código)
+ */
 export function cenaArgFits(part: CenaPart, value: unknown): value is string {
   if (typeof value !== 'string') return false
   if (part.kind === 'select') return Boolean(part.options?.some((o) => o.value === value))
+  if (part.kind === 'recording') return CENA_RECORDING_NAME.test(value)
   return isCenaName(value)
 }
 

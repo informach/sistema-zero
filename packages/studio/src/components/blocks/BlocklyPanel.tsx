@@ -73,7 +73,12 @@ import {
 import { projectBlockTypes } from '../../core/projectDocument'
 import { useCrossHighlight } from '../../hooks/useCrossHighlight'
 import { useHostAppearanceRevision } from '../../hooks/useHostAppearanceRevision'
-import { chosenActorOf, faiscaToolbox } from '../../official-extensions/cena-viva/faisca'
+import {
+  cenaRegularCategory,
+  chosenActorOf,
+  ensureCenaDrawerStyle,
+  faiscaToolbox,
+} from '../../official-extensions/cena-viva/faisca'
 import { applyCenaStageRequestToWorkspace } from '../../official-extensions/cena-viva/stageWorkspace'
 import { blockGenerationInput } from '../../state/blockGenerationInput'
 import { getDisplayedSourceMap, primeCanonicalSourceMap } from '../../state/canonicalSourceMap'
@@ -579,7 +584,12 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
       .filter((e) =>
         isCategoryAllowed(e.blockly.toolboxCategory.name, extensionMinLevel(e), profile),
       )
-      .map((e) => e.blockly.toolboxCategory)
+      // A Cena Viva sem a autorização dos responsáveis não oferece o "falar" (não há gravador).
+      .map((e) =>
+        e.manifest.id === 'cena-viva'
+          ? cenaRegularCategory({ recordedSpeech })
+          : e.blockly.toolboxCategory,
+      )
     const core = buildCoreToolbox(extras, profile, ids)
     if (!offersMoreBlocks) return core
     return {
@@ -589,7 +599,7 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
         { kind: MORE_BLOCKS_KIND, text: t('blocks.moreBlocks') },
       ] as typeof core.contents,
     }
-  }, [installedIdsKey, profile, offersMoreBlocks, t])
+  }, [installedIdsKey, profile, offersMoreBlocks, t, recordedSpeech])
   const toolbox = faiscaPalette ?? regularToolbox
   initialToolboxRef.current ??= toolbox
 
@@ -956,6 +966,9 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
       : undefined
     return () => {
       target.__szRecordSpeech = undefined
+      // Sem autorização, ao desmontar ou ao trocar de projeto, um gravador aberto não sobrevive
+      // (guardar levaria a fala para outro projeto, ou ele voltaria sem ninguém pedir).
+      uiStoreApi.setState({ speechRecorder: null })
     }
   }, [workspace, recordedSpeech, uiStoreApi])
 
@@ -1572,6 +1585,8 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
     ).__szAddAsset = (name, dataUrl) => projectStoreApi.getState().addAsset({ name, dataUrl })
     // As palavras ao lado das figuras (faixa Explorador): lidas pelos blocos ao nascer.
     ;(injected as unknown as { __szBlockWords?: boolean }).__szBlockWords = blockWordsRef.current
+    // A palavra do Explorador no tamanho da prancha E9 (a regra é da página, fora do modo Faísca).
+    if (blockWordsRef.current) ensureCenaDrawerStyle()
     const detachFaisca = faiscaRef.current ? attachFaiscaEditor(injected) : () => {}
     // Miniaturas de sprite NO BLOCO: refresh automático quando um declarador de
     // sprite muda (watcher de eventos do workspace) e quando os ASSETS do projeto

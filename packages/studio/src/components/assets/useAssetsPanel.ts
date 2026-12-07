@@ -12,10 +12,10 @@ import type { AssetsPanelProps } from './AssetsPanel'
  */
 export function useAssetsPanelWiring(): Pick<
   AssetsPanelProps,
-  'open' | 'tab' | 'onClose' | 'onTabChange' | 'pintaImportPending' | 'onPintaImportHandled'
+  'open' | 'tab' | 'onClose' | 'onTabChange' | 'libraryImportPending' | 'onLibraryImportHandled'
 > {
   const open = useUIStore((s) => s.showAssets)
-  const pintaImportPending = useUIStore((s) => s.pintaImportPending)
+  const libraryImportPending = useUIStore((s) => s.libraryImportPending)
   const store = useUIStoreApi()
   const tab = useUIStore((s) => s.assetsTab)
   const setShowAssets = useUIStore((s) => s.setShowAssets)
@@ -25,8 +25,8 @@ export function useAssetsPanelWiring(): Pick<
     open,
     tab,
     onTabChange,
-    pintaImportPending,
-    onPintaImportHandled: () => store.setState({ pintaImportPending: false }),
+    libraryImportPending,
+    onLibraryImportHandled: () => store.setState({ libraryImportPending: null }),
     onClose: () => setShowAssets(false),
   }
 }

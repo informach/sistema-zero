@@ -23,6 +23,7 @@ import {
 import {
   extensionBootstrapContext,
   extensionBootstrapVariantsKey,
+  extensionsEsmImports,
   loadExtensionBootstrapScripts,
   uniqueExtensionIds,
 } from '#extensions'
@@ -699,7 +700,15 @@ export function PreviewIframe(): JSX.Element {
   const extensionScripts = extensionRuntimesReady ? extensionRuntimeState.scripts : []
   const moduloDeCenas = extensionRuntimesReady ? extensionRuntimeState.cenas3d : undefined
 
-  const { extensionImports, installedPermissions } = extensionContext
+  const { installedPermissions } = extensionContext
+  // Os módulos ESM seguem a VARIANTE de cada runtime (o palco 3D da Cena Viva pede o three; o 2D,
+  // nada): mudam junto com a chave das variantes, não a cada tecla.
+  const variantsKey = extensionBootstrapVariantsKey(extensionContext.extensions, bootstrapContext)
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a variante decide os imports sozinha (variantsKey); o contexto vem pelo ref.
+  const extensionImports = useMemo(
+    () => extensionsEsmImports(extensionContext.extensions, bootstrapContextRef.current),
+    [extensionContext.extensions, variantsKey],
+  )
 
   // Manifesto de assets (nome → dataUrl) semeado no preview. Recomputa só quando a
   // lista de assets muda (add/remover/renomear) — não a cada tecla. Não entra no
@@ -1482,7 +1491,11 @@ export function PreviewIframe(): JSX.Element {
           return
         }
         if (stage.request.acao === 'trazer') {
-          ui.setState({ showAssets: true, assetsTab: 'images', pintaImportPending: true })
+          ui.setState({ showAssets: true, assetsTab: 'images', libraryImportPending: 'pinta' })
+          return
+        }
+        if (stage.request.acao === 'trazer-molda') {
+          ui.setState({ showAssets: true, assetsTab: 'models3d', libraryImportPending: 'molda' })
           return
         }
         // Arrumar o palco (a casa, o escolhido, a cena do começo) não roda o programa.

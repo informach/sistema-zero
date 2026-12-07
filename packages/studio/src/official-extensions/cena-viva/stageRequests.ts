@@ -17,6 +17,8 @@ export type CenaStageRequest =
   | { acao: 'escolhido'; quem: string }
   | { acao: 'inicio'; cena: string }
   | { acao: 'trazer' }
+  /** O + do palco 3D: trazer uma peça do Molda. */
+  | { acao: 'trazer-molda' }
   /** O Rodar do palco: as edições seguintes voltam a rodar sozinhas. */
   | { acao: 'rodar' }
 
@@ -56,6 +58,8 @@ export function readCenaStageMessage(value: unknown): CenaStageMessage | null {
         : null
     case 'trazer':
       return { type: 'sz:cena-viva', projectId, request: { acao: 'trazer' } }
+    case 'trazer-molda':
+      return { type: 'sz:cena-viva', projectId, request: { acao: 'trazer-molda' } }
     case 'rodar':
       return { type: 'sz:cena-viva', projectId, request: { acao: 'rodar' } }
     default:

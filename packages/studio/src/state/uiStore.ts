@@ -93,10 +93,11 @@ interface UIStore {
    */
   cenaStageRequests: readonly { projectId: string; request: unknown }[]
   /**
-   * "Trazer do Pinta" pedido de fora da janela (o + do palco da Cena Viva): a janela dos
-   * materiais abre nas imagens e, ao montar, abre o diálogo do Pinta e limpa o pedido.
+   * Alguém de fora pediu para trazer arte de uma biblioteca (o + do palco da Cena Viva: o Pinta
+   * no palco 2D, o Molda no 3D): a janela dos materiais abre o diálogo dela e limpa o pedido.
+   * Escrito com `setState`.
    */
-  pintaImportPending: boolean
+  libraryImportPending: 'pinta' | 'molda' | null
   /**
    * O gravador das falas da Cena Viva aberto pelo bloco "falar" (só com a autorização dos
    * responsáveis): `onSaved` recebe o nome do som guardado. Escrito com `setState`.
@@ -144,7 +145,7 @@ export function createUIStore(): StoreApi<UIStore> {
     measuring: false,
     investigating: false,
     cenaStageRequests: [],
-    pintaImportPending: false,
+    libraryImportPending: null,
     speechRecorder: null,
     consoleVisibilityOverride: null,
     setConsoleVisibilityOverride: (consoleVisibilityOverride) => set({ consoleVisibilityOverride }),

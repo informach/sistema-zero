@@ -175,6 +175,12 @@ export type ExtensionRuntimeDefinition = {
   lifecycle: RuntimeLifecycleContract | RuntimeCompanionLifecycleContract
   /** Módulos ESM exigidos pelo bootstrap. */
   esmImports?: Record<string, string>
+  /**
+   * Módulos ESM que só uma VARIANTE do bootstrap pede (chave = `bootstrapVariant`), somados aos
+   * `esmImports`. Assim a variante leve não vira script de módulo nem abre o importmap à toa: a
+   * Cena Viva só pede o three quando o projeto usa o palco 3D. Lido por `extensionEsmImports`.
+   */
+  esmImportsByVariant?: Readonly<Record<string, Record<string, string>>>
 } & (
   | {
       /** Compatibilidade para fixtures/runtimes pequenos já residentes. */

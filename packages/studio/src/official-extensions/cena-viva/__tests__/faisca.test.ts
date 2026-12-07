@@ -157,8 +157,15 @@ describe('falas gravadas (C5)', () => {
       saveAs = onSaved
     }
     expect(values()).toEqual(['fala-1', 'fala-nova'])
+    // Carregar, colar ou reconstruir com "fala-nova" não abre o gravador nem muda o bloco.
     block.setFieldValue('fala-nova', 'GRAV')
-    // A opção é uma ação: abre o gravador e o bloco continua com o que tinha.
+    expect(opened).toBe(0)
+    expect(block.getFieldValue('GRAV')).toBe('fala-1')
+    // Só a escolha no menu dispara a ação: abre o gravador e o bloco continua com o que tinha.
+    const choose = field as unknown as {
+      onItemSelected_(menu: unknown, item: { getValue(): string }): void
+    }
+    choose.onItemSelected_(null, { getValue: () => 'fala-nova' })
     expect(opened).toBe(1)
     expect(block.getFieldValue('GRAV')).toBe('fala-1')
     recorded.push({ ...recorded[0]!, id: 'b', name: 'fala-2' })
