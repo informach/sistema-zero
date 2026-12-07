@@ -83,11 +83,23 @@ export function ParentsClient({
   publicIdentity?: AdultPublicIdentityView | null
 }) {
   const profiles = initialProfiles
-  const stats = useChildrenStats(profiles.length > 0)
+  const hasChildren = profiles.length > 0 || guardedProfiles.length > 0
+  // A criança da guarda nova tem a semana e os números para quem acompanha o progresso dela.
+  const follows = (profile: GuardedProfileSummary) =>
+    profile.guardian.permissions.includes('read_progress')
+  const stats = useChildrenStats(profiles.length > 0 || guardedProfiles.some(follows))
   const usesLegacyAllowance = guardedProfiles.length === 0
   const canCreateProfile = usesLegacyAllowance && canAddProfile(profileAllowance, profiles.length)
-  const hasChildren = profiles.length > 0 || guardedProfiles.length > 0
-  const attention = attentionItems(profiles, initialAccess)
+  // A criança da guarda nova entra nos avisos de aparelho só para quem organiza as atividades.
+  const attention = attentionItems(
+    [
+      ...profiles,
+      ...guardedProfiles
+        .filter((profile) => profile.guardian.permissions.includes('organize_activities'))
+        .map((profile) => ({ id: profile.profileId, name: profile.label })),
+    ],
+    initialAccess,
+  )
   return (
     <ParentShell
       active="inicio"
@@ -151,14 +163,24 @@ export function ParentsClient({
                     studentDestination={studentDestination}
                   />
                 ))}
-                {guardedProfiles.map((profile) => (
-                  <GuardedChildCard
-                    key={profile.profileId}
-                    profile={profile}
-                    studentDestination={studentDestination}
-                    compact
-                  />
-                ))}
+                {guardedProfiles.map((profile) =>
+                  follows(profile) ? (
+                    <ChildSummaryRow
+                      key={profile.profileId}
+                      profile={{ id: profile.profileId, name: profile.label }}
+                      photoUrl={avatarPhotoByProfile[profile.profileId] ?? profile.avatarUrl}
+                      stats={stats}
+                      studentDestination={studentDestination}
+                    />
+                  ) : (
+                    <GuardedChildCard
+                      key={profile.profileId}
+                      profile={profile}
+                      studentDestination={studentDestination}
+                      compact
+                    />
+                  ),
+                )}
               </ul>
             ) : (
               <div className="sz-card flex flex-col items-start gap-3 p-5 sm:p-6">

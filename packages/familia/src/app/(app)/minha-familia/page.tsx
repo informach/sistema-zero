@@ -44,7 +44,8 @@ export default async function ParentsPage({
     status: allowanceRes.status,
     maxProfiles: allowanceRes.body?.maxProfiles,
   })
-  const ids = profiles.map((profile) => profile.id)
+  // As crianças dos dois formatos (a convertida para a guarda nova, 07/12/2026, também).
+  const ids = [...profiles.map((profile) => profile.id), ...guarded.map((p) => p.profileId)]
   // As autorizações de cada criança: o aviso de vencimento segue o estado REAL da família desde o
   // primeiro quadro, não só o painel que o responsável abrir.
   const [avatars, access] = await Promise.all([
