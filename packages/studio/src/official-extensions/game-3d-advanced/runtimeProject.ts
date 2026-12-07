@@ -20,6 +20,7 @@ export const gameKit3DProjectRuntimeSource = `  // ---- Ciclo de vida do projeto
     // Voltar ao menu também volta para a fase 1 (o "o número da fase" lido lá diz 1).
     if (n === 'menu') resetLevels();
     if (newRun) {
+      /*__SZ_GAME_KIT_3D_MULTIPLAYER_RESET__*/
       retireHostScene();
       _hostRenewPending = true;
       resetLevels();

@@ -77,11 +77,6 @@ function fixture() {
           validUntil: new Date(base + 1500).toISOString(),
         }),
       },
-      parent: {
-        read: async () => {
-          throw new Error('Fonte parental não esperada.')
-        },
-      },
     }),
     deps: ConstructorParameters<typeof LearnerCertificateService>[0] = {
       own,

@@ -1,0 +1,82 @@
+{
+  "formatVersion": 2,
+  "projectTools": [],
+  "id": "de-novo-de-novo-inicio",
+  "name": "De novo, de novo!",
+  "createdAt": 1796644800000,
+  "updatedAt": 1796644800000,
+  "mode": "blocks",
+  "files": {
+    "index.html": "<!doctype html>\n<html lang=\"pt-BR\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>De novo, de novo!</title>\n    <link rel=\"stylesheet\" href=\"style.css\" />\n  </head>\n  <body>\n\n    <script src=\"script.js\"></script>\n  </body>\n</html>\n",
+    "style.css": "",
+    "script.js": "SZCenaViva.runProject(function __szProjectRun() {\n  const __szProjectRunContext = window.__SZProjectLifecycle.begin(() => SZCenaViva.restart());\n  // Ao iniciar\n  SZCenaViva.cena({\n    palco: \"2d\",\n    inicio: \"pronta:floresta\",\n    elenco: [\n      { quem: \"pronta:peixe\", coluna: 2, linha: 1 },\n      { quem: \"pronta:estrela\", coluna: 4, linha: 2 },\n    ],\n    roteiros: [],\n  });\n  // Quando acontecer\n  // Enquanto estiver rodando\n});\n"
+  },
+  "extraFiles": [],
+  "assets": [],
+  "ir": {
+    "version": 2,
+    "html": [],
+    "css": [],
+    "behavior": {
+      "start": [
+        {
+          "type": "cv:scene",
+          "stage": {
+            "palco": "2d",
+            "inicio": "pronta:floresta",
+            "elenco": [
+              {
+                "quem": "pronta:peixe",
+                "coluna": 2,
+                "linha": 1
+              },
+              {
+                "quem": "pronta:estrela",
+                "coluna": 4,
+                "linha": 2
+              }
+            ]
+          },
+          "scripts": []
+        }
+      ],
+      "events": [],
+      "loops": []
+    },
+    "extensions": [
+      {
+        "extensionId": "cena-viva"
+      }
+    ]
+  },
+  "blocksState": {
+    "szCenaViva": {
+      "palco": "2d",
+      "inicio": "pronta:floresta",
+      "casas": [
+        {
+          "quem": "pronta:peixe",
+          "coluna": 2,
+          "linha": 1
+        },
+        {
+          "quem": "pronta:estrela",
+          "coluna": 4,
+          "linha": 2
+        }
+      ]
+    },
+    "blocks": {
+      "languageVersion": 0,
+      "blocks": []
+    },
+    "szBehaviorAreasVersion": 7
+  },
+  "installedExtensions": [
+    {
+      "id": "cena-viva",
+      "version": "0.1.0",
+      "installedAt": 1796644800000
+    }
+  ]
+}

@@ -284,7 +284,7 @@ fast-forward, sem push.
     visita (o índice da 0296 cobre a soma).
 
 ### G2a · Recompensas das trilhas e presente da faixa nova (07/12)
-- Migration `0297_track_rewards`: as fontes novas nos enums do ledger (`activity_complete`,
+- Migration `0302_track_rewards`: as fontes novas nos enums do ledger (`activity_complete`,
   `track_complete`, `challenge_bonus`, `challenge_extra`; `band_gift` só nas moedas) e a celebração
   da faixa no retrato (`celebrated_at`, `celebrated_source`).
 - Atividade da biblioteca concluída: 10 XP e 5 moedas, uma vez por atividade, na mesma transação da
@@ -471,8 +471,15 @@ fast-forward, sem push.
   7e5d28e156 e na staging local) e a 0295 (`learner_removal_peer_progress`, origin/staging dec89ea561,
   staging local a4002ea863). O members fica livre a partir da 0296; ela não planeja outra e avisa
   antes se precisar. As desta frente começam na 0296 (o gerador numera pelo journal).
-  O teste de banco `tests/db/band-tracks.test.ts` usa `beforeTag: '0293_band_tracks'`: muda junto com
-  o nome novo da migration da cópia.
+  O teste de banco `tests/db/band-tracks.test.ts` usa `beforeTag: '0298_band_tracks'`.
+- **Feito na integração (07/12):** members 0291→0296 `learner_band_snapshots`, 0292→0297
+  `band_authoring`, 0293→0298 `band_tracks`, 0294→0299 `band_tools`, 0295→0300
+  `legacy_journey_tools`, 0296→0301 `band_ranking`, 0297→0302 `track_rewards`, 0298→0303
+  `parent_recorded_voices` (todas pelo `db:generate --custom`, com o SQL original inteiro); institutions
+  0037 + 0038 → `0037_zappy_rule_by_band` (os dados e o check numa migration só). O `--custom` copia o
+  snapshot anterior: o snapshot da última (members 0303, institutions 0037) recebeu o estado completo
+  que o próprio gerador produziu, mantendo os ids; depois, `db:generate` dos dois pacotes responde
+  "No schema changes".
 - Revisão do FE: a tabela `editorial_track_courses` NÃO sai nesta promoção (expandir e contrair). O
   members antigo ainda a lê durante a troca do processo, e uma trilha gravada pela tela antiga entre a
   cópia (0293) e um drop se perderia. Ela sai numa migration própria na promoção seguinte à produção,

@@ -33,7 +33,7 @@ const refuse = async (): Promise<never> => {
 
 /**
  * C1 (Sistema Zero Escola): the school lesson drafts. The access service is composed ONLY with the
- * badge authority: the account, parental and lifecycle authorities refuse, so this instance can
+ * badge authority: the account authority refuses, so this instance can
  * never serve an account actor even if a caller forged one past the route schema.
  */
 export function createSchoolLessonCreations(input: {
@@ -48,8 +48,6 @@ export function createSchoolLessonCreations(input: {
   const { db, clock } = input
   const access = new LessonCreationAccessService({
     actors: { resolve: refuse },
-    parent: { read: refuse },
-    lifecycle: { read: refuse },
     school: input.school,
     courses: input.courses,
     lessons: input.lessons,
@@ -121,8 +119,6 @@ export function createSchoolOriginLessonCreations(input: {
   const access = new SchoolOriginLessonCreationAccess({
     inner: new LessonCreationAccessService({
       actors: input.actors,
-      parent: { read: refuse },
-      lifecycle: { read: refuse },
       courses: input.courses,
       lessons: input.lessons,
       sections: input.sections,

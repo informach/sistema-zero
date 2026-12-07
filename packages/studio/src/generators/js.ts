@@ -12,6 +12,8 @@ import {
 } from '../codecs/programming/irToCode'
 import { canvasStatementToCode, isCanvasStatement } from '../codecs/web/canvasStatementToCode'
 import { programmingChildBodyEntries } from '../ir/programmingExecution'
+import { cenaChildStatements, cenaStatementToCode } from '../official-extensions/cena-viva/codec'
+import { isCenaStatement } from '../official-extensions/cena-viva/ir'
 import {
   collectGameTwoDActionIdentifiers,
   gameTwoDActionToCode,
@@ -861,6 +863,12 @@ function compileStatementCode(
       styleAccess,
     })
   }
+  if (isCenaStatement(stmt))
+    return cenaStatementToCode(stmt, {
+      pad,
+      body: (body, extra) =>
+        compileStatements(body, indent + extra, identifiers, childMapContext(mapContext, base + 1)),
+    })
   if (isTrainingStatement(stmt))
     return trainingStatementToCode(stmt, {
       pad,
@@ -4552,12 +4560,17 @@ function collectStatementIdentifiers(stmt: JSStatement, names: Set<string>): voi
     if ('body' in stmt) for (const child of stmt.body) collectStatementIdentifiers(child, names)
     return
   }
+  const cenaChildren = cenaChildStatements(stmt)
+  if (cenaChildren) {
+    for (const child of cenaChildren) collectStatementIdentifiers(child, names)
+    return
+  }
   if (isTrainingStatement(stmt)) {
     const children =
       stmt.type === 'jt:game'
         ? [...stmt.jtLook, ...stmt.jtRule, ...stmt.jtRounds]
         : stmt.type === 'jt:event'
-          ? stmt.body
+          ? (stmt.body ?? [])
           : []
     if (stmt.type !== 'jt:game') for (const arg of stmt.args) collectExprIdentifiers(arg, names)
     for (const child of children) collectStatementIdentifiers(child, names)

@@ -1,6 +1,6 @@
 {
-  "id": "a8d51cf9-7ccd-4bf6-895f-b34f2837ef72",
-  "prevId": "ec90d0d6-87d9-4623-93e9-db27a4f6c63a",
+  "id": "cf7532e2-b3bf-4aa8-b7a3-13878c9ee3e9",
+  "prevId": "35fee6d4-28c0-4a0d-a527-a321b80db251",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -1352,7 +1352,7 @@
       "checkConstraints": {
         "attempt_object_key_ck": {
           "name": "attempt_object_key_ck",
-          "value": "\"members\".\"activity_attempt_objects\".\"storage_key\"=concat('activity-attempts/v2/',\"members\".\"activity_attempt_objects\".\"owner_id\"::text,'/',\"members\".\"activity_attempt_objects\".\"id\"::text,'/',\"members\".\"activity_attempt_objects\".\"step_id\"::text,'/',\"members\".\"activity_attempt_objects\".\"sha256\",'.json') and \"members\".\"activity_attempt_objects\".\"sha256\" ~ '^[0-9a-f]{64}$' and \"members\".\"activity_attempt_objects\".\"owner_kind\" in ('attempt','shared')"
+          "value": "(\"members\".\"activity_attempt_objects\".\"storage_key\"=concat('activity-attempts/v2/',\"members\".\"activity_attempt_objects\".\"owner_id\"::text,'/',\"members\".\"activity_attempt_objects\".\"id\"::text,'/',\"members\".\"activity_attempt_objects\".\"step_id\"::text,'/',\"members\".\"activity_attempt_objects\".\"sha256\",'.json') or (\"members\".\"activity_attempt_objects\".\"storage_key\"=concat('activity-attempts/',\"members\".\"activity_attempt_objects\".\"owner_id\"::text,'/',\"members\".\"activity_attempt_objects\".\"step_id\"::text,'/',\"members\".\"activity_attempt_objects\".\"sha256\",'.json') and \"members\".\"activity_attempt_objects\".\"retire_reason\"='removal' and \"members\".\"activity_attempt_objects\".\"committed_at\" is not null)) and \"members\".\"activity_attempt_objects\".\"sha256\" ~ '^[0-9a-f]{64}$' and \"members\".\"activity_attempt_objects\".\"owner_kind\" in ('attempt','shared')"
         },
         "attempt_object_state_ck": {
           "name": "attempt_object_state_ck",
@@ -4289,143 +4289,6 @@
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {},
-      "isRLSEnabled": false
-    },
-    "members.age_band_settings": {
-      "name": "age_band_settings",
-      "schema": "members",
-      "columns": {
-        "band": {
-          "name": "band",
-          "type": "text",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "display_name": {
-          "name": "display_name",
-          "type": "varchar(30)",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "color": {
-          "name": "color",
-          "type": "varchar(7)",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "phrase": {
-          "name": "phrase",
-          "type": "varchar(200)",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "suggested_grades": {
-          "name": "suggested_grades",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "guide_course_id": {
-          "name": "guide_course_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "updated_by": {
-          "name": "updated_by",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "updated_at": {
-          "name": "updated_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {
-        "age_band_settings_guide_course_id_courses_id_fk": {
-          "name": "age_band_settings_guide_course_id_courses_id_fk",
-          "tableFrom": "age_band_settings",
-          "tableTo": "courses",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "guide_course_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "set null",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "age_band_settings_band_check": {
-          "name": "age_band_settings_band_check",
-          "value": "\"members\".\"age_band_settings\".\"band\" in ('faisca', 'explorador', 'construtor', 'inventor', 'arquiteto', 'visionario', 'realizador')"
-        },
-        "age_band_settings_color_check": {
-          "name": "age_band_settings_color_check",
-          "value": "\"members\".\"age_band_settings\".\"color\" is null or \"members\".\"age_band_settings\".\"color\" ~ '^#[0-9a-f]{6}$'"
-        },
-        "age_band_settings_grades_check": {
-          "name": "age_band_settings_grades_check",
-          "value": "\"members\".\"age_band_settings\".\"suggested_grades\" is null or (jsonb_typeof(\"members\".\"age_band_settings\".\"suggested_grades\") = 'array' and \"members\".\"age_band_settings\".\"suggested_grades\" <@ to_jsonb(array['ef1', 'ef2', 'ef3', 'ef4', 'ef5', 'ef6', 'ef7', 'ef8', 'ef9', 'em1', 'em2', 'em3']::text[]))"
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "members.age_band_tool_policy": {
-      "name": "age_band_tool_policy",
-      "schema": "members",
-      "columns": {
-        "band": {
-          "name": "band",
-          "type": "text",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "capabilities": {
-          "name": "capabilities",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "updated_by": {
-          "name": "updated_by",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "updated_at": {
-          "name": "updated_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {},
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "age_band_tool_policy_band_check": {
-          "name": "age_band_tool_policy_band_check",
-          "value": "\"members\".\"age_band_tool_policy\".\"band\" in ('faisca', 'explorador', 'construtor', 'inventor', 'arquiteto', 'visionario', 'realizador')"
-        },
-        "age_band_tool_policy_capabilities_check": {
-          "name": "age_band_tool_policy_capabilities_check",
-          "value": "jsonb_typeof(\"members\".\"age_band_tool_policy\".\"capabilities\") = 'array' and \"members\".\"age_band_tool_policy\".\"capabilities\" <@ to_jsonb(array['studio', 'pinta', 'pinta-complete', 'molda', 'molda-intermediate', 'molda-professional', 'pensa', 'ai', 'bridge', 'pro']::text[])"
-        }
-      },
       "isRLSEnabled": false
     },
     "members.ai_usage_daily": {
@@ -9323,91 +9186,6 @@
       },
       "isRLSEnabled": false
     },
-    "members.course_curriculum_refs": {
-      "name": "course_curriculum_refs",
-      "schema": "members",
-      "columns": {
-        "course_id": {
-          "name": "course_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "code": {
-          "name": "code",
-          "type": "varchar(16)",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "position": {
-          "name": "position",
-          "type": "smallint",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {
-        "course_curriculum_refs_position_uq": {
-          "name": "course_curriculum_refs_position_uq",
-          "columns": [
-            {
-              "expression": "course_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "position",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": true,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {
-        "course_curriculum_refs_course_id_courses_id_fk": {
-          "name": "course_curriculum_refs_course_id_courses_id_fk",
-          "tableFrom": "course_curriculum_refs",
-          "tableTo": "courses",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "course_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {
-        "course_curriculum_refs_pk": {
-          "name": "course_curriculum_refs_pk",
-          "columns": [
-            "course_id",
-            "code"
-          ]
-        }
-      },
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "course_curriculum_refs_code_check": {
-          "name": "course_curriculum_refs_code_check",
-          "value": "\"members\".\"course_curriculum_refs\".\"code\" ~ '^(EI|EF|EM)[0-9]{2}[A-Z]{2,3}[0-9]{2,3}$'"
-        },
-        "course_curriculum_refs_position_check": {
-          "name": "course_curriculum_refs_position_check",
-          "value": "\"members\".\"course_curriculum_refs\".\"position\" between 0 and 19"
-        }
-      },
-      "isRLSEnabled": false
-    },
     "members.course_equivalences": {
       "name": "course_equivalences",
       "schema": "members",
@@ -9996,59 +9774,6 @@
       },
       "isRLSEnabled": false
     },
-    "members.course_socio_skills": {
-      "name": "course_socio_skills",
-      "schema": "members",
-      "columns": {
-        "course_id": {
-          "name": "course_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "skill": {
-          "name": "skill",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {
-        "course_socio_skills_course_id_courses_id_fk": {
-          "name": "course_socio_skills_course_id_courses_id_fk",
-          "tableFrom": "course_socio_skills",
-          "tableTo": "courses",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "course_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {
-        "course_socio_skills_pk": {
-          "name": "course_socio_skills_pk",
-          "columns": [
-            "course_id",
-            "skill"
-          ]
-        }
-      },
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "course_socio_skills_skill_check": {
-          "name": "course_socio_skills_skill_check",
-          "value": "\"members\".\"course_socio_skills\".\"skill\" in ('reconhecer-o-que-sente', 'persistir-diante-do-erro', 'pedir-ajuda', 'considerar-o-outro', 'esperar-a-vez', 'rever-uma-decisao')"
-        }
-      },
-      "isRLSEnabled": false
-    },
     "members.courses": {
       "name": "courses",
       "schema": "members",
@@ -10196,31 +9921,6 @@
           "primaryKey": false,
           "notNull": false
         },
-        "age_band": {
-          "name": "age_band",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "all_ages": {
-          "name": "all_ages",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "default": false
-        },
-        "primary_area_slug": {
-          "name": "primary_area_slug",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "support_course_id": {
-          "name": "support_course_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        },
         "created_at": {
           "name": "created_at",
           "type": "timestamp with time zone",
@@ -10246,21 +9946,6 @@
             }
           ],
           "isUnique": true,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "courses_age_band_idx": {
-          "name": "courses_age_band_idx",
-          "columns": [
-            {
-              "expression": "age_band",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
           "concurrently": false,
           "method": "btree",
           "with": {}
@@ -10300,48 +9985,11 @@
           "with": {}
         }
       },
-      "foreignKeys": {
-        "courses_primary_area_slug_learning_areas_slug_fk": {
-          "name": "courses_primary_area_slug_learning_areas_slug_fk",
-          "tableFrom": "courses",
-          "tableTo": "learning_areas",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "primary_area_slug"
-          ],
-          "columnsTo": [
-            "slug"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        },
-        "courses_support_course_id_courses_id_fk": {
-          "name": "courses_support_course_id_courses_id_fk",
-          "tableFrom": "courses",
-          "tableTo": "courses",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "support_course_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "set null",
-          "onUpdate": "no action"
-        }
-      },
+      "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {
-        "courses_age_band_check": {
-          "name": "courses_age_band_check",
-          "value": "\"members\".\"courses\".\"age_band\" is null or \"members\".\"courses\".\"age_band\" in ('faisca', 'explorador', 'construtor', 'inventor', 'arquiteto', 'visionario', 'realizador')"
-        },
-        "courses_support_course_check": {
-          "name": "courses_support_course_check",
-          "value": "\"members\".\"courses\".\"support_course_id\" is distinct from \"members\".\"courses\".\"id\""
-        },
         "courses_career_slot_check": {
           "name": "courses_career_slot_check",
           "value": "(\"members\".\"courses\".\"level\"::text <> 'primeiros-passos' or \"members\".\"courses\".\"track\"::text = '2d') and (\"members\".\"courses\".\"career_slot\" is null or (\"members\".\"courses\".\"audience\" = 'kids' and \"members\".\"courses\".\"level\"::text <> 'lenda' and \"members\".\"courses\".\"career_slot\" between 1 and (case when \"members\".\"courses\".\"level\"::text = 'primeiros-passos' then 1 else 8 end)))"
@@ -13915,211 +13563,6 @@
       },
       "isRLSEnabled": false
     },
-    "members.editorial_track_items": {
-      "name": "editorial_track_items",
-      "schema": "members",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true,
-          "default": "gen_random_uuid()"
-        },
-        "track_id": {
-          "name": "track_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "kind": {
-          "name": "kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "course_id": {
-          "name": "course_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "activity_id": {
-          "name": "activity_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "position": {
-          "name": "position",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "challenge": {
-          "name": "challenge",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true,
-          "default": false
-        }
-      },
-      "indexes": {
-        "editorial_track_items_position_uq": {
-          "name": "editorial_track_items_position_uq",
-          "columns": [
-            {
-              "expression": "track_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "position",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": true,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "editorial_track_items_course_uq": {
-          "name": "editorial_track_items_course_uq",
-          "columns": [
-            {
-              "expression": "track_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "course_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": true,
-          "where": "\"members\".\"editorial_track_items\".\"course_id\" is not null",
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "editorial_track_items_activity_uq": {
-          "name": "editorial_track_items_activity_uq",
-          "columns": [
-            {
-              "expression": "track_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "activity_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": true,
-          "where": "\"members\".\"editorial_track_items\".\"activity_id\" is not null",
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "editorial_track_items_course_idx": {
-          "name": "editorial_track_items_course_idx",
-          "columns": [
-            {
-              "expression": "course_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "editorial_track_items_activity_idx": {
-          "name": "editorial_track_items_activity_idx",
-          "columns": [
-            {
-              "expression": "activity_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {
-        "editorial_track_items_track_id_editorial_tracks_id_fk": {
-          "name": "editorial_track_items_track_id_editorial_tracks_id_fk",
-          "tableFrom": "editorial_track_items",
-          "tableTo": "editorial_tracks",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "track_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        },
-        "editorial_track_items_course_id_courses_id_fk": {
-          "name": "editorial_track_items_course_id_courses_id_fk",
-          "tableFrom": "editorial_track_items",
-          "tableTo": "courses",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "course_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        },
-        "editorial_track_items_activity_id_activities_id_fk": {
-          "name": "editorial_track_items_activity_id_activities_id_fk",
-          "tableFrom": "editorial_track_items",
-          "tableTo": "activities",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "activity_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "editorial_track_items_kind_check": {
-          "name": "editorial_track_items_kind_check",
-          "value": "(\"members\".\"editorial_track_items\".\"kind\" = 'course' and \"members\".\"editorial_track_items\".\"course_id\" is not null and \"members\".\"editorial_track_items\".\"activity_id\" is null) or (\"members\".\"editorial_track_items\".\"kind\" = 'activity' and \"members\".\"editorial_track_items\".\"activity_id\" is not null and \"members\".\"editorial_track_items\".\"course_id\" is null)"
-        },
-        "editorial_track_items_position_check": {
-          "name": "editorial_track_items_position_check",
-          "value": "\"members\".\"editorial_track_items\".\"position\" >= 0"
-        }
-      },
-      "isRLSEnabled": false
-    },
     "members.editorial_tracks": {
       "name": "editorial_tracks",
       "schema": "members",
@@ -14195,68 +13638,9 @@
           "primaryKey": false,
           "notNull": true,
           "default": "now()"
-        },
-        "area_slug": {
-          "name": "area_slug",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "age_band": {
-          "name": "age_band",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "next_track_id": {
-          "name": "next_track_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "goals": {
-          "name": "goals",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "'[]'::jsonb"
-        },
-        "status": {
-          "name": "status",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "'published'"
         }
       },
       "indexes": {
-        "editorial_tracks_band_idx": {
-          "name": "editorial_tracks_band_idx",
-          "columns": [
-            {
-              "expression": "audience",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "age_band",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "status",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
         "editorial_tracks_audience_order_idx": {
           "name": "editorial_tracks_audience_order_idx",
           "columns": [
@@ -14279,36 +13663,7 @@
           "with": {}
         }
       },
-      "foreignKeys": {
-        "editorial_tracks_area_slug_learning_areas_slug_fk": {
-          "name": "editorial_tracks_area_slug_learning_areas_slug_fk",
-          "tableFrom": "editorial_tracks",
-          "tableTo": "learning_areas",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "area_slug"
-          ],
-          "columnsTo": [
-            "slug"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        },
-        "editorial_tracks_next_track_id_editorial_tracks_id_fk": {
-          "name": "editorial_tracks_next_track_id_editorial_tracks_id_fk",
-          "tableFrom": "editorial_tracks",
-          "tableTo": "editorial_tracks",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "next_track_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "set null",
-          "onUpdate": "no action"
-        }
-      },
+      "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "policies": {},
@@ -14316,22 +13671,6 @@
         "editorial_tracks_audience_check": {
           "name": "editorial_tracks_audience_check",
           "value": "\"members\".\"editorial_tracks\".\"audience\" in ('kids','adult')"
-        },
-        "editorial_tracks_age_band_check": {
-          "name": "editorial_tracks_age_band_check",
-          "value": "\"members\".\"editorial_tracks\".\"age_band\" is null or (\"members\".\"editorial_tracks\".\"age_band\" in ('faisca', 'explorador', 'construtor', 'inventor', 'arquiteto', 'visionario', 'realizador') and (\"members\".\"editorial_tracks\".\"audience\" = 'adult') = (\"members\".\"editorial_tracks\".\"age_band\" = 'realizador'))"
-        },
-        "editorial_tracks_status_check": {
-          "name": "editorial_tracks_status_check",
-          "value": "\"members\".\"editorial_tracks\".\"status\" in ('draft','published')"
-        },
-        "editorial_tracks_goals_check": {
-          "name": "editorial_tracks_goals_check",
-          "value": "jsonb_typeof(\"members\".\"editorial_tracks\".\"goals\") = 'array' and jsonb_array_length(\"members\".\"editorial_tracks\".\"goals\") <= 8"
-        },
-        "editorial_tracks_next_check": {
-          "name": "editorial_tracks_next_check",
-          "value": "\"members\".\"editorial_tracks\".\"next_track_id\" is distinct from \"members\".\"editorial_tracks\".\"id\""
         },
         "editorial_tracks_name_check": {
           "name": "editorial_tracks_name_check",
@@ -16984,168 +16323,6 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "members.learner_band_snapshots": {
-      "name": "learner_band_snapshots",
-      "schema": "members",
-      "columns": {
-        "profile_id": {
-          "name": "profile_id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "band": {
-          "name": "band",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "source": {
-          "name": "source",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "class_floor_band": {
-          "name": "class_floor_band",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "active_institution_id": {
-          "name": "active_institution_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "active_class_id": {
-          "name": "active_class_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "active_class_band": {
-          "name": "active_class_band",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "active_class_ends_on": {
-          "name": "active_class_ends_on",
-          "type": "date",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "celebrated_band": {
-          "name": "celebrated_band",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "computed_on": {
-          "name": "computed_on",
-          "type": "date",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "updated_at": {
-          "name": "updated_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        }
-      },
-      "indexes": {
-        "learner_band_snapshots_computed_idx": {
-          "name": "learner_band_snapshots_computed_idx",
-          "columns": [
-            {
-              "expression": "computed_on",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {},
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "learner_band_snapshots_band_check": {
-          "name": "learner_band_snapshots_band_check",
-          "value": "\"members\".\"learner_band_snapshots\".\"band\" is null or \"members\".\"learner_band_snapshots\".\"band\" in ('faisca','explorador','construtor','inventor','arquiteto','visionario','realizador')"
-        },
-        "learner_band_snapshots_source_check": {
-          "name": "learner_band_snapshots_source_check",
-          "value": "(\"members\".\"learner_band_snapshots\".\"source\" = 'none') = (\"members\".\"learner_band_snapshots\".\"band\" is null) and \"members\".\"learner_band_snapshots\".\"source\" in ('age','class','class-floor','none')"
-        },
-        "learner_band_snapshots_class_bands_check": {
-          "name": "learner_band_snapshots_class_bands_check",
-          "value": "(\"members\".\"learner_band_snapshots\".\"class_floor_band\" is null or \"members\".\"learner_band_snapshots\".\"class_floor_band\" in ('faisca','explorador','construtor','inventor','arquiteto','visionario')) and (\"members\".\"learner_band_snapshots\".\"active_class_band\" is null or \"members\".\"learner_band_snapshots\".\"active_class_band\" in ('faisca','explorador','construtor','inventor','arquiteto','visionario'))"
-        },
-        "learner_band_snapshots_celebrated_check": {
-          "name": "learner_band_snapshots_celebrated_check",
-          "value": "\"members\".\"learner_band_snapshots\".\"celebrated_band\" is null or \"members\".\"learner_band_snapshots\".\"celebrated_band\" in ('faisca','explorador','construtor','inventor','arquiteto','visionario','realizador')"
-        },
-        "learner_band_snapshots_active_class_check": {
-          "name": "learner_band_snapshots_active_class_check",
-          "value": "(\"members\".\"learner_band_snapshots\".\"active_class_id\" is null) = (\"members\".\"learner_band_snapshots\".\"active_institution_id\" is null) and (\"members\".\"learner_band_snapshots\".\"active_class_id\" is null) = (\"members\".\"learner_band_snapshots\".\"active_class_band\" is null) and (\"members\".\"learner_band_snapshots\".\"active_class_id\" is null) = (\"members\".\"learner_band_snapshots\".\"active_class_ends_on\" is null) and (\"members\".\"learner_band_snapshots\".\"source\" <> 'class' or \"members\".\"learner_band_snapshots\".\"active_class_id\" is not null)"
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "members.learner_legacy_journey_capabilities": {
-      "name": "learner_legacy_journey_capabilities",
-      "schema": "members",
-      "columns": {
-        "profile_id": {
-          "name": "profile_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "capability": {
-          "name": "capability",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "frozen_at": {
-          "name": "frozen_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {},
-      "compositePrimaryKeys": {
-        "learner_legacy_journey_capabilities_pk": {
-          "name": "learner_legacy_journey_capabilities_pk",
-          "columns": [
-            "profile_id",
-            "capability"
-          ]
-        }
-      },
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "learner_legacy_journey_capabilities_capability_check": {
-          "name": "learner_legacy_journey_capabilities_capability_check",
-          "value": "\"members\".\"learner_legacy_journey_capabilities\".\"capability\" in ('studio', 'pinta', 'pinta-complete', 'molda', 'molda-intermediate', 'molda-professional', 'pensa', 'ai', 'bridge', 'pro')"
-        }
-      },
-      "isRLSEnabled": false
-    },
     "members.learner_materialization_operations": {
       "name": "learner_materialization_operations",
       "schema": "members",
@@ -17250,6 +16427,72 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
+    "members.learner_removal_peer_progress": {
+      "name": "learner_removal_peer_progress",
+      "schema": "members",
+      "columns": {
+        "operation_id": {
+          "name": "operation_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "profile_id": {
+          "name": "profile_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "request_hash": {
+          "name": "request_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "stage": {
+          "name": "stage",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "deleted": {
+          "name": "deleted",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "queued": {
+          "name": "queued",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "retained": {
+          "name": "retained",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "learner_removal_peer_progress_ck": {
+          "name": "learner_removal_peer_progress_ck",
+          "value": "\"members\".\"learner_removal_peer_progress\".\"request_hash\" ~ '^[a-f0-9]{64}$' and \"members\".\"learner_removal_peer_progress\".\"stage\" >= 1 and jsonb_typeof(\"members\".\"learner_removal_peer_progress\".\"deleted\")='object' and jsonb_typeof(\"members\".\"learner_removal_peer_progress\".\"queued\")='object' and jsonb_typeof(\"members\".\"learner_removal_peer_progress\".\"retained\")='object'"
+        }
+      },
+      "isRLSEnabled": false
+    },
     "members.learner_removal_peer_receipts": {
       "name": "learner_removal_peer_receipts",
       "schema": "members",
@@ -17294,158 +16537,6 @@
         "learner_removal_peer_receipts_ck": {
           "name": "learner_removal_peer_receipts_ck",
           "value": "\"members\".\"learner_removal_peer_receipts\".\"request_hash\" ~ '^[a-f0-9]{64}$' and jsonb_typeof(\"members\".\"learner_removal_peer_receipts\".\"receipt\")='object'"
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "members.learner_retained_capabilities": {
-      "name": "learner_retained_capabilities",
-      "schema": "members",
-      "columns": {
-        "profile_id": {
-          "name": "profile_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "capability": {
-          "name": "capability",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "band": {
-          "name": "band",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "granted_at": {
-          "name": "granted_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {},
-      "compositePrimaryKeys": {
-        "learner_retained_capabilities_pk": {
-          "name": "learner_retained_capabilities_pk",
-          "columns": [
-            "profile_id",
-            "capability"
-          ]
-        }
-      },
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "learner_retained_capabilities_capability_check": {
-          "name": "learner_retained_capabilities_capability_check",
-          "value": "\"members\".\"learner_retained_capabilities\".\"capability\" in ('studio', 'pinta', 'pinta-complete', 'molda', 'molda-intermediate', 'molda-professional', 'pensa', 'ai', 'bridge', 'pro')"
-        },
-        "learner_retained_capabilities_band_check": {
-          "name": "learner_retained_capabilities_band_check",
-          "value": "\"members\".\"learner_retained_capabilities\".\"band\" in ('faisca', 'explorador', 'construtor', 'inventor', 'arquiteto', 'visionario', 'realizador')"
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "members.learning_areas": {
-      "name": "learning_areas",
-      "schema": "members",
-      "columns": {
-        "slug": {
-          "name": "slug",
-          "type": "text",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "name": {
-          "name": "name",
-          "type": "varchar(60)",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "from_band": {
-          "name": "from_band",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "to_band": {
-          "name": "to_band",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "audience": {
-          "name": "audience",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "sort_order": {
-          "name": "sort_order",
-          "type": "smallint",
-          "primaryKey": false,
-          "notNull": true,
-          "default": 0
-        },
-        "archived_at": {
-          "name": "archived_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "updated_by": {
-          "name": "updated_by",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        },
-        "updated_at": {
-          "name": "updated_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {},
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "learning_areas_slug_check": {
-          "name": "learning_areas_slug_check",
-          "value": "\"members\".\"learning_areas\".\"slug\" ~ '^[a-z0-9]+(-[a-z0-9]+)*$' and char_length(\"members\".\"learning_areas\".\"slug\") between 2 and 40"
-        },
-        "learning_areas_name_check": {
-          "name": "learning_areas_name_check",
-          "value": "char_length(btrim(\"members\".\"learning_areas\".\"name\")) between 2 and 60"
-        },
-        "learning_areas_bands_check": {
-          "name": "learning_areas_bands_check",
-          "value": "\"members\".\"learning_areas\".\"from_band\" in ('faisca', 'explorador', 'construtor', 'inventor', 'arquiteto', 'visionario', 'realizador') and \"members\".\"learning_areas\".\"to_band\" in ('faisca', 'explorador', 'construtor', 'inventor', 'arquiteto', 'visionario', 'realizador') and array_position(array['faisca', 'explorador', 'construtor', 'inventor', 'arquiteto', 'visionario', 'realizador']::text[], \"members\".\"learning_areas\".\"from_band\") <= array_position(array['faisca', 'explorador', 'construtor', 'inventor', 'arquiteto', 'visionario', 'realizador']::text[], \"members\".\"learning_areas\".\"to_band\")"
-        },
-        "learning_areas_audience_check": {
-          "name": "learning_areas_audience_check",
-          "value": "\"members\".\"learning_areas\".\"audience\" in ('learners', 'parents') and (\"members\".\"learning_areas\".\"audience\" = 'learners' or \"members\".\"learning_areas\".\"from_band\" = 'realizador')"
-        },
-        "learning_areas_sort_check": {
-          "name": "learning_areas_sort_check",
-          "value": "\"members\".\"learning_areas\".\"sort_order\" between 0 and 999"
         }
       },
       "isRLSEnabled": false
@@ -20555,6 +19646,83 @@
         "learning_studio_objects_subject_check": {
           "name": "learning_studio_objects_subject_check",
           "value": "((\"members\".\"learning_studio_sealed_objects\".\"subject_kind\"='adult_account' and \"members\".\"learning_studio_sealed_objects\".\"audience\"='adult' and \"members\".\"learning_studio_sealed_objects\".\"creator_account_snapshot_id\"=\"members\".\"learning_studio_sealed_objects\".\"subject_id\") or (\"members\".\"learning_studio_sealed_objects\".\"subject_kind\"='learner_profile' and \"members\".\"learning_studio_sealed_objects\".\"audience\"='kids')) is true"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "members.legacy_creation_erasure_intents": {
+      "name": "legacy_creation_erasure_intents",
+      "schema": "members",
+      "columns": {
+        "operation_id": {
+          "name": "operation_id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "scope": {
+          "name": "scope",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "account_id": {
+          "name": "account_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "user_ids": {
+          "name": "user_ids",
+          "type": "uuid[]",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "transaction_id": {
+          "name": "transaction_id",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "pg_current_xact_id()::text"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp (6) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp (6) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "legacy_creation_erasure_intents_transaction_idx": {
+          "name": "legacy_creation_erasure_intents_transaction_idx",
+          "columns": [
+            {
+              "expression": "transaction_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "legacy_creation_erasure_intents_scope_ck": {
+          "name": "legacy_creation_erasure_intents_scope_ck",
+          "value": "(\"members\".\"legacy_creation_erasure_intents\".\"scope\"='account_purge' and \"members\".\"legacy_creation_erasure_intents\".\"account_id\"=any(\"members\".\"legacy_creation_erasure_intents\".\"user_ids\") and cardinality(\"members\".\"legacy_creation_erasure_intents\".\"user_ids\") between 1 and 64 and array_position(\"members\".\"legacy_creation_erasure_intents\".\"user_ids\",null) is null and \"members\".\"legacy_creation_erasure_intents\".\"transaction_id\" ~ '^[0-9]+$') is true"
         }
       },
       "isRLSEnabled": false

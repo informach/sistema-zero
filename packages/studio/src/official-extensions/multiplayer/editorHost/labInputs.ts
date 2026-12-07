@@ -14,8 +14,14 @@ import {
   COMMITTED_KERNEL_HASH,
   COMMITTED_KERNEL_PUBLIC_PATH,
 } from '@sistemazero/multiplayer-sim/committed-kernel'
+import { projectSourceKey } from '../../../state/projectSourceKey'
 import { findExtension } from '../../index'
+import { GAME_2D_PRESENTATION } from '../adapters/game2d'
+import { GAME_2D_ADVANCED_PRESENTATION } from '../adapters/game2dAdvancedPhysics'
 import type { Game2dReplicaAppearance } from '../adapters/game2dRuntimeBridge'
+import { GAME_3D_ADVANCED_PRESENTATION } from '../adapters/game3dAdvancedPresentation'
+import { GAME_3D_PRESENTATION } from '../adapters/game3dPresentation'
+import type { MultiplayerPreviewEngineId } from '../preview/enginePreludes'
 
 /** Motivos pelos quais o laboratório não abre, cada um com a sua frase em `panelCopy`. */
 export type LabProblemCode =
@@ -27,6 +33,7 @@ export type LabProblemCode =
   | 'unsaved'
   | 'loading'
   | 'changed'
+  | 'screen'
   | 'failed'
 
 export class LabProblem extends Error {
@@ -39,14 +46,32 @@ export class LabProblem extends Error {
   }
 }
 
-/** O motor que já abre as quatro telas no editor. Os outros entram na Etapa 3. */
-export type LabEngineId = 'game-2d'
+/**
+ * Os motores que já abrem as quatro telas no editor, com o vínculo nativo (Etapa 3): a mesma
+ * tabela da prévia (`preview/enginePreludes.ts`). Os outros continuam recusados.
+ */
+export type LabEngineId = MultiplayerPreviewEngineId
+
+/**
+ * Unidades do motor por unidade do kernel, como a ponte de cada motor apresenta (px do palco nos
+ * 2D; blocos nos motores 3D, onde a aparência só leva a cor e o tamanho fica com o objeto da criança).
+ */
+const LAB_UNITS: Readonly<Record<LabEngineId, number>> = Object.freeze({
+  'game-2d': GAME_2D_PRESENTATION.unitsPerKernelUnit,
+  'game-2d-advanced': GAME_2D_ADVANCED_PRESENTATION.unitsPerKernelUnit,
+  'game-3d': GAME_3D_PRESENTATION.unitsPerKernelUnit,
+  'game-3d-advanced': GAME_3D_ADVANCED_PRESENTATION.unitsPerKernelUnit,
+})
+
+function isLabEngine(id: unknown): id is LabEngineId {
+  return typeof id === 'string' && Object.hasOwn(LAB_UNITS, id)
+}
 
 export type LabSupport =
   | { readonly ok: true; readonly engineId: LabEngineId }
   | { readonly ok: false; readonly code: 'not-installed' | 'python' | 'engine' }
 
-/** Decide pelo projeto aberto, sem compilar: só JavaScript clássico com o Jogo 2D, por enquanto. */
+/** Decide pelo projeto aberto, sem compilar: só JavaScript clássico com um motor da tabela. */
 export function labSupport(project: {
   readonly kind?: string
   readonly programmingLanguage?: string
@@ -56,27 +81,13 @@ export function labSupport(project: {
   if (!ids.includes('multiplayer')) return { ok: false, code: 'not-installed' }
   if (project.programmingLanguage === 'python') return { ok: false, code: 'python' }
   const roles = inspectExtensionRoles(ids)
-  if (project.kind === 'pro' || !roles.ok || roles.primaryId !== 'game-2d')
+  if (project.kind === 'pro' || !roles.ok || !isLabEngine(roles.primaryId))
     return { ok: false, code: 'engine' }
-  return { ok: true, engineId: 'game-2d' }
+  return { ok: true, engineId: roles.primaryId }
 }
 
-/**
- * Só os campos que viram fonte da compilação. Datas, revisão local e marcas de "sujo" ficam de
- * fora: mudar só elas não invalida a partida.
- */
-export function labSourceKey(raw: object): string {
-  const project = raw as Readonly<Record<string, unknown>>
-  return JSON.stringify({
-    files: project.files,
-    extraFiles: project.extraFiles ?? [],
-    assets: project.assets ?? [],
-    installedExtensions: project.installedExtensions ?? [],
-    runtime: project.runtime,
-    kind: project.kind,
-    programmingLanguage: project.programmingLanguage,
-  })
-}
+/** A mesma chave das fontes que a prévia usa (`state/projectSourceKey.ts`). */
+export const labSourceKey = projectSourceKey
 
 /**
  * O kernel qualificado, servido pelo app em `/multiplayer/` (copiado no build) e conferido aqui
@@ -134,24 +145,30 @@ const LAB_COLORS = { world: '#fbbf24', player: '#38bdf8', own: '#facc15' } as co
 
 /**
  * Aparência das réplicas pelo catálogo de entidades das regras compiladas (a mesma leitura das
- * formas da ponte do Pygame Zero): o tamanho vem do primeiro colisor; a cor separa mundo,
- * outros jogadores e o próprio jogador. Nunca vem da partida nem de outro jogador.
+ * formas da ponte do Pygame Zero): o tamanho vem do primeiro colisor, convertido para px do palco
+ * na escala com que a ponte do motor posiciona (sem isso o personagem vinculado encolhia para o
+ * tamanho em unidades do kernel); a cor separa mundo, outros jogadores e o próprio jogador.
+ * Nunca vem da partida nem de outro jogador.
  */
-export function labAppearance(rules: RulesArtifact): Game2dReplicaAppearance[] {
+export function labAppearance(
+  rules: RulesArtifact,
+  engineId: LabEngineId,
+): Game2dReplicaAppearance[] {
+  const scale = LAB_UNITS[engineId]
   const assets = new Map(rules.assets.map((asset) => [asset.id, asset]))
   return rules.entities.map((entity) => {
     const asset = entity.colliders[0] ? assets.get(entity.colliders[0].assetId) : undefined
     let w = DEFAULT_SIZE
     let h = DEFAULT_SIZE
     if (asset?.kind === 'box' && asset.halfExtents[0] > 0 && asset.halfExtents[1] > 0) {
-      w = asset.halfExtents[0] * 2
-      h = asset.halfExtents[1] * 2
+      w = asset.halfExtents[0] * 2 * scale
+      h = asset.halfExtents[1] * 2 * scale
     } else if (asset?.kind === 'sphere' && asset.radius > 0) {
-      w = asset.radius * 2
+      w = asset.radius * 2 * scale
       h = w
     } else if (asset?.kind === 'capsule' && asset.radius > 0) {
-      w = asset.radius * 2
-      h = (asset.halfHeight + asset.radius) * 2
+      w = asset.radius * 2 * scale
+      h = (asset.halfHeight + asset.radius) * 2 * scale
     }
     return entity.owner === 'player'
       ? { w, h, color: LAB_COLORS.player, ownColor: LAB_COLORS.own }

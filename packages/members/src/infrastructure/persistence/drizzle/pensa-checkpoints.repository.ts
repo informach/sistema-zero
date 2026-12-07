@@ -9,6 +9,7 @@ import {
   hasStudioSealedStorage,
 } from '../../../domain/creations/creation'
 import { pensaError } from '../../../domain/pensa/project.errors'
+import { withLegacyCreationMutation } from './creation-source-control'
 import {
   type DrizzlePensaProjectRepository,
   type PensaTransaction,
@@ -133,7 +134,9 @@ export class DrizzlePensaCheckpointsRepository {
     action: PensaProtectionAction,
     capabilities: P.PensaCapabilities,
   ) {
-    const outcome = await this.projects.db.transaction(async (tx) => {
+    // Virada, lote V1: a cópia e a restauração gravam o jogo no V1 (`creations`); a recusa dos
+    // gatilhos (fonte pausada ou virada, perfil removido) vira erro tipado depois do rollback.
+    const outcome = await withLegacyCreationMutation(this.projects.db, async (tx) => {
       await lockPensaAccount(tx, actor.accountId)
       const [fence] = await tx
         .select()

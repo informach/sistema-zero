@@ -1,12 +1,14 @@
 # Multiplayer completo: plano técnico de implementação
 
+> **Revisão de 07/12/2026, sem desktop:** não há programa instalado nem binário assinado. O "Baixar fonte" do Python leva um **pacote local** e nunca fala com o servidor da plataforma, que existe só para jogar dentro dela. O pacote tem um servidor pequeno em Python puro (asyncio e biblioteca padrão, sem Flask), a biblioteca do jogo com os mesmos comandos `mp.*` e o mesmo kernel `.wasm` da plataforma, rodando pelo pacote pip `wasmtime`. Até quatro pessoas jogam na mesma rede de casa, pelo endereço mostrado na tela. Não há conta, código de pareamento nem certificado. Essa decisão substitui o broker desktop da MP-49 e a assinatura de binários da MP-53, e o lote entra no fim do plano, depois do online no navegador. Onde um trecho antigo falar em desktop, broker ou binário assinado, vale esta revisão.
+
 > **Para execução por agentes:** aplicar a skill `executing-plans`, executar as tarefas pelas dependências e registrar evidências antes de marcar as caixas. Este documento planeja a versão completa; a divisão em lotes serve para revisão e implantação segura.
 
 **Objetivo:** entregar a extensão Multiplayer nos dez motores do Estúdio, com cooperação, turnos e ação competitiva, regras autoritativas, segurança infantil, exportação, operação e política de hospedagem completas.
 
 **Arquitetura:** contratos comuns em Core; simulação determinística em um kernel WebAssembly; Colyseus em serviço dedicado; rede mediada por hosts confiáveis; Members resolve direitos; Auth identifica pessoas e dispositivos; Hub preserva visibilidade e autoria. Postgres controla cotas, durabilidade e versões; Redis participa de presença e roteamento, sem decidir direitos financeiros.
 
-**Tecnologias:** TypeScript, Bun, Elysia, Zod, Drizzle/Postgres, Colyseus, Redis, Rust/WebAssembly, Rapier 2D/3D e Wasmtime para Python nativo. Reutilizar os padrões reais do monorepo, sem introduzir outro framework de domínio.
+**Tecnologias:** TypeScript, Bun, Elysia, Zod, Drizzle/Postgres, Colyseus, Redis, Rust/WebAssembly, Rapier 2D/3D e o pacote pip `wasmtime` no pacote local do "Baixar fonte" do Python. Reutilizar os padrões reais do monorepo, sem introduzir outro framework de domínio.
 
 **Especificação:** [proposta de produto](../../estudio-evolucao/multiplayer/README.md), [arquitetura](../../estudio-evolucao/multiplayer/arquitetura-e-contratos.md), [pesquisa e custos](../../estudio-evolucao/multiplayer/pesquisa-custos-e-entrega.md) e [contratos executáveis deste plano](2026-11-29-multiplayer-completo/00-contratos-e-decisoes.md).
 
@@ -66,11 +68,11 @@ flowchart TD
   S[Estúdio: blocos, código, Pro] --> C[Compilador de regras e manifesto imutável]
   C --> A[Artefatos por revisão no runtime]
   B[Browser: host confiável] --> G[Gateway HTTPS e WSS]
-  D[Desktop: broker oficial autenticado] --> G
+  D[Baixar fonte: servidor local em Python na rede de casa]
   G --> M[Multiplayer: salas Colyseus]
   M --> K[Kernel WASM autoritativo]
   B --> P[Kernel WASM de previsão]
-  D --> N[Mesmo WASM no Wasmtime Python]
+  D --> N[Mesmo WASM pelo wasmtime do pip]
   M --> Q[Postgres: slots, journal, checkpoint, outbox]
   M --> R[Redis: presença e roteamento]
   G --> E[Members: execução e controles]
@@ -82,7 +84,7 @@ O kernel mantém física e regras compartilhadas na mesma fonte. Usar Rust apena
 
 Colyseus fornece o transporte e o ciclo de sala. Sua reconexão não substitui checkpoint, eleição de processo e recuperação. O serviço da plataforma mantém os três slots de cada autor e uma geração de posse que impede dois processos de aceitar comandos para a mesma sala.
 
-No desktop Python, um broker empacotado usa o SDK JavaScript oficial, com protocolo limitado por stdio. O SDK nativo Python fornece a API pedagógica e usa Wasmtime para previsão. Isso evita reimplementar informalmente o protocolo interno do Colyseus ou abrir um servidor HTTP local acessível a terceiros. Assinatura, atualização e testes dos binários são entregáveis obrigatórios.
+Quem baixa a fonte Python para continuar no próprio computador recebe um pacote local e não se liga ao servidor da plataforma. Um servidor pequeno em Python puro (asyncio e biblioteca padrão) roda a sala com o mesmo kernel `.wasm`, carregado pelo pacote pip `wasmtime`, e a biblioteca do jogo oferece os mesmos comandos `mp.*` do navegador. Até quatro pessoas jogam na mesma rede de casa. Não há programa instalado, conta, pareamento nem binário assinado (revisão de 07/12/2026).
 
 ## 4. Caminho crítico e paralelismo seguro
 
@@ -166,7 +168,7 @@ O custo mensal de hospedagem será preenchido com medição no MP-54/58, usando 
 - [ ] MP-01 a MP-64 implementados, revisados e com evidências ligadas ao mesmo conjunto de SHAs da release.
 - [ ] Nenhuma linha da matriz de motores, modos, segurança, recuperação, pagamentos ou exportação sem prova.
 - [ ] Nenhuma regressão conhecida em cursos, exportação individual, publicação existente, jornadas escolares ou cancelamento de assinatura.
-- [ ] Manifesto da release, migrações, configuração, artefatos WASM/desktop e código em execução conferidos em staging e produção.
+- [ ] Manifesto da release, migrações, configuração, artefatos WASM, pacote local do "Baixar fonte" e código em execução conferidos em staging e produção.
 - [ ] Transição comercial de publicações legadas aprovada e comunicada, capacidade medida e suporte preparado.
 
 **Estado deste documento:** revisão do produto em 03/12/2026. MP-01 a MP-08 e MP-29 conservam seus aceites técnicos locais (nove de 64). Os cinco aceites anteriores de MP-09 a MP-13 permanecem documentados, mas sua adequação e integração ao modelo Família foram reabertas; não representam qualificação do produto novo. MP-30 a MP-38 mantêm suas entregas locais e continuam abertas para dependências e integração. A [última revisão local da MP-38](../../qa/multiplayer/MP-38-integracao-20261203.md), em `25e049cca`, aprovou os cinco motores JavaScript nos três modos e nove casos de navegador; essas provas antecedem a integração remota nova. A prioridade autorizada continua sendo finalizar MP-30 a MP-38, com seus pré-requisitos reais e os critérios da [adequação normativa](2026-11-29-multiplayer-completo/11-adequacao-familia-kids-escola.md). O componente local da MP-39 foi incorporado após a [revisão de 04/12](../../qa/multiplayer/MP-39-revisao-integracao-20261204.md), com a tarefa integral ainda aberta. A outra sessão pode seguir com a [MP-40 local](../../qa/multiplayer/MP-40-delegacao-20261204.md), com a mesma obrigação de sincronização. O estado de cada tarefa está na [matriz de cobertura](2026-11-29-multiplayer-completo/09-matriz-de-cobertura.md). Não houve mudança comercial, banco compartilhado ou deploy por esta revisão.

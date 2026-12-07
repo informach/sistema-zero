@@ -161,6 +161,15 @@ Os commits da J2b-2a em diante só entram na `staging` local depois de a J2b-1 e
 no ar. Outras sessões dão push da `staging` local a qualquer hora, e o push levaria o contrato
 junto.
 
+O app Escola está no ar na staging (07/12/2026): serviço Railway `escola`
+(0c0ccb7c-53d7-4ab2-804f-66c904eac954), em https://escola-staging.up.railway.app. O deploy da
+staging de d9f44a688a (lotes V0 e V2 da virada) aplicou as members 0291 a 0293 e implantou todos os
+serviços.
+
+Desde o V3, cada lote passa primeiro pelo CI focado da branch `qa/**`
+(`.github/workflows/ci-focado.yml`, minutos). A bateria completa roda uma vez, no push da staging.
+Os lotes que mexem nos apps e no navegador (V5 e V6) rodam também a completa antes do push.
+
 ## Lotes
 
 ### Lote 0. Preparação
@@ -4740,7 +4749,7 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
       preparar.
     - `typecheck`, suítes inteiras, `next build` e as provas de navegador ficam com o CI.
 
-### Virada, peça 1: apagar as criações de um sujeito (commit local)
+### Virada, peça 1: apagar as criações de um sujeito (na staging)
 
 - **O que é.** A função `eraseCanonicalSubjectCreationsOn(tx, subject, beforeSql)` do Members apaga
   todas as criações de UM sujeito (perfil ou conta adulta) nos dois armazenamentos. Ela roda dentro da
@@ -4812,3 +4821,454 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
   `user-data-purge` (4), `creation-cleanup.repository` (2), `journal-historical-lineage` (5),
   `creation-protocol-subjects` (4), `school-legacy-creation-fence` (3) e
   `canonical-object-retirement` (10).
+
+### Virada, lote V1: gravadores obedecem a fonte (na staging, e83441a104)
+
+- **O que muda.** Todo gravador do armazenamento antigo (V1) passa por um embrulho único no Members.
+  Os gatilhos do banco continuam sendo a cerca. O embrulho só traduz a recusa depois do rollback,
+  sem SQL e sem causa no erro.
+- **Por modo da fonte.**
+  - `legacy` (hoje, na staging): nada muda. Os gravadores gravam como antes.
+  - `frozen` (a pausa da virada): toda escrita V1 recebe 503 `CREATION_SOURCE_MIGRATING`, com
+    `retry-after: 30`. Nada é gravado. As leituras V1 seguem, com uma exceção: o gatilho da fonte
+    vale por comando, e a consulta do estado de uma unidade do Pinta (`status`, que o cliente
+    também usa para encerrar uma unidade em `settle`) vence as reservas antigas com um UPDATE antes
+    de responder. Ela recebe o mesmo 503, e o cliente trata como a pausa: guarda e espera.
+  - `canonical` (depois da virada): a escrita V1 recebe 409 `CREATION_REOPEN_REQUIRED`, o código que
+    os clientes já conhecem.
+  - O gatilho recusa os dois modos com o mesmo código. O Members relê o modo depois do rollback,
+    num comando curto, e escolhe o erro.
+- **Quem passa pelo embrulho.** O índice das criações (Estúdio, Pinta e Molda, a paleta, o Estúdio
+  selado e os rascunhos da aula), o grafo causal do Pinta e a cópia e a restauração do Pensa. A
+  compactação das lápides para quieta fora do `legacy` (`compacted: 0`), sem erro no cron.
+- **O gravador canônico na pausa.** As ferramentas livres da família e do adulto não gravam no
+  armazenamento novo com a fonte em `frozen`: recebem o 503 da pausa. Em `legacy` e em `canonical`
+  esse gravador segue chamável, porque nada vivo o monta hoje. A recusa vale nos dois pontos de
+  entrada dele: o índice canônico das ferramentas livres (o NativeFree, com as intenções numeradas,
+  a paleta e o Estúdio selado canônicos) e o grafo canônico do Pinta. A importação do histórico da
+  V4 grava pelo próprio repositório e não passa por esses pontos: a pausa não a bloqueia. O perfil
+  da escola e os rascunhos da aula seguem as regras deles.
+- **O que fica para depois.** A recusa em `legacy` volta junto com a V5, quando o NativeFree for
+  montado. A ampliação da CHECK das operações e o leitor do registro V2 sobem para antes disso, para
+  as provas desses gravadores rodarem com a fonte em `canonical`.
+- **O disjuntor do gateway.** O 503 da pausa leva também o marcador
+  `x-sz-planned-pause: creation-source`. O gateway não conta esse 503 como falha do Members (nem no
+  disjuntor, nem na saúde) e não tenta de novo na hora. Só esse 503 leva o marcador: qualquer outro
+  503 continua contando. O gateway tira o marcador da entrada do cliente.
+- **A cerca do perfil removido.** Um perfil cercado (a cerca da exclusão ou o `deleted_at` canônico)
+  não ganha mais nada no V1: inserir ou mudar uma linha dele recusa com 410
+  `LEARNER_PROFILE_REMOVED`. Apagar continua liberado, para o apagamento do sujeito. Soltar a linha
+  também continua (o arrendamento da limpeza, a reserva zerada, a unidade vencida), para a retirada
+  dos arquivos seguir. Os irmãos e o adulto da mesma conta seguem gravando.
+- **Os clientes.** No 503 da pausa, o BFF repassa o `retry-after`. A fila das criações guarda o
+  trabalho neste aparelho e tenta de novo depois da espera, sem contar tentativa e sem tirar o item
+  da fila. O selo segue em "Guardando…". A fila causal do Pinta faz o mesmo e volta sozinha depois
+  da espera; editar no meio da espera só guarda a edição na fila local, sem bater na conta antes do
+  `retry-after`, e a primeira tentativa depois da espera leva tudo junto. Nenhum texto novo de tela.
+- **Revisão independente (06/12/2026).** O rascunho da aula do adulto no V1 recebia 503 genérico
+  (`LEARNING_STORAGE_UNAVAILABLE`, sem `retry-after` nem marcador) na pausa e na virada: o embrulho
+  privado do Members escondia a recusa antes da tradução. A tradução agora fica dentro dele. A fila
+  causal do Pinta respeita a espera também nas edições. O gateway registra a pausa planejada em
+  `warn`, e a devolução da cota do rate limit continua valendo para ela.
+- **Migration.** Members 0291 `legacy_creation_profile_erasure_fence` (custom, em cima da 0290): a
+  função `legacy_creation_profile_fence` da 0285 ganha só o bloco novo, com duas funções auxiliares.
+  Os gatilhos não mudam: as seis tabelas V1 já tinham o gatilho da fonte (0219) e o do perfil (0285).
+  Roda inteira na transação do migrador, sem travar tabela.
+- **Riscos em aberto.**
+  - A cerca do perfil vale para gravadores no isolamento padrão (todos os V1 hoje). Um gravador em
+    REPEATABLE READ com a fotografia anterior à cerca não seria recusado.
+  - Na pausa, o perfil da escola recebe `CREATION_HISTORY_UNAVAILABLE`, que sai como 400; a família
+    e o adulto recebem o 503 da pausa. Alinhar na V5 ou na V6.
+  - Na pausa, a confirmação das partes com "envio em dia" espera 15 s e falha, como em qualquer
+    queda. Reenviar destrava quando o trabalho é igual ao envio.
+  - `gallery_copy_attempts` não tem gatilho: é o registro dos dois caminhos, e a entrega da escola
+    grava ali.
+- **Para a V2.**
+  - Os crons de retirada (`DrizzlePintaRetirementRepository.claim` e o claim e o fail do Estúdio
+    selado) atualizam linhas V1 e, fora do `legacy`, recebem o PZ003 cru do gatilho 0219.
+  - O BFF do Pensa não repassa o `retry-after` da pausa para a cópia e a restauração.
+- **Testes.** Members: `creation-source-writer-guards` (10: o embrulho por modo, a releitura depois
+  do rollback, o erro sem SQL, o 410, a compactação quieta, o gravador canônico da família e do
+  adulto), `legacy-creation-profile-erasure-fence` (7: a 0291 é a 0285 mais um bloco, o SQLSTATE, a
+  leitura sem trava, o inventário dos gatilhos) e `creation-source-migrating-routes` (3: o 503 com
+  `retry-after`, o 409 e o 410 pelo servidor real, a compactação 200). Member-shell:
+  `creation-source-migrating` (8: o cabeçalho só no 503 da pausa, a fila que espera além do teto de
+  tentativas, a lixeira, a espera que um flush não interrompe, o erro causal com a espera),
+  `pinta-local-authority` (a unidade causal pausada fica na fila e volta sozinha; editar no meio da
+  espera não bate na conta antes do `retry-after`), e os casos novos em `creations-routes`,
+  `studio-sealed-writes`, `pinta-palette-writes`, `pinta-causal-routes`,
+  `current-owned-lesson-creations` e `gateway-hmac`. Gateway: `planned-pause-breaker` (5: 25
+  respostas da pausa não abrem o disjuntor, 25 503 comuns abrem, marcador ausente ou estranho não
+  vale, a pausa não se repete na hora, o marcador do cliente sai) e `finalize` (a pausa em `warn`,
+  com a cota devolvida). Core: `planned-pause` (1).
+- **No Postgres real** (todas as migrations, 0291 incluída): `creation-source-writer-guards` (4: em
+  `legacy` os gravadores gravam como antes; em `frozen` cada um recebe o 503 sem gravar, inclusive
+  o rascunho da aula do adulto pelo serviço de verdade, a compactação para quieta e o canônico da
+  família e do adulto recusa; em `canonical`, simulado no banco descartável, o 409, também no
+  rascunho do adulto; o perfil cercado recebe o 410, o irmão e o adulto seguem, a retirada do Pinta
+  solta as linhas e o apagamento do sujeito apaga; as seis tabelas com os dois gatilhos).
+  Também passaram `creation-subject-erasure` (5, com as criações gravadas antes da cerca),
+  `school-legacy-creation-fence` (3), `creation-protocol-subjects` (4), `user-data-purge` (4),
+  `journal-historical-lineage` (5), `creation-history` (8), `learner-removal-creations` (2),
+  `pensa-native-learner-removal` (1), `adult-removal-peer` (14),
+  `adult-removal-native-inventory` (7) e as provas dos gravadores canônicos preparados
+  (`native-free-creations-application` 3, `canonical-creations-budget` 2,
+  `canonical-retirement-promotion-fence` 1, `cross-domain-generation-anchor` 3,
+  `learning-canonical-creations` 8, `learning-pinta-causal` 7, `numbered-creation-intent` 10).
+
+### Virada, lote V0: inventário (na staging, d9f44a688a)
+
+- **O que é.** Antes de qualquer freeze, o operador vê o que a virada vai converter e o que
+  bloqueia. Só leitura: nenhuma migration, nenhuma escrita, nenhuma rota, nada no R2.
+- **Como rodar** (de `packages/members`):
+  `CRIACOES_CORTE_DATABASE_URL=... bun scripts/criacoes-corte.ts inventory [--json <arquivo>] [--lista <arquivo>]`.
+  Sem a URL explícita, recusa. A tela recebe um resumo curto, só com contagens. `--json` grava o
+  objeto inteiro. `--lista` grava a lista por sujeito (ids e estado), nunca na tela. Os dois só
+  gravam arquivo novo, nunca sobrescrevem.
+- **Uma fotografia.** Tudo roda numa transação `READ ONLY` em REPEATABLE READ
+  (`readCreationCutInventory`, em `creation-cut-inventory.ts` da persistência do Members). Os
+  números saem do mesmo instante. Nenhuma trava é tomada.
+- **O que conta.**
+  - A fonte: modo, versão, operação e os cortes por estado (aberto é capturando, capturado ou
+    manifesto selado).
+  - O V1 por tabela e público (kids e adulto): as seis tabelas do histórico, os vínculos
+    (`creation_subject_bindings`) e as cópias da galeria (`gallery_copy_attempts`). Com lápides,
+    reservas em voo (`pending_revision`, a unidade do Pinta em coleta ou reservada, a cópia ainda
+    aberta), reservado à frente (`last_reserved_revision > revision`) e bytes guardados (a régua da
+    cota). Também as chaves do histórico, que são as unidades da conversão.
+  - Os sujeitos V1 (os donos das seis tabelas): com âncora, com origem `creations`, sem âncora com
+    histórico (a mesma condição do qualify), sem âncora e sem histórico, perfil da escola, com ou
+    sem linha canônica, cercado (exclusão do perfil ou conta adulta encerrada), com apagamento
+    registrado, com o mesmo UUID de um adulto e em conflito.
+  - Os conflitos vêm só do banco: mais de uma conta de origem, adulto com outra conta, âncora,
+    linha canônica ou Jornada com outro criador. A classificação final ainda usa os fatos do Auth.
+  - O canônico por tabela e classe (adulto, família, escola). Família e adulto deviam ser zero
+    hoje; a escola é o canário.
+  - Os livros: planos, itens, decisões por tipo (e os motivos da revisão), cabeças, vínculos, itens
+    do corte por classificação e motivo, objetos da importação.
+- **Bloqueios** (cada um com contagem e rótulo): fonte fora do legado, corte aberto, reservas V1 em
+  voo, sujeitos em conflito, sujeitos sem âncora com histórico e linhas canônicas de família ou
+  adulto. Os dois de sujeitos não contam quem a importação pula (cercado ou com apagamento).
+- **Avisos:** sujeitos cercados, sujeitos com apagamento registrado, perfis com o UUID de um adulto
+  e perfis sem linha canônica.
+- **Perfis arquivados.** O Members não sabe quem está arquivado (fica no Auth). A decisão de 06/12 é
+  converter todos; o inventário diz isso, sem contar.
+- **Depois.** Os próximos subcomandos (qualify, precopy, freeze, capture, classify, import, seal e
+  activate) chegam com os lotes V3, V4 e V7 e passam pelo serviço administrativo do Members, nunca
+  pelo banco direto.
+- **Testes.** Members: `creation-cut-inventory` (3: a condição por linha lê as mesmas tabelas de
+  `hasUnanchoredSubjectHistoryOn`, a transação é só leitura em REPEATABLE READ, os rótulos) e
+  `criacoes-corte-cli` (7: argumentos, recusas, os subcomandos futuros e o resumo sem ids).
+- **No Postgres real** (todas as migrations): `tests/db/creation-cut-inventory` (2: um conjunto
+  descartável com adulto e perfis, lápide, reserva em voo, perfil com âncora, perfil sem âncora com
+  histórico, perfil da escola com criação canônica, perfil cercado, apagamento registrado, conflito
+  de origem e UUID igual; cada contagem confere; a condição por linha bate com a função do qualify
+  sujeito a sujeito; uma escrita dentro da transação falha; nada muda; o CLI resume sem ids, grava
+  os arquivos e não sobrescreve; com a fonte pausada e um corte aberto, os dois bloqueios aparecem).
+
+### Virada, lote V2: apagar nos dois armazenamentos, em qualquer modo (na staging, d9f44a688a)
+
+- **O que muda.** A purga da conta e o apagamento de um sujeito apagam as criações no
+  armazenamento antigo (V1) também com a fonte em `frozen` ou `canonical`. Antes, o gatilho da
+  fonte recusava o DELETE (PZ003): a purga quebrava, e o apagamento de um sujeito deixava o V1
+  pendente.
+- **A remoção adulta não muda.** Ela nunca grava no V1: só conta as criações do adulto como
+  retidas, então funciona em qualquer modo da fonte, como antes. O recibo dela segue igual (política
+  `members-adult-namespace-v5`, da frente Família), e a revisão da equipe segue quando há criações.
+  Apagar as criações do adulto sozinho seria uma mudança no contrato da Família: fica oferecido
+  para depois.
+- **Na staging, com a fonte em `legacy`.** Nada muda nos gravadores. A purga passa a apagar também
+  as criações canônicas (as tabelas `learning_*`, as intenções e as filas) e agenda a retirada das
+  pastas canônicas no R2, com recibo. Ela também passa a apagar os vínculos de sujeito
+  (`creation_subject_bindings`) da conta, inclusive em `legacy`: é novo, dentro do escopo combinado
+  e a favor da LGPD.
+- **A intenção de apagamento.** A transação que apaga grava antes uma intenção com o número dela.
+  A purga grava uma linha em `legacy_creation_erasure_intents` (a conta e os perfis da purga). O
+  apagamento de um sujeito usa a linha de `creation_subject_erasures` da peça 1, sem estado
+  repetido; a purga apaga cada sujeito por ele.
+- **Os gatilhos.** O gatilho por comando da fonte ganha um bloco: fora do `legacy`, o DELETE com
+  intenção passa. O resto é igual, com a mesma trava. INSERT, UPDATE, TRUNCATE e o DELETE sem
+  intenção seguem recusados. Um gatilho novo, por linha, nas seis tabelas V1, só aceita a linha
+  coberta pela intenção: o sujeito apagado ou a conta purgada. Linha de outro dono: PZ003. As
+  cercas do Estúdio selado, da paleta e do grafo do Pinta e a do perfil removido não mudam.
+- **A purga da conta.** Junta os donos: a conta, os perfis que o Auth listou e todo dono de linha V1
+  da conta (as seis tabelas e as cópias da galeria, por `account_id`), inclusive o perfil que o
+  Auth não listou. Trava conta, perfis e quotas nessa ordem, confere de novo e grava a intenção e a
+  cerca de cada perfil. Depois apaga cada sujeito: cada perfil (inclusive o perfil-padrão com o id
+  da conta) e o adulto, cada um com recibo e com a retirada das pastas V1 e canônicas, a da aula
+  incluída. Os DELETEs V1 de sempre passam pela intenção. O job da conta leva as pastas canônicas,
+  e o worker do member-shell as soma também ao job enfileirado antes. Perfil canônico continua
+  recusado: sai pela exclusão da criança.
+- **Os crons de retirada.** A retirada do Pinta causal e a do Estúdio selado param quietas fora do
+  `legacy`: nada arrendado, um aviso estruturado por passada, sem erro no cron.
+- **O Pensa na pausa.** A restauração do jogo grava no V1 (a reserva da revisão no
+  `restore_prepare` e o jogo no `restore_commit`) e recebe o 503 da pausa com o `retry-after`, como
+  as outras rotas das criações. O cliente espera e manda o mesmo pedido de novo, até duas vezes.
+  Nenhum texto novo de tela.
+  - A pausa no `restore_prepare`: nada foi gravado, e a repetição termina a restauração.
+  - A pausa entre o `restore_prepare` e o `restore_commit`: o BFF aborta a operação em espera (o
+    abort não grava no V1, então passa na pausa). A operação fica cancelada e não vence sozinha. A
+    repetição com o mesmo pedido recebe 409 ("Este pedido já foi usado."), e o Pensa começa outro
+    pedido. A cópia de proteção já feita fica guardada.
+  - A cópia (`POST /checkpoints`) não grava no V1 (só lê o jogo com `FOR UPDATE`) e nunca recebe o
+    503 da pausa: a espera para ela é só defensiva.
+- **Migrations (em cima da 0291 do lote V1).** A gerada `0292_legacy_creation_erasure_intents` (a
+  tabela da intenção) e a custom `0293_legacy_creation_erasure_guard` (o bloco na função da fonte,
+  as funções da intenção e os seis gatilhos por linha). A custom trava as seis tabelas sem esperar:
+  um pre-deploy ocupado falha e é repetido, como a 0285.
+- **A exclusão da criança (Família).** Com a fonte pausada, o par não recebe mais pendência e
+  termina, apagando o V1 também. O teste dela mudou para isso. A nota "Pendência da função" da
+  seção da exclusão da criança no `packages/members/CLAUDE.md` fica para a Família atualizar.
+- **Custos e riscos em aberto.**
+  - A intenção vale pelo número da transação. Um banco restaurado em outro cluster pode repetir um
+    número antigo (o mesmo risco da peça 1).
+  - O gatilho por linha relê a linha de controle da fonte com `FOR SHARE` a cada linha V1 apagada,
+    também em `legacy` (custo conhecido, deixado como está).
+  - Um perfil novo cuja primeira criação entra no instante entre a conferência dos donos e os
+    DELETEs da purga sai sem apagamento próprio; a segunda purga, 20 minutos depois, acha os donos
+    de novo. Mais de 64 donos numa conta recusam a purga (o teto da intenção).
+  - O aviso da pausa dos crons sai uma vez por passada do claim (até 25 por rodada do worker).
+- **Testes.** Members: `legacy-creation-erasure-guard` (9: a 0293 é a 0219 mais um bloco, o
+  gatilho por linha nas seis tabelas e antes das cercas, a 0292 igual ao esquema),
+  `legacy-creation-erasure` (8: a ordem da purga, as pastas do job, a retirada quieta) e
+  `creation-subject-erasure` (27, com o V1 apagado em `frozen` e `canonical`). Member-shell:
+  `creation-cleanup-routes` (26), `pensa-protection` (10, com o abort da pausa no
+  `restore_commit`), `pensa-routes` (7) e `pensa-source-pause` (4).
+- **No Postgres real** (todas as migrations, 0293 incluída): `legacy-creation-erasure` (10: em
+  `legacy` o apagamento de um sujeito segue igual; em `frozen` e em `canonical`, simulado no banco
+  descartável, o apagamento de um sujeito e a purga apagam o V1 e o canônico deles e agendam as
+  pastas com o recibo, o perfil que o Auth não listou incluído, o irmão, o adulto e a outra família
+  ficam, as cercas deixam passar, outro dono, sem intenção, INSERT, UPDATE e TRUNCATE seguem com
+  PZ003; a remoção adulta não muda em nenhum dos três modos; os crons param quietos; o inventário
+  dos gatilhos), `adult-removal-native-inventory` (7, igual ao de antes da V2),
+  `learner-removal-creations` (2, com a pausa terminando), `creation-subject-erasure` (5),
+  `creation-source-writer-guards` (4), `adult-removal-peer` (14), `user-data-purge` (4),
+  `creation-cleanup.repository` (2), `pensa-native-learner-removal` (1),
+  `journal-historical-lineage` (5) e `school-legacy-creation-fence` (3).
+
+### Virada, lote V3: ancoragem qualificada dos sujeitos (commit local)
+
+- **O que é.** Cada dono V1 das criações que ainda não tem a origem `creations` ganha, numa
+  transação só, a âncora (`creation_subject_generations`, se faltar), o recibo da revisão
+  (`subject_domain_review_receipts`) e a origem `historical_review` (`subject_domain_origins`). Isso
+  prepara a importação (V4) e a virada (V7). Nada é importado, copiado, congelado ou ativado, e
+  nenhuma linha V1 muda.
+- **Por que mais de um domínio.** O qualify tem uma regra entre domínios: quando o sujeito tem um
+  recibo de revisão, cada leitor exige a origem do próprio domínio. Revisar só `creations` tirava a
+  gamificação e a persona de quem hoje funciona (a criança materializada pela V2, o adulto só com
+  criações V1). Por isso a mesma transação revisa `creations` e cada domínio da Jornada
+  (`gamification`, `curriculum`, `persona`) que ainda não tem origem. Domínio que já tem origem não
+  é revisado de novo. A regra do qualify não mudou.
+- **O caminho reaproveitado.** A revisão da Jornada (`DrizzleJourneyHistoryReviewRepository`), com
+  opções novas que só o lote V3 usa. Sem as opções, a revisão da Jornada é a mesma:
+  - um contexto feito de UMA inspeção do Auth para vários sujeitos
+    (`JourneyHistoryReviewContext.captureFromChunk`);
+  - a política dos arquivados (abaixo);
+  - a linha canônica do perfil só é travada e conferida, nunca criada (`lock_if_present`);
+  - a espera curta por trava, a regra do modo dentro da transação e a medida do tempo em SHARE.
+- **A linha canônica não nasce.** A revisão da Jornada cria `canonical_learner_profiles`. Com essa
+  linha, a purga legada da conta recusa a família (`ACCOUNT_REMOVAL_REQUIRED`). O lote V3 não cria
+  a linha: nenhuma âncora, recibo ou origem de família precisa dela (as chaves estrangeiras só valem
+  para a escola). Nenhum sujeito foi pulado por falta da linha.
+- **Seleção (só banco, uma fotografia).** Os donos das seis tabelas V1, como no inventário do lote
+  V0 (público `adult` é a conta, o resto é perfil), sem a origem `creations`. Pulados, nesta ordem:
+  cercado (a cerca da exclusão, `deleted_at` ou a conta encerrada), apagamento registrado, origem
+  escola, conflito de origem no banco (outra conta nas linhas, na âncora, na linha canônica ou na
+  Jornada) e o mesmo UUID de conta e perfil. O perfil da escola com linhas V1 não existe: a 0285
+  recusa nas duas ordens e abortou a própria migration se houvesse um. O pulo é só defesa.
+- **O mesmo UUID de conta e perfil.** Fica de fora e vai para "resolver à parte": o perfil-padrão
+  antigo com o UUID da conta não tem dono separável pelos fatos do Auth. A seleção pula os dois
+  lados quando o banco já mostra o par; o Auth recusa também quando só ele mostra.
+- **Os fatos do Auth.** A inspeção do histórico aceita até 200 ids e vale 2 segundos. O recibo exige
+  o ciclo de vida de um sujeito só, com a operação da revisão. Então:
+  - cada lote tem até 200 sujeitos;
+  - a inspeção vai em pedaços do tamanho que cabe na janela, pelo tempo medido de cada sujeito, e
+    os restantes são inspecionados de novo quando a janela acaba;
+  - cada sujeito tem a sua leitura do ciclo de vida;
+  - os perfis da escola saem antes de chamar o Auth;
+  - uma inspeção que falha inteira é dividida até um id, e o id que falha sozinho sai com o motivo.
+    Cinco seguidos param a rodada.
+- **Perfis arquivados (decisão de 06/12).** São convertidos. A política do lote V3 aceita o perfil
+  que o Auth diz arquivado nas duas fontes, com a admissão pronta. Ela só relaxa o registro: o Auth
+  dá `legacy_private` só a perfil ativo, então o arquivado sai `unproven`. O dono, o nascimento e a
+  intenção de criação continuam exatos, e nada vem da audiência. O perfil ativo continua exigindo o
+  registro comprovado.
+- **Não ancorados (só relatório).** Fatos do Auth ausentes, conta e perfil com o mesmo UUID, conta
+  inativa ou em remoção, fatos em conflito, linhas de outro dono, âncora com outro dono e mais de 10
+  mil linhas numa fonte. Nenhum recibo `requires_resolution` é gravado: a chave do recibo exige a
+  identidade e o nascimento do Auth, e o registro exige o ciclo de vida igual a eles.
+- **Limite do inventário e corrupção.** Uma fonte com mais de 10 mil linhas deixa só aquele sujeito
+  de fora (`inventory_limit`), na prévia e na aplicação, e a rodada segue. Antes, o erro virava
+  indisponível dentro do embrulho e parava a rodada inteira. Âncora, recibo ou origem que não
+  confere o próprio hash é corrupção (`integrity_failure`): a rodada para, com o parcial no arquivo.
+  Gravar mais recibos num registro que não confere esconderia o problema.
+- **A transação de cada sujeito.** As travas da revisão (conta, perfil, cota, gamificação), depois a
+  trava compartilhada da fonte e a regra do modo, depois as tabelas dos domínios em SHARE.
+  - Espera curta por trava (`lock_timeout`, padrão 300 ms, como a materialização V2), desde o
+    começo da transação: as travas das contas também esperam pouco. O LOCK TABLE das tabelas (até
+    39) tem também um prazo para o comando inteiro, porque a espera vale por tabela e as já
+    concedidas ficam presas. A trava que vence, o prazo do LOCK TABLE e o impasse (40P01) voltam
+    como "ocupado", sem gravar nada.
+  - A espera fica abaixo do `deadlock_timeout` do banco (o CLI aceita até 900 ms e a aplicação
+    confere o valor do banco, com 100 ms de folga). Assim, num ciclo como o da verificação do Pinta
+    (unidade e depois `creations`, enquanto o LOCK TABLE pega `creations` primeiro), quem desiste é
+    a ancoragem, nunca o salvamento da criança.
+  - Pausa entre sujeitos (padrão 200 ms), para os salvamentos e o XP passarem.
+  - Medido no Postgres local: com só `creations`, cerca de 95 a 180 ms de transação e 55 a 110 ms
+    com as tabelas em SHARE. Com os quatro domínios, cerca de 190 ms e 150 ms (medianas).
+  - A espera real de um gravador V1 concorrente (um salvamento a cada 5 ms durante 70 sujeitos):
+    p95 de 140 a 160 ms e no máximo cerca de 235 ms, com e sem pausa. O teto por sujeito é a espera
+    por trava mais o tempo em SHARE.
+  - Vazão local: cerca de 300 sujeitos por minuto sem pausa e 145 com a pausa padrão.
+- **Modo da fonte.** Roda em `legacy` e em `frozen` antes de qualquer corte começar. Recusa
+  `canonical` e a falta da linha de controle, com a mensagem em português. A conferência é feita
+  antes de começar e de novo dentro de cada transação, sob a trava da fonte.
+- **O mesmo dado antes e depois** (provado no Postgres real):
+  - a criança materializada pela V2: XP, moedas, insígnias, missões, avatar, quarto, casa e o
+    relatório dos pais iguais;
+  - o adulto e a criança só com criações V1: iguais;
+  - o rascunho da aula do adulto: a mesma lista;
+  - quem a Jornada já revisou em gamification e curriculum: a gamificação igual.
+- **Correções (hoje erro, depois o dado do próprio sujeito).** Nenhum leitor tem um caminho legado
+  de reserva: a recusa de hoje vira a tela de "jornada indisponível" no Kids ou some o widget.
+  - O Bloqueio B (gamificação antiga sem âncora): `/gamification/me`, missões, avatar, quarto e
+    casa recusavam com 409 e passam a mostrar o histórico.
+  - Quem a Jornada revisou sem persona: a persona recusava e passa a responder.
+  - O perfil com linha canônica e sem âncora: o relatório dos pais recusava (o BFF mostra como
+    pendente) e passa a trazer as contas.
+- **O que segue recusado.** O rascunho da aula do adulto com linhas V1 antigas sem vínculo segue
+  com 409. Só o código muda, de `CREATION_SUBJECT_GENERATION_CONFLICT` para
+  `LEARNING_SUBJECT_CLASSIFICATION_REQUIRED`. A posse dessas linhas é da classificação do histórico
+  (V4).
+- **A purga da conta.** Segue como hoje para a família só com V1: apaga as mesmas linhas e nenhuma
+  linha canônica nasce. A única diferença é a da âncora: a lista de retirada ganha a pasta canônica
+  da aula do sujeito (vazia), como em todo sujeito ancorado.
+- **Como rodar.** De `packages/members`, com as fontes explícitas: `DATABASE_URL`, `AUTH_BASE_URL`,
+  `AUTH_INTERNAL_TOKEN` e a sessão atual do operador em `CRIACOES_CORTE_SESSAO`.
+  - A prévia só lê e grava a seleção, os pulados e os hashes esperados:
+    `bun scripts/criacoes-corte.ts qualify --previa <arquivo> --operacao <uuid> --actor <uuid> --expect-environment <staging|local>`.
+  - A aplicação lê a prévia e grava o resultado, sujeito a sujeito:
+    `bun scripts/criacoes-corte.ts qualify --aplicar <prévia> --resultado <arquivo> --operacao <uuid> --actor <uuid> --expect-environment <staging|local> --confirmar ANCORAR [--pausa-ms 200] [--espera-trava-ms 300]`.
+  - `--expect-environment local` exige o banco e o Auth em localhost, fora do Railway.
+    `staging` exige `RAILWAY_ENVIRONMENT_NAME=staging`, que o Railway põe em todo serviço.
+  - A prévia guarda o ambiente e a impressão do banco: o identificador do cluster
+    (`pg_control_system`, liberado a todos por padrão), o oid e o nome do banco. Todo banco do
+    Railway se chama `railway`, então o nome sozinho não basta. A aplicação recusa outro ambiente
+    ou outra impressão.
+  - O arquivo do resultado é reservado antes de conectar. Depois que a aplicação começa, a tela
+    nunca diz "Nada foi feito": mostra as contagens e lembra que repetir a mesma prévia com a mesma
+    operação devolve os aplicados como repetidos.
+  - A tela recebe só contagens. Os ids ficam nos arquivos, sempre novos.
+  - Repetir a mesma prévia com a mesma operação devolve os aplicados como repetidos e continua o
+    resto. "Mudou desde a prévia" e "ocupado" pedem uma prévia nova depois.
+- **Na staging (passo não testado daqui).** A imagem do Members não leva `scripts/`. O caminho é
+  empacotar o CLI num arquivo só
+  (`bun build packages/members/scripts/criacoes-corte.ts --target bun --outfile criacoes-corte.mjs`),
+  enviar pelo `railway ssh` do serviço `members` da staging (como `scripts/cursos/lib/railway.ts`)
+  e rodar lá dentro, onde as três variáveis já existem. A sessão do operador vai na variável, nunca
+  no argumento. Rode a prévia primeiro e traga o arquivo de volta.
+- **Limites.**
+  - A linha canônica do perfil e o caminho de exclusão ficam para a V7 e para a Família. Depois do
+    V3, o primeiro salvamento nativo de uma criança do Bloqueio B (missão, avatar) cria a linha pelo
+    caminho vivo, como já acontece com toda criança que grava hoje.
+  - **A família legada não termina a exclusão da conta (achado com a frente Família).** É a família
+    sem `family_accounts`, sem responsáveis e com `custodyKind` nulo, com uma criança que tem linha
+    canônica. Hoje:
+    - o Auth bloqueia a conta;
+    - a purga do Members recusa com `ACCOUNT_REMOVAL_REQUIRED`;
+    - a remoção adulta V2 está desligada;
+    - a exclusão da criança exige custódia.
+
+    O problema já existe. O V3 o aumenta: as crianças do Bloqueio B passam a gravar no caminho
+    nativo e ganham a linha. Precisa de solução antes da V7 e antes de qualquer produção da virada.
+    A decisão é da Helena.
+  - A vazão é limitada pela janela de 2 segundos do Auth e pela leitura do ciclo de vida de cada
+    sujeito.
+  - Enquanto a transação de um sujeito segura as tabelas em SHARE, os salvamentos V1 e o XP de
+    todos esperam (até cerca de 150 ms por sujeito com quatro domínios).
+  - Uma criança do Bloqueio B sem a linha da Jornada Kids passa de 409 para 503
+    `KIDS_JOURNEY_UNAVAILABLE` na gamificação. As crianças antigas têm a linha (a captura da semente
+    da Jornada).
+  - No Windows local, o primeiro caso de `tests/db/journey-history-review` trava (já travava antes
+    do lote, conferido com `git apply -R`). Os outros quatro passam.
+- **Testes.** Members: `creation-subject-anchoring` (17: lotes de 200, operação determinística,
+  domínios, modo, a política dos arquivados e o perfil ativo sem registro comprovado recusado, os
+  motivos do Auth, as janelas e a divisão até um id, a janela vencida duas vezes, o tempo reservado
+  que decai, o limite do inventário, a corrupção que para a rodada, outro ambiente e a espera acima
+  do `deadlock_timeout`), `criacoes-corte-cli` (12: argumentos, recusas, o teto da espera, o
+  ambiente e os resumos sem ids) e `journey-history-review` (5, sem mudança).
+- **No Postgres real** (todas as migrations): `creation-subject-anchoring` (4: a prévia e a
+  aplicação com âncoras, recibos e origens por domínio, os pulados e os não ancorados, a repetição,
+  as linhas V1 iguais byte a byte, o qualify das criações passando, o mesmo dado antes e depois, as
+  correções e a purga igual; ocupado pela tabela e pela trava da conta, e mudou desde a prévia, sem
+  gravar, e a repetição; o limite do inventário na prévia e na aplicação com os outros aplicados e
+  a espera de um gravador concorrente; a fonte virada recusando antes e dentro da transação) e `cross-domain-generation-anchor` (4, com a prova
+  negativa: a revisão de `creations` não qualifica gamification, curriculum nem persona, e a da
+  Jornada de gamification não qualifica `creations`). Também passaram `creation-cut-inventory` (2) e
+  quatro dos cinco de `journey-history-review`.
+
+### Virada, lote V3b: exclusão sem trava (commit local)
+
+- **O problema.** A exclusão da conta pelo Admin bloqueava a conta no Auth e apagava os arquivos das
+  criações antes de a purga do Members rodar. Numa família legada (sem `family_accounts`, sem
+  responsáveis e com `custodyKind` nulo) com uma criança que tem linha canônica, a purga recusava
+  com `ACCOUNT_REMOVAL_REQUIRED`. A conta ficava bloqueada, os arquivos sumiam, as linhas do Members
+  ficavam e não havia como terminar.
+- **O que mudou.** Antes de qualquer efeito, duas conferências só de leitura, na ordem em que os
+  efeitos viriam:
+  1. **Auth:** `GET /auth/admin/users/:id/deletion/eligibility` (gateway
+     `auth-admin-user-deletion-eligibility`, só superadmin, como o `prepare`). Responde o que o
+     `prepare` responderia, sem bloquear a conta nem gravar nada: a mesma recusa
+     (`assertLegacyAccountCascadeAllowed`, com o mesmo status e código), o mesmo `completed` (a
+     exclusão já concluída) e a mesma lista de perfis (`readDeletionProfileIds`: a lista já
+     gravada ou todo perfil da conta, arquivados e o perfil assumido de uma escola inclusive). O
+     `prepare` usa as mesmas funções e segue igual. A recusa volta intacta (a tela leva
+     `ACCOUNT_REMOVAL_REQUIRED` à remoção adulta, como antes), e `completed` dá 200, como antes.
+  2. **Members:** `GET /members/admin/users/:id/data/deletion-preflight?profileIds=…`, com a lista do
+     Auth (gateway `members-admin-user-purge-preflight`, só superadmin). Se a purga recusaria, a
+     resposta volta igual, com o mesmo status e código.
+
+  Só então o `prepare` bloqueia a conta, e o resto segue como antes. Falha de qualquer conferência
+  (5xx ou rede) para tudo, sem bloquear nem apagar.
+- **As recusas do Members,** na ordem da purga:
+  - perfil canônico na conta: `assertLegacyPurgeHasNoCanonicalLearners`, com os donos da purga
+    (`readLegacyPurgeOwnersOn`: a conta, os perfis do Auth e os donos V1 da conta), 409
+    `ACCOUNT_REMOVAL_REQUIRED`. As duas usam as mesmas funções;
+  - donos demais para a intenção das criações: `assertLegacyCreationErasureOwnerLimit` (mais de 64),
+    a mesma função da purga, o mesmo erro sem código, 500;
+  - a fonte de recados fora do `legacy`: a purga apaga `teacher_threads`, e o gatilho SQL
+    `guard_legacy_conversation_source` recusa. A conferência espelha esse gatilho: lê o modo e
+    aplica a mesma regra (`legacyConversationPurgeRefused`), 503 `CONVERSATION_SOURCE_UNAVAILABLE`.
+    A paridade com a purga de verdade em `frozen`, `canonical` e sem a linha está em
+    `tests/db/user-data-purge-preflight.test.ts`.
+- **A purga não mudou.** Ela chama as mesmas funções de antes, agora extraídas para as duas
+  usarem. O gatilho da fonte de recados segue sendo a recusa dela.
+- **A corrida que sobra.** Entre as conferências e o `prepare`, algo pode mudar: uma criança grava
+  no caminho nativo e ganha a linha canônica, ou um perfil novo entra na conta. Aí a recusa da
+  própria purga segue sendo a última defesa, e a conta ainda pode ficar bloqueada, como antes.
+- **A ordem do deploy na staging.** O `deploy-staging` sobe o Members e o Auth primeiro (a barreira
+  do `kids-journey-rollout`) e só depois o resto. O gateway e o Admin sobem juntos, na última onda.
+  Por alguns minutos, o Admin novo pode chamar as rotas novas antes de o gateway conhecê-las: a
+  exclusão responde 404 e fica indisponível nesse intervalo, sem bloquear nem apagar nada.
+- **O que fica para depois.**
+  - O caso preso continua sem saída: a família legada com criança canônica não termina a exclusão.
+    Precisa do item 2 (as famílias legadas passando ao modelo com responsáveis), da frente Família
+    por decisão da Helena, pronto antes da V7.
+  - A remoção adulta V2 fica fora deste lote.
+  - As contas que já ficaram presas antes deste lote seguem presas.
+- **Testes.** Auth: `delete-user` (9, com a conferência: os perfis do `prepare` sem bloquear, o
+  `completed` e os mesmos guards). Admin: `user-deletion` (7: a recusa do Auth volta intacta sem
+  chamar o Members; `completed` dá 200 sem chamar o Members; a recusa do Members, com os perfis do
+  Auth, volta intacta sem chamar o `prepare`; falhas param tudo; a sequência de antes; o `prepare`
+  que ainda recusa). Members: `user-data-purge-preflight-routes` (3). Gateway: `route-registry` (as
+  duas rotas novas são GET só do superadmin e não colidem com o `prepare` nem com a purga).
+- **No Postgres real.**
+  - Auth: `user-deletion-eligibility` (3: os perfis do `prepare`, arquivado inclusive, sem bloquear
+    nem gravar, e o `prepare` igual depois; a recusa do guard igual nos dois, sem mudar nada; a
+    exclusão concluída com o recibo). Também passou `repositories` (14).
+  - Members: `user-data-purge-preflight` (9: a família legada segue; a criança canônica é recusada,
+    sem gravar, e a purga recusa igual; a conferência não espera as travas da purga; donos demais
+    nos dois, também quando só os perfis do Auth passam do teto; o perfil assumido de uma escola,
+    com linha canônica sem criador, só aparece com a lista do Auth e é recusado; a paridade da fonte
+    de recados em `frozen`, `canonical` e sem a linha). A purga de antes: `user-data-purge` (4),
+    `legacy-creation-erasure` (10) e, de unidade, `legacy-creation-erasure` (8).

@@ -72,13 +72,15 @@ const ptBR = {
     'Adicione o Multiplayer ao projeto para testar com quatro jogadores.',
   'lab.problem.python': 'Os jogos em Python ainda não abrem as quatro telas no editor.',
   'lab.problem.engine':
-    'Este tipo de jogo ainda não abre as quatro telas no editor. Por enquanto, só o Jogo 2D.',
+    'Este tipo de jogo ainda não abre as quatro telas no editor. Por enquanto, só o Jogo 2D, o Jogo 2D Avançado, o Jogo 3D e o Jogo 3D Avançado.',
   'lab.problem.kernel': 'Não deu para carregar o motor do Multiplayer. Seu projeto foi preservado.',
   'lab.problem.rules': 'As regras do Multiplayer têm um problema. Confira os blocos de regra.',
   'lab.problem.unsaved':
     'Não deu para salvar o projeto antes do teste. Seu projeto foi preservado.',
   'lab.problem.loading': 'O jogo ainda está carregando. Tente de novo em instantes.',
   'lab.problem.changed': 'O projeto mudou. Abra as quatro telas de novo para testar a versão nova.',
+  'lab.problem.screen':
+    'Uma das quatro telas não conseguiu abrir o jogo, e a partida de teste parou. Num jogo 3D, confira se o navegador está com o WebGL ligado. Seu projeto foi preservado.',
   'lab.problem.failed': 'A partida de teste parou. Seu projeto foi preservado.',
 } as const
 
@@ -150,13 +152,15 @@ const en: Record<SimulatorCopyKey, string> = {
   'lab.problem.not-installed': 'Add Multiplayer to the project to test with four players.',
   'lab.problem.python': 'Python games do not open the four screens in the editor yet.',
   'lab.problem.engine':
-    'This kind of game does not open the four screens in the editor yet. For now, only 2D Game.',
+    'This kind of game does not open the four screens in the editor yet. For now, only 2D Game, Advanced 2D Game, 3D Game and Advanced 3D Game.',
   'lab.problem.kernel': 'Could not load the Multiplayer engine. Your project was kept.',
   'lab.problem.rules': 'The Multiplayer rules have a problem. Check the rule blocks.',
   'lab.problem.unsaved': 'Could not save the project before the test. Your project was kept.',
   'lab.problem.loading': 'The game is still loading. Try again in a moment.',
   'lab.problem.changed':
     'The project changed. Open the four screens again to test the new version.',
+  'lab.problem.screen':
+    'One of the four screens could not open the game, and the test match stopped. For a 3D game, check that WebGL is turned on in the browser. Your project was kept.',
   'lab.problem.failed': 'The test match stopped. Your project was kept.',
 }
 

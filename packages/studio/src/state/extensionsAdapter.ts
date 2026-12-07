@@ -9,6 +9,7 @@ import {
   statementIsExtension,
 } from '#ir'
 import { findExtension, OFFICIAL_CATALOG } from '#official-extensions'
+import { EXTENSION_AREA_SETS } from '../blockly/extensionAreas'
 import { findExtensionConflict } from '../extensions/compatibility'
 import { multiplayerRemovalNeedsReview } from '../extensions/multiplayerReferences'
 import { isSceneNameBlock } from '../official-extensions/scene-2d/catalog'
@@ -91,7 +92,8 @@ export function removeExtensionArtifacts(
   const ext = findExtension(extId)
   if (!ext) return { ir, blocksState: project.blocksState }
   const blockTypes = new Set(ext.blockly.blocks.map((b) => b.type as string))
-  return { ir, blocksState: removeBlocksFromState(project.blocksState, blockTypes) }
+  const withoutBlocks = removeBlocksFromState(project.blocksState, blockTypes)
+  return { ir, blocksState: removeExtensionData(withoutBlocks, blockTypes) }
 }
 
 function countMatching(nodes: unknown[], types: Set<string>): number {
@@ -200,6 +202,23 @@ function removeExtensionStatements(statements: JSStatement[], extId: string): JS
     cleaned.push(statement)
   }
   return cleaned
+}
+
+/**
+ * Os dados que os chapéus da extensão removida guardam fora dos blocos (o palco da Cena Viva)
+ * saem junto: sem isso, o projeto seguiria gerando a cena de uma extensão que não carrega mais.
+ */
+function removeExtensionData(state: unknown, types: Set<string>): unknown | null {
+  if (!state || typeof state !== 'object') return state ?? null
+  const keys = EXTENSION_AREA_SETS.flatMap((set) =>
+    set.kind === 'hats' && set.data && set.frames.some((frame) => types.has(frame))
+      ? [set.data.key]
+      : [],
+  )
+  if (!keys.some((key) => key in state)) return state
+  const copy = { ...(state as Record<string, unknown>) }
+  for (const key of keys) delete copy[key]
+  return copy
 }
 
 function removeBlocksFromState(state: unknown, types: Set<string>): unknown | null {

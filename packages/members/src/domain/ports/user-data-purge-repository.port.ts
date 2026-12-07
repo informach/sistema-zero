@@ -23,3 +23,11 @@ export interface UserDataPurgeRepository extends AccountDeletionFence {
 }
 
 import type { AccountDeletionFence } from '@sistemazero/core/http'
+
+/**
+ * Virada, lote V3b: a conferência prévia da exclusão da conta. As mesmas recusas determinísticas
+ * da purga, só lendo; resolve sem nada quando a purga pode seguir.
+ */
+export interface UserDataPurgePreflightRepository {
+  preflightForUser(params: { userIds: string[]; accountId: string }): Promise<void>
+}

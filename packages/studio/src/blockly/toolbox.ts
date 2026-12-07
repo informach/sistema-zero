@@ -40,7 +40,7 @@ import {
 import type { BlockDefinition } from './blocks/types'
 import { type SocketShadow, socketInputsFor } from './blocks/valueSockets'
 import { CATEGORY_DISPLAY_NAMES } from './categoryNames'
-import { offeredExtensionAreaFrames } from './extensionAreas'
+import { isExtensionAreaFrame, offeredExtensionAreaFrames } from './extensionAreas'
 import { paletteEntryFor } from './paletteEntries'
 import {
   isEventProgrammingDefinition,
@@ -102,13 +102,16 @@ export interface ToolboxBlockEntry {
   type: string
   /** Sombras dos slots de valor, para o bloco já vir "preenchido" da paleta. */
   inputs?: Record<string, ShadowInput>
+  /** Valores com que os campos nascem na paleta (ex.: quem faz, nos chapéus da Cena Viva). */
+  fields?: Record<string, string | number>
 }
 
 export interface ToolboxCategory {
   kind: 'category'
   name: string
   colour: string
-  cssconfig?: { label?: string }
+  /** `row` também: as gavetas com ícone da faixa Faísca (o nome fica escondido da vista). */
+  cssconfig?: { label?: string; row?: string }
   // Aceita blocos, sub-categorias aninhadas OU sub-categorias dinâmicas (custom,
   // ex.: Funções/Classes dentro de "Programação").
   contents: (ToolboxBlockEntry | ToolboxCategory | ToolboxCustomCategory)[]
@@ -383,6 +386,22 @@ function collectOfferedAreas(contents: readonly unknown[], into: Set<AreaKey>): 
       collectOfferedAreas(node.contents, into)
     }
   }
+}
+
+/**
+ * O bloco entra numa paleta com este perfil? A mesma régua da paleta comum: com a lista de blocos
+ * da aula (`allowBlocks`), só os listados, os concedidos e os de edição do projeto; sem ela, o
+ * nível. Usado pela paleta da faixa Faísca (`cena-viva/faisca.ts`), que monta as gavetas à parte.
+ */
+export function isPaletteBlockAllowed(type: string, profile: LearningProfile): boolean {
+  if ((profile.allowBlocks?.length ?? 0) > 0) {
+    const listed =
+      profile.allowBlocks?.includes(type) ||
+      profile.grantedBlockIds?.includes(type) ||
+      projectEditingBlockTypes(profile).includes(type)
+    if (!listed) return false
+  }
+  return isBlockTypeAllowed(type, resolveBlockLevel(type), profile)
 }
 
 export function buildCoreToolbox(
@@ -741,8 +760,9 @@ export function buildCoreToolbox(
   }
   collectTypes(contents)
   const extensionFrames = offeredExtensionAreaFrames(offeredTypes)
-  if (offeredAreas.size === 0 && paletteHasBlocks && extensionFrames.length === 0)
-    offeredAreas.add('start')
+  // Os chapéus de extensão (Cena Viva) já são o começo do programa: dispensam o piso também.
+  const extensionRoots = extensionFrames.length > 0 || [...offeredTypes].some(isExtensionAreaFrame)
+  if (offeredAreas.size === 0 && paletteHasBlocks && !extensionRoots) offeredAreas.add('start')
 
   for (const { area, frame } of AREA_FRAMES) {
     if (offeredAreas.has(area)) projectAreas.contents.push({ kind: 'block', type: frame })

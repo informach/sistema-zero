@@ -34,7 +34,11 @@ import {
   type ProductCreationTool,
   toCreationSummary,
 } from '../../domain/creations/creation'
-import { CreationNotFoundError } from '../../domain/creations/creation.errors'
+import {
+  CreationNotFoundError,
+  CreationReopenRequiredError,
+  CreationSourceMigratingError,
+} from '../../domain/creations/creation.errors'
 import type { AdultToolGate } from '../../domain/creator-tools/tool-access'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import type {
@@ -132,11 +136,24 @@ export class CompactCreationTombstonesService {
     private readonly clock: () => Date = () => new Date(),
   ) {}
 
+  /**
+   * Virada, lote V1: fora do `legacy` a fonte antiga não aceita DELETE (gatilho 0219). A
+   * compactação para quieta (`compacted: 0`, 200) em vez de falhar a cada passada do cron; as
+   * lápides esperam a fonte voltar ou a virada levá-las.
+   */
   execute(): Promise<{ compacted: number }> {
     const cutoff = new Date(this.clock().getTime() - CREATION_TOMBSTONE_RETENTION_MS)
-    return this.creations
-      .compactTombstones(cutoff, CREATION_TOMBSTONE_COMPACT_BATCH)
-      .then((compacted) => ({ compacted }))
+    return this.creations.compactTombstones(cutoff, CREATION_TOMBSTONE_COMPACT_BATCH).then(
+      (compacted) => ({ compacted }),
+      (error: unknown) => {
+        if (
+          error instanceof CreationSourceMigratingError ||
+          error instanceof CreationReopenRequiredError
+        )
+          return { compacted: 0 }
+        throw error
+      },
+    )
   }
 }
 

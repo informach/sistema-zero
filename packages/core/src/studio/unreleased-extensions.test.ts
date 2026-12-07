@@ -6,8 +6,8 @@ import {
 } from './unreleased-extensions'
 
 describe('extensões ainda em construção', () => {
-  test('o Multiplayer está na lista, que não pode ser alterada em tempo de execução', () => {
-    expect(STUDIO_UNRELEASED_EXTENSION_IDS).toEqual(['multiplayer'])
+  test('o Multiplayer e a Cena Viva estão na lista, que não pode ser alterada em tempo de execução', () => {
+    expect(STUDIO_UNRELEASED_EXTENSION_IDS).toEqual(['multiplayer', 'cena-viva'])
     expect(Object.isFrozen(STUDIO_UNRELEASED_EXTENSION_IDS)).toBe(true)
     expect(STUDIO_UNRELEASED_EXTENSION_REFUSAL).toContain('preservado')
   })

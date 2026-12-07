@@ -5658,8 +5658,8 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       expect(await held`select 1 as alive`).toMatchObject([{ alive: 1 }])
       await held.end({ timeout: 2 })
       expect(await pending).toBeNull()
-      const [row] =
-        await authority`select count(*)::int as count from pg_stat_activity where datname=${ownedName}`
+      const [row] = await authority`select count(*)::int as count from pg_stat_activity
+        where datname=${ownedName} and backend_type='client backend'`
       expect(row?.count).toBe(0)
       const reopened = await openKidsJourneyTestDatabase(url.toString(), 0)
       await reopened.close()
@@ -10794,11 +10794,6 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
               throw new Error('Study não consulta sessão adulta.')
             },
           },
-          parent: {
-            read: async () => {
-              throw new Error('Study não consulta sessão parental.')
-            },
-          },
         }),
         courses: coursesRepo,
         decisions,
@@ -11203,11 +11198,6 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
           regular: {
             read: async () => {
               throw new Error('Study não consulta sessão adulta.')
-            },
-          },
-          parent: {
-            read: async () => {
-              throw new Error('Study não consulta sessão parental.')
             },
           },
         }),
@@ -12082,11 +12072,6 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         regular: {
           read: async () => {
             throw new Error('Study não consulta sessão adulta.')
-          },
-        },
-        parent: {
-          read: async () => {
-            throw new Error('Study não consulta sessão parental.')
           },
         },
         lifecycle: lifecycleFixture,

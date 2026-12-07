@@ -28,7 +28,7 @@ export interface LiveActor {
   /** Verified Gateway carrier; the Auth sources still requalify the SID for each protected action. */
   subjectKind?: 'adult_account' | 'learner_profile'
   sessionId?: string
-  sessionKind?: 'regular' | 'parent'
+  sessionKind?: 'regular'
   sessionExpiresAt?: string
   support?: boolean
   deliveryActor?: LearningDeliveryActor
@@ -93,6 +93,10 @@ export interface LiveRepository {
   overdueOccurrences(now: Date): Promise<string[]>
   /** Turmas com reserva de compra vencida ainda marcada `held` (até 100). */
   cohortsWithExpiredHolds(now: Date): Promise<string[]>
+  /** Turmas abertas vendidas com mínimo que ainda estão formando (até 100). */
+  cohortsForming(): Promise<string[]>
+  /** Turmas canceladas pela formação desde `since` (até 100), para o funil devolver as compras. */
+  cohortsCanceledSince(since: Date): Promise<string[]>
   /** As turmas exclusivas compradas por esta conta (poucas; o comprador vê os lugares). */
   cohortsWithGroupOf(accountId: string): Promise<LiveCohortAggregate[]>
   /**

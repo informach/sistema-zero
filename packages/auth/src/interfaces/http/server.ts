@@ -218,6 +218,8 @@ export interface HttpDeps {
   activityDemoNoticeRecipient?: Parameters<typeof activityDemoNoticeRecipientRoutes>[0]['reader']
   /** Autoridade familiar por conta para o comércio (P1-05), S2S. */
   familyCommerceAuthority?: Parameters<typeof familyCommerceAuthorityRoutes>[0]['authority']
+  /** O segundo responsável também escolhe a criança numa vaga da oficina (régua da compra). */
+  familySelection?: Parameters<typeof internalRoutes>[0]['familySelection']
   /** D3: ponte perfil → família → conta antiga (Members, migração de direitos legados). */
   legacyFamilyBridge?: Parameters<typeof legacyFamilyBridgeRoutes>[0]['bridge']
   readAccessIdentity: ReadAccessIdentityService
@@ -776,6 +778,7 @@ export function createServer(deps: HttpDeps) {
         users: deps.users,
         profiles: deps.profilesRepo,
         readProfileAgeBands: deps.readProfileAgeBands,
+        ...(deps.familySelection ? { familySelection: deps.familySelection } : {}),
         internalToken: deps.env.AUTH_INTERNAL_TOKEN,
       }),
     )

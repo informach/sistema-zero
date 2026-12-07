@@ -29,7 +29,6 @@ export interface LearningExecutionActor {
   accountId: string
   privileged: boolean
   regularSessionId?: string
-  parentSessionId?: string
   sessionExpiresAt?: string
   /** Jornada única (J4c): a sessão atestada; sem ela, a régua de antes (público do curso). */
   session?: CourseSession
@@ -104,7 +103,6 @@ export class LearningLessonAuthorization {
       // Staff sees content only. Preview creates no fictional enrollment or learner license.
       if (!actor.privileged) {
         if (course.modality === 'live') throw new AccessDeniedError()
-        if (actor.parentSessionId && !isParentsCourse(course)) throw new AccessDeniedError()
         // O canônico da Jornada (Kids com criança) também é do adulto (J4c).
         if (
           course.audience === 'kids' &&

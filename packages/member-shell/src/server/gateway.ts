@@ -422,7 +422,14 @@ export function createGatewayModule(session: SessionModule, options: GatewayModu
           ...(opts.signal ? [opts.signal] : []),
         ]),
       })
-      return { status: response.status, body: await readJson<T>(response) }
+      // Como as outras chamadas: o `retry-after` segue (virada, lote V1: a fonte pausada).
+      return {
+        status: response.status,
+        body: await readJson<T>(response),
+        ...(response.headers.get('retry-after')
+          ? { retryAfter: response.headers.get('retry-after')! }
+          : {}),
+      }
     } catch {
       return {
         status: 503,

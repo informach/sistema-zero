@@ -202,20 +202,27 @@ test('current student with profile UUID equal to authorizer remains a learner na
   })
   expect(h.calls[0]).toMatchObject({ profileId: actor.userId, userId: actor.userId })
 })
-test.each([
-  undefined,
-  'parent',
-] as const)('own adult native preferences for %s never fabricate a child or proof', async (kind) => {
+test('own adult native preferences never fabricate a child or proof', async () => {
   const h = harness(),
     accountId = randomUUID()
   const headers: Record<string, string | undefined> = {
     'x-internal-token': 'members-private',
     'x-auth-user-id': accountId,
     'x-auth-user-status': 'active',
-    'x-auth-kids-context': kind,
-    'x-auth-kids-session-id': kind ? randomUUID() : undefined,
   }
   expect(await h.request(headers).resolve()).toEqual({ kind: 'adult_account', accountId })
+  expect(h.calls).toHaveLength(0)
+})
+test('the old Kids parent context no longer reaches the adult account', async () => {
+  const h = harness()
+  const headers: Record<string, string | undefined> = {
+    'x-internal-token': 'members-private',
+    'x-auth-user-id': randomUUID(),
+    'x-auth-user-status': 'active',
+    'x-auth-kids-context': 'parent',
+    'x-auth-kids-session-id': randomUUID(),
+  }
+  await expect(h.request(headers).resolve()).rejects.toBeInstanceOf(UnauthorizedError)
   expect(h.calls).toHaveLength(0)
 })
 test.each([

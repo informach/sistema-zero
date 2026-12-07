@@ -1,2 +1,0 @@
-ALTER TABLE "institutions"."classes" DROP CONSTRAINT "classes_zappy_rule_check";--> statement-breakpoint
-ALTER TABLE "institutions"."classes" ADD CONSTRAINT "classes_zappy_rule_check" CHECK ("institutions"."classes"."zappy_rule" is null or ("institutions"."classes"."zappy_rule" in ('desligado','em_aula','livre') and "institutions"."classes"."age_band" in ('visionario')));

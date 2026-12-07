@@ -1,0 +1,64 @@
+/**
+ * A tabela dos motores que a prévia Multiplayer já roda com o programa real da criança (Etapa 3).
+ * Cada linha baixa só o seu módulo (bootstrap empacotado e variante do runtime). Um motor novo
+ * entra aqui, no gerador do bootstrap (`scripts/gen-multiplayer-bootstrap.ts`) e no laboratório
+ * (`editorHost/labInputs.ts`), com a sua porta nativa.
+ */
+import type { JavaScriptClassicResources } from '../../../runtime/javascript/classicDocument'
+import type { Game2dMultiplayerPreludeData } from './game2dBootstrap'
+
+export type MultiplayerPreviewEngineId =
+  | 'game-2d'
+  | 'game-2d-advanced'
+  | 'game-3d'
+  | 'game-3d-advanced'
+
+export type PrepareEngineMultiplayerResources = (
+  resources: JavaScriptClassicResources,
+  extensionIds: readonly string[],
+  data: Game2dMultiplayerPreludeData,
+) => JavaScriptClassicResources
+
+const LOADERS: Readonly<
+  Record<MultiplayerPreviewEngineId, () => Promise<PrepareEngineMultiplayerResources>>
+> = Object.freeze({
+  'game-2d': async () => (await import('./game2dPrelude')).prepareGame2dMultiplayerResources,
+  'game-2d-advanced': async () =>
+    (await import('./gameKitPrelude')).prepareGameKitMultiplayerResources,
+  'game-3d': async () => (await import('./game3dPrelude')).prepareGame3dMultiplayerResources,
+  'game-3d-advanced': async () =>
+    (await import('./gameKit3DPrelude')).prepareGameKit3DMultiplayerResources,
+})
+
+/**
+ * Como cada motor carrega (ver `MultiplayerPreviewEngine.loading`). Fonte única: a linha de cada
+ * motor lê daqui.
+ */
+export const MULTIPLAYER_PREVIEW_LOADING: Readonly<
+  Record<MultiplayerPreviewEngineId, 'classic' | 'module'>
+> = Object.freeze({
+  'game-2d': 'classic',
+  'game-2d-advanced': 'classic',
+  'game-3d': 'module',
+  'game-3d-advanced': 'module',
+})
+
+/**
+ * A página da criança (index.html e os extras em HTML) roda código ao ser lida: um `<script>` ou
+ * um atributo de evento (`onerror`, `onload`…). Num motor em módulo, esse código rodaria entre o
+ * início preparado e a entrega da porta pelo motor, com o registrador da partida ainda aberto e os
+ * intrínsecos do motor ainda não presos; por isso a partida desses motores recusa a página assim.
+ */
+export function pageRunsCodeWhileParsing(html: string): boolean {
+  return /<script\b|\son[a-z]+\s*=/i.test(html)
+}
+
+export function isMultiplayerPreviewEngine(id: unknown): id is MultiplayerPreviewEngineId {
+  return typeof id === 'string' && Object.hasOwn(LOADERS, id)
+}
+
+export function loadEngineMultiplayerPrelude(
+  engineId: MultiplayerPreviewEngineId,
+): Promise<PrepareEngineMultiplayerResources> {
+  return LOADERS[engineId]()
+}

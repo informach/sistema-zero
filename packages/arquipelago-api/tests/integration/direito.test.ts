@@ -102,8 +102,8 @@ const crianca = (conta: string, papel = 'member') => ({
 const responsavel = (conta: string) => ({
   'x-internal-token': TOKEN,
   'x-auth-user-id': conta,
-  'x-auth-kids-context': 'parent',
-  'x-auth-kids-session-id': SESSAO,
+  'x-auth-regular-session-id': SESSAO,
+  'x-auth-session-auth-time': '1796300000',
   'x-auth-user-role': 'member',
   'x-auth-user-status': 'active',
 })

@@ -106,3 +106,12 @@ function summaries(rows: SQL) {
 export { cohort, facts, keyEquals, keyOrder, summaries }
 /** Same six-source scanner without a page LIMIT, for a final SQL anti-join. */
 export const creationHistoryAllSummariesSql = () => summaries(facts(() => sql`true`))
+/** Distinct history keys of the six sources, without hashing row contents (inventory counts). */
+export const creationHistoryAllKeysSql = () =>
+  sql.join(
+    CREATION_HISTORY_SOURCES.map((source) => {
+      const d = definitions[source]
+      return sql`select ${keyColumns(d)} from ${d.table}`
+    }),
+    sql` union `,
+  )

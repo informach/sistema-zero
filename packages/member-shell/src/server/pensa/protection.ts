@@ -1,10 +1,36 @@
 import 'server-only'
 import { createHash } from 'node:crypto'
 import type { PensaActor, PensaRestoreRequest } from '@sistemazero/core/pensa'
+import {
+  CREATION_SOURCE_MIGRATING,
+  creationSourceRetryAfterSeconds,
+  isCreationSourceMigrating,
+} from '../creation-source-migrating'
 import type { PensaClient, PensaFileTicket, PensaProjectBase } from '../pensa-client'
 import { r2CopyObjectUgc, r2HeadObjectUgc } from '../r2'
 import type { PensaContext } from './context'
 import { PensaUnavailable } from './errors'
+
+/**
+ * A recusa de um passo da cópia ou da restauração. Virada, lote V2: o 503 da fonte das criações
+ * pausada (`CREATION_SOURCE_MIGRATING`, nada foi gravado) segue com o código e o `retry-after` do
+ * Members, como nas outras rotas das criações; o cliente guarda o pedido e tenta de novo depois.
+ * A frase continua a do passo. O resto mantém o status (4xx definitivo, senão 503).
+ */
+function refused(
+  response: { status: number; body?: unknown; retryAfter?: string },
+  message: string,
+  code: string,
+) {
+  return isCreationSourceMigrating(response)
+    ? new PensaUnavailable(
+        message,
+        CREATION_SOURCE_MIGRATING,
+        503,
+        String(creationSourceRetryAfterSeconds(response.retryAfter)),
+      )
+    : new PensaUnavailable(message, code, response.status >= 400 ? response.status : 503)
+}
 
 export async function copyPensaFiles(ticket: PensaFileTicket) {
   for (let offset = 0; offset < ticket.files.length; offset += 4) {
@@ -46,10 +72,10 @@ async function copyAndCommit(
       fresh.capabilities,
     )
     if (committed.status !== 200 || !committed.body || !('project' in committed.body))
-      throw new PensaUnavailable(
+      throw refused(
+        committed,
         'Não consegui confirmar a cópia. Sua versão atual continua guardada. Atualize antes de continuar.',
         'COPY_NOT_CONFIRMED',
-        committed.status >= 400 ? committed.status : 503,
       )
     return committed
   } catch (cause) {
@@ -88,10 +114,10 @@ export async function protectPensaProject(
     context.capabilities,
   )
   if (prepared.status !== 200 || !prepared.body || !('files' in prepared.body))
-    throw new PensaUnavailable(
+    throw refused(
+      prepared,
       'Não consegui preparar a cópia. Seu jogo continua salvo. Atualize e tente de novo.',
       'CHECKPOINT_UNAVAILABLE',
-      prepared.status >= 400 ? prepared.status : 503,
     )
   const committed = await copyAndCommit(
     members,
@@ -140,10 +166,10 @@ export async function restorePensaProject(
     fresh.capabilities,
   )
   if (prepared.status !== 200 || !prepared.body || !('files' in prepared.body))
-    throw new PensaUnavailable(
+    throw refused(
+      prepared,
       'Não consegui preparar a restauração. Sua versão atual continua guardada.',
       'RESTORE_UNAVAILABLE',
-      prepared.status >= 400 ? prepared.status : 503,
     )
   const committed = await copyAndCommit(
     members,

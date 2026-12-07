@@ -208,7 +208,7 @@ test('SUCCESS do provider não prova que o código esperado está rodando', () =
 - [ ] Rodar teste; executar a sequência em staging: migrations aditivas/readers Core/Auth/Members/Catalog/Payments, runtime que entende manifesto/revisão, gateway WSS e Multiplayer, hosts/apps/Admin e SDKs, depois writers/eventos/políticas. Validar consumidores antigos antes de emitir V2. Remover código antigo só numa release posterior após leitura comprovada e backlog drenado.
 - [ ] Repetir pelo controller em produção quando houver autorização de execução da implantação, com configuração conferida e certificado de capacidade. Abrir grupos controlados para observar serviço, concluir verificação e abrir todos os motores homologados. Isso é rollout da entrega completa, sem transformar um grupo inicial no escopo final.
 - [ ] Ensaiar rollback: parar novas salas/admissões, manter administração/saída, drenar ou recuperar salas em versão compatível, voltar hosts sem apagar fontes/migrations aditivas. Não rodar binário incapaz de ler manifesto já emitido; manter reader compatível em vez de rollback inseguro. Não reabrir direito financeiro expirado como solução operacional.
-- [ ] Executar links antigos, quatro pessoas, quinto bloqueado, r1 retida com r2 ativa, desktop, T e hibernação individual. Verificar SHA por container e Worker, manifesto/locks/kernel/SDK, métricas e limpeza QA. Registrar MP-62 e comitar.
+- [ ] Executar links antigos, quatro pessoas, quinto bloqueado, r1 retida com r2 ativa, pacote local do "Baixar fonte", T e hibernação individual. Verificar SHA por container e Worker, manifesto/locks/kernel/SDK, métricas e limpeza QA. Registrar MP-62 e comitar.
 
 ## MP-63 · Runbooks, suporte e manutenção do contrato
 
@@ -248,6 +248,6 @@ test('uma combinação não homologada impede conclusão integral', () => {
 ```
 
 - [ ] Rodar teste; implementar verificador de tarefas, matrizes, SHAs, versões de schema/protocolo/kernel e evidências assinadas. Ausência, skip, screenshot isolado ou teste de mock não conta como prova de uma jornada completa. Exceção de segurança não vira observação para depois.
-- [ ] Executar os casos de demonstração com quatro pessoas autorizadas: coop 2D, turno privado e ação 3D, browser/Python/desktop, todos apoiados na matriz automatizada dos demais motores. Encerrar direito do autor e mostrar que fontes/URL continuam; mostrar doze meses individual com relógio controlado e teste de data real curto equivalente.
+- [ ] Executar os casos de demonstração com quatro pessoas autorizadas: coop 2D, turno privado e ação 3D, browser/Python/pacote local, todos apoiados na matriz automatizada dos demais motores. Encerrar direito do autor e mostrar que fontes/URL continuam; mostrar doze meses individual com relógio controlado e teste de data real curto equivalente.
 - [ ] Conferir operação, prazo/comunicação legada, Admin/responsável e Escola em seu aceite próprio e capacidade/custo. Não deixar QA no catálogo, Mural, resgates ou contagens reais. Registrar limitações deliberadas do produto sem chamá-las de erro pendente.
 - [ ] Marcar conclusão apenas quando todas as evidências forem positivas e revisadas. Relatório final informa o que mudou, como usar, política efetiva, capacidade certificada, compatibilidade e recuperação. Comitar evidências; encerramento não substitui o rito de implantação do repositório.

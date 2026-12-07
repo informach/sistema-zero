@@ -8,6 +8,7 @@ import { ProfileScopedAccessService } from './application/access-check/profile-s
 import { AdultRemovalPeerService } from './application/account-removal/adult-removal-peer.service'
 import { LearnerRemovalPeerService } from './application/account-removal/learner-removal-peer.service'
 import { CreationCleanupService } from './application/admin/creation-cleanup/creation-cleanup.service'
+import { PreflightUserDataPurgeService } from './application/admin/purge-user-data/preflight-user-data-purge.service'
 import { PurgeUserDataService } from './application/admin/purge-user-data/purge-user-data.service'
 import { AdultJourneyService } from './application/adult-journey/adult-journey.service'
 import { ConsumeAiUsageService } from './application/ai-usage/consume-ai-usage.service'
@@ -767,11 +768,6 @@ export async function createApplication(env: Env): Promise<Application> {
       : undefined
   const parentReportPrefs = new ParentReportPrefsService({
     identity: new LearningOwnIdentityService({
-      parent: createOwnParentSessionHttpGateway({
-        baseUrl: env.AUTH_BASE_URL,
-        internalToken: env.AUTH_INTERNAL_TOKEN,
-        clock,
-      }),
       regular: createOwnRegularSessionHttpGateway({
         baseUrl: env.AUTH_BASE_URL,
         internalToken: env.AUTH_INTERNAL_TOKEN,
@@ -1544,8 +1540,10 @@ export async function createApplication(env: Env): Promise<Application> {
   // Exclusão de usuário (painel): purga TODOS os dados do aluno em transação.
   const userDataPurgeRepository = new DrizzleUserDataPurgeRepository(db)
   const purgeUserData = new PurgeUserDataService(userDataPurgeRepository)
+  // Virada, lote V3b: a conferência prévia da exclusão (só leitura), pelas funções da purga.
+  const preflightUserDataPurge = new PreflightUserDataPurgeService(userDataPurgeRepository)
   const creationCleanup = new CreationCleanupService(
-    new DrizzleCreationCleanupRepository(db),
+    new DrizzleCreationCleanupRepository(db, logger),
     clock,
   )
 
@@ -1638,11 +1636,6 @@ export async function createApplication(env: Env): Promise<Application> {
         }
       : {}),
     regular: createOwnRegularSessionHttpGateway({
-      baseUrl: env.AUTH_BASE_URL,
-      internalToken: env.AUTH_INTERNAL_TOKEN,
-      clock,
-    }),
-    parent: createOwnParentSessionHttpGateway({
       baseUrl: env.AUTH_BASE_URL,
       internalToken: env.AUTH_INTERNAL_TOKEN,
       clock,
@@ -1744,11 +1737,6 @@ export async function createApplication(env: Env): Promise<Application> {
       clock,
     }),
     regular: createOwnRegularSessionHttpGateway({
-      baseUrl: env.AUTH_BASE_URL,
-      internalToken: env.AUTH_INTERNAL_TOKEN,
-      clock,
-    }),
-    parent: createOwnParentSessionHttpGateway({
       baseUrl: env.AUTH_BASE_URL,
       internalToken: env.AUTH_INTERNAL_TOKEN,
       clock,
@@ -2287,6 +2275,7 @@ export async function createApplication(env: Env): Promise<Application> {
       challengeAdmin,
       revokeCertificate,
       purgeUserData,
+      preflightUserDataPurge,
       creationCleanup,
       hub,
     },
@@ -2732,7 +2721,6 @@ import { createLearnerCertificateIdentityHttpGateway } from './infrastructure/ga
 import { createLearnerLegacyAccessOriginHttpGateway } from './infrastructure/gateways/learner-legacy-access-origin-http.gateway'
 import { createLearnerStorageHttpGateway } from './infrastructure/gateways/learner-storage-http.gateway'
 import { createLearningEventDeliveryLifecycleHttpGateway } from './infrastructure/gateways/learning-event-delivery-lifecycle-http.gateway'
-import { createOwnParentSessionHttpGateway } from './infrastructure/gateways/own-parent-session-http.gateway'
 import { createOwnRegularSessionHttpGateway } from './infrastructure/gateways/own-regular-session-http.gateway'
 import { createStaffLearningPreviewHttpGateway } from './infrastructure/gateways/staff-learning-preview-http.gateway'
 import { DrizzleAdminBandScoreboardReader } from './infrastructure/persistence/drizzle/admin-band-scoreboard.reader'

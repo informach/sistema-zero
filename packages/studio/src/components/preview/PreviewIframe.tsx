@@ -23,6 +23,7 @@ import {
 import {
   extensionBootstrapContext,
   extensionBootstrapVariantsKey,
+  extensionsEsmImports,
   loadExtensionBootstrapScripts,
   uniqueExtensionIds,
 } from '#extensions'
@@ -44,6 +45,8 @@ import { criarTransporteDeCenas3D } from '../../core/scene3d/transporte'
 import { resolveCoverAsset } from '../../cover/coverAsset'
 import { rememberProjectSnapshot } from '../../cover/latestSnapshot'
 import { useDebounced } from '../../hooks/useDebounced'
+import { CENA_VIVA_HOLD_HINT } from '../../official-extensions/cena-viva/stageHint'
+import { readCenaStageMessage } from '../../official-extensions/cena-viva/stageRequests'
 import { loadGameUiFont } from '../../official-extensions/gameUiFont'
 import { resolveGameUiFontId } from '../../official-extensions/gameUiFonts/resolve'
 import {
@@ -56,6 +59,7 @@ import { loadGameStorage, writeGameStorage } from '../../state/gameStorage'
 import { useHighlightStoreApi } from '../../state/highlightStore'
 import { previewErrorLocation, useLogsStore } from '../../state/logsStore'
 import type { PreviewDocumentFactory } from '../../state/previewDocumentFactory'
+import { projectSourceKey } from '../../state/projectSourceKey'
 import { useProjectStore, useProjectStoreApi } from '../../state/projectStore'
 import { type ProRunActions, type ProRunState, useProRunApi } from '../../state/proRun'
 import {
@@ -436,6 +440,13 @@ export function PreviewIframe(): JSX.Element {
     setRenderNonce((n) => n + 1)
   }
 
+  // Cena Viva: o documento que nasce de arrumar o palco (a casa de um personagem, a cena do começo)
+  // abre PARADO, para a criança seguir arrumando; só o Rodar roda (`cenaVivaStageHint`).
+  const cenaHoldRef = useRef(false)
+  // Lido pelo ouvinte de mensagens (que não refaz a cada render): o projeto usa a Cena Viva?
+  const cenaInstalledRef = useRef(false)
+  cenaInstalledRef.current = installedExtensions.some((extension) => extension.id === 'cena-viva')
+
   const handleTogglePreviewRunning = () => {
     if (execution.editingAccess === 'observer') return
     if (previewRunning) {
@@ -448,6 +459,8 @@ export function PreviewIframe(): JSX.Element {
 
   const handleRefresh = () => {
     if (execution.editingAccess === 'observer') return
+    // Rodar roda: o próximo documento não abre parado, mesmo logo depois de arrumar o palco.
+    cenaHoldRef.current = false
     void preparation.run(() => {
       processStorageNow()
       markCurrentProjectStarted()
@@ -687,7 +700,15 @@ export function PreviewIframe(): JSX.Element {
   const extensionScripts = extensionRuntimesReady ? extensionRuntimeState.scripts : []
   const moduloDeCenas = extensionRuntimesReady ? extensionRuntimeState.cenas3d : undefined
 
-  const { extensionImports, installedPermissions } = extensionContext
+  const { installedPermissions } = extensionContext
+  // Os módulos ESM seguem a VARIANTE de cada runtime (o palco 3D da Cena Viva pede o three; o 2D,
+  // nada): mudam junto com a chave das variantes, não a cada tecla.
+  const variantsKey = extensionBootstrapVariantsKey(extensionContext.extensions, bootstrapContext)
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a variante decide os imports sozinha (variantsKey); o contexto vem pelo ref.
+  const extensionImports = useMemo(
+    () => extensionsEsmImports(extensionContext.extensions, bootstrapContextRef.current),
+    [extensionContext.extensions, variantsKey],
+  )
 
   // Manifesto de assets (nome → dataUrl) semeado no preview. Recomputa só quando a
   // lista de assets muda (add/remover/renomear) — não a cada tecla. Não entra no
@@ -891,9 +912,12 @@ export function PreviewIframe(): JSX.Element {
         ? devtoolsBridge.instrumentForInvestigation(debouncedJs, investigationScope)
         : debouncedJs,
       resources: {
-        extensionScripts: devtoolsRuntime
-          ? [...extensionScripts, devtoolsRuntime]
-          : extensionScripts,
+        extensionScripts: [
+          ...extensionScripts,
+          ...(devtoolsRuntime ? [devtoolsRuntime] : []),
+          // Lido do ref, como o estado salvo: arrumar o palco não reconstrói o doc sozinho.
+          ...(cenaHoldRef.current ? [CENA_VIVA_HOLD_HINT] : []),
+        ],
         extensionImports,
         installedPermissions,
         gameUiFont: gameUiFontState.bundle ?? undefined,
@@ -1019,14 +1043,20 @@ export function PreviewIframe(): JSX.Element {
       const project = prepared.project
       if (!project) return { unavailable: prepared.failed ? 'unsaved' : 'loading' }
       if (multiplayer && lifetime) {
-        const { buildSavedGame2dMultiplayerDocument } = await import(
+        const { buildSavedMultiplayerDocument } = await import(
           '../../runtime/javascript/multiplayerDocument'
         )
-        return buildSavedGame2dMultiplayerDocument(
+        // A gravação que acabou de acontecer troca o objeto da store (a data muda) sem mudar o
+        // que roda: a partida só fica velha quando as fontes ou o projeto aberto mudam.
+        const sources = projectSourceKey(project)
+        return buildSavedMultiplayerDocument(
           project,
           request,
           lifetime.controller.signal,
-          () => projectStore.getState().project === project,
+          () => {
+            const open = projectStore.getState().project
+            return open === project || (open !== null && projectSourceKey(open) === sources)
+          },
           previewSecurity,
         )
       }
@@ -1449,6 +1479,34 @@ export function PreviewIframe(): JSX.Element {
         }
         return
       }
+      const stage = readCenaStageMessage(ev.data)
+      if (stage) {
+        // A mesma cerca do armazenamento: o documento ANTIGO não mexe no palco do projeto NOVO. E só
+        // um projeto da Cena Viva arruma palco (o código de outro projeto não cria dados de palco).
+        const projectId = projectIdRef.current
+        if (!projectId || stage.projectId !== projectId || !cenaInstalledRef.current) return
+        if (stage.request.acao === 'rodar') {
+          // O Rodar do palco: daqui em diante as edições voltam a rodar sozinhas.
+          cenaHoldRef.current = false
+          return
+        }
+        if (stage.request.acao === 'trazer') {
+          ui.setState({ showAssets: true, assetsTab: 'images', libraryImportPending: 'pinta' })
+          return
+        }
+        if (stage.request.acao === 'trazer-molda') {
+          ui.setState({ showAssets: true, assetsTab: 'models3d', libraryImportPending: 'molda' })
+          return
+        }
+        // Sem o editor de blocos aberto (modo Código), arrumar não grava nada no projeto.
+        if (!ui.getState().cenaStageEditorOpen) return
+        // Arrumar o palco (a casa, o escolhido, a cena do começo) não roda o programa.
+        cenaHoldRef.current = true
+        ui.setState((state) => ({
+          cenaStageRequests: [...state.cenaStageRequests, { projectId, request: stage.request }],
+        }))
+        return
+      }
       if (!isPreviewMessage(ev.data)) return
       // Heartbeat NÃO é log: alimenta o watchdog e não vai para o console.
       if (ev.data.kind === 'heartbeat') {
@@ -1472,7 +1530,7 @@ export function PreviewIframe(): JSX.Element {
     }
     window.addEventListener('message', handler)
     return () => window.removeEventListener('message', handler)
-  }, [pushLog, scheduleStorageFlush, shell])
+  }, [pushLog, scheduleStorageFlush, shell, ui])
 
   // Descarrega o estado salvo pendente quando a aba/IDE fecha — a última jogada
   // antes de um F5 não pode se perder na janela do throttle. (O unmount/troca de

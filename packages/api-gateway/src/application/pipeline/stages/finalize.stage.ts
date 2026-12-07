@@ -1,3 +1,4 @@
+import { isPlannedPauseResponse } from '@sistemazero/core/http'
 import { redactHeaders } from '../../../infrastructure/proxy/header-rules'
 import type { RateLimiter } from '../../rate-limit/rate-limiter'
 import { telemetryRequestId } from '../route-telemetry'
@@ -34,6 +35,8 @@ export function createFinalizeStage(
       }
 
       const status = ctx.response?.status ?? 500
+      // O refund vale também para a pausa planejada (503 de propósito): a nova tentativa do
+      // cliente depois do `retry-after` não gasta a cota dele.
       if (ctx.rateLimit && status >= 500) {
         await rateLimiter.refund(ctx.rateLimit.key, ctx.rateLimit.resetMs)
       }
@@ -42,8 +45,10 @@ export function createFinalizeStage(
       metrics?.record(status, latencyMs)
 
       // 5xx aflora em queries `level>=error`; 4xx fica em `info` (evita spam de
-      // `warn` sob ataque/429). O detalhe do erro está nos eventos dedicados.
-      const level = status >= 500 ? 'error' : 'info'
+      // `warn` sob ataque/429). O detalhe do erro está nos eventos dedicados. A pausa
+      // planejada (virada das criações, lote V1) é um 503 esperado: fica em `warn`.
+      const plannedPause = ctx.response ? isPlannedPauseResponse(ctx.response) : false
+      const level = plannedPause ? 'warn' : status >= 500 ? 'error' : 'info'
       ctx.logger[level]('gateway.access', {
         requestId: ctx.requestId,
         traceId: ctx.traceId,

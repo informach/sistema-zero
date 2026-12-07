@@ -11,6 +11,7 @@ import {
 } from '@sistemazero/core/creations/pinta-palette-writer'
 import { and, eq, exists, inArray, isNull, lt, lte, notExists, or, sql } from 'drizzle-orm'
 import type { CreationCleanupJob } from '../../../domain/ports/creation-cleanup-repository.port'
+import { withLegacyCreationRetirement } from './creation-source-control'
 import {
   type CreationSqlStoreSelection,
   creationProtocolObjectKey,
@@ -118,9 +119,19 @@ export async function retirePintaPointer(
   }
 }
 
+/**
+ * Virada, lote V2: o claim, o complete e o fail gravam linhas V1 (`pinta_causal_units`,
+ * `pinta_causal_objects`). Fora do `legacy` o gatilho 0219 recusa; a retirada para quieta (nada
+ * arrendado nem apagado, `null`/`false`) em vez de devolver o PZ003 cru ao cron. A fila de limpeza
+ * (`DrizzleCreationCleanupRepository.claimDue`) lê o modo antes e registra a pausa uma vez por
+ * passada; este embrulho cobre a troca de modo no meio e quem chama direto.
+ */
 export class DrizzlePintaRetirementRepository {
   constructor(private readonly db: Database) {}
-  async claim(now: Date, leaseExpired: Date): Promise<CreationCleanupJob | null> {
+  claim(now: Date, leaseExpired: Date): Promise<CreationCleanupJob | null> {
+    return withLegacyCreationRetirement(this.db, null, () => this.claimLegacy(now, leaseExpired))
+  }
+  private async claimLegacy(now: Date, leaseExpired: Date): Promise<CreationCleanupJob | null> {
     // Bound metadata even when the device that started a reservation never comes back.
     // An old committed intent cannot execute again after its receipt ages out: it fixed
     // the epoch before publication. Expired competing binds never recover their old nonce.
@@ -237,19 +248,23 @@ export class DrizzlePintaRetirementRepository {
         : null
     })
   }
-  async complete(id: string) {
-    const rows = await this.db
-      .delete(objects)
-      .where(eq(objects.id, id))
-      .returning({ id: objects.id })
-    return rows.length === 1
+  complete(id: string): Promise<boolean> {
+    return withLegacyCreationRetirement(this.db, false, async () => {
+      const rows = await this.db
+        .delete(objects)
+        .where(eq(objects.id, id))
+        .returning({ id: objects.id })
+      return rows.length === 1
+    })
   }
-  async fail(id: string, retryAt: Date) {
-    const rows = await this.db
-      .update(objects)
-      .set({ lockedAt: null, notBefore: retryAt })
-      .where(eq(objects.id, id))
-      .returning({ id: objects.id })
-    return rows.length === 1
+  fail(id: string, retryAt: Date): Promise<boolean> {
+    return withLegacyCreationRetirement(this.db, false, async () => {
+      const rows = await this.db
+        .update(objects)
+        .set({ lockedAt: null, notBefore: retryAt })
+        .where(eq(objects.id, id))
+        .returning({ id: objects.id })
+      return rows.length === 1
+    })
   }
 }

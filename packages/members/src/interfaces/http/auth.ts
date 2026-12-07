@@ -246,11 +246,11 @@ function courseSessionOf(input: {
  * Revisão da A4: a sessão do registro do download de material (S2S, sem os cabeçalhos da sessão).
  * O member-shell, consumidor HMAC confiável, manda o app e os vínculos do token que ele verificou;
  * o sujeito vem do ator (que o Members revalida no Auth). O app precisa casar com o ator: o perfil e
- * o responsável são do Kids, a conta regular é do Família ou do Escola. Sem a sessão (BFF anterior),
+ * o perfil é do Kids, a conta regular é do Família ou do Escola. Sem a sessão (BFF anterior),
  * vale a régua de antes.
  */
 export function resolveDeliveryCourseSession(
-  actorKind: 'learner_profile' | 'adult_account' | 'parent_account',
+  actorKind: 'learner_profile' | 'adult_account',
   session: { app: unknown; institutions: unknown } | undefined,
 ): CourseSession | undefined {
   if (!session) return undefined
@@ -260,11 +260,11 @@ export function resolveDeliveryCourseSession(
   return courseSessionOf({
     app,
     institutions: parseInstitutionLinkClaims(session.institutions),
-    subjectKind: actorKind === 'learner_profile' ? 'learner_profile' : 'adult_account',
+    subjectKind: actorKind,
   })
 }
 
-/** Adult learners are authenticated accounts, never Kids student or parental sessions. */
+/** Adult learners are authenticated accounts, never Kids student sessions. */
 export function resolveAdultLearnerId(headers: Record<string, string | undefined>): string {
   const id = resolveUserId(headers)
   if (id !== resolveAccountId(headers) || headers['x-auth-kids-context'])
@@ -273,9 +273,9 @@ export function resolveAdultLearnerId(headers: Record<string, string | undefined
 }
 
 /**
- * Trusted own-account team preview. Only the ROLE proves staff membership: a parent context
- * alone never does. Two shapes are accepted, both without a support session:
- * - the staff account itself (no profile headers; context absent or `parent`);
+ * Trusted own-account team preview. Only the ROLE proves staff membership. Two shapes are
+ * accepted, both without a support session:
+ * - the staff account itself (no profile headers, no Kids context);
  * - a profile session of the staff's OWN account. The Kids app forces every login (staff too)
  *   to pick a profile before the learning area, so this is how the team reaches Pinta, Molda,
  *   Pensa and Estúdio. Auth signs `role`/`status` from the account named in `pfl.accountId`
@@ -298,18 +298,18 @@ export function resolveKidsStaffPreviewActor(headers: Record<string, string | un
   const context = headers['x-auth-kids-context']
   const profileSession = headers['x-auth-account-id'] !== undefined
   const consistent = profileSession
-    ? // `pfl` exists only in profile sessions: never with the parent context.
+    ? // `pfl` exists only in profile sessions.
       context === undefined || context === 'student'
     : // Without `pfl` there is no profile: no child name/visibility and no student context.
       accountId === userId &&
       headers['x-auth-profile-name'] === undefined &&
       headers['x-auth-profile-public'] === undefined &&
-      (context === undefined || context === 'parent')
+      context === undefined
   if (!consistent) throw new ForbiddenError('Sessão da equipe inconsistente para a prévia.')
   return { userId, accountId, profileSession }
 }
 
-/** Free Studio requires an adult account or a verified student profile; parent sessions are not learners. */
+/** Free Studio requires an adult account or a verified student profile. */
 export function resolveStudioFreeActor(
   headers: Record<string, string | undefined>,
   audience: 'kids' | 'adult',

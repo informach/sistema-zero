@@ -8,7 +8,9 @@ import {
   type AttemptObjectPermit,
   AttemptObjectPermitSchema,
   AttemptObjectReceiptSchema,
+  AttemptObjectRetirementPermitSchema,
   attemptObjectKey,
+  attemptObjectLegacyKey,
   attemptObjectTombstone,
 } from '@sistemazero/core/activity-attempts'
 import { sha256Hex } from '@sistemazero/core/security'
@@ -20,14 +22,16 @@ import {
 import { activityAttemptObjects as objects } from './activity-attempt-objects.schema'
 import type { Database } from './db'
 import { withPrivateLearningStorage } from './private-learning-storage'
+import { attemptProjectRevisions } from './schema'
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 type Budget = () => Promise<void>
 export type AttemptObjectOwner = Readonly<{ kind: 'attempt' | 'shared'; id: string }>
 type Row = typeof objects.$inferSelect
 
+// A fila também leva o endereço v1 (F2c); o commit confere a licença v2 em `requireIssued`.
 const permitOf = (row: Row): AttemptObjectPermit =>
-  AttemptObjectPermitSchema.parse({
+  AttemptObjectRetirementPermitSchema.parse({
     permitId: row.id,
     ownerKind: row.ownerKind,
     ownerId: row.ownerId,
@@ -200,6 +204,66 @@ export class DrizzleActivityAttemptObjectsRepository {
         .where(and(eq(objects.id, row.id), isNull(objects.retireReason)))
     }
     return rows.length
+  }
+
+  /**
+   * F2c: os arquivos v1 (de antes da licença) das revisões do dono entram na fila de retirada,
+   * um por endereço. Chamar ANTES de apagar as revisões, na mesma transação. O endereço que já está
+   * na tabela não entra de novo.
+   */
+  async retireLegacyRevisions(
+    tx: Tx,
+    owner: AttemptObjectOwner,
+    beforeSql: Budget,
+  ): Promise<number> {
+    const now = this.clock()
+    await beforeSql()
+    const revisions = await tx
+      .select({
+        stepId: attemptProjectRevisions.stepId,
+        sha256: attemptProjectRevisions.sha256,
+        storageKey: attemptProjectRevisions.storageKey,
+        writerProfileId: attemptProjectRevisions.writerProfileId,
+      })
+      .from(attemptProjectRevisions)
+      .where(
+        owner.kind === 'attempt'
+          ? eq(attemptProjectRevisions.attemptId, owner.id)
+          : eq(attemptProjectRevisions.sharedSessionId, owner.id),
+      )
+      .orderBy(asc(attemptProjectRevisions.id))
+    const legacy = new Map<string, (typeof revisions)[number]>()
+    for (const row of revisions)
+      if (
+        !legacy.has(row.storageKey) &&
+        row.storageKey === attemptObjectLegacyKey({ ownerId: owner.id, ...row })
+      )
+        legacy.set(row.storageKey, row)
+    let queued = 0
+    for (const row of legacy.values()) {
+      const id = crypto.randomUUID()
+      await beforeSql()
+      const inserted = await tx
+        .insert(objects)
+        .values({
+          id,
+          ownerKind: owner.kind,
+          ownerId: owner.id,
+          writerProfileId: row.writerProfileId,
+          stepId: row.stepId,
+          sha256: row.sha256,
+          storageKey: row.storageKey,
+          issuedAt: now,
+          committedAt: now,
+          retireReason: 'removal',
+          intentHash: intentOf({ id, storageKey: row.storageKey }, 'removal'),
+          notBefore: now,
+        })
+        .onConflictDoNothing({ target: objects.storageKey })
+        .returning({ id: objects.id })
+      queued += inserted.length
+    }
+    return queued
   }
 
   /** Licenças que não viraram revisão no prazo entram na fila (o trabalhador chama antes de pedir). */

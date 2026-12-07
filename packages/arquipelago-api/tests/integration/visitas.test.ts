@@ -83,7 +83,8 @@ const adulto = {
 const responsavel = {
   'x-internal-token': TOKEN,
   'x-auth-user-id': CONTA,
-  'x-auth-kids-context': 'parent',
+  'x-auth-regular-session-id': '0d9a4d4e-8c1f-4c5e-9f6a-2b7c3d4e5f60',
+  'x-auth-session-auth-time': '1796300000',
   'x-auth-user-role': 'member',
   'x-auth-user-status': 'active',
 }
@@ -199,7 +200,8 @@ describe('os irmãos (recordes da família)', () => {
     const r = await chamar('GET', '/arquipelago/irmaos', adulto)
     expect(IrmaosDoJogadorSchema.parse(r.json)).toEqual({ versao: 1, situacao: 'ok', irmaos: [] })
     expect((await chamar('GET', `/arquipelago/irmaos/${TOM}/casa`, adulto)).status).toBe(404)
-    expect((await chamar('GET', '/arquipelago/irmaos', responsavel)).status).toBe(403)
+    const pai = { ...responsavel, 'x-auth-kids-context': 'parent' }
+    expect((await chamar('GET', '/arquipelago/irmaos', pai)).status).toBe(403)
   })
 
   test('jogo fechado para ela: 403 ACESSO_BLOQUEADO', async () => {

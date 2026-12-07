@@ -164,6 +164,12 @@ const goldenCatalogs = {
     // Conto ou não conto? (um por jeito de montar: conta, padrão, decisão, caminho e história).
     sha256: '4ade54953c92688d1ef610205c086b1eecd884d0e4aa73fdaa1be8ff2c97ab17',
   },
+  'cena-viva': {
+    count: 4,
+    // 07/12/2026: Um programa na Cena Viva (o da foto da proposta), Dança dos sinos, Acende e
+    // apaga e Minha historinha.
+    sha256: '40697c0b17a4733d501926b220140f9b25e88f03c8b5e152ad521d306878e50b',
+  },
 } as const
 
 describe('catálogos lazy das extensões oficiais', () => {

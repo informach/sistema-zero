@@ -1775,6 +1775,12 @@ e o balão da bolinha "Quando <nome> quiser entrar…" (antes "estudar", que bri
 diálogo). O tutorial `plataforma-trocar-de-perfil` do "Como fazer" e o print dele acompanham a pergunta
 nova.
 
+> ⚠️ **Histórico (camadas 3 e 3b do corte, 06–07/12/2026):** o guia dos pais saiu do Kids. A
+> apresentação que o guia da criança usa mora em `components/kids/guide-ui.tsx` (era
+> `parent-guide.tsx`), sem `onSkip` e sem `GuideTargetItem`; a telemetria
+> (`lib/onboarding-telemetry.ts`) aceita só as ações e os passos da criança. O texto abaixo
+> descreve o guia antigo.
+
 **⭐ Tutorial guiado dos PAIS (08/2026):** os primeiros passos confundiam (com ZERO perfis a grade
 renderizava VAZIA e o "+" só existe atrás da senha). O guia **segue o ESTADO real**, não um roteiro:
 cérebro PURO em `src/lib/guide.ts` (`resolveParentGuideStep` — `welcome-area`→`plus`→`form`→

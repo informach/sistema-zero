@@ -20,6 +20,28 @@ import {
 
 type UserRow = typeof users.$inferSelect
 
+/**
+ * Os perfis que a exclusão captura: a lista já gravada numa preparação anterior ou, sem ela, todo
+ * perfil da conta (arquivados inclusive). Lote V3b: a mesma leitura no `prepareDeletion` e na
+ * conferência só de leitura.
+ */
+async function readDeletionProfileIds(
+  tx: Pick<Database, 'select'>,
+  id: string,
+): Promise<{ profileIds: string[]; recorded: boolean }> {
+  const [prepared] = await tx
+    .select()
+    .from(accountDeletionPreparations)
+    .where(eq(accountDeletionPreparations.userId, id))
+    .limit(1)
+  if (prepared) return { profileIds: prepared.profileIds, recorded: true }
+  const ownedProfiles = await tx
+    .select({ id: profiles.id })
+    .from(profiles)
+    .where(eq(profiles.accountUserId, id))
+  return { profileIds: ownedProfiles.map((profile) => profile.id), recorded: false }
+}
+
 /** Repositório de usuários (Drizzle/Postgres). */
 export class DrizzleUserRepository implements UserRepository {
   constructor(private readonly db: Database) {}
@@ -112,20 +134,10 @@ export class DrizzleUserRepository implements UserRepository {
         .for('update')
       if (!user) return null
       await assertLegacyAccountCascadeAllowed(tx, id)
-      const [prepared] = await tx
-        .select()
-        .from(accountDeletionPreparations)
-        .where(eq(accountDeletionPreparations.userId, id))
-        .limit(1)
-      let profileIds = prepared?.profileIds
-      if (!profileIds) {
-        const ownedProfiles = await tx
-          .select({ id: profiles.id })
-          .from(profiles)
-          .where(eq(profiles.accountUserId, id))
-        profileIds = ownedProfiles.map((profile) => profile.id)
+      const captured = await readDeletionProfileIds(tx, id)
+      const profileIds = captured.profileIds
+      if (!captured.recorded)
         await tx.insert(accountDeletionPreparations).values({ userId: id, profileIds })
-      }
       if (user.status !== 'blocked') {
         await tx
           .update(users)
@@ -134,6 +146,27 @@ export class DrizzleUserRepository implements UserRepository {
       }
       return { profileIds }
     })
+  }
+
+  /**
+   * Virada, lote V3b: o que o `prepareDeletion` faria, só lendo, sem trava e sem bloquear: a mesma
+   * recusa (`assertLegacyAccountCascadeAllowed`) e a mesma lista de perfis
+   * (`readDeletionProfileIds`, arquivados inclusive). O painel confere antes de bloquear.
+   */
+  async readDeletionEligibility(id: string): Promise<{ profileIds: string[] } | null> {
+    return this.db.transaction(
+      async (tx) => {
+        const [user] = await tx
+          .select({ id: users.id })
+          .from(users)
+          .where(eq(users.id, id))
+          .limit(1)
+        if (!user) return null
+        await assertLegacyAccountCascadeAllowed(tx, id)
+        return { profileIds: (await readDeletionProfileIds(tx, id)).profileIds }
+      },
+      { accessMode: 'read only' },
+    )
   }
 
   async findDeletionReceipt(id: string): Promise<{ profileIds: string[] } | null> {

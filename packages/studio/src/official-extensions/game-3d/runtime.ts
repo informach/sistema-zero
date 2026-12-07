@@ -14,6 +14,7 @@
  */
 import { buildProjectRunContextRuntime } from '#extensions'
 import { withGameRules3DRuntime } from '../game3dRules/runtime'
+import { withNativeHostHooks } from '../nativeHostHooks'
 import { compactOfficialRuntimeSource } from '../runtimeSource'
 import {
   PAUSED_FLAG_ENGINE,
@@ -33,6 +34,7 @@ import { GAME_3D_WITHOUT_SCENE_VARIANT } from './sceneVariant'
 
 const gameThreeDRuntimeBase = `import * as THREE from 'three';
 (function () {
+  /*__SZ_GAME_3D_MULTIPLAYER_DECLARE__*/
   // Registro dos mundos criados nesta página. O navegador limita o número de
   // contextos WebGL ativos (~16): a cada "Atualizar" o preview roda este runtime
   // de novo e cria um WebGLRenderer novo. Sem liberar o contexto antigo, o mais
@@ -511,9 +513,11 @@ const gameThreeDRuntimeBase = `import * as THREE from 'three';
   function _setupWorld(canvas, w, h, options) {
     options = options || {};
     prepareCanvasAccessibility(canvas);
+    /*__SZ_GAME_3D_MULTIPLAYER_RENDERER_TRY__*/
     var renderer = _restartRenderers && _restartRenderers.get(canvas);
     if (renderer) _restartRenderers.delete(canvas);
     else renderer = new THREE.WebGLRenderer({ antialias: true, alpha: !!options.alpha, canvas: canvas });
+    /*__SZ_GAME_3D_MULTIPLAYER_RENDERER_CATCH__*/
     // Sombras suaves dão profundidade ao 3D (o chão recebe a sombra do jogador). O filtro
     // (PCFSoft no nível alta, PCF no leve) e o mapa vêm do orçamento de desenho.
     if (renderer.shadowMap) renderer.shadowMap.enabled = true;
@@ -817,6 +821,7 @@ const gameThreeDRuntimeBase = `import * as THREE from 'three';
     world.scene.add(mesh);
     world._objects.push(mesh);
     addPickable(world, mesh);
+    /*__SZ_GAME_3D_MULTIPLAYER_CREATED__*/
     return mesh;
   }
 
@@ -1665,6 +1670,7 @@ const gameThreeDRuntimeBase = `import * as THREE from 'three';
   function removeObject(world, mesh) {
     if (!world || !mesh) return;
     if (!markObjectTreeOnce(mesh, '_szRemoved')) return;
+    /*__SZ_GAME_3D_MULTIPLAYER_REMOVED__*/
     var actualWorld = worldOf(mesh) || world;
     if (actualWorld !== world) {
       warnOnce('remove-world', 'O objeto foi removido da cena em que ele foi criado.');
@@ -3168,6 +3174,7 @@ const gameThreeDRuntimeBase = `import * as THREE from 'three';
         if (ruled) rules.beforeFrame(world.camera);
         // Carimbo do quadro: as consultas de mira/chão sincronizam as matrizes uma vez só.
         world._frame = (world._frame || 0) + 1;
+        /*__SZ_GAME_3D_MULTIPLAYER_FRAME__*/
         if (!_paused && !_hostPaused && !waitingForScene) {
           // Cópia num array REAPROVEITADO (quem se remove ou se soma no meio não pula ninguém).
           var callbacks = world._callbackScratch || (world._callbackScratch = []);
@@ -3214,6 +3221,7 @@ const gameThreeDRuntimeBase = `import * as THREE from 'three';
   function disposeWorld(world, keepRenderer) {
     if (!world || world._disposed) return;
     world._disposed = true;
+    /*__SZ_GAME_3D_MULTIPLAYER_WORLD_DISPOSED__*/
     disposeImportedScene(world);
     // Tira o mundo do registro mesmo que o descarte abaixo falhe.
     var idx = worlds.indexOf(world);
@@ -4587,6 +4595,7 @@ const gameThreeDRuntimeBase = `import * as THREE from 'three';
     }
   }
   function restartWorlds() {
+    /*__SZ_GAME_3D_MULTIPLAYER_RESET__*/
     var pending = worlds.slice();
     var renderers = new Map();
     _restartRenderers = renderers;
@@ -4867,6 +4876,7 @@ const gameThreeDRuntimeBase = `import * as THREE from 'three';
     disposeAll: disposeAll,
     THREE: THREE
   };
+  /*__SZ_GAME_3D_MULTIPLAYER_HOST__*/
 })();`
 
 /**
@@ -4888,16 +4898,59 @@ const GAME_3D_INVESTIGATION: ThreeInvestigationEngine = {
   scene: '(_currentWorld() || {}).scene',
 }
 
+/**
+ * Os ganchos privados da variante Multiplayer (`multiplayerHost.ts`, Etapa 3): cada um entra no
+ * lugar do seu marcador. Sem eles (o jogo individual, a exportação, as cópias Pro), a LINHA inteira
+ * de cada marcador sai e o texto é exatamente o de sempre. Este módulo não importa os ganchos:
+ * quem os passa é a variante (`multiplayerRuntime.ts`).
+ */
+export interface GameThreeDNativeHostHooks {
+  readonly declare: string
+  readonly created: string
+  readonly removed: string
+  readonly worldDisposed: string
+  readonly frame: string
+  readonly reset: string
+  readonly rendererTry: string
+  readonly rendererCatch: string
+  readonly host: string
+}
+
+export const GAME_3D_MULTIPLAYER_MARKERS: Readonly<
+  Record<keyof GameThreeDNativeHostHooks, string>
+> = Object.freeze({
+  declare: '/*__SZ_GAME_3D_MULTIPLAYER_DECLARE__*/',
+  created: '/*__SZ_GAME_3D_MULTIPLAYER_CREATED__*/',
+  removed: '/*__SZ_GAME_3D_MULTIPLAYER_REMOVED__*/',
+  worldDisposed: '/*__SZ_GAME_3D_MULTIPLAYER_WORLD_DISPOSED__*/',
+  frame: '/*__SZ_GAME_3D_MULTIPLAYER_FRAME__*/',
+  reset: '/*__SZ_GAME_3D_MULTIPLAYER_RESET__*/',
+  rendererTry: '/*__SZ_GAME_3D_MULTIPLAYER_RENDERER_TRY__*/',
+  rendererCatch: '/*__SZ_GAME_3D_MULTIPLAYER_RENDERER_CATCH__*/',
+  host: '/*__SZ_GAME_3D_MULTIPLAYER_HOST__*/',
+})
+
+function withGameThreeDMultiplayer(
+  source: string,
+  hooks: GameThreeDNativeHostHooks | null,
+): string {
+  return withNativeHostHooks(source, GAME_3D_MULTIPLAYER_MARKERS, hooks, 'Jogo 3D')
+}
+
 function composeGameThreeDRuntime(
   platformSource: string,
   sceneSource: string = gameThreeDSceneRuntimeSource,
   investigate = false,
+  multiplayer: GameThreeDNativeHostHooks | null = null,
 ): string {
   return compactOfficialRuntimeSource(
     withThreeRenderBudgetRuntime(
       withGameRules3DRuntime(
         withThreeModelsRuntime(
-          withThreeInvestigation(gameThreeDRuntimeBase, investigate ? GAME_3D_INVESTIGATION : null)
+          withThreeInvestigation(
+            withGameThreeDMultiplayer(gameThreeDRuntimeBase, multiplayer),
+            investigate ? GAME_3D_INVESTIGATION : null,
+          )
             .replace('  /*__SZ_GAME_3D_SCENE_RUNTIME__*/', () => sceneSource)
             // Funções como substituto: um `$&`/`$'` no fragmento seria lido como padrão.
             .replace('  /*__SZ_GAME_3D_PLATFORM_RUNTIME__*/', () => platformSource)
@@ -4962,8 +5015,21 @@ const composedByVariant = new Map<string, string>([
 export function gameThreeDRuntimeForVariant(variant: string): string {
   const cached = composedByVariant.get(variant)
   if (cached !== undefined) return cached
+  const composed = composeGameThreeDRuntimeForVariant(variant, null)
+  composedByVariant.set(variant, composed)
+  return composed
+}
+
+/**
+ * A mesma variante com os ganchos da apresentação nativa do Multiplayer (`multiplayerRuntime.ts`,
+ * que guarda o cache). Com `null`, é o runtime individual.
+ */
+export function composeGameThreeDRuntimeForVariant(
+  variant: string,
+  multiplayer: GameThreeDNativeHostHooks | null,
+): string {
   const parts = new Set(variant.split('+'))
-  const composed = composeGameThreeDRuntime(
+  return composeGameThreeDRuntime(
     parts.has(GAME_3D_WITHOUT_PLATFORM_VARIANT)
       ? PLATFORM_KIT_ABSENT_SOURCE
       : gameThreeDPlatformRuntimeSource,
@@ -4971,7 +5037,6 @@ export function gameThreeDRuntimeForVariant(variant: string): string {
       ? gameThreeDSceneAbsentRuntimeSource
       : gameThreeDSceneRuntimeSource,
     parts.has(THREE_INVESTIGATION_VARIANT),
+    multiplayer,
   )
-  composedByVariant.set(variant, composed)
-  return composed
 }

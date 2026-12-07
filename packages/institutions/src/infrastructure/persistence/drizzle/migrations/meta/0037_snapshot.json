@@ -1,5 +1,5 @@
 {
-  "id": "8f76a800-9332-4c82-baa8-f21fa74dfdbb",
+  "id": "65088ce1-d76f-4acf-9080-9a8de4c54105",
   "prevId": "16ccf1b4-b73f-4af1-9b74-d7c9c42dcede",
   "version": "7",
   "dialect": "postgresql",
@@ -51,18 +51,18 @@
         "assignment_instructions_assignment_fk": {
           "name": "assignment_instructions_assignment_fk",
           "tableFrom": "assignment_instructions",
+          "tableTo": "assignments",
+          "schemaTo": "institutions",
           "columnsFrom": [
             "assignment_id",
             "institution_id"
           ],
-          "tableTo": "assignments",
-          "schemaTo": "institutions",
           "columnsTo": [
             "id",
             "institution_id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {
@@ -174,9 +174,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "assignment_messages_open_help_uq": {
           "name": "assignment_messages_open_help_uq",
@@ -189,28 +189,28 @@
             }
           ],
           "isUnique": true,
-          "with": {},
-          "method": "btree",
           "where": "\"institutions\".\"assignment_messages\".\"kind\" = 'ajuda' and \"institutions\".\"assignment_messages\".\"read_by_teacher_at\" is null",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         }
       },
       "foreignKeys": {
         "assignment_messages_thread_fk": {
           "name": "assignment_messages_thread_fk",
           "tableFrom": "assignment_messages",
+          "tableTo": "assignment_threads",
+          "schemaTo": "institutions",
           "columnsFrom": [
             "thread_id",
             "institution_id"
           ],
-          "tableTo": "assignment_threads",
-          "schemaTo": "institutions",
           "columnsTo": [
             "id",
             "institution_id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -290,43 +290,43 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "assignment_recipients_assignment_fk": {
           "name": "assignment_recipients_assignment_fk",
           "tableFrom": "assignment_recipients",
+          "tableTo": "assignments",
+          "schemaTo": "institutions",
           "columnsFrom": [
             "assignment_id",
             "institution_id"
           ],
-          "tableTo": "assignments",
-          "schemaTo": "institutions",
           "columnsTo": [
             "id",
             "institution_id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         },
         "assignment_recipients_enrollment_fk": {
           "name": "assignment_recipients_enrollment_fk",
           "tableFrom": "assignment_recipients",
+          "tableTo": "enrollments",
+          "schemaTo": "institutions",
           "columnsFrom": [
             "enrollment_id",
             "institution_id"
           ],
-          "tableTo": "enrollments",
-          "schemaTo": "institutions",
           "columnsTo": [
             "id",
             "institution_id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {
@@ -481,34 +481,34 @@
         "assignment_results_assignment_fk": {
           "name": "assignment_results_assignment_fk",
           "tableFrom": "assignment_results",
+          "tableTo": "assignments",
+          "schemaTo": "institutions",
           "columnsFrom": [
             "assignment_id",
             "institution_id"
           ],
-          "tableTo": "assignments",
-          "schemaTo": "institutions",
           "columnsTo": [
             "id",
             "institution_id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         },
         "assignment_results_recipient_fk": {
           "name": "assignment_results_recipient_fk",
           "tableFrom": "assignment_results",
+          "tableTo": "assignment_recipients",
+          "schemaTo": "institutions",
           "columnsFrom": [
             "assignment_id",
             "profile_id"
           ],
-          "tableTo": "assignment_recipients",
-          "schemaTo": "institutions",
           "columnsTo": [
             "assignment_id",
             "profile_id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {
@@ -642,43 +642,43 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "assignment_students_assignment_fk": {
           "name": "assignment_students_assignment_fk",
           "tableFrom": "assignment_students",
+          "tableTo": "assignments",
+          "schemaTo": "institutions",
           "columnsFrom": [
             "assignment_id",
             "institution_id"
           ],
-          "tableTo": "assignments",
-          "schemaTo": "institutions",
           "columnsTo": [
             "id",
             "institution_id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         },
         "assignment_students_enrollment_fk": {
           "name": "assignment_students_enrollment_fk",
           "tableFrom": "assignment_students",
+          "tableTo": "class_enrollments",
+          "schemaTo": "institutions",
           "columnsFrom": [
             "class_enrollment_id",
             "institution_id"
           ],
-          "tableTo": "class_enrollments",
-          "schemaTo": "institutions",
           "columnsTo": [
             "id",
             "institution_id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {
@@ -693,19 +693,19 @@
       "uniqueConstraints": {
         "assignment_students_id_uq": {
           "name": "assignment_students_id_uq",
+          "nullsNotDistinct": false,
           "columns": [
             "id"
-          ],
-          "nullsNotDistinct": false
+          ]
         },
         "assignment_students_target_uq": {
           "name": "assignment_students_target_uq",
+          "nullsNotDistinct": false,
           "columns": [
             "assignment_id",
             "class_enrollment_id",
             "institution_id"
-          ],
-          "nullsNotDistinct": false
+          ]
         }
       },
       "policies": {},
@@ -763,39 +763,39 @@
         "assignment_threads_student_fk": {
           "name": "assignment_threads_student_fk",
           "tableFrom": "assignment_threads",
+          "tableTo": "assignment_students",
+          "schemaTo": "institutions",
           "columnsFrom": [
             "assignment_id",
             "class_enrollment_id",
             "institution_id"
           ],
-          "tableTo": "assignment_students",
-          "schemaTo": "institutions",
           "columnsTo": [
             "assignment_id",
             "class_enrollment_id",
             "institution_id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
         "assignment_threads_id_institution_uq": {
           "name": "assignment_threads_id_institution_uq",
+          "nullsNotDistinct": false,
           "columns": [
             "id",
             "institution_id"
-          ],
-          "nullsNotDistinct": false
+          ]
         },
         "assignment_threads_target_uq": {
           "name": "assignment_threads_target_uq",
+          "nullsNotDistinct": false,
           "columns": [
             "assignment_id",
             "class_enrollment_id"
-          ],
-          "nullsNotDistinct": false
+          ]
         }
       },
       "policies": {},
@@ -1119,9 +1119,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "assignments_request_uq": {
           "name": "assignments_request_uq",
@@ -1140,10 +1140,10 @@
             }
           ],
           "isUnique": true,
-          "with": {},
-          "method": "btree",
           "where": "\"institutions\".\"assignments\".\"request_id\" is not null",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         },
         "assignments_open_plan_uq": {
           "name": "assignments_open_plan_uq",
@@ -1162,10 +1162,10 @@
             }
           ],
           "isUnique": true,
-          "with": {},
-          "method": "btree",
           "where": "\"institutions\".\"assignments\".\"kind\" = 'plano' and \"institutions\".\"assignments\".\"status\" in ('rascunho','ativa')",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         },
         "assignments_institution_idx": {
           "name": "assignments_institution_idx",
@@ -1184,9 +1184,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "assignments_cycle_idx": {
           "name": "assignments_cycle_idx",
@@ -1205,53 +1205,53 @@
             }
           ],
           "isUnique": false,
-          "with": {},
-          "method": "btree",
           "where": "\"institutions\".\"assignments\".\"results_recorded_at\" is null",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         }
       },
       "foreignKeys": {
         "assignments_institution_id_institutions_id_fk": {
           "name": "assignments_institution_id_institutions_id_fk",
           "tableFrom": "assignments",
+          "tableTo": "institutions",
+          "schemaTo": "institutions",
           "columnsFrom": [
             "institution_id"
           ],
-          "tableTo": "institutions",
-          "schemaTo": "institutions",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         },
         "assignments_class_fk": {
           "name": "assignments_class_fk",
           "tableFrom": "assignments",
+          "tableTo": "classes",
+          "schemaTo": "institutions",
           "columnsFrom": [
             "class_id",
             "institution_id"
           ],
-          "tableTo": "classes",
-          "schemaTo": "institutions",
           "columnsTo": [
             "id",
             "institution_id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
         "assignments_id_institution_uq": {
           "name": "assignments_id_institution_uq",
+          "nullsNotDistinct": false,
           "columns": [
             "id",
             "institution_id"
-          ],
-          "nullsNotDistinct": false
+          ]
         }
       },
       "policies": {},
@@ -1486,10 +1486,10 @@
             }
           ],
           "isUnique": true,
-          "with": {},
-          "method": "btree",
           "where": "\"institutions\".\"charges\".\"status\" <> 'cancelada'",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         },
         "charges_implantation_uq": {
           "name": "charges_implantation_uq",
@@ -1502,10 +1502,10 @@
             }
           ],
           "isUnique": true,
-          "with": {},
-          "method": "btree",
           "where": "\"institutions\".\"charges\".\"kind\" = 'implantacao' and \"institutions\".\"charges\".\"status\" <> 'cancelada'",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         },
         "charges_institution_idx": {
           "name": "charges_institution_idx",
@@ -1524,27 +1524,27 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "charges_contract_fk": {
           "name": "charges_contract_fk",
           "tableFrom": "charges",
+          "tableTo": "contracts",
+          "schemaTo": "institutions",
           "columnsFrom": [
             "contract_id",
             "institution_id"
           ],
-          "tableTo": "contracts",
-          "schemaTo": "institutions",
           "columnsTo": [
             "id",
             "institution_id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -1692,10 +1692,10 @@
             }
           ],
           "isUnique": true,
-          "with": {},
-          "method": "btree",
           "where": "\"institutions\".\"class_enrollments\".\"status\" in ('solicitada','ativa')",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         },
         "class_enrollments_class_idx": {
           "name": "class_enrollments_class_idx",
@@ -1720,9 +1720,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "class_enrollments_registration_idx": {
           "name": "class_enrollments_registration_idx",
@@ -1747,9 +1747,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "class_enrollments_profile_idx": {
           "name": "class_enrollments_profile_idx",
@@ -1762,69 +1762,69 @@
             }
           ],
           "isUnique": false,
-          "with": {},
-          "method": "btree",
           "where": "\"institutions\".\"class_enrollments\".\"profile_id\" is not null",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         }
       },
       "foreignKeys": {
         "class_enrollments_institution_id_institutions_id_fk": {
           "name": "class_enrollments_institution_id_institutions_id_fk",
           "tableFrom": "class_enrollments",
+          "tableTo": "institutions",
+          "schemaTo": "institutions",
           "columnsFrom": [
             "institution_id"
           ],
-          "tableTo": "institutions",
-          "schemaTo": "institutions",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         },
         "class_enrollments_class_fk": {
           "name": "class_enrollments_class_fk",
           "tableFrom": "class_enrollments",
+          "tableTo": "classes",
+          "schemaTo": "institutions",
           "columnsFrom": [
             "class_id",
             "institution_id"
           ],
-          "tableTo": "classes",
-          "schemaTo": "institutions",
           "columnsTo": [
             "id",
             "institution_id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         },
         "class_enrollments_registration_fk": {
           "name": "class_enrollments_registration_fk",
           "tableFrom": "class_enrollments",
+          "tableTo": "learner_registrations",
+          "schemaTo": "institutions",
           "columnsFrom": [
             "registration_id",
             "institution_id"
           ],
-          "tableTo": "learner_registrations",
-          "schemaTo": "institutions",
           "columnsTo": [
             "id",
             "institution_id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
         "class_enrollments_id_institution_uq": {
           "name": "class_enrollments_id_institution_uq",
+          "nullsNotDistinct": false,
           "columns": [
             "id",
             "institution_id"
-          ],
-          "nullsNotDistinct": false
+          ]
         }
       },
       "policies": {},
@@ -1943,10 +1943,10 @@
             }
           ],
           "isUnique": true,
-          "with": {},
-          "method": "btree",
           "where": "\"institutions\".\"class_sessions\".\"closed_at\" is null",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         },
         "class_sessions_class_idx": {
           "name": "class_sessions_class_idx",
@@ -1971,43 +1971,43 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "class_sessions_class_fk": {
           "name": "class_sessions_class_fk",
           "tableFrom": "class_sessions",
+          "tableTo": "classes",
+          "schemaTo": "institutions",
           "columnsFrom": [
             "class_id",
             "institution_id"
           ],
-          "tableTo": "classes",
-          "schemaTo": "institutions",
           "columnsTo": [
             "id",
             "institution_id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         },
         "class_sessions_assignment_fk": {
           "name": "class_sessions_assignment_fk",
           "tableFrom": "class_sessions",
+          "tableTo": "assignments",
+          "schemaTo": "institutions",
           "columnsFrom": [
             "assignment_id",
             "institution_id"
           ],
-          "tableTo": "assignments",
-          "schemaTo": "institutions",
           "columnsTo": [
             "id",
             "institution_id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -2077,27 +2077,27 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "class_teachers_class_fk": {
           "name": "class_teachers_class_fk",
           "tableFrom": "class_teachers",
+          "tableTo": "classes",
+          "schemaTo": "institutions",
           "columnsFrom": [
             "class_id",
             "institution_id"
           ],
-          "tableTo": "classes",
-          "schemaTo": "institutions",
           "columnsTo": [
             "id",
             "institution_id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {
@@ -2227,9 +2227,9 @@
             }
           ],
           "isUnique": true,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "classes_institution_idx": {
           "name": "classes_institution_idx",
@@ -2248,52 +2248,52 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "classes_institution_id_institutions_id_fk": {
           "name": "classes_institution_id_institutions_id_fk",
           "tableFrom": "classes",
+          "tableTo": "institutions",
+          "schemaTo": "institutions",
           "columnsFrom": [
             "institution_id"
           ],
-          "tableTo": "institutions",
-          "schemaTo": "institutions",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         },
         "classes_school_year_fk": {
           "name": "classes_school_year_fk",
           "tableFrom": "classes",
+          "tableTo": "school_years",
+          "schemaTo": "institutions",
           "columnsFrom": [
             "school_year_id",
             "institution_id"
           ],
-          "tableTo": "school_years",
-          "schemaTo": "institutions",
           "columnsTo": [
             "id",
             "institution_id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
         "classes_id_institution_uq": {
           "name": "classes_id_institution_uq",
+          "nullsNotDistinct": false,
           "columns": [
             "id",
             "institution_id"
-          ],
-          "nullsNotDistinct": false
+          ]
         }
       },
       "policies": {},
@@ -2316,7 +2316,7 @@
         },
         "classes_zappy_rule_check": {
           "name": "classes_zappy_rule_check",
-          "value": "\"institutions\".\"classes\".\"zappy_rule\" is null or (\"institutions\".\"classes\".\"zappy_rule\" in ('desligado','em_aula','livre') and \"institutions\".\"classes\".\"grade\" in ('em1','em2','em3'))"
+          "value": "\"institutions\".\"classes\".\"zappy_rule\" is null or (\"institutions\".\"classes\".\"zappy_rule\" in ('desligado','em_aula','livre') and \"institutions\".\"classes\".\"age_band\" in ('visionario'))"
         },
         "classes_status_check": {
           "name": "classes_status_check",
@@ -2415,27 +2415,27 @@
             }
           ],
           "isUnique": true,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "contract_modules_contract_fk": {
           "name": "contract_modules_contract_fk",
           "tableFrom": "contract_modules",
+          "tableTo": "contracts",
+          "schemaTo": "institutions",
           "columnsFrom": [
             "contract_id",
             "institution_id"
           ],
-          "tableTo": "contracts",
-          "schemaTo": "institutions",
           "columnsTo": [
             "id",
             "institution_id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -2557,10 +2557,10 @@
             }
           ],
           "isUnique": true,
-          "with": {},
-          "method": "btree",
           "where": "\"institutions\".\"contracts\".\"status\" in ('ativo','em_aviso')",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         },
         "contracts_institution_idx": {
           "name": "contracts_institution_idx",
@@ -2579,36 +2579,36 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "contracts_institution_id_institutions_id_fk": {
           "name": "contracts_institution_id_institutions_id_fk",
           "tableFrom": "contracts",
+          "tableTo": "institutions",
+          "schemaTo": "institutions",
           "columnsFrom": [
             "institution_id"
           ],
-          "tableTo": "institutions",
-          "schemaTo": "institutions",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
         "contracts_id_institution_uq": {
           "name": "contracts_id_institution_uq",
+          "nullsNotDistinct": false,
           "columns": [
             "id",
             "institution_id"
-          ],
-          "nullsNotDistinct": false
+          ]
         }
       },
       "policies": {},
@@ -2755,10 +2755,10 @@
             }
           ],
           "isUnique": true,
-          "with": {},
-          "method": "btree",
           "where": "\"institutions\".\"educator_delegations\".\"revoked_at\" is null",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         },
         "educator_delegations_user_idx": {
           "name": "educator_delegations_user_idx",
@@ -2771,25 +2771,25 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "educator_delegations_institution_id_institutions_id_fk": {
           "name": "educator_delegations_institution_id_institutions_id_fk",
           "tableFrom": "educator_delegations",
+          "tableTo": "institutions",
+          "schemaTo": "institutions",
           "columnsFrom": [
             "institution_id"
           ],
-          "tableTo": "institutions",
-          "schemaTo": "institutions",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -2901,27 +2901,27 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "enrollment_authorization_decisions_enrollment_id_institution_id_enrollments_id_institution_id_fk": {
           "name": "enrollment_authorization_decisions_enrollment_id_institution_id_enrollments_id_institution_id_fk",
           "tableFrom": "enrollment_authorization_decisions",
+          "tableTo": "enrollments",
+          "schemaTo": "institutions",
           "columnsFrom": [
             "enrollment_id",
             "institution_id"
           ],
-          "tableTo": "enrollments",
-          "schemaTo": "institutions",
           "columnsTo": [
             "id",
             "institution_id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "onDelete": "no action",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -3089,9 +3089,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "enrollments_account_idx": {
           "name": "enrollments_account_idx",
@@ -3110,9 +3110,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "enrollments_open_child_uq": {
           "name": "enrollments_open_child_uq",
@@ -3137,37 +3137,37 @@
             }
           ],
           "isUnique": true,
-          "with": {},
-          "method": "btree",
           "where": "\"institutions\".\"enrollments\".\"status\" in ('aguardando_pagamento','aguardando_crianca','confirmada')",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         }
       },
       "foreignKeys": {
         "enrollments_institution_id_institutions_id_fk": {
           "name": "enrollments_institution_id_institutions_id_fk",
           "tableFrom": "enrollments",
+          "tableTo": "institutions",
+          "schemaTo": "institutions",
           "columnsFrom": [
             "institution_id"
           ],
-          "tableTo": "institutions",
-          "schemaTo": "institutions",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
         "enrollments_id_institution_uq": {
           "name": "enrollments_id_institution_uq",
+          "nullsNotDistinct": false,
           "columns": [
             "id",
             "institution_id"
-          ],
-          "nullsNotDistinct": false
+          ]
         }
       },
       "policies": {},
@@ -3344,10 +3344,10 @@
             }
           ],
           "isUnique": false,
-          "with": {},
-          "method": "btree",
           "where": "\"institutions\".\"identity_intents\".\"acknowledged_version\" < \"institutions\".\"identity_intents\".\"version\"",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         },
         "identity_intents_entity_idx": {
           "name": "identity_intents_entity_idx",
@@ -3372,9 +3372,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "identity_intents_open_entity_idx": {
           "name": "identity_intents_open_entity_idx",
@@ -3393,26 +3393,26 @@
             }
           ],
           "isUnique": true,
-          "with": {},
-          "method": "btree",
           "where": "\"institutions\".\"identity_intents\".\"state\" <> 'ended'",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         }
       },
       "foreignKeys": {
         "identity_intents_institution_id_institutions_id_fk": {
           "name": "identity_intents_institution_id_institutions_id_fk",
           "tableFrom": "identity_intents",
+          "tableTo": "institutions",
+          "schemaTo": "institutions",
           "columnsFrom": [
             "institution_id"
           ],
-          "tableTo": "institutions",
-          "schemaTo": "institutions",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "onDelete": "no action",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -3523,27 +3523,27 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "implantation_steps_contract_fk": {
           "name": "implantation_steps_contract_fk",
           "tableFrom": "implantation_steps",
+          "tableTo": "contracts",
+          "schemaTo": "institutions",
           "columnsFrom": [
             "contract_id",
             "institution_id"
           ],
-          "tableTo": "contracts",
-          "schemaTo": "institutions",
           "columnsTo": [
             "id",
             "institution_id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -3659,52 +3659,52 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "import_batches_institution_id_institutions_id_fk": {
           "name": "import_batches_institution_id_institutions_id_fk",
           "tableFrom": "import_batches",
+          "tableTo": "institutions",
+          "schemaTo": "institutions",
           "columnsFrom": [
             "institution_id"
           ],
-          "tableTo": "institutions",
-          "schemaTo": "institutions",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         },
         "import_batches_school_year_fk": {
           "name": "import_batches_school_year_fk",
           "tableFrom": "import_batches",
+          "tableTo": "school_years",
+          "schemaTo": "institutions",
           "columnsFrom": [
             "school_year_id",
             "institution_id"
           ],
-          "tableTo": "school_years",
-          "schemaTo": "institutions",
           "columnsTo": [
             "id",
             "institution_id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
         "import_batches_id_institution_uq": {
           "name": "import_batches_id_institution_uq",
+          "nullsNotDistinct": false,
           "columns": [
             "id",
             "institution_id"
-          ],
-          "nullsNotDistinct": false
+          ]
         }
       },
       "policies": {},
@@ -3839,9 +3839,9 @@
             }
           ],
           "isUnique": true,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {},
@@ -3984,9 +3984,9 @@
             }
           ],
           "isUnique": true,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "invitations_open_email_uq": {
           "name": "invitations_open_email_uq",
@@ -4005,10 +4005,10 @@
             }
           ],
           "isUnique": true,
-          "with": {},
-          "method": "btree",
           "where": "\"institutions\".\"invitations\".\"status\" in ('pending','accepted')",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         },
         "invitations_institution_idx": {
           "name": "invitations_institution_idx",
@@ -4027,25 +4027,25 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "invitations_institution_id_institutions_id_fk": {
           "name": "invitations_institution_id_institutions_id_fk",
           "tableFrom": "invitations",
+          "tableTo": "institutions",
+          "schemaTo": "institutions",
           "columnsFrom": [
             "institution_id"
           ],
-          "tableTo": "institutions",
-          "schemaTo": "institutions",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -4184,9 +4184,9 @@
             }
           ],
           "isUnique": true,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "learner_registrations_name_key_idx": {
           "name": "learner_registrations_name_key_idx",
@@ -4205,9 +4205,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "learner_registrations_name_idx": {
           "name": "learner_registrations_name_idx",
@@ -4226,68 +4226,68 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "learner_registrations_institution_id_institutions_id_fk": {
           "name": "learner_registrations_institution_id_institutions_id_fk",
           "tableFrom": "learner_registrations",
+          "tableTo": "institutions",
+          "schemaTo": "institutions",
           "columnsFrom": [
             "institution_id"
           ],
-          "tableTo": "institutions",
-          "schemaTo": "institutions",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         },
         "learner_registrations_class_fk": {
           "name": "learner_registrations_class_fk",
           "tableFrom": "learner_registrations",
+          "tableTo": "classes",
+          "schemaTo": "institutions",
           "columnsFrom": [
             "class_id",
             "institution_id"
           ],
-          "tableTo": "classes",
-          "schemaTo": "institutions",
           "columnsTo": [
             "id",
             "institution_id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "onDelete": "no action",
+          "onUpdate": "no action"
         },
         "learner_registrations_batch_fk": {
           "name": "learner_registrations_batch_fk",
           "tableFrom": "learner_registrations",
+          "tableTo": "import_batches",
+          "schemaTo": "institutions",
           "columnsFrom": [
             "source_batch_id",
             "institution_id"
           ],
-          "tableTo": "import_batches",
-          "schemaTo": "institutions",
           "columnsTo": [
             "id",
             "institution_id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "onDelete": "no action",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
         "learner_registrations_id_institution_uq": {
           "name": "learner_registrations_id_institution_uq",
+          "nullsNotDistinct": false,
           "columns": [
             "id",
             "institution_id"
-          ],
-          "nullsNotDistinct": false
+          ]
         }
       },
       "policies": {},
@@ -4394,9 +4394,9 @@
             }
           ],
           "isUnique": true,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "school_years_active_uq": {
           "name": "school_years_active_uq",
@@ -4409,37 +4409,37 @@
             }
           ],
           "isUnique": true,
-          "with": {},
-          "method": "btree",
           "where": "\"institutions\".\"school_years\".\"status\" = 'ativo'",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         }
       },
       "foreignKeys": {
         "school_years_institution_id_institutions_id_fk": {
           "name": "school_years_institution_id_institutions_id_fk",
           "tableFrom": "school_years",
+          "tableTo": "institutions",
+          "schemaTo": "institutions",
           "columnsFrom": [
             "institution_id"
           ],
-          "tableTo": "institutions",
-          "schemaTo": "institutions",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
         "school_years_id_institution_uq": {
           "name": "school_years_id_institution_uq",
+          "nullsNotDistinct": false,
           "columns": [
             "id",
             "institution_id"
-          ],
-          "nullsNotDistinct": false
+          ]
         }
       },
       "policies": {},
@@ -4520,25 +4520,25 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "staff_entries_institution_id_institutions_id_fk": {
           "name": "staff_entries_institution_id_institutions_id_fk",
           "tableFrom": "staff_entries",
+          "tableTo": "institutions",
+          "schemaTo": "institutions",
           "columnsFrom": [
             "institution_id"
           ],
-          "tableTo": "institutions",
-          "schemaTo": "institutions",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -4665,9 +4665,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "workshop_offerings_institution_uq": {
           "name": "workshop_offerings_institution_uq",
@@ -4686,25 +4686,25 @@
             }
           ],
           "isUnique": true,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "workshop_offerings_institution_id_institutions_id_fk": {
           "name": "workshop_offerings_institution_id_institutions_id_fk",
           "tableFrom": "workshop_offerings",
+          "tableTo": "institutions",
+          "schemaTo": "institutions",
           "columnsFrom": [
             "institution_id"
           ],
-          "tableTo": "institutions",
-          "schemaTo": "institutions",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -4899,43 +4899,43 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "workshop_schedules_offering_fk": {
           "name": "workshop_schedules_offering_fk",
           "tableFrom": "workshop_schedules",
+          "tableTo": "workshop_offerings",
+          "schemaTo": "institutions",
           "columnsFrom": [
             "offering_id",
             "institution_id"
           ],
-          "tableTo": "workshop_offerings",
-          "schemaTo": "institutions",
           "columnsTo": [
             "id",
             "institution_id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "onDelete": "no action",
+          "onUpdate": "no action"
         },
         "workshop_schedules_class_fk": {
           "name": "workshop_schedules_class_fk",
           "tableFrom": "workshop_schedules",
+          "tableTo": "classes",
+          "schemaTo": "institutions",
           "columnsFrom": [
             "class_id",
             "institution_id"
           ],
-          "tableTo": "classes",
-          "schemaTo": "institutions",
           "columnsTo": [
             "id",
             "institution_id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
+          "onDelete": "no action",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -4982,10 +4982,10 @@
   "schemas": {
     "institutions": "institutions"
   },
-  "views": {},
   "sequences": {},
   "roles": {},
   "policies": {},
+  "views": {},
   "_meta": {
     "columns": {},
     "schemas": {},

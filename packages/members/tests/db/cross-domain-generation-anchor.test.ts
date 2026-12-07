@@ -10,10 +10,16 @@ import { NativeFreeCreationsService } from '../../src/application/creations/nati
 import { FreeToolAccessUnavailableError } from '../../src/domain/creations/authorized-free-tool-context'
 import { CreationSubjectGenerationConflictError } from '../../src/domain/creations/creation-subject-generation.errors'
 import { LearningCreationContext } from '../../src/domain/creations/learning-creation-context'
+import {
+  JourneyHistoryReviewContext,
+  JourneyReviewApplySchema,
+} from '../../src/domain/gamification/journey-history-review'
 import { LearnerProfileConflictError } from '../../src/domain/learning/learner-profile.errors'
 import { LearningSubjectClassificationRequiredError } from '../../src/domain/learning/learning-subject.errors'
+import { qualifyCreationSubjectGeneration } from '../../src/infrastructure/persistence/drizzle/creation-subject-generation'
 import { DrizzleFreeToolAccessReader } from '../../src/infrastructure/persistence/drizzle/free-tool-access.reader'
 import { DrizzleGamificationRepository } from '../../src/infrastructure/persistence/drizzle/gamification.repository'
+import { DrizzleJourneyHistoryReviewRepository } from '../../src/infrastructure/persistence/drizzle/journey-history-review.repository'
 import { DrizzleCanonicalLearningCreationsRepository } from '../../src/infrastructure/persistence/drizzle/learning-creations.repository'
 import { DrizzleNativeOwnGamificationRepository } from '../../src/infrastructure/persistence/drizzle/native-own-gamification.repository'
 import { DrizzleNativeOwnPersonaRepository } from '../../src/infrastructure/persistence/drizzle/native-own-persona.repository'
@@ -25,6 +31,7 @@ import {
   entitlements,
   gamificationProfiles,
 } from '../../src/infrastructure/persistence/drizzle/schema'
+import { creationAnchoringAuthFake } from '../support/creation-anchoring-auth-fake'
 import { learnerMaterializationV2Fixture } from '../support/learner-materialization-v2-fixture'
 import { currentLearningActorFixture } from '../support/learning-creation-context-fixture'
 import { numberedAcceptanceFixture } from '../support/numbered-creation-intent-fixture'
@@ -362,6 +369,104 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           .from(canonicalLearnerProfiles)
           .where(eq(canonicalLearnerProfiles.profileId, profileId)),
       ).toHaveLength(0)
+    })
+    test('lote V3: a revisão de creations não qualifica gamification, curriculum nem persona; a da Jornada de gamification não qualifica creations', async () => {
+      const db = database.connection.db,
+        q = database.connection.sql,
+        now = () => new Date(),
+        generation = '2026-11-01T12:00:00.123456Z',
+        auth = creationAnchoringAuthFake({ clock: now }),
+        actor = { userId: randomUUID(), sessionId: randomUUID() },
+        onlyCreations = randomUUID(),
+        onlyGamification = randomUUID()
+      for (const id of [onlyCreations, onlyGamification]) {
+        const at = now().toISOString()
+        await q`insert into members.creations (id,audience,user_id,account_id,tool,item_id,name,kind,item_updated_at,created_at,synced_at,revision,storage_ref,format_version,bytes)
+          values (${randomUUID()},'adult',${id},${id},'studio',${randomUUID()},'Obra','pro',${at},${at},${at},1,${`creations/adult/${id}/studio/x/1.json.gz`},1,20)`
+        auth.add({ kind: 'adult', id, createdAt: generation })
+      }
+      await db.insert(gamificationProfiles).values({
+        id: randomUUID(),
+        userId: onlyGamification,
+        accountId: onlyGamification,
+        audience: 'adult',
+        xp: 12,
+        coinBalance: 3,
+        createdAt: now(),
+        updatedAt: now(),
+      })
+      // O caminho reaproveitado pelo lote V3 (revisão da Jornada), um domínio por sujeito.
+      const review = async (accountId: string, domain: 'creations' | 'gamification') => {
+        const subject = { kind: 'adult_account' as const, accountId }
+        const selection = { operationId: randomUUID(), subject, domains: [domain] }
+        const request = { actor, ids: [accountId] }
+        const capture = async () =>
+          JourneyHistoryReviewContext.capture({
+            inspection: await auth.identities.inspect(request),
+            lifecycle: await auth.lifecycle.read({
+              purpose: 'learning_event_delivery_lifecycle',
+              operationId: selection.operationId,
+              subjects: [subject],
+            }),
+            request,
+            selection,
+            clock: now,
+          })
+        const repository = new DrizzleJourneyHistoryReviewRepository(db, now)
+        const preview = await repository.preview(await capture(), selection)
+        return repository.apply(
+          await capture(),
+          JourneyReviewApplySchema.parse({
+            ...selection,
+            confirmPreservedHistory: true,
+            expectedSnapshots: preview.expectedSnapshots,
+          }),
+        )
+      }
+      expect((await review(onlyCreations, 'creations')).state).toBe('applied')
+      expect((await review(onlyGamification, 'gamification')).state).toBe('applied')
+      const context = (accountId: string) =>
+        LearningCreationContext.capture(
+          currentLearningActorFixture({
+            kind: 'adult_account',
+            accountId,
+            role: 'customer',
+            clock: now,
+            authCreatedAtUTC6: generation,
+          }),
+          now,
+        )
+      const qualify = (
+        accountId: string,
+        domain: 'creations' | 'gamification' | 'curriculum' | 'persona',
+      ) =>
+        db.transaction((tx) =>
+          qualifyCreationSubjectGeneration(tx, context(accountId), false, async () => {}, domain),
+        )
+      expect(await qualify(onlyCreations, 'creations')).toBe(true)
+      for (const domain of ['gamification', 'curriculum', 'persona'] as const)
+        expect(await failure(qualify(onlyCreations, domain))).toBeInstanceOf(
+          LearningSubjectClassificationRequiredError,
+        )
+      expect(await qualify(onlyGamification, 'gamification')).toBe(true)
+      expect(await failure(qualify(onlyGamification, 'creations'))).toBeInstanceOf(
+        LearningSubjectClassificationRequiredError,
+      )
+      // Os leitores vivos seguem a mesma regra: a gamificação e a persona do sujeito revisado só em
+      // creations recusam, e nada foi adotado.
+      expect(
+        await failure(
+          new DrizzleNativeOwnGamificationRepository(db, now, {
+            observeTools() {},
+            observeRecordedCourse() {},
+          }).me(context(onlyCreations)),
+        ),
+      ).toBeInstanceOf(LearningSubjectClassificationRequiredError)
+      expect(
+        await failure(
+          new DrizzleNativeOwnPersonaRepository(db, now).avatar(context(onlyCreations)),
+        ),
+      ).toBeInstanceOf(LearningSubjectClassificationRequiredError)
     })
   },
 )

@@ -43,7 +43,9 @@ export const activityAttemptObjects = members.table(
       .where(sql`${t.retireReason} is not null and ${t.completedAt} is null`),
     check(
       'attempt_object_key_ck',
-      sql`${t.storageKey}=concat('activity-attempts/v2/',${t.ownerId}::text,'/',${t.id}::text,'/',${t.stepId}::text,'/',${t.sha256},'.json') and ${t.sha256} ~ '^[0-9a-f]{64}$' and ${t.ownerKind} in ('attempt','shared')`,
+      // v2 (com a licença na chave) ou, só para a retirada de uma revisão confirmada antes da F2
+      // (F2c), o v1 do mesmo dono, etapa e conteúdo.
+      sql`(${t.storageKey}=concat('activity-attempts/v2/',${t.ownerId}::text,'/',${t.id}::text,'/',${t.stepId}::text,'/',${t.sha256},'.json') or (${t.storageKey}=concat('activity-attempts/',${t.ownerId}::text,'/',${t.stepId}::text,'/',${t.sha256},'.json') and ${t.retireReason}='removal' and ${t.committedAt} is not null)) and ${t.sha256} ~ '^[0-9a-f]{64}$' and ${t.ownerKind} in ('attempt','shared')`,
     ),
     check(
       'attempt_object_state_ck',

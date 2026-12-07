@@ -1,8 +1,12 @@
 import { eq, sql } from 'drizzle-orm'
 import {
+  CreationReopenRequiredError,
+  CreationSourceMigratingError,
+  LearnerProfileRemovedError,
+} from '../../../domain/creations/creation.errors'
+import {
   CreationHistoryConflictError,
   CreationHistoryUnavailableError,
-  CreationSourceFrozenError,
   CreationSourceStateSchema,
 } from '../../../domain/creations/creation-history'
 import type { CreationSourceModeReader } from '../../../domain/ports/creation-source-mode.port'
@@ -103,16 +107,87 @@ export async function lockFrozenCreationSource(
   return state
 }
 
+/**
+ * Virada, lote V1: o SQLSTATE da cerca do perfil removido na função `legacy_creation_profile_fence`
+ * (custom 0291). O 0219 usa PZ003 (fonte fora do `legacy`) e PZ004 (controle ausente).
+ */
+export const LEARNER_PROFILE_FENCE_SQLSTATE = 'PZ005'
+
+/**
+ * Só o modo, numa leitura curta e sem trava (fora da transação desfeita, ou antes de um cron);
+ * `null` quando a leitura falha.
+ */
+export async function readCreationSourceMode(db: Database): Promise<string | null> {
+  try {
+    const [row] = await db
+      .select({ mode: creationSourceControls.mode })
+      .from(creationSourceControls)
+      .where(eq(creationSourceControls.id, 'creations'))
+      .limit(1)
+    return row?.mode ?? null
+  } catch {
+    return null
+  }
+}
+
+/**
+ * Virada, lote V1: a recusa dos gatilhos do V1 vira um erro tipado, sem causa nem SQL. Chamar só
+ * DEPOIS do rollback (a transação já rejeitou). O 0219 recusa com PZ003 em `frozen` e em
+ * `canonical`; o modo relido separa os dois: `canonical` pede para reabrir (409), o resto é a
+ * virada em curso (503 com Retry-After), inclusive quando a releitura falha ou a fonte acabou de
+ * voltar ao `legacy` (tentar de novo resolve).
+ */
+export async function legacyCreationWriteFailure(db: Database, error: unknown): Promise<unknown> {
+  if (sqlFailureMatches(error, [LEARNER_PROFILE_FENCE_SQLSTATE]))
+    return new LearnerProfileRemovedError()
+  if (sqlFailureMatches(error, ['PZ003']))
+    return (await readCreationSourceMode(db)) === 'canonical'
+      ? new CreationReopenRequiredError()
+      : new CreationSourceMigratingError()
+  if (sqlFailureMatches(error, ['PZ004', '40001'])) return new CreationHistoryUnavailableError()
+  return error
+}
+
+/**
+ * Virada, lote V1: o ÚNICO embrulho dos gravadores do armazenamento antigo (V1). `run` contém a
+ * transação inteira (a do gravador ou a de `withLearningStorageWrite`), então a tradução acontece
+ * depois do rollback. Os gatilhos (0219 e 0285/0291) seguem a cerca autoritativa.
+ */
+export async function withLegacyCreationWrite<T>(db: Database, run: () => Promise<T>): Promise<T> {
+  try {
+    return await run()
+  } catch (error) {
+    throw await legacyCreationWriteFailure(db, error)
+  }
+}
+
 /** O trigger é a cerca autoritativa; traduzir só depois do rollback, sem cause/SQL no erro público. */
-export async function withLegacyCreationMutation<T>(
+export function withLegacyCreationMutation<T>(
   db: Database,
   work: (tx: CreationHistoryTransaction) => Promise<T>,
 ): Promise<T> {
+  return withLegacyCreationWrite(db, () => db.transaction(work))
+}
+
+/**
+ * Virada, lote V2: os crons de retirada que gravam linhas V1 (o Pinta causal e o Estúdio selado:
+ * claim, complete e fail) param quietos fora do `legacy`, como a compactação das lápides. O
+ * gatilho 0219 segue a cerca: a recusa (PZ003) desfaz a transação inteira, nada é arrendado nem
+ * apagado, e o cron recebe `paused` em vez do erro cru. Os outros erros seguem.
+ */
+export async function withLegacyCreationRetirement<T>(
+  db: Database,
+  paused: T,
+  run: () => Promise<T>,
+): Promise<T> {
   try {
-    return await db.transaction(work)
+    return await withLegacyCreationWrite(db, run)
   } catch (error) {
-    if (sqlFailureMatches(error, ['PZ003'])) throw new CreationSourceFrozenError()
-    if (sqlFailureMatches(error, ['PZ004', '40001'])) throw new CreationHistoryUnavailableError()
+    if (
+      error instanceof CreationSourceMigratingError ||
+      error instanceof CreationReopenRequiredError
+    )
+      return paused
     throw error
   }
 }

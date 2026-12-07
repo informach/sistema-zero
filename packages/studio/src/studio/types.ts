@@ -267,6 +267,12 @@ export interface StudioCommonProps {
    */
   multiplayerLab?: boolean
   /**
+   * Falas gravadas da Cena Viva: a criança grava a própria voz para o bloco "falar" (o som fica no
+   * projeto e só toca no palco). É a escolha dos pais, que a plataforma guarda; default `false`
+   * (o gravador não aparece). Não latchado. Ver {@link useStudioRecordedSpeech}.
+   */
+  recordedSpeechAllowed?: boolean
+  /**
    * Menu de AUTORIA da atividade guiada (botão direito num bloco): "Travar/Destravar este bloco",
    * "Virar lacuna" e "Mostrar no montador/Tirar do montador". Um objeto também liga "Oferecer este
    * bloco na paleta" (`onOfferInPalette`) e "Criar objetivo a partir deste bloco"

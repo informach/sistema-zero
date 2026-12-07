@@ -1,3 +1,4 @@
+import { inspectExtensionRoles } from '@sistemazero/core/multiplayer/composition'
 import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
 import { hasRegionalPintaReference } from '../../core/pintaRegionalReference'
 import type { Project } from '../../core/project'
@@ -10,7 +11,12 @@ import {
 import { extensionBootstrapContext, uniqueExtensionIds } from '../../extensions/runtime'
 import { resolveGameUiFontId } from '../../official-extensions/gameUiFonts/resolve'
 import type { LocalMultiplayerExecution } from '../../official-extensions/multiplayer/bridge/localExecution'
-import { prepareGame2dMultiplayerResources } from '../../official-extensions/multiplayer/preview/game2dPrelude'
+import {
+  isMultiplayerPreviewEngine,
+  loadEngineMultiplayerPrelude,
+  MULTIPLAYER_PREVIEW_LOADING,
+  pageRunsCodeWhileParsing,
+} from '../../official-extensions/multiplayer/preview/enginePreludes'
 import type { BuildPreviewDocInput } from '../../preview/bootstrap'
 import { prepareEditableStudioProject } from '../../state/editableProjectValidation'
 import type {
@@ -19,8 +25,12 @@ import type {
 } from '../../state/previewDocumentFactory'
 import { buildJavaScriptClassicDocument, loadJavaScriptClassicResources } from './classicDocument'
 
-/** The mounted PreviewIframe calls this after its normal flush/save, with the same document recipe. */
-export async function buildSavedGame2dMultiplayerDocument(
+/**
+ * The mounted PreviewIframe calls this after its normal flush/save, with the same document recipe.
+ * The primary engine picks its line in `enginePreludes.ts`; an engine without a native port is
+ * refused before any room is prepared.
+ */
+export async function buildSavedMultiplayerDocument(
   project: Project,
   request: PreviewDocumentRequest,
   lifetime: AbortSignal,
@@ -52,6 +62,25 @@ export async function buildSavedGame2dMultiplayerDocument(
     const ids = uniqueExtensionIds(
       (snapshot.installedExtensions ?? []).map((extension) => extension.id),
     )
+    const roles = inspectExtensionRoles(ids)
+    if (!roles.ok || !isMultiplayerPreviewEngine(roles.primaryId))
+      throw new Error(
+        'Este motor ainda não abre a partida com quatro jogadores. Seu projeto foi preservado.',
+      )
+    if (
+      MULTIPLAYER_PREVIEW_LOADING[roles.primaryId] === 'module' &&
+      [
+        snapshot.files['index.html'],
+        ...(snapshot.extraFiles ?? [])
+          .filter((file) => file.language === 'html')
+          .map((file) => file.content),
+      ].some((html) => typeof html === 'string' && pageRunsCodeWhileParsing(html))
+    )
+      throw new Error(
+        'Este projeto tem código na página (index.html), que ainda não abre a partida com quatro jogadores neste motor. Seu projeto foi preservado.',
+      )
+    const prepareEngine = await loadEngineMultiplayerPrelude(roles.primaryId)
+    if (!live()) return { unavailable: 'loading' }
     const prepared = await preparation.prepare(copyStudioProjectJson(snapshot), signal)
     execution = prepared.execution
     if (!live()) {
@@ -76,7 +105,7 @@ export async function buildSavedGame2dMultiplayerDocument(
       await execution.close('replaced')
       return { unavailable: 'loading' }
     }
-    const multiplayerResources = prepareGame2dMultiplayerResources(resources, ids, {
+    const multiplayerResources = prepareEngine(resources, ids, {
       parentOrigin: request.parentOrigin,
       context: execution.context,
       rules: execution.rules,

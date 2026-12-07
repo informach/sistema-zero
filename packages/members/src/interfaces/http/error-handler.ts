@@ -6,10 +6,12 @@ import { EDITORIAL_ERROR_STATUS } from '@sistemazero/core/editorial'
 import { DomainError } from '@sistemazero/core/errors'
 import type { HelpValidationIssue } from '@sistemazero/core/help'
 import {
+  CREATION_SOURCE_PLANNED_PAUSE,
   type ErrorEnvelope,
   envelope,
   ForbiddenError,
   PayloadTooLargeError,
+  PLANNED_PAUSE_HEADER,
   TooManyRequestsError,
   UnauthorizedError,
 } from '@sistemazero/core/http'
@@ -36,6 +38,7 @@ import {
   CreationClientOutdatedError,
   CreationPartMissingError,
   CreationPartsNeedBytesError,
+  CreationSourceMigratingError,
   CreationStaleBaseError,
   SchoolOriginCreationsClosedError,
 } from '../../domain/creations/creation.errors'
@@ -60,6 +63,11 @@ const DOMAIN_STATUS: Record<string, number> = {
   CANONICAL_RETIREMENT_CONFLICT: 409,
   CANONICAL_RETIREMENT_UNAVAILABLE: 503,
   CREATION_SUBJECT_ERASURE_CONFLICT: 409,
+  // Virada, lote V1: a fonte antiga pausada (503 com Retry-After, abaixo), já virada (409) e o
+  // perfil removido (410).
+  CREATION_SOURCE_MIGRATING: 503,
+  CREATION_REOPEN_REQUIRED: 409,
+  LEARNER_PROFILE_REMOVED: 410,
   ...SCHOLARSHIP_ERROR_STATUS,
   ...HELP_ERROR_STATUS,
   ...ACTIVITY_ATTEMPT_ERROR_STATUS,
@@ -300,8 +308,23 @@ export function buildErrorResponse(input: {
       | { familias: string[] }
       | { issues: readonly ActivityPublicationIssue[] }
   }
+  /** Cabeçalhos da resposta de erro (hoje só o `retry-after` da fonte das criações pausada). */
+  headers?: Record<string, string>
 } {
   const { error, code } = input
+
+  // Virada, lote V1: a fonte antiga pausada. O cliente guarda na fila e espera o `retry-after`; o
+  // marcador da pausa planejada tira este 503 da conta do disjuntor do gateway (só este 503).
+  if (error instanceof CreationSourceMigratingError) {
+    return {
+      status: 503,
+      body: envelope(error.code, error.message),
+      headers: {
+        'retry-after': String(error.retryAfterSeconds),
+        [PLANNED_PAUSE_HEADER]: CREATION_SOURCE_PLANNED_PAUSE,
+      },
+    }
+  }
 
   if (error instanceof CourseMovedError) {
     return {

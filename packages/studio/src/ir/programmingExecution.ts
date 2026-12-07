@@ -113,6 +113,8 @@ const CALLBACK_BODY_EXECUTION: ReadonlyMap<string, CallbackBodyExecution> = new 
     // Jogo de Treino: o motor chama as áreas (a regra, a cada rodada) e os "Quando…" depois.
     'jt:game',
     'jt:event',
+    // Cena Viva: cada "Quando…" roda quando o acontecimento chega.
+    'cv:scene',
 
     // Jogo 2D: eventos e raízes contínuas registram; varreduras chamam agora.
     'g2d:onStart',
@@ -204,6 +206,8 @@ const CALLBACK_BODY_EXECUTION: ReadonlyMap<string, CallbackBodyExecution> = new 
     'mp:on',
   ]),
   ...callbackEntries('sync-callback', [
+    // Cena Viva: o Repetir (o único comando com corpo) grava o corpo na hora.
+    'cv:command',
     'mp:call',
     'g2d:withCooldown',
     'forEach',
@@ -275,6 +279,14 @@ function childStatementBodies(
       } else {
         bodies.push({ path: [key], body: value as JSStatement[] })
       }
+      continue
+    }
+    // Os programas da Cena Viva (`cv:scene`): o corpo de cada chapéu "Quando…".
+    if (key === 'scripts' && statement.type === 'cv:scene' && Array.isArray(value)) {
+      value.forEach((script, index) => {
+        if (script && typeof script === 'object' && Array.isArray(script.body))
+          bodies.push({ path: ['scripts', index, 'body'], body: script.body })
+      })
       continue
     }
     if (key === 'cases' && Array.isArray(value)) {

@@ -121,9 +121,12 @@ async function SidebarChrome({ session }: { session: Session }) {
   )
 }
 
-/** A "Área dos pais" do menu do avatar: o login do Sistema Zero Família (proposta #32, fase 1). */
+/**
+ * A "Área dos pais" do menu do avatar: a Minha família do Sistema Zero Família, em aba nova (sem
+ * login, o Família pede antes e volta para lá).
+ */
 function parentAreaHref(): string {
-  return familiaHref('/login') ?? '/login/responsavel'
+  return familiaHref('/minha-familia') ?? '/login/responsavel'
 }
 
 async function TabbarChrome() {

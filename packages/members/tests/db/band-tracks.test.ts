@@ -39,7 +39,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('as trilhas por faixa no Postgres', ()
 
   beforeAll(async () => {
     database = await openAccessRightsDatabase(undefined, {
-      beforeTag: '0293_band_tracks',
+      beforeTag: '0298_band_tracks',
       run: async (db) => {
         const curso = (
           id: string,

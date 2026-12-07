@@ -138,15 +138,9 @@ export function resolveLiveActor(headers: Record<string, string | undefined>): L
     admin: isPrivilegedActor(headers) && ADMIN_ROLES.has(headers['x-auth-user-role'] ?? ''),
     // A professora fora da equipe interna (papel `professor`): só o escopo de cada turma vale.
     educator: !isPrivilegedActor(headers) && headers['x-auth-user-role'] === 'professor',
-    subjectKind:
-      headers['x-auth-kids-context'] === 'parent'
-        ? 'adult_account'
-        : resolveLearnerSubjectKind(headers),
-    sessionKind: headers['x-auth-kids-context'] === 'parent' ? 'parent' : 'regular',
-    sessionId:
-      headers['x-auth-kids-context'] === 'parent'
-        ? headers['x-auth-kids-session-id']
-        : headers[REGULAR_SESSION_HEADER],
+    subjectKind: resolveLearnerSubjectKind(headers),
+    sessionKind: 'regular',
+    sessionId: headers[REGULAR_SESSION_HEADER],
     sessionExpiresAt: headers[SESSION_EXPIRATION_HEADER],
     support: Boolean(headers['x-auth-impersonator-id'] || headers['x-auth-impersonation-mode']),
     ...schoolStaffOf(headers),
@@ -339,10 +333,12 @@ export function liveRoutes(deps: LiveRoutesDeps) {
     )
 
   const invitationToken = t.String({ minLength: 70, maxLength: 160 })
-  // Venda às famílias: o preço por encontro e, se a turma também é vendida inteira, o do grupo.
+  // Venda às famílias: o preço por encontro, o do grupo se a turma também é vendida inteira e o
+  // mínimo de crianças pagas para a turma acontecer (técnica 08, seção 11).
   const saleBody = t.Object({
     occurrencePriceCents: t.Integer(),
     groupOccurrencePriceCents: t.Optional(t.Union([t.Null(), t.Integer()])),
+    minimumPaidSeats: t.Optional(t.Union([t.Null(), t.Integer()])),
   })
   const parents = new Elysia({ prefix: '/members/parents/live' })
     .onTransform(guard)
@@ -533,6 +529,21 @@ export function liveRoutes(deps: LiveRoutesDeps) {
       '/cohorts/:id/enrollments',
       ({ headers, params }) => deps.live.enrollments(resolveLiveActor(headers), params.id),
       { params: idParams },
+    )
+    // A troca excepcional de um lugar da turma exclusiva depois do início (só a administração).
+    .post(
+      '/cohorts/:id/group/slots/:slotId/recover',
+      ({ headers, params, body }) =>
+        deps.live.recoverGroupSlot(
+          resolveLiveActor(headers),
+          params.id,
+          params.slotId,
+          body.reason,
+        ),
+      {
+        params: t.Object({ id: uuid(), slotId: uuid() }),
+        body: t.Object({ reason: t.String({ minLength: 1, maxLength: 600 }) }),
+      },
     )
     .post(
       '/cohorts/:id/enrollments',
