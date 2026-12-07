@@ -29,6 +29,7 @@ import { cn } from '@/lib/cn'
 import { profileAgeOn } from '@/lib/profile-age'
 import type { ProfileView } from '@/lib/types'
 import { ArquipelagoDoFilho } from '../../_components/arquipelago-do-filho'
+import { BandHowItWorks, ChildBandCard } from '../../_components/child-band-explainer'
 import { ChildLimits } from '../../_components/child-limits'
 import { ChildProgress } from '../../_components/child-progress'
 import { ParentShell } from '../../_components/parent-shell'
@@ -354,7 +355,20 @@ export function ChildClient({
         aria-labelledby="tab-perfil"
         hidden={tab !== 'perfil'}
       >
-        <ProfileEditor profile={profile} voiceAvailable={voiceAvailable} embedded />
+        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+          <div className="flex min-w-0 flex-col gap-5">
+            <ProfileEditor profile={profile} voiceAvailable={voiceAvailable} embedded />
+            {child ? (
+              <ChildBandCard
+                name={profile.name}
+                view={child.band}
+                birthDate={profile.birthDate ?? null}
+                today={saoPauloDayKey()}
+              />
+            ) : null}
+          </div>
+          <BandHowItWorks />
+        </div>
       </div>
       <RemoveProfileDialog
         name={profile.name}
