@@ -329,6 +329,8 @@ export const parentControls = members.table(
     // Oficinas ao vivo (05/12/2026): microfone e chat da criança, conferidos no servidor da sala.
     liveVoice: boolean('live_voice').notNull().default(true),
     liveChat: boolean('live_chat').notNull().default(true),
+    /** Trilhas por faixa (U2): falas gravadas nos projetos (Cena Viva), desligada por padrão. */
+    recordedVoices: boolean('recorded_voices').notNull().default(false),
     /** Quem gravou por último: a conta do responsável (ou quem fez o suporte). */
     updatedBy: uuid('updated_by').notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),

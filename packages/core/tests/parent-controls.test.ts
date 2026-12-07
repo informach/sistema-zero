@@ -23,6 +23,8 @@ describe('chaves dos pais', () => {
       // Oficinas ao vivo: voz e chat ligados, como antes.
       liveVoice: true,
       liveChat: true,
+      // Trilhas por faixa (U2): as falas gravadas da Cena Viva nascem desligadas.
+      recordedVoices: false,
     })
     expect(Object.isFrozen(DEFAULT_PARENT_CONTROLS)).toBe(true)
   })

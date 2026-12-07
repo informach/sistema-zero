@@ -572,6 +572,8 @@ export const ParentControlsBody = t.Object(
     shareJourneyCompletionsWithSchool: t.Optional(t.Boolean()),
     liveVoice: t.Optional(t.Boolean()),
     liveChat: t.Optional(t.Boolean()),
+    /** Trilhas por faixa (U2): falas gravadas (Cena Viva), desligada por padrão. */
+    recordedVoices: t.Optional(t.Boolean()),
   },
   { additionalProperties: false, minProperties: 1 },
 )

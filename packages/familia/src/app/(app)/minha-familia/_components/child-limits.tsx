@@ -1,5 +1,6 @@
 'use client'
 
+import { AGE_BAND_DEFAULT_CAPABILITIES, AGE_BANDS, type AgeBand } from '@sistemazero/core/age-bands'
 import { type ParentChildSchoolView, parseParentChildSchool } from '@sistemazero/core/institutions'
 import type { ParentControls, ParentControlsPatch } from '@sistemazero/core/parent-controls'
 import { type ChildUsageView, formatUsageDuration } from '@sistemazero/core/usage-time'
@@ -17,6 +18,7 @@ import {
 import { type ReactNode, useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import { SchoolZappyState } from '@/components/familia/school/school-agreements'
+import { bandLabel } from '@/lib/child-band'
 import { schoolTurnsZappyOff, schoolZappyUnconfirmed } from '@/lib/child-school'
 import { ChildConsents } from './child-consents'
 
@@ -32,10 +34,13 @@ export function ChildLimits({
   profileId,
   name,
   readUsage = true,
+  band = null,
 }: {
   profileId: string
   name: string
   readUsage?: boolean
+  /** A faixa do filho (do resumo dos pais): o recado de quando o Zappy chega. */
+  band?: AgeBand | null
 }) {
   return (
     <div className="flex flex-col gap-4">
@@ -44,6 +49,7 @@ export function ChildLimits({
         profileId={profileId}
         name={name}
         readUsage={readUsage}
+        band={band}
       />
       <ChildConsents key={`consents:${profileId}`} profileId={profileId} name={name} />
     </div>
@@ -54,10 +60,12 @@ function ChildControlSettings({
   profileId,
   name,
   readUsage,
+  band,
 }: {
   profileId: string
   name: string
   readUsage: boolean
+  band: AgeBand | null
 }) {
   const [controls, setControls] = useState<ParentControls | null>(null)
   /**
@@ -217,6 +225,9 @@ function ChildControlSettings({
           busy={saving !== null}
           onChange={(on) => void save({ aiChat: on }, 'aiChat')}
         />
+        {zappyArrives(band) ? (
+          <p className="text-muted-foreground text-sm">{zappyArrives(band)}</p>
+        ) : null}
         {/* Lote F: a regra da escola. A escola só desliga; a chave dos pais continua valendo para
             desligar também, nunca para ligar o que a escola desligou. */}
         {school ? (
@@ -292,6 +303,20 @@ function ChildControlSettings({
           on={controls.liveChat}
           busy={saving !== null}
           onChange={(on) => void save({ liveChat: on }, 'liveChat')}
+        />
+      </section>
+
+      <section aria-labelledby="limites-falas" className="flex flex-col gap-3">
+        <h2 id="limites-falas" className="sz-display font-extrabold text-lg">
+          Falas gravadas
+        </h2>
+        <LimitSwitch
+          icon={<Mic className="size-4" aria-hidden="true" />}
+          label={`Deixar ${name} gravar a própria voz nos projetos`}
+          hint={`Na Cena Viva, ${name} pode gravar falas para os personagens. As gravações ficam só no projeto de ${name}. Começa desligada.`}
+          on={controls.recordedVoices}
+          busy={saving !== null}
+          onChange={(on) => void save({ recordedVoices: on }, 'recordedVoices')}
         />
       </section>
 
@@ -386,4 +411,15 @@ function LimitSwitch({
       </span>
     </label>
   )
+}
+
+/**
+ * O recado de quando o Zappy chega (prancha GF-Limites: "Na faixa Explorador o Zappy ainda não
+ * aparece nas ferramentas. Chega na faixa Construtor."), pelas ferramentas padrão de cada faixa.
+ * Na faixa que já tem o Zappy, ou sem faixa, nada.
+ */
+function zappyArrives(band: AgeBand | null): string | null {
+  if (!band || AGE_BAND_DEFAULT_CAPABILITIES[band].includes('ai')) return null
+  const from = AGE_BANDS.find((item) => AGE_BAND_DEFAULT_CAPABILITIES[item].includes('ai'))
+  return `Na faixa ${bandLabel(band)} o Zappy ainda não aparece nas ferramentas.${from ? ` Chega na faixa ${bandLabel(from)}.` : ''}`
 }

@@ -34,6 +34,11 @@ export interface ParentControls {
   readonly liveVoice: boolean
   /** Escrever no chat das oficinas ao vivo. */
   readonly liveChat: boolean
+  /**
+   * Falas gravadas (trilhas por faixa, U2, para a Cena Viva): a criança grava a própria voz nos
+   * projetos. Começa desligada; ligar é escolha da família.
+   */
+  readonly recordedVoices: boolean
 }
 
 export type ParentControlsPatch = Partial<ParentControls>
@@ -48,6 +53,7 @@ export const DEFAULT_PARENT_CONTROLS: ParentControls = Object.freeze({
   shareJourneyCompletionsWithSchool: false,
   liveVoice: true,
   liveChat: true,
+  recordedVoices: false,
 })
 
 /** Faixa do limite por dia, em minutos (de 15 em 15). */
@@ -70,6 +76,7 @@ const BOOLEAN_KEYS = [
   'shareJourneyCompletionsWithSchool',
   'liveVoice',
   'liveChat',
+  'recordedVoices',
 ] as const
 
 export function isParentDailyLimit(value: unknown): value is number | null {

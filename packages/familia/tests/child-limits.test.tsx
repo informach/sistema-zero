@@ -26,6 +26,31 @@ function serve(handler: (url: string, init?: RequestInit) => Response | Promise<
 }
 
 describe('aba Limites', () => {
+  test('falas gravadas (Cena Viva): nasce desligada e liga ao tocar', async () => {
+    const calls = serve((_url, init) =>
+      init?.method === 'PUT'
+        ? Response.json({ controls: { ...DEFAULT_PARENT_CONTROLS, recordedVoices: true } })
+        : Response.json({ controls: DEFAULT_PARENT_CONTROLS }),
+    )
+    render(<ChildLimits profileId={PERFIL} name="Gabriel" readUsage={false} />)
+    const chave = await screen.findByRole('switch', {
+      name: /Deixar Gabriel gravar a própria voz nos projetos/,
+    })
+    expect((chave as HTMLInputElement).checked === false).toBe(true)
+    fireEvent.click(chave)
+    await waitFor(() => expect(calls.some((call) => call.init?.method === 'PUT')).toBe(true))
+    const put = calls.find((call) => call.init?.method === 'PUT')
+    expect(JSON.parse(String(put?.init?.body))).toEqual({ recordedVoices: true })
+  })
+  test('o recado de quando o Zappy chega, pela faixa do filho', async () => {
+    serve(() => Response.json({ controls: DEFAULT_PARENT_CONTROLS }))
+    render(<ChildLimits profileId={PERFIL} name="Gabriel" readUsage={false} band="explorador" />)
+    expect(
+      await screen.findByText(
+        'Na faixa Explorador o Zappy ainda não aparece nas ferramentas. Chega na faixa Construtor.',
+      ),
+    ).toBeTruthy()
+  })
   test('gerenciar limites não busca tempo de uso quando a guarda não permite ler progresso', async () => {
     const calls = serve(() => Response.json({ controls: DEFAULT_PARENT_CONTROLS }))
     render(<ChildLimits profileId={PERFIL} name="Gabriel" readUsage={false} />)

@@ -461,6 +461,7 @@ describe('a regra do Zappy da escola, junto das chaves dos pais', () => {
       shareJourneyCompletionsWithSchool: false,
       liveVoice: true,
       liveChat: true,
+      recordedVoices: false,
       updatedBy: PERFIL,
       updatedAt: clock(),
     })
