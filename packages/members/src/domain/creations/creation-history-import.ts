@@ -51,6 +51,7 @@ export const CREATION_HISTORY_IMPORT_SKIPS = {
   school_origin: 'perfil da escola',
   conflicting_origin: 'origem em conflito no banco',
   same_uuid: 'conta e perfil com o mesmo UUID',
+  native_canonical: 'já grava no canônico (linha nativa de família ou adulto)',
   not_anchored: 'sem a origem creations (lote V3)',
 } as const
 export type CreationHistoryImportSkip = keyof typeof CREATION_HISTORY_IMPORT_SKIPS
@@ -61,6 +62,7 @@ export const CREATION_HISTORY_IMPORT_BLOCKS = {
   item_not_anchored: 'item do manifesto sem âncora',
   identity_changed: 'os fatos do Auth não conferem mais com a classificação',
   objects_pending: 'arquivos ainda sem recibo medido (rode a pré-cópia)',
+  object_mismatch: 'o arquivo medido não confere com a linha V1 (tamanho ou hash)',
   key_unmappable: 'chave V1 fora da régua canônica',
   canonical_conflict: 'linha canônica nativa no mesmo lugar',
   stale_previous_import: 'linha de um corte abortado diferente do V1',
@@ -180,24 +182,42 @@ export const CreationHistoryImportObjectSchema = z.strictObject({
   targetKey: z.string().min(1).max(1024),
   role: z.enum(['main', 'part']),
   codec: z.enum(codecs),
+  /** A linha V1 que referencia o objeto: uma chave reaproveitada ganha outro plano. */
+  rowId: IdentityUuidSchema,
+  revision: z.number().int().min(0),
+  /** Os fatos da linha V1 que o recibo medido tem de bater (quando a linha os guarda). */
+  expectedBytes: z.number().int().min(1).nullable(),
+  expectedGzipSha256: Sha256Schema.nullable(),
   planHash: Sha256Schema,
   closureHash: Sha256Schema,
 })
 export type CreationHistoryImportObject = z.infer<typeof CreationHistoryImportObjectSchema>
 
-export function creationHistoryObjectEntryHash(input: {
-  sourceKey: string
-  targetKey: string
-  role: 'main' | 'part'
-  codec: CreationHistoryImportCodec
-}) {
+export function creationHistoryObjectEntryHash(
+  input: Omit<CreationHistoryImportObject, 'planHash' | 'closureHash'>,
+) {
   return creationCutValueHash('import_object', {
     converter: CREATION_HISTORY_IMPORT_CONVERTER,
     sourceKey: input.sourceKey,
     targetKey: input.targetKey,
     role: input.role,
     codec: input.codec,
+    rowId: input.rowId,
+    revision: input.revision,
+    expectedBytes: input.expectedBytes,
+    expectedGzipSha256: input.expectedGzipSha256,
   })
+}
+
+/** O recibo medido confere com os fatos da linha V1 (tamanho e, quando há, o hash do gzip). */
+export function creationHistoryReceiptMatchesRow(
+  entry: CreationHistoryImportObject,
+  receipt: CreationCutObjectReceipt,
+) {
+  return (
+    (entry.expectedBytes === null || receipt.sourceBytes === entry.expectedBytes) &&
+    (entry.expectedGzipSha256 === null || receipt.sourceGzipSha256 === entry.expectedGzipSha256)
+  )
 }
 export function creationHistoryObjectPlanHash(objects: readonly CreationHistoryImportObject[]) {
   return creationCutValueHash(
@@ -227,7 +247,10 @@ export class CreationHistoryObjectMismatchError extends DomainError {
 
 /** Recibo só para bytes idênticos: o mesmo gzip, o mesmo JSON e o mesmo tamanho dos dois lados. */
 export function creationHistoryReceiptFromMeasurement(
-  entry: CreationHistoryImportObject,
+  entry: Pick<
+    CreationHistoryImportObject,
+    'sourceKey' | 'targetKey' | 'codec' | 'planHash' | 'closureHash'
+  >,
   input: CreationHistoryObjectMeasurement,
   measuredAt: string,
 ): CreationCutObjectReceipt {
@@ -281,6 +304,10 @@ export interface CreationSourceUnfreezeRecord {
   actorId: string
   actorSessionId: string
   abortedCuts: string[]
+  /** As linhas canônicas que os cortes abortados importaram e a volta apagou, por tabela. */
+  purged: Record<string, number>
+  /** O hash das linhas apagadas (tabela, chave da linha e hash da linha). */
+  purgedHash: string
   createdAt: string
 }
 export const creationSourceUnfreezeRecordHash = (record: CreationSourceUnfreezeRecord) =>

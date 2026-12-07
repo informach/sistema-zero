@@ -12,6 +12,7 @@ import {
   creationHistoryAutoAttestation,
   creationHistoryImportNonce,
   creationHistoryReceiptFromMeasurement,
+  creationHistoryReceiptMatchesRow,
   creationHistoryReceiptsRoot,
 } from '../../src/domain/creations/creation-history-import'
 import {
@@ -19,7 +20,6 @@ import {
   canonicalImportObjectKey,
   creationRowImportObjects,
   planCreationHistoryKeyImport,
-  rewriteCreationHistoryKeys,
 } from '../../src/infrastructure/persistence/drizzle/creation-history-import-conversion'
 
 const kid = randomUUID(),
@@ -94,22 +94,6 @@ describe('virada, lote V4: as chaves V1 viram as canônicas pelas funções fixa
       blocked(() => canonicalImportObjectKey(adultTarget, `creations/${adult}/molda/m/1.json.gz`)),
     ).toBe('key_unmappable')
   })
-
-  test('o JSON com chaves V1 é reescrito; o resto do valor fica igual', () => {
-    const v1 = `creations/${kid}/pinta/d/units/${randomUUID()}/1.sealed.gz`
-    expect(
-      rewriteCreationHistoryKeys(kidTarget, {
-        receipt: { storageRef: v1, list: [v1, 'texto', 7, null] },
-        other: 'creations-nao-e-chave',
-      }),
-    ).toEqual({
-      receipt: {
-        storageRef: canonicalCreationObjectKey(kidTarget.identity, v1),
-        list: [canonicalCreationObjectKey(kidTarget.identity, v1), 'texto', 7, null],
-      },
-      other: 'creations-nao-e-chave',
-    })
-  })
 })
 
 describe('virada, lote V4: o plano de uma chave', () => {
@@ -124,6 +108,7 @@ describe('virada, lote V4: o plano de uma chave', () => {
     last_reserved_revision: 3,
     storage_ref: `creations/${kid}/molda/m/2.json.gz`,
     parts: [{ hash: hash(9), bytes: 10, rev: 1 }],
+    bytes: 60,
     pending_revision: 3,
     pending_bytes: 44,
     palette_write_receipt: null,
@@ -143,6 +128,11 @@ describe('virada, lote V4: o plano de uma chave', () => {
       ['part', 'molda', `creations/${kid}/molda/m/parts/${hash(9)}.1.gz`],
     ])
     expect(new Set(plan.objects.map((entry) => entry.closureHash)).size).toBe(1)
+    // Os fatos da linha: o principal tem os bytes da linha menos os da parte.
+    expect(plan.objects.map((entry) => [entry.expectedBytes, entry.revision])).toEqual([
+      [50, 2],
+      [10, 2],
+    ])
     const conversion = plan.rows[0]
     expect(conversion?.table).toBe('learning_creations')
     for (const column of CREATION_IN_FLIGHT_COLUMNS) expect(conversion?.set[column]).toBeNull()
@@ -151,6 +141,44 @@ describe('virada, lote V4: o plano de uma chave', () => {
     )
     expect(conversion?.set).not.toHaveProperty('last_reserved_revision')
     expect(conversion?.inFlight).toMatchObject({ pendingRevision: 3, pendingBytes: 44 })
+    // O JSON é copiado como está: nenhuma coluna JSON entra nas trocas (só a reserva em voo).
+    expect(Object.keys(conversion?.set ?? {}).sort()).toEqual(
+      ['storage_ref', ...CREATION_IN_FLIGHT_COLUMNS].sort(),
+    )
+    expect(conversion?.rewrites).toEqual([])
+  })
+
+  test('a chave reaproveitada por outra linha (outro id) tem outro plano por objeto', () => {
+    const first = planCreationHistoryKeyImport({
+      key: key(),
+      target: kidTarget,
+      rows: [{ source: 'creations', row: row(), digest: 'a'.repeat(64) }],
+    })
+    const reused = planCreationHistoryKeyImport({
+      key: key(),
+      target: kidTarget,
+      rows: [{ source: 'creations', row: row(), digest: 'a'.repeat(64) }],
+    })
+    expect(reused.objects.map((entry) => entry.targetKey)).toEqual(
+      first.objects.map((entry) => entry.targetKey),
+    )
+    for (const [index, entry] of reused.objects.entries())
+      expect(entry.planHash).not.toBe(first.objects[index]?.planHash)
+  })
+
+  test('o recibo do Estúdio selado e as partes seladas dão o hash do gzip esperado', () => {
+    const nonce = randomUUID()
+    const [main, sealedPart] = creationRowImportObjects(
+      kidTarget,
+      row({
+        tool: 'studio',
+        storage_ref: `creations/${kid}/studio/m/seals/${nonce}/sealed/project.gz`,
+        parts: [{ protocol: 'p', hash: hash(7), bytes: 30, nonce, gzipSha256: hash(8) }],
+        studio_seal_receipt: { gzipSha256: hash(6), manifestBytes: 21 },
+      }),
+    )
+    expect([main?.expectedBytes, main?.expectedGzipSha256]).toEqual([21, hash(6)])
+    expect([sealedPart?.expectedBytes, sealedPart?.expectedGzipSha256]).toEqual([30, hash(8)])
   })
 
   test('mesmo V1, mesmo plano; outra linha V1, outros hashes', () => {
@@ -338,6 +366,10 @@ describe('virada, lote V4: recibos dos bytes', () => {
     targetKey: canonicalCreationObjectKey(kidTarget.identity, `creations/${kid}/molda/m/2.json.gz`),
     role: 'main' as const,
     codec: 'molda' as const,
+    rowId: randomUUID(),
+    revision: 2,
+    expectedBytes: 10,
+    expectedGzipSha256: hash(3),
     planHash: hash(1),
     closureHash: hash(2),
   }
@@ -390,5 +422,17 @@ describe('virada, lote V4: recibos dos bytes', () => {
       creationHistoryReceiptsRoot([other, receipt]),
     )
     expect(CREATION_HISTORY_RETIREMENT_PLAN_HASH).toMatch(/^[0-9a-f]{64}$/)
+    // O recibo confere com os fatos da linha V1: tamanho e hash do gzip.
+    expect(creationHistoryReceiptMatchesRow(entry, receipt)).toBe(true)
+    expect(creationHistoryReceiptMatchesRow({ ...entry, expectedBytes: 11 }, receipt)).toBe(false)
+    expect(
+      creationHistoryReceiptMatchesRow({ ...entry, expectedGzipSha256: hash(9) }, receipt),
+    ).toBe(false)
+    expect(
+      creationHistoryReceiptMatchesRow(
+        { ...entry, expectedBytes: null, expectedGzipSha256: null },
+        receipt,
+      ),
+    ).toBe(true)
   })
 })

@@ -1,6 +1,6 @@
 {
-  "id": "9b26288c-b1e8-443b-b534-09ddb537c07a",
-  "prevId": "0045dcdb-f84b-4dd7-b7f5-f86adac7f11f",
+  "id": "15cf55d6-2b0a-405b-8838-d335ea28c1a9",
+  "prevId": "ef19268b-1450-47e9-90ae-4b34bbd30434",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -10938,15 +10938,17 @@
           "name": "creation_history_precopies_pk",
           "columns": [
             "source_key_hash",
-            "target_key_hash"
+            "target_key_hash",
+            "plan_hash"
           ]
         }
       },
       "uniqueConstraints": {
-        "creation_history_precopies_target_uq": {
-          "name": "creation_history_precopies_target_uq",
+        "creation_history_precopies_target_plan_uq": {
+          "name": "creation_history_precopies_target_plan_uq",
           "columns": [
-            "target_storage_key"
+            "target_storage_key",
+            "plan_hash"
           ],
           "nullsNotDistinct": false
         }

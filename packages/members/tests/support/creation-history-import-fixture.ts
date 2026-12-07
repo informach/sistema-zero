@@ -14,8 +14,11 @@ export function fakeUgcStorage() {
   const objects = new Map<string, Uint8Array>()
   return {
     objects,
+    /** Grava o gzip do JSON e devolve o tamanho e o sha256 (os fatos que a linha V1 guarda). */
     put(key: string, value: unknown) {
-      objects.set(key, new Uint8Array(gzipSync(Buffer.from(JSON.stringify(value)))))
+      const bytes = new Uint8Array(gzipSync(Buffer.from(JSON.stringify(value))))
+      objects.set(key, bytes)
+      return { bytes: bytes.byteLength, sha256: createHash('sha256').update(bytes).digest('hex') }
     },
     sha(key: string) {
       const bytes = objects.get(key)
@@ -34,7 +37,8 @@ export async function drainCreationPrecopies(
 ) {
   let after: string | null = null,
     measured = 0,
-    missing = 0
+    missing = 0,
+    conflicts = 0
   while (true) {
     const page = await imports.claimPrecopies({ after, limit: 100 })
     if (!page.length) break
@@ -44,7 +48,13 @@ export async function drainCreationPrecopies(
         missing++
         continue
       }
-      storage.objects.set(entry.targetKey, new Uint8Array(source))
+      // Como o trabalhador do member-shell: nunca sobrescreve um destino com bytes diferentes.
+      const existing = storage.objects.get(entry.targetKey)
+      if (existing && Buffer.compare(Buffer.from(existing), Buffer.from(source)) !== 0) {
+        conflicts++
+        continue
+      }
+      if (!existing) storage.objects.set(entry.targetKey, new Uint8Array(source))
       const target = storage.objects.get(entry.targetKey) ?? new Uint8Array()
       const sourceJson = gunzipSync(source),
         targetJson = gunzipSync(target)
@@ -52,6 +62,7 @@ export async function drainCreationPrecopies(
       await imports.measurePrecopy({
         sourceKeyHash: entry.sourceKeyHash,
         targetKeyHash: entry.targetKeyHash,
+        planHash: entry.planHash,
         measurement: {
           sourceGzipSha256: sha256(source),
           targetGzipSha256: sha256(target),
@@ -64,9 +75,9 @@ export async function drainCreationPrecopies(
       measured++
     }
     const last = page.at(-1)
-    after = last ? `${last.sourceKeyHash}:${last.targetKeyHash}` : null
+    after = last ? `${last.sourceKeyHash}:${last.targetKeyHash}:${last.planHash}` : null
   }
-  return { measured, missing }
+  return { measured, missing, conflicts }
 }
 
 export interface V1CreationSeed {

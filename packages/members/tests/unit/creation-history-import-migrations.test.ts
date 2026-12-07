@@ -91,6 +91,37 @@ describe('virada, lote V4: migrations da importação (0296 e 0297)', () => {
       ).toBe(true)
   })
 
+  test('0297: as cercas da cabeça selada e da paleta são a 0290 mais o bloco da volta ao legado', () => {
+    const fences = statements('0290_creation_subject_erasure_fences')
+    const parts = statements('0297_creation_history_import_guards')
+    // Tira o bloco novo (do comentário `0297 creation_history_unfreeze` até `-- /0297`).
+    const strip = (text: string | undefined) => {
+      if (!text) return null
+      const start = text.indexOf('  -- 0297 creation_history_unfreeze:'),
+        end = text.indexOf('-- /0297', start)
+      return start < 0 || end < 0 ? null : text.slice(0, start) + text.slice(end + 9)
+    }
+    for (const name of ['pinta_palette_generation_fence', 'studio_sealed_head_fence']) {
+      const head = `CREATE OR REPLACE FUNCTION members.${name}()`
+      const before = fences.find((part) => part.startsWith(head)),
+        after = parts.find((part) => part.startsWith(head))
+      expect(strip(after)).toBe(before ?? '')
+      // A coluna da proveniência só é lida na tabela canônica.
+      expect(after).toContain("IF TG_OP = 'DELETE' AND native_store THEN")
+    }
+    const precopy = parts.find((part) =>
+      part.startsWith('CREATE FUNCTION members.guard_creation_history_precopy_row()'),
+    )
+    expect(precopy).toContain("NEW.state<>'planned'")
+    expect(
+      parts.some((part) =>
+        part.startsWith(
+          'CREATE CONSTRAINT TRIGGER creation_source_unfreezes_with_control AFTER INSERT ON members.creation_source_unfreezes',
+        ),
+      ),
+    ).toBe(true)
+  })
+
   test('o VALIDATE não entra neste lote: nenhuma migration valida a proveniência', () => {
     // O drizzle-kit roda as pendentes numa transação só e seguraria as travas das duas
     // migrations juntas; o VALIDATE vai num lote posterior, depois da 0296 e da 0297 no ar.

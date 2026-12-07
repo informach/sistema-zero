@@ -33,6 +33,7 @@ import {
   CreationHistoryImportBlockedError,
   type CreationHistoryImportObject,
   type CreationHistoryImportSkip,
+  type CreationHistoryImportTable,
   type CreationHistoryObjectMeasurement,
   CreationHistoryObjectMeasurementSchema,
   CreationHistoryObjectMismatchError,
@@ -42,6 +43,7 @@ import {
   CreationSourceUnfreezeSchema,
   creationHistoryReceiptFromMeasurement,
   creationHistoryReceiptHash,
+  creationHistoryReceiptMatchesRow,
   creationHistoryReceiptsRoot,
   creationSourceUnfreezeRecordHash,
 } from '../../../domain/creations/creation-history-import'
@@ -101,6 +103,7 @@ import {
   readCreationCut,
   readCreationCutOperation,
 } from './creation-source-cut-records'
+import { readCreationCutSnapshots } from './creation-source-cut-snapshots'
 import { creationAnchoringSelectionSql } from './creation-subject-anchoring'
 import type { Database } from './db'
 import { learningSubjectCoordinates } from './learning-subject-coordinates'
@@ -180,31 +183,79 @@ async function subjectSkipOn(
   subject: LearningSubject,
   beforeSql: () => Promise<void>,
 ): Promise<CreationHistoryImportSkip | null> {
+  await beforeSql()
+  const [row] = await tx.execute<Row>(subjectFlagsSql(subject))
+  return skipOfFlags(row)
+}
+
+/** A primeira regra que vale, na ordem da seleção do lote V3, mais as do lote V4. */
+function skipOfFlags(row: Row | undefined): CreationHistoryImportSkip | null {
+  if (row?.fenced === true || row?.creator_fenced === true) return 'fenced'
+  if (row?.erased === true) return 'erased'
+  if (row?.school_origin === true) return 'school_origin'
+  if (row?.conflicting === true) return 'conflicting_origin'
+  if (row?.same_uuid === true) return 'same_uuid'
+  if (row?.native_canonical === true) return 'native_canonical'
+  if (row?.creations_origin !== true) return 'not_anchored'
+  return null
+}
+
+/**
+ * Os fatos de pulo de UM sujeito (só banco): a cerca do perfil, da conta adulta e, no perfil, a da
+ * conta criadora (exclusão da conta ou remoção adulta); o apagamento registrado; a origem escola;
+ * a origem em conflito (outra conta nas linhas V1, na âncora, na linha canônica ou na Jornada); o
+ * mesmo UUID nos dois públicos; e linha canônica nativa de família ou adulto (o sujeito já grava
+ * no canônico, como o perfil ligado à escola).
+ */
+function subjectFlagsSql(subject: LearningSubject) {
   const id = subjectIdOf(subject),
     kind = subject.kind,
+    audience = audienceOf(kind),
     other = kind === 'adult_account' ? 'kids' : 'adult'
-  const otherAudience = sql.join(
-    Object.values(CREATION_HISTORY_V1_TABLES).map(
+  const v1 = (aud: string) =>
+    sql.join(
+      Object.values(CREATION_HISTORY_V1_TABLES).map(
+        (table) =>
+          sql`select account_id from members.${sql.identifier(table)} v where v.user_id=${id}::uuid and v.audience=${aud}`,
+      ),
+      sql` union all `,
+    )
+  const native = sql.join(
+    Object.values(CREATION_HISTORY_CANONICAL_TABLES).map(
       (table) =>
-        sql`exists(select 1 from members.${sql.identifier(table)} v where v.user_id=${id}::uuid and v.audience=${other})`,
+        sql`exists(select 1 from members.${sql.identifier(table)} c where c.subject_kind=${kind} and c.subject_id=${id}::uuid and c.provenance='native_intent' and c.creator_account_snapshot_id is not null)`,
     ),
     sql` or `,
   )
-  await beforeSql()
-  const [row] = await tx.execute<Row>(sql`select
-    ${kind === 'learner_profile' ? sql`members.learner_profile_creations_closed(${id}::uuid)` : adultNamespaceClosed(sql`${id}::uuid`)} as fenced,
+  return sql`with origins as (select distinct account_id from (${v1(audience)}) o),
+    generation as (select creator_account_snapshot_id as creator from members.creation_subject_generations
+      where subject_kind=${kind} and subject_id=${id}::uuid),
+    creator as (select coalesce((select creator from generation),(select min(account_id::text)::uuid from origins)) as id)
+    select
+    ${kind === 'learner_profile' ? sql`(members.learner_profile_creations_closed(${id}::uuid))` : adultNamespaceClosed(sql`${id}::uuid`)} as fenced,
+    ${kind === 'learner_profile' ? sql`coalesce((select ${adultNamespaceClosed(sql`k.id`)} from creator k where k.id is not null),false)` : sql`false`} as creator_fenced,
     exists(select 1 from members.creation_subject_erasures e where e.subject_kind=${kind} and e.subject_id=${id}::uuid) as erased,
     (${kind}='learner_profile' and (exists(select 1 from members.creation_profile_origins po where po.profile_id=${id}::uuid and po.origin='institutional')
       or exists(select 1 from members.canonical_learner_profiles cp where cp.profile_id=${id}::uuid and cp.creator_account_snapshot_id is null)
-      or exists(select 1 from members.creation_subject_generations g where g.subject_kind=${kind} and g.subject_id=${id}::uuid and g.creator_account_snapshot_id is null))) as school_origin,
-    (${otherAudience}) as same_uuid,
-    exists(select 1 from members.subject_domain_origins d where d.subject_kind=${kind} and d.subject_id=${id}::uuid and d.domain='creations') as creations_origin`)
-  if (row?.fenced === true) return 'fenced'
-  if (row?.erased === true) return 'erased'
-  if (row?.school_origin === true) return 'school_origin'
-  if (row?.same_uuid === true) return 'same_uuid'
-  if (row?.creations_origin !== true) return 'not_anchored'
-  return null
+      or exists(select 1 from generation g where g.creator is null))) as school_origin,
+    ((select count(*) from origins)>1
+      or (${kind}='adult_account' and exists(select 1 from origins o where o.account_id<>${id}::uuid))
+      or exists(select 1 from generation g, origins o where g.creator is distinct from o.account_id)
+      or exists(select 1 from members.canonical_learner_profiles cp, origins o where ${kind}='learner_profile'
+        and cp.profile_id=${id}::uuid and cp.creator_account_snapshot_id is distinct from o.account_id)
+      or exists(select 1 from members.kids_journey_earned kj, origins o where ${kind}='learner_profile'
+        and kj.user_id=${id}::uuid and kj.account_id is distinct from o.account_id)) as conflicting,
+    exists(${v1(other)}) as same_uuid,
+    (${native}) as native_canonical,
+    exists(select 1 from members.subject_domain_origins d where d.subject_kind=${kind} and d.subject_id=${id}::uuid and d.domain='creations') as creations_origin`
+}
+
+/** A linha `p` da pré-cópia é de um sujeito cercado (ou com a conta criadora encerrada) ou apagado. */
+function precopySubjectClosedSql() {
+  return sql`(case when p.subject_kind='learner_profile'
+      then members.learner_profile_creations_closed(p.subject_id) or ${adultNamespaceClosed(sql.raw('p.creator_account_snapshot_id'))}
+      else ${adultNamespaceClosed(sql.raw('p.subject_id'))} end
+    or exists(select 1 from members.creation_subject_erasures e where e.subject_kind=p.subject_kind and e.subject_id=p.subject_id))`
 }
 
 /** O sujeito da decisão continua com os mesmos fatos do Auth (o arquivado vale; nada vem da audiência). */
@@ -398,6 +449,22 @@ export class DrizzleCreationHistoryImportRepository implements CreationHistoryIm
             join ${creationSourceControls} s on s.id='creations' and s.operation_id=c.freeze_operation_id
             where c.state<>'aborted' limit 1) as open_cut`)
         const rows = await tx.execute<Row>(creationAnchoringSelectionSql())
+        // A régua da seleção do lote V3 e, para quem ela não pula, a mesma conferência da admissão
+        // (`subjectFlagsSql`: a cerca da conta criadora e a linha canônica nativa também pulam).
+        const subjects: CreationImportSelection['subjects'] = []
+        for (const row of rows) {
+          const id = String(row.subject_id)
+          const subject: LearningSubject =
+            row.kind === 'adult_account'
+              ? { kind: 'adult_account', accountId: id }
+              : { kind: 'learner_profile', profileId: id }
+          let skip = skipOfFlags(row)
+          if (!skip) {
+            const [flags] = await tx.execute<Row>(subjectFlagsSql(subject))
+            skip = skipOfFlags(flags)
+          }
+          subjects.push({ subject, skip })
+        }
         const mode = meta?.mode
         const openCut = meta?.open_cut as { id: string; revision: number; state: string } | null
         return {
@@ -407,28 +474,7 @@ export class DrizzleCreationHistoryImportRepository implements CreationHistoryIm
           sourceMode: mode === 'legacy' || mode === 'frozen' || mode === 'canonical' ? mode : null,
           freezeOperationId: typeof meta?.freeze === 'string' ? meta.freeze : null,
           openCut: openCut ?? null,
-          subjects: Array.from(rows).map((row) => {
-            const id = String(row.subject_id)
-            const subject: LearningSubject =
-              row.kind === 'adult_account'
-                ? { kind: 'adult_account', accountId: id }
-                : { kind: 'learner_profile', profileId: id }
-            const skip: CreationHistoryImportSkip | null =
-              row.fenced === true
-                ? 'fenced'
-                : row.erased === true
-                  ? 'erased'
-                  : row.school_origin === true
-                    ? 'school_origin'
-                    : row.conflicting === true
-                      ? 'conflicting_origin'
-                      : row.same_uuid === true
-                        ? 'same_uuid'
-                        : row.creations_origin !== true
-                          ? 'not_anchored'
-                          : null
-            return { subject, skip }
-          }),
+          subjects,
         }
       },
       { isolationLevel: 'repeatable read', accessMode: 'read only' },
@@ -473,19 +519,11 @@ export class DrizzleCreationHistoryImportRepository implements CreationHistoryIm
             )})`,
         )
         const byKey = new Map(
-          Array.from(summaries).map(
-            (row) =>
-              [
-                `${row.plan}
-${row.key}`,
-                row.summary,
-              ] as const,
-          ),
+          Array.from(summaries).map((row) => [`${row.plan}\n${row.key}`, row.summary] as const),
         )
         return checked.map((item) => {
           const summary = CreationHistorySummarySchema.safeParse(
-            byKey.get(`${item.planId}
-${item.snapshot.keyHash}`),
+            byKey.get(`${item.planId}\n${item.snapshot.keyHash}`),
           )
           if (!summary.success || summary.data.sourceHash !== item.snapshot.sourceHash)
             throw new CreationCutConflictError()
@@ -497,6 +535,47 @@ ${item.snapshot.keyHash}`),
             snapshot: item.snapshot,
             origins: [...summary.data.origins],
             originCount: summary.data.originCount,
+          }
+        })
+      },
+    )
+  }
+
+  /**
+   * O retrato que um reconcile gravaria agora, só lendo: muda quando a decisão, o vínculo ou a
+   * âncora apareceram depois da captura (ou um reconcile caiu no meio). Nunca grava nada.
+   */
+  recomputeCutItems(
+    authority: CreationHistoryAuthorityInput,
+    cutId: string,
+    items: readonly CreationCutItemView[],
+  ): Promise<{ keyHash: string; changed: boolean }[]> {
+    IdentityUuidSchema.parse(cutId)
+    if (!items.length) return Promise.resolve([])
+    if (items.length > 200) throw new CreationCutConflictError()
+    return withCreationHistoryAuthority(
+      this.db,
+      authority,
+      this.clock,
+      false,
+      async (tx, current) => {
+        await current.beforeSql(tx)
+        const summaries = await readCreationHistoryKeys(
+          tx,
+          items.map((item) => item.key),
+        )
+        const fresh = await readCreationCutSnapshots(tx, current, summaries)
+        const byKey = new Map(fresh.map((snapshot) => [snapshot.keyHash, snapshot]))
+        return items.map((item) => {
+          const now = byKey.get(item.keyHash)
+          return {
+            keyHash: item.keyHash,
+            changed:
+              !now ||
+              now.sourceHash !== item.snapshot.sourceHash ||
+              now.summaryHash !== item.snapshot.summaryHash ||
+              creationCutValueHash('classification', now.classification) !==
+                creationCutValueHash('classification', item.snapshot.classification),
           }
         })
       },
@@ -569,19 +648,25 @@ ${item.snapshot.keyHash}`),
         result.objects = entries.length
         if (!entries.length) return result
         await before()
-        const existing = await tx.execute<{ target: string; state: string }>(
-          sql`select target_storage_key as target, state from ${creationHistoryPrecopies}
+        const existing = await tx.execute<{ target: string; plan: string; state: string }>(
+          sql`select target_storage_key as target, plan_hash as plan, state from ${creationHistoryPrecopies}
             where target_key_hash in (${sql.join(
               entries.map((entry) => sql`${sha256Hex(entry.targetKey)}`),
               sql`,`,
             )})`,
         )
-        const known = new Map(Array.from(existing).map((row) => [row.target, row.state]))
-        for (const state of known.values()) {
+        // Uma entrada por (destino, plano): uma chave reaproveitada ganha entrada nova, nunca
+        // sobrescreve o recibo da antiga.
+        const known = new Map(
+          Array.from(existing).map((row) => [`${row.target}\n${row.plan}`, row.state]),
+        )
+        const fresh = entries.filter((entry) => {
+          const state = known.get(`${entry.targetKey}\n${entry.planHash}`)
+          if (state === undefined) return true
           result.alreadyPlanned++
           if (state === 'measured') result.measured++
-        }
-        const fresh = entries.filter((entry) => !known.has(entry.targetKey))
+          return false
+        })
         if (!input.apply || !fresh.length) {
           result.planned = input.apply ? 0 : fresh.length
           return result
@@ -630,25 +715,30 @@ ${item.snapshot.keyHash}`),
       after = input.after
         ? z
             .string()
-            .regex(/^[0-9a-f]{64}:[0-9a-f]{64}$/)
+            .regex(/^[0-9a-f]{64}:[0-9a-f]{64}:[0-9a-f]{64}$/)
             .parse(input.after)
         : null
-    const [sourceAfter, targetAfter] = after ? after.split(':') : ['', '']
+    const [sourceAfter, targetAfter, planAfter] = after ? after.split(':') : ['', '', '']
+    // Sujeito cercado ou apagado não ganha cópia nova: o apagamento retira as pastas dele.
     const rows = await this.db.execute<{
       source_key_hash: string
       target_key_hash: string
+      plan_hash: string
       source_storage_key: string
       target_storage_key: string
       tool: string
       role: 'main' | 'part'
       codec: string
-    }>(sql`select source_key_hash,target_key_hash,source_storage_key,target_storage_key,tool::text as tool,role,codec
-      from ${creationHistoryPrecopies} where state='planned'
-        and (source_key_hash,target_key_hash) > (${sourceAfter},${targetAfter})
-      order by source_key_hash,target_key_hash limit ${limit}`)
+    }>(sql`select p.source_key_hash,p.target_key_hash,p.plan_hash,p.source_storage_key,p.target_storage_key,
+        p.tool::text as tool,p.role,p.codec
+      from ${creationHistoryPrecopies} p where p.state='planned'
+        and (p.source_key_hash,p.target_key_hash,p.plan_hash) > (${sourceAfter},${targetAfter},${planAfter})
+        and not ${precopySubjectClosedSql()}
+      order by p.source_key_hash,p.target_key_hash,p.plan_hash limit ${limit}`)
     return Array.from(rows).map((row) => ({
       sourceKeyHash: row.source_key_hash,
       targetKeyHash: row.target_key_hash,
+      planHash: row.plan_hash,
       sourceKey: row.source_storage_key,
       targetKey: row.target_storage_key,
       tool: row.tool,
@@ -661,16 +751,13 @@ ${item.snapshot.keyHash}`),
   measurePrecopy(input: {
     sourceKeyHash: string
     targetKeyHash: string
+    planHash: string
     measurement: CreationHistoryObjectMeasurement
   }): Promise<{ state: 'measured' | 'replayed' }> {
-    const sourceKeyHash = z
-        .string()
-        .regex(/^[0-9a-f]{64}$/)
-        .parse(input.sourceKeyHash),
-      targetKeyHash = z
-        .string()
-        .regex(/^[0-9a-f]{64}$/)
-        .parse(input.targetKeyHash),
+    const hash = z.string().regex(/^[0-9a-f]{64}$/)
+    const sourceKeyHash = hash.parse(input.sourceKeyHash),
+      targetKeyHash = hash.parse(input.targetKeyHash),
+      planHash = hash.parse(input.planHash),
       measurement = CreationHistoryObjectMeasurementSchema.parse(input.measurement)
     return this.db.transaction(async (tx) => {
       const [row] = await tx
@@ -680,14 +767,21 @@ ${item.snapshot.keyHash}`),
           and(
             eq(creationHistoryPrecopies.sourceKeyHash, sourceKeyHash),
             eq(creationHistoryPrecopies.targetKeyHash, targetKeyHash),
+            eq(creationHistoryPrecopies.planHash, planHash),
           ),
         )
         .for('update')
+      const [closed] = row
+        ? await tx.execute<{ closed: boolean }>(
+            sql`select ${precopySubjectClosedSql()} as closed from ${creationHistoryPrecopies} p
+              where p.source_key_hash=${sourceKeyHash} and p.target_key_hash=${targetKeyHash} and p.plan_hash=${planHash}`,
+          )
+        : []
+      if (closed?.closed === true) throw new CreationHistoryImportBlockedError('subject_skipped')
       if (!row) throw new CreationHistoryConflictError()
-      const entry: CreationHistoryImportObject = {
+      const entry = {
         sourceKey: row.sourceStorageKey,
         targetKey: row.targetStorageKey,
-        role: row.role,
         codec: row.codec,
         planHash: row.planHash,
         closureHash: row.closureHash,
@@ -719,6 +813,7 @@ ${item.snapshot.keyHash}`),
           and(
             eq(creationHistoryPrecopies.sourceKeyHash, sourceKeyHash),
             eq(creationHistoryPrecopies.targetKeyHash, targetKeyHash),
+            eq(creationHistoryPrecopies.planHash, planHash),
             eq(creationHistoryPrecopies.state, 'planned'),
           ),
         )
@@ -766,7 +861,7 @@ ${item.snapshot.keyHash}`),
           }
         }
         const missing = await this.missingPrecopies(tx, current, evaluation.plan.objects)
-        if (missing) return { state: 'blocked', reason: 'objects_pending' }
+        if (missing) return { state: 'blocked', reason: missing }
         return {
           state: 'ready',
           admission: {
@@ -832,6 +927,9 @@ ${item.snapshot.keyHash}`),
         const receipts = plan.objects.map((entry) => {
           const precopy = precopies.get(`${entry.targetKey}\n${entry.planHash}`)
           if (!precopy) throw new CreationHistoryImportBlockedError('objects_pending')
+          // O recibo medido tem de bater com os fatos da linha V1 (tamanho, hash do gzip).
+          if (!creationHistoryReceiptMatchesRow(entry, precopy))
+            throw new CreationHistoryImportBlockedError('object_mismatch')
           return { entry, receipt: admissionReceipt(entry, precopy) }
         })
         const view = this.nextView(
@@ -948,6 +1046,7 @@ ${item.snapshot.keyHash}`),
                     receipt.codec === entry.codec &&
                     receipt.conversionPlanHash === entry.planHash &&
                     receipt.closureHash === entry.closureHash &&
+                    creationHistoryReceiptMatchesRow(entry, receipt) &&
                     receipt.sourceGzipSha256 === receipt.targetGzipSha256 &&
                     receipt.sourceJsonSha256 === receipt.targetJsonSha256 &&
                     receipt.sourceBytes === receipt.targetBytes,
@@ -1110,7 +1209,11 @@ ${item.snapshot.keyHash}`),
             creationSourceUnfreezeRecordHash(previous.record) !== previous.recordHash
           )
             throw new CreationHistoryConflictError()
-          return { state: 'replayed' as const, abortedCuts: previous.record.abortedCuts.length }
+          return {
+            state: 'replayed' as const,
+            abortedCuts: previous.record.abortedCuts.length,
+            purged: previous.record.purged,
+          }
         }
         await lockCreationSource(tx, current, 'exclusive')
         const source = await readCreationSourceState(tx, current, 'update')
@@ -1127,12 +1230,40 @@ ${item.snapshot.keyHash}`),
           throw new CreationSourceUnfreezeRefusedError(
             'Há um corte deste freeze que não foi abortado. Aborte o corte antes de voltar ao legado.',
           )
+        // O canônico volta ao estado de antes da importação: as linhas que os cortes abortados
+        // deste freeze gravaram (pela admissão), só se nenhuma mudou depois da importação.
+        const admissions = sql`(select o.id from ${operations} o join ${cuts} k on k.id=o.cut_id
+          where k.freeze_operation_id=${command.freezeOperationId}::uuid and o.kind='import_admission')`
+        const purged: Record<string, number> = {},
+          fingerprints: string[] = []
+        let changed = 0
+        for (const table of PURGE_ORDER) {
+          await current.beforeSql(tx)
+          const rows = await tx.execute<{ key: string; digest: string; kept: boolean }>(
+            sql`select ${purgeRowKey(table)} as key, ${digestOf('c')} as digest,
+              exists(select 1 from ${creationHistoryImportRows} r where r.target_table=${table}
+                and r.row_key=${purgeRowKey(table)} and r.target_digest=${digestOf('c')}) as kept
+              from members.${sql.identifier(table)} c
+              where c.provenance='history_import' and c.import_admission_id in ${admissions}`,
+          )
+          for (const row of rows) {
+            if (!row.kept) changed++
+            fingerprints.push(`${table}:${row.key}:${row.digest}`)
+          }
+          if (rows.length) purged[table] = rows.length
+        }
+        if (changed)
+          throw new CreationSourceUnfreezeRefusedError(
+            'Uma linha importada mudou depois da importação: voltar ao legado perderia esse trabalho. Nada foi feito.',
+          )
         const record: CreationSourceUnfreezeRecord = {
           version: 'creation-source-unfreeze-v1',
           command,
           actorId: current.audit.actorId,
           actorSessionId: current.audit.actorSessionId,
           abortedCuts: open.map((cut) => cut.id).sort(),
+          purged,
+          purgedHash: creationCutValueHash('unfreeze_purge', fingerprints.sort()),
           createdAt: creationHistoryAuditInstant(at),
         }
         await current.beforeSql(tx)
@@ -1148,13 +1279,30 @@ ${item.snapshot.keyHash}`),
           recordHash: creationSourceUnfreezeRecordHash(record),
           createdAt: record.createdAt,
         })
+        // As cercas da 0220/0290 reconhecem o gravador verificado no DELETE das criações; a cabeça
+        // selada e a geração da paleta aceitam o DELETE só com a volta gravada nesta transação (0297).
+        await current.beforeSql(tx)
+        await tx.execute(sql`select set_config('members.studio_sealed_writer','studio-sealed-v1',true),
+          set_config('members.pinta_palette_writer','palette-cas-v1',true),
+          set_config('members.pinta_graph_writer','unit-v1',true)`)
+        for (const table of PURGE_ORDER) {
+          if (!purged[table]) continue
+          await current.beforeSql(tx)
+          const removed = await tx.execute<{ key: string }>(
+            sql`delete from members.${sql.identifier(table)} c
+              where c.provenance='history_import' and c.import_admission_id in ${admissions}
+              returning ${purgeRowKey(table)} as key`,
+          )
+          if (removed.length !== purged[table]) throw new CreationHistoryConflictError()
+        }
+        await this.resetWriterMarkers(tx, current)
         await current.beforeSql(tx)
         await tx
           .update(creationSourceControls)
           .set({ mode: 'legacy', version: 0, operationId: null })
           .where(eq(creationSourceControls.id, 'creations'))
         current.assertCurrent()
-        return { state: 'recorded' as const, abortedCuts: open.length }
+        return { state: 'recorded' as const, abortedCuts: open.length, purged }
       },
     )
   }
@@ -1193,16 +1341,31 @@ ${item.snapshot.keyHash}`),
           ),
           sql`+`,
         )
+        // Uma linha do livro (de corte não abortado) sem a linha canônica: um trabalhador a apagou.
+        const missing = sql.join(
+          tables.map(
+            (table) => sql`(select count(*) from ${creationHistoryImportRows} r
+              join ${cuts} k on k.id=r.cut_id and k.state<>'aborted'
+              join ${operations} o on o.id=r.admission_id
+              where r.target_table=${table} and not exists(select 1 from members.${sql.identifier(table)} c
+                where ${purgeRowKey(table)}=r.row_key and c.subject_kind=o.target_kind and c.subject_id=o.target_id))`,
+          ),
+          sql`+`,
+        )
         const [row] = await tx.execute<Row>(
-          sql`select (${native})::int as native,(${imported})::int as imported,(${changed})::int as changed`,
+          sql`select (${native})::int as native,(${imported})::int as imported,(${changed})::int as changed,
+            (${missing})::int as missing`,
         )
         const familyAdultNativeRows = Number(row?.native ?? 0),
-          importedRowsChanged = Number(row?.changed ?? 0)
+          importedRowsChanged = Number(row?.changed ?? 0),
+          importedRowsMissing = Number(row?.missing ?? 0)
         return {
           familyAdultNativeRows,
           importedRowsChanged,
           importedRows: Number(row?.imported ?? 0),
-          zeroNativeWrites: familyAdultNativeRows === 0 && importedRowsChanged === 0,
+          importedRowsMissing,
+          zeroNativeWrites:
+            familyAdultNativeRows === 0 && importedRowsChanged === 0 && importedRowsMissing === 0,
         }
       },
     )
@@ -1364,7 +1527,13 @@ ${item.snapshot.keyHash}`),
     objects: readonly CreationHistoryImportObject[],
   ) {
     const receipts = await readPrecopyReceipts(tx, objects, () => current.beforeSql(tx))
-    return objects.some((entry) => !receipts.has(`${entry.targetKey}\n${entry.planHash}`))
+    let pending: 'objects_pending' | 'object_mismatch' | null = null
+    for (const entry of objects) {
+      const receipt = receipts.get(`${entry.targetKey}\n${entry.planHash}`)
+      if (!receipt) pending = 'objects_pending'
+      else if (!creationHistoryReceiptMatchesRow(entry, receipt)) return 'object_mismatch'
+    }
+    return pending
   }
 
   /**
@@ -1522,6 +1691,32 @@ ${item.snapshot.keyHash}`),
       .limit(1)
     if (!row?.creator) throw new CreationCutConflictError()
     return run(row.creator)
+  }
+}
+
+/** A ordem do DELETE da volta: as filas e as unidades, as criações, depois cabeças e pisos. */
+const PURGE_ORDER = [
+  'learning_pinta_causal_objects',
+  'learning_studio_sealed_objects',
+  'learning_pinta_causal_units',
+  'learning_creations',
+  'learning_studio_sealed_heads',
+  'learning_creation_inventory_floors',
+] as const satisfies readonly CreationHistoryImportTable[]
+
+/** A chave da linha canônica `c` no livro das linhas importadas (a mesma de `rowKeyOf`). */
+function purgeRowKey(table: CreationHistoryImportTable): SQL {
+  switch (table) {
+    case 'learning_creations':
+    case 'learning_studio_sealed_objects':
+    case 'learning_pinta_causal_objects':
+      return sql.raw('c.id::text')
+    case 'learning_creation_inventory_floors':
+      return sql.raw('c.tool::text')
+    case 'learning_studio_sealed_heads':
+      return sql.raw('c.item_id::text')
+    case 'learning_pinta_causal_units':
+      return sql.raw('c.op_id::text')
   }
 }
 

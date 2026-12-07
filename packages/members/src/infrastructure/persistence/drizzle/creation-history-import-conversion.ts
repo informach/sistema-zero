@@ -104,9 +104,12 @@ export const CREATION_IN_FLIGHT_COLUMNS = [
   'pending_parts',
   'pending_content_fingerprint',
 ] as const
-/** JSON das linhas V1 que pode guardar chaves do R2 (reescrito pelo mapeador). */
-const CREATION_JSON_COLUMNS = ['causal_manifest', 'palette_write_receipt', 'studio_seal_receipt']
-
+/**
+ * Revisão do lote V4: nenhuma coluna JSON copiada guarda chave do R2 (o manifesto causal tem ids e o
+ * nome do desenho; os recibos da paleta e do Estúdio selado e o resultado da unidade têm nonces e
+ * hashes). Elas são copiadas como estão: reescrever todo texto que começa com `creations/` podia
+ * mudar um nome escrito pela criança. Só o que está em voo (que tem chaves) é zerado.
+ */
 const LESSON_TOOLS = new Set(['lesson-studio', 'lesson-pinta', 'lesson-molda'])
 const IN_FLIGHT_UNIT_STATES = new Set(['collecting', 'reserved'])
 
@@ -131,42 +134,6 @@ export function canonicalImportObjectKey(target: CreationHistoryImportTarget, v1
   } catch {
     throw new CreationHistoryImportBlockedError('key_unmappable')
   }
-}
-
-/** Troca cada texto que é uma chave V1 (`creations/...`) pela canônica; o resto fica igual. */
-export function rewriteCreationHistoryKeys(
-  target: CreationHistoryImportTarget,
-  value: unknown,
-): unknown {
-  if (typeof value === 'string')
-    return value.startsWith('creations/') ? canonicalImportObjectKey(target, value) : value
-  if (Array.isArray(value)) return value.map((entry) => rewriteCreationHistoryKeys(target, entry))
-  if (value && typeof value === 'object')
-    return Object.fromEntries(
-      Object.entries(value).map(([key, entry]) => [key, rewriteCreationHistoryKeys(target, entry)]),
-    )
-  return value
-}
-
-const jsonSha = (value: unknown) => creationCutValueHash('import_json_column', value)
-
-function rewriteColumns(
-  target: CreationHistoryImportTarget,
-  row: Record<string, unknown>,
-  columns: readonly string[],
-) {
-  const set: Record<string, unknown> = {},
-    rewrites: CreationHistoryJsonRewrite[] = []
-  for (const column of columns) {
-    const before = row[column] ?? null
-    if (before === null) continue
-    const after = rewriteCreationHistoryKeys(target, before)
-    if (JSON.stringify(after) !== JSON.stringify(before)) {
-      set[column] = after
-      rewrites.push({ column, sourceSha256: jsonSha(before), targetSha256: jsonSha(after) })
-    }
-  }
-  return { set, rewrites }
 }
 
 function codecOf(
@@ -202,7 +169,13 @@ export function creationRowImportObjects(
     parts = Array.isArray(row.parts) ? (row.parts as CreationStoragePartRef[]) : []
   const main = text(storageRef)
   if (main.endsWith('.upload.gz')) throw new CreationHistoryImportBlockedError('key_unmappable')
-  const sources: { key: string; role: 'main' | 'part' }[] = [{ key: main, role: 'main' }]
+  const facts = rowObjectFacts(row, parts)
+  const sources: {
+    key: string
+    role: 'main' | 'part'
+    expectedBytes: number | null
+    expectedGzipSha256: string | null
+  }[] = [{ key: main, role: 'main', ...facts.main }]
   for (const part of parts) {
     let key: string
     try {
@@ -218,12 +191,28 @@ export function creationRowImportObjects(
     } catch {
       throw new CreationHistoryImportBlockedError('key_unmappable')
     }
-    sources.push({ key, role: 'part' })
+    sources.push({
+      key,
+      role: 'part',
+      expectedBytes: positive(part.bytes),
+      expectedGzipSha256: 'gzipSha256' in part ? part.gzipSha256 : null,
+    })
   }
+  const rowId = text(row.id),
+    revision = typeof row.revision === 'number' ? row.revision : 0
   const entries = sources.map((source) => {
     const targetKey = canonicalImportObjectKey(target, source.key),
       codec = codecOf(tool, source.role, source.key, parts.length > 0)
-    return { sourceKey: source.key, targetKey, role: source.role, codec }
+    return {
+      sourceKey: source.key,
+      targetKey,
+      role: source.role,
+      codec,
+      rowId,
+      revision,
+      expectedBytes: source.expectedBytes,
+      expectedGzipSha256: source.expectedGzipSha256,
+    }
   })
   const closureHash = creationCutValueHash('import_closure', {
     converter: CREATION_HISTORY_IMPORT_CONVERTER,
@@ -243,6 +232,35 @@ export function creationRowImportObjects(
     planHash: creationHistoryObjectEntryHash(entry),
     closureHash,
   }))
+}
+
+const positive = (value: unknown) =>
+  typeof value === 'number' && Number.isInteger(value) && value > 0 ? value : null
+const sha = (value: unknown) =>
+  typeof value === 'string' && /^[0-9a-f]{64}$/.test(value) ? value : null
+
+/**
+ * Os fatos da linha V1 que o recibo do objeto principal tem de bater: o tamanho (os bytes da linha
+ * menos os das partes) e, quando a linha guarda, o hash do gzip (o recibo do Estúdio selado, ou a
+ * prova da paleta da mesma revisão).
+ */
+function rowObjectFacts(row: Record<string, unknown>, parts: readonly CreationStoragePartRef[]) {
+  const total = positive(row.bytes),
+    partBytes = parts.reduce((sum, part) => sum + (positive(part.bytes) ?? 0), 0)
+  let expectedBytes = total !== null && total > partBytes ? total - partBytes : null,
+    expectedGzipSha256: string | null = null
+  const seal = row.studio_seal_receipt as Record<string, unknown> | null | undefined
+  if (seal && typeof seal === 'object') {
+    expectedGzipSha256 = sha(seal.gzipSha256)
+    expectedBytes = positive(seal.manifestBytes) ?? expectedBytes
+  }
+  const palette = row.palette_write_receipt as Record<string, unknown> | null | undefined
+  const ticket = palette?.ticket as Record<string, unknown> | undefined
+  if (ticket && ticket.revision === row.revision) {
+    expectedGzipSha256 = sha(palette?.sha256) ?? expectedGzipSha256
+    expectedBytes = positive(ticket.bytes) ?? expectedBytes
+  }
+  return { main: { expectedBytes, expectedGzipSha256 } }
 }
 
 function inFlightOf(row: Record<string, unknown>): Record<string, unknown> | null {
@@ -266,13 +284,11 @@ function convertRow(
     base = { table, source: entry.source, sourceDigest: entry.digest }
   switch (entry.source) {
     case 'creations': {
-      const { set, rewrites } = rewriteColumns(target, row, CREATION_JSON_COLUMNS)
       const storageRef = row.storage_ref
       return {
         ...base,
         rowKey: text(row.id),
         set: {
-          ...set,
           storage_ref:
             storageRef === null || storageRef === undefined
               ? null
@@ -280,7 +296,7 @@ function convertRow(
           ...Object.fromEntries(CREATION_IN_FLIGHT_COLUMNS.map((column) => [column, null])),
         },
         inFlight: inFlightOf(row),
-        rewrites,
+        rewrites: [],
       }
     }
     case 'inventoryFloors':
@@ -297,15 +313,14 @@ function convertRow(
         rewrites: [],
       }
     case 'pintaUnits': {
-      const state = text(row.state),
-        { set, rewrites } = rewriteColumns(target, row, ['result'])
+      const state = text(row.state)
       const inFlight = IN_FLIGHT_UNIT_STATES.has(state) ? { state } : null
       return {
         ...base,
         rowKey: text(row.op_id),
-        set: inFlight ? { ...set, state: 'expired', intent: null, pages: null } : set,
+        set: inFlight ? { state: 'expired', intent: null, pages: null } : {},
         inFlight,
-        rewrites,
+        rewrites: [],
       }
     }
   }

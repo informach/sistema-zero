@@ -71,6 +71,13 @@ export function measureCreationHistoryCopy(
   }
 }
 
+function sameBytes(left: Uint8Array, right: Uint8Array) {
+  if (left.byteLength !== right.byteLength) return false
+  for (let index = 0; index < left.byteLength; index++)
+    if (left[index] !== right[index]) return false
+  return true
+}
+
 function sameKeys(entry: CreationHistoryObjectEntry) {
   return (
     createHash('sha256').update(entry.sourceKey).digest('hex') === entry.sourceKeyHash &&
@@ -92,6 +99,7 @@ export async function copyCreationHistoryImportObjects(deps: {
   let measured = 0,
     replayed = 0,
     missing = 0,
+    conflicts = 0,
     failed = 0,
     unavailable = false,
     after: string | null = null
@@ -117,12 +125,20 @@ export async function copyCreationHistoryImportObjects(deps: {
           missing++
           continue
         }
-        await copy(entry.sourceKey, entry.targetKey)
-        const target = await read(entry.targetKey)
+        // Nunca sobrescreve um destino com bytes diferentes (uma cópia de outra linha que
+        // reaproveitou a chave): o objeto fica sem recibo e a chave segue bloqueada.
+        const existing = await read(entry.targetKey)
+        if (existing && !sameBytes(existing, source)) {
+          conflicts++
+          continue
+        }
+        if (!existing) await copy(entry.sourceKey, entry.targetKey)
+        const target = existing ?? (await read(entry.targetKey))
         if (!target) throw new Error('A cópia não apareceu no destino.')
         const response = await deps.transport.post(`${CREATION_HISTORY_OBJECTS_PATH}/measure`, {
           sourceKeyHash: entry.sourceKeyHash,
           targetKeyHash: entry.targetKeyHash,
+          planHash: entry.planHash,
           measurement: measureCreationHistoryCopy(source, target),
         })
         const result = CreationHistoryObjectMeasureResultSchema.safeParse(response.body)
@@ -134,8 +150,8 @@ export async function copyCreationHistoryImportObjects(deps: {
       }
     }
     const last = parsed.data.entries.at(-1)
-    after = last ? `${last.sourceKeyHash}:${last.targetKeyHash}` : null
+    after = last ? `${last.sourceKeyHash}:${last.targetKeyHash}:${last.planHash}` : null
     if (parsed.data.entries.length < limit) break
   }
-  return { measured, replayed, missing, failed, unavailable }
+  return { measured, replayed, missing, conflicts, failed, unavailable }
 }

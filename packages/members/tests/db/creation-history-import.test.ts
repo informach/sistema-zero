@@ -4,16 +4,25 @@ import { afterAll, beforeEach, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { canonicalCreationObjectKey } from '@sistemazero/core/creations/canonical-object-retirement'
 import { canonicalLessonCreationObjectKey } from '@sistemazero/core/creations/lesson-creation-intent'
+import { canonicalHistoryIdentityRecords } from '@sistemazero/core/learning-identity'
+import { sha256Hex } from '@sistemazero/core/security'
 import type { CriacoesCorteStep } from '../../scripts/lib/criacoes-corte-cli'
 import {
   CreationCutStepRefusedError,
   formatCreationCutStepSummary,
   runCreationCutStep,
 } from '../../scripts/lib/criacoes-corte-steps'
+import { inspectCreationHistoryAuthority } from '../../src/application/creations/creation-history-authority'
 import { CreationSourceCutService } from '../../src/application/creations/creation-source-cut.service'
 import { CreationSubjectAnchoringService } from '../../src/application/creations/creation-subject-anchoring.service'
 import { CreationSourceMigratingError } from '../../src/domain/creations/creation.errors'
-import { CreationSourceUnfreezeRefusedError } from '../../src/domain/creations/creation-history-import'
+import {
+  CreationHistoryImportBlockedError,
+  CreationSourceUnfreezeRefusedError,
+  creationHistoryAutoAttestation,
+} from '../../src/domain/creations/creation-history-import'
+import { DrizzleLiveHomeCreationIndex } from '../../src/infrastructure/live/live-home-projects'
+import { DrizzleCanonicalCreationRetirementRepository } from '../../src/infrastructure/persistence/drizzle/canonical-creation-retirement.repository'
 import { DrizzleCreationHistoryClassificationRepository } from '../../src/infrastructure/persistence/drizzle/creation-history-classification.repository'
 import { DrizzleCreationHistoryImportRepository } from '../../src/infrastructure/persistence/drizzle/creation-history-import.repository'
 import { DrizzleCreationSourceRepository } from '../../src/infrastructure/persistence/drizzle/creation-source.repository'
@@ -25,6 +34,7 @@ import {
   readCreationRecord,
 } from '../../src/infrastructure/persistence/drizzle/creations.repository'
 import { DrizzleJourneyHistoryReviewRepository } from '../../src/infrastructure/persistence/drizzle/journey-history-review.repository'
+import { sqlFailureMatches } from '../../src/infrastructure/persistence/drizzle/transient-sql-failure'
 import { creationAnchoringAuthFake } from '../support/creation-anchoring-auth-fake'
 import {
   drainCreationPrecopies,
@@ -140,6 +150,8 @@ describe.skipIf(!accessRightsDatabaseUrl)(
 
       // Adulto A: Estúdio selado (cabeça + objeto preparado), lápide, reserva em voo, rascunho da aula.
       const sealedRef = adultKey(`studio/a-pro/seals/${ids.studioNonce}/sealed/project.gz`)
+      const file1 = storage.put(sealedRef, { project: 'selado' })
+      const sealedPart = storage.put(adultKey(`studio/a-pro/parts/${part(1)}.2.gz`), { asset: 1 })
       await seedV1Creation(connection, {
         audience: 'adult',
         user: ids.adult,
@@ -148,12 +160,15 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         item: 'a-pro',
         revision: 4,
         storageRef: sealedRef,
-        bytes: 300,
-        parts: [{ hash: part(1), bytes: 100, rev: 2 }],
-        studioReceipt: { protocol: 'fixture', nonce: ids.studioNonce, gzipSha256: 'a'.repeat(64) },
+        bytes: file1.bytes + sealedPart.bytes,
+        parts: [{ hash: part(1), bytes: sealedPart.bytes, rev: 2 }],
+        studioReceipt: {
+          protocol: 'fixture',
+          nonce: ids.studioNonce,
+          gzipSha256: file1.sha256,
+          manifestBytes: file1.bytes,
+        },
       })
-      storage.put(sealedRef, { project: 'selado' })
-      storage.put(adultKey(`studio/a-pro/parts/${part(1)}.2.gz`), { asset: 1 })
       await seedV1StudioHead(connection, {
         user: ids.adult,
         account: ids.adult,
@@ -174,6 +189,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         deleted: true,
       })
       const wipRef = adultKey('studio/a-wip/1.json.gz')
+      const file2 = storage.put(wipRef, { project: 'wip' })
       await seedV1Creation(connection, {
         audience: 'adult',
         user: ids.adult,
@@ -181,12 +197,12 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         tool: 'studio',
         item: 'a-wip',
         storageRef: wipRef,
-        bytes: 20,
+        bytes: file2.bytes,
         lastReserved: 2,
         pendingRevision: 2,
       })
-      storage.put(wipRef, { project: 'wip' })
       const adultLessonRef = adultKey(`lesson-studio/${ids.adultBlock}/1.json.gz`)
+      const file3 = storage.put(adultLessonRef, { lesson: 'adulto' })
       await seedV1Creation(connection, {
         audience: 'adult',
         user: ids.adult,
@@ -194,9 +210,8 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         tool: 'lesson-studio',
         item: ids.adultBlock,
         storageRef: adultLessonRef,
-        bytes: 15,
+        bytes: file3.bytes,
       })
-      storage.put(adultLessonRef, { lesson: 'adulto' })
 
       // Criança K: grafo causal do Pinta com paleta, unidades, objeto, Molda numerado, rascunho da aula.
       await seedV1Floor(connection, {
@@ -210,6 +225,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         paletteGeneration: ids.paletteGeneration,
       })
       const causalRef = kidKey(`pinta/k-desenho/units/${ids.unitNonce}/1.sealed.gz`)
+      const file4 = storage.put(causalRef, { causal: 'documento' })
       await seedV1Creation(connection, {
         audience: 'kids',
         user: ids.kid,
@@ -218,11 +234,11 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         item: 'k-desenho',
         kind: 'tilemap',
         storageRef: causalRef,
-        bytes: 40,
+        bytes: file4.bytes,
         causalManifest: { version: 1, itemId: 'k-desenho', refs: [{ id: 'k-folha' }] },
       })
-      storage.put(causalRef, { causal: 'documento' })
       const paletteRef = kidKey('pinta/sz-pinta-palettes/3.json.gz')
+      const file5 = storage.put(paletteRef, { palettes: [] })
       await seedV1Creation(connection, {
         audience: 'kids',
         user: ids.kid,
@@ -232,10 +248,9 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         kind: 'palette-library',
         revision: 3,
         storageRef: paletteRef,
-        bytes: 25,
+        bytes: file5.bytes,
         paletteReceipt: { generation: ids.paletteGeneration, storageKey: paletteRef },
       })
-      storage.put(paletteRef, { palettes: [] })
       await q()`insert into members.pinta_causal_units (user_id,account_id,audience,op_id,intent_hash,state,pages,intent,result,expires_at)
         values (${ids.kid},${ids.parent},'kids',${ids.committedOp},${'c'.repeat(64)},'committed',null,null,
           ${JSON.stringify({ receipt: { storageRef: causalRef }, priorDigests: {} })}::jsonb,${birth}),
@@ -244,6 +259,10 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       await q()`insert into members.pinta_causal_objects (id,user_id,account_id,audience,item_id,object_key,requires_fence,not_before)
         values (${randomUUID()},${ids.kid},${ids.parent},'kids','k-desenho',${kidKey(`pinta/k-desenho/units/${randomUUID()}/1.upload.gz`)},true,${birth})`
       const moldaRef = kidKey('molda/k-molda/2.json.gz')
+      const file6 = storage.put(moldaRef, { molda: 'cena' })
+      const moldaPart = storage.put(kidKey(`molda/k-molda/parts/${part(2)}.1.gz`), {
+        mesh: [1, 2, 3],
+      })
       await seedV1Creation(connection, {
         audience: 'kids',
         user: ids.kid,
@@ -253,12 +272,11 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         kind: 'model',
         revision: 2,
         storageRef: moldaRef,
-        bytes: 90,
-        parts: [{ hash: part(2), bytes: 60, rev: 1 }],
+        bytes: file6.bytes + moldaPart.bytes,
+        parts: [{ hash: part(2), bytes: moldaPart.bytes, rev: 1 }],
       })
-      storage.put(moldaRef, { molda: 'cena' })
-      storage.put(kidKey(`molda/k-molda/parts/${part(2)}.1.gz`), { mesh: [1, 2, 3] })
       const kidLessonRef = kidKey(`lesson-pinta/${ids.block}/1.json.gz`)
+      const file7 = storage.put(kidLessonRef, { lesson: 'pinta' })
       await seedV1Creation(connection, {
         audience: 'kids',
         user: ids.kid,
@@ -266,13 +284,13 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         tool: 'lesson-pinta',
         item: ids.block,
         storageRef: kidLessonRef,
-        bytes: 12,
+        bytes: file7.bytes,
       })
-      storage.put(kidLessonRef, { lesson: 'pinta' })
 
       // Cercado, apagado e sem âncora: cada um com uma criação.
       for (const who of [ids.fenced, ids.erased, ids.loose]) {
         const ref = `creations/${who}/molda/m/1.json.gz`
+        const file8 = storage.put(ref, { molda: who })
         await seedV1Creation(connection, {
           audience: 'kids',
           user: who,
@@ -280,9 +298,8 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           tool: 'molda',
           item: 'm',
           storageRef: ref,
-          bytes: 10,
+          bytes: file8.bytes,
         })
-        storage.put(ref, { molda: who })
       }
       await q()`insert into members.learner_profile_erasure_fences (profile_id,operation_id,fenced_at)
         values (${ids.fenced},${randomUUID()},${birth})`
@@ -314,6 +331,8 @@ describe.skipIf(!accessRightsDatabaseUrl)(
 
       // O legado segue vivo: uma criação nova depois da pré-cópia (o delta).
       const legacy = new DrizzleCreationsRepository(db(), 'kids')
+      const deltaRef = kidKey('molda/k-depois/1.json.gz')
+      const deltaFile = storage.put(deltaRef, { molda: 'depois' })
       const reservation = await legacy.reserveUpload({
         userId: ids.kid,
         accountId: ids.parent,
@@ -323,14 +342,12 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         kind: 'model',
         itemUpdatedAt: clock(),
         now: clock(),
-        bytes: 11,
+        bytes: deltaFile.bytes,
         baseRevision: 0,
         thumb: null,
         limits,
       })
       expect(reservation).toMatchObject({ ok: true })
-      const deltaRef = kidKey('molda/k-depois/1.json.gz')
-      storage.put(deltaRef, { molda: 'depois' })
       expect(
         await legacy.commit({
           userId: ids.kid,
@@ -474,9 +491,11 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         expect([column, wipRow[column]]).toEqual([column, wipSource[column]])
       const [palette] =
         await q()`select palette_write_receipt from members.learning_creations where subject_id=${ids.kid} and item_id='sz-pinta-palettes'`
+      // O JSON é copiado como está (a revisão tirou a reescrita: nenhuma coluna copiada guarda
+      // chave do R2, e um texto da criança nunca muda).
       expect(palette?.palette_write_receipt).toEqual({
         generation: ids.paletteGeneration,
-        storageKey: canonicalCreationObjectKey(kidIdentity, paletteRef),
+        storageKey: paletteRef,
       })
       const [floor] =
         await q()`select graph_epoch::int as epoch, requires_causal_read as causal, palette_generation::text as palette, required_version as version
@@ -498,10 +517,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         [ids.committedOp, 'committed', null, null],
         [ids.reservedOp, 'expired', null, null],
       ])
-      expect(units[0]?.result).toEqual({
-        receipt: { storageRef: canonicalCreationObjectKey(kidIdentity, causalRef) },
-        priorDigests: {},
-      })
+      expect(units[0]?.result).toEqual({ receipt: { storageRef: causalRef }, priorDigests: {} })
       // O leitor canônico de sempre lê a linha importada (a proveniência não muda a leitura).
       const record = await readCreationRecord(
         db(),
@@ -513,9 +529,9 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       )
       expect(record).toMatchObject({
         revision: 2,
-        bytes: 90,
+        bytes: file6.bytes + moldaPart.bytes,
         storageRef: canonicalCreationObjectKey(kidIdentity, moldaRef),
-        parts: [{ hash: part(2), bytes: 60, rev: 1 }],
+        parts: [{ hash: part(2), bytes: moldaPart.bytes, rev: 1 }],
       })
       const [tombstone] =
         await q()`select deleted_at is not null as deleted, storage_ref from members.learning_creations where subject_id=${ids.adult} and item_id='a-velho'`
@@ -560,6 +576,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         ['molda', 'b-dois'],
       ] as const) {
         const ref = key(`${tool}/${item}/1.json.gz`)
+        const file9 = storage.put(ref, { tool, item })
         await seedV1Creation(connection, {
           audience: 'adult',
           user: adult,
@@ -567,9 +584,8 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           tool,
           item,
           storageRef: ref,
-          bytes: 21,
+          bytes: file9.bytes,
         })
-        storage.put(ref, { tool, item })
       }
       const auth = creationAnchoringAuthFake({ clock })
       auth.add(
@@ -586,7 +602,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       await cut.classify(actor, { run, cutId, apply: true })
       const v1Frozen = await dumpV1(connection)
 
-      // Uma queda no meio: a primeira confirmação cai depois da admissão.
+      // Uma chave ruim não para a rodada: a primeira confirmação cai, a outra entra.
       let fail = true
       const flaky: typeof imports = Object.assign(Object.create(imports), {
         commit: (...args: Parameters<typeof imports.commit>) => {
@@ -605,18 +621,38 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         imports: flaky,
         clock,
       })
-      expect(await failure(crashing.import(actor, { run, cutId, apply: true }))).toBeInstanceOf(
-        Error,
-      )
+      const partial = await crashing.import(actor, { run, cutId, apply: true })
+      expect(partial).toMatchObject({ committed: 1, failed: { error: 1 } })
+      expect(partial.outcomes).toEqual([
+        expect.objectContaining({ state: 'failed', reason: 'error' }),
+      ])
       const middle = await cut.status(actor, cutId)
-      expect([middle.admissions, middle.commits]).toEqual([1, 0])
+      expect([middle.admissions, middle.commits]).toEqual([2, 1])
+      // A retomada pelo estado: a admitida sem commit vai direto para o commit.
       const resumed = await cut.import(actor, { run, cutId, apply: true })
-      expect(resumed).toMatchObject({ committed: 2, admittedNow: 1, committedNow: 2, blocked: {} })
+      expect(resumed).toMatchObject({ committed: 2, admittedNow: 0, committedNow: 1, failed: {} })
       expect(await dumpV1(connection)).toBe(v1Frozen)
 
-      // Abort e volta ao legado: o V1 grava de novo e as cópias canônicas ficam no escuro.
+      // Abort e um corte novo no MESMO freeze: as linhas iguais são adotadas, nada é regravado.
       await cut.abort(actor, { run, cutId })
-      expect(await cut.unfreeze(actor, { run })).toMatchObject({ abortedCuts: 1 })
+      const again = randomUUID()
+      const sameFreezeCut = (await cut.capture(actor, { run: again })).cut.id
+      expect(sameFreezeCut).not.toBe(cutId)
+      await cut.classify(actor, { run: again, cutId: sameFreezeCut, apply: true })
+      const adopted = await cut.import(actor, { run: again, cutId: sameFreezeCut, apply: true })
+      expect(adopted).toMatchObject({ committed: 2, blocked: {}, failed: {} })
+      expect((await cut.status(actor, sameFreezeCut)).adoptedRows).toBe(2)
+      expect(await rows('learning_creations', 'subject_id', adult)).toHaveLength(2)
+
+      // Abort e volta ao legado: o canônico volta ao estado de antes da importação.
+      await cut.abort(actor, { run: again, cutId: sameFreezeCut })
+      const unfrozen = await cut.unfreeze(actor, { run })
+      expect(unfrozen).toMatchObject({ abortedCuts: 2, purged: { learning_creations: 2 } })
+      expect(await rows('learning_creations', 'subject_id', adult)).toHaveLength(0)
+      const [ledger] =
+        await q()`select record->'purged' as purged, record->>'purgedHash' as hash from members.creation_source_unfreezes`
+      expect(ledger?.purged).toEqual({ learning_creations: 2 })
+      expect(String(ledger?.hash)).toMatch(/^[0-9a-f]{64}$/)
       // De volta ao legado, repetir não muda nada.
       expect(await failure(cut.unfreeze(actor, { run }))).toBeInstanceOf(
         CreationSourceUnfreezeRefusedError,
@@ -629,6 +665,8 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         ['b-dois', 2],
         ['b-tres', 1],
       ] as const) {
+        const ref = key(`molda/${item}/${revision}.json.gz`)
+        const written = storage.put(ref, { item, revision })
         expect(
           await legacy.reserveUpload({
             userId: adult,
@@ -639,14 +677,12 @@ describe.skipIf(!accessRightsDatabaseUrl)(
             kind: 'model',
             itemUpdatedAt: clock(),
             now: clock(),
-            bytes: 13,
+            bytes: written.bytes,
             baseRevision: revision - 1,
             thumb: null,
             limits,
           }),
         ).toMatchObject({ ok: true })
-        const ref = key(`molda/${item}/${revision}.json.gz`)
-        storage.put(ref, { item, revision })
         expect(
           await legacy.commit({
             userId: adult,
@@ -659,9 +695,9 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           }),
         ).toMatchObject({ ok: true })
       }
-      expect(await rows('learning_creations', 'subject_id', adult)).toHaveLength(2)
 
-      // Nova rodada: a chave igual é adotada, a nova entra, a mudada fica bloqueada com o motivo.
+      // Nova rodada: a chave igual entra de novo, a nova entra, a mudada fica bloqueada (o vínculo
+      // revisado é imutável e guarda o hash antigo).
       const second = randomUUID()
       await cut.freeze(actor, { run: second })
       const secondCut = (await cut.capture(actor, { run: second })).cut.id
@@ -673,14 +709,13 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       })
       await cut.precopy(actor, { run: second, apply: true })
       await drainCreationPrecopies(imports, storage)
-      const again = await cut.import(actor, { run: second, cutId: secondCut, apply: true })
-      expect(again).toMatchObject({ committed: 2, blocked: { item_not_anchored: 1 } })
+      const fresh = await cut.import(actor, { run: second, cutId: secondCut, apply: true })
+      expect(fresh).toMatchObject({ committed: 2, blocked: { item_not_anchored: 1 } })
       const status = await cut.status(actor, secondCut)
-      expect(status.adoptedRows).toBe(1)
-      expect(status.importedRows).toEqual({ learning_creations: 1 })
-      expect(await rows('learning_creations', 'subject_id', adult)).toHaveLength(3)
-      const proof = await cut.proof(actor)
-      expect(proof.importedRowsChanged).toBe(0)
+      expect(status.adoptedRows).toBe(0)
+      expect(status.importedRows).toEqual({ learning_creations: 2 })
+      expect(await rows('learning_creations', 'subject_id', adult)).toHaveLength(2)
+      expect((await cut.proof(actor)).importedRowsChanged).toBe(0)
     }, 180000)
 
     test('o CLI de cada passo: prévia e aplicação, resumo sem ids, prévia de outro banco recusada', async () => {
@@ -695,6 +730,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         ['kids', kid, parent, 'pinta', 'c-pinta'],
       ] as const) {
         const ref = `creations/${audience === 'adult' ? 'adult/' : ''}${user}/${tool}/${item}/1.json.gz`
+        const file10 = storage.put(ref, { item })
         await seedV1Creation(connection, {
           audience,
           user,
@@ -702,9 +738,8 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           tool,
           item,
           storageRef: ref,
-          bytes: 17,
+          bytes: file10.bytes,
         })
-        storage.put(ref, { item })
       }
       const auth = creationAnchoringAuthFake({ clock })
       auth.add(
@@ -740,7 +775,11 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       const precopy = await step('precopy')
       expect(precopy.preview.summary).toMatchObject({ planned: 3, objects: 3 })
       expect(precopy.applied.summary).toMatchObject({ planned: 3 })
-      expect(await drainCreationPrecopies(imports, storage)).toEqual({ measured: 3, missing: 0 })
+      expect(await drainCreationPrecopies(imports, storage)).toEqual({
+        measured: 3,
+        missing: 0,
+        conflicts: 0,
+      })
       // A aplicação recusa a prévia de outra rodada (e de outro banco, pela impressão).
       expect(
         await failure(
@@ -767,6 +806,247 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       const imported = await step('import')
       expect(imported.preview.summary).toMatchObject({ ready: 3, committed: 0 })
       expect(imported.applied.summary).toMatchObject({ committed: 3, committedNow: 3 })
+    }, 180000)
+
+    test('revisão: chave reaproveitada, pulos, portões vivos, prova, volta recusada e reconcile', async () => {
+      const connection = database.connection
+      const storage = fakeUgcStorage()
+      const ids = {
+        parent: randomUUID(),
+        kid: randomUUID(),
+        conflict: randomUUID(),
+        fencedCreator: randomUUID(),
+        creatorKid: randomUUID(),
+        lateFenced: randomUUID(),
+        unit: randomUUID(),
+      }
+      const kidKey = (tail: string) => `creations/${ids.kid}/${tail}`
+      const seed = async (user: string, account: string, tool: string, item: string) => {
+        const ref = `creations/${user}/${tool}/${item}/1.json.gz`
+        const file = storage.put(ref, { user, item })
+        return seedV1Creation(connection, {
+          audience: 'kids',
+          user,
+          account,
+          tool,
+          item,
+          storageRef: ref,
+          bytes: file.bytes,
+        })
+      }
+      await seed(ids.kid, ids.parent, 'studio', 'k-jogo')
+      const reusedId = await seed(ids.kid, ids.parent, 'molda', 'k-reuso')
+      // Uma linha cujos bytes não batem com o arquivo (o recibo medido diverge da linha V1).
+      const crookedRef = kidKey('molda/k-torto/1.json.gz')
+      const crooked = storage.put(crookedRef, { torto: true })
+      await seedV1Creation(connection, {
+        audience: 'kids',
+        user: ids.kid,
+        account: ids.parent,
+        tool: 'molda',
+        item: 'k-torto',
+        storageRef: crookedRef,
+        bytes: crooked.bytes + 1,
+      })
+      await seed(ids.lateFenced, ids.parent, 'molda', 'l-a')
+      await seed(ids.kid, ids.parent, 'molda', 'k-mudo')
+      await q()`insert into members.pinta_causal_units (user_id,account_id,audience,op_id,intent_hash,state,expires_at)
+        values (${ids.kid},${ids.parent},'kids',${ids.unit},${'c'.repeat(64)},'committed','2025-01-01T00:00:00Z')`
+      await q()`insert into members.pinta_causal_objects (id,user_id,account_id,audience,item_id,object_key,requires_fence,not_before)
+        values (${randomUUID()},${ids.kid},${ids.parent},'kids','k-desenho',${kidKey(`pinta/k-desenho/units/${randomUUID()}/1.upload.gz`)},false,'2025-01-01T00:00:00Z')`
+      // Origem em conflito (duas contas) e um perfil cuja conta criadora é encerrada depois.
+      await seed(ids.conflict, ids.parent, 'molda', 'c-a')
+      await seed(ids.conflict, randomUUID(), 'molda', 'c-b')
+      await seed(ids.creatorKid, ids.fencedCreator, 'molda', 'f-a')
+      const auth = creationAnchoringAuthFake({ clock })
+      auth.add(
+        { kind: 'adult', id: actor.userId, createdAt: adultBirth },
+        { kind: 'profile', id: ids.kid, creator: ids.parent, createdAt: birth },
+        { kind: 'profile', id: ids.conflict, creator: ids.parent, createdAt: birth },
+        { kind: 'profile', id: ids.creatorKid, creator: ids.fencedCreator, createdAt: birth },
+        { kind: 'profile', id: ids.lateFenced, creator: ids.parent, createdAt: birth },
+      )
+      const { imports, cut, anchoring } = services(auth)
+      await anchor(anchoring)
+      await q()`insert into members.account_deletion_fences (account_id,created_at) values (${ids.fencedCreator},now())`
+
+      const run = randomUUID()
+      const precopy = await cut.precopy(actor, { run, apply: true })
+      expect(precopy.skipped).toMatchObject({ conflicting_origin: 1, fenced: 1 })
+      // Cercado depois do plano: o trabalhador não pega nem registra a cópia dele.
+      await q()`insert into members.learner_profile_erasure_fences (profile_id,operation_id,fenced_at)
+        values (${ids.lateFenced},${randomUUID()},now())`
+      const [late] =
+        await q()`select source_key_hash as source, target_key_hash as target, plan_hash as plan
+          from members.creation_history_precopies where subject_id=${ids.lateFenced}`
+      expect(await drainCreationPrecopies(imports, storage)).toMatchObject({ measured: 4 })
+      expect(
+        await failure(
+          imports.measurePrecopy({
+            sourceKeyHash: String(late?.source),
+            targetKeyHash: String(late?.target),
+            planHash: String(late?.plan),
+            measurement: {
+              sourceGzipSha256: 'a'.repeat(64),
+              targetGzipSha256: 'a'.repeat(64),
+              sourceJsonSha256: 'b'.repeat(64),
+              targetJsonSha256: 'b'.repeat(64),
+              sourceBytes: 1,
+              targetBytes: 1,
+            },
+          }),
+        ),
+      ).toBeInstanceOf(CreationHistoryImportBlockedError)
+      // A pré-cópia nasce planejada: nada entra direto como medido.
+      expect(
+        sqlFailureMatches(
+          await failure(
+            q()`insert into members.creation_history_precopies (source_key_hash,target_key_hash,source_storage_key,target_storage_key,
+              subject_kind,subject_id,creator_account_snapshot_id,tool,role,codec,plan_hash,closure_hash,operation_id,planned_by,planned_at,
+              state,receipt,receipt_hash,measured_at)
+              select source_key_hash,target_key_hash,source_storage_key,target_storage_key,subject_kind,subject_id,creator_account_snapshot_id,
+                tool,role,codec,${'f'.repeat(64)},closure_hash,operation_id,planned_by,planned_at,'measured',receipt,receipt_hash,measured_at
+              from members.creation_history_precopies where state='measured' limit 1`,
+          ),
+          ['23514'],
+        ),
+      ).toBe(true)
+
+      // A chave reaproveitada: a linha some (compactação) e outra nasce com o mesmo endereço e
+      // bytes novos. A pré-cópia ganha uma entrada nova; o destino antigo nunca é sobrescrito.
+      const reusedRef = kidKey('molda/k-reuso/1.json.gz')
+      await q()`delete from members.creations where id=${reusedId}`
+      const newer = storage.put(reusedRef, { user: ids.kid, item: 'k-reuso', nova: true })
+      await seedV1Creation(connection, {
+        audience: 'kids',
+        user: ids.kid,
+        account: ids.parent,
+        tool: 'molda',
+        item: 'k-reuso',
+        storageRef: reusedRef,
+        bytes: newer.bytes,
+      })
+      const replanned = await cut.precopy(actor, { run, apply: true })
+      expect(replanned.planned).toBe(1)
+      expect(await drainCreationPrecopies(imports, storage)).toMatchObject({
+        measured: 0,
+        conflicts: 1,
+      })
+      const [entries] =
+        await q()`select count(*)::int as n from members.creation_history_precopies where source_storage_key=${reusedRef}`
+      expect(entries?.n).toBe(2)
+
+      await cut.freeze(actor, { run })
+      const cutId = (await cut.capture(actor, { run })).cut.id
+      // Uma decisão gravada fora do serviço (um reconcile que caiu no meio): o classify reconcilia
+      // essa chave sem decidir de novo.
+      const items = await imports.listCutItems(
+        (
+          await inspectCreationHistoryAuthority({ source: auth.identities, clock }, actor, [
+            actor.userId,
+          ])
+        ).authority,
+        cutId,
+        null,
+        200,
+      )
+      const game = items.find((item) => item.key.scopeRef === 'k-jogo')
+      if (!game) throw new Error('chave do jogo ausente')
+      const facts = (
+        await inspectCreationHistoryAuthority({ source: auth.identities, clock }, actor, [ids.kid])
+      ).authority
+      const record = facts.inspection.records[0]
+      if (!record) throw new Error('fatos ausentes')
+      const subject = {
+        kind: 'learner_profile' as const,
+        profileId: ids.kid,
+        creatorAccountSnapshotId: ids.parent,
+      }
+      await new DrizzleCreationHistoryClassificationRepository(db(), clock).classify(
+        facts,
+        {
+          id: randomUUID(),
+          planId: game.planId,
+          key: game.key,
+          expectedSourceHash: game.snapshot.sourceHash,
+          expectedIdentityHash: sha256Hex(canonicalHistoryIdentityRecords([record])),
+          expectedHeadId: null,
+          decision: {
+            kind: 'assign',
+            subject,
+            review: creationHistoryAutoAttestation({
+              key: game.key,
+              facts: record,
+              decision: { kind: 'assign', subject },
+            }),
+          },
+        },
+        { archivedProfiles: 'allow' },
+      )
+      const classified = await cut.classify(actor, { run, cutId, apply: true })
+      expect(classified.decisions.some((entry) => entry.keyHash === game.keyHash)).toBe(false)
+      expect(classified.reconciled).toBe(classified.assigned + 1)
+      const revision = (await cut.status(actor, cutId)).cut.revision
+      const again = await cut.classify(actor, { run, cutId, apply: true })
+      expect(again).toMatchObject({ reconciled: 0, assigned: 0 })
+      expect((await cut.status(actor, cutId)).cut.revision).toBe(revision)
+
+      const imported = await cut.import(actor, { run, cutId, apply: true })
+      expect(imported.skipped).toMatchObject({ conflicting_origin: 2, fenced: 2 })
+      // A cópia antiga nunca entra: a chave reaproveitada fica sem recibo do plano novo; o recibo
+      // que diverge da linha V1 bloqueia a chave dele.
+      expect(imported.blocked).toEqual({ objects_pending: 1, object_mismatch: 1 })
+      expect(
+        imported.outcomes.find((outcome) => outcome.reason === 'objects_pending')?.keyHash,
+      ).toBe(items.find((item) => item.key.scopeRef === 'k-reuso')?.keyHash)
+
+      // Portões vivos na pausa: as linhas importadas não fazem nada agir antes da ativação.
+      const home = new DrizzleLiveHomeCreationIndex(db())
+      expect((await home.current(ids.kid, 'k-jogo'))?.storageRef).toBe(
+        kidKey('studio/k-jogo/1.json.gz'),
+      )
+      const retirement = new DrizzleCanonicalCreationRetirementRepository(db(), clock)
+      const now = clock()
+      expect(await retirement.claim(now, new Date(now.getTime() - 600_000))).toBeNull()
+      const [units] =
+        await q()`select count(*)::int as n from members.learning_pinta_causal_units where subject_id=${ids.kid}`
+      expect(units?.n).toBe(1)
+
+      // A prova conta a linha que um trabalhador apagou.
+      expect((await cut.proof(actor)).zeroNativeWrites).toBe(true)
+      await q()`delete from members.learning_pinta_causal_objects where subject_id=${ids.kid}`
+      expect(await cut.proof(actor)).toMatchObject({
+        importedRowsMissing: 1,
+        zeroNativeWrites: false,
+      })
+
+      // A volta recusa se uma linha importada mudou; desfeita a mudança, ela apaga o importado.
+      await cut.abort(actor, { run, cutId })
+      // O livro da volta só existe junto com a linha de controle de volta ao legado.
+      const [frozen] =
+        await q()`select operation_id::text as id from members.creation_source_controls`
+      expect(
+        sqlFailureMatches(
+          await failure(
+            q()`insert into members.creation_source_unfreezes (id,freeze_operation_id,freeze_mode,freeze_version,actor_id,actor_session_id,request_hash,record,record_hash,created_at)
+              values (${randomUUID()},${String(frozen?.id)},'frozen',1,${actor.userId},${actor.sessionId},${'a'.repeat(64)},'{}'::jsonb,${'b'.repeat(64)},now())`,
+          ),
+          ['23514'],
+        ),
+      ).toBe(true)
+      await q()`update members.learning_creations set name='Mudou' where subject_id=${ids.kid} and item_id='k-mudo'`
+      expect(await failure(cut.unfreeze(actor, { run }))).toBeInstanceOf(
+        CreationSourceUnfreezeRefusedError,
+      )
+      await q()`update members.learning_creations set name='Obra' where subject_id=${ids.kid} and item_id='k-mudo'`
+      const back = await cut.unfreeze(actor, { run: randomUUID() })
+      expect(back.purged).toMatchObject({ learning_creations: 2, learning_pinta_causal_units: 1 })
+      for (const table of [
+        'learning_creations',
+        'learning_pinta_causal_units',
+        'learning_creation_inventory_floors',
+      ])
+        expect(await rows(table, 'subject_id', ids.kid)).toHaveLength(0)
     }, 180000)
   },
 )

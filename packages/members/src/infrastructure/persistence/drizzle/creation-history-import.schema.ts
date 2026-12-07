@@ -59,11 +59,13 @@ export const creationHistoryPrecopies = members.table(
     measuredAt: instant('measured_at'),
   },
   (t) => [
+    // O plano leva a linha V1 (id e revisão): uma chave reaproveitada depois da compactação ganha
+    // uma entrada nova, nunca sobrescreve o recibo da antiga.
     primaryKey({
       name: 'creation_history_precopies_pk',
-      columns: [t.sourceKeyHash, t.targetKeyHash],
+      columns: [t.sourceKeyHash, t.targetKeyHash, t.planHash],
     }),
-    unique('creation_history_precopies_target_uq').on(t.targetStorageKey),
+    unique('creation_history_precopies_target_plan_uq').on(t.targetStorageKey, t.planHash),
     index('creation_history_precopies_state_idx').on(t.state, t.subjectKind, t.subjectId),
     check(
       'creation_history_precopies_state_check',
