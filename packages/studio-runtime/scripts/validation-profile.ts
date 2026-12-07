@@ -5,10 +5,6 @@ import { fileURLToPath } from 'node:url'
 import { assertRuntimeImageModuleCoverage } from './runtime-image-files'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
-await assertRuntimeImageModuleCoverage(
-  await readFile(path.join(root, 'Dockerfile'), 'utf8'),
-  (name) => readFile(path.join(root, 'runtime', name), 'utf8'),
-)
 /** Generate canonical contracts into the immutable trusted container image. */
 for (const [entry, output, label] of [
   ['../core/src/studio/portable-path.ts', 'portable-path.generated.mjs', 'caminhos portátil'],
@@ -44,6 +40,12 @@ for (const [entry, output, label] of [
       throw new Error(`Contrato ${label} desatualizado. Gere o perfil e reconstrua a imagem.`)
   } else await writeFile(target, source)
 }
+// First materialize/compare every canonical generated module, then scan the full
+// COPY closure. A new generated module must not prevent its own first generation.
+await assertRuntimeImageModuleCoverage(
+  await readFile(path.join(root, 'Dockerfile'), 'utf8'),
+  (name) => readFile(path.join(root, 'runtime', name), 'utf8'),
+)
 const groups = ['runtime', 'src', '../core/src/studio']
 const files = [
   'Dockerfile',

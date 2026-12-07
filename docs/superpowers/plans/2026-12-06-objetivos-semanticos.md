@@ -925,3 +925,28 @@ cache, cancelamento e limpeza; não são prova de parsing nativo/grading. Antes 
 anunciar capacidade no SDK, concluir o entrypoint, coletor isolado e prova real do
 SDK WebAssembly com projetos de pins históricos e recurso autoral não materializado.
 O endpoint S2S, referências protegidas e integração ao grading permanecem posteriores.
+
+
+Implementação do coletor privado/entrypoint: o SDK novo oferece `source-analysis.mjs`,
+com capacidade própria `python-source-analysis-batch-v1`. O coletor valida o deployment
+aprovado e usa esse SDK; os pins de execução antigos permanecem nos metadados de cada
+entrada. Não adapta o lote para um snapshot falso do runtime novo. O reader de recursos
+é compartilhado com inspeção/playtest, mantendo integridade, confinamento e bloqueio de
+rede. Entradas privadas têm diretórios/URLs próprios; o prefixo do lote não consome os
+240 caracteres/16 segmentos permitidos no caminho lógico original da fonte.
+
+A prova de imagem nova inclui aluno/inicial/solução, Latin-1 real, fonte vazia, fonte
+que não pode ser executada e caminho no limite. Um modelo/imagem e uma nota não-Python
+ficam só nos metadados, sem arquivos materializados. Exige uma única navegação efetiva
+para o compilador, cache mensurado, resolução real de alias sobre o resultado nativo,
+rejeição de SDK errado/bytes alterados e diagnóstico real de fonte inválida. Mantém
+UID1000, filesystem protegido, rede bloqueada e uma distribuição oficial com Pinta.
+A prova está sendo preparada; não declarar aprovada antes do resultado da imagem.
+
+Primeiro focal47722230227 expôs uma fixture de orquestração com `nodesVisited:0`,
+inválida para o contrato (até módulo vazio tem AST Module). A fixture foi corrigida,
+sem relaxar o leitor. O focal47722613254 passou com os seis testes novos e toda a
+prova nativa anterior. O gerador47722613140 expôs bootstrap do módulo novo: a guarda
+COPY tentava lê-lo antes da primeira geração. Geração/comparação canônica passa a
+preceder a mesma guarda completa de imports, antes do fingerprint; nenhuma dependência
+é dispensada. Regenerar e qualificar isso remotamente antes da imagem nova.

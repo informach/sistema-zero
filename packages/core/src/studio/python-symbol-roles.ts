@@ -2,6 +2,7 @@ import { ProjectStructureAnalysisLimitError } from '../learning/project-analysis
 import { ProjectSymbolResolutionError } from '../learning/project-symbol-resolution'
 import { StudioPortablePathSchema } from './project-environment'
 import { type StudioPythonBindings, StudioPythonBindingsSchema } from './python-bindings'
+import { STUDIO_PYTHON_INSPECTION_LIMITS } from './python-inspection'
 import { STUDIO_PYTHON_STRUCTURE_LIMITS as limits } from './python-structure-limits'
 
 type Symbol = StudioPythonBindings['symbols'][number]
@@ -41,7 +42,8 @@ export function prepareStudioPythonRoleResolution(input: {
       paths.add(path)
       const bindings = StudioPythonBindingsSchema.parse(file.bindings)
       bytes += new TextEncoder().encode(JSON.stringify(bindings)).byteLength
-      if (bytes > 2 * 1024 * 1024) throw new ProjectStructureAnalysisLimitError()
+      if (bytes > (1 + input.references.length) * STUDIO_PYTHON_INSPECTION_LIMITS.reportBytes)
+        throw new ProjectStructureAnalysisLimitError()
       return { path, bindings }
     })
   }

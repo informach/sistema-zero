@@ -156,13 +156,16 @@ export async function createPythonSourceBrowserResources(root, options) {
     !resources.has(`${runtime}${runtimePrefix}analysis.html`)
   )
     throw new Error('Approved compiler does not provide private source analysis')
-  const entries = request.inputs.flatMap((input) =>
-    studioPythonAnalysisSources(input.snapshot).map((file) => ({
-      ...file,
-      path: `${input.id}/${file.path}`,
-    })),
-  )
-  await prepared.readResources('sources', entries, parent, '/sources/', 3 * 32 * 1024 * 1024)
+  // Keep the logical path budget intact: the private input ID belongs to its
+  // container directory/URL prefix, not to the student's 240-character path.
+  for (const input of request.inputs)
+    await prepared.readResources(
+      `sources/${input.id}`,
+      studioPythonAnalysisSources(input.snapshot),
+      parent,
+      `/sources/${input.id}/`,
+      32 * 1024 * 1024,
+    )
   resources.set(`${parent}/sources.json`, {
     bytes: Buffer.from(JSON.stringify(request)),
     type: 'application/json',

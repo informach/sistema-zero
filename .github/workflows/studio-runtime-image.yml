@@ -63,6 +63,7 @@ jobs:
         run: bun packages/studio/scripts/build-python-runtime.ts
       - name: Executar Python e Three reais sem rede externa
         run: |
+          bun packages/studio-runtime/tests/python-source-analysis-smoke.ts
           bun packages/studio-runtime/tests/python-inspection-smoke.ts
           bun packages/studio-runtime/tests/python-mission-smoke.ts
           bun packages/studio-runtime/tests/python-playtest-smoke.ts --docker --health
@@ -71,7 +72,9 @@ jobs:
         if: failure()
         with:
           name: python-inspection-owned-fixture-diagnostics
-          path: .cache/studio-python-l0/inspection-docker/**/docker-output.json
+          path: |
+            .cache/studio-python-l0/inspection-docker/**/docker-output.json
+            .cache/studio-python-l0/source-analysis-docker/**/docker-output.json
           if-no-files-found: ignore
           retention-days: 3
       - name: Empacotar somente a imagem qualificada e seus recibos

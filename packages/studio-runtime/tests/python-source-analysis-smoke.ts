@@ -1,0 +1,309 @@
+import assert from 'node:assert/strict'
+import { chmod, copyFile, mkdir, readFile, stat, writeFile } from 'node:fs/promises'
+import path from 'node:path'
+import { studioPythonExecutionRevision } from '@sistemazero/core/studio/python-execution-content'
+import {
+  studioPythonLogicalFiles,
+  studioPythonRuntimeRoute,
+} from '@sistemazero/core/studio/python-runtime-distribution'
+import {
+  PYTHON_PINTA_REGIONS_FEATURE,
+  PYTHON_SOURCE_ANALYSIS_FEATURE,
+} from '@sistemazero/core/studio/python-runtime-features'
+import { pythonFrameContentSecurityPolicy } from '@sistemazero/core/studio/python-runtime-policy'
+import {
+  prepareStudioPythonSourceBatch,
+  verifyStudioPythonSourceBatchReport,
+} from '@sistemazero/core/studio/python-source-analysis'
+import { prepareStudioPythonRoleResolution } from '@sistemazero/core/studio/python-symbol-roles'
+import { createStudioRuntimeRelease } from '@sistemazero/core/studio/runtime-catalog'
+import {
+  buildPythonRuntimeDistribution,
+  PYTHON_RELEASE_BUILD_OPTIONS,
+} from '../../studio/scripts/build-python-runtime'
+import { sha256 } from '../src/artifacts'
+
+assert.equal(process.env.GITHUB_ACTIONS, 'true', 'Heavy exact-SDK proof runs in GitHub only.')
+const root = path.resolve(import.meta.dirname, '../../..')
+const cache =
+  process.env.STUDIO_PYTHON_TEST_CACHE ?? path.join(root, '.cache/studio-python-runtime')
+const build = await buildPythonRuntimeDistribution({
+  ...PYTHON_RELEASE_BUILD_OPTIONS,
+  vendorDirectory: path.join(cache, 'vendor'),
+  outputDirectory: path.join(cache, 'distributions'),
+})
+assert(build.manifest.features.includes(PYTHON_SOURCE_ANALYSIS_FEATURE))
+assert(build.manifest.features.includes(PYTHON_PINTA_REGIONS_FEATURE))
+const release = await createStudioRuntimeRelease({
+  manifestVersion: 1,
+  profileId: 'python-source-analysis-verify',
+  releaseId: 'verify-1',
+  programmingLanguage: 'python',
+  kinds: ['classic', 'pro'],
+  modes: ['blocks', 'bridge', 'code'],
+  capabilities: ['execute'],
+  extensions: [],
+  sourceTargets: ['browser', 'desktop'],
+  requiredBrowserFeatures: ['wasm', 'worker', 'jspi', 'trusted-types'],
+  artifacts: build.manifest.files.map(({ path, sha256 }) => ({ path, sha256 })),
+  python: {
+    version: build.manifest.pythonVersion,
+    packages: [],
+    providedModules: build.manifest.providedModules,
+    features: build.manifest.features,
+  },
+})
+const runId = crypto.randomUUID().replaceAll('-', '')
+const outputRoot = path.join(root, '.cache/studio-python-l0/source-analysis-docker', runId)
+const longPath = `${Array(15).fill('a').join('/')}/${'z'.repeat(207)}.py`
+assert.equal(longPath.length, 240)
+const encoder = new TextEncoder()
+const historical = '8c171f661ed8ab7fc8977161719585ca9152d4ea565198af4b88e5e5edf5dbcc'
+const secondHistorical = '45fcd517e18b31bf972baac82785e139492977f495adfb00ee896ac4c2b8a7c2'
+const compiler = {
+  manifestSha256: release.manifestSha256,
+  pythonVersion: build.manifest.pythonVersion,
+  pyodideVersion: build.manifest.pyodideVersion,
+}
+for (const scenario of ['valid', 'invalid-source', 'wrong-compiler', 'tampered-bytes'] as const) {
+  const directory = path.join(outputRoot, scenario)
+  await mkdir(directory, { recursive: true })
+  const group = (await stat(directory)).gid
+  await chmod(directory, 0o775)
+  const files = new Map<string, Uint8Array>()
+  const inputs = await Promise.all(
+    (['learner', 'initial', 'solution'] as const).map(async (id) => {
+      const main =
+        id === 'solution'
+          ? encoder.encode('ready=False\ndef local(ready): return ready\n')
+          : scenario === 'invalid-source' && id === 'learner'
+            ? encoder.encode('return 1\n')
+            : new Uint8Array(
+                Buffer.from(
+                  '# coding: latin-1\nação=False\ndef local(ação): return ação\n',
+                  'latin1',
+                ),
+              )
+      const sources = new Map([
+        ['main.py', main],
+        ['empty.pyi', new Uint8Array(0)],
+        [
+          'never-execute.py',
+          encoder.encode(
+            'import absent_author_package\nraise RuntimeError("never execute this program")\nwhile True: pass\n',
+          ),
+        ],
+        [longPath, encoder.encode('pass\n')],
+      ])
+      for (const [file, bytes] of sources) files.set(`${id}/${file}`, bytes)
+      const executionPin = id === 'learner' ? historical : secondHistorical
+      const content = {
+        version: 1 as const,
+        configuration: {
+          runtime: {
+            profileId: 'python-browser',
+            releaseId: 'historical-fixture',
+            manifestSha256: executionPin,
+          },
+          extensions: [],
+          python: {
+            entrypoint: 'main.py',
+            dependencyLock: {
+              lockVersion: 1 as const,
+              target: 'browser' as const,
+              pythonVersion: build.manifest.pythonVersion,
+              runtimeManifestSha256: executionPin,
+              requirementsSha256: await sha256(new Uint8Array(0)),
+              packages: [],
+            },
+          },
+        },
+        directories: [],
+        files: [
+          ...(await Promise.all(
+            [...sources].map(async ([file, bytes]) => ({
+              path: file,
+              kind: 'source' as const,
+              sha256: await sha256(bytes),
+              byteLength: bytes.byteLength,
+            })),
+          )),
+          {
+            path: 'models/not-materialized.glb',
+            kind: 'asset' as const,
+            sha256: 'd'.repeat(64),
+            byteLength: 20_000_000,
+          },
+          {
+            path: 'private-notes.md',
+            kind: 'source' as const,
+            sha256: 'e'.repeat(64),
+            byteLength: 100,
+          },
+        ],
+      }
+      return {
+        id,
+        snapshot: {
+          ...content,
+          projectId: `batch-${id}`,
+          revision: await studioPythonExecutionRevision(content),
+        },
+      }
+    }),
+  )
+  const request = await prepareStudioPythonSourceBatch({
+    version: 1,
+    contextSha256: await sha256(encoder.encode('owned-private-fixture-context')),
+    compiler:
+      scenario === 'wrong-compiler' ? { ...compiler, manifestSha256: 'f'.repeat(64) } : compiler,
+    inputs,
+  })
+  const originalRequest = JSON.stringify(request)
+  for (const file of studioPythonLogicalFiles(build.manifest)) {
+    const target = path.join(directory, 'runtime', file.path)
+    await mkdir(path.dirname(target), { recursive: true })
+    await copyFile(path.join(build.directory, file.path), target)
+  }
+  for (const [file, bytes] of files) {
+    const target = path.join(directory, 'sources', file)
+    await mkdir(path.dirname(target), { recursive: true })
+    await writeFile(
+      target,
+      scenario === 'tampered-bytes' && file === 'learner/main.py'
+        ? encoder.encode('changed')
+        : bytes,
+    )
+  }
+  // No project/asset directory exists. This cannot accidentally use the old full-snapshot adapter.
+  await writeFile(
+    path.join(directory, 'python-source-analysis-options.json'),
+    JSON.stringify({
+      version: 1,
+      sourceBatch: request,
+      runtimeManifestSha256: release.manifestSha256,
+      runtimeContentSecurityPolicy: pythonFrameContentSecurityPolicy(
+        `https://studio-python-runtime.invalid${studioPythonRuntimeRoute(release.manifestSha256)}`,
+      ),
+      runtimeFiles: studioPythonLogicalFiles(build.manifest),
+      runtimeDeployment: { release, distribution: build.manifest },
+    }),
+  )
+  await writeFile(
+    path.join(directory, 'trusted-guard.cjs'),
+    `const fs=require('node:fs');if(process.getuid()!==1000)throw Error('UID1000 required');fs.accessSync(process.cwd(),fs.constants.W_OK);let denied=false;try{fs.writeFileSync('/opt/sz-runtime/write-probe','bad')}catch(e){if(!['EACCES','EROFS'].includes(e.code))throw e;denied=true}if(!denied)throw Error('Runtime is writable');`,
+  )
+  const child: Bun.Subprocess<'ignore', 'pipe', 'pipe'> = Bun.spawn(
+    [
+      'docker',
+      'run',
+      '--rm',
+      '--name',
+      `sz-source-analysis-${runId}-${scenario}`,
+      '--group-add',
+      String(group),
+      '--network',
+      'none',
+      '--memory',
+      '1g',
+      '--cpus',
+      '1',
+      '--pids-limit',
+      '256',
+      '--read-only',
+      '--tmpfs',
+      '/tmp:rw,nosuid,nodev,size=256m',
+      '--mount',
+      `type=bind,source=${directory},target=/workspace/source-analysis`,
+      '--workdir',
+      '/workspace/source-analysis',
+      '--entrypoint',
+      'node',
+      'sistemazero-studio-runtime:verify',
+      '--require',
+      '/workspace/source-analysis/trusted-guard.cjs',
+      '/opt/sz-runtime/python-source-analysis.mjs',
+    ],
+    { windowsHide: true, stdout: 'pipe', stderr: 'pipe' },
+  )
+  const [exitCode, stdout, stderr]: [number, string, string] = await Promise.all([
+    child.exited,
+    new Response(child.stdout).text(),
+    new Response(child.stderr).text(),
+  ])
+  await writeFile(
+    path.join(directory, 'docker-output.json'),
+    JSON.stringify({ exitCode, stdout, stderr }),
+  )
+  if (scenario === 'wrong-compiler' || scenario === 'tampered-bytes') {
+    assert.notEqual(exitCode, 0, 'Negative control must fail before producing evidence')
+    assert.match(
+      stderr,
+      scenario === 'wrong-compiler' ? /approved compiler/ : /resource (hash|size) changed/,
+    )
+    assert.equal(
+      await Bun.file(path.join(directory, 'python-source-analysis-result.json')).exists(),
+      false,
+    )
+    continue
+  }
+  assert.equal(exitCode, 0, stderr.slice(-8000))
+  const report = await verifyStudioPythonSourceBatchReport(
+    JSON.parse(await readFile(path.join(directory, 'python-source-analysis-result.json'), 'utf8')),
+    request,
+  )
+  const summary = JSON.parse(stdout.trim().split('\n').at(-1)!)
+  assert.equal(summary.analysisFrames, 1)
+  assert.equal(JSON.stringify(request), originalRequest)
+  assert.equal(report.inputs[0]!.executionRuntimeManifestSha256, historical)
+  assert.equal(report.compiler.manifestSha256, release.manifestSha256)
+  const unique = new Set(
+    request.inputs.flatMap((input) =>
+      input.snapshot.files
+        .filter((file) => /\.pyi?$/.test(file.path))
+        .map((file) => `${file.path}:${file.sha256}`),
+    ),
+  )
+  assert.deepEqual(report.compilation, { uniqueSources: unique.size, cacheHits: 12 - unique.size })
+  assert.equal(
+    report.inputs.find((input) => input.id === 'learner')!.status,
+    scenario === 'valid' ? 'passed' : 'failed',
+  )
+  assert(
+    report.inputs
+      .filter((input) => input.id !== 'learner')
+      .every((input) => input.status === 'passed'),
+  )
+  if (scenario === 'valid') {
+    const source = (id: 'learner' | 'initial' | 'solution') =>
+      report.inputs
+        .find((input) => input.id === id)!
+        .files.map((file) => {
+          assert(file.structure)
+          return { path: file.path, bindings: file.structure.bindings }
+        })
+    const resolve = prepareStudioPythonRoleResolution({
+      current: source('learner'),
+      references: [source('initial'), source('solution')],
+    })
+    assert.deepEqual(resolve({ file: 'main.py', name: 'ready', kind: 'variable' }), {
+      status: 'mapped',
+      file: 'main.py',
+      name: 'ação',
+      binding: report.inputs[0]!.files.find(
+        (file) => file.path === 'main.py',
+      )!.structure!.bindings.symbols.find(
+        (symbol) => symbol.scope === 's0' && symbol.name === 'ação',
+      )!.id,
+    })
+  }
+  console.log(
+    JSON.stringify({
+      scenario,
+      verified: true,
+      originalSdkPreserved: true,
+      analysisFrames: summary.analysisFrames,
+      compilation: report.compilation,
+    }),
+  )
+}
