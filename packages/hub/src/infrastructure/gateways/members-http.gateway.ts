@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { canonicalJson } from '@sistemazero/core/creations'
-import { CreatorCapabilitySchema } from '@sistemazero/core/creator-tools'
+import { CREATOR_CAPABILITIES } from '@sistemazero/core/creator-tools'
 import { isFamilyTier } from '@sistemazero/core/family-tier'
 import {
   LearningDeliveryActorSchema,
@@ -114,8 +114,9 @@ export function createMembersHttpGateway(opts: MembersHttpGatewayOptions): Membe
       const parsed = z
         .object({
           audience: z.literal('adult'),
-          // Lote FA: as ferramentas da faixa Realizador (o vocabulário inteiro das capacidades).
-          capabilities: z.array(CreatorCapabilitySchema),
+          // Lote FA: as ferramentas da faixa Realizador (o vocabulário inteiro das capacidades). O
+          // schema é montado com o zod do Hub a partir da lista do core (as versões do zod diferem).
+          capabilities: z.array(z.enum(CREATOR_CAPABILITIES)),
           // O nome público do adulto é o apelido do Auth; daqui só a escolha de aparecer.
           identity: AdultProfilePreferencesSchema.pick({ publicEnabled: true }),
         })
