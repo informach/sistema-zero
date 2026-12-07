@@ -190,7 +190,6 @@ describe('missões gated por estudio-completo', () => {
       false,
       'primeiros-passos',
       '2d',
-      1,
     )
     await gamification.award({
       userId: USER,

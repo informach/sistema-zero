@@ -241,10 +241,9 @@ describe('a Jornada do professor no app Escola (fonte institution_link)', () => 
     return new CheckAccessService(
       { findCourseById: async () => canonical, findCourseBySlug: async () => canonical } as never,
       { findActiveForCourse: async () => null, listActiveByUser: async () => [] } as never,
-      { courseCurriculum: async () => ({ courseContexts: new Map() }) } as never,
+      { owners: async () => [] } as never,
       () => now,
       {} as never,
-      { courseCurriculum: async () => ({ courseContexts: new Map() }) } as never,
       { adultCopiesOf: async () => [], adultJourneyConverted: async () => true },
       {
         staffJourneyLicensed: async (_user: string, ids: readonly string[]) => {
@@ -293,22 +292,13 @@ describe('a Jornada do professor no app Escola (fonte institution_link)', () => 
 
   test('revisão: antes da conversão, a licença abre só pela cópia provada; depois, pelo canônico', async () => {
     const copy = { id: '33333333-3333-4333-8333-333333333333', slug: 'jornada-cade-adulto' }
-    let curriculumReads = 0
     const licenses = (copies: { id: string; slug: string }[], converted: boolean) =>
       new CheckAccessService(
         { findCourseById: async () => canonical, findCourseBySlug: async () => canonical } as never,
         { findActiveForCourse: async () => null, listActiveByUser: async () => [] } as never,
-        {
-          courseCurriculum: async () => ({ courseContexts: new Map() }),
-        } as never,
+        { owners: async () => [] } as never,
         () => now,
         {} as never,
-        {
-          courseCurriculum: async () => {
-            curriculumReads++
-            return { courseContexts: new Map() }
-          },
-        } as never,
         { adultCopiesOf: async () => copies, adultJourneyConverted: async () => converted },
         { staffJourneyLicensed: async () => true },
       )
@@ -321,14 +311,12 @@ describe('a Jornada do professor no app Escola (fonte institution_link)', () => 
         (reason: unknown) => reason,
       ),
     ).toBeInstanceOf(AccessDeniedError)
-    expect(curriculumReads).toBe(0)
-    // Com a cópia provada: abre e lê o currículo (a posição na Jornada não trava mais, T7/T8).
+    // Com a cópia provada: abre (a posição na Jornada não trava mais, T7; sem currículo, FC1).
     const opened = await open(licenses([copy], false))
     expect(opened.entitlement.toSnapshot().sourceId).toBe('school-staff')
-    expect(curriculumReads).toBe(1)
+    expect('curriculum' in opened).toBe(false)
     // Depois da conversão: o canônico, mesmo sem cópia.
     expect((await open(licenses([], true))).entitlement.toSnapshot().sourceId).toBe('school-staff')
-    expect(curriculumReads).toBe(2)
   })
 })
 

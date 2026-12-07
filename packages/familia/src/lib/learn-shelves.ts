@@ -163,3 +163,44 @@ export function bandTrackCards(view: LearnerTracksView | null): BandTrackCard[] 
     ]
   })
 }
+
+/** O que o "Continuar" do Início lê de cada curso de Meus cursos. */
+export interface ContinueCourseInput {
+  courseSlug: string
+  continueLessonId: string | null
+  progress: { completedLessons: number; totalLessons: number }
+}
+
+function continueState(course: ContinueCourseInput): 'continue' | 'start' | null {
+  const { completedLessons, totalLessons } = course.progress
+  if (totalLessons === 0 || completedLessons >= totalLessons) return null
+  return course.continueLessonId !== null || completedLessons > 0 ? 'continue' : 'start'
+}
+
+/**
+ * O próximo curso do Início (lote FC1, 07/12/2026: sem a Jornada). Segue a ORDEM DAS TRILHAS do
+ * adulto (as da faixa Realizador e as livres, na ordem da leitura do members): o primeiro item
+ * curso ainda não feito que a pessoa tem. Sem trilha (ou sem curso dela entre os da pessoa), o
+ * continuar de sempre: o primeiro curso em andamento, senão o primeiro a começar. Curso concluído
+ * ou sem aulas não é alvo.
+ */
+export function nextTrackCourse<T extends ContinueCourseInput>(
+  view: LearnerTracksView | null,
+  courses: readonly T[],
+): T | null {
+  if (view) {
+    const bySlug = new Map(courses.map((course) => [course.courseSlug, course]))
+    for (const track of [...view.official, ...view.free]) {
+      for (const item of track.items) {
+        if (item.done || item.kind !== 'course' || !item.slug) continue
+        const course = bySlug.get(item.slug)
+        if (course && continueState(course)) return course
+      }
+    }
+  }
+  return (
+    courses.find((course) => continueState(course) === 'continue') ??
+    courses.find((course) => continueState(course) === 'start') ??
+    null
+  )
+}

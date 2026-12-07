@@ -340,10 +340,7 @@ describe('revisão da A4: a área do curso', () => {
   test('o curso inteiro não trava mais: um 423 do curso não muda de área nem vira trava', async () => {
     // Trilhas por faixa (U3): saiu a trava do curso pela Jornada (e o desvio para a área dela). Se
     // o Members ainda respondesse 423 no curso, a página fica na área pedida e diz que não carregou.
-    const lock = {
-      status: 423,
-      body: { careerLock: { curriculum: { role: 'base3d', level: 'noob' } } },
-    }
+    const lock = { status: 423, body: {} }
     replies = { [coursePath('trilha')]: lock, [lessonPath('trilha', AULA_1)]: lock }
     const curso = (await FormacaoCursoPage(params({ slug: 'trilha' }))) as {
       props: { data: { state: string; section: string } }

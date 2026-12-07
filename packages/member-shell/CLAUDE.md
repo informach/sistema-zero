@@ -2,6 +2,16 @@
 
 
 
+## O curso sem a Jornada (07/12/2026, trilhas por faixa, lote FC1)
+
+- `lib/types.ts`: as vistas de curso (`CatalogCourseView`, `MyCourseView`, `CourseDetailView`,
+  `CourseCollectionPreviewEntry`) não têm mais `curriculum`, `careerSlot`, `journeyRole` nem
+  `careerLock`; saíram `JourneyCourseLockView` e `StudentLevelSlug`. Ficam `milestones` e
+  `showcaseLessonId`.
+- `components/lesson-ui/celebration.tsx`: o texto da publicação pendente diz "Publique o projeto no
+  Mural para a turma jogar." (sem a Jornada). Quem decide `publicationPending` são os apps, com a
+  régua igual para todos os cursos (concluído agora, sem publicação e com `showcaseLessonId`).
+
 ## A criança sem a Jornada (07/12/2026, trilhas por faixa, lote FK)
 
 - Saíram as Maestrias (`routes/masteries.ts`, `components/mastery-submission.tsx`, `lib/mastery.ts`,

@@ -1,4 +1,3 @@
-import { nextJourneyCourse } from '@sistemazero/core/journey'
 import { CourseCollectionPreview } from '@sistemazero/member-shell/components/course-collection-preview'
 import { requireStudyCourses, studyCourseOf } from '@sistemazero/member-shell/lib/course-view'
 import { BookOpen, Play, Search } from 'lucide-react'
@@ -16,7 +15,7 @@ import { SavedShelf } from '@/components/familia/home/saved-shelf'
 import { SchoolOnlyHome } from '@/components/familia/school/school-only-home'
 import { greetingFor } from '@/lib/course-levels'
 import { nextLessonOf } from '@/lib/course-outline'
-import { type LearnCourse, savedShelf } from '@/lib/learn-shelves'
+import { type LearnCourse, nextTrackCourse, savedShelf } from '@/lib/learn-shelves'
 import { readFamilyChildren } from '@/server/family-children'
 import {
   getMyCourse,
@@ -37,9 +36,9 @@ export const dynamic = 'force-dynamic'
 /**
  * O Início do Família (proposta 1.8, telas "Início" com e sem filho): no alto, a saudação, a busca
  * (leva ao Aprender), o cartão "Continuar" e o ritmo; embaixo, "A semana do filho" por criança, o
- * aviso de quem deixou a criança para depois, o próximo passo da Jornada, o módulo atual, os
- * recados, "Minha lista", os cursos da pessoa e as novidades do Mural. Cada parte some sozinha
- * quando o dado não existe.
+ * aviso de quem deixou a criança para depois, o próximo curso pela ordem das trilhas, o módulo
+ * atual, os recados, "Minha lista", os cursos da pessoa e as novidades do Mural. Cada parte some
+ * sozinha quando o dado não existe.
  */
 export default async function HomePage() {
   const collection = await listMyCourses()
@@ -49,7 +48,7 @@ export default async function HomePage() {
     return <CourseCollectionPreview courses={collection.body.courses} skin="adult" />
   const nativeCourses = requireStudyCourses(collection.body)
   const user = await getSession()
-  const [courses, threads, unread, catalog, saved, children, identity] = await Promise.all([
+  const [courses, threads, unread, catalog, saved, children, identity, tracks] = await Promise.all([
     Promise.resolve(collection),
     listTeacherThreadsReadonly().catch(() => null),
     getTeacherThreadsUnreadReadonly().catch(() => null),
@@ -57,15 +56,18 @@ export default async function HomePage() {
     listSavedCoursesReadonly().catch(() => null),
     readFamilyChildren(user),
     user && isOwnAdultAccountSession(user) ? readPublicIdentityReadonly() : null,
+    // As trilhas do adulto (Realizador e livres): o próximo curso segue a ordem delas. Melhor
+    // esforço: sem a leitura, vale o continuar de sempre.
+    shell.members.bandTracksReadonly().catch(() => null),
   ])
   if (courses.status !== 200)
     throw new Error('Não foi possível consultar seus cursos. Tente novamente.')
   const myCourses = nativeCourses
-  const nextCourse = nextJourneyCourse(myCourses)
+  const nextCourse = nextTrackCourse(tracks, myCourses)
   const detail = nextCourse ? await getMyCourse(nextCourse.courseSlug).catch(() => null) : null
   const course = studyCourseOf(detail?.status === 200 ? detail.body : null)
   const candidate = course ? nextLessonOf(course) : null
-  // Curso já concluído (o "publicar" da jornada) não tem aula para continuar: o cartão sai.
+  // Curso cujas aulas já estão todas feitas não tem aula para continuar: o cartão sai.
   const next = candidate && !candidate.lesson.completed ? candidate : null
 
   const recentThreads = threads?.status === 200 ? (threads.body?.threads ?? []).slice(0, 2) : []

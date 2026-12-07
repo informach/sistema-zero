@@ -46,7 +46,6 @@ describe('projeção V1 periódica (serviço, sem autorização HTTP)', () => {
       false,
       'primeiros-passos',
       '2d',
-      1,
     )
     grantAllKidsCourses(ctx.entitlements, { userId: account })
     grantLifetime(ctx.entitlements, { userId: account, courseRef: 'estudio-completo' })

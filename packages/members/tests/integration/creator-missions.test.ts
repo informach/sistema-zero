@@ -27,6 +27,7 @@ test('free-creation missions depend only on the Estúdio Completo, whatever the 
   )
   if (!userId) throw new Error('No remix mission in fixture cohort')
   const accountId = randomUUID()
+  ctx.kidsJourneySnapshots.owners.set(userId, accountId)
   const service = new GetMissionsService(
     ctx.gamification,
     new AccessCheckService(ctx.entitlements, () => now),
@@ -38,7 +39,7 @@ test('free-creation missions depend only on the Estúdio Completo, whatever the 
       ctx.positions,
       ctx.gamification,
       () => now,
-      ctx.kidsJourneyQuery,
+      ctx.kidsRegistry,
     ),
   )
   const read = async () => {
@@ -65,6 +66,7 @@ test('content missions use the learner access and remaining events, preserving e
     assignDailyMissions(id, today, () => false).some((m) => m.goalType === 'quiz_passed'),
   )
   if (!userId) throw new Error('Quiz fixture missing')
+  ctx.kidsJourneySnapshots.owners.set(userId, accountId)
   const course = seedSampleCourse(
     ctx.courses,
     'mission-access',
@@ -73,7 +75,6 @@ test('content missions use the learner access and remaining events, preserving e
     true,
     'primeiros-passos',
     '2d',
-    1,
   )
   const quizId = randomUUID()
   ctx.courses.blocks.push({
@@ -99,7 +100,7 @@ test('content missions use the learner access and remaining events, preserving e
       ctx.positions,
       ctx.gamification,
       () => now,
-      ctx.kidsJourneyQuery,
+      ctx.kidsRegistry,
     ),
   )
   const read = async (learner = userId) => {
@@ -158,11 +159,7 @@ test('creation missions do not depend on rank and propagate unavailable registra
   )
   if (!userId) throw new Error('No remix mission in fixture cohort')
   grantLifetime(ctx.entitlements, { userId: accountId, courseRef: 'estudio-completo' })
-  ctx.kidsJourneySnapshots.earned.set(userId, {
-    level: 'noob',
-    capabilities: ['studio'],
-    courseAccess: { entry: [], expanded: [], reward: [] },
-  })
+  ctx.kidsJourneySnapshots.owners.set(userId, accountId)
   const service = new GetMissionsService(
     ctx.gamification,
     new AccessCheckService(ctx.entitlements, () => now),
@@ -174,7 +171,7 @@ test('creation missions do not depend on rank and propagate unavailable registra
       ctx.positions,
       ctx.gamification,
       () => now,
-      ctx.kidsJourneyQuery,
+      ctx.kidsRegistry,
     ),
   )
   const result = await service.execute(userId, accountId, 'kids')

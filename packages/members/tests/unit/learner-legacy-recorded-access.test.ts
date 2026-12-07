@@ -7,6 +7,7 @@ import type { GrantEvidence } from '../../src/domain/access-rights/access-facts'
 import type { Course } from '../../src/domain/course/course'
 import { EntitlementAggregate } from '../../src/domain/entitlement/entitlement.aggregate'
 import { AccessDeniedError } from '../../src/domain/entitlement/entitlement.errors'
+import { KidsJourneyUnavailableError } from '../../src/domain/kids-journey/kids-journey.errors'
 import { LearningIdentityUnavailableError } from '../../src/domain/learning/learning-identity.errors'
 import { silentLogger } from '../fakes/in-memory'
 
@@ -35,8 +36,6 @@ function fixture() {
       audience: 'kids',
       level: 'iniciante',
       track: '2d',
-      careerSlot: null,
-      journeyRole: 'reward',
       sequentialLock: true,
       videoBeforeActivity: false,
       workloadHours: 1,
@@ -120,15 +119,11 @@ function fixture() {
         },
         findById: async () => entitlement,
       },
-      journey: {
-        courseCurriculum: async (owner) => {
-          factOwners.push(owner.accountId)
-          return {
-            locks: new Map(),
-            courseContexts: new Map(),
-            curriculum: undefined,
-            milestones: new Map(),
-          }
+      // Lote FC1: o registro do perfil (a linha da admissão) no lugar do currículo da Jornada.
+      kidsRegistry: {
+        owners: async (ids) => {
+          factOwners.push(creator)
+          return ids.includes(profileId) ? [{ userId: profileId, accountId: creator }] : []
         },
       },
       shadow: {
@@ -360,10 +355,10 @@ test('indisponibilidade e transporte que consome a janela não viram ausência d
     LearningIdentityUnavailableError,
   )
 })
-test('revogação durante leitura da Jornada não devolve matrícula ativa antiga', async () => {
+test('revogação durante a leitura do registro não devolve matrícula ativa antiga', async () => {
   const f = fixture(),
-    read = f.deps.journey.courseCurriculum
-  f.deps.journey.courseCurriculum = async (...args) => {
+    read = f.deps.kidsRegistry.owners
+  f.deps.kidsRegistry.owners = async (...args) => {
     const result = await read(...args)
     f.entitlement.revoke(new Date(f.base))
     return result
@@ -373,8 +368,8 @@ test('revogação durante leitura da Jornada não devolve matrícula ativa antig
 })
 test('espera que ultrapassa a prova de origem ou altera o catálogo não autoriza o curso', async () => {
   const f = fixture(),
-    read = f.deps.journey.courseCurriculum
-  f.deps.journey.courseCurriculum = async (...args) => {
+    read = f.deps.kidsRegistry.owners
+  f.deps.kidsRegistry.owners = async (...args) => {
     const result = await read(...args)
     f.advance(1000)
     return result
@@ -383,9 +378,21 @@ test('espera que ultrapassa a prova de origem ou altera o catálogo não autoriz
     LearningIdentityUnavailableError,
   )
   f.advance(0)
-  f.deps.journey.courseCurriculum = read
+  f.deps.kidsRegistry.owners = read
   f.deps.courses.findCourseById = async () => ({ ...f.course, version: 2 })
   await expect(f.service().read(f.context, f.course)).rejects.toBeInstanceOf(
     LearningIdentityUnavailableError,
+  )
+})
+test('lote FC1: o perfil precisa estar admitido na conta criadora atestada (sem a Jornada)', async () => {
+  const f = fixture()
+  f.deps.kidsRegistry.owners = async (ids) =>
+    ids.map((userId) => ({ userId, accountId: randomUUID() }))
+  await expect(f.service().read(f.context, f.course)).rejects.toBeInstanceOf(
+    KidsJourneyUnavailableError,
+  )
+  f.deps.kidsRegistry.owners = async () => []
+  await expect(f.service().read(f.context, f.course)).rejects.toBeInstanceOf(
+    KidsJourneyUnavailableError,
   )
 })

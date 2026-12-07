@@ -376,7 +376,6 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         recorded: recorded as never,
         lifecycle: { read: refuse('o ciclo de vida da entrega') },
         decisions: { decide: refuse('a decisão de acesso ao vivo') },
-        journey: { courseCurriculum: refuse('a Jornada da conta') },
         preview: { read: refuse('a prévia da equipe') },
         parent: { read: refuse('a sessão dos pais') },
         regular: { read: refuse('a sessão da conta') },

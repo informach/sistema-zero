@@ -32,7 +32,6 @@ import {
   distributionRefusal,
 } from '@/lib/course-distribution'
 import { courseSaveError } from '@/lib/course-errors'
-import { legacyJourneyExit } from '@/lib/course-legacy-journey'
 import { LIVE_MODALITY_HINT, modalityChangeWarning } from '@/lib/course-modality'
 import { COMMUNITY_NAMES } from '@/lib/platform'
 import { slugify } from '@/lib/slug'
@@ -333,9 +332,6 @@ export function CourseFormDialog({
         learner: isKids ? form.learner : 'child',
         level: form.level,
         track: form.track,
-        // A Jornada saiu: só o curso antigo que ainda guarda posição ou papel nela manda os
-        // campos, com o neutro, para sair dela (ver `legacyJourneyExit`).
-        ...legacyJourneyExit(editing),
         sequentialLock: form.sequentialLock,
         videoBeforeActivity: form.videoBeforeActivity,
         workloadHours: Number(form.workloadHours.trim()),
@@ -439,13 +435,6 @@ export function CourseFormDialog({
                 </option>
               ))}
             </Select>
-            {editing?.creatorPlanning ? (
-              <p className="mt-2 text-sm text-muted-foreground">
-                {editing.creatorPlanning.requiredLessonCount === null
-                  ? 'Revise o planejamento deste curso antes de publicar.'
-                  : `Publique as ${editing.creatorPlanning.requiredLessonCount} aulas planejadas antes de liberar este curso. Nas missões, isso inclui as aplicações 2D e 3D.`}
-              </p>
-            ) : null}
           </Field>
         </div>
         <Field

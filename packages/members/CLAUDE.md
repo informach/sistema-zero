@@ -1,6 +1,54 @@
 # CLAUDE.md — @sistemazero/members
 
 
+## O curso sem a Jornada (07/12/2026, trilhas por faixa, lote FC1)
+
+- **Contrato do curso:** saíram `careerSlot`, `journeyRole`, `curriculum`, `careerLock` (e
+  `JourneyCourseLockView`/`CourseCurriculumView`) das vistas do aluno (`MyCourseView`,
+  `CatalogCourseView`, `CourseDetailView`, a prévia da coleção) e `careerSlot`, `journeyRole`,
+  `hasShowcaseBlock` e `creatorPlanning` da vista do Admin. O domínio `Course` e `CourseFields` não
+  têm mais a posição; o DTO do Admin não declara mais os dois campos (o Admin anterior que os mande
+  tem os dois descartados pelo `normalize` do Elysia).
+- **Banco (expandir e contrair, sem migration):** as colunas `career_slot`/`journey_role`, os CHECKs
+  e o índice `courses_career_slot_uq` ficam. O curso novo nasce neutro (nulo/`reward`, os padrões);
+  `updateCourse` grava o neutro em todo salvamento (o curso antigo sai da posição ao ser salvo,
+  como o Admin fazia desde o U4), e por isso a edição nunca esbarra nos CHECKs nem no índice
+  (`tests/db/legacy-journey-position-edit.test.ts`). O award já não grava `source_career_slot`
+  (T7b). Ainda leem as colunas só os órfãos do FC2 (reconciliação da admissão Kids, os leitores
+  antigos do ledger `listQualifyingJourneySlots`/`listJourneyCourseState`, o script
+  `finalize-first-steps-rollout` e o seed de QA `seed-kids-49.mjs`) e a migration de dados da
+  trilha livre (ordem por `career_slot`).
+- **Conferências do Admin:** saíram as da Jornada (posição/papel por degrau, curso ao vivo e para
+  pais "fora da Jornada", a trava do Mural `NoShowcaseBlockError`/`CAREER_SLOT_CONFLICT` em todos os
+  caminhos, as aulas planejadas `creatorSeed` e o `creatorCurriculumEnabled`). Ficaram, com nome
+  próprio e teste: `assertParentsCourse` (para pais: só Kids, só gravado, sem blocos do Estúdio) e
+  `assertPrimeirosPassosIn2d`. O marcador `metadata.creatorSeed` fica no curso (a regra única da
+  0250 o lê para a distribuição); o clone não o leva, e a sincronização tira da lista as aulas
+  planejadas sem destino.
+- **Contrato entre ambientes:** a captura (`course-publication-source.dtos.ts`) aceita
+  `careerSlot`/`journeyRole` como opcionais e os DESCARTA (o ambiente anterior ainda manda); o
+  ambiente novo não os manda (`withoutDistribution` tira as duas colunas). ⚠️ Os dois campos saem
+  do contrato na versão seguinte. ⚠️ Ordem: com a staging nova e a produção antiga, a produção
+  antiga recusa a captura sem os campos (o `strictObject` os exige): a promoção de cursos fica
+  parada até a produção subir.
+- **Acesso sem a política da Jornada:** saíram `KidsJourneyQueryService`, `AdultJourneyService`, a
+  porta `AdultJourneyRepository` e `course-context.ts`. O acesso ao curso Kids (`CheckAccessService`,
+  catálogo, meus cursos, coleção nativa, acesso gravado V1) confere só o registro do perfil na conta
+  (`application/access/kids-profile-ownership.ts` sobre o `KidsProfileRegistry`): perfil não
+  admitido ou de outra conta = 503 `KIDS_JOURNEY_UNAVAILABLE` (como antes); a conta sem perfil no
+  curso da criança = 403. A política Kids publicada não importa mais. Os marcos (o selo) vêm de
+  `listCourseMilestones` (ledger) para todos.
+- **Testes:** o fake `InMemoryKidsJourneySnapshots` virou só o registro (`owners`,
+  `unavailableProfiles`, `listOwners`). O `buildApp` admite o perfil de toda sessão de estudo que
+  passa pelo `withLearnerTestHeaders` (como a criação do perfil no Auth faria), sem sobrescrever
+  um dono já conhecido; teste que chama o serviço direto, ou usa a conta como perfil, registra com
+  `kidsJourneySnapshots.owners.set(perfil, conta)`. O perfil não admitido é marcado em
+  `unavailableProfiles`.
+- O leitor dos fatos das Maestrias (`readMasteryJourneyFacts`) fica: a reconciliação da admissão e
+  a conversão J5 ainda o usam (FC2). `domain/gamification/levels.ts` fica pelos leitores antigos do
+  ledger (FC2). Fica para o FC2 também a recusa de `sharedJourneyAnchor` ("Tire-o do currículo e
+  publique a Jornada"), que cita um editor que não existe mais.
+
 ## A criança sem a Jornada (07/12/2026, trilhas por faixa, lote FK)
 
 - **Maestrias saíram inteiras:** `mastery.routes.ts` (as 7 rotas, inclusive
@@ -8,7 +56,7 @@
   `AuthorizeMasteryReviewRuntimeService`, `DrizzleMasteryRepository`, a porta e
   `ProfileScopedAccessService.kidsJourney()`. As tabelas `mastery_*` ficam como histórico (os envios
   pendentes ficam lá, sem fila nem prêmio). O leitor dos fatos (`mastery-journey-facts.ts`, com
-  `MasteryOwner`) fica só para a projeção que o `courseCurriculum` ainda lê (lote FC). A qualificação
+  `MasteryOwner`) fica para a projeção da admissão (o `courseCurriculum` saiu no FC1). A qualificação
   do `/me` nativo (`native-own-gamification.repository.ts`, CTE `pedagogical`) continua lendo
   `mastery_submissions`/`mastery_awards`: é a classificação do histórico do sujeito (fato de outra
   conta recusa), não o posto.

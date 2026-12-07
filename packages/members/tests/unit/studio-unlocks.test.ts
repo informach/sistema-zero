@@ -26,7 +26,7 @@ import {
 
 function makeCourse(
   unlockBlocks?: string[],
-  options: { audience?: Course['audience']; careerSlot?: number | null } = {},
+  options: { audience?: Course['audience'] } = {},
 ): Course {
   const now = new Date('2026-08-13T12:00:00.000Z')
   return {
@@ -41,7 +41,6 @@ function makeCourse(
     audience: options.audience ?? 'kids',
     level: 'iniciante',
     track: '2d',
-    careerSlot: options.careerSlot === undefined ? 1 : options.careerSlot,
     sequentialLock: true,
     videoBeforeActivity: false,
     modality: 'recorded',
@@ -112,10 +111,7 @@ describe('GetStudioUnlocksService', () => {
   for (const audience of ['kids', 'adult'] as const) {
     test(`LIVE ${audience}: completion unlocks literal JS/Python rewards without Mural`, async () => {
       const { courses, gamification, service, userId, accountId } = setup()
-      const course = makeCourse(['sz_g2d_create_ship', 'sz_py_pass'], {
-        audience,
-        careerSlot: null,
-      })
+      const course = makeCourse(['sz_g2d_create_ship', 'sz_py_pass'], { audience })
       course.modality = 'live'
       courses.courses.push(course)
       const before = await gamification.getStudioUnlockRevision(userId, audience)
@@ -141,9 +137,9 @@ describe('GetStudioUnlocksService', () => {
 
   test('completion events must match the current course modality; presence cannot replace completion', async () => {
     const { courses, gamification, service, userId, accountId, mark } = setup()
-    const live = makeCourse(['sz_py_pass'], { careerSlot: null })
+    const live = makeCourse(['sz_py_pass'])
     live.modality = 'live'
-    const recorded = makeCourse(['sz_g2d_create_ship'], { careerSlot: null })
+    const recorded = makeCourse(['sz_g2d_create_ship'])
     courses.courses.push(live, recorded)
     mark(live.id, {})
     await gamification.award({
@@ -166,7 +162,7 @@ describe('GetStudioUnlocksService', () => {
 
   test('LIVE replay freezes additions before any GET; later product access uses the same earned union', async () => {
     const { courses, gamification, unlocks, service, userId, accountId } = setup()
-    const course = makeCourse(['sz_py_pass'], { careerSlot: null })
+    const course = makeCourse(['sz_py_pass'])
     course.modality = 'live'
     courses.courses.push(course)
     const award = () =>
@@ -239,10 +235,10 @@ describe('GetStudioUnlocksService', () => {
 
   test('LIVE unpublished course or mismatched event audience cannot enter the current or frozen curriculum', async () => {
     const { courses, gamification, unlocks, service, userId, accountId } = setup()
-    const draft = makeCourse(['sz_py_pass'], { careerSlot: null })
+    const draft = makeCourse(['sz_py_pass'])
     draft.modality = 'live'
     draft.status = 'draft'
-    const adult = makeCourse(['sz_g2d_create_ship'], { audience: 'adult', careerSlot: null })
+    const adult = makeCourse(['sz_g2d_create_ship'], { audience: 'adult' })
     adult.modality = 'live'
     courses.courses.push(draft, adult)
     await gamification.award({
@@ -280,7 +276,7 @@ describe('GetStudioUnlocksService', () => {
 
   test('curso Kids bônus: concluir libera sem publicação no Mural', async () => {
     const { courses, service, userId, accountId, mark } = setup()
-    const course = makeCourse(['sz_g2d_create_ship'], { careerSlot: null })
+    const course = makeCourse(['sz_g2d_create_ship'])
     courses.courses.push(course)
     mark(course.id, { showcased: false })
     expect(await service.execute(userId, 'kids', accountId)).toEqual({
@@ -298,7 +294,7 @@ describe('GetStudioUnlocksService', () => {
 
   test('curso Kids bônus: publicar SEM concluir também não libera', async () => {
     const { courses, service, userId, accountId, mark } = setup()
-    const course = makeCourse(['sz_g2d_create_ship'], { careerSlot: null })
+    const course = makeCourse(['sz_g2d_create_ship'])
     courses.courses.push(course)
     mark(course.id, { completed: false })
     expect(await service.execute(userId, 'kids', accountId)).toEqual({ blocks: [] })
@@ -306,7 +302,7 @@ describe('GetStudioUnlocksService', () => {
 
   test('curso Kids bônus: publicar depois da conclusão não duplica o grant', async () => {
     const { courses, unlocks, service, userId, accountId, mark } = setup()
-    const course = makeCourse(['sz_g2d_create_ship'], { careerSlot: null })
+    const course = makeCourse(['sz_g2d_create_ship'])
     courses.courses.push(course)
     mark(course.id, { showcased: false })
     await service.execute(userId, 'kids', accountId)
@@ -438,46 +434,6 @@ describe('GetStudioUnlocksService', () => {
     expect(unlocks.grants).toEqual([])
   })
 
-  test('bônus reclassificado para jornada preserva ferramenta já servida', async () => {
-    const { courses, service, userId, accountId, mark } = setup()
-    const course = makeCourse(['sz_g2d_create_ship'], { careerSlot: null })
-    courses.courses.push(course)
-    mark(course.id, { showcased: false })
-    await service.execute(userId, 'kids', accountId)
-
-    course.careerSlot = 2
-    expect(await service.execute(userId, 'kids', accountId)).toEqual({
-      blocks: ['sz_g2d_create_ship'],
-    })
-  })
-
-  test('bônus reclassificado antes da primeira leitura mantém liberação por conclusão', async () => {
-    const { courses, service, userId, accountId, mark } = setup()
-    const course = makeCourse(['sz_g2d_create_ship'], { careerSlot: null })
-    courses.courses.push(course)
-    mark(course.id, { showcased: false })
-
-    course.careerSlot = 2
-    expect(await service.execute(userId, 'kids', accountId)).toEqual({
-      blocks: ['sz_g2d_create_ship'],
-    })
-  })
-
-  test('curso da jornada reclassificado como bônus reconhece a conclusão anterior', async () => {
-    const { courses, service, userId, accountId, mark } = setup()
-    const course = makeCourse(['sz_g2d_create_ship'])
-    courses.courses.push(course)
-    mark(course.id, { showcased: false })
-    expect(await service.execute(userId, 'kids', accountId)).toEqual({
-      blocks: ['sz_g2d_create_ship'],
-    })
-
-    course.careerSlot = null
-    expect(await service.execute(userId, 'kids', accountId)).toEqual({
-      blocks: ['sz_g2d_create_ship'],
-    })
-  })
-
   test('curso movido de Kids para Adult não vira bônus na vitrine Kids', async () => {
     const { courses, gamification, service, userId, accountId, mark } = setup()
     const course = makeCourse(['sz_g2d_create_ship'])
@@ -485,7 +441,6 @@ describe('GetStudioUnlocksService', () => {
     mark(course.id, { showcased: false })
 
     course.audience = 'adult'
-    course.careerSlot = null
 
     expect(await service.execute(userId, 'kids', accountId)).toEqual({ blocks: [] })
     expect(await gamification.getStudioUnlockRevision(userId, 'kids')).toBe(
@@ -511,7 +466,7 @@ describe('GetStudioUnlocksService', () => {
 
   test('curso adulto libera paleta por conclusão; publicar sozinho não substitui conclusão', async () => {
     const { courses, service, userId, accountId, mark } = setup()
-    const course = makeCourse(['sz_g2d_create_ship'], { audience: 'adult', careerSlot: null })
+    const course = makeCourse(['sz_g2d_create_ship'], { audience: 'adult' })
     courses.courses.push(course)
     mark(course.id, { audience: 'adult', completed: false })
     expect(await service.execute(userId, 'adult', accountId)).toEqual({ blocks: [] })

@@ -48,7 +48,6 @@ import { documentFixture } from '../../../studio/src/state/fixtures/projectDocum
 import { AccessDecisionService } from '../../src/application/access-rights/access-decision.service'
 import { GetGuardianCourseProgressService } from '../../src/application/guardians/get-guardian-course-progress.service'
 import { GetGuardianDashboardService } from '../../src/application/guardians/get-guardian-dashboard.service'
-import { KidsJourneyQueryService } from '../../src/application/kids-journey/kids-journey-query.service'
 import { LearnerActivityService } from '../../src/application/learning/learner-activity.service'
 import { LearnerLegacyRecordedAccessService } from '../../src/application/learning/learner-legacy-recorded-access.service'
 import { LearnerLessonStateService } from '../../src/application/learning/learner-lesson-state.service'
@@ -10809,11 +10808,6 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
             throw new Error('Não há matrícula virtual na entrega nativa.')
           },
         },
-        journey: {
-          courseCurriculum: async () => {
-            throw new Error('Concessão do curso dispensa a Jornada.')
-          },
-        },
         live: {
           open: async () => {
             throw new Error('Curso gravado não consulta vaga ao vivo.')
@@ -11223,11 +11217,6 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         legacy: {
           requireById: async () => {
             throw new Error('A vaga não usa matrícula fictícia.')
-          },
-        },
-        journey: {
-          courseCurriculum: async () => {
-            throw new Error('Jornada não concede vaga ao vivo.')
           },
         },
         preview: {
@@ -11749,7 +11738,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
       },
       courses: catalogue,
       entitlements,
-      journey: new KidsJourneyQueryService(journey),
+      kidsRegistry: { owners: (ids) => journey.listOwners(ids) },
       shadow: { observeRecordedCourse: () => {} },
       clock,
     })
@@ -12107,11 +12096,6 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
         legacyAccess: {
           requireById: async () => {
             throw new Error('Licença positiva não inventa matrícula legada')
-          },
-        },
-        journey: {
-          courseCurriculum: async () => {
-            throw new Error('Concessão específica não depende da Jornada')
           },
         },
         sections: nativeSections(),

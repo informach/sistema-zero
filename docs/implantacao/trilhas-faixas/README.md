@@ -450,6 +450,16 @@ fast-forward, sem push.
   5. Teste num tablet de verdade (fica com a equipe; aqui, o que der em navegador).
   6. Com a equipe: vídeos, narração, PDFs, experiências e o quiz sem leitura dos 7 cursos.
 
+### FC1 · O curso sem a Jornada (07/12)
+- O contrato do curso perdeu a posição, o papel, o currículo e a trava da Jornada (members,
+  member-shell, Admin, Kids e Família); o Admin não manda mais os campos e o servidor neutraliza a
+  posição do curso antigo ao salvar (as colunas e os CHECKs ficam, sem migration). Saíram a trava do
+  Mural, as aulas planejadas e o `courseCurriculum`: o acesso ao curso Kids confere só o registro
+  do perfil na conta. O "continuar" do Início segue a trilha principal (Kids) e as trilhas Realizador
+  (Família); o aviso de publicar no Mural vale para todo curso com projeto do Mural. A captura entre
+  ambientes aceita e descarta os campos antigos nesta versão (saem na seguinte). Fica para o FC2: o
+  bootstrap da Jornada Kids e o código órfão.
+
 ### Integração na staging (para o lote F)
 - Ordem da promoção (revisão do U4): o members sobe ANTES do Admin, do Kids, do Família e do Escola.
   O indicador de aprendizagem trocou `journeyLevels` por `bandCounts` num schema estrito (com o

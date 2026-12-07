@@ -14,14 +14,4 @@ describe('courseSaveError — mensagens específicas dos 409 do salvar curso', (
     const mapped = courseSaveError('QUALQUER_COISA', 'Mensagem do members')
     expect(mapped).toEqual({ message: 'Mensagem do members' })
   })
-
-  test('os recados da Jornada saíram: posição e Mural ficam com a mensagem do servidor', () => {
-    // O formulário não escolhe mais posição e tira da Jornada o curso antigo que tinha uma.
-    expect(courseSaveError('CAREER_SLOT_CONFLICT', 'Recado do members')).toEqual({
-      message: 'Recado do members',
-    })
-    expect(courseSaveError('NO_SHOWCASE_BLOCK', 'Recado do members')).toEqual({
-      message: 'Recado do members',
-    })
-  })
 })

@@ -86,7 +86,6 @@ test('a support session stays refused, also inside a profile, and never gets the
       expect(response.status).toBe(403)
       expect(await response.json()).not.toHaveProperty('kidsPreview')
     }
-  expect(ctx.kidsJourneySnapshots.snapshotReads).toBe(0)
 })
 
 test('a customer profile is unchanged: its own profile, never the preview', async () => {

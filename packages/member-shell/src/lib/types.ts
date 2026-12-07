@@ -189,7 +189,6 @@ export interface CourseMilestonesView {
  * "Todos os cursos" da plataforma com a flag de acesso do aluno.
  */
 export interface CatalogCourseView {
-  curriculum?: import('@sistemazero/core/journey').CreatorCoursePlacement
   accessReason?:
     | 'journey'
     | 'direct-purchase'
@@ -210,12 +209,6 @@ export interface CatalogCourseView {
   level?: CourseLevelSlug
   /** Eixo 2D/3D — opcional p/ tolerar members antigo (ausente ≙ `2d`). */
   track?: CourseTrack
-  /** Posição na etapa da jornada; `null`/ausente = bônus ou extra. */
-  careerSlot?: number | null
-  /** Papel explícito; ausente em versões antigas do members. */
-  journeyRole?: 'positioned' | 'reward' | 'extra'
-  /** Trava pedagógica da jornada, separada da posse comercial. */
-  careerLock?: JourneyCourseLockView
   /** Marcos do aluno neste curso; ausente = members antigo (trate como nenhum). */
   milestones?: CourseMilestonesView
   /** URL da página de vendas (funil); `null` → fallback FUNNEL_URL no server. */
@@ -353,7 +346,6 @@ export interface CertificateValidationView {
 
 /** Item de `GET /members/courses` → `{ courses: MyCourseView[] }`. */
 export interface MyCourseView {
-  curriculum?: import('@sistemazero/core/journey').CreatorCoursePlacement
   accessReason?:
     | 'journey'
     | 'direct-purchase'
@@ -373,25 +365,12 @@ export interface MyCourseView {
   level?: CourseLevelSlug
   /** Eixo 2D/3D — opcional p/ tolerar members antigo (ausente ≙ `2d`). */
   track?: CourseTrack
-  /** Posição na etapa da jornada; `null`/ausente = bônus ou extra. */
-  careerSlot?: number | null
-  /** Papel explícito; ausente em versões antigas do members. */
-  journeyRole?: 'positioned' | 'reward' | 'extra'
-  /** Trava pedagógica da jornada, separada da posse comercial. */
-  careerLock?: JourneyCourseLockView
   /** Marcos do aluno neste curso; ausente = members antigo (trate como nenhum). */
   milestones?: CourseMilestonesView
   access: AccessView
   progress: CourseProgress
   /** Atalho seguro do card: última aula acessada, ou a próxima liberada se a última travou. */
   continueLessonId: string | null
-}
-
-export interface JourneyCourseLockView {
-  locked: boolean
-  reason?: 'future-tier' | 'foundation-first' | 'tier-reward'
-  requiredLevel?: StudentLevelSlug
-  foundationCourseSlug?: string
 }
 
 export interface LessonOutlineView {
@@ -460,7 +439,6 @@ export interface CourseRatingView {
 /** `GET /members/courses/:slug` — detalhe com módulos/aulas (outline). */
 export interface CourseDetailView {
   ratingState?: 'known' | 'classification_pending'
-  curriculum?: import('@sistemazero/core/journey').CreatorCoursePlacement
   accessReason?:
     | 'journey'
     | 'direct-purchase'
@@ -470,7 +448,6 @@ export interface CourseDetailView {
     | 'staff'
     // Curso para pais aberto pela chave dos cursos Kids (14/11/2026).
     | 'parents'
-  careerLock?: JourneyCourseLockView
   /** Stable catalog ID; optional while rolling out the Members upgrade. */
   id?: string
   /**
@@ -493,8 +470,6 @@ export interface CourseDetailView {
   level?: CourseLevelSlug
   /** Eixo 2D/3D — opcional p/ tolerar members antigo (ausente ≙ `2d`). */
   track?: CourseTrack
-  /** Posição na etapa da jornada; `null`/ausente = curso bônus. */
-  careerSlot?: number | null
   access: AccessView
   progress: CourseProgressView
   /** Aula-alvo do "Continuar de onde parei" (última acessada > 1ª não concluída > 1ª). */
@@ -541,8 +516,6 @@ export interface CourseCollectionPreviewEntry {
   audience: 'kids' | 'adult'
   level: string
   track: string
-  careerSlot: number | null
-  journeyRole: string
   salesPageUrl: string | null
   createdAt: string
 }
@@ -1088,23 +1061,6 @@ export interface GamificationDelta {
   /** `true` quando o teto diário cortou parte do ganho (feedback gentil). */
   coinsCapped?: boolean
 }
-
-/**
- * Slug do nível (rank) do aluno — apresentação (rótulo/cor/ícone) vive no app.
- * Escada de 8 (reforma 2D/3D 07/2026): Faísca → Construtor(a) → Inventor(a) →
- * Explorador(a) de Mundos → Mestre dos Jogos → Arquiteto(a) de Mundos →
- * Gênio da Criação → Lenda. Lote FK: o posto saiu das vistas; sobra só na trava do curso
- * (`JourneyCourseLockView.requiredLevel`, sai no lote FC).
- */
-export type StudentLevelSlug =
-  | 'noob'
-  | 'coder'
-  | 'hacker'
-  | 'explorer'
-  | 'elite'
-  | 'architect'
-  | 'champion'
-  | 'god'
 
 /** Rosto + aura de um autor do fórum kids (`GET /members/avatars` em lote). */
 export interface ProfileAvatarView {

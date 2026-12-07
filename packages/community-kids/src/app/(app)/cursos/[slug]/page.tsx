@@ -6,7 +6,7 @@ import { KidsBackButton } from '@/components/kids/back-button'
 import { CourseTrail } from '@/components/kids/course-trail'
 import { KidsBand } from '@/components/kids/kids-band'
 import { PublicationStatus } from '@/components/kids/publication-status'
-import { courseBadge } from '@/lib/course-badge'
+import { coursePublicationLesson } from '@/lib/course-badge'
 import { resolveCourseBack } from '@/lib/course-return'
 import { courseMuralHref } from '@/lib/kids-walls-screens'
 import { getMyWallsReadonly } from '@/server/hub'
@@ -37,7 +37,9 @@ export default async function CoursePage({
   if (course.viewMode !== 'study') throw new Error('Resposta de curso inválida.')
 
   const accessPeriod = courseAccessPeriodText(course.accessPeriod)
-  const pendingPublication = courseBadge(course) === 'publicar'
+  // A aula do projeto do Mural quando a publicação está pendente (lote FC1: vale para todo curso).
+  const publicationLessonId = coursePublicationLesson(course)
+  const pendingPublication = publicationLessonId !== null
   const delivery =
     pendingPublication && course.id
       ? await shell.hub.myShowcaseDeliveryReadonly(course.id).catch(() => null)
@@ -92,22 +94,14 @@ export default async function CoursePage({
               Depois que a publicação for confirmada, o seu jogo aparece no Mural para a turma
               jogar.
             </p>
-            {course.showcaseLessonId ? (
+            {publicationLessonId ? (
               <Link
-                href={`/cursos/${encodeURIComponent(course.slug)}/aulas/${encodeURIComponent(course.showcaseLessonId)}`}
+                href={`/cursos/${encodeURIComponent(course.slug)}/aulas/${encodeURIComponent(publicationLessonId)}`}
                 className="sz-btn-gradient mt-5 px-6"
               >
                 Abrir projeto para publicar
               </Link>
-            ) : (
-              <p className="mt-3 text-sm text-muted-foreground">
-                A aula de publicação não está disponível agora. O que você concluiu continua
-                guardado.
-                <Link href="/recados" className="ml-1 font-bold text-primary underline">
-                  Falar com a equipe
-                </Link>
-              </p>
-            )}
+            ) : null}
           </section>
         </KidsBand>
       ) : null}

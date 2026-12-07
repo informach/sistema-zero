@@ -82,14 +82,6 @@ export class CloneSameAudienceError extends DomainError {
   }
 }
 
-/** Já existe outro curso no mesmo slot da etapa da jornada. → 409. */
-export class JourneySlotConflictError extends DomainError {
-  readonly code = 'CAREER_SLOT_CONFLICT'
-  constructor(message = 'Já existe um curso nesta posição da jornada') {
-    super(message)
-  }
-}
-
 /**
  * Trocar a modalidade (gravado ⇄ ao vivo) de um curso que já tem turma das oficinas. A turma é
  * feita das aulas do curso ao vivo: virar gravado deixaria a turma sem curso. → 409.
@@ -131,20 +123,6 @@ export class NoPublishedLessonError extends DomainError {
 export class CourseConflictError extends DomainError {
   readonly code = 'CONCURRENCY_CONFLICT'
   constructor(message = 'Curso alterado por outra operação') {
-    super(message)
-  }
-}
-
-/**
- * Curso obrigatório Kids precisa de uma aula publicada com vitrine. Recusa publicar
- * sem essa oportunidade e remover a última de um curso válido. Legado inválido
- * continua editável para permitir reparo. → 409.
- */
-export class NoShowcaseBlockError extends DomainError {
-  readonly code = 'NO_SHOWCASE_BLOCK'
-  constructor(
-    message = 'Publique uma aula com bloco de Estúdio com vitrine (Publicar no Mural) antes de publicar um curso obrigatório da jornada',
-  ) {
     super(message)
   }
 }

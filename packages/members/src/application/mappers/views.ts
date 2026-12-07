@@ -23,7 +23,6 @@ import { toMemberFacingQuizContent } from '../../domain/course/quiz'
 import type { EntitlementAggregate } from '../../domain/entitlement/entitlement.aggregate'
 import { COIN_VALUES } from '../../domain/gamification/coins'
 import { XP_VALUES } from '../../domain/gamification/gamification'
-import type { StudentLevelSlug } from '../../domain/gamification/levels'
 import type { AwardResult } from '../../domain/ports/gamification-repository.port'
 import type { CourseProgress } from '../../domain/progress/progress'
 import type { CourseFeedbackAnswers, CourseRating } from '../../domain/rating/course-rating'
@@ -502,7 +501,6 @@ export interface AvatarStateView {
 }
 
 export interface MyCourseView {
-  curriculum?: CourseCurriculumView
   accessReason?: CourseAccessReason
   /** Stable curriculum identity for explicit policy requirements; labels/slugs may change. */
   courseId: string
@@ -516,11 +514,6 @@ export interface MyCourseView {
   level: string
   /** Eixo 2D/3D do curso (`2d` | `3d`) — par com `level` = degrau pedagógico. */
   track: string
-  /** Posição na etapa da jornada; `null` = bônus ou extra. */
-  careerSlot: number | null
-  journeyRole: string
-  /** Trava pedagógica da jornada; independente da matrícula comercial. */
-  careerLock: JourneyCourseLockView
   access: AccessView
   progress: CourseProgress
   /** Marcos do aluno neste curso (ledger) — o selo do card. Kids; adulto vem zerado. */
@@ -534,7 +527,6 @@ export function toMyCourseView(
   entitlement: EntitlementAggregate | AccessView,
   progress: CourseProgress,
   continueLessonId: string | null,
-  careerLock: JourneyCourseLockView = { locked: false },
   milestones: CourseMilestonesView = { completed: false, showcased: false },
 ): MyCourseView {
   return {
@@ -546,9 +538,6 @@ export function toMyCourseView(
     audience: course.audience,
     level: course.level,
     track: course.track,
-    careerSlot: course.careerSlot,
-    journeyRole: course.journeyRole,
-    careerLock,
     milestones,
     access: 'toSnapshot' in entitlement ? toAccessView(entitlement) : entitlement,
     progress,
@@ -561,7 +550,6 @@ export function toMyCourseView(
  * com a flag de acesso do aluno. Sem progresso (isso é da home/detalhe).
  */
 export interface CatalogCourseView {
-  curriculum?: CourseCurriculumView
   accessReason?: CourseAccessReason
   /** Stable curriculum identity for explicit policy requirements; labels/slugs may change. */
   courseId: string
@@ -575,11 +563,6 @@ export interface CatalogCourseView {
   level: string
   /** Eixo 2D/3D do curso (`2d` | `3d`) — par com `level` = degrau pedagógico. */
   track: string
-  /** Posição na etapa da jornada; `null` = bônus ou extra. */
-  careerSlot: number | null
-  journeyRole: string
-  /** Trava pedagógica da jornada; `hasAccess` continua representando só a matrícula. */
-  careerLock: JourneyCourseLockView
   hasAccess: boolean
   /** Marcos do aluno neste curso (ledger) — o selo do card. Kids; adulto vem zerado. */
   milestones: CourseMilestonesView
@@ -600,7 +583,6 @@ export interface CatalogCourseView {
 export function toCatalogCourseView(
   course: Course,
   hasAccess: boolean,
-  careerLock: JourneyCourseLockView = { locked: false },
   milestones: CourseMilestonesView = { completed: false, showcased: false },
 ): CatalogCourseView {
   return {
@@ -612,9 +594,6 @@ export function toCatalogCourseView(
     audience: course.audience,
     level: course.level,
     track: course.track,
-    careerSlot: course.careerSlot,
-    journeyRole: course.journeyRole,
-    careerLock,
     milestones,
     hasAccess,
     salesPageUrl: resolveSalesPageUrl(course),
@@ -627,28 +606,18 @@ export function toCatalogCourseView(
 /**
  * Os marcos do aluno NESTE curso, como o card precisa deles: separados.
  *
- * A jornada cruza os dois (`course_complete` ∩ `course_showcased`) e devolve um
- * veredito; a vitrine precisa da diferença, porque é ela que responde a pergunta
- * "por que este curso ainda não conta?" — concluir e publicar no Mural são passos
- * distintos e só o segundo costuma ficar para trás.
+ * Concluir e publicar no Mural são passos distintos e só o segundo costuma ficar
+ * para trás. Lote FC1: os marcos vêm do ledger (`listCourseMilestones`) da pessoa no
+ * público da vitrine, para quem aprende e para a equipe (antes, da projeção da Jornada).
  *
  * ⚠️ NÃO é o `progress`: o progresso regride quando a autora publica uma aula nova,
- * o marco não. Contador da trilha e selo do card leem daqui, então nunca divergem.
- * ⚠️ Curso de vitrine ADULTA vem sempre zerado (não há Mural lá) — quem lê é o kids.
+ * o marco não.
  */
 export interface CourseMilestonesView {
   /** Concluiu o curso inteiro (marco `course_complete`). */
   completed: boolean
   /** Publicou o projeto no Mural (marco `course_showcased`). */
   showcased: boolean
-}
-
-export interface JourneyCourseLockView {
-  locked: boolean
-  reason?: 'future-tier' | 'foundation-first' | 'tier-reward'
-  requiredLevel?: StudentLevelSlug
-  /** Curso-base (posição 1) que explica e resolve a trava, quando publicado. */
-  foundationCourseSlug?: string
 }
 
 export type CourseAccessReason =
@@ -661,9 +630,6 @@ export type CourseAccessReason =
   | 'staff'
   /** Curso para pais aberto pela chave dos cursos Kids (fora da Jornada). */
   | 'parents'
-
-/** Identity comes from the published curriculum, never from mutable course titles/tags. */
-export type CourseCurriculumView = import('@sistemazero/core/journey').CreatorCoursePlacement
 
 /** A oferta de venda (`metadata.salesOfferRef`), só com o formato de slug do catálogo. */
 export function resolveSalesOfferRef(course: Course): string | null {
@@ -758,9 +724,7 @@ export interface ModuleOutlineView {
 }
 
 export interface CourseDetailView {
-  curriculum?: CourseCurriculumView
   accessReason?: CourseAccessReason
-  careerLock?: JourneyCourseLockView
   id: string
   milestones?: CourseMilestonesView
   showcaseLessonId?: string | null
@@ -783,8 +747,6 @@ export interface CourseDetailView {
   level: string
   /** Eixo 2D/3D do curso (`2d` | `3d`) — par com `level` = degrau pedagógico. */
   track: string
-  /** Posição na etapa da jornada; `null` = curso bônus. */
-  careerSlot: number | null
   access: AccessView
   progress: CourseProgressView
   /** Aula-alvo do CTA "Continuar de onde parou" (ver `resolveContinueLesson`). */
@@ -849,7 +811,6 @@ export function toCourseDetailViewWithAccess(
     destination: course.destination ?? null,
     level: course.level,
     track: course.track,
-    careerSlot: course.careerSlot,
     access,
     progress,
     continueLessonId,

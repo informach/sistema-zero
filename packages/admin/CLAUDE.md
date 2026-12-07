@@ -1,6 +1,15 @@
 # CLAUDE.md — @sistemazero/admin
 
 
+## O curso sem a Jornada (07/12/2026, trilhas por faixa, lote FC1)
+
+- Saiu `lib/course-legacy-journey.ts`: o formulário do curso não manda mais `careerSlot` nem
+  `journeyRole` (o members ignora os campos e ele mesmo tira a posição antiga ao salvar).
+- `CourseView` (`lib/types.ts`) sem `careerSlot`, `journeyRole`, `hasShowcaseBlock` e
+  `creatorPlanning`; saiu o aviso das "aulas planejadas" do formulário (a regra saiu do members).
+- `lib/course-errors.ts`: os 409 `CAREER_SLOT_CONFLICT` e `NO_SHOWCASE_BLOCK` não existem mais no
+  members; código desconhecido mostra o recado do servidor.
+
 ## A faixa no lugar do posto (07/12/2026, trilhas por faixa, lote FK)
 
 - Alunos (`membros/children-client.tsx`): a coluna "Nível" virou "Faixa" (`overview.ageBand`, o

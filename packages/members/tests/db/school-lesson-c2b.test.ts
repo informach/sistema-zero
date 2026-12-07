@@ -295,7 +295,6 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         recorded: { read: refuse('o acesso gravado da conta') },
         lifecycle: { read: refuse('o ciclo de vida da conta') },
         decisions: { decide: refuse('a decisão de acesso da conta') },
-        journey: { courseCurriculum: refuse('a Jornada da conta') },
         preview: { read: refuse('a prévia da equipe') },
         parent: { read: refuse('a sessão dos pais') },
         regular: { read: refuse('a sessão da conta') },

@@ -38,8 +38,6 @@ function setup() {
       audience: 'kids',
       level: 'iniciante',
       track: '2d',
-      careerSlot: null,
-      journeyRole: 'reward',
       sequentialLock: true,
       videoBeforeActivity: false,
       workloadHours: 1,
@@ -145,14 +143,6 @@ function setup() {
           clock(),
         ),
     },
-    journey: {
-      courseCurriculum: async () => ({
-        curriculum: undefined,
-        locks: new Map(),
-        courseContexts: new Map(),
-        milestones: new Map(),
-      }),
-    },
     live: { open: async () => [] },
     regular: {
       read: async (request) => ({
@@ -221,7 +211,6 @@ function allowCurrentTeamStudy(h: ReturnType<typeof setup>) {
     entitlement: EntitlementAggregate.virtualAllCourses(h.accountId, new Date(h.base), 'kids'),
     teamAccess: { accountId: h.accountId, role: 'admin', userVersion: 1 },
     accessReason: 'staff',
-    curriculum: undefined,
     context,
     checkedAt: new Date(h.base).toISOString(),
     validUntil: new Date(h.base + 1000).toISOString(),
@@ -252,7 +241,6 @@ test('curso gravado conserva a guarda V1 em sombra; positivo preparado não abre
       license: null,
       accessReason: 'journey',
       teamAccess: null,
-      curriculum: undefined,
       context,
       checkedAt: new Date(h.base).toISOString(),
       validUntil: new Date(h.base + 2000).toISOString(),
@@ -466,7 +454,6 @@ test('execução da Jornada usa a decisão da aula e conserva a origem instituci
       license: null,
       accessReason: 'journey',
       teamAccess: null,
-      curriculum: undefined,
       context,
       checkedAt: new Date(h.base).toISOString(),
       validUntil: new Date(h.base + 2000).toISOString(),

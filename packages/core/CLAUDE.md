@@ -1,6 +1,13 @@
 # CLAUDE.md — @sistemazero/core
 
 
+## O curso sem a Jornada (07/12/2026, trilhas por faixa, lote FC1)
+
+- `journey/state.ts` ficou só com os limiares antigos das ferramentas (`CREATIVE_TOOL_LEVELS`,
+  `CreativeToolId`, `MoldaToolBand`). Saíram `JourneyCourse`, `JourneyCourseMilestones`,
+  `CourseJourneyState`, `courseJourneyState`, `nextJourneyCourse` e `journeyCourseQualified`: o
+  "Continuar" do Kids e do Família segue a ordem das trilhas (cada app tem a sua régua).
+
 ## A criança sem a Jornada (07/12/2026, trilhas por faixa, lote FK)
 
 - `journey/mastery-records.ts` ficou só com o formato da revisão gravada (`MasteryReviewInput`,

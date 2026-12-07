@@ -6,7 +6,6 @@ import type {
 import { AdultJourneyPolicySchema, EMPTY_ADULT_JOURNEY_POLICY } from '@sistemazero/core/journey'
 import { and, eq, inArray, sql } from 'drizzle-orm'
 import { KidsJourneyCatalogBusyError } from '../../../domain/kids-journey/kids-journey.errors'
-import type { AdultJourneyRepository } from '../../../domain/ports/adult-journey-repository.port'
 import { canonicalJson } from '../../../domain/shared/stable-json'
 import {
   captureAdultJourneyBeforeChange,
@@ -109,7 +108,7 @@ export async function syncAdultJourneyCurriculum(
   return { state: 'changed', version: row.version }
 }
 
-export class DrizzleAdultJourneyRepository implements AdultJourneyRepository {
+export class DrizzleAdultJourneyRepository {
   constructor(
     private readonly db: Database,
     private readonly beforeSql: () => Promise<void> = async () => {},

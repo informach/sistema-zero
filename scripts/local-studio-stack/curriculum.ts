@@ -9,8 +9,8 @@ import './preflight.mjs'
  *  O adulto é da faixa Realizador: as ferramentas vêm da política da faixa, sem seed. O cliente
  *  conclui a aula.
  *
- *  Kids: curso `qa-local-primeiros-passos-kids` (kids, primeiros-passos, 2d, slot 1,
- *  positioned) com uma aula que tem um bloco Estúdio com vitrine (Mural). A política Kids v1
+ *  Kids: curso `qa-local-primeiros-passos-kids` (kids, primeiros-passos, 2d; a posição na Jornada
+ *  saiu do contrato no lote FC1) com uma aula que tem um bloco Estúdio com vitrine (Mural). A política Kids v1
  *  pede, para o nível coder (studio + pinta), CONCLUIR e PUBLICAR NO MURAL o curso do slot 1.
  *  O script conclui a aula como a criança; a publicação no Mural é feita no navegador
  *  (browser-check.mjs kids-mural), pelo mesmo botão do produto.
@@ -73,8 +73,6 @@ type CourseSpec = {
   slug: string
   title: string
   audience: 'adult' | 'kids'
-  careerSlot: number | null
-  journeyRole: 'positioned' | 'reward' | 'extra'
   studio: boolean
 }
 
@@ -107,8 +105,6 @@ async function authorCourse(token: string, spec: CourseSpec, blocks: string[]) {
     level: 'primeiros-passos',
     track: '2d',
     modality: 'recorded',
-    careerSlot: spec.careerSlot,
-    journeyRole: spec.journeyRole,
     studioUnlockBlocks: blocks,
   }
   const course =
@@ -228,17 +224,12 @@ const ADULT: CourseSpec = {
   slug: 'qa-local-primeiros-passos-adulto',
   title: 'QA local: primeiros passos (adulto)',
   audience: 'adult',
-  // Adulto não usa posição de jornada: as etapas vêm do nível/eixo (seed da jornada adulta).
-  careerSlot: null,
-  journeyRole: 'reward',
   studio: false,
 }
 const KIDS: CourseSpec = {
   slug: 'qa-local-primeiros-passos-kids',
   title: 'QA local: primeiros passos (kids)',
   audience: 'kids',
-  careerSlot: 1,
-  journeyRole: 'positioned',
   studio: true,
 }
 

@@ -13,8 +13,9 @@ import { captureLearningStorageWindow } from '../../domain/learning/learning-sto
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import type { EntitlementRepository } from '../../domain/ports/entitlement-repository.port'
 import type { LearnerLegacyAccessOriginAuthority } from '../../domain/ports/learner-legacy-access-origin-authority.port'
+import { assertKidsProfileOfAccount } from '../access/kids-profile-ownership'
 import type { AccessShadowService } from '../access-rights/access-shadow.service'
-import type { KidsJourneyQueryService } from '../kids-journey/kids-journey-query.service'
+import type { KidsProfileRegistry } from '../gamification/get-gamification.service'
 import { profileCourseCoverage } from './profile-course-coverage'
 import {
   type ProfileRecordedLicenseAuthority,
@@ -32,7 +33,8 @@ export class LearnerLegacyRecordedAccessService {
         'findActiveForCourse' | 'listActiveByUser' | 'findById'
       >
       courses: Pick<CourseRepository, 'findCourseById'>
-      journey: Pick<KidsJourneyQueryService, 'courseCurriculum'>
+      /** Lote FC1: o perfil precisa estar admitido na conta (no lugar do currículo da Jornada). */
+      kidsRegistry: KidsProfileRegistry
       shadow: Pick<AccessShadowService, 'observeRecordedCourse'>
       clock: () => Date
       positive?: ProfileRecordedLicenseAuthority
@@ -227,7 +229,6 @@ export class LearnerLegacyRecordedAccessService {
         license: null,
         accessReason: 'staff' as const,
         teamAccess: origin.teamAccess,
-        curriculum: undefined,
         checkedAt: current.started.toISOString(),
         validUntil: new Date(deadline).toISOString(),
         assertCurrent,
@@ -249,10 +250,11 @@ export class LearnerLegacyRecordedAccessService {
         assertCurrent,
       )
       deadline = Math.min(deadline, Date.parse(license.decision.validUntil))
-      const state = await this.deps.journey.courseCurriculum({
-        userId: profileId,
-        accountId: expected.identity.creatorAccountSnapshotId,
-      })
+      await assertKidsProfileOfAccount(
+        this.deps.kidsRegistry,
+        profileId,
+        expected.identity.creatorAccountSnapshotId,
+      )
       assertCurrent()
       // Trilhas por faixa (T7): a posição na Jornada não trava mais o curso.
       const direct = license.independent
@@ -267,7 +269,6 @@ export class LearnerLegacyRecordedAccessService {
         license,
         teamAccess: null,
         accessReason: direct ? ('profile-license' as const) : ('journey' as const),
-        curriculum: state.courseContexts.get(course.id),
         checkedAt,
         validUntil,
         assertCurrent,
@@ -300,11 +301,12 @@ export class LearnerLegacyRecordedAccessService {
         accountId,
         new Date(assertCurrent()),
       ),
-      direct = independentCourseAccessReason(course.slug, active, new Date(assertCurrent())),
-      state = await this.deps.journey.courseCurriculum({
-        userId: profileId,
-        accountId: expected.identity.creatorAccountSnapshotId,
-      })
+      direct = independentCourseAccessReason(course.slug, active, new Date(assertCurrent()))
+    await assertKidsProfileOfAccount(
+      this.deps.kidsRegistry,
+      profileId,
+      expected.identity.creatorAccountSnapshotId,
+    )
     assertCurrent()
     const latest = await this.deps.entitlements.findById(source.id),
       catalogue = await this.deps.courses.findCourseById(course.id)
@@ -334,7 +336,6 @@ export class LearnerLegacyRecordedAccessService {
       license: null,
       teamAccess: null,
       accessReason: direct ?? ('journey' as const),
-      curriculum: state.courseContexts.get(course.id),
       checkedAt,
       validUntil,
       assertCurrent,

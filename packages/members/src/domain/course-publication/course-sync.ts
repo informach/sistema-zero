@@ -82,8 +82,6 @@ export function missingAdultTarget(
       learner: 'child',
       status: 'draft',
       version: 0,
-      careerSlot: null,
-      journeyRole: 'reward',
       metadata: null,
       createdAt: new Date(0),
       updatedAt: new Date(0),
@@ -105,8 +103,6 @@ export function missingKidsTarget(
       id: newId(source.id, 'kids-course', `${environment}:${slug}`),
       audience: 'kids',
       learner: source.learner,
-      careerSlot: source.careerSlot,
-      journeyRole: source.journeyRole,
     },
   }
 }
@@ -372,12 +368,14 @@ export function planCourseSync(snapshot: Snapshot, media?: MediaProof) {
   if (url) metadata.salesPageUrl = url
   else delete metadata.salesPageUrl
   if (metadata.creatorSeed) {
+    // O marcador do seed da Jornada segue com o curso (a regra única do banco o lê para a
+    // distribuição). Lote FC1: as aulas planejadas não são mais conferidas e podem ter sido
+    // apagadas na origem; a que não tem destino simplesmente sai da lista.
     const seed = metadata.creatorSeed as { requiredLessonIds?: string[] }
     if (seed.requiredLessonIds)
-      seed.requiredLessonIds = seed.requiredLessonIds.map((id) => {
-        if (!maps.lessons[id]) throw new Error('Aula planejada sem destino')
-        return maps.lessons[id]
-      })
+      seed.requiredLessonIds = seed.requiredLessonIds.flatMap((id) =>
+        maps.lessons[id] ? [maps.lessons[id]] : [],
+      )
   }
   metadata.contentMirror = maps
   const course: CourseRow = {
@@ -386,11 +384,6 @@ export function planCourseSync(snapshot: Snapshot, media?: MediaProof) {
     slug: target.course.slug,
     audience: operation === 'promote-kids' ? 'kids' : 'adult',
     learner: operation === 'promote-kids' ? source.course.learner : 'child',
-    careerSlot: operation === 'promote-kids' ? source.course.careerSlot : target.course.careerSlot,
-    journeyRole:
-      operation === 'promote-kids' || source.course.careerSlot === null
-        ? source.course.journeyRole
-        : target.course.journeyRole,
     version: target.course.version,
     createdAt: target.course.createdAt,
     metadata,

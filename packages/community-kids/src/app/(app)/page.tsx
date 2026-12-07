@@ -1,5 +1,4 @@
 import { creativeToolState } from '@sistemazero/core/creator-tools'
-import { courseJourneyState } from '@sistemazero/core/journey'
 import { parentShowsStreak } from '@sistemazero/core/parent-controls'
 import { CourseCollectionPreview } from '@sistemazero/member-shell/components/course-collection-preview'
 import { requireStudyCourses } from '@sistemazero/member-shell/lib/course-view'
@@ -29,6 +28,7 @@ import { KidsSectionHeader } from '@/components/kids/kids-section-header'
 import { LiveTodayCard } from '@/components/kids/live-today-card'
 import { KidsMascotAnimated } from '@/components/kids/mascot-animated'
 import { MissionsPanel } from '@/components/kids/missions-panel'
+import { COURSE_STATE_RANK, courseState } from '@/lib/course-state'
 import { rankingShownFor } from '@/lib/gamification-label'
 import { showChallengeCard } from '@/lib/kids-walls-screens'
 import { getCreativeTools } from '@/server/creative-tools'
@@ -103,17 +103,7 @@ export default async function HomePage() {
   if (status !== 200) throw new Error('Falha ao carregar os cursos')
   const courses = nativeCourses
   // Ordenação ação-primeiro: em andamento → não começados → concluídos (revisão) por último.
-  const courseRank = (c: (typeof courses)[number]) => {
-    const order = {
-      publish: 0,
-      continue: 1,
-      start: 2,
-      review: 3,
-      'content-unavailable': 4,
-      locked: 5,
-    }
-    return order[courseJourneyState(c)]
-  }
+  const courseRank = (c: (typeof courses)[number]) => COURSE_STATE_RANK[courseState(c)]
   const gamification = gam.status === 200 ? (gam.body ?? null) : null
   const pintaAvailable = creative?.tools.find((tool) => tool.id === 'pinta')?.state === 'available'
   const missionsData = missions.status === 200 ? (missions.body ?? null) : null
@@ -134,7 +124,7 @@ export default async function HomePage() {
     challengeAccess.body?.access?.['estudio-completo'] === true &&
     showChallengeCard(walls)
   const hasCourseActivity = hasAnyCourseActivity(courses)
-  const startAvailable = pickContinueCourse(courses) !== null
+  const startAvailable = pickContinueCourse(courses, tracks) !== null
   const childGuideEnabled = Boolean(user?.activeProfile && user.id)
   // Tema do mês só é buscado quando o card vai aparecer (best-effort).
   const challengeRes = challengeEligible ? await getChallengeReadonly().catch(() => null) : null
@@ -210,7 +200,7 @@ export default async function HomePage() {
   const continueCards = (
     <>
       {liveToday ? <LiveTodayCard live={liveToday} /> : null}
-      <ContinueHero courses={courses} />
+      <ContinueHero courses={courses} tracks={tracks} />
       {user?.id ? <ContinueActivityCard subjectKey={user.id} /> : null}
     </>
   )
@@ -291,14 +281,14 @@ export default async function HomePage() {
             header={saudacao}
           >
             {liveToday ? <LiveTodayCard live={liveToday} /> : null}
-            <ContinueHero courses={courses} />
+            <ContinueHero courses={courses} tracks={tracks} />
             {user?.id ? <ContinueActivityCard subjectKey={user.id} /> : null}
           </ChildGuide>
         ) : (
           <>
             <div className="mb-6 md:mb-7">{saudacao}</div>
             {liveToday ? <LiveTodayCard live={liveToday} /> : null}
-            <ContinueHero courses={courses} />
+            <ContinueHero courses={courses} tracks={tracks} />
             {user?.id ? <ContinueActivityCard subjectKey={user.id} /> : null}
           </>
         )}

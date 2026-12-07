@@ -21,5 +21,4 @@ test('o resumo dos pais inclui o filho registrado sem XP e deixa de fora o regis
   expect(body.children).toHaveLength(1)
   expect(body.children[0]).toMatchObject({ profileId: userId, xp: 0 })
   expect(body.children[0]).not.toHaveProperty('career')
-  expect(ctx.kidsJourneySnapshots.snapshotReads).toBe(0)
 })

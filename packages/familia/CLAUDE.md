@@ -1,6 +1,15 @@
 # CLAUDE.md — @sistemazero/familia
 
 
+## O curso sem a Jornada (07/12/2026, trilhas por faixa, lote FC1)
+
+- O próximo curso do Início segue as trilhas do adulto: `nextTrackCourse(view, courses)` em
+  `lib/learn-shelves.ts` (trilhas Realizador e livres, na ordem; o primeiro curso não feito que a
+  pessoa tem; sem isso, o primeiro em andamento, senão o primeiro a começar). A página lê
+  `shell.members.bandTracksReadonly()` em melhor esforço.
+- A publicação pendente na comemoração da aula usa a régua única (concluído, sem publicação e com
+  `showcaseLessonId`); no adulto o detalhe não traz marcos, então não aparece.
+
 ## As Maestrias saíram do BFF (07/12/2026, trilhas por faixa, lote FK)
 
 Saíram as rotas `app/api/members/journey/masteries/**`; os redirecionamentos de `/maestrias`

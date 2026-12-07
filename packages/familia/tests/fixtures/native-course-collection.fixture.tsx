@@ -36,8 +36,6 @@ let collection: NativeCourseCollectionView | null = {
       audience: 'adult',
       level: 'faisca',
       track: '2d',
-      careerSlot: null,
-      journeyRole: 'core',
       salesPageUrl: null,
       createdAt: '2026-12-02T12:00:00.000Z',
     },

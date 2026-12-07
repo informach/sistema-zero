@@ -162,6 +162,9 @@ describe('platform actions as section criteria', () => {
     expect((await ctx.request('/preferences', 'PUT', { palette: 'teal' })).status).toBe(200)
     grantLifetime(ctx.entitlements, { userId: nextAuthorizer, courseRef: ctx.course.slug })
     ctx.setAuthorizer(nextAuthorizer)
+    // O acesso ao curso confere o registro do perfil na conta da sessão (lote FC1, como o currículo
+    // da Jornada conferia antes): a fixture o mantém alinhado à conta que autoriza agora.
+    ctx.kidsJourneySnapshots.owners.set(ctx.owner.userId, nextAuthorizer)
     expect(await (await ctx.request('/preferences')).json()).toEqual({ palette: 'teal' })
     expect(await (await ctx.verify()).json()).toMatchObject({ passed: true, palette: 'teal' })
   })

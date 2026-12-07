@@ -12,15 +12,16 @@ import {
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import type { EntitlementRepository } from '../../domain/ports/entitlement-repository.port'
 import type { GamificationRepository } from '../../domain/ports/gamification-repository.port'
-import type { AdultJourneyService } from '../adult-journey/adult-journey.service'
-import type { KidsJourneyQueryService } from '../kids-journey/kids-journey-query.service'
+import { assertKidsProfileOfAccount } from '../access/kids-profile-ownership'
+import type { KidsProfileRegistry } from '../gamification/get-gamification.service'
 import { type CatalogCourseView, toCatalogCourseView } from '../mappers/views'
 
 /**
  * Catálogo "Todos os cursos": todo curso `published` da AUDIÊNCIA pedida + flag
  * `hasAccess` do aluno (matrícula ativa de curso). Quem NÃO tem acesso vê o
  * card bloqueado e o front usa `salesPageUrl` para levar à página de vendas.
- * 3 queries (cursos + matrículas + snapshot do ledger Kids) — sem N+1.
+ * 3 queries (cursos + matrículas + marcos do ledger) — sem N+1. Lote FC1: sem o currículo da
+ * Jornada; os marcos vêm do ledger e o perfil Kids precisa estar admitido na conta.
  */
 export class ListCatalogService {
   constructor(
@@ -31,8 +32,7 @@ export class ListCatalogService {
     private readonly entitlements: Pick<EntitlementRepository, 'listActiveByUser'>,
     private readonly gamification: Pick<GamificationRepository, 'listCourseMilestones'>,
     private readonly clock: () => Date,
-    private readonly kidsJourney: Pick<KidsJourneyQueryService, 'courseCurriculum'>,
-    private readonly adultJourney?: Pick<AdultJourneyService, 'courseCurriculum'>,
+    private readonly kidsRegistry: KidsProfileRegistry,
   ) {}
 
   async execute(
@@ -42,17 +42,18 @@ export class ListCatalogService {
     accountId?: string,
     learner: CourseLearner = 'child',
   ): Promise<CatalogCourseView[]> {
-    // Curso para pais (14/11/2026): só Kids, fora da Jornada; quem pede é a conta do responsável.
+    // Curso para pais (14/11/2026): só Kids; quem pede é a conta do responsável.
     if (learner === 'parents' && audience !== 'kids') return []
     const parents = learner === 'parents'
-    // `hasAccess` resolve a matrícula pela CONTA (sessão de perfil → accountId).
-    // Normal Kids locks/badges use one policy/ledger snapshot; team bypass keeps only actual badges.
-    const [published, active, staffMilestones, reading] = await Promise.all([
+    // O perfil Kids (fora da equipe) precisa estar admitido na conta, antes de ler qualquer coisa.
+    if (audience === 'kids' && !privileged && !parents)
+      await assertKidsProfileOfAccount(this.kidsRegistry, userId, accountId ?? userId)
+    // `hasAccess` resolve a matrícula pela CONTA (sessão de perfil → accountId). Os marcos (o selo)
+    // são os do ledger da pessoa, na vitrine pedida.
+    const [published, active, ledgerMilestones, reading] = await Promise.all([
       this.courses.listPublishedCourses(audience, learner),
       this.entitlements.listActiveByUser(accountId ?? userId, this.clock()),
-      audience === 'kids' && privileged && !parents
-        ? this.gamification.listCourseMilestones(userId, audience)
-        : Promise.resolve(null),
+      parents ? Promise.resolve(null) : this.gamification.listCourseMilestones(userId, audience),
       // Jornada única (J7): depois da conversão, a compra da cópia `-adulto` vale no canônico.
       audience === 'adult' && !parents
         ? this.courses.adultJourneyReading()
@@ -62,13 +63,7 @@ export class ListCatalogService {
     // compra do Kids pelo slug do canônico não conta (J7).
     const sharedForAdult = (course: { origin?: string | null }) =>
       audience === 'adult' && !parents && course.origin === 'shared_journey'
-    const journeyState =
-      audience === 'kids' && !privileged && !parents
-        ? await this.kidsJourney.courseCurriculum({ userId, accountId: accountId ?? userId })
-        : audience === 'adult' && !privileged
-          ? await this.adultJourney?.courseCurriculum(userId)
-          : null
-    const milestones = journeyState?.milestones ?? staffMilestones ?? new Map()
+    const milestones = ledgerMilestones ?? new Map()
 
     // Chave-mestra POR AUDIÊNCIA destrava a vitrine inteira (atuais e futuros):
     // `all_courses` na adulta, `all_kids_courses` na kids (cada uma só na sua).
@@ -87,7 +82,7 @@ export class ListCatalogService {
     return published.map((course) => {
       if (parents) {
         return {
-          ...toCatalogCourseView(course, hasMaster || owned.has(course.slug), { locked: false }),
+          ...toCatalogCourseView(course, hasMaster || owned.has(course.slug)),
           lessonsCount: lessonCounts?.get(course.id) ?? 0,
           accessReason: privileged
             ? ('staff' as const)
@@ -103,8 +98,7 @@ export class ListCatalogService {
         : hasMaster || owned.has(course.slug)
       // Trilhas por faixa (T7): nenhum curso é travado pela posição na Jornada.
       return {
-        ...toCatalogCourseView(course, hasAccess, { locked: false }, milestones.get(course.id)),
-        curriculum: journeyState?.courseContexts.get(course.id),
+        ...toCatalogCourseView(course, hasAccess, milestones.get(course.id)),
         accessReason: privileged ? ('staff' as const) : (directAccess ?? ('journey' as const)),
       }
     })

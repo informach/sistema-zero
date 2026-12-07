@@ -35,8 +35,6 @@ function service(
     converted?: boolean
     copies?: { id: string; slug: string }[]
     master?: boolean
-    lockedIds?: string[]
-    citedIds?: string[]
   } = {},
 ) {
   const owned = (slug: string) =>
@@ -55,20 +53,12 @@ function service(
           options.master ? [EntitlementAggregate.virtualAllCourses(accountId, now)] : [],
       } as never,
       {
-        courseCurriculum: async () => {
-          throw new Error('a Jornada Kids não decide o adulto')
+        owners: async () => {
+          throw new Error('o registro dos perfis Kids não decide o adulto')
         },
       },
       () => now,
       {} as never,
-      {
-        courseCurriculum: async () => ({
-          locks: new Map(
-            (options.lockedIds ?? []).map((id) => [id, { locked: true, reason: 'stage' }]),
-          ),
-          courseContexts: new Map((options.citedIds ?? []).map((id) => [id, {}])),
-        }),
-      } as never,
       {
         adultCopiesOf: async () => options.copies ?? [copy],
         adultJourneyConverted: async () => options.converted ?? false,
@@ -139,18 +129,25 @@ describe('adulto no curso canônico da Jornada (J4c)', () => {
     expect(after.course.id).toBe(canonical.id)
   })
 
-  test('J7 com trilhas por faixa (T7): a posição na Jornada adulta não trava mais o curso', async () => {
-    // Antes da conversão o currículo cita a cópia; a trava dela não fecha mais o curso.
-    const viaCopy = await service([copy.slug], {
-      lockedIds: [copy.id],
-      citedIds: [copy.id],
-    }).access.requireById(accountId, canonical.id, false, accountId, 'course', familyAdult)
+  test('J7 sem a Jornada adulta (T7, FC1): a cópia e o canônico abrem sem currículo nem trava', async () => {
+    const viaCopy = await service([copy.slug]).access.requireById(
+      accountId,
+      canonical.id,
+      false,
+      accountId,
+      'course',
+      familyAdult,
+    )
     expect(viaCopy.course.id).toBe(canonical.id)
-    const canonicalOpen = await service([copy.slug], {
-      lockedIds: [copy.id],
-      citedIds: [canonical.id],
-      converted: true,
-    }).access.requireById(accountId, canonical.id, false, accountId, 'course', familyAdult)
+    expect('curriculum' in viaCopy).toBe(false)
+    const canonicalOpen = await service([copy.slug], { converted: true }).access.requireById(
+      accountId,
+      canonical.id,
+      false,
+      accountId,
+      'course',
+      familyAdult,
+    )
     expect(canonicalOpen.course.id).toBe(canonical.id)
   })
 })

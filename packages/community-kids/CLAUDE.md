@@ -1,6 +1,18 @@
 # CLAUDE.md — @sistemazero/community-kids
 
 
+## O curso sem a Jornada (07/12/2026, trilhas por faixa, lote FC1)
+
+- **Continuar do Início:** `lib/course-state.ts` (`pickContinueCourse(courses, tracks)`): o primeiro
+  curso não feito da trilha principal da faixa (`mainTrack`) que a criança tem; sem trilha, o
+  primeiro curso em andamento, senão o primeiro a começar. `courseState`/`COURSE_STATE_RANK`
+  ordenam os "Outros cursos". Saiu o `courseJourneyState`/`nextJourneyCourse` do core.
+- **Publicação pendente:** `lib/course-badge.ts` virou `coursePublicationPending` (concluído, sem
+  publicação e com `showcaseLessonId`), igual para todos os cursos: a seção `#publicar` do detalhe
+  e a comemoração da última aula usam a mesma régua. O cartão da home e o herói não têm mais o
+  estado "publicar" (a lista não sabe se o curso tem projeto do Mural); saiu
+  `components/kids/course-badge-chip.tsx`. O sobretítulo do cartão é sempre "Curso".
+
 ## A criança sem a Jornada (07/12/2026, trilhas por faixa, lote FK)
 
 Saíram as rotas do BFF das Maestrias (`app/api/members/journey/masteries/**`); os endereços

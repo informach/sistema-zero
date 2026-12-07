@@ -188,11 +188,12 @@ function ResumedLessonPlayer({
       setCelebration({
         progress: course.progress,
         progressAfter: result,
+        // Lote FC1: igual para todos os cursos (a régua do `#publicar` do detalhe): o curso com o
+        // projeto do Mural, concluído agora e ainda sem publicação.
         publicationPending:
-          !course.curriculum &&
-          typeof course.careerSlot === 'number' &&
           result.percent === 100 &&
-          course.milestones?.showcased === false,
+          course.milestones?.showcased === false &&
+          Boolean(course.showcaseLessonId),
         gamification: result.gamification ?? null,
       })
     } catch (error) {
@@ -209,9 +210,8 @@ function ResumedLessonPlayer({
     lessonDrafts,
     sectionPosition?.index,
     course.progress,
-    course.curriculum,
-    course.careerSlot,
     course.milestones?.showcased,
+    course.showcaseLessonId,
     gamification,
   ])
 

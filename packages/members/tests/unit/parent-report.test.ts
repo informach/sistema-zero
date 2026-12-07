@@ -51,7 +51,7 @@ function buildSender(now: Date) {
       return null
     },
   }
-  const kidsSnapshots = new InMemoryKidsJourneySnapshots(courses, gamification)
+  const kidsSnapshots = new InMemoryKidsJourneySnapshots(gamification)
   kidsSnapshots.owners.set(CHILD, ACCOUNT)
   const childrenStats = new GetChildrenStatsService(
     gamification,

@@ -7,8 +7,9 @@ import type {
 
 /**
  * Lote FK (07/12/2026): as Maestrias saíram (sem envio, fila nem prêmio). Os envios, revisões e
- * prêmios gravados ficam como histórico e ainda entram na projeção da Jornada que o currículo dos
- * cursos lê (`courseCurriculum`, sai no lote FC).
+ * prêmios gravados ficam como histórico. Lote FC1: o currículo dos cursos (`courseCurriculum`)
+ * saiu; a projeção ainda entra na reconciliação da admissão Kids (`kids-journey.repository.ts`) e
+ * na conversão J5 (`adult-journey-capture.ts`), que saem com o bootstrap (FC2).
  */
 export interface MasteryOwner {
   userId: string
@@ -25,14 +26,6 @@ interface MasterySubmissionFact {
 interface MasteryReviewFact extends MasteryReviewInput {
   submissionId: string
 }
-
-export type MasteryJourneyFactsReader = (owner: MasteryOwner) => Promise<CreatorMasteryJourneyFacts>
-export const noMasteryJourneyFacts: MasteryJourneyFactsReader = async () => ({
-  masteryAwards: [],
-  masteryApprovals: [],
-  masteryAdmissions: [],
-  masteryDefinitions: [],
-})
 
 /** The repository has already verified owner/account/audience; project payloads are unnecessary. */
 export function masteryJourneyFacts(records: {

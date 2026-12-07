@@ -437,7 +437,6 @@ export function courseTierLabel(level: string, track?: string): string {
 }
 
 export interface CourseView {
-  creatorPlanning?: { requiredLessonCount: number | null }
   id: string
   slug: string
   title: string
@@ -462,10 +461,6 @@ export interface CourseView {
   level: CourseLevel
   /** Eixo 2D/3D (par com `level` = degrau). Opcional p/ tolerar members antigo. */
   track?: CourseTrack
-  /** Posição na etapa da jornada; `null` = curso bônus. */
-  careerSlot: number | null
-  /** Papel do curso na etapa: posição, recompensa ou extra por matrícula. */
-  journeyRole?: 'positioned' | 'reward' | 'extra'
   /** Trava sequencial das aulas (estilo Duolingo) ligada para este curso. */
   sequentialLock: boolean
   /**
@@ -490,11 +485,6 @@ export interface CourseView {
    */
   origin?: 'shared_journey' | 'journey_copy' | 'app_specific'
   destination?: 'kids' | 'familia' | 'escola' | null
-  /**
-   * Na listagem, para toda posição obrigatória Kids: existe aula publicada com
-   * bloco de Estúdio de vitrine? Ausente = verificação não disponível.
-   */
-  hasShowcaseBlock?: boolean
   /** Concorrência otimista: enviar de volta no PATCH do curso (o members exige). */
   version: number
   createdAt: string

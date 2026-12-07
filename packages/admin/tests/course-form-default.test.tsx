@@ -52,7 +52,7 @@ async function mount(node: React.ReactNode) {
   }
 }
 
-/** Curso que o members devolve; `careerSlot`/`journeyRole` ainda vêm na resposta dele. */
+/** Curso que o members devolve (lote FC1: sem `careerSlot`/`journeyRole`). */
 const course = (overrides: Record<string, unknown> = {}) =>
   ({
     id: '11111111-1111-1111-1111-111111111111',
@@ -67,8 +67,6 @@ const course = (overrides: Record<string, unknown> = {}) =>
     audience: 'kids',
     level: 'iniciante',
     track: '2d',
-    careerSlot: null,
-    journeyRole: 'reward',
     sequentialLock: true,
     videoBeforeActivity: false,
     studioUnlockBlocks: [],
@@ -160,20 +158,22 @@ describe('cadastro de curso', () => {
     }
   })
 
-  test.each([
-    ['com posição', { careerSlot: 3, journeyRole: 'positioned' }],
-    ['extra', { careerSlot: null, journeyRole: 'extra' }],
-  ])('curso antigo %s na Jornada sai dela ao salvar, com o neutro do members', async (_label, journey) => {
+  test('curso antigo que um members anterior ainda devolve com posição: o PATCH não manda os campos', async () => {
+    // Lote FC1: o members ignora os campos e ele mesmo tira a posição antiga ao salvar.
     const patches: Record<string, unknown>[] = []
     globalThis.fetch = (async (_url: string, init?: RequestInit) => {
       if (init?.method === 'PATCH') patches.push(JSON.parse(String(init.body)))
       return Response.json({})
     }) as unknown as typeof fetch
     const unmount = await mount(
-      <CourseFormDialog open editing={course(journey)} onClose={() => {}} onSaved={() => {}} />,
+      <CourseFormDialog
+        open
+        editing={course({ careerSlot: 3, journeyRole: 'positioned' })}
+        onClose={() => {}}
+        onSaved={() => {}}
+      />,
     )
     try {
-      // Trocar a modalidade com a posição preservada faria o members recusar com recado da Jornada.
       const modality = document.querySelector('#cmodality') as HTMLSelectElement
       await act(async () => {
         modality.value = 'live'
@@ -184,18 +184,15 @@ describe('cadastro de curso', () => {
       await act(async () => button('Salvar mesmo assim')?.click())
       await act(async () => new Promise((r) => setTimeout(r, 0)))
       expect(patches).toHaveLength(1)
-      expect(patches[0]).toMatchObject({
-        modality: 'live',
-        careerSlot: null,
-        journeyRole: 'reward',
-        version: 3,
-      })
+      expect(patches[0]).toMatchObject({ modality: 'live', version: 3 })
+      expect(patches[0]).not.toHaveProperty('careerSlot')
+      expect(patches[0]).not.toHaveProperty('journeyRole')
     } finally {
       await unmount()
     }
   })
 
-  test('curso que já está fora da Jornada não manda os campos dela no PATCH', async () => {
+  test('curso de hoje não manda posição nem papel no PATCH', async () => {
     const patches: Record<string, unknown>[] = []
     globalThis.fetch = (async (_url: string, init?: RequestInit) => {
       if (init?.method === 'PATCH') patches.push(JSON.parse(String(init.body)))
@@ -255,8 +252,6 @@ describe('cadastro de curso', () => {
         audience: 'kids',
         level: 'iniciante',
         track: '2d',
-        careerSlot: null,
-        journeyRole: 'reward',
         sequentialLock: true,
         videoBeforeActivity: true,
         studioUnlockBlocks: [],

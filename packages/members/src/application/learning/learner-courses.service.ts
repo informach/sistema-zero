@@ -20,15 +20,10 @@ import type { CourseRepository } from '../../domain/ports/course-repository.port
 import type { EntitlementRepository } from '../../domain/ports/entitlement-repository.port'
 import type { LearningCourseCollectionReader } from '../../domain/ports/learning-course-collection-reader.port'
 import { computeProgress, resolveContinueLesson } from '../../domain/progress/progress'
-import type { AdultJourneyService } from '../adult-journey/adult-journey.service'
-import type { KidsJourneyQueryService } from '../kids-journey/kids-journey-query.service'
+import { assertKidsProfileOfAccount } from '../access/kids-profile-ownership'
+import type { KidsProfileRegistry } from '../gamification/get-gamification.service'
 import { lockedLessonSetForCourse } from '../lesson-locking/lesson-locking'
-import {
-  type CourseCurriculumView,
-  type MyCourseView,
-  resolveSalesPageUrl,
-  toMyCourseView,
-} from '../mappers/views'
+import { type MyCourseView, resolveSalesPageUrl, toMyCourseView } from '../mappers/views'
 import type { LearnerLegacyRecordedAccessService } from './learner-legacy-recorded-access.service'
 import type { LearningCourseRequest } from './learning-course-authorization'
 import type { LearningOwnIdentityService } from './learning-own-identity.service'
@@ -43,8 +38,6 @@ export interface CourseCollectionPreviewEntry {
   audience: CourseAudience
   level: string
   track: string
-  careerSlot: number | null
-  journeyRole: string
   salesPageUrl: string | null
   createdAt: string
 }
@@ -67,8 +60,8 @@ export class LearnerCoursesService {
         | 'adultJourneyReading'
       >
       facts: LearningCourseCollectionReader
-      journey: Pick<KidsJourneyQueryService, 'courseCurriculum'>
-      adultJourney: Pick<AdultJourneyService, 'courseCurriculum'>
+      /** Lote FC1: o perfil Kids precisa estar admitido na conta (no lugar do currículo da Jornada). */
+      kidsRegistry: KidsProfileRegistry
       clock: () => Date
     },
   ) {}
@@ -98,8 +91,6 @@ export class LearnerCoursesService {
           audience: course.audience,
           level: course.level,
           track: course.track,
-          careerSlot: course.careerSlot,
-          journeyRole: course.journeyRole,
           salesPageUrl: resolveSalesPageUrl(course),
           createdAt: course.createdAt.toISOString(),
         })),
@@ -196,15 +187,14 @@ export class LearnerCoursesService {
     }
     assertCurrent()
     if (!courses.length) return { viewMode: 'study', courses: [] }
-    let journey: { courseContexts: ReadonlyMap<string, CourseCurriculumView> } | null = null
-    if (child && context.kind === 'learner_profile' && !recorded?.teamAccess)
-      journey = await this.deps.journey.courseCurriculum({
-        userId: context.scope.identity.profileId,
-        accountId: context.scope.identity.creatorAccountSnapshotId,
-      })
-    else if (!parents && context.kind === 'adult_account')
-      journey = await this.deps.adultJourney.courseCurriculum(context.accountId)
-    assertCurrent()
+    if (child && context.kind === 'learner_profile' && !recorded?.teamAccess) {
+      await assertKidsProfileOfAccount(
+        this.deps.kidsRegistry,
+        context.scope.identity.profileId,
+        context.scope.identity.creatorAccountSnapshotId,
+      )
+      assertCurrent()
+    }
     const clipped = LearningStorageContextSchema.parse({
         ...context,
         executionWindow: {
@@ -252,14 +242,9 @@ export class LearnerCoursesService {
           },
           computeProgress(state.completedLessons, state.totalLessons),
           resume,
-          // Trilhas por faixa (T7): nenhum curso é travado pela posição na Jornada.
-          { locked: false },
           facts.milestones.get(course.id),
         ),
         accessReason: recorded?.teamAccess ? 'staff' : (direct ?? 'journey'),
-        ...(journey?.courseContexts.get(course.id)
-          ? { curriculum: journey.courseContexts.get(course.id) }
-          : {}),
       })
       recorded?.observe(course.id, true)
     }

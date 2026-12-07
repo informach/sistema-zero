@@ -29,8 +29,6 @@ import {
   CourseConflictError,
   CourseModalityLockedError,
   DuplicateSlugError,
-  JourneySlotConflictError,
-  NoShowcaseBlockError,
 } from '../../src/domain/course/course.errors'
 import {
   type CourseDistributionChoice,
@@ -619,22 +617,6 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
       .sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime())
   }
 
-  async hasPublishedFoundationCourse(
-    audience: CourseAudience,
-    level: CourseLevel,
-    track: CourseTrack,
-  ): Promise<boolean> {
-    return this.courses.some(
-      (c) =>
-        c.status === 'published' &&
-        c.audience === audience &&
-        c.level === level &&
-        c.track === track &&
-        c.careerSlot === 1 &&
-        c.modality === 'recorded',
-    )
-  }
-
   async findOutline(
     courseId: string,
     opts?: { publishedOnly?: boolean },
@@ -768,33 +750,6 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
     return !this.blocks.some((b) => b.lessonId === lessonId && b.kind === 'coming_soon')
   }
 
-  private assertShowcaseRemains(
-    courseId: string,
-    exclude: { blockId?: string; lessonId?: string; moduleId?: string },
-  ): void {
-    const course = this.courses.find((c) => c.id === courseId)
-    if (course?.status !== 'published' || course.audience !== 'kids' || course.careerSlot === null)
-      return
-    const published = this.lessons.filter((l) => l.courseId === courseId && l.isPublished)
-    const candidates = this.blocks.filter(
-      (b) =>
-        b.content.kind === 'studio' &&
-        b.content.showcase?.enabled &&
-        this.lessonContentAvailable(b.lessonId) &&
-        published.some((l) => l.id === b.lessonId),
-    )
-    if (
-      candidates.length &&
-      !candidates.some(
-        (b) =>
-          b.id !== exclude.blockId &&
-          b.lessonId !== exclude.lessonId &&
-          published.find((l) => l.id === b.lessonId)?.moduleId !== exclude.moduleId,
-      )
-    )
-      throw new NoShowcaseBlockError()
-  }
-
   async listCoursesAdmin(
     filter: ListCoursesAdminFilter,
   ): Promise<{ items: Course[]; total: number }> {
@@ -809,22 +764,6 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
     if (filter.learner) all = all.filter((c) => courseLearnerOf(c.learner) === filter.learner)
     all.sort((a, b) => a.title.localeCompare(b.title))
     return { items: all.slice(filter.offset, filter.offset + filter.limit), total: all.length }
-  }
-
-  async listCourseIdsWithShowcaseBlock(courseIds: string[]): Promise<string[]> {
-    const wanted = new Set(courseIds)
-    const found = new Set<string>()
-    for (const block of this.blocks) {
-      if (block.content.kind !== 'studio' || block.content.showcase?.enabled !== true) continue
-      const lesson = this.lessons.find((l) => l.id === block.lessonId)
-      if (
-        lesson?.isPublished &&
-        wanted.has(lesson.courseId) &&
-        this.lessonContentAvailable(lesson.id)
-      )
-        found.add(lesson.courseId)
-    }
-    return [...found]
   }
 
   async listPublishedLessonTitlesWithChildOnlyBlocks(courseId: string): Promise<string[]> {
@@ -862,7 +801,9 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
       throw new CourseConflictError()
     }
     if (this.courses.some((c) => c.slug === overrides.slug)) throw new DuplicateSlugError()
-    const metadata: Record<string, unknown> = { ...(src.metadata ?? {}), clonedFrom: src.slug }
+    // Mirror do Drizzle (lote FC1): o clone não leva o planejamento do seed da Jornada.
+    const { creatorSeed: _creatorSeed, ...sourceMetadata } = src.metadata ?? {}
+    const metadata: Record<string, unknown> = { ...sourceMetadata, clonedFrom: src.slug }
     const now = new Date()
     const clone: Course = {
       ...src,
@@ -874,8 +815,6 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
       audience: overrides.audience,
       modality: overrides.modality,
       learner: overrides.learner,
-      careerSlot: null,
-      journeyRole: 'reward',
       metadata,
       createdAt: now,
       updatedAt: now,
@@ -912,18 +851,6 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
 
   async createCourse(fields: CourseFields): Promise<Course> {
     if (this.courses.some((c) => c.slug === fields.slug)) throw new DuplicateSlugError()
-    if (
-      fields.careerSlot != null &&
-      this.courses.some(
-        (course) =>
-          course.audience === fields.audience &&
-          course.level === fields.level &&
-          course.track === fields.track &&
-          course.careerSlot === fields.careerSlot,
-      )
-    ) {
-      throw new JourneySlotConflictError()
-    }
     const now = new Date()
     // Mirror do SQL: `salesPageUrl` vira a chave do metadata (jsonb), não coluna;
     // `audience` ausente cai no default da coluna (`adult`).
@@ -938,8 +865,6 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
       workloadHours,
       level,
       track,
-      careerSlot,
-      journeyRole,
       modality,
       learner,
       distribution,
@@ -967,8 +892,6 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
       workloadHours: workloadHours ?? 1,
       level: level ?? 'iniciante',
       track: track ?? '2d',
-      careerSlot: careerSlot ?? null,
-      journeyRole: journeyRole ?? (careerSlot == null ? 'reward' : 'positioned'),
       modality: modality ?? 'recorded',
       learner: learner ?? 'child',
       metadata: Object.keys(metadata).length > 0 ? metadata : null,
@@ -990,19 +913,6 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
     // Mirror do SQL: trocar a modalidade só sem turma das oficinas.
     if (this.courses[idx]?.modality !== course.modality && this.liveCohortCourseIds.has(course.id))
       throw new CourseModalityLockedError()
-    if (
-      course.careerSlot != null &&
-      this.courses.some(
-        (other) =>
-          other.id !== course.id &&
-          other.audience === course.audience &&
-          other.level === course.level &&
-          other.track === course.track &&
-          other.careerSlot === course.careerSlot,
-      )
-    ) {
-      throw new JourneySlotConflictError()
-    }
     this.courses[idx] = {
       ...course,
       ...(distribution ? distributionFromChoice(distribution) : {}),
@@ -1056,7 +966,6 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
     const courseId = this.modules.find((m) => m.id === id)?.courseId
     if (!courseId) return false
     return this.withStudioAuthoringLock(courseId, async () => {
-      this.assertShowcaseRemains(courseId, { moduleId: id })
       const lessonIds = new Set(this.lessons.filter((l) => l.moduleId === id).map((l) => l.id))
       await this.claimStudioChains(
         courseId,
@@ -1106,7 +1015,6 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
   async updateLesson(id: string, fields: LessonFields): Promise<Lesson | null> {
     const l = this.lessons.find((x) => x.id === id)
     if (!l) return null
-    if (!fields.isPublished) this.assertShowcaseRemains(l.courseId, { lessonId: id })
     if (
       this.lessons.some((x) => x.id !== id && x.courseId === l.courseId && x.slug === fields.slug)
     ) {
@@ -1123,7 +1031,6 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
     const courseId = this.lessons.find((l) => l.id === id)?.courseId
     if (!courseId) return false
     return this.withStudioAuthoringLock(courseId, async () => {
-      this.assertShowcaseRemains(courseId, { lessonId: id })
       await this.claimStudioChains(
         courseId,
         [],
@@ -1158,8 +1065,6 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
     content: LessonBlockContent,
   ): Promise<LessonBlock> {
     assertNoLegacyStudioExamples(content)
-    const courseId = this.lessons.find((l) => l.id === lessonId)?.courseId
-    if (courseId && kind === 'coming_soon') this.assertShowcaseRemains(courseId, { lessonId })
     const sortOrder = this.blocks
       .filter((b) => b.lessonId === lessonId)
       .reduce((mx, b) => Math.max(mx, b.sortOrder + 1), 0)
@@ -1183,12 +1088,6 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
     const b = this.blocks.find((x) => x.id === id)
     if (!b) return null
     content = preserveStudioExamplesForLegacyWrite(content, b.content)
-    const courseId = this.lessons.find((l) => l.id === b.lessonId)?.courseId
-    if (courseId && !(content.kind === 'studio' && content.showcase?.enabled))
-      this.assertShowcaseRemains(
-        courseId,
-        kind === 'coming_soon' ? { lessonId: b.lessonId } : { blockId: id },
-      )
     const quizGateChanged = quizGateFingerprint(b.content) !== quizGateFingerprint(content)
     const sameQuestion =
       b.kind === kind && blockRevisionFingerprint(b.content) === blockRevisionFingerprint(content)
@@ -1200,9 +1099,6 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
   }
 
   async deleteBlock(id: string): Promise<boolean> {
-    const block = this.blocks.find((b) => b.id === id)
-    const courseId = this.lessons.find((l) => l.id === block?.lessonId)?.courseId
-    if (courseId) this.assertShowcaseRemains(courseId, { blockId: id })
     const exists = this.blocks.some((b) => b.id === id)
     this.blocks = this.blocks.filter((b) => b.id !== id)
     return exists
@@ -2757,7 +2653,6 @@ export class InMemoryGamificationRepository implements GamificationRepository {
         audience: input.audience,
         sourceLevel: marcoCourse?.level ?? null,
         sourceTrack: marcoCourse?.track ?? null,
-        sourceCareerSlot: marcoCourse?.careerSlot ?? null,
         createdAt: input.now,
       })
       newEvents.push(e)
@@ -3254,8 +3149,8 @@ export class InMemoryGamificationRepository implements GamificationRepository {
       const course = this.sources?.courses.courses.find((candidate) => candidate.id === courseId)
       const level = showcased.sourceLevel ?? complete.sourceLevel ?? course?.level
       const track = showcased.sourceTrack ?? complete.sourceTrack ?? course?.track ?? '2d'
-      const careerSlot =
-        showcased.sourceCareerSlot ?? complete.sourceCareerSlot ?? course?.careerSlot
+      // Lote FC1: o domínio do curso não tem mais a posição; só os marcos antigos a carregam.
+      const careerSlot = showcased.sourceCareerSlot ?? complete.sourceCareerSlot
       const tier = level && level !== 'lenda' ? courseTier(level, track) : null
       if (tier && careerSlot != null && !qualified[tier].includes(careerSlot)) {
         qualified[tier].push(careerSlot)

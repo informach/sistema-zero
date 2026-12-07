@@ -1,6 +1,6 @@
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
 import { sql } from 'drizzle-orm'
-import type { KidsJourneyQueryService } from '../../../application/kids-journey/kids-journey-query.service'
+import type { KidsProfileRegistry } from '../../../application/gamification/get-gamification.service'
 import type { LearningParentCatalogReader } from '../../../application/learning/learner-parent-catalog.service'
 import { ListCatalogService } from '../../../application/list-catalog/list-catalog.service'
 import { AccessDeniedError } from '../../../domain/entitlement/entitlement.errors'
@@ -16,7 +16,7 @@ export class DrizzleLearningParentCatalogReader implements LearningParentCatalog
   constructor(
     private readonly db: Database,
     private readonly clock: () => Date,
-    private readonly journey: Pick<KidsJourneyQueryService, 'courseCurriculum'>,
+    private readonly kidsRegistry: KidsProfileRegistry,
   ) {}
 
   async read(context: LearningStorageContext, privileged: boolean, assertCurrent: () => number) {
@@ -41,10 +41,11 @@ export class DrizzleLearningParentCatalogReader implements LearningParentCatalog
               return active
             },
           },
-          // O ramo parents não consulta gamificação nem Jornada; mantém os produtores reais do motor.
+          // O ramo parents não consulta gamificação nem o registro dos perfis; mantém os produtores
+          // reais do motor.
           new DrizzleGamificationRepository(this.db, this.clock),
           this.clock,
-          this.journey,
+          this.kidsRegistry,
         )
         const courses = await catalog.execute(
           identity.accountId,

@@ -41,7 +41,6 @@ test('avatares e visão geral do Admin numa ida: a divisão e a faixa do retrato
     expect(row).not.toHaveProperty('journeyUnavailable')
     expect(row.xp).toBe(0)
   }
-  expect(ctx.kidsJourneySnapshots.snapshotReads).toBe(0)
 })
 
 test('o perfil público do perfil registrado abre sem posto; o desconhecido é indisponível', async () => {
@@ -108,7 +107,6 @@ test('as fotos da escolha de aparelho exigem a guarda do consumidor e não leem 
   const response = await request('member-shell')
   expect(response.status).toBe(200)
   expect(await response.json()).toEqual({ photos: { [userId]: null } })
-  expect(ctx.kidsJourneySnapshots.snapshotReads).toBe(0)
 })
 
 test('a liga traz o XP da semana e a divisão de cada um, sem posto', async () => {

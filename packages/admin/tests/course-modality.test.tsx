@@ -106,8 +106,6 @@ const live = {
   modality: 'live',
   level: 'iniciante',
   track: '2d',
-  careerSlot: null,
-  journeyRole: 'reward',
   sequentialLock: true,
   videoBeforeActivity: false,
   studioUnlockBlocks: [],
@@ -241,15 +239,13 @@ describe('lista de cursos: selo e filtro, sem a Jornada', () => {
     'o selo "Ao vivo", o filtro repassado e nenhuma posição ou painel da Jornada',
     async () => {
       setPlatform('kids')
-      // Curso antigo que ainda guarda posição na Jornada: a lista não mostra mais a posição.
+      // Curso gravado ao lado do ao vivo: a lista não mostra posição nem painel da Jornada.
       const recorded = {
         ...live,
         id: '2',
         slug: 'cade',
         title: 'Cadê',
         modality: 'recorded',
-        careerSlot: 1,
-        journeyRole: 'positioned',
       }
       const sent = capture((method, url) => {
         if (method !== 'GET' || !url.startsWith('/api/members/courses')) return null

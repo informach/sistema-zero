@@ -28,8 +28,7 @@ import type { OwnRegularSessionAuthority } from '../../domain/ports/own-regular-
 import type { StaffLearningPreviewAuthority } from '../../domain/ports/staff-learning-preview-authority.port'
 import type { CheckAccessService } from '../access/check-access.service'
 import type { AccessDecisionService } from '../access-rights/access-decision.service'
-import type { KidsJourneyQueryService } from '../kids-journey/kids-journey-query.service'
-import type { AccessView, CourseAccessReason, CourseCurriculumView } from '../mappers/views'
+import type { AccessView, CourseAccessReason } from '../mappers/views'
 import type { LearnerLegacyRecordedAccessService } from './learner-legacy-recorded-access.service'
 import type { LearningExecutionActor } from './learning-lesson-authorization'
 import { LearningOwnIdentityService } from './learning-own-identity.service'
@@ -44,7 +43,6 @@ interface AuthorizedCourseBase {
   access: AccessView
   period: LearningCoursePeriod | null
   accessReason?: CourseAccessReason
-  curriculum?: CourseCurriculumView
   window: { checkedAt: string; validUntil: string }
   readReceipt: LearningOwnReadReceipt | null
   assertCurrent(): number
@@ -69,7 +67,6 @@ export class LearningCourseAuthorization {
       recorded: Pick<LearnerLegacyRecordedAccessService, 'read'>
       decisions: Pick<AccessDecisionService, 'decide'>
       rights: Pick<AccessRightsRepository, 'evidence'>
-      journey: Pick<KidsJourneyQueryService, 'courseCurriculum'>
       live: LearningLiveLessonReader
       preview: StaffLearningPreviewAuthority
       regular: OwnRegularSessionAuthority
@@ -179,7 +176,6 @@ export class LearningCourseAuthorization {
       period: LearningCoursePeriod | null,
       commerceAccessSource: CommerceAccessSource | null = null,
       accessReason: CourseAccessReason | undefined,
-      curriculum: CourseCurriculumView | undefined,
       liveLessonIds: ReadonlySet<string> | null = null
     if (context.kind === 'adult_account') {
       if (
@@ -232,7 +228,6 @@ export class LearningCourseAuthorization {
         subscriptionId: state.subscriptionId,
       }
       accessReason = legacy.accessReason
-      curriculum = legacy.curriculum
     } else {
       if (
         actor.parentSessionId ||
@@ -275,7 +270,6 @@ export class LearningCourseAuthorization {
               }
         }
         accessReason = legacy.accessReason
-        curriculum = legacy.curriculum
       } else {
         const resources: ResourceRef[] = [{ kind: 'course', courseId: course.id }]
         let positive: {
@@ -346,7 +340,6 @@ export class LearningCourseAuthorization {
       commerceAccessSource,
       liveLessonIds,
       accessReason,
-      curriculum,
       window: {
         checkedAt: new Date(started).toISOString(),
         validUntil: new Date(deadline).toISOString(),

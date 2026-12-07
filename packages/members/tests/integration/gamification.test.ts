@@ -51,7 +51,6 @@ function seedJourneyCourse(courses: InMemoryCourseRepository) {
     false,
     'primeiros-passos',
     '2d',
-    1,
   )
   return sample
 }
@@ -1262,7 +1261,6 @@ describe('Publicação no Mural — webhook /showcase', () => {
       false,
       'primeiros-passos',
       '2d',
-      1,
     )
     const row = courses.courses.find((item) => item.id === course.courseId)
     if (!row) throw new Error('curso de teste ausente')
@@ -1309,7 +1307,6 @@ describe('Publicação no Mural — webhook /showcase', () => {
       false,
       'primeiros-passos',
       '2d',
-      null,
     )
     const row = courses.courses.find((item) => item.id === course.courseId)
     if (!row) throw new Error('curso de teste ausente')

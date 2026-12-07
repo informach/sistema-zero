@@ -5,10 +5,8 @@
  * rebasear as edições em silêncio, isso anularia a concorrência otimista); `slug` → o
  * endereço já é de outro curso.
  *
- * A Jornada do Criador saiu (12/2026): o formulário não escolhe mais posição e tira da
- * Jornada o curso antigo que ainda tinha uma (`legacyJourneyExit`), então os 409 de posição
- * ocupada e de curso de entrada sem Mural não chegam mais dele. Se um servidor antigo
- * mandar, o recado do próprio servidor aparece.
+ * Lote FC1 (07/12/2026): os 409 de posição ocupada e da trava do Mural saíram do members
+ * (`CAREER_SLOT_CONFLICT`, `NO_SHOWCASE_BLOCK`); código desconhecido mostra o recado do servidor.
  */
 export interface CourseSaveError {
   message: string

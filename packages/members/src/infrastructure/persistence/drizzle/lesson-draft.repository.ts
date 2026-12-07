@@ -32,7 +32,6 @@ import {
   ContentNotFoundError,
   LessonNotFoundError,
   NoPublishedLessonError,
-  NoShowcaseBlockError,
 } from '../../../domain/course/course.errors'
 import type { LessonBlockContent } from '../../../domain/course/lesson-block'
 import { importedLearningId } from '../../../domain/learning/learning-import'
@@ -650,8 +649,6 @@ export class DrizzleLessonDraftRepository implements LessonDraftRepository {
           { goingLive: !snapshot.lesson.isPublished },
           async () => {
             const content = new DrizzleContentAdminRepository(tx, this.studioPolicy)
-            const hadShowcase =
-              (await content.listCourseIdsWithShowcaseBlock([snapshot.lesson.courseId])).length > 0
             const ids = blocks.map((b) => b.id)
             const existingRows = await tx
               .select()
@@ -782,18 +779,6 @@ export class DrizzleLessonDraftRepository implements LessonDraftRepository {
               .onConflictDoUpdate({ target: lessonStructures.lessonId, set: structure })
             // Depois das partes: a ordem do desenho e do jogo DENTRO da aula vem delas.
             await confirmArtSlots?.()
-            const [course] = await tx
-              .select()
-              .from(courses)
-              .where(eq(courses.id, snapshot.lesson.courseId))
-            if (
-              hadShowcase &&
-              course?.status === 'published' &&
-              course.audience === 'kids' &&
-              course.careerSlot !== null &&
-              !(await content.listCourseIdsWithShowcaseBlock([course.id])).length
-            )
-              throw new NoShowcaseBlockError()
             return {
               ...draft.document,
               blocks: blocks.map((b) => ({ id: b.id, content: { ...b.content } })),

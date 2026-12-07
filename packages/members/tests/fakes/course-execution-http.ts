@@ -118,8 +118,6 @@ export function createCourseExecutionHttpFixture(input: {
               audience: course.audience,
               level: course.level,
               track: course.track,
-              careerSlot: course.careerSlot,
-              journeyRole: course.journeyRole,
               salesPageUrl: null,
               createdAt: course.createdAt.toISOString(),
             })),

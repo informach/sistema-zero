@@ -38,6 +38,7 @@ test('finishing mandatory lessons points to publication without claiming a rank 
   expect(
     screen.getByRole('link', { name: 'Conferir publicação do projeto' }).getAttribute('href'),
   ).toBe('/cursos/jogo#publicar')
-  expect(screen.getByText(/Confira a publicação do projeto/)).toBeTruthy()
+  expect(screen.getByText(/Publique o projeto no Mural/)).toBeTruthy()
+  expect(screen.queryByText(/jornada/i)).toBeNull()
   expect(screen.queryByText(/nível desbloqueado/i)).toBeNull()
 })

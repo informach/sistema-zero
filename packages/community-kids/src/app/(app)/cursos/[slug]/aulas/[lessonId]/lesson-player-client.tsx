@@ -202,11 +202,12 @@ function ResumedLessonPlayer({
       setCelebration({
         progress: course.progress,
         progressAfter: res,
+        // Lote FC1: igual para todos os cursos (a régua do `#publicar` do detalhe): o curso com o
+        // projeto do Mural, concluído agora e ainda sem publicação.
         publicationPending:
-          !course.curriculum &&
-          typeof course.careerSlot === 'number' &&
           res.percent === 100 &&
-          course.milestones?.showcased === false,
+          course.milestones?.showcased === false &&
+          Boolean(course.showcaseLessonId),
         gamification: res?.gamification ?? null,
       })
       // A celebração usa a resposta. O layout guarda a atualização até ela fechar ou a rota
@@ -221,9 +222,8 @@ function ResumedLessonPlayer({
     lesson.sections,
     secao?.index,
     course.progress,
-    course.careerSlot,
-    course.curriculum,
     course.milestones?.showcased,
+    course.showcaseLessonId,
     lessonDrafts,
     lessonCompleted,
   ])

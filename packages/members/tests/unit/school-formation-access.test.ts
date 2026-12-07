@@ -49,10 +49,9 @@ function service(options: {
       findActiveForCourse: options.findActive ?? (async () => null),
       listActiveByUser: async () => [],
     } as never,
-    { courseCurriculum: async () => ({ courseContexts: new Map() }) } as never,
+    { owners: async () => [] } as never,
     () => now,
     {} as never,
-    { courseCurriculum: async () => ({ courseContexts: new Map() }) } as never,
     { adultCopiesOf: async () => [], adultJourneyConverted: async () => true },
     options.withLicenses === false
       ? undefined
@@ -203,7 +202,7 @@ describe('o curso ao vivo do Escola passa pela licença antes da vaga (revisão 
     const access = new CheckAccessService(
       { findCourseById: async () => aoVivo, findCourseBySlug: async () => aoVivo } as never,
       { findActiveForCourse: async () => null, listActiveByUser: async () => [] } as never,
-      { courseCurriculum: async () => ({ courseContexts: new Map() }) } as never,
+      { owners: async () => [] } as never,
       () => now,
       {
         openLessons: async (input: { courseId: string }) => {
@@ -214,7 +213,6 @@ describe('o curso ao vivo do Escola passa pela licença antes da vaga (revisão 
           }))
         },
       } as never,
-      { courseCurriculum: async () => ({ courseContexts: new Map() }) } as never,
       { adultCopiesOf: async () => [], adultJourneyConverted: async () => true },
       {
         staffJourneyLicensed: async (user: string, ids: readonly string[]) => {
@@ -282,12 +280,11 @@ describe('o curso ao vivo do Escola passa pela licença antes da vaga (revisão 
     const access = new CheckAccessService(
       { findCourseById: async () => familia, findCourseBySlug: async () => familia } as never,
       { findActiveForCourse: async () => null, listActiveByUser: async () => [] } as never,
-      { courseCurriculum: async () => ({ courseContexts: new Map() }) } as never,
+      { owners: async () => [] } as never,
       () => now,
       {
         openLessons: async () => [{ lessonId: aula, endsAt: new Date(now.getTime() + 60_000) }],
       } as never,
-      undefined,
       undefined,
       {
         staffJourneyLicensed: async (user: string) => {

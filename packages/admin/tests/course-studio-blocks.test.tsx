@@ -364,7 +364,6 @@ test.each([
     audience,
     modality,
     level: 'iniciante',
-    careerSlot: null,
     sequentialLock: true,
     version: 7,
     createdAt: '',

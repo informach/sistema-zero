@@ -24,7 +24,6 @@ test('lote FK: o /me Kids do perfil registrado não traz o posto da Jornada', as
   expect(body).not.toHaveProperty('level')
   expect(body).not.toHaveProperty('kidsJourney')
   expect(body).not.toHaveProperty('kidsPreview')
-  expect(ctx.kidsJourneySnapshots.snapshotReads).toBe(0)
 })
 
 test('o perfil registrado em outra conta é indisponível (o serviço confere a conta)', async () => {

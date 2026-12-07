@@ -20,7 +20,6 @@ import { CheckAccessService } from '../src/application/access/check-access.servi
 import { AccessCheckService } from '../src/application/access-check/access-check.service'
 import { CreationCleanupService } from '../src/application/admin/creation-cleanup/creation-cleanup.service'
 import { PurgeUserDataService } from '../src/application/admin/purge-user-data/purge-user-data.service'
-import { AdultJourneyService } from '../src/application/adult-journey/adult-journey.service'
 import { ConsumeAiUsageService } from '../src/application/ai-usage/consume-ai-usage.service'
 import { GetAiCreditsService } from '../src/application/ai-usage/get-ai-credits.service'
 import { GetAiUsageStatsService } from '../src/application/ai-usage/get-ai-usage-stats.service'
@@ -78,7 +77,6 @@ import { GrantEntitlementService } from '../src/application/grant-entitlement/gr
 import { GrantManualEntitlementService } from '../src/application/grant-manual-entitlement/grant-manual-entitlement.service'
 import { HelpService } from '../src/application/help/help.service'
 import { IssueCertificateService } from '../src/application/issue-certificate/issue-certificate.service'
-import { KidsJourneyQueryService } from '../src/application/kids-journey/kids-journey-query.service'
 import { LearnerActivityService } from '../src/application/learning/learner-activity.service'
 import { LearnerLessonStateService } from '../src/application/learning/learner-lesson-state.service'
 import { LearnerLessonViewService } from '../src/application/learning/learner-lesson-view.service'
@@ -162,7 +160,6 @@ import { DrizzlePensaTeamRepository } from '../src/infrastructure/persistence/dr
 import { EncryptedRankingCursorCodec } from '../src/infrastructure/security/ranking-cursor.codec'
 import { createLearnerSubjectFactory } from '../src/interfaces/http/learner-subject'
 import { createServer } from '../src/interfaces/http/server'
-import { InMemoryAdultJourneyRepository } from './fakes/adult-journey-in-memory'
 import { InMemoryAdultProfileRepository } from './fakes/adult-profile-in-memory'
 import { InMemoryAiUsageRepository } from './fakes/ai-usage-in-memory'
 import { CenariosEmMemoria } from './fakes/cenarios-in-memory'
@@ -373,9 +370,6 @@ export function buildApp(
     parentControls: parentControlsRepo,
   })
   const adultProfileRepository = new InMemoryAdultProfileRepository()
-  // Lote FA: da Jornada adulta sobram leituras (a marcação de currículo dos cursos).
-  const adultJourneyRepository = new InMemoryAdultJourneyRepository(gamification)
-  const adultJourney = new AdultJourneyService(adultJourneyRepository)
   const adultProfile = new AdultProfileService(
     adultProfileRepository,
     clock,
@@ -428,7 +422,7 @@ export function buildApp(
 
   // Curso ao vivo: as vagas (grants) das oficinas, semeáveis por teste.
   const liveLessonAccess = new InMemoryLiveLessonAccess(courses)
-  const kidsJourneySnapshots = new InMemoryKidsJourneySnapshots(courses, gamification)
+  const kidsJourneySnapshots = new InMemoryKidsJourneySnapshots(gamification)
   const parentControls = new ParentControlsService(
     parentControlsRepo,
     clock,
@@ -440,7 +434,6 @@ export function buildApp(
   // Tempo de uso (lote 4): o relógio do teste anda com `clock`.
   const usageTimeRepo = new InMemoryUsageTimeRepository()
   const usageTime = new UsageTimeService(usageTimeRepo, parentControls, clock)
-  const kidsJourneyQuery = new KidsJourneyQueryService(kidsJourneySnapshots)
   // Trilhas por faixa (T8): as ferramentas da criança nos testes (a faixa Faísca por padrão; o teste
   // troca `kidsTools`). O adulto é Realizador.
   const kidsTools: CreatorCapability[] = [...bandTools(new Map(), 'faisca')]
@@ -496,10 +489,9 @@ export function buildApp(
   const checkAccess = new CheckAccessService(
     courses,
     entitlements,
-    kidsJourneyQuery,
+    kidsRegistry,
     clock,
     liveLessonAccess,
-    adultJourney,
   )
   const awardGamification = new AwardGamificationService(gamification, clock, silentLogger)
   const accessCheck = new AccessCheckService(entitlements, clock, parentControls)
@@ -926,8 +918,7 @@ export function buildApp(
       positions,
       gamification,
       clock,
-      kidsJourneyQuery,
-      adultJourney,
+      kidsRegistry,
     ),
     liveLessonAccess,
     hub,
@@ -1005,8 +996,7 @@ export function buildApp(
       positions,
       gamification,
       clock,
-      kidsJourneyQuery,
-      adultJourney,
+      kidsRegistry,
     ),
     getMyCourse: new GetMyCourseService(
       checkAccess,
@@ -1089,8 +1079,7 @@ export function buildApp(
           entitlements,
           gamification,
           clock,
-          kidsJourneyQuery,
-          adultJourney,
+          kidsRegistry,
         ).execute(own.context.accountId, false, audience, own.context.accountId, 'parents')
         own.assertCurrent()
         return { courses: items }
@@ -1219,14 +1208,7 @@ export function buildApp(
       schoolLearningRequest: opts.schoolLearningRequest,
       execution: learningExecution,
       adultTools,
-      listCatalog: new ListCatalogService(
-        courses,
-        entitlements,
-        gamification,
-        clock,
-        kidsJourneyQuery,
-        adultJourney,
-      ),
+      listCatalog: new ListCatalogService(courses, entitlements, gamification, clock, kidsRegistry),
       accessCheck: new AccessCheckService(entitlements, clock, parentControls),
       ...courseHttpServices,
       courseExecution: courseHttpExecution,
@@ -1562,9 +1544,7 @@ export function buildApp(
       internalToken: opts.internalToken,
       studioAuthoringPolicy: opts.studioAuthoringPolicy,
       // O fake InMemoryCourseRepository implementa CourseRepository E ContentAdminRepository.
-      courses: new CourseAdminService(courses, courses, async () =>
-        Boolean(kidsJourneySnapshots.policy.curriculum),
-      ),
+      courses: new CourseAdminService(courses, courses),
       modules: new ModuleAdminService(courses, courses),
       lessons: new LessonAdminService(courses, courses, learning),
       studioSubmissions: new StudioSubmissionsAdminService(studioSubmissions, clock),
@@ -1629,7 +1609,12 @@ export function buildApp(
   })
 
   // Com token próprio configurado, o teste controla o x-internal-token (inclusive a ausência).
-  withLearnerTestHeaders(app, opts.internalToken === undefined ? learnerTestToken : null, clock)
+  withLearnerTestHeaders(
+    app,
+    opts.internalToken === undefined ? learnerTestToken : null,
+    clock,
+    (profileId, accountId) => kidsJourneySnapshots.admitSession(profileId, accountId),
+  )
   quizFixtureCourses.set(app, courses)
   return {
     kidsTools,
@@ -1646,10 +1631,8 @@ export function buildApp(
     sectionProgression,
     cenariosRepo,
     kidsJourneySnapshots,
-    kidsJourneyQuery,
+    kidsRegistry,
     adultTools,
-    adultJourney,
-    adultJourneyRepository,
     adultProfile,
     adultProfileRepository,
     adultCommunityAvailability,
@@ -1708,8 +1691,6 @@ export function seedSampleCourse(
   sequentialLock = false,
   level: CourseLevel = 'iniciante',
   track: CourseTrack = '2d',
-  careerSlot: number | null = null,
-  journeyRole: 'positioned' | 'reward' | 'extra' = careerSlot === null ? 'reward' : 'positioned',
 ) {
   const now = new Date('2026-06-01T00:00:00.000Z')
   const courseId = randomUUID()
@@ -1732,8 +1713,6 @@ export function seedSampleCourse(
     workloadHours: 1,
     level,
     track,
-    careerSlot,
-    journeyRole,
     modality: 'recorded',
     learner: 'child',
     metadata: null,
@@ -2110,11 +2089,16 @@ export const LEARNING_TEST_KIDS_SESSION_ID = '00000000-0000-4000-8000-0000000051
  * Encanamento de teste: completa, SÓ quando ausentes, os cabeçalhos que o gateway real sempre
  * injeta (token interno, status da conta, SID do estudo Kids). Os testes que exercem a recusa
  * mandam o cabeçalho explícito (inclusive vazio), e ele é preservado.
+ *
+ * `admit` (lote FC1): o gateway só emite sessão de estudo de um perfil que o Auth criou, e a
+ * criação admite o perfil no members. A fixture faz o mesmo com o perfil da sessão de estudo
+ * (sem sobrescrever um dono já conhecido nem o perfil marcado como não admitido).
  */
 export function withLearnerTestHeaders(
   app: { handle(request: Request): Promise<Response> },
   token: string | null,
   clock: () => Date = () => new Date(),
+  admit?: (profileId: string, accountId: string) => void,
 ) {
   const handle = app.handle.bind(app)
   app.handle = (request: Request) => {
@@ -2131,6 +2115,10 @@ export function withLearnerTestHeaders(
       headers.set('x-auth-kids-context', 'student')
     if (headers.get('x-auth-kids-context') === 'student' && !headers.has('x-auth-kids-session-id'))
       headers.set('x-auth-kids-session-id', LEARNING_TEST_KIDS_SESSION_ID)
+    const profileId = headers.get('x-auth-user-id'),
+      accountId = headers.get('x-auth-account-id')
+    if (admit && headers.get('x-auth-kids-context') === 'student' && profileId && accountId)
+      admit(profileId, accountId)
     if (!headers.has(SESSION_EXPIRATION_HEADER))
       headers.set(SESSION_EXPIRATION_HEADER, new Date(clock().getTime() + 3600000).toISOString())
     if (!headers.has('x-auth-kids-context') && !headers.has('x-auth-regular-session-id'))

@@ -8,6 +8,7 @@ import {
   continueWatching,
   type LearnCourse,
   learnCoursesOf,
+  nextTrackCourse,
   parentShelf,
   readLearnTab,
   savedShelf,
@@ -75,6 +76,53 @@ describe('as trilhas do adulto (trilhas por faixa, U2)', () => {
     expect(trackItemsNoun(['activity'], 1)).toBe('atividade')
     expect(trackItemsNoun(['course', 'activity'], 3)).toBe('itens')
     expect(trackItemsNoun([], 0)).toBe('cursos')
+  })
+})
+
+describe('o próximo curso do Início (lote FC1)', () => {
+  const mine = (courseSlug: string, completedLessons: number, totalLessons = 4) => ({
+    courseSlug,
+    continueLessonId: null,
+    progress: { completedLessons, totalLessons },
+  })
+  const view = (
+    official: { slug: string; done: boolean; kind?: 'course' | 'activity' }[],
+    free: { slug: string; done: boolean }[] = [],
+  ) =>
+    ({
+      band: { band: 'realizador', source: 'adult', classEndsOn: null, stale: false },
+      official: [{ id: 'o', items: official.map((item) => ({ kind: 'course', ...item })) }],
+      free: [{ id: 'l', items: free.map((item) => ({ kind: 'course', ...item })) }],
+      allAges: [],
+      review: [],
+      challenges: null,
+    }) as unknown as Parameters<typeof nextTrackCourse>[0]
+  test('segue a ordem das trilhas: o primeiro curso não feito que a pessoa tem', () => {
+    const courses = [mine('andamento', 2), mine('b', 0), mine('livre', 0)]
+    expect(
+      nextTrackCourse(
+        view([
+          { slug: 'a', done: true },
+          { slug: 'atividade', done: false, kind: 'activity' },
+          { slug: 'sem-acesso', done: false },
+          { slug: 'b', done: false },
+        ]),
+        courses,
+      )?.courseSlug,
+    ).toBe('b')
+    expect(
+      nextTrackCourse(view([{ slug: 'b', done: true }], [{ slug: 'livre', done: false }]), courses)
+        ?.courseSlug,
+    ).toBe('livre')
+  })
+  test('sem trilha, o continuar de sempre; concluído e vazio não são alvo', () => {
+    const courses = [mine('feito', 4), mine('vazio', 0, 0), mine('novo', 0), mine('andamento', 1)]
+    expect(nextTrackCourse(null, courses)?.courseSlug).toBe('andamento')
+    expect(nextTrackCourse(view([{ slug: 'feito', done: false }]), courses)?.courseSlug).toBe(
+      'andamento',
+    )
+    expect(nextTrackCourse(null, [mine('feito', 4), mine('novo', 0)])?.courseSlug).toBe('novo')
+    expect(nextTrackCourse(null, [mine('feito', 4), mine('vazio', 0, 0)])).toBeNull()
   })
 })
 
