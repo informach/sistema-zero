@@ -125,6 +125,7 @@ export interface OpenableTrackItem {
   } | null
   readonly slug: string | null
   readonly title: string
+  readonly subtitle: string | null
   readonly coverImageUrl: string | null
   readonly ageBand: AgeBand | null
   readonly challenge: boolean

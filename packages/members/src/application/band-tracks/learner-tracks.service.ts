@@ -170,6 +170,7 @@ export class LearnerTracksService {
       id: item.id,
       slug: item.slug,
       title: item.title,
+      subtitle: item.subtitle,
       coverImageUrl: item.coverImageUrl,
       ageBand: item.ageBand,
       done: isDone(item),

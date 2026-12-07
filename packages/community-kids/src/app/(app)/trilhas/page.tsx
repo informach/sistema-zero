@@ -1,20 +1,21 @@
-import { Route } from 'lucide-react'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import {
+  areaColor,
   BandChip,
-  LooseItem,
+  Cap,
+  LooseItemRow,
+  ReviewTrackRow,
+  Thumb,
   TrackCard,
   TrackProgressBar,
 } from '@/components/kids/band-tracks/track-parts'
 import { KidsBand } from '@/components/kids/kids-band'
-import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import {
   areaName,
   bandName,
   challengeGroups,
   mainTrack,
-  nextItem,
   trackAction,
   trackProgressLine,
 } from '@/lib/band-tracks'
@@ -24,8 +25,8 @@ import { getSession } from '@/server/session'
 export const dynamic = 'force-dynamic'
 
 /**
- * Trilhas por faixa (U1, tela "Trilhas"): a trilha principal da faixa, as outras trilhas dela, os
- * desafios que vêm da faixa seguinte, o que é para todas as idades e as trilhas das faixas
+ * Trilhas por faixa (U1, prancha "Trilhas da faixa"): a trilha principal da faixa, as outras trilhas
+ * dela, os desafios que vêm da faixa seguinte, o que é para todas as idades e as trilhas das faixas
  * anteriores ("para relembrar"). O que aparece é decidido no Members.
  */
 export default async function TrilhasPage() {
@@ -35,137 +36,137 @@ export default async function TrilhasPage() {
   if (!view) throw new Error('Não foi possível abrir as trilhas agora. Tente de novo.')
   const band = view.band.band
   const main = mainTrack(view)
-  const others = view.official.filter((track) => track.id !== main?.id)
+  const others = [...view.official.filter((track) => track.id !== main?.id), ...view.free]
   const challenges = challengeGroups(view)
-  const next = main ? nextItem(main) : null
+  const reviewBands = [...new Set(view.review.flatMap((track) => track.ageBand ?? []))]
   return (
-    <>
-      <KidsBand tone="creme">
-        <KidsPageHeader
-          eyebrow="Trilhas"
-          eyebrowIcon={Route}
-          title="Trilhas"
-          subtitle={
-            band
+    <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
+      <header className="flex flex-wrap items-start justify-between gap-4">
+        <div className="flex min-w-0 flex-col gap-2">
+          <h1 className="sz-display text-[2.75rem] leading-none">Trilhas</h1>
+          <p className="m-0 text-[1.1875rem] text-muted-foreground">
+            {band
               ? `Você está na faixa ${bandName(band, catalog)}. Escolha uma trilha e vá no seu ritmo.`
-              : 'Escolha uma trilha e vá no seu ritmo.'
-          }
-          actions={band ? <BandChip band={band} catalog={catalog} /> : undefined}
-        />
-      </KidsBand>
+              : 'Escolha uma trilha e vá no seu ritmo.'}
+          </p>
+        </div>
+        {band ? <BandChip band={band} catalog={catalog} large /> : null}
+      </header>
+
+      {!band ? (
+        <p role="status" className="m-0 rounded-2xl bg-white px-5 py-4 font-bold">
+          Para ver as trilhas da sua idade, peça para um adulto da sua família colocar a sua data de
+          nascimento no seu perfil.
+        </p>
+      ) : null}
 
       {main ? (
-        <KidsBand tone="lilas" innerClassName="flex flex-col gap-3">
-          <span className="font-extrabold text-sm uppercase">
-            {areaName(main.areaSlug, catalog) ?? 'Sua trilha'} · Sua trilha principal
+        <Link
+          href={`/trilhas/${main.id}`}
+          className="kids-carta flex flex-wrap items-center gap-6 p-6"
+        >
+          <Thumb
+            color={areaColor(main.areaSlug)}
+            label={areaName(main.areaSlug, catalog) ?? main.name}
+            className="h-[9.375rem] w-[16.25rem]"
+          />
+          <span className="flex min-w-0 flex-[1_1_20rem] flex-col gap-2">
+            <Cap>Sua trilha principal</Cap>
+            <span className="sz-display text-[1.875rem] leading-tight">{main.name}</span>
+            <span className="text-muted-foreground">
+              {main.objective} {main.total} {main.total === 1 ? 'aventura' : 'aventuras'}.
+            </span>
+            <TrackProgressBar done={main.done} total={main.total} className="max-w-[26rem]" />
+            <span className="text-muted-foreground text-sm">{trackProgressLine(main)}</span>
           </span>
-          <h2 className="sz-display text-3xl">{main.name}</h2>
-          <p className="m-0 max-w-2xl">
-            {main.objective} {main.total} {main.total === 1 ? 'aventura' : 'aventuras'}.
-          </p>
-          <TrackProgressBar done={main.done} total={main.total} />
-          <div className="flex flex-wrap items-center gap-4">
-            <span className="font-bold">{trackProgressLine(main)}</span>
-            <Link href={`/trilhas/${main.id}`} className="sz-btn-gradient px-6">
-              {next && main.done > 0 ? 'Continuar' : trackAction(main)}
-            </Link>
-          </div>
-        </KidsBand>
+          <span className="sz-btn-gradient min-h-14 px-6 text-lg">{trackAction(main)}</span>
+        </Link>
       ) : null}
 
       {others.length > 0 ? (
-        <KidsBand tone="branco" innerClassName="flex flex-col gap-4">
-          <h2 className="sz-display text-2xl">Mais trilhas da sua faixa</h2>
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <section aria-labelledby="mais-trilhas" className="flex flex-col gap-3.5">
+          <h2 id="mais-trilhas" className="sz-display text-[1.375rem]">
+            {main ? 'Mais trilhas da sua faixa' : 'Trilhas'}
+          </h2>
+          <div className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,16.25rem),1fr))]">
             {others.map((track) => (
               <TrackCard key={track.id} track={track} catalog={catalog} />
             ))}
           </div>
-        </KidsBand>
+        </section>
       ) : null}
 
       {challenges.length > 0 ? (
-        <KidsBand tone="amarelo" innerClassName="flex flex-col gap-4">
-          <div className="flex flex-col gap-1">
-            <h2 className="sz-display text-2xl">Desafios para quem quer ir além</h2>
-            <span className="font-extrabold text-sm">Faz quando quiser</span>
-            <p className="m-0 max-w-2xl">
-              Coisas um pouco mais difíceis, que vêm da próxima faixa. Pode tentar, parar e voltar
-              depois.
-            </p>
+        <section
+          aria-labelledby="desafios"
+          className="flex flex-col gap-3 rounded-3xl border-2 border-[#c98c00] border-dashed bg-[#fffaf0] p-6"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 id="desafios" className="sz-display text-[1.375rem]">
+              Desafios para quem quer ir além
+            </h2>
+            <span className="rounded-full bg-(--sz-kids-amarelo) px-3 py-0.5 font-extrabold text-sm">
+              Faz quando quiser
+            </span>
           </div>
-          <div className="grid gap-4 md:grid-cols-2">
+          <p className="m-0 text-muted-foreground">
+            Coisas um pouco mais difíceis, que vêm da próxima faixa. Pode tentar, parar e voltar
+            depois.
+          </p>
+          <div className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,21.25rem),1fr))]">
             {challenges.map((group) => (
-              <article
+              <Link
                 key={group.trackId}
-                className="flex flex-col gap-2 rounded-3xl bg-white p-5 shadow-sm"
+                href={`/trilhas/desafio?trilha=${group.trackId}`}
+                className="kids-carta flex flex-col gap-3 border-[#c98c00]! bg-[#fffaf0]! p-6"
               >
-                <span className="font-extrabold text-muted-foreground text-xs uppercase tracking-wide">
+                <span className="font-extrabold text-[1.1875rem]">
                   Desafio · {areaName(group.areaSlug, catalog) ?? group.trackName}
                 </span>
-                <p className="m-0 font-bold">
+                <span className="text-muted-foreground text-sm">
                   {group.items.length === 1 ? '1 desafio' : `${group.items.length} desafios`} ·{' '}
                   {group.items.map((item) => item.title).join(' e ')}
-                </p>
-                <Link
-                  href={`/trilhas/desafio?trilha=${group.trackId}`}
-                  className="sz-btn-gradient sz-btn-suave w-fit px-5"
-                >
+                </span>
+                <span className="kids-3d kids-3d--sol inline-flex min-h-[2.375rem] w-fit items-center rounded-full bg-(--sz-kids-amarelo) px-3.5 font-extrabold text-sm">
                   {group.items.length === 1 ? 'Ver desafio' : 'Ver desafios'}
-                </Link>
-              </article>
+                </span>
+              </Link>
             ))}
           </div>
-        </KidsBand>
+        </section>
       ) : null}
 
-      {view.free.length > 0 || view.allAges.length > 0 ? (
-        <KidsBand tone="menta" innerClassName="flex flex-col gap-4">
-          <h2 className="sz-display text-2xl">Para todas as idades</h2>
-          {view.free.length > 0 ? (
-            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-              {view.free.map((track) => (
-                <TrackCard key={track.id} track={track} catalog={catalog} />
-              ))}
-            </div>
-          ) : null}
+      {view.allAges.length > 0 || view.review.length > 0 ? (
+        <div className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,21.25rem),1fr))]">
           {view.allAges.length > 0 ? (
-            <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+            <section aria-labelledby="todas-as-idades" className="kids-carta flex flex-col p-7">
+              <h2 id="todas-as-idades" className="sz-display mb-2 text-[1.375rem]">
+                Para todas as idades
+              </h2>
               {view.allAges.map((item) => (
-                <LooseItem key={item.id} item={item} />
+                <LooseItemRow key={`${item.kind}:${item.id}`} item={item} />
               ))}
-            </div>
+            </section>
           ) : null}
-        </KidsBand>
+          {view.review.length > 0 ? (
+            <section aria-labelledby="relembrar" className="kids-carta flex flex-col p-7">
+              <h2 id="relembrar" className="sz-display text-[1.375rem]">
+                Para relembrar
+              </h2>
+              <p className="m-0 mb-2 text-muted-foreground text-sm">
+                Trilhas{' '}
+                {reviewBands.length === 1 && reviewBands[0]
+                  ? `da faixa ${bandName(reviewBands[0], catalog)}`
+                  : 'das faixas anteriores'}
+                . Abertas para rever quando quiser.
+              </p>
+              {view.review.map((track) => (
+                <ReviewTrackRow key={track.id} track={track} catalog={catalog} />
+              ))}
+            </section>
+          ) : null}
+        </div>
       ) : null}
-
-      {view.review.length > 0 ? (
-        <KidsBand tone="ceu" innerClassName="flex flex-col gap-4">
-          <div className="flex flex-col gap-1">
-            <h2 className="sz-display text-2xl">Para relembrar</h2>
-            <p className="m-0">Trilhas das faixas anteriores. Abertas para rever quando quiser.</p>
-          </div>
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {view.review.map((track) => (
-              <TrackCard
-                key={track.id}
-                track={track}
-                catalog={catalog}
-                eyebrow={track.ageBand ? bandName(track.ageBand, catalog) : undefined}
-              />
-            ))}
-          </div>
-        </KidsBand>
-      ) : null}
-
-      {!band ? (
-        <KidsBand tone="branco">
-          <p role="status" className="m-0 rounded-2xl bg-(--band-creme) px-4 py-3 font-bold">
-            Para ver as trilhas da sua idade, peça para um adulto da sua família colocar a sua data
-            de nascimento no seu perfil.
-          </p>
-        </KidsBand>
-      ) : null}
-    </>
+    </KidsBand>
   )
 }

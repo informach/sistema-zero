@@ -33,6 +33,7 @@ const item = (id: string, extra: Partial<OpenableTrackItem> = {}): OpenableTrack
   distribution: null,
   slug: id,
   title: id,
+  subtitle: null,
   coverImageUrl: null,
   ageBand: null,
   challenge: false,

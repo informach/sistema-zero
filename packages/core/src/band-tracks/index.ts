@@ -201,6 +201,8 @@ export interface LearnerTrackItemView {
   /** O endereço do curso (`null` na atividade, que abre pelo id). */
   readonly slug: string | null
   readonly title: string
+  /** A frase do item (o subtítulo do curso); `null` sem frase. */
+  readonly subtitle: string | null
   readonly coverImageUrl: string | null
   readonly ageBand: AgeBand | null
   /** Concluído (um curso, um progresso: vale em todas as trilhas em que aparece). */
@@ -254,6 +256,7 @@ const LearnerTrackItemViewSchema = z.strictObject({
   id: z.string(),
   slug: z.string().nullable(),
   title: z.string(),
+  subtitle: z.string().nullable(),
   coverImageUrl: z.string().nullable(),
   ageBand: AgeBandSchema.nullable(),
   done: z.boolean(),
