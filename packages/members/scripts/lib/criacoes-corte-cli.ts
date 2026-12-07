@@ -1,5 +1,17 @@
 import { resolve } from 'node:path'
 import type { CreationCutInventory } from '../../src/domain/creations/creation-cut-inventory'
+import {
+  CREATION_ANCHORING_OUTCOMES,
+  CREATION_ANCHORING_REVIEW_REASONS,
+  CREATION_ANCHORING_SKIPS,
+  type CreationAnchoringPreview,
+  type CreationAnchoringResult,
+  type CreationAnchoringReviewReason,
+  type CreationAnchoringSkip,
+  countBy,
+  median,
+  splitByKind,
+} from '../../src/domain/creations/creation-subject-anchoring'
 
 /** Argumentos e resumo do `criacoes-corte.ts` (puros: o teste de unidade cobre sem banco). */
 export const CRIACOES_CORTE_USAGE = [
@@ -9,11 +21,20 @@ export const CRIACOES_CORTE_USAGE = [
   '',
   'inventory só lê, numa transação READ ONLY. O resumo sai na tela; --json grava o objeto',
   'inteiro e --lista grava a lista por sujeito (ids e estado), só em arquivo novo.',
+  '',
+  '  DATABASE_URL=... AUTH_BASE_URL=... AUTH_INTERNAL_TOKEN=... CRIACOES_CORTE_SESSAO=... \\',
+  '    bun scripts/criacoes-corte.ts qualify --previa <arquivo> --operacao <uuid> \\',
+  '    --actor <uuid> --expect-environment <staging|local>',
+  '  ... qualify --aplicar <prévia> --resultado <arquivo> --operacao <uuid> --actor <uuid> \\',
+  '    --expect-environment <staging|local> --confirmar ANCORAR [--pausa-ms 200] [--espera-trava-ms 300]',
+  '',
+  'qualify (lote V3) ancora os sujeitos V1 das criações pela revisão da Jornada: a prévia só lê',
+  'e grava a seleção e os hashes esperados; a aplicação grava âncora, recibo e origem por sujeito.',
+  'CRIACOES_CORTE_SESSAO é a sessão atual do operador (--actor), conferida pelo Auth.',
 ].join('\n')
 
-/** Chegam com os lotes V3, V4 e V7, pelo serviço administrativo do Members. */
+/** Chegam com os lotes V4 e V7, pelo serviço administrativo do Members. */
 export const CRIACOES_CORTE_LATER_COMMANDS = [
-  'qualify',
   'precopy',
   'freeze',
   'capture',
@@ -25,6 +46,20 @@ export const CRIACOES_CORTE_LATER_COMMANDS = [
 
 export class CriacoesCorteUsageError extends Error {}
 
+/** A palavra que o operador digita para gravar (lote V3). */
+export const CRIACOES_CORTE_QUALIFY_CONFIRMATION = 'ANCORAR'
+export const CRIACOES_CORTE_PAUSE_DEFAULT_MS = 200
+export const CRIACOES_CORTE_LOCK_TIMEOUT_DEFAULT_MS = 300
+
+interface QualifyCommon {
+  command: 'qualify'
+  operation: string
+  actor: { userId: string; sessionId: string }
+  environment: 'staging' | 'local'
+  databaseUrl: string
+  authBaseUrl: string
+  authInternalToken: string
+}
 export type CriacoesCorteCommand =
   | { command: 'help' }
   | {
@@ -33,6 +68,14 @@ export type CriacoesCorteCommand =
       json: string | null
       list: string | null
     }
+  | (QualifyCommon & { step: 'preview'; previewFile: string })
+  | (QualifyCommon & {
+      step: 'apply'
+      previewFile: string
+      resultFile: string
+      pauseMs: number
+      lockTimeoutMs: number
+    })
 
 export function parseCriacoesCorteArgs(
   argv: readonly string[],
@@ -44,8 +87,9 @@ export function parseCriacoesCorteArgs(
   if (command === '--help' || command === '-h' || command === 'ajuda') return { command: 'help' }
   if ((CRIACOES_CORTE_LATER_COMMANDS as readonly string[]).includes(command))
     throw new CriacoesCorteUsageError(
-      `"${command}" chega com os lotes V3, V4 e V7 e vai passar pelo serviço administrativo do Members, nunca pelo banco direto. Hoje só existe "inventory".`,
+      `"${command}" chega com os lotes V4 e V7 e vai passar pelo serviço administrativo do Members, nunca pelo banco direto. Hoje existem "inventory" e "qualify".`,
     )
+  if (command === 'qualify') return parseQualifyArgs(args, env)
   if (command !== 'inventory')
     throw new CriacoesCorteUsageError(
       `Subcomando desconhecido: ${command}\n\n${CRIACOES_CORTE_USAGE}`,
@@ -79,6 +123,244 @@ export function parseCriacoesCorteArgs(
   if (protocol !== 'postgres:' && protocol !== 'postgresql:')
     throw new CriacoesCorteUsageError('A URL deve ser PostgreSQL.')
   return { command: 'inventory', databaseUrl, json, list }
+}
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
+const QUALIFY_FLAGS = [
+  '--previa',
+  '--aplicar',
+  '--resultado',
+  '--operacao',
+  '--actor',
+  '--expect-environment',
+  '--confirmar',
+  '--pausa-ms',
+  '--espera-trava-ms',
+] as const
+type QualifyFlag = (typeof QUALIFY_FLAGS)[number]
+
+function integerFlag(
+  value: string | undefined,
+  name: string,
+  fallback: number,
+  min: number,
+  max: number,
+) {
+  if (value === undefined) return fallback
+  if (!/^\d+$/.test(value) || Number(value) < min || Number(value) > max)
+    throw new CriacoesCorteUsageError(`${name} deve ser um número inteiro de ${min} a ${max}.`)
+  return Number(value)
+}
+
+/**
+ * Onde o operador diz que roda, conferido com o ambiente de verdade: `local` exige o banco e o
+ * Auth em localhost e nenhum ambiente Railway; `staging` exige `RAILWAY_ENVIRONMENT_NAME=staging`
+ * (a variável que o Railway põe em todo serviço). Produção não roda no lote V3.
+ */
+export function assertCriacoesCorteEnvironment(
+  expected: 'staging' | 'local',
+  env: Readonly<Record<string, string | undefined>>,
+  urls: { databaseUrl: string; authBaseUrl: string },
+) {
+  const railway = env.RAILWAY_ENVIRONMENT_NAME?.trim()
+  if (expected === 'staging') {
+    if (railway !== 'staging')
+      throw new CriacoesCorteUsageError(
+        'O ambiente declarado é staging, mas RAILWAY_ENVIRONMENT_NAME não é staging. Nada foi feito.',
+      )
+    return
+  }
+  const local = ['localhost', '127.0.0.1', '[::1]']
+  if (
+    railway ||
+    !local.includes(new URL(urls.databaseUrl).hostname) ||
+    !local.includes(new URL(urls.authBaseUrl).hostname)
+  )
+    throw new CriacoesCorteUsageError(
+      'O ambiente declarado é local: o banco e o Auth precisam estar em localhost, fora do Railway. Nada foi feito.',
+    )
+}
+
+function parseQualifyArgs(
+  args: string[],
+  env: Readonly<Record<string, string | undefined>>,
+): CriacoesCorteCommand {
+  const flags = new Map<QualifyFlag, string>()
+  while (args.length) {
+    const name = args.shift() ?? ''
+    if (!(QUALIFY_FLAGS as readonly string[]).includes(name))
+      throw new CriacoesCorteUsageError(`Argumento inválido: ${name}`)
+    const flag = name as QualifyFlag
+    if (flags.has(flag)) throw new CriacoesCorteUsageError(`${flag} repetido.`)
+    const value = args.shift()
+    if (!value?.trim() || value.startsWith('--'))
+      throw new CriacoesCorteUsageError(`Falta o valor de ${flag}.`)
+    flags.set(flag, value)
+  }
+  const preview = flags.get('--previa'),
+    apply = flags.get('--aplicar')
+  if (Boolean(preview) === Boolean(apply))
+    throw new CriacoesCorteUsageError('Use --previa <arquivo> ou --aplicar <arquivo da prévia>.')
+  if (preview)
+    for (const only of ['--resultado', '--confirmar', '--pausa-ms', '--espera-trava-ms'] as const)
+      if (flags.has(only)) throw new CriacoesCorteUsageError(`${only} só vale com --aplicar.`)
+  const operation = flags.get('--operacao') ?? ''
+  if (!UUID.test(operation))
+    throw new CriacoesCorteUsageError('--operacao precisa de um UUID (o número da rodada).')
+  const userId = flags.get('--actor') ?? ''
+  if (!UUID.test(userId))
+    throw new CriacoesCorteUsageError('--actor precisa do UUID da conta do operador.')
+  const environment = flags.get('--expect-environment')
+  if (environment !== 'staging' && environment !== 'local')
+    throw new CriacoesCorteUsageError('--expect-environment deve ser staging ou local.')
+  const sessionId = env.CRIACOES_CORTE_SESSAO?.trim() ?? ''
+  if (!UUID.test(sessionId))
+    throw new CriacoesCorteUsageError(
+      'Defina CRIACOES_CORTE_SESSAO com a sessão atual do operador. Nada foi feito.',
+    )
+  const databaseUrl = env.DATABASE_URL?.trim(),
+    authBaseUrl = env.AUTH_BASE_URL?.trim(),
+    authInternalToken = env.AUTH_INTERNAL_TOKEN?.trim()
+  if (!databaseUrl || !authBaseUrl || !authInternalToken)
+    throw new CriacoesCorteUsageError(
+      'Defina DATABASE_URL, AUTH_BASE_URL e AUTH_INTERNAL_TOKEN explicitamente. Nada foi feito.',
+    )
+  let databaseProtocol: string, authProtocol: string
+  try {
+    databaseProtocol = new URL(databaseUrl).protocol
+    authProtocol = new URL(authBaseUrl).protocol
+  } catch {
+    throw new CriacoesCorteUsageError('DATABASE_URL ou AUTH_BASE_URL não é uma URL.')
+  }
+  if (databaseProtocol !== 'postgres:' && databaseProtocol !== 'postgresql:')
+    throw new CriacoesCorteUsageError('A URL do banco deve ser PostgreSQL.')
+  if (authProtocol !== 'http:' && authProtocol !== 'https:')
+    throw new CriacoesCorteUsageError('AUTH_BASE_URL deve ser http ou https.')
+  assertCriacoesCorteEnvironment(environment, env, { databaseUrl, authBaseUrl })
+  const common: QualifyCommon = {
+    command: 'qualify',
+    operation: operation.toLowerCase(),
+    actor: { userId: userId.toLowerCase(), sessionId: sessionId.toLowerCase() },
+    environment,
+    databaseUrl,
+    authBaseUrl,
+    authInternalToken,
+  }
+  if (preview) return { ...common, step: 'preview', previewFile: preview }
+  const resultFile = flags.get('--resultado')
+  if (!resultFile)
+    throw new CriacoesCorteUsageError('--aplicar precisa de --resultado <arquivo novo>.')
+  if (resolve(resultFile) === resolve(apply ?? ''))
+    throw new CriacoesCorteUsageError('A prévia e o resultado precisam de arquivos diferentes.')
+  if (flags.get('--confirmar') !== CRIACOES_CORTE_QUALIFY_CONFIRMATION)
+    throw new CriacoesCorteUsageError(
+      `Para gravar, confirme com --confirmar ${CRIACOES_CORTE_QUALIFY_CONFIRMATION}. Nada foi feito.`,
+    )
+  return {
+    ...common,
+    step: 'apply',
+    previewFile: apply ?? '',
+    resultFile,
+    pauseMs: integerFlag(
+      flags.get('--pausa-ms'),
+      '--pausa-ms',
+      CRIACOES_CORTE_PAUSE_DEFAULT_MS,
+      0,
+      5000,
+    ),
+    lockTimeoutMs: integerFlag(
+      flags.get('--espera-trava-ms'),
+      '--espera-trava-ms',
+      CRIACOES_CORTE_LOCK_TIMEOUT_DEFAULT_MS,
+      50,
+      1500,
+    ),
+  }
+}
+
+function countLines<K extends string>(values: readonly K[], labels: Record<K, string>): string[] {
+  const counts = countBy(values)
+  return (Object.keys(labels) as K[])
+    .filter((key) => (counts[key] ?? 0) > 0)
+    .map((key) => `  - ${counts[key]} · ${labels[key]}`)
+}
+
+/** Resumo da prévia do qualify: só contagens, nunca ids. */
+export function formatCreationAnchoringPreviewSummary(
+  preview: CreationAnchoringPreview,
+  file: string,
+): string {
+  const pair = (value: { learnerProfile: number; adultAccount: number }) =>
+    `${value.learnerProfile} | ${value.adultAccount}`
+  const planned = preview.batches.flat()
+  const domainCount = (domain: string) =>
+    planned.filter((item) => item.domains.includes(domain as never)).length
+  const lines = [
+    'Prévia da ancoragem das criações (lote V3, nada foi gravado)',
+    `Banco: ${preview.database} · fotografia ${preview.takenAt} · fonte ${preview.sourceMode}`,
+    `Sujeitos V1 (perfis | adultos): ${pair(preview.owners)} · já com origem creations ${pair(preview.alreadyAnchored)}`,
+    `Para ancorar: ${pair(splitByKind(planned.map((item) => item.subject)))} em ${preview.batches.length} lote(s) de até 200`,
+    `  domínios a revisar: creations ${domainCount('creations')} · gamification ${domainCount('gamification')} · curriculum ${domainCount('curriculum')} · persona ${domainCount('persona')}`,
+  ]
+  const skipped = countLines<CreationAnchoringSkip>(
+    preview.skipped.map((entry) => entry.reason),
+    CREATION_ANCHORING_SKIPS,
+  )
+  lines.push(skipped.length ? 'Pulados:' : 'Pulados: nenhum', ...skipped)
+  const review = countLines<CreationAnchoringReviewReason>(
+    preview.needsReview.map((entry) => entry.reason),
+    CREATION_ANCHORING_REVIEW_REASONS,
+  )
+  lines.push(review.length ? 'Não ancorados (só relatório):' : 'Não ancorados: nenhum', ...review)
+  lines.push(
+    `Auth: ${preview.stats.inspections} inspeção(ões), ${preview.stats.inspectionSplits} divisão(ões), ${preview.stats.lifecycleReads} leitura(s) do ciclo de vida · ${preview.stats.subjectsPerMinute} sujeitos por minuto`,
+    `Prévia em ${file}`,
+  )
+  return lines.join('\n')
+}
+
+/** Resumo da aplicação do qualify: só contagens e tempos, nunca ids. */
+export function formatCreationAnchoringResultSummary(
+  result: CreationAnchoringResult,
+  file: string,
+): string {
+  const lines = [
+    'Ancoragem das criações (lote V3)',
+    `Banco: ${result.database} · pausa entre sujeitos ${result.pauseMs} ms · espera por trava ${result.lockTimeoutMs} ms`,
+  ]
+  const states = countLines(
+    result.outcomes.map((outcome) => outcome.state),
+    CREATION_ANCHORING_OUTCOMES,
+  )
+  lines.push(states.length ? 'Sujeitos:' : 'Sujeitos: nenhum', ...states)
+  const reasons = countLines<CreationAnchoringReviewReason>(
+    result.outcomes.flatMap((outcome) => (outcome.reason ? [outcome.reason] : [])),
+    CREATION_ANCHORING_REVIEW_REASONS,
+  )
+  if (reasons.length) lines.push('Motivos da revisão:', ...reasons.map((line) => `  ${line}`))
+  const timing = (count: 'one' | 'more') => {
+    const applied = result.outcomes.filter(
+      (outcome) =>
+        outcome.state === 'applied' &&
+        (count === 'one' ? outcome.domains.length === 1 : outcome.domains.length > 1),
+    )
+    const tx = median(applied.flatMap((outcome) => outcome.transactionMs ?? [])),
+      share = median(applied.flatMap((outcome) => outcome.shareHeldMs ?? []))
+    return tx === null
+      ? null
+      : `${applied.length} sujeito(s): transação ${Math.round(tx)} ms, tabelas em SHARE ${share === null ? '-' : Math.round(share)} ms (medianas)`
+  }
+  const one = timing('one'),
+    more = timing('more')
+  if (one) lines.push(`Só creations: ${one}`)
+  if (more) lines.push(`creations e domínios da Jornada: ${more}`)
+  lines.push(
+    `Auth: ${result.stats.inspections} inspeção(ões), ${result.stats.inspectionSplits} divisão(ões) · ${result.stats.subjectsPerMinute} sujeitos por minuto`,
+  )
+  if (result.stoppedBy)
+    lines.push(`A rodada parou (${result.stoppedBy}). O parcial está no arquivo.`)
+  lines.push(`Resultado em ${file}`)
+  return lines.join('\n')
 }
 
 /** Resumo curto em português: só contagens, nunca ids. */

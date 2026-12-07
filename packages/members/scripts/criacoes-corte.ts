@@ -13,17 +13,32 @@
  * por sujeito (ids e estado, nunca nome, e-mail ou conteúdo), sempre em arquivo novo (não
  * sobrescreve), nunca na tela. Nada lista o R2.
  *
- * Sem a URL explícita não roda. Os próximos subcomandos (qualify, precopy, freeze, capture,
- * classify, import, seal, activate) chegam com os lotes V3, V4 e V7 e vão passar pelo serviço
- * administrativo do Members (rotas `/members/admin/creation-source-cut/*`, com
- * `--expect-environment` e `--actor`), nunca pelo banco direto.
+ * Sem a URL explícita não roda.
+ *
+ * `qualify` (lote V3) ancora os sujeitos V1 pela revisão da Jornada (serviço
+ * `CreationSubjectAnchoringService`), em dois passos: `--previa` só lê e grava a seleção, os
+ * pulados e os hashes esperados; `--aplicar` grava âncora, recibo e origem por sujeito e escreve o
+ * resultado. Fontes explícitas (DATABASE_URL, AUTH_BASE_URL, AUTH_INTERNAL_TOKEN e a sessão do
+ * operador em CRIACOES_CORTE_SESSAO), `--expect-environment` conferido com o ambiente de verdade.
+ * Ids só nos arquivos (novos, 0600); a tela recebe contagens. Os próximos subcomandos (precopy,
+ * freeze, capture, classify, import, seal, activate) chegam com os lotes V4 e V7.
  */
-import { existsSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { DomainError } from '@sistemazero/core/errors'
+import { CreationSubjectAnchoringService } from '../src/application/creations/creation-subject-anchoring.service'
+import { CreationAnchoringPreviewSchema } from '../src/domain/creations/creation-subject-anchoring'
+import { createHistoryIdentitySourceHttpGateway } from '../src/infrastructure/gateways/history-identity-source-http.gateway'
+import { createLearningEventDeliveryLifecycleHttpGateway } from '../src/infrastructure/gateways/learning-event-delivery-lifecycle-http.gateway'
 import { readCreationCutInventory } from '../src/infrastructure/persistence/drizzle/creation-cut-inventory'
+import { DrizzleCreationSubjectAnchoringStore } from '../src/infrastructure/persistence/drizzle/creation-subject-anchoring'
 import { createDbConnection } from '../src/infrastructure/persistence/drizzle/db'
+import { DrizzleJourneyHistoryReviewRepository } from '../src/infrastructure/persistence/drizzle/journey-history-review.repository'
 import {
   CRIACOES_CORTE_USAGE,
+  type CriacoesCorteCommand,
   CriacoesCorteUsageError,
+  formatCreationAnchoringPreviewSummary,
+  formatCreationAnchoringResultSummary,
   formatCreationCutInventorySummary,
   parseCriacoesCorteArgs,
 } from './lib/criacoes-corte-cli'
@@ -46,6 +61,7 @@ async function main(): Promise<number> {
     console.log(CRIACOES_CORTE_USAGE)
     return 0
   }
+  if (options.command === 'qualify') return qualify(options)
   for (const file of [options.json, options.list])
     if (file && existsSync(file)) {
       console.error(`O arquivo ${file} já existe. Escolha um arquivo novo. Nada foi lido.`)
@@ -69,6 +85,90 @@ async function main(): Promise<number> {
       })
     console.log(formatCreationCutInventorySummary(inventory, options))
     return 0
+  } finally {
+    await connection.close()
+  }
+}
+
+type QualifyCommand = Extract<CriacoesCorteCommand, { command: 'qualify' }>
+
+/** Lote V3: prévia ou aplicação. Erro sem ids nem SQL na tela; o resultado parcial fica no arquivo. */
+async function qualify(options: QualifyCommand): Promise<number> {
+  const outputs = options.step === 'preview' ? [options.previewFile] : [options.resultFile]
+  for (const file of outputs)
+    if (existsSync(file)) {
+      console.error(`O arquivo ${file} já existe. Escolha um arquivo novo. Nada foi feito.`)
+      return 2
+    }
+  let preview: unknown
+  if (options.step === 'apply') {
+    try {
+      preview = CreationAnchoringPreviewSchema.parse(
+        JSON.parse(readFileSync(options.previewFile, 'utf8')),
+      )
+    } catch {
+      console.error('A prévia não pôde ser lida ou não é uma prévia do qualify. Nada foi feito.')
+      return 2
+    }
+  }
+  const connection = createDbConnection(options.databaseUrl, {
+    max: 1,
+    statementTimeoutMs: 120_000,
+  })
+  const clock = () => new Date()
+  const service = new CreationSubjectAnchoringService({
+    identities: createHistoryIdentitySourceHttpGateway({
+      baseUrl: options.authBaseUrl,
+      internalToken: options.authInternalToken,
+      clock,
+    }),
+    lifecycle: createLearningEventDeliveryLifecycleHttpGateway({
+      baseUrl: options.authBaseUrl,
+      internalToken: options.authInternalToken,
+      clock,
+    }),
+    reviews: new DrizzleJourneyHistoryReviewRepository(connection.db, clock),
+    store: new DrizzleCreationSubjectAnchoringStore(connection.db),
+    clock,
+  })
+  try {
+    if (options.step === 'preview') {
+      const result = await service.preview(options.actor, { operation: options.operation })
+      writePrivate(options.previewFile, result)
+      console.log(formatCreationAnchoringPreviewSummary(result, options.previewFile))
+      return 0
+    }
+    const parsed = CreationAnchoringPreviewSchema.parse(preview)
+    const result = CreationSubjectAnchoringService.emptyResult({
+      operation: options.operation,
+      database: parsed.database,
+      previewSha256: CreationSubjectAnchoringService.previewSha256(parsed),
+      pauseMs: options.pauseMs,
+      lockTimeoutMs: options.lockTimeoutMs,
+      startedAt: clock().toISOString(),
+    })
+    let code = 0
+    try {
+      await service.apply(options.actor, parsed, options, result)
+    } catch (error) {
+      code = 1
+      console.error(
+        error instanceof DomainError || error instanceof RangeError
+          ? `A rodada parou: ${error.message}`
+          : 'A rodada parou por um erro inesperado. Confira o resultado parcial e repita a mesma prévia.',
+      )
+    } finally {
+      writePrivate(options.resultFile, result)
+    }
+    console.log(formatCreationAnchoringResultSummary(result, options.resultFile))
+    return code
+  } catch (error) {
+    console.error(
+      error instanceof DomainError || error instanceof RangeError
+        ? `Nada foi feito: ${error.message}`
+        : 'Nada foi feito: confira as fontes, a sessão do operador e a prévia antes de repetir.',
+    )
+    return 1
   } finally {
     await connection.close()
   }

@@ -160,6 +160,17 @@ vira e acrescenta a cerca do perfil removido.
   `hasUnanchoredSubjectHistoryOn` por linha (`unanchoredSubjectHistoryByRowSql`): tabela nova numa
   das duas entra na outra (o teste de unidade compara). Detalhes:
   `docs/implantacao/escola/README.md`, "Virada, lote V0: inventário".
+- **Ancoragem dos sujeitos (lote V3, 07/12/2026):** `criacoes-corte.ts qualify --previa` e
+  `--aplicar` (`CreationSubjectAnchoringService`, seleção em `creation-subject-anchoring.ts`).
+  Pela revisão da Jornada, uma transação por sujeito: âncora, recibo e origem `historical_review` de
+  `creations` e de cada domínio da Jornada sem origem. ⚠️ Revisar só `creations` quebrava a
+  gamificação e a persona vivas: o qualify exige a origem de cada domínio lido quando há QUALQUER
+  recibo (a regra fica). Opções novas da aplicação (`JourneyReviewApplyOptions`): `lock_if_present`
+  (nunca cria `canonical_learner_profiles`, que faria a purga legada recusar a família),
+  `lockTimeoutMs`, `beforeTableLock` (a regra do modo sob a trava da fonte) e `onTablesLocked`. A
+  captura de vários sujeitos é `JourneyHistoryReviewContext.captureFromChunk` (uma inspeção, um
+  ciclo de vida por sujeito, a política opt-in dos arquivados). Detalhes e limites:
+  `docs/implantacao/escola/README.md`, "Virada, lote V3: ancoragem qualificada dos sujeitos".
 
 ## Apagar as criações de um sujeito (virada, peça 1, 06/12/2026, migrations 0289 e 0290)
 

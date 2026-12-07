@@ -5036,3 +5036,125 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
   `creation-source-writer-guards` (4), `adult-removal-peer` (14), `user-data-purge` (4),
   `creation-cleanup.repository` (2), `pensa-native-learner-removal` (1),
   `journal-historical-lineage` (5) e `school-legacy-creation-fence` (3).
+
+### Virada, lote V3: ancoragem qualificada dos sujeitos (commit local)
+
+- **O que é.** Cada dono V1 das criações que ainda não tem a origem `creations` ganha, numa
+  transação só, a âncora (`creation_subject_generations`, se faltar), o recibo da revisão
+  (`subject_domain_review_receipts`) e a origem `historical_review` (`subject_domain_origins`). Isso
+  prepara a importação (V4) e a virada (V7). Nada é importado, copiado, congelado ou ativado, e
+  nenhuma linha V1 muda.
+- **Por que mais de um domínio.** O qualify tem uma regra entre domínios: quando o sujeito tem um
+  recibo de revisão, cada leitor exige a origem do próprio domínio. Revisar só `creations` tirava a
+  gamificação e a persona de quem hoje funciona (a criança materializada pela V2, o adulto só com
+  criações V1). Por isso a mesma transação revisa `creations` e cada domínio da Jornada
+  (`gamification`, `curriculum`, `persona`) que ainda não tem origem. Domínio que já tem origem não
+  é revisado de novo. A regra do qualify não mudou.
+- **O caminho reaproveitado.** A revisão da Jornada (`DrizzleJourneyHistoryReviewRepository`), com
+  opções novas que só o lote V3 usa. Sem as opções, a revisão da Jornada é a mesma:
+  - um contexto feito de UMA inspeção do Auth para vários sujeitos
+    (`JourneyHistoryReviewContext.captureFromChunk`);
+  - a política dos arquivados (abaixo);
+  - a linha canônica do perfil só é travada e conferida, nunca criada (`lock_if_present`);
+  - a espera curta por trava, a regra do modo dentro da transação e a medida do tempo em SHARE.
+- **A linha canônica não nasce.** A revisão da Jornada cria `canonical_learner_profiles`. Com essa
+  linha, a purga legada da conta recusa a família (`ACCOUNT_REMOVAL_REQUIRED`). O lote V3 não cria
+  a linha: nenhuma âncora, recibo ou origem de família precisa dela (as chaves estrangeiras só valem
+  para a escola). Nenhum sujeito foi pulado por falta da linha.
+- **Seleção (só banco, uma fotografia).** Os donos das seis tabelas V1, como no inventário do lote
+  V0 (público `adult` é a conta, o resto é perfil), sem a origem `creations`. Pulados, nesta ordem:
+  cercado (a cerca da exclusão, `deleted_at` ou a conta encerrada), apagamento registrado, origem
+  escola, conflito de origem no banco (outra conta nas linhas, na âncora, na linha canônica ou na
+  Jornada) e o mesmo UUID de conta e perfil. O perfil da escola com linhas V1 não existe: a 0285
+  recusa nas duas ordens e abortou a própria migration se houvesse um. O pulo é só defesa.
+- **Os fatos do Auth.** A inspeção do histórico aceita até 200 ids e vale 2 segundos. O recibo exige
+  o ciclo de vida de um sujeito só, com a operação da revisão. Então:
+  - cada lote tem até 200 sujeitos;
+  - a inspeção vai em pedaços do tamanho que cabe na janela, pelo tempo medido de cada sujeito, e
+    os restantes são inspecionados de novo quando a janela acaba;
+  - cada sujeito tem a sua leitura do ciclo de vida;
+  - os perfis da escola saem antes de chamar o Auth;
+  - uma inspeção que falha inteira é dividida até um id, e o id que falha sozinho sai com o motivo.
+    Cinco seguidos param a rodada.
+- **Perfis arquivados (decisão de 06/12).** São convertidos. A política do lote V3 aceita o perfil
+  que o Auth diz arquivado nas duas fontes, com a admissão pronta. Ela só relaxa o registro: o Auth
+  dá `legacy_private` só a perfil ativo, então o arquivado sai `unproven`. O dono, o nascimento e a
+  intenção de criação continuam exatos, e nada vem da audiência. O perfil ativo continua exigindo o
+  registro comprovado.
+- **Não ancorados (só relatório).** Fatos do Auth ausentes, conta e perfil com o mesmo UUID, conta
+  inativa ou em remoção, fatos em conflito, linhas de outro dono, âncora com outro dono e mais de 10
+  mil linhas numa fonte. Nenhum recibo `requires_resolution` é gravado: a chave do recibo exige a
+  identidade e o nascimento do Auth, e o registro exige o ciclo de vida igual a eles.
+- **A transação de cada sujeito.** As travas da revisão (conta, perfil, cota, gamificação), depois a
+  trava compartilhada da fonte e a regra do modo, depois as tabelas dos domínios em SHARE.
+  - Espera curta por trava (`lock_timeout`, padrão 300 ms, como a materialização V2). A que vence
+    volta como "ocupado", sem gravar nada.
+  - Pausa entre sujeitos (padrão 200 ms), para os salvamentos e o XP passarem.
+  - Medido no Postgres local: com só `creations`, cerca de 95 a 180 ms de transação e 55 a 110 ms
+    com as tabelas em SHARE. Com os quatro domínios, cerca de 180 ms e 145 ms (medianas).
+  - Vazão local: cerca de 270 sujeitos por minuto sem pausa e 140 com a pausa padrão.
+- **Modo da fonte.** Roda em `legacy` e em `frozen` antes de qualquer corte começar. Recusa
+  `canonical` e a falta da linha de controle, com a mensagem em português. A conferência é feita
+  antes de começar e de novo dentro de cada transação, sob a trava da fonte.
+- **O mesmo dado antes e depois** (provado no Postgres real):
+  - a criança materializada pela V2: XP, moedas, insígnias, missões, avatar, quarto, casa e o
+    relatório dos pais iguais;
+  - o adulto e a criança só com criações V1: iguais;
+  - o rascunho da aula do adulto: a mesma lista;
+  - quem a Jornada já revisou em gamification e curriculum: a gamificação igual.
+- **Correções (hoje erro, depois o dado do próprio sujeito).** Nenhum leitor tem um caminho legado
+  de reserva: a recusa de hoje vira a tela de "jornada indisponível" no Kids ou some o widget.
+  - O Bloqueio B (gamificação antiga sem âncora): `/gamification/me`, missões, avatar, quarto e
+    casa recusavam com 409 e passam a mostrar o histórico.
+  - Quem a Jornada revisou sem persona: a persona recusava e passa a responder.
+  - O perfil com linha canônica e sem âncora: o relatório dos pais recusava (o BFF mostra como
+    pendente) e passa a trazer as contas.
+- **O que segue recusado.** O rascunho da aula do adulto com linhas V1 antigas sem vínculo segue
+  com 409. Só o código muda, de `CREATION_SUBJECT_GENERATION_CONFLICT` para
+  `LEARNING_SUBJECT_CLASSIFICATION_REQUIRED`. A posse dessas linhas é da classificação do histórico
+  (V4).
+- **A purga da conta.** Segue como hoje para a família só com V1: apaga as mesmas linhas e nenhuma
+  linha canônica nasce. A única diferença é a da âncora: a lista de retirada ganha a pasta canônica
+  da aula do sujeito (vazia), como em todo sujeito ancorado.
+- **Como rodar.** De `packages/members`, com as fontes explícitas: `DATABASE_URL`, `AUTH_BASE_URL`,
+  `AUTH_INTERNAL_TOKEN` e a sessão atual do operador em `CRIACOES_CORTE_SESSAO`.
+  - A prévia só lê e grava a seleção, os pulados e os hashes esperados:
+    `bun scripts/criacoes-corte.ts qualify --previa <arquivo> --operacao <uuid> --actor <uuid> --expect-environment <staging|local>`.
+  - A aplicação lê a prévia e grava o resultado, sujeito a sujeito:
+    `bun scripts/criacoes-corte.ts qualify --aplicar <prévia> --resultado <arquivo> --operacao <uuid> --actor <uuid> --expect-environment <staging|local> --confirmar ANCORAR [--pausa-ms 200] [--espera-trava-ms 300]`.
+  - `--expect-environment local` exige o banco e o Auth em localhost, fora do Railway.
+    `staging` exige `RAILWAY_ENVIRONMENT_NAME=staging`, que o Railway põe em todo serviço.
+  - A tela recebe só contagens. Os ids ficam nos arquivos, sempre novos.
+  - Repetir a mesma prévia com a mesma operação devolve os aplicados como repetidos e continua o
+    resto. "Mudou desde a prévia" e "ocupado" pedem uma prévia nova depois.
+- **Na staging (passo não testado daqui).** A imagem do Members não leva `scripts/`. O caminho é
+  empacotar o CLI num arquivo só
+  (`bun build packages/members/scripts/criacoes-corte.ts --target bun --outfile criacoes-corte.mjs`),
+  enviar pelo `railway ssh` do serviço `members` da staging (como `scripts/cursos/lib/railway.ts`)
+  e rodar lá dentro, onde as três variáveis já existem. A sessão do operador vai na variável, nunca
+  no argumento. Rode a prévia primeiro e traga o arquivo de volta.
+- **Limites.**
+  - A linha canônica do perfil e o caminho de exclusão ficam para a V7 e para a Família. Depois do
+    V3, o primeiro salvamento nativo de uma criança do Bloqueio B (missão, avatar) cria a linha pelo
+    caminho vivo, como já acontece com toda criança que grava hoje.
+  - A vazão é limitada pela janela de 2 segundos do Auth e pela leitura do ciclo de vida de cada
+    sujeito.
+  - Enquanto a transação de um sujeito segura as tabelas em SHARE, os salvamentos V1 e o XP de
+    todos esperam (até cerca de 150 ms por sujeito com quatro domínios).
+  - Uma criança do Bloqueio B sem a linha da Jornada Kids passa de 409 para 503
+    `KIDS_JOURNEY_UNAVAILABLE` na gamificação. As crianças antigas têm a linha (a captura da semente
+    da Jornada).
+  - No Windows local, o primeiro caso de `tests/db/journey-history-review` trava (já travava antes
+    do lote, conferido com `git apply -R`). Os outros quatro passam.
+- **Testes.** Members: `creation-subject-anchoring` (13: lotes de 200, operação determinística,
+  domínios, modo, a política dos arquivados, os motivos do Auth, as janelas e a divisão até um id,
+  os estados da aplicação), `criacoes-corte-cli` (12: argumentos, recusas, o ambiente e os
+  resumos sem ids) e `journey-history-review` (5, sem mudança).
+- **No Postgres real** (todas as migrations): `creation-subject-anchoring` (3: a prévia e a
+  aplicação com âncoras, recibos e origens por domínio, os pulados e os não ancorados, a repetição,
+  as linhas V1 iguais byte a byte, o qualify das criações passando, o mesmo dado antes e depois, as
+  correções e a purga igual; ocupado e mudou desde a prévia sem gravar, e a repetição; a fonte
+  virada recusando antes e dentro da transação) e `cross-domain-generation-anchor` (4, com a prova
+  negativa: a revisão de `creations` não qualifica gamification, curriculum nem persona, e a da
+  Jornada de gamification não qualifica `creations`). Também passaram `creation-cut-inventory` (2) e
+  quatro dos cinco de `journey-history-review`.
