@@ -1270,10 +1270,15 @@ export interface RankingEntryView {
   profileId?: string
   /** A etapa da jornada adulta (só no adulto, de quem mostra o perfil ou do próprio viewer). */
   journey?: AdultJourneyBadgeView
+  /** Trilhas por faixa (G1): a divisão da liga da semana (a cor em volta do avatar). */
+  division?: string | null
 }
 
 export interface RankingLeaderboardView {
   audience?: 'adult'
+  /** Trilhas por faixa (G1): a faixa do ranking e o mês (`m:YYYY-MM`). */
+  band?: import('@sistemazero/core/age-bands').AgeBand | null
+  monthKey?: string
   items: RankingEntryView[]
   total: number
   limit: number
@@ -1354,9 +1359,13 @@ export interface LeagueEntryView {
   profileId?: string
   /** A etapa da jornada adulta (só no adulto, de quem mostra o perfil ou do próprio viewer). */
   journey?: AdultJourneyBadgeView
+  /** Trilhas por faixa (G1): a divisão da liga da semana (a cor em volta do avatar). */
+  division?: string | null
 }
 export interface LeagueMeView {
   audience?: 'adult'
+  /** Trilhas por faixa (G1): a faixa da liga. */
+  band?: import('@sistemazero/core/age-bands').AgeBand | null
   tier: string
   weekKey: string
   promotionCount: number

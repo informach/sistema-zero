@@ -337,3 +337,10 @@ fast-forward, sem push.
   cima da staging (`db:generate --name ...` nas de schema e `db:generate --custom --name ...` nas de
   dados, colando o SQL escrito à mão no arquivo gerado). Nunca renomear arquivo nem escrever `when`.
 
+### Zappy na escola pela faixa da turma (decisão de 07/12, a fazer no U3)
+- Pedido da frente da Escola, com a decisão da Helena (o guia é a base): a regra do Zappy na escola
+  deixa o ano escolar (`EARLY_YEARS` ef1-ef5) e passa a seguir a faixa da turma: Faísca e Explorador
+  desligado; Construtor, Inventor e Arquiteto só quando o professor liga na aula (`em_aula`);
+  Visionário a escola escolhe por turma (padrão `em_aula`). Muda o 4º e o 5º ano. Inclui os textos
+  ("desligado até o 5º ano") das licenças e das telas do Escola, do Kids e do Família, e os testes.
+

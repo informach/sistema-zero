@@ -1,11 +1,12 @@
 import { creativeToolState } from '@sistemazero/core/creator-tools'
 import { courseJourneyState } from '@sistemazero/core/journey'
+import { parentRankingShown, parentShowsStreak } from '@sistemazero/core/parent-controls'
 import { CourseCollectionPreview } from '@sistemazero/member-shell/components/course-collection-preview'
 import { requireStudyCourses } from '@sistemazero/member-shell/lib/course-view'
 import { learnerTools } from '@sistemazero/member-shell/lib/learner-tools'
 import { loadLiveTodayReadonly } from '@sistemazero/member-shell/server/live-today'
-import { ArrowRight, BookOpen, Map as MapIcon, Sparkles } from 'lucide-react'
 import Link from 'next/link'
+import { BandChip } from '@/components/kids/band-tracks/track-parts'
 import { ChallengeCard } from '@/components/kids/challenge-card'
 import { ChildGuide } from '@/components/kids/child-guide'
 import {
@@ -14,11 +15,16 @@ import {
   pickContinueCourse,
 } from '@/components/kids/continue-hero'
 import { CourseCard } from '@/components/kids/course-card'
-import { CreatorJourneyCard } from '@/components/kids/creator-journey-card'
 import { FamilyWatchNotice } from '@/components/kids/family-watch-notice'
 import { FocusRefresh } from '@/components/kids/focus-refresh'
+import { FaiscaHome } from '@/components/kids/home/faisca-home'
+import {
+  ChallengeInviteCard,
+  CurrentTrackCard,
+  MyTracksList,
+  MyWeekCard,
+} from '@/components/kids/home/track-home-cards'
 import { KidsBand } from '@/components/kids/kids-band'
-import { KidsEmptyState } from '@/components/kids/kids-empty-state'
 import { KidsSectionHeader } from '@/components/kids/kids-section-header'
 import { LiveTodayCard } from '@/components/kids/live-today-card'
 import { KidsMascotAnimated } from '@/components/kids/mascot-animated'
@@ -26,11 +32,15 @@ import { MissionsPanel } from '@/components/kids/missions-panel'
 import { showChallengeCard } from '@/lib/kids-walls-screens'
 import { getMyWallsReadonly } from '@/server/hub'
 import {
+  ageBandsReadonly,
+  bandTracksReadonly,
   checkChallengeAccessReadonly,
   getAvatarReadonly,
   getChallengeReadonly,
   getGamificationReadonly,
+  getLeagueReadonly,
   getMissionsReadonly,
+  getRankingReadonly,
   listMyCourses,
 } from '@/server/members'
 import { getSession } from '@/server/session'
@@ -57,29 +67,37 @@ export default async function HomePage() {
   // layout (clients.ts memoiza por esse booleano) — uma ÚNICA ida ao gateway por
   // render nesta rota, a mais acessada. Missões antes vinham de um fetch client
   // pós-hidratação (waterfall); agora entram no Promise.all do servidor.
-  const [{ status }, gam, missions, avatarRes, showcaseRes, challengeAccess, liveToday, walls] =
-    await Promise.all([
-      Promise.resolve(collection),
-      getGamificationReadonly({ withRanking: true }),
-      getMissionsReadonly(),
-      // Foto do avatar p/ a aura da Jornada do Criador (React.cache deduplica
-      // com a busca do layout — segue 1 ida ao gateway por render).
-      getAvatarReadonly(),
-      // "Seus jogos já foram jogados N vezes" (Mural) — best-effort, linha some no erro.
-      shell.hub.myShowcaseStatsReadonly().catch(() => null),
-      // Desafio do mês: card SÓ com posse de Clube+Estúdio (produtos à parte).
-      checkChallengeAccessReadonly().catch(() => null),
-      // O encontro de HOJE de quem tem vaga (o cartão do alto). Melhor esforço: sem ele, nada muda.
-      loadLiveTodayReadonly(shell.gateway),
-      // Os murais da criança (lote 17): o desafio do mês é da prateleira do Mural dos Criadores, e
-      // some para quem não lê o Mural pelo degrau da conta. Leitura falha = como hoje.
-      getMyWallsReadonly(),
-    ])
+  const [
+    { status },
+    gam,
+    missions,
+    avatarRes,
+    challengeAccess,
+    liveToday,
+    walls,
+    tracks,
+    bandsCatalog,
+  ] = await Promise.all([
+    Promise.resolve(collection),
+    getGamificationReadonly({ withRanking: true }),
+    getMissionsReadonly(),
+    // Foto do avatar para o guia da criança (React.cache deduplica com a busca do layout).
+    getAvatarReadonly(),
+    // Tema do mês: card SÓ com posse de Clube+Estúdio (produtos à parte).
+    checkChallengeAccessReadonly().catch(() => null),
+    // O encontro de HOJE de quem tem vaga (o cartão do alto). Melhor esforço: sem ele, nada muda.
+    loadLiveTodayReadonly(shell.gateway),
+    // Os murais da criança (lote 17): o Tema do mês é da prateleira do Mural dos Criadores, e some
+    // para quem não lê o Mural pelo degrau da conta. Leitura falha = como hoje.
+    getMyWallsReadonly(),
+    // Trilhas por faixa (U1): as trilhas da criança e as faixas como as telas mostram. Melhor
+    // esforço: sem a leitura, os cartões das trilhas somem e o resto do Início segue.
+    bandTracksReadonly().catch(() => null),
+    ageBandsReadonly().catch(() => null),
+  ])
   if (status !== 200) throw new Error('Falha ao carregar os cursos')
   const courses = nativeCourses
-  // Home = superfície de AÇÃO: só cursos LIBERADOS pela jornada (os travados —
-  // futuro/recompensa — vivem no Mapa da Jornada em /cursos). Ordenação
-  // ação-primeiro: em andamento → não começados → concluídos (revisão) por último.
+  // Ordenação ação-primeiro: em andamento → não começados → concluídos (revisão) por último.
   const courseRank = (c: (typeof courses)[number]) => {
     const order = {
       publish: 0,
@@ -91,9 +109,6 @@ export default async function HomePage() {
     }
     return order[courseJourneyState(c)]
   }
-  const unlocked = courses
-    .filter((c) => c.careerLock?.locked !== true)
-    .sort((a, b) => courseRank(a) - courseRank(b))
   const gamification = gam.status === 200 ? (gam.body ?? null) : null
   const missionsData = missions.status === 200 ? (missions.body ?? null) : null
 
@@ -102,7 +117,6 @@ export default async function HomePage() {
   // baseada em informação falsa. Outras superfícies seguem degradando a foto para null.
   const avatarState = avatarRes.status === 200 ? (avatarRes.body ?? null) : null
   const avatarPhotoUrl = avatarState?.photoUrl ?? null
-  const showcaseStats = showcaseRes?.status === 200 ? (showcaseRes.body ?? null) : null
   const challengeEligible =
     creativeToolState({
       tool: 'estudio-completo',
@@ -119,6 +133,40 @@ export default async function HomePage() {
   // Tema do mês só é buscado quando o card vai aparecer (best-effort).
   const challengeRes = challengeEligible ? await getChallengeReadonly().catch(() => null) : null
   const challengeData = challengeRes?.status === 200 ? (challengeRes.body ?? null) : null
+
+  // Trilhas por faixa (U1): a faixa da criança, o placar (só para quem está no ranking: a chave
+  // dos pais, com o padrão da faixa) e o fogo (que os pais podem esconder).
+  const band = gamification?.ageBand?.band ?? tracks?.band.band ?? null
+  const rankingShown =
+    band !== null && parentRankingShown(gamification?.parentControls ?? null, band)
+  const [league, ranking] = rankingShown
+    ? await Promise.all([
+        getLeagueReadonly().catch(() => null),
+        getRankingReadonly({ limit: 1 }).catch(() => null),
+      ])
+    : [null, null]
+  const leagueData = league?.status === 200 ? (league.body ?? null) : null
+  const monthPosition = ranking?.status === 200 ? (ranking.body?.me?.position ?? null) : null
+  const streak =
+    gamification && parentShowsStreak(gamification)
+      ? { current: gamification.streak.current, activeToday: gamification.streak.activeToday }
+      : null
+  // Os cursos que não estão em nenhuma trilha que a criança vê (um curso comprado à parte, por
+  // exemplo) seguem acessíveis no Início: as trilhas não podem esconder um curso dela.
+  const inTracks = new Set(
+    tracks
+      ? [
+          ...[...tracks.official, ...tracks.free, ...tracks.review].flatMap((track) => track.items),
+          ...tracks.allAges,
+          ...(tracks.challenges?.items ?? []),
+        ].flatMap((item) => (item.kind === 'course' && item.slug ? [item.slug] : []))
+      : [],
+  )
+  const otherCourses = tracks
+    ? courses
+        .filter((course) => !inTracks.has(course.courseSlug))
+        .sort((a, b) => courseRank(a) - courseRank(b))
+    : []
 
   // A saudação das telas-modelo (11/09/2026): o Zappy num ladrilho amarelo, o "Olá" em
   // Baloo e a frase. Com o guia ligado, o "Como funciona?" fica à direita dela.
@@ -144,9 +192,44 @@ export default async function HomePage() {
         <p className="mt-1.5 font-medium text-[1.0625rem] text-muted-foreground">
           Vamos dar o próximo passo na sua criação?
         </p>
+        {band ? (
+          <div className="mt-2">
+            <BandChip band={band} catalog={bandsCatalog} />
+          </div>
+        ) : null}
       </div>
     </div>
   )
+
+  // A faixa Faísca (prancha Kids-Faísca e K4): pouco texto, botões grandes e o "Ouvir".
+  if (band === 'faisca')
+    return (
+      <>
+        <FocusRefresh />
+        <KidsBand tone="creme">
+          <FaiscaHome
+            greetName={greetName ?? null}
+            view={tracks}
+            gamification={gamification}
+            continueSlot={
+              <>
+                {liveToday ? <LiveTodayCard live={liveToday} /> : null}
+                <ContinueHero courses={courses} />
+                {user?.id ? <ContinueActivityCard subjectKey={user.id} /> : null}
+              </>
+            }
+          />
+        </KidsBand>
+        {familyNotice ? (
+          <KidsBand tone="menta">
+            <FamilyWatchNotice />
+          </KidsBand>
+        ) : null}
+        <KidsBand tone="ceu">
+          <MissionsPanel initial={missionsData} />
+        </KidsBand>
+      </>
+    )
 
   return (
     <>
@@ -193,26 +276,26 @@ export default async function HomePage() {
         ) : null}
       </KidsBand>
 
-      {/* O aviso de que os responsáveis acompanham (Famílias e Escolas, lote 3; tela C5) vem
-          logo depois da Jornada, como na tela, e só numa sessão de criança. */}
-      {courses.length > 0 || familyNotice ? (
-        <KidsBand tone="menta">
-          {courses.length > 0 ? (
-            <CreatorJourneyCard
-              courses={courses}
-              gamification={gamification}
-              avatarPhotoUrl={avatarPhotoUrl}
-              name={greetName ?? null}
-              showcaseStats={showcaseStats}
-            />
+      {/* Trilhas por faixa (U1): Minha semana, Sua trilha agora, o desafio e Minhas trilhas no lugar
+          do cartão da Jornada; o aviso de que os responsáveis acompanham segue embaixo, só numa
+          sessão de criança. */}
+      {tracks || familyNotice ? (
+        <KidsBand tone="menta" innerClassName="flex flex-col gap-6">
+          {tracks ? (
+            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+              {rankingShown && (leagueData || monthPosition || streak) ? (
+                <MyWeekCard league={leagueData} monthPosition={monthPosition} streak={streak} />
+              ) : null}
+              <CurrentTrackCard view={tracks} catalog={bandsCatalog} />
+              <ChallengeInviteCard view={tracks} />
+            </div>
           ) : null}
-          {familyNotice ? (
-            <FamilyWatchNotice className={courses.length > 0 ? 'mt-6' : undefined} />
-          ) : null}
+          {tracks ? <MyTracksList view={tracks} /> : null}
+          {familyNotice ? <FamilyWatchNotice /> : null}
         </KidsBand>
       ) : null}
 
-      {/* Desafio do mês (game jam, só com posse de Clube+Estúdio) e missões. A faixa
+      {/* Tema do mês (game jam, só com posse de Clube+Estúdio) e missões. A faixa
           só existe quando há o que pôr dentro dela: faixa vazia é uma tarja de cor
           sem conteúdo, que fica pior do que não ter faixa nenhuma. */}
       {challengeData || courses.length > 0 ? (
@@ -224,50 +307,20 @@ export default async function HomePage() {
         </KidsBand>
       ) : null}
 
-      <KidsBand tone="lilas">
-        <section aria-labelledby="meus-cursos">
-          <KidsSectionHeader
-            id="meus-cursos"
-            title="Meus cursos"
-            actions={
-              <Link
-                href="/cursos"
-                prefetch={false}
-                className="sz-btn-gradient sz-btn-inverso h-10 gap-1.5 px-5 text-sm"
-              >
-                Ver o mapa da jornada <ArrowRight className="size-4" aria-hidden />
-              </Link>
-            }
-          />
-          {courses.length === 0 ? (
-            <KidsEmptyState
-              icon={BookOpen}
-              title="Nenhum curso liberado ainda"
-              description="Assim que sua compra for confirmada, seu acesso aparece aqui."
-            />
-          ) : unlocked.length === 0 ? (
-            // Defensivo (tudo travado pela jornada): aponta o mapa em vez de sumir.
-            <KidsEmptyState
-              icon={MapIcon}
-              title="Seus próximos cursos estão no mapa!"
-              description="Abra o Mapa da Jornada para ver o que vem pela frente."
-              action={
-                <Link href="/cursos" prefetch={false} className="sz-btn-gradient px-6">
-                  <Sparkles className="size-4" aria-hidden /> Abrir o mapa
-                </Link>
-              }
-            />
-          ) : (
-            // Quatro colunas só a partir de 1280px: com o menu de 268px, a 1024 cada
-            // cartão ficaria com 140px.
+      {otherCourses.length > 0 ? (
+        <KidsBand tone="lilas">
+          <section aria-labelledby="outros-cursos">
+            <KidsSectionHeader id="outros-cursos" title="Outros cursos" />
+            {/* Quatro colunas só a partir de 1280px: com o menu de 268px, a 1024 cada cartão
+                ficaria com 140px. */}
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {unlocked.map((course) => (
+              {otherCourses.map((course) => (
                 <CourseCard key={course.courseSlug} course={course} />
               ))}
             </div>
-          )}
-        </section>
-      </KidsBand>
+          </section>
+        </KidsBand>
+      ) : null}
     </>
   )
 }
