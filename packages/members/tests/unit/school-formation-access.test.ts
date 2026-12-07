@@ -87,7 +87,6 @@ describe('a trilha da formação abre pela licença do professor (A4)', () => {
     )
     expect(byId.course.id).toBe(trilha.id)
     expect(byId.entitlement.toSnapshot().sourceId).toBe('school-staff')
-    expect(byId.curriculum).toBeUndefined()
     const bySlug = await access.requireBySlug(
       teacherId,
       trilha.slug,

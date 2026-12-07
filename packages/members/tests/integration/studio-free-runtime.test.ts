@@ -51,7 +51,6 @@ async function setup(kind: 'classic' | 'pro' = 'classic', earnedBlocks: string[]
         false,
         'primeiros-passos',
         '2d',
-        slot,
       )
       env.courses.courses.find(({ id }) => id === course.courseId)!.metadata = {
         studioUnlockBlocks: [...earnedBlocks],

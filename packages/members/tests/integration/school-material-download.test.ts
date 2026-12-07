@@ -128,7 +128,6 @@ function fixture(distribution: Distribution, licensed = true) {
     recorded: unused as never,
     decisions: unused as never,
     rights: unused as never,
-    journey: unused as never,
     live: unused as never,
     preview: unused as never,
     regular: regular as never,

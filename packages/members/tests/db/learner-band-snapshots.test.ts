@@ -240,7 +240,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('a migration 0304 (a faixa da idade)',
       select profile_id, capability from members.learner_retained_capabilities
       where profile_id in ${sql([pelaIdade, daFaisca, naTurma, semRetrato])}
       order by profile_id, capability`
-    const nome = new Map([
+    const nome = new Map<string, string>([
       [pelaIdade, 'pelaIdade'],
       [daFaisca, 'daFaisca'],
       [naTurma, 'naTurma'],
