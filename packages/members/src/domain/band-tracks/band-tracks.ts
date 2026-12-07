@@ -98,3 +98,40 @@ export interface BandTrackRepository {
     now: Date,
   ): Promise<BandTrackView | null>
 }
+
+// ── O que quem aprende vê (T6b) ─────────────────────────────────────────────────────────────────
+
+/** Um item que o público pode abrir (curso no ar e do app; atividade no ar, só no Kids). */
+export interface OpenableTrackItem {
+  readonly kind: BandTrackItemKind
+  readonly id: string
+  readonly slug: string | null
+  readonly title: string
+  readonly coverImageUrl: string | null
+  readonly ageBand: AgeBand | null
+  readonly challenge: boolean
+}
+
+export interface PublishedBandTrack {
+  readonly id: string
+  readonly name: string
+  readonly objective: string
+  readonly areaSlug: string | null
+  readonly ageBand: AgeBand | null
+  readonly nextTrackId: string | null
+  readonly goals: readonly string[]
+  readonly items: readonly OpenableTrackItem[]
+}
+
+export interface LearnerTrackReader {
+  /** As trilhas publicadas e fora do arquivo do público, na ordem da autoria. */
+  published(audience: BandTrackAudience): Promise<PublishedBandTrack[]>
+  /** As trilhas pedidas (de qualquer público), só com os itens que `viewer` pode abrir. */
+  byIds(ids: readonly string[], viewer: BandTrackAudience): Promise<PublishedBandTrack[]>
+  /** Os cursos "para todas as idades" que o público pode abrir. */
+  allAgesCourses(audience: BandTrackAudience): Promise<OpenableTrackItem[]>
+  /** Dos cursos pedidos, os que a pessoa concluiu (o evento de curso concluído). */
+  completedCourses(userId: string, courseIds: readonly string[]): Promise<Set<string>>
+  /** Das atividades pedidas, as que a criança concluiu (uma tentativa concluída). */
+  completedActivities(profileId: string, activityIds: readonly string[]): Promise<Set<string>>
+}

@@ -41,5 +41,12 @@ test('as faixas para as telas: qualquer conta ativa, também a criança; a autor
   expect(route?.authorize).toEqual({ statuses: ['active'] })
   const student = { kind: 'student' } as Parameters<typeof kidsMayAccess>[0]
   expect(kidsMayAccess(student, '/members/age-bands', 'GET', ID)).toBe(true)
+  // Trilhas por faixa (T6b): as trilhas de quem aprende, também da criança.
+  for (const path of ['/members/band-tracks', `/members/band-tracks/${ID}`]) {
+    const learner = registry.resolve('GET', path, 'v1')?.route
+    expect(learner?.id.startsWith('members-band-learner-track')).toBe(true)
+    expect(learner?.authorize).toEqual({ statuses: ['active'] })
+    expect(kidsMayAccess(student, path, 'GET', ID)).toBe(true)
+  }
   expect(kidsMayAccess(student, '/members/admin/age-bands', 'GET', ID)).toBe(false)
 })

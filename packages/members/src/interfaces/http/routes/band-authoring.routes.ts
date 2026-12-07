@@ -2,13 +2,19 @@ import { UnauthorizedError } from '@sistemazero/core/http'
 import { Elysia, t } from 'elysia'
 import type { BandAuthoringService } from '../../../application/band-authoring/band-authoring.service'
 import type { BandTrackService } from '../../../application/band-tracks/band-track.service'
-import { assertInternalCaller, resolveUserId } from '../auth'
+import type {
+  LearnerTracksService,
+  TrackLearner,
+} from '../../../application/band-tracks/learner-tracks.service'
+import { assertInternalCaller, resolveLearnerSubjectKind, resolveUserId } from '../auth'
 import { editorialActor, type Headers } from './editorial.routes'
 
 export interface BandAuthoringRoutesDeps {
   bands: BandAuthoringService
   /** Trilhas por faixa (T6): a autoria das trilhas. */
   tracks: BandTrackService
+  /** Trilhas por faixa (T6b): o que quem aprende vê. */
+  learnerTracks: LearnerTracksService
   internalToken: string | undefined
   requireAdminEnabled: boolean
 }
@@ -16,6 +22,14 @@ export interface BandAuthoringRoutesDeps {
 const Uuid = t.String({ format: 'uuid' })
 /** Corpo validado no serviço pelo schema estrito do Core (campo estranho = 400). */
 const Body = t.Unknown()
+
+/** Quem aprende, pela sessão que a borda atestou. */
+function learnerOf(headers: Headers): TrackLearner {
+  const id = resolveUserId(headers).toLowerCase()
+  return resolveLearnerSubjectKind(headers) === 'learner_profile'
+    ? { kind: 'learner_profile', profileId: id }
+    : { kind: 'adult_account', accountId: id }
+}
 
 /**
  * Trilhas por faixa (T5): a autoria das faixas, das áreas e das marcações de cada curso (só a
@@ -108,6 +122,16 @@ export function bandAuthoringRoutes(deps: BandAuthoringRoutesDeps) {
           )
         },
         { params: t.Object({ id: Uuid }), body: Body },
+      )
+      // Trilhas por faixa (T6b): as trilhas de quem está na sessão (a criança pelo perfil; o adulto
+      // pela conta) e uma trilha que aparece para ela.
+      .get('/members/band-tracks', ({ headers }) =>
+        deps.learnerTracks.forLearner(learnerOf(headers)),
+      )
+      .get(
+        '/members/band-tracks/:id',
+        ({ headers, params }) => deps.learnerTracks.track(learnerOf(headers), params.id),
+        { params: t.Object({ id: Uuid }) },
       )
       // As faixas como as telas mostram (nome, cor, frase) e as áreas em uso. Qualquer sessão com
       // conta lê: não há dado de pessoa.

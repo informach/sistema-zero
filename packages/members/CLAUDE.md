@@ -22,6 +22,15 @@
   sobre os itens até as telas novas (lotes U), mas recusa trocar os itens de uma trilha da autoria
   por faixa (`managedByBands`: com área, em rascunho, com atividade ou desafio). A vitrine antiga só
   lista trilhas publicadas.
+- **O que quem aprende vê** (T6b, `LearnerTracksService`, `GET /members/band-tracks` e
+  `/members/band-tracks/:id`, qualquer conta ativa; a criança pela sessão do perfil): a faixa do
+  `LearnerBandService` (adulto = Realizador) e a regra do core `learnerTrackSections`: oficiais (a
+  faixa dela), livres, "para relembrar" (faixas anteriores) e a trilha desafio (só os itens marcados
+  nas trilhas seguintes às oficiais). As faixas à frente nunca aparecem como trilha; sem faixa, só as
+  livres. Só os itens que a pessoa abre (`DrizzleLearnerTrackReader`: curso no ar, gravado e do app,
+  com a regra da Jornada única no adulto; atividade no ar só no Kids); trilha sem item visível some.
+  "Para todas as idades" = cursos `all_ages` fora das livres. Concluído = o evento `course_complete`
+  do curso (um curso, um progresso em todas as trilhas) ou a tentativa concluída da atividade.
 - ⚠️ Drizzle: coluna dentro de `sql` no `select({...})` sai SEM o nome da tabela (numa subconsulta,
   casa com a coluna de dentro). Use junção com contagens agrupadas (`summaries`).
 - Testes: `tests/unit/band-tracks.test.ts`, `tests/db/band-tracks.test.ts` (a 0293 sobre dados de

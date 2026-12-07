@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto'
 import { DrizzleBandTrackRepository } from '../../src/infrastructure/persistence/drizzle/band-track.repository'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleEditorialTrackRepository } from '../../src/infrastructure/persistence/drizzle/editorial-track.repository'
+import { DrizzleLearnerTrackReader } from '../../src/infrastructure/persistence/drizzle/learner-track.reader'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
 /**
@@ -158,5 +159,41 @@ describe.skipIf(!accessRightsDatabaseUrl)('as trilhas por faixa no Postgres', ()
     const semTrilha = (await tracks.itemsWithoutTrack(50)).map((item) => item.id)
     expect(semTrilha).not.toContain(jornada.base)
     expect(semTrilha).not.toContain(jornada.rascunho)
+  })
+
+  test('a leitura de quem aprende: só o que abre, no app certo, e o curso concluído', async () => {
+    const reader = new DrizzleLearnerTrackReader(connection.db)
+    const kids = await reader.published('kids')
+    const livreKids = kids.find((track) => track.name === 'Cursos da Jornada do Criador')
+    expect(livreKids?.items.map((item) => item.id)).toEqual([
+      jornada.base,
+      jornada.tres,
+      jornada.bonus,
+    ])
+    expect(kids.find((track) => track.id === legacy.kids)?.items.map((item) => item.id)).toEqual([
+      avulso,
+    ])
+    // O adulto abre os cursos da Jornada compartilhada e os dele; os cursos Kids comuns, não.
+    const adult = await reader.published('adult')
+    expect(
+      adult
+        .find((track) => track.name === 'Cursos da Jornada do Criador')
+        ?.items.map((item) => item.id),
+    ).toEqual([jornada.base, jornada.tres, jornada.bonus])
+    expect(adult.find((track) => track.id === legacy.adult)?.items.map((item) => item.id)).toEqual([
+      adulto,
+    ])
+    expect((await reader.byIds([legacy.kids], 'adult'))[0]?.items).toEqual([])
+    // "Para todas as idades" e o curso concluído (o evento de curso concluído).
+    await connection.sql`update members.courses set all_ages = true where id = ${avulso}`
+    expect((await reader.allAgesCourses('kids')).map((course) => course.id)).toEqual([avulso])
+    expect(await reader.allAgesCourses('adult')).toEqual([])
+    const perfil = randomUUID()
+    await connection.sql`insert into members.xp_events (id, user_id, audience, source_type, source_id, amount, created_at)
+      values (${randomUUID()}, ${perfil}, 'kids', 'course_complete', ${jornada.base}, 100, now())`
+    expect([...(await reader.completedCourses(perfil, [jornada.base, jornada.tres]))]).toEqual([
+      jornada.base,
+    ])
+    expect(await reader.completedActivities(perfil, [randomUUID()])).toEqual(new Set())
   })
 })

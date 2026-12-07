@@ -5,6 +5,7 @@ import {
   BandTrackPatchSchema,
   bandTrackAudienceIssue,
   bandTrackChallengeIssue,
+  learnerTrackSections,
 } from './index'
 
 const ID = '8f14e45f-ceea-467a-9575-1b2c3d4e5f60'
@@ -47,5 +48,39 @@ describe('contratos das trilhas por faixa', () => {
       expect(BandTrackCreateSchema.safeParse(torto).success).toBe(false)
     expect(BandTrackPatchSchema.safeParse({ name: 'Sem versão' }).success).toBe(false)
     expect(BandTrackPatchSchema.safeParse({ version: 1, status: 'published' }).success).toBe(true)
+  })
+})
+
+describe('onde cada trilha aparece', () => {
+  const tracks = [
+    { id: 'livre', ageBand: null, nextTrackId: null },
+    { id: 'faisca', ageBand: 'faisca', nextTrackId: 'explorador' },
+    { id: 'explorador', ageBand: 'explorador', nextTrackId: 'construtor' },
+    { id: 'explorador-2', ageBand: 'explorador', nextTrackId: 'construtor' },
+    { id: 'construtor', ageBand: 'construtor', nextTrackId: null },
+  ] as const
+
+  test('oficial, livre, para relembrar e o desafio; as faixas à frente não aparecem', () => {
+    expect(learnerTrackSections('explorador', tracks)).toEqual({
+      official: ['explorador', 'explorador-2'],
+      free: ['livre'],
+      review: ['faisca'],
+      challengeFrom: ['construtor'],
+    })
+    expect(learnerTrackSections('construtor', tracks)).toEqual({
+      official: ['construtor'],
+      free: ['livre'],
+      review: ['explorador', 'explorador-2', 'faisca'],
+      challengeFrom: [],
+    })
+  })
+
+  test('sem faixa: só as livres', () => {
+    expect(learnerTrackSections(null, tracks)).toEqual({
+      official: [],
+      free: ['livre'],
+      review: [],
+      challengeFrom: [],
+    })
   })
 })

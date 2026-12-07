@@ -141,3 +141,10 @@ fast-forward, sem push.
 - **Decisão:** a trilha livre da Jornada existe nos dois públicos, porque o curso da Jornada
   compartilhada serve a criança e o adulto. A faixa da atividade vem da revisão no ar.
 
+### T6b · Members: o que quem aprende vê (07/12)
+- `GET /members/band-tracks` (e uma trilha por id): oficiais da faixa, a trilha desafio (itens
+  marcados nas trilhas seguintes), as livres, "para todas as idades" e "para relembrar", com o
+  concluído de cada item. A leitura atualiza o retrato da faixa (T4).
+- **Decisão:** o desafio do Visionário vem da trilha seguinte do Realizador, mas a criança só vê os
+  itens que pode abrir no Kids (atividades e cursos Kids); curso de adulto não aparece para ela.
+

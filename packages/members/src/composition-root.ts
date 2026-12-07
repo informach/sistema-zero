@@ -1899,6 +1899,10 @@ export async function createApplication(env: Env): Promise<Application> {
         areas: bandAuthoringRepository,
         clock,
       }),
+      learnerTracks: new LearnerTracksService({
+        reader: new DrizzleLearnerTrackReader(db),
+        bands: learnerBands.service,
+      }),
       internalToken: env.INTERNAL_API_TOKEN,
       requireAdminEnabled: env.REQUIRE_ADMIN,
     },
@@ -2669,6 +2673,7 @@ import { createActivityPlayer } from './activity-player.composition'
 import { createAdminLearningHistory } from './admin-learning-history.composition'
 import { BandAuthoringService } from './application/band-authoring/band-authoring.service'
 import { BandTrackService } from './application/band-tracks/band-track.service'
+import { LearnerTracksService } from './application/band-tracks/learner-tracks.service'
 import { CourseHealthService } from './application/editorial/course-health.service'
 import { EditorialService } from './application/editorial/editorial.service'
 import { EditorialTrackService } from './application/editorial/editorial-track.service'
@@ -2702,6 +2707,7 @@ import {
   DrizzleEditorialTargetStatus,
 } from './infrastructure/persistence/drizzle/editorial.repository'
 import { DrizzleEditorialTrackRepository } from './infrastructure/persistence/drizzle/editorial-track.repository'
+import { DrizzleLearnerTrackReader } from './infrastructure/persistence/drizzle/learner-track.reader'
 import { DrizzleLearningAppearanceReader } from './infrastructure/persistence/drizzle/learning-appearance.reader'
 import { DrizzleLearningIndicatorsRepository } from './infrastructure/persistence/drizzle/learning-indicators.repository'
 import { DrizzleLearningPlatformActionRepository } from './infrastructure/persistence/drizzle/learning-platform-action.repository'

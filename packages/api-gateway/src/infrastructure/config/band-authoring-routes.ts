@@ -38,15 +38,22 @@ export function bandAuthoringGatewayRoutes(transforms: Route['transforms']): Rou
     ...(maxBodyBytes > 0 ? { maxBodyBytes } : {}),
     ...(method !== 'GET' ? { audit: {} } : {}),
   }))
-  const read: Route = {
-    id: 'members-band-age-bands-public',
+  // As leituras de quem aprende (qualquer conta ativa; a criança pela sessão do perfil).
+  const reads = (
+    [
+      ['age-bands-public', '/members/age-bands', 120],
+      ['learner-tracks', '/members/band-tracks', 120],
+      ['learner-track', '/members/band-tracks/:id', 240],
+    ] as const
+  ).map<Route>(([id, pathPattern, max]) => ({
+    id: `members-band-${id}`,
     methods: ['GET'],
-    pathPattern: '/members/age-bands',
+    pathPattern,
     service: 'members',
     auth: { required: true, mode: 'any', strategies: ['jwt'] },
     authorize: { statuses: ['active'] },
     transforms,
-    rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
-  }
-  return [...teamRoutes, read]
+    rateLimit: { max, windowMs: 60_000, by: 'principal' },
+  }))
+  return [...teamRoutes, ...reads]
 }

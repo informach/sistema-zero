@@ -10,7 +10,13 @@
  *   aparecer.
  */
 import { z } from 'zod'
-import { type AgeBand, AgeBandSchema, previousAgeBand } from '../age-bands'
+import {
+  type AgeBand,
+  AgeBandSchema,
+  compareAgeBands,
+  type LearnerAgeBandView,
+  previousAgeBand,
+} from '../age-bands'
 import { LearningAreaSlugSchema } from '../band-authoring/area-slug'
 import { IdentityUuidSchema } from '../identity'
 
@@ -162,4 +168,96 @@ export interface BandTrackMatrixView {
     readonly title: string
     readonly ageBand: AgeBand | null
   }[]
+}
+
+// ── O que quem aprende vê (T6b) ─────────────────────────────────────────────────────────────────
+
+/** Um item como quem aprende o vê: só os que ela pode abrir (no ar, do app dela). */
+export interface LearnerTrackItemView {
+  readonly kind: BandTrackItemKind
+  readonly id: string
+  /** O endereço do curso (`null` na atividade, que abre pelo id). */
+  readonly slug: string | null
+  readonly title: string
+  readonly coverImageUrl: string | null
+  readonly ageBand: AgeBand | null
+  /** Concluído (um curso, um progresso: vale em todas as trilhas em que aparece). */
+  readonly done: boolean
+}
+
+export interface LearnerTrackView {
+  readonly id: string
+  readonly name: string
+  readonly objective: string
+  readonly areaSlug: string | null
+  readonly ageBand: AgeBand | null
+  readonly goals: readonly string[]
+  readonly items: readonly LearnerTrackItemView[]
+  readonly done: number
+  readonly total: number
+}
+
+export interface LearnerChallengeItemView extends LearnerTrackItemView {
+  /** A trilha da faixa seguinte de onde o desafio vem. */
+  readonly trackId: string
+  readonly trackName: string
+}
+
+export interface LearnerTracksView {
+  readonly band: LearnerAgeBandView
+  /** As trilhas da faixa de quem aprende. */
+  readonly official: readonly LearnerTrackView[]
+  /** Os itens marcados como desafio nas trilhas seguintes às da faixa (a trilha desafio). */
+  readonly challenges: {
+    readonly band: AgeBand
+    readonly items: readonly LearnerChallengeItemView[]
+  } | null
+  /** As trilhas livres e os cursos "para todas as idades". */
+  readonly free: readonly LearnerTrackView[]
+  readonly allAges: readonly LearnerTrackItemView[]
+  /** As trilhas das faixas anteriores ("para relembrar"). As faixas à frente não aparecem. */
+  readonly review: readonly LearnerTrackView[]
+}
+
+/** O que a regra de visibilidade precisa de cada trilha publicada. */
+export interface VisibleTrackInput {
+  readonly id: string
+  readonly ageBand: AgeBand | null
+  readonly nextTrackId: string | null
+}
+
+export interface LearnerTrackSections {
+  readonly official: readonly string[]
+  readonly free: readonly string[]
+  readonly review: readonly string[]
+  /** As trilhas de onde saem os desafios (as seguintes das oficiais), na ordem das oficiais. */
+  readonly challengeFrom: readonly string[]
+}
+
+/**
+ * Quais trilhas publicadas aparecem, e onde, para quem está na faixa `band`.
+ * - Oficial: a faixa da trilha é a da pessoa.
+ * - Livre: a trilha não tem faixa (aparece para todos, também sem faixa).
+ * - Para relembrar: faixas anteriores.
+ * - Desafio: as trilhas apontadas como seguintes pelas oficiais (só os itens marcados, filtrados por
+ *   quem chama). As faixas à frente nunca aparecem como trilha.
+ * - Sem faixa (sem data e sem turma): só as livres.
+ */
+export function learnerTrackSections(
+  band: AgeBand | null,
+  tracks: readonly VisibleTrackInput[],
+): LearnerTrackSections {
+  const free = tracks.filter((track) => track.ageBand === null).map((track) => track.id)
+  if (band === null) return { official: [], free, review: [], challengeFrom: [] }
+  const official = tracks.filter((track) => track.ageBand === band)
+  const review = tracks
+    .filter((track) => track.ageBand !== null && compareAgeBands(track.ageBand, band) < 0)
+    .sort((a, b) => compareAgeBands(b.ageBand as AgeBand, a.ageBand as AgeBand))
+    .map((track) => track.id)
+  const challengeFrom = [
+    ...new Set(
+      official.flatMap((track) => (track.nextTrackId === null ? [] : [track.nextTrackId])),
+    ),
+  ]
+  return { official: official.map((track) => track.id), free, review, challengeFrom }
 }
