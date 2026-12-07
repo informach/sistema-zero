@@ -36,9 +36,12 @@ A descoberta inclui todo workspace com script typecheck, mesmo sem duração
 medida. Os custos só balanceiam. As suítes rodam em seis partes paralelas, que
 começam junto com o typecheck: `ci-estudio` (só a suíte do Estúdio, com a CPU do
 runner inteira), `ci-pacotes` (pacotes web e serviços, gravador e kits do Estúdio),
-`ci-banco` (PostgreSQL real, na ordem original), `ci-multiplayer` (espera o kernel
-certificado), `ci-sandbox` (imagem do Studio Pro e objetivos Python/3D sem rede) e
-`ci-demais` (lint, barreira de manutenção, arquivos gerados, Molda, aulas). O check
+`ci-banco` (PostgreSQL real, na ordem original), `ci-multiplayer` (kernel, cliente e
+paridade), `ci-sandbox` (imagem do Studio Pro e objetivos Python/3D sem rede) e
+`ci-demais` (lint, barreira de manutenção, arquivos gerados, Molda, aulas). O Estúdio e o
+Multiplayer leem o kernel certificado (`.cache/multiplayer-sim`, pelo `qualified-kernel.ts`,
+direto ou pelas fixtures de `multiplayer-client/tests/support`), então as duas esperam o job
+`multiplayer-kernel` e baixam o artefato; teste novo que leia o kernel vai para uma delas. O check
 obrigatório `ci` só agrega: precisa do typecheck, do kernel e de todas as partes e
 falha explicitamente se algum falhar/cancelar/pular; não transformar isso em skip
 bem-sucedido. Passo novo vai para a parte dos passos de que depende e também entra em

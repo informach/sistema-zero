@@ -153,10 +153,14 @@ jobs:
           test "$DEMAIS_RESULT" = success
 
   # Só a suíte do Estúdio, com a CPU do runner inteira para os projetos grandes: nada pesado
-  # roda ao lado dela. Prepara o Chromium da prova de persistência e o compilador confiável
-  # (a conversão Pro faz build real com o vite do runtime), como no job único.
+  # roda ao lado dela. Prepara o Chromium da prova de persistência, o compilador confiável
+  # (a conversão Pro faz build real com o vite do runtime) e o kernel certificado do
+  # Multiplayer, como no job único: o simulador, os adaptadores e as fixtures de autoria
+  # (`multiplayer-client/tests/support`) leem o artefato pelo `qualified-kernel.ts`.
+  # Sem sucesso do produtor, esta parte é pulada e o `ci` reprova.
   ci-estudio:
     name: ci-estudio
+    needs: [multiplayer-kernel]
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -183,6 +187,26 @@ jobs:
 
       - name: Instalar o compilador confiável para as provas fora da imagem
         run: npm ci --ignore-scripts --no-audit --no-fund --prefix packages/studio-runtime/runtime
+
+      # Os mesmos passos do kernel que o job único rodava antes da suíte do Estúdio, na mesma
+      # ordem: o Python 3.13 dos hosts certificados, os hosts e o artefato desta revisão.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      # O WASM precisa ser construído da fonte atual antes das suítes. O passo
+      # dedicado evita builds concorrentes e não omite testes dos pacotes novos.
+      - name: Preparar os hosts certificados do kernel Multiplayer
+        run: |
+          python -m pip install --require-hashes -r packages/multiplayer-sim/python/requirements-parity.txt
+          node packages/multiplayer-sim/node_modules/playwright-core/cli.js install --with-deps chromium firefox webkit
+
+      # O produtor verifica a reprodução duas vezes. A suíte consome somente o
+      # artefato desta revisão e confere fonte/hash/ABI antes dos testes reais.
+      - uses: actions/download-artifact@v4
+        with:
+          name: multiplayer-kernel-${{ github.sha }}
+          path: .cache/multiplayer-sim
 
       # As provas das áreas do Python com o CPython de verdade (`areas.differential` e
       # `areas.transaction`) usam o analisador do Estúdio, que chama `ast.parse(..., optimize=0)`

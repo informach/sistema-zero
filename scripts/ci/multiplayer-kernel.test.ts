@@ -105,6 +105,28 @@ test('a suíte principal recebe a mesma revisão e não prepara serviços após 
   }
 })
 
+test('a suíte do Estúdio recebe a mesma revisão antes dos testes que leem o kernel', () => {
+  // O simulador, os adaptadores e as fixtures de autoria do Estúdio leem `.cache/multiplayer-sim`.
+  const consumer = jobs['ci-estudio']!
+  expect(consumer.needs).toEqual(['multiplayer-kernel'])
+  expect(consumer.if).toBeUndefined()
+  const download = consumer.steps.findIndex(
+    (step) =>
+      step.uses === 'actions/download-artifact@v4' &&
+      String(step.with?.name).startsWith('multiplayer-kernel-'),
+  )
+  const run = consumer.steps.findIndex((step) =>
+    step.run?.includes("bun run --filter '@sistemazero/studio' test"),
+  )
+  expect(download).toBeGreaterThanOrEqual(0)
+  expect(run).toBeGreaterThan(download)
+  expect(consumer.steps[download]!.with).toMatchObject({
+    // biome-ignore lint/suspicious/noTemplateCurlyInString: Exact artifact name for the current revision.
+    name: 'multiplayer-kernel-${{ github.sha }}',
+    path: '.cache/multiplayer-sim',
+  })
+})
+
 test('o produtor confere o kernel versionado contra o build reproduzível antes de publicar', () => {
   const producer = jobs['multiplayer-kernel']!
   const verify = producer.steps.findIndex((step) => step.run?.includes('qualified-kernel.ts'))

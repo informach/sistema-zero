@@ -59,8 +59,19 @@ const PREPARATION = new Set([
   'Preparar navegadores das provas de persistência do Studio',
   'Instalar o compilador confiável para as provas fora da imagem',
   'Preparar o Chromium exato do executor Pro fora da imagem',
+  'Preparar os hosts certificados do kernel Multiplayer',
+  'actions/download-artifact@v4',
 ])
 const work = original.filter((key) => !GATES.includes(key) && !PREPARATION.has(key))
+/**
+ * Os passos cujas provas leem o kernel certificado (`.cache/multiplayer-sim`, pelo
+ * `scripts/multiplayer/qualified-kernel.ts`, direto ou pelas fixtures de
+ * `multiplayer-client/tests/support`). Passo novo que leia o kernel entra aqui.
+ */
+const KERNEL_CONSUMERS = [
+  'Multiplayer (kernel, regras, cliente e paridade)',
+  'Testes do Studio com CPU disponível para os projetos grandes',
+]
 
 /** A parte de um passo de prova (cada um mora em exatamente uma). */
 function partOf(key: string) {
@@ -92,7 +103,7 @@ test('cada passo de prova do job único roda exatamente uma vez, numa parte ci-*
   expect(aggregator.steps.map(stepKey)).toEqual([...GATES, PARTS_GATE])
 })
 
-test('as partes não esperam o typecheck; só a do Multiplayer espera o kernel', () => {
+test('as partes não esperam o typecheck; só as que leem o kernel esperam o produtor dele', () => {
   for (const part of parts) {
     const job = jobs[part]!
     expect(job.name).toBe(part)
@@ -100,10 +111,26 @@ test('as partes não esperam o typecheck; só a do Multiplayer espera o kernel',
     expect(job['continue-on-error']).toBeUndefined()
     expect(job.if).toBeUndefined()
   }
-  const multiplayer = partOf('Multiplayer (kernel, regras, cliente e paridade)')
-  expect(needsOf(jobs[multiplayer]!)).toEqual(['multiplayer-kernel'])
-  for (const part of parts.filter((name) => name !== multiplayer))
-    expect(needsOf(jobs[part]!)).toEqual([])
+  const consumers = new Set(KERNEL_CONSUMERS.map(partOf))
+  for (const part of parts) {
+    const kernel = jobs[part]!.steps.filter((step) =>
+      String(step.with?.name).startsWith('multiplayer-kernel-'),
+    )
+    if (!consumers.has(part)) {
+      expect(needsOf(jobs[part]!), part).toEqual([])
+      expect(kernel.length, part).toBe(0)
+      continue
+    }
+    // O artefato desta revisão, no caminho que o `qualified-kernel.ts` lê, antes de quem o lê.
+    expect(needsOf(jobs[part]!), part).toEqual(['multiplayer-kernel'])
+    expect(kernel.length, part).toBe(1)
+    expect(kernel[0]!.uses).toBe('actions/download-artifact@v4')
+    expect(kernel[0]!.with).toEqual({
+      // biome-ignore lint/suspicious/noTemplateCurlyInString: Exact artifact name for this revision.
+      name: 'multiplayer-kernel-${{ github.sha }}',
+      path: '.cache/multiplayer-sim',
+    })
+  }
 })
 
 test('o ci obrigatório precisa de todas as partes, do typecheck e do kernel e só passa com todos em success', () => {
@@ -180,10 +207,15 @@ const CHAINS: string[][] = [
     'Preparar o Chromium exato do executor Pro fora da imagem',
     'Verificar fontes, regras e exports dos kits de jogos',
   ],
-  // O Estúdio: o Chromium da prova de persistência e o vite do compilador confiável.
+  // O Estúdio: o Chromium da prova de persistência, o vite do compilador confiável e o kernel
+  // certificado (simulador, adaptadores e fixtures de autoria), na ordem do job único.
   [
     'Preparar navegadores das provas de persistência do Studio',
     'Instalar o compilador confiável para as provas fora da imagem',
+    'actions/setup-python@v5 3.13',
+    'Preparar os hosts certificados do kernel Multiplayer',
+    'actions/download-artifact@v4',
+    'actions/setup-python@v5 3.14.2',
     'Testes do Studio com CPU disponível para os projetos grandes',
   ],
   // O Pensa integrado abre a mesma revisão do Chromium.
