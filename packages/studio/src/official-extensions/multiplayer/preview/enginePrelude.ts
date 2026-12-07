@@ -1,8 +1,9 @@
 /**
  * Empacotamento comum da prévia Multiplayer de um motor JavaScript (Etapa 3). Usado só pela
  * receita real do documento clássico, nunca pela serialização do projeto. Cada motor entra com a
- * sua linha: o runtime individual que a prévia normal carregaria, a variante Multiplayer com a
- * porta nativa e o bootstrap oficial empacotado (`scripts/gen-multiplayer-bootstrap.ts`).
+ * sua linha: como achar a variante Multiplayer (com a porta nativa) do runtime individual que a
+ * prévia normal carregou, como o motor carrega e o bootstrap oficial empacotado
+ * (`scripts/gen-multiplayer-bootstrap.ts`).
  */
 import {
   type ConfirmedSnapshot,
@@ -25,12 +26,35 @@ export interface MultiplayerPreviewEngine {
   /** O nome do motor nas mensagens ("Jogo 2D"). */
   readonly label: string
   readonly dimension: RulesArtifact['dimension']
-  /** O runtime que a prévia individual carrega: a prévia Multiplayer o troca pela variante. */
-  readonly individualRuntime: string
-  /** A variante com a porta nativa privada, carregada só aqui. */
-  readonly multiplayerRuntime: string
+  /**
+   * A variante com a porta nativa privada, carregada só aqui, do runtime individual que a prévia
+   * carregou para o projeto; `null` quando aquele runtime não é um que a partida aceita (o motor
+   * composto com um cenário).
+   */
+  multiplayerRuntimeFor(individual: string): string | null
+  /** A frase da recusa do motor composto com um cenário. */
+  readonly sceneRefusal: string
+  /**
+   * `classic`: o motor é um script clássico e roda dentro do início preparado, que fecha a
+   * abertura logo depois dele (Jogo 2D, 2D Avançado). `module`: o motor é um módulo (importa o
+   * `three`) que o navegador roda depois de ler a página, antes do script da criança; ele mesmo
+   * entrega a porta e fecha a abertura (Jogo 3D).
+   */
+  readonly loading: 'classic' | 'module'
   /** O bootstrap empacotado, que define `__szInstallMultiplayer`. */
   readonly bootstrapSource: string
+}
+
+/** A frase do motor 2D composto com o cenário do mapa 2D (Pinta). */
+export const PINTA_SCENE_REFUSAL =
+  'Este projeto usa um cenário do Pinta, que ainda não abre a partida com quatro jogadores. Seu projeto foi preservado.'
+
+/** Um motor com um runtime individual só: a variante é aceita só para ele. */
+export function exactMultiplayerRuntime(
+  individual: string,
+  multiplayer: string,
+): (loaded: string) => string | null {
+  return (loaded) => (loaded === individual ? multiplayer : null)
 }
 
 function capturedInitial(data: Game2dMultiplayerPreludeData): ConfirmedSnapshot {
@@ -63,17 +87,19 @@ export function prepareEngineMultiplayerResources(
     multiplayerIndex = ids.indexOf('multiplayer')
   // Troca exatamente os dois runtimes aprovados. Os scripts confiáveis suplementares entram
   // depois, por quem chama; motores regionais exigem o compositor nativo admitido.
+  const loaded = resources.extensionScripts[gameIndex]
+  const multiplayerRuntime =
+    typeof loaded === 'string' ? engine.multiplayerRuntimeFor(loaded) : null
   if (
     ids.length === 2 &&
     gameIndex >= 0 &&
     resources.extensionScripts.length === 2 &&
-    resources.extensionScripts[gameIndex] !== engine.individualRuntime
+    multiplayerRuntime === null
   )
-    // O motor composto com o cenário do mapa 2D (Pinta) não é o individual sem cenário.
-    throw new Error(
-      'Este projeto usa um cenário do Pinta, que ainda não abre a partida com quatro jogadores. Seu projeto foi preservado.',
-    )
+    // O motor composto com um cenário não é nenhuma das variantes aceitas sem cenário.
+    throw new Error(engine.sceneRefusal)
   if (
+    multiplayerRuntime === null ||
     ids.length !== 2 ||
     gameIndex < 0 ||
     multiplayerIndex < 0 ||
@@ -119,9 +145,19 @@ export function prepareEngineMultiplayerResources(
   const maximum = MULTIPLAYER_LIMITS_V1.maxCheckpointBytes + 3 * MULTIPLAYER_LIMITS_V1.maxRulesBytes
   if (new TextEncoder().encode(serialized).byteLength > maximum)
     throw new Error('A execução preparada excede o espaço desta participação.')
-  const source =
+  const install =
     `(function(){var __szInstallMultiplayer;${engine.bootstrapSource}\n` +
-    `var prepared=__szInstallMultiplayer(JSON.parse(${JSON.stringify(serialized)}));` +
-    `try{${engine.multiplayerRuntime}\nprepared.finish();}catch(error){prepared.dispose();throw error;}})();`
+    `var prepared=__szInstallMultiplayer(JSON.parse(${JSON.stringify(serialized)}));`
+  if (engine.loading === 'module')
+    // O motor em módulo entra no lugar dos dois runtimes e entrega a porta sozinho, depois de a
+    // página ser lida e antes do script deferido da criança.
+    return {
+      ...resources,
+      extensionScripts: [multiplayerRuntime],
+      executionPrelude: preparePreviewPrelude(`${install}})();`),
+    }
+  const source =
+    install +
+    `try{${multiplayerRuntime}\nprepared.finish();}catch(error){prepared.dispose();throw error;}})();`
   return { ...resources, extensionScripts: [], executionPrelude: preparePreviewPrelude(source) }
 }

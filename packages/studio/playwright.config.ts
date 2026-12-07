@@ -81,7 +81,15 @@ export default defineConfig({
         // outro site no MESMO processo da página); o Firefox de mesa usa 1 (isolar todo site).
         // Sem devolver o 1, o ensaio media o navegador de teste e não o das famílias: foi assim
         // que a casca pareceu exigir COEP no host (docs/qa/2026-11-20-studio-firefox-site-isolation.md).
-        launchOptions: { firefoxUserPrefs: { 'fission.webContentIsolationStrategy': 1 } },
+        // O Firefox de mesa das famílias tem WebGL pela placa de vídeo; o runner do CI não tem
+        // placa e o Firefox sem tela recusa o WebGL por software, salvo com `webgl.force-enabled`.
+        // Sem ele, o Jogo 3D do laboratório não criava a cena só no ensaio (Etapa 3.2, 07/12/2026).
+        launchOptions: {
+          firefoxUserPrefs: {
+            'fission.webContentIsolationStrategy': 1,
+            'webgl.force-enabled': true,
+          },
+        },
       },
     },
     {

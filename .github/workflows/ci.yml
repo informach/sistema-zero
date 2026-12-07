@@ -1149,7 +1149,19 @@ jobs:
 
       - name: E2E de segurança no Firefox
         working-directory: packages/studio
-        run: bunx playwright test --project=firefox
+        run: bunx playwright test --project=firefox --grep-invert @webgl
+
+      # As provas com WebGL de verdade (`@webgl`, o Jogo 3D do laboratório Multiplayer) precisam
+      # de GL: o runner não tem placa, e o Firefox sem tela não acha driver nem com o Mesa
+      # ("Exhausted GL driver options"). Com janela, sob o xvfb e o Mesa (GL por software), o
+      # WebGL abre. Medido em 07/12/2026: a instalação leva ~10 s e a prova do laboratório,
+      # ~11 s. Só as provas marcadas rodam com janela; o resto do Firefox segue sem tela.
+      - name: GL por software e tela virtual para o WebGL do Firefox
+        run: sudo apt-get install -y --no-install-recommends libgl1 libegl1 libegl-mesa0 libglx-mesa0 libgl1-mesa-dri libgbm1 xvfb
+
+      - name: E2E com WebGL no Firefox (com janela, sob o xvfb)
+        working-directory: packages/studio
+        run: xvfb-run -a -s "-screen 0 1440x1000x24" bunx playwright test --project=firefox --grep @webgl --headed
 
       - name: Publicar diagnóstico Playwright
         if: failure()
