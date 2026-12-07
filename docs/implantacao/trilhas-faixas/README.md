@@ -453,9 +453,9 @@ fast-forward, sem push.
   SQL escrito à mão no arquivo gerado), a partir da última que existir na staging local. Nunca
   renomear arquivo nem escrever `when`.
 - Frente Família (07/12): ocupou a 0294 (`attempt_object_legacy_key`, já na origin/staging em
-  7e5d28e156 e na staging local) e vai precisar da 0295 (exclusão da criança em lotes). O gerador não
-  pula número: antes de regenerar, perguntar a ela. Com a 0295 dela na staging local, as desta frente
-  começam na 0296; sem ela, combinar na hora quem vai primeiro.
+  7e5d28e156 e na staging local) e a 0295 (`learner_removal_peer_progress`, origin/staging dec89ea561,
+  staging local a4002ea863). O members fica livre a partir da 0296; ela não planeja outra e avisa
+  antes se precisar. As desta frente começam na 0296 (o gerador numera pelo journal).
   O teste de banco `tests/db/band-tracks.test.ts` usa `beforeTag: '0293_band_tracks'`: muda junto com
   o nome novo da migration da cópia.
 - Revisão do FE: a tabela `editorial_track_courses` NÃO sai nesta promoção (expandir e contrair). O
