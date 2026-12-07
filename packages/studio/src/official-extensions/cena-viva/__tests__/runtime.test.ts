@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test'
 import { compileStatements } from '../../../generators/js'
 import { parseJS } from '../../../parsers/js'
+import { gameTwoDRuntime } from '../../game-2d/runtime'
 import { cenaVivaRuntime, cenaVivaRuntimeSource } from '../runtime'
 
 /**
@@ -111,6 +112,16 @@ describe('motor da Cena Viva', () => {
   test('o texto injetado não tem crase nem interpolação', () => {
     expect(cenaVivaRuntime.includes('`')).toBe(false)
     expect(cenaVivaRuntime.includes('${')).toBe(false)
+  })
+
+  test('o motor é o Jogo 2D inteiro mais uma camada pequena (catraca de tamanho)', () => {
+    // ⚠️ Catraca com piso: o teto é o tamanho medido em 07/12/2026 (35.036 caracteres, a maior
+    // parte nas figuras SVG das artes prontas e das caras) com folga pequena; o piso pega um
+    // motor que sumiu. Subir o teto só com o motivo escrito aqui.
+    expect(cenaVivaRuntime.startsWith(gameTwoDRuntime)).toBe(true)
+    const layer = cenaVivaRuntime.length - gameTwoDRuntime.length
+    expect(layer).toBeLessThanOrEqual(38_000)
+    expect(layer).toBeGreaterThanOrEqual(19_000)
   })
 
   test('começa sozinho e anda casa a casa, um passo de cada vez', () => {
@@ -265,6 +276,73 @@ describe('motor da Cena Viva', () => {
     const stopped = where(api, 'pronta:gato')
     advance(2000)
     expect(where(api, 'pronta:gato')).toEqual(stopped)
+  })
+
+  test('pausar guarda o tempo que faltava (continuar não pula a espera)', () => {
+    const api = boot(
+      scene(script('comecar', 'pronta:gato', '', 'eu.esperar(3); eu.andar("direita", 1);')),
+    )
+    advance(100)
+    api.pause()
+    advance(5000)
+    api.resume()
+    advance(1800)
+    expect(where(api, 'pronta:gato')).toEqual([1, 2])
+    advance(200)
+    expect(where(api, 'pronta:gato')).toEqual([2, 2])
+  })
+
+  test('sumir e aparecer na mesma casa é um encontro novo', () => {
+    const api = boot(
+      scene(
+        [
+          script(
+            'comecar',
+            'pronta:gato',
+            '',
+            'eu.irAte("pronta:estrela"); eu.mostrar("sumir"); eu.esperar(1); eu.mostrar("aparecer");',
+          ),
+          script('encostar', 'pronta:estrela', '"pronta:gato"', 'eu.estrela();'),
+        ].join(','),
+        '{ quem: "pronta:gato", coluna: 1, linha: 2 }, { quem: "pronta:estrela", coluna: 2, linha: 2 }',
+      ),
+    )
+    advance(5000)
+    expect(api.estado().estrelas).toBe(2)
+  })
+
+  test('uma segunda cena substitui a primeira por inteiro', () => {
+    const api = boot(
+      scene(
+        script('comecar', 'pronta:gato', '', 'eu.repetir("sempre", function () { eu.pular(); });'),
+      ),
+    )
+    advance(1000)
+    expect(api.estado().rodando).toBe(1)
+    api.cena({
+      palco: '2d',
+      inicio: 'pronta:praia',
+      elenco: [{ quem: 'pronta:peixe', coluna: 0, linha: 0 }],
+      roteiros: [],
+    })
+    advance(2000)
+    expect(api.estado().rodando).toBe(0)
+    expect(api.estado().personagens.map((p) => p.quem)).toEqual(['pronta:peixe'])
+  })
+
+  test('mudar para a cena em que já se está não vira laço', () => {
+    const calls: string[] = []
+    const api = boot(
+      scene(script('cena', 'pronta:gato', '"pronta:praia"', 'eu.mudarCena("pronta:praia");')),
+    )
+    api.usarPalco({
+      scene: (name: unknown) => {
+        calls.push(String(name))
+      },
+    })
+    advance(2000)
+    expect(calls).toEqual([])
+    expect(api.estado().rodando).toBe(0)
   })
 
   test('o palco recebe cada mudança para desenhar', () => {

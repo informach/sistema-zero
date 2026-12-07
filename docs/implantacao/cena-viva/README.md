@@ -15,7 +15,7 @@ local `d997e2f89f`. Entrega por `merge --ff-only` na staging local, sem push, PR
 |---|---|---|
 | C1 | Base do Estúdio: chapéus de extensão que se repetem, menu com imagem no catálogo, campo de ator | feito e revisado (correções da revisão aplicadas) |
 | C2 | Extensão `cena-viva`: manifesto, catálogo, blocos, gavetas, codec, IR, exemplos, IA, registros | feito, em revisão |
-| C3 | Palco 2D (`SZCenaViva` compondo o Jogo 2D) | a fazer |
+| C3 | Palco 2D (`SZCenaViva` compondo o Jogo 2D) | em andamento |
 | C4 | Editor para quem ainda não lê (modo Faísca) | a fazer |
 | C5 | Falas gravadas, a parte do Estúdio | a fazer |
 | C6 | Palco 3D | a fazer |
@@ -63,6 +63,21 @@ local `d997e2f89f`. Entrega por `merge --ff-only` na staging local, sem push, PR
   que a proposta pede).
 - As falas gravadas são sons do projeto chamados `fala-<n>` (o gravador do C5).
 
+### O palco 2D (C3)
+
+- `runtime.ts` compõe o Jogo 2D inteiro (imagens, laço de quadros, notas e efeitos), a linguagem e
+  o palco 2D (`runtimeStage2D.ts`), que se apresenta por `SZCenaViva.usarPalco`. Catraca de
+  tamanho no teste do motor (a camada da Cena Viva tem cerca de 35 mil caracteres).
+- A tela segue a prancha P1: Rodar e Parar grandes, o placar de três estrelas, as casas tracejadas
+  (6 × 4 sobre 1180 × 600), a fileira de personagens com o escolhido em amarelo e o + do Pinta, e a
+  fileira de cenas. Parado, a criança arrasta um personagem para a casa onde ele começa.
+- Pedidos ao Estúdio pelo aviso `__szCenaVivaReport` (prévia → `PreviewIframe` → `uiStore` →
+  `BlocklyPanel`): a casa, o escolhido, a cena do começo e "trazer do Pinta" (a janela dos materiais
+  abre já com o diálogo do Pinta). A mensagem é validada nas três pontas e cercada pelo projeto.
+- Arrumar o palco não roda o programa: o documento que nasce de uma arrumação traz a dica
+  `CENA_VIVA_HOLD_HINT` e abre parado; o Rodar (do Estúdio ou do palco) roda.
+- O "Quando juntar" e o placar contam até 3 estrelas, como a prancha.
+
 ### Campos
 
 - `field_actor_picker` (`FieldActorPicker`): quem faz, só pela miniatura. As opções vêm de uma
@@ -102,6 +117,17 @@ local `d997e2f89f`. Entrega por `merge --ff-only` na staging local, sem push, PR
 ## O que a prancha pede e não dá para fazer igual
 
 Registrado aqui e avisado à Helena no fim de cada lote.
+
+- **Cara (feliz, triste, bravo, surpreso):** o desenho do Pinta não muda de expressão sozinho. A
+  cara aparece num balão roxo com a figura da expressão, ao lado do personagem.
+- **Sons palma, sino e bicho:** o Jogo 2D não tem esses sons; saem dos efeitos sintetizados dele
+  (palma = batida, sino = brilho, bicho = dois tons), sem arquivo.
+- **Desenho 2:** nas artes prontas há um segundo desenho quase igual (o gato pisca, o peixe vira a
+  cauda, a estrela gira, a lâmpada brilha); num desenho do Pinta vale o segundo quadro da folha.
+- **Luz:** é da cena (apagada escurece o palco); "Quando acender" dispara na passagem de apagada
+  para acesa.
+- **Em construção:** a extensão fica `unlisted` até o lançamento (passo 6 da proposta, o teste com
+  crianças); não é escolha da prancha, é a trava que já existe para extensões novas.
 
 ## Provas
 

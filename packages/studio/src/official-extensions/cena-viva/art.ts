@@ -19,6 +19,11 @@ export interface CenaReadyArt {
   kind: CenaReadyKind
   /** O desenho completo (miniatura e figura do palco). */
   svg: string
+  /**
+   * O desenho 2 de um personagem (o bloco "trocar desenho"): quase igual ao 1, com uma mudança
+   * pequena que dá ideia de movimento, como o guia pede ("imagens quase iguais").
+   */
+  svg2?: string
 }
 
 const character = (body: string) =>
@@ -36,15 +41,39 @@ const STAR =
 const LAMP =
   '<path d="M-14 8a20 20 0 1 1 28 0v10h-28z" fill="#ffe680" stroke="#e0a800" stroke-width="2"/><rect x="-12" y="20" width="24" height="12" rx="3" fill="#8a97ab"/>'
 
+// O desenho 2 de cada personagem pronto: o gato pisca, o peixe vira a cauda, a estrela gira e a
+// lâmpada brilha.
+const CAT_2 =
+  '<circle cx="0" cy="6" r="30" fill="#ffb347"/><path d="M-26-10l6-26 16 16M26-10l-6-26-16 16" fill="#ffb347"/><path d="M-15 2h10M5 2h10" stroke="#0f1a33" stroke-width="3" stroke-linecap="round"/><path d="M-6 16q6 6 12 0" stroke="#0f1a33" stroke-width="3" fill="none"/>'
+const FISH_2 =
+  '<g transform="scale(0.9)"><path d="M-34 0c12-18 40-18 50 0-10 18-38 18-50 0z" fill="#4fc3f7"/><path d="M16 0l18-4-6 22z" fill="#4fc3f7"/><circle cx="-18" cy="-3" r="4" fill="#0f1a33"/></g>'
+const STAR_2 = `<g transform="rotate(36)">${STAR}</g>`
+const LAMP_2 = `${LAMP}<path d="M-30-6h-8M30-6h8M0-34v-6M-22-26l-6-6M22-26l6-6" stroke="#ffd34d" stroke-width="4" stroke-linecap="round"/>`
+
 export const CENA_READY_ART: readonly CenaReadyArt[] = [
-  { id: 'gato', value: 'pronta:gato', label: 'gato', kind: 'character', svg: character(CAT) },
-  { id: 'peixe', value: 'pronta:peixe', label: 'peixe', kind: 'character', svg: character(FISH) },
+  {
+    id: 'gato',
+    value: 'pronta:gato',
+    label: 'gato',
+    kind: 'character',
+    svg: character(CAT),
+    svg2: character(CAT_2),
+  },
+  {
+    id: 'peixe',
+    value: 'pronta:peixe',
+    label: 'peixe',
+    kind: 'character',
+    svg: character(FISH),
+    svg2: character(FISH_2),
+  },
   {
     id: 'estrela',
     value: 'pronta:estrela',
     label: 'estrela',
     kind: 'character',
     svg: character(STAR),
+    svg2: character(STAR_2),
   },
   {
     id: 'lampada',
@@ -52,6 +81,7 @@ export const CENA_READY_ART: readonly CenaReadyArt[] = [
     label: 'lâmpada',
     kind: 'character',
     svg: character(LAMP),
+    svg2: character(LAMP_2),
   },
   {
     id: 'praia',

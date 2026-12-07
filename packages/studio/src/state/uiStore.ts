@@ -85,6 +85,17 @@ interface UIStore {
    * cada byte aqui entra no pacote de abertura do modo Blocos, que tem teto.
    */
   investigating: boolean
+  /**
+   * Pedido do palco da Cena Viva ao editor de blocos (a casa de um personagem, o escolhido, a cena
+   * do começo; `official-extensions/cena-viva/stageRequests.ts`), já conferido pela prévia. `seq`
+   * muda a cada pedido. Escrito com `setState` pela prévia, como as chaves acima.
+   */
+  cenaStageRequest: { seq: number; request: unknown } | null
+  /**
+   * "Trazer do Pinta" pedido de fora da janela (o + do palco da Cena Viva): a janela dos
+   * materiais abre nas imagens e, ao montar, abre o diálogo do Pinta e limpa o pedido.
+   */
+  pintaImportPending: boolean
   // O Console deriva do modo enquanto `null` (Blocos/Ponte oculto, Código
   // visível). A primeira ação manual grava um boolean que prevalece em qualquer
   // modo/projeto nesta instância. Terminal/IA continuam booleanos porque só
@@ -126,6 +137,8 @@ export function createUIStore(): StoreApi<UIStore> {
     setClassicDock: (classicDock) => set({ classicDock }),
     measuring: false,
     investigating: false,
+    cenaStageRequest: null,
+    pintaImportPending: false,
     consoleVisibilityOverride: null,
     setConsoleVisibilityOverride: (consoleVisibilityOverride) => set({ consoleVisibilityOverride }),
     showTerminal: true,

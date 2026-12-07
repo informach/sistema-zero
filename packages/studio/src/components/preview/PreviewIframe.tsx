@@ -44,6 +44,8 @@ import { criarTransporteDeCenas3D } from '../../core/scene3d/transporte'
 import { resolveCoverAsset } from '../../cover/coverAsset'
 import { rememberProjectSnapshot } from '../../cover/latestSnapshot'
 import { useDebounced } from '../../hooks/useDebounced'
+import { CENA_VIVA_HOLD_HINT } from '../../official-extensions/cena-viva/stageHint'
+import { readCenaStageMessage } from '../../official-extensions/cena-viva/stageRequests'
 import { loadGameUiFont } from '../../official-extensions/gameUiFont'
 import { resolveGameUiFontId } from '../../official-extensions/gameUiFonts/resolve'
 import {
@@ -437,6 +439,10 @@ export function PreviewIframe(): JSX.Element {
     setRenderNonce((n) => n + 1)
   }
 
+  // Cena Viva: o documento que nasce de arrumar o palco (a casa de um personagem, a cena do começo)
+  // abre PARADO, para a criança seguir arrumando; só o Rodar roda (`cenaVivaStageHint`).
+  const cenaHoldRef = useRef(false)
+
   const handleTogglePreviewRunning = () => {
     if (execution.editingAccess === 'observer') return
     if (previewRunning) {
@@ -449,6 +455,8 @@ export function PreviewIframe(): JSX.Element {
 
   const handleRefresh = () => {
     if (execution.editingAccess === 'observer') return
+    // Rodar roda: o próximo documento não abre parado, mesmo logo depois de arrumar o palco.
+    cenaHoldRef.current = false
     void preparation.run(() => {
       processStorageNow()
       markCurrentProjectStarted()
@@ -892,9 +900,12 @@ export function PreviewIframe(): JSX.Element {
         ? devtoolsBridge.instrumentForInvestigation(debouncedJs, investigationScope)
         : debouncedJs,
       resources: {
-        extensionScripts: devtoolsRuntime
-          ? [...extensionScripts, devtoolsRuntime]
-          : extensionScripts,
+        extensionScripts: [
+          ...extensionScripts,
+          ...(devtoolsRuntime ? [devtoolsRuntime] : []),
+          // Lido do ref, como o estado salvo: arrumar o palco não reconstrói o doc sozinho.
+          ...(cenaHoldRef.current ? [CENA_VIVA_HOLD_HINT] : []),
+        ],
         extensionImports,
         installedPermissions,
         gameUiFont: gameUiFontState.bundle ?? undefined,
@@ -1456,6 +1467,19 @@ export function PreviewIframe(): JSX.Element {
         }
         return
       }
+      const stage = readCenaStageMessage(ev.data)
+      if (stage) {
+        // A mesma cerca do armazenamento: o documento ANTIGO não mexe no palco do projeto NOVO.
+        if (stage.projectId !== projectIdRef.current) return
+        if (stage.request.acao === 'trazer') {
+          ui.setState({ showAssets: true, assetsTab: 'images', pintaImportPending: true })
+          return
+        }
+        if (stage.request.acao !== 'escolhido') cenaHoldRef.current = true
+        const previous = ui.getState().cenaStageRequest
+        ui.setState({ cenaStageRequest: { seq: (previous?.seq ?? 0) + 1, request: stage.request } })
+        return
+      }
       if (!isPreviewMessage(ev.data)) return
       // Heartbeat NÃO é log: alimenta o watchdog e não vai para o console.
       if (ev.data.kind === 'heartbeat') {
@@ -1479,7 +1503,7 @@ export function PreviewIframe(): JSX.Element {
     }
     window.addEventListener('message', handler)
     return () => window.removeEventListener('message', handler)
-  }, [pushLog, scheduleStorageFlush, shell])
+  }, [pushLog, scheduleStorageFlush, shell, ui])
 
   // Descarrega o estado salvo pendente quando a aba/IDE fecha — a última jogada
   // antes de um F5 não pode se perder na janela do throttle. (O unmount/troca de

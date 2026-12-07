@@ -36,6 +36,7 @@ import type { OrganizerWorkspace, ZappyOpenerWorkspace } from '../../blockly/con
 import { installCornerSpacer, showBlocksFromTop } from '../../blockly/cornerSpacer'
 import type { DeferredTailLoad } from '../../blockly/deferredTail'
 import { blocklyPortalsInside } from '../../blockly/dialogPortals'
+import { EXTENSION_DATA_CHANGE_EVENT } from '../../blockly/extensionWorkspaceData'
 import {
   attachAnimationNameWatcher,
   refreshAnimationNames,
@@ -72,6 +73,7 @@ import {
 import { projectBlockTypes } from '../../core/projectDocument'
 import { useCrossHighlight } from '../../hooks/useCrossHighlight'
 import { useHostAppearanceRevision } from '../../hooks/useHostAppearanceRevision'
+import { applyCenaStageRequestToWorkspace } from '../../official-extensions/cena-viva/stageWorkspace'
 import { blockGenerationInput } from '../../state/blockGenerationInput'
 import { getDisplayedSourceMap, primeCanonicalSourceMap } from '../../state/canonicalSourceMap'
 import { cssSourceCompatible } from '../../state/cssSourceCompatibility'
@@ -921,6 +923,14 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
     }
   }, [workspace])
 
+  // Cena Viva: o palco pede o que é do projeto (a casa de um personagem, o escolhido, a cena do
+  // começo). A prévia já conferiu o pedido; aqui ele vira dado do palco no workspace.
+  const cenaStageRequest = useUIStore((s) => s.cenaStageRequest)
+  useEffect(() => {
+    if (workspace && cenaStageRequest)
+      applyCenaStageRequestToWorkspace(workspace, cenaStageRequest.request)
+  }, [workspace, cenaStageRequest])
+
   // Pilhas executáveis fora das Áreas do projeto são preservadas como rascunho,
   // mas precisam ficar inequivocamente diferentes do código que entra no preview.
   useEffect(() => {
@@ -1013,6 +1023,7 @@ export function BlocklyPanel({ className, onWorkspaceReady }: BlocklyPanelProps)
       }
       if (isApplyingStateRef.current || loadPendingRef.current || event.isUiEvent) return
       if (
+        event.type !== EXTENSION_DATA_CHANGE_EVENT &&
         event.type !== Blockly.Events.BLOCK_CREATE &&
         event.type !== Blockly.Events.BLOCK_DELETE &&
         event.type !== Blockly.Events.BLOCK_CHANGE &&

@@ -104,6 +104,12 @@ export interface AssetsPanelProps {
    * `captureAndStoreProjectThumb`; injetável só para os testes (o happy-dom não tem canvas).
    */
   captureThumb?: (project: Project) => Promise<boolean>
+  /**
+   * Alguém de fora pediu "Trazer do Pinta" (o + do palco da Cena Viva): a janela abre o diálogo
+   * do Pinta e avisa que atendeu (`onPintaImportHandled`).
+   */
+  pintaImportPending?: boolean
+  onPintaImportHandled?: () => void
 }
 
 const EMPTY_ASSETS: ProjectAsset[] = []
@@ -148,6 +154,8 @@ export function AssetsPanel({
   tab = 'images',
   onTabChange = () => {},
   captureThumb,
+  pintaImportPending = false,
+  onPintaImportHandled,
 }: AssetsPanelProps): JSX.Element {
   const runtimeCapture = useStudioRuntimeCapture()
   const environment = useStudioRuntimeEnvironment()
@@ -276,6 +284,13 @@ export function AssetsPanel({
   // "✏️ editar desenho" de "No projeto" sem esperar o próximo focus).
   const pintaLibrary = useStudioPintaLibrary()
   const [pintaOpen, setPintaOpen] = useState(false)
+  // O pedido de fora (o + do palco) abre o diálogo uma vez e é limpo. Sem o Pinta ligado (aula,
+  // admin), a janela fica nas imagens e o pedido também é limpo.
+  useEffect(() => {
+    if (!open || !pintaImportPending) return
+    if (pintaLibrary) setPintaOpen(true)
+    onPintaImportHandled?.()
+  }, [open, pintaImportPending, pintaLibrary, onPintaImportHandled])
   const [pintaTarget, setPintaTarget] = useState<ProjectAsset | undefined>()
   // "Trazer do Molda" (modelos .glb, texturas .png, céus .hdr): mesma mecânica, outra
   // galeria. O import também grava na biblioteca pessoal (com `kind`), então a
