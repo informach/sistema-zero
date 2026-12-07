@@ -242,3 +242,24 @@ test('v6 (07/12/2026): ambíguo da criança e registro da equipe não travam; av
       qualifyAdultRemovalPeerDestination({ ...v6, retained: { ...v6.retained, [key]: 1 } }),
     ).toEqual({ state: 'review_required', reason: 'unresolved_data' })
 })
+
+test('hub v4 (07/12/2026): moderação e antigos sem classificação não travam; conteúdo do adulto e conflito travam', () => {
+  const v4 = { ...receipt('hub'), policy: 'hub-adult-namespace-v4' }
+  expect(
+    qualifyAdultRemovalPeerDestination({
+      ...v4,
+      retained: {
+        ...v4.retained,
+        native_reports: 2,
+        general_moderation_decisions: 1,
+        general_moderation_outbox: 1,
+        ambiguous_threads: 3,
+        ambiguous_reactions: 4,
+      },
+    }),
+  ).toEqual({ state: 'qualified' })
+  for (const key of ['native_threads', 'native_attachments', 'hub_subject_binding_conflicts'])
+    expect(
+      qualifyAdultRemovalPeerDestination({ ...v4, retained: { ...v4.retained, [key]: 1 } }),
+    ).toEqual({ state: 'review_required', reason: 'unresolved_data' })
+})

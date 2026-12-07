@@ -28,6 +28,14 @@ os recibos dos pares `members` e `hub` têm zero em todas as categorias `require
   de UUID igual não trava mais). Continuam travando: `teacher_threads` e
   `conversation_history_unqualified` (recados antigos não importados).
 
+- Hub v4 (decisão da direção, 07/12/2026, `adult-removal-native-erasure.ts`): os tópicos do adulto
+  saem, ou ficam no lugar como "Conteúdo removido" (sem texto, sem capa, autor
+  `00000000-0000-0000-0000-000000000000`) quando outra pessoa respondeu; o mesmo nos comentários com
+  resposta; os jogos publicados saem com os arquivos na fila; os anexos saem com a chave exata na
+  fila `attachment_object_cleanups`; as reservas são aposentadas (só as do autor adulto). Denúncias,
+  recursos e moderação ficam como `staff_record`; os antigos sem classificação, como
+  `ambiguous_preserved`. O conflito de vínculo continua travando.
+
 ## Grupo (a): já zero para um responsável comum
 
 - `learning_conversations`: apagadas (`conversation-adult-erasure.repository.ts`). Ressalvas: a
@@ -39,11 +47,7 @@ os recibos dos pares `members` e `hub` têm zero em todas as categorias `require
 
 ## Grupo (b): dado só do adulto, ainda retido (falta apagar)
 
-- Hub: `native_threads`, `native_comments`, `native_attachments` e
-  `native_publication_reservations`, só contados (`adult-removal-native-inventory.ts`); os antigos
-  sem classificação `ambiguous_reactions`, `ambiguous_read_state`, `ambiguous_mutes_bans`,
-  `ambiguous_threads`, `ambiguous_comments` e `ambiguous_moderation_seen` (resíduo da tabela antiga
-  `moderation_seen`).
+- (Hub: resolvido na v4, acima.)
 
 ## Grupo (c): envolve criança ou outra pessoa (precisa de destino próprio)
 

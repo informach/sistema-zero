@@ -142,6 +142,27 @@ const MEMBERS_V6_DISPOSITIONS = {
   creation_history_unclassified_decisions: 'staff_record',
 } as const
 
+/**
+ * Hub v4 (decisão da direção, 07/12/2026): o conteúdo do adulto (tópicos, comentários, anexos e
+ * reservas) sai ou fica no lugar sem texto e sem autor; as denúncias, os recursos e a moderação
+ * ficam como registro da equipe; os registros antigos sem classificação (podem ser da criança de
+ * UUID igual) ficam guardados sem travar. O conflito de vínculo continua pedindo revisão.
+ */
+const HUB_V4_DISPOSITIONS = {
+  ...ADULT_REMOVAL_RETENTION_POLICIES.hub.dispositions,
+  ambiguous_reactions: 'ambiguous_preserved',
+  ambiguous_read_state: 'ambiguous_preserved',
+  ambiguous_mutes_bans: 'ambiguous_preserved',
+  ambiguous_threads: 'ambiguous_preserved',
+  ambiguous_comments: 'ambiguous_preserved',
+  ambiguous_moderation_seen: 'ambiguous_preserved',
+  native_reports: 'staff_record',
+  native_appeals: 'staff_record',
+  general_moderation_decisions: 'staff_record',
+  general_moderation_outbox: 'staff_record',
+  general_moderation_legacy_decisions: 'staff_record',
+} as const
+
 export function qualifyAdultRemovalPeerDestination(input: AdultRemovalPeerReceipt):
   | Readonly<{ state: 'qualified' }>
   | Readonly<{
@@ -163,7 +184,7 @@ export function qualifyAdultRemovalPeerDestination(input: AdultRemovalPeerReceip
           // apagadas pelo apagamento do sujeito, e a contagem retida delas fica em zero.
           { policy: 'members-adult-namespace-v6', dispositions: MEMBERS_V6_DISPOSITIONS },
         ]
-      : []),
+      : [{ policy: 'hub-adult-namespace-v4', dispositions: HUB_V4_DISPOSITIONS }]),
   ].find((policy) => policy.policy === receipt.policy)
   if (!policy) return { state: 'review_required', reason: 'unknown_policy' }
   if (
