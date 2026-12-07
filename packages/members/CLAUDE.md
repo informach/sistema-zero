@@ -676,9 +676,13 @@ Plano: `docs/propostas/sistema-zero-familia-2026-12-03/exclusao-da-crianca-plano
   - Ele sobrescreve o MESMO endereço com a lápide (`fencePrivateKey`, comum com a demonstração),
     nunca apaga.
 - **Pendente:**
-  - F2b: a remoção de conta ou perfil ainda não apaga tentativas (nem SQL nem R2). Hoje nenhum
-    fluxo apaga `activity_attempts`.
-  - F2c: limpeza dos objetos v1 (`activity-attempts/<dono>/...`).
+  - F2b: a exclusão da criança (par Members, política `members-learner-v4`) já apaga as tentativas
+    e põe os endereços v2 na fila (`retireOwner`). A exclusão da conta adulta ainda não apaga as
+    tentativas da própria conta.
+  - F2c: limpeza dos objetos v1 (`activity-attempts/<dono>/...`), que a fila não cobre: o CHECK
+    `attempt_object_key_ck` só aceita o endereço v2. Os v1 das revisões de uma criança excluída
+    ficam no R2. Precisa de migration (fila própria ou CHECK mais largo), depois da numeração do
+    V1 da Escola (members 0291).
 
 ## Projeto de casa na oficina (proposta Família, Etapa 4, item 10, 06/12/2026)
 
