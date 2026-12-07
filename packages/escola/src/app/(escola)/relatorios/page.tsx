@@ -1,5 +1,5 @@
-import { RelatoriosView, type ReportTab } from '@/components/screens/relatorios-screen'
-import { defaultPeriod } from '@/lib/school-report'
+import { RelatoriosView, SOCIO_FILTER } from '@/components/screens/relatorios-screen'
+import { defaultPeriod, reportPeriods } from '@/lib/school-report'
 import { requireEscolaSection } from '@/server/escola'
 import { loadSchoolReport, readPeriod } from '@/server/report'
 import { currentYear, readClasses, readYears } from '@/server/school-reads'
@@ -9,19 +9,20 @@ import { isUuid } from '@/server/space-bff'
 export const dynamic = 'force-dynamic'
 export const metadata = { title: 'Relatórios' }
 
-type Search = Record<'turma' | 'de' | 'ate' | 'aba', string | string[] | undefined>
-const TABS: readonly ReportTab[] = ['uso', 'habilidades']
+type Search = Record<'turma' | 'de' | 'ate' | 'componente', string | string[] | undefined>
 
-/** G12 Relatórios (gestão e coordenação): a turma e o período no endereço. */
+/**
+ * G12 Relatórios (gestão e coordenação): a turma, o período e o filtro das habilidades
+ * (`?componente=`, um componente da BNCC ou `socioemocionais`) no endereço.
+ */
 export default async function RelatoriosPage({ searchParams }: { searchParams: Promise<Search> }) {
   const access = await requireEscolaSection('relatorios')
   if (!access) return null
   const id = access.link.institutionId
   const params = await searchParams
   const text = (v: string | string[] | undefined) => (typeof v === 'string' ? v : null)
-  const tab = (TABS as readonly string[]).includes(text(params.aba) ?? '')
-    ? (text(params.aba) as ReportTab)
-    : 'bncc'
+  const asked = text(params.componente)
+  const filter = asked && (asked === SOCIO_FILTER || /^[\p{L} ]{1,40}$/u.test(asked)) ? asked : null
   const years = await readYears(id)
   const year = years.ok ? currentYear(years.data.years) : null
   const classes = year ? await readClasses(id, year.id) : null
@@ -32,12 +33,12 @@ export default async function RelatoriosPage({ searchParams }: { searchParams: P
       : classes?.ok
         ? classes.data.classes
             .filter((c) => c.status === 'ativa')
-            .map((c) => ({ id: c.id, name: c.name }))
+            .map((c) => ({ id: c.id, name: c.name, ageBand: c.ageBand }))
         : null
-  const asked = text(params.turma)
+  const turma = text(params.turma)
   const classId =
-    list && isUuid(asked) && list.some((c) => c.id === asked.toLowerCase())
-      ? asked.toLowerCase()
+    list && isUuid(turma) && list.some((c) => c.id === turma.toLowerCase())
+      ? turma.toLowerCase()
       : (list?.[0]?.id ?? null)
   const period =
     readPeriod(text(params.de), text(params.ate)) ??
@@ -51,7 +52,8 @@ export default async function RelatoriosPage({ searchParams }: { searchParams: P
         classes: list,
         classId,
         ...period,
-        tab,
+        filter,
+        periods: year ? reportPeriods(new Date(), year.startsOn) : null,
         report: read?.ok ? read.report : null,
         error:
           read && !read.ok

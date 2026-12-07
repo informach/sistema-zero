@@ -946,6 +946,16 @@
     border: 2px dashed var(--sz-escola-cta-step);
     background: var(--sz-escola-cta-surface);
   }
+  /* "Outro período" do relatório (U3): o formulário das datas recolhido. */
+  .escola-more > summary {
+    cursor: pointer;
+    font-weight: 800;
+    color: var(--sz-escola-action-step);
+    width: fit-content;
+  }
+  .escola-more[open] > summary {
+    margin-bottom: 12px;
+  }
   /* O ranking do mês da turma (trilhas por faixa, U3: prancha GE-Turma): uma linha por aluno, com a
      posição, a inicial, o apelido e o nome do cadastro, e o XP; linhas alternadas no fundo da página. */
   .escola-ranking {

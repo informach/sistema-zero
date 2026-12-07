@@ -1,5 +1,5 @@
 /* Gerado por packages/ui/scripts/lesson-theme.mjs. Não editar.
- * Fontes SHA-256: 6a12e50c440460ced072fc8abc19ebce11da8eb886af118920016bc1956c7f5b
+ * Fontes SHA-256: 7c5e4dda80997e6261a6047dcadf577a6db02a03a367e1b6dc1ec4989c76cb3a
  */
 @import "tailwindcss";
 /* A4: a aula da professora (Jornada do professor e trilhas da formação) usa as peças de aula do
@@ -949,6 +949,16 @@
   :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-challenge {
     border: 2px dashed var(--sz-escola-cta-step);
     background: var(--sz-escola-cta-surface);
+  }
+  /* "Outro período" do relatório (U3): o formulário das datas recolhido. */
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-more > summary {
+    cursor: pointer;
+    font-weight: 800;
+    color: var(--sz-escola-action-step);
+    width: fit-content;
+  }
+  :where(body:not(:has(.sz-lesson-ui)), .sz-community-chrome) .escola-more[open] > summary {
+    margin-bottom: 12px;
   }
   /* O ranking do mês da turma (trilhas por faixa, U3: prancha GE-Turma): uma linha por aluno, com a
      posição, a inicial, o apelido e o nome do cadastro, e o XP; linhas alternadas no fundo da página. */
