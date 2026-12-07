@@ -4,7 +4,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/re
 import { ChildLimits } from '../src/app/(app)/minha-familia/_components/child-limits'
 
 // Famílias e Escolas, lote 3: a chave dos pais que esconde a sequência de dias. A tela da criança
-// (o fogo escondido, a comemoração e o aviso de que os responsáveis acompanham) continua no Kids
+// (o fogo escondido e a comemoração) continua no Kids
 // (`packages/community-kids/tests/parent-streak.test.tsx`).
 
 const originalFetch = globalThis.fetch
@@ -33,7 +33,6 @@ describe('aba Limites: dias seguidos', () => {
     })
     expect((chave as HTMLInputElement).checked).toBe(true)
     expect(document.body.textContent).toContain('Falhar um dia não tira nada')
-    expect(document.body.textContent).toContain('Gabriel sabe que você acompanha')
     fireEvent.click(chave)
     await waitFor(() => expect(calls.some((call) => call.init?.method === 'PUT')).toBe(true))
     const put = calls.find((call) => call.init?.method === 'PUT')
