@@ -22,7 +22,6 @@ import type { EntitlementRepository } from '../../domain/ports/entitlement-repos
 import type { LearningCourseCollectionReader } from '../../domain/ports/learning-course-collection-reader.port'
 import { computeProgress, resolveContinueLesson } from '../../domain/progress/progress'
 import type { AdultJourneyService } from '../adult-journey/adult-journey.service'
-import { journeyLockViews } from '../journey-course-locking/journey-course-locking'
 import type { KidsJourneyQueryService } from '../kids-journey/kids-journey-query.service'
 import { lockedLessonSetForCourse } from '../lesson-locking/lesson-locking'
 import {
@@ -213,8 +212,7 @@ export class LearnerCoursesService {
     else if (!parents && context.kind === 'adult_account')
       journey = await this.deps.adultJourney.courseState(context.accountId, courseIds)
     assertCurrent()
-    const locks = journeyLockViews(courses, journey?.locks ?? null),
-      clipped = LearningStorageContextSchema.parse({
+    const clipped = LearningStorageContextSchema.parse({
         ...context,
         executionWindow: {
           checkedAt: window.started.toISOString(),
@@ -243,8 +241,6 @@ export class LearnerCoursesService {
                   independentCourseAccessReason(slug, active, new Date(assertCurrent())),
                 )
                 .find(Boolean) ?? null),
-        careerLock =
-          parents || direct || recorded?.teamAccess ? { locked: false } : locks.get(course.id),
         complete = new Set(state.completedLessonIds),
         ordered = state.modules.flatMap((module) => module.lessons.map((lesson) => lesson.id)),
         locked = lockedLessonSetForCourse(course, ordered, complete, false)
@@ -263,7 +259,8 @@ export class LearnerCoursesService {
           },
           computeProgress(state.completedLessons, state.totalLessons),
           resume,
-          careerLock,
+          // Trilhas por faixa (T7): nenhum curso é travado pela posição na Jornada.
+          { locked: false },
           facts.milestones.get(course.id),
         ),
         accessReason: recorded?.teamAccess ? 'staff' : (direct ?? 'journey'),
@@ -271,7 +268,7 @@ export class LearnerCoursesService {
           ? { curriculum: journey.courseContexts.get(course.id) }
           : {}),
       })
-      recorded?.observe(course.id, !!direct || !careerLock?.locked)
+      recorded?.observe(course.id, true)
     }
     if (recorded) await recorded.verify(selected)
     else {

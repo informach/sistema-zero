@@ -16,7 +16,6 @@ import type { ProgressRepository } from '../../domain/ports/progress-repository.
 import type { VideoPositionRepository } from '../../domain/ports/video-position-repository.port'
 import { computeProgress, resolveContinueLesson } from '../../domain/progress/progress'
 import type { AdultJourneyService } from '../adult-journey/adult-journey.service'
-import { journeyLockViews } from '../journey-course-locking/journey-course-locking'
 import type { KidsJourneyQueryService } from '../kids-journey/kids-journey-query.service'
 import { lockedLessonSetForCourse } from '../lesson-locking/lesson-locking'
 import { type MyCourseView, toMyCourseView } from '../mappers/views'
@@ -122,7 +121,6 @@ export class ListMyCoursesService {
       (audience === 'kids' && privileged && !parents
         ? await this.gamification.listCourseMilestones(userId, audience)
         : new Map())
-    const journeyLocks = journeyLockViews(courses, journeyState?.locks ?? null)
 
     // Contagens em LOTE (3 queries) em vez de 3 por curso (evita N+1). Numerador
     // e denominador sobre o MESMO conjunto (aulas publicadas) — sem inflar.
@@ -209,7 +207,8 @@ export class ListMyCoursesService {
           entitlement,
           progress,
           continueLessonId,
-          directAccess ? { locked: false } : journeyLocks.get(course.id),
+          // Trilhas por faixa (T7): nenhum curso é travado pela posição na Jornada.
+          { locked: false },
           milestones.get(course.id),
         ),
         curriculum: journeyState?.courseContexts.get(course.id),

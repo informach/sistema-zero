@@ -1,10 +1,6 @@
 import { isParentsCourse } from '@sistemazero/core/course/learner'
 import { type Course, isCourseAccessible } from '../../domain/course/course'
-import {
-  CourseJourneyLockedError,
-  CourseNotFoundError,
-  LiveLessonClosedError,
-} from '../../domain/course/course.errors'
+import { CourseNotFoundError, LiveLessonClosedError } from '../../domain/course/course.errors'
 import { type CourseSession, courseServesSession } from '../../domain/course/course-distribution'
 import { EntitlementAggregate } from '../../domain/entitlement/entitlement.aggregate'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
@@ -200,13 +196,7 @@ export class CheckAccessService {
               throw error
             })
         : await this.adultJourney?.courseState(userId, [course.id])
-    const lock = state?.locks.get(course.id)
-    if (!directAccess && lock?.locked && lock.reason)
-      throw new CourseJourneyLockedError(
-        lock.reason,
-        lock.requiredLevel,
-        state?.courseContexts.get(course.id),
-      )
+    // Trilhas por faixa (T7): a posição na Jornada não trava mais o curso.
     return {
       course,
       entitlement,
@@ -284,10 +274,8 @@ export class CheckAccessService {
     const state = await this.adultJourney?.courseState(userId, ids)
     // O curso que o currículo adulto cita: a cópia antes da conversão, o canônico depois.
     const key = via && !state?.courseContexts.has(course.id) ? via.id : course.id
-    const lock = state?.locks.get(key)
     const curriculum = state?.courseContexts.get(key)
-    if (!directAccess && lock?.locked && lock.reason)
-      throw new CourseJourneyLockedError(lock.reason, lock.requiredLevel, curriculum)
+    // Trilhas por faixa (T7): a posição na Jornada não trava mais o curso.
     return { course, entitlement, curriculum, accessReason: directAccess ?? 'journey' }
   }
 

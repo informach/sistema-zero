@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/members
 
+## O fim da trava da Jornada no acesso (07/12/2026, trilhas por faixa, lote T7a)
+
+- A posição na Jornada não trava mais nenhum curso: saíram o `CourseJourneyLockedError` (423
+  `COURSE_CAREER_LOCKED`), o `journeyLockViews` (`application/journey-course-locking/`) e as
+  conferências de trava em `check-access.service.ts` (Kids, adulto e Jornada compartilhada) e em
+  `learner-legacy-recorded-access.service.ts`. O acesso segue a matrícula, a chave-mestra, a compra e
+  a licença de sempre; o `courseState` ainda é lido para o currículo (`curriculum`) até o T8.
+- ⚠️ `careerLock` continua nas vistas (`CatalogCourseView`, `MyCourseView`, sempre `{ locked: false
+  }`), OBSOLETO: as telas do Kids e do Família ainda o leem; elas param nos lotes U1/U2 e o campo sai
+  no lote final. Os filtros por `careerLock` nas missões e na busca do Zappy saíram.
+
 ## As trilhas por faixa: modelo e autoria (07/12/2026, trilhas por faixa, lote T6a, migration 0293)
 
 - **Modelo:** `editorial_tracks` ganhou `area_slug`, `age_band` (nula = livre, "para todas as

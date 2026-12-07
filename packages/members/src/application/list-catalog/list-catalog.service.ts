@@ -13,7 +13,6 @@ import type { CourseRepository } from '../../domain/ports/course-repository.port
 import type { EntitlementRepository } from '../../domain/ports/entitlement-repository.port'
 import type { GamificationRepository } from '../../domain/ports/gamification-repository.port'
 import type { AdultJourneyService } from '../adult-journey/adult-journey.service'
-import { journeyLockViews } from '../journey-course-locking/journey-course-locking'
 import type { KidsJourneyQueryService } from '../kids-journey/kids-journey-query.service'
 import { type CatalogCourseView, toCatalogCourseView } from '../mappers/views'
 
@@ -87,7 +86,6 @@ export class ListCatalogService {
       if (e.accessType === 'course' && e.courseRef) owned.add(e.courseRef)
     }
 
-    const journeyLocks = journeyLockViews(published, journeyState?.locks ?? null)
     // O cartão do curso para pais diz quantas aulas o curso tem (uma consulta para todos).
     const lessonCounts = parents
       ? await this.courses.countPublishedLessonsByCourseIds(published.map((course) => course.id))
@@ -109,9 +107,9 @@ export class ListCatalogService {
       const hasAccess = shared
         ? privileged || adultSharedJourneyEntitlement(course.slug, active, reading) !== null
         : hasMaster || owned.has(course.slug)
-      const lock = directAccess ? { locked: false } : journeyLocks.get(course.id)
+      // Trilhas por faixa (T7): nenhum curso é travado pela posição na Jornada.
       return {
-        ...toCatalogCourseView(course, hasAccess, lock, milestones.get(course.id)),
+        ...toCatalogCourseView(course, hasAccess, { locked: false }, milestones.get(course.id)),
         curriculum: journeyState?.courseContexts.get(course.id),
         accessReason: privileged ? ('staff' as const) : (directAccess ?? ('journey' as const)),
       }

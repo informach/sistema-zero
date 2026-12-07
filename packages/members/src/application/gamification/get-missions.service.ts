@@ -72,9 +72,9 @@ export class GetMissionsService {
       freeCreation,
       communityAvailable,
       repo: this.repo,
-      courseSlugs: (await this.listMyCourses.execute(userId, privileged, audience, accountId))
-        .filter((course) => !course.careerLock.locked)
-        .map((course) => course.courseSlug),
+      courseSlugs: (await this.listMyCourses.execute(userId, privileged, audience, accountId)).map(
+        (course) => course.courseSlug,
+      ),
     })
   }
 }

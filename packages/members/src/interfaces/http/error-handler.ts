@@ -31,11 +31,7 @@ import {
   CenarioInvalidoError,
   CenarioRegioesDesligadasError,
 } from '../../domain/cenarios/cenarios.errors'
-import {
-  CourseJourneyLockedError,
-  CourseMovedError,
-  QuizCooldownError,
-} from '../../domain/course/course.errors'
+import { CourseMovedError, QuizCooldownError } from '../../domain/course/course.errors'
 import {
   CreationClientOutdatedError,
   CreationPartMissingError,
@@ -322,20 +318,6 @@ export function buildErrorResponse(input: {
         moved: {
           courseSlug: error.courseSlug,
           ...(error.lessonId ? { lessonId: error.lessonId } : {}),
-        },
-      },
-    }
-  }
-
-  if (error instanceof CourseJourneyLockedError) {
-    return {
-      status: 423,
-      body: {
-        ...envelope(error.code, error.message),
-        careerLock: {
-          reason: error.reason,
-          ...(error.requiredLevel ? { requiredLevel: error.requiredLevel } : {}),
-          ...(error.curriculum ? { curriculum: error.curriculum } : {}),
         },
       },
     }

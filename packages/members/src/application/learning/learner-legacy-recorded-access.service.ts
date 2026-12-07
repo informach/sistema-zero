@@ -5,7 +5,6 @@ import {
   LearningStorageContextSchema,
 } from '@sistemazero/core/learning-identity'
 import { type Course, isCourseAccessible } from '../../domain/course/course'
-import { CourseJourneyLockedError } from '../../domain/course/course.errors'
 import { EntitlementAggregate } from '../../domain/entitlement/entitlement.aggregate'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import { independentCourseAccessReason } from '../../domain/entitlement/independent-course-access'
@@ -255,14 +254,8 @@ export class LearnerLegacyRecordedAccessService {
         [course.id],
       )
       assertCurrent()
+      // Trilhas por faixa (T7): a posição na Jornada não trava mais o curso.
       const direct = license.independent
-      const lock = state.locks.get(course.id)
-      if (!direct && lock?.locked && lock.reason)
-        throw new CourseJourneyLockedError(
-          lock.reason,
-          lock.requiredLevel,
-          state.courseContexts.get(course.id),
-        )
       const latest = await this.deps.courses.findCourseById(course.id)
       assertCurrent()
       if (!latest || latest.version !== course.version) throw new LearningIdentityUnavailableError()
@@ -311,8 +304,7 @@ export class LearnerLegacyRecordedAccessService {
       state = await this.deps.journey.courseState(
         { userId: profileId, accountId: expected.identity.creatorAccountSnapshotId },
         [course.id],
-      ),
-      lock = state.locks.get(course.id)
+      )
     assertCurrent()
     const latest = await this.deps.entitlements.findById(source.id),
       catalogue = await this.deps.courses.findCourseById(course.id)
@@ -332,14 +324,6 @@ export class LearnerLegacyRecordedAccessService {
       !latest.isActiveAt(new Date(assertCurrent()))
     )
       return denied()
-    if (!direct && lock?.locked && lock.reason) {
-      this.deps.shadow.observeRecordedCourse(profileId, course.id, false, action)
-      throw new CourseJourneyLockedError(
-        lock.reason,
-        lock.requiredLevel,
-        state.courseContexts.get(course.id),
-      )
-    }
     const checkedAt = current.started.toISOString(),
       validUntil = new Date(deadline).toISOString()
     this.deps.shadow.observeRecordedCourse(profileId, course.id, true, action)

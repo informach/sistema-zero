@@ -139,16 +139,13 @@ describe('adulto no curso canônico da Jornada (J4c)', () => {
     expect(after.course.id).toBe(canonical.id)
   })
 
-  test('J7: a trava da Jornada adulta é lida pelo curso que o currículo cita', async () => {
-    // Antes da conversão o currículo cita a cópia: a trava dela vale.
-    const lockedCopy = await service([copy.slug], { lockedIds: [copy.id], citedIds: [copy.id] })
-      .access.requireById(accountId, canonical.id, false, accountId, 'course', familyAdult)
-      .then(
-        () => null,
-        (reason: unknown) => reason,
-      )
-    expect(lockedCopy).not.toBeNull()
-    // Depois, o currículo cita o canônico: a trava antiga da cópia não vale mais.
+  test('J7 com trilhas por faixa (T7): a posição na Jornada adulta não trava mais o curso', async () => {
+    // Antes da conversão o currículo cita a cópia; a trava dela não fecha mais o curso.
+    const viaCopy = await service([copy.slug], {
+      lockedIds: [copy.id],
+      citedIds: [copy.id],
+    }).access.requireById(accountId, canonical.id, false, accountId, 'course', familyAdult)
+    expect(viaCopy.course.id).toBe(canonical.id)
     const canonicalOpen = await service([copy.slug], {
       lockedIds: [copy.id],
       citedIds: [canonical.id],

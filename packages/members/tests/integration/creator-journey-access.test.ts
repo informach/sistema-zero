@@ -121,14 +121,18 @@ test('a newly seeded mission cannot publish only its 2D half; all planned lesson
 })
 
 for (const audience of ['kids', 'adult'] as const) {
-  test(`${audience}: subscription gates extra until both bases; catalog and detail agree`, async () => {
+  test(`${audience}: trilhas por faixa (T7): a assinatura abre o extra sem esperar as bases; catálogo e detalhe concordam`, async () => {
     const ctx = setup(audience)
     ;(audience === 'kids' ? grantAllKidsCourses : grantAllCourses)(ctx.entitlements, {
       userId: ctx.accountId,
     })
-    let response = await ctx.request(`courses/${ctx.extra.slug}`)
-    expect(response.status).toBe(423)
-    expect((await response.json()).careerLock.curriculum.role).toBe('extra')
+    const response = await ctx.request(`courses/${ctx.extra.slug}`)
+    expect(response.status).toBe(200)
+    expect(await response.json()).toMatchObject({
+      curriculum: { role: 'extra' },
+      accessReason: 'journey',
+      careerLock: { locked: false },
+    })
     const catalog = await (await ctx.request('catalog')).json()
     expect(
       catalog.courses.find(
@@ -136,29 +140,19 @@ for (const audience of ['kids', 'adult'] as const) {
       ),
     ).toMatchObject({
       hasAccess: true,
-      careerLock: { locked: true },
-      curriculum: { role: 'extra', level: 'noob' },
-    })
-    ctx.complete(ctx.base.courseId)
-    expect((await ctx.request(`courses/${ctx.extra.slug}`)).status).toBe(423)
-    ctx.complete(ctx.spatial.courseId)
-    response = await ctx.request(`courses/${ctx.extra.slug}`)
-    expect(response.status).toBe(200)
-    expect(await response.json()).toMatchObject({
-      curriculum: { role: 'extra' },
-      accessReason: 'journey',
       careerLock: { locked: false },
+      curriculum: { role: 'extra', level: 'noob' },
     })
   })
 
-  test(`${audience}: active specific grant opens Cadê with and without master, subscription-specific does not`, async () => {
+  test(`${audience}: a compra do curso abre o Cadê com e sem chave-mestra; a da assinatura também (sem trava)`, async () => {
     const ctx = setup(audience)
     grantLifetime(ctx.entitlements, {
       userId: ctx.accountId,
       courseRef: ctx.extra.slug,
       subscriptionId: randomUUID(),
     })
-    expect((await ctx.request(`courses/${ctx.extra.slug}`)).status).toBe(423)
+    expect((await ctx.request(`courses/${ctx.extra.slug}`)).status).toBe(200)
     grantLifetime(ctx.entitlements, {
       userId: ctx.accountId,
       courseRef: ctx.extra.slug,

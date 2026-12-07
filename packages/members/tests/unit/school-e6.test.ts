@@ -8,7 +8,6 @@ import {
 } from '../../src/application/parent-controls/parent-controls.service'
 import { SchoolZappyService } from '../../src/application/school-access/school-zappy.service'
 import type { Course } from '../../src/domain/course/course'
-import { CourseJourneyLockedError } from '../../src/domain/course/course.errors'
 import type { CourseSession } from '../../src/domain/course/course-distribution'
 import { AccessDeniedError } from '../../src/domain/entitlement/entitlement.errors'
 import {
@@ -332,12 +331,10 @@ describe('a Jornada do professor no app Escola (fonte institution_link)', () => 
     const opened = await open(licenses([copy], false))
     expect(opened.entitlement.toSnapshot().sourceId).toBe('school-staff')
     expect(states.at(-1)).toEqual([copy.id, canonical.id])
-    expect(
-      await open(licenses([copy], false, [copy.id])).then(
-        () => null,
-        (reason: unknown) => reason,
-      ),
-    ).toBeInstanceOf(CourseJourneyLockedError)
+    // Trilhas por faixa (T7): a posição na Jornada não trava mais o curso.
+    expect((await open(licenses([copy], false, [copy.id]))).entitlement.toSnapshot().sourceId).toBe(
+      'school-staff',
+    )
     // Depois da conversão: o canônico, mesmo sem cópia.
     await open(licenses([], true))
     expect(states.at(-1)).toEqual([canonical.id])

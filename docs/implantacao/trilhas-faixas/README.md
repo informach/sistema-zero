@@ -35,7 +35,7 @@ fast-forward, sem push.
 | T3 | Institutions: faixa e ranking na turma, leitura S2S da faixa da turma, uma matrícula ativa | feito |
 | T4 | Members: faixa efetiva e retrato da faixa | feito |
 | T5 | Members: áreas, configurações das faixas e marcações de cursos e atividades | feito |
-| T6 | Members: trilhas (itens, desafio, visibilidade, trilha livre da Jornada) | |
+| T6 | Members: trilhas (itens, desafio, visibilidade, trilha livre da Jornada) | feito |
 | T7 | Members: fim da Jornada no acesso e na premiação | |
 | T8 | Ferramentas por faixa (política, contrato `tools`, consumidores, Pinta essencial) | |
 | T9 | Arquipélago sem a Jornada | |
@@ -156,4 +156,10 @@ fast-forward, sem push.
   mostra trilhas das faixas das crianças; o patch confere só o que mudou; trilha seguinte arquivada
   é recusada; atividade só em trilha do Kids e "no ar" pela régua do catálogo; a faixa do curso não
   muda se ele está numa trilha do Kids de outra faixa; mensagens sempre em português.
+
+### T7a · Members: a Jornada não trava mais o acesso (07/12)
+- Nenhum curso fica travado pela posição na Jornada (catálogo, meus cursos, abrir o curso, cursos
+  gravados pela licença do perfil, missões e busca do Zappy). O 423 da trava saiu.
+- **Decisão (expandir e contrair):** `careerLock` segue nas respostas, sempre destravado, até as telas
+  pararem de lê-lo (U1/U2); sai no lote final.
 
