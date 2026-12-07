@@ -30,7 +30,7 @@ import type { RoomSnapshot } from '../simulator/roomProtocol'
 import { simulatorControls } from '../simulator/rulesControls'
 import type { LocalRoomConfig, PlayerSlot } from '../simulator/types'
 import { LabProblem, labAppearance, labSourceKey, labSupport } from './labInputs'
-import { captureWorldPhoto, worldCaptureScript } from './labWorldCapture'
+import { captureWorldPhoto, worldCaptureScript, worldCaptureTransform } from './labWorldCapture'
 
 export const LAB_SLOTS: readonly PlayerSlot[] = [1, 2, 3, 4]
 
@@ -305,7 +305,7 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
     const built = await documentFor(
       () => ({
         parentOrigin: deps.parentOrigin,
-        transformScript: (source) => source,
+        transformScript: worldCaptureTransform,
         trustedScripts: [worldCaptureScript(token)],
       }),
       signal,

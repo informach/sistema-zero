@@ -7,6 +7,11 @@
  * - O script prende `exportCollisionMap` do motor antes do código da criança (as funções de quem
  *   hospeda não podem ser trocadas) e abre um canal próprio com o editor: a primeira mensagem do
  *   quadro entrega a porta, e só ela vale (o código da criança roda depois e não alcança o canal).
+ * - O código da criança roda para montar o mundo, mas sem partida: na prévia individual todo
+ *   `mp.*` encerra a execução (o runtime provisório do complemento), e o mundo nunca ficaria
+ *   pronto. Por isso o código da criança entra embrulhado (`worldCaptureTransform`), com um `mp`
+ *   local que aceita as chamadas e não faz nada: não há sala, rede nem jogador. Um mundo que só se
+ *   monta com valores da partida não fica pronto, e o laboratório explica pelo prazo.
  * - Sem WebGL o mundo não abre: o script avisa na hora, em vez de esperar o prazo.
  * - A foto não é a palavra final: cada uma das quatro telas confere a foto do próprio mundo contra
  *   o mapa publicado (`world3dRuntimeBridge.ts`) e recusa um mundo diferente.
@@ -15,6 +20,13 @@ import type { World3dCollisionMapExport } from '../../world-3d/runtimeContract'
 import { LabProblem } from './labInputs'
 
 export const LAB_WORLD_CAPTURE_MESSAGE = 'sz-multiplayer-lab-world-photo'
+/** O `mp` do quadro da foto: definido pelo script confiável, passado ao código embrulhado. */
+const CAPTURE_MP = '__szLabWorldMp'
+
+/** O código da criança no quadro da foto, com o `mp` local sem partida. */
+export function worldCaptureTransform(source: string): string {
+  return `(function (mp) {\n${source}\n})(window.${CAPTURE_MP});`
+}
 
 /** O script confiável do quadro da foto (vai depois do motor e antes do código da criança). */
 export function worldCaptureScript(token: string): string {
@@ -26,6 +38,17 @@ export function worldCaptureScript(token: string): string {
   var port = channel.port1;
   var send = port.postMessage.bind(port);
   post({ type: ${JSON.stringify(LAB_WORLD_CAPTURE_MESSAGE)}, token: token }, '*', [channel.port2]);
+  // Sem partida: toda chamada é aceita e não faz nada; o jogador desta foto é o 1.
+  var quiet = function () { return undefined; };
+  var rules = new Proxy({}, { get: function () { return quiet; } });
+  var silent = new Proxy({}, {
+    get: function (_target, key) {
+      if (key === 'rules') return rules;
+      if (key === 'myPlayer') return function () { return 1; };
+      return quiet;
+    }
+  });
+  Object.defineProperty(window, ${JSON.stringify(CAPTURE_MP)}, { value: silent, writable: false, configurable: false });
   var probe = document.createElement('canvas');
   var gl = null;
   try { gl = probe.getContext('webgl2') || probe.getContext('webgl'); } catch (error) { gl = null; }

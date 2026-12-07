@@ -6,7 +6,12 @@
 import { describe, expect, test } from 'bun:test'
 import type { World3dCollisionMapExport } from '../../world-3d/runtimeContract'
 import { LabProblem } from './labInputs'
-import { captureWorldPhoto, LAB_WORLD_CAPTURE_MESSAGE, worldCaptureScript } from './labWorldCapture'
+import {
+  captureWorldPhoto,
+  LAB_WORLD_CAPTURE_MESSAGE,
+  worldCaptureScript,
+  worldCaptureTransform,
+} from './labWorldCapture'
 
 const PHOTO = { version: 1, worldSize: 120 } as unknown as World3dCollisionMapExport
 
@@ -92,5 +97,25 @@ describe('laboratório do Multiplayer: foto do mundo', () => {
     expect(script).toContain('"abc"')
     expect(script).toContain('exportCollisionMap')
     expect(() => new Function(script)).not.toThrow()
+  })
+})
+
+describe('laboratório do Multiplayer: o código da criança no quadro da foto', () => {
+  test('roda até o fim com o mp local sem partida (a prévia individual pararia no primeiro mp)', () => {
+    // O script confiável define o mp local antes de tudo (aqui, sem WebGL, ele para logo depois).
+    new Function(worldCaptureScript('t'))()
+    const scope = globalThis.window as unknown as Record<string, unknown>
+    const child = `mp.rules.configure({ mode: 'cooperative' });
+mp.rules.action({ id: 'andar' });
+window.__mundo = 'montado';
+mp.bindPlayer(window.__pessoa, mp.myPlayer());
+mp.whenStarted(function () { window.__partida = 'nunca'; });
+window.__jogador = mp.myPlayer();`
+    new Function(worldCaptureTransform(child))()
+    expect(scope.__mundo).toBe('montado')
+    expect(scope.__jogador).toBe(1)
+    expect(scope.__partida).toBeUndefined()
+    // O mp global de verdade continua como estava: o embrulho só sombreia o nome.
+    expect(Object.hasOwn(scope, 'mp')).toBe(false)
   })
 })
