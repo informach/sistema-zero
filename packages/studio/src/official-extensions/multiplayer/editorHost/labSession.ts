@@ -300,18 +300,33 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
         ...extra.filter((file) => file.language === 'html').map((file) => file.content),
       ].some((html) => typeof html === 'string' && pageRunsCodeWhileParsing(html))
     )
-      throw new LabProblem('rules', 'O projeto tem código na página (index.html).')
+      throw new LabProblem('page', 'O projeto tem código na página (index.html).')
     const token = crypto.randomUUID()
-    const built = await documentFor(
-      () => ({
-        parentOrigin: deps.parentOrigin,
-        transformScript: worldCaptureTransform,
-        trustedScripts: [worldCaptureScript(token)],
-      }),
-      signal,
-    )
-    const stored = deps.currentProject()
-    const before = stored ? labSourceKey(stored) : null
+    const keyNow = () => {
+      const stored = deps.currentProject()
+      return stored ? labSourceKey(stored) : null
+    }
+    // A fábrica grava o projeto antes de montar o documento: a foto só vale para um projeto que
+    // não mudou do começo ao fim da montagem (a gravação de edições pendentes muda a chave uma vez,
+    // e a montagem seguinte já é estável).
+    let built: Awaited<ReturnType<typeof documentFor>> | null = null
+    let before: string | null = null
+    for (let attempt = 0; attempt < 3 && !built; attempt++) {
+      const start = keyNow()
+      const candidate = await documentFor(
+        () => ({
+          parentOrigin: deps.parentOrigin,
+          transformScript: worldCaptureTransform,
+          trustedScripts: [worldCaptureScript(token)],
+        }),
+        signal,
+      )
+      if (keyNow() === start) {
+        built = candidate
+        before = start
+      }
+    }
+    if (!built) throw new LabProblem('changed')
     const photo = await captureWorldPhoto({
       document: built.document,
       token,

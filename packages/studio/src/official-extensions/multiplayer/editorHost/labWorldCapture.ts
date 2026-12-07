@@ -9,9 +9,12 @@
  *   quadro entrega a porta, e só ela vale (o código da criança roda depois e não alcança o canal).
  * - O código da criança roda para montar o mundo, mas sem partida: na prévia individual todo
  *   `mp.*` encerra a execução (o runtime provisório do complemento), e o mundo nunca ficaria
- *   pronto. Por isso o código da criança entra embrulhado (`worldCaptureTransform`), com um `mp`
- *   local que aceita as chamadas e não faz nada: não há sala, rede nem jogador. Um mundo que só se
- *   monta com valores da partida não fica pronto, e o laboratório explica pelo prazo.
+ *   pronto. Por isso o script.js da criança enxerga um `mp` local (`worldCaptureTransform`) que
+ *   aceita as chamadas e não faz nada: não há sala, rede nem jogador. O `mp` de verdade não pode
+ *   ser trocado (ele não aceita escrita nem reconfiguração), então o nome é sombreado: num módulo,
+ *   por uma constante no topo; num script clássico, por um escopo `with` que só responde `mp` (as
+ *   declarações do topo continuam globais). Um mundo que só se monta com valores da partida, ou
+ *   que chama `mp` de um arquivo JS extra, não fica pronto, e o laboratório explica pelo prazo.
  * - Sem WebGL o mundo não abre: o script avisa na hora, em vez de esperar o prazo.
  * - A foto não é a palavra final: cada uma das quatro telas confere a foto do próprio mundo contra
  *   o mapa publicado (`world3dRuntimeBridge.ts`) e recusa um mundo diferente.
@@ -20,12 +23,18 @@ import type { World3dCollisionMapExport } from '../../world-3d/runtimeContract'
 import { LabProblem } from './labInputs'
 
 export const LAB_WORLD_CAPTURE_MESSAGE = 'sz-multiplayer-lab-world-photo'
-/** O `mp` do quadro da foto: definido pelo script confiável, passado ao código embrulhado. */
+/** O `mp` do quadro da foto: definido pelo script confiável, lido pelo código sombreado. */
 const CAPTURE_MP = '__szLabWorldMp'
+/** O escopo do `with` dos scripts clássicos: só o nome `mp` existe nele. */
+const CAPTURE_SCOPE = '__szLabWorldScope'
+/** A mesma regra da prévia (`preview/bootstrap.ts`): com `import`/`export`, o script é módulo. */
+const MODULE_SCRIPT = /^\s*(?:import|export)\b/m
 
-/** O código da criança no quadro da foto, com o `mp` local sem partida. */
+/** O script.js da criança no quadro da foto, com o `mp` local sem partida. */
 export function worldCaptureTransform(source: string): string {
-  return `(function (mp) {\n${source}\n})(window.${CAPTURE_MP});`
+  // Num módulo, a constante do topo sombreia o global e as importações continuam no topo.
+  if (MODULE_SCRIPT.test(source)) return `const mp = window.${CAPTURE_MP};\n${source}`
+  return `with (window.${CAPTURE_SCOPE}) {\n${source}\n}`
 }
 
 /** O script confiável do quadro da foto (vai depois do motor e antes do código da criança). */
@@ -49,6 +58,11 @@ export function worldCaptureScript(token: string): string {
     }
   });
   Object.defineProperty(window, ${JSON.stringify(CAPTURE_MP)}, { value: silent, writable: false, configurable: false });
+  var scope = new Proxy({}, {
+    has: function (_target, key) { return key === 'mp'; },
+    get: function (_target, key) { return key === 'mp' ? silent : undefined; }
+  });
+  Object.defineProperty(window, ${JSON.stringify(CAPTURE_SCOPE)}, { value: scope, writable: false, configurable: false });
   var probe = document.createElement('canvas');
   var gl = null;
   try { gl = probe.getContext('webgl2') || probe.getContext('webgl'); } catch (error) { gl = null; }

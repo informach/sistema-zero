@@ -437,15 +437,17 @@ describe('laboratório do Multiplayer: Mundo 3D (Etapa 3.4)', () => {
   }
   let capturedToken = ''
 
-  function worldHarness(answer: unknown) {
+  function worldHarness(answer: unknown, onPhotoDocument?: (built: number) => void) {
     const photos: unknown[] = []
     const log: string[] = []
+    let photoDocuments = 0
     let inner: ReturnType<typeof harness> | null = null
     const factory: PreviewDocumentFactory = async (request) => {
       if (!request.multiplayer) {
         // O pedido da foto: o documento da prévia com o script confiável, sem partida.
         const script = request.trustedScripts[0] ?? ''
         capturedToken = /var token = "([^"]+)"/.exec(script)?.[1] ?? ''
+        onPhotoDocument?.(++photoDocuments)
         return { document: '<p>mundo</p>' }
       }
       const preparation = request.multiplayer
@@ -471,7 +473,7 @@ describe('laboratório do Multiplayer: Mundo 3D (Etapa 3.4)', () => {
       },
       'world-3d',
     )
-    return { h: inner, photos, log }
+    return { h: inner, photos, log, photoDocuments: () => photoDocuments }
   }
 
   test('a foto do mundo vem antes das telas, vai ao compilador, e o mapa vai a cada tela', async () => {
@@ -503,6 +505,103 @@ describe('laboratório do Multiplayer: Mundo 3D (Etapa 3.4)', () => {
     const h = harness({ captureFrame: undefined }, 'world-3d')
     await h.session.start()
     expect(h.session.state.problem?.code).toBe('world')
+    expect(h.mounted).toEqual([])
+  })
+})
+
+describe('laboratório do Multiplayer: Mundo 3D, achados da revisão', () => {
+  const PHOTO = { version: 1, worldSize: 120 }
+
+  function photoFrameFor(answer: unknown) {
+    return () => {
+      const frameWindow = {} as Window
+      setTimeout(() => {
+        const channel = new MessageChannel()
+        const event = new MessageEvent('message', {
+          data: { type: 'sz-multiplayer-lab-world-photo', token: latestToken },
+          ports: [channel.port2],
+        })
+        Object.defineProperty(event, 'source', { value: frameWindow })
+        window.dispatchEvent(event)
+        setTimeout(() => {
+          channel.port1.postMessage(answer)
+          setTimeout(() => channel.port1.close(), 5)
+        }, 1)
+      }, 1)
+      return { window: frameWindow, remove() {} }
+    }
+  }
+  let latestToken = ''
+
+  function photoHarness(onBuild: (built: number, h: ReturnType<typeof harness>) => void) {
+    let built = 0
+    let inner: ReturnType<typeof harness> | null = null
+    const factory: PreviewDocumentFactory = async (request) => {
+      if (!request.multiplayer) {
+        latestToken = /var token = "([^"]+)"/.exec(request.trustedScripts[0] ?? '')?.[1] ?? ''
+        if (inner) onBuild(++built, inner)
+        return { document: '<p>mundo</p>' }
+      }
+      const current = inner?.deps.currentProject()
+      if (!current) throw new Error('Sem projeto.')
+      const prepared = await request.multiplayer.prepare(
+        structuredClone(current),
+        request.multiplayer.signal,
+      )
+      return { document: '<p>jogo</p>', execution: prepared.execution }
+    }
+    inner = harness(
+      {
+        factory: () => factory,
+        captureFrame: photoFrameFor({ ok: true, map: PHOTO }),
+        async compile() {
+          return {
+            rules: rules(),
+            declarationRules: {},
+            rulesHash: RULES_HASH,
+            world3dMap: { version: 1 },
+          }
+        },
+      },
+      'world-3d',
+    )
+    return { h: inner, builds: () => built }
+  }
+
+  test('código na página: a frase é a da página, não a das regras', async () => {
+    const h = harness({ captureFrame: photoFrameFor({ ok: true, map: PHOTO }) }, 'world-3d')
+    h.edit({
+      ...structuredClone(h.project),
+      files: { ...h.project.files, 'index.html': '<script>1</script>' },
+    })
+    await h.session.start()
+    expect(h.session.state.problem?.code).toBe('page')
+    expect(h.mounted).toEqual([])
+  })
+
+  test('a gravação muda as fontes durante a primeira montagem: a foto sai da montagem seguinte, estável', async () => {
+    const { h, builds } = photoHarness((built, inner) => {
+      if (built === 1) {
+        const edited = structuredClone(inner.project)
+        edited.files['script.js'] += '\n// gravado agora'
+        inner.edit(edited)
+      }
+    })
+    await h.session.start()
+    expect(builds()).toBe(2)
+    expect(h.session.state.phase).toBe('playing')
+    await h.session.stop()
+  })
+
+  test('as fontes mudam em toda montagem: o laboratório para com "o projeto mudou"', async () => {
+    const { h, builds } = photoHarness((built, inner) => {
+      const edited = structuredClone(inner.project)
+      edited.files['script.js'] += `\n// mudança ${built}`
+      inner.edit(edited)
+    })
+    await h.session.start()
+    expect(builds()).toBe(3)
+    expect(h.session.state.problem?.code).toBe('changed')
     expect(h.mounted).toEqual([])
   })
 })

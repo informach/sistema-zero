@@ -315,6 +315,38 @@ describe('Mundo 3D · o personagem a pé vira o jogador', () => {
     expect(Math.hypot(camera.position.x - 30, camera.position.z - 30)).toBeLessThan(10)
   })
 
+  test('ligar e acompanhar antes do "start" (a ordem de sempre do projeto) valem quando o mundo existe', async () => {
+    const holder = registrar()
+    let follow: (() => void) | null = null
+    let binding: ReturnType<World3dNativePresentation['bind']> | null = null
+    const world = await loadStartedWorld(
+      (raw) => {
+        const api = raw as Api
+        const token = api.person('#f97316', 'bone')!
+        const port = holder.port!
+        // Antes do mundo: sem câmera e sem cena, nada é recusado.
+        binding = port.bind(token)
+        binding.apply(pose(-25, 0, 20))
+        follow = port.follow(binding)
+        port.present(
+          () => binding?.apply(pose(-25, 0, 20)),
+          (error) => {
+            throw error
+          },
+        )
+      },
+      {},
+      undefined,
+      body(),
+    )
+    open = world.api as Api
+    expect(follow).toBeTypeOf('function')
+    world.step(30)
+    expect(open.playerPos('x')).toBeCloseTo(-25, 6)
+    const camera = world.renderers[0]!.camera!
+    expect(Math.hypot(camera.position.x + 25, camera.position.z - 20)).toBeLessThan(10)
+  })
+
   test('o descarte geral solta o vínculo e avisa', async () => {
     const { api, port, token } = await start()
     let closed = 0

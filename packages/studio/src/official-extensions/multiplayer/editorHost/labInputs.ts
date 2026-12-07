@@ -36,6 +36,7 @@ export type LabProblemCode =
   | 'changed'
   | 'screen'
   | 'world'
+  | 'page'
   | 'failed'
 
 export class LabProblem extends Error {

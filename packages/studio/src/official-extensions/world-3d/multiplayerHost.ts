@@ -131,7 +131,10 @@ export const world3DMultiplayerHostRuntime = `  (function () {
     function held() { return !!owner && !portDisposed; }
     // O personagem vinculado anda pela pose: a animação de sempre, pela velocidade dessa pose.
     function animate() {
-      if (!held() || !personState || !personGroup) return;
+      if (!held()) return;
+      // Acompanhando o personagem, a câmera de quem hospeda não volta a tomar a frente.
+      if (following && _hostCam && _hostScene) releaseHostCamera(_hostScene);
+      if (!personState || !personGroup) return;
       var s = personState, dt = currentDt > 0 ? currentDt : 0;
       var moved = last ? sqrt((s.x - last.x) * (s.x - last.x) + (s.z - last.z) * (s.z - last.z)) : 0;
       var speed = dt > 0 ? moved / dt : 0;
@@ -255,9 +258,10 @@ export const world3DMultiplayerHostRuntime = `  (function () {
         var target = binding && typeof binding === 'object' ? getBinding(binding) : null;
         if (portDisposed || !target) unavailable('Use um personagem ligado a esta partida para acompanhar com a câmera.');
         target.live();
-        if (!camera) unavailable('A câmera não conseguiu acompanhar este personagem.');
         // A câmera do mundo, no modo da criança, segue o jogador ativo: o personagem vinculado. A
-        // câmera de quem hospeda (a da réplica que mostrava o jogador antes) solta.
+        // câmera de quem hospeda (a da réplica que mostrava o jogador antes) solta. Antes do
+        // "start" (a ordem de sempre do projeto) ainda não há câmera nem cena: a escolha fica e
+        // vale quando o mundo existir (a fase do quadro solta a câmera de quem hospeda).
         if (_hostCam && _hostScene) releaseHostCamera(_hostScene);
         camSnap = true;
         var selection = { stopped: false };

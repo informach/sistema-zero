@@ -472,9 +472,11 @@ describe('ponte do Mundo 3D · teto dos corpos de avatar', () => {
 
 describe('ponte do Mundo 3D · vínculo nativo (Etapa 3.4)', () => {
   /** A ponte nasce antes do mundo, como na prévia Multiplayer (a porta chega antes do `start`). */
-  async function bridgeBeforeWorld() {
+  async function bridgeBeforeWorld(
+    options: { source?: string; reportError?: (error: unknown) => void } = {},
+  ) {
     const { rules, map } = await rulesAndMap()
-    const window = createKitWindow()
+    const window = createKitWindow(options.source ? { source: options.source } : {})
     const entry: { window: KitWindow; bridge: World3dRuntimeHost | null } = { window, bridge: null }
     opened.push(entry)
     const bridge = createWorld3dRuntimeBridge({
@@ -488,6 +490,7 @@ describe('ponte do Mundo 3D · vínculo nativo (Etapa 3.4)', () => {
       descriptor: WORLD_3D_PRESENTATION,
       controls: simulatorControls(rules),
       hud: window.hud,
+      ...(options.reportError ? { reportError: options.reportError } : {}),
     })
     entry.bridge = bridge
     const events: RuntimeLifecycleEvent[] = []

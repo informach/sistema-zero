@@ -4,6 +4,7 @@
  * passado o prazo, a recusa tem a frase do mundo. O quadro sai sempre.
  */
 import { describe, expect, test } from 'bun:test'
+import { runInThisContext } from 'node:vm'
 import type { World3dCollisionMapExport } from '../../world-3d/runtimeContract'
 import { LabProblem } from './labInputs'
 import {
@@ -110,12 +111,28 @@ mp.rules.action({ id: 'andar' });
 window.__mundo = 'montado';
 mp.bindPlayer(window.__pessoa, mp.myPlayer());
 mp.whenStarted(function () { window.__partida = 'nunca'; });
-window.__jogador = mp.myPlayer();`
-    new Function(worldCaptureTransform(child))()
+window.__jogador = mp.myPlayer();
+var __topoDaCrianca = 7;
+function __funcaoDaCrianca() { return __topoDaCrianca + 1; }`
+    // Como script clássico (código global, fora do modo estrito): o escopo `with` só responde `mp`.
+    runInThisContext(worldCaptureTransform(child))
     expect(scope.__mundo).toBe('montado')
     expect(scope.__jogador).toBe(1)
     expect(scope.__partida).toBeUndefined()
-    // O mp global de verdade continua como estava: o embrulho só sombreia o nome.
+    // As declarações do topo continuam globais, como no script de verdade.
+    expect(scope.__topoDaCrianca).toBe(7)
+    expect((scope.__funcaoDaCrianca as () => number)()).toBe(8)
+    // O mp global de verdade continua como estava: só o nome é sombreado.
     expect(Object.hasOwn(scope, 'mp')).toBe(false)
+  })
+
+  test('num script módulo, o mp local é uma constante no topo e as importações seguem válidas', () => {
+    const module = "import * as THREE from 'three';\nmp.rules.configure({});"
+    const transformed = worldCaptureTransform(module)
+    expect(transformed.startsWith('const mp = window.__szLabWorldMp;\n')).toBe(true)
+    expect(transformed).toContain("import * as THREE from 'three';")
+    expect(transformed).not.toContain('with (')
+    // Sem import/export, é script clássico: o escopo `with`.
+    expect(worldCaptureTransform('mp.rules.configure({});')).toContain('with (window.')
   })
 })

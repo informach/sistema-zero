@@ -441,9 +441,17 @@ export function createWorld3dRuntimeBridge(options: World3dBridgeOptions): World
       api.suspendLocalPlayer(next)
       const pending = [...waiting.values()]
       waiting.clear()
+      let presentation: World3dPresentationLayer
+      try {
+        // A foto do mundo é conferida uma vez: um mundo diferente do publicado é recusado uma vez.
+        presentation = currentScene().layer
+      } catch (error) {
+        for (const entry of pending) byEntity.delete(entry.entityId)
+        report(error)
+        return
+      }
       for (const entry of pending) {
         try {
-          const { layer: presentation } = currentScene()
           replicas.set(entry.handle.localId, materialize(next, presentation, entry))
         } catch (error) {
           byEntity.delete(entry.entityId)
