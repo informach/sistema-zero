@@ -267,3 +267,18 @@ fast-forward, sem push.
 - A cor em volta do avatar passa a ser a divisão da liga da semana (campo `division` nas listas e
   nos avatares); o posto da Jornada segue no contrato até as telas trocarem (U1/U2).
 
+- Revisão do G1b (correções):
+  - quem está fora do ranking (a chave dos pais ou a Faísca) recebe `{enabled: false}` no tablet:
+    não vê a posição de ninguém, como no placar geral. O pedido ao members leva quem vê
+    (`viewerProfileId`) e a resposta diz se ele está no ranking (`viewerShown`);
+  - a escola recebe quantos alunos ficaram de fora (`hiddenCount`), sem saber quem;
+  - a cor da divisão some do avatar de quem os pais tiraram do ranking no meio da semana;
+  - a área dos pais lê a posição dos filhos uma vez por faixa, não uma vez por filho;
+  - o perfil público não cai por falha na chave dos pais, e a faixa de quem vê tem prazo de 1,5 s
+    (depois, vale o retrato guardado);
+  - no "Meu perfil" do Kids, a faixa que não respondeu aparece como placar em pausa, não como
+    "desligado pelos pais";
+  - o teste de SQL real do ranking passou a gravar o XP do mês e o retrato da faixa (rodado num
+    Postgres 16 descartável: 13 de 13).
+  - Fica para medir com o volume real: a posição no perfil público soma o XP do mês da faixa a cada
+    visita (o índice da 0296 cobre a soma).

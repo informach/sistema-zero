@@ -2667,7 +2667,7 @@ export class InMemoryGamificationRepository implements GamificationRepository {
     },
   ) {}
 
-  /** Mirror de `shownInRanking` (SQL): só no Kids, e sem linha o perfil aparece. */
+  /** Mirror de `shownInRanking` (SQL): só no Kids; sem linha, vale o padrão da faixa. */
   private hiddenFromRanking(userId: string, audience: CourseAudience): boolean {
     return (
       audience === 'kids' &&
@@ -3735,7 +3735,13 @@ export class InMemoryGamificationRepository implements GamificationRepository {
     const ids = new Set(userIds)
     return new Map(
       this.leagueMemberships
-        .filter((m) => ids.has(m.userId) && m.audience === audience && m.weekKey === weekKey)
+        .filter(
+          (m) =>
+            ids.has(m.userId) &&
+            m.audience === audience &&
+            m.weekKey === weekKey &&
+            !this.hiddenFromRanking(m.userId, audience),
+        )
         .map((m) => [m.userId, m.tier]),
     )
   }

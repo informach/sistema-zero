@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import {
   CODE_PLAN_PRODUCT_SKU,
   INSTITUTION_SOURCE_PREFIX,
@@ -25,6 +26,34 @@ import { prepareTestDatabase } from './test-database'
 const testDatabaseUrl = await prepareTestDatabase()
 if (!testDatabaseUrl) {
   console.warn('[tests/db] Postgres indisponível (porta 5433?) — ranking SQL PULADO.')
+}
+
+/**
+ * Trilhas por faixa (G1): o ranking geral é o do mês, dentro da faixa do retrato. As baterias que
+ * só gravavam `gamification_profiles.xp` ganham o XP do mês no ledger e o retrato da faixa.
+ */
+async function seedMonthlyBandXp(
+  conn: DbConnection,
+  rows: readonly (readonly [userId: string, audience: 'kids' | 'adult', xp: number])[],
+  at: string,
+  band: AgeBand = 'construtor',
+) {
+  for (const [userId, audience, xp] of rows) {
+    await conn.sql`
+      insert into members.xp_events (id, user_id, audience, source_type, source_id, amount, created_at)
+      values (${randomUUID()}, ${userId}, ${audience}, 'lesson_complete', ${randomUUID()}, ${xp}, ${at})`
+    if (audience === 'kids')
+      await conn.sql`
+        insert into members.learner_band_snapshots (profile_id, band, source, computed_on, updated_at)
+        values (${userId}, ${band}, 'age', ${at.slice(0, 10)}, ${at})
+        on conflict (profile_id) do update set band = excluded.band`
+  }
+}
+
+const cleanMonthlyBandXp = async (conn: DbConnection, userIds: readonly string[]) => {
+  if (userIds.length === 0) return
+  await conn.sql`delete from members.xp_events where user_id in ${conn.sql([...userIds])}`
+  await conn.sql`delete from members.learner_band_snapshots where profile_id in ${conn.sql([...userIds])}`
 }
 
 describe.skipIf(!testDatabaseUrl)('ranking geral (SQL real)', () => {
@@ -469,8 +498,10 @@ describe.skipIf(!testDatabaseUrl)(
     const hidden = randomUUID()
     const sibling = randomUUID()
     const other = randomUUID()
+    // A irmã mais velha, de outra faixa: a área dos pais dá a posição de cada filho na faixa dele.
+    const older = randomUUID()
     const accounts = [family, otherFamily, adultAccount]
-    const profiles = [hidden, sibling, other, adultAccount]
+    const profiles = [hidden, sibling, other, older, adultAccount]
     let conn: DbConnection
     let repo: DrizzleGamificationRepository
 
@@ -524,6 +555,7 @@ describe.skipIf(!testDatabaseUrl)(
         [hidden, family, 'kids', 100],
         [sibling, family, 'kids', 60],
         [other, otherFamily, 'kids', 30],
+        [older, family, 'kids', 10],
         [adultAccount, adultAccount, 'adult', 20],
       ] as const) {
         await conn.sql`
@@ -545,13 +577,26 @@ describe.skipIf(!testDatabaseUrl)(
           insert into members.league_membership (id, user_id, account_id, audience, week_key, tier, created_at)
           values (${randomUUID()}, ${userId}, ${accountId}, 'kids', ${week}, 'bronze', ${at})`
       }
-      // O irmão tem a linha gravada com a chave ligada; o colega nem tem linha (vale o padrão).
+      await seedMonthlyBandXp(
+        conn,
+        [
+          [hidden, 'kids', 100],
+          [sibling, 'kids', 60],
+          [other, 'kids', 30],
+          [adultAccount, 'adult', 20],
+        ],
+        at,
+      )
+      await seedMonthlyBandXp(conn, [[older, 'kids', 10]], at, 'inventor')
+      // O irmão tem a linha gravada com a chave ligada; o colega nem tem linha (vale o padrão da
+      // faixa, ligado no Construtor).
       await setRanking(sibling, family, true)
     })
 
     afterAll(async () => {
       if (!conn) return
       await conn.sql`delete from members.parent_controls where user_id in ${conn.sql(profiles)}`
+      await cleanMonthlyBandXp(conn, profiles)
       await conn.sql`delete from members.league_membership where user_id in ${conn.sql(profiles)}`
       await conn.sql`delete from members.gamification_profiles where user_id in ${conn.sql(profiles)}`
       await conn.sql`delete from members.entitlements where user_id in ${conn.sql(accounts)}`
@@ -589,6 +634,17 @@ describe.skipIf(!testDatabaseUrl)(
       expect([...(await repo.listLeagueCohort('kids', weekKey, 'bronze', now))].sort()).toEqual(
         [hidden, sibling, other].sort(),
       )
+    })
+
+    test('área dos pais: cada filho na posição do mês da faixa dele, uma leitura por faixa', async () => {
+      await setRanking(hidden, family, true)
+      const ranks = await repo.rankProfiles(family, [hidden, sibling, older], 'kids', now)
+      // O Construtor: 100 (hidden) e 60 (sibling), com o colega de 30 atrás. O Inventor: só ela.
+      expect(ranks.get(hidden)).toBe(await positionIn(hidden))
+      expect(ranks.get(sibling)).toBe(await positionIn(sibling))
+      expect(ranks.get(older)).toBe(1)
+      // A faixa da irmã não conta na posição dos irmãos (e vice-versa).
+      expect([ranks.get(hidden), ranks.get(sibling)]).toEqual([1, 2])
     })
 
     test('só vale no Kids: a chave do perfil-padrão antigo (id = conta) não tira o adulto', async () => {
@@ -664,6 +720,7 @@ describe.skipIf(!testDatabaseUrl)('degrau da família na coorte geral (lote 12, 
   afterAll(async () => {
     if (!conn) return
     const accounts = [...cases.map((c) => c.accountId), ...extraAccounts]
+    await cleanMonthlyBandXp(conn, profileIds)
     if (profileIds.length > 0)
       await conn.sql`delete from members.gamification_profiles where user_id in ${conn.sql(profileIds)}`
     if (accounts.length > 0)
@@ -723,6 +780,14 @@ describe.skipIf(!testDatabaseUrl)('degrau da família na coorte geral (lote 12, 
           (${randomUUID()}, ${profile}, ${account}, 'kids', 50, 1, 1, '2026-11-29', false, 0, 0,
            0, 0, ${at}, ${at})`
     }
+    await seedMonthlyBandXp(
+      conn,
+      [
+        [closedProfile, 'kids', 50],
+        [openProfile, 'kids', 50],
+      ],
+      at,
+    )
     const page = await repo.listRanking({
       audience: 'kids',
       now,

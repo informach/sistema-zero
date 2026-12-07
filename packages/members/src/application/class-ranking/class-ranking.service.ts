@@ -27,19 +27,25 @@ export class ClassRankingService {
     },
   ) {}
 
-  async rank(profileIds: readonly string[]): Promise<SchoolClassRankingResponse> {
+  async rank(
+    profileIds: readonly string[],
+    viewerProfileId: string | null = null,
+  ): Promise<SchoolClassRankingResponse> {
     const ids = [...new Set(profileIds.map((id) => id.toLowerCase()))]
+    const viewer = viewerProfileId?.toLowerCase() ?? null
     const monthKey = monthlyPeriodKey(localDateSaoPaulo(this.deps.clock()))
     const { from, to } = monthBoundsUtc(monthKey)
     const [visibility, xp] = await Promise.all([
       this.deps.visibility.visibility(ids),
       this.deps.xp.sumWeeklyXp('kids', ids, from, to),
     ])
-    const shown = ids
-      .filter((id) => {
+    const visible = new Set(
+      ids.filter((id) => {
         const facts = visibility.get(id)
         return parentRankingShown(facts ?? null, facts?.band ?? null)
-      })
+      }),
+    )
+    const shown = [...visible]
       .map((profileId) => ({ profileId, xp: xp.get(profileId) ?? 0 }))
       .sort((a, b) => b.xp - a.xp || a.profileId.localeCompare(b.profileId))
     let position = 0
@@ -51,6 +57,11 @@ export class ClassRankingService {
       }
       return { ...entry, position }
     })
-    return { monthKey, entries }
+    return {
+      monthKey,
+      entries,
+      hiddenCount: ids.length - visible.size,
+      viewerShown: viewer === null ? null : visible.has(viewer),
+    }
   }
 }

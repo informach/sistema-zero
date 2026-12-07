@@ -714,6 +714,12 @@ describe('Trilhas por faixa (G1b): o ranking da turma no Members', () => {
     expect(JSON.parse(pedidos[0]?.body ?? '{}')).toEqual({ profileIds: [ANA, BIA] })
     expect(pedidos[0]?.headers['x-consumer-id']).toBe('institutions')
     expect(pedidos[0] ? assinaturaValida(pedidos[0]) : false).toBe(true)
+    // No tablet vai quem vê.
+    await client.classRanking({ profileIds: [ANA, BIA], viewerProfileId: BIA })
+    expect(JSON.parse(pedidos[1]?.body ?? '{}')).toEqual({
+      profileIds: [ANA, BIA],
+      viewerProfileId: BIA,
+    })
   })
 
   test('a rede fora vira 502 e o cliente nulo responde 502', async () => {

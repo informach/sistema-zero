@@ -276,7 +276,10 @@ export function createInstitutionsGatewayClient(
     classRanking(input) {
       return post(
         '/members/internal/class-ranking',
-        { profileIds: [...input.profileIds] },
+        {
+          profileIds: [...input.profileIds],
+          ...(input.viewerProfileId ? { viewerProfileId: input.viewerProfileId } : {}),
+        },
         membersRead,
       )
     },

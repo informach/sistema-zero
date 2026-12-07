@@ -114,6 +114,20 @@ describe('ranking e liga por faixa (trilhas por faixa, G1)', () => {
       DEFAULT_LEAGUE_TIER,
       DEFAULT_LEAGUE_TIER,
     ])
+    // Os pais desligam o ranking da Ana no meio da semana: a inscrição continua, a cor some
+    // (no Clube e no Mural, que pintam o avatar pelo lote).
+    await setRanking(ctx, people.ana!, false)
+    const avatars = await json(
+      await get(
+        ctx,
+        `/members/avatars?audience=kids&ids=${people.ana!.profile},${people.bia!.profile}`,
+        people.bia!,
+      ),
+    )
+    expect([
+      avatars.avatars[people.ana!.profile].division,
+      avatars.avatars[people.bia!.profile].division,
+    ]).toEqual([null, DEFAULT_LEAGUE_TIER])
   })
 
   test('o ranking é do mês: o XP do mês passado não conta', async () => {
@@ -145,9 +159,18 @@ describe('ranking e liga por faixa (trilhas por faixa, G1)', () => {
   })
 
   test('perfil público: a posição é a do mês na faixa, e quem está fora do ranking não a vê', async () => {
-    const { ctx, people } = familias({ ana: 'explorador', bia: 'explorador', lia: 'faisca' })
-    await award(ctx, people.ana!, 40)
+    const { ctx, people } = familias({
+      ana: 'explorador',
+      bia: 'explorador',
+      caio: 'inventor',
+      lia: 'faisca',
+    })
+    // A Bia tem mais XP na vida (o mês passado) e o Caio, de outra faixa, mais XP no mês: nenhum
+    // dos dois passa a Ana, que lidera o mês na faixa dela (no ranking antigo, ela seria a 3ª).
+    await award(ctx, people.bia!, 500, LAST_MONTH)
+    await award(ctx, people.ana!, 80)
     await award(ctx, people.bia!, 70)
+    await award(ctx, people.caio!, 200)
     const perfil = async (who: { profile: string; account: string }) =>
       json(
         await ctx.app.handle(
@@ -156,7 +179,7 @@ describe('ranking e liga por faixa (trilhas por faixa, G1)', () => {
           }),
         ),
       )
-    expect((await perfil(people.bia!)).ranking).toMatchObject({ position: 2 })
+    expect((await perfil(people.bia!)).ranking).toMatchObject({ position: 1, totalStudents: 2 })
     // A Lia é da Faísca (fora do ranking por padrão): não vê a posição de ninguém.
     expect((await perfil(people.lia!)).ranking).toBeNull()
   })

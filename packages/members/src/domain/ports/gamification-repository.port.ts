@@ -397,10 +397,9 @@ export interface GamificationRepository {
    */
   listRanking(input: ListGamificationRankingInput): Promise<GamificationRankingPage>
   /**
-   * Colocação no ranking da vitrine para VÁRIOS perfis da MESMA conta numa só passada
-   * (área dos pais). A coorte/total da audiência é idêntica p/ todos os irmãos — só a
-   * posição varia por XP do perfil; resolver a coorte UMA vez evita o fan-out de N
-   * transações `getRanking`. Map vazio = conta sem matrícula na audiência (sem acesso).
+   * Colocação no ranking para VÁRIOS perfis da MESMA conta (área dos pais): a posição do mês
+   * na faixa de cada perfil (G1), uma leitura por faixa, não por perfil. Map vazio = conta
+   * sem matrícula na audiência (sem acesso); sem posição = fora do ranking ou sem XP no mês.
    * Competition ranking (mesma regra do `getRanking`).
    */
   rankProfiles(
@@ -481,7 +480,8 @@ export interface GamificationRepository {
   ): Promise<LeagueMembershipRecord | null>
   /**
    * Trilhas por faixa (G1): a divisão (tier) da liga desta semana de vários perfis (a cor em volta do
-   * avatar). Quem ainda não entrou na liga da semana fica fora do mapa.
+   * avatar). Quem ainda não entrou na liga da semana, ou está fora do ranking (a chave dos pais ou
+   * o padrão da faixa), fica fora do mapa: o avatar sem cor.
    */
   leagueTiersOf(
     userIds: readonly string[],

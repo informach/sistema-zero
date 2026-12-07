@@ -8,11 +8,20 @@ import type { GatewayResult } from './invitation'
 
 /** A borda pelo serviço: `POST /members/internal/class-ranking` (consumidor HMAC `institutions`). */
 export interface SchoolClassRankingGateway {
-  /** 200 `{monthKey, entries}` só com quem pode aparecer, já ordenado. */
-  classRanking(input: { profileIds: readonly string[] }): Promise<GatewayResult>
+  /**
+   * 200 `{monthKey, entries, hiddenCount, viewerShown}`: só quem pode aparecer, já ordenado. No
+   * tablet vai quem vê (`viewerProfileId`).
+   */
+  classRanking(input: {
+    profileIds: readonly string[]
+    viewerProfileId?: string
+  }): Promise<GatewayResult>
 }
 
-/** O ranking desligado pela escola (ou, no tablet, sem turma deste ano): nada da turma sai. */
+/**
+ * O ranking desligado pela escola (ou, no tablet, sem turma deste ano, ou o aluno fora do ranking
+ * pela chave dos pais ou pelo padrão da faixa): nada da turma sai.
+ */
 export interface SchoolClassRankingOffView {
   enabled: false
 }
@@ -47,12 +56,16 @@ export interface SchoolClassRankingOnView<E> {
   entries: E[]
 }
 
+/** O app Escola sabe quantos alunos ficaram de fora (a escolha da família), sem saber quem. */
+export interface SchoolClassRankingStaffOnView
+  extends SchoolClassRankingOnView<SchoolClassRankingStaffEntry> {
+  hiddenCount: number
+}
+
 export type SchoolClassRankingStudentView =
   | SchoolClassRankingOffView
   | SchoolClassRankingOnView<SchoolClassRankingStudentEntry>
-export type SchoolClassRankingStaffView =
-  | SchoolClassRankingOffView
-  | SchoolClassRankingOnView<SchoolClassRankingStaffEntry>
+export type SchoolClassRankingStaffView = SchoolClassRankingOffView | SchoolClassRankingStaffOnView
 
 /**
  * O Members fora do ar, lento, recusando ou com a resposta torta: o ranking fica indisponível (503

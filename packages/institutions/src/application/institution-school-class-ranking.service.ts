@@ -92,6 +92,9 @@ function latestFirst(a: ClassStudentRef, b: ClassStudentRef): number {
  *   as posições são as do Members (a chave dos pais, com o padrão da faixa, decide lá quem aparece).
  *   O nome é o apelido do crachá (`schoolBadgeNickname`), como no mural; o tablet não recebe id de
  *   ninguém (só `isMe`), a equipe recebe a matrícula e o nome do cadastro, como na lista da turma.
+ * - **Quem está fora do ranking:** a equipe recebe só quantos alunos ficaram de fora (`hiddenCount`).
+ *   No tablet, o aluno que a família tirou do ranking (ou o da Faísca, que começa fora) recebe
+ *   `{enabled: false}`: quem não aparece não vê a posição de ninguém (a regra do placar geral).
  * - **Members fora, lento ou torto:** 503 `CLASS_RANKING_UNAVAILABLE`, nunca a lista vazia.
  *
  * ⚠️ Nenhuma chamada HTTP dentro da transação: a turma e os alunos saem dela antes do Members.
@@ -135,11 +138,12 @@ export class InstitutionSchoolClassRankingService {
       },
     )
     if (!scope) return { enabled: false }
-    const { monthKey, rows } = await this.rank(institutionId, scope)
+    const { monthKey, rows, hiddenCount } = await this.rank(institutionId, scope, null)
     return {
       enabled: true,
       className: scope.klass.name,
       monthKey,
+      hiddenCount,
       entries: rows.map(({ position, xp, student }) => ({
         position,
         xp,
@@ -181,7 +185,10 @@ export class InstitutionSchoolClassRankingService {
     if (!result.ok) throw new SchoolNotFoundError(MSG.student)
     const scope = result.value
     if (!scope) return { enabled: false }
-    const { monthKey, rows } = await this.rank(institutionId, scope)
+    const ranked = await this.rank(institutionId, scope, me)
+    // Quem está fora do ranking (a chave dos pais ou o padrão da faixa) não vê a posição de ninguém.
+    if (!ranked.viewerShown) return { enabled: false }
+    const { monthKey, rows } = ranked
     return {
       enabled: true,
       className: scope.klass.name,
@@ -202,15 +209,34 @@ export class InstitutionSchoolClassRankingService {
   private async rank(
     institutionId: string,
     scope: RankingScope,
-  ): Promise<{ monthKey: string; rows: RankedRow[] }> {
+    viewerProfileId: string | null,
+  ): Promise<{
+    monthKey: string
+    rows: RankedRow[]
+    hiddenCount: number
+    viewerShown: boolean
+  }> {
     const byProfile = new Map<string, ClassStudentRef>()
     for (const student of scope.students) {
       const profileId = student.profileId?.toLowerCase()
       if (profileId && !byProfile.has(profileId)) byProfile.set(profileId, student)
     }
     const profileIds = [...byProfile.keys()]
+    // O aluno do tablet sem perfil entre os ativos da turma: fora, sem ir ao Members.
+    if (viewerProfileId !== null && !byProfile.has(viewerProfileId))
+      return {
+        monthKey: `m:${saoPauloDayKey(this.now()).slice(0, 7)}`,
+        rows: [],
+        hiddenCount: 0,
+        viewerShown: false,
+      }
     if (!profileIds.length)
-      return { monthKey: `m:${saoPauloDayKey(this.now()).slice(0, 7)}`, rows: [] }
+      return {
+        monthKey: `m:${saoPauloDayKey(this.now()).slice(0, 7)}`,
+        rows: [],
+        hiddenCount: 0,
+        viewerShown: true,
+      }
     if (profileIds.length > SCHOOL_CLASS_RANKING_MAX_PROFILES) {
       this.deps.logger.warn('institutions.class_ranking.too_many', {
         institutionId,
@@ -219,7 +245,9 @@ export class InstitutionSchoolClassRankingService {
       })
       throw new SchoolClassRankingUnavailableError(MSG.tooMany)
     }
-    const result = await this.deps.gateway.classRanking({ profileIds })
+    const result = await this.deps.gateway.classRanking(
+      viewerProfileId === null ? { profileIds } : { profileIds, viewerProfileId },
+    )
     const parsed =
       result.status === 200 ? SchoolClassRankingResponseSchema.safeParse(result.body) : null
     if (!parsed?.success) return this.unavailable(institutionId, result.status)
@@ -231,7 +259,17 @@ export class InstitutionSchoolClassRankingService {
         return this.unavailable(institutionId, result.status)
       rows.push({ ...entry, student })
     }
-    return { monthKey: parsed.data.monthKey, rows }
+    // Pedido com quem vê e resposta sem dizer se ele está no ranking: a resposta não vale.
+    if (viewerProfileId !== null && parsed.data.viewerShown === null)
+      return this.unavailable(institutionId, result.status)
+    if (parsed.data.hiddenCount !== profileIds.length - rows.length)
+      return this.unavailable(institutionId, result.status)
+    return {
+      monthKey: parsed.data.monthKey,
+      rows,
+      hiddenCount: parsed.data.hiddenCount,
+      viewerShown: parsed.data.viewerShown ?? true,
+    }
   }
 
   private unavailable(institutionId: string, status: number): never {

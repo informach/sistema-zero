@@ -19,12 +19,14 @@ const gestao = { userId: GESTAO, name: 'Gina', roles: ['gestao' as const] }
 function montar() {
   const world = new InMemoryActivitiesWorld()
   const links = new FakeActivitiesGateway()
-  const calls: string[][] = []
-  let answer = (profileIds: readonly string[]): GatewayResult => ({
+  const calls: { profileIds: string[]; viewerProfileId?: string }[] = []
+  let answer = (profileIds: readonly string[], viewer?: string): GatewayResult => ({
     status: 200,
     body: {
       monthKey: 'm:2027-03',
       entries: profileIds.map((profileId, index) => ({ profileId, xp: 10, position: index + 1 })),
+      hiddenCount: 0,
+      viewerShown: viewer === undefined ? null : true,
     },
   })
   world.addSchool(A)
@@ -35,9 +37,12 @@ function montar() {
     tenant: (id) => world.tenant(id),
     gateway: {
       checkStaffLink: links.checkStaffLink.bind(links),
-      classRanking: async ({ profileIds }) => {
-        calls.push([...profileIds])
-        return answer(profileIds)
+      classRanking: async ({ profileIds, viewerProfileId }) => {
+        calls.push({
+          profileIds: [...profileIds],
+          ...(viewerProfileId ? { viewerProfileId } : {}),
+        })
+        return answer(profileIds, viewerProfileId)
       },
     },
     logger: silentLogger,
@@ -63,6 +68,7 @@ describe('G1b: o ranking da turma no serviço', () => {
       enabled: true,
       className: '4º A',
       monthKey: 'm:2027-03',
+      hiddenCount: 0,
       entries: [],
     })
     expect(calls).toEqual([])
@@ -123,19 +129,55 @@ describe('G1b: o ranking da turma no serviço', () => {
     expect(calls).toEqual([])
   })
 
-  test('o Members pode devolver menos alunos (a chave dos pais) e quem ficou de fora não aparece', async () => {
-    const { world, service, turma, respond } = montar()
+  test('o Members pode devolver menos alunos (a chave dos pais): quem ficou de fora não aparece nem vê', async () => {
+    const { world, service, turma, respond, calls } = montar()
+    const BIA = '33333333-3333-4333-8333-000000000002'
     world.addStudent(A, turma, 'Ana Clara', { profileId: ANA })
-    world.addStudent(A, turma, 'Bia Reis', { profileId: '33333333-3333-4333-8333-000000000002' })
-    respond(() => ({
+    world.addStudent(A, turma, 'Bia Reis', { profileId: BIA })
+    respond((_ids, viewer) => ({
       status: 200,
-      body: { monthKey: 'm:2027-03', entries: [{ profileId: ANA, xp: 0, position: 1 }] },
+      body: {
+        monthKey: 'm:2027-03',
+        entries: [{ profileId: ANA, xp: 0, position: 1 }],
+        hiddenCount: 1,
+        viewerShown: viewer === undefined ? null : viewer === ANA,
+      },
     }))
-    expect(await service.studentRanking(A, '33333333-3333-4333-8333-000000000002')).toEqual({
+    expect(await service.studentRanking(A, ANA)).toEqual({
       enabled: true,
       className: '4º A',
       monthKey: 'm:2027-03',
-      entries: [{ position: 1, xp: 0, firstName: 'Ana C.', isMe: false }],
+      entries: [{ position: 1, xp: 0, firstName: 'Ana C.', isMe: true }],
     })
+    // A Bia está fora do ranking (a família ou o padrão da faixa): não vê a posição de ninguém.
+    expect(await service.studentRanking(A, BIA)).toEqual({ enabled: false })
+    // A equipe sabe quantos ficaram de fora, sem saber quem.
+    const staff = await service.staffRanking(A, turma, gestao)
+    expect(staff.enabled && staff.hiddenCount).toBe(1)
+    expect(calls.map((call) => call.viewerProfileId ?? null)).toEqual([ANA, BIA, null])
+  })
+
+  test('a resposta do Members sem dizer se quem vê está no ranking, ou com a contagem torta, não vale', async () => {
+    const { world, service, turma, respond } = montar()
+    world.addStudent(A, turma, 'Ana Clara', { profileId: ANA })
+    respond((profileIds) => ({
+      status: 200,
+      body: {
+        monthKey: 'm:2027-03',
+        entries: profileIds.map((profileId) => ({ profileId, xp: 1, position: 1 })),
+        hiddenCount: 0,
+        viewerShown: null,
+      },
+    }))
+    expect(await service.studentRanking(A, ANA).catch((e: unknown) => e)).toBeInstanceOf(
+      SchoolClassRankingUnavailableError,
+    )
+    respond(() => ({
+      status: 200,
+      body: { monthKey: 'm:2027-03', entries: [], hiddenCount: 0, viewerShown: null },
+    }))
+    expect(await service.staffRanking(A, turma, gestao).catch((e: unknown) => e)).toBeInstanceOf(
+      SchoolClassRankingUnavailableError,
+    )
   })
 })

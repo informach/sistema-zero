@@ -339,6 +339,8 @@ import {
 } from './school-lesson-creations.composition'
 import { createSubjectToolUsage } from './subject-tool-usage.composition'
 
+/** O prazo da faixa de quem vê o ranking, a liga e o perfil público (depois, o retrato guardado). */
+const RANKING_BAND_TIMEOUT_MS = 1500
 export interface Application {
   logger: Logger
   start(): Promise<void>
@@ -1293,7 +1295,15 @@ export async function createApplication(env: Env): Promise<Application> {
   const rankingBands: RankingBandReader = {
     bandOf: async (userId, audience) => {
       if (audience === 'adult') return ADULT_AGE_BAND
-      const view = (await learnerBands.ofProfiles([userId])).get(userId.toLowerCase())
+      // As fontes lentas não seguram o placar: passado o prazo, vale o retrato guardado.
+      // AbortController + clearTimeout (o `AbortSignal.timeout` de fábrica pendura o `bun test`).
+      const deadline = new AbortController()
+      const timer = setTimeout(() => deadline.abort(), RANKING_BAND_TIMEOUT_MS)
+      const view = (
+        await learnerBands
+          .ofProfiles([userId], { signal: deadline.signal })
+          .finally(() => clearTimeout(timer))
+      ).get(userId.toLowerCase())
       // Sem retrato e com as fontes fora, a faixa é desconhecida por falha, não por falta de data
       // de nascimento: o placar fica em pausa (503), nunca "desligado pelos pais".
       if (!view || (view.band === null && view.stale))
@@ -1349,13 +1359,19 @@ export async function createApplication(env: Env): Promise<Application> {
     adultJourney,
     moradaHouse,
     authGateway,
-    // Trilhas por faixa (G1): a criança fora do ranking não vê a posição dos outros.
-    async (viewerId) =>
-      parentRankingShown(
-        await parentControls.forChild(viewerId),
-        // Faixa desconhecida por falha: a posição some (nunca derruba o perfil público).
-        await rankingBands.bandOf(viewerId, 'kids').catch(() => null),
-      ),
+    // Trilhas por faixa (G1): a criança fora do ranking não vê a posição dos outros. Qualquer
+    // falha (a chave dos pais ou a faixa) só esconde a posição: nunca derruba o perfil público.
+    async (viewerId) => {
+      try {
+        const [controls, band] = await Promise.all([
+          parentControls.forChild(viewerId),
+          rankingBands.bandOf(viewerId, 'kids'),
+        ])
+        return parentRankingShown(controls, band)
+      } catch {
+        return false
+      }
+    },
   )
   const getChallenge = new GetChallengeService(gamificationRepo, challengeConfigRepo, clock)
   const challengeAdmin = new ChallengeAdminService(challengeConfigRepo, clock)

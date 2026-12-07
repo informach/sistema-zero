@@ -38,6 +38,8 @@ const SESSAO = '55555555-5555-4555-8555-555555555555'
 /** O Members de mentira: o XP do mês de cada perfil; só aparece quem está em `shown`. */
 class FakeRankingMembers {
   readonly calls: string[][] = []
+  /** Quem vê, em cada pedido (`null` = a equipe, sem quem vê). */
+  readonly viewers: (string | null)[] = []
   answer: ((profileIds: readonly string[]) => GatewayResult) | null = null
   xp = new Map<string, number>([
     [ANA, 80],
@@ -48,8 +50,12 @@ class FakeRankingMembers {
   /** A chave dos pais: quem pode aparecer (a Eva e o Fábio nem chegam a ser pedidos). */
   shown = new Set([ANA, BRUNO, CARLA, GIL])
 
-  async classRanking(input: { profileIds: readonly string[] }): Promise<GatewayResult> {
+  async classRanking(input: {
+    profileIds: readonly string[]
+    viewerProfileId?: string
+  }): Promise<GatewayResult> {
     this.calls.push([...input.profileIds])
+    this.viewers.push(input.viewerProfileId ?? null)
     if (this.answer) return this.answer(input.profileIds)
     // Empate com o mesmo XP: o Members desempata pelo id (o Bruno antes da Ana não importa aqui:
     // a ordem que vale é a que ele devolve).
@@ -66,7 +72,16 @@ class FakeRankingMembers {
       }
       return { ...entry, position }
     })
-    return { status: 200, body: { monthKey: 'm:2027-03', entries } }
+    const viewer = input.viewerProfileId
+    return {
+      status: 200,
+      body: {
+        monthKey: 'm:2027-03',
+        entries,
+        hiddenCount: input.profileIds.length - entries.length,
+        viewerShown: viewer === undefined ? null : this.shown.has(viewer),
+      },
+    }
   }
 }
 
@@ -188,6 +203,7 @@ describe('G1b: o ranking da turma no app Escola', () => {
       enabled: true,
       className: '6º A',
       monthKey: 'm:2027-03',
+      hiddenCount: 0,
       entries: [
         { position: 1, xp: 120, firstName: 'Carla D.', enrollmentId: carla, name: 'Carla Dias' },
         { position: 2, xp: 80, firstName: 'Bruno T.', enrollmentId: bruno, name: 'Bruno Tavares' },
@@ -209,6 +225,8 @@ describe('G1b: o ranking da turma no app Escola', () => {
           { profileId: CARLA, xp: 50, position: 1 },
           { profileId: BRUNO, xp: 10, position: 3 },
         ],
+        hiddenCount: 0,
+        viewerShown: null,
       },
     })
     const res = await get(server, rankingDa(sexto), equipe(PAULA, `${A}:escola:professor`))
@@ -327,6 +345,18 @@ describe('G1b: o ranking da turma no tablet', () => {
     for (const segredo of [ANA, BRUNO, CARLA, 'Carla Dias', 'Bruno Tavares', 'enrollmentId'])
       expect(res.text.includes(segredo)).toBe(false)
     expect(members.calls).toEqual([[ANA, BRUNO, CARLA]])
+    expect(members.viewers).toEqual([ANA])
+  })
+
+  test('o aluno fora do ranking (a chave dos pais ou a Faísca) não vê a posição de ninguém', async () => {
+    const { server, members, sexto } = montar()
+    members.shown.delete(BRUNO)
+    expect((await get(server, TABLET, cracha(BRUNO))).body).toEqual({ enabled: false })
+    expect(members.viewers).toEqual([BRUNO])
+    // A professora vê a turma sem o Bruno, e só quantos ficaram de fora.
+    const res = await get(server, rankingDa(sexto), equipe(PAULA, `${A}:escola:professor`))
+    expect(res.body?.hiddenCount).toBe(1)
+    expect(res.text.includes('Bruno')).toBe(false)
   })
 
   test('o aluno de outra turma ou de outra escola só vê a turma dele', async () => {

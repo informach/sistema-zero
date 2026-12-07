@@ -57,6 +57,12 @@ describe('ranking da turma (G1)', () => {
       [40, 2],
     ])
     expect(result.entries.some((e) => e.profileId === duda)).toBe(false)
+    // Quantos ficaram de fora, sem dizer quem; sem quem vê, `viewerShown` é nulo.
+    expect(result.hiddenCount).toBe(1)
+    expect(result.viewerShown).toBeNull()
+    // No tablet: quem vê está ou não está no ranking.
+    expect((await rank.rank([ana, duda], ana.toUpperCase())).viewerShown).toBe(true)
+    expect((await rank.rank([ana, duda], duda)).viewerShown).toBe(false)
   })
 
   test('na Faísca, só quem os pais ligaram; sem faixa, ninguém por padrão', async () => {
@@ -73,7 +79,14 @@ describe('ranking da turma (G1)', () => {
 describe('a rota interna do ranking da turma', () => {
   const app = classRankingRoutes({
     internalToken: TOKEN,
-    service: { rank: async () => ({ monthKey: 'm:2026-12', entries: [] }) },
+    service: {
+      rank: async (_ids: readonly string[], viewer: string | null = null) => ({
+        monthKey: 'm:2026-12',
+        entries: [],
+        hiddenCount: 0,
+        viewerShown: viewer === null ? null : false,
+      }),
+    },
   })
   const post = (body: unknown, consumer = 'institutions') =>
     app.handle(
@@ -95,5 +108,10 @@ describe('a rota interna do ranking da turma', () => {
     expect((await post({ profileIds: ['nao-e-uuid'] })).status).toBe(400)
     const muitos = Array.from({ length: 61 }, () => randomUUID())
     expect((await post({ profileIds: muitos })).status).toBe(400)
+    // Quem vê precisa ser um dos alunos pedidos.
+    const aluno = randomUUID()
+    const comQuemVe = await post({ profileIds: [aluno], viewerProfileId: aluno })
+    expect(((await comQuemVe.json()) as { viewerShown: unknown }).viewerShown).toBe(false)
+    expect((await post({ profileIds: [aluno], viewerProfileId: randomUUID() })).status).toBe(400)
   })
 })

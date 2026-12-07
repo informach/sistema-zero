@@ -1197,16 +1197,8 @@ export class DrizzleGamificationRepository implements GamificationRepository {
 
   /** O ranking do mês na faixa do perfil, só com a linha dele (posição antes do filtro). */
   private async monthlyBandRanking(userId: string, audience: CourseAudience, now: Date) {
-    const band =
-      audience === 'kids'
-        ? ((
-            await this.db
-              .select({ band: learnerBandSnapshots.band })
-              .from(learnerBandSnapshots)
-              .where(eq(learnerBandSnapshots.profileId, userId))
-              .limit(1)
-          )[0]?.band ?? null)
-        : undefined
+    const bands = await this.bandsOf([userId], audience)
+    const band = bands === undefined ? undefined : (bands.get(userId) ?? null)
     return this.listRanking({
       audience,
       now,
@@ -1470,10 +1462,8 @@ export class DrizzleGamificationRepository implements GamificationRepository {
   }
 
   /**
-   * Posições no ranking p/ VÁRIOS perfis da MESMA conta numa só passada (área dos pais):
-   * resolve a coorte da audiência UMA vez e ranqueia cada perfil em memória — evita o
-   * fan-out de N transações `getRanking` (cada uma re-derivando a mesma coorte). Map
-   * vazio = conta sem matrícula na audiência.
+   * Posições no ranking p/ VÁRIOS perfis da MESMA conta (área dos pais): a do mês na faixa
+   * de cada perfil, uma leitura por faixa. Map vazio = conta sem matrícula na audiência.
    */
   async rankProfiles(
     accountId: string,
@@ -1491,14 +1481,47 @@ export class DrizzleGamificationRepository implements GamificationRepository {
       .where(and(eq(entitlements.userId, accountId), grantsActiveAudienceAccess))
       .limit(1)
     if (!member) return new Map<string, number>()
-    // Trilhas por faixa (G1): cada filho na posição do ranking do mês da faixa dele (poucos
-    // perfis por conta: uma leitura por perfil).
+    // Trilhas por faixa (G1): cada filho na posição do ranking do mês da faixa dele. Uma leitura
+    // por faixa (não por filho): a posição sai antes do filtro por `userIds`, então os irmãos da
+    // mesma faixa saem da mesma consulta com as posições de todo mundo.
+    const ids = [...new Set(profileIds)]
+    const bands = await this.bandsOf(ids, audience)
+    const groups = new Map<AgeBand | null | undefined, string[]>()
+    for (const id of ids) {
+      const band = bands === undefined ? undefined : (bands.get(id) ?? null)
+      groups.set(band, [...(groups.get(band) ?? []), id])
+    }
+    const period = monthBoundsUtc(monthlyPeriodKey(localDateSaoPaulo(now)))
     const out = new Map<string, number>()
-    for (const profileId of profileIds) {
-      const entry = (await this.monthlyBandRanking(profileId, audience, now)).entries[0]
-      if (entry) out.set(profileId, entry.position)
+    for (const [band, userIds] of groups) {
+      const page = await this.listRanking({
+        audience,
+        now,
+        limit: userIds.length,
+        offset: 0,
+        userIds,
+        period,
+        ...(band === undefined ? {} : { band }),
+      })
+      for (const entry of page.entries) out.set(entry.userId, entry.position)
     }
     return out
+  }
+
+  /** A faixa guardada de cada perfil do Kids (sem retrato = sem faixa); no adulto, `undefined`. */
+  private async bandsOf(
+    profileIds: readonly string[],
+    audience: CourseAudience,
+  ): Promise<Map<string, AgeBand | null> | undefined> {
+    if (audience !== 'kids') return undefined
+    const rows =
+      profileIds.length === 0
+        ? []
+        : await this.db
+            .select({ profileId: learnerBandSnapshots.profileId, band: learnerBandSnapshots.band })
+            .from(learnerBandSnapshots)
+            .where(inArray(learnerBandSnapshots.profileId, [...profileIds]))
+    return new Map(rows.map((row) => [row.profileId, row.band]))
   }
 
   async hasActiveAudienceAccess(
@@ -1621,6 +1644,9 @@ export class DrizzleGamificationRepository implements GamificationRepository {
           eq(leagueMembership.audience, audience),
           eq(leagueMembership.weekKey, weekKey),
           inArray(leagueMembership.userId, [...userIds]),
+          // Quem está fora do ranking (a chave dos pais, mesmo no meio da semana, ou o padrão da
+          // faixa) fica sem a cor da divisão: a inscrição da semana continua, a cor não aparece.
+          shownInRanking(leagueMembership.userId, audience),
         ),
       )
     return new Map(rows.map((row) => [row.userId, row.tier]))

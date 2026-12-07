@@ -40,6 +40,6 @@ export function classRankingRoutes(deps: {
           error: { code: 'VALIDATION_ERROR', message: 'Confira a lista de alunos da turma.' },
         }
       }
-      return deps.service.rank(parsed.data.profileIds)
+      return deps.service.rank(parsed.data.profileIds, parsed.data.viewerProfileId ?? null)
     })
 }

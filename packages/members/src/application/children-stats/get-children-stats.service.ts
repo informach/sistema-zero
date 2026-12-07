@@ -187,8 +187,8 @@ export class GetChildrenStatsService {
       ? await this.courses.countPublishedLessonsByCourseIds(courseIds)
       : new Map<string, number>()
 
-    // 3) Ranking de TODOS os filhos numa só passada (coorte da audiência resolvida UMA
-    //    vez) — evita o fan-out de N `getRanking`, cada um re-derivando a mesma coorte.
+    // 3) Ranking de TODOS os filhos: a posição do mês na faixa de cada um, uma leitura por faixa
+    //    (os irmãos da mesma faixa saem juntos), sem uma consulta por filho.
     const now = this.clock()
     const today = localDateSaoPaulo(now)
     const positions = await this.gamification.rankProfiles(accountId, authorizedIds, audience, now)

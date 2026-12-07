@@ -113,16 +113,22 @@ export default async function ProfilePage() {
             rankingOff={
               gamification?.rankingNotInPlan
                 ? 'not-in-plan'
-                : // Trilhas por faixa (G1): a escolha dos pais ou o padrão da faixa (Faísca fora).
-                  gamification?.parentControls &&
-                    !parentRankingShown(
-                      gamification.parentControls,
-                      gamification.ageBand?.band ?? null,
-                    )
-                  ? 'hidden-by-parent'
-                  : gamification?.rankingUnavailable
-                    ? 'unavailable'
-                    : null
+                : // Trilhas por faixa (G1): sem a escolha dos pais, o padrão vem da faixa; a faixa
+                  // que não respondeu (sem retrato guardado) é placar em pausa, não "desligado".
+                  gamification?.parentControls?.ranking == null &&
+                    gamification?.ageBand?.stale &&
+                    gamification.ageBand.band === null
+                  ? 'unavailable'
+                  : // A escolha dos pais ou o padrão da faixa (Faísca fora).
+                    gamification?.parentControls &&
+                      !parentRankingShown(
+                        gamification.parentControls,
+                        gamification.ageBand?.band ?? null,
+                      )
+                    ? 'hidden-by-parent'
+                    : gamification?.rankingUnavailable
+                      ? 'unavailable'
+                      : null
             }
             level={gamification?.level ?? null}
             levelHint={levelHint}
