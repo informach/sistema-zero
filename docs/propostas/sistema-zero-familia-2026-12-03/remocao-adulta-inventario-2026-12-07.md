@@ -20,6 +20,14 @@ os recibos dos pares `members` e `hub` têm zero em todas as categorias `require
   trava de uso da IA (`ai-usage:<conta>`) vem logo depois da trava da conta, na mesma ordem da
   purga da conta antiga.
 
+- Destinos aprovados pela direção (07/12/2026), na política members v6: os nove `ambiguous_lesson_*`
+  e `ambiguous_certificates_issued` ficam como `ambiguous_preserved` (na dúvida, não se apaga o que
+  pode ser da criança de UUID igual) e não travam; `creation_history_adult_decisions` e
+  `creation_history_unclassified_decisions` ficam como `staff_record`; as avaliações de curso do
+  sujeito adulto saem, e `ambiguous_course_ratings` passa a contar só o sujeito adulto (a da criança
+  de UUID igual não trava mais). Continuam travando: `teacher_threads` e
+  `conversation_history_unqualified` (recados antigos não importados).
+
 ## Grupo (a): já zero para um responsável comum
 
 - `learning_conversations`: apagadas (`conversation-adult-erasure.repository.ts`). Ressalvas: a

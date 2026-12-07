@@ -204,3 +204,41 @@ test('V2 histórica conserva inventário próprio; V3 distingue tombstone e regi
     }),
   ).toEqual({ state: 'review_required', reason: 'unresolved_data' })
 })
+
+test('v6 (07/12/2026): ambíguo da criança e registro da equipe não travam; avaliação adulta e conflito continuam travando', () => {
+  const base = receipt('members')
+  const v6 = {
+    ...base,
+    policy: 'members-adult-namespace-v6',
+    privateCleanup: {
+      purpose: 'activity_demo_private_retirement_v1',
+      state: 'confirmed',
+      operationId: base.operationId,
+      accountId: base.target.accountId,
+      manifestHash: 'd'.repeat(64),
+      objectCount: 0,
+      proofHash: 'e'.repeat(64),
+      completedAt: base.completedAt,
+      receiptHash: 'f'.repeat(64),
+    },
+  } as AdultRemovalPeerReceipt
+  const preserved = {
+    ...v6,
+    retained: {
+      ...v6.retained,
+      ambiguous_lesson_completions: 3,
+      ambiguous_certificates_issued: 1,
+      creation_history_adult_decisions: 2,
+      creation_history_unclassified_decisions: 1,
+    },
+  }
+  expect(qualifyAdultRemovalPeerDestination(preserved)).toEqual({ state: 'qualified' })
+  // A mesma contagem na v5 continua pedindo revisão (inventário de cada versão).
+  expect(
+    qualifyAdultRemovalPeerDestination({ ...preserved, policy: 'members-adult-namespace-v5' }),
+  ).toEqual({ state: 'review_required', reason: 'unresolved_data' })
+  for (const key of ['ambiguous_course_ratings', 'teacher_threads', 'learning_creations'])
+    expect(
+      qualifyAdultRemovalPeerDestination({ ...v6, retained: { ...v6.retained, [key]: 1 } }),
+    ).toEqual({ state: 'review_required', reason: 'unresolved_data' })
+})

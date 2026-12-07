@@ -119,6 +119,29 @@ export const ADULT_REMOVAL_RETENTION_POLICIES = {
   },
 } as const
 
+/**
+ * Members v6 (decisão da direção, 07/12/2026): as criações, o Pensa e o uso da IA do adulto são
+ * apagados pelo par; o que pode ser da criança de UUID igual fica guardado sem travar
+ * (`ambiguous_preserved`: na dúvida, não se apaga o que pode ser da criança); as decisões da equipe
+ * na virada ficam como registro da equipe (`staff_record`), sem outro dado do adulto além do UUID
+ * da conta apagada.
+ */
+const MEMBERS_V6_DISPOSITIONS = {
+  ...ADULT_REMOVAL_RETENTION_POLICIES.members.dispositions,
+  ambiguous_lesson_navigation: 'ambiguous_preserved',
+  ambiguous_lesson_section_progress: 'ambiguous_preserved',
+  ambiguous_lesson_block_progress: 'ambiguous_preserved',
+  ambiguous_learning_attempts: 'ambiguous_preserved',
+  ambiguous_lesson_evidence: 'ambiguous_preserved',
+  ambiguous_lesson_completions: 'ambiguous_preserved',
+  ambiguous_lesson_progress: 'ambiguous_preserved',
+  ambiguous_quiz_attempts: 'ambiguous_preserved',
+  ambiguous_studio_submissions: 'ambiguous_preserved',
+  ambiguous_certificates_issued: 'ambiguous_preserved',
+  creation_history_adult_decisions: 'staff_record',
+  creation_history_unclassified_decisions: 'staff_record',
+} as const
+
 export function qualifyAdultRemovalPeerDestination(input: AdultRemovalPeerReceipt):
   | Readonly<{ state: 'qualified' }>
   | Readonly<{
@@ -138,10 +161,7 @@ export function qualifyAdultRemovalPeerDestination(input: AdultRemovalPeerReceip
           },
           // v6 (07/12/2026): as mesmas chaves; as criações do adulto (V1 e canônicas) são
           // apagadas pelo apagamento do sujeito, e a contagem retida delas fica em zero.
-          {
-            policy: 'members-adult-namespace-v6',
-            dispositions: ADULT_REMOVAL_RETENTION_POLICIES.members.dispositions,
-          },
+          { policy: 'members-adult-namespace-v6', dispositions: MEMBERS_V6_DISPOSITIONS },
         ]
       : []),
   ].find((policy) => policy.policy === receipt.policy)
