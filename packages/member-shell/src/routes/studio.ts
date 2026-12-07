@@ -40,8 +40,8 @@ import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { getEnv } from '../lib/env'
 import { UGC_IMAGE_INPUT_MIME } from '../lib/hub-attachments'
-import { hasKidsCapability, kidsJourneyAccess } from '../lib/kids-journey-access'
 import { readWallFromForm, wallUrl } from '../lib/kids-walls'
+import { hasTool, learnerTools } from '../lib/learner-tools'
 import { showcaseFailureBody } from '../lib/showcase-failure'
 import { verifyCleanupSignature, verifyReservationCleanupSignature } from '../lib/studio-cleanup'
 import { isPrivilegedRole } from '../lib/studio-tier'
@@ -499,14 +499,12 @@ export function createStudioRoutes(deps: {
     const progress = await members.getGamification()
     if (progress.status !== 200 || !progress.body)
       return NextResponse.json({ error: { code: 'JOURNEY_UNAVAILABLE' } }, { status: 503 })
-    const kids = audience === 'kids' ? kidsJourneyAccess(progress.body) : null
-    if (audience === 'kids' && !kids)
+    // As ferramentas da faixa (Trilhas por faixa, T8), iguais para a criança e o adulto.
+    const tools = learnerTools(progress.body)
+    if (!tools)
       return NextResponse.json({ error: { code: 'JOURNEY_UNAVAILABLE' } }, { status: 503 })
-    const pro =
-      audience === 'adult'
-        ? progress.body.journey?.capabilities.includes('pro') === true
-        : kids !== null && hasKidsCapability(kids, 'studio') && hasKidsCapability(kids, 'pro')
-    if (!pro) return NextResponse.json({ error: { code: 'FORBIDDEN_MODE' } }, { status: 403 })
+    if (!hasTool(tools, 'studio') || !hasTool(tools, 'pro'))
+      return NextResponse.json({ error: { code: 'FORBIDDEN_MODE' } }, { status: 403 })
     return null
   }
 
@@ -818,9 +816,10 @@ export function createStudioRoutes(deps: {
       if (sess instanceof NextResponse) return sess
       if (audience === 'adult' && !isPrivilegedRole(sess.role)) {
         const progress = await members.getGamification()
-        if (progress.status !== 200 || !progress.body?.journey)
+        const tools = progress.status === 200 ? learnerTools(progress.body) : null
+        if (!tools)
           return NextResponse.json({ error: { code: 'JOURNEY_UNAVAILABLE' } }, { status: 503 })
-        if (!progress.body.journey.capabilities.includes('ai'))
+        if (!hasTool(tools, 'ai'))
           return NextResponse.json({ error: { code: 'AI_NOT_UNLOCKED' } }, { status: 403 })
       }
       if (describeRateLimited(sess.id)) {
@@ -1194,9 +1193,10 @@ export function createStudioRoutes(deps: {
       if (sess instanceof NextResponse) return sess
       if (audience === 'adult' && !isPrivilegedRole(sess.role)) {
         const progress = await members.getGamification()
-        if (progress.status !== 200 || !progress.body?.journey)
+        const tools = progress.status === 200 ? learnerTools(progress.body) : null
+        if (!tools)
           return NextResponse.json({ error: { code: 'JOURNEY_UNAVAILABLE' } }, { status: 503 })
-        if (!progress.body.journey.capabilities.includes('studio'))
+        if (!hasTool(tools, 'studio'))
           return NextResponse.json({ error: { code: 'JOURNEY_LOCKED' } }, { status: 403 })
         const access = await members.checkStudioAccess()
         if (access.status !== 200 || access.body?.access?.['estudio-completo'] !== true)

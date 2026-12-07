@@ -1,6 +1,24 @@
 # CLAUDE.md — @sistemazero/member-shell
 
 
+## As ferramentas de criação pela faixa etária (07/12/2026, trilhas por faixa, lote T8b)
+
+- **Fonte única no shell:** `lib/learner-tools.ts`. `learnerTools(body)` lê o `tools` do
+  `/gamification/me` (e de cada participante do time do Pensa) com o `LearnerToolsViewSchema` do
+  core; ausente ou malformado = `null` = indisponível (503/"tente de novo"), nunca "sem ferramentas".
+  `hasTool`, `moldaOpenBands`, `moldaToolAccessFromTools`, `cenariosToolAccessFromTools`,
+  `pintaAllowToolsFromTools` (o Pinta essencial) e `opensAtPhrase` ("Abrem na faixa X").
+- `studioTierFromTools(tools, blocks)` (`server/studio-unlocks.ts`) substitui `kidsStudioTier` e
+  `adultStudioTier`: o mesmo nível do Estúdio para criança e adulto. O catálogo inteiro só com
+  `tools.catalog === 'all'`, que o Members manda só para a equipe. ⚠️ Nunca deduza a equipe pelo
+  papel da sessão para abrir a paleta: no Kids a pré-visualização da equipe acontece num perfil.
+- Migrados: `readKidsCapabilities` (copia a lista antes de esperar o Members), Zappy
+  (`zappy-access.ts`, rota `studio-zappy`), construtor (`studio-builder`), publicação Pro e
+  descrição/publicação adulta (`routes/studio.ts`), `hasAdultCapability`, Pensa (`routes/pensa.ts`,
+  `server/pensa/context.ts`). `lib/adult-molda-tool-access.ts` e `adultCenariosToolAccess` saíram.
+- `lib/kids-journey-access.ts` continua só para as telas de currículo da Jornada e para as chaves
+  dos pais/escola (`aiChatAllowed`) até o lote U1; nenhuma conferência de ferramenta o usa.
+
 ## O escopo `school` da sala ao vivo (06/12/2026, oficinas da escola E-9)
 
 `liveUpstreamPath('school', …)` (`lib/live-route-policy.ts`) e `routes.schoolLive`: a educadora do app

@@ -26,6 +26,7 @@ const STAFF_TOOLS: LearnerToolsView = Object.freeze({
   band: ADULT_AGE_BAND,
   capabilities: CREATOR_CAPABILITIES,
   upcoming: [],
+  catalog: 'all',
 })
 
 /**

@@ -115,7 +115,12 @@ export async function nativePensa(
             retained: [],
             legacyJourney: [],
           }),
-        ofStaff: () => ({ band: 'realizador', capabilities: CREATOR_CAPABILITIES, upcoming: [] }),
+        ofStaff: () => ({
+          band: 'realizador',
+          capabilities: CREATOR_CAPABILITIES,
+          upcoming: [],
+          catalog: 'all',
+        }),
       },
       studioUnlocks: new GetStudioUnlocksService(
         gamiRepo,

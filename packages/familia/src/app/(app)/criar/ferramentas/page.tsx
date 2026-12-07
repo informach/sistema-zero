@@ -114,8 +114,8 @@ function toolStatus(tool: Tool, state: CreativeToolsState): ToolStatus {
 
 const LOCK_REASON = {
   plan: 'criar à vontade faz parte do pacote da família.',
-  journey: 'abre conforme você avança nas etapas da jornada.',
-  advanced: 'pede um curso avançado concluído.',
+  band: 'não está liberado para a faixa Realizador agora.',
+  'no-blocks': 'usa os blocos que você conquista nos cursos.',
 } as const
 
 function StatusChip({ status }: { status: ToolStatus }) {
@@ -266,7 +266,7 @@ export default async function CreatePage() {
       ? challengeResult.body.challenge
       : null
   const challengeMonth = challenge ? challengeMonthName(challenge.key) : null
-  const aiUnlocked = state.kind === 'ready' && state.journey.capabilities.includes('ai')
+  const aiUnlocked = state.kind === 'ready' && state.tools.capabilities.includes('ai')
   // "Se um avulso já inclui Mural, oferecer um atalho direto 'Mural do meu curso', inclusive sem
   // liberar o restante de Criar jogos": criação livre fechada pelo plano, curso comprado avulso e o
   // Mural aberto no hub.

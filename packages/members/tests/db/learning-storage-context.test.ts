@@ -10799,7 +10799,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
           },
         },
         journey: {
-          courseState: async () => {
+          courseCurriculum: async () => {
             throw new Error('Concessão do curso dispensa a Jornada.')
           },
         },
@@ -11215,7 +11215,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
           },
         },
         journey: {
-          courseState: async () => {
+          courseCurriculum: async () => {
             throw new Error('Jornada não concede vaga ao vivo.')
           },
         },
@@ -12099,7 +12099,7 @@ describe.skipIf(!target)('namespace e janela de armazenamento no PostgreSQL real
           },
         },
         journey: {
-          courseState: async () => {
+          courseCurriculum: async () => {
             throw new Error('Concessão específica não depende da Jornada')
           },
         },

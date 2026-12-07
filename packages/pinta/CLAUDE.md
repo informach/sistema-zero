@@ -1,5 +1,13 @@
 # CLAUDE.md — @sistemazero/pinta
 
+## A curadoria da caixa tem contexto próprio (07/12/2026, trilhas por faixa, lote T8b)
+
+- `adapter.allowTools` (o bloco de aula e, agora, o Pinta essencial da faixa) chega pelo
+  `PintaToolCurationProvider` (`components/editor/editorContext.tsx`), montado pelo `EditorScreen`
+  em TODO editor. Antes a curadoria morava no contexto do editor, que o cenário grande
+  (`TilemapEditor regional`, `RegionalSetEditor`) e o mapa projetado não montam: lá ela chegava
+  vazia e todas as ferramentas apareciam. `useToolCuration()` lê só o contexto novo.
+
 ## LG05 — oficina única, autoria 9 (27/11/2026)
 
 Plano e recibos: `docs/superpowers/plans/2026-11-27-lg05-regras-projecoes.md`. O contrato desta fonte é leitor causal 8, gravador 8 e teto nativo 9, definido uma vez em `pinta-workshop-capabilities.ts` e usado pelos hosts Kids, adulto e Arquipélago. A promoção do gravador depende da implantação prévia de todos os leitores e da imagem compatível; preparar a fonte não comprova implantação.

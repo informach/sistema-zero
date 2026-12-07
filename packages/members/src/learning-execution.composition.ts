@@ -60,7 +60,7 @@ export function createLearningExecution(input: {
   recorded: Pick<LearnerLegacyRecordedAccessService, 'read'>
   lifecycle: LearningEventDeliveryLifecycleSource
   decisions: Pick<AccessDecisionService, 'decide'>
-  journey: Pick<KidsJourneyQueryService, 'courseState'>
+  journey: Pick<KidsJourneyQueryService, 'courseCurriculum'>
   preview: StaffLearningPreviewAuthority
   parent: OwnParentSessionAuthority
   regular: OwnRegularSessionAuthority

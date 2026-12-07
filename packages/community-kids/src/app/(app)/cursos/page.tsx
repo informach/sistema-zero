@@ -4,6 +4,7 @@ import {
   isKidsStaffPreview,
   kidsJourneyAccess,
 } from '@sistemazero/member-shell/lib/kids-journey-access'
+import { learnerTools } from '@sistemazero/member-shell/lib/learner-tools'
 import { Sparkles } from 'lucide-react'
 import { CatalogCourseCard } from '@/components/kids/catalog-course-card'
 import { KidsCreatorCatalog } from '@/components/kids/creator-curriculum-page'
@@ -83,12 +84,12 @@ export default async function CatalogPage() {
       </>
     )
   const completionByLevel = tierCompletionByLevel(courses, journey)
-  // ⚠️ POSSE não basta: o Estúdio LIVRE só abre no Construtor (`freeStudio`) e com algum
+  // ⚠️ POSSE não basta: o Estúdio LIVRE precisa estar nas ferramentas da faixa e de algum
   // bloco conquistado. Sem isso o "em dia" → "Criar um jogo meu" cairia na tela de Estúdio
   // trancado. Clique morto: por isso o atalho exige as três (ver `canOpenFreeStudio`).
   const studioOwned = canOpenFreeStudio(
     studioRes?.status === 200 && studioRes.body?.access?.['estudio-completo'] === true,
-    journey,
+    learnerTools(gamification.status === 200 ? gamification.body : null),
     unlocksRes,
   )
 

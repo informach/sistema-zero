@@ -30,9 +30,13 @@
   purga de dados.
 - ⚠️ Teste de banco: no Bun 1.3.11, `expect(consulta).rejects` sobre o postgres-js trava até o
   tempo-limite; confira a recusa com `.then(() => null, (e) => e.message)` (`tests/db/band-tools.test.ts`).
-- Ainda falta (T8b): as telas e o member-shell (`studio-unlocks.ts`, `kids-journey-access.ts`, Zappy,
-  Pensa no shell, Molda do Kids, `tool-lock.ts` do Família, telas `kids-journey-locked-*`), o Pinta
-  essencial e separar o currículo das travas no `courseState`.
+- **T8b:** a vista `tools` traz `upcoming` (cada faixa à frente e o que ela soma) e `catalog`
+  (`all` só para a equipe: a paleta inteira do Estúdio; nunca deduzida do papel no shell). O time do
+  Pensa usa `ofStaff` na própria pré-visualização. `KidsJourneyQueryService.courseCurriculum` e
+  `AdultJourneyService.courseCurriculum` (antes `courseState`) devolvem só o currículo e os marcos,
+  sem travas; a conta do responsável no curso da criança segue recusada (403) pelo perfil não
+  registrado. ⚠️ `get-children-stats.service.ts` ainda mostra as ferramentas do filho pela Jornada:
+  sai com a área dos pais nova (U2).
 
 ## O fim da trava da Jornada no acesso (07/12/2026, trilhas por faixa, lote T7a)
 

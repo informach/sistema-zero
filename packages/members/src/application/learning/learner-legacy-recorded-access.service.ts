@@ -32,7 +32,7 @@ export class LearnerLegacyRecordedAccessService {
         'findActiveForCourse' | 'listActiveByUser' | 'findById'
       >
       courses: Pick<CourseRepository, 'findCourseById'>
-      journey: Pick<KidsJourneyQueryService, 'courseState'>
+      journey: Pick<KidsJourneyQueryService, 'courseCurriculum'>
       shadow: Pick<AccessShadowService, 'observeRecordedCourse'>
       clock: () => Date
       positive?: ProfileRecordedLicenseAuthority
@@ -249,10 +249,10 @@ export class LearnerLegacyRecordedAccessService {
         assertCurrent,
       )
       deadline = Math.min(deadline, Date.parse(license.decision.validUntil))
-      const state = await this.deps.journey.courseState(
-        { userId: profileId, accountId: expected.identity.creatorAccountSnapshotId },
-        [course.id],
-      )
+      const state = await this.deps.journey.courseCurriculum({
+        userId: profileId,
+        accountId: expected.identity.creatorAccountSnapshotId,
+      })
       assertCurrent()
       // Trilhas por faixa (T7): a posição na Jornada não trava mais o curso.
       const direct = license.independent
@@ -301,10 +301,10 @@ export class LearnerLegacyRecordedAccessService {
         new Date(assertCurrent()),
       ),
       direct = independentCourseAccessReason(course.slug, active, new Date(assertCurrent())),
-      state = await this.deps.journey.courseState(
-        { userId: profileId, accountId: expected.identity.creatorAccountSnapshotId },
-        [course.id],
-      )
+      state = await this.deps.journey.courseCurriculum({
+        userId: profileId,
+        accountId: expected.identity.creatorAccountSnapshotId,
+      })
     assertCurrent()
     const latest = await this.deps.entitlements.findById(source.id),
       catalogue = await this.deps.courses.findCourseById(course.id)

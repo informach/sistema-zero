@@ -23,7 +23,6 @@ import type {
 import { canonicalStaffRecipientDirectorySnapshot } from '@sistemazero/core/staff'
 import { eq, inArray } from 'drizzle-orm'
 import postgres from 'postgres'
-import { KidsJourneyQueryService } from '../../src/application/kids-journey/kids-journey-query.service'
 import type { AccessSourceCommand } from '../../src/domain/access-rights/source-command'
 import { ConversationDeliveryLifecycleUnavailableError } from '../../src/domain/conversations/conversation-delivery-lifecycle'
 import { StaffConversationAuthorityUnavailableError } from '../../src/domain/conversations/staff-conversation-authorization'
@@ -38,7 +37,6 @@ import { DrizzleAccessRightsRepository } from '../../src/infrastructure/persiste
 import { DrizzleBroadcastEligibilityReader } from '../../src/infrastructure/persistence/drizzle/broadcast-eligibility.reader'
 import { DrizzleCourseRepository } from '../../src/infrastructure/persistence/drizzle/course.repository'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
-import { DrizzleKidsJourneyRepository } from '../../src/infrastructure/persistence/drizzle/kids-journey.repository'
 import { DrizzleLearningLiveLessonReader } from '../../src/infrastructure/persistence/drizzle/learning-live-lesson.reader'
 import {
   accountDeletionFences,
@@ -207,7 +205,6 @@ describe.skipIf(!source)('envios duráveis por perfil no PostgreSQL real', () =>
         db: db().db,
         rights,
         courses: new DrizzleCourseRepository(db().db),
-        journey: new KidsJourneyQueryService(new DrizzleKidsJourneyRepository(db().db)),
         live: new DrizzleLearningLiveLessonReader(db().db),
         clock,
         eventLifecycle,

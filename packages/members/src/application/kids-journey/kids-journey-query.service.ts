@@ -6,7 +6,6 @@ import {
   type KidsJourneyStaffPreview,
   type KidsJourneyView,
   projectKidsJourney,
-  resolveKidsJourneyCourseLocks,
   withCreatorMasteryDefinitions,
 } from '@sistemazero/core/journey'
 import {
@@ -133,10 +132,6 @@ export class KidsJourneyQueryService {
     return views
   }
 
-  async courseLocks(inputOwner: KidsJourneyOwner, inputCourseIds: readonly string[]) {
-    return (await this.courseState(inputOwner, inputCourseIds)).locks
-  }
-
   async masteryContext(inputOwner: KidsJourneyOwner) {
     const owner = {
       userId: IdentityUuidSchema.parse(inputOwner.userId),
@@ -175,12 +170,18 @@ export class KidsJourneyQueryService {
     }
   }
 
-  async courseState(inputOwner: KidsJourneyOwner, inputCourseIds: readonly string[]) {
+  /**
+   * Trilhas por faixa (T8): o currículo dos cursos da criança (as maestrias e os contextos que as
+   * telas da Jornada ainda mostram até o lote U1) e os marcos dela. A posição na Jornada não trava
+   * mais curso nenhum (T7), então não há trava a calcular. Só o perfil registrado da própria conta
+   * lê: a conta do responsável (sem perfil) recebe `KidsJourneyUnavailableError`, que o acesso ao
+   * curso converte em 403.
+   */
+  async courseCurriculum(inputOwner: KidsJourneyOwner) {
     const owner = {
       userId: IdentityUuidSchema.parse(inputOwner.userId),
       accountId: IdentityUuidSchema.parse(inputOwner.accountId),
     }
-    const courseIds = inputCourseIds.map((id) => IdentityUuidSchema.parse(id))
     const snapshot = await this.journey.readSnapshot([owner])
     assertPublished(snapshot.policy)
     const profile = snapshot.profiles.get(owner.userId)
@@ -190,12 +191,6 @@ export class KidsJourneyQueryService {
       profile.accountId !== owner.accountId
     )
       throw new KidsJourneyUnavailableError()
-    const byId = new Map(snapshot.catalog.map((course) => [course.id, course]))
-    const courses = courseIds.map((id) => {
-      const course = byId.get(id)
-      if (!course) throw new KidsJourneyUnavailableError()
-      return course
-    })
     const masteryFacts =
       profile.masteryFacts ??
       (snapshot.policy.policy.curriculum
@@ -210,15 +205,6 @@ export class KidsJourneyQueryService {
     return {
       curriculum,
       courseContexts: creatorCourseContexts(curriculum),
-      locks: resolveKidsJourneyCourseLocks({
-        policy: snapshot.policy.policy,
-        policyVersion: snapshot.policy.version,
-        catalog: snapshot.catalog,
-        milestones: profile.milestones,
-        earned: profile.earned,
-        ...masteryFacts,
-        courses,
-      }),
       milestones: new Map(
         profile.milestones.map((fact) => [
           fact.courseId,

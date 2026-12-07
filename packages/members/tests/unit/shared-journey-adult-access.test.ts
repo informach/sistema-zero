@@ -55,14 +55,14 @@ function service(
           options.master ? [EntitlementAggregate.virtualAllCourses(accountId, now)] : [],
       } as never,
       {
-        courseState: async () => {
+        courseCurriculum: async () => {
           throw new Error('a Jornada Kids não decide o adulto')
         },
       },
       () => now,
       {} as never,
       {
-        courseState: async () => ({
+        courseCurriculum: async () => ({
           locks: new Map(
             (options.lockedIds ?? []).map((id) => [id, { locked: true, reason: 'stage' }]),
           ),

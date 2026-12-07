@@ -150,22 +150,20 @@ function setup() {
       // Jornada única (J7): sem conversão do histórico, nenhuma cópia muda de endereço.
       adultJourneyReading: async () => ({ converted: false, aliases: new Map<string, string>() }),
     },
-    journey: Pick<KidsJourneyQueryService, 'courseState'> = {
-      courseState: async (_input, ids) => {
+    journey: Pick<KidsJourneyQueryService, 'courseCurriculum'> = {
+      courseCurriculum: async () => {
         state.journeyCalls++
         return {
           curriculum: undefined,
           courseContexts: new Map(),
-          locks: new Map(ids.map((id) => [id, { locked: false }])),
           milestones: new Map(),
         }
       },
     },
-    adultJourney: Pick<AdultJourneyService, 'courseState'> = {
-      courseState: async (_id, ids) => ({
+    adultJourney: Pick<AdultJourneyService, 'courseCurriculum'> = {
+      courseCurriculum: async () => ({
         curriculum: undefined,
         courseContexts: new Map(),
-        locks: new Map(ids.map((id) => [id, { locked: false }])),
         milestones: new Map(),
       }),
     },

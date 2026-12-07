@@ -1,9 +1,9 @@
 import type { ArquipelagoStudioConfig } from '@sistemazero/member-shell/lib/arquipelago-studio'
+import { moldaToolAccessFromTools } from '@sistemazero/member-shell/lib/learner-tools'
 import { isPrivilegedRole } from '@sistemazero/member-shell/lib/studio-tier'
 import { canShowPythonCreation } from '@sistemazero/member-shell/server/studio-unlocks'
 import { NextResponse } from 'next/server'
-import { moldaToolAccessFor } from '@/lib/molda-tool-access'
-import { getCreativeTools } from '@/server/creator-journey'
+import { getCreativeTools } from '@/server/creative-tools'
 import { getStudioUnlocksReadonly } from '@/server/members'
 import { getSession } from '@/server/session'
 import { studioGate } from '@/server/studio-gate'
@@ -26,7 +26,7 @@ export async function GET(_request: Request, context: { params: Promise<{ ferram
       { situacao: 'disponivel', viewerId: session.id },
       { headers: { 'cache-control': 'private, no-store' } },
     )
-  const { tools, journey } = await getCreativeTools()
+  const { tools, learner } = await getCreativeTools()
   const tool = tools.find((item) => item.id === id)
   if (
     !tool ||
@@ -36,16 +36,16 @@ export async function GET(_request: Request, context: { params: Promise<{ ferram
     return NextResponse.json({ situacao: 'indisponivel' }, { status: 503 })
   const disponivel =
     tool.state === 'available' && (id !== 'estudio-completo' || tool.studioCurriculum === 'ready')
-  if (id === 'molda' && disponivel && !journey)
+  if (id === 'molda' && disponivel && !learner)
     return NextResponse.json({ situacao: 'indisponivel' }, { status: 503 })
   let studioConfig: ArquipelagoStudioConfig | null = null
   if (id === 'estudio-completo' && disponivel) {
-    if (!journey) return NextResponse.json({ situacao: 'indisponivel' }, { status: 503 })
+    if (!learner) return NextResponse.json({ situacao: 'indisponivel' }, { status: 503 })
     const unlocks = await getStudioUnlocksReadonly().catch(() => null)
-    const gate = studioGate(journey, unlocks)
+    const gate = studioGate(learner, unlocks)
     if (gate.kind !== 'open')
       return NextResponse.json({ situacao: 'indisponivel' }, { status: 503 })
-    const services = await prepareStudioServices()(session, journey)
+    const services = await prepareStudioServices()(session, learner)
     studioConfig = {
       viewerId: session.id,
       tier: gate.tier,
@@ -73,8 +73,8 @@ export async function GET(_request: Request, context: { params: Promise<{ ferram
             ),
           }
         : {}),
-      ...(id === 'molda' && disponivel && journey
-        ? { toolAccess: moldaToolAccessFor({ journey }) ?? null }
+      ...(id === 'molda' && disponivel && learner
+        ? { toolAccess: moldaToolAccessFromTools(learner) ?? null }
         : {}),
       ...(studioConfig ? { studioConfig } : {}),
     },

@@ -67,8 +67,8 @@ export class LearnerCoursesService {
         | 'adultJourneyReading'
       >
       facts: LearningCourseCollectionReader
-      journey: Pick<KidsJourneyQueryService, 'courseState'>
-      adultJourney: Pick<AdultJourneyService, 'courseState'>
+      journey: Pick<KidsJourneyQueryService, 'courseCurriculum'>
+      adultJourney: Pick<AdultJourneyService, 'courseCurriculum'>
       clock: () => Date
     },
   ) {}
@@ -198,15 +198,12 @@ export class LearnerCoursesService {
     if (!courses.length) return { viewMode: 'study', courses: [] }
     let journey: { courseContexts: ReadonlyMap<string, CourseCurriculumView> } | null = null
     if (child && context.kind === 'learner_profile' && !recorded?.teamAccess)
-      journey = await this.deps.journey.courseState(
-        {
-          userId: context.scope.identity.profileId,
-          accountId: context.scope.identity.creatorAccountSnapshotId,
-        },
-        courseIds,
-      )
+      journey = await this.deps.journey.courseCurriculum({
+        userId: context.scope.identity.profileId,
+        accountId: context.scope.identity.creatorAccountSnapshotId,
+      })
     else if (!parents && context.kind === 'adult_account')
-      journey = await this.deps.adultJourney.courseState(context.accountId, courseIds)
+      journey = await this.deps.adultJourney.courseCurriculum(context.accountId)
     assertCurrent()
     const clipped = LearningStorageContextSchema.parse({
         ...context,

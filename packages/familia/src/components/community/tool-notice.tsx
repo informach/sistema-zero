@@ -5,35 +5,20 @@ import Link from 'next/link'
 import { packageLockHref } from '@/lib/package-lock'
 import { CREATIVE_TOOLS, type CreativeToolKey, type ToolLock } from '@/lib/tool-lock'
 
-/** A etapa atual tem página (há cursos por fazer); sem ela, o botão leva a Seu progresso. */
-function hasCurrentStage(lock: ToolLock): boolean {
-  return lock.stageHref?.startsWith('/criar/jornada/etapa/') === true
-}
-
 /** O recado de quem chegou a uma ferramenta fechada, pelo motivo. */
 function lockedCopy(name: string, lock: ToolLock | null | undefined) {
   if (lock?.reason === 'plan') {
     // "O uso livre de Estúdio, Molda, Pensa e Pinta continua bloqueado" para quem tem só avulso:
     // a criação livre é do pacote da família.
     const pkg = `Criar à vontade no ${name} faz parte do pacote da família.`
-    if (lock.earned)
-      return `${pkg} Com a assinatura, ele volta a abrir na sua conta, com o que você já fez.`
-    if (lock.curriculum)
-      return `${pkg} A liberação acontece durante os cursos ${lock.stageTitle ? `do posto ${lock.stageTitle}` : 'da sua jornada'}, conforme os requisitos de cada ferramenta.`
-    return lock.stageTitle
-      ? `${pkg} Com ele, a ferramenta abre quando você chega à etapa ${lock.stageTitle} da jornada.`
-      : `${pkg} Com ele, a ferramenta abre conforme você avança nas etapas da jornada.`
+    return lock.earned
+      ? `${pkg} Com a assinatura, ele volta a abrir na sua conta, com o que você já fez.`
+      : `${pkg} Com ele, a ferramenta abre na sua conta.`
   }
-  if (lock?.reason === 'journey') {
-    if (lock.curriculum)
-      return `O ${name} é liberado durante os cursos ${lock.stageTitle ? `do posto ${lock.stageTitle}` : 'da sua jornada'}. Veja na jornada os requisitos que faltam.`
-    const path = hasCurrentStage(lock) ? ' O caminho começa pelos cursos da etapa atual.' : ''
-    return lock.stageTitle
-      ? `O ${name} abre quando você chega à etapa ${lock.stageTitle}.${path}`
-      : `O ${name} abre conforme você avança nas etapas da jornada.${path}`
-  }
-  if (lock?.reason === 'advanced')
-    return `O ${name} abre depois que você conclui um curso avançado da jornada.`
+  if (lock?.reason === 'band')
+    return `O ${name} não está liberado para a faixa Realizador agora. Fale com a equipe se precisar dele.`
+  if (lock?.reason === 'no-blocks')
+    return `O ${name} usa os blocos que você conquista nos cursos. Termine um curso para ganhar os primeiros.`
   return 'Esta ferramenta ainda não está liberada para sua conta. Consulte seus cursos ou fale com a equipe.'
 }
 
@@ -101,13 +86,6 @@ export function ToolNotice({
                 className="sz-btn"
               >
                 Ver o pacote da família
-              </Link>
-            ) : null}
-            {locked &&
-            (lock?.reason === 'journey' || lock?.reason === 'advanced') &&
-            lock.stageHref ? (
-              <Link href={lock.stageHref} prefetch={false} className="sz-btn">
-                {hasCurrentStage(lock) ? 'Ver os cursos da etapa' : 'Ver a sua jornada'}
               </Link>
             ) : null}
             <Link href="/criar/ferramentas" prefetch={false} className="sz-btn-outline">

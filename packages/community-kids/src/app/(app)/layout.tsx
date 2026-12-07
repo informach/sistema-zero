@@ -6,6 +6,7 @@ import {
   isKidsStaffPreview,
   kidsJourneyAccess,
 } from '@sistemazero/member-shell/lib/kids-journey-access'
+import { hasTool, learnerTools } from '@sistemazero/member-shell/lib/learner-tools'
 import { redirect } from 'next/navigation'
 import { cache, Suspense } from 'react'
 import { AppSidebar } from '@/components/kids/app-sidebar'
@@ -23,7 +24,7 @@ import { UsageChrome } from '@/components/kids/usage-chrome'
 import { actorLabel } from '@/lib/act'
 import { getEnv } from '@/lib/env'
 import { getMeReadonly } from '@/server/auth'
-import { getCreativeTools } from '@/server/creator-journey'
+import { getCreativeTools } from '@/server/creative-tools'
 import { familiaHref } from '@/server/familia-url'
 import { getMyWallsReadonly } from '@/server/hub'
 import {
@@ -79,7 +80,7 @@ async function loadChrome(session: Session) {
 async function menuTools(): Promise<CreativeToolId[]> {
   const { tools } = await getCreativeTools()
   return tools
-    .filter((tool) => tool.state !== 'not-included' && tool.state !== 'career-locked')
+    .filter((tool) => tool.state !== 'not-included' && tool.state !== 'band-locked')
     .map((tool) => tool.id)
 }
 
@@ -174,10 +175,12 @@ async function CelebrationChrome({ session }: { session: Session }) {
   const studioAccess = studioRes?.body?.access?.['estudio-completo']
   const ownsStudio =
     studioRes?.status === 200 && typeof studioAccess === 'boolean' ? studioAccess : null
-  // Ask only for an actually earned resource; rank never implies a Molda tool band.
-  const moldaRes = journey?.earned.capabilities.includes('molda')
-    ? await checkMoldaAccessReadonly().catch(() => null)
-    : null
+  // Só pergunta pelo Molda de quem o tem nas ferramentas da faixa (a equipe não comemora).
+  const tools = learnerTools(gam.status === 200 ? gam.body : null)
+  const moldaRes =
+    tools && tools.catalog === 'earned' && hasTool(tools, 'molda')
+      ? await checkMoldaAccessReadonly().catch(() => null)
+      : null
   const ownsMolda =
     moldaRes?.status === 200 && typeof moldaRes.body?.access?.molda === 'boolean'
       ? moldaRes.body.access.molda

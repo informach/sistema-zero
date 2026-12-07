@@ -32,6 +32,11 @@ export interface LearnerToolsView {
   readonly band: AgeBand | null
   readonly capabilities: readonly CreatorCapability[]
   readonly upcoming: readonly UpcomingBandTools[]
+  /**
+   * A paleta do Estúdio: `earned` = só os blocos conquistados nos cursos; `all` = o catálogo inteiro
+   * (só a equipe, decidido pelo Members; quem lê nunca deduz isso do papel da sessão).
+   */
+  readonly catalog: 'earned' | 'all'
 }
 
 /** O contrato `tools` do `/gamification/me`, conferido por quem o lê (member-shell e apps). */
@@ -40,6 +45,7 @@ export const LearnerToolsViewSchema = z
     band: AgeBandSchema.nullable(),
     capabilities: z.array(CreatorCapabilitySchema),
     upcoming: z.array(z.object({ band: AgeBandSchema, adds: z.array(CreatorCapabilitySchema) })),
+    catalog: z.enum(['earned', 'all']),
   })
   .readonly() satisfies z.ZodType<LearnerToolsView>
 
@@ -72,7 +78,7 @@ export function learnerToolsView(input: {
     for (const capability of adds) seen.add(capability)
     if (adds.length > 0) upcoming.push({ band, adds })
   }
-  return { band: input.band, capabilities, upcoming }
+  return { band: input.band, capabilities, upcoming, catalog: 'earned' }
 }
 
 /** A faixa em que a capacidade chega para quem ainda não a tem; nula se já tem ou se nenhuma traz. */

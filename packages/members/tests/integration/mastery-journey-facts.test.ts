@@ -119,14 +119,13 @@ for (const audience of ['kids', 'adult'] as const) {
         expect((await adult.get(userId)).capabilities).toContain('molda-intermediate')
       const state =
         audience === 'kids'
-          ? await kids.courseState(owner, definition.nucleusCourseIds)
-          : await adult.courseState(userId, definition.nucleusCourseIds)
+          ? await kids.courseCurriculum(owner)
+          : await adult.courseCurriculum(userId)
       expect(state.courseContexts.get(definition.nucleusCourseIds[0]!)).toMatchObject({
         role: 'mastery-nucleus',
         masteryId: area.id,
         masteryLevel: 2,
       })
-      expect(state.locks.get(definition.nucleusCourseIds[0]!)?.locked).toBe(false)
       const context =
         audience === 'kids' ? await kids.masteryContext(owner) : await adult.masteryContext(userId)
       expect(

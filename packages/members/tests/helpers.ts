@@ -457,6 +457,7 @@ export function buildApp(
     band: 'realizador' as const,
     capabilities: CREATOR_CAPABILITIES,
     upcoming: [],
+    catalog: 'all' as const,
   }
   const toolAccessFake: Pick<
     ToolAccessService,
@@ -468,7 +469,12 @@ export function buildApp(
     },
     ofStaff: () => staffTools,
     async ofProfile() {
-      return { band: 'faisca', capabilities: normalizeCapabilities(kidsTools), upcoming: [] }
+      return {
+        band: 'faisca',
+        capabilities: normalizeCapabilities(kidsTools),
+        upcoming: [],
+        catalog: 'earned',
+      }
     },
     async ofAdult() {
       return realizadorTools

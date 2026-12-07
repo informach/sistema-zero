@@ -37,8 +37,8 @@ export class ListMyCoursesService {
     private readonly positions: VideoPositionRepository,
     private readonly gamification: GamificationRepository,
     private readonly clock: () => Date,
-    private readonly kidsJourney: Pick<KidsJourneyQueryService, 'courseState'>,
-    private readonly adultJourney?: Pick<AdultJourneyService, 'courseState'>,
+    private readonly kidsJourney: Pick<KidsJourneyQueryService, 'courseCurriculum'>,
+    private readonly adultJourney?: Pick<AdultJourneyService, 'courseCurriculum'>,
   ) {}
 
   async execute(
@@ -105,15 +105,9 @@ export class ListMyCoursesService {
 
     const journeyState =
       audience === 'kids' && !privileged && !parents
-        ? await this.kidsJourney.courseState(
-            { userId, accountId: accountId ?? userId },
-            courses.map((course) => course.id),
-          )
+        ? await this.kidsJourney.courseCurriculum({ userId, accountId: accountId ?? userId })
         : audience === 'adult' && !privileged
-          ? await this.adultJourney?.courseState(
-              userId,
-              courses.map((course) => course.id),
-            )
+          ? await this.adultJourney?.courseCurriculum(userId)
           : null
     // Team bypass retains its actual ledger badges, without the previous qualification engine.
     const milestones =

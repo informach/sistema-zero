@@ -37,7 +37,7 @@ fast-forward, sem push.
 | T5 | Members: áreas, configurações das faixas e marcações de cursos e atividades | feito |
 | T6 | Members: trilhas (itens, desafio, visibilidade, trilha livre da Jornada) | feito |
 | T7 | Members: fim da Jornada no acesso e na premiação | feito |
-| T8 | Ferramentas por faixa (política, contrato `tools`, consumidores, Pinta essencial) | em andamento (T8a feito) |
+| T8 | Ferramentas por faixa (política, contrato `tools`, consumidores, Pinta essencial) | feito |
 | T9 | Arquipélago sem a Jornada | |
 | G1 | Ranking do mês e liga por faixa, chave dos pais, ranking da turma | |
 | G2 | Recompensas, missões, medalhas, troféus, Tema do mês | |
@@ -191,4 +191,21 @@ fast-forward, sem push.
   - o `/gamification/me` lê a faixa uma vez só;
   - o Pensa em equipe recebe as ferramentas de cada participante;
   - os testes provam a Jornada intacta no marco do curso e o perfil apagado.
+
+### T8b · Telas e apps: ferramentas pela faixa (07/12)
+- O contrato `tools` ganhou `upcoming` (cada faixa à frente e o que ela traz) e `catalog`
+  (`all` só para a equipe, decidido pelo Members). O core tem a regra "a ferramenta chega na faixa
+  X" (`creativeToolState`, `capabilityOpensAt`) e o Pinta essencial (`pintaEdition`).
+- Kids, Família e o member-shell decidem Estúdio, Pro, Zappy, Pensa, Pinta, Molda, Cenários, remix,
+  menu e Arquipélago pelas ferramentas da faixa. As telas dizem "O Pensa chega na faixa Construtor";
+  as telas antigas de "próximo posto da Jornada" saíram.
+- **Pinta essencial:** sem o Pinta completo (Faísca e Explorador), a caixa mostra lápis, pincel,
+  caneta, borracha, balde, conta-gotas e enquadrar (o preset `essencial` que o Pinta já tinha para
+  as aulas). Quem ganhou o Pinta pela Jornada continua com o completo. A curadoria agora vale também
+  no cenário grande e no mapa projetado, onde antes não valia.
+- O members lê o currículo dos cursos sem calcular travas (`courseCurriculum`); a conta do
+  responsável continua recusada (403) no curso da criança.
+- **Fica para depois:** o relatório das ferramentas do filho na área dos pais
+  (`get-children-stats`) ainda usa a Jornada e é refeito no U2 (faixa e trilhas do filho); os nomes
+  de faixa nas frases são os padrões até as telas lerem os nomes editados (U1/U2).
 

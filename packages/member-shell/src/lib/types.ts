@@ -1186,6 +1186,13 @@ export interface HubMyThreadView {
 
 /** `GET /members/gamification/me` — widgets (sidebar/home) e vitrine do perfil. */
 export interface GamificationMeView {
+  /** Trilhas por faixa (T4): a faixa efetiva de quem está na sessão. */
+  ageBand?: import('@sistemazero/core/age-bands').LearnerAgeBandView
+  /**
+   * Trilhas por faixa (T8): as ferramentas de criação de quem está na sessão (a faixa somada ao que
+   * já ganhou; a equipe e o adulto, o Realizador). Leia por `learnerTools` (`lib/learner-tools.ts`).
+   */
+  tools?: import('@sistemazero/core/creator-tools').LearnerToolsView
   journey?: import('@sistemazero/core/journey').AdultJourneyView
   kidsJourney?: import('@sistemazero/core/journey').KidsJourneyView
   kidsPreview?: import('@sistemazero/core/journey').KidsJourneyStaffPreview
@@ -2188,6 +2195,8 @@ export interface PensaTeamCapabilitiesView {
     profileId: string
     /** Posto do perfil; null somente para preview explícito da própria equipe. */
     level: string | null
+    /** Trilhas por faixa (T8): as ferramentas da pessoa (a pré-visualização da equipe: todas). */
+    tools: import('@sistemazero/core/creator-tools').LearnerToolsView
     journey?: import('@sistemazero/core/journey').AdultJourneyView
     kidsJourney?: import('@sistemazero/core/journey').KidsJourneyView
     kidsPreview?: import('@sistemazero/core/journey').KidsJourneyStaffPreview
@@ -2202,6 +2211,7 @@ export interface PensaTeamCapabilitiesView {
   art: Array<{
     profileId: string
     level: string | null
+    tools: import('@sistemazero/core/creator-tools').LearnerToolsView
     journey?: import('@sistemazero/core/journey').AdultJourneyView
     kidsJourney?: import('@sistemazero/core/journey').KidsJourneyView
     kidsPreview?: import('@sistemazero/core/journey').KidsJourneyStaffPreview

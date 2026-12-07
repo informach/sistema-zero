@@ -46,8 +46,8 @@ export default async function StudioPage({
       }
       initialProjectId={query.projeto ?? null}
       taskId={query.missao && /^[0-9a-f-]{36}$/i.test(query.missao) ? query.missao : null}
-      pintaOwned={state.access.pinta === true && state.journey.capabilities.includes('pinta')}
-      moldaOwned={state.access.molda === true && state.journey.capabilities.includes('molda')}
+      pintaOwned={state.access.pinta === true && state.tools.capabilities.includes('pinta')}
+      moldaOwned={state.access.molda === true && state.tools.capabilities.includes('molda')}
       showExamples={isPrivilegedRole(state.session.role)}
       multiplayerLab={isPrivilegedRole(state.session.role)}
       exampleFilesBaseUrl={studioExampleFilesBase()}

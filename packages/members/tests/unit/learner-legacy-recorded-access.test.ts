@@ -121,7 +121,7 @@ function fixture() {
         findById: async () => entitlement,
       },
       journey: {
-        courseState: async (owner) => {
+        courseCurriculum: async (owner) => {
           factOwners.push(owner.accountId)
           return {
             locks: new Map(),
@@ -362,8 +362,8 @@ test('indisponibilidade e transporte que consome a janela não viram ausência d
 })
 test('revogação durante leitura da Jornada não devolve matrícula ativa antiga', async () => {
   const f = fixture(),
-    read = f.deps.journey.courseState
-  f.deps.journey.courseState = async (...args) => {
+    read = f.deps.journey.courseCurriculum
+  f.deps.journey.courseCurriculum = async (...args) => {
     const result = await read(...args)
     f.entitlement.revoke(new Date(f.base))
     return result
@@ -373,8 +373,8 @@ test('revogação durante leitura da Jornada não devolve matrícula ativa antig
 })
 test('espera que ultrapassa a prova de origem ou altera o catálogo não autoriza o curso', async () => {
   const f = fixture(),
-    read = f.deps.journey.courseState
-  f.deps.journey.courseState = async (...args) => {
+    read = f.deps.journey.courseCurriculum
+  f.deps.journey.courseCurriculum = async (...args) => {
     const result = await read(...args)
     f.advance(1000)
     return result
@@ -383,7 +383,7 @@ test('espera que ultrapassa a prova de origem ou altera o catálogo não autoriz
     LearningIdentityUnavailableError,
   )
   f.advance(0)
-  f.deps.journey.courseState = read
+  f.deps.journey.courseCurriculum = read
   f.deps.courses.findCourseById = async () => ({ ...f.course, version: 2 })
   await expect(f.service().read(f.context, f.course)).rejects.toBeInstanceOf(
     LearningIdentityUnavailableError,

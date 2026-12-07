@@ -69,7 +69,7 @@ export class LearningCourseAuthorization {
       recorded: Pick<LearnerLegacyRecordedAccessService, 'read'>
       decisions: Pick<AccessDecisionService, 'decide'>
       rights: Pick<AccessRightsRepository, 'evidence'>
-      journey: Pick<KidsJourneyQueryService, 'courseState'>
+      journey: Pick<KidsJourneyQueryService, 'courseCurriculum'>
       live: LearningLiveLessonReader
       preview: StaffLearningPreviewAuthority
       regular: OwnRegularSessionAuthority

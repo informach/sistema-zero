@@ -1,4 +1,4 @@
-import { kidsJourneyAccess } from '@sistemazero/member-shell/lib/kids-journey-access'
+import { learnerTools } from '@sistemazero/member-shell/lib/learner-tools'
 import { readScoreboard } from '@sistemazero/member-shell/lib/scoreboard'
 import { Trophy } from 'lucide-react'
 import { redirect } from 'next/navigation'
@@ -43,7 +43,7 @@ export default async function RankingPage() {
   const league = leagueRead.state === 'ok' ? leagueRead.data : null
   const canPublish = canOpenFreeStudio(
     studioRes?.status === 200 && studioRes.body?.access?.['estudio-completo'] === true,
-    kidsJourneyAccess(gamRes?.status === 200 ? gamRes.body : null),
+    learnerTools(gamRes?.status === 200 ? gamRes.body : null),
     unlocksRes,
   )
 

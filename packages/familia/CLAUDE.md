@@ -1,6 +1,17 @@
 # CLAUDE.md — @sistemazero/familia
 
 
+## As ferramentas pela faixa Realizador (07/12/2026, trilhas por faixa, lote T8b)
+
+- `server/creative-tools.ts` lê o `tools` do `/gamification/me` (`learnerTools`) e monta o nível do
+  Estúdio com `studioTierFromTools`; o estado devolve `tools` no lugar da `journey`.
+- `lib/tool-lock.ts`: os motivos do cadeado são `plan` (sem a licença; `earned` quando a ferramenta
+  já faz parte da faixa), `band` (a faixa Realizador não a libera: só com a política editada pela
+  equipe) e `no-blocks` (o Estúdio sem bloco conquistado nos cursos). Saíram as etapas da jornada no
+  cadeado (`toolStageTitle`, `currentStageHref`).
+- Molda, Molda Cenários, Pinta (com `pintaAllowToolsFromTools`), Pensa, Estúdio, conta e Arquipélago
+  leem `state.tools`. As telas da Jornada adulta (etapas, Maestrias, Seu progresso) saem no U2.
+
 ## Exclusão definitiva do perfil da criança (06/12/2026)
 
 - **Cartão:** `_components/learner-removal.tsx` tem o `LearnerRemovalCard`, na aba Perfil da criança

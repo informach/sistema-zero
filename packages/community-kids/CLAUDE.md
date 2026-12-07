@@ -1,5 +1,22 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## As ferramentas pela faixa etária (07/12/2026, trilhas por faixa, lote T8b)
+
+- Toda porta de ferramenta lê o `tools` do `/gamification/me` (`learnerTools`, do member-shell):
+  Estúdio (`server/studio-gate.ts`: `locked` com `band` ou `no-blocks`), Pro
+  (`server/studio-pro-access.ts`: o catálogo da equipe só com papel de equipe), Pinta, Pensa, Molda,
+  Molda Cenários, remix, atalho "Criar no Estúdio" (`lib/studio-cta.ts`), Arquipélago e o menu
+  (`server/creative-tools.ts`, antes `creator-journey.ts`; estados `available`, `band-locked`,
+  `not-included`, `unavailable`, com `opensAt`).
+- Ferramenta da conta que a faixa ainda não traz: `KidsBandLockedTool` ("O Pensa chega na faixa
+  Construtor"). Produto não comprado: `KidsLockedProduct` com a faixa em que chega
+  (`lib/tool-opens-at.ts`: `toolOpensAtBand`, `toolInBand`). Saíram as telas
+  `kids-journey-locked-*` e `lib/molda-tool-access.ts`.
+- Pinta essencial: a página passa `allowTools={pintaAllowToolsFromTools(tools)}` ao `PintaClient`.
+- Ainda leem a Jornada (saem no U1): currículo em `/cursos`, trilha por nível, Maestrias, linha do
+  tempo, cartão da Jornada, comemoração de posto e `lib/molda-level-gain.ts`. Os nomes de faixa nas
+  frases são os padrões do core (`defaultBandName`) até as telas lerem os nomes editados (U1).
+
 ## O aceite conjunto da Escola (06/12/2026, lote C5)
 
 O K3 (`components/escola/school-activity-view.tsx`) diz "A turma só vê se você mandar para o mural

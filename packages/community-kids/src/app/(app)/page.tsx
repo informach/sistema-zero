@@ -1,7 +1,8 @@
-import { courseJourneyState, kidsCreativeToolAvailability } from '@sistemazero/core/journey'
+import { creativeToolState } from '@sistemazero/core/creator-tools'
+import { courseJourneyState } from '@sistemazero/core/journey'
 import { CourseCollectionPreview } from '@sistemazero/member-shell/components/course-collection-preview'
 import { requireStudyCourses } from '@sistemazero/member-shell/lib/course-view'
-import { kidsJourneyAccess } from '@sistemazero/member-shell/lib/kids-journey-access'
+import { learnerTools } from '@sistemazero/member-shell/lib/learner-tools'
 import { loadLiveTodayReadonly } from '@sistemazero/member-shell/server/live-today'
 import { ArrowRight, BookOpen, Map as MapIcon, Sparkles } from 'lucide-react'
 import Link from 'next/link'
@@ -103,10 +104,10 @@ export default async function HomePage() {
   const avatarPhotoUrl = avatarState?.photoUrl ?? null
   const showcaseStats = showcaseRes?.status === 200 ? (showcaseRes.body ?? null) : null
   const challengeEligible =
-    kidsCreativeToolAvailability({
+    creativeToolState({
       tool: 'estudio-completo',
       owned: true,
-      journey: kidsJourneyAccess(gamification),
+      tools: learnerTools(gamification),
     }).state === 'available' &&
     challengeAccess?.status === 200 &&
     challengeAccess.body?.access?.['clube-dos-criadores'] === true &&

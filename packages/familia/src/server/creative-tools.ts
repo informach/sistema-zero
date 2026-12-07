@@ -1,9 +1,10 @@
 import 'server-only'
 import { isReadonlyImpersonation } from '@sistemazero/member-shell/lib/act'
+import { learnerTools } from '@sistemazero/member-shell/lib/learner-tools'
 import {
-  adultStudioTier,
   canShowJavaScriptCreation,
   canShowPythonCreation,
+  studioTierFromTools,
 } from '@sistemazero/member-shell/server/studio-unlocks'
 import { cache } from 'react'
 import { getSession } from './session'
@@ -16,23 +17,24 @@ export const getCreativeToolsState = cache(async () => {
     shell.members.getGamificationReadonly({ withRanking: true }).catch(() => null),
     shell.members.getStudioUnlocksReadonly().catch(() => null),
   ])
+  // As ferramentas da faixa (Trilhas por faixa, T8): o adulto é Realizador; a equipe tem todas.
+  const tools = progress?.status === 200 ? learnerTools(progress.body) : null
   if (
     !session ||
     access?.status !== 200 ||
     !access.body ||
-    progress?.status !== 200 ||
-    !progress.body?.journey ||
+    !tools ||
     unlocks?.status !== 200 ||
     !unlocks.body
   )
     return { kind: 'unavailable' as const }
   if (isReadonlyImpersonation(session)) return { kind: 'readonly' as const }
-  const tier = adultStudioTier(progress.body.journey, session.role, unlocks.body.blocks)
+  const tier = studioTierFromTools(tools, unlocks.body.blocks)
   return {
     kind: 'ready' as const,
     session,
     access: access.body.access,
-    journey: progress.body.journey,
+    tools,
     tier,
     showPythonCreation: canShowPythonCreation(session.role, unlocks.body.blocks),
     showJavaScriptCreation: canShowJavaScriptCreation(session.role, unlocks.body.blocks),

@@ -1,4 +1,4 @@
-import type { JourneyLevelSlug } from '@sistemazero/core/journey'
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import { KidsLockedProduct } from './kids-locked-product'
 
 /**
@@ -14,14 +14,14 @@ const PREVIEW = [
 /**
  * Tela do Pensa BLOQUEADO (a conta não tem o produto): o item aparece no menu,
  * mas a criança ainda não tem acesso. Wrapper fino do `KidsLockedProduct` (prévia + cartão
- * da Comunidade dos Criadores, onde o Pensa abre no posto que a política diz, `opensAt`).
+ * da Comunidade dos Criadores, onde o Pensa chega na faixa que a política diz, `opensAt`).
  */
 export function KidsLockedPensa({
   opensAt = null,
   earned = false,
 }: {
-  opensAt?: JourneyLevelSlug | null
-  /** A criança já conquistou a ferramenta na Jornada: a frase diz que ela volta a abrir. */
+  opensAt?: AgeBand | null
+  /** A ferramenta já faz parte das ferramentas da criança: a frase diz que ela volta a abrir. */
   earned?: boolean
 }) {
   return (

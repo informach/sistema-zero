@@ -1764,7 +1764,6 @@ export async function createApplication(env: Env): Promise<Application> {
     clock,
     learnerSubject,
     courses,
-    journey: kidsJourneyQuery,
   })
   // P1-10: bibliotecas de atividades (autoria no Admin, diretório da venda, leitura infantil).
   const activityLibrary = createActivityLibrary({

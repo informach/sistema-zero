@@ -146,7 +146,7 @@ function setup() {
         ),
     },
     journey: {
-      courseState: async () => ({
+      courseCurriculum: async () => ({
         curriculum: undefined,
         locks: new Map(),
         courseContexts: new Map(),

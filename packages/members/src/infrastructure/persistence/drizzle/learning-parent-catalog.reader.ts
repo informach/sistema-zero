@@ -16,7 +16,7 @@ export class DrizzleLearningParentCatalogReader implements LearningParentCatalog
   constructor(
     private readonly db: Database,
     private readonly clock: () => Date,
-    private readonly journey: Pick<KidsJourneyQueryService, 'courseState'>,
+    private readonly journey: Pick<KidsJourneyQueryService, 'courseCurriculum'>,
   ) {}
 
   async read(context: LearningStorageContext, privileged: boolean, assertCurrent: () => number) {

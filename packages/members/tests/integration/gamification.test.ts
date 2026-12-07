@@ -441,6 +441,7 @@ describe('Gamificação — GET /members/gamification/me', () => {
         band: 'realizador',
         capabilities: expect.arrayContaining(['studio', 'pinta-complete', 'pro', 'ai']),
         upcoming: [],
+        catalog: 'earned',
       },
       xp: 0,
       coins: { balance: 0 },

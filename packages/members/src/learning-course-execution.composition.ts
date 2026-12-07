@@ -44,10 +44,10 @@ export function createLearningCourseExecution(input: {
   legacyAccess: Pick<CheckAccessService, 'requireById'>
   recorded: Pick<LearnerLegacyRecordedAccessService, 'read' | 'collection'>
   entitlements: Pick<EntitlementRepository, 'listActiveByUser'>
-  adultJourney: Pick<AdultJourneyService, 'courseState'>
+  adultJourney: Pick<AdultJourneyService, 'courseCurriculum'>
   decisions: Pick<AccessDecisionService, 'decide'>
   rights: Pick<AccessRightsRepository, 'evidence'>
-  journey: Pick<KidsJourneyQueryService, 'courseState'>
+  journey: Pick<KidsJourneyQueryService, 'courseCurriculum'>
   preview: StaffLearningPreviewAuthority
   regular: OwnRegularSessionAuthority
   parent: OwnParentSessionAuthority

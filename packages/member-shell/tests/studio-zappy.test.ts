@@ -1,10 +1,6 @@
 import { describe, expect, mock, test } from 'bun:test'
-import {
-  initialKidsJourneyPolicy,
-  KIDS_CREATOR_CAPABILITIES,
-  type KidsJourneyStaffPreview,
-} from '@sistemazero/core/journey'
-import { pensaKidsJourney } from './pensa-fixtures'
+import { learnerToolsFixture, staffToolsFixture } from './fixtures/learner-tools'
+import { pensaTools } from './pensa-fixtures'
 import { aiJson, aiSuccess } from './support/ai-service'
 
 mock.module('server-only', () => ({}))
@@ -374,7 +370,7 @@ describe('política normal e Pro em todas as respostas', () => {
         getStudioUnlocks: unlocks,
         getGamification: async () => ({
           status: 200,
-          body: { level: { slug: 'god' }, kidsJourney: pensaKidsJourney() },
+          body: { level: { slug: 'god' }, tools: pensaTools() },
         }),
       }) as never,
       session: { getSession: async () => ({ ...STAFF, role: 'student' }) } as never,
@@ -652,24 +648,26 @@ describe('política normal e Pro em todas as respostas', () => {
 
 describe('Acesso ao Zappy', () => {
   const KID = { ...STAFF, role: 'student', activeProfile: { accountId: 'account-1' } }
-  test('role de equipe não substitui a política; preview explícito continua sem rank', () => {
+  test('role de equipe não substitui as ferramentas; a pré-visualização segue o que o Members mandou', () => {
     expect(isStudioZappyAllowed(STAFF, null)).toBe(false)
-    expect(
-      isStudioZappyAllowed(STAFF, {
-        audience: 'kids',
-        kind: 'staff-preview',
-        policyVersion: 2,
-        mode: 'active',
-        tierAccess: initialKidsJourneyPolicy().tierAccess,
-        capabilities: ['ai'],
-        readiness: { status: 'ready', horizon: null, issues: [] },
-      }),
-    ).toBe(true)
+    expect(isStudioZappyAllowed(STAFF, learnerToolsFixture(['studio', 'pro']))).toBe(false)
+    expect(isStudioZappyAllowed(STAFF, staffToolsFixture())).toBe(true)
+    // O catálogo inteiro não liga o Zappy sozinho.
+    expect(isStudioZappyAllowed(STAFF, learnerToolsFixture([], { catalog: 'all' }))).toBe(false)
   })
-  test('sem sessão não entra; capacidades custom não são inferidas do posto', () => {
-    expect(isStudioZappyAllowed(null, pensaKidsJourney())).toBe(false)
-    expect(isStudioZappyAllowed(KID, pensaKidsJourney('noob', ['ai']))).toBe(true)
-    expect(isStudioZappyAllowed(KID, pensaKidsJourney('god', []))).toBe(false)
+  test('sem sessão não entra; as ferramentas não são inferidas da faixa', () => {
+    expect(isStudioZappyAllowed(null, pensaTools())).toBe(false)
+    expect(isStudioZappyAllowed(KID, learnerToolsFixture(['ai'], { band: 'faisca' }))).toBe(true)
+    expect(isStudioZappyAllowed(KID, learnerToolsFixture([], { band: 'realizador' }))).toBe(false)
+  })
+  test('a chave dos pais e a regra da escola desligam o Zappy mesmo com a ferramenta', () => {
+    const tools = pensaTools()
+    expect(isStudioZappyAllowed(KID, tools, { parentControls: { aiChat: false } })).toBe(false)
+    expect(isStudioZappyAllowed(KID, tools, { schoolControls: { aiChat: false } })).toBe(false)
+    expect(
+      isStudioZappyAllowed(KID, staffToolsFixture(), { parentControls: { aiChat: false } }),
+    ).toBe(false)
+    expect(isStudioZappyAllowed(KID, tools, { parentControls: { aiChat: true } })).toBe(true)
   })
   test('ausência de policy não cria Noob nem libera ferramenta', () => {
     expect(isStudioZappyAllowed(KID, null)).toBe(false)
@@ -697,18 +695,6 @@ function request(question: string, extensions: string[] = [], kind: 'classic' | 
   })
 }
 
-function staffJourneyPreview(): KidsJourneyStaffPreview {
-  return {
-    audience: 'kids',
-    kind: 'staff-preview',
-    policyVersion: 2,
-    mode: 'active',
-    tierAccess: initialKidsJourneyPolicy().tierAccess,
-    capabilities: [...KIDS_CREATOR_CAPABILITIES],
-    readiness: { status: 'incomplete', horizon: 'noob', issues: [] },
-  }
-}
-
 function members(overrides: Record<string, unknown> = {}) {
   return {
     checkStudioAccess: async () => ({
@@ -717,7 +703,7 @@ function members(overrides: Record<string, unknown> = {}) {
     }),
     getGamification: async () => ({
       status: 200,
-      body: { level: null, kidsPreview: staffJourneyPreview() },
+      body: { level: null, tools: staffToolsFixture() },
     }),
     getStudioUnlocks: async () => ({
       status: 200,
@@ -1342,7 +1328,7 @@ describe('BFF do Zappy', () => {
       status: 200,
       body: {
         level: { slug: 'hacker' },
-        kidsJourney: pensaKidsJourney('hacker', ['studio', 'pinta', 'ai', 'pensa']),
+        tools: pensaTools(['studio', 'pinta', 'ai', 'pensa']),
       },
     }),
   }
@@ -1357,7 +1343,7 @@ describe('BFF do Zappy', () => {
             getGamification: async () => ({
               status: 200,
               body: {
-                kidsJourney: pensaKidsJourney('god', ['studio', 'ai', 'pro']),
+                tools: pensaTools(['studio', 'ai', 'pro']),
               },
             }),
             getStudioUnlocks: async () => ({ status: 200, body: { blocks } }),

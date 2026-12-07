@@ -56,7 +56,7 @@ export class LearningLessonAuthorization {
       legacy: Pick<CheckAccessService, 'requireById'>
       recorded: Pick<LearnerLegacyRecordedAccessService, 'read'>
       decisions: Pick<AccessDecisionService, 'decide'>
-      journey: Pick<KidsJourneyQueryService, 'courseState'>
+      journey: Pick<KidsJourneyQueryService, 'courseCurriculum'>
       live: LearningLiveLessonReader
       preview: StaffLearningPreviewAuthority
       clock: () => Date

@@ -40,9 +40,24 @@ function fixture(opts: { programmer: string; artists?: string[]; owner?: string 
     },
     // Trilhas por faixa (T8): a equipe na pré-visualização tem o Realizador; a criança, a faixa dela.
     tools: {
-      ofProfile: async () => ({ band: 'explorador', capabilities: ['studio'], upcoming: [] }),
-      ofAdult: async () => ({ band: 'realizador', capabilities: ['studio', 'pro'], upcoming: [] }),
-      ofStaff: () => ({ band: 'realizador', capabilities: ['studio', 'pro', 'ai'], upcoming: [] }),
+      ofProfile: async () => ({
+        band: 'explorador',
+        capabilities: ['studio'],
+        upcoming: [],
+        catalog: 'earned',
+      }),
+      ofAdult: async () => ({
+        band: 'realizador',
+        capabilities: ['studio', 'pro'],
+        upcoming: [],
+        catalog: 'earned',
+      }),
+      ofStaff: () => ({
+        band: 'realizador',
+        capabilities: ['studio', 'pro', 'ai'],
+        upcoming: [],
+        catalog: 'all',
+      }),
     },
     accessCheck: { execute: async () => ({ grants: [], communities: [] }) },
     studioUnlocks: { execute: async () => ({ blocks: [] }) },

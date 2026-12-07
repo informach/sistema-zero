@@ -10,9 +10,7 @@ import {
   creatorJourneyCourseIds,
   creatorJourneyOpenCourseIds,
   EMPTY_ADULT_JOURNEY_POLICY,
-  type JourneyCourseLock,
   projectAdultJourney,
-  resolveCreatorJourneyCourseLock,
   withCreatorMasteryDefinitions,
 } from '@sistemazero/core/journey'
 import type { AdultToolGate } from '../../domain/creator-tools/tool-access'
@@ -303,40 +301,22 @@ export class AdultJourneyService {
   }
 
   /** The same projection that supplies the journey also authorizes course navigation. */
-  async courseState(userId: string, courseIds: readonly string[]) {
+  /**
+   * Trilhas por faixa (T8): o currículo dos cursos do adulto (os contextos que as telas da Jornada
+   * ainda mostram até o lote U2) e os marcos dele. A posição na Jornada não trava mais curso (T7).
+   */
+  async courseCurriculum(userId: string) {
     const record = await this.policy(),
-      milestones = await this.repository.listMilestones(userId),
-      frozen = await this.repository.listGranted(userId),
-      reached = await this.repository.getReached(userId),
-      retainedCourseIds = await this.repository.listCourseGrants(userId)
+      milestones = await this.repository.listMilestones(userId)
     const masteryFacts = record.policy.curriculum
       ? await this.readMasteryFacts({ userId, accountId: userId, audience: 'adult' })
       : await noMasteryJourneyFacts({ userId, accountId: userId, audience: 'adult' })
     const curriculum = record.policy.curriculum
       ? withCreatorMasteryDefinitions(record.policy.curriculum, masteryFacts.masteryDefinitions)
       : undefined
-    const catalog = curriculum
-      ? await this.courses.findCoursesByIds(creatorJourneyCourseIds(curriculum))
-      : undefined
-    const projected = projectAdultJourney(
-      record.policy,
-      record.version,
-      milestones,
-      frozen,
-      reached,
-      { catalog, ...masteryFacts, retainedCourseIds },
-    )
     return {
       curriculum,
       courseContexts: creatorCourseContexts(curriculum),
-      locks: new Map(
-        courseIds.map((courseId): [string, JourneyCourseLock] => [
-          courseId,
-          curriculum && projected.curriculum
-            ? resolveCreatorJourneyCourseLock({ curriculum, view: projected.curriculum, courseId })
-            : { locked: false },
-        ]),
-      ),
       milestones: new Map(
         milestones.map((fact) => [
           fact.courseId,

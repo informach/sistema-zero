@@ -5,6 +5,7 @@ import {
   isKidsStaffPreview,
   kidsJourneyAccess,
 } from '@sistemazero/member-shell/lib/kids-journey-access'
+import { learnerTools } from '@sistemazero/member-shell/lib/learner-tools'
 import { paletteValueOf } from '@sistemazero/member-shell/lib/palette-cookie'
 import { drawersForBlocks } from '@sistemazero/member-shell/server/studio-unlocks'
 import { ChevronRight, type LucideIcon, Smile, Sofa, UserRound } from 'lucide-react'
@@ -88,7 +89,7 @@ export default async function ProfilePage() {
   // decide se o ATALHO aparece (Faísca com o produto ainda não abre o Estúdio livre).
   const ownsStudio =
     studioRes?.status === 200 && studioRes.body?.access?.['estudio-completo'] === true
-  const studioFree = canOpenFreeStudio(ownsStudio, kidsJourneyAccess(gamification), unlocksRes)
+  const studioFree = canOpenFreeStudio(ownsStudio, learnerTools(gamification), unlocksRes)
 
   // "Minhas ferramentas" some sem gaveta nenhuma (ver `MyTools`), então a faixa menta só
   // existe quando há jornada OU ferramenta de verdade para mostrar.

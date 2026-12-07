@@ -1,9 +1,9 @@
 import { afterEach, expect, mock, spyOn, test } from 'bun:test'
 import { createHash } from 'node:crypto'
-import type { KidsCreatorCapability } from '@sistemazero/core/journey'
-import { initialKidsJourneyPolicy } from '@sistemazero/core/journey'
+import type { CreatorCapability } from '@sistemazero/core/creator-tools'
 import { STUDIO_PRO_TEMPLATE_IDS, type StudioProPublication } from '@sistemazero/core/studio'
 import { createBlankProjectSnapshot } from '@sistemazero/studio/blank-project'
+import { learnerToolsFixture } from './fixtures/learner-tools'
 
 mock.module('server-only', () => ({}))
 process.env.JWT_HS256_SECRET ??= 'publication-test-secret-with-32-characters'
@@ -41,8 +41,8 @@ function fixture(
     compiled?: boolean
     entitled?: boolean
     level?: string
-    capabilities?: KidsCreatorCapability[]
-    missingJourney?: boolean
+    capabilities?: CreatorCapability[]
+    missingTools?: boolean
     role?: string
     journeyStatus?: number
     templateId?: string
@@ -224,25 +224,9 @@ function fixture(
         status: options.journeyStatus ?? 200,
         body: {
           level: { slug: options.level ?? 'god' },
-          ...(options.missingJourney
+          ...(options.missingTools
             ? {}
-            : {
-                kidsJourney: {
-                  audience: 'kids',
-                  policyVersion: 2,
-                  mode: 'active',
-                  tierAccess: initialKidsJourneyPolicy().tierAccess,
-                  earned: {
-                    level: options.level ?? 'god',
-                    capabilities: options.capabilities ?? ['studio', 'pro'],
-                    courseAccess: { entry: [], expanded: [], reward: [] },
-                  },
-                  nextLevel: null,
-                  missing: [],
-                  advances: [],
-                  readiness: { status: 'incomplete', horizon: 'noob', issues: [] },
-                },
-              }),
+            : { tools: learnerToolsFixture(options.capabilities ?? ['studio', 'pro']) }),
         },
       }),
       checkStudioAccess: async () => ({
@@ -388,9 +372,12 @@ test('a lost Hub response retries the same permanent publication without compili
   ).toHaveLength(1)
 })
 
-test('Pro publication enforces the journey on the server before compiling or creating a post', async () => {
+test('Pro publication enforces the band tools on the server before compiling or creating a post', async () => {
   for (const options of [
-    { level: 'god', capabilities: [] as KidsCreatorCapability[] },
+    { level: 'god', capabilities: [] as CreatorCapability[] },
+    // O Pro sem o Estúdio por baixo não publica.
+    { level: 'god', capabilities: ['pro'] as CreatorCapability[] },
+    { level: 'god', capabilities: ['studio'] as CreatorCapability[] },
     { journeyStatus: 503 },
   ]) {
     const f = fixture(options)
@@ -450,12 +437,12 @@ test('the runtime visibility callback requires its bearer, checks the Hub and ne
   ).toEqual({ visible: false })
 })
 
-test('Pro publication follows custom capabilities even at Noob, while a team role cannot bypass missing policy', async () => {
+test('Pro publication follows the band tools even at Noob, while a team role cannot bypass missing tools', async () => {
   const lowRank = fixture({ level: 'noob', capabilities: ['studio', 'pro'] })
   expect((await lowRank.publish()).status).toBe(200)
   expect(lowRank.builds()).toBe(1)
   mock.restore()
-  const unavailable = fixture({ role: 'staff', missingJourney: true })
+  const unavailable = fixture({ role: 'staff', missingTools: true })
   const response = await unavailable.publish()
   expect(response.status).toBe(503)
   expect(await response.json()).toMatchObject({ error: { code: 'JOURNEY_UNAVAILABLE' } })

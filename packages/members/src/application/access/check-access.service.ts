@@ -84,10 +84,10 @@ export class CheckAccessService {
   constructor(
     private readonly courses: CourseRepository,
     private readonly entitlements: EntitlementRepository,
-    private readonly kidsJourney: Pick<KidsJourneyQueryService, 'courseState'>,
+    private readonly kidsJourney: Pick<KidsJourneyQueryService, 'courseCurriculum'>,
     private readonly clock: () => Date,
     private readonly live: LiveLessonAccessPort,
-    private readonly adultJourney?: Pick<AdultJourneyService, 'courseState'>,
+    private readonly adultJourney?: Pick<AdultJourneyService, 'courseCurriculum'>,
     private readonly adultCopies?: AdultJourneyCopies,
     private readonly schoolStaff?: SchoolStaffJourneyLicenses,
     private readonly profiles?: Pick<ProfileScopedAccessService, 'read'>,
@@ -184,7 +184,7 @@ export class CheckAccessService {
     const state =
       course.audience === 'kids'
         ? await this.kidsJourney
-            .courseState({ userId: learnerId ?? userId, accountId: userId }, [course.id])
+            .courseCurriculum({ userId: learnerId ?? userId, accountId: userId })
             .catch((error: unknown) => {
               // A conta do responsável (sessão sem perfil) não estuda o curso da criança: a
               // Jornada não a reconhece como perfil. Recusa clara (403), e não o 503 de antes.
@@ -195,7 +195,7 @@ export class CheckAccessService {
                 throw new AccessDeniedError()
               throw error
             })
-        : await this.adultJourney?.courseState(userId, [course.id])
+        : await this.adultJourney?.courseCurriculum(userId)
     // Trilhas por faixa (T7): a posição na Jornada não trava mais o curso.
     return {
       course,
@@ -270,8 +270,7 @@ export class CheckAccessService {
     }
     if (!entitlement) throw new AccessDeniedError()
     const directAccess = via ? independentCourseAccessReason(via.slug, active, now) : null
-    const ids = via ? [via.id, course.id] : [course.id]
-    const state = await this.adultJourney?.courseState(userId, ids)
+    const state = await this.adultJourney?.courseCurriculum(userId)
     // O curso que o currículo adulto cita: a cópia antes da conversão, o canônico depois.
     const key = via && !state?.courseContexts.has(course.id) ? via.id : course.id
     const curriculum = state?.courseContexts.get(key)

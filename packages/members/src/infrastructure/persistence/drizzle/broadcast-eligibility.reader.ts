@@ -23,7 +23,6 @@ import { type Course, isCourseAccessible } from '../../../domain/course/course'
 import { LearningEventDeliveryLifecycleUnavailableError } from '../../../domain/learning/learning-event-lifecycle'
 import type { AccessRightsRepository } from '../../../domain/ports/access-rights-repository.port'
 import type { CourseRepository } from '../../../domain/ports/course-repository.port'
-import type { KidsJourneyOwner } from '../../../domain/ports/kids-journey-repository.port'
 import type { LearningEventDeliveryLifecycleSource } from '../../../domain/ports/learning-event-delivery-lifecycle.port'
 import type { LearningLiveLessonReader } from '../../../domain/ports/learning-live-lesson-reader.port'
 import type { Database } from './db'
@@ -37,12 +36,6 @@ export class DrizzleBroadcastEligibilityReader implements BroadcastEligibilityRe
       db: Database
       rights: Pick<AccessRightsRepository, 'evidence'>
       courses: Pick<CourseRepository, 'findCourseById' | 'findCoursesByIds'>
-      journey: {
-        courseState(
-          owner: KidsJourneyOwner,
-          ids: readonly string[],
-        ): Promise<{ locks: ReadonlyMap<string, { locked: boolean }> }>
-      }
       live: LearningLiveLessonReader
       eventLifecycle?: LearningEventDeliveryLifecycleSource
       clock: () => Date

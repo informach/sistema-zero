@@ -31,8 +31,8 @@ export class ListCatalogService {
     private readonly entitlements: Pick<EntitlementRepository, 'listActiveByUser'>,
     private readonly gamification: Pick<GamificationRepository, 'listCourseMilestones'>,
     private readonly clock: () => Date,
-    private readonly kidsJourney: Pick<KidsJourneyQueryService, 'courseState'>,
-    private readonly adultJourney?: Pick<AdultJourneyService, 'courseState'>,
+    private readonly kidsJourney: Pick<KidsJourneyQueryService, 'courseCurriculum'>,
+    private readonly adultJourney?: Pick<AdultJourneyService, 'courseCurriculum'>,
   ) {}
 
   async execute(
@@ -64,15 +64,9 @@ export class ListCatalogService {
       audience === 'adult' && !parents && course.origin === 'shared_journey'
     const journeyState =
       audience === 'kids' && !privileged && !parents
-        ? await this.kidsJourney.courseState(
-            { userId, accountId: accountId ?? userId },
-            published.map((course) => course.id),
-          )
+        ? await this.kidsJourney.courseCurriculum({ userId, accountId: accountId ?? userId })
         : audience === 'adult' && !privileged
-          ? await this.adultJourney?.courseState(
-              userId,
-              published.map((course) => course.id),
-            )
+          ? await this.adultJourney?.courseCurriculum(userId)
           : null
     const milestones = journeyState?.milestones ?? staffMilestones ?? new Map()
 

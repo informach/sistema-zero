@@ -4,6 +4,7 @@ import {
   isKidsStaffPreview,
   kidsJourneyAccess,
 } from '@sistemazero/member-shell/lib/kids-journey-access'
+import { learnerTools } from '@sistemazero/member-shell/lib/learner-tools'
 import { Lock, Map as MapIcon } from 'lucide-react'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -139,7 +140,7 @@ export default async function TrilhaPage({ params }: { params: Promise<{ level: 
   // de Estúdio trancado (clique morto).
   const studioOwned = canOpenFreeStudio(
     studioRes?.status === 200 && studioRes.body?.access?.['estudio-completo'] === true,
-    journey,
+    learnerTools(gamification.status === 200 ? gamification.body : null),
     unlocksRes,
   )
   // Policy readiness can stop at missing courses or unusable requirements, independently of rank.

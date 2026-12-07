@@ -18,7 +18,8 @@ import { PYTHON_PROGRAMMING_CODECS } from '../../../studio/src/python/blocks/cat
 import { buildStudioTutorRequest } from '../../../studio/src/studio/tutor'
 import { studioTutorSourceHash } from '../../../studio/src/studio/tutorSafety'
 import type { SessionUser } from '../../src/lib/types'
-import { pensaKidsJourney } from '../pensa-fixtures'
+import { pensaTools } from '../pensa-fixtures'
+import { learnerToolsFixture } from './learner-tools'
 
 mock.module('server-only', () => ({}))
 process.env.JWT_HS256_SECRET ??= 'test-jwt-secret-with-32-characters'
@@ -197,11 +198,10 @@ export async function pythonZappyFixture(
         status: 200,
         body: {
           level: { slug: state.levelSlug },
-          ...(audience === 'adult'
-            ? { journey: { capabilities: state.adultAi ? ['ai'] : [] } }
-            : {
-                kidsJourney: pensaKidsJourney(state.levelSlug, ['studio', 'pinta', 'ai', 'pensa']),
-              }),
+          tools:
+            audience === 'adult'
+              ? learnerToolsFixture(state.adultAi ? ['ai'] : [], { band: 'realizador' })
+              : pensaTools(['studio', 'pinta', 'ai', 'pensa']),
         },
       }
     },

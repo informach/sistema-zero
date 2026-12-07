@@ -1,6 +1,7 @@
 import type { CreativeToolId } from '@sistemazero/core/journey'
 import { CourseCollectionPreview } from '@sistemazero/member-shell/components/course-collection-preview'
 import { LiveCreationList } from '@sistemazero/member-shell/components/live/live-creation-list'
+import { defaultBandName } from '@sistemazero/member-shell/lib/learner-tools'
 import { ArrowRight, LockKeyhole, Palette, Wrench } from 'lucide-react'
 import Link from 'next/link'
 import { Suspense } from 'react'
@@ -13,10 +14,9 @@ import { KidsFeatureCard } from '@/components/kids/kids-feature-card'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import { KidsScene } from '@/components/kids/kids-scene'
 import { KidsSectionHeader } from '@/components/kids/kids-section-header'
-import { levelInfo } from '@/lib/level-info'
 import { comunidadeContinuarUrl } from '@/lib/links'
 import { TOOL_SIGNATURE } from '@/lib/tool-signature'
-import { getCreatorJourney } from '@/server/creator-journey'
+import { getCreatorJourney } from '@/server/creative-tools'
 
 export const dynamic = 'force-dynamic'
 
@@ -145,7 +145,7 @@ export default async function CriarPage() {
               </h2>
             </div>
             <div className="mt-6 grid gap-3 md:grid-cols-2">
-              {future.map(({ id, state, requiredLevel, studioCurriculum }) => {
+              {future.map(({ id, state, opensAt, studioCurriculum }) => {
                 const oficina = TOOL_SIGNATURE[id]
                 const Icone = oficina.icone
                 return (
@@ -167,24 +167,24 @@ export default async function CriarPage() {
                       </p>
                       <p className="mt-2 font-bold text-sm">
                         {state === 'available' && studioCurriculum === 'empty'
-                          ? 'Ferramenta conquistada · os blocos para criar vêm dos cursos'
+                          ? 'Já faz parte das suas ferramentas · os blocos para criar vêm dos cursos'
                           : state === 'available' && studioCurriculum === 'unavailable'
-                            ? 'Ferramenta conquistada · não foi possível consultar seus blocos agora'
-                            : state === 'career-locked'
-                              ? requiredLevel
-                                ? `Incluído na sua conta · abre no nível ${levelInfo(requiredLevel).label}`
-                                : 'Incluído na sua conta · ainda não liberado na jornada'
+                            ? 'Já faz parte das suas ferramentas · não foi possível consultar seus blocos agora'
+                            : state === 'band-locked'
+                              ? opensAt
+                                ? `Incluído na sua conta · chega na faixa ${defaultBandName(opensAt)}`
+                                : 'Incluído na sua conta · ainda não faz parte da sua faixa'
                               : state === 'not-included'
                                 ? 'Não incluído nos acessos desta conta'
                                 : 'Não foi possível consultar a disponibilidade agora'}
                       </p>
-                      {state === 'career-locked' || studioCurriculum === 'empty' ? (
+                      {studioCurriculum === 'empty' ? (
                         <Link
                           href="/cursos"
                           prefetch={false}
                           className="mt-3 inline-flex min-h-11 items-center gap-1 font-bold text-primary text-sm hover:underline"
                         >
-                          Ver o caminho na jornada
+                          Ver os meus cursos
                           <ArrowRight className="size-4" aria-hidden />
                         </Link>
                       ) : null}
