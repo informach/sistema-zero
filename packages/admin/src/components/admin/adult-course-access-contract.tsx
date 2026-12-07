@@ -1,5 +1,3 @@
-import Link from 'next/link'
-
 /** Como um curso da Comunidade Sistema Zero chega ao aluno: quem recebe, por onde e o que libera. */
 export function AdultCourseAccessContract({
   slug,
@@ -23,7 +21,7 @@ export function AdultCourseAccessContract({
         <dd>
           {live
             ? 'Uma vaga na turma, que dá entrada nos encontros.'
-            : 'A licença do curso e os requisitos publicados na jornada. Farol e Cadê Todo Mundo? adquiridos à parte têm o acesso específico preservado enquanto estiver ativo.'}
+            : 'A licença do curso. Farol e Cadê Todo Mundo? adquiridos à parte têm o acesso específico preservado enquanto estiver ativo.'}
         </dd>
         <dt>Endereço</dt>
         <dd>
@@ -43,9 +41,9 @@ export function AdultCourseAccessContract({
         produto é conferido à parte.
       </p>
       <p>
-        Estúdio, Pinta, Molda e Pensa livres dependem das licenças da Comunidade Sistema Zero e das
-        liberações da jornada. Os assistentes e a voz pedem a formação avançada, e a voz depende
-        também da escolha do aluno.
+        Estúdio, Pinta, Molda e Pensa livres dependem das licenças da Comunidade Sistema Zero; o
+        adulto fica na faixa Realizador, que libera todas as ferramentas. A voz depende também da
+        escolha do aluno.
       </p>
       {live ? (
         <p className="text-warning">
@@ -58,9 +56,6 @@ export function AdultCourseAccessContract({
           comunidade, a oferta usa "Todos os cursos". Confira também o direito à Mostra.
         </p>
       )}
-      <Link href="/admin/professor/jornada?aba=familia" className="text-primary underline">
-        Configurar a jornada adulta
-      </Link>
     </section>
   )
 }

@@ -5,6 +5,7 @@ import { InstitutionSchoolAdminService } from '../../src/application/institution
 import { UpstreamUnavailableError } from '../../src/domain/invitation'
 import {
   type SchoolActor,
+  SchoolClassAgeBandTooHighError,
   SchoolConflictError,
   SchoolInvalidError,
   SchoolNotFoundError,
@@ -375,7 +376,7 @@ describe('o ano letivo', () => {
 })
 
 describe('as turmas', () => {
-  test('até 40 alunos, ano escolar, turno e a regra do Zappy só no médio', async () => {
+  test('até 40 alunos, ano escolar, turno e a regra do Zappy pela faixa (escolhida só na Visionário)', async () => {
     const ctx = await montar()
     const { service, world, A, B } = ctx
     const { ano, quinto, sexto } = await anoComTurmas(ctx)
@@ -386,7 +387,10 @@ describe('as turmas', () => {
       capacity: 40,
       status: 'ativa',
       zappyRule: null,
-      zappy: 'desligado',
+      // O 5º ano é da faixa Construtor: o Zappy só na aula (decisão de 07/12/2026, pelo guia).
+      zappy: 'em_aula',
+      ageBand: 'construtor',
+      rankingEnabled: false,
       teachers: [],
       students: 0,
       libraryCovered: false,
@@ -464,6 +468,84 @@ describe('as turmas', () => {
     expect((await service.updateClass(A, medio.id, { zappyRule: null }, gestao)).zappy).toBe(
       'em_aula',
     )
+    // A turma que sai da faixa Visionário perde a escolha do Zappy (a faixa nova decide).
+    await service.updateClass(A, medio.id, { zappyRule: 'livre' }, gestao)
+    const saiu = await service.updateClass(A, medio.id, { ageBand: 'explorador' }, gestao)
+    expect([saiu.zappyRule, saiu.zappy]).toEqual([null, 'desligado'])
+    expect(
+      await falha(() =>
+        service.updateClass(A, medio.id, { ageBand: 'arquiteto', zappyRule: 'livre' }, gestao),
+      ),
+    ).toBeInstanceOf(SchoolInvalidError)
+    // Trilhas por faixa: a faixa sugerida pelo ano escolar, a escolhida e o ranking da turma.
+    expect([sexto.ageBand, sexto.rankingEnabled]).toEqual(['inventor', false])
+    expect(medio.ageBand).toBe('visionario')
+    const faisca = await service.createClass(
+      A,
+      {
+        schoolYearId: ano.id,
+        name: '2º Faísca',
+        grade: 'ef2',
+        shift: 'tarde',
+        ageBand: 'faisca',
+        rankingEnabled: true,
+      },
+      gestao,
+    )
+    expect([faisca.ageBand, faisca.rankingEnabled]).toEqual(['faisca', true])
+    for (const ageBand of ['realizador', 'adulto', ''])
+      expect(
+        await falha(() =>
+          service.createClass(
+            A,
+            { schoolYearId: ano.id, name: '2º X', grade: 'ef2', shift: 'tarde', ageBand },
+            gestao,
+          ),
+        ),
+      ).toBeInstanceOf(SchoolInvalidError)
+    expect(
+      await falha(() =>
+        service.createClass(
+          A,
+          {
+            schoolYearId: ano.id,
+            name: '2º X',
+            grade: 'ef2',
+            shift: 'tarde',
+            rankingEnabled: 'sim' as unknown as boolean,
+          },
+          gestao,
+        ),
+      ),
+    ).toBeInstanceOf(SchoolInvalidError)
+    const mudou = await service.updateClass(
+      A,
+      faisca.id,
+      { ageBand: 'explorador', rankingEnabled: false },
+      coordenacao,
+    )
+    expect([mudou.ageBand, mudou.rankingEnabled, mudou.grade]).toEqual(['explorador', false, 'ef2'])
+    expect(
+      await falha(() => service.updateClass(A, faisca.id, { ageBand: 'realizador' }, gestao)),
+    ).toBeInstanceOf(SchoolInvalidError)
+    // Depois do último dia do ano letivo, a faixa é o piso de quem passou pela turma: não muda mais
+    // (o ranking da turma ainda muda).
+    const antes = ctx.clock.now
+    ctx.clock.now = new Date('2027-12-20T15:00:00Z')
+    expect(
+      await falha(() => service.updateClass(A, faisca.id, { ageBand: 'construtor' }, gestao)),
+    ).toBeInstanceOf(SchoolConflictError)
+    expect(
+      (
+        await service.updateClass(
+          A,
+          faisca.id,
+          { ageBand: 'explorador', rankingEnabled: true },
+          gestao,
+        )
+      ).rankingEnabled,
+    ).toBe(true)
+    ctx.clock.now = antes
     // Encerrar: repetir devolve igual; a encerrada não muda.
     const encerrada = await service.closeClass(A, sexto.id, gestao)
     expect([encerrada.status, encerrada.endedAt]).toEqual([
@@ -479,6 +561,57 @@ describe('as turmas', () => {
       await falha(() => service.updateClass(B, quinto.id, { name: 'Invadida' }, gestaoB)),
     ).toBeInstanceOf(SchoolNotFoundError)
     expect((await service.classes(B, gestaoB)).classes).toEqual([])
+  })
+
+  test('a faixa vai no máximo até uma acima da sugerida pelo ano escolar (proteção do menor, 07/12)', async () => {
+    const ctx = await montar()
+    const { service, world, A } = ctx
+    const { ano } = await anoComTurmas(ctx)
+    const criar = (name: string, grade: string, ageBand: string) =>
+      service.createClass(A, { schoolYearId: ano.id, name, grade, shift: 'manha', ageBand }, gestao)
+    // O 1º ano sugere Faísca: a Faísca e a Explorador (uma acima) cabem; a Construtor (duas), não.
+    expect((await criar('1º A', 'ef1', 'faisca')).ageBand).toBe('faisca')
+    const primeiro = await criar('1º B', 'ef1', 'explorador')
+    expect(primeiro.ageBand).toBe('explorador')
+    for (const ageBand of ['construtor', 'inventor', 'visionario']) {
+      const recusa = await falha(() => criar('1º C', 'ef1', ageBand))
+      expect(recusa).toBeInstanceOf(SchoolClassAgeBandTooHighError)
+      expect((recusa as Error).message).toBe(
+        'Neste ano escolar (1º ano), a faixa da turma vai até Explorador: no máximo uma acima da sugerida (Faísca).',
+      )
+    }
+    // Qualquer faixa abaixo da sugerida cabe (o 9º ano sugere Arquiteto).
+    expect((await criar('9º A', 'ef9', 'faisca')).ageBand).toBe('faisca')
+    expect((await criar('9º B', 'ef9', 'visionario')).ageBand).toBe('visionario')
+    // Mudar a faixa: a mesma régua, pelo ano escolar da turma.
+    expect((await service.updateClass(A, primeiro.id, { ageBand: 'faisca' }, gestao)).ageBand).toBe(
+      'faisca',
+    )
+    expect(
+      await falha(() => service.updateClass(A, primeiro.id, { ageBand: 'construtor' }, gestao)),
+    ).toBeInstanceOf(SchoolClassAgeBandTooHighError)
+    const gravada = world.state.classes.find((c) => c.id === primeiro.id)
+    if (!gravada) throw new Error('seed')
+    expect(gravada.ageBand).toBe('faisca')
+    // A turma gravada antes fora do limite continua legível e muda o resto; só a faixa nova é
+    // conferida (repetir a própria faixa não quebra; descer para dentro do limite pode).
+    gravada.ageBand = 'inventor'
+    expect(
+      (await service.classes(A, gestao)).classes.find((c) => c.id === primeiro.id)?.ageBand,
+    ).toBe('inventor')
+    const renomeada = await service.updateClass(
+      A,
+      primeiro.id,
+      { name: '1º ano B', ageBand: 'inventor' },
+      gestao,
+    )
+    expect([renomeada.name, renomeada.ageBand]).toEqual(['1º ano B', 'inventor'])
+    expect(
+      await falha(() => service.updateClass(A, primeiro.id, { ageBand: 'construtor' }, gestao)),
+    ).toBeInstanceOf(SchoolClassAgeBandTooHighError)
+    expect(
+      (await service.updateClass(A, primeiro.id, { ageBand: 'explorador' }, gestao)).ageBand,
+    ).toBe('explorador')
   })
 
   test('a Biblioteca Escolar do contrato em vigor marca as turmas cobertas', async () => {
@@ -588,7 +721,8 @@ describe('quem dá aula na turma', () => {
         shift: 'manha',
         students: 0,
         status: 'ativa',
-        zappy: 'desligado',
+        // Faixa Construtor: o Zappy só na aula (decisão de 07/12/2026).
+        zappy: 'em_aula',
         libraryCovered: false,
       },
       {
@@ -619,6 +753,39 @@ describe('quem dá aula na turma', () => {
     // O ano encerrado tira as turmas dele.
     await service.updateYear(A, ano.id, { status: 'encerrado' }, gestao)
     expect((await service.myClasses(A, professora)).classes).toEqual([])
+  })
+  test('U3: o ranking da turma nos tablets, também por quem dá aula nela (aba Combinados)', async () => {
+    const ctx = await montar()
+    const { service, A } = ctx
+    const { ano, quinto, sexto } = await anoComTurmas(ctx)
+    await service.addTeacher(A, quinto.id, PAULA, gestao)
+    // A professora liga o ranking da turma dela; repetir não muda nada.
+    expect(
+      (await service.setClassRanking(A, quinto.id, { enabled: true }, professora)).rankingEnabled,
+    ).toBe(true)
+    expect(
+      (await service.setClassRanking(A, quinto.id, { enabled: true }, professora)).rankingEnabled,
+    ).toBe(true)
+    // A turma de outra pessoa é como não existir; a gestão decide em todas.
+    expect(
+      await falha(() => service.setClassRanking(A, sexto.id, { enabled: true }, professora)),
+    ).toBeInstanceOf(SchoolNotFoundError)
+    expect(
+      (await service.setClassRanking(A, sexto.id, { enabled: true }, gestao)).rankingEnabled,
+    ).toBe(true)
+    // Só o sim ou o não; a turma encerrada não muda mais.
+    expect(
+      await falha(() => service.setClassRanking(A, quinto.id, { enabled: 'sim' }, professora)),
+    ).toBeInstanceOf(SchoolInvalidError)
+    await service.closeClass(A, sexto.id, gestao)
+    expect(
+      await falha(() => service.setClassRanking(A, sexto.id, { enabled: false }, gestao)),
+    ).toBeInstanceOf(SchoolConflictError)
+    // O ano letivo que terminou não muda mais o ranking (a leitura dele também recusa).
+    await service.updateYear(A, ano.id, { status: 'encerrado' }, gestao)
+    expect(
+      await falha(() => service.setClassRanking(A, quinto.id, { enabled: false }, gestao)),
+    ).toBeInstanceOf(SchoolConflictError)
   })
 })
 

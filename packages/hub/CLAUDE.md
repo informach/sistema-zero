@@ -1,5 +1,13 @@
 # CLAUDE.md — @sistemazero/hub
 
+## Mostra adulta pela faixa Realizador (07/12/2026, lote FA)
+
+- `getAdultCreatorState` (`GET /members/internal/adult-creator-state`) valida as capacidades pelo
+  vocabulário inteiro (`CreatorCapabilitySchema`, com `pinta-complete`): são as ferramentas da faixa
+  Realizador ∪ o que a conta já tinha ganhado, não mais a Jornada adulta. A identidade continua
+  estrita (`{ publicEnabled }`). Publicar projeto sem a ferramenta: "Sua conta ainda não tem a
+  ferramenta deste projeto". Teste: `tests/unit/members-gateway.test.ts`.
+
 ## Exclusão definitiva do perfil da criança: o par Hub (lote 6, 06/12/2026)
 
 - **Rota:** `POST /hub/internal/learner-removal/peer` (`learner-removal-peer.routes.ts`), S2S do
@@ -1002,3 +1010,16 @@ backoff permitem retomar após falha/reinício. Não apagar pendências ao rever
 injetados pelo gateway. Não recebe o dono por query. O status não substitui o ledger de Members.
 Entregas anteriores ao outbox não foram retroativamente inventadas: conciliação histórica
 exige referências reais. Ver `../../docs/plans/creator-journey-rollout.md`.
+
+## Remoção adulta: o conteúdo do adulto (política hub v4, 07/12/2026)
+
+`adult-removal-native-erasure.ts` (`eraseAdultHubNativeContent`), chamado pelo par antes das
+contagens. Só o que tem o vínculo persistido do sujeito adulto: os tópicos saem, ou ficam no lugar
+como "Conteúdo removido" (sem texto, sem capa, autor `REMOVED_AUTHOR_ID`, o UUID nulo) quando outra
+pessoa respondeu; o mesmo nos comentários com resposta; os jogos publicados saem com os arquivos em
+`studio_artifact_cleanups`; os anexos saem com a chave exata em `attachment_object_cleanups`; as
+reservas são aposentadas só pelo autor adulto (pela conta, a regra pegaria a publicação de uma
+criança da família). O que fica no lugar perde o vínculo adulto. No Core, a v4 guarda denúncias,
+recursos e moderação como `staff_record` e os antigos sem classificação como `ambiguous_preserved`;
+o conflito de vínculo continua travando. Prova SQL em `tests/db/adult-removal-native-inventory.test.ts`.
+

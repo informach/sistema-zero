@@ -59,6 +59,7 @@ import { ReadOwnParentSessionService } from './application/internal/read-own-par
 import { ReadOwnRegularSessionService } from './application/internal/read-own-regular-session.service'
 import { ReadPensaParticipantFactsService } from './application/internal/read-pensa-participant-facts.service'
 import { ReadProfileAffiliationsService } from './application/internal/read-profile-affiliations.service'
+import { ReadProfileAgeBandsService } from './application/internal/read-profile-age-bands.service'
 import { ReadProfileCohortService } from './application/internal/read-profile-cohort.service'
 import { ReadRankingCohortFactsService } from './application/internal/read-ranking-cohort-facts.service'
 import { ReadSchoolLearningScopeService } from './application/internal/read-school-learning-scope.service'
@@ -906,6 +907,7 @@ export async function createApplication(env: Env): Promise<Application> {
     users,
     profilesRepo,
     readProfileCohort: new ReadProfileCohortService(new DrizzleProfileCohortRepository(db)),
+    readProfileAgeBands: new ReadProfileAgeBandsService(profilesRepo),
     profiles: {
       listProfiles,
       listSiblings: new ListSiblingsService(profilesRepo),

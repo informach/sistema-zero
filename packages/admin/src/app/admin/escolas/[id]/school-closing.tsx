@@ -26,7 +26,7 @@ import { contractInForce, formatDay, type SchoolTabProps, schoolErrorMessage } f
 /**
  * Aba Encerramento: o aviso para sair (o contrato termina 90 dias depois, sem passar do fim
  * combinado), encerrar o contrato em vigor e a situação da escola (pausada ou encerrada, a escola
- * lê, mas não muda as turmas). Os efeitos no Kids e na Jornada do professor seguem o E6.
+ * lê, mas não muda as turmas). Os efeitos no Kids e nos cursos da equipe seguem o E6.
  */
 export function SchoolClosing({ schoolId, detail, canWrite, onChanged }: SchoolTabProps) {
   const { institution, school } = detail
@@ -116,7 +116,7 @@ export function SchoolClosing({ schoolId, detail, canWrite, onChanged }: SchoolT
             <div className="space-y-2 border-t pt-4">
               <p className="text-sm">
                 Encerrar agora tira as vagas dos alunos e a Biblioteca Escolar do Kids no mesmo dia,
-                e fecha a Jornada do professor para a equipe da escola. Encerrado não volta: para
+                e fecha os cursos das trilhas e da formação para a equipe. Encerrado não volta: para
                 seguir, faça um contrato novo.
               </p>
               <Button
@@ -126,7 +126,7 @@ export function SchoolClosing({ schoolId, detail, canWrite, onChanged }: SchoolT
                   confirm({
                     title: 'Encerrar o contrato agora?',
                     message:
-                      'As vagas e a Biblioteca Escolar saem do Kids hoje, e a Jornada do professor fecha. Os meses da vigência e a implantação ainda podem ser cobrados.',
+                      'As vagas e a Biblioteca Escolar saem do Kids hoje, e os cursos da equipe fecham. Os meses da vigência e a implantação ainda podem ser cobrados.',
                     confirmText: 'Encerrar o contrato',
                     cancelText: 'Voltar',
                     confirmVariant: 'destructive',

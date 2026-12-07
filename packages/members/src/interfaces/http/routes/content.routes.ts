@@ -78,17 +78,13 @@ const courseFields = (b: CourseInput | CourseUpdateInput): CourseFields => ({
   level: b.level ?? null,
   // `null` = não informado (create → 2d; update → preserva).
   track: b.track ?? null,
-  // Aqui `undefined` e `null` são diferentes: ausente preserva no PATCH;
-  // null explícito remove o curso da jornada.
-  careerSlot: Object.hasOwn(b, 'careerSlot') ? b.careerSlot : undefined,
-  journeyRole: Object.hasOwn(b, 'journeyRole') ? b.journeyRole : undefined,
   // `null` = não informado (create → recorded; update → preserva).
   modality: b.modality ?? null,
   // `null` = não informado (create → child; update → preserva).
   learner: b.learner ?? null,
   // Jornada única (J6): ausente → create pela regra do público; update preserva.
   distribution: b.distribution,
-  // Currículo do Estúdio — MESMA distinção do `careerSlot`: ausente PRESERVA (build antigo
+  // Currículo do Estúdio: aqui `undefined` e `null` são diferentes. Ausente PRESERVA (build antigo
   // do admin não apaga o que a professora liberou), `null`/`[]` limpam de propósito.
   // ⚠️ Estar no DTO NÃO basta: este mapeador é a fronteira real, e um campo que não é
   // copiado aqui é validado e DESCARTADO em silêncio — o currículo nunca chegaria ao banco.

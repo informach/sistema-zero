@@ -84,6 +84,12 @@ export interface LessonPlayerContextValue {
    */
   voiceInput?: boolean
   /**
+   * O gravador das falas da Cena Viva no Estúdio da aula (07/12/2026): a chave "Falas gravadas" dos
+   * pais ligada, decidida no servidor do Kids. Ausente = sem gravador (o adulto, o Admin, a escola).
+   * A publicação continua recusando o projeto com fala gravada.
+   */
+  recordedSpeech?: boolean
+  /**
    * Os murais em que a criança publica (Famílias e Escolas, lote 17): o Compartilhar do bloco
    * Estúdio da aula mostra "Onde publicar" com dois ou mais. Só o player do Kids passa; sem ela, o
    * diálogo e o pedido são os de antes (o adulto, o Admin, a oficina ao vivo).

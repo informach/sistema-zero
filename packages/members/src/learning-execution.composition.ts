@@ -1,6 +1,5 @@
 import type { CheckAccessService } from './application/access/check-access.service'
 import type { AccessDecisionService } from './application/access-rights/access-decision.service'
-import type { KidsJourneyQueryService } from './application/kids-journey/kids-journey-query.service'
 import { LearnerActivityService } from './application/learning/learner-activity.service'
 import type { LearnerLegacyRecordedAccessService } from './application/learning/learner-legacy-recorded-access.service'
 import { LearnerLessonStateService } from './application/learning/learner-lesson-state.service'
@@ -60,7 +59,6 @@ export function createLearningExecution(input: {
   recorded: Pick<LearnerLegacyRecordedAccessService, 'read'>
   lifecycle: LearningEventDeliveryLifecycleSource
   decisions: Pick<AccessDecisionService, 'decide'>
-  journey: Pick<KidsJourneyQueryService, 'courseState'>
   preview: StaffLearningPreviewAuthority
   regular: OwnRegularSessionAuthority
   runtimePolicy?: StudioRuntimePolicy
@@ -90,7 +88,6 @@ export function createLearningExecution(input: {
       legacy: input.legacyAccess,
       recorded: input.recorded,
       decisions: input.decisions,
-      journey: input.journey,
       live: new DrizzleLearningLiveLessonReader(db),
       preview: input.preview,
       clock,

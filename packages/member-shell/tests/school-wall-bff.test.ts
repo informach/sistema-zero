@@ -40,10 +40,13 @@ const claims = {
 const sha = (value: string) => createHash('sha256').update(value).digest('hex')
 
 /** O jogo guardado como o C1 guarda: o manifesto selado (versão 2) e as partes. */
-async function studioGame(owner: string, options: { name?: string; revision?: number } = {}) {
+async function studioGame(
+  owner: string,
+  options: { name?: string; revision?: number; asset?: Record<string, unknown> } = {},
+) {
   const { createBlankProjectSnapshot } = await import('@sistemazero/studio/blank-project')
   const base = createBlankProjectSnapshot(BLOCK, options.name ?? 'Meu jogo')
-  const asset = {
+  const asset = options.asset ?? {
     id: 'nave',
     name: 'nave',
     kind: 'image',
@@ -473,6 +476,97 @@ describe('C4: o BFF do mural da escola no tablet', () => {
         )
       ).status,
     ).toBe(400)
+  })
+
+  test('proteção do menor: o jogo com a voz gravada da criança não vai à turma nem abre nela', async () => {
+    const voices = [
+      {
+        id: 'fala-3',
+        name: 'fala-3',
+        kind: 'audio',
+        dataUrl: 'data:audio/mpeg;base64,CCCC',
+        capture: 'microphone',
+      },
+      {
+        id: 'oi',
+        name: 'oi-gato',
+        kind: 'audio',
+        dataUrl: 'data:audio/mpeg;base64,CCCC',
+        capture: 'microphone',
+      },
+    ]
+    for (const asset of voices) {
+      // Quem manda lê a frase com "a sua voz"; o colega que só joga, a frase neutra.
+      const toAuthor = [
+        409,
+        'SCHOOL_WALL_RECORDED_VOICE',
+        'Este projeto tem a sua voz gravada. Para mostrar para todo mundo, tire as falas gravadas antes.',
+      ]
+      const toViewer = [409, 'SCHOOL_WALL_RECORDED_VOICE', 'Este jogo não pode ser aberto aqui.']
+      const read = async (response: Response) => {
+        const body = (await response.json()) as { error: { code: string; message?: string } }
+        return [response.status, body.error.code, body.error.message]
+      }
+      // Jogar: os bytes da versão aprovada são conferidos e o jogo não abre.
+      const game = await studioGame(AUTHOR, { asset })
+      const played = harness({ objects: game.objects })
+      played.answerTablet(() => ({
+        status: 200,
+        body: { post: postView(), download: game.download },
+      }))
+      expect(
+        await read(
+          await played.routes.schoolWallPlay.POST(req(`/${POST}/jogar`, { method: 'POST' }), ctx()),
+        ),
+      ).toEqual(toViewer)
+      // Mandar: o serviço das escolas nem é chamado.
+      const mine = await studioGame(PROFILE, { asset })
+      const h = harness({ objects: mine.objects })
+      h.answerHmac(() => ({
+        status: 200,
+        body: {
+          item: { revision: mine.revision, contentFingerprint: mine.fingerprint },
+          storageRef: mine.download.storageRef,
+          parts: mine.download.parts,
+          source: {
+            identity: {
+              kind: 'learner_profile',
+              profileId: PROFILE,
+              creatorAccountSnapshotId: null,
+              provenance: {
+                kind: 'institution',
+                institutionId: SCHOOL,
+                registrationId: randomUUID(),
+              },
+            },
+            generationCreatedAt: BIRTH,
+          },
+        },
+      }))
+      const body = JSON.stringify({ lessonId: LESSON, blockId: BLOCK, requestId: randomUUID() })
+      expect(
+        await read(await h.routes.schoolWallSubmit.POST(req('/enviar', { method: 'POST', body }))),
+      ).toEqual(toAuthor)
+      expect(h.tabletCalls).toEqual([])
+    }
+    // O som `fala-1` enviado do computador, sem a marca, é um som qualquer: o jogo abre.
+    const plain = await studioGame(AUTHOR, {
+      asset: {
+        id: 'fala-1',
+        name: 'fala-1',
+        kind: 'audio',
+        dataUrl: 'data:audio/mpeg;base64,CCCC',
+      },
+    })
+    const opened = harness({ objects: plain.objects })
+    opened.answerTablet(() => ({
+      status: 200,
+      body: { post: postView(), download: plain.download },
+    }))
+    expect(
+      (await opened.routes.schoolWallPlay.POST(req(`/${POST}/jogar`, { method: 'POST' }), ctx()))
+        .status,
+    ).toBe(200)
   })
 
   test('tirar o envio e o jogo do mural pelo serviço', async () => {

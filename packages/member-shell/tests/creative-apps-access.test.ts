@@ -1,6 +1,6 @@
 import { expect, mock, test } from 'bun:test'
-import type { KidsCreatorCapability } from '@sistemazero/core/journey'
-import { pensaKidsJourney } from './pensa-fixtures'
+import type { CreatorCapability } from '@sistemazero/core/creator-tools'
+import { learnerToolsFixture, staffToolsFixture } from './fixtures/learner-tools'
 
 mock.module('server-only', () => ({}))
 const { readKidsCapabilities } = await import('../src/server/creative-apps-access')
@@ -11,14 +11,14 @@ function members(result: { status: number; body?: unknown }) {
   >[0]
 }
 
-test('creative handlers use custom persisted capabilities independently of learner rank', async () => {
+test('creative handlers use the band tools independently of learner rank', async () => {
   expect(
     await readKidsCapabilities(
       members({
         status: 200,
         body: {
           level: { slug: 'noob' },
-          kidsJourney: pensaKidsJourney('noob', ['ai', 'pensa']),
+          tools: learnerToolsFixture(['ai', 'pensa']),
         },
       }),
       ['ai', 'pensa'],
@@ -30,7 +30,7 @@ test('creative handlers use custom persisted capabilities independently of learn
         status: 200,
         body: {
           level: { slug: 'god' },
-          kidsJourney: pensaKidsJourney('god', []),
+          tools: learnerToolsFixture([]),
         },
       }),
       ['ai'],
@@ -41,7 +41,7 @@ test('creative handlers use custom persisted capabilities independently of learn
       members({
         status: 200,
         body: {
-          kidsJourney: pensaKidsJourney('hacker', ['ai']),
+          tools: learnerToolsFixture(['ai']),
         },
       }),
       ['ai', 'pensa'],
@@ -53,7 +53,10 @@ test('policy failure or missing metadata is unavailable, never an empty earned r
   for (const response of [
     { status: 503 },
     { status: 200, body: { level: { slug: 'god' }, role: 'staff' } },
-    { status: 200, body: { kidsJourney: { ...pensaKidsJourney(), policyVersion: 0 } } },
+    { status: 200, body: { tools: { ...learnerToolsFixture(['ai']), capabilities: ['magia'] } } },
+    { status: 200, body: { tools: { ...learnerToolsFixture(['ai']), catalog: undefined } } },
+    // A Jornada antiga não vale mais como fonte das ferramentas.
+    { status: 200, body: { kidsJourney: { earned: { level: 'god', capabilities: ['ai'] } } } },
   ]) {
     expect(await readKidsCapabilities(members(response), ['ai'])).toBe('unavailable')
   }
@@ -70,12 +73,12 @@ test('policy failure or missing metadata is unavailable, never an empty earned r
 })
 
 test('required capabilities are captured before waiting for Members', async () => {
-  const required: KidsCreatorCapability[] = ['ai', 'pensa']
+  const required: CreatorCapability[] = ['ai', 'pensa']
   let release!: () => void
   const barrier = new Promise<void>((resolve) => {
     release = resolve
   })
-  const source = members({ status: 200, body: { kidsJourney: pensaKidsJourney('god', []) } })
+  const source = members({ status: 200, body: { tools: learnerToolsFixture([]) } })
   const result = readKidsCapabilities(
     {
       getGamification: async () => {
@@ -92,7 +95,7 @@ test('required capabilities are captured before waiting for Members', async () =
 
 test('a chave dos pais fecha o que pede IA, sem mexer no resto (Famílias e Escolas, lote 2)', async () => {
   const body = (aiChat: boolean) => ({
-    kidsJourney: pensaKidsJourney('hacker', ['ai', 'pensa', 'studio']),
+    tools: learnerToolsFixture(['ai', 'pensa', 'studio']),
     parentControls: { aiChat },
   })
   expect(await readKidsCapabilities(members({ status: 200, body: body(false) }), ['ai'])).toBe(
@@ -105,6 +108,14 @@ test('a chave dos pais fecha o que pede IA, sem mexer no resto (Famílias e Esco
     'allowed',
   )
   expect(await readKidsCapabilities(members({ status: 200, body: body(true) }), ['ai'])).toBe(
+    'allowed',
+  )
+})
+
+test('a pré-visualização da equipe não passa por cima da chave dos pais', async () => {
+  const body = { tools: staffToolsFixture(), parentControls: { aiChat: false } }
+  expect(await readKidsCapabilities(members({ status: 200, body }), ['pensa', 'ai'])).toBe('locked')
+  expect(await readKidsCapabilities(members({ status: 200, body }), ['studio', 'pro'])).toBe(
     'allowed',
   )
 })

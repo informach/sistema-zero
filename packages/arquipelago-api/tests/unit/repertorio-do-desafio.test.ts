@@ -37,12 +37,32 @@ test('mensagem com o maior rótulo permitido cabe no contrato de publicação', 
   for (const problema of analisar(c).problemas)
     expect(ProblemaDoDesafioSchema.safeParse(problema).success).toBe(true)
 })
-test('posto futuro, desconhecido e sem posto não cabem na ilha atual', () => {
-  for (const posto of ['hacker', 'inventado', null]) {
+test('posto futuro e desconhecido não cabem na ilha atual', () => {
+  for (const posto of ['hacker', 'inventado']) {
     const r = analisar(curriculo([curso('base2d', posto)]))
     expect(r.problemas.map((p) => p.codigo)).toEqual(['CURSO_DEPOIS_DA_ILHA'])
     expect(r.cobertura[0]?.avisos).toContain('curso-depois-da-ilha')
   }
+})
+test('T9: o currículo sem a Jornada (sem posto, papel nem cursos-base) não trava a autoria', () => {
+  const semJornada = { ...curriculo([curso(null, null)]), cursosBase: [] }
+  // Desafio do dia e pedido de morador: o bloco ensinado por um curso publicado basta.
+  for (const tipo of ['desafio-do-dia', 'pedido-de-morador'] as const) {
+    const r = analisar(semJornada, tipo)
+    expect(r.problemas).toEqual([])
+    expect(r.cobertura[0]?.avisos).toEqual([])
+  }
+  // O Quadro das Cores segue exigindo uma base da trilha: sem a Jornada, a do repertório planejado.
+  expect(analisar(semJornada).problemas.map((p) => p.codigo)).toEqual([
+    'QUADRO_DEPENDE_DE_OPCIONAL',
+  ])
+  const planejado = analisarRepertorio(
+    ['sz_js_if_else'],
+    semJornada,
+    { ilha: 'bosque', tipo: 'quadro-das-cores' },
+    [{ posto: 'noob', papel: 'base2d', blocos: ['sz_js_if_else'] }],
+  )
+  expect(planejado.problemas).toEqual([])
 })
 test('quadros usam bases ou missão do mesmo posto ou anteriores', () => {
   for (const papel of ['base2d', 'base3d', 'mission']) {

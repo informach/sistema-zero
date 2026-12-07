@@ -8,6 +8,7 @@
  * Sem zod e sem nada de servidor: roda no navegador.
  */
 
+import type { AgeBand } from '../age-bands'
 import type { SchoolMonthlyPrice, SchoolPriceBand } from '../school-pricing'
 import type { InstitutionGrade, InstitutionStaffRole, InstitutionStatus } from './index'
 import type { SchoolSeatsView } from './school-students'
@@ -119,7 +120,8 @@ export function isSchoolClassTeacherRole(value: unknown): boolean {
 
 /**
  * A conversa com o Zappy na turma: desligada, só quando o professor liga durante a aula, ou livre.
- * Até o 9º ano, o ano escolar decide (E6); no ensino médio, a escola escolhe por turma.
+ * A faixa da turma decide (decisão de 07/12/2026, pelo Guia de Perfis Pedagógicos); na faixa
+ * Visionário, a escola escolhe por turma.
  */
 export const SCHOOL_ZAPPY_RULES = ['desligado', 'em_aula', 'livre'] as const
 export type SchoolZappyRule = (typeof SCHOOL_ZAPPY_RULES)[number]
@@ -134,33 +136,57 @@ export function isSchoolZappyRule(value: unknown): value is SchoolZappyRule {
   return includes(SCHOOL_ZAPPY_RULES, value)
 }
 
-/** As séries do ensino médio: só nelas a turma escolhe a regra do Zappy. */
-export const SCHOOL_HIGH_SCHOOL_GRADES = [
-  'em1',
-  'em2',
-  'em3',
-] as const satisfies readonly InstitutionGrade[]
+/**
+ * A faixa etária da turma (trilhas por faixa): quem cria a turma escolhe, e ela vale para cada aluno
+ * enquanto a turma está vigente, em casa também, mesmo que ele faça aniversário. A faixa Realizador
+ * (adultos) não existe em turma.
+ */
+export const SCHOOL_CLASS_AGE_BANDS = [
+  'faisca',
+  'explorador',
+  'construtor',
+  'inventor',
+  'arquiteto',
+  'visionario',
+] as const satisfies readonly AgeBand[]
+export type SchoolClassAgeBand = (typeof SCHOOL_CLASS_AGE_BANDS)[number]
 
-export function isHighSchoolGrade(grade: InstitutionGrade): boolean {
-  return includes(SCHOOL_HIGH_SCHOOL_GRADES, grade)
+export function isSchoolClassAgeBand(value: unknown): value is SchoolClassAgeBand {
+  return includes(SCHOOL_CLASS_AGE_BANDS, value)
 }
 
-/** A regra do médio enquanto a escola não escolhe outra. */
-export const SCHOOL_HIGH_SCHOOL_DEFAULT_ZAPPY_RULE: SchoolZappyRule = 'em_aula'
+/**
+ * As faixas sem conversa com o Zappy na escola: o guia diz que Faísca e Explorador não conversam
+ * sozinhos com IA nem usam conversa aberta.
+ */
+export const SCHOOL_ZAPPY_OFF_BANDS = [
+  'faisca',
+  'explorador',
+] as const satisfies readonly SchoolClassAgeBand[]
 
-const EARLY_YEARS: readonly InstitutionGrade[] = ['ef1', 'ef2', 'ef3', 'ef4', 'ef5']
+/** A faixa em que a escola escolhe a regra do Zappy por turma (o Ensino Médio). */
+export const SCHOOL_ZAPPY_CHOSEN_BAND: SchoolClassAgeBand = 'visionario'
+
+/** A regra da faixa Visionário enquanto a escola não escolhe outra. */
+export const SCHOOL_ZAPPY_DEFAULT_CHOSEN_RULE: SchoolZappyRule = 'em_aula'
+
+/** A turma desta faixa escolhe a regra do Zappy (só a Visionário). */
+export function schoolClassChoosesZappy(band: SchoolClassAgeBand): boolean {
+  return band === SCHOOL_ZAPPY_CHOSEN_BAND
+}
 
 /**
- * A regra do Zappy que vale na turma: até o 5º ano, desligada; do 6º ao 9º, só quando o professor
- * liga durante a aula; no médio, a escolhida pela turma (sem escolha, a padrão).
+ * A regra do Zappy que vale na turma, pela faixa dela: Faísca e Explorador, desligada; Construtor,
+ * Inventor e Arquiteto, só quando o professor liga durante a aula; Visionário, a escolhida pela
+ * turma (sem escolha, a padrão).
  */
 export function schoolClassZappyRule(
-  grade: InstitutionGrade,
+  band: SchoolClassAgeBand,
   chosen: SchoolZappyRule | null,
 ): SchoolZappyRule {
-  if (EARLY_YEARS.includes(grade)) return 'desligado'
-  if (!isHighSchoolGrade(grade)) return 'em_aula'
-  return chosen ?? SCHOOL_HIGH_SCHOOL_DEFAULT_ZAPPY_RULE
+  if (includes(SCHOOL_ZAPPY_OFF_BANDS, band)) return 'desligado'
+  if (!schoolClassChoosesZappy(band)) return 'em_aula'
+  return chosen ?? SCHOOL_ZAPPY_DEFAULT_CHOSEN_RULE
 }
 
 // ── O contrato ──────────────────────────────────────────────────────────────────────────────
@@ -447,6 +473,10 @@ export interface SchoolClassView {
   zappyRule: SchoolZappyRule | null
   /** A regra que vale (`schoolClassZappyRule`). */
   zappy: SchoolZappyRule
+  /** A faixa etária escolhida para a turma (vale para os alunos enquanto a turma está vigente). */
+  ageBand: SchoolClassAgeBand
+  /** O ranking da turma aparece nos tablets (a família que desligou o ranking continua fora). */
+  rankingEnabled: boolean
   teachers: SchoolClassTeacherView[]
   /** Alunos na turma: as matrículas abertas (solicitadas e ativas), as que contam no limite. */
   students: number

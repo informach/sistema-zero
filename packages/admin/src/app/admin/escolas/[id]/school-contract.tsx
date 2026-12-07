@@ -292,13 +292,13 @@ function ContractForm({
   )
 }
 
-/** O que o contrato faz no Kids e na Jornada do professor (E6), conforme a situação. */
+/** O que o contrato faz no Kids e nos cursos da equipe da escola (E6), conforme a situação. */
 function effectNote(contract: SchoolContractView): string {
   if (contract.status === 'rascunho')
-    return 'O rascunho ainda não dá acesso a ninguém. Ao ativar, cada aluno com matrícula ativa ocupa uma vaga e estuda a Jornada no Kids, e a equipe da escola ganha a Jornada do professor.'
+    return 'O rascunho ainda não dá acesso a ninguém. Ao ativar, cada aluno com matrícula ativa ocupa uma vaga e estuda as trilhas no Kids, e a equipe da escola ganha os cursos das trilhas e da formação.'
   if (contract.status === 'encerrado')
-    return 'Encerrado: as vagas dos alunos e a Biblioteca Escolar saíram do Kids, e a Jornada do professor fechou para a equipe.'
-  return 'Em vigor: cada aluno com matrícula ativa numa turma ocupa uma vaga e estuda a Jornada no Kids. A equipe da escola tem a Jornada do professor enquanto o contrato vale.'
+    return 'Encerrado: as vagas dos alunos e a Biblioteca Escolar saíram do Kids, e os cursos das trilhas e da formação fecharam para a equipe.'
+  return 'Em vigor: cada aluno com matrícula ativa numa turma ocupa uma vaga e estuda as trilhas no Kids. A equipe da escola tem os cursos das trilhas e da formação enquanto o contrato vale.'
 }
 
 function termText(contract: SchoolContractView): string {
@@ -435,7 +435,7 @@ export function SchoolContract({ schoolId, detail, canWrite, onChanged }: School
                       onClick={() =>
                         confirm({
                           title: 'Ativar o contrato?',
-                          message: `O contrato de ${seatsLabel(contract.seats)} entra em vigor. As vagas viram o acesso dos alunos no Kids e a equipe da escola ganha a Jornada do professor.`,
+                          message: `O contrato de ${seatsLabel(contract.seats)} entra em vigor. As vagas viram o acesso dos alunos no Kids e a equipe da escola ganha os cursos das trilhas e da formação.`,
                           confirmText: 'Ativar',
                           cancelText: 'Voltar',
                           onConfirm: () =>

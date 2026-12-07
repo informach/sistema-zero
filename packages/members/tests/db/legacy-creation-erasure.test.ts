@@ -6,7 +6,7 @@
  * - `frozen` e `canonical` (simulado no banco descartável, como na bateria do lote V1): o
  *   apagamento de um sujeito e a purga da conta (inclusive o perfil que o Auth não listou) apagam as
  *   linhas V1 e as canônicas deles e agendam os prefixos com o recibo; o irmão, o adulto e a outra
- *   família ficam; a remoção adulta não muda (não grava no V1, só conta as criações como retidas); as cercas da 0290 (Estúdio selado, paleta e grafo do Pinta) e a da 0291 (perfil removido)
+ *   família ficam; a remoção adulta (política v6, 07/12/2026) apaga as criações do adulto nos dois armazenamentos; as cercas da 0290 (Estúdio selado, paleta e grafo do Pinta) e a da 0291 (perfil removido)
  *   deixam passar; DELETE sem intenção, DELETE de outro dono sob a intenção, INSERT, UPDATE e
  *   TRUNCATE seguem recusados com PZ003; os crons de retirada param quietos.
  * Cada caso abre o próprio banco descartável (o modo global muda só nele).
@@ -505,7 +505,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       }, 120_000)
 
     for (const mode of ['legacy', ...MODES] as const)
-      test(`${mode}: a remoção adulta não muda; não grava no V1 e só conta as criações como retidas`, async () => {
+      test(`${mode}: a remoção adulta (política v6) apaga as criações do adulto nos dois armazenamentos; a criança fica`, async () => {
         const database = await openAccessRightsDatabase()
         try {
           const db = database.connection.db,
@@ -517,30 +517,28 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           await seed(database, 'learner_profile', child, account, false)
           if (mode !== 'legacy') await setSourceMode(database, mode)
           const receipt = await removeAdult(database, account, randomUUID(), moment)
-          expect(receipt.policy).toBe('members-adult-namespace-v5')
-          // Nada das criações em `deleted`: a regra da Família segue só contando.
-          for (const key of ['creations', 'learning_creations', 'studio_sealed_heads'])
-            expect({ key, deleted: receipt.deleted[key] }).toEqual({ key, deleted: undefined })
+          expect(receipt.policy).toBe('members-adult-namespace-v6')
+          // Desde a política v6 (07/12/2026), as criações do adulto saem pelo apagamento de um
+          // sujeito, em qualquer modo da fonte, e as contagens retidas delas ficam em zero.
+          expect(receipt.deleted.creations).toBe(3)
+          expect(receipt.deleted.learning_creations).toBe(3)
           expect(receipt.retained).toMatchObject({
-            creations: 3,
-            creation_inventory_floors: 1,
-            studio_sealed_heads: 1,
-            studio_sealed_objects: 1,
-            pinta_causal_units: 1,
-            pinta_causal_objects: 1,
-            learning_creations: 3,
-            creation_subject_generations: 1,
+            creations: 0,
+            creation_inventory_floors: 0,
+            studio_sealed_heads: 0,
+            studio_sealed_objects: 0,
+            pinta_causal_units: 0,
+            pinta_causal_objects: 0,
+            learning_creations: 0,
           })
-          expect(qualifyAdultRemovalPeerDestination(receipt)).toEqual({
-            state: 'review_required',
-            reason: 'unresolved_data',
-          })
-          expect(untouched(await v1Counts(database, account, 'adult'))).toBe(true)
-          expect(untouched(await canonicalCounts(database, 'adult_account', account))).toBe(true)
+          expect(qualifyAdultRemovalPeerDestination(receipt)).toEqual({ state: 'qualified' })
+          expect(none(await v1Counts(database, account, 'adult'))).toBe(true)
+          expect(none(await canonicalCounts(database, 'adult_account', account))).toBe(true)
+          // A criança criada pelo adulto é outro sujeito e fica inteira.
           expect(untouched(await v1Counts(database, child, 'kids'))).toBe(true)
           const [erasures] = await database.connection
             .sql`select count(*)::int as n from members.creation_subject_erasures`
-          expect(erasures?.n).toBe(0)
+          expect(erasures?.n).toBe(1)
         } finally {
           await database.close()
         }

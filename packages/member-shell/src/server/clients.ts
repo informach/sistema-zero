@@ -1,4 +1,11 @@
 import { createHash } from 'node:crypto'
+import { type AgeBandsCatalog, AgeBandsCatalogSchema } from '@sistemazero/core/band-authoring'
+import {
+  type LearnerTracksView,
+  LearnerTracksViewSchema,
+  type LearnerTrackView,
+  LearnerTrackViewSchema,
+} from '@sistemazero/core/band-tracks'
 import type { ExitReason } from '@sistemazero/core/business-metrics'
 import { type CommerceCatalogOffer, CommerceCatalogOfferSchema } from '@sistemazero/core/commerce'
 import type {
@@ -6,7 +13,6 @@ import type {
   CommunityAgreementState,
 } from '@sistemazero/core/community-agreements'
 import { creatorCommunityAccessRef } from '@sistemazero/core/creations'
-import { type PublishedTrack, publishedTrackListSchema } from '@sistemazero/core/editorial'
 import type { ParentDashboard } from '@sistemazero/core/family-identity/parent-dashboard'
 import type { FamilyShowcaseQuery, FamilyShowcaseView } from '@sistemazero/core/family-membership'
 import type { InstitutionGrade, MyWallsView } from '@sistemazero/core/institutions'
@@ -17,7 +23,6 @@ import type {
   UnsaveCourseResponse,
 } from '@sistemazero/core/learning-identity'
 import type { AdultProfilePreferences } from '@sistemazero/core/profiles'
-import type { CreatorMasteriesResponse, CreatorMasteryEvidenceResponse } from '../lib/mastery'
 import 'server-only'
 import type { StudioAiAccountView, StudioAiPolicyInput } from '@sistemazero/core/ai-credits'
 import type { StudioPublicProjectMetadata } from '@sistemazero/core/studio/public-metadata'
@@ -31,7 +36,6 @@ import type {
 import { cache } from 'react'
 import { getEnv } from '../lib/env'
 import type {
-  AdultJourneyBadgeView,
   AiCreditsView,
   AiUsageConsumeView,
   AmbassadorEnrollmentView,
@@ -508,6 +512,13 @@ export function createMembersClient(
     (): Promise<GatewayResponse<import('@sistemazero/core/usage-time').UsageStatus>> =>
       gw.gatewayFetchReadonly('/members/usage/today'),
   )
+  // Trilhas por faixa (U1): a página e o Início pedem no mesmo render. Request-scoped.
+  const bandTracksReadonlyCached = cache(
+    (): Promise<GatewayResponse<unknown>> => gw.gatewayFetchReadonly('/members/band-tracks'),
+  )
+  const ageBandsReadonlyCached = cache(
+    (): Promise<GatewayResponse<unknown>> => gw.gatewayFetchReadonly('/members/age-bands'),
+  )
   const missionsReadonlyCached = cache(
     (): Promise<GatewayResponse<MissionsMeView>> =>
       gw.gatewayFetchReadonly('/members/gamification/missions/me', { query: { audience } }),
@@ -544,8 +555,8 @@ export function createMembersClient(
         },
       }),
   )
-  // A página /molda e a comemoração do layout (nos postos em que o Molda ganha ferramentas)
-  // perguntam a mesma coisa no mesmo render: uma ida só.
+  // Quem pergunta pelo Molda e pelo Estúdio no mesmo render (a página /molda e o menu) faz uma
+  // ida só.
   const moldaAccessReadonlyCached = cache(
     (): Promise<GatewayResponse<ProductAccessView>> =>
       gw.gatewayFetchReadonly('/members/access', {
@@ -598,15 +609,31 @@ export function createMembersClient(
     },
 
     /**
-     * Trilhas editoriais da vitrine deste app (proposta Família: "Trilhas referenciam cursos"):
-     * só trilhas ativas, cada uma com os cursos publicados na ordem sugerida. A resposta passa
-     * pelo contrato do Core; qualquer falha devolve `null` (a página segue sem as trilhas).
+     * Trilhas por faixa (U1): as trilhas de quem está na sessão (oficiais, desafio, livres, para
+     * todas as idades e para relembrar). A resposta passa pelo contrato do Core; falha = `null`.
      */
-    async listPublishedTracksReadonly(): Promise<PublishedTrack[] | null> {
-      const result = await gw.gatewayFetchReadonly('/members/tracks', { query: { audience } })
+    async bandTracksReadonly(): Promise<LearnerTracksView | null> {
+      const result = await bandTracksReadonlyCached()
       if (result.status !== 200) return null
-      const parsed = publishedTrackListSchema.safeParse(result.body)
-      return parsed.success ? parsed.data.tracks : null
+      const parsed = LearnerTracksViewSchema.safeParse(result.body)
+      return parsed.success ? parsed.data : null
+    },
+
+    /** Uma trilha que aparece para quem está na sessão; `'not-found'` quando não aparece. */
+    async bandTrackReadonly(id: string): Promise<LearnerTrackView | 'not-found' | null> {
+      const result = await gw.gatewayFetchReadonly(`/members/band-tracks/${encodeURIComponent(id)}`)
+      if (result.status === 404) return 'not-found'
+      if (result.status !== 200) return null
+      const parsed = LearnerTrackViewSchema.safeParse(result.body)
+      return parsed.success ? parsed.data : null
+    },
+
+    /** As faixas como as telas mostram (nome e cor editáveis) e as áreas em uso. */
+    async ageBandsReadonly(): Promise<AgeBandsCatalog | null> {
+      const result = await ageBandsReadonlyCached()
+      if (result.status !== 200) return null
+      const parsed = AgeBandsCatalogSchema.safeParse(result.body)
+      return parsed.success ? parsed.data : null
     },
 
     /**
@@ -655,13 +682,6 @@ export function createMembersClient(
         gw.gatewayFetchReadonly(`/catalog/products/by-sku/${encodeURIComponent(sku)}`),
       )
       return sellable === 'sellable' ? parsed.data : null
-    },
-
-    getCreatorMasteriesReadonly(): Promise<GatewayResponse<CreatorMasteriesResponse>> {
-      return gw.gatewayFetchReadonly('/members/journey/masteries', { query: { audience } })
-    },
-    getCreatorMasteryEvidenceReadonly(): Promise<GatewayResponse<CreatorMasteryEvidenceResponse>> {
-      return gw.gatewayFetchReadonly('/members/journey/masteries/evidence', { query: { audience } })
     },
 
     /**
@@ -985,7 +1005,6 @@ export function createMembersClient(
           userId: string
           nickname: string | null
           photoUrl?: string
-          journey?: AdultJourneyBadgeView
         }[]
       }>
     > {

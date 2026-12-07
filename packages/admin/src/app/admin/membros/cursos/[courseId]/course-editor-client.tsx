@@ -50,6 +50,7 @@ import {
 } from '@/lib/submission-counts'
 import type { CourseTreeView, LessonView, ModuleView } from '@/lib/types'
 import { CourseFormDialog } from '../course-form-dialog'
+import { CourseBandPanel } from './course-band-panel'
 import { CourseBenefitsPanel } from './course-benefits-panel'
 import { CourseHealthPanel } from './course-health-panel'
 import { CourseSkillsPanel } from './course-skills-panel'
@@ -375,6 +376,8 @@ export function CourseEditorClient({
           {(
             [
               ['estrutura', 'Estrutura'],
+              // Trilhas por faixa (U4): a faixa, a área, a BNCC do curso e as competências.
+              ['faixa', 'Faixa e marcações'],
               ['projetos', 'Projetos'],
               // Lote 11 da melhoria do admin: as habilidades e a saúde do curso, sem sair dele.
               ['habilidades', 'Habilidades'],
@@ -402,6 +405,18 @@ export function CourseEditorClient({
 
       {notFound ? null : tab === 'saude' ? (
         <CourseHealthPanel courseId={courseId} />
+      ) : tab === 'faixa' ? (
+        tree ? (
+          <CourseBandPanel courseId={courseId} audience={tree.audience} canWrite={canWrite} />
+        ) : loading ? (
+          <Card className="py-10 text-center text-muted-foreground">
+            <Spinner className="mx-auto" />
+          </Card>
+        ) : (
+          <Card>
+            <LoadError what="o curso" onRetry={() => void load()} />
+          </Card>
+        )
       ) : tab === 'habilidades' ? (
         loading ? (
           <Card className="py-10 text-center text-muted-foreground">

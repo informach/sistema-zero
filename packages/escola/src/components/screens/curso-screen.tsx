@@ -9,19 +9,17 @@ import { type CourseSection, escolaLessonHref, sectionBack } from '@/lib/escola-
 import { Chip, EmptyCard, ErrorCard, PageHead, ProgressBar } from '../escola-ui'
 
 /**
- * O curso no Escola (A4): o curso da Jornada (a Jornada do professor) ou a trilha da formação, com o
- * progresso da própria conta, as aulas na ordem e o "Continuar". A trava das aulas é do servidor:
- * aula travada não é link. Abrir uma aula leva ao player com as peças do member-shell.
+ * O curso no Escola (A4): o curso de uma trilha das faixas (feito com a conta da professora) ou o da
+ * formação, com o progresso da própria conta, as aulas na ordem e o "Continuar". A trava das aulas é
+ * do servidor: aula travada não é link. Abrir uma aula leva ao player com as peças do member-shell.
  */
 export type CursoData =
   | { section: CourseSection; state: 'ok'; course: StudyCourseDetailView }
   /** A conta não abre o curso agora (sem a licença do professor, sem o contrato em vigor). */
   | { section: CourseSection; state: 'forbidden' }
-  /** A Jornada adulta ainda não abriu este curso (o 423 do Members). */
-  | { section: CourseSection; state: 'locked'; lock: { title: string; message: string } }
   | { section: CourseSection; state: 'error' }
 
-const KIND: Record<CourseSection, string> = { jornada: 'Jornada', formacao: 'Formação' }
+const KIND: Record<CourseSection, string> = { trilhas: 'Trilhas', formacao: 'Formação' }
 
 /** O texto do estado de uma aula, sempre em palavras (nunca só a cor). */
 export function lessonState(
@@ -58,23 +56,8 @@ export function CursoView({ data }: { data: CursoData }) {
           text={
             data.section === 'formacao'
               ? 'As trilhas da formação abrem para a equipe da escola enquanto o contrato estiver em vigor. Se a sua escola tem contrato, fale com a gestão.'
-              : 'Os cursos da Jornada abrem na sua Jornada do professor enquanto o contrato da escola estiver em vigor. Se a sua escola tem contrato, fale com a gestão.'
+              : 'Os cursos das trilhas abrem para a equipe da escola enquanto o contrato estiver em vigor. Se a sua escola tem contrato, fale com a gestão.'
           }
-          action={
-            <a className="escola-btn2" href={back.href}>
-              {back.label}
-            </a>
-          }
-        />
-      </>
-    )
-  if (data.state === 'locked')
-    return (
-      <>
-        <PageHead title={KIND[data.section]} crumb={back} />
-        <EmptyCard
-          title={data.lock.title}
-          text={data.lock.message}
           action={
             <a className="escola-btn2" href={back.href}>
               {back.label}
@@ -209,7 +192,7 @@ export function CursoView({ data }: { data: CursoData }) {
               </>
             ) : (
               <>
-                <h3 id="curso-conta">Sua Jornada do professor</h3>
+                <h3 id="curso-conta">Feito com a sua conta</h3>
                 <p className="escola-sm escola-sub">
                   Você faz as aulas como o aluno vai fazer, com as mesmas ferramentas. Seus projetos
                   ficam com você: a escola não vê.

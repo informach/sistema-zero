@@ -11,6 +11,7 @@ import {
   ILHA_IDS,
   ILHAS,
   ilhaAberta,
+  ilhaDoPosto,
   ilhasDoAnel,
   LeituraDoLimiteDaFamiliaSchema,
   LIMITE_DIARIO_MAXIMO_MINUTOS,
@@ -37,6 +38,7 @@ import {
   PERFIS_DA_FAMILIA_MAXIMO,
   PerfisDaFamiliaSchema,
   POSICOES_DA_JORNADA,
+  POSTOS_DA_JORNADA,
   posicaoDoPostoKids,
   type QuartoDoJogo,
   QuartoSchema,
@@ -62,6 +64,14 @@ describe('ilhas', () => {
     expect(ILHAS).toHaveLength(POSICOES_DA_JORNADA)
     expect(new Set(ILHAS.map((i) => i.id)).size).toBe(ILHA_IDS.length)
     expect(ILHAS.map((i) => i.posicao)).toEqual([1, 2, 3, 4, 5, 6, 7, 8])
+  })
+
+  test('mapa ilha → posto: um posto por ilha, sem repetir, na ordem da jornada', () => {
+    expect(ILHAS.map((i) => i.posto)).toEqual([...POSTOS_DA_JORNADA])
+    expect(new Set(ILHAS.map((i) => i.posto)).size).toBe(ILHAS.length)
+    expect(ilhaDoPosto('noob').id).toBe('sua-ilha')
+    expect(ilhaDoPosto('coder').id).toBe('bosque')
+    expect(ilhaDoPosto('god').id).toBe('farol')
   })
 
   test('a sua ilha e o Farol ficam no centro; as outras seis em anel', () => {

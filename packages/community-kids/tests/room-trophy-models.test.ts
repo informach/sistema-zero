@@ -4,20 +4,25 @@ import { join } from 'node:path'
 import { isMoradaFile, MORADA_CATALOG, moradaFileUrl } from '@sistemazero/core/morada'
 import { TROPHY_HINT, TROPHY_SHELF_ITEM_ID } from '../src/lib/room-catalog'
 
-/** Os oito troféus autorais permanecem modelos reais no catálogo novo. */
+/**
+ * Os troféus autorais são modelos reais no catálogo Morada: os oito da migração e os dois das trilhas
+ * por faixa (07/12/2026, `art/trofeus/trofeus.py`).
+ */
 describe('troféus do quarto — peças Morada', () => {
   const trophies = Object.keys(TROPHY_HINT).filter((id) => id !== TROPHY_SHELF_ITEM_ID)
 
-  test('as oito conquistas continuam com modelos distintos, sem a estante antiga', () => {
-    expect(trophies).toHaveLength(8)
+  test('as dez conquistas têm modelos distintos, sem a estante antiga', () => {
+    expect(trophies).toHaveLength(10)
     expect(trophies).toContain('trofeu-oficina-completa')
+    expect(trophies).toContain('trofeu-trilha')
+    expect(trophies).toContain('trofeu-foi-alem')
     const pieces = Object.values(MORADA_CATALOG.pieces).filter((piece) =>
       piece.tags.includes('trophy'),
     )
     expect(pieces.map((piece) => piece.id).sort()).toEqual(
       trophies.map((id) => `trophy/${id}`).sort(),
     )
-    expect(new Set(pieces.map((piece) => piece.file)).size).toBe(8)
+    expect(new Set(pieces.map((piece) => piece.file)).size).toBe(10)
     expect(MORADA_CATALOG.pieces[`trophy/${TROPHY_SHELF_ITEM_ID}`]).toBeUndefined()
   })
 

@@ -4,8 +4,6 @@ import { type ArtSlotFiller, artSlotFillers } from '../../../domain/course/art-s
 import type {
   Course,
   CourseAudience,
-  CourseLevel,
-  CourseTrack,
   Lesson,
   LessonAttachment,
   LessonBlock,
@@ -54,8 +52,6 @@ function toCourse(row: typeof courses.$inferSelect): Course {
     destination: row.destination ?? null,
     level: row.level,
     track: row.track,
-    careerSlot: row.careerSlot,
-    journeyRole: row.journeyRole,
     metadata: row.metadata ?? null,
     createdAt: row.createdAt,
     updatedAt: row.updatedAt,
@@ -286,30 +282,6 @@ export class DrizzleCourseRepository implements CourseRepository {
       // decisão da usuária 13/07. A→Z virou opção do seletor no front.
       .orderBy(asc(courses.createdAt))
     return rows.map(toCourse)
-  }
-
-  async hasPublishedFoundationCourse(
-    audience: CourseAudience,
-    level: CourseLevel,
-    track: CourseTrack,
-  ): Promise<boolean> {
-    // Índice `courses_career_slot_uq (audience, level, track, career_slot)` cobre
-    // este lookup — `limit 1` só confere existência.
-    const [row] = await this.db
-      .select({ id: courses.id })
-      .from(courses)
-      .where(
-        and(
-          eq(courses.status, 'published'),
-          eq(courses.audience, audience),
-          eq(courses.level, level),
-          eq(courses.track, track),
-          eq(courses.careerSlot, 1),
-          eq(courses.modality, 'recorded'),
-        ),
-      )
-      .limit(1)
-    return row !== undefined
   }
 
   async findOutline(

@@ -1,21 +1,22 @@
+import {
+  type BandCelebrationView,
+  TRACK_REWARD_CELEBRATION_DAYS,
+} from '@sistemazero/core/age-bands'
 import { isParentsCourse } from '@sistemazero/core/course/learner'
 import { isTeamRole } from '@sistemazero/core/identity'
 import { DEFAULT_PARENT_CONTROLS } from '@sistemazero/core/parent-controls'
 import { eq, sql } from 'drizzle-orm'
 import type { AccessShadowService } from '../../../application/access-rights/access-shadow.service'
-import { AdultJourneyService } from '../../../application/adult-journey/adult-journey.service'
 import { claimAssignedMissionReward } from '../../../application/gamification/claim-mission-reward'
 import { GetGamificationService } from '../../../application/gamification/get-gamification.service'
 import { readMissionShelf } from '../../../application/gamification/mission-shelf'
 import type { NativeOwnGamificationStore } from '../../../application/gamification/native-own-gamification.service'
 import { SetVacationService } from '../../../application/gamification/set-vacation.service'
-import { KidsJourneyQueryService } from '../../../application/kids-journey/kids-journey-query.service'
 import type { AuthorizedLearningCourse } from '../../../application/learning/learning-course-authorization'
 import { toGamificationDeltaView } from '../../../application/mappers/views'
 import { ContentNotFoundError } from '../../../domain/course/course.errors'
 import type { LearningCreationContext } from '../../../domain/creations/learning-creation-context'
 import { AccessDeniedError } from '../../../domain/entitlement/entitlement.errors'
-import { independentCourseAccessReason } from '../../../domain/entitlement/independent-course-access'
 import { localDateSaoPaulo } from '../../../domain/gamification/gamification'
 import {
   MissionNotFoundError,
@@ -24,9 +25,13 @@ import {
 import { unitChestEvents } from '../../../domain/gamification/learning-awards'
 import { MISSIONS_BY_SLUG } from '../../../domain/gamification/missions'
 import { NativeOwnGamificationUnavailableError } from '../../../domain/gamification/native-own-gamification.errors'
+import {
+  bandCelebrationDecision,
+  bandCelebrationView,
+  bandGiftSourceId,
+} from '../../../domain/learner-band/band-celebration'
 import { courseEnrollments } from '../../../domain/learning/course-enrollment'
 import { LearningSubjectClassificationRequiredError } from '../../../domain/learning/learning-subject.errors'
-import { DrizzleAdultJourneyRepository } from './adult-journey.repository'
 import { DrizzleCourseRepository } from './course.repository'
 import { qualifyCreationSubjectGeneration } from './creation-subject-generation'
 import type { Database } from './db'
@@ -34,9 +39,12 @@ import { readActiveEntitlementsForReservation } from './entitlement.repository'
 import {
   claimMissionInTransaction,
   DrizzleGamificationRepository,
+  grantBandGiftOn,
   setVacationOn,
 } from './gamification.repository'
-import { readKidsJourneySnapshot } from './kids-journey.repository'
+import { readKidsRegistryOwners } from './kids-journey.repository'
+import { learnerBandSnapshots } from './learner-band.schema'
+import { awardLearningEvents } from './learning-award'
 import { readQualifiedLearningCourseProgress } from './learning-course-progress.reader'
 import {
   type LearningStorageSqlBudget,
@@ -44,7 +52,6 @@ import {
   withLearningStorageWrite,
 } from './learning-storage-context'
 import { learningAudience, learningSubjectCoordinates } from './learning-subject-coordinates'
-import { readMasteryJourneyFacts } from './mastery-journey-facts'
 import {
   assertNativeLiveCourseRewardOn,
   assertNativeRecordedCourseRewardOn,
@@ -54,10 +61,27 @@ import { readParentControls } from './parent-controls.repository'
 import { withPrivateLearningStorage } from './private-learning-storage'
 import { courses } from './schema'
 import { requireSubjectDomainOriginOn } from './subject-domain-origin'
+import { recentTrackRewards, trackCompletionReconcile } from './track-rewards.reader'
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 
-/** Mesmos ledgers, regras e Jornada. O contexto factual protege cada operação, sem conta substituta. */
+/** A faixa do retrato e a última celebração (G2): o que decide se há faixa nova. */
+function readBandCelebration(db: Pick<Database, 'select'>, profileId: string) {
+  return db
+    .select({
+      band: learnerBandSnapshots.band,
+      source: learnerBandSnapshots.source,
+      celebrated: learnerBandSnapshots.celebratedBand,
+      celebratedBand: learnerBandSnapshots.celebratedBand,
+      celebratedSource: learnerBandSnapshots.celebratedSource,
+      celebratedAt: learnerBandSnapshots.celebratedAt,
+    })
+    .from(learnerBandSnapshots)
+    .where(eq(learnerBandSnapshots.profileId, profileId))
+    .limit(1)
+}
+
+/** Mesmos ledgers e regras. O contexto factual protege cada operação, sem conta substituta. */
 export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamificationStore {
   constructor(
     private readonly db: Database,
@@ -150,39 +174,18 @@ export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamifica
     context.assertCurrent()
     return result
   }
-  private journeys(tx: Tx, context: LearningCreationContext, budget: LearningStorageSqlBudget) {
-    const clock = () => new Date(context.assertCurrent()),
-      catalogue = new DrizzleCourseRepository(tx, budget)
-    return {
-      kids: new KidsJourneyQueryService({
-        readSnapshot: (owners) => readKidsJourneySnapshot(tx, owners, budget),
-      }),
-      adult: new AdultJourneyService(
-        new DrizzleAdultJourneyRepository(tx, budget),
-        catalogue,
-        clock,
-        async (owner) => {
-          const facts = (await readMasteryJourneyFacts(tx, [owner], budget)).get(owner.userId)
-          if (!facts) throw new NativeOwnGamificationUnavailableError()
-          return facts
-        },
-      ),
-    }
-  }
-  me(context: LearningCreationContext, presentation?: 'kids' | 'adult') {
-    // A leitura adulta já congela conquistas/piso; conserva essa operação na mesma TX qualificada.
-    return this.run(context, context.identity.kind === 'adult_account', async (tx, budget) => {
+  me(context: LearningCreationContext) {
+    // Só leitura, sem posto da Jornada (lotes FA e FK); nada é gravado aqui.
+    return this.run(context, false, async (tx, budget) => {
       const owner = learningSubjectCoordinates(context.identity),
         audience = learningAudience(context.identity.kind),
         repo = new DrizzleGamificationRepository(tx, this.clock, budget),
-        journeys = this.journeys(tx, context, budget),
         revision =
           audience === 'kids' ? await repo.getStudioUnlockRevision(owner.userId, audience) : null,
         reader = new GetGamificationService(
           {
             getProfile: repo.getProfile.bind(repo),
             listBadges: repo.listBadges.bind(repo),
-            listQualifyingJourneySlots: repo.listQualifyingJourneySlots.bind(repo),
             getStudioUnlockRevision: async () => revision ?? '',
             getRanking: async () => {
               throw new NativeOwnGamificationUnavailableError()
@@ -192,9 +195,7 @@ export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamifica
             },
           },
           () => new Date(context.assertCurrent()),
-          journeys.kids,
-          undefined,
-          journeys.adult,
+          { owners: (ids) => readKidsRegistryOwners(tx, ids, budget) },
           {
             forChild: async (id) => {
               if (context.identity.kind !== 'learner_profile' || id !== owner.userId)
@@ -204,17 +205,96 @@ export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamifica
             },
           },
         )
-      const result = await reader.execute(owner.userId, owner.accountId, {
-        audience,
-        privileged: context.identity.kind === 'adult_account' && isTeamRole(context.currentRole),
+      // Os prêmios de trilha dos últimos dias, para a tela celebrar uma vez cada.
+      const recentRewards = async () => {
+        await budget()
+        const since = context.assertCurrent() - TRACK_REWARD_CELEBRATION_DAYS * 86_400_000
+        return recentTrackRewards(tx, owner.userId, audience, new Date(since))
+      }
+      return {
+        ...(await reader.execute(owner.userId, owner.accountId, {
+          audience,
+          privileged: context.identity.kind === 'adult_account' && isTeamRole(context.currentRole),
+        })),
+        trackRewards: await recentRewards(),
+      }
+    })
+  }
+  /**
+   * Trilhas por faixa (G2): a faixa nova. Lê o retrato sem transação; só quando a faixa passou da
+   * última celebrada abre a escrita qualificada (o lock do award e o retrato travado), decide de
+   * novo, grava a celebração e dá o presente (aniversário). Duas leituras ao mesmo tempo dão um
+   * presente só (o retrato travado e o ledger).
+   */
+  async celebrateBand(
+    context: LearningCreationContext,
+  ): Promise<{ view: BandCelebrationView | null; coinsGranted: number }> {
+    if (context.identity.kind !== 'learner_profile') return { view: null, coinsGranted: 0 }
+    const owner = learningSubjectCoordinates(context.identity)
+    context.assertCurrent()
+    const [current] = await readBandCelebration(this.db, owner.userId)
+    if (!current) return { view: null, coinsGranted: 0 }
+    if (bandCelebrationDecision(current).kind === 'none')
+      return { view: bandCelebrationView(current), coinsGranted: 0 }
+    // A celebração é enriquecimento do `/me` e idempotente (o retrato travado e o ledger): se a
+    // escrita falhar (lock ocupado, janela curta), a leitura segue com a celebração anterior e a
+    // próxima leitura tenta de novo. A identidade vencida continua derrubando o `/me` depois.
+    return this.recordCelebration(context, owner).catch(() => ({
+      view: bandCelebrationView(current),
+      coinsGranted: 0,
+    }))
+  }
+
+  private recordCelebration(
+    context: LearningCreationContext,
+    owner: ReturnType<typeof learningSubjectCoordinates>,
+  ): Promise<{ view: BandCelebrationView | null; coinsGranted: number }> {
+    return this.run(context, true, async (tx, budget) => {
+      await budget()
+      const [locked] = await readBandCelebration(tx, owner.userId).for('update')
+      if (!locked) return { view: null, coinsGranted: 0 }
+      const decision = bandCelebrationDecision(locked)
+      if (decision.kind === 'none') return { view: bandCelebrationView(locked), coinsGranted: 0 }
+      const at = new Date(context.assertCurrent())
+      await budget()
+      await tx
+        .update(learnerBandSnapshots)
+        .set({
+          celebratedBand: decision.band,
+          celebratedSource: decision.source,
+          celebratedAt: at,
+        })
+        .where(eq(learnerBandSnapshots.profileId, owner.userId))
+      const coinsGranted =
+        decision.coins > 0 && owner.accountId
+          ? await grantBandGiftOn(
+              tx,
+              {
+                userId: owner.userId,
+                accountId: owner.accountId,
+                sourceId: bandGiftSourceId(decision.band),
+                amount: decision.coins,
+                now: at,
+              },
+              budget,
+            )
+          : 0
+      // A trilha que já estava completa e passa a contar na faixa nova (a trilha desafio feita
+      // inteira antes do aniversário vira a oficial) é premiada agora; o ledger deduplica.
+      const reconcile = await trackCompletionReconcile(tx, {
+        userId: owner.userId,
+        audience: 'kids',
+        beforeSql: budget,
       })
-      if (
-        presentation === 'kids' &&
-        context.identity.kind === 'adult_account' &&
-        isTeamRole(context.currentRole)
-      )
-        return { ...result, kidsPreview: await journeys.kids.staffPreview() }
-      return result
+      const award = await awardLearningEvents(tx, context.identity, reconcile, at, budget)
+      return {
+        view: bandCelebrationView({
+          celebratedBand: decision.band,
+          celebratedSource: decision.source,
+          celebratedAt: at,
+        }),
+        coinsGranted: coinsGranted + (award?.coinsAwarded ?? 0),
+      }
     })
   }
   vacation(context: LearningCreationContext, from: string | null, to: string | null) {
@@ -243,14 +323,7 @@ export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamifica
     const owner = learningSubjectCoordinates(context.identity),
       audience = learningAudience(context.identity.kind),
       privileged = context.identity.kind === 'adult_account' && isTeamRole(context.currentRole),
-      facts = await readNativeOwnMissionFacts(
-        tx,
-        context,
-        write,
-        budget,
-        this.journeys(tx, context, budget),
-        privileged,
-      ),
+      facts = await readNativeOwnMissionFacts(tx, context, write, budget, privileged),
       repo = new DrizzleGamificationRepository(tx, this.clock, budget),
       today = localDateSaoPaulo(new Date(context.assertCurrent())),
       shelf = await readMissionShelf({
@@ -343,8 +416,6 @@ export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamifica
         ),
         module = outline.get(authorized.course.id)?.find((entry) => entry.id === moduleId)
       if (!module) throw new ContentNotFoundError('Unidade não encontrada neste curso')
-      let active: Awaited<ReturnType<typeof readActiveEntitlementsForReservation>> = []
-      let positiveIndependent = false
       if (authorized.course.modality === 'live') {
         if (authorized.liveLessonIds === null) throw new AccessDeniedError()
         await assertNativeLiveCourseRewardOn(
@@ -355,14 +426,12 @@ export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamifica
           budget,
         )
       } else if (context.requiresProfileAllocation) {
-        positiveIndependent = (
-          await assertNativeRecordedCourseRewardOn(tx, context, authorized.course, budget)
-        ).independent
+        await assertNativeRecordedCourseRewardOn(tx, context, authorized.course, budget)
       } else {
         if (!authorized.commerceAccessSource || payer === null)
           throw new AccessDeniedError('O baú exige a autorização atual do curso.')
         await budget()
-        active = await readActiveEntitlementsForReservation(
+        const active = await readActiveEntitlementsForReservation(
           tx,
           payer,
           new Date(context.assertCurrent()),
@@ -393,26 +462,8 @@ export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamifica
       )
         throw new UnitNotCompletedError()
       if (isParentsCourse(progress.course)) return null
-      if (
-        authorized.course.modality === 'recorded' &&
-        !positiveIndependent &&
-        !independentCourseAccessReason(
-          progress.course.slug,
-          active,
-          new Date(context.assertCurrent()),
-        )
-      ) {
-        const journeys = this.journeys(tx, context, budget),
-          lock =
-            context.identity.kind === 'learner_profile'
-              ? (await journeys.kids.courseState(owner, [progress.course.id])).locks.get(
-                  progress.course.id,
-                )
-              : (await journeys.adult.courseState(owner.userId, [progress.course.id])).locks.get(
-                  progress.course.id,
-                )
-        if (!lock || lock.locked) throw new AccessDeniedError()
-      }
+      // Trilhas por faixa (T7): o acesso ao curso já foi conferido (`authorized` e a fonte comercial
+      // acima); a posição na Jornada não trava mais o baú.
       const now = new Date(context.assertCurrent()),
         result = await new DrizzleGamificationRepository(
           this.db,

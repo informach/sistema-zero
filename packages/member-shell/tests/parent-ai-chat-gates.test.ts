@@ -4,7 +4,7 @@ import { describe, expect, mock, test } from 'bun:test'
 mock.module('server-only', () => ({}))
 
 const { aiChatAllowed, parentAllowsAiChat, schoolAllowsAiChat } = await import(
-  '../src/lib/kids-journey-access'
+  '../src/lib/ai-chat-controls'
 )
 const { isStudioZappyAllowed } = await import('../src/server/zappy-access')
 const { aiQuotaMessage, consumeAiQuota, consumeAiQuotaStrict } = await import(
@@ -71,7 +71,7 @@ describe('a regra do Zappy da escola junto da chave dos pais (E6)', () => {
   })
 
   test('revisão: a recusa da escola no consumo diz que foi a escola, com a frase do Members', async () => {
-    const message = 'A escola deixa o Zappy desligado até o 5º ano.'
+    const message = 'Na sua faixa, a escola deixa o Zappy desligado.'
     const members = {
       aiUsageConsume: async () => ({
         status: 200,

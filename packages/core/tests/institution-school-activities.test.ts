@@ -48,9 +48,9 @@ describe('a atividade da escola no core (E4)', () => {
   test('a janela do Zappy só onde a regra é "quando o professor liga"; desliga no fim da aula', () => {
     const now = new Date('2027-03-09T15:00:00.000Z')
     const aberta = { closesAt: '2027-03-09T15:50:00.000Z', closedAt: null, zappyWindow: true }
-    expect(schoolZappyWindowAllowed(schoolClassZappyRule('ef5', null))).toBe(false)
-    expect(schoolZappyWindowAllowed(schoolClassZappyRule('ef6', null))).toBe(true)
-    expect(schoolZappyWindowAllowed(schoolClassZappyRule('em1', 'livre'))).toBe(false)
+    expect(schoolZappyWindowAllowed(schoolClassZappyRule('explorador', null))).toBe(false)
+    expect(schoolZappyWindowAllowed(schoolClassZappyRule('construtor', null))).toBe(true)
+    expect(schoolZappyWindowAllowed(schoolClassZappyRule('visionario', 'livre'))).toBe(false)
     expect(schoolSessionOpen(aberta, now)).toBe(true)
     expect(schoolSessionOpen(aberta, new Date('2027-03-09T15:50:00.000Z'))).toBe(false)
     expect(schoolSessionOpen({ ...aberta, closedAt: '2027-03-09T15:10:00.000Z' }, now)).toBe(false)
@@ -205,7 +205,8 @@ describe('a atividade da escola no core (E4)', () => {
       join(import.meta.dir, '../src/institutions/school-activities.ts'),
       'utf8',
     )
-    const imports = [...source.matchAll(/^import .* from '([^']+)'/gm)].map((m) => m[1])
+    // A importação pode quebrar em várias linhas (`import {\n  a,\n  b,\n} from './x'`).
+    const imports = [...source.matchAll(/^import [^;]*? from '([^']+)'/gm)].map((m) => m[1])
     expect(imports).toEqual(['./assignments', './index', './school', './school-students'])
   })
 })

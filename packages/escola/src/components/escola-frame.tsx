@@ -7,7 +7,7 @@ import { isEscolaLessonPath, lessonSectionOf, sectionBack } from '@/lib/escola-c
 
 /**
  * A moldura da área logada, pelo endereço (A4). Nas telas da escola, o menu lateral e a área clara
- * (A1). Na AULA (`/jornada/cursos/<slug>/aulas/<id>` e o mesmo na Formação), a aula ocupa a largura
+ * (A1). Na AULA (`/trilhas/cursos/<slug>/aulas/<id>` e o mesmo na Formação), a aula ocupa a largura
  * inteira com o tema das aulas do Kids e do Família (`sz-lesson-ui`, o mesmo gerador do Família:
  * `globals.generated.css`), e o menu dá lugar a uma barra escura com o caminho de volta para a área.
  *
@@ -44,7 +44,7 @@ export function EscolaFrame({
         </main>
       </div>
     )
-  const back = sectionBack(lessonSectionOf(pathname) ?? 'jornada')
+  const back = sectionBack(lessonSectionOf(pathname) ?? 'trilhas')
   const name = personName.trim()
   return (
     // `kids-shell-row`: o tema das aulas declara ali a largura da lista de aulas (a gaveta da direita

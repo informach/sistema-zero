@@ -1,8 +1,10 @@
 import { CenariosClient } from '@sistemazero/member-shell/components/creator/cenarios-client'
 import { cenariosBasicToolAccess } from '@sistemazero/member-shell/lib/cenarios-tool-access'
-import { kidsJourneyAccess } from '@sistemazero/member-shell/lib/kids-journey-access'
+import {
+  cenariosToolAccessFromTools,
+  learnerTools,
+} from '@sistemazero/member-shell/lib/learner-tools'
 import { notFound } from 'next/navigation'
-import { cenariosToolAccessFor } from '@/lib/molda-tool-access'
 import { checkCenariosAccessReadonly, getGamificationReadonly } from '@/server/members'
 import { getSession } from '@/server/session'
 
@@ -22,10 +24,10 @@ export default async function CenariosPage() {
     getGamificationReadonly().catch(() => null),
   ])
   if (acesso?.status !== 200 || acesso.body?.aberto !== true) notFound()
-  // As faixas de ferramentas seguem o posto, como no Molda; a equipe recebe a prévia com todas.
-  // Sem a jornada, a tela mostra só o básico: o Members confere a faixa no lote de qualquer jeito.
-  const journey = gam?.status === 200 ? kidsJourneyAccess(gam.body) : null
-  const ferramentas = journey ? cenariosToolAccessFor({ journey }) : cenariosBasicToolAccess()
+  // As faixas de ferramentas seguem as ferramentas da faixa etária, como no Molda; a equipe tem
+  // todas. Sem a leitura, a tela mostra só o básico: o Members confere a faixa no lote.
+  const tools = gam?.status === 200 ? learnerTools(gam.body) : null
+  const ferramentas = tools ? cenariosToolAccessFromTools(tools) : cenariosBasicToolAccess()
   return (
     <CenariosClient
       key={session?.id ?? 'local'}

@@ -1,5 +1,9 @@
 import 'server-only'
-import type { SchoolStudentActivityView } from '@sistemazero/core/institutions'
+import {
+  type SchoolClassRankingStudentView,
+  SchoolClassRankingStudentViewSchema,
+  type SchoolStudentActivityView,
+} from '@sistemazero/core/institutions'
 import { cache } from 'react'
 import type { LessonDetailView, NativeCourseDetailView, StudyCourseDetailView } from '@/lib/types'
 import { shell } from './shell'
@@ -31,6 +35,24 @@ export const readSchoolActivities = cache(async (): Promise<SchoolStudentActivit
     ? response.body.activities
     : null
 })
+
+/**
+ * Trilhas por faixa (U3, prancha GE-Tablet): o ranking do mês da turma do aluno. `{enabled: false}`
+ * quando a escola desligou, quando o aluno está fora do ranking (a chave da família ou o padrão da
+ * faixa) ou sem turma deste ano; `null` quando a leitura não veio (nunca uma lista vazia inventada).
+ */
+export const readSchoolClassRanking = cache(
+  async (): Promise<SchoolClassRankingStudentView | null> => {
+    const response = await tablet.gatewayFetch<unknown>(
+      '/institutions/school-student/class-ranking',
+      {},
+      { readonly: true },
+    )
+    if (response.status !== 200) return null
+    const parsed = SchoolClassRankingStudentViewSchema.safeParse(response.body)
+    return parsed.success ? parsed.data : null
+  },
+)
 
 /**
  * C2: o curso e a aula da Jornada para o player comum do tablet, pelos caminhos nativos que a borda

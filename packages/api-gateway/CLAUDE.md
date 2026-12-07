@@ -10,6 +10,13 @@ todo sujeito (`/members/internal/lesson-creations/<ferramenta>/:blockId/*`). Só
 limite pelo sujeito do corpo (os rascunhos pelo `subjectId`). Escuras antes da V7: o Members recusa
 fora de `canonical`. Teste: `tests/unit/canonical-creations-routes.test.ts`.
 
+## As Maestrias e os editores da Jornada Kids saíram (07/12/2026, trilhas por faixa, lote FK)
+
+Saíram `members-masteries-*`, `members-admin-studio-mastery-review-runtime` e os sete
+`members-admin-kids-journey-*` (e `tests/unit/mastery-config.test.ts` e `kids-journey-config.test.ts`).
+A prova de que sumiram está em `tests/unit/config.test.ts` ("lote FK"). A admissão interna
+`/members/internal/kids-journey/*` (o Auth chama direto) não passa pela borda.
+
 ## Pausa planejada não abre o disjuntor (06/12/2026, virada das criações, lote V1)
 
 Com a fonte antiga das criações pausada, o Members responde 503 `CREATION_SOURCE_MIGRATING` com

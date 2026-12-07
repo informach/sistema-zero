@@ -3,13 +3,10 @@ import path from 'node:path'
 import {
   type AnaliseDosMembros,
   ManifestoDeDesafiosSchema,
-  POSTOS_DA_JORNADA,
 } from '@sistemazero/arquipelago-contracts'
-import { createLogger } from '@sistemazero/core/logging'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import postgres from 'postgres'
 import { LeiturasDosMembros } from '../../src/application/leituras-dos-membros'
-import { ConferenciaDoMapa } from '../../src/application/mapa-das-ilhas'
 import { ServicoDaEquipe } from '../../src/application/servico-da-equipe'
 import type { Equipe } from '../../src/domain/jogador'
 import type { PortaDosMembros } from '../../src/domain/membros.port'
@@ -112,16 +109,11 @@ describe.skipIf(!url)('manifesto de desafios (Postgres real)', () => {
     const membros = membrosDeMentira({
       analisarObjetivos: (async () => analise) as PortaDosMembros['analisarObjetivos'],
       lerCurriculo: async () => ({ versao: 1, cursos: [], catalogo: [] }),
-      lerJornada: async () => ({
-        kids: { versao: 1, postos: [...POSTOS_DA_JORNADA] },
-        adulto: { versao: 0, configurada: false, etapas: [] },
-      }),
     })
     servico = new ServicoDaEquipe(
       new DrizzleRepositorioDeDesafios(conexao.db),
       membros,
       new LeiturasDosMembros(membros),
-      new ConferenciaDoMapa(membros, createLogger({ level: 'error' })),
       () => AGORA,
     )
   })

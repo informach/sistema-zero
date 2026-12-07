@@ -856,6 +856,36 @@ describe.skipIf(!conn)('sincronização transacional de curso no Postgres', () =
     const [after] = await f.db.select().from(courses).where(eq(courses.id, f.target))
     expect(hash(before)).toBe(hash(after))
   }, 30_000)
+  test('trilhas por faixa (T5): as marcações não viajam nem impedem a conferência', async () => {
+    const f = await fixture()
+    await f.db
+      .update(courses)
+      .set({
+        ageBand: 'explorador',
+        allAges: true,
+        primaryAreaSlug: 'arte',
+        supportCourseId: f.target,
+      })
+      .where(eq(courses.id, f.source))
+    await f.db.update(courses).set({ ageBand: 'realizador' }).where(eq(courses.id, f.target))
+    expect(await executeCourseSync(f.db, await prepared(f.request))).toMatchObject({
+      applied: true,
+      verified: true,
+    })
+    const marcas = async () => {
+      const [row] = await f.db.select().from(courses).where(eq(courses.slug, f.request.targetSlug))
+      return [row?.ageBand, row?.allAges, row?.primaryAreaSlug, row?.supportCourseId]
+    }
+    expect(await marcas()).toEqual(['realizador', false, null, null])
+    // O destino novo nasce sem marcações (a área e o apoio podem nem existir lá).
+    await f.db.update(courses).set({ supportCourseId: null }).where(eq(courses.id, f.source))
+    await f.db.delete(courses).where(eq(courses.id, f.target))
+    expect(await executeCourseSync(f.db, await prepared(f.request))).toMatchObject({
+      applied: true,
+      verified: true,
+    })
+    expect(await marcas()).toEqual([null, false, null, null])
+  }, 30_000)
   test('cria o curso adulto ausente e não duplica numa nova execução', async () => {
     const f = await fixture()
     await f.db.delete(courses).where(eq(courses.id, f.target))

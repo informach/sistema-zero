@@ -354,6 +354,28 @@ describe('analisar', () => {
     expect(codigos(semMultiplayer)).not.toContain('PROJETO_EXTENSAO_EM_CONSTRUCAO')
   })
 
+  test('fala gravada no microfone do Estúdio impede publicar o desafio, sem rodar nada (proteção do menor)', async () => {
+    const { executor, chamadas } = executorFalso(() => true)
+    const som = (capture?: 'microphone') => ({
+      id: 'f1',
+      name: 'fala-1',
+      kind: 'audio',
+      source: 'upload',
+      dataUrl: 'data:audio/webm;base64,AAAA',
+      ...(capture ? { capture } : {}),
+    })
+    const comFala = await analisar(criar(executor), {
+      gabarito: { ...gabarito, assets: [som('microphone')] },
+    })
+    expect(codigos(comFala)).toContain('STUDIO_RECORDED_VOICE')
+    expect(chamadas).toHaveLength(0)
+    // O nome sozinho não conta: o som `fala-1` enviado do computador é um som qualquer.
+    const semMarca = await analisar(criar(executor), {
+      gabarito: { ...gabarito, assets: [som()] },
+    })
+    expect(codigos(semMarca)).not.toContain('STUDIO_RECORDED_VOICE')
+  })
+
   test('tetos do desafio, regra inválida, repetidos e sem obrigatório', async () => {
     const servico = criar(executorFalso(() => true).executor)
     const muitos = Array.from({ length: 21 }, (_, i) => ({ ...usaRepetir, id: `o${i}` }))

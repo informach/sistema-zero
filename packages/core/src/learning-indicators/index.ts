@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { AgeBandSchema } from '../age-bands'
 
 /**
  * Indicadores de aprendizagem (proposta de melhoria do admin, Lote 13). Grupos com menos de 10
@@ -54,8 +55,8 @@ export const learningIndicatorsSchema = z
         })
         .strict(),
     ),
-    /** Quantas crianças em cada nível da Jornada do Criador. */
-    journeyLevels: z.array(z.object({ level: z.string(), children: count }).strict()),
+    /** Trilhas por faixa (U4): quantas crianças em cada faixa (o retrato da faixa de cada uma). */
+    bandCounts: z.array(z.object({ band: AgeBandSchema, children: count }).strict()),
     /** As tentativas das atividades de biblioteca começadas no período, por etapa. */
     activitySteps: z.array(z.object({ state: z.string(), attempts: count }).strict()),
     /** Nota média dos cursos com pelo menos 10 avaliações (de 0,5 a 5). */

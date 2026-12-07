@@ -14,9 +14,10 @@ export const SCHOOL_ZAPPY_CACHE_MS = 15_000
 /**
  * E6: a regra do Zappy da escola, junto das chaves dos pais. Vale para a criança que tem vaga numa
  * escola (a fonte `institution_contract`, em qualquer aparelho: no tablet da escola e em casa):
- * - até o 5º ano, desligada;
- * - do 6º ao 9º, só com a aula em sala aberta e a janela ligada pela professora;
- * - no médio, pela regra da turma.
+ * - nas faixas Faísca e Explorador, desligada;
+ * - nas faixas Construtor, Inventor e Arquiteto, só com a aula em sala aberta e a janela ligada
+ *   pela professora;
+ * - na faixa Visionário, pela regra da turma.
  * A escola só desliga. Os pais também podem desligar (`aiChat` deles), e ninguém liga além da regra
  * da escola. Sem conseguir ler a regra, a conversa fica desligada (`indisponivel`).
  *

@@ -1,19 +1,15 @@
 import { isReadonlyImpersonation } from '@sistemazero/member-shell/lib/act'
-import {
-  aiChatAllowed,
-  hasKidsCapability,
-  kidsJourneyAccess,
-  parentAllowsAiChat,
-} from '@sistemazero/member-shell/lib/kids-journey-access'
+import { aiChatAllowed, parentAllowsAiChat } from '@sistemazero/member-shell/lib/ai-chat-controls'
+import { hasTool, learnerTools } from '@sistemazero/member-shell/lib/learner-tools'
 import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/voice-transcribe'
-import { KidsJourneyLockedPensa } from '@/components/kids/kids-journey-locked-pensa'
+import { KidsBandLockedTool } from '@/components/kids/kids-band-locked-tool'
 import { KidsLockedPensa } from '@/components/kids/kids-locked-pensa'
 import { KidsPensaAiOff } from '@/components/kids/kids-pensa-ai-off'
 import { KidsPensaUnavailable } from '@/components/kids/kids-pensa-unavailable'
 import { PensaClient } from '@/components/kids/pensa-client'
 import { ToolRouteRecado } from '@/components/kids/tool-route-recado'
 import { getEnv } from '@/lib/env'
-import { toolEarnedInJourney, toolOpensAtLevel } from '@/lib/tool-opens-at'
+import { toolInBand, toolOpensAtBand } from '@/lib/tool-opens-at'
 import { checkPensaAccessReadonly, getGamificationReadonly } from '@/server/members'
 import { getSession } from '@/server/session'
 import { shell } from '@/server/shell'
@@ -48,22 +44,20 @@ export default async function PensaPage({
   if (res.status !== 200) return <ToolRouteRecado screen={KidsPensaUnavailable} />
   const hasAccess = res.body?.access?.pensa === true
   if (!hasAccess) {
-    const lockedJourney = gam?.status === 200 ? kidsJourneyAccess(gam.body) : null
-    const opensAt = toolOpensAtLevel('pensa', lockedJourney)
-    const earned = toolEarnedInJourney('pensa', lockedJourney)
+    const lockedTools = gam?.status === 200 ? learnerTools(gam.body) : null
+    const opensAt = toolOpensAtBand('pensa', lockedTools)
+    const earned = toolInBand('pensa', lockedTools)
     return <ToolRouteRecado screen={<KidsLockedPensa opensAt={opensAt} earned={earned} />} />
   }
   if (gam?.status !== 200) return <ToolRouteRecado screen={KidsPensaUnavailable} />
-  const journey = kidsJourneyAccess(gam.body)
-  if (!journey) return <ToolRouteRecado screen={KidsPensaUnavailable} />
+  // As ferramentas da faixa (Trilhas por faixa, T8); sem a leitura, indisponível.
+  const tools = learnerTools(gam.body)
+  if (!tools) return <ToolRouteRecado screen={KidsPensaUnavailable} />
+  const pensaInBand = hasTool(tools, 'pensa') && hasTool(tools, 'ai')
   // Conversa com o Zappy desligada pelos pais ou pela regra do Zappy da escola (revisão da E6: a
-  // mesma régua `aiChatAllowed` do servidor). O motivo é da família ou da escola, não um posto que
+  // mesma régua `aiChatAllowed` do servidor). O motivo é da família ou da escola, não uma faixa que
   // falta; os pais vêm primeiro, como na recusa do Members.
-  if (
-    !aiChatAllowed(gam.body) &&
-    hasKidsCapability(journey, 'pensa') &&
-    hasKidsCapability(journey, 'ai')
-  )
+  if (!aiChatAllowed(gam.body) && pensaInBand)
     return (
       <ToolRouteRecado
         screen={
@@ -75,8 +69,12 @@ export default async function PensaPage({
         }
       />
     )
-  if (!hasKidsCapability(journey, 'pensa') || !hasKidsCapability(journey, 'ai')) {
-    return <ToolRouteRecado screen={KidsJourneyLockedPensa} />
+  if (!pensaInBand) {
+    return (
+      <ToolRouteRecado
+        screen={<KidsBandLockedTool tool="pensa" opensAt={toolOpensAtBand('pensa', tools)} />}
+      />
+    )
   }
   // Contar a ideia falando (14/10/2026): a MESMA régua da aula e dos Recados (criança, sem sessão
   // de suporte, fala ligada no servidor, escolha dos pais relida no PRÓPRIO perfil). Decisão dela:

@@ -79,7 +79,8 @@ Entregue para conferência da coordenação, **sem aceite**. Frente Claude Code,
   - o progresso, a conclusão e o XP continuam nas tabelas e no ledger atuais, com a
     deduplicação global de `xp_events`;
   - atribuição institucional responde 503.
-- **Biblioteca não chama a gamificação.**
+- **Biblioteca só premia a conclusão:** desde as trilhas por faixa (G2, 07/12/2026), a tentativa
+  concluída rende `activity_complete` (10 XP e 5 moedas, uma vez por atividade) na mesma transação.
 
 ## Rotas
 

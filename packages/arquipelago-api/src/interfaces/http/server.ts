@@ -158,8 +158,6 @@ export interface DependenciasHttp {
   tokenInterno?: string
   maxRequestBodyBytes?: number
   readiness: () => Promise<void>
-  /** Situação da conferência do mapa ilha → posto (informativa: não derruba o `/readyz`). */
-  mapaDasIlhas?: () => string
 }
 
 /**
@@ -551,7 +549,7 @@ export function createServer(deps: DependenciasHttp): AnyElysia {
     .get('/readyz', async ({ set }) => {
       try {
         await deps.readiness()
-        return { status: 'ready', mapaDasIlhas: deps.mapaDasIlhas?.() ?? 'desligada' }
+        return { status: 'ready' }
       } catch {
         set.status = 503
         return { status: 'unavailable' }

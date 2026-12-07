@@ -15,7 +15,12 @@
 
 import type { AssignmentStatus } from './assignments'
 import type { InstitutionGrade, InstitutionStaffRole } from './index'
-import { SCHOOL_CLASS_MAX_STUDENTS, type SchoolModule, type SchoolZappyRule } from './school'
+import {
+  SCHOOL_CLASS_MAX_STUDENTS,
+  type SchoolClassAgeBand,
+  type SchoolModule,
+  type SchoolZappyRule,
+} from './school'
 import type { SchoolEnrollmentStatus } from './school-students'
 
 function includes<T extends string>(list: readonly T[], value: unknown): value is T {
@@ -53,7 +58,7 @@ export type SchoolActivityContentKind = (typeof SCHOOL_ACTIVITY_CONTENT_KINDS)[n
 export const SCHOOL_ACTIVITY_CONTENT_KIND_LABELS: Readonly<
   Record<SchoolActivityContentKind, string>
 > = {
-  jornada_aula: 'Jornada',
+  jornada_aula: 'Curso',
   biblioteca_atividade: 'Biblioteca Escolar',
 }
 
@@ -695,13 +700,14 @@ export interface SchoolClassSessionView {
 }
 
 /**
- * A resposta da rota interna que o Members chama (E6, a regra do Zappy): a turma, a regra e se há
- * aula em sala aberta agora.
+ * A resposta da rota interna que o Members chama (E6, a regra do Zappy): a turma, a faixa dela, a
+ * regra e se há aula em sala aberta agora.
  */
 export interface SchoolClassSessionStatusView {
   institutionId: string
   classId: string
   grade: InstitutionGrade
+  ageBand: SchoolClassAgeBand
   zappy: SchoolZappyRule
   open: boolean
   sessionId: string | null

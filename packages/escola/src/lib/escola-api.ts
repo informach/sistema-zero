@@ -19,6 +19,8 @@ const CODE_MESSAGES: Record<string, string> = {
   TEACHER_LIMIT: 'O plano já tem os professores que cabem. Fale com a equipe do Sistema Zero.',
   SEATS_FULL: 'As vagas do contrato acabaram. Peça mais vagas em Contrato e vagas.',
   CLASS_FULL: 'A turma está cheia. Escolha outra turma.',
+  SCHOOL_CLASS_AGE_BAND_TOO_HIGH:
+    'A faixa da turma vai no máximo até uma acima da sugerida pelo ano escolar.',
   INVITATION_EXISTS: 'Este e-mail já tem um convite aberto. Reenvie o convite na lista.',
   PERSON_ALREADY_ACTIVE: 'Esta pessoa já faz parte da equipe.',
   INSTITUTION_UNAVAILABLE: 'A escola está pausada. Fale com a equipe do Sistema Zero.',

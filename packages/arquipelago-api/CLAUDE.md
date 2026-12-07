@@ -1,5 +1,12 @@
 # CLAUDE.md — @sistemazero/arquipelago-api
 
+## O currículo de blocos sem a Jornada (07/12/2026, trilhas por faixa, T9)
+
+- O Members manda os cursos sem posto, sem papel e sem cursos-base, e a régua do jogador inteira
+  aberta. Curso sem posto não é "depois da ilha" (`coberturaDosBlocos` no contrato). O Quadro das
+  Cores segue exigindo um bloco de base da trilha, que agora vem só do repertório planejado
+  (`repertorio-planejado.json`).
+
 ## Exclusão definitiva do perfil da criança: o par do jogo (lote 7, 06/12/2026)
 
 - **Rota:** `POST /arquipelago/internal/learner-removal/peer`, S2S direto do Auth com o
@@ -427,19 +434,17 @@ dois, o serviço sobe igual e as leituras ficam desligadas.
 - `domain/membros.port.ts` (`PortaDosMembros`, `MembrosIndisponiveisError` com o motivo) e
   `infrastructure/members/membros-http.ts` (teto de `TEMPO_DA_LEITURA_MS`, resposta validada pelo
   contrato: formato estranho conta como indisponível).
-- `application/mapa-das-ilhas.ts` (`ConferenciaDoMapa`): na subida, sem segurar o boot, confere o
-  mapa ilha → posto do contrato contra `GET /jornada` (`conferirMapaDasIlhas`). Problema vai ao log
-  (`arquipelago.mapa_das_ilhas_invalido`) e ao `/readyz` (`mapaDasIlhas`: `desligada`, `pendente`,
-  `ok`, `com-problemas`, `indisponivel`), que continua 200.
+- A conferência do mapa ilha → posto contra a jornada publicada (`ConferenciaDoMapa`, `GET /jornada`,
+  `mapaDasIlhas` no `/readyz` e `mapa` na cobertura do Admin) saiu em 07/12/2026 (trilhas por
+  faixa, T9): o jogo não depende mais da Jornada do Criador.
 - `application/leituras-dos-membros.ts` (`LeiturasDosMembros`): posto e blocos de quem joga
   (`GET /jogador`, cache de 30 s por pessoa, teto de 5 mil no processo) e o currículo de blocos
   (`GET /curriculo-de-blocos`, 5 min por público); pedidos iguais dividem a ida e falha não fica no
   cache. Sem Members, ou com ele fora, `PlataformaIndisponivelError` → 424 (nunca 5xx: o disjuntor
   do gateway contaria contra o jogo inteiro).
 - `application/servico-das-cartas.ts` (`ServicoDasCartas`): `GET /arquipelago/cartas`.
-- Testes: `tests/unit/mapa-das-ilhas.test.ts` (postos do contrato iguais ao `JOURNEY_LEVEL_SLUGS`
-  do core, conferência e adaptador), `tests/unit/leituras-dos-membros.test.ts` e os cartões em
-  `tests/integration/http.test.ts`.
+- Testes: `tests/unit/leituras-dos-membros.test.ts`, o adaptador em
+  `tests/unit/galeria-portas.test.ts` e os cartões em `tests/integration/http.test.ts`.
 
 ## Seção Jogo do Admin: cadastro dos desafios (27/10/2026)
 

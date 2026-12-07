@@ -1,13 +1,15 @@
 import { describe, expect, test } from 'bun:test'
-import { Library, School } from 'lucide-react'
+import { ChartColumnBig, Library, School } from 'lucide-react'
 import {
   activeHref,
+  CAIXA_TABS,
+  COMUNIDADE_TABS,
   CURSOS_TABS,
   canAccessSection,
+  FAIXAS_TABS,
   FAMILIAS_TABS,
   homeForRole,
   hrefFor,
-  hrefForPlatform,
   NAV_GROUPS,
   OFERTAS_TABS,
   ORIGEM_TABS,
@@ -52,9 +54,9 @@ describe('nav — as cinco partes do menu (proposta de melhoria do admin, 03/12/
       ['Famílias', 'Escolas'],
       [
         'Publicação',
-        'Cursos e trilhas',
+        'Faixas e trilhas',
+        'Cursos',
         'Bibliotecas',
-        'Jornada',
         'Oficinas',
         'Comunidade',
         'Como fazer',
@@ -72,7 +74,6 @@ describe('nav — as cinco partes do menu (proposta de melhoria do admin, 03/12/
       ['/admin/professor/ao-vivo/s-1', '/admin/hoje'],
       ['/admin/caixa', '/admin/caixa'],
       ['/admin/professor/entregas', '/admin/caixa'],
-      ['/admin/professor/maestrias', '/admin/caixa'],
       ['/admin/professor/lenda', '/admin/caixa'],
       ['/admin/professor/recados', '/admin/caixa'],
       ['/admin/atendimento', '/admin/caixa'],
@@ -93,10 +94,8 @@ describe('nav — as cinco partes do menu (proposta de melhoria do admin, 03/12/
       ['/admin/membros/analises', '/admin/membros/cursos'],
       ['/admin/mapa-de-habilidades', '/admin/membros/cursos'],
       ['/admin/conjuntos', '/admin/membros/cursos'],
-      ['/admin/professor/jornada', '/admin/professor/jornada'],
-      ['/admin/professor/jornada-kids', '/admin/professor/jornada'],
-      ['/admin/professor/jornada-adulta', '/admin/professor/jornada'],
-      ['/admin/professor/desafio', '/admin/professor/jornada'],
+      // Trilhas por faixa (U4): a Jornada saiu; o Tema do mês acende a Comunidade.
+      ['/admin/professor/desafio', '/admin/comunidade/servidores'],
       ['/admin/comunidade/servidores/s-1', '/admin/comunidade/servidores'],
       ['/admin/comunidade/moderacao', '/admin/comunidade/servidores'],
       ['/admin/pagamentos/resumo', '/admin/pagamentos/resumo'],
@@ -111,7 +110,12 @@ describe('nav — as cinco partes do menu (proposta de melhoria do admin, 03/12/
       ['/admin/membros/direitos', '/admin/historico-aprendizagem'],
       ['/admin/equipe', '/admin/equipe'],
       ['/admin/publicacao', '/admin/publicacao'],
-      ['/admin/membros/trilhas', '/admin/membros/cursos'],
+      ['/admin/faixas', '/admin/faixas'],
+      ['/admin/faixas/matriz', '/admin/faixas'],
+      ['/admin/faixas/recursos', '/admin/faixas'],
+      ['/admin/faixas/cobertura', '/admin/faixas'],
+      ['/admin/faixas/trilhas/nova', '/admin/faixas'],
+      ['/admin/faixas/trilhas/t-1', '/admin/faixas'],
       ['/admin/duvidas', '/admin/caixa'],
     ]
     for (const [path, owner] of casos) expect([path, activeHref(path)]).toEqual([path, owner])
@@ -132,11 +136,24 @@ describe('nav — as cinco partes do menu (proposta de melhoria do admin, 03/12/
     expect(sectionForPath('/fora-da-nav')).toBeNull()
   })
 
-  test('a Jornada tem um editor só, nas duas lentes (J6)', () => {
-    const jornada = item('Jornada')
-    expect(hrefForPlatform(jornada, 'kids')).toBe('/admin/professor/jornada')
-    expect(hrefForPlatform(jornada, 'adult')).toBe('/admin/professor/jornada')
-    expect(hrefFor(jornada, 'staff', 'adult')).toBe('/admin/professor/jornada')
+  test('trilhas por faixa (U4): a Jornada e as Maestrias saíram do menu e da Caixa', () => {
+    const labels = NAV_GROUPS.flatMap((group) => group.items.map((entry) => entry.label))
+    expect(labels.includes('Jornada')).toBe(false)
+    expect(CAIXA_TABS.some((tab) => tab.href === '/admin/professor/maestrias')).toBe(false)
+    expect(COMUNIDADE_TABS.map((tab) => tab.label)).toContain('Tema do mês')
+    expect(sectionForPath('/admin/professor/jornada')).toBeNull()
+  })
+
+  test('lote FE: a tela antiga das trilhas saiu das abas de Cursos (as trilhas são da Matriz)', () => {
+    expect(CURSOS_TABS.map((tab) => tab.label)).toEqual([
+      'Cursos',
+      'Mapa de habilidades',
+      'Cenários 3D',
+    ])
+    const cursos = NAV_GROUPS.flatMap((group) => group.items).find(
+      (entry) => entry.href === '/admin/membros/cursos',
+    )
+    expect(cursos?.alsoMatch?.includes('/admin/membros/trilhas')).toBe(false)
   })
 
   test('Hoje é a entrada de todo mundo', () => {
@@ -280,6 +297,29 @@ describe('nav — filtro de público (Família × Kids)', () => {
 })
 
 describe('nav — conteúdo', () => {
+  test('Faixas e trilhas: em Conteúdo, para a equipe toda, sem filtro de público', () => {
+    const faixas = item('Faixas e trilhas')
+    expect(faixas.icon).toBe(ChartColumnBig)
+    expect(faixas.href).toBe('/admin/faixas')
+    expect(faixas.roles).toBeUndefined()
+    expect(faixas.teaching).toBeUndefined()
+    expect(sectionForPath('/admin/faixas/matriz')).toBe('conteudo')
+    expect(pathIsRoleRestricted('/admin/faixas/trilhas/t-1')).toBe(false)
+    expect(canAccessSection('staff', '/admin/faixas/recursos')).toBe(true)
+    // O professor não abre (fica fora da lista de permitidos dele).
+    expect(canAccessSection('professor', '/admin/faixas')).toBe(false)
+    // Uma organização só para o Kids, o Família e o Escola.
+    expect(pathIsPlatformScoped('/admin/faixas')).toBe(false)
+    expect(pathIsPlatformScoped('/admin/faixas/trilhas/t-1')).toBe(false)
+    expect(FAIXAS_TABS.map((tab) => [tab.label, tab.href])).toEqual([
+      ['Faixas', '/admin/faixas'],
+      ['Matriz de trilhas', '/admin/faixas/matriz'],
+      ['Recursos das ferramentas', '/admin/faixas/recursos'],
+      ['Cobertura da BNCC', '/admin/faixas/cobertura'],
+    ])
+    expect(visibleTabs(FAIXAS_TABS, 'staff', 'kids')).toHaveLength(4)
+  })
+
   test('Bibliotecas e Como fazer moram em Conteúdo e a equipe inteira vê', () => {
     expect(item('Bibliotecas').icon).toBe(Library)
     expect(sectionForPath('/admin/bibliotecas')).toBe('conteudo')
@@ -330,7 +370,7 @@ describe('nav — papel Professor (Lote 16)', () => {
       ['Caixa', '/admin/duvidas'],
       ['Indicadores', '/admin/indicadores'],
       ['Publicação', '/admin/publicacao'],
-      ['Cursos e trilhas', '/admin/meus-cursos'],
+      ['Cursos', '/admin/meus-cursos'],
     ])
   })
 

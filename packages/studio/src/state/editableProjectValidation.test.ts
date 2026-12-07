@@ -63,3 +63,25 @@ test('a lazy adapter keeps the host limits captured when the read was requested'
   proBuildLimits.maxFileChars = STUDIO_PRO_BUILD_LIMITS.maxFileChars
   await expect(pending).rejects.toThrow()
 })
+
+test('a fala gravada pela criança volta do disco com a marca do microfone (abrir e guardar de novo)', async () => {
+  const project = {
+    ...createEmptyProject('voz', 'Cena'),
+    assets: [
+      {
+        id: 'f1',
+        name: 'oi-gato',
+        kind: 'audio' as const,
+        source: 'upload' as const,
+        capture: 'microphone' as const,
+        dataUrl: 'data:audio/webm;base64,AAAA',
+      },
+    ],
+  }
+  const read = await prepareEditableStudioProject(JSON.parse(JSON.stringify(project)))
+  expect(read?.assets).toEqual(project.assets)
+  // Uma segunda volta (o que o servidor e a nuvem fazem) não perde nem muda a marca.
+  expect((await prepareEditableStudioProject(JSON.parse(JSON.stringify(read))))?.assets).toEqual(
+    project.assets,
+  )
+})

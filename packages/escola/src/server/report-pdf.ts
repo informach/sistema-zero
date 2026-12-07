@@ -64,28 +64,37 @@ export async function buildReportPdf(report: SchoolReport): Promise<Uint8Array> 
   y -= 24
   for (const [label, value] of [
     ['Alunos na turma', String(report.students)],
-    ['Com registro nas atividades', String(report.withRecord)],
-    ['Referências da BNCC trabalhadas', String(report.refs.length)],
-    ['Atividades atribuídas no período', String(report.activities.length)],
+    ['Itens atribuídos à turma', String(report.activities.length)],
+    ['Habilidades da BNCC praticadas', String(report.refs.length)],
+    ['Alunos com pelo menos um item concluído', `${report.concluded} de ${report.students}`],
+    [
+      'Alunos que fizeram desafio',
+      report.challengeStudents === null ? 'Sem leitura agora' : String(report.challengeStudents),
+    ],
   ] as const) {
     text(label, M, 10)
     text(value, W - M - bold.widthOfTextAtSize(value, 10), 10, bold)
     y -= 15
   }
   y -= 10
-  text('O que foi trabalhado (BNCC Computação)', M, 13, bold)
+  text('Habilidades praticadas', M, 13, bold)
   y -= 18
   if (report.refsUnavailable) {
     text('As referências da BNCC não puderam ser lidas agora.', M, 10, regular, MUTED)
     y -= 16
   } else if (!report.refs.length) {
-    text('Nenhuma referência da BNCC nas aulas atribuídas no período.', M, 10, regular, MUTED)
+    text('Nenhuma habilidade da BNCC nos itens atribuídos no período.', M, 10, regular, MUTED)
     y -= 16
   }
-  const cols = { code: M, text: M + 92, count: W - M - 70 }
+  const cols = { code: M, text: M + 92, count: W - M - 150 }
   for (const ref of report.refs) {
     const lines = wrap(regular, ref.text, 9, cols.count - cols.text - 12)
-    const where = wrap(regular, `Onde: ${ref.where.join(' · ')}`, 8, cols.count - cols.text - 12)
+    const where = wrap(
+      regular,
+      `${ref.component} · onde: ${ref.where.join(' · ')}`,
+      8,
+      cols.count - cols.text - 12,
+    )
     ensure(14 + (lines.length + where.length) * 11)
     page.drawLine({
       start: { x: M, y: y + 10 },
@@ -94,7 +103,13 @@ export async function buildReportPdf(report: SchoolReport): Promise<Uint8Array> 
       color: LINE,
     })
     text(ref.code, cols.code, 9, bold)
-    text(`${ref.withRecord} de ${report.students}`, cols.count, 9, bold)
+    // Itens, quem concluiu sozinho e quem concluiu com apoio (prática, não nota).
+    text(
+      `${ref.items} itens · ${ref.alone} sozinhos · ${ref.withSupport} com apoio`,
+      cols.count,
+      8,
+      bold,
+    )
     for (const line of lines) {
       text(line, cols.text, 9)
       y -= 11
@@ -104,6 +119,19 @@ export async function buildReportPdf(report: SchoolReport): Promise<Uint8Array> 
       y -= 10
     }
     y -= 6
+  }
+  for (const item of report.socio) {
+    ensure(26)
+    page.drawLine({
+      start: { x: M, y: y + 10 },
+      end: { x: W - M, y: y + 10 },
+      thickness: 0.6,
+      color: LINE,
+    })
+    text('Socioemocional', cols.code, 9, bold)
+    text(`${item.items} itens · registrado como prática, sem nota`, cols.count, 8, bold)
+    text(item.label, cols.text, 9)
+    y -= 17
   }
   y -= 8
   ensure(40)

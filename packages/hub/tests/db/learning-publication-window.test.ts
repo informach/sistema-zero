@@ -358,11 +358,13 @@ describe.skipIf(!databaseUrl)('publicação de aula conserva o prazo até o efei
     if (!purge) throw new Error('Purge did not start')
     const receipt = await purge
     expect(receipt.retained.ambiguous_threads).toBe(0)
-    expect(receipt.retained.native_threads).toBe(1)
+    // Política hub v4: a publicação que entrou antes da purga sai com ela (só a lápide do vínculo).
+    expect(receipt.retained.native_threads).toBe(0)
+    expect(receipt.deleted.native_threads).toBe(1)
     expect(receipt.retained.learning_publication_bindings).toBe(1)
     expect(
       await connection.db.select().from(threads).where(eq(threads.id, f.post.id)),
-    ).toHaveLength(1)
+    ).toHaveLength(0)
     expect(
       await f.repo.createShowcaseThread(f.post).then(
         () => null,

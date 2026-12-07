@@ -13,17 +13,17 @@ const STEPS = [
     text: 'Pode ser um jogo novo ou a sua versão de um jogo do Mural.',
   },
   {
-    title: 'Na hora de publicar, marque “Participar do desafio”',
-    text: 'A opção aparece no Compartilhar do Estúdio durante o mês do desafio.',
+    title: 'Na hora de publicar, marque “Participar do Tema do mês”',
+    text: 'A opção aparece no Compartilhar do Estúdio durante o mês do tema.',
   },
   {
-    title: 'Seu jogo entra na prateleira do desafio',
+    title: 'Seu jogo entra na prateleira do tema',
     text: 'Todos podem jogar e comentar no Mural.',
   },
 ] as const
 
 /**
- * O desafio do mês (Estúdio à noite, 25/10/2026): o palco com a faixa amarela, o tema, os três passos da
+ * O Tema do mês, antes Desafio do mês (Estúdio à noite, 25/10/2026): o palco com a faixa amarela, o tema, os três passos da
  * regra que já existe (participar é marcar a opção ao publicar) e a participação de quem lê. A
  * ilustração por tema é arte nova que ainda não existe: sem ela, a faixa fica com a cor e o título.
  */
@@ -37,12 +37,12 @@ export default async function AdultChallengesPage() {
     return (
       <>
         <PageBand
-          back={{ href: '/criar/mural', label: 'Mural dos Criadores' }}
-          title="Desafio do mês"
+          back={{ href: '/comunidade/mural', label: 'Mural dos Criadores' }}
+          title="Tema do mês"
         />
         <PageBody>
           <p role="status" className="sz-card p-6 text-muted-foreground">
-            Desafio indisponível agora. Tente novamente mais tarde.
+            Tema do mês indisponível agora. Tente novamente mais tarde.
           </p>
         </PageBody>
       </>
@@ -58,9 +58,9 @@ export default async function AdultChallengesPage() {
     <>
       <section className="sz-band border-(--cta) border-t-[6px]">
         <div className="sz-page flex flex-col gap-4 pt-7 pb-10">
-          <BackLink href="/criar/mural" label="Mural dos Criadores" />
+          <BackLink href="/comunidade/mural" label="Mural dos Criadores" />
           <div className="flex flex-wrap items-center gap-3">
-            <span className="sz-kicker">{month ? `Desafio de ${month}` : 'Desafio do mês'}</span>
+            <span className="sz-kicker">{month ? `Tema de ${month}` : 'Tema do mês'}</span>
             {entered ? (
               <span className="sz-chip sz-chip-ok">
                 <Check aria-hidden />
@@ -83,8 +83,8 @@ export default async function AdultChallengesPage() {
                 Consultar requisitos e acesso
               </Link>
             )}
-            <Link href="/criar/mural?desafio=1" prefetch={false} className="sz-btn-outline">
-              Ver jogos do desafio
+            <Link href="/comunidade/mural?desafio=1" prefetch={false} className="sz-btn-outline">
+              Ver jogos do tema
             </Link>
           </div>
           <section aria-labelledby="como-participar" className="mt-5 flex flex-col gap-4">
@@ -127,7 +127,7 @@ export default async function AdultChallengesPage() {
             <p className="m-0 text-muted-foreground">
               {entered
                 ? 'Você já participou neste mês. Seu jogo está no Mural.'
-                : 'Ao publicar seu jogo, marque a opção de participar do desafio.'}
+                : 'Ao publicar seu jogo, marque a opção de participar do Tema do mês.'}
             </p>
           </div>
         </section>

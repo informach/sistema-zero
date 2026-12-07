@@ -1,7 +1,9 @@
 import type { CreatorMasteryJourneyFacts } from '@sistemazero/core/journey'
 import { and, eq, inArray } from 'drizzle-orm'
-import { masteryJourneyFacts } from '../../../application/creator-journey/mastery-journey-facts'
-import type { MasteryOwner } from '../../../domain/ports/mastery-repository.port'
+import {
+  type MasteryOwner,
+  masteryJourneyFacts,
+} from '../../../application/creator-journey/mastery-journey-facts'
 import type { Database } from './db'
 import { masteryAwards, masteryReviews, masterySubmissions } from './schema'
 

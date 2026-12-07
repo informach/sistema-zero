@@ -180,3 +180,42 @@ test('extensão ainda em construção não vira modelo nem exemplo de aula (06/1
     }),
   ).not.toThrow()
 })
+
+test('fala gravada no microfone do Estúdio não vira modelo nem exemplo de aula (proteção do menor, 07/12/2026)', async () => {
+  const team =
+    'Este projeto tem uma fala gravada no microfone do Estúdio. Tire as falas gravadas antes de usá-lo como modelo, exemplo ou desafio.'
+  const sound = (capture?: 'microphone') => ({
+    id: 'f1',
+    name: 'fala-1',
+    kind: 'audio' as const,
+    source: 'upload' as const,
+    dataUrl: 'data:audio/webm;base64,AAAA',
+    ...(capture ? { capture } : {}),
+  })
+  const legacy = { formatVersion: 2, name: 'Jogo', files: { 'index.html': '' } }
+  expect(() =>
+    assertBlockCoherent({
+      kind: 'studio',
+      initialProject: { ...legacy, assets: [sound('microphone')] },
+    }),
+  ).toThrow(team)
+  // O nome sozinho não é fala gravada: o som `fala-1` enviado do computador segue valendo.
+  expect(() =>
+    assertBlockCoherent({ kind: 'studio', initialProject: { ...legacy, assets: [sound()] } }),
+  ).not.toThrow()
+  // Cada exemplo da aula passa pela mesma régua (é o que o portão da galeria de exemplos confere).
+  const { project, policy } = await authoringFixture('javascript', 'classic')
+  const exampleId = '11111111-1111-4111-8111-111111111111'
+  const sectionId = '22222222-2222-4222-8222-222222222222'
+  const solution = { ...structuredClone(project), assets: [sound('microphone')] }
+  const block = {
+    kind: 'studio' as const,
+    initialProject: project,
+    projectExamples: {
+      version: 1,
+      examples: { [exampleId]: solution },
+      sections: { [sectionId]: { solutionExampleId: exampleId } },
+    },
+  }
+  expect(() => assertBlockCoherent(block, policy)).toThrow(`: ${team}`)
+})

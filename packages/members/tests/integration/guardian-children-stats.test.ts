@@ -1,13 +1,22 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import { projectKidsJourney } from '@sistemazero/core/journey'
-import { kidsJourneyInput } from '../../../core/tests/fixtures/kids-journey'
+import type { LearnerTracksView } from '@sistemazero/core/band-tracks'
 import { parentDashboardFixture } from '../../../core/tests/fixtures/parent-dashboard'
 import { GetGuardianChildrenStatsService } from '../../src/application/children-stats/get-guardian-children-stats.service'
 import { GetGuardianDashboardService } from '../../src/application/guardians/get-guardian-dashboard.service'
 import { ParentAuthorityUnavailableError } from '../../src/domain/parent-controls/errors'
 import type { GuardianDashboardFacts } from '../../src/domain/ports/guardian-dashboard-reader.port'
 import { buildApp } from '../helpers'
+
+/** Trilhas por faixa (U2): as trilhas do filho no resumo (aqui, sem trilha na faixa). */
+const CHILD_TRACKS = {
+  band: { band: 'explorador', source: 'age', classEndsOn: null, stale: false },
+  official: [],
+  challenges: null,
+  free: [],
+  allAges: [],
+  review: [],
+} satisfies LearnerTracksView
 
 const token = 'guardian-children-stats-test-token'
 const actor = { userId: randomUUID(), sessionId: randomUUID() }
@@ -55,15 +64,12 @@ function fixture() {
           }
         },
       },
+      tracks: { forChild: async () => CHILD_TRACKS },
       reader: {
         async read(authorization): Promise<GuardianDashboardFacts> {
           afterRead()
           return {
             profileId: authorization.profileId,
-            journey: {
-              journey: projectKidsJourney(kidsJourneyInput({ policyVersion: 1 })),
-              milestones: [],
-            },
             gamification: null,
             badgesCount: 3,
             coursesInProgress: 2,

@@ -96,4 +96,18 @@ describe('o saldo pelo Members', () => {
     }
     expect(erro).toBeInstanceOf(MembrosIndisponiveisError)
   })
+
+  // Antes coberto pela leitura da jornada (saiu em 07/12/2026, trilhas por faixa T9).
+  test('status de erro e rede caem em MembrosIndisponiveisError com o motivo', async () => {
+    const pergunta = { userId: LIA, accountId: LIA, audience: 'kids' as const }
+    const criar = (f: typeof fetch) => new MembrosHttp({ url: 'http://m', token: 't', fetch: f })
+    await expect(criar(fetchDeMentira(401, {})).lerSaldo(pergunta)).rejects.toMatchObject({
+      motivo: 'status',
+      status: 401,
+    })
+    const semRede = (async () => {
+      throw new TypeError('fetch failed')
+    }) as unknown as typeof fetch
+    await expect(criar(semRede).lerSaldo(pergunta)).rejects.toMatchObject({ motivo: 'rede' })
+  })
 })

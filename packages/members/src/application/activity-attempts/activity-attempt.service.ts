@@ -100,6 +100,7 @@ type Repository = Pick<
   | 'lockSession'
   | 'blockWithdrawnAttempt'
   | 'hasSuccessor'
+  | 'awardCompletion'
 >
 
 export type ActivityRuleCheck = Readonly<{
@@ -1074,7 +1075,8 @@ export class ActivityAttemptService {
   /**
    * Conclui só com todos os requisitos da política (lidos na mesma transação, com a tentativa e
    * a dupla travadas). Falta só confirmação com papel e ninguém pode confirmar: encerra em
-   * `closed_pending_validation`, sem data de conclusão e sem prêmio. Nunca chama a gamificação.
+   * `closed_pending_validation`, sem data de conclusão e sem prêmio. Concluída, rende o prêmio da
+   * atividade na mesma transação (trilhas por faixa, G2).
    */
   async complete(input: ActivityLearnerInput, attemptId: string, raw: unknown) {
     const command = parse(AttemptVersionCommandSchema, raw)
@@ -1115,6 +1117,10 @@ export class ActivityAttemptService {
             : { state: 'closed_pending_validation', closedReason: 'validation_unavailable' },
           now,
         )
+        // Trilhas por faixa (G2): concluída, rende como uma aula (e pode completar a trilha ou
+        // valer como desafio), na mesma transação. Encerrada sem conclusão não rende nada.
+        if (next.state === 'completed')
+          await this.deps.repository.awardCompletion(tx, current.activityId, now)
         return { state: next.state }
       },
     )

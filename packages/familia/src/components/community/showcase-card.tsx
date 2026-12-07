@@ -16,7 +16,7 @@ import { useLayoutEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { cn } from '@/lib/cn'
 import { challengeMonthName } from './community/challenge-month'
-import { StageFace, StageLine } from './journey/stage'
+import { PersonFace } from './person-face'
 
 /**
  * O cartão de um jogo do Mural (direção de arte de 18/10/2026): capa, selo do desafio, autor
@@ -162,7 +162,7 @@ export function ShowcaseCard({
             {thread.challengeKey ? (
               <span className="sz-chip sz-chip-aviso">
                 <Trophy aria-hidden />
-                {challengeMonth ? `Desafio de ${challengeMonth}` : 'Desafio do mês'}
+                {challengeMonth ? `Tema de ${challengeMonth}` : 'Tema do mês'}
               </span>
             ) : null}
             {/* O jogo foi trocado por uma versão nova; a data e a ordem do Mural não mudam. */}
@@ -177,12 +177,10 @@ export function ShowcaseCard({
         ) : null}
         <h2 className="sz-h3">{thread.title}</h2>
         <div className="flex items-center gap-3">
-          {thread.authorAvatarUrl || thread.authorJourney ? (
-            <StageFace
+          {thread.authorAvatarUrl ? (
+            <PersonFace
               name={author}
               photoUrl={thread.authorAvatarUrl}
-              badge={thread.authorJourney}
-              size="p"
               className="size-10 text-[0.85rem]"
             />
           ) : null}
@@ -201,7 +199,6 @@ export function ShowcaseCard({
               )}{' '}
               · {thread.playsCount ?? 0} {thread.playsCount === 1 ? 'jogada' : 'jogadas'}
             </span>
-            {thread.authorJourney ? <StageLine badge={thread.authorJourney} /> : null}
           </p>
         </div>
         {thread.body ? (

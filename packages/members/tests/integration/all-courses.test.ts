@@ -163,7 +163,8 @@ describe('Audiência (kids) — vitrines e chave-mestra', () => {
   })
 
   test('catálogo kids: chave-mestra real NÃO destrava (hasAccess=false sem matrícula)', async () => {
-    const { app, courses, entitlements } = buildApp()
+    const { app, courses, entitlements, kidsJourneySnapshots } = buildApp()
+    kidsJourneySnapshots.owners.set(USER, USER) // a fixture usa a conta como perfil admitido
     seedSampleCourse(courses, 'curso-adulto')
     seedSampleCourse(courses, 'curso-kids', 'published', 'kids')
     grantAllCourses(entitlements, { userId: USER })
@@ -223,7 +224,8 @@ describe('Chave-mestra KIDS (all_kids_courses) — acesso por audiência', () =>
   })
 
   test('catálogo e "meus cursos" kids destravam com a chave KIDS', async () => {
-    const { app, courses, entitlements } = buildApp()
+    const { app, courses, entitlements, kidsJourneySnapshots } = buildApp()
+    kidsJourneySnapshots.owners.set(USER, USER) // a fixture usa a conta como perfil admitido
     seedSampleCourse(courses, 'curso-adulto')
     seedSampleCourse(courses, 'curso-kids', 'published', 'kids')
     grantAllKidsCourses(entitlements, { userId: USER })

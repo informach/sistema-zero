@@ -1,23 +1,19 @@
 import { randomUUID } from 'node:crypto'
+import { bandTools, CREATOR_CAPABILITIES, learnerToolsView } from '@sistemazero/core/creator-tools'
 import * as P from '@sistemazero/core/pensa'
 import { Elysia } from 'elysia'
 import { AccessCheckService } from '../../src/application/access-check/access-check.service'
-import { AdultJourneyService } from '../../src/application/adult-journey/adult-journey.service'
 import { GetAiCreditsService } from '../../src/application/ai-usage/get-ai-credits.service'
 import { GetAvatarsByProfilesService } from '../../src/application/avatar/get-avatars-by-profiles.service'
 import { GetCreationDownloadService } from '../../src/application/creations/creations.service'
+import { RealizadorToolGate } from '../../src/application/creator-tools/adult-tool-gate'
 import { AwardGamificationService } from '../../src/application/gamification/award-gamification.service'
-import { GetGamificationService } from '../../src/application/gamification/get-gamification.service'
-import { KidsJourneyProfilesService } from '../../src/application/kids-journey/kids-journey-profiles.service'
-import { KidsJourneyQueryService } from '../../src/application/kids-journey/kids-journey-query.service'
 import { PensaProjectService } from '../../src/application/pensa/project.service'
 import { PensaTeamService } from '../../src/application/pensa/team.service'
 import { GetStudioUnlocksService } from '../../src/application/studio-unlocks/get-studio-unlocks.service'
 import { creationStorageKey } from '../../src/domain/creations/creation'
-import { DrizzleAdultJourneyRepository } from '../../src/infrastructure/persistence/drizzle/adult-journey.repository'
 import { DrizzleAiUsageRepository } from '../../src/infrastructure/persistence/drizzle/ai-usage.repository'
 import { DrizzleAvatarRepository } from '../../src/infrastructure/persistence/drizzle/avatar.repository'
-import { DrizzleCourseRepository } from '../../src/infrastructure/persistence/drizzle/course.repository'
 import { DrizzleCreationsRepository } from '../../src/infrastructure/persistence/drizzle/creations.repository'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleEntitlementRepository } from '../../src/infrastructure/persistence/drizzle/entitlement.repository'
@@ -38,7 +34,6 @@ import { DrizzleStudioUnlockRepository } from '../../src/infrastructure/persiste
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 import { pensaRoutes } from '../../src/interfaces/http/routes/pensa.routes'
 import { silentLogger } from '../fakes/in-memory'
-import { publishKidsSeedForTest } from './kids-journey-seed-fixture'
 import { openPensaTestDatabase } from './pensa-native-database'
 
 export async function nativePensa(
@@ -64,39 +59,44 @@ export async function nativePensa(
   const operations = new DrizzlePensaOperationsRepository(commands, limits)
   const checkpoints = new DrizzlePensaCheckpointsRepository(repo)
   const gamiRepo = new DrizzleGamificationRepository(conn.db)
-  const adultJourney = new AdultJourneyService(
-    new DrizzleAdultJourneyRepository(conn.db),
-    new DrizzleCourseRepository(conn.db),
-    () => now,
-  )
+  // Lote FA: o adulto é Realizador (a política padrão da faixa).
+  const adultTools = new RealizadorToolGate({
+    capabilitiesOf: async () => bandTools(new Map(), 'realizador'),
+  })
   const kidsJourneyRepository = new DrizzleKidsJourneyRepository(conn.db)
-  // Staff preview is own-account only and still requires a real published policy.
-  if (audience === 'kids' && privileged) await publishKidsSeedForTest(conn.db)
-  const kidsJourneyQuery = new KidsJourneyQueryService(kidsJourneyRepository)
-  const kidsJourneyProfiles = new KidsJourneyProfilesService(
-    kidsJourneyRepository,
-    kidsJourneyQuery,
-  )
-  const getGamification = new GetGamificationService(
-    gamiRepo,
-    () => now,
-    kidsJourneyQuery,
-    kidsJourneyProfiles,
-    adultJourney,
-  )
   const accessCheck = new AccessCheckService(new DrizzleEntitlementRepository(conn.db), () => now)
   const creationRepo = new DrizzleCreationsRepository(conn.db)
   const team = new PensaTeamService(
     new DrizzlePensaTeamRepository({
       projects: commands,
       authGateway: null,
-      avatars: new GetAvatarsByProfilesService(
-        new DrizzleAvatarRepository(conn.db),
-        gamiRepo,
-        kidsJourneyProfiles,
-      ),
+      avatars: new GetAvatarsByProfilesService(new DrizzleAvatarRepository(conn.db), gamiRepo),
       accessCheck,
-      gamification: getGamification,
+      kidsRegistry: { owners: (ids) => kidsJourneyRepository.listOwners(ids) },
+      tools: {
+        ofProfile: async () =>
+          learnerToolsView({
+            band: 'construtor',
+            ageBand: 'construtor',
+            policy: new Map(),
+            retained: [],
+            legacyJourney: [],
+          }),
+        ofAdult: async () =>
+          learnerToolsView({
+            band: 'realizador',
+            ageBand: 'realizador',
+            policy: new Map(),
+            retained: [],
+            legacyJourney: [],
+          }),
+        ofStaff: () => ({
+          band: 'realizador',
+          capabilities: CREATOR_CAPABILITIES,
+          upcoming: [],
+          catalog: 'all',
+        }),
+      },
       studioUnlocks: new GetStudioUnlocksService(
         gamiRepo,
         new DrizzleStudioUnlockRepository(conn.db),
@@ -120,7 +120,7 @@ export async function nativePensa(
       ),
   )
   const deps = {
-    adultJourney,
+    adultTools,
     store: repo,
     projects,
     team,
@@ -129,7 +129,8 @@ export async function nativePensa(
     rewards,
     narrations: new DrizzlePensaNarrationsRepository(repo),
     accessCheck,
-    getGamification,
+    // Trilhas por faixa (T8): a criança do teste é do Construtor (Pensa e Zappy liberados).
+    tools: { capabilitiesOf: async () => bandTools(new Map(), 'construtor') },
     credits: new GetAiCreditsService({
       aiUsage: new DrizzleAiUsageRepository(conn.db),
       ...limits,

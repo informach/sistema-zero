@@ -24,8 +24,6 @@ function courseFixture(input: Pick<Course, 'id' | 'slug' | 'audience'> & Partial
     status: 'published',
     level: 'iniciante',
     track: '2d',
-    careerSlot: null,
-    journeyRole: 'extra',
     sequentialLock: true,
     videoBeforeActivity: false,
     workloadHours: 1,

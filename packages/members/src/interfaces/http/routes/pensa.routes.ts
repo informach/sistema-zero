@@ -4,12 +4,12 @@ import { and, desc, eq, lt, or } from 'drizzle-orm'
 import { Elysia } from 'elysia'
 import { z } from 'zod'
 import type { AccessCheckService } from '../../../application/access-check/access-check.service'
-import type { AdultJourneyService } from '../../../application/adult-journey/adult-journey.service'
 import type { GetAiCreditsService } from '../../../application/ai-usage/get-ai-credits.service'
-import type { GetGamificationService } from '../../../application/gamification/get-gamification.service'
+import type { ToolAccessService } from '../../../application/creator-tools/tool-access.service'
 import type { ParentControlsService } from '../../../application/parent-controls/parent-controls.service'
 import type { PensaProjectService } from '../../../application/pensa/project.service'
 import type { PensaTeamService } from '../../../application/pensa/team.service'
+import type { AdultToolGate } from '../../../domain/creator-tools/tool-access'
 import { AccessDeniedError } from '../../../domain/entitlement/entitlement.errors'
 import { pensaError } from '../../../domain/pensa/project.errors'
 import {
@@ -50,9 +50,11 @@ export interface PensaRoutesDeps {
   narrations: DrizzlePensaNarrationsRepository
   rewards: DrizzlePensaRewardsRepository
   accessCheck: AccessCheckService
-  getGamification: GetGamificationService
+  /** Trilhas por faixa (T8): as ferramentas da criança (Pensa e Zappy chegam no Construtor). */
+  tools: Pick<ToolAccessService, 'capabilitiesOf'>
   credits: GetAiCreditsService
-  adultJourney?: AdultJourneyService
+  /** Lote FA: as ferramentas do adulto (a faixa Realizador). */
+  adultTools?: AdultToolGate
   /** Chaves dos pais: com a conversa desligada, o Pensa da criança não gera nada. */
   parentControls?: Pick<ParentControlsService, 'aiChatRefusal'>
   internalToken?: string
@@ -83,10 +85,10 @@ export function pensaRoutes(deps: PensaRoutesDeps, audience: 'kids' | 'adult' = 
   }
   async function canGenerate(who: P.PensaActor) {
     if (audience === 'adult') {
-      if (who.profileId !== who.accountId || !deps.adultJourney)
+      if (who.profileId !== who.accountId || !deps.adultTools)
         throw new AccessDeniedError('Use sua conta adulta.')
-      await deps.adultJourney.assert(who.profileId, 'pensa', who.privileged)
-      await deps.adultJourney.assert(who.profileId, 'ai', who.privileged)
+      await deps.adultTools.assert(who.profileId, 'pensa', who.privileged)
+      await deps.adultTools.assert(who.profileId, 'ai', who.privileged)
       if (who.privileged) return
       const ref = creativeToolAccessRef('pensa', 'adult')
       const access = await deps.accessCheck.execute(who.accountId, [ref])
@@ -103,17 +105,13 @@ export function pensaRoutes(deps: PensaRoutesDeps, audience: 'kids' | 'adult' = 
         })
       : null
     if (refusal) pensaError('RESOURCES_UNAVAILABLE', refusal)
-    const [access, progress] = await Promise.all([
+    const [access, capabilities] = await Promise.all([
       deps.accessCheck.execute(who.accountId, ['pensa'], who.profileId),
-      deps.getGamification.execute(who.profileId, who.accountId, {
-        audience: 'kids',
-        privileged: who.privileged,
-      }),
+      // A prévia da equipe tem todas as ferramentas, como o adulto.
+      deps.tools.capabilitiesOf(
+        who.privileged ? { kind: 'staff' } : { kind: 'kids', profileId: who.profileId },
+      ),
     ])
-    const capabilities =
-      progress.kidsJourney?.earned.capabilities ?? progress.kidsPreview?.capabilities
-    if (!capabilities)
-      pensaError('RESOURCES_UNAVAILABLE', 'A jornada ainda não está disponível para este perfil.')
     if (
       !capabilities.includes('pensa') ||
       !capabilities.includes('ai') ||

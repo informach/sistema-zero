@@ -14,14 +14,13 @@ import { Input } from '@sistemazero/ui/input'
 import { Skeleton } from '@sistemazero/ui/skeleton'
 import { ArrowLeft, Flag, Lock, MessageCircle, MessagesSquare, Plus, Send } from 'lucide-react'
 import Link from 'next/link'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
-import { StageDot, StageFace, StageLine } from '@/components/community/journey/stage'
 import { BackLink, PageBand, PageBody } from '@/components/community/page'
+import { PersonFace } from '@/components/community/person-face'
 import { ShowcaseCard } from '@/components/community/showcase-card'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
 import { cn } from '@/lib/cn'
-import { stageTinyLabel } from '@/lib/journey-stage'
 import { packageLockHref } from '@/lib/package-lock'
 import type {
   HubChannelView,
@@ -115,7 +114,7 @@ export function SpaceViewClient({
    * O fórum como a própria página (a Comunidade do Família, `/comunidade`): o título e a frase são
    * da página, sem o "voltar".
    */
-  embedded?: { title: string; lead: string } | null
+  embedded?: { title: string; lead: string; tabs?: ReactNode } | null
 }) {
   const agreements = useCommunityAgreement(slug === CREATOR_CLUB_SLUGS.adult, `${slug}:${viewerId}`)
   const attachmentsAllowed = slug !== CREATOR_CLUB_SLUGS.adult
@@ -471,7 +470,9 @@ export function SpaceViewClient({
     if (embedded)
       return (
         <>
-          <PageBand title={embedded.title} lead={embedded.lead} />
+          <PageBand title={embedded.title} lead={embedded.lead}>
+            {embedded.tabs}
+          </PageBand>
           <PageBody className="pt-7">
             <p role="status" className="sz-card p-6 text-muted-foreground">
               Não foi possível abrir a Comunidade agora. Tente de novo em instantes.
@@ -569,7 +570,9 @@ export function SpaceViewClient({
   // ── O fórum: canais, tópicos e conversa lado a lado no computador; um de cada vez no celular ──
   const paneOpen = Boolean(thread) || showNew
   const band = embedded ? (
-    <PageBand title={embedded.title} lead={embedded.lead} actions={<ModerationNotices />} />
+    <PageBand title={embedded.title} lead={embedded.lead} actions={<ModerationNotices />}>
+      {embedded.tabs}
+    </PageBand>
   ) : (
     <PageBand
       compact
@@ -869,12 +872,6 @@ function TopicCard({
       <strong>{thread.title}</strong>
       <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.85rem] text-muted-foreground">
         <span>{author}</span>
-        {thread.authorJourney ? (
-          <span className="inline-flex items-center gap-1.5">
-            <StageDot badge={thread.authorJourney} />
-            {stageTinyLabel(thread.authorJourney)}
-          </span>
-        ) : null}
         <span className="inline-flex items-center gap-1">
           <MessageCircle aria-hidden className="size-4" />
           {thread.commentCount}
@@ -889,30 +886,20 @@ function TopicCard({
 }
 
 /**
- * A foto de quem escreveu com o anel da etapa (19/10/2026), quando a pessoa mostra o perfil; senão a
- * inicial, na cor de ação para "Você".
+ * A foto de quem escreveu, quando a pessoa mostra o perfil; senão a inicial, na cor de ação para
+ * "Você". O anel da etapa da Jornada adulta saiu com ela (trilhas por faixa, U2).
  */
 function AuthorAvatar({
   label,
   own,
   photoUrl,
-  journey,
 }: {
   label: string
   own: boolean
   photoUrl?: string | null
-  journey?: HubThreadView['authorJourney']
 }) {
-  if (photoUrl || journey)
-    return (
-      <StageFace
-        name={label}
-        photoUrl={photoUrl}
-        badge={journey}
-        size="p"
-        className="size-[2.2rem] text-[0.85rem]"
-      />
-    )
+  if (photoUrl)
+    return <PersonFace name={label} photoUrl={photoUrl} className="size-[2.2rem] text-[0.85rem]" />
   return (
     <span
       aria-hidden
@@ -1094,7 +1081,6 @@ function CommentCard({
         label={author}
         own={authorLabel(comment.authorId) === 'Você'}
         photoUrl={comment.authorAvatarUrl}
-        journey={comment.authorJourney}
       />
       <div
         className={cn(
@@ -1104,7 +1090,6 @@ function CommentCard({
       >
         <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.85rem]">
           <strong>{author}</strong>
-          {comment.authorJourney ? <StageLine badge={comment.authorJourney} /> : null}
           <span className="text-muted-foreground">{timeAgo(comment.createdAt)}</span>
           {comment.pending ? (
             <span className="sz-chip sz-chip-aviso">Aguardando aprovação</span>
@@ -1219,11 +1204,9 @@ export function ThreadDetail({
             label={author}
             own={authorLabel(thread.authorId) === 'Você'}
             photoUrl={thread.authorAvatarUrl}
-            journey={thread.authorJourney}
           />
           <span className="flex flex-col">
             <strong>{author}</strong>
-            {thread.authorJourney ? <StageLine badge={thread.authorJourney} /> : null}
             <span className="text-[0.85rem] text-muted-foreground">
               {timeAgo(thread.createdAt)}
             </span>

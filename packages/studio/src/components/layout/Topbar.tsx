@@ -1,4 +1,8 @@
 import {
+  STUDIO_RECORDED_VOICE_REFUSAL,
+  studioProjectHasRecordedVoice,
+} from '@sistemazero/core/studio/recorded-voice'
+import {
   STUDIO_UNRELEASED_EXTENSION_REFUSAL,
   studioProjectUsesUnreleasedExtension,
 } from '@sistemazero/core/studio/unreleased-extensions'
@@ -174,9 +178,16 @@ export function Topbar({ onExit, onPromoteToPro, canToggleTheme }: TopbarProps):
   const usesUnreleasedExtension = useProjectStore((s) =>
     studioProjectUsesUnreleasedExtension(s.project),
   )
+  // Fala gravada pela criança (proteção do menor, 07/12/2026): o servidor recusa tornar público; o
+  // botão já diz por quê e volta sozinho quando as falas gravadas saem do projeto.
+  const hasRecordedVoice = useProjectStore((s) => studioProjectHasRecordedVoice(s.project))
   const shareDisabledReason =
     hostShareDisabledReason ??
-    (usesUnreleasedExtension ? STUDIO_UNRELEASED_EXTENSION_REFUSAL : null)
+    (usesUnreleasedExtension
+      ? STUDIO_UNRELEASED_EXTENSION_REFUSAL
+      : hasRecordedVoice
+        ? STUDIO_RECORDED_VOICE_REFUSAL
+        : null)
   // "Trazer o que eu enviei" (Estúdio da aula) — null = host não passou o callback.
   const onCloudSync = useStudioCloudSync()
   // Botão do menu lateral + selo "Guardado na sua conta" do host (community-kids); null fora dele.

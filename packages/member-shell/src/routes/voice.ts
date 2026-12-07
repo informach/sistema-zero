@@ -153,7 +153,7 @@ export function createVoiceRoutes({
           return fail(
             403,
             'ADULT_CAPABILITY_REQUIRED',
-            'A fala será liberada na formação avançada.',
+            'A fala não está liberada para a faixa Realizador agora.',
           )
         const preferences = await members.getAdultProfileReadonly().catch(() => null)
         if (preferences?.status !== 200 || !preferences.body)

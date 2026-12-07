@@ -129,4 +129,22 @@ describe('ficha da atividade', () => {
     expect(complete.issues).toEqual([])
     expect(complete.content?.record?.primaryArea).toBe('pc-padroes-classificacao')
   })
+
+  test('trilhas por faixa: faixa, área da trilha e competências, opcionais e conferidas', () => {
+    expect(ActivityRecordSchema.parse(record)).toEqual(record)
+    const marcada = {
+      ...record,
+      ageBand: 'construtor',
+      learningArea: 'matematica',
+      socioSkills: ['persistir-diante-do-erro'],
+    }
+    expect<unknown>(ActivityRecordSchema.parse(marcada)).toEqual(marcada)
+    for (const torta of [
+      { ...record, ageBand: 'adulto' },
+      { ...record, learningArea: 'Matemática' },
+      { ...record, socioSkills: ['persistir-diante-do-erro', 'persistir-diante-do-erro'] },
+      { ...record, socioSkills: ['nao-existe'] },
+    ])
+      expect(ActivityRecordSchema.safeParse(torta).success).toBe(false)
+  })
 })

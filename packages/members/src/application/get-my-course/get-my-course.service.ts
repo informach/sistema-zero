@@ -28,7 +28,7 @@ export class GetMyCourseService {
   ): Promise<CourseDetailView> {
     if (audience === 'adult' && userId !== (accountId ?? userId)) throw new CourseNotFoundError()
     // Acesso pela CONTA (sessão de perfil → x-auth-account-id); progresso pelo userId.
-    const { course, entitlement, liveLessonIds, curriculum, accessReason } =
+    const { course, entitlement, liveLessonIds, accessReason } =
       await this.checkAccess.requireBySlug(
         accountId ?? userId,
         courseSlug,
@@ -98,9 +98,7 @@ export class GetMyCourseService {
     )
     return {
       ...view,
-      ...(curriculum ? { curriculum } : {}),
       ...(accessReason ? { accessReason } : {}),
-      careerLock: { locked: false },
       milestones: journeyState
         ? (journeyState.get(course.id) ?? { completed: false, showcased: false })
         : undefined,

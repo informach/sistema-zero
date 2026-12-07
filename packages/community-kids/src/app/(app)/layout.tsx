@@ -1,11 +1,8 @@
+import { TRACK_REWARD_CELEBRATION_DAYS } from '@sistemazero/core/age-bands'
 import type { CreativeToolId } from '@sistemazero/core/journey'
 import { PintaAccountSession } from '@sistemazero/member-shell/components/creator/pinta-account-session'
 import { ImpersonationBanner } from '@sistemazero/member-shell/components/impersonation-banner'
 import { AcessoSchema } from '@sistemazero/member-shell/lib/arquipelago-contracts'
-import {
-  isKidsStaffPreview,
-  kidsJourneyAccess,
-} from '@sistemazero/member-shell/lib/kids-journey-access'
 import { redirect } from 'next/navigation'
 import { cache, Suspense } from 'react'
 import { AppSidebar } from '@/components/kids/app-sidebar'
@@ -21,13 +18,17 @@ import { PlatformRenovationNotice } from '@/components/kids/platform-renovation-
 import { SessionBoundary } from '@/components/kids/session-boundary'
 import { UsageChrome } from '@/components/kids/usage-chrome'
 import { actorLabel } from '@/lib/act'
+import { bandName } from '@/lib/band-tracks'
 import { getEnv } from '@/lib/env'
+import { rankingShownFor } from '@/lib/gamification-label'
+import type { GamificationMeView } from '@/lib/types'
 import { getMeReadonly } from '@/server/auth'
-import { getCreativeTools } from '@/server/creator-journey'
+import { getCreativeTools } from '@/server/creative-tools'
 import { familiaHref } from '@/server/familia-url'
 import { getMyWallsReadonly } from '@/server/hub'
 import {
-  checkMoldaAccessReadonly,
+  ageBandsReadonly,
+  bandTracksReadonly,
   checkStudioAccessReadonly,
   getAvatarReadonly,
   getGamificationReadonly,
@@ -52,10 +53,12 @@ async function loadChrome(session: Session) {
   const isProfile = Boolean(profileName)
   // A FOTO do avatar 3D só vale em sessão de PERFIL (a criança); na sessão da CONTA
   // (pais) cai na foto/iniciais. Best-effort (401/erro → null → personagem padrão).
-  const [me, gam, avatar] = await Promise.all([
+  const [me, gam, avatar, catalog] = await Promise.all([
     getMeReadonly(),
     getGamificationReadonly({ withRanking: true }),
     isProfile ? getAvatarReadonly() : Promise.resolve(null),
+    // Os nomes das faixas (editáveis no admin), para o cartão do menu.
+    isProfile ? ageBandsReadonly().catch(() => null) : Promise.resolve(null),
   ])
   const avatarUrl = me.status === 200 ? (me.body?.user?.avatarUrl ?? null) : null
   const gamification = gam.status === 200 ? (gam.body ?? null) : null
@@ -67,7 +70,9 @@ async function loadChrome(session: Session) {
     lastName: profileName ? '' : session.lastName,
     avatarUrl: profileName ? null : avatarUrl,
   }
-  return { user, gamification, avatarPhotoUrl }
+  const band = gamification?.ageBand?.band ?? null
+  const bandLabel = isProfile && band ? bandName(band, catalog) : null
+  return { user, gamification, avatarPhotoUrl, bandLabel }
 }
 
 /**
@@ -79,7 +84,7 @@ async function loadChrome(session: Session) {
 async function menuTools(): Promise<CreativeToolId[]> {
   const { tools } = await getCreativeTools()
   return tools
-    .filter((tool) => tool.state !== 'not-included' && tool.state !== 'career-locked')
+    .filter((tool) => tool.state !== 'not-included' && tool.state !== 'band-locked')
     .map((tool) => tool.id)
 }
 
@@ -100,7 +105,7 @@ const jogoLiberado = cache(async (): Promise<boolean> => {
 })
 
 async function SidebarChrome({ session }: { session: Session }) {
-  const [{ user, gamification, avatarPhotoUrl }, tools, arquipelagoLiberado, walls] =
+  const [{ user, gamification, avatarPhotoUrl, bandLabel }, tools, arquipelagoLiberado, walls] =
     await Promise.all([loadChrome(session), menuTools(), jogoLiberado(), getMyWallsReadonly()])
   return (
     <AppSidebar
@@ -111,6 +116,7 @@ async function SidebarChrome({ session }: { session: Session }) {
       arquipelagoLiberado={arquipelagoLiberado}
       walls={navWallsOf(walls)}
       parentAreaHref={parentAreaHref()}
+      bandLabel={bandLabel}
     />
   )
 }
@@ -124,35 +130,41 @@ function parentAreaHref(): string {
 }
 
 async function TabbarChrome() {
-  const [tools, arquipelagoLiberado, walls] = await Promise.all([
+  const [tools, arquipelagoLiberado, walls, gam] = await Promise.all([
     menuTools(),
     jogoLiberado(),
     getMyWallsReadonly(),
+    // A mesma leitura da chrome (deduplicada por request): decide a aba do Ranking.
+    getGamificationReadonly({ withRanking: true }),
   ])
+  const gamification = gam.status === 200 ? (gam.body ?? null) : null
   return (
     <MobileTabbar
       tools={tools}
       arquipelagoLiberado={arquipelagoLiberado}
+      rankingShown={rankingShownFor(gamification)}
       walls={navWallsOf(walls)}
     />
   )
 }
 
 async function TopbarChrome({ session }: { session: Session }) {
-  const { user, gamification, avatarPhotoUrl } = await loadChrome(session)
+  const { user, gamification, avatarPhotoUrl, bandLabel } = await loadChrome(session)
   return (
     <MobileTopbar
       user={user}
       gamification={gamification}
       avatarPhotoUrl={avatarPhotoUrl}
       parentAreaHref={parentAreaHref()}
+      bandLabel={bandLabel}
     />
   )
 }
 
 /**
- * Vigia as duas conquistas que chegam pelo servidor: **subir de nível** (rank) e **ganhar
- * ferramenta** no Estúdio (as gavetas que os cursos liberam). Só em sessão de PERFIL (kids).
+ * Vigia as conquistas que chegam pelo servidor: a **faixa nova**, a **trilha completa** e o
+ * **desafio** feito (trilhas por faixa, U1), e as **ferramentas** novas do Estúdio (as gavetas que
+ * os cursos liberam). Só em sessão de PERFIL (kids).
  * A gamificação vem deduplicada (mesma chave `{withRanking:true}` da chrome → 1 ida ao
  * gateway) e o watcher CLIENTE compara com o último visto (localStorage) e comemora.
  *
@@ -165,34 +177,45 @@ async function TopbarChrome({ session }: { session: Session }) {
  * guardado e faria a visita seguinte comemorar gaveta que a criança já tinha.
  * Não comemorar ≠ não ganhar — a conquista fica guardada e aparece quando ela tiver o produto.
  */
+/** O servidor diz que houve faixa nova ou prêmio de trilha dentro da janela de festejar. */
+function mayCelebrate(gamification: GamificationMeView | null, now: number): boolean {
+  const band = gamification?.bandCelebration
+  const recentBand =
+    band != null && now - Date.parse(band.at) <= TRACK_REWARD_CELEBRATION_DAYS * 86_400_000
+  return recentBand || (gamification?.trackRewards?.length ?? 0) > 0
+}
+
 async function CelebrationChrome({ session }: { session: Session }) {
   if (!session.activeProfile) return null
   const [gam, studioRes] = await Promise.all([
     getGamificationReadonly({ withRanking: true }),
     checkStudioAccessReadonly().catch(() => null),
   ])
-  const access = kidsJourneyAccess(gam.status === 200 ? gam.body : null)
-  const journey = access && !isKidsStaffPreview(access) ? access : null
-  const toolsRevision = gam.status === 200 ? (gam.body?.studioUnlockRevision ?? null) : null
+  const gamification = gam.status === 200 ? (gam.body ?? null) : null
+  // As trilhas e as faixas (os nomes nas festas) só quando há o que festejar nos últimos dias: a
+  // festa é rara, e o layout roda a cada página.
+  const [view, catalog] = mayCelebrate(gamification, Date.now())
+    ? await Promise.all([
+        bandTracksReadonly().catch(() => null),
+        ageBandsReadonly().catch(() => null),
+      ])
+    : [null, null]
   const studioAccess = studioRes?.body?.access?.['estudio-completo']
   const ownsStudio =
     studioRes?.status === 200 && typeof studioAccess === 'boolean' ? studioAccess : null
-  // Ask only for an actually earned resource; rank never implies a Molda tool band.
-  const moldaRes = journey?.earned.capabilities.includes('molda')
-    ? await checkMoldaAccessReadonly().catch(() => null)
-    : null
-  const ownsMolda =
-    moldaRes?.status === 200 && typeof moldaRes.body?.access?.molda === 'boolean'
-      ? moldaRes.body.access.molda
-      : null
   return (
     <CelebrationWatcher
       key={session.id}
-      journey={journey}
-      toolsRevision={toolsRevision}
-      ownsStudio={ownsStudio}
-      ownsMolda={ownsMolda}
       profileKey={session.id}
+      name={session.activeProfile.name ?? null}
+      toolsRevision={gamification?.studioUnlockRevision ?? null}
+      ownsStudio={ownsStudio}
+      bandCelebration={gamification?.bandCelebration ?? null}
+      trackRewards={gamification?.trackRewards}
+      badges={gamification?.badges}
+      view={view}
+      catalog={catalog}
+      rankingShown={rankingShownFor(gamification)}
     />
   )
 }
@@ -278,7 +301,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
             </div>
           </div>
         </FocusModeProvider>
-        {/* Comemoração de subida de nível (rank) — fora da chrome, sem fallback visível. */}
+        {/* As festas da faixa nova, das trilhas e das ferramentas — fora da chrome, sem fallback. */}
         <Suspense fallback={null}>
           <CelebrationChrome session={session} />
         </Suspense>

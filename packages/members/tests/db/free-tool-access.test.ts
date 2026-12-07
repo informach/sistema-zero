@@ -11,7 +11,7 @@ import { DrizzleFreeToolAccessReader } from '../../src/infrastructure/persistenc
 import { withLearningStorageWrite } from '../../src/infrastructure/persistence/drizzle/learning-storage-context'
 import {
   adultJourneyGrants,
-  adultJourneyPolicy,
+  ageBandToolPolicy,
   canonicalLearnerProfiles,
   creationSubjectGenerations,
   entitlements,
@@ -210,7 +210,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         canReserve: null,
       })
     })
-    test('adulto não herda controles do perfil de UUID igual; Jornada é readonly e requisito separado', async () => {
+    test('adulto não herda controles do perfil de UUID igual; a ferramenta vem da faixa Realizador ∪ o já ganho, sem gravar', async () => {
       const id = randomUUID(),
         source = freeToolActorFixture({ clock, kind: 'adult_account', subjectId: id })
       await grant(id, 'adult-pinta')
@@ -224,29 +224,29 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         seconds: 86400,
         updatedAt: clock(),
       })
-      await db()
-        .insert(adultJourneyPolicy)
-        .values({
-          id: 'adult',
-          version: 1,
-          updatedAt: clock(),
-          policy: {
-            schemaVersion: 1,
-            stages: [{ id: 'inicio', title: 'Início', requirements: [], capabilities: ['pinta'] }],
-          },
-        })
-      expect((await service(source).inspect(request(source))).view).toMatchObject({
-        canReserve: false,
-        blockedBy: 'journey',
-      })
-      await beginGeneration(source)
-      await db()
-        .insert(adultJourneyGrants)
-        .values({ userId: id, capability: 'pinta', policyVersion: 1, grantedAt: clock() })
+      // Lote FA: a política padrão do Realizador tem o Pinta; os controles do perfil não valem.
       expect((await service(source).inspect(request(source))).view.canReserve).toBe(true)
-      expect(
-        await db().select().from(adultJourneyGrants).where(eq(adultJourneyGrants.userId, id)),
-      ).toHaveLength(1)
+      // A política da faixa sem o Pinta recusa, pela mesma regra do `ToolAccessService`.
+      await db()
+        .insert(ageBandToolPolicy)
+        .values({ band: 'realizador', capabilities: ['studio'], updatedBy: id, updatedAt: clock() })
+      try {
+        expect((await service(source).inspect(request(source))).view).toMatchObject({
+          canReserve: false,
+          blockedBy: 'journey',
+        })
+        // O que a Jornada adulta já tinha dado continua valendo (nunca retirado) e nada é gravado.
+        await beginGeneration(source)
+        await db()
+          .insert(adultJourneyGrants)
+          .values({ userId: id, capability: 'pinta', policyVersion: 1, grantedAt: clock() })
+        expect((await service(source).inspect(request(source))).view.canReserve).toBe(true)
+        expect(
+          await db().select().from(adultJourneyGrants).where(eq(adultJourneyGrants.userId, id)),
+        ).toHaveLength(1)
+      } finally {
+        await db().delete(ageBandToolPolicy).where(eq(ageBandToolPolicy.band, 'realizador'))
+      }
     })
     test('geração divergente impede recuperação; expiração comercial limita o recibo', async () => {
       let time = base

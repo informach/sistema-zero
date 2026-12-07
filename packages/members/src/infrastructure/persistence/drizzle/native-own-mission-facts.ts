@@ -2,9 +2,7 @@ import { creativeToolAccessRef } from '@sistemazero/core/creations'
 import { DEFAULT_PARENT_CONTROLS } from '@sistemazero/core/parent-controls'
 import { and, eq, gt, isNull, sql } from 'drizzle-orm'
 import { AccessCheckService } from '../../../application/access-check/access-check.service'
-import type { AdultJourneyService } from '../../../application/adult-journey/adult-journey.service'
 import { readMissionCatalogue } from '../../../application/gamification/mission-catalogue'
-import type { KidsJourneyQueryService } from '../../../application/kids-journey/kids-journey-query.service'
 import type { LearningCreationContext } from '../../../domain/creations/learning-creation-context'
 import {
   CLUBE_ACCESS_REF,
@@ -29,7 +27,6 @@ export async function readNativeOwnMissionFacts(
   context: LearningCreationContext,
   write: boolean,
   beforeSql: () => Promise<void>,
-  journeys: { kids: KidsJourneyQueryService; adult: AdultJourneyService },
   privileged: boolean,
 ) {
   const owner = learningSubjectCoordinates(context.identity),
@@ -108,10 +105,7 @@ export async function readNativeOwnMissionFacts(
     privileged,
     active,
     hasAccess,
-    now,
     courses: catalogue,
-    kids: journeys.kids,
-    adult: journeys.adult,
   })
   context.assertCurrent()
   return {

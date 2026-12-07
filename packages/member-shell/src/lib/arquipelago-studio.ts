@@ -13,6 +13,8 @@ export interface ArquipelagoStudioConfig {
   aiCredits: AiCreditsView | null
   narrationEnabled: boolean
   voiceInputEnabled: boolean
+  /** O gravador das falas da Cena Viva (a chave dos pais); ausente = desligado. */
+  recordedSpeechAllowed?: boolean
   challenge?: { key: string; title: string } | null
 }
 

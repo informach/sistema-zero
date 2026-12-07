@@ -1,6 +1,7 @@
 import { desc, eq } from 'drizzle-orm'
 import type { CertificateRecord } from '../../../domain/certificate/certificate'
 import type { CertificateRepository } from '../../../domain/ports/certificate-repository.port'
+import { fenceAdultAccountWrite } from './adult-namespace-lifecycle'
 import {
   certificateReadColumns,
   certificateRecord,
@@ -25,7 +26,18 @@ export class DrizzleCertificateRepository implements CertificateRepository {
     // `serial` (improvável: 16 bytes aleatórios) NÃO é absorvida aqui — ela propaga 23505
     // de propósito, p/ o retry de `IssueCertificateService.insertCertificate` tentar com
     // um serial novo. Não troque o target nem swallow o 23505 do serial.
-    await insertCertificateFact(this.db, record)
+    await this.db.transaction(async (tx) => {
+      // O certificado de curso adulto do próprio adulto fecha com a remoção adulta concluída
+      // (002). O curso diz o sujeito: o perfil de UUID igual só tem curso Kids.
+      if (record.accountId && record.userId === record.accountId) {
+        const [course] = await tx
+          .select({ audience: courses.audience })
+          .from(courses)
+          .where(eq(courses.id, record.courseId))
+        if (course?.audience === 'adult') await fenceAdultAccountWrite(tx, record.accountId)
+      }
+      await insertCertificateFact(tx, record)
+    })
     const existing = await this.findByUserAndCourse(record.userId, record.courseId)
     // Inserido agora OU já existia — sempre há linha após o insert.
     return existing ?? record

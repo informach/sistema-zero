@@ -1,9 +1,10 @@
-import { RelatoriosView, type ReportTab } from '../../src/components/screens/relatorios-screen'
+import { RelatoriosView } from '../../src/components/screens/relatorios-screen'
 import { aggregateReport } from '../../src/lib/school-report'
 import * as data from './escola-data'
 import { mountEscolaScreen } from './escola-frame'
 
-// G12 Relatórios: a BNCC, o uso por turma e as habilidades (`?aba=`), com dados de exemplo.
+// G12 Relatórios (prancha Esc-Relatorio): as habilidades com o filtro (`?componente=`), com dados de
+// exemplo.
 const params = new URLSearchParams(window.location.search)
 const row = (id: string, progress: 'concluiu' | 'em_andamento' | 'nao_comecou') => ({
   enrollmentId: id,
@@ -31,24 +32,32 @@ const report = aggregateReport({
   refs: new Map([
     [
       data.activities[0]!.content.id,
-      [
-        {
-          code: 'EF04CO01',
-          text: 'Reconhecer e usar sequências de passos para resolver problemas, em linguagem oral, escrita ou pictográfica.',
-          position: 0,
-        },
-      ],
+      {
+        refs: [
+          {
+            code: 'EF04CO01',
+            text: 'Reconhecer e usar sequências de passos para resolver problemas, em linguagem oral, escrita ou pictográfica.',
+            position: 0,
+          },
+        ],
+        socioSkills: ['persistir-diante-do-erro' as const],
+      },
     ],
   ]),
+  challengeContent: new Set<string>(),
 })
 mountEscolaScreen(
   <RelatoriosView
     data={{
-      classes: data.classes.map((c) => ({ id: c.id, name: c.name })),
+      classes: data.classes.map((c) => ({ id: c.id, name: c.name, ageBand: c.ageBand })),
       classId: data.T4A,
       from: '2027-02-02',
       to: '2027-03-12',
-      tab: (params.get('aba') as ReportTab | null) ?? 'bncc',
+      periods: [
+        { label: '1º trimestre', from: '2027-02-02', to: '2027-03-12' },
+        { label: 'Ano todo', from: '2027-02-02', to: '2027-03-12' },
+      ],
+      filter: params.get('componente'),
       report,
       error: null,
     }}

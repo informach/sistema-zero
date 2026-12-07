@@ -84,6 +84,8 @@ function turma(world: InMemorySchoolWorld, institutionId: string, name: string):
     shift: 'manha',
     capacity: 40,
     zappyRule: null,
+    ageBand: 'construtor',
+    rankingEnabled: false,
     status: 'ativa',
     endedAt: null,
     createdAt: world.now(),

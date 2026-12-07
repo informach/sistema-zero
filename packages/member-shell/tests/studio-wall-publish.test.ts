@@ -516,3 +516,49 @@ describe('extensão ainda em construção (Multiplayer, decisão de 06/12/2026)'
     expect((await f.publishFree()).status).toBe(200)
   })
 })
+
+describe('fala gravada pela criança (proteção do menor, 07/12/2026)', () => {
+  const MP3 = 'data:audio/mpeg;base64,CCCC'
+  const sound = (name: string, extra: Record<string, unknown> = {}) => ({
+    id: name,
+    name,
+    kind: 'audio',
+    source: 'upload',
+    dataUrl: MP3,
+    ...extra,
+  })
+
+  test('o Estúdio livre e a aula recusam publicar a voz (a marca do microfone), sem tocar no hub', async () => {
+    for (const asset of [
+      sound('fala-1', { capture: 'microphone' }),
+      sound('oi-gato', { capture: 'microphone' }),
+    ])
+      for (const publish of ['publishFree', 'publishLesson'] as const) {
+        const f = fixture()
+        f.state.project.assets = [sound('musica'), asset]
+        const response = await f[publish]()
+        expect(response.status).toBe(409)
+        const body = (await response.json()) as { error: { code: string; message: string } }
+        expect(body.error).toEqual({
+          code: 'STUDIO_RECORDED_VOICE',
+          message:
+            'Este projeto tem a sua voz gravada. Para mostrar para todo mundo, tire as falas gravadas antes.',
+        })
+        expect(f.calls).toEqual([])
+      }
+  })
+
+  test('sem as falas gravadas, a mesma publicação segue como antes', async () => {
+    const f = fixture()
+    f.state.project.assets = [sound('musica')]
+    expect((await f.publishFree()).status).toBe(200)
+  })
+
+  test('o som `fala-1` enviado do computador, sem a marca, publica normalmente (criança e adulto)', async () => {
+    for (const audience of ['kids', 'adult'] as const) {
+      const f = fixture(audience)
+      f.state.project.assets = [sound('fala-1')]
+      expect((await f.publishFree()).status).toBe(200)
+    }
+  })
+})

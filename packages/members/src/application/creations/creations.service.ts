@@ -39,13 +39,13 @@ import {
   CreationReopenRequiredError,
   CreationSourceMigratingError,
 } from '../../domain/creations/creation.errors'
+import type { AdultToolGate } from '../../domain/creator-tools/tool-access'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import type {
   CreationsRepository,
   CreationUploadInput,
 } from '../../domain/ports/creations-repository.port'
 import type { AccessCheckService } from '../access-check/access-check.service'
-import type { AdultJourneyService } from '../adult-journey/adult-journey.service'
 import {
   assertCreationCommitResult,
   CREATION_TOMBSTONE_COMPACT_BATCH,
@@ -164,7 +164,8 @@ export class ReserveCreationUploadService {
     private readonly clock: () => Date,
     /** O portão dos rascunhos da fase (`lesson-*`); sem ele, esses tipos são recusados. */
     private readonly lessonDraftAccess?: Pick<LessonDraftAccessService, 'assert'>,
-    private readonly adultJourney?: Pick<AdultJourneyService, 'assert'>,
+    /** Lote FA: as ferramentas do adulto (a faixa Realizador ∪ o que a conta já tinha ganhado). */
+    private readonly adultTools?: AdultToolGate,
   ) {}
 
   async assertPersonalWrite(
@@ -174,8 +175,8 @@ export class ReserveCreationUploadService {
     privileged: boolean,
   ) {
     if (this.creations.audience === 'adult') {
-      if (!this.adultJourney) throw new AccessDeniedError('Jornada adulta indisponível.')
-      await this.adultJourney.assert(userId, tool, privileged)
+      if (!this.adultTools) throw new AccessDeniedError('Use sua conta adulta.')
+      await this.adultTools.assert(userId, tool, privileged)
     }
     await assertToolOwned(
       this.accessCheck,

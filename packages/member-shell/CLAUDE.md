@@ -37,6 +37,48 @@
 - **Teste:** `tests/creation-history-import-files.test.ts` (R2 e transporte falsos). Detalhes:
   `docs/implantacao/escola/README.md`, "Virada, lote V4: motor de importação (escuro)".
 
+## `rankingDefault` no `/gamification/me` (proteção do menor, 07/12/2026)
+
+- `GamificationMeView.rankingDefault` (só no Kids): o padrão do ranking pela faixa da IDADE, pronto
+  do members. As telas não deduzem o padrão da `ageBand` (que pode ser a da turma).
+
+## A voz gravada da criança nunca fica pública (proteção do menor, 07/12/2026)
+
+Regra do core (`core/studio/recorded-voice`): projeto com som marcado `capture: 'microphone'` não
+vira público (o nome do som não conta). Recusa 409 `STUDIO_RECORDED_VOICE`. A frase depende de quem
+lê: quem publica recebe `STUDIO_RECORDED_VOICE_REFUSAL` ("a sua voz"); quem só vê o jogo (o
+visitante do `/jogar`, o remix, o colega e a professora no mural) recebe
+`STUDIO_RECORDED_VOICE_VIEWER_REFUSAL` ("Este jogo não pode ser aberto aqui.").
+
+- **Publicar** (`routes/studio.ts`): `studioPublish` (aula) e `studioPublishStandalone` (Estúdio
+  livre e o envio ao Mural pela oficina ao vivo) conferem ao lado da extensão em construção, antes
+  do hub (`recordedVoice()`).
+- **Projeção pública** (`server/studio-publication.ts`): `studioPublicProject` chama
+  `assertStudioProjectWithoutRecordedVoice` (`StudioPublicationError` 409 com o código). Cobre as
+  revisões clássica e Python e a comparação do status (lá o erro só deixa `unchanged` indefinido).
+- **Reativar uma versão** (`studioPublication`, `activate` com `disabled: false`): lê a fonte da
+  revisão (`operation: 'source'`) e confere. A fonte que não vem ou não abre como projeto também
+  recusa (409 "Não deu para conferir esta versão, então ela não foi reativada."). Desativar não lê.
+- **Jogar e remixar** (`studioPlay`): segunda barreira sobre o projeto que vai mesmo para a página
+  (a versão ativa do serviço de versões ou o retrato antigo), com a frase de quem vê
+  (`recordedVoice('viewer')`).
+- **Mural da escola** (`server/school-wall-files.ts`): `readSchoolWallProject` lança
+  `SchoolWallRecordedVoiceError` (`SCHOOL_WALL_RECORDED_VOICE`, 409) depois de conferir a
+  impressão. Cobre mandar, jogar, o ambiente Python e o Pro no Kids e no Escola. Quem responde
+  escolhe a frase: `fileFailure(req, cause, 'author')` só no mandar; jogar, ambiente e Pro usam a
+  frase de quem vê, como o `lib/school-wall-runtime-host.ts` e o Escola.
+- **Ficam livres** (não são públicos): entrega à professora, galeria da aula e a oficina ao vivo.
+- **Telas:** o `SchoolWallSend` do `studio-block.tsx` mostra a frase quando o projeto de agora tem
+  fala (estado `hasRecordedVoice`, do `seed` e do `onChange`); o Compartilhar é a `Topbar` do Estúdio.
+- **O gravador (a chave dos pais):** `LessonPlayerContextValue.recordedSpeech` (o Kids decide no
+  servidor) vira `recordedSpeechAllowed` no `StudioLesson`; `StudioFullClient` e `StudioFullEditor`
+  recebem `recordedSpeechAllowed` e repassam ao `StudioEditor`; `ArquipelagoStudioConfig` ganhou o
+  campo opcional (conferido como booleano no `arquipelago-host.tsx`).
+- Testes: `studio-wall-publish` (com o `fala-1` sem marca publicando, criança e adulto),
+  `studio-publication` (projeção, reativar, jogar; o validador é carregado num `beforeAll`),
+  `studio-python-publish`
+  (livre, aula e oficina), `school-wall-bff`, `school-wall-runtime-bff` e `school-wall-runtime-host`.
+
 ## Virada, lote V2: a limpeza da conta e a pausa do Pensa (07/12/2026)
 
 - **Worker de limpeza** (`routes/creation-cleanup.ts`). A limpeza da CONTA (job sem `scope`) apaga
@@ -68,6 +110,55 @@
   - A marca da restauração deste aparelho só nasce da resposta que confirma.
 - **Testes:** `tests/creation-cleanup-routes.test.ts`, `tests/pensa-protection.test.ts` (com o
   abort da pausa no `restore_commit`), `tests/pensa-routes.test.ts` e `tests/pensa-source-pause.test.ts`.
+
+
+## O curso sem a Jornada (07/12/2026, trilhas por faixa, lote FC1)
+
+- `lib/types.ts`: as vistas de curso (`CatalogCourseView`, `MyCourseView`, `CourseDetailView`,
+  `CourseCollectionPreviewEntry`) não têm mais `curriculum`, `careerSlot`, `journeyRole` nem
+  `careerLock`; saíram `JourneyCourseLockView` e `StudentLevelSlug`. Ficam `milestones` e
+  `showcaseLessonId`.
+- `components/lesson-ui/celebration.tsx`: o texto da publicação pendente diz "Publique o projeto no
+  Mural para a turma jogar." (sem a Jornada). Quem decide `publicationPending` são os apps, com a
+  régua igual para todos os cursos (concluído agora, sem publicação e com `showcaseLessonId`).
+
+## A criança sem a Jornada (07/12/2026, trilhas por faixa, lote FK)
+
+- Saíram as Maestrias (`routes/masteries.ts`, `components/mastery-submission.tsx`, `lib/mastery.ts`,
+  os getters em `server/clients.ts`, as fixtures de `qa/`) e `lib/creator-journey-presentation.ts`.
+- `lib/kids-journey-access.ts` virou `lib/ai-chat-controls.ts`: ficam só `parentAllowsAiChat`,
+  `schoolAllowsAiChat` e `aiChatAllowed`; o adaptador da Jornada (`kidsJourneyAccess`,
+  `hasKidsCapability`) saiu. Ferramentas: `lib/learner-tools.ts`.
+- Contratos (`lib/types.ts`) sem o posto: `level`/`kidsJourney`/`kidsPreview` no `/me`, `level` no
+  perfil público, `levelSlug`/`journeyUnavailable` no ranking e na liga, `level` nos avatares (fica
+  `division`) e `authorLevel` no Clube/Mural (`hub-redact` só anexa a foto). `StudentLevelSlug`
+  sobra para a trava do curso (lote FC).
+- Pensa: `rank` dos participantes vai `null` (o campo fica no contrato do core porque os retratos
+  guardados têm texto). A troca muda a impressão dos recursos uma vez: o plano antigo de uma criança
+  pede "Revise o plano com os acessos atuais".
+
+## O host do Arquipélago sem a Jornada (07/12/2026, trilhas por faixa, lote T9)
+
+- `lerJornada` do `components/arquipelago-host.tsx` devolve a posição máxima
+  (`POSICOES_DA_JORNADA`) sem ler nada: o jogo é só da equipe e vê tudo aberto.
+
+## As ferramentas de criação pela faixa etária (07/12/2026, trilhas por faixa, lote T8b)
+
+- **Fonte única no shell:** `lib/learner-tools.ts`. `learnerTools(body)` lê o `tools` do
+  `/gamification/me` (e de cada participante do time do Pensa) com o `LearnerToolsViewSchema` do
+  core; ausente ou malformado = `null` = indisponível (503/"tente de novo"), nunca "sem ferramentas".
+  `hasTool`, `moldaOpenBands`, `moldaToolAccessFromTools`, `cenariosToolAccessFromTools`,
+  `pintaAllowToolsFromTools` (o Pinta essencial) e `opensAtPhrase` ("Abrem na faixa X").
+- `studioTierFromTools(tools, blocks)` (`server/studio-unlocks.ts`) substitui `kidsStudioTier` e
+  `adultStudioTier`: o mesmo nível do Estúdio para criança e adulto. O catálogo inteiro só com
+  `tools.catalog === 'all'`, que o Members manda só para a equipe. ⚠️ Nunca deduza a equipe pelo
+  papel da sessão para abrir a paleta: no Kids a pré-visualização da equipe acontece num perfil.
+- Migrados: `readKidsCapabilities` (copia a lista antes de esperar o Members), Zappy
+  (`zappy-access.ts`, rota `studio-zappy`), construtor (`studio-builder`), publicação Pro e
+  descrição/publicação adulta (`routes/studio.ts`), `hasAdultCapability`, Pensa (`routes/pensa.ts`,
+  `server/pensa/context.ts`). `lib/adult-molda-tool-access.ts` e `adultCenariosToolAccess` saíram.
+- `lib/kids-journey-access.ts` continua só para as telas de currículo da Jornada e para as chaves
+  dos pais/escola (`aiChatAllowed`) até o lote U1; nenhuma conferência de ferramenta o usa.
 
 ## O escopo `school` da sala ao vivo (06/12/2026, oficinas da escola E-9)
 
@@ -529,6 +620,8 @@ Cliente do hub (`src/server/clients.ts`): `familyShowcaseReadonly()` → `GET /h
 `FamilyShowcaseViewSchema`). Só o Família usa.
 
 ## Trilhas editoriais publicadas (proposta Família, Etapa 3, 05/12/2026)
+
+⚠️ **Histórico (07/12/2026, trilhas por faixa, lote FE):** a vitrine `GET /members/tracks`, o `listPublishedTracksReadonly` e o `publishedTrackListSchema` saíram; as trilhas vêm de `bandTracksReadonly` (as trilhas por faixa). O texto abaixo descreve o que existia.
 
 Cliente do members (`src/server/clients.ts`): `listPublishedTracksReadonly()` →
 `GET /members/tracks?audience=<público do app>` (`gatewayFetchReadonly`, Server Components). O
@@ -2192,15 +2285,14 @@ padrão de tudo abaixo continua sendo o Kids, byte por byte.
   que lê tokens do `globals.css` de lá (`community/tests/adult-cosmetics.test.ts` trava as classes
   e os tokens). Sem o avatar carregado, o painel adulto diz "Carregando" em vez das peças.
 
-## A etapa da jornada adulta nas listas (19/10/2026)
+## A etapa da jornada adulta nas listas (19/10/2026; removida no lote FA, 07/12/2026)
 
-- `AdultJourneyBadgeView {position, total, title}` (`lib/types.ts`): `journey?` em
-  `RankingEntryView`/`LeagueEntryView` e `authorJourney?` nos tópicos/comentários do hub. `total`
-  inclui a Lenda (a última posição, `title: null`).
-- **Hub adulto:** `attachAdultPublicIdentities` recebe `{displayName, photoUrl?, journey?}` por
-  autor e grava `authorDisplayName`, `authorAvatarUrl` e `authorJourney` SÓ de quem mostra o
-  perfil; quem não mostra sai com `authorAvatarUrl`/`authorJourney` `null`, mesmo que um registro
-  antigo do Hub trouxesse a foto. `getAdultPublicIdentities` devolve foto e etapa.
+- O `AdultJourneyBadgeView` saiu (lote FA): o adulto é da faixa Realizador e não tem etapa.
+  `RankingEntryView`/`LeagueEntryView` não têm mais `journey`, os tópicos/comentários do hub não têm
+  `authorJourney` e o `GamificationMeView`/`PublicProfileGameView`/time do Pensa não têm `journey`.
+- **Hub adulto:** `attachAdultPublicIdentities` recebe `{nickname, photoUrl?}` por autor e grava
+  `authorDisplayName` e `authorAvatarUrl` SÓ de quem mostra o perfil; quem não mostra sai com
+  `authorAvatarUrl` `null`, mesmo que um registro antigo do Hub trouxesse a foto.
 - `courseId` obrigatório em `CatalogCourseView`/`MyCourseView`: identidade canônica usada pelas jornadas Kids e adulta.
 
 ## Estúdio JS/Python e audiência do host (18/10/2026)

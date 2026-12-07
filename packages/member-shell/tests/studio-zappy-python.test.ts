@@ -197,9 +197,8 @@ test('Python incomplete/mismatched language and runtime are rejected before poli
   expect(f.state.reservations).toBe(0)
 })
 
-test('adult Python history operations require adult AI rights independently of Kids rank and still require fresh context', async () => {
+test('adult Python history operations require adult AI rights and still require fresh context', async () => {
   const f = await pythonZappyFixture('classic', 'adult')
-  f.state.levelSlug = 'noob'
   const history = {
     operation: 'history',
     projectId: f.project.id,
@@ -219,7 +218,6 @@ test('adult Python history operations require adult AI rights independently of K
   expect(f.state.policies).toBe(6)
   f.state.allowed = true
   f.state.adultAi = false
-  f.state.levelSlug = 'hacker'
   for (const input of operations) expect((await f.historyRequest(input)).status).toBe(403)
   expect(f.state.policies).toBe(6)
   expect([f.state.history, f.state.deletions, f.state.feedback]).toEqual([1, 1, 1])

@@ -1,5 +1,6 @@
 import { PalettePicker } from '@sistemazero/member-shell/components/palette-picker'
 import { isReadonlyImpersonation } from '@sistemazero/member-shell/lib/act'
+import { learnerTools } from '@sistemazero/member-shell/lib/learner-tools'
 import { paletteValueOf } from '@sistemazero/member-shell/lib/palette-cookie'
 import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/voice-transcribe'
 import { Tag } from 'lucide-react'
@@ -67,8 +68,10 @@ export default async function ProfilePage() {
     ambassador?.status === 200 && ambassador.body && typeof ambassador.body.enrolled === 'boolean'
       ? ambassador.body
       : null
-  const aiAvailable = progress?.body?.journey?.capabilities.includes('ai') === true
-  const pensaUnlocked = progress?.body?.journey?.capabilities.includes('pensa') === true
+  // As ferramentas da faixa Realizador (Trilhas por faixa, T8).
+  const tools = progress?.status === 200 ? learnerTools(progress.body) : null
+  const aiAvailable = tools?.capabilities.includes('ai') === true
+  const pensaUnlocked = tools?.capabilities.includes('pensa') === true
   // Ler o saldo não consome crédito; só vale a ida quando a parte aparece.
   const credits = aiAvailable ? await shell.members.getAiCreditsReadonly().catch(() => null) : null
 

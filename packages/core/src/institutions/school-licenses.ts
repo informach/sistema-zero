@@ -11,13 +11,20 @@
  *   pessoa e escola, enquanto o vínculo de equipe está aceito.
  * - A regra do Zappy da escola chega ao Kids junto das chaves dos pais (`SchoolAiChatControl`).
  *
- * Sem zod e sem nada de servidor: roda no navegador. O serviço das escolas monta os pedidos; o
+ * Sem nada de servidor: roda no navegador. O serviço das escolas monta os pedidos; o
  * Members confere de novo com as réguas daqui.
  */
 
 import type { InstitutionGrade } from './index'
-import { isSchoolZappyRule, type SchoolZappyRule } from './school'
+import {
+  isSchoolClassAgeBand,
+  isSchoolZappyRule,
+  SCHOOL_ZAPPY_OFF_BANDS,
+  type SchoolClassAgeBand,
+  type SchoolZappyRule,
+} from './school'
 import type { SchoolClassSessionStatusView } from './school-activities'
+import { suggestedSchoolClassAgeBand } from './school-age-bands'
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const DAY = /^\d{4}-\d{2}-\d{2}$/
@@ -151,17 +158,17 @@ export interface SchoolSeatsReceipt {
 
 /**
  * Por que a escola desligou a conversa com o Zappy agora:
- * - `ano`: até o 5º ano, desligada sempre;
- * - `aula`: do 6º ao 9º (e no médio que escolheu assim), só durante a aula em sala aberta com a
- *   janela ligada;
- * - `turma`: no médio, a turma desligou;
+ * - `faixa`: nas faixas Faísca e Explorador, desligada sempre;
+ * - `aula`: nas faixas Construtor, Inventor e Arquiteto (e na Visionário que escolheu assim), só
+ *   durante a aula em sala aberta com a janela ligada;
+ * - `turma`: na faixa Visionário, a turma desligou;
  * - `indisponivel`: não deu para ler a regra agora (fica desligada até ler).
  */
-export const SCHOOL_AI_CHAT_REASONS = ['ano', 'aula', 'turma', 'indisponivel'] as const
+export const SCHOOL_AI_CHAT_REASONS = ['faixa', 'aula', 'turma', 'indisponivel'] as const
 export type SchoolAiChatReason = (typeof SCHOOL_AI_CHAT_REASONS)[number]
 
 export const SCHOOL_AI_CHAT_REASON_LABELS: Readonly<Record<SchoolAiChatReason, string>> = {
-  ano: 'A escola deixa o Zappy desligado até o 5º ano.',
+  faixa: 'Na sua faixa, a escola deixa o Zappy desligado.',
   aula: 'Na sua escola, o Zappy liga só quando a professora abre a conversa na aula.',
   turma: 'A sua turma está com o Zappy desligado.',
   indisponivel: 'Não deu para conferir a regra da escola agora. Tente de novo daqui a pouco.',
@@ -224,7 +231,6 @@ export function schoolAllowsAiChat(
 }
 
 const GRADE = /^(ef[1-9]|em[1-3])$/
-const EARLY_GRADE = /^ef[1-5]$/
 
 /**
  * O código do 404 de `POST /institutions/internal/class-sessions/status` quando o perfil não tem
@@ -246,10 +252,24 @@ export function isSchoolProfileNotInClass(input: unknown): boolean {
 export function parseSchoolClassSessionStatus(input: unknown): SchoolClassSessionStatusView | null {
   const status = isRecord(input) ? input.status : null
   if (!isRecord(status)) return null
-  const { institutionId, classId, grade, zappy, open, sessionId, closesAt, zappyWindow, zappyOn } =
-    status
+  const {
+    institutionId,
+    classId,
+    grade,
+    ageBand,
+    zappy,
+    open,
+    sessionId,
+    closesAt,
+    zappyWindow,
+    zappyOn,
+  } = status
   if (!isUuid(institutionId) || !isUuid(classId)) return null
   if (typeof grade !== 'string' || !GRADE.test(grade) || !isSchoolZappyRule(zappy)) return null
+  // Trilhas por faixa (U3): a faixa da turma. O serviço das escolas anterior ainda não a manda (na
+  // janela da publicação, os dois sobem juntos): vale a faixa sugerida pelo ano escolar, a mesma
+  // que a turma ganhou na migração. A faixa que vem e não é de turma é resposta torta.
+  if (ageBand !== undefined && !isSchoolClassAgeBand(ageBand)) return null
   if (typeof open !== 'boolean' || typeof zappyWindow !== 'boolean' || typeof zappyOn !== 'boolean')
     return null
   if (sessionId !== null && !isUuid(sessionId)) return null
@@ -258,6 +278,7 @@ export function parseSchoolClassSessionStatus(input: unknown): SchoolClassSessio
     institutionId: institutionId.toLowerCase(),
     classId: classId.toLowerCase(),
     grade: grade as InstitutionGrade,
+    ageBand: ageBand ?? suggestedSchoolClassAgeBand(grade as InstitutionGrade),
     zappy,
     open,
     sessionId: sessionId === null ? null : sessionId.toLowerCase(),
@@ -271,6 +292,10 @@ export function parseSchoolClassSessionStatus(input: unknown): SchoolClassSessio
  * A regra da escola para a criança, a partir do estado da turma em cada escola em que ela tem vaga
  * (`null` = não deu para ler). Vale a mais restrita: uma escola que desliga, desliga.
  */
+function bandTurnsZappyOff(band: SchoolClassAgeBand): boolean {
+  return (SCHOOL_ZAPPY_OFF_BANDS as readonly SchoolClassAgeBand[]).includes(band)
+}
+
 export function schoolAiChatControl(
   statuses: readonly (SchoolClassSessionStatusView | null)[],
 ): SchoolAiChatControl {
@@ -280,8 +305,8 @@ export function schoolAiChatControl(
     if (!status) return { aiChat: false, rule, reason: 'indisponivel' }
     rule = status.zappy
     if (status.zappyOn) continue
-    const reason: SchoolAiChatReason = EARLY_GRADE.test(status.grade)
-      ? 'ano'
+    const reason: SchoolAiChatReason = bandTurnsZappyOff(status.ageBand)
+      ? 'faixa'
       : status.zappy === 'desligado'
         ? 'turma'
         : 'aula'

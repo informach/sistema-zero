@@ -1,7 +1,6 @@
 import type { CourseLearner } from '@sistemazero/core/course/learner'
 import type { CourseModality } from '@sistemazero/core/course/modality'
 import type { ModuleAnimation } from '@sistemazero/core/course/module-animation'
-import type { CourseJourneyRole } from '@sistemazero/core/journey'
 import type { ArtSlotCourseBlock } from '@sistemazero/core/learning'
 import type {
   Course,
@@ -81,10 +80,6 @@ export interface CourseFields {
    * no CREATE vira `2d`; no UPDATE **preserva o atual** (régua do `audience`).
    */
   track: CourseTrack | null
-  /** Ausente no PATCH preserva; `null` remove da jornada; número define o slot. */
-  careerSlot?: number | null
-  /** Ausente no PATCH preserva, salvo mudança explícita do slot. */
-  journeyRole?: CourseJourneyRole
   /**
    * Gravado ou ao vivo (14/10/2026). `null` = "não informado": no CREATE vira `recorded`; no
    * UPDATE **preserva a atual** (régua do `audience`). Trocar exige um curso SEM turma.
@@ -155,8 +150,8 @@ export interface ContentAdminRepository {
   createCourse(fields: CourseFields): Promise<Course>
   /**
    * CLONA a árvore completa (curso → módulos → aulas → blocos → anexos) numa
-   * TRANSAÇÃO, para a plataforma destino: o clone nasce `draft`, `careerSlot`
-   * null (a operadora etiqueta depois), `metadata.clonedFrom` = slug de origem;
+   * TRANSAÇÃO, para a plataforma destino: o clone nasce `draft`,
+   * `metadata.clonedFrom` = slug de origem;
    * sortOrders e `is_published` das aulas copiados; anexos apontam os MESMOS
    * storageRefs do R2 (objetos nunca são apagados por cascade — seguro). NÃO
    * copia dado de aluno (conclusões/entregas/ratings/threads). `null` = curso
@@ -190,13 +185,6 @@ export interface ContentAdminRepository {
     courseId: string,
     opts?: { excludeLessonId?: string; excludeModuleId?: string },
   ): Promise<number>
-  /**
-   * Dos cursos pedidos, quais têm ≥1 aula PUBLICADA com bloco de Estúdio de
-   * vitrine (`showcase.enabled`)? Sem ela o aluno nunca publica no Mural — um
-   * curso obrigatório assim nunca qualifica sua posição na jornada (o painel
-   * usa isso para avisar o operador).
-   */
-  listCourseIdsWithShowcaseBlock(courseIds: string[]): Promise<string[]>
   /**
    * Títulos das aulas PUBLICADAS do curso com bloco de Estúdio ou Pinta (ferramentas que só abrem
    * na sessão de uma criança). Um curso só vira "Para pais" sem nenhuma.

@@ -4,14 +4,12 @@ import {
   ParentProfileActorSchema,
 } from '@sistemazero/core/family-identity'
 import { UnauthorizedError } from '@sistemazero/core/http'
-import { JOURNEY_LEVEL_SLUGS } from '@sistemazero/core/journey'
 import { ProjectStructureAnalysisLimitError } from '@sistemazero/core/learning'
 import { safeEqual } from '@sistemazero/core/security'
 import { Elysia } from 'elysia'
 import { z } from 'zod'
 import type { GuardianCoverageService } from '../../../application/access-rights/guardian-coverage.service'
 import type { LearnerAccessService } from '../../../application/access-rights/learner-access.service'
-import type { AdultJourneyService } from '../../../application/adult-journey/adult-journey.service'
 import {
   type ArquipelagoCourseActivityService,
   AULAS_CONCLUIDAS_MAXIMO_DE_PESSOAS,
@@ -20,12 +18,7 @@ import type { ArquipelagoObjectivesService } from '../../../application/arquipel
 import type { ArquipelagoReadsService } from '../../../application/arquipelago/arquipelago-reads.service'
 import type { ArquipelagoRoomService } from '../../../application/arquipelago/arquipelago-room.service'
 import type { ArquipelagoRuntimeService } from '../../../application/arquipelago/arquipelago-runtime.service'
-import type { KidsJourneyQueryService } from '../../../application/kids-journey/kids-journey-query.service'
 import { AccessDeniedError } from '../../../domain/entitlement/entitlement.errors'
-import {
-  KidsJourneyInitializingError,
-  KidsJourneyUnavailableError,
-} from '../../../domain/kids-journey/kids-journey.errors'
 import {
   ProjectCheckBusyError,
   ProjectCheckRejectedError,
@@ -155,8 +148,6 @@ const PerguntaDasCompras = z
   })
 
 export function arquipelagoInternalRoutes(deps: {
-  kidsJourney: Pick<KidsJourneyQueryService, 'staffPreview'>
-  adultJourney: Pick<AdultJourneyService, 'policy'>
   leituras: Pick<ArquipelagoReadsService, 'jogador' | 'curriculoDeBlocos'>
   objetivos: Pick<ArquipelagoObjectivesService, 'analisar' | 'verificar'>
   /** A hora das aulas concluídas (a "volta ao curso" da área dos pais); ausente, 424. */
@@ -185,8 +176,6 @@ export function arquipelagoInternalRoutes(deps: {
   }
   token?: string
 }) {
-  const jornadaIndisponivel = (error: unknown) =>
-    error instanceof KidsJourneyInitializingError || error instanceof KidsJourneyUnavailableError
   return (
     new Elysia({ prefix: '/members/internal/arquipelago' })
       .onBeforeHandle(({ headers }) => {
@@ -196,26 +185,6 @@ export function arquipelagoInternalRoutes(deps: {
           !safeEqual(headers['x-arquipelago-token'], deps.token)
         )
           throw new UnauthorizedError('Chamada não autorizada')
-      })
-      .get('/jornada', async () => {
-        // Política do Kids não publicada (iniciando ou indisponível) responde versão 0, sem postos;
-        // outra falha (banco fora) sobe como erro, para o jogo não ler "não publicada" por engano.
-        const kids = await deps.kidsJourney.staffPreview().then(
-          (preview) => ({ versao: preview.policyVersion, postos: [...JOURNEY_LEVEL_SLUGS] }),
-          (error: unknown) => {
-            if (jornadaIndisponivel(error)) return { versao: 0, postos: [] as string[] }
-            throw error
-          },
-        )
-        const adulto = await deps.adultJourney.policy()
-        return {
-          kids,
-          adulto: {
-            versao: adulto.version,
-            configurada: adulto.version > 0 && adulto.policy.stages.length > 0,
-            etapas: adulto.policy.stages.map((etapa) => ({ id: etapa.id, titulo: etapa.title })),
-          },
-        }
       })
       /**
        * P1-03: o direito ao jogo da criança, positivo e atual (`ResourceRef` arquipelago). A sessão
@@ -284,20 +253,14 @@ export function arquipelagoInternalRoutes(deps: {
         set.headers['cache-control'] = 'private, no-store'
         return { cobertos }
       })
-      /** Posto (posição) e blocos conquistados de quem joga. 424 = jornada do Kids indisponível. */
+      /** A régua (desde o T9, tudo aberto) e os blocos conquistados de quem joga. */
       .get('/jogador', async ({ query, set }) => {
         const pergunta = PerguntaDoJogador.safeParse(query)
         if (!pergunta.success) {
           set.status = 400
           return { error: { code: 'INVALID_QUERY' } }
         }
-        try {
-          return await deps.leituras.jogador(pergunta.data)
-        } catch (error) {
-          if (!jornadaIndisponivel(error)) throw error
-          set.status = 424
-          return { error: { code: 'JORNADA_INDISPONIVEL' } }
-        }
+        return deps.leituras.jogador(pergunta.data)
       })
       /**
        * A hora das aulas concluídas destas pessoas entre `de` e `ate` (até 20 pessoas e 9 dias),
@@ -391,13 +354,7 @@ export function arquipelagoInternalRoutes(deps: {
           set.status = 400
           return { error: { code: 'INVALID_QUERY' } }
         }
-        try {
-          return await deps.leituras.curriculoDeBlocos(publico.data)
-        } catch (error) {
-          if (!jornadaIndisponivel(error)) throw error
-          set.status = 424
-          return { error: { code: 'JORNADA_INDISPONIVEL' } }
-        }
+        return deps.leituras.curriculoDeBlocos(publico.data)
       })
       /**
        * Confere um desafio com o verificador das aulas (`AnaliseDosMembrosSchema`): blocos do
