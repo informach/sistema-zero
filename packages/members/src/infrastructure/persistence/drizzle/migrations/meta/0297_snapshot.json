@@ -1,6 +1,6 @@
 {
-  "id": "f48644be-d085-46fd-95de-9bd52b2ccaa8",
-  "prevId": "a957c720-e200-4a60-a76c-16f31f616bf5",
+  "id": "9f975fa1-2904-4c6d-920b-b8f36aff9d4c",
+  "prevId": "88bf68a6-8320-44df-a3bc-00a87039308f",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -18914,7 +18914,7 @@
           "name": "ticket_hash",
           "type": "varchar(64)",
           "primaryKey": false,
-          "notNull": true
+          "notNull": false
         },
         "object_key": {
           "name": "object_key",
@@ -18968,6 +18968,19 @@
         "receipt_hash": {
           "name": "receipt_hash",
           "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "provenance": {
+          "name": "provenance",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'native_intent'"
+        },
+        "import_admission_id": {
+          "name": "import_admission_id",
+          "type": "uuid",
           "primaryKey": false,
           "notNull": false
         }
@@ -19092,7 +19105,7 @@
         },
         "lesson_creation_objects_metadata_ck": {
           "name": "lesson_creation_objects_metadata_ck",
-          "value": "(\"members\".\"learning_lesson_creation_objects\".\"tool\" in ('lesson-pinta','lesson-studio','lesson-molda') and \"members\".\"learning_lesson_creation_objects\".\"role\" in ('staged','main','part') and (\"members\".\"learning_lesson_creation_objects\".\"role\"<>'staged' or \"members\".\"learning_lesson_creation_objects\".\"tool\"='lesson-pinta') and (\"members\".\"learning_lesson_creation_objects\".\"role\"<>'part' or \"members\".\"learning_lesson_creation_objects\".\"tool\"='lesson-studio') and \"members\".\"learning_lesson_creation_objects\".\"revision\">0 and \"members\".\"learning_lesson_creation_objects\".\"bytes\">0 and \"members\".\"learning_lesson_creation_objects\".\"bytes\"<=41943040 and \"members\".\"learning_lesson_creation_objects\".\"attempts\">=0 and \"members\".\"learning_lesson_creation_objects\".\"gzip_sha256\" ~ '^[0-9a-f]{64}$' and \"members\".\"learning_lesson_creation_objects\".\"ticket_hash\" ~ '^[0-9a-f]{64}$') is true"
+          "value": "(\"members\".\"learning_lesson_creation_objects\".\"tool\" in ('lesson-pinta','lesson-studio','lesson-molda') and \"members\".\"learning_lesson_creation_objects\".\"role\" in ('staged','main','part') and (\"members\".\"learning_lesson_creation_objects\".\"role\"<>'staged' or \"members\".\"learning_lesson_creation_objects\".\"tool\"='lesson-pinta') and (\"members\".\"learning_lesson_creation_objects\".\"role\"<>'part' or \"members\".\"learning_lesson_creation_objects\".\"tool\"='lesson-studio') and \"members\".\"learning_lesson_creation_objects\".\"revision\">0 and \"members\".\"learning_lesson_creation_objects\".\"bytes\">0 and \"members\".\"learning_lesson_creation_objects\".\"bytes\"<=41943040 and \"members\".\"learning_lesson_creation_objects\".\"attempts\">=0 and \"members\".\"learning_lesson_creation_objects\".\"gzip_sha256\" ~ '^[0-9a-f]{64}$' and (\"members\".\"learning_lesson_creation_objects\".\"ticket_hash\" is null or \"members\".\"learning_lesson_creation_objects\".\"ticket_hash\" ~ '^[0-9a-f]{64}$')) is true"
         },
         "lesson_creation_objects_key_ck": {
           "name": "lesson_creation_objects_key_ck",

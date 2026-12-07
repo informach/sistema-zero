@@ -60,10 +60,14 @@ CREATE TABLE "members"."creation_source_unfreezes" (
 );
 --> statement-breakpoint
 ALTER TABLE "members"."creation_source_import_objects" DROP CONSTRAINT "creation_import_objects_target_uq";--> statement-breakpoint
+ALTER TABLE "members"."learning_lesson_creation_objects" DROP CONSTRAINT "lesson_creation_objects_metadata_ck";--> statement-breakpoint
+ALTER TABLE "members"."learning_lesson_creation_objects" ALTER COLUMN "ticket_hash" DROP NOT NULL;--> statement-breakpoint
 ALTER TABLE "members"."learning_creation_inventory_floors" ADD COLUMN "provenance" text DEFAULT 'native_intent' NOT NULL;--> statement-breakpoint
 ALTER TABLE "members"."learning_creation_inventory_floors" ADD COLUMN "import_admission_id" uuid;--> statement-breakpoint
 ALTER TABLE "members"."learning_creations" ADD COLUMN "provenance" text DEFAULT 'native_intent' NOT NULL;--> statement-breakpoint
 ALTER TABLE "members"."learning_creations" ADD COLUMN "import_admission_id" uuid;--> statement-breakpoint
+ALTER TABLE "members"."learning_lesson_creation_objects" ADD COLUMN "provenance" text DEFAULT 'native_intent' NOT NULL;--> statement-breakpoint
+ALTER TABLE "members"."learning_lesson_creation_objects" ADD COLUMN "import_admission_id" uuid;--> statement-breakpoint
 ALTER TABLE "members"."learning_pinta_causal_objects" ADD COLUMN "provenance" text DEFAULT 'native_intent' NOT NULL;--> statement-breakpoint
 ALTER TABLE "members"."learning_pinta_causal_objects" ADD COLUMN "import_admission_id" uuid;--> statement-breakpoint
 ALTER TABLE "members"."learning_pinta_causal_units" ADD COLUMN "provenance" text DEFAULT 'native_intent' NOT NULL;--> statement-breakpoint
@@ -77,4 +81,5 @@ ALTER TABLE "members"."creation_history_import_rows" ADD CONSTRAINT "creation_hi
 ALTER TABLE "members"."creation_source_unfreezes" ADD CONSTRAINT "creation_source_unfreezes_freeze_fk" FOREIGN KEY ("freeze_operation_id","freeze_mode","freeze_version") REFERENCES "members"."creation_source_operations"("id","mode","version") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
 CREATE INDEX "creation_history_import_rows_admission_idx" ON "members"."creation_history_import_rows" USING btree ("admission_id");--> statement-breakpoint
 CREATE INDEX "creation_history_precopies_state_idx" ON "members"."creation_history_precopies" USING btree ("state","subject_kind","subject_id");--> statement-breakpoint
-ALTER TABLE "members"."creation_source_import_objects" ADD CONSTRAINT "creation_import_objects_cut_target_uq" UNIQUE("cut_id","target_storage_key");
+ALTER TABLE "members"."creation_source_import_objects" ADD CONSTRAINT "creation_import_objects_cut_target_uq" UNIQUE("cut_id","target_storage_key");--> statement-breakpoint
+ALTER TABLE "members"."learning_lesson_creation_objects" ADD CONSTRAINT "lesson_creation_objects_metadata_ck" CHECK (("members"."learning_lesson_creation_objects"."tool" in ('lesson-pinta','lesson-studio','lesson-molda') and "members"."learning_lesson_creation_objects"."role" in ('staged','main','part') and ("members"."learning_lesson_creation_objects"."role"<>'staged' or "members"."learning_lesson_creation_objects"."tool"='lesson-pinta') and ("members"."learning_lesson_creation_objects"."role"<>'part' or "members"."learning_lesson_creation_objects"."tool"='lesson-studio') and "members"."learning_lesson_creation_objects"."revision">0 and "members"."learning_lesson_creation_objects"."bytes">0 and "members"."learning_lesson_creation_objects"."bytes"<=41943040 and "members"."learning_lesson_creation_objects"."attempts">=0 and "members"."learning_lesson_creation_objects"."gzip_sha256" ~ '^[0-9a-f]{64}$' and ("members"."learning_lesson_creation_objects"."ticket_hash" is null or "members"."learning_lesson_creation_objects"."ticket_hash" ~ '^[0-9a-f]{64}$')) is true);

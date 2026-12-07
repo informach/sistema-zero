@@ -14,6 +14,7 @@ import {
   CREATION_HISTORY_ROW_DIGEST_VERSION,
 } from '../../src/infrastructure/persistence/drizzle/creation-history-import-digest'
 import { creationSourceImportObjects } from '../../src/infrastructure/persistence/drizzle/creation-source-cut.schema'
+import { learningLessonCreationObjects } from '../../src/infrastructure/persistence/drizzle/lesson-creation-intent.schema'
 import {
   creationInventoryFloors,
   creations,
@@ -66,6 +67,38 @@ describe('virada, lote V4: migrations da importação (0296 e 0297)', () => {
     expect(sql).toContain('CREATE TABLE "members"."creation_source_unfreezes"')
     expect(sql).toContain('DROP CONSTRAINT "creation_import_objects_target_uq"')
     expect(sql).toContain('UNIQUE("cut_id","target_storage_key")')
+  })
+
+  test('a fila da aula aceita o objeto importado: sem bilhete, com a admissão, NOT VALID', () => {
+    const sql = migration(IMPORT)
+    expect(sql).toContain(
+      'ALTER TABLE "members"."learning_lesson_creation_objects" ALTER COLUMN "ticket_hash" DROP NOT NULL;',
+    )
+    expect(sql).toContain(
+      `ALTER TABLE "members"."learning_lesson_creation_objects" ADD COLUMN "provenance" text DEFAULT 'native_intent' NOT NULL;`,
+    )
+    expect(sql).toContain(
+      'ALTER TABLE "members"."learning_lesson_creation_objects" ADD COLUMN "import_admission_id" uuid;',
+    )
+    const parts = statements(GUARDS)
+    for (const name of [
+      'learning_lesson_creation_objects_provenance_ck',
+      'learning_lesson_creation_objects_import_admission_fk',
+    ]) {
+      const statement = parts.find((part) => part.includes(`"${name}"`))
+      expect(statement?.endsWith('NOT VALID;')).toBe(true)
+    }
+    expect(
+      parts.find((part) => part.includes('learning_lesson_creation_objects_provenance_ck')),
+    ).toContain(
+      "provenance='history_import' and import_admission_id is not null and ticket_hash is null",
+    )
+    // A FK da intenção segue igual: sem `ticket_hash`, ela não vale para a linha importada.
+    expect(sql).not.toContain('lesson_creation_objects_intent_fk')
+    expect(
+      getTableConfig(learningLessonCreationObjects).columns.find((c) => c.name === 'ticket_hash')
+        ?.notNull,
+    ).toBe(false)
   })
 
   test('0297 cria as doze constraints NOT VALID e abre só as duas ações da importação', () => {

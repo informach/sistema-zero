@@ -10,6 +10,9 @@
 --    pausa só existe junto com a linha de controle de volta ao legado.
 -- 4. A volta ao legado apaga o que os cortes abortados do freeze importaram: as cercas da cabeça
 --    selada e da geração da paleta (0290) aceitam esse DELETE só na transação da volta.
+-- 5. A fila dos objetos do rascunho da aula (learning_lesson_creation_objects) registra os objetos
+--    importados (history_import, com a admissão, sem bilhete): o caminho canônico da aula retira a
+--    revisão anterior de um rascunho importado. O CHECK e a FK da proveniência entram NOT VALID.
 ALTER TABLE "members"."learning_creations" ADD CONSTRAINT "learning_creations_provenance_ck" CHECK (((provenance='native_intent' and import_admission_id is null) or (provenance='history_import' and import_admission_id is not null)) is true) NOT VALID;
 --> statement-breakpoint
 ALTER TABLE "members"."learning_creations" ADD CONSTRAINT "learning_creations_import_admission_fk" FOREIGN KEY ("import_admission_id") REFERENCES "members"."creation_source_cut_operations"("id") NOT VALID;
@@ -33,6 +36,10 @@ ALTER TABLE "members"."learning_pinta_causal_units" ADD CONSTRAINT "learning_pin
 ALTER TABLE "members"."learning_pinta_causal_objects" ADD CONSTRAINT "learning_pinta_causal_objects_provenance_ck" CHECK (((provenance='native_intent' and import_admission_id is null) or (provenance='history_import' and import_admission_id is not null)) is true) NOT VALID;
 --> statement-breakpoint
 ALTER TABLE "members"."learning_pinta_causal_objects" ADD CONSTRAINT "learning_pinta_causal_objects_import_admission_fk" FOREIGN KEY ("import_admission_id") REFERENCES "members"."creation_source_cut_operations"("id") NOT VALID;
+--> statement-breakpoint
+ALTER TABLE "members"."learning_lesson_creation_objects" ADD CONSTRAINT "learning_lesson_creation_objects_provenance_ck" CHECK (((provenance='native_intent' and import_admission_id is null and ticket_hash is not null) or (provenance='history_import' and import_admission_id is not null and ticket_hash is null)) is true) NOT VALID;
+--> statement-breakpoint
+ALTER TABLE "members"."learning_lesson_creation_objects" ADD CONSTRAINT "learning_lesson_creation_objects_import_admission_fk" FOREIGN KEY ("import_admission_id") REFERENCES "members"."creation_source_cut_operations"("id") NOT VALID;
 --> statement-breakpoint
 CREATE OR REPLACE FUNCTION members.guard_creation_cut_operation_row() RETURNS trigger
 LANGUAGE plpgsql VOLATILE SET search_path=pg_catalog AS $$

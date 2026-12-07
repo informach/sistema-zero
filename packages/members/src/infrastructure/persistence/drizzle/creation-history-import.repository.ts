@@ -1,4 +1,5 @@
-import { canonicalJson } from '@sistemazero/core/creations'
+import { randomUUID } from 'node:crypto'
+import { CREATION_OBJECT_RELEASE_GRACE_MS, canonicalJson } from '@sistemazero/core/creations'
 import {
   type CreationCutImportAdmission,
   CreationCutImportAdmissionSchema,
@@ -10,6 +11,7 @@ import {
   creationCutRequestHash,
   creationCutValueHash,
 } from '@sistemazero/core/creations/creation-source-cut'
+import { LessonCreationToolSchema } from '@sistemazero/core/creations/lesson-creation-intent'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import {
   type HistoryIdentityRecord,
@@ -18,7 +20,7 @@ import {
   type LearningSubject,
 } from '@sistemazero/core/learning-identity'
 import { sha256Hex } from '@sistemazero/core/security'
-import { and, eq, gt, type SQL, sql } from 'drizzle-orm'
+import { and, eq, gt, inArray, type SQL, sql } from 'drizzle-orm'
 import { getTableConfig, type PgColumn, type PgTable } from 'drizzle-orm/pg-core'
 import { z } from 'zod'
 import {
@@ -87,6 +89,7 @@ import {
   type CreationHistoryV1Row,
   type CreationHistoryV1Source,
   creationRowImportObjects,
+  lessonCreationImportObjects,
   planCreationHistoryKeyImport,
 } from './creation-history-import-conversion'
 import {
@@ -112,6 +115,7 @@ import { readCreationCutSnapshots } from './creation-source-cut-snapshots'
 import { creationAnchoringSelectionSql } from './creation-subject-anchoring'
 import type { Database } from './db'
 import { learningSubjectCoordinates } from './learning-subject-coordinates'
+import { learningLessonCreationObjects as lessonObjects } from './lesson-creation-intent.schema'
 import {
   creationHistoryItems,
   creationInventoryFloors,
@@ -1141,6 +1145,24 @@ export class DrizzleCreationHistoryImportRepository implements CreationHistoryIm
             await current.beforeSql(tx)
             await tx.insert(creationHistoryImportRows).values(ledger)
           }
+          // O rascunho da aula: os objetos entram na fila da aula na mesma transação, para o
+          // caminho canônico retirar a revisão anterior depois da ativação.
+          for (const { conversion } of decisions) {
+            if (conversion.source !== 'creations') continue
+            const source = byKey.get(`${conversion.source}\n${conversion.rowKey}`) ?? {}
+            const lesson = lessonCreationImportObjects(plan.target, source)
+            if (lesson.length)
+              await this.registerLessonObjects(tx, current, {
+                identity,
+                generationCreatedAt: plan.target.generationCreatedAt,
+                rowId: conversion.rowKey,
+                tool: String(source.tool),
+                blockId: String(source.item_id),
+                objects: lesson,
+                receipts,
+                at,
+              })
+          }
           current.assertCurrent()
           return { state: 'recorded' as const, operation }
         },
@@ -1307,6 +1329,16 @@ export class DrizzleCreationHistoryImportRepository implements CreationHistoryIm
           set_config('members.pinta_palette_writer','palette-cas-v1',true),
           set_config('members.pinta_graph_writer','unit-v1',true)`)
         const admissions = freezeAdmissionsSql(command.freezeOperationId)
+        if (inventory.purged.learning_lesson_creation_objects) {
+          await current.beforeSql(tx)
+          const removed = await tx.execute<{ key: string }>(
+            sql`delete from members.learning_lesson_creation_objects
+              where provenance='history_import' and import_admission_id in ${admissions}
+              returning object_key as key`,
+          )
+          if (removed.length !== inventory.purged.learning_lesson_creation_objects)
+            throw new CreationHistoryConflictError()
+        }
         for (const table of PURGE_ORDER) {
           if (!inventory.purged[table]) continue
           await current.beforeSql(tx)
@@ -1404,6 +1436,17 @@ export class DrizzleCreationHistoryImportRepository implements CreationHistoryIm
       }
       if (rows.length) purged[table] = rows.length
     }
+    // A fila da aula: os objetos que a importação registrou saem junto (sem conferência de hash:
+    // é metadado da fila, que só um gravador nativo mexe, e ele está parado na pausa).
+    await current.beforeSql(tx)
+    const queued = await tx.execute<{ key: string; subject: string }>(
+      sql`select object_key as key, subject_kind||':'||subject_id::text as subject
+        from members.learning_lesson_creation_objects
+        where provenance='history_import' and import_admission_id in ${admissions}`,
+    )
+    for (const row of queued)
+      fingerprints.push(`learning_lesson_creation_objects:${row.subject}:${row.key}`)
+    if (queued.length) purged.learning_lesson_creation_objects = queued.length
     fingerprints.sort()
     changedFingerprints.sort()
     changedRows.sort((a, b) =>
@@ -1785,6 +1828,98 @@ export class DrizzleCreationHistoryImportRepository implements CreationHistoryIm
       returning ${creationHistoryRowDigest('c', conversion.table)} as digest`)
     if (!inserted) throw new CreationHistoryImportBlockedError('source_changed')
     return inserted.digest
+  }
+
+  /**
+   * Registra os objetos de um rascunho da aula importado na fila da aula
+   * (`learning_lesson_creation_objects`): `history_import`, a admissão da linha canônica e nenhum
+   * bilhete (não há intenção nativa). Os bytes e o hash do gzip vêm do recibo medido. Uma chave
+   * que já está na fila com outro dono ou outros fatos bloqueia a chave.
+   */
+  private async registerLessonObjects(
+    tx: Tx,
+    current: CreationHistoryContext,
+    input: {
+      identity: LearningStorageIdentity
+      generationCreatedAt: string
+      rowId: string
+      tool: string
+      blockId: string
+      objects: { objectKey: string; role: 'main' | 'part'; revision: number }[]
+      receipts: CreationCutObjectReceipt[]
+      at: Date
+    },
+  ) {
+    const blockId = IdentityUuidSchema.safeParse(input.blockId),
+      tool = LessonCreationToolSchema.safeParse(input.tool)
+    if (!blockId.success || !tool.success)
+      throw new CreationHistoryImportBlockedError('key_unmappable')
+    await current.beforeSql(tx)
+    const [owner] = await tx.execute<{ admission: string | null }>(
+      sql`select import_admission_id::text as admission from members.learning_creations
+        where id=${input.rowId}::uuid and provenance='history_import'`,
+    )
+    if (!owner?.admission) throw new CreationHistoryImportBlockedError('canonical_conflict')
+    const admission = owner.admission,
+      coordinates = learningSubjectCoordinates(input.identity),
+      notBefore = new Date(input.at.getTime() + CREATION_OBJECT_RELEASE_GRACE_MS)
+    const values = input.objects.map((object) => {
+      const receipt = input.receipts.find(
+        (entry) => entry.targetKeyHash === sha256Hex(object.objectKey),
+      )
+      if (!receipt) throw new CreationHistoryImportBlockedError('objects_pending')
+      return {
+        id: randomUUID(),
+        subjectKind: input.identity.kind,
+        subjectId: coordinates.userId,
+        creatorAccountSnapshotId: coordinates.accountId,
+        authCreatedAt: input.generationCreatedAt,
+        operationId: admission,
+        tool: tool.data,
+        blockId: blockId.data,
+        revision: object.revision,
+        ticketHash: null,
+        objectKey: object.objectKey,
+        role: object.role,
+        gzipSha256: receipt.targetGzipSha256,
+        bytes: receipt.targetBytes,
+        notBefore,
+        provenance: 'history_import' as const,
+        importAdmissionId: admission,
+      }
+    })
+    await current.beforeSql(tx)
+    await tx
+      .insert(lessonObjects)
+      .values(values)
+      .onConflictDoNothing({ target: lessonObjects.objectKey })
+    await current.beforeSql(tx)
+    const found = await tx
+      .select()
+      .from(lessonObjects)
+      .where(
+        inArray(
+          lessonObjects.objectKey,
+          values.map((value) => value.objectKey),
+        ),
+      )
+    const registered = values.every((value) =>
+      found.some(
+        (row) =>
+          row.objectKey === value.objectKey &&
+          row.provenance === 'history_import' &&
+          row.importAdmissionId === admission &&
+          row.subjectKind === value.subjectKind &&
+          row.subjectId === value.subjectId &&
+          row.tool === value.tool &&
+          row.blockId === value.blockId &&
+          row.role === value.role &&
+          row.revision === value.revision &&
+          row.gzipSha256 === value.gzipSha256 &&
+          row.bytes === value.bytes,
+      ),
+    )
+    if (!registered) throw new CreationHistoryImportBlockedError('canonical_conflict')
   }
 
   private async resetWriterMarkers(tx: Tx, current: CreationHistoryContext) {

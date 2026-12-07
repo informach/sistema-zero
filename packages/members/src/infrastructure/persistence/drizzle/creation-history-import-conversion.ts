@@ -136,6 +136,39 @@ export function canonicalImportObjectKey(target: CreationHistoryImportTarget, v1
   }
 }
 
+/**
+ * Os objetos de um rascunho da aula importado, como a fila `learning_lesson_creation_objects`
+ * os registra: o principal na revisão da linha e cada parte na revisão em que subiu. Fora da aula
+ * (ou sem arquivo), nada.
+ */
+export function lessonCreationImportObjects(
+  target: CreationHistoryImportTarget,
+  row: Record<string, unknown>,
+): { objectKey: string; role: 'main' | 'part'; revision: number }[] {
+  const tool = text(row.tool),
+    storageRef = row.storage_ref
+  if (!LESSON_TOOLS.has(tool) || storageRef === null || storageRef === undefined) return []
+  const revision = typeof row.revision === 'number' ? row.revision : 0,
+    parts = Array.isArray(row.parts) ? (row.parts as CreationStoragePartRef[]) : [],
+    locator = {
+      userId: text(row.user_id),
+      tool: tool as Parameters<typeof resolveCreationPartKey>[0]['tool'],
+      itemId: text(row.item_id),
+      audience: row.audience === 'adult' ? ('adult' as const) : ('kids' as const),
+    }
+  return [
+    { objectKey: canonicalImportObjectKey(target, text(storageRef)), role: 'main', revision },
+    ...parts.map((part) => {
+      if (!('rev' in part)) throw new CreationHistoryImportBlockedError('key_unmappable')
+      return {
+        objectKey: canonicalImportObjectKey(target, resolveCreationPartKey(locator, part)),
+        role: 'part' as const,
+        revision: part.rev,
+      }
+    }),
+  ]
+}
+
 function codecOf(
   tool: string,
   role: 'main' | 'part',

@@ -2,6 +2,7 @@
  * Auth sintético rotulado (creation-anchoring-auth-fake) e R2 falso em memória; nada de R2 real. */
 import { afterAll, beforeEach, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { CREATION_OBJECT_RELEASE_GRACE_MS } from '@sistemazero/core/creations'
 import { canonicalCreationObjectKey } from '@sistemazero/core/creations/canonical-object-retirement'
 import { canonicalLessonCreationObjectKey } from '@sistemazero/core/creations/lesson-creation-intent'
 import { canonicalHistoryIdentityRecords } from '@sistemazero/core/learning-identity'
@@ -21,6 +22,12 @@ import {
   CreationSourceUnfreezeRefusedError,
   creationHistoryAutoAttestation,
 } from '../../src/domain/creations/creation-history-import'
+import {
+  buildLessonCreationTicket,
+  LessonCreationStoreOrigin,
+  lessonCreationHash,
+} from '../../src/domain/creations/lesson-creation-protocol'
+import { LearningConflictError } from '../../src/domain/learning/learning.errors'
 import { DrizzleLiveHomeCreationIndex } from '../../src/infrastructure/live/live-home-projects'
 import { DrizzleCanonicalCreationRetirementRepository } from '../../src/infrastructure/persistence/drizzle/canonical-creation-retirement.repository'
 import { reapCanonicalPintaUnits } from '../../src/infrastructure/persistence/drizzle/canonical-pinta-unit-retirement'
@@ -35,6 +42,12 @@ import {
   readCreationRecord,
 } from '../../src/infrastructure/persistence/drizzle/creations.repository'
 import { DrizzleJourneyHistoryReviewRepository } from '../../src/infrastructure/persistence/drizzle/journey-history-review.repository'
+import { lessonCreationIntents } from '../../src/infrastructure/persistence/drizzle/lesson-creation-intent.schema'
+import {
+  assertLessonCreationObjectsPromotable,
+  retireLessonCreationReferences,
+  trackLessonCreationTicket,
+} from '../../src/infrastructure/persistence/drizzle/lesson-creation-objects'
 import {
   canonicalLearnerProfiles,
   learningCreations,
@@ -51,6 +64,7 @@ import {
   seedV1StudioHead,
 } from '../support/creation-history-import-fixture'
 import { insertCreationSubjectGenerationFixture } from '../support/creation-subject-generation-fixture'
+import { lessonCreationProtocolFixture } from '../support/lesson-creation-protocol-fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 import { publishKidsSeedForTest } from './kids-journey-seed-fixture'
 
@@ -540,6 +554,37 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         storageRef: canonicalCreationObjectKey(kidIdentity, moldaRef),
         parts: [{ hash: part(2), bytes: moldaPart.bytes, rev: 1 }],
       })
+      // Os rascunhos da aula entram na fila da aula (sem bilhete, com a admissão).
+      const lessonQueue =
+        await q()`select subject_id::text as subject, tool, role, revision, ticket_hash, provenance,
+          import_admission_id is not null as admitted, object_key, gzip_sha256, bytes
+          from members.learning_lesson_creation_objects order by tool`
+      expect(lessonQueue).toEqual([
+        {
+          subject: ids.kid,
+          tool: 'lesson-pinta',
+          role: 'main',
+          revision: 1,
+          ticket_hash: null,
+          provenance: 'history_import',
+          admitted: true,
+          object_key: canonicalLessonCreationObjectKey(kidIdentity, birth, kidLessonRef),
+          gzip_sha256: storage.sha(kidLessonRef),
+          bytes: file7.bytes,
+        },
+        {
+          subject: ids.adult,
+          tool: 'lesson-studio',
+          role: 'main',
+          revision: 1,
+          ticket_hash: null,
+          provenance: 'history_import',
+          admitted: true,
+          object_key: canonicalLessonCreationObjectKey(adultIdentity, adultBirth, adultLessonRef),
+          gzip_sha256: storage.sha(adultLessonRef),
+          bytes: file3.bytes,
+        },
+      ])
       const [tombstone] =
         await q()`select deleted_at is not null as deleted, storage_ref from members.learning_creations where subject_id=${ids.adult} and item_id='a-velho'`
       expect(tombstone).toEqual({ deleted: true, storage_ref: null })
@@ -600,6 +645,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       const back = await cut.unfreeze(actor, { run })
       expect(back).toMatchObject({ state: 'recorded', abortedCuts: 1, forced: false })
       expect(back.purged).toEqual({
+        learning_lesson_creation_objects: 2,
         learning_pinta_causal_objects: 1,
         learning_studio_sealed_objects: 1,
         learning_pinta_causal_units: 2,
@@ -616,6 +662,9 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       const [paletteFloor] =
         await q()`select count(*)::int as n from members.learning_creation_inventory_floors where palette_generation is not null`
       expect(paletteFloor?.n).toBe(0)
+      const [queue] =
+        await q()`select count(*)::int as n from members.learning_lesson_creation_objects`
+      expect(queue?.n).toBe(0)
       expect(await dumpV1(connection)).toBe(v1WithDelta)
       const [control] = await q()`select mode from members.creation_source_controls`
       expect(control?.mode).toBe('legacy')
@@ -1276,6 +1325,191 @@ ${formatCreationCutStepSummary(forced, 'r.json')}`)
         'learning_creation_inventory_floors',
       ])
         expect(await rows(table, 'subject_id', ids.kid)).toHaveLength(0)
+    }, 180000)
+
+    test('rascunho da aula importado: a fila registra os objetos; trocar (reaproveitando a parte) e apagar retiram a revisão anterior', async () => {
+      const connection = database.connection
+      const storage = fakeUgcStorage()
+      const adult = randomUUID(),
+        blockId = randomUUID(),
+        hash = part(9),
+        // O nascimento que o fixture do protocolo da aula dá à conta (o Auth sintético).
+        generation = '2020-01-01T00:00:00.123456Z'
+      const mainRef = `creations/adult/${adult}/lesson-studio/${blockId}/1.json.gz`,
+        partRef = `creations/adult/${adult}/lesson-studio/${blockId}/parts/${hash}.1.gz`
+      const main = storage.put(mainRef, { lesson: 'importada' }),
+        asset = storage.put(partRef, { asset: 9 })
+      await seedV1Creation(connection, {
+        audience: 'adult',
+        user: adult,
+        account: adult,
+        tool: 'lesson-studio',
+        item: blockId,
+        kind: 'project',
+        storageRef: mainRef,
+        bytes: main.bytes + asset.bytes,
+        parts: [{ hash, bytes: asset.bytes, rev: 1 }],
+      })
+      const auth = creationAnchoringAuthFake({ clock })
+      auth.add(
+        { kind: 'adult', id: actor.userId, createdAt: adultBirth },
+        { kind: 'adult', id: adult, createdAt: generation },
+      )
+      const { imports, cut, anchoring } = services(auth)
+      await anchor(anchoring)
+      const run = randomUUID()
+      await cut.precopy(actor, { run, apply: true })
+      await drainCreationPrecopies(imports, storage)
+      await cut.freeze(actor, { run })
+      const cutId = (await cut.capture(actor, { run })).cut.id
+      await cut.classify(actor, { run, cutId, apply: true })
+      expect(await cut.import(actor, { run, cutId, apply: true })).toMatchObject({ committed: 1 })
+      const identity = { kind: 'adult_account' as const, accountId: adult }
+      const importedMain = canonicalLessonCreationObjectKey(identity, generation, mainRef),
+        importedPart = canonicalLessonCreationObjectKey(identity, generation, partRef)
+      const queued = async (key: string) => {
+        const [row] =
+          await q()`select not_before, provenance, role, revision, ticket_hash from members.learning_lesson_creation_objects where object_key=${key}`
+        return row
+          ? {
+              notBefore: new Date(row.not_before).getTime(),
+              provenance: row.provenance,
+              role: row.role,
+              revision: row.revision,
+              ticket: row.ticket_hash,
+            }
+          : null
+      }
+      const importedRow = await queued(importedMain),
+        importedPartRow = await queued(importedPart)
+      expect(importedRow).toMatchObject({ provenance: 'history_import', role: 'main', revision: 1 })
+      expect(importedPartRow).toMatchObject({
+        provenance: 'history_import',
+        role: 'part',
+        revision: 1,
+        ticket: null,
+      })
+
+      // Simula a ativação da V7 neste banco descartável (como em creation-source-writer-guards).
+      // O repositório da aula ainda não lê esta ativação simulada (o registro da operação da fonte
+      // só aceita o freeze até a V7): o teste roda as mesmas funções SQL que o caminho canônico da
+      // aula chama dentro da transação dele, depois de ler a fonte.
+      const activation = randomUUID()
+      await q().unsafe(
+        'alter table members.creation_source_operations drop constraint creation_source_operations_state_check',
+      )
+      await q()`insert into members.creation_source_operations
+        (id,actor_id,actor_session_id,request_hash,mode,version,record,record_hash,created_at)
+        values (${activation},${randomUUID()},${randomUUID()},${'a'.repeat(64)},'canonical',2,'{}'::jsonb,${'b'.repeat(64)},now())`
+      await q()`update members.creation_source_controls
+        set mode='canonical', version=2, operation_id=${activation} where id='creations'`
+
+      // Trocar: a revisão 2 reaproveita a parte importada (sem subir de novo) e retira o principal.
+      const reserving = lessonCreationProtocolFixture('lesson-studio', 'reserve', {
+        id: adult,
+        kind: 'adult_account',
+        blockId,
+      })
+      const request = {
+        ...reserving.request,
+        operationId: randomUUID(),
+        baseRevision: 1,
+        parts: [
+          { hash, gzipSha256: storage.sha(partRef) ?? '', bytes: asset.bytes, upload: false },
+        ],
+      }
+      const ticket = buildLessonCreationTicket(
+        new LessonCreationStoreOrigin(reserving.context, { request }),
+        2,
+        [{ hash, bytes: asset.bytes, rev: 1 }],
+        [],
+        reserving.clock(),
+      )
+      const ticketHash = lessonCreationHash(ticket)
+      expect(ticket.parts).toEqual([
+        expect.objectContaining({ storageKey: importedPart, upload: false }),
+      ])
+      const budget = async () => {}
+      await db().transaction(async (tx) => {
+        await tx.insert(lessonCreationIntents).values({
+          subjectKind: 'adult_account',
+          subjectId: adult,
+          creatorAccountSnapshotId: adult,
+          authCreatedAt: ticket.generationCreatedAt,
+          operationId: ticket.operationId,
+          tool: ticket.tool,
+          blockId,
+          revision: 2,
+          request,
+          requestHash: ticket.requestHash,
+          ticket,
+          ticketHash,
+          acceptedAt: new Date(ticket.acceptedAt),
+          expiresAt: new Date(ticket.expiresAt),
+        })
+        // A reserva: registra a revisão nova e confere tudo o que ela usa (a parte importada
+        // também, sem intenção nativa).
+        await trackLessonCreationTicket(tx, reserving.context, ticket, ticketHash, budget)
+      })
+      const confirming = lessonCreationProtocolFixture('lesson-studio', 'confirm_accepted', {
+        id: adult,
+        kind: 'adult_account',
+        blockId,
+      })
+      await db().transaction(async (tx) => {
+        await assertLessonCreationObjectsPromotable(tx, confirming.context, ticket, budget)
+        // O commit: retira a revisão anterior e guarda a nova e a parte reaproveitada.
+        await retireLessonCreationReferences(
+          tx,
+          confirming.context,
+          [importedMain, importedPart],
+          [ticket.storageKey, importedPart],
+          confirming.clock(),
+          budget,
+        )
+      })
+      expect((await queued(importedMain))?.notBefore).toBe(
+        confirming.start + CREATION_OBJECT_RELEASE_GRACE_MS,
+      )
+      expect((await queued(importedPart))?.notBefore).toBe(importedPartRow?.notBefore)
+
+      // Apagar, uma hora depois: retira a revisão atual e a parte importada.
+      const removing = lessonCreationProtocolFixture('lesson-studio', 'remove_own', {
+        id: adult,
+        kind: 'adult_account',
+        blockId,
+        start: confirming.start + 3_600_000,
+      })
+      await db().transaction(async (tx) => {
+        await retireLessonCreationReferences(
+          tx,
+          removing.context,
+          [ticket.storageKey, importedPart],
+          [],
+          removing.clock(),
+          budget,
+        )
+      })
+      for (const key of [ticket.storageKey, importedPart])
+        expect((await queued(key))?.notBefore).toBe(
+          removing.start + CREATION_OBJECT_RELEASE_GRACE_MS,
+        )
+      // Sem o registro, o mesmo caminho recusa (era o LEARNING_CONFLICT da V5).
+      const unknown = importedMain.replace('/1.json.gz', '/7.json.gz')
+      expect(
+        await failure(
+          db().transaction((tx) =>
+            retireLessonCreationReferences(
+              tx,
+              removing.context,
+              [unknown],
+              [],
+              removing.clock(),
+              budget,
+            ),
+          ),
+        ),
+      ).toBeInstanceOf(LearningConflictError)
     }, 180000)
   },
 )
