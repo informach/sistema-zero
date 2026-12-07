@@ -169,6 +169,18 @@ export function prepareStudioPythonNamespace(input: {
   const modules = new Map<string, Module>()
   const sourceModules: Module[] = []
   const cachedAliases = new Map<string, Module>()
+  // A preloaded namespace's existing __path__ is runtime state. Without a
+  // project-scoped portion contract, an overlapping folder cannot be guessed.
+  const ambiguousNamespaces = new Set(
+    sdk.modules
+      .filter(
+        (module) =>
+          module.preloaded &&
+          module.kind === 'namespace' &&
+          directories.has(`${root}${module.name.replaceAll('.', '/')}`),
+      )
+      .map((module) => module.name),
+  )
   const maxModules = limits.bindingScopes * 2
   const setSlot = (
     module: Module,
@@ -471,7 +483,7 @@ export function prepareStudioPythonNamespace(input: {
     if (name === '__main__') return unresolved()
     const parentName = name.includes('.') ? name.slice(0, name.lastIndexOf('.')) : null
     const parent = parentName === null ? null : load(parentName)
-    if (parent?.kind === 'module') unresolved()
+    if (parent?.kind === 'module' || (parent && ambiguousNamespaces.has(parent.id))) unresolved()
     // Importing the parent may itself load this child. Never project it twice or
     // restore a package attribute overwritten by its initializer.
     const afterParent = modules.get(name)
