@@ -414,7 +414,7 @@ describe('a aba Escola (F5) e os combinados', () => {
     expect(sent.find((s) => s.key.startsWith('PUT'))?.body).toEqual({
       shareJourneyCompletionsWithSchool: true,
     })
-    await screen.findByText(/a escola vai saber das aulas da Jornada/)
+    await screen.findByText(/a escola vai saber das aulas dos cursos/)
     fireEvent.click(screen.getByRole('switch'))
     await screen.findByText('Não foi possível salvar agora. Tente de novo.')
     expect((screen.getByRole('switch') as HTMLInputElement).checked).toBe(true)

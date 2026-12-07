@@ -72,14 +72,14 @@ export const SCHOOL_ACTIVITY_MESSAGES = {
   classClosed: 'Esta turma já foi encerrada.',
   notYourClass: 'Esta turma não é sua. Peça à coordenação para pôr você como professor dela.',
   activity: 'Não encontramos esta atividade nesta escola.',
-  content: 'Escolha uma aula da Jornada ou uma atividade da Biblioteca Escolar.',
+  content: 'Escolha uma aula de um curso das trilhas ou uma atividade da Biblioteca Escolar.',
   contentNotFound: 'Não encontramos esta aula ou atividade.',
   contentOffline: 'Esta aula ou atividade não está no ar agora.',
   notJourney:
-    'Esta aula não é da Jornada das crianças. Escolha uma aula do curso gravado das crianças.',
+    'Esta aula não é de um curso das trilhas das crianças. Escolha uma aula de um curso gravado das crianças.',
   notLibrary: 'Esta atividade não é da Biblioteca Escolar.',
   libraryNotContracted:
-    'A escola não contratou a Biblioteca Escolar para esta turma. Turma sem biblioteca atribui só as aulas da Jornada.',
+    'A escola não contratou a Biblioteca Escolar para esta turma. Turma sem biblioteca atribui só as aulas dos cursos.',
   instruction: 'Escreva o que a turma deve fazer em até 2.000 caracteres.',
   due: 'O prazo precisa ser um dia entre hoje e daqui a um ano.',
   duePassed: 'O prazo já passou. Escolha outro dia.',

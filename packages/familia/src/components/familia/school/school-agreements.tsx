@@ -77,7 +77,7 @@ export function SchoolAgreements({
       if (body.controls) setRead({ ...before, controls: body.controls })
       setNotice(
         on
-          ? `Pronto: a escola vai saber das aulas da Jornada que ${name} já fez em casa.`
+          ? `Pronto: a escola vai saber das aulas dos cursos que ${name} já fez em casa.`
           : 'Pronto: a escola não fica sabendo das aulas feitas em casa.',
       )
     } catch {
@@ -112,7 +112,7 @@ export function SchoolAgreements({
           <label className="flex cursor-pointer items-start justify-between gap-4 text-sm">
             <span className="min-w-0">
               <span className="block font-extrabold">
-                Contar para a escola as aulas da Jornada que {name} já fez em casa
+                Contar para a escola as aulas dos cursos que {name} já fez em casa
               </span>
               {variant === 'full' ? (
                 <span className="mt-1 block text-muted-foreground">

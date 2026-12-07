@@ -62,7 +62,7 @@ export class SchoolContentService {
     const lesson = await this.deps.reader.lesson(lessonId)
     // Só a Jornada: curso específico de um app (ou para pais) não é atividade da escola.
     if (lesson?.courseOrigin !== 'shared_journey')
-      throw new SchoolContentNotFoundError('Não encontramos esta aula na Jornada.')
+      throw new SchoolContentNotFoundError('Não encontramos esta aula nos cursos das trilhas.')
     // A régua das evidências da aula (lote 18): só o curso Kids, das crianças, gravado. Outro curso
     // nunca teria o resultado da atividade, então a escola não atribui (409).
     if (
