@@ -5763,10 +5763,18 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
   servidor pela linha de controle de verdade, a fonte na lista e na leitura de acesso, o envio em
   dia da escola) e os casos novos em `canonical-creation-transports` (a linha importada lida pela
   régua da galeria, a parte no prefixo canônico, o gêmeo da conferência da entrega).
-- **Navegador (escritos, rodam no CI, passo "Virada, lote V6"):** `community-kids/tests/virada-v6-aula-browser.mjs`
+- **Navegador (escritos, rodam no CI, no job próprio `virada-browser`):** `community-kids/tests/virada-v6-aula-browser.mjs`
   e `familia/tests/virada-v6-aula-browser.mjs`: `legacy` como hoje (a nuvem V1, a entrega de
   sempre), a pausa com o texto calmo e a fila que esvazia no V1 depois do descongelamento, e o
-  canônico com o mesmo bloco e a base das marcas.
+  canônico com o mesmo bloco e a base das marcas. A entrega com a fonte canônica não é simulada
+  ali: a rota de verdade é provada no member-shell (`pinta-lesson-delivery`).
+- **Revisão independente (07/12):** a entrega canônica do desenho da aula passava no Members e
+  parava no BFF (a régua do endereço agora mora no core, `pintaLessonSourceKey`); o rascunho do
+  Estúdio importado como projeto inteiro abre pela régua da nuvem V1; a fachada do adulto repassa
+  `details.creationSource`; as nuvens da aula pela fonte ficam numa coleção por sujeito e nunca
+  descartam trabalho por guardar; as leituras também voltam ao V1 pela recusa que diz a fonte; o
+  suporte lê o grafo canônico do Pinta só para ler; o canônico do perfil da escola vale só no
+  "envio em dia" e na verificação de projeto.
 
 #### Não feito no V6 (com o motivo)
 
