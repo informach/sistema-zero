@@ -2066,6 +2066,13 @@
       "when": 1796659639395,
       "tag": "0294_attempt_object_legacy_key",
       "breakpoints": true
+    },
+    {
+      "idx": 295,
+      "version": "7",
+      "when": 1796660128064,
+      "tag": "0295_learner_removal_peer_progress",
+      "breakpoints": true
     }
   ]
 }

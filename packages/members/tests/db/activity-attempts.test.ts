@@ -13,6 +13,7 @@ import { activityAttemptObjects } from '../../src/infrastructure/persistence/dri
 import { DrizzleActivityAttemptRepository } from '../../src/infrastructure/persistence/drizzle/activity-attempts.repository'
 import { canonicalLearnerProfiles } from '../../src/infrastructure/persistence/drizzle/canonical-learner-profile.schema'
 import { DrizzleLearnerRemovalPeerRepository } from '../../src/infrastructure/persistence/drizzle/learner-removal-peer.repository'
+import { learnerRemovalPeerProgress } from '../../src/infrastructure/persistence/drizzle/learner-removal-peer.schema'
 import {
   accessWorkStarts,
   activityAttempts,
@@ -458,6 +459,81 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-11: player de atividades no Postgr
     expect(rows[0]?.retireReason).toBe('removal')
     expect(rows[0]?.committedAt).not.toBeNull()
     expect(rows[0]?.writerProfileId).toBe(revision.writerProfileId)
+  })
+
+  test('exclusão em etapas: a janela que acaba no meio não perde o que foi feito; a chamada seguinte continua', async () => {
+    const repository = new DrizzleLearnerRemovalPeerRepository(h.db, h.now)
+    const request = (profileId: string) => ({
+      purpose: 'learner_removal_peer_v1' as const,
+      namespace: 'members' as const,
+      operationId: randomUUID(),
+      target: { kind: 'learner_profile' as const, profileId },
+      expectedPurposeHash: 'a'.repeat(64),
+    })
+    // Uma janela que conta as conferências e fecha depois de `limit` delas.
+    const window = (requestedBy: string, limit = Number.POSITIVE_INFINITY) => {
+      const at = h.now().getTime()
+      let calls = 0
+      return {
+        validUntil: at + 2000,
+        assertCurrent: () => {
+          calls += 1
+          if (calls > limit) throw new Error('janela encerrada')
+          return at + 1
+        },
+        requestedBy,
+        calls: () => calls,
+      }
+    }
+    // A régua: quantas conferências a exclusão inteira de uma criança igual faz.
+    const reference = h.child()
+    const first = attemptOf((await start(reference, await licensed(reference))).body)
+    expect((await save(reference, first.id, PASSING_PROJECT, 0)).status).toBe(200)
+    const whole = window(reference.userId)
+    const expected = await repository.purge(request(reference.profileId), whole)
+    const kid = h.child()
+    const attempt = attemptOf((await start(kid, await licensed(kid))).body)
+    expect((await save(kid, attempt.id, PASSING_PROJECT, 0)).status).toBe(200)
+    const command = request(kid.profileId)
+    const limit = Math.ceil(whole.calls() / 2)
+    const failed = await repository
+      .purge(command, window(kid.userId, limit))
+      .catch((error: unknown) => error)
+    expect(failed instanceof Error).toBe(true)
+    // Ficou o andamento: a cerca já fechou, e o recibo ainda não existe.
+    const [progress] = await h.db
+      .select()
+      .from(learnerRemovalPeerProgress)
+      .where(eq(learnerRemovalPeerProgress.operationId, command.operationId))
+    expect(progress?.stage).toBeGreaterThanOrEqual(1)
+    const [fence] = await h.db
+      .select({ deletedAt: canonicalLearnerProfiles.deletedAt })
+      .from(canonicalLearnerProfiles)
+      .where(eq(canonicalLearnerProfiles.profileId, kid.profileId))
+    expect(fence?.deletedAt).not.toBeNull()
+    // Outro alvo na mesma operação em andamento é conflito.
+    const conflict = await repository
+      .purge(
+        { ...command, target: { ...command.target, profileId: reference.profileId } },
+        window(kid.userId),
+      )
+      .catch((error: unknown) => error)
+    expect(conflict instanceof Error).toBe(true)
+    let receipt: Awaited<ReturnType<typeof repository.purge>> | undefined
+    for (let call = 0; call < 10 && !receipt; call++)
+      receipt = await repository.purge(command, window(kid.userId, limit)).catch(() => undefined)
+    if (!receipt) throw new Error('a exclusão não terminou em etapas')
+    // As contagens somadas batem com as da exclusão de uma vez só.
+    expect(receipt.deleted).toEqual(expected.deleted)
+    expect(receipt.queued).toEqual(expected.queued)
+    expect(receipt.retained).toEqual(expected.retained)
+    expect(learnerRemovalPeerReceiptHash(receipt)).toBe(receipt.receiptHash)
+    const left = await h.db
+      .select()
+      .from(learnerRemovalPeerProgress)
+      .where(eq(learnerRemovalPeerProgress.operationId, command.operationId))
+    expect(left).toHaveLength(0)
+    expect(await repository.purge(command, window(kid.userId))).toEqual(receipt)
   })
 
   test('exclusão da criança: perfil-padrão com o UUID de quem pediu não apaga nada e vai à revisão', async () => {
