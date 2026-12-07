@@ -483,3 +483,27 @@ describe('a fila causal do Pinta segue o fio', () => {
     cloud.dispose()
   })
 })
+
+describe('os editores pela fonte da página', () => {
+  test('o Estúdio: a fonte da página escolhe o fio; sem ela, o V1 de sempre', async () => {
+    const { createStudioCloudTransport } = await import('../src/lib/studio-cloud-transport')
+    for (const [source, expected] of [
+      [undefined, '/api/creations/studio'],
+      ['legacy', '/api/creations/studio'],
+      ['canonical', '/api/criacoes/livres/studio'],
+    ] as const) {
+      const seen: string[] = []
+      const cloud = createStudioCloudTransport({
+        viewerId: '11111111-1111-4111-8111-111111111111',
+        fetch: async (input) => {
+          seen.push(String(input))
+          return json(200, { items: [], nextCursor: null })
+        },
+        ...(source ? { source } : {}),
+      })
+      await cloud.list()
+      expect({ source, seen }).toEqual({ source, seen: [expected] })
+      cloud.dispose()
+    }
+  })
+})

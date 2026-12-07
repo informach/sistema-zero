@@ -153,4 +153,32 @@ describe('a fonte das criações pela borda do Members', () => {
     const response = await get(plain, '/members/creations/studio')
     expect(JSON.stringify(await response.json())).toBe(reference)
   })
+
+  test('lote V6: a leitura de acesso das ferramentas diz a fonte só fora do legacy', async () => {
+    let reference: string | null = null
+    for (const [mode, expected] of [
+      ['legacy', undefined],
+      ['frozen', 'migrating'],
+      ['canonical', 'canonical_subject'],
+    ] as const) {
+      const ctx = buildApp({ creationSource: { mode: async () => mode } })
+      grantCommunity(ctx.entitlements, { userId: ACCOUNT, communityKey: 'estudio-completo' })
+      const response = await ctx.app.handle(
+        new Request('http://localhost/members/access?refs=estudio-completo', { headers }),
+      )
+      expect(response.status).toBe(200)
+      const body = (await response.json()) as {
+        access: Record<string, boolean>
+        creationSource?: string
+      }
+      expect(body.access['estudio-completo']).toBe(true)
+      expect(body.creationSource).toBe(expected)
+      if (mode === 'legacy') reference = JSON.stringify(body)
+    }
+    const plain = withStudio()
+    const response = await plain.app.handle(
+      new Request('http://localhost/members/access?refs=estudio-completo', { headers }),
+    )
+    expect(JSON.stringify(await response.json())).toBe(reference)
+  })
 })

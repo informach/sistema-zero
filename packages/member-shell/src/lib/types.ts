@@ -239,6 +239,11 @@ export interface CatalogCourseView {
  */
 export interface ProductAccessView {
   access: Record<string, boolean>
+  /**
+   * Virada, lote V6: onde as criações do sujeito moram, só fora do `legacy` (`migrating` na pausa,
+   * `canonical_subject` depois da virada). A página passa ao editor, que escolhe a nuvem.
+   */
+  creationSource?: 'migrating' | 'canonical_subject'
 }
 
 /** Uma assinatura no certificado: imagem (URL http(s)) + nome. */

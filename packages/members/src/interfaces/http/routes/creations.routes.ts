@@ -102,7 +102,7 @@ export interface CreationsRoutesDeps {
  * linha de controle, sem trava). `migrating` na pausa e `canonical_subject` depois da virada: o
  * cliente troca para o transporte canônico antes de usar o que o V1 devolveu. Em `legacy`, nada.
  */
-async function withCreationSource<T>(
+export async function withCreationSource<T>(
   source: CreationSourceModeReader | undefined,
   read: Promise<T>,
 ): Promise<T> {

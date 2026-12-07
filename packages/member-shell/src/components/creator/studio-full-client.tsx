@@ -15,6 +15,10 @@ import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { enderecoDoPro } from '../../lib/arquipelago-pro-mensagem'
 import { concluirStudio } from '../../lib/arquipelago-studio'
+import {
+  creationSourceFromServer,
+  type ServerCreationSource,
+} from '../../lib/canonical-creations-cloud'
 import type { CreationsCloud } from '../../lib/creations-cloud'
 import { createStoredSyncedMarks } from '../../lib/creations-sync'
 import { creatorStorageNamespace } from '../../lib/creator-storage-namespace'
@@ -73,6 +77,7 @@ type View =
 export function StudioFullClient({
   viewerId,
   audience = 'kids',
+  creationSource,
   challenge = null,
   tier,
   showExamples = false,
@@ -92,6 +97,8 @@ export function StudioFullClient({
   embeddedInArquipelago = false,
 }: {
   viewerId: string | null
+  /** Virada, lote V6: onde as criações moram, pela leitura de acesso da página (o servidor decide). */
+  creationSource?: ServerCreationSource
   audience?: 'adult' | 'kids'
   /**
    * DESAFIO do mês (game jam) — presente SÓ quando a criança possui Clube +
@@ -316,6 +323,7 @@ export function StudioFullClient({
     update: updateTaskProgress,
   } = usePensaMissionHandoff(taskId, 'studio', viewerId)
 
+  const source = creationSourceFromServer(creationSource)
   const loadStudio = useCallback(
     async (isCurrent?: () => boolean) => {
       setMod(null)
@@ -345,6 +353,7 @@ export function StudioFullClient({
           const nextCloud = createStudioCloudTransport({
             viewerId,
             idleMs: 10_000,
+            source,
           })
           const sync = createStudioCloudSync({
             studio: m,
@@ -383,7 +392,7 @@ export function StudioFullClient({
         setLoadError(true)
       }
     },
-    [viewerId, localNamespace],
+    [viewerId, localNamespace, source],
   )
 
   useEffect(() => {

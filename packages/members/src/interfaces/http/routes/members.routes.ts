@@ -77,6 +77,7 @@ import { NativeOwnGamificationUnavailableError } from '../../../domain/gamificat
 import { LEGACY_ADULT_SUFFIX } from '../../../domain/journey-unification/course-equivalence'
 import { LearningIdentityUnavailableError } from '../../../domain/learning/learning-identity.errors'
 import { ParentAuthorityUnavailableError } from '../../../domain/parent-controls/errors'
+import type { CreationSourceModeReader } from '../../../domain/ports/creation-source-mode.port'
 import type { RoomState } from '../../../domain/room/room-catalog'
 import type { LearningCourseExecution } from '../../../learning-course-execution.composition'
 import {
@@ -149,8 +150,14 @@ import {
 } from '../learning-execution-request'
 import { ownPersonaActor } from '../own-persona-actor'
 import { resolveParentActor as parentActor } from '../parent-actor'
+import { withCreationSource } from './creations.routes'
 
 export interface MembersRoutesDeps {
+  /**
+   * Virada, lote V6: a fonte global das criações. A resposta de `/members/access` (a leitura que
+   * toda página de ferramenta faz) leva `creationSource` fora do `legacy`; em `legacy`, a de sempre.
+   */
+  creationSource?: CreationSourceModeReader
   /**
    * Jornada única (J7): a cópia antiga `-adulto` que mudou para o canônico depois da conversão do
    * histórico. Ausente (testes antigos), nada muda.
@@ -484,55 +491,59 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       // JWT p/ o app do aluno consumir num Server Component.
       .get(
         '/access',
-        async ({ headers, query }) => {
-          // TODA ref pedida volta no mapa: as de formato inválido (que não vão à query)
-          // recebem `false` EXPLÍCITO — em vez de sumir e o chamador não distinguir
-          // "sem acesso" de "ref descartada".
-          const requested = splitRequestedRefs(query.refs)
-          // Passe livre da equipe (mesma régua dos cursos): superadmin/admin/staff acessam
-          // TODO produto vendável (ex.: o Estúdio Completo) sem matrícula — testar/verificar
-          // o Kids como um aluno comprador. O `x-auth-user-role` é confiável (gateway).
-          if (isPrivilegedActor(headers)) {
-            const access: Record<string, boolean> = {}
-            for (const ref of requested) access[ref] = true
-            return { access }
-          }
-          const valid = parseAccessRefs(query.refs)
-          const audience = query.audience ?? 'kids'
-          const result = await deps.accessCheck.execute(
-            resolveAccountId(headers),
-            valid.map((ref) => creativeToolAccessRef(ref, audience)),
-            audience === 'kids' && headers['x-auth-kids-context'] === 'student'
-              ? resolveUserId(headers)
-              : undefined,
-          )
-          const validSet = new Set(valid)
-          const access: Record<string, boolean> = {}
-          // ⚠️ A chave-mestra (`all_courses`/`all_kids_courses`) é SÓ para CURSOS (decisão
-          // do usuário). Esta rota gateia PRODUTOS NÃO-CURSO vendidos à parte (Estúdio,
-          // e refs de comunidade), que exigem o PRÓPRIO acesso (`community`/matrícula
-          // específica) — por isso NÃO aplicamos a chave-mestra aqui. (O acesso a curso
-          // continua honrando a chave-mestra, mas pelo caminho do curso, não por esta rota.)
-          for (const ref of requested) {
-            access[ref] =
-              validSet.has(ref) &&
-              (result.grants.includes(creativeToolAccessRef(ref, audience)) ||
-                result.communities.includes(creativeToolAccessRef(ref, audience)))
-          }
-          // P1-03: sombra só na sessão da própria criança, depois de decidida a resposta antiga.
-          if (
-            audience === 'kids' &&
-            headers['x-auth-kids-context'] === 'student' &&
-            headers['x-auth-impersonator-id'] === undefined
-          ) {
-            try {
-              deps.accessShadow?.observeTools(resolveUserId(headers), access)
-            } catch {
-              // A sombra nunca muda a resposta antiga (identidade incompleta só não é observada).
-            }
-          }
-          return { access }
-        },
+        async ({ headers, query }) =>
+          withCreationSource(
+            deps.creationSource,
+            (async (): Promise<{ access: Record<string, boolean> }> => {
+              // TODA ref pedida volta no mapa: as de formato inválido (que não vão à query)
+              // recebem `false` EXPLÍCITO — em vez de sumir e o chamador não distinguir
+              // "sem acesso" de "ref descartada".
+              const requested = splitRequestedRefs(query.refs)
+              // Passe livre da equipe (mesma régua dos cursos): superadmin/admin/staff acessam
+              // TODO produto vendável (ex.: o Estúdio Completo) sem matrícula — testar/verificar
+              // o Kids como um aluno comprador. O `x-auth-user-role` é confiável (gateway).
+              if (isPrivilegedActor(headers)) {
+                const access: Record<string, boolean> = {}
+                for (const ref of requested) access[ref] = true
+                return { access }
+              }
+              const valid = parseAccessRefs(query.refs)
+              const audience = query.audience ?? 'kids'
+              const result = await deps.accessCheck.execute(
+                resolveAccountId(headers),
+                valid.map((ref) => creativeToolAccessRef(ref, audience)),
+                audience === 'kids' && headers['x-auth-kids-context'] === 'student'
+                  ? resolveUserId(headers)
+                  : undefined,
+              )
+              const validSet = new Set(valid)
+              const access: Record<string, boolean> = {}
+              // ⚠️ A chave-mestra (`all_courses`/`all_kids_courses`) é SÓ para CURSOS (decisão
+              // do usuário). Esta rota gateia PRODUTOS NÃO-CURSO vendidos à parte (Estúdio,
+              // e refs de comunidade), que exigem o PRÓPRIO acesso (`community`/matrícula
+              // específica) — por isso NÃO aplicamos a chave-mestra aqui. (O acesso a curso
+              // continua honrando a chave-mestra, mas pelo caminho do curso, não por esta rota.)
+              for (const ref of requested) {
+                access[ref] =
+                  validSet.has(ref) &&
+                  (result.grants.includes(creativeToolAccessRef(ref, audience)) ||
+                    result.communities.includes(creativeToolAccessRef(ref, audience)))
+              }
+              // P1-03: sombra só na sessão da própria criança, depois de decidida a resposta antiga.
+              if (
+                audience === 'kids' &&
+                headers['x-auth-kids-context'] === 'student' &&
+                headers['x-auth-impersonator-id'] === undefined
+              ) {
+                try {
+                  deps.accessShadow?.observeTools(resolveUserId(headers), access)
+                } catch {
+                  // A sombra nunca muda a resposta antiga (identidade incompleta só não é observada).
+                }
+              }
+              return { access }
+            })(),
+          ),
         { query: AccessQuery },
       )
       // Teto de PERFIS (kids) da CONTA — o app dos pais usa p/ travar o botão

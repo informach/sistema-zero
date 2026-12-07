@@ -33,6 +33,7 @@ export default async function StudioPage({
     <StudioFullClient
       key={state.session.id}
       audience="adult"
+      creationSource={state.creationSource}
       {...services}
       viewerId={state.session.id}
       tier={state.tier}

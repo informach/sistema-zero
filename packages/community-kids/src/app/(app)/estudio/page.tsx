@@ -106,6 +106,8 @@ export default async function EstudioPage({
       initialProjectId={projeto ?? null}
       pintaOwned={pintaOwned}
       moldaOwned={moldaOwned}
+      // Virada, lote V6: onde as criações moram (a leitura de acesso diz só fora do legacy).
+      creationSource={res.body?.creationSource}
     />
   )
 }

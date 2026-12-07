@@ -21,6 +21,7 @@ export default async function PintaPage() {
       audience="adult"
       viewerId={state.session.id}
       studioAvailable={state.studioAvailable}
+      creationSource={state.creationSource}
     />
   )
 }

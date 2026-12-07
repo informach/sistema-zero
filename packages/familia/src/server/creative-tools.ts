@@ -32,6 +32,8 @@ export const getCreativeToolsState = cache(async () => {
     kind: 'ready' as const,
     session,
     access: access.body.access,
+    // Virada, lote V6: onde as criações moram (a leitura de acesso diz só fora do legacy).
+    creationSource: access.body.creationSource,
     journey: progress.body.journey,
     tier,
     showPythonCreation: canShowPythonCreation(session.role, unlocks.body.blocks),

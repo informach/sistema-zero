@@ -66,6 +66,8 @@ export default async function PintaPage() {
       viewerId={session?.id ?? null}
       studioAvailable={studioAvailable}
       narrationEnabled={Boolean(getEnv().ELEVENLABS_API_KEY)}
+      // Virada, lote V6: onde as criações moram (a leitura de acesso diz só fora do legacy).
+      creationSource={res.body?.creationSource}
     />
   )
 }

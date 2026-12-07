@@ -2021,6 +2021,8 @@ export async function createApplication(env: Env): Promise<Application> {
     accountDeletionFence: userDataPurgeRepository,
     readiness,
     members: {
+      // Virada, lote V6: a leitura de acesso das páginas de ferramenta diz a fonte fora do `legacy`.
+      creationSource: new DrizzleCreationSourceGateReader(db),
       // Jornada única (J7): a cópia `-adulto` leva ao canônico depois da conversão do histórico.
       journeyCopies: new DrizzleCourseEquivalenceRepository(db),
       schoolLearningRequest,

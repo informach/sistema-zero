@@ -1152,6 +1152,7 @@ export function buildApp(
     coursePromotion: opts.coursePromotion,
     coursePromotionSource: opts.coursePromotionSource,
     members: {
+      ...(opts.creationSource ? { creationSource: opts.creationSource } : {}),
       journeyCopies: opts.journeyCopies,
       learnerSubject,
       schoolLearningRequest: opts.schoolLearningRequest,

@@ -76,6 +76,8 @@ export default async function MoldaPage() {
       cenariosAvailable={cenarios?.status === 200 && cenarios.body?.aberto === true}
       toolAccess={toolAccess ?? null}
       narrationEnabled={Boolean(getEnv().ELEVENLABS_API_KEY)}
+      // Virada, lote V6: onde as criações moram (a leitura de acesso diz só fora do legacy).
+      creationSource={res.body?.creationSource}
     />
   )
 }

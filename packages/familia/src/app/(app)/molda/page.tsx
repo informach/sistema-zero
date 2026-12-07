@@ -29,6 +29,7 @@ export default async function MoldaPage() {
       studioAvailable={state.studioAvailable}
       cenariosAvailable={cenarios?.status === 200 && cenarios.body?.aberto === true}
       toolAccess={adultMoldaToolAccess(state.journey)}
+      creationSource={state.creationSource}
     />
   )
 }

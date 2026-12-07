@@ -43,6 +43,8 @@ import {
  * `sz:creations-synced:*` seguem as mesmas: a importação da V4 mantém o id, o item e a revisão.
  */
 export type CreationSource = 'legacy' | 'migrating' | 'canonical'
+/** O valor que o servidor manda fora do `legacy` (a leitura de acesso, a lista e a baixa V1). */
+export type ServerCreationSource = 'migrating' | 'canonical_subject'
 
 /** O valor que o servidor manda (`canonical_subject`, `migrating` ou nada) como fonte do cliente. */
 export function creationSourceFromServer(value: unknown): CreationSource {
