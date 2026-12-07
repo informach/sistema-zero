@@ -1,5 +1,14 @@
 # CLAUDE.md — @sistemazero/core
 
+## A Cena Viva saiu das extensões em construção (C7b-a, 07/12/2026)
+
+- `studio/unreleased-extensions.ts`: só o Multiplayer na lista. Com a trava da voz gravada
+  (`studio/recorded-voice.ts`) no lugar, o projeto da Cena Viva vai ao Mural e ao mural da escola,
+  é remixado e vira modelo de aula. A paridade com o `catalogVisibility: 'unlisted'` do Estúdio
+  (`unreleasedParity.test.ts`) tirou o `unlisted` dela junto.
+- Mexer em `studio/` muda o `validation-profile.json` do studio-runtime (regenerado com o Bun 1.3.11).
+
+
 ## A voz gravada da criança nunca fica pública (proteção do menor, 07/12/2026)
 
 - `studio/recorded-voice.ts` (função pura, molde de `unreleased-extensions`):

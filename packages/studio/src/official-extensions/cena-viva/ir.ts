@@ -109,6 +109,8 @@ export function cenaStatementSchemas(statement: z.ZodType<JSStatement>) {
       .int()
       .min(0)
       .max(CENA_ROWS - 1),
+    // Quem entrou sozinho (um bloco o citou): sem isto no esquema, o `z.object` apagava a marca.
+    auto: z.literal(true).optional(),
   })
   const stage = z.object({
     palco: z.enum(['2d', '3d']),

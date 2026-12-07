@@ -845,6 +845,8 @@ export function StudioFullClient({
                   pythonCreation={pythonCreationVisible ? freeOptions.creation : undefined}
                   pythonDiscovery={pythonCreationVisible ? freeOptions : undefined}
                   initialExtensions={tier.initialExtensions}
+                  // Faísca e Explorador: o "Novo projeto" escolhe o palco da Cena Viva (C7b-a).
+                  cenaVivaCreation={tier.cenaViva}
                   allowedExtensions={tier.allowedExtensions}
                   showExamples={showExamples}
                   exampleFilesBaseUrl={exampleFilesBaseUrl}

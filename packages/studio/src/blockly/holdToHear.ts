@@ -1,4 +1,5 @@
 import * as Blockly from 'blockly/core'
+import { speak, speechAvailable } from '../core/deviceSpeech'
 
 /**
  * "Segurar para ouvir" (faixa Faísca): segurar um bloco, na bancada ou na gaveta aberta, ou uma
@@ -20,44 +21,6 @@ export interface HoldToHearOptions {
 const HOLD_MS = 600
 /** Quanto o dedo pode tremer sem virar arrastar (o `dragRadius` do Blockly é 5). */
 const SLOP_PX = 10
-
-export function speechAvailable(): boolean {
-  return (
-    typeof window !== 'undefined' &&
-    'speechSynthesis' in window &&
-    typeof window.SpeechSynthesisUtterance === 'function'
-  )
-}
-
-function localPortugueseVoice(): SpeechSynthesisVoice | null {
-  try {
-    const voices = window.speechSynthesis.getVoices()
-    return (
-      voices.find((v) => v.localService && v.lang.toLowerCase() === 'pt-br') ??
-      voices.find((v) => v.localService && v.lang.toLowerCase().startsWith('pt')) ??
-      null
-    )
-  } catch {
-    return null
-  }
-}
-
-export function speak(text: string): void {
-  if (!speechAvailable() || !text) return
-  try {
-    window.speechSynthesis.cancel()
-    const utterance = new window.SpeechSynthesisUtterance(text)
-    utterance.lang = 'pt-BR'
-    utterance.rate = 0.95
-    // A voz do próprio aparelho, quando houver: a fala leva o nome dos desenhos da criança, e a voz
-    // padrão do navegador pode ser um serviço remoto.
-    const voice = localPortugueseVoice()
-    if (voice) utterance.voice = voice
-    window.speechSynthesis.speak(utterance)
-  } catch {
-    // Sem voz no aparelho: segurar não faz nada, e o resto do editor segue.
-  }
-}
 
 /** O texto de quem está sob o dedo: um bloco (pelo `data-id`) ou uma gaveta da paleta. */
 export function holdTarget(

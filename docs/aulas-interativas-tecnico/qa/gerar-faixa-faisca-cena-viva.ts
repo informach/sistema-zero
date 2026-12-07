@@ -10,10 +10,12 @@ import { resolve } from 'node:path'
 import { PASTA_CURSOS } from './caminhos'
 import {
   APP_DA_FAIXA,
+  ARQUIVO_DA_TRILHA,
   CURSOS,
   manifestoDoCurso,
   modulosDoCurso,
   readmeDoCurso,
+  trilhaDaFaixa,
 } from './faixa-faisca-cena-viva'
 import { formatarJson } from './formatar-json'
 import { gravarArquivo } from './gravar-arquivo'
@@ -31,7 +33,13 @@ export function arquivosDoCurso(curso: (typeof CURSOS)[number]): Record<string, 
   }
 }
 
+/** O arquivo da trilha, na pasta da faixa (`scripts/cursos/trilha-por-faixa.ts --trilha`). */
+export function arquivoDaTrilha(): string {
+  return formatarJson(trilhaDaFaixa())
+}
+
 if (import.meta.main) {
+  gravarArquivo(resolve(PASTA_CURSOS, APP_DA_FAIXA, ARQUIVO_DA_TRILHA), arquivoDaTrilha())
   for (const curso of CURSOS) {
     const pasta = resolve(PASTA_CURSOS, APP_DA_FAIXA, curso.slug)
     mkdirSync(pasta, { recursive: true })
@@ -39,6 +47,6 @@ if (import.meta.main) {
       gravarArquivo(resolve(pasta, nome), texto)
   }
   console.log(
-    `${CURSOS.length} cursos da faixa Faísca gravados em docs/aulas-interativas/${APP_DA_FAIXA}.`,
+    `${CURSOS.length} cursos da faixa Faísca e a trilha gravados em docs/aulas-interativas/${APP_DA_FAIXA}.`,
   )
 }

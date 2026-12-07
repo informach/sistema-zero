@@ -18,5 +18,6 @@
 ## Notas de produção
 
 - Trilha Criação de Jogos · Faísca, item 4 (proposta Cena Viva de 06/12/2026). Referência: EI03CO04, EI03CO05, EF01CO03. Como observar (do guia): Mostra onde um caminho falha.
+- Faixa e marcações (painel do curso no Admin, ou `bun scripts/cursos/trilha-por-faixa.ts marcar`): faixa Faísca, área Criação de Jogos, BNCC EI03CO04, EI03CO05, EF01CO03, competências: Persistir diante do erro, Rever uma decisão.
 - Extensão inicial: Cena Viva, palco 2D. A aula usa o editor no jeito da faixa Faísca (a plataforma liga, C7b).
 - Gerado por `docs/aulas-interativas-tecnico/qa/gerar-faixa-faisca-cena-viva.ts`; não editar os arquivos gerados à mão.

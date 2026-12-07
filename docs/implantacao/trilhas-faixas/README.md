@@ -461,6 +461,16 @@ fast-forward, sem push.
      aberto aqui.". A chave `recordedVoices` dos pais liga o gravador no Kids (Estúdio livre, Pro,
      Arquipélago e aula). Detalhes no README da Cena Viva.
   3. A Faísca só no modo Blocos: a Ponte perde o `auto` das casas.
+  - **C7b-a feito (07/12):** Faísca e Explorador (faixa efetiva) começam na Cena Viva quando ela
+    está liberada pelos blocos dos cursos (`studioTierFromTools`: `initialExtensions` e `cenaViva`),
+    a Faísca abre o projeto da Cena Viva no editor dela só em Blocos (Estúdio livre e aula), o
+    Explorador ganha as palavras, o "Novo projeto" escolhe "No palco" ou "Na mesa 3D" pela figura e
+    a Cena Viva saiu das extensões em construção (studio-runtime, members, hub e apps sobem antes).
+    Falta o C7b-b (itens 1, 3 e 4). Detalhes no README da Cena Viva.
+  - **C7b-b feito (07/12):** marcações e ordem dos 7 cursos em `faixa-faisca/trilha.json`
+    (gerador), aplicadas por `scripts/cursos/trilha-por-faixa.ts` (marcar, trilha) em cada
+    ambiente; o código da Cena Viva guarda o `auto`; `check-models-ready` espera a mesa 3D (perfil
+    de validação novo). Detalhes no README da Cena Viva.
   4. `check-models-ready` das peças do Molda na mesa 3D antes de rodar.
   5. Teste num tablet de verdade (fica com a equipe; aqui, o que der em navegador).
   6. Com a equipe: vídeos, narração, PDFs, experiências e o quiz sem leitura dos 7 cursos.

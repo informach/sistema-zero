@@ -71,6 +71,7 @@ const {
   PROJECT_THUMB_UPDATED_EVENT,
   deleteProject,
   writeProjectThumb,
+  loadProjectById,
 } = await import('../../state/persistence')
 
 afterEach(() => {
@@ -497,5 +498,72 @@ describe('ProjectList — seções do host (15/10/2026)', () => {
       expect(cardNames()).toHaveLength(4)
     })
     expect(screen.queryByRole('region', { name: 'Jogos dos seus planos' })).toBeNull()
+  })
+})
+
+describe('ProjectList — a nova criação da Cena Viva (Faísca e Explorador, C7b-a)', () => {
+  const question = 'Onde vai ser o seu jogo?'
+
+  it('Faísca: "Novo projeto" escolhe o palco pela figura e o jogo nasce na mesa 3D', async () => {
+    const opened: string[] = []
+    const authorized: string[] = []
+    render(
+      <ProjectList
+        onOpenProject={(id) => opened.push(id)}
+        theme="light"
+        cenaVivaCreation="faisca"
+        initialExtensions={['cena-viva']}
+        allowedExtensions={['cena-viva']}
+        authorizeJavaScript={async (kind) => {
+          authorized.push(kind)
+        }}
+      />,
+    )
+    fireEvent.click(screen.getByRole('button', { name: '+ Novo projeto' }))
+    const dialog = await screen.findByRole('dialog', { name: question })
+    // Sem campo de nome nem escolha de linguagem: só os dois palcos (e nada de "Outro jogo").
+    expect(within(dialog).queryByRole('textbox')).toBeNull()
+    expect(within(dialog).getByRole('button', { name: 'No palco' })).toBeTruthy()
+    expect(within(dialog).queryByRole('button', { name: /Outro jogo/ })).toBeNull()
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Na mesa 3D' }))
+    await waitFor(() => expect(opened).toHaveLength(1))
+    expect(authorized).toEqual(['classic'])
+    expect(screen.queryByRole('dialog')).toBeNull()
+    const saved = (await loadProjectById(opened[0] as string)) as {
+      installedExtensions?: { id: string }[]
+      blocksState?: { szCenaViva?: { palco?: string } }
+    } | null
+    expect(saved?.installedExtensions?.map((extension) => extension.id)).toEqual(['cena-viva'])
+    expect(saved?.blocksState?.szCenaViva?.palco).toBe('3d')
+  })
+
+  it('Explorador: o palco 2D ou "Outro jogo", que abre a janela de sempre', async () => {
+    render(
+      <ProjectList
+        onOpenProject={() => {}}
+        theme="light"
+        cenaVivaCreation="explorador"
+        allowedExtensions={['cena-viva', 'game-2d']}
+      />,
+    )
+    fireEvent.click(screen.getByRole('button', { name: '+ Novo projeto' }))
+    const dialog = await screen.findByRole('dialog', { name: question })
+    expect(within(dialog).getByText('O jogo acontece numa cena, como um desenho.')).toBeTruthy()
+    fireEvent.click(within(dialog).getByRole('button', { name: /^Outro jogo/ }))
+    expect(await screen.findByRole('dialog', { name: t('projects.newModal.title') })).toBeTruthy()
+    expect(screen.queryByRole('dialog', { name: question })).toBeNull()
+  })
+
+  it('sem a Cena Viva liberada, "Novo projeto" é a janela de sempre', async () => {
+    render(
+      <ProjectList
+        onOpenProject={() => {}}
+        theme="light"
+        cenaVivaCreation="faisca"
+        allowedExtensions={['game-2d']}
+      />,
+    )
+    fireEvent.click(screen.getByRole('button', { name: '+ Novo projeto' }))
+    expect(await screen.findByRole('dialog', { name: t('projects.newModal.title') })).toBeTruthy()
   })
 })

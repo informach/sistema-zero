@@ -1,5 +1,18 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## A Cena Viva na faixa: Faísca e Explorador (C7b-a, 07/12/2026)
+
+- **Estúdio livre:** nada novo na página; o tier do member-shell (`studioTierFromTools`) já traz
+  `cenaViva` e `initialExtensions: ['cena-viva']` para a Faísca e a Explorador com os blocos da Cena
+  Viva (vêm dos cursos da trilha). O "Novo projeto" da lista abre a escolha do palco (o palco 2D ou
+  "Na mesa 3D", pela figura, com "Ouvir"); a Faísca abre o projeto da Cena Viva no jeito dela.
+  O "Nova criação" do Criar continua levando ao `/estudio`.
+- **Aula:** a página (`cursos/[slug]/aulas/[lessonId]/page.tsx`) passa `cenaViva` pela faixa efetiva
+  das ferramentas (`learnerToolsForSession(...).band`); o `LessonPlayer` a põe no contexto do
+  player. Testes: `tests/recorded-speech.test.ts` (o fixture da página, em processo à parte) e
+  `tests/studio-full-editor.test.tsx` (as props que o host entrega ao editor).
+
+
 ## O ranking pelo padrão da idade (proteção do menor, 07/12/2026)
 
 - `rankingShownFor` (`lib/gamification-label.ts`): a escolha dos pais; sem ela, o `rankingDefault`

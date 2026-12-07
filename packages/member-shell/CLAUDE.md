@@ -1,5 +1,29 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## A Cena Viva na faixa: Faísca e Explorador (C7b-a, 07/12/2026)
+
+- **Regra** (`lib/cena-viva-band.ts`, leve, serve a servidor e cliente): `cenaVivaModeForBand(band)`
+  dá `faisca` ou `explorador` (faixa efetiva; nas outras e sem faixa, `null`).
+  `cenaVivaEditorSetup(mode, project)` diz como o editor abre: o jeito da Faísca
+  (`features.faisca`, só Blocos: `blocksOnly`) SÓ num projeto que declara a Cena Viva; as palavras
+  do Explorador (`features.blockWords`) sempre na faixa (só os blocos com figura as mostram).
+- **Tier** (`studioTierFromTools`): com a Cena Viva em `allowedExtensions` (pelos blocos dela, a
+  regra de sempre: a lista de blocos decide a extensão) e a faixa Faísca ou Explorador,
+  `initialExtensions: ['cena-viva']` e `cenaViva` (opcional no `StudioTier`). Os modos do tier não
+  mudam: o "só Blocos" vale no editor do projeto da Cena Viva (nada liberado é retirado dos outros
+  projetos). Construtor em diante: a Cena Viva fica na loja para quem ganhou os blocos, nunca
+  inicial.
+- **Estúdio livre** (`studio-full-editor.tsx`): `features.faisca`/`blockWords` e
+  `allowedModes: ['blocks']` pelo `cenaVivaEditorSetup`. O passeio de primeiros passos segue ligado
+  pelo host; o Estúdio o desliga sozinho no jeito da Faísca. `studio-full-client.tsx` passa
+  `cenaVivaCreation={tier.cenaViva}` à lista: o "Novo projeto" escolhe o palco (o Estúdio cria).
+- **Aula** (`studio-block.tsx`): `LessonPlayerContextValue.cenaViva` (só o Kids passa) e a mesma
+  regra sobre o projeto aberto (`seed`). Testes: `tests/cena-viva-band.test.ts` e
+  `tests/studio-unlocks.test.ts`.
+- A Cena Viva saiu de `STUDIO_UNRELEASED_EXTENSION_IDS` (core): as recusas por extensão em
+  construção não valem mais para ela; a trava da voz gravada continua (ver abaixo).
+
+
 ## `rankingDefault` no `/gamification/me` (proteção do menor, 07/12/2026)
 
 - `GamificationMeView.rankingDefault` (só no Kids): o padrão do ranking pela faixa da IDADE, pronto

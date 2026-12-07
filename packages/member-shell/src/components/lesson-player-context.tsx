@@ -90,6 +90,12 @@ export interface LessonPlayerContextValue {
    */
   recordedSpeech?: boolean
   /**
+   * A Cena Viva da faixa no Estúdio da aula (C7b-a): `faisca` abre uma aula da Cena Viva no jeito
+   * de quem ainda não lê (só Blocos), `explorador` mostra as palavras ao lado das figuras. Só o Kids
+   * passa, pela faixa efetiva da criança; ausente = o editor de sempre (o adulto, o Admin, a escola).
+   */
+  cenaViva?: import('../lib/cena-viva-band').StudioCenaVivaMode
+  /**
    * Os murais em que a criança publica (Famílias e Escolas, lote 17): o Compartilhar do bloco
    * Estúdio da aula mostra "Onde publicar" com dois ou mais. Só o player do Kids passa; sem ela, o
    * diálogo e o pedido são os de antes (o adulto, o Admin, a oficina ao vivo).

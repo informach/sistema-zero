@@ -7,6 +7,8 @@ import { DEFAULT_PARENT_CONTROLS } from '@sistemazero/core/parent-controls'
  */
 let recordedVoices: boolean | undefined = true
 let support = false
+/** A faixa efetiva das ferramentas (`tools` do `/gamification/me`); `undefined` = sem o campo. */
+let band: string | null | undefined
 mock.module('server-only', () => ({}))
 mock.module('next/navigation', () => ({
   notFound: () => {
@@ -38,6 +40,9 @@ mock.module('@/server/members', () => ({
         recordedVoices === undefined
           ? {}
           : { ...DEFAULT_PARENT_CONTROLS, recordedVoices: recordedVoices },
+      ...(band === undefined
+        ? {}
+        : { tools: { band, capabilities: ['studio'], upcoming: [], catalog: 'earned' } }),
     },
   }),
 }))
@@ -60,11 +65,15 @@ mock.module('@sistemazero/member-shell/server/voice-transcribe', () => ({
 }))
 const lessonPage = (await import('../../src/app/(app)/cursos/[slug]/aulas/[lessonId]/page')).default
 
-async function recordedSpeech(): Promise<unknown> {
+async function playerProps(): Promise<{ recordedSpeech?: unknown; cenaViva?: unknown }> {
   const element = (await lessonPage({
     params: Promise.resolve({ slug: 'curso', lessonId: 'aula' }),
-  })) as { props: { recordedSpeech?: unknown } }
-  return element.props.recordedSpeech
+  })) as { props: { recordedSpeech?: unknown; cenaViva?: unknown } }
+  return element.props
+}
+
+async function recordedSpeech(): Promise<unknown> {
+  return (await playerProps()).recordedSpeech
 }
 
 test('a página da aula liga o gravador só com a chave dos pais, nunca na sessão de suporte', async () => {
@@ -78,4 +87,18 @@ test('a página da aula liga o gravador só com a chave dos pais, nunca na sess�
   support = true
   expect(await recordedSpeech()).toBe(false)
   support = false
+})
+
+test('a página da aula repassa a Cena Viva da faixa efetiva: Faísca e Explorador (C7b-a)', async () => {
+  for (const [value, expected] of [
+    ['faisca', 'faisca'],
+    ['explorador', 'explorador'],
+    ['construtor', undefined],
+    [null, undefined],
+    [undefined, undefined],
+  ] as const) {
+    band = value
+    expect((await playerProps()).cenaViva).toBe(expected)
+  }
+  band = undefined
 })

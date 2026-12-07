@@ -1,0 +1,61 @@
+{
+  "versao": 1,
+  "publico": "kids",
+  "faixa": "faisca",
+  "area": "criacao-de-jogos",
+  "nome": "Criação de Jogos · Faísca",
+  "objetivo": "Criar os primeiros jogos com blocos de figura, sem precisar ler: o personagem anda, reage ao toque, repete, acende a luz e junta estrelas, no palco e na mesa 3D.",
+  "metas": [
+    "Fazer o personagem andar e pular",
+    "Fazer o personagem reagir ao toque",
+    "Levar o personagem até a estrela",
+    "Repetir passos e criar um padrão",
+    "Acender e apagar a luz da cena",
+    "Juntar três estrelas e terminar o jogo",
+    "Montar o mesmo jogo na mesa 3D"
+  ],
+  "cursos": [
+    {
+      "slug": "oi-gato",
+      "titulo": "Oi, Gato!",
+      "bncc": ["EI03CO02", "EF01CO02"],
+      "competencias": ["rever-uma-decisao"]
+    },
+    {
+      "slug": "toca-que-eu-pulo",
+      "titulo": "Toca que eu pulo",
+      "bncc": ["EI03CO08", "EI03CO09"],
+      "competencias": ["reconhecer-o-que-sente"]
+    },
+    {
+      "slug": "o-caminho-da-estrela",
+      "titulo": "O caminho da estrela",
+      "bncc": ["EI03CO04", "EI03CO05", "EF01CO03"],
+      "competencias": ["persistir-diante-do-erro", "rever-uma-decisao"]
+    },
+    {
+      "slug": "de-novo-de-novo",
+      "titulo": "De novo, de novo!",
+      "bncc": ["EI03CO01"],
+      "competencias": ["persistir-diante-do-erro"]
+    },
+    {
+      "slug": "acende-e-apaga",
+      "titulo": "Acende e apaga",
+      "bncc": ["EI03CO06", "EI03CO07"],
+      "competencias": ["rever-uma-decisao"]
+    },
+    {
+      "slug": "pega-tres-estrelas",
+      "titulo": "Pega três estrelas!",
+      "bncc": ["EI03CO04", "EI03ET07"],
+      "competencias": ["esperar-a-vez", "persistir-diante-do-erro"]
+    },
+    {
+      "slug": "meu-jogo-na-mesa-3d",
+      "titulo": "Meu jogo na mesa 3D",
+      "bncc": ["EI03CO04", "EF01MA12"],
+      "competencias": ["rever-uma-decisao"]
+    }
+  ]
+}

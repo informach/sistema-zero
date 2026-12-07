@@ -25,6 +25,7 @@ import { HostBackLink } from '../components/layout/HostBackLink'
 import { HostMenuButton } from '../components/layout/HostMenuButton'
 import { HOST_STATUS_ICON } from '../components/layout/hostStatusIcons'
 import { ThemeToggle } from '../components/layout/ThemeToggle'
+import type { CenaVivaCreationMode } from '../components/projects/CenaVivaStartDialog'
 import { ImportButton, type ImportButtonHandle } from '../components/projects/ImportButton'
 import type {
   NewProjectCreateOptions,
@@ -71,6 +72,14 @@ const LazyNewProjectModal = lazy(async () => {
   return { default: module.NewProjectModal }
 })
 
+const LazyCenaVivaStartDialog = lazy(async () => {
+  const module = await import('../components/projects/CenaVivaStartDialog')
+  return { default: module.CenaVivaStartDialog }
+})
+
+/** A extensão da nova criação das faixas Faísca e Explorador. */
+const CENA_VIVA_EXTENSION_ID = 'cena-viva'
+
 export interface ProjectListProps {
   /** Chamado quando um projeto deve abrir no editor (criado, importado ou clicado). */
   onOpenProject: (projectId: string) => void
@@ -92,6 +101,13 @@ export interface ProjectListProps {
   }
   /** Extensões instaladas automaticamente num projeto básico novo. */
   initialExtensions?: readonly string[]
+  /**
+   * A nova criação da Cena Viva (C7b-a), decidida pelo host para as faixas Faísca e Explorador:
+   * "Novo projeto" abre a escolha entre o palco 2D e a mesa 3D, pela figura (com "Ouvir"), e o
+   * jogo nasce em Blocos com a Cena Viva. `explorador` mostra também "Outro jogo" (a janela de
+   * sempre). Só vale com a Cena Viva em `allowedExtensions` e o JavaScript liberado.
+   */
+  cenaVivaCreation?: CenaVivaCreationMode
   /** Extensões que a jornada permite; usadas também pelo aviso de importação. */
   allowedExtensions?: readonly string[]
   /**
@@ -190,6 +206,7 @@ export function ProjectList({
   pythonCreation,
   pythonDiscovery,
   initialExtensions,
+  cenaVivaCreation,
   allowedExtensions,
   theme: themeProp,
   showExamples = false,
@@ -205,6 +222,16 @@ export function ProjectList({
   // Linguagem (redesenho de 11/2026): "Meus jogos" junta JavaScript e Python.
   const [languageFilter, setLanguageFilter] = useState<'all' | 'javascript' | 'python'>('all')
   const [modalOpen, setModalOpen] = useState(false)
+  const [stageChoiceOpen, setStageChoiceOpen] = useState(false)
+  const cenaVivaOffered =
+    cenaVivaCreation !== undefined &&
+    javascriptAvailable &&
+    (!allowedExtensions || allowedExtensions.includes(CENA_VIVA_EXTENSION_ID))
+  /** "Novo projeto": a escolha do palco da Cena Viva (Faísca e Explorador) ou a janela de sempre. */
+  const openCreation = () => {
+    if (cenaVivaOffered) setStageChoiceOpen(true)
+    else setModalOpen(true)
+  }
   // Vitrine de kits: aberta por padrão só no primeiro uso (lista vazia).
   const [kitsOpen, setKitsOpen] = useState(false)
   // A lista vive FORA do <Studio>, então aplica o tema por conta própria: o host
@@ -458,7 +485,8 @@ export function ProjectList({
     try {
       const { useProjectStore } = await import('../state/projectStore')
       if (!current()) return
-      const { createProject, createProProject, createPythonProject } = useProjectStore.getState()
+      const { createProject, createProjectFromIR, createProProject, createPythonProject } =
+        useProjectStore.getState()
       const environment = python ? await creationPython.current!.prepare(python) : null
       if (!python)
         await javaScriptAuthorization.current?.(
@@ -471,17 +499,27 @@ export function ProjectList({
           ? await createPythonProject(name, python.kind, environment, { isCurrent: current })
           : opts && 'templateId' in opts
             ? await createProProject(name, opts.templateId, { isCurrent: current })
-            : // O ponto de partida manda (D5: "Em branco" = nenhuma extensão); sem ele, o padrão
-              // do host de antes.
-              await createProject(
-                name,
-                opts && 'extensionIds' in opts ? opts.extensionIds : initialExtensions,
-              )
+            : opts?.kind === 'cena-viva'
+              ? // A Cena Viva já nasce com o palco escolhido nos dados do projeto.
+                await createProjectFromIR(
+                  name,
+                  (await import('../official-extensions/cena-viva/starter')).cenaVivaStarterIR(
+                    opts.palco,
+                  ),
+                  { isCurrent: current },
+                )
+              : // O ponto de partida manda (D5: "Em branco" = nenhuma extensão); sem ele, o padrão
+                // do host de antes.
+                await createProject(
+                  name,
+                  opts && 'extensionIds' in opts ? opts.extensionIds : initialExtensions,
+                )
       if (!current()) return
       // Turtle / Pygame Zero: o editor do Python instala ao abrir (precisa do ambiente).
       if (python?.startingExtensionId)
         requestPythonStartingExtension(created.id, python.startingExtensionId)
       setModalOpen(false)
+      setStageChoiceOpen(false)
       onOpenProject(created.id)
     } catch (error) {
       // Uma conclusão da tela anterior não apresenta erro nem fecha o modal da atual.
@@ -555,7 +593,7 @@ export function ProjectList({
     <button
       type="button"
       className="sz-tool-card sz-tool-card--new min-h-40"
-      onClick={() => setModalOpen(true)}
+      onClick={openCreation}
     >
       <span className="sz-tool-new-dot" aria-hidden="true">
         <IconPlus />
@@ -612,7 +650,7 @@ export function ProjectList({
                     <button
                       type="button"
                       className="sz-tool-pill sz-tool-pill--primary"
-                      onClick={() => setModalOpen(true)}
+                      onClick={openCreation}
                     >
                       + {t('projects.new')}
                     </button>
@@ -952,6 +990,30 @@ export function ProjectList({
                 (id) => !allowedExtensions || allowedExtensions.includes(id),
               )}
               defaultStartingExtensions={initialExtensions}
+            />
+          </Suspense>
+        ) : null}
+        {stageChoiceOpen && cenaVivaCreation ? (
+          <Suspense
+            fallback={
+              <p role="status" className="sr-only">
+                {t('app.loading')}
+              </p>
+            }
+          >
+            <LazyCenaVivaStartDialog
+              open
+              mode={cenaVivaCreation}
+              onClose={() => setStageChoiceOpen(false)}
+              onCreate={(palco) => handleCreate(defaultName, { kind: 'cena-viva', palco })}
+              onOther={
+                cenaVivaCreation === 'explorador'
+                  ? () => {
+                      setStageChoiceOpen(false)
+                      setModalOpen(true)
+                    }
+                  : undefined
+              }
             />
           </Suspense>
         ) : null}

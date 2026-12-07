@@ -67,7 +67,10 @@ export interface StudioFeatures {
    * só as gavetas da extensão de blocos com figura, com ícone; sem Pesquisar, Áreas do projeto,
    * Mais blocos, barra de baixo, Ponte e Zappy; encaixe mais fácil (raio 48), segurar para ouvir,
    * tocar para encaixar e o aviso para deitar o tablet. Ficam Rodar, Parar, Desfazer e
-   * Compartilhar. Default: false. ⚠️ Fixado na montagem do editor de blocos (opções do Blockly).
+   * Compartilhar. Sem o passeio de primeiros passos (é todo em texto e aponta para as Áreas e a
+   * barra de baixo, que não existem aqui). Default: false. ⚠️ Fixado na montagem do editor de
+   * blocos (opções do Blockly). A plataforma liga junto `allowedModes: ['blocks']` e só num
+   * projeto da Cena Viva (`member-shell/lib/cena-viva-band.ts`).
    */
   faisca?: boolean
   /**
@@ -217,7 +220,7 @@ export function resolveStudioConfig(
     terminal: professional ? (features?.terminal ?? true) : (features?.terminal ?? false),
     ai: ai !== false,
     professional,
-    firstStepsTour: features?.firstStepsTour ?? false,
+    firstStepsTour: (features?.firstStepsTour ?? false) && !(features?.faisca ?? false),
     projectHistory: features?.projectHistory ?? true,
     faisca: features?.faisca ?? false,
     blockWords: features?.blockWords ?? false,

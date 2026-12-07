@@ -250,3 +250,70 @@ test('o projeto aberto no Estúdio recolhe o menu e devolve a escolha ao voltar 
   fireEvent.click(screen.getByRole('button', { name: 'Voltar à galeria de teste' }))
   expect(screen.getByTestId('menu-recolhido').textContent).toBe('false')
 })
+
+/** O editor montado para um projeto (o carregado pelo adapter) com o tier da faixa. */
+async function editorPropsFor(project: Record<string, unknown>, faixa: StudioTier) {
+  lastEditorProps = undefined
+  const projectMod = {
+    ...mod,
+    createLocalPersistenceAdapter: () => ({ load: async () => project }),
+  } as unknown as EditorProps['mod']
+  const view = render(
+    <StudioFullEditor
+      mod={projectMod}
+      projectId="p1"
+      viewerId="viewer-test"
+      onExit={() => {}}
+      share={{} as StudioShareAdapter}
+      tutor={undefined}
+      theme="light"
+      tier={faixa}
+      showExamples={false}
+      professional={false}
+      taskSession={undefined}
+      pintaLibrary={undefined}
+      moldaLibrary={undefined}
+    />,
+  )
+  await waitFor(() => expect(lastEditorProps).toBeDefined())
+  const props = lastEditorProps
+  view.unmount()
+  return props
+}
+
+test('Cena Viva da faixa (C7b-a): a Faísca abre um projeto da Cena Viva no jeito dela, só em Blocos', async () => {
+  const cena = {
+    id: 'p1',
+    name: 'Meu projeto 1',
+    kind: 'classic',
+    updatedAt: 1,
+    installedExtensions: [{ id: 'cena-viva', version: '0.1.0', installedAt: 1 }],
+  }
+  const faisca = {
+    ...tier,
+    allowedModes: ['blocks', 'bridge'],
+    cenaViva: 'faisca',
+  } as unknown as StudioTier
+  const opened = await editorPropsFor(cena, faisca)
+  expect(opened?.features).toMatchObject({ faisca: true, blockWords: false, firstStepsTour: true })
+  expect(opened?.allowedModes).toEqual(['blocks'])
+  // Um jogo antigo sem a Cena Viva abre no editor de sempre, com os modos que a criança já tem.
+  const old = await editorPropsFor(
+    { id: 'p1', name: 'Nave', kind: 'classic', updatedAt: 1 },
+    faisca,
+  )
+  expect(old?.features).toMatchObject({ faisca: false, blockWords: false })
+  expect(old?.allowedModes).toEqual(['blocks', 'bridge'])
+  // O Explorador: o editor de sempre, com as palavras ao lado das figuras.
+  const explorador = await editorPropsFor(cena, {
+    ...tier,
+    cenaViva: 'explorador',
+  } as unknown as StudioTier)
+  expect(explorador?.features).toMatchObject({ faisca: false, blockWords: true })
+  expect(explorador?.allowedModes).toEqual(['blocks'])
+  // Nas outras faixas, nada muda.
+  expect((await editorPropsFor(cena, tier))?.features).toMatchObject({
+    faisca: false,
+    blockWords: false,
+  })
+})

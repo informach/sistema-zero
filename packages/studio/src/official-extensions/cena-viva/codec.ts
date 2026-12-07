@@ -22,7 +22,7 @@ import {
   validCenaCommand,
   validCenaScript,
 } from './ir'
-import { normalizeCenaStageData, resolveCenaStage } from './stage'
+import { type CenaCastMember, normalizeCenaStageData, resolveCenaStage } from './stage'
 
 /**
  * O codec da Cena Viva: o bloco vira IR, a IR vira código (`SZCenaViva.cena({…})`), o código volta
@@ -33,18 +33,24 @@ import { normalizeCenaStageData, resolveCenaStage } from './stage'
  *     SZCenaViva.cena({
  *       palco: "2d",
  *       inicio: "pronta:praia",
- *       elenco: [{ quem: "pronta:gato", coluna: 1, linha: 2 }],
+ *       elenco: [
+ *         { quem: "pronta:gato", coluna: 1, linha: 2 },
+ *         { quem: "pronta:estrela", coluna: 4, linha: 1, auto: true },
+ *       ],
  *       roteiros: [
  *         {
  *           quando: "comecar",
  *           quem: "pronta:gato",
  *           com: [],
  *           fazer: function (eu) {
- *             eu.andar("direita", 2);
+ *             eu.irAte("pronta:estrela");
  *           },
  *         },
  *       ],
  *     });
+ *
+ * `auto: true` marca quem entrou em cena sozinho, porque um bloco o citou (sem a marca, a casa é
+ * escolha da criança): a ida e volta pela Ponte preserva quem sai da cena quando sai dos blocos.
  */
 
 /** O parâmetro da função de cada programa: o personagem do chapéu. */
@@ -182,7 +188,10 @@ export function cenaStatementToCode(node: CenaStatement, tools: CenaCodeTools): 
   // A IR passou pelo esquema: o que não é comando é a cena. Um nó fora do formato é erro tipado.
   if (!isCenaScene(node)) throw new Error('Nó da Cena Viva fora do formato')
   const cast = node.stage.elenco
-    .map((m) => `${pad}    { quem: ${quote(m.quem)}, coluna: ${m.coluna}, linha: ${m.linha} },`)
+    .map(
+      (m) =>
+        `${pad}    { quem: ${quote(m.quem)}, coluna: ${m.coluna}, linha: ${m.linha}${m.auto ? ', auto: true' : ''} },`,
+    )
     .join('\n')
   const scripts = node.scripts
     .map((script) => {
@@ -293,6 +302,12 @@ function asMemberCall(node: unknown): { object: string; method: string; args: un
   return { object, method, args: call.arguments ?? [] }
 }
 
+/** `true` escrito como literal (a marca `auto` de um membro do elenco). */
+function isTrueLiteral(node: unknown): boolean {
+  const value = node as Node | null
+  return value?.type === 'BooleanLiteral' && value.value === true
+}
+
 /** Um literal simples (texto ou número inteiro) como texto; null para qualquer outra coisa. */
 function literalText(node: unknown): string | null {
   const value = node as Node | null
@@ -355,16 +370,31 @@ function readScene(args: unknown[], tools: CenaParserTools): CenaScene | null {
   const cast = arrayElements(props.get('elenco'))
   const scriptNodes = arrayElements(props.get('roteiros'))
   if (palco === null || inicio === null || !cast || !scriptNodes) return null
-  // Cada membro do elenco é exatamente { quem, coluna, linha } com literais: qualquer outra coisa
-  // (uma chave a mais, `coluna: x`, `1.5`) deixa a cena inteira como código avançado.
-  const casas: { quem: string; coluna: number; linha: number }[] = []
+  // Cada membro do elenco é exatamente { quem, coluna, linha } com literais, mais `auto: true` em
+  // quem entrou sozinho: qualquer outra coisa (uma chave a mais, `coluna: x`, `1.5`,
+  // `auto: false`) deixa a cena inteira como código avançado.
+  const casas: CenaCastMember[] = []
   for (const member of cast) {
     const fields = objectProperties(member)
     const quem = literalText(fields?.get('quem'))
     const coluna = literalText(fields?.get('coluna'))
     const linha = literalText(fields?.get('linha'))
-    if (fields?.size !== 3 || quem === null || coluna === null || linha === null) return null
-    casas.push({ quem, coluna: Number(coluna), linha: Number(linha) })
+    const autoNode = fields?.get('auto')
+    const auto = autoNode !== undefined
+    if (
+      fields?.size !== (auto ? 4 : 3) ||
+      quem === null ||
+      coluna === null ||
+      linha === null ||
+      (auto && !isTrueLiteral(autoNode))
+    )
+      return null
+    casas.push({
+      quem,
+      coluna: Number(coluna),
+      linha: Number(linha),
+      ...(auto ? { auto: true as const } : {}),
+    })
   }
   const scripts: CenaScript[] = []
   for (const scriptNode of scriptNodes) {
