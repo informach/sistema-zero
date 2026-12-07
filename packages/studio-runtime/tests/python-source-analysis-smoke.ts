@@ -75,12 +75,14 @@ for (const scenario of ['valid', 'invalid-source', 'wrong-compiler', 'tampered-b
     (['learner', 'initial', 'solution'] as const).map(async (id) => {
       const main =
         id === 'solution'
-          ? encoder.encode('ready=False\ndef local(ready): return ready\n')
+          ? encoder.encode(
+              'ready=False\ndef local(ready): return ready\nraise RuntimeError("author-code-must-not-execute")\n',
+            )
           : scenario === 'invalid-source' && id === 'learner'
             ? encoder.encode('return 1\n')
             : new Uint8Array(
                 Buffer.from(
-                  '# coding: latin-1\nação=False\ndef local(ação): return ação\n',
+                  '# coding: latin-1\nação=False\ndef local(ação): return ação\nraise RuntimeError("learner-or-author-code-must-not-execute")\n',
                   'latin1',
                 ),
               )
