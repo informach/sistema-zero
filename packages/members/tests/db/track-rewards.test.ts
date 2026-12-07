@@ -199,6 +199,16 @@ describe.skipIf(!accessRightsDatabaseUrl)('os prêmios das trilhas no Postgres',
       { sourceType: 'track_complete', sourceId: t.livre, amount: 100 },
     ])
     expect(first.xpAwarded).toBe(10 + 25 + 100)
+    // A primeira trilha completa dá a medalha e o Troféu da trilha (com a estante) no quarto; o
+    // primeiro curso concluído, o diploma.
+    expect(first.badgesUnlocked.map((badge) => badge.slug)).toContain('track-complete')
+    const room = await connection.sql<{ item_id: string }[]>`
+      select item_id from members.room_inventory where user_id = ${kid.userId} order by item_id`
+    expect(room.map((row) => row.item_id)).toEqual([
+      'estante-trofeus',
+      'trofeu-diploma',
+      'trofeu-trilha',
+    ])
     expect(first.coinsAwarded).toBe(5 + 12 + 60)
     await award(kid, finish(c.dois))
     expect((await ledger(kid.userId)).map((row) => row.sourceId).sort()).toEqual(

@@ -40,7 +40,7 @@ fast-forward, sem push.
 | T8 | Ferramentas por faixa (política, contrato `tools`, consumidores, Pinta essencial) | feito |
 | T9 | Arquipélago sem a Jornada | feito |
 | G1 | Ranking do mês e liga por faixa, chave dos pais, ranking da turma | feito |
-| G2 | Recompensas, missões, medalhas, troféus, Tema do mês | feito (falta a arte dos 2 troféus) |
+| G2 | Recompensas, missões, medalhas, troféus, Tema do mês | feito |
 | U1-U4 | Telas do Kids, do Família, da Escola e do Admin | |
 | C1-C7 | Cena Viva | |
 | F | Limpeza, revisão completa, CI e integração | |
@@ -317,9 +317,13 @@ fast-forward, sem push.
   admin). Os selos de cada trilha saem do ledger (`track_complete`) nas telas (U1).
 - "Desafio do mês" virou "Tema do mês" nas telas (Kids, Família, admin e o Compartilhar do Estúdio);
   as medalhas viraram Criador do tema e Criador de temas. Endereços e código seguem com "desafio".
-- Pendente de arte: o Troféu da trilha e o Troféu Foi além precisam de modelo 3D próprio no catálogo
-  Morada (o teste dos troféus exige um modelo distinto por troféu). As medalhas já existem; o troféu
-  entra quando o modelo chegar, com a entrada em `TROPHY_FOR_BADGE`.
+- Troféus (07/12): o Troféu da trilha (a primeira trilha completa) e o Troféu Foi além (o décimo
+  desafio), modelados com o Blender sem tela (`art/trofeus/trofeus.py`, `bpy` 5.0 num Python 3.11)
+  e com miniatura (`art/trofeus/thumb.py`). Entraram no catálogo Morada regenerado a partir do commit
+  de arte registrado (só os 2 troféus mudaram), em `TROPHY_FOR_BADGE`, nas dicas do Kids e do Família
+  e nos ícones. Correção junto: a posse no quarto lia só a lista dos troféus da migração antiga
+  (`PRESERVED_ROOM_TROPHIES`), e um troféu novo nunca viraria peça; agora vale `ROOM_TROPHY_IDS`.
+  ⚠️ Antes do deploy do cliente: subir os 4 arquivos novos aos buckets privados (`migrar.ts --r2`).
 - A escola: a aula feita no tablet já rende XP, moedas e conquistas ao perfil da escola desde o lote
   C2 (os gravadores nativos), e por isso também os prêmios de trilha. As atividades da biblioteca não
   abrem na sessão do crachá. Mostrar a gamificação no tablet é tela (U3).
