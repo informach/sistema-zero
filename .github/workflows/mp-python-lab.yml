@@ -1,0 +1,53 @@
+name: Multiplayer — laboratório do Turtle com Python real (somente QA)
+on:
+  push:
+    branches: ['qa/multiplayer-etapa4-1-*']
+jobs:
+  control:
+    name: control-${{ matrix.host }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        host: [estudio, pro]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - name: Preparar fontes Ubuntu
+        run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - name: Instalar dependências
+        run: bun install --frozen-lockfile
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Release de qualificação do Turtle com o Multiplayer (só QA)
+        run: |
+          out=$(bun packages/studio/e2e-runtime/fixtures/multiplayer-python-authoring/release.ts)
+          echo "PYTHON_PROBE_RELEASE_FILE=$(echo "$out" | jq -r .release)" >> "$GITHUB_ENV"
+          echo "PYTHON_PROBE_RELEASE_MANIFEST_SHA256=$(echo "$out" | jq -r .releaseHash)" >> "$GITHUB_ENV"
+          echo "PYTHON_PROBE_DISTRIBUTION_DIRECTORY=$(echo "$out" | jq -r .directory)" >> "$GITHUB_ENV"
+          echo "PYTHON_PROBE_DISTRIBUTION_SHA256=$(echo "$out" | jq -r .hash)" >> "$GITHUB_ENV"
+      - name: Instalar o navegador
+        working-directory: packages/studio
+        run: bunx playwright install --with-deps firefox
+      - name: Laboratório do Turtle (quatro telas, Python real)
+        working-directory: packages/studio
+        env:
+          QA_HOST: ${{ matrix.host }}
+        run: |
+          mkdir -p ../../.cache/python-multiplayer-lab-browser
+          set +e
+          bunx playwright test --config playwright.qa-python-control.config.ts --project=firefox
+          status=$?
+          echo "blockedByCOEP no log do Firefox: $(cat ../../.cache/python-multiplayer-lab-browser/moz* 2>/dev/null | grep -c blockedByCOEP)"
+          exit $status
+      - name: Preservar falhas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: control-${{ matrix.host }}
+          include-hidden-files: true
+          path: .cache/python-multiplayer-lab-browser
