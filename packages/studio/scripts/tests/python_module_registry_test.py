@@ -3,6 +3,7 @@ import hashlib
 import importlib
 import json
 import os
+import py_compile
 from pathlib import Path
 import runpy
 import sys
@@ -215,6 +216,41 @@ class ModuleRegistryTests(unittest.TestCase):
             self.assertNotIn(p.registry, sys.meta_path)
             with self.assertRaises(RuntimeError):
                 p.value(['score'])
+
+    def test_verified_bytecode_cache_keeps_module_identity_and_stock_execution(self):
+        with Project({'src/main.py': 'import helper as h', 'src/helper.py': 'score = 7'}) as p:
+            p.execute()
+            witnesses = [p.witness(), p.witness('helper', 'src/helper.py')]
+            before = p.value(['h', 'score'], witnesses)
+            key = ('src/helper.py', p.witness('helper', 'src/helper.py')['sha256'])
+            compiled = p.registry.compilations[key]
+            py_compile.compile(str(p.root / 'src/helper.py'), doraise=True)
+            importlib.reload(p.main.h)
+            after = p.value(['h', 'score'], witnesses)
+            self.assertEqual(after['observed']['value'], 7)
+            self.assertIs(p.registry.compilations[key], compiled)
+            self.assertNotEqual(before['instances'][1], after['instances'][1])
+
+    def test_unknown_precompiled_bytecode_runs_but_is_not_attributed_to_source(self):
+        with Project({'src/main.py': 'import helper as h', 'src/helper.py': 'score = 7'}) as p:
+            py_compile.compile(str(p.root / 'src/helper.py'), doraise=True)
+            p.execute()
+            self.assertEqual(p.main.h.score, 7)
+            with self.assertRaises(RuntimeError):
+                p.value(['h', 'score'], [p.witness(), p.witness('helper', 'src/helper.py')])
+
+    def test_stale_timestamp_cache_does_not_change_execution_or_claim_new_source(self):
+        with Project({'src/main.py': 'import helper as h', 'src/helper.py': 'score = 7'}) as p:
+            helper = p.root / 'src/helper.py'
+            stat = helper.stat()
+            py_compile.compile(str(helper), doraise=True)
+            helper.write_text('score = 9', encoding='utf-8')
+            os.utime(helper, ns=(stat.st_atime_ns, stat.st_mtime_ns))
+            p.execute()
+            # Exactly the normal timestamp-cache behavior, not forced source=9.
+            self.assertEqual(p.main.h.score, 7)
+            with self.assertRaises(RuntimeError):
+                p.value(['h', 'score'], [p.witness(), p.witness('helper', 'src/helper.py')])
 
     def test_imports_keep_using_the_loader_api_when_builtin_open_is_changed(self):
         source = ('import builtins\noriginal = builtins.open\n'

@@ -5,12 +5,16 @@ This is provenance inside a disposable worker, not a sandbox against Python intr
 SDK modules/namespace packages/custom loaders need their own curated contract; this
 registry deliberately refuses to invent a source identity for them.
 """
+import builtins
 import hashlib
 import os
 import sys
 import types
 import unicodedata
 from importlib.machinery import PathFinder, SourceFileLoader
+
+
+_NATIVE_COMPILE = compile
 
 
 class _StudioModuleIdentityError(RuntimeError):
@@ -33,14 +37,27 @@ class _RecordedSourceLoader(SourceFileLoader):
         self._registry = registry
         self._relative = relative
 
+    def source_to_code(self, data, path='<string>', **options):
+        code = super().source_to_code(data, path, **options)
+        # Capture the public compilation callback, not another compilation. A
+        # learner replacing compile() cannot grant a native source receipt.
+        if builtins.compile is _NATIVE_COMPILE:
+            self._compiled = (data, code)
+        return code
+
     def exec_module(self, module):
-        # Read the bytes actually about to execute. An earlier learner write must
-        # change the witness, not silently execute the original snapshot instead.
-        # The stock loader's public data API bypasses a learner's builtins.open,
-        # exactly as normal Python imports do (including the saved-file adapter).
-        source = self.get_data(self.path)
-        code = compile(source, self.path, 'exec', dont_inherit=True)
-        record = self._registry.register(module, self.name, self._relative, source)
+        self._compiled = None
+        # Reload reuses an object; a failed/unverified new load cannot retain its
+        # previous execution witness. Aliases to other old objects remain intact.
+        self._registry.records.pop(id(module), None)
+        code = self.get_code(self.name)
+        receipt = self._compiled
+        self._compiled = None
+        if code is None:
+            raise ImportError(f'cannot load module {self.name!r} when get_code() returns None', name=self.name)
+        source_sha = self._registry.source_identity(
+            self._relative, self.path, code, receipt, self.get_data)
+        record = self._registry.register(module, self.name, self._relative, source_sha)
         try:
             exec(code, types.ModuleType.__getattribute__(module, '__dict__'))
         except BaseException:
@@ -61,6 +78,8 @@ class _StudioModuleRegistry:
         self.entrypoint = entrypoint
         self.sources = set()
         self.records = {}
+        self.compilations = {}
+        self.compilation_bytes = 0
         self.sequence = 0
         self.available = True
         self.installed = False
@@ -102,13 +121,46 @@ class _StudioModuleRegistry:
         self.installed = False
         self.available = False
         self.records.clear()
+        self.compilations.clear()
+        self.compilation_bytes = 0
         self.sources.clear()
 
-    def register(self, module, name, relative, source):
-        if not self.available:
+    def source_identity(self, relative, filename, code, receipt, read_data):
+        if not self.available or type(code) is not types.CodeType:
             return None
-        if len(source) > self.MAX_FILE_BYTES:
+        if receipt is not None and receipt[1] is code:
+            source = receipt[0]
+        else:
+            # The stock loader may execute a .pyc. Keep that behavior. It is
+            # attributable only when this same worker already compiled matching
+            # bytes into equivalent native code, never from mtime/size alone.
+            source = read_data(filename)
+        if type(source) is not bytes or len(source) > self.MAX_FILE_BYTES:
             self.available = False
+            return None
+        source_sha = hashlib.sha256(source).hexdigest()
+        key = (relative, source_sha)
+        if receipt is not None and receipt[1] is code:
+            if key not in self.compilations:
+                self.compilation_bytes += len(source)
+                if self.compilation_bytes > self.MAX_SOURCE_BYTES:
+                    self.available = False
+                    return None
+            self.compilations[key] = code
+            return source_sha
+        known = self.compilations.get(key)
+        if known is not None and code.co_filename == filename:
+            try:
+                if code == known:
+                    return source_sha
+            except RecursionError:
+                # An uncomparable cache is unverified evidence. The original
+                # code still executes normally; it is not a learner load error.
+                return None
+        return None
+
+    def register(self, module, name, relative, source_sha):
+        if not self.available or source_sha is None:
             return None
         self.sequence += 1
         if self.sequence > self.MAX_INSTANCES:
@@ -117,12 +169,18 @@ class _StudioModuleRegistry:
         # Retain the object, not only id(): a removed module's id cannot be reused
         # to impersonate it. Reimported copies and aliases to old copies stay distinct.
         record = {'object': module, 'name': name, 'file': relative,
-                  'sha256': hashlib.sha256(source).hexdigest(), 'instance': self.sequence, 'failed': False}
+                  'sha256': source_sha, 'instance': self.sequence, 'failed': False}
         self.records[id(module)] = record
         return record
 
     def record_main(self, source):
-        return self.register(self.main, '__main__', self.entrypoint, source)
+        if not self.available:
+            return None
+        if len(source) > self.MAX_FILE_BYTES:
+            self.available = False
+            return None
+        return self.register(self.main, '__main__', self.entrypoint,
+                             hashlib.sha256(source).hexdigest())
 
     def invalidate_caches(self):
         PathFinder.invalidate_caches()

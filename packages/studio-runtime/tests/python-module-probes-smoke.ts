@@ -97,10 +97,13 @@ const sources = new Map([
     `score = 10
 imports = 0
 if __name__ == "__main__":
+    import sys
+    sys.dont_write_bytecode = False
     import helper as old
     from helper import score as copied
+    from pathlib import Path
+    cache_exists = Path(old.__cached__).is_file()
     old.score = 7
-    import sys
     del sys.modules["helper"]
     import helper as new
     new.score = 9
@@ -183,6 +186,7 @@ const targets = [
   { path: ['score'], value: 10 },
   { path: ['other', 'score'], module: witness('main'), value: 2 },
   { path: ['imports'], value: 2 },
+  { path: ['cache_exists'], value: true },
   { path: ['via_loader', 'score'], module: witness('fresh', 'src/fresh.py'), value: 11 },
 ]
 const valueProbes = targets.map((target) =>
