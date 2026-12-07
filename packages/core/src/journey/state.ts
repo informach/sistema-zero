@@ -1,5 +1,5 @@
-import { type JourneyLevelSlug, journeyLevelAtLeast } from './catalog'
-import type { CreatorCoursePlacement, CreatorJourneyView } from './creator-curriculum'
+import type { JourneyLevelSlug } from './catalog'
+import type { CreatorCoursePlacement } from './creator-curriculum'
 
 export const AI_APPS_MIN_LEVEL: JourneyLevelSlug = 'hacker'
 export const FREE_CREATION_MIN_LEVEL: JourneyLevelSlug = 'coder'
@@ -8,7 +8,7 @@ export const THREE_D_CREATION_MIN_LEVEL: JourneyLevelSlug = 'explorer'
 /** Structural family vocabulary; the Kids policy capabilities decide acquired bands. */
 export type MoldaToolBand = 'basic' | 'intermediate' | 'professional'
 
-/** Fixed thresholds remain for the existing Adult report only; Kids reads its published policy. */
+/** Os limiares antigos dos postos por ferramenta (o vocabulário `CreativeToolId` das telas). */
 export const CREATIVE_TOOL_LEVELS = {
   'estudio-completo': FREE_CREATION_MIN_LEVEL,
   pinta: FREE_CREATION_MIN_LEVEL,
@@ -16,36 +16,6 @@ export const CREATIVE_TOOL_LEVELS = {
   molda: THREE_D_CREATION_MIN_LEVEL,
 } as const
 export type CreativeToolId = keyof typeof CREATIVE_TOOL_LEVELS
-export type ToolAvailability = 'available' | 'career-locked' | 'not-included' | 'unavailable'
-
-export interface ParentJourneyView {
-  curriculum?: CreatorJourneyView
-  level: JourneyLevelSlug
-  nextLevel: JourneyLevelSlug | null
-  pendingPublications: { courseSlug: string; title: string }[]
-  tools: {
-    id: CreativeToolId
-    owned: boolean
-    state: ToolAvailability
-    requiredLevel: JourneyLevelSlug | null
-  }[]
-}
-
-/** Presentation and eligibility share this policy. Hosts still enforce access on every request. */
-export function creativeToolAvailability(input: {
-  tool: CreativeToolId
-  owned: boolean | null
-  level: string | null
-  privileged?: boolean
-}): ToolAvailability {
-  if (input.privileged) return 'available'
-  if (input.owned === null) return 'unavailable'
-  if (!input.owned) return 'not-included'
-  if (input.level === null) return 'unavailable'
-  return journeyLevelAtLeast(input.level, CREATIVE_TOOL_LEVELS[input.tool])
-    ? 'available'
-    : 'career-locked'
-}
 
 export interface JourneyCourseMilestones {
   completed: boolean

@@ -426,6 +426,15 @@ fast-forward, sem push.
   `listPublishedTracksReadonly` e os schemas antigos do core; a tabela `editorial_track_courses` caiu
   na migration `0299_drop_editorial_track_courses`.
 
+### FK · A criança sem a Jornada (07/12)
+- Saíram as Maestrias (members, borda, member-shell, BFFs do Kids e do Família, a revisão no Estúdio e
+  o `mastery-review` do core, com o perfil de validação do studio-runtime regenerado), os editores e a
+  publicação da Jornada Kids (rotas, serviço, `seed-creator-journey.ts`) e o posto das vistas da
+  criança e do adulto (`/me`, perfil público, avatares, ranking, liga, Pensa, resumo dos pais). O
+  Admin mostra a faixa no lugar do "Nível" e o ranking adulto perdeu a coluna. Nada de produção grava
+  mais em `adult_journey_grants`. Fica o `bootstrap-kids-journey.ts` (a onda de deploy e a admissão
+  ainda dependem da política Kids publicada); o currículo dos cursos (`courseCurriculum`) é do FC.
+
 ### Integração na staging (para o lote F)
 - Ordem da promoção (revisão do U4): o members sobe ANTES do Admin, do Kids, do Família e do Escola.
   O indicador de aprendizagem trocou `journeyLevels` por `bandCounts` num schema estrito (com o

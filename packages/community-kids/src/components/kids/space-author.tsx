@@ -9,7 +9,6 @@ export interface AuthorItem {
   authorId: string | null
   authorProfileId?: string | null
   authorAvatarUrl?: string | null
-  authorLevel?: string | null
 }
 
 export function displayAuthor(item: AuthorItem, viewerId: string): ReactNode {

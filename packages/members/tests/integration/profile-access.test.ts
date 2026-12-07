@@ -100,13 +100,18 @@ describe('Sessão de perfil — acesso pela CONTA, dados pelo PERFIL', () => {
 
     // ⚠️ Corte G3 (03/12/2026): a posição embutida no "Meu perfil" (`me?ranking=true`) aguarda a
     // conferência da coorte nativa: a Jornada responde com posição explicitamente indisponível.
-    for (const session of [prof(PROFILE_A), prof(PROFILE_B), other]) {
+    for (const session of [prof(PROFILE_A), prof(PROFILE_B)]) {
       const me = await get(app, '/members/gamification/me?audience=kids&ranking=true', session)
       expect(me.status).toBe(200)
       const body = await readJson(me)
       expect(body.rankingUnavailable).toBe(true)
       expect(body.ranking).toBeUndefined()
     }
+    // O perfil sem registro no members (sem admissão) segue indisponível (lote FK: sem o posto, o
+    // /me confere o registro do perfil na conta).
+    expect(
+      (await get(app, '/members/gamification/me?audience=kids&ranking=true', other)).status,
+    ).toBe(503)
   })
 
   test('admin member-detail: progresso POR PERFIL (A concluiu 1, B zerado)', async () => {

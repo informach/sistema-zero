@@ -112,10 +112,9 @@ export function attachAdultPublicIdentities(
   return body
 }
 
-/** Avatar+nível de um autor (do members em lote) para o `attachAuthorAvatars`. */
+/** O avatar de um autor (do members em lote) para o `attachAuthorAvatars`. */
 export interface AuthorAvatarInfo {
   photoUrl: string | null
-  level: string | null
 }
 
 /**
@@ -145,7 +144,8 @@ export function collectAuthorIds(
 }
 
 /**
- * Anexa `authorAvatarUrl`/`authorLevel` a cada tópico/comentário pelo `authorId` CRU.
+ * Anexa `authorAvatarUrl` a cada tópico/comentário pelo `authorId` CRU (o posto da Jornada saiu no
+ * lote FK).
  * Roda ANTES do `redactAuthors` (que zera o id). Estrutural → os campos sobrevivem à
  * redação (que faz `...item`). Autor sem avatar no mapa → item intacto (boneco padrão).
  */
@@ -165,7 +165,7 @@ export function attachAuthorAvatars<T>(body: T, avatars: Record<string, AuthorAv
         ? avatars[item.authorId]
         : undefined
     if (!info) return body
-    return { ...item, authorAvatarUrl: info.photoUrl, authorLevel: info.level } as unknown as T
+    return { ...item, authorAvatarUrl: info.photoUrl } as unknown as T
   }
   return body
 }

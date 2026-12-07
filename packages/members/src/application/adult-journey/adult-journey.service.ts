@@ -1,11 +1,8 @@
 import {
-  creatorJourneyCourseIds,
   EMPTY_ADULT_JOURNEY_POLICY,
-  projectAdultJourney,
   withCreatorMasteryDefinitions,
 } from '@sistemazero/core/journey'
 import type { AdultJourneyRepository } from '../../domain/ports/adult-journey-repository.port'
-import type { CourseRepository } from '../../domain/ports/course-repository.port'
 import { creatorCourseContexts } from '../creator-journey/course-context'
 import {
   type MasteryJourneyFactsReader,
@@ -14,60 +11,19 @@ import {
 
 /**
  * Lote FA (07/12/2026): o adulto é da faixa Realizador e não tem mais posto nem etapa; as
- * ferramentas vêm do `ToolAccessService`. Daqui sobram só leituras, sem gravar nada: o contexto das
- * Maestrias do adulto (`MasteryService`, sai com elas no lote seguinte) e a marcação de currículo
- * dos cursos (`courseCurriculum`), que não decide acesso mas o Família ainda lê (a ordem do
- * "próximo curso" no Início e o aviso de publicar na comemoração da aula).
+ * ferramentas vêm do `ToolAccessService`. Lote FK: as Maestrias saíram. Daqui sobra só a marcação
+ * de currículo dos cursos (`courseCurriculum`, só leitura), que não decide acesso mas o Família
+ * ainda lê (a ordem do "próximo curso" no Início e o aviso de publicar na comemoração da aula); sai
+ * no lote FC.
  */
 export class AdultJourneyService {
   constructor(
-    private readonly repository: Pick<
-      AdultJourneyRepository,
-      'getPolicy' | 'listMilestones' | 'listGranted' | 'getReached' | 'listCourseGrants'
-    >,
-    private readonly courses: Pick<CourseRepository, 'findCoursesByIds'>,
+    private readonly repository: Pick<AdultJourneyRepository, 'getPolicy' | 'listMilestones'>,
     private readonly readMasteryFacts: MasteryJourneyFactsReader = noMasteryJourneyFacts,
   ) {}
 
   private async policy() {
     return (await this.repository.getPolicy()) ?? { version: 0, policy: EMPTY_ADULT_JOURNEY_POLICY }
-  }
-
-  /** O currículo das Maestrias do adulto e a projeção dele (só leitura). */
-  async masteryContext(userId: string, extraCourseIds: readonly string[] = []) {
-    const [record, milestones, frozen, reached, retainedCourseIds] = await Promise.all([
-      this.policy(),
-      this.repository.listMilestones(userId),
-      this.repository.listGranted(userId),
-      this.repository.getReached(userId),
-      this.repository.listCourseGrants(userId),
-    ])
-    const masteryFacts = record.policy.curriculum
-      ? await this.readMasteryFacts({ userId, accountId: userId, audience: 'adult' })
-      : await noMasteryJourneyFacts({ userId, accountId: userId, audience: 'adult' })
-    const curriculum = record.policy.curriculum
-      ? withCreatorMasteryDefinitions(record.policy.curriculum, masteryFacts.masteryDefinitions)
-      : null
-    const catalog = curriculum
-      ? await this.courses.findCoursesByIds([
-          ...new Set([...creatorJourneyCourseIds(curriculum), ...extraCourseIds]),
-        ])
-      : []
-    const projected = projectAdultJourney(
-      record.policy,
-      record.version,
-      milestones,
-      frozen,
-      reached,
-      { catalog, ...masteryFacts, retainedCourseIds },
-    )
-    return {
-      policyVersion: record.version,
-      curriculum,
-      catalog,
-      view: projected.curriculum ?? null,
-      milestones,
-    }
   }
 
   /**

@@ -1093,7 +1093,8 @@ export interface GamificationDelta {
  * Slug do nível (rank) do aluno — apresentação (rótulo/cor/ícone) vive no app.
  * Escada de 8 (reforma 2D/3D 07/2026): Faísca → Construtor(a) → Inventor(a) →
  * Explorador(a) de Mundos → Mestre dos Jogos → Arquiteto(a) de Mundos →
- * Gênio da Criação → Lenda.
+ * Gênio da Criação → Lenda. Lote FK: o posto saiu das vistas; sobra só na trava do curso
+ * (`JourneyCourseLockView.requiredLevel`, sai no lote FC).
  */
 export type StudentLevelSlug =
   | 'noob'
@@ -1105,44 +1106,15 @@ export type StudentLevelSlug =
   | 'champion'
   | 'god'
 
-/**
- * O que falta p/ o próximo nível, por DEGRAU (dificuldade × eixo 2D/3D) —
- * espelha o `LevelRemaining` do members.
- */
-export interface StudentLevelRemaining {
-  any: number
-  /** Degrau de ENTRADA (14/08). Members e apps de aluno sobem no MESMO trem. */
-  'primeiros-passos-2d': number
-  'iniciante-2d': number
-  'iniciante-3d': number
-  'intermediario-2d': number
-  'intermediario-3d': number
-  'avancado-2d': number
-  'avancado-3d': number
-}
-
-/**
- * Nível do aluno (rank de longo prazo). Derivado dos cursos qualificados (concluídos
- * E publicados no Mural) por degrau — ver members `domain/gamification/levels.ts`.
- */
-export interface StudentLevelView {
-  slug: StudentLevelSlug
-  /** Próximo nível (`null` no topo). */
-  next: StudentLevelSlug | null
-  /** Quanto falta p/ o próximo, por degrau (`null` no topo). */
-  remaining: StudentLevelRemaining | null
-}
-
 /** Rosto + aura de um autor do fórum kids (`GET /members/avatars` em lote). */
 export interface ProfileAvatarView {
   /** Foto do avatar 3D (`null` = boneco padrão). */
   photoUrl: string | null
-  /** Slug do nível p/ a aura. */
-  level: StudentLevelSlug | null
-  journeyUnavailable?: true
+  /** Trilhas por faixa (G1b): a divisão da liga da semana, a cor da aura (o posto saiu no lote FK). */
+  division?: string | null
 }
 
-/** Resposta de `GET /members/avatars` — mapa profileId → avatar+nível. */
+/** Resposta de `GET /members/avatars` — mapa profileId → avatar e divisão. */
 export interface AvatarsBatchView {
   avatars: Record<string, ProfileAvatarView>
 }
@@ -1206,8 +1178,6 @@ export interface GamificationMeView {
   bandCelebration?: import('@sistemazero/core/age-bands').BandCelebrationView | null
   /** Trilhas por faixa (G2): os prêmios de trilha dos últimos dias, para celebrar uma vez. */
   trackRewards?: import('@sistemazero/core/age-bands').TrackRewardView[]
-  kidsJourney?: import('@sistemazero/core/journey').KidsJourneyView
-  kidsPreview?: import('@sistemazero/core/journey').KidsJourneyStaffPreview
   /** Chaves dos pais do perfil (Kids, fora da equipe; Famílias e Escolas, lote 2). */
   parentControls?: import('@sistemazero/core/parent-controls').ParentControls
   /** E6: a regra do Zappy da escola (só a criança com vaga numa escola). A escola só desliga. */
@@ -1236,10 +1206,6 @@ export interface GamificationMeView {
   /** Catálogo COMPLETO na ordem do members — bloqueada tem `unlockedAt: null`. */
   badges: { slug: string; unlockedAt: string | null }[]
   /**
-   * Posto derivado da política persistida. null é prévia de equipe, nunca criança Noob.
-   */
-  level: StudentLevelView | null
-  /**
    * Colocação no ranking de XP da VITRINE do app (rankings adult/kids são
    * separados). Presente só quando pedido com `withRanking` (página de perfil).
    */
@@ -1259,9 +1225,6 @@ export interface RankingEntryView {
   isMe: boolean
   firstName: string | null
   photoUrl: string | null
-  /** O posto da Jornada (o members ainda o manda; as telas não o mostram desde as trilhas por faixa). */
-  levelSlug?: StudentLevelSlug | null
-  journeyUnavailable?: true
   /** Presente somente quando o perfil kids é público por opt-in dos pais. */
   profileId?: string
   /** Trilhas por faixa (G1): a divisão da liga da semana (a cor em volta do avatar). */
@@ -1336,7 +1299,7 @@ export interface VacationResult {
 }
 
 // ── Liga semanal — espelha as views do members ──────────────────────────────
-// Na vitrine KIDS cada linha ganha rosto+nível+1º nome do colega (mesma decisão do
+// Na vitrine KIDS cada linha ganha rosto+divisão+1º nome do colega (mesma decisão do
 // Clube/Mural); `profileId` só p/ perfil PÚBLICO (opt-in) → link p/ `/crianca/[id]`.
 export interface LeagueEntryView {
   position: number
@@ -1344,9 +1307,6 @@ export interface LeagueEntryView {
   isMe: boolean
   /** Foto do avatar 3D (`null`/ausente → boneco padrão). */
   photoUrl?: string | null
-  /** Posto canônico; null quando a jornada Kids está indisponível. */
-  levelSlug?: StudentLevelSlug | null
-  journeyUnavailable?: true
   /** 1º nome do colega (só a vitrine kids revela; ausente → "Colega"). */
   firstName?: string | null
   /** id do perfil — SÓ quando público (opt-in) → link p/ `/crianca/[id]`. */
@@ -1500,8 +1460,6 @@ export interface PublicProfileGameView {
   profileId: string
   xp: number
   ranking: { position: number; totalStudents: number } | null
-  /** Nível do aluno (rank) — opcional p/ tolerar members antigo. */
-  level?: StudentLevelView
   /** SÓ as conquistas que a criança tem (não o catálogo). */
   badges: { slug: string; unlockedAt: string }[]
   avatar: { style: string; slots: Record<string, string> }
@@ -2058,12 +2016,11 @@ export interface HubThreadView {
   /** Perfil do autor é público (opt-in dos pais) — a UI decide o link. */
   authorPublic?: boolean
   /**
-   * Foto do avatar 3D do autor + slug do nível (p/ a aura), resolvidos no BFF em LOTE
-   * (só na vitrine KIDS). Estruturais — sobrevivem à redação de `authorId`; NUNCA PII
-   * (o avatar é um boneco que a criança montou). Ausentes no fórum adulto.
+   * Foto do avatar 3D do autor, resolvida no BFF em LOTE (só na vitrine KIDS). Estrutural —
+   * sobrevive à redação de `authorId`; NUNCA PII (o avatar é um boneco que a criança montou).
+   * Ausente no fórum adulto.
    */
   authorAvatarUrl?: string | null
-  authorLevel?: StudentLevelSlug | null
   /** Capa do projeto (URL pública) — só na vitrine. */
   coverImageUrl: string | null
   /**
@@ -2159,9 +2116,8 @@ export interface HubCommentView {
   authorDisplayName?: string | null
   /** Perfil do autor é público (opt-in dos pais) — a UI decide o link. */
   authorPublic?: boolean
-  /** Foto do avatar 3D + slug do nível (aura), em lote pelo BFF — só KIDS. Ver `HubThreadView`. */
+  /** Foto do avatar 3D, em lote pelo BFF — só KIDS. Ver `HubThreadView`. */
   authorAvatarUrl?: string | null
-  authorLevel?: StudentLevelSlug | null
   /** O ano do autor no mural da escola (lote 17); `null` fora da escola. Ver `HubThreadView`. */
   authorGrade?: import('@sistemazero/core/institutions').InstitutionGrade | null
   body: string
@@ -2195,12 +2151,8 @@ export interface PensaTeamCapabilitiesView {
   /** Quem PROGRAMA: o jogo mora no Estúdio dela, então a paleta e o inventário são os dela. */
   code: {
     profileId: string
-    /** Posto da criança; nulo no adulto (faixa Realizador) e na prévia da própria equipe. */
-    level: string | null
     /** Trilhas por faixa (T8): as ferramentas da pessoa (a pré-visualização da equipe: todas). */
     tools: import('@sistemazero/core/creator-tools').LearnerToolsView
-    kidsJourney?: import('@sistemazero/core/journey').KidsJourneyView
-    kidsPreview?: import('@sistemazero/core/journey').KidsJourneyStaffPreview
     /** Os blocos que ela conquistou nos cursos (a paleta do Estúdio livre dela). */
     blocks: string[]
     /** Posse pela CONTA dela (a chave-mestra não conta). */
@@ -2211,10 +2163,7 @@ export interface PensaTeamCapabilitiesView {
   /** Quem cuida das ARTES (os papéis efetivos: sem ninguém, quem programa). */
   art: Array<{
     profileId: string
-    level: string | null
     tools: import('@sistemazero/core/creator-tools').LearnerToolsView
-    kidsJourney?: import('@sistemazero/core/journey').KidsJourneyView
-    kidsPreview?: import('@sistemazero/core/journey').KidsJourneyStaffPreview
     access: { pinta: boolean; molda: boolean }
   }>
 }

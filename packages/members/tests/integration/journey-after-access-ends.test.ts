@@ -91,7 +91,6 @@ async function adultSetup() {
   const state = async () => {
     const me = (await (await request('/gamification/me?audience=adult')).json()) as {
       tools: { band: string; capabilities: string[] }
-      level: unknown
     }
     const unlocks = (await (await request('/studio/unlocks?audience=adult')).json()) as {
       blocks: string[]
@@ -99,7 +98,8 @@ async function adultSetup() {
     return {
       band: me.tools.band,
       capabilities: me.tools.capabilities,
-      level: me.level,
+      // Lotes FA e FK: sem posto da Jornada.
+      hasLevel: 'level' in me,
       blocks: unlocks.blocks,
     }
   }
@@ -109,7 +109,7 @@ async function adultSetup() {
 const expectedAdult = {
   band: 'realizador',
   capabilities: [...CREATOR_CAPABILITIES],
-  level: null,
+  hasLevel: false,
   blocks: ['sz_bloco_do_curso'],
 }
 
@@ -146,15 +146,12 @@ test('adulto: assinatura expirada pelo provedor (webhook expired) mantém a faix
   expect((await f.upload()).status).toBe(403)
 })
 
-test('Kids: o posto e as capacidades conquistadas ficam depois que a assinatura da conta vence', async () => {
+test('Kids: as ferramentas da faixa ficam depois que a assinatura da conta vence', async () => {
   const ctx = buildApp({ now: NOW })
   const profileId = randomUUID()
   const accountId = randomUUID()
-  ctx.kidsJourneySnapshots.earned.set(profileId, {
-    level: 'hacker',
-    capabilities: ['studio', 'pinta', 'molda'],
-    courseAccess: { entry: ['primeiros-passos-2d', 'iniciante-2d'], expanded: [], reward: [] },
-  })
+  // O perfil Kids admitido na conta (o registro do members).
+  ctx.kidsJourneySnapshots.owners.set(profileId, accountId)
   const grant = grantCommunityProduct(ctx.entitlements, {
     userId: accountId,
     sku: 'estudio-completo',
@@ -173,11 +170,9 @@ test('Kids: o posto e as capacidades conquistadas ficam depois que a assinatura 
   const earned = async () => {
     const response = await kids('/gamification/me?audience=kids')
     expect(response.status).toBe(200)
-    const body = (await response.json()) as {
-      level: { slug: string }
-      kidsJourney: { earned: { level: string; capabilities: string[] } }
-    }
-    return { level: body.level.slug, earned: body.kidsJourney.earned }
+    const body = (await response.json()) as { tools: { band: string; capabilities: string[] } }
+    expect(body).not.toHaveProperty('level')
+    return body.tools
   }
   const license = async () =>
     (
@@ -187,17 +182,11 @@ test('Kids: o posto e as capacidades conquistadas ficam depois que a assinatura 
     ).access['estudio-completo']
 
   const before = await earned()
-  expect(before.level).toBe('hacker')
-  expect(before.earned.level).toBe('hacker')
-  expect(before.earned.capabilities).toEqual(expect.arrayContaining(['studio', 'pinta', 'molda']))
+  expect(before.capabilities).toEqual(expect.arrayContaining(['studio']))
   expect(await license()).toBe(true)
 
   grant.expire(NOW)
   ctx.entitlements.seed(grant)
   expect(await license()).toBe(false)
   expect(await earned()).toEqual(before)
-  expect(ctx.kidsJourneySnapshots.earned.get(profileId)).toMatchObject({
-    level: 'hacker',
-    capabilities: ['studio', 'pinta', 'molda'],
-  })
 })

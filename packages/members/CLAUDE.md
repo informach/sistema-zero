@@ -1,5 +1,49 @@
 # CLAUDE.md — @sistemazero/members
 
+
+## A criança sem a Jornada (07/12/2026, trilhas por faixa, lote FK)
+
+- **Maestrias saíram inteiras:** `mastery.routes.ts` (as 7 rotas, inclusive
+  `POST /members/admin/studio/mastery-review-runtime`), `MasteryService`,
+  `AuthorizeMasteryReviewRuntimeService`, `DrizzleMasteryRepository`, a porta e
+  `ProfileScopedAccessService.kidsJourney()`. As tabelas `mastery_*` ficam como histórico (os envios
+  pendentes ficam lá, sem fila nem prêmio). O leitor dos fatos (`mastery-journey-facts.ts`, com
+  `MasteryOwner`) fica só para a projeção que o `courseCurriculum` ainda lê (lote FC). A qualificação
+  do `/me` nativo (`native-own-gamification.repository.ts`, CTE `pedagogical`) continua lendo
+  `mastery_submissions`/`mastery_awards`: é a classificação do histórico do sujeito (fato de outra
+  conta recusa), não o posto.
+- **Editores e publicação da Jornada Kids saíram:** `kids-journey.routes.ts`
+  (`/members/admin/journey/kids*`), `kids-journey-staff-preview.routes.ts`,
+  `KidsJourneyConfigurationService`, `createPreparation`/`listHistory` do repositório e a
+  publicação pela equipe (`publishPrepared` só aceita a carga inicial, ator do sistema). Saiu
+  `publishCreatorJourneyCurriculum` (a fonte única não recebe mais revisão) e o
+  `syncAdultJourneyCurriculum` (só a conversão J5 o chama) **não captura mais** o que o adulto tinha:
+  nada de produção grava em `adult_journey_grants` (`savePolicy`/`freezeGranted` seguem sem chamador
+  de produção, só nos testes de banco). Saiu `scripts/seed-creator-journey.ts` (e o script do
+  `package.json`, a linha do Dockerfile e a conferência do `qa/image-smoke.mjs`).
+  ⚠️ **Fica `scripts/bootstrap-kids-journey.ts`**: a onda de deploy (`scripts/ci/kids-journey-rollout.mjs`
+  e `scripts/release/kids-journey-bootstrap.mjs`) roda `migrate`/`initialize`/`verify` por ele, e a
+  admissão dos perfis e o `courseCurriculum` ainda exigem a política Kids publicada num banco novo.
+- **O posto saiu das vistas (Kids e adulto):** `/gamification/me` e a inspeção do Admin sem `level`,
+  `kidsJourney` e `kidsPreview`; perfil público sem `level`; avatares só `{ photoUrl, division }`
+  (saiu o posto do adulto por `listQualifyingJourneySlotsForProfiles`); ranking, liga e lista do
+  Admin sem `levelSlug`/`journeyUnavailable`; a visão geral do Admin traz `ageBand` (a faixa do
+  retrato guardado, sem perguntar às fontes; adulto = Realizador) no lugar do `levelSlug`; o time do
+  Pensa sem `level`/`kidsJourney`. Saíram `KidsJourneyProfilesService`, `kids-student-level.ts` e
+  `get`/`getMany`/`getManyStates`/`staffPreview`/`masteryContext`/`publishedCurriculum` do
+  `KidsJourneyQueryService` (sobra o `courseCurriculum`, lote FC). `domain/gamification/levels.ts`
+  fica (a trava do curso `requiredLevel` e os leitores antigos do ledger).
+- **O registro do perfil continua conferido:** `KidsProfileRegistry` (`get-gamification.service.ts`)
+  = a linha da admissão em `kids_journey_earned` (`readKidsRegistryOwners`, também dentro da
+  transação do `/me` nativo). O `/me` Kids, a inspeção do Admin, o perfil público, o time do Pensa e
+  o resumo dos pais seguem 503 `KIDS_JOURNEY_UNAVAILABLE` para o perfil não admitido (ou de outra
+  conta); a prévia da equipe não depende mais da política publicada.
+- `get-children-stats` sem `career` (posto e ferramentas pela Jornada); o e-mail dos pais perdeu a
+  linha "publicar os projetos dos cursos concluídos".
+- Testes: `tests/integration/kids-batch-consumers.test.ts`, `kids-journey-gamification.test.ts`,
+  `tests/unit/kids-journey-query.test.ts`, `pensa-team-staff-preview.test.ts` e os de banco
+  `kids-journey.repository.test.ts` (só carga inicial, admissão e marco), `journey-history-conversion`.
+
 ## As trilhas antigas saíram (07/12/2026, trilhas por faixa, lote FE)
 
 - **Quem já começou** a trilha mora nas trilhas por faixa: `GET /members/admin/band-tracks/:id/stats`

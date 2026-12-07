@@ -18,8 +18,10 @@ const staffProfileSession = {
 const get = (ctx: ReturnType<typeof buildApp>, path: string, headers: Record<string, string>) =>
   ctx.app.handle(new Request(`http://localhost/members${path}`, { headers }))
 
-test('Study com claim de equipe conserva Jornada própria, sem prévia, saldo virtual ou ranking fabricados', async () => {
+test('Study com claim de equipe lê o próprio perfil, sem prévia, saldo virtual ou ranking fabricados', async () => {
   const ctx = buildApp()
+  // O perfil da equipe admitido na própria conta (o registro do members).
+  ctx.kidsJourneySnapshots.owners.set(staffProfile, staffAccount)
   for (const role of ['staff', 'admin', 'superadmin']) {
     const response = await get(ctx, '/gamification/me?audience=kids', {
       ...staffProfileSession,
@@ -27,12 +29,13 @@ test('Study com claim de equipe conserva Jornada própria, sem prévia, saldo vi
     })
     expect(response.status).toBe(200)
     const body = await response.json()
-    expect(body.kidsJourney.earned.level).toBe('noob')
+    // Lote FK: sem posto da Jornada.
+    expect(body).not.toHaveProperty('level')
+    expect(body).not.toHaveProperty('kidsJourney')
     expect(body).not.toHaveProperty('kidsPreview')
     expect(body).not.toHaveProperty('ranking')
     expect(body.coins).not.toHaveProperty('unlimited')
   }
-  expect(ctx.kidsJourneySnapshots.snapshotReads).toBe(3)
 })
 
 test('Study com claim de equipe lê as missões reais do perfil', async () => {
@@ -64,7 +67,7 @@ test('marco do writer legado ainda aparece no perfil factual, sem promovê-lo a 
   const body = await (await get(ctx, '/gamification/me?audience=kids', staffProfileSession)).json()
   expect(body.xp).toBeGreaterThan(0)
   expect(body).not.toHaveProperty('kidsPreview')
-  expect(body.kidsJourney.earned.level).toBe('noob')
+  expect(body).not.toHaveProperty('level')
 })
 
 test('a support session stays refused, also inside a profile, and never gets the preview', async () => {
@@ -86,19 +89,15 @@ test('a support session stays refused, also inside a profile, and never gets the
   expect(ctx.kidsJourneySnapshots.snapshotReads).toBe(0)
 })
 
-test('a customer profile is unchanged: real journey, never the preview', async () => {
+test('a customer profile is unchanged: its own profile, never the preview', async () => {
   const ctx = buildApp()
   const customer = { ...staffProfileSession, 'x-auth-user-role': 'customer' }
-  ctx.kidsJourneySnapshots.earned.set(staffProfile, {
-    level: 'coder',
-    capabilities: ['studio'],
-    courseAccess: { entry: [], expanded: [], reward: [] },
-  })
+  ctx.kidsJourneySnapshots.owners.set(staffProfile, staffAccount)
   const response = await get(ctx, '/gamification/me?audience=kids', customer)
   expect(response.status).toBe(200)
   const body = await response.json()
   expect(body).not.toHaveProperty('kidsPreview')
-  expect(body.kidsJourney.earned.level).toBe('coder')
+  expect(body).not.toHaveProperty('level')
   expect(body.coins).not.toHaveProperty('unlimited')
   // A customer whose profile is not materialized stays unavailable (no preview fallback).
   const other = randomUUID()

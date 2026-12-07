@@ -3336,18 +3336,6 @@ export class InMemoryGamificationRepository implements GamificationRepository {
     )
   }
 
-  async listQualifyingJourneySlotsForProfiles(
-    profileIds: string[],
-    audience: CourseAudience,
-  ): Promise<Map<string, QualifyingByTier>> {
-    const map = new Map<string, QualifyingByTier>()
-    for (const id of new Set(profileIds)) {
-      const q = await this.listQualifyingJourneySlots(id, audience)
-      if (Object.values(q).some((slots) => slots.length > 0)) map.set(id, q)
-    }
-    return map
-  }
-
   /**
    * Mirror do SQL (PR3b): coorte = PERFIS (linhas de gamification_profiles,
    * não-equipe) da audiência cuja CONTA (account_id) tem matrícula na audiência.

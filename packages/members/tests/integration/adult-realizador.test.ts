@@ -66,7 +66,7 @@ test('o "meu progresso" do adulto não tem posto nem etapa: a faixa Realizador v
   const me = (await response.json()) as Record<string, unknown> & {
     tools: { band: string; capabilities: string[] }
   }
-  expect(me.level).toBeNull()
+  expect(me).not.toHaveProperty('level')
   expect('journey' in me).toBe(false)
   expect(me.tools.band).toBe('realizador')
   expect(me.tools.capabilities).toEqual([...CREATOR_CAPABILITIES])

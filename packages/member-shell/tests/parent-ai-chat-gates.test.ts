@@ -4,7 +4,7 @@ import { describe, expect, mock, test } from 'bun:test'
 mock.module('server-only', () => ({}))
 
 const { aiChatAllowed, parentAllowsAiChat, schoolAllowsAiChat } = await import(
-  '../src/lib/kids-journey-access'
+  '../src/lib/ai-chat-controls'
 )
 const { isStudioZappyAllowed } = await import('../src/server/zappy-access')
 const { aiQuotaMessage, consumeAiQuota, consumeAiQuotaStrict } = await import(

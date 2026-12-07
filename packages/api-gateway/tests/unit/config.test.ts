@@ -172,6 +172,29 @@ describe('loadGatewayConfig', () => {
     // O estado de criador adulto é S2S (Hub → members), nunca exposto na borda.
     expect(registry.resolve('GET', '/members/internal/adult-creator-state', 'v1')).toBeUndefined()
   })
+  test('lote FK: as Maestrias e os editores da Jornada Kids saíram da borda', () => {
+    const registry = new RouteRegistry(
+      realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+    )
+    const id = '11111111-1111-4111-8111-111111111111'
+    for (const [method, path] of [
+      ['GET', '/members/journey/masteries'],
+      ['GET', '/members/journey/masteries/evidence'],
+      ['POST', '/members/journey/masteries/python2d/levels/1/submissions'],
+      ['GET', '/members/admin/journey/masteries/submissions'],
+      ['GET', `/members/admin/journey/masteries/submissions/${id}`],
+      ['POST', `/members/admin/journey/masteries/submissions/${id}/review`],
+      ['POST', '/members/admin/studio/mastery-review-runtime'],
+      ['GET', '/members/admin/journey/kids'],
+      ['GET', '/members/admin/journey/kids/history'],
+      ['POST', '/members/admin/journey/kids/preview'],
+      ['POST', '/members/admin/journey/kids/preparations'],
+      ['GET', `/members/admin/journey/kids/preparations/${id}`],
+      ['POST', `/members/admin/journey/kids/preparations/${id}/advance`],
+      ['POST', `/members/admin/journey/kids/preparations/${id}/publish`],
+    ] as const)
+      expect(registry.resolve(method, path, 'v1')).toBeUndefined()
+  })
   test('live execution resolves its exact authenticated bounded route before generic room actions', () => {
     const registry = new RouteRegistry(
       realConfig.routes.map((route) => routeConfigSchema.parse(route)),

@@ -232,7 +232,6 @@ export function pensaContextMembers(context = pensaContext()): PensaContextMembe
       body: {
         code: {
           profileId: PENSA_ACTOR.profileId,
-          level: 'god',
           tools: pensaTools(),
           blocks: context.capabilities.participants[0]?.blockIds ?? [],
           access: { studio: true, pinta: true, molda: false },

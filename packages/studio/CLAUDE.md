@@ -1,5 +1,12 @@
 # @sistemazero/studio
 
+
+## A revisão de Maestria saiu (07/12/2026, trilhas por faixa, lote FK)
+
+Saíram o subpath `./mastery-review-runtime` e `src/runtime/masteryReviewEnvironment.ts` (+ teste);
+`contextEnvironmentCore.ts` não conhece mais o contexto `mastery-review` (só público e mural da
+escola são "só executar").
+
 ## Jogo de Treino: extensão com áreas próprias (04/12/2026)
 
 Extensão oficial `jogo-de-treino` (`official-extensions/training-game/`, blocos `sz_jt_*`, motor

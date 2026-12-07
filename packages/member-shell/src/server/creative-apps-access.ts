@@ -1,6 +1,6 @@
 import 'server-only'
 import type { CreatorCapability } from '@sistemazero/core/creator-tools'
-import { aiChatAllowed } from '../lib/kids-journey-access'
+import { aiChatAllowed } from '../lib/ai-chat-controls'
 import { hasTool, learnerTools } from '../lib/learner-tools'
 import type { MembersClient } from './clients'
 

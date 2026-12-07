@@ -200,19 +200,12 @@ export interface MemberDetail {
 
 // ── Ficha 360 do aluno (espelha as views admin do @sistemazero/members) ───────
 
-/** Nível/rank do aluno (noob…god). Rótulo/cor são apresentação (no app). */
-export interface StudentLevelView {
-  slug: string
-  next: string | null
-}
-
 /** Gamificação do aprendiz numa vitrine (ficha admin) — subconjunto do `gamification/me`. */
 export interface MemberGamificationView {
   xp: number
   coins: { balance: number }
   streak: { current: number; best: number; activeToday: boolean }
   badges: { slug: string; unlockedAt: string | null }[]
-  level: StudentLevelView
 }
 
 // ── Uso de IA (quota por conta — página "Uso de IA") ─────────────────────────

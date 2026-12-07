@@ -87,8 +87,6 @@ export interface AdminRankingEntryRaw {
   xp: number
   lastActivityDate: string | null
   photoUrl: string | null
-  levelSlug: string | null
-  journeyUnavailable?: true
 }
 
 export interface AdminRankingPageRaw {
@@ -190,8 +188,8 @@ export function getMember(
 export interface ProfileOverviewView {
   profileId: string
   xp: number
-  levelSlug: string | null
-  journeyUnavailable?: true
+  /** Lote FK: a faixa do retrato guardado no lugar do posto (`null` sem retrato ou sem faixa). */
+  ageBand: import('@sistemazero/core/age-bands').AgeBand | null
   streakCurrent: number
   lastActivityDate: string | null
   pendingSubmissions: number

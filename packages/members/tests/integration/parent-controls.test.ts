@@ -224,14 +224,10 @@ describe('chaves dos pais: leitura e gravação', () => {
 })
 
 describe('chaves dos pais: a conversa com IA desligada', () => {
-  test('a gamificação traz a chave dos pais e não mexe nas conquistas da Jornada', async () => {
+  test('a gamificação traz a chave dos pais e não mexe nas ferramentas da faixa', async () => {
     const ctx = buildApp({ internalToken: TOKEN })
     const { accountId, profileId } = ids()
-    ctx.kidsJourneySnapshots.earned.set(profileId, {
-      level: 'coder',
-      capabilities: ['studio', 'ai', 'pensa'],
-      courseAccess: { entry: [], expanded: [], reward: [] },
-    })
+    ctx.kidsJourneySnapshots.owners.set(profileId, accountId)
     const read = async () =>
       (await (
         await ctx.app.handle(
@@ -240,12 +236,12 @@ describe('chaves dos pais: a conversa com IA desligada', () => {
           }),
         )
       ).json()) as {
-        kidsJourney: { earned: { capabilities: string[] } }
+        tools: { capabilities: string[] }
         parentControls?: { aiChat: boolean }
       }
 
-    const before = (await read()).kidsJourney.earned.capabilities
-    expect(before).toContain('ai')
+    const before = (await read()).tools.capabilities
+    expect(before.length).toBeGreaterThan(0)
     ctx.parentControlsRepo.admitKidsProfile(profileId, accountId)
     await ctx.app.handle(
       new Request(controlsUrl(profileId), {
@@ -254,21 +250,16 @@ describe('chaves dos pais: a conversa com IA desligada', () => {
         body: JSON.stringify({ aiChat: false }),
       }),
     )
-    // O Zappy conquistado continua conquistado: quem usa IA confere a chave.
-    expect((await read()).kidsJourney.earned.capabilities).toEqual(before)
-    expect(ctx.kidsJourneySnapshots.earned.get(profileId)?.capabilities).toContain('ai')
-    // A tela recebe o motivo: desligado pelos pais, não um posto que falta.
+    // O Zappy da faixa continua na faixa: quem usa IA confere a chave.
+    expect((await read()).tools.capabilities).toEqual(before)
+    // A tela recebe o motivo: desligado pelos pais, não uma faixa que falta.
     expect((await read()).parentControls?.aiChat).toBe(false)
   })
 
   test('falha ao ler as chaves derruba a leitura em vez de liberar a IA', async () => {
     const ctx = buildApp({ internalToken: TOKEN })
     const { accountId, profileId } = ids()
-    ctx.kidsJourneySnapshots.earned.set(profileId, {
-      level: 'coder',
-      capabilities: ['ai'],
-      courseAccess: { entry: [], expanded: [], reward: [] },
-    })
+    ctx.kidsJourneySnapshots.owners.set(profileId, accountId)
     ctx.parentControlsRepo.failReads = true
     const res = await ctx.app.handle(
       new Request('http://local/members/gamification/me?audience=kids', {

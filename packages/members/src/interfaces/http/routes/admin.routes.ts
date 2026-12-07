@@ -136,7 +136,7 @@ export function adminRoutes(deps: AdminRoutesDeps) {
         { params: UserIdParams, query: MemberDetailQuery },
       )
       // Enriquecimento em LOTE da LISTAGEM DE CRIANÇAS do painel (os profileIds
-      // vêm da página de busca no auth): nível/XP/ofensiva/última atividade +
+      // vêm da página de busca no auth): faixa/XP/ofensiva/última atividade +
       // pendências de entrega. 3 idas ao banco por página, nunca N+1.
       .get(
         '/profiles-overview',

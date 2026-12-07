@@ -23,7 +23,6 @@ import type {
   UnsaveCourseResponse,
 } from '@sistemazero/core/learning-identity'
 import type { AdultProfilePreferences } from '@sistemazero/core/profiles'
-import type { CreatorMasteriesResponse, CreatorMasteryEvidenceResponse } from '../lib/mastery'
 import 'server-only'
 import type { StudioAiAccountView, StudioAiPolicyInput } from '@sistemazero/core/ai-credits'
 import type { StudioPublicProjectMetadata } from '@sistemazero/core/studio/public-metadata'
@@ -683,13 +682,6 @@ export function createMembersClient(
         gw.gatewayFetchReadonly(`/catalog/products/by-sku/${encodeURIComponent(sku)}`),
       )
       return sellable === 'sellable' ? parsed.data : null
-    },
-
-    getCreatorMasteriesReadonly(): Promise<GatewayResponse<CreatorMasteriesResponse>> {
-      return gw.gatewayFetchReadonly('/members/journey/masteries', { query: { audience } })
-    },
-    getCreatorMasteryEvidenceReadonly(): Promise<GatewayResponse<CreatorMasteryEvidenceResponse>> {
-      return gw.gatewayFetchReadonly('/members/journey/masteries/evidence', { query: { audience } })
     },
 
     /**

@@ -255,7 +255,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       }
       throw new Error('A espera SQL não foi observada.')
     }
-    test('B atual/Cnull lê a Jornada e XP de A; adulto de UUID igual não atravessa o namespace', async () => {
+    test('B atual/Cnull lê o XP de A; adulto de UUID igual não atravessa o namespace', async () => {
       const id = randomUUID(),
         s = await child({ profileId: id, creator: id })
       await mark(s)
@@ -270,11 +270,11 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         updatedAt: clock(),
       })
       await db().insert(accountDeletionFences).values({ accountId: id, createdAt: clock() })
-      expect(await repo().me(s.context())).toMatchObject({
-        xp: 10,
-        coins: { balance: 0 },
-        kidsJourney: { earned: { level: 'noob' } },
-      })
+      const me = await repo().me(s.context())
+      expect(me).toMatchObject({ xp: 10, coins: { balance: 0 } })
+      // Lote FK: sem o posto da Jornada.
+      expect(me).not.toHaveProperty('kidsJourney')
+      expect(me).not.toHaveProperty('level')
       const adult = learningCreationContextFixture({
         kind: 'adult_account',
         accountId: id,

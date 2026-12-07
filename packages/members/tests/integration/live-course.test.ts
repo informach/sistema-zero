@@ -543,6 +543,8 @@ describe('Curso ao vivo — recompensas do encontro', () => {
 
   test('as conquistas e o troféu da oficina só aparecem depois de ganhos (sem divulgação)', async () => {
     const env = buildApp({ now: NOW })
+    // O perfil Kids admitido na conta (o registro do members).
+    env.kidsJourneySnapshots.owners.set(CHILD, ACCOUNT)
     const { course, lessonIds } = seedLiveCourse(env)
     const me = async () =>
       (

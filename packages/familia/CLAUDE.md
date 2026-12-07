@@ -1,5 +1,11 @@
 # CLAUDE.md — @sistemazero/familia
 
+
+## As Maestrias saíram do BFF (07/12/2026, trilhas por faixa, lote FK)
+
+Saíram as rotas `app/api/members/journey/masteries/**`; os redirecionamentos de `/maestrias`
+(`lib/familia-routes.ts`) continuam.
+
 ## Trilhas por faixa nas telas (07/12/2026, lote U2)
 
 As seções mais abaixo sobre a Jornada do Criador e o menu "Criar jogos" são histórico. Hoje:

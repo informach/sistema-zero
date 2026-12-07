@@ -66,7 +66,7 @@ test('privileged adult account opens the creative tools gate without a license',
     expect(gamification.status).toBe(200)
     const body = await gamification.json()
     expect(body.tools.capabilities).toEqual([...CREATOR_CAPABILITIES])
-    expect(body.level).toBeNull()
+    expect(body).not.toHaveProperty('level')
     expect(body).not.toHaveProperty('journey')
     expect(body).not.toHaveProperty('kidsPreview')
     expect(body).not.toHaveProperty('ranking')

@@ -1,10 +1,7 @@
 import { beforeEach, describe, expect, it } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import { AccessCheckService } from '../../src/application/access-check/access-check.service'
 import { GetChildrenStatsService } from '../../src/application/children-stats/get-children-stats.service'
 import { AwardGamificationService } from '../../src/application/gamification/award-gamification.service'
-import { KidsJourneyProfilesService } from '../../src/application/kids-journey/kids-journey-profiles.service'
-import { KidsJourneyQueryService } from '../../src/application/kids-journey/kids-journey-query.service'
 import { SendParentReportsService } from '../../src/application/parent-report/send-parent-reports.service'
 import type { AccountIdentity, AuthGateway } from '../../src/domain/ports/auth-gateway.port'
 import type { HubGateway } from '../../src/domain/ports/hub-gateway.port'
@@ -56,19 +53,14 @@ function buildSender(now: Date) {
   }
   const kidsSnapshots = new InMemoryKidsJourneySnapshots(courses, gamification)
   kidsSnapshots.owners.set(CHILD, ACCOUNT)
-  const kidsProfiles = new KidsJourneyProfilesService(
-    kidsSnapshots,
-    new KidsJourneyQueryService(kidsSnapshots),
-  )
   const childrenStats = new GetChildrenStatsService(
     gamification,
     courses,
     progress,
     studio,
-    new AccessCheckService(new InMemoryEntitlementRepository(), clock),
     learning,
     clock,
-    kidsProfiles,
+    { owners: (ids) => kidsSnapshots.listOwners(ids) },
     hub,
   )
   const reports = new InMemoryParentReportRepository()

@@ -1,7 +1,6 @@
 import { describe, expect, test } from 'bun:test'
 import {
   courseJourneyState,
-  creativeToolAvailability,
   JOURNEY_LEVEL_SLUGS,
   type JourneyCourse,
   type JourneyLevelSlug,
@@ -50,24 +49,6 @@ describe('creator journey', () => {
     const empty = course({ progress: { completedLessons: 0, totalLessons: 0 } })
     const reviewed = course({ progress: { completedLessons: 4, totalLessons: 4 } })
     expect(nextJourneyCourse([locked, empty, reviewed])).toBeNull()
-  })
-
-  test('family ownership cannot bypass the child journey or an unavailable level', () => {
-    expect(creativeToolAvailability({ tool: 'molda', owned: true, level: 'hacker' })).toBe(
-      'career-locked',
-    )
-    expect(creativeToolAvailability({ tool: 'molda', owned: true, level: 'explorer' })).toBe(
-      'available',
-    )
-    expect(creativeToolAvailability({ tool: 'pinta', owned: false, level: 'god' })).toBe(
-      'not-included',
-    )
-    expect(creativeToolAvailability({ tool: 'pinta', owned: true, level: null })).toBe(
-      'unavailable',
-    )
-    expect(creativeToolAvailability({ tool: 'pensa', owned: null, level: 'god' })).toBe(
-      'unavailable',
-    )
   })
 })
 

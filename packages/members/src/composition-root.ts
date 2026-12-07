@@ -54,6 +54,7 @@ import {
 } from './application/creations/creations.service'
 import { LessonDraftAccessService } from './application/creations/lesson-draft-access.service'
 import { PintaLessonDraftService } from './application/creations/pinta-lesson-draft.service'
+import type { MasteryOwner } from './application/creator-journey/mastery-journey-facts'
 import { AdminBandScoreboardService } from './application/gamification/admin-band-scoreboard.service'
 import { AdminLearnerScorecardService } from './application/gamification/admin-learner-scorecard.service'
 import { AwardGamificationService } from './application/gamification/award-gamification.service'
@@ -88,8 +89,6 @@ import { GetGuardianGamesService } from './application/guardians/get-guardian-ga
 import { HelpService } from './application/help/help.service'
 import { IssueCertificateService } from './application/issue-certificate/issue-certificate.service'
 import { LearningJourneyCourseAuthority } from './application/journey-executions/journey-course-authority'
-import { KidsJourneyConfigurationService } from './application/kids-journey/kids-journey-configuration.service'
-import { KidsJourneyProfilesService } from './application/kids-journey/kids-journey-profiles.service'
 import { KidsJourneyQueryService } from './application/kids-journey/kids-journey-query.service'
 import { KidsProfileAdmissionService } from './application/kids-journey/kids-profile-admission.service'
 import { ProfileCapacityService } from './application/kids-journey/profile-capacity.service'
@@ -118,7 +117,6 @@ import { LivePublicationService } from './application/live/live-publication.serv
 import { LiveWorkspaceService } from './application/live/live-workspace.service'
 import { LiveTeacherNotesService } from './application/live-course/teacher-notes.service'
 import { ManageEntitlementService } from './application/manage-entitlement/manage-entitlement.service'
-import { MasteryService } from './application/mastery/mastery.service'
 import { ParentControlsService } from './application/parent-controls/parent-controls.service'
 import { AuthorizeParentReportAcceptanceService } from './application/parent-report/authorize-parent-report-acceptance.service'
 import { ParentReportSnapshotReader } from './application/parent-report/parent-report-snapshot.reader'
@@ -157,7 +155,6 @@ import { AuthorizeAuthoringRuntimeService } from './application/studio/authorize
 import { AuthorizeFreeRuntimeService } from './application/studio/authorize-free-runtime.service'
 import { AuthorizeLivePublicationRuntimeService } from './application/studio/authorize-live-publication-runtime.service'
 import { AuthorizeLiveRuntimeService } from './application/studio/authorize-live-runtime.service'
-import { AuthorizeMasteryReviewRuntimeService } from './application/studio/authorize-mastery-review-runtime.service'
 import { AuthorizePublicRuntimeService } from './application/studio/authorize-public-runtime.service'
 import { AuthorizePythonAnalysisService } from './application/studio/authorize-python-analysis.service'
 import { FreeStudioAccessService } from './application/studio/free-studio-access.service'
@@ -179,7 +176,6 @@ import { ZappyKnowledgeService } from './application/zappy/zappy-knowledge.servi
 import { readPublicationSource } from './domain/course-publication/jobs'
 import { NativeOwnGamificationUnavailableError } from './domain/gamification/native-own-gamification.errors'
 import type { LiveRewardsPort } from './domain/ports/live-rewards.port'
-import type { MasteryOwner } from './domain/ports/mastery-repository.port'
 import { createStudioRuntimeHosts } from './domain/studio/runtime-hosts'
 import { createStudioRuntimePolicy } from './domain/studio/runtime-policy'
 import type { Env } from './infrastructure/config/env'
@@ -269,6 +265,7 @@ import {
 } from './infrastructure/persistence/drizzle/help.repository'
 import { DrizzleInstitutionalFamilyAdmissionRepository } from './infrastructure/persistence/drizzle/institutional-family-admission'
 import { DrizzleKidsJourneyRepository } from './infrastructure/persistence/drizzle/kids-journey.repository'
+import { DrizzleLearnerBandSnapshotRepository } from './infrastructure/persistence/drizzle/learner-band.repository'
 import { DrizzleLearnerRemovalPeerRepository } from './infrastructure/persistence/drizzle/learner-removal-peer.repository'
 import { DrizzleLearningRepository } from './infrastructure/persistence/drizzle/learning.repository'
 import { DrizzleLessonCurriculumRefsRepository } from './infrastructure/persistence/drizzle/lesson-curriculum-refs.repository'
@@ -283,7 +280,6 @@ import { DrizzleLiveLessonAccessRepository } from './infrastructure/persistence/
 import { DrizzleLiveMaterialsRepository } from './infrastructure/persistence/drizzle/live-materials.repository'
 import { readLiveQualificationMatrix } from './infrastructure/persistence/drizzle/live-qualification.reader'
 import { DrizzleLiveWorkspaceRepository } from './infrastructure/persistence/drizzle/live-workspace.repository'
-import { DrizzleMasteryRepository } from './infrastructure/persistence/drizzle/mastery.repository'
 import { readMasteryJourneyFacts } from './infrastructure/persistence/drizzle/mastery-journey-facts'
 import { DrizzleMoradaHouseRepository } from './infrastructure/persistence/drizzle/morada-house.repository'
 import { DrizzleParentReportRepository } from './infrastructure/persistence/drizzle/parent-report.repository'
@@ -522,12 +518,11 @@ export async function createApplication(env: Env): Promise<Application> {
   // Curso AO VIVO (14/10/2026): a aula abre pela vaga na turma (grants das oficinas).
   const liveLessonAccess = new DrizzleLiveLessonAccessRepository(db)
   const kidsJourneyRepo = new DrizzleKidsJourneyRepository(db)
-  const masteryRepository = new DrizzleMasteryRepository(db)
   const masteryFactsReader = async (owner: MasteryOwner) =>
     (await readMasteryJourneyFacts(db, [owner])).get(owner.userId)!
-  const kidsJourneyConfiguration = new KidsJourneyConfigurationService(kidsJourneyRepo)
   const kidsJourneyQuery = new KidsJourneyQueryService(kidsJourneyRepo, masteryFactsReader)
-  const kidsJourneyProfiles = new KidsJourneyProfilesService(kidsJourneyRepo, kidsJourneyQuery)
+  // O registro dos perfis Kids (a linha da admissão): quem lê o perfil confere que ele foi admitido.
+  const kidsRegistry = { owners: (ids: readonly string[]) => kidsJourneyRepo.listOwners(ids) }
   // Trilhas por faixa (T4): a faixa efetiva e a varredura dos retratos (learner-band.composition.ts).
   const learnerBands = createLearnerBands({ db, sql: connection.sql, env, clock, logger })
   // Trilhas por faixa (T8): as ferramentas por faixa (política, guardado e a Jornada antiga).
@@ -540,24 +535,10 @@ export async function createApplication(env: Env): Promise<Application> {
   })
   // Lote FA: o portão das ferramentas do adulto (a faixa Realizador ∪ o que a conta já ganhou).
   const adultTools = new RealizadorToolGate(toolAccess)
-  // Só leituras da Jornada adulta: o contexto das Maestrias (saem no lote seguinte) e a marcação de
-  // currículo dos cursos que o Família ainda lê.
+  // Da Jornada adulta sobra a marcação de currículo dos cursos que o Família ainda lê (sai no FC).
   const adultJourney = new AdultJourneyService(
     new DrizzleAdultJourneyRepository(db),
-    courses,
     masteryFactsReader,
-  )
-  const masteries = new MasteryService(
-    masteryRepository,
-    (owner, extraCourseIds) =>
-      owner.audience === 'kids'
-        ? kidsJourneyQuery.masteryContext(owner)
-        : adultJourney.masteryContext(owner.userId, extraCourseIds),
-    entitlements,
-    clock,
-    randomUUID,
-    // C3: montado mais abaixo; só é chamado depois da composição.
-    { kidsJourney: (profileId) => profileScopedAccess.kidsJourney(profileId) },
   )
   // Sistema Zero Escola, lote E6: as vagas e as licenças da escola (contrato, Biblioteca Escolar e
   // Jornada do professor).
@@ -1293,20 +1274,14 @@ export async function createApplication(env: Env): Promise<Application> {
   const getGamification = new GetGamificationService(
     gamificationRepo,
     clock,
-    kidsJourneyQuery,
-    kidsJourneyProfiles,
+    kidsRegistry,
     parentControls,
     accessCheck,
     // E6: `schoolControls` junto das chaves dos pais (o Kids fecha o Zappy pela regra da escola).
     schoolZappy,
   )
   const getAvatar = new GetAvatarService(avatarRepo, gamificationRepo)
-  const getAvatarsByProfiles = new GetAvatarsByProfilesService(
-    avatarRepo,
-    gamificationRepo,
-    kidsJourneyProfiles,
-    clock,
-  )
+  const getAvatarsByProfiles = new GetAvatarsByProfilesService(avatarRepo, gamificationRepo, clock)
   // Trilhas por faixa (G1): a faixa de quem vê o ranking e a liga (o adulto é Realizador).
   const rankingBands: RankingBandReader = {
     bandOf: async (userId, audience) => {
@@ -1369,7 +1344,7 @@ export async function createApplication(env: Env): Promise<Application> {
     roomRepo,
     hub,
     clock,
-    kidsJourneyProfiles,
+    kidsRegistry,
     adultProfileRepository,
     moradaHouse,
     authGateway,
@@ -1496,7 +1471,7 @@ export async function createApplication(env: Env): Promise<Application> {
       authGateway,
       avatars: getAvatarsByProfiles,
       accessCheck,
-      gamification: getGamification,
+      kidsRegistry,
       tools: toolAccess,
       studioUnlocks: getStudioUnlocks,
       creations: creationsRepo,
@@ -1527,7 +1502,8 @@ export async function createApplication(env: Env): Promise<Application> {
   const courseAdmin = new CourseAdminService(
     content,
     courses,
-    async () => Boolean((await kidsJourneyConfiguration.policy()).policy.curriculum),
+    // O currículo da política Kids publicada (a marcação da Jornada no curso sai no lote FC).
+    async () => Boolean((await kidsJourneyRepo.readSnapshot([])).policy.policy.curriculum),
     editorial,
   )
   const moduleAdmin = new ModuleAdminService(content, courses)
@@ -1538,11 +1514,16 @@ export async function createApplication(env: Env): Promise<Application> {
   const getMemberDetail = new GetMemberDetailService(entitlements, courses, progress, positions)
   // Uso por ferramenta (ficha admin) — hub best-effort (noop sem HUB_BASE_URL → cartões null).
   const getMemberToolUsage = createSubjectToolUsage({ db, clock, env })
+  // Lote FK: a faixa do retrato guardado no lugar do posto (sem perguntar às fontes).
+  const bandSnapshots = new DrizzleLearnerBandSnapshotRepository(db)
   const profilesOverview = new GetProfilesOverviewService(
     gamificationRepo,
     studioSubmissions,
     clock,
-    kidsJourneyProfiles,
+    async (ids) =>
+      new Map(
+        (await bandSnapshots.find(ids)).map((snapshot) => [snapshot.profileId, snapshot.band]),
+      ),
   )
   const getMemberActivity = new GetMemberActivityService(
     progress,
@@ -2199,10 +2180,6 @@ export async function createApplication(env: Env): Promise<Application> {
       internalToken: env.INTERNAL_API_TOKEN,
     },
     adultProfiles: { service: adultProfile, internalToken: env.INTERNAL_API_TOKEN },
-    kidsJourney: {
-      service: kidsJourneyConfiguration,
-      internalToken: env.INTERNAL_API_TOKEN,
-    },
     kidsProfileAdmission: {
       service: kidsProfileAdmission,
       admissionToken: env.MEMBERS_PROFILE_ADMISSION_TOKEN,
@@ -2215,19 +2192,6 @@ export async function createApplication(env: Env): Promise<Application> {
     adultCreatorState: {
       tools: toolAccess,
       profiles: adultProfile,
-      internalToken: env.INTERNAL_API_TOKEN,
-    },
-    masteries: {
-      service: masteries,
-      runtime: new AuthorizeMasteryReviewRuntimeService(
-        masteryRepository,
-        studioRuntimePolicy,
-        Date.now,
-        new StudioGallerySourceService({
-          storageBaseURL: env.STUDIO_GALLERY_STORAGE_BASE_URL,
-          allowLoopbackHttp: env.NODE_ENV !== 'production',
-        }),
-      ),
       internalToken: env.INTERNAL_API_TOKEN,
     },
     cenarios: {

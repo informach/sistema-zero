@@ -1160,66 +1160,6 @@ export class DrizzleGamificationRepository implements GamificationRepository {
     )
   }
 
-  async listQualifyingJourneySlotsForProfiles(
-    profileIds: string[],
-    audience: CourseAudience,
-  ): Promise<Map<string, QualifyingByTier>> {
-    // MESMA interseção `course_complete` ∩ `course_showcased` do single-profile, só que
-    // agrupada TAMBÉM por `user_id` (um GROUP BY a mais) e filtrada por `IN (ids)` — 1
-    // query serve a página inteira do fórum. Degrau vem do SNAPSHOT do ledger
-    // (fallback curso ao vivo p/ legado), como no `listQualifyingJourneySlots`.
-    const result = new Map<string, QualifyingByTier>()
-    if (profileIds.length === 0) return result
-    const showcased = alias(xpEvents, 'sc')
-    const level = sql<CourseLevel>`coalesce(${showcased.sourceLevel}, ${xpEvents.sourceLevel}, ${courses.level})`
-    const track = sql<CourseTrack>`coalesce(${showcased.sourceTrack}, ${xpEvents.sourceTrack}, ${courses.track}, '2d')`
-    const careerSlot = sql<
-      number | null
-    >`coalesce(${showcased.sourceCareerSlot}, ${xpEvents.sourceCareerSlot}, ${courses.careerSlot})`
-    const rows = await this.db
-      .select({
-        userId: xpEvents.userId,
-        level,
-        track,
-        careerSlot,
-      })
-      .from(xpEvents)
-      .leftJoin(courses, eq(courses.id, xpEvents.sourceId))
-      .innerJoin(
-        showcased,
-        and(
-          eq(showcased.userId, xpEvents.userId),
-          eq(showcased.audience, xpEvents.audience),
-          eq(showcased.sourceType, 'course_showcased'),
-          eq(showcased.sourceId, xpEvents.sourceId),
-        ),
-      )
-      .where(
-        and(
-          inArray(xpEvents.userId, profileIds),
-          eq(xpEvents.audience, audience),
-          eq(xpEvents.sourceType, 'course_complete'),
-        ),
-      )
-      .groupBy(xpEvents.userId, level, track, careerSlot)
-    for (const row of rows) {
-      // `lenda` é FORA da jornada (também teria careerSlot null) → nunca conta.
-      if (!row.level || row.level === 'lenda' || !row.track || row.careerSlot === null) continue
-      let q = result.get(row.userId)
-      if (!q) {
-        q = emptyQualifyingByTier()
-        result.set(row.userId, q)
-      }
-      const tier = courseTier(row.level, row.track)
-      // Par que não é degrau da jornada (só existe `primeiros-passos-2d`) não conta.
-      if (!tier) continue
-      const slots = q[tier]
-      const slot = Number(row.careerSlot)
-      if (!slots.includes(slot)) slots.push(slot)
-    }
-    return result
-  }
-
   async getRanking(
     userId: string,
     accountId: string,

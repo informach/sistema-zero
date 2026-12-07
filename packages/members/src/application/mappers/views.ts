@@ -23,7 +23,7 @@ import { toMemberFacingQuizContent } from '../../domain/course/quiz'
 import type { EntitlementAggregate } from '../../domain/entitlement/entitlement.aggregate'
 import { COIN_VALUES } from '../../domain/gamification/coins'
 import { XP_VALUES } from '../../domain/gamification/gamification'
-import type { StudentLevel, StudentLevelSlug } from '../../domain/gamification/levels'
+import type { StudentLevelSlug } from '../../domain/gamification/levels'
 import type { AwardResult } from '../../domain/ports/gamification-repository.port'
 import type { CourseProgress } from '../../domain/progress/progress'
 import type { CourseFeedbackAnswers, CourseRating } from '../../domain/rating/course-rating'
@@ -252,8 +252,6 @@ export interface GamificationMeView {
   bandCelebration?: import('@sistemazero/core/age-bands').BandCelebrationView | null
   /** Trilhas por faixa (G2): os prêmios de trilha dos últimos dias, para celebrar uma vez. */
   trackRewards?: import('@sistemazero/core/age-bands').TrackRewardView[]
-  kidsJourney?: import('@sistemazero/core/journey').KidsJourneyView
-  kidsPreview?: import('@sistemazero/core/journey').KidsJourneyStaffPreview
   /** Chaves dos pais do perfil (Kids, fora da equipe; Famílias e Escolas, lote 2). */
   parentControls?: import('@sistemazero/core/parent-controls').ParentControls
   /** E6: a regra do Zappy da escola (só a criança com vaga numa escola). */
@@ -282,16 +280,6 @@ export interface GamificationMeView {
   /** Catálogo COMPLETO na ordem do domain — badge bloqueada tem `unlockedAt: null`. */
   badges: { slug: string; unlockedAt: string | null }[]
   /**
-   * Nível do aluno (rank): `slug` (noob…god), próximo nível e o que falta p/ subir
-   * (por dificuldade). Derivado dos cursos qualificados (concluído + publicado no
-   * Mural). Rótulo/cor/ícone são apresentação e vivem no app.
-   */
-  /**
-   * Nulo no adulto (faixa Realizador, sem posto: lote FA) e na pré-visualização da própria equipe;
-   * nunca por falta da política da criança.
-   */
-  level: StudentLevel | null
-  /**
    * Colocação no ranking de XP da VITRINE pedida (`?ranking=true` junto do
    * `?audience=`) — XP/perfil/coorte são por audiência, então os rankings
    * adult/kids são separados. Ausente quando o caller não pediu.
@@ -313,11 +301,8 @@ export interface RankingEntryView {
   isMe: boolean
   firstName: string | null
   photoUrl: string | null
-  levelSlug: StudentLevelSlug | null
   /** Trilhas por faixa (G1): a divisão da liga da semana, a cor em volta do avatar. */
   division: import('../../domain/gamification/league').LeagueTier | null
-  /** Rank enrichment unavailable; never a replacement Noob. */
-  journeyUnavailable?: true
   /** Só existe quando o perfil kids aceitou ser público. */
   profileId?: string
 }
@@ -343,11 +328,8 @@ export interface AdminRankingEntryView {
   xp: number
   lastActivityDate: string | null
   photoUrl: string | null
-  levelSlug: StudentLevelSlug | null
   /** Trilhas por faixa (G1): a divisão da liga da semana. */
   division: import('../../domain/gamification/league').LeagueTier | null
-  /** Rank enrichment unavailable; never a replacement Noob. */
-  journeyUnavailable?: true
 }
 
 /** Página interna; `totalMatches` permite paginar buscas sem alterar a posição global. */
@@ -372,11 +354,6 @@ export interface PublicProfileView {
   profileId: string
   xp: number
   ranking: { position: number; totalStudents: number } | null
-  /**
-   * Nível do aluno (rank) — derivado da Jornada Kids. Só no Kids: o adulto é da faixa Realizador e
-   * não tem posto (lote FA).
-   */
-  level?: StudentLevel
   /** SÓ as conquistas conquistadas (não o catálogo completo). */
   badges: { slug: string; unlockedAt: string }[]
   /** O avatar equipado (encaixe → peça do pack). */
@@ -419,9 +396,9 @@ export interface MissionsMeView {
 }
 
 /**
- * Uma linha do board da liga. Enriquecida na vitrine kids com rosto+nível+1º nome do
- * colega (mesma decisão do Clube/Mural — `revealNames`): `photoUrl`/`levelSlug` vêm do
- * avatar 3D + rank; `firstName` do auth (ausente → o front cai em "Colega"); `profileId`
+ * Uma linha do board da liga. Enriquecida na vitrine kids com rosto+divisão+1º nome do
+ * colega (mesma decisão do Clube/Mural — `revealNames`): `photoUrl` vem do avatar 3D e
+ * `division` da liga da semana; `firstName` do auth (ausente → o front cai em "Colega"); `profileId`
  * sai SÓ p/ perfil PÚBLICO (opt-in dos pais) → habilita o link p/ `/crianca/[id]`.
  * Best-effort: se a hidratação falhar, sobram só `position`/`weeklyXp`/`isMe`.
  */
@@ -431,11 +408,8 @@ export interface LeagueEntryView {
   isMe: boolean
   /** Foto do avatar 3D (`null`/ausente → boneco padrão). */
   photoUrl?: string | null
-  /** Posto canônico; null quando a jornada Kids está indisponível. */
-  levelSlug?: StudentLevelSlug | null
   /** Trilhas por faixa (G1): a divisão da liga da semana, a cor em volta do avatar. */
   division?: import('../../domain/gamification/league').LeagueTier | null
-  journeyUnavailable?: true
   /** 1º nome do colega (só a vitrine kids revela; ausente → "Colega"). */
   firstName?: string | null
   /** id do perfil — SÓ quando público (opt-in) → link p/ `/crianca/[id]`. */

@@ -1,5 +1,15 @@
 # CLAUDE.md — @sistemazero/admin
 
+
+## A faixa no lugar do posto (07/12/2026, trilhas por faixa, lote FK)
+
+- Alunos (`membros/children-client.tsx`): a coluna "Nível" virou "Faixa" (`overview.ageBand`, o
+  retrato da faixa que o members manda; nome pela autoria com `bandName`, "Sem faixa" sem retrato).
+- Ficha (`membros/[userId]/member-detail-client.tsx`, aba de XP do adulto): "Faixa: Realizador" no
+  lugar do posto (a criança vê a faixa na aba "Trilhas e conquistas").
+- Ranking da comunidade adulta (`membros/ranking`): saiu a coluna "Nível". Saiu `lib/student-rank.ts`.
+- Saiu o teste órfão `tests/mastery-evidence.test.tsx` (as fixtures já tinham saído no U4).
+
 ## A tela antiga das trilhas saiu (07/12/2026, trilhas por faixa, lote FE)
 
 - **Saiu:** "Cursos e trilhas › Trilhas" (`app/admin/membros/trilhas`, Lote 9), o BFF

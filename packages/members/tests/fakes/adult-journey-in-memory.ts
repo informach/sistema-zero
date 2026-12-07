@@ -1,4 +1,4 @@
-import type { AdultCourseMilestone, AdultCreatorCapability } from '@sistemazero/core/journey'
+import type { AdultCourseMilestone } from '@sistemazero/core/journey'
 import type {
   AdultJourneyPolicyRecord,
   AdultJourneyRepository,
@@ -6,12 +6,9 @@ import type {
 import { groupMilestones } from '../../src/infrastructure/persistence/drizzle/adult-journey.repository'
 import type { InMemoryGamificationRepository } from './in-memory'
 
-/** O histórico da Jornada adulta em memória (lote FA: só leitura, para as Maestrias do adulto). */
+/** O histórico da Jornada adulta em memória (só leitura: a marcação de currículo dos cursos). */
 export class InMemoryAdultJourneyRepository implements AdultJourneyRepository {
   record: AdultJourneyPolicyRecord | null = null
-  readonly grants = new Map<string, Set<AdultCreatorCapability>>()
-  readonly reached = new Map<string, number>()
-  readonly courseGrants = new Map<string, Set<string>>()
   constructor(private readonly gamification: Pick<InMemoryGamificationRepository, 'events'>) {}
   async getPolicy() {
     return this.record ? structuredClone(this.record) : null
@@ -33,14 +30,5 @@ export class InMemoryAdultJourneyRepository implements AdultJourneyRepository {
           })),
       ).get(userId) ?? []
     )
-  }
-  async listGranted(userId: string) {
-    return [...(this.grants.get(userId) ?? [])]
-  }
-  async getReached(userId: string) {
-    return this.reached.get(userId) ?? null
-  }
-  async listCourseGrants(userId: string) {
-    return [...(this.courseGrants.get(userId) ?? [])]
   }
 }

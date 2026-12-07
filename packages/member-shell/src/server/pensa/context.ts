@@ -193,7 +193,8 @@ export async function loadPensaContext(
   }
   const code: PensaParticipantCapabilities = {
     profileId: facts.code.profileId,
-    rank: facts.code.level,
+    // Lote FK: sem posto da Jornada. O campo segue no contrato (os retratos antigos guardam texto).
+    rank: null,
     studio:
       available('estudio-completo', facts.code.access.studio, facts.code.profileId) &&
       (authoring === 'code' ? tier.pro : tier.hasPalette),
@@ -217,7 +218,7 @@ export async function loadPensaContext(
     if (artist.profileId === code.profileId) continue
     participants.set(artist.profileId, {
       profileId: artist.profileId,
-      rank: artist.level,
+      rank: null,
       studio: false,
       studioAuthoring: authoring,
       pinta: available('pinta', artist.access.pinta, artist.profileId),

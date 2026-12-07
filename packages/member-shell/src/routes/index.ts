@@ -9,7 +9,6 @@ import { captureCourseDownloadRead } from '../server/course-download-read'
 import { createAvatarFileRoutes } from './avatar-files'
 import { createGalleryDeliveryRoutes } from './gallery-delivery'
 import { createLearningRoutes } from './learning'
-import { createMasteryRoutes } from './masteries'
 import { createMoradaFileRoutes } from './morada-files'
 import { createMoradaBuyRoutes, createMoradaHouseRoutes } from './morada-house'
 import { createParentChildrenStatsRoute } from './parent-children-stats'
@@ -2143,7 +2142,6 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     courseRating,
     savedCourses,
     savedCourse,
-    masteries: createMasteryRoutes(session, gateway),
     lessonComplete,
     gamificationMe,
     gamificationRanking,

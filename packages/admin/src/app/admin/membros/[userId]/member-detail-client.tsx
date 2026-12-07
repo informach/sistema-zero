@@ -1,5 +1,7 @@
 'use client'
 
+import { ADULT_AGE_BAND } from '@sistemazero/core/age-bands'
+import type { AgeBandSettingsView } from '@sistemazero/core/band-authoring'
 import { formatWorkloadHours } from '@sistemazero/core/course/certificate'
 import type { SubjectToolUsage } from '@sistemazero/core/learning-identity/tool-usage'
 import { Button } from '@sistemazero/ui/button'
@@ -52,6 +54,7 @@ import {
   completeAdminHistoryQuery,
 } from '@/lib/admin-learning-history'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
+import { bandName } from '@/lib/band-tracks-admin'
 import { dateInputToSaoPauloEndOfDayIso } from '@/lib/dates'
 import { entitlementBadge } from '@/lib/entitlement-status'
 import { formatCentsStr, formatDate } from '@/lib/format'
@@ -71,7 +74,6 @@ import {
   memberLearners,
 } from '@/lib/member-learners'
 import { COMMUNITY_NAMES } from '@/lib/platform'
-import { STUDENT_RANK_LABELS } from '@/lib/student-rank'
 import { subjectToolUsageCards } from '@/lib/tool-usage'
 import type {
   AdminEntitlementView,
@@ -935,21 +937,20 @@ function GamificationTab({
   const { data, loading, error } = useSection<MemberGamificationView>(
     `/api/members/${learnerId}/gamification?audience=${audience}`,
   )
+  // Lote FK: a faixa no lugar do posto da Jornada. O adulto é sempre Realizador (a criança vê a
+  // faixa na aba "Trilhas e conquistas"); o nome é o da autoria, com o padrão de reserva.
+  const faixas = useSection<{ bands: AgeBandSettingsView[] }>(
+    audience === 'adult' ? '/api/members/faixas' : null,
+  )
   if (loading || error) return <SectionState loading={loading} error={error} />
   if (!data) return null
   const unlocked = data.badges.filter((b) => b.unlockedAt)
   return (
     <div className="space-y-4">
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <Stat
-          label="Nível"
-          value={STUDENT_RANK_LABELS[data.level.slug] ?? data.level.slug}
-          hint={
-            data.level.next
-              ? `Próximo: ${STUDENT_RANK_LABELS[data.level.next] ?? data.level.next}`
-              : undefined
-          }
-        />
+        {audience === 'adult' ? (
+          <Stat label="Faixa" value={bandName(faixas.data?.bands ?? null, ADULT_AGE_BAND)} />
+        ) : null}
         <Stat label="XP" value={String(data.xp)} />
         <Stat
           label="Sequência de dias"

@@ -192,7 +192,7 @@ describe('Liga — board e resolução de tier', () => {
     expect(body.myPosition).toBe(1)
   })
 
-  test('vitrine kids: colega ganha foto + nível + 1º nome; link SÓ p/ perfil público', async () => {
+  test('vitrine kids: colega ganha foto + divisão + 1º nome; link SÓ p/ perfil público', async () => {
     const ctx = buildApp() // semana corrente w:2026-06-01
     const { app, gamification, avatar, authProfiles } = ctx
     const PUB = '22222222-2222-2222-2222-222222222222' // perfil público (opt-in)
@@ -219,7 +219,7 @@ describe('Liga — board e resolução de tier', () => {
     const [me, pub, priv] = (await readJson(await getLeague(app))).entries
 
     expect(me.isMe).toBe(true)
-    // Colega público: foto + 1º nome + nível (aura) + profileId (habilita o link).
+    // Colega público: foto + 1º nome + divisão (aura) + profileId (habilita o link).
     expect(pub).toMatchObject({
       position: 2,
       isMe: false,
@@ -227,8 +227,9 @@ describe('Liga — board e resolução de tier', () => {
       photoUrl: 'https://cdn.example/pub.png',
       profileId: PUB,
     })
-    expect(typeof pub.levelSlug).toBe('string')
-    // Colega privado: 1º nome + nível, mas SEM profileId (não clicável).
+    // Lote FK: sem o posto da Jornada; a aura é a divisão.
+    expect(pub).not.toHaveProperty('levelSlug')
+    // Colega privado: 1º nome, mas SEM profileId (não clicável).
     expect(priv).toMatchObject({ position: 3, firstName: 'Theo' })
     expect(priv.profileId).toBeUndefined()
   })

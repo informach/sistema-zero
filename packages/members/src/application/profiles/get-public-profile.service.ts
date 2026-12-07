@@ -19,8 +19,7 @@ import type { GamificationRepository } from '../../domain/ports/gamification-rep
 import type { HubGateway } from '../../domain/ports/hub-gateway.port'
 import type { RoomRepository } from '../../domain/ports/room-repository.port'
 import { canonicalizeRoomState } from '../../domain/room/room-catalog'
-import type { KidsJourneyProfilesService } from '../kids-journey/kids-journey-profiles.service'
-import { kidsStudentLevel } from '../kids-journey/kids-student-level'
+import type { KidsProfileRegistry } from '../gamification/get-gamification.service'
 import type { PublicProfileView } from '../mappers/views'
 
 /**
@@ -46,7 +45,7 @@ export class GetPublicProfileService {
     private readonly room: RoomRepository,
     private readonly hub: HubGateway,
     private readonly clock: () => Date,
-    private readonly kidsProfiles: Pick<KidsJourneyProfilesService, 'getMany'>,
+    private readonly kidsRegistry: KidsProfileRegistry,
     private readonly adultProfiles?: AdultProfileRepository,
     private readonly morada?: import('../room/morada-house.service').MoradaHouseService,
     private readonly adultNames?: AdultPublicNamesSource | null,
@@ -64,9 +63,12 @@ export class GetPublicProfileService {
   ): Promise<PublicProfileView> {
     const profileId =
       audience === 'kids' ? IdentityUuidSchema.parse(inputProfileId) : inputProfileId
-    const kids =
-      audience === 'kids' ? (await this.kidsProfiles.getMany([profileId])).get(profileId) : null
-    if (audience === 'kids' && !kids) throw new KidsJourneyUnavailableError()
+    // O perfil Kids precisa estar no registro do members (perfil desconhecido é indisponível).
+    if (
+      audience === 'kids' &&
+      !(await this.kidsRegistry.owners([profileId])).some((owner) => owner.userId === profileId)
+    )
+      throw new KidsJourneyUnavailableError()
     const adultProfile = audience === 'adult' ? await this.adultProfiles?.get(profileId) : null
     if (audience === 'adult' && !adultProfile?.publicEnabled)
       throw new AdultPublicProfileNotFoundError()
@@ -115,9 +117,6 @@ export class GetPublicProfileService {
         : {}),
       xp: profile?.xp ?? 0,
       ranking,
-      // Nível do aluno (rank) — mesma derivação do /gamification/me. Só no Kids: o adulto é da
-      // faixa Realizador e não tem posto (lote FA).
-      ...(kids ? { level: kidsStudentLevel(kids) } : {}),
       // listBadges já devolve SÓ as conquistadas (≠ do /gamification/me, que traz o catálogo).
       badges: badges.map((b) => ({ slug: b.badgeSlug, unlockedAt: b.unlockedAt.toISOString() })),
       avatar: { style: equipped.style, slots: equipped.slots },

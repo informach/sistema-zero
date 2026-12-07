@@ -1,6 +1,22 @@
 # CLAUDE.md — @sistemazero/member-shell
 
 
+
+## A criança sem a Jornada (07/12/2026, trilhas por faixa, lote FK)
+
+- Saíram as Maestrias (`routes/masteries.ts`, `components/mastery-submission.tsx`, `lib/mastery.ts`,
+  os getters em `server/clients.ts`, as fixtures de `qa/`) e `lib/creator-journey-presentation.ts`.
+- `lib/kids-journey-access.ts` virou `lib/ai-chat-controls.ts`: ficam só `parentAllowsAiChat`,
+  `schoolAllowsAiChat` e `aiChatAllowed`; o adaptador da Jornada (`kidsJourneyAccess`,
+  `hasKidsCapability`) saiu. Ferramentas: `lib/learner-tools.ts`.
+- Contratos (`lib/types.ts`) sem o posto: `level`/`kidsJourney`/`kidsPreview` no `/me`, `level` no
+  perfil público, `levelSlug`/`journeyUnavailable` no ranking e na liga, `level` nos avatares (fica
+  `division`) e `authorLevel` no Clube/Mural (`hub-redact` só anexa a foto). `StudentLevelSlug`
+  sobra para a trava do curso (lote FC).
+- Pensa: `rank` dos participantes vai `null` (o campo fica no contrato do core porque os retratos
+  guardados têm texto). A troca muda a impressão dos recursos uma vez: o plano antigo de uma criança
+  pede "Revise o plano com os acessos atuais".
+
 ## O host do Arquipélago sem a Jornada (07/12/2026, trilhas por faixa, lote T9)
 
 - `lerJornada` do `components/arquipelago-host.tsx` devolve a posição máxima

@@ -48,7 +48,7 @@ export class ListRankingService {
   async executeWithSnapshot(input: ListRankingInput): Promise<ListRankingResult> {
     const page = await this.repo.listRanking({ ...input, now: this.clock() })
     const ids = [...page.entries.map((entry) => entry.userId), ...(page.me ? [page.me.userId] : [])]
-    // Foto/nível são enriquecimento: indisponibilidade não pode derrubar o placar.
+    // Foto/divisão são enriquecimento: indisponibilidade não pode derrubar o placar.
     const avatars = await this.avatars
       .execute(ids, input.audience)
       .catch((): Record<string, ProfileAvatarView> => ({}))
@@ -59,11 +59,7 @@ export class ListRankingService {
       xp: entry.xp,
       lastActivityDate: entry.lastActivityDate,
       photoUrl: avatars[entry.userId]?.photoUrl ?? null,
-      levelSlug: avatars[entry.userId]?.level ?? (input.audience === 'adult' ? 'noob' : null),
       division: avatars[entry.userId]?.division ?? null,
-      ...(input.audience === 'kids' && avatars[entry.userId]?.level == null
-        ? { journeyUnavailable: true as const }
-        : {}),
     })
 
     return {

@@ -10,6 +10,7 @@ import type { CheckAccessService } from '../../src/application/access/check-acce
 import type { AccessCheckService } from '../../src/application/access-check/access-check.service'
 import type { ToolAccessService } from '../../src/application/creator-tools/tool-access.service'
 import { claimAssignedMissionReward } from '../../src/application/gamification/claim-mission-reward'
+import type { KidsProfileRegistry } from '../../src/application/gamification/get-gamification.service'
 import { GetGamificationService } from '../../src/application/gamification/get-gamification.service'
 import { resolveMissionAccess } from '../../src/application/gamification/mission-access'
 import { readMissionCatalogue } from '../../src/application/gamification/mission-catalogue'
@@ -19,7 +20,6 @@ import {
   type NativeOwnGamificationStore,
 } from '../../src/application/gamification/native-own-gamification.service'
 import { SetVacationService } from '../../src/application/gamification/set-vacation.service'
-import type { KidsJourneyQueryService } from '../../src/application/kids-journey/kids-journey-query.service'
 import { toGamificationDeltaView } from '../../src/application/mappers/views'
 import type { ParentControlsService } from '../../src/application/parent-controls/parent-controls.service'
 import { ContentNotFoundError } from '../../src/domain/course/course.errors'
@@ -45,7 +45,7 @@ import { currentLearningActorFixture } from '../support/learning-creation-contex
 export function nativeOwnGamificationFixture(input: {
   clock: () => Date
   gamification: GamificationRepository
-  kids: KidsJourneyQueryService
+  kids: KidsProfileRegistry
   parents: ParentControlsService
   courses: CourseRepository
   entitlements: EntitlementRepository
@@ -141,7 +141,6 @@ export function nativeOwnGamificationFixture(input: {
         input.gamification,
         input.clock,
         input.kids,
-        undefined,
         input.parents,
       ).execute(s.userId, s.accountId, { audience: s.audience, privileged: s.privileged })
     },

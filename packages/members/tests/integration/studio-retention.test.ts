@@ -134,7 +134,9 @@ describe('publicar standalone no Mural — webhook /showcase-standalone', () => 
 
 describe('marcos de plays recebidos — webhook /plays-milestone', () => {
   test('10 jogadas → badge plays-10; 100 → plays-100; idempotente por playId', async () => {
-    const { app } = buildApp()
+    const { app, kidsJourneySnapshots } = buildApp()
+    // O perfil Kids admitido na conta (o registro do members).
+    kidsJourneySnapshots.owners.set(USER, ACCOUNT)
     const playId = randomUUID()
 
     expect(

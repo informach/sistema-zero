@@ -38,7 +38,7 @@ describe('fotos do avatar dos filhos (shell.routes.familyAvatars)', () => {
           asked.push(ids)
           return {
             status: 200,
-            body: { avatars: { [ANA]: { photoUrl: 'https://cdn.test/ana.png', level: null } } },
+            body: { avatars: { [ANA]: { photoUrl: 'https://cdn.test/ana.png', division: null } } },
           }
         },
       },

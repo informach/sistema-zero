@@ -60,7 +60,6 @@ COPY packages/members/scripts/bootstrap-kids-journey.ts \
      packages/members/scripts/production-schema-a.ts \
      packages/members/scripts/pensa-maintenance.ts \
      packages/members/scripts/pensa-cutover-migrations.ts \
-     packages/members/scripts/seed-creator-journey.ts \
      packages/members/scripts/finalize-first-steps-rollout.ts \
      packages/members/scripts/rollout-molda-entitlements.ts \
      packages/members/scripts/audit-lost-studio-submissions.ts \

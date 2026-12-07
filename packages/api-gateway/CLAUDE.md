@@ -1,5 +1,13 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+
+## As Maestrias e os editores da Jornada Kids saíram (07/12/2026, trilhas por faixa, lote FK)
+
+Saíram `members-masteries-*`, `members-admin-studio-mastery-review-runtime` e os sete
+`members-admin-kids-journey-*` (e `tests/unit/mastery-config.test.ts` e `kids-journey-config.test.ts`).
+A prova de que sumiram está em `tests/unit/config.test.ts` ("lote FK"). A admissão interna
+`/members/internal/kids-journey/*` (o Auth chama direto) não passa pela borda.
+
 ## A galeria da aula na escola (06/12/2026, Sistema Zero Escola D3)
 
 `members-internal-school-lesson-delivery-gallery-{prepare,commit}` e

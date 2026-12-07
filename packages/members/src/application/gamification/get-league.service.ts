@@ -229,14 +229,10 @@ export class GetLeagueService {
         position: r.position,
         weeklyXp: r.weeklyXp,
         isMe: r.isMe,
-        // Adulto: a foto respeita o perfil público; Kids mantém seu posto canônico.
+        // Adulto: a foto respeita o perfil público.
         photoUrl:
           audience !== 'adult' || r.isMe || identity?.public ? (avatar?.photoUrl ?? null) : null,
-        levelSlug: audience === 'kids' ? (avatar?.level ?? null) : avatar?.level,
         division: avatar?.division ?? null,
-        ...(audience === 'kids' && (avatar?.journeyUnavailable || !avatar?.level)
-          ? { journeyUnavailable: true as const }
-          : {}),
         firstName: identity?.firstName ?? null,
         profileId: identity?.public ? r.id : undefined,
       }

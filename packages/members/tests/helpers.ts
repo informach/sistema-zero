@@ -78,8 +78,6 @@ import { GrantEntitlementService } from '../src/application/grant-entitlement/gr
 import { GrantManualEntitlementService } from '../src/application/grant-manual-entitlement/grant-manual-entitlement.service'
 import { HelpService } from '../src/application/help/help.service'
 import { IssueCertificateService } from '../src/application/issue-certificate/issue-certificate.service'
-import type { KidsJourneyConfigurationService } from '../src/application/kids-journey/kids-journey-configuration.service'
-import { KidsJourneyProfilesService } from '../src/application/kids-journey/kids-journey-profiles.service'
 import { KidsJourneyQueryService } from '../src/application/kids-journey/kids-journey-query.service'
 import { LearnerActivityService } from '../src/application/learning/learner-activity.service'
 import { LearnerLessonStateService } from '../src/application/learning/learner-lesson-state.service'
@@ -249,7 +247,6 @@ export function buildApp(
     moradaHouse?: import('../src/application/room/morada-house.service').MoradaHouseService
     now?: Date
     internalToken?: string
-    kidsJourneyConfiguration?: KidsJourneyConfigurationService
     requireAdmin?: boolean
     /** Limites da quota de IA (default 50/dia + 500/mês — os de produção). */
     aiLimits?: { daily: number; monthly: number }
@@ -378,7 +375,7 @@ export function buildApp(
   const adultProfileRepository = new InMemoryAdultProfileRepository()
   // Lote FA: da Jornada adulta sobram leituras (a marcação de currículo dos cursos).
   const adultJourneyRepository = new InMemoryAdultJourneyRepository(gamification)
-  const adultJourney = new AdultJourneyService(adultJourneyRepository, courses)
+  const adultJourney = new AdultJourneyService(adultJourneyRepository)
   const adultProfile = new AdultProfileService(
     adultProfileRepository,
     clock,
@@ -494,7 +491,8 @@ export function buildApp(
   }
   // Lote FA: o portão das ferramentas do adulto (a faixa Realizador do fake).
   const adultTools = new RealizadorToolGate(toolAccessFake)
-  const kidsJourneyProfiles = new KidsJourneyProfilesService(kidsJourneySnapshots, kidsJourneyQuery)
+  // O registro dos perfis Kids (a linha da admissão) do fake.
+  const kidsRegistry = { owners: (ids: readonly string[]) => kidsJourneySnapshots.listOwners(ids) }
   const checkAccess = new CheckAccessService(
     courses,
     entitlements,
@@ -576,12 +574,7 @@ export function buildApp(
     },
   }
 
-  const avatarsByProfiles = new GetAvatarsByProfilesService(
-    avatar,
-    gamification,
-    kidsJourneyProfiles,
-    clock,
-  )
+  const avatarsByProfiles = new GetAvatarsByProfilesService(avatar, gamification, clock)
   // Trilhas por faixa (G1): a faixa do fake (`gamification.learnerBands`; sem entrada, Construtor).
   const rankingBands: RankingBandReader = {
     bandOf: async (userId, audience) =>
@@ -1122,10 +1115,9 @@ export function buildApp(
     courses,
     progress,
     studioSubmissions,
-    new AccessCheckService(entitlements, clock, parentControls),
     learningRepository,
     clock,
-    kidsJourneyProfiles,
+    kidsRegistry,
     hub,
   )
   const app = createServer({
@@ -1182,9 +1174,6 @@ export function buildApp(
     parentReportAcceptance: opts.parentReportAcceptance,
     profileCapacity: opts.profileCapacity,
     kidsProfileAdmission: opts.kidsProfileAdmission,
-    kidsJourney: opts.kidsJourneyConfiguration
-      ? { service: opts.kidsJourneyConfiguration, internalToken: opts.internalToken }
-      : undefined,
     pythonAnalysis: new AuthorizePythonAnalysisService({
       authoring: authorizeAuthoringRuntime,
       free: authorizeFreeRuntime,
@@ -1260,8 +1249,7 @@ export function buildApp(
       getGamification: new GetGamificationService(
         gamification,
         clock,
-        kidsJourneyQuery,
-        kidsJourneyProfiles,
+        kidsRegistry,
         parentControls,
         accessCheck,
       ),
@@ -1313,7 +1301,7 @@ export function buildApp(
       ownGamification: nativeOwnGamificationFixture({
         clock,
         gamification,
-        kids: kidsJourneyQuery,
+        kids: kidsRegistry,
         parents: parentControls,
         courses,
         entitlements,
@@ -1347,7 +1335,7 @@ export function buildApp(
         room,
         hub,
         clock,
-        kidsJourneyProfiles,
+        kidsRegistry,
         adultProfileRepository,
         opts.moradaHouse,
         opts.authGateway,
@@ -1385,12 +1373,7 @@ export function buildApp(
           authGateway,
           avatars: avatarsByProfiles,
           accessCheck,
-          gamification: new GetGamificationService(
-            gamification,
-            clock,
-            kidsJourneyQuery,
-            kidsJourneyProfiles,
-          ),
+          kidsRegistry,
           tools: toolAccessFake,
           studioUnlocks: new GetStudioUnlocksService(gamification, studioUnlocks, silentLogger),
           creations,
@@ -1518,7 +1501,13 @@ export function buildApp(
         gamification,
         studioSubmissions,
         clock,
-        kidsJourneyProfiles,
+        // A faixa do retrato no fake (`gamification.learnerBands`): só quem tem entrada tem retrato.
+        async (ids) =>
+          new Map(
+            ids
+              .filter((id) => gamification.learnerBands.has(id))
+              .map((id) => [id, gamification.learnerBands.get(id) ?? null]),
+          ),
       ),
       getMemberActivity: new GetMemberActivityService(
         progress,
@@ -1528,12 +1517,7 @@ export function buildApp(
       ),
       ...(opts.courseStarts ? { courseStarts: opts.courseStarts } : {}),
       ...(opts.skillsCoverage ? { skillsCoverage: opts.skillsCoverage } : {}),
-      getGamification: new GetGamificationService(
-        gamification,
-        clock,
-        kidsJourneyQuery,
-        kidsJourneyProfiles,
-      ),
+      getGamification: new GetGamificationService(gamification, clock, kidsRegistry),
       ranking,
       analytics: new GetCourseAnalyticsService(new InMemoryAnalyticsRepository(courses, progress)),
       aiUsageStats: new GetAiUsageStatsService(aiUsage, clock),
@@ -1662,7 +1646,6 @@ export function buildApp(
     sectionProgression,
     cenariosRepo,
     kidsJourneySnapshots,
-    kidsJourneyProfiles,
     kidsJourneyQuery,
     adultTools,
     adultJourney,

@@ -19,13 +19,11 @@ test('current capabilities use earned blocks and never borrow the observer staff
   const members = pensaContextMembers(context)
   const facts = (await members.pensaTeamCapabilities(PENSA_ACTOR, context.view.project.id)).body
   facts.code.profileId = pensaId(72)
-  facts.code.level = 'coder'
   facts.code.tools = pensaTools(['studio', 'pinta'])
   facts.code.blocks = ['sz_g2d_setup_stage', 'sz_g2d_top_down']
   facts.art = [
     {
       profileId: PENSA_ACTOR.profileId,
-      level: 'explorer',
       tools: pensaTools(['studio', 'pinta', 'molda']),
       access: { pinta: true, molda: true },
     },
@@ -107,13 +105,11 @@ test('Pensa resources and Molda bands follow each participant capabilities rathe
   const context = pensaContext(),
     members = pensaContextMembers(context)
   const facts = (await members.pensaTeamCapabilities(PENSA_ACTOR, context.view.project.id)).body
-  facts.code.level = 'noob'
   facts.code.tools = pensaTools(['studio', 'ai', 'pensa', 'molda', 'molda-intermediate'])
   facts.code.access.molda = true
   facts.art = [
     {
       profileId: pensaId(72),
-      level: 'god',
       tools: pensaTools([]),
       access: { pinta: true, molda: true },
     },
@@ -130,7 +126,7 @@ test('Pensa resources and Molda bands follow each participant capabilities rathe
     (p) => p.profileId === PENSA_ACTOR.profileId,
   )
   expect(programmer).toMatchObject({
-    rank: 'noob',
+    rank: null,
     studio: true,
     tutor: true,
     molda: true,
@@ -141,7 +137,7 @@ test('Pensa resources and Molda bands follow each participant capabilities rathe
   expect(programmer?.moldaTools).not.toContain('model.skin')
   const artist = actual.capabilities.participants.find((p) => p.profileId === pensaId(72))
   expect(artist).toMatchObject({
-    rank: 'god',
+    rank: null,
     studio: false,
     pinta: false,
     molda: false,
@@ -231,7 +227,6 @@ test('missing or malformed participant tools cannot fabricate Noob or empty-reso
   facts.art = [
     {
       profileId: pensaId(72),
-      level: 'god',
       access: { pinta: true, molda: true },
     } as unknown as (typeof facts.art)[number],
   ]
@@ -243,14 +238,12 @@ test('Pensa uses each adult participant band without borrowing another participa
   const members = pensaContextMembers(context)
   const facts = (await members.pensaTeamCapabilities(PENSA_ACTOR, context.view.project.id)).body
   facts.base.project.audience = 'adult'
-  // Lote FA: o adulto não tem posto (o members manda `level: null`); as ferramentas decidem.
-  facts.code.level = null
+  // Lotes FA e FK: sem posto; as ferramentas decidem.
   facts.code.tools = learnerToolsFixture(['molda', 'studio'], { band: 'realizador' })
   facts.code.access.molda = true
   facts.art = [
     {
       profileId: pensaId(72),
-      level: null,
       access: { pinta: false, molda: true },
       tools: learnerToolsFixture(['molda', 'molda-intermediate', 'molda-professional']),
     },
@@ -279,7 +272,6 @@ test('Pensa uses each adult participant band without borrowing another participa
 
 /** The team preview as Members sends it after the session is vouched. */
 function staffPreviewFacts(facts: Awaited<ReturnType<typeof previewFactsSource>>) {
-  facts.code.level = null
   facts.code.tools = staffToolsFixture()
   facts.code.blocks = []
   facts.code.access = { studio: true, pinta: true, molda: true }
@@ -336,7 +328,7 @@ test('a support session in a staff profile never vouches, so it keeps the real l
   const inactive = { ...PENSA_USER, role: 'staff', status: 'suspended' }
   for (const user of [support, foreign, inactive]) {
     const actual = await loadPensaContext(members, user, actor, context.view.project.id, '')
-    expect(actual.capabilities.participants[0]?.rank).toBe('god')
+    expect(actual.capabilities.participants[0]?.rank).toBeNull()
     expect(actual.capabilities.participants[0]?.blockIds).toEqual([...real.code.blocks].sort())
   }
   expect(sent).toEqual([undefined, undefined, undefined])
@@ -381,7 +373,7 @@ test('a customer profile is unchanged: no vouch, real tools, earned palette', as
     context.view.project.id,
     '',
   )
-  expect(actual.capabilities.participants[0]?.rank).toBe('god')
+  expect(actual.capabilities.participants[0]?.rank).toBeNull()
   expect(actual.capabilities.participants[0]?.blockIds).toEqual([...real.code.blocks].sort())
   // Even a privileged actor flag from a customer session does not vouch.
   await loadPensaContext(

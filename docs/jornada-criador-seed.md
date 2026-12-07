@@ -1,5 +1,10 @@
 # Cadastro da Jornada do Criador revisada
 
+> **Histórico (lote FK, 07/12/2026):** o script `seed-creator-journey.ts` (`journey:seed-creator`)
+> saiu do members junto com os editores e a publicação da Jornada Kids. As faixas etárias e as
+> trilhas por faixa substituíram a Jornada (`docs/implantacao/trilhas-faixas/README.md`). Este
+> documento fica como registro do cadastro feito em 10-11/2026.
+
 O manifesto editorial está em `packages/members/src/infrastructure/config/creator-journey-curriculum.json`.
 
 Os títulos cadastrados dos cursos não repetem `3D`: o seed usa o nome do projeto e preserva a dimensão em `track` e nas tags da interface. A regra também vale para os títulos compostos dos núcleos de Maestria; os nomes técnicos das áreas continuam identificando a trilha. Renomear cursos existentes exige atualizar somente o título, mantendo UUID, slug, aulas, metadados pedagógicos e conquistas. Os rótulos correspondentes de extras e níveis são publicados pelas políticas versionadas de Kids e Adulto, preservando os requisitos.

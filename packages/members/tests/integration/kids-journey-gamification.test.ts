@@ -1,5 +1,7 @@
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { GetGamificationService } from '../../src/application/gamification/get-gamification.service'
+import { KidsJourneyUnavailableError } from '../../src/domain/kids-journey/kids-journey.errors'
 import { buildApp } from '../helpers'
 import { currentLearningActorFixture } from '../support/learning-creation-context-fixture'
 
@@ -11,29 +13,29 @@ const headers = {
   'x-auth-kids-context': 'student',
 }
 
-test('Kids gamification exposes the canonical earned floor and policy requirements without consulting the old engine', async () => {
+test('lote FK: o /me Kids do perfil registrado não traz o posto da Jornada', async () => {
   const ctx = buildApp()
-  ctx.kidsJourneySnapshots.earned.set(profileId, {
-    level: 'coder',
-    capabilities: ['studio', 'pro'],
-    courseAccess: { entry: ['avancado-3d'], expanded: [], reward: [] },
-  })
-  const policy = ctx.kidsJourneySnapshots.policy
-  ctx.kidsJourneySnapshots.policy = {
-    ...policy,
-    steps: policy.steps.map((step) => ({ ...step, capabilities: [] })),
-  }
+  ctx.kidsJourneySnapshots.owners.set(profileId, accountId)
   const response = await ctx.app.handle(
     new Request('http://localhost/members/gamification/me?audience=kids', { headers }),
   )
   expect(response.status).toBe(200)
   const body = await response.json()
-  expect(body.level.slug).toBe('coder')
-  expect(body.kidsJourney.earned).toMatchObject({ level: 'coder', capabilities: ['studio', 'pro'] })
-  expect(body.kidsJourney.policyVersion).toBe(1)
+  expect(body).not.toHaveProperty('level')
+  expect(body).not.toHaveProperty('kidsJourney')
   expect(body).not.toHaveProperty('kidsPreview')
-  expect(ctx.gamification.qualifyingJourneySlotReads).toBe(0)
-  expect(ctx.kidsJourneySnapshots.snapshotReads).toBe(1)
+  expect(ctx.kidsJourneySnapshots.snapshotReads).toBe(0)
+})
+
+test('o perfil registrado em outra conta é indisponível (o serviço confere a conta)', async () => {
+  const ctx = buildApp()
+  const service = new GetGamificationService(ctx.gamification, () => new Date(), {
+    owners: async (ids) => ids.map((userId) => ({ userId, accountId: randomUUID() })),
+  })
+  await expect(service.execute(profileId, accountId, { audience: 'kids' })).rejects.toBeInstanceOf(
+    KidsJourneyUnavailableError,
+  )
+  await expect(service.inspect(profileId, 'kids')).resolves.toMatchObject({ xp: 0 })
 })
 
 test('missing materialized membership is unavailable instead of a zero-rank child', async () => {
@@ -100,11 +102,6 @@ test('equipe regular na Kids conserva adulto factual; sessão parental e suporte
 test('Admin inspection resolves a zero-XP profile owner from the registry and never fabricates accountId=profileId', async () => {
   const ctx = buildApp()
   ctx.kidsJourneySnapshots.owners.set(profileId, accountId)
-  ctx.kidsJourneySnapshots.earned.set(profileId, {
-    level: 'hacker',
-    capabilities: ['ai', 'pensa'],
-    courseAccess: { entry: [], expanded: [], reward: [] },
-  })
   const admin = {
     'x-auth-user-id': randomUUID(),
     'x-auth-user-role': 'admin',
@@ -118,9 +115,8 @@ test('Admin inspection resolves a zero-XP profile owner from the registry and ne
   expect(response.status).toBe(200)
   const body = await response.json()
   expect(body.xp).toBe(0)
-  expect(body.level.slug).toBe('hacker')
-  // Active seed grants studio/pinta at coder and ai/pensa at hacker; the earned hacker floor preserves both steps.
-  expect(body.kidsJourney.earned.capabilities).toEqual(['studio', 'pinta', 'ai', 'pensa'])
+  expect(body).not.toHaveProperty('level')
+  expect(body).not.toHaveProperty('kidsJourney')
   expect(body).not.toHaveProperty('ranking')
   const unknown = await ctx.app.handle(
     new Request(

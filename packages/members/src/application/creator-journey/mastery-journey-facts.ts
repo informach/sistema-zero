@@ -1,9 +1,30 @@
-import type { CreatorMasteryJourneyFacts } from '@sistemazero/core/journey'
 import type {
-  MasteryOwner,
-  MasteryReviewRecord,
-  MasterySubmissionProgressRecord,
-} from '../../domain/ports/mastery-repository.port'
+  CreatorMasteryId,
+  CreatorMasteryJourneyFacts,
+  CreatorMasteryLevel,
+  MasteryReviewInput,
+} from '@sistemazero/core/journey'
+
+/**
+ * Lote FK (07/12/2026): as Maestrias saíram (sem envio, fila nem prêmio). Os envios, revisões e
+ * prêmios gravados ficam como histórico e ainda entram na projeção da Jornada que o currículo dos
+ * cursos lê (`courseCurriculum`, sai no lote FC).
+ */
+export interface MasteryOwner {
+  userId: string
+  accountId: string | null
+  audience: 'kids' | 'adult'
+}
+interface MasterySubmissionFact {
+  id: string
+  masteryId: CreatorMasteryId
+  level: 1 | 2 | 3
+  definition: CreatorMasteryLevel
+  submittedAt: Date
+}
+interface MasteryReviewFact extends MasteryReviewInput {
+  submissionId: string
+}
 
 export type MasteryJourneyFactsReader = (owner: MasteryOwner) => Promise<CreatorMasteryJourneyFacts>
 export const noMasteryJourneyFacts: MasteryJourneyFactsReader = async () => ({
@@ -15,11 +36,8 @@ export const noMasteryJourneyFacts: MasteryJourneyFactsReader = async () => ({
 
 /** The repository has already verified owner/account/audience; project payloads are unnecessary. */
 export function masteryJourneyFacts(records: {
-  submissions: readonly Pick<
-    MasterySubmissionProgressRecord,
-    'id' | 'masteryId' | 'level' | 'definition' | 'submittedAt'
-  >[]
-  reviews: readonly MasteryReviewRecord[]
+  submissions: readonly MasterySubmissionFact[]
+  reviews: readonly MasteryReviewFact[]
   awards: CreatorMasteryJourneyFacts['masteryAwards']
 }): CreatorMasteryJourneyFacts {
   const ordered = [...records.submissions].sort(
@@ -60,18 +78,4 @@ export function masteryJourneyFacts(records: {
     })),
     masteryDefinitions: [...definitions.values()],
   }
-}
-
-export function masteryDefinitionCourseIds(
-  facts: Pick<CreatorMasteryJourneyFacts, 'masteryDefinitions'>,
-): string[] {
-  return [
-    ...new Set(
-      facts.masteryDefinitions.flatMap(({ definition }) => [
-        ...definition.nucleusCourseIds,
-        ...definition.workshops.flatMap((workshop) => workshop.courseIds),
-        ...(definition.projectCourseId ? [definition.projectCourseId] : []),
-      ]),
-    ),
-  ]
 }

@@ -5,7 +5,7 @@ import type { AccessCheckService } from '../../../application/access-check/acces
 import type { GetAvatarsByProfilesService } from '../../../application/avatar/get-avatars-by-profiles.service'
 import type { GetCreationDownloadService } from '../../../application/creations/creations.service'
 import type { ToolAccessService } from '../../../application/creator-tools/tool-access.service'
-import type { GetGamificationService } from '../../../application/gamification/get-gamification.service'
+import type { KidsProfileRegistry } from '../../../application/gamification/get-gamification.service'
 import { readPublicAdultNames } from '../../../application/profiles/public-adult-names'
 import type { GetStudioUnlocksService } from '../../../application/studio-unlocks/get-studio-unlocks.service'
 import { toCreationSummary } from '../../../domain/creations/creation'
@@ -36,7 +36,8 @@ export interface DrizzlePensaTeamRepositoryDeps {
   authGateway: AuthGateway | null
   avatars: GetAvatarsByProfilesService
   accessCheck: AccessCheckService
-  gamification: GetGamificationService
+  /** O registro dos perfis Kids: o participante precisa estar admitido na conta dele. */
+  kidsRegistry: KidsProfileRegistry
   /** Trilhas por faixa (T8): as ferramentas de cada participante. */
   tools: Pick<ToolAccessService, 'ofProfile' | 'ofAdult' | 'ofStaff'>
   studioUnlocks: GetStudioUnlocksService
@@ -132,14 +133,16 @@ export class DrizzlePensaTeamRepository implements PensaTeamRepository {
         actor.profileId === actor.accountId &&
         profileId === actor.profileId
       const adult = state.project.audience === 'adult'
-      const [level, tools, access] = await Promise.all([
-        // O adulto é Realizador e não tem posto nem etapa (lote FA): só a criança lê a Jornada Kids.
-        adult
-          ? null
-          : this.deps.gamification.execute(profileId, accountId, {
-              audience: 'kids',
-              privileged: ownPreview,
-            }),
+      const [registered, tools, access] = await Promise.all([
+        // Sem posto da Jornada (lotes FA e FK): da criança, só confere que está no registro desta
+        // conta; a equipe na própria pré-visualização e o adulto não dependem dele.
+        adult || ownPreview
+          ? true
+          : this.deps.kidsRegistry
+              .owners([profileId])
+              .then((owners) =>
+                owners.some((owner) => owner.userId === profileId && owner.accountId === accountId),
+              ),
         // A equipe (na própria pré-visualização do Kids ou na própria conta adulta) tem tudo; o
         // adulto, o Realizador; a criança, a faixa.
         ownPreview || ownAdultStaff
@@ -154,25 +157,18 @@ export class DrizzlePensaTeamRepository implements PensaTeamRepository {
           ),
         ),
       ])
-      if (
-        level &&
-        ((!level.kidsJourney && !level.kidsPreview) ||
-          (level.kidsPreview && !ownPreview) ||
-          (!level.kidsPreview && !level.level))
-      )
+      if (!registered)
         pensaError(
           'RESOURCES_UNAVAILABLE',
           'O progresso deste participante ainda não está disponível.',
         )
-      const preview = Boolean(level?.kidsPreview)
+      const preview = ownPreview
       const owns = (ref: string) =>
         access.grants.includes(creativeToolAccessRef(ref, state.project.audience)) ||
         access.communities.includes(creativeToolAccessRef(ref, state.project.audience))
       return {
         profileId,
-        level: level?.level?.slug ?? null,
         tools,
-        ...(level ? { kidsJourney: level.kidsJourney, kidsPreview: level.kidsPreview } : {}),
         access: {
           studio: preview || owns('estudio-completo'),
           pinta: preview || owns('pinta'),

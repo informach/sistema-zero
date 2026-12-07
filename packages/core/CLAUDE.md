@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/core
 
+
+## A criança sem a Jornada (07/12/2026, trilhas por faixa, lote FK)
+
+- `journey/mastery-records.ts` ficou só com o formato da revisão gravada (`MasteryReviewInput`,
+  histórico lido pelo members); saíram os schemas e as vistas do envio, da fila e da revisão.
+- `studio/runtime-authorization.ts` sem o contexto `mastery-review` (schemas e a decisão). O
+  `validation-profile.json` do studio-runtime foi regenerado (Bun 1.3.11); a imagem do Worker só
+  muda no próximo deploy dele.
+- Saíram `journey/kids-tools.ts` (`kidsCreativeToolAvailability`), `ParentJourneyView`,
+  `creativeToolAvailability` e `ToolAvailability` de `journey/state.ts` (fica o `CreativeToolId`).
+
 ## Faixas etárias, capacidades, socioemocionais e BNCC (trilhas por faixa, 07/12/2026)
 
 Frente em `docs/implantacao/trilhas-faixas/README.md`. Quatro módulos puros:

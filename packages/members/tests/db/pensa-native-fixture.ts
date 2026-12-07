@@ -8,9 +8,6 @@ import { GetAvatarsByProfilesService } from '../../src/application/avatar/get-av
 import { GetCreationDownloadService } from '../../src/application/creations/creations.service'
 import { RealizadorToolGate } from '../../src/application/creator-tools/adult-tool-gate'
 import { AwardGamificationService } from '../../src/application/gamification/award-gamification.service'
-import { GetGamificationService } from '../../src/application/gamification/get-gamification.service'
-import { KidsJourneyProfilesService } from '../../src/application/kids-journey/kids-journey-profiles.service'
-import { KidsJourneyQueryService } from '../../src/application/kids-journey/kids-journey-query.service'
 import { PensaProjectService } from '../../src/application/pensa/project.service'
 import { PensaTeamService } from '../../src/application/pensa/team.service'
 import { GetStudioUnlocksService } from '../../src/application/studio-unlocks/get-studio-unlocks.service'
@@ -37,7 +34,6 @@ import { DrizzleStudioUnlockRepository } from '../../src/infrastructure/persiste
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 import { pensaRoutes } from '../../src/interfaces/http/routes/pensa.routes'
 import { silentLogger } from '../fakes/in-memory'
-import { publishKidsSeedForTest } from './kids-journey-seed-fixture'
 import { openPensaTestDatabase } from './pensa-native-database'
 
 export async function nativePensa(
@@ -68,32 +64,15 @@ export async function nativePensa(
     capabilitiesOf: async () => bandTools(new Map(), 'realizador'),
   })
   const kidsJourneyRepository = new DrizzleKidsJourneyRepository(conn.db)
-  // Staff preview is own-account only and still requires a real published policy.
-  if (audience === 'kids' && privileged) await publishKidsSeedForTest(conn.db)
-  const kidsJourneyQuery = new KidsJourneyQueryService(kidsJourneyRepository)
-  const kidsJourneyProfiles = new KidsJourneyProfilesService(
-    kidsJourneyRepository,
-    kidsJourneyQuery,
-  )
-  const getGamification = new GetGamificationService(
-    gamiRepo,
-    () => now,
-    kidsJourneyQuery,
-    kidsJourneyProfiles,
-  )
   const accessCheck = new AccessCheckService(new DrizzleEntitlementRepository(conn.db), () => now)
   const creationRepo = new DrizzleCreationsRepository(conn.db)
   const team = new PensaTeamService(
     new DrizzlePensaTeamRepository({
       projects: commands,
       authGateway: null,
-      avatars: new GetAvatarsByProfilesService(
-        new DrizzleAvatarRepository(conn.db),
-        gamiRepo,
-        kidsJourneyProfiles,
-      ),
+      avatars: new GetAvatarsByProfilesService(new DrizzleAvatarRepository(conn.db), gamiRepo),
       accessCheck,
-      gamification: getGamification,
+      kidsRegistry: { owners: (ids) => kidsJourneyRepository.listOwners(ids) },
       tools: {
         ofProfile: async () =>
           learnerToolsView({

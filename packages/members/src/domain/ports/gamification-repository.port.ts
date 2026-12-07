@@ -379,16 +379,6 @@ export interface GamificationRepository {
    */
   getStudioUnlockRevision(userId: string, audience: CourseAudience): Promise<string>
   /**
-   * Versão em LOTE do `listQualifyingJourneySlots` — slots qualificados por
-   * degrau de VÁRIOS perfis numa query só (para o BFF derivar o nível/aura de
-   * cada autor do fórum kids sem N+1). Mapa id→qualificados; perfil sem marco algum
-   * some do mapa (o serviço trata como zero → nível Faísca/noob).
-   */
-  listQualifyingJourneySlotsForProfiles(
-    profileIds: string[],
-    audience: CourseAudience,
-  ): Promise<Map<string, QualifyingByTier>>
-  /**
    * Colocação do PERFIL no ranking de XP da VITRINE. Coorte (estilo Netflix) =
    * PERFIS (linhas de `gamification_profiles`, `privileged=false`) cuja CONTA
    * (`account_id`) tem ≥1 matrícula em curso da audiência. O `userId` é o perfil

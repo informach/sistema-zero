@@ -1,5 +1,13 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+
+## A criança sem a Jornada (07/12/2026, trilhas por faixa, lote FK)
+
+Saíram as rotas do BFF das Maestrias (`app/api/members/journey/masteries/**`); os endereços
+`/maestrias` continuam levando às trilhas. As chaves de IA vêm de
+`@sistemazero/member-shell/lib/ai-chat-controls` (era `kids-journey-access`). O autor do Clube/Mural
+não traz mais `authorLevel`.
+
 ## Trilhas por faixa nas telas (07/12/2026, lote U1)
 
 As seções mais abaixo que falam da Jornada do Criador (mapa, postos, Maestrias, linha do tempo,

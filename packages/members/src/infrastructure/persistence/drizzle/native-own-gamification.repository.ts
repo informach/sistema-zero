@@ -12,7 +12,6 @@ import { GetGamificationService } from '../../../application/gamification/get-ga
 import { readMissionShelf } from '../../../application/gamification/mission-shelf'
 import type { NativeOwnGamificationStore } from '../../../application/gamification/native-own-gamification.service'
 import { SetVacationService } from '../../../application/gamification/set-vacation.service'
-import { KidsJourneyQueryService } from '../../../application/kids-journey/kids-journey-query.service'
 import type { AuthorizedLearningCourse } from '../../../application/learning/learning-course-authorization'
 import { toGamificationDeltaView } from '../../../application/mappers/views'
 import { ContentNotFoundError } from '../../../domain/course/course.errors'
@@ -43,7 +42,7 @@ import {
   grantBandGiftOn,
   setVacationOn,
 } from './gamification.repository'
-import { readKidsJourneySnapshot } from './kids-journey.repository'
+import { readKidsRegistryOwners } from './kids-journey.repository'
 import { learnerBandSnapshots } from './learner-band.schema'
 import { awardLearningEvents } from './learning-award'
 import { readQualifiedLearningCourseProgress } from './learning-course-progress.reader'
@@ -82,7 +81,7 @@ function readBandCelebration(db: Pick<Database, 'select'>, profileId: string) {
     .limit(1)
 }
 
-/** Mesmos ledgers, regras e Jornada. O contexto factual protege cada operação, sem conta substituta. */
+/** Mesmos ledgers e regras. O contexto factual protege cada operação, sem conta substituta. */
 export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamificationStore {
   constructor(
     private readonly db: Database,
@@ -175,18 +174,12 @@ export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamifica
     context.assertCurrent()
     return result
   }
-  private kidsJourney(tx: Tx, budget: LearningStorageSqlBudget) {
-    return new KidsJourneyQueryService({
-      readSnapshot: (owners) => readKidsJourneySnapshot(tx, owners, budget),
-    })
-  }
-  me(context: LearningCreationContext, presentation?: 'kids' | 'adult') {
-    // Só leitura: o adulto não tem mais posto nem etapa (lote FA), e nada é gravado aqui.
+  me(context: LearningCreationContext) {
+    // Só leitura, sem posto da Jornada (lotes FA e FK); nada é gravado aqui.
     return this.run(context, false, async (tx, budget) => {
       const owner = learningSubjectCoordinates(context.identity),
         audience = learningAudience(context.identity.kind),
         repo = new DrizzleGamificationRepository(tx, this.clock, budget),
-        kidsJourney = this.kidsJourney(tx, budget),
         revision =
           audience === 'kids' ? await repo.getStudioUnlockRevision(owner.userId, audience) : null,
         reader = new GetGamificationService(
@@ -202,8 +195,7 @@ export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamifica
             },
           },
           () => new Date(context.assertCurrent()),
-          kidsJourney,
-          undefined,
+          { owners: (ids) => readKidsRegistryOwners(tx, ids, budget) },
           {
             forChild: async (id) => {
               if (context.identity.kind !== 'learner_profile' || id !== owner.userId)
@@ -219,20 +211,13 @@ export class DrizzleNativeOwnGamificationRepository implements NativeOwnGamifica
         const since = context.assertCurrent() - TRACK_REWARD_CELEBRATION_DAYS * 86_400_000
         return recentTrackRewards(tx, owner.userId, audience, new Date(since))
       }
-      const result = {
+      return {
         ...(await reader.execute(owner.userId, owner.accountId, {
           audience,
           privileged: context.identity.kind === 'adult_account' && isTeamRole(context.currentRole),
         })),
         trackRewards: await recentRewards(),
       }
-      if (
-        presentation === 'kids' &&
-        context.identity.kind === 'adult_account' &&
-        isTeamRole(context.currentRole)
-      )
-        return { ...result, kidsPreview: await kidsJourney.staffPreview() }
-      return result
     })
   }
   /**

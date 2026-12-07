@@ -72,10 +72,9 @@ test('G3 me usa A na Jornada/fatos quando Study atual é de B distinto, sem depe
     }),
   )
   expect(response.status).toBe(200)
-  expect(await response.json()).toMatchObject({
-    xp: 10,
-    kidsJourney: { earned: { level: 'noob' } },
-  })
+  const body = await response.json()
+  expect(body).toMatchObject({ xp: 10 })
+  expect(body).not.toHaveProperty('kidsJourney')
 })
 
 test('Study não escolhe adulto nos quatro caminhos com audience e não alcança a fonte', async () => {
@@ -186,12 +185,14 @@ test('regular na vitrine Kids continua adulto; papel atual decide moedas virtuai
 })
 
 test('ranking ordinário tem indisponibilidade explícita; equipe real não transforma preview em prêmio de baú', async () => {
-  const h = buildApp({ ownGamificationAuthority: actual() }),
-    ordinary = await h.app.handle(
-      new Request('http://localhost/members/gamification/me?audience=kids&ranking=true', {
-        headers: studyHeaders,
-      }),
-    )
+  const h = buildApp({ ownGamificationAuthority: actual() })
+  // O perfil Kids admitido (o registro do members).
+  h.kidsJourneySnapshots.owners.set(profile, creator)
+  const ordinary = await h.app.handle(
+    new Request('http://localhost/members/gamification/me?audience=kids&ranking=true', {
+      headers: studyHeaders,
+    }),
+  )
   expect(ordinary.status).toBe(200)
   const ordinaryBody = await ordinary.json()
   expect(ordinaryBody.rankingUnavailable).toBe(true)

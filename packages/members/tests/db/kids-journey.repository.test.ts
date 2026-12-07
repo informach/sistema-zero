@@ -1,22 +1,7 @@
 import { afterAll, beforeAll, beforeEach, test as bunTest, describe, expect } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import {
-  creatorJourneyCourseIds,
-  EMPTY_ADULT_JOURNEY_POLICY,
-  initialKidsJourneyPolicy,
-  type KidsJourneyPolicy,
-  pauseKidsJourneyPolicy,
-  resolveKidsJourneyCourseLock,
-} from '@sistemazero/core/journey'
-import { creatorCurriculumFixture } from '../../../core/tests/fixtures/creator-curriculum'
-import {
-  curriculumCourseIds,
-  translateCreatorCurriculum,
-} from '../../src/domain/journey-unification/curriculum-translation'
-import {
-  KidsJourneyCatalogBusyError,
-  KidsJourneyUnavailableError,
-} from '../../src/domain/kids-journey/kids-journey.errors'
+import { initialKidsJourneyPolicy, type KidsJourneyPolicy } from '@sistemazero/core/journey'
+import { KidsJourneyUnavailableError } from '../../src/domain/kids-journey/kids-journey.errors'
 import type {
   KidsJourneyOwner,
   KidsJourneyPreparation,
@@ -24,7 +9,6 @@ import type {
 import { DrizzleGamificationRepository } from '../../src/infrastructure/persistence/drizzle/gamification.repository'
 import { DrizzleKidsJourneyRepository } from '../../src/infrastructure/persistence/drizzle/kids-journey.repository'
 import {
-  courses,
   kidsJourneyPolicy,
   kidsJourneyPreparations,
   kidsJourneyRevisions,
@@ -56,7 +40,6 @@ describe.skipIf(!target)('Kids journey repository / real migrations', () => {
     preparation: typeof kidsJourneyPreparations.$inferSelect
     revision: typeof kidsJourneyRevisions.$inferSelect
   }
-  const actorId = randomUUID()
   const ownedWork = new OwnedKidsJourneyTestWork()
   function test(name: string, operation: () => Promise<void>) {
     bunTest(name, () => ownedWork.track(operation))
@@ -183,19 +166,6 @@ describe.skipIf(!target)('Kids journey repository / real migrations', () => {
     await conn.sql`insert into members.xp_events(id,user_id,audience,source_type,source_id,amount,source_level,source_track,source_career_slot,created_at)
       values (${randomUUID()},${subject.userId},${audience},${type},${courseId},0,'primeiros-passos','2d',1,now())`
   }
-  async function prepare(
-    expectedVersion = 1,
-    candidatePolicy: KidsJourneyPolicy = initialKidsJourneyPolicy(),
-  ) {
-    const result = await repo.createPreparation({
-      expectedVersion,
-      candidatePolicy,
-      actor: { kind: 'user' as const, id: actorId },
-      reason: 'Ajuste pedagógico',
-    })
-    if (!result) throw new Error('Preparation unexpectedly conflicted')
-    return capture(result)
-  }
   async function baseline(initial: KidsJourneyPreparation) {
     let current = initial
     while (current.status === 'preparing') {
@@ -212,10 +182,7 @@ describe.skipIf(!target)('Kids journey repository / real migrations', () => {
       draftHash: ready.draftHash,
       catalogHash: ready.catalogHash,
       cohortHash: ready.cohortHash!,
-      actor:
-        ready.origin === 'seed'
-          ? { kind: 'system' as const }
-          : { kind: 'user' as const, id: actorId },
+      actor: { kind: 'system' as const },
     })
   async function refusal(operation: () => Promise<unknown>) {
     let caught: unknown
@@ -295,67 +262,6 @@ describe.skipIf(!target)('Kids journey repository / real migrations', () => {
     const snapshot = await repo.readSnapshot([first, second])
     expect(snapshot.profiles.get(first.userId)!.earned.level).toBe('coder')
     expect(snapshot.profiles.get(second.userId)!.earned.level).toBe('noob')
-  })
-
-  test('lifetime: preparation captures actor and CAS before waiting for policy', async () => {
-    const input = {
-      expectedVersion: 1,
-      candidatePolicy: initialKidsJourneyPolicy(),
-      actor: { kind: 'user' as const, id: actorId },
-      reason: 'Capturado',
-    }
-    await withHeldLock('kids-journey-policy', async (release) => {
-      const pending = repo.createPreparation(input)
-      await waitForBlockedAdvisory()
-      input.actor.id = randomUUID()
-      input.expectedVersion = 2
-      release()
-      const created = await pending
-      expect(created).not.toBeNull()
-      expect(created!.actorId).toBe(actorId)
-      expect(created!.expectedVersion).toBe(1)
-    })
-  })
-
-  test('lifetime: publication captures actor before waiting for policy', async () => {
-    const ready = await prepare()
-    const input = {
-      preparationId: ready.id,
-      expectedVersion: 1,
-      draftHash: ready.draftHash,
-      catalogHash: ready.catalogHash,
-      cohortHash: ready.cohortHash!,
-      actor: { kind: 'user' as const, id: actorId },
-    }
-    await withHeldLock('kids-journey-policy', async (release) => {
-      const pending = repo.publishPrepared(input)
-      await waitForBlockedAdvisory()
-      input.actor.id = randomUUID()
-      release()
-      expect((await pending)!.version).toBe(2)
-    })
-    expect((await repo.listHistory())[0]!.actorId).toBe(actorId)
-  })
-
-  test('lifetime: publication captures CAS and hashes before waiting for policy', async () => {
-    const ready = await prepare()
-    const input = {
-      preparationId: ready.id,
-      expectedVersion: 1,
-      draftHash: ready.draftHash,
-      catalogHash: ready.catalogHash,
-      cohortHash: ready.cohortHash!,
-      actor: { kind: 'user' as const, id: actorId },
-    }
-    await withHeldLock('kids-journey-policy', async (release) => {
-      const pending = repo.publishPrepared(input)
-      await waitForBlockedAdvisory()
-      input.expectedVersion = 2
-      input.draftHash = 'f'.repeat(64)
-      input.catalogHash = 'f'.repeat(64)
-      release()
-      expect((await pending)?.version).toBe(2)
-    })
   })
 
   test('lifetime: empty earned state is independent between profiles', async () => {
@@ -501,249 +407,6 @@ describe.skipIf(!target)('Kids journey repository / real migrations', () => {
     expect((await repo.readSnapshot([subject])).profiles.get(subject.userId)!.earned).toEqual(saved)
   })
 
-  test('v1 and v2 publication CAS create one atomic immutable revision each', async () => {
-    const first = await prepare(),
-      concurrent = await prepare()
-    const results = await Promise.all([publish(first), publish(concurrent)])
-    expect(results.filter(Boolean)).toHaveLength(1)
-    expect((await repo.readSnapshot([])).policy.version).toBe(2)
-    expect(
-      await repo.createPreparation({
-        expectedVersion: 1,
-        candidatePolicy: initialKidsJourneyPolicy(),
-        actor: { kind: 'user' as const, id: actorId },
-        reason: 'Stale',
-      }),
-    ).toBeNull()
-    expect(
-      await repo.freezeEarned(owner(), 1, {
-        level: 'coder',
-        capabilities: ['studio'],
-        courseAccess: { entry: [], expanded: [], reward: [] },
-      }),
-    ).toBe('conflict')
-    const next = await prepare(2),
-      competing = await prepare(2)
-    const updates = await Promise.all([publish(next), publish(competing)])
-    expect(updates.filter(Boolean)).toHaveLength(1)
-    const winning = updates[0] ? next : competing
-    const history = await repo.listHistory()
-    expect(history.map((revision) => [revision.version, revision.previousVersion])).toEqual([
-      [3, 2],
-      [2, 1],
-      [1, 0],
-    ])
-    expect(history[0]).toMatchObject({
-      actorKind: 'user',
-      actorId,
-      reason: 'Ajuste pedagógico',
-      preparationId: winning.id,
-      draftHash: winning.draftHash,
-    })
-    expect((await repo.listHistory(2, 1)).map((revision) => revision.version)).toEqual([1])
-  })
-
-  test('baseline freezes an offline veteran and advances cursor in the same transaction', async () => {
-    const subject = owner(),
-      courseId = randomUUID()
-    await profile(subject)
-    await milestone(subject, courseId, 'course_complete')
-    await milestone(subject, courseId, 'course_showcased')
-    const initial = await prepare()
-    expect(initial.status).toBe('preparing')
-    expect(await publish(initial)).toBeNull()
-    const result = await repo.advancePreparation(initial.id, null)
-    expect(result.status).toBe('advanced')
-    if (result.status !== 'advanced') throw new Error('Expected progress')
-    expect(result.preparation).toMatchObject({
-      status: 'ready',
-      cursor: subject.userId,
-      processed: 1,
-    })
-    expect((await repo.readSnapshot([subject])).profiles.get(subject.userId)!.earned).toMatchObject(
-      {
-        level: 'coder',
-        capabilities: ['studio', 'pinta'],
-        courseAccess: {
-          entry: ['primeiros-passos-2d', 'iniciante-2d'],
-          expanded: ['primeiros-passos-2d', 'iniciante-2d'],
-          reward: [
-            'primeiros-passos-2d',
-            'iniciante-2d',
-            'iniciante-3d',
-            'intermediario-2d',
-            'intermediario-3d',
-            'avancado-2d',
-            'avancado-3d',
-          ],
-        },
-      },
-    )
-    expect(await repo.advancePreparation(initial.id, null)).toEqual({ status: 'conflict' })
-    expect((await publish(result.preparation))!.version).toBe(2)
-  })
-
-  test('outgoing legacy Kids capture freezes already-open extras by UUID before new pair gates', async () => {
-    const subject = owner()
-    const curriculum = creatorCurriculumFixture()
-    const extraId = curriculum.stages[0]!.extras[0]!.courseId
-    await conn.db.insert(courses).values(
-      creatorJourneyCourseIds(curriculum)
-        .filter((id) => id !== extraId)
-        .map((id) => ({
-          id,
-          slug: `planned-${id}`,
-          title: 'Curso planejado',
-          status: 'draft' as const,
-          audience: 'kids' as const,
-          createdAt: new Date(),
-          updatedAt: new Date(),
-        })),
-    )
-    await conn.sql`insert into members.courses(id,slug,title,audience,status,level,track,career_slot,journey_role,created_at,updated_at)
-      values (${extraId},'legacy-extra-capture','Extra conhecido','kids','published','iniciante','2d',null,'extra',now(),now())`
-    await profile(subject)
-    const source = await repo.readSnapshot([subject])
-    expect(
-      source.profiles.get(subject.userId)?.earned.courseAccess.creatorCourseIds ?? [],
-    ).not.toContain(extraId)
-    const ready = await baseline(await prepare(1, { ...initialKidsJourneyPolicy(), curriculum }))
-    expect(ready.status).toBe('ready')
-    const frozen = await repo.readSnapshot([subject])
-    expect(frozen.profiles.get(subject.userId)?.earned.courseAccess.creatorCourseIds).toContain(
-      extraId,
-    )
-    const [receipt] =
-      await conn.sql`select policy_version from members.creator_journey_course_grants where user_id=${subject.userId} and course_id=${extraId} and audience='kids'`
-    expect(receipt?.policy_version).toBe(1)
-  })
-
-  test('J3: a publicação grava a fonte única e leva a revisão traduzida à Jornada adulta', async () => {
-    // Cursos novos a cada execução: as equivalências são imutáveis e não podem vazar para outras
-    // provas que publicam a fixture com os IDs fixos. Tudo é conferido por diferença, e no fim só
-    // o que esta prova gravou sai (a política adulta volta como estava).
-    const fixture = creatorCurriculumFixture()
-    const fresh = translateCreatorCurriculum(
-      fixture,
-      new Map(curriculumCourseIds(fixture).map((id) => [id, randomUUID()])),
-    )
-    if (!fresh.ok) throw new Error('Fixture sem tradução')
-    const curriculum = fresh.curriculum
-    const canonical = curriculumCourseIds(curriculum)
-    const course = (id: string, audience: 'kids' | 'adult') => ({
-      id,
-      slug: `j3-${id}`,
-      title: 'Curso da Jornada',
-      status: 'draft' as const,
-      audience,
-      createdAt: new Date(),
-      updatedAt: new Date(),
-    })
-    await conn.db.insert(courses).values(canonical.map((id) => course(id, 'kids')))
-    const [{ max: before } = { max: 0 }] = await conn.sql<{ max: number }[]>`
-      select coalesce(max(version), 0)::int as max from members.creator_journey_curriculum_revisions`
-    const [originalAdult] = await conn.sql<{ version: number; policy: unknown }[]>`
-      select version, policy from members.adult_journey_policy where id = 'adult'`
-    if (!originalAdult)
-      await conn.sql`insert into members.adult_journey_policy (id, version, policy, updated_at)
-        values ('adult', 1, ${JSON.stringify(EMPTY_ADULT_JOURNEY_POLICY)}::jsonb, now())`
-    const adultBefore = originalAdult?.version ?? 1
-    const latestSync = async () => {
-      const [row] = await conn.sql<
-        {
-          outcome: string
-          missing: string[]
-          adult_policy_version: number | null
-          version: number
-        }[]
-      >`select s.outcome, s.missing_course_ids as missing, s.adult_policy_version, s.curriculum_version as version
-        from members.creator_journey_adult_syncs s where s.curriculum_version > ${before}
-        order by s.created_at desc, s.id limit 1`
-      return row
-    }
-    const latestRevision = async () => {
-      const [row] = await conn.sql<{ version: number; curriculum: unknown; source: string }[]>`
-        select version, curriculum, source from members.creator_journey_curriculum_revisions
-        order by version desc limit 1`
-      return row
-    }
-    const copies = new Map(canonical.map((id) => [id, randomUUID()]))
-    try {
-      // Sem equivalências: a fonte única recebe a revisão; a Jornada adulta fica como está.
-      const first = await publish(
-        await baseline(await prepare(1, { ...initialKidsJourneyPolicy(), curriculum })),
-      )
-      expect(first?.version).toBe(2)
-      const revision = await latestRevision()
-      expect(revision?.version).toBe(before + 1)
-      expect(revision?.source).toBe('kids_publication')
-      expect(revision?.curriculum).toEqual(JSON.parse(JSON.stringify(curriculum)))
-      const pending = await latestSync()
-      expect(pending?.outcome).toBe('pending_equivalence')
-      expect([...(pending?.missing ?? [])].sort()).toEqual(canonical)
-      const [unchangedAdult] = await conn.sql<{ version: number }[]>`
-        select version from members.adult_journey_policy where id = 'adult'`
-      expect(unchangedAdult?.version).toBe(adultBefore)
-      // A revisão gravada não muda (0247).
-      expect(
-        await conn.sql`update members.creator_journey_curriculum_revisions set source = 'backfill'`.then(
-          () => 'mudou',
-          () => 'recusou',
-        ),
-      ).toBe('recusou')
-
-      // Com a prova de cada curso (cópias adultas gravadas): nova revisão e o currículo traduzido
-      // na Jornada adulta, com a versão seguinte.
-      await conn.db.insert(courses).values([...copies.values()].map((id) => course(id, 'adult')))
-      for (const [canonicalId, copyId] of copies)
-        await conn.sql`insert into members.course_equivalences
-          (legacy_course_id, canonical_course_id, source, proof, proof_hash, recorded_by)
-          values (${copyId}, ${canonicalId}, 'content_mirror', '{}'::jsonb, ${'a'.repeat(64)}, 'prova J3')`
-      const renamed = {
-        ...curriculum,
-        stages: curriculum.stages.map((stage, index) =>
-          index === 0 ? { ...stage, title: 'Primeira fase' } : stage,
-        ),
-      }
-      const second = await publish(
-        await baseline(await prepare(2, { ...initialKidsJourneyPolicy(), curriculum: renamed })),
-      )
-      expect(second?.version).toBe(3)
-      expect((await latestRevision())?.version).toBe(before + 2)
-      const synced = await latestSync()
-      expect(synced?.outcome).toBe('synced')
-      expect(synced?.adult_policy_version).toBe(adultBefore + 1)
-      const [adult] = await conn.sql<{ version: number; policy: { curriculum: unknown } }[]>`
-        select version, policy from members.adult_journey_policy where id = 'adult'`
-      const expected = translateCreatorCurriculum(renamed, copies)
-      if (!expected.ok) throw new Error('Tradução esperada falhou')
-      expect(adult?.version).toBe(adultBefore + 1)
-      expect(adult?.policy.curriculum).toEqual(JSON.parse(JSON.stringify(expected.curriculum)))
-    } finally {
-      await conn.sql.begin(async (tx) => {
-        const guards = [
-          ['creator_journey_adult_syncs', 'creator_journey_adult_syncs_immutable'],
-          [
-            'creator_journey_curriculum_revisions',
-            'creator_journey_curriculum_revisions_immutable',
-          ],
-          ['course_equivalences', 'course_equivalences_immutable'],
-        ] as const
-        for (const [table, trigger] of guards)
-          await tx.unsafe(`alter table members.${table} disable trigger ${trigger}`)
-        await tx`delete from members.creator_journey_adult_syncs where curriculum_version > ${before}`
-        await tx`delete from members.creator_journey_curriculum_revisions where version > ${before}`
-        await tx`delete from members.course_equivalences where canonical_course_id = any(${canonical}::uuid[])`
-        for (const [table, trigger] of guards)
-          await tx.unsafe(`alter table members.${table} enable always trigger ${trigger}`)
-      })
-      if (originalAdult)
-        await conn.sql`update members.adult_journey_policy set version = ${originalAdult.version},
-          policy = ${JSON.stringify(originalAdult.policy)}::jsonb where id = 'adult'`
-      else await conn.sql`delete from members.adult_journey_policy where id = 'adult'`
-    }
-  })
-
   test('unowned historical milestones stop bootstrap capture instead of silently skipping a veteran', async () => {
     await conn.sql`truncate members.kids_journey_policy, members.kids_journey_preparations, members.kids_journey_revisions cascade`
     await milestone(owner(), randomUUID(), 'course_complete')
@@ -759,85 +422,6 @@ describe.skipIf(!target)('Kids journey repository / real migrations', () => {
     expect(await publish(initial)).toBeNull()
   })
 
-  test('two workers cannot process the same cursor twice', async () => {
-    const subject = owner()
-    await profile(subject)
-    await milestone(subject, randomUUID(), 'course_complete')
-    const initial = await prepare()
-    const results = await Promise.all([
-      repo.advancePreparation(initial.id, null),
-      repo.advancePreparation(initial.id, null),
-    ])
-    expect(results.map((result) => result.status).sort()).toEqual(['advanced', 'conflict'])
-    expect((await repo.getPreparation(initial.id))!.processed).toBe(1)
-  })
-
-  test('publication rejects changed hashes/catalog and marks the preparation stale', async () => {
-    const ready = await prepare()
-    expect(
-      await repo.publishPrepared({
-        preparationId: ready.id,
-        expectedVersion: 1,
-        draftHash: 'f'.repeat(64),
-        catalogHash: ready.catalogHash,
-        cohortHash: ready.cohortHash!,
-        actor: { kind: 'user' as const, id: actorId },
-      }),
-    ).toBeNull()
-    const courseId = randomUUID()
-    await conn.sql`insert into members.courses(id,slug,title,created_at,updated_at) values (${courseId},${courseId},'Novo',now(),now())`
-    expect(await publish(ready)).toBeNull()
-    expect((await repo.getPreparation(ready.id))!.status).toBe('stale')
-    expect((await repo.readSnapshot([])).policy.version).toBe(1)
-    expect(await repo.listHistory()).toHaveLength(1)
-  })
-
-  test('pause candidate must preserve the actual outgoing rules', async () => {
-    const wrong = {
-      ...initialKidsJourneyPolicy(),
-      schemaVersion: 1 as const,
-      mode: 'active' as const,
-      steps: initialKidsJourneyPolicy().steps,
-      tierAccess: initialKidsJourneyPolicy().tierAccess.map((rule) => ({
-        ...rule,
-        foundation: { ...rule.foundation, whenMissing: 'locked' as const },
-      })),
-    }
-    await refusal(() =>
-      repo.createPreparation({
-        expectedVersion: 1,
-        candidatePolicy: pauseKidsJourneyPolicy(wrong),
-        actor: { kind: 'user' as const, id: actorId },
-        reason: 'Pausa alterada',
-      }),
-    )
-    const ready = await repo.createPreparation({
-      expectedVersion: 1,
-      candidatePolicy: pauseKidsJourneyPolicy(initialKidsJourneyPolicy()),
-      actor: { kind: 'user' as const, id: actorId },
-      reason: 'Pausa',
-    })
-    const captured = await capture(ready!)
-    expect(captured.status).toBe('ready')
-    expect((await publish(captured))!.policy).toEqual(
-      pauseKidsJourneyPolicy(initialKidsJourneyPolicy()),
-    )
-    const subject = owner()
-    expect(
-      await repo.freezeEarned(subject, 2, {
-        level: 'god',
-        capabilities: ['pro'],
-        courseAccess: { entry: [], expanded: [], reward: [] },
-      }),
-    ).toBe('frozen')
-    expect((await repo.readSnapshot([subject])).profiles.get(subject.userId)!.earned).toMatchObject(
-      {
-        level: 'noob',
-        capabilities: [],
-      },
-    )
-  })
-
   test('purge removes grants by account even for an omitted profile; fence prevents resurrection on retries', async () => {
     const subject = owner(),
       omitted = { userId: randomUUID(), accountId: subject.accountId }
@@ -849,7 +433,6 @@ describe.skipIf(!target)('Kids journey repository / real migrations', () => {
       courseAccess: { entry: [], expanded: [], reward: [] },
     })
     await milestone(subject, randomUUID(), 'course_complete')
-    const initial = await prepare()
     await purge(subject)
     const [count] = await conn.sql`select count(*)::int as value from members.kids_journey_earned`
     expect(count!.value).toBe(0)
@@ -860,8 +443,6 @@ describe.skipIf(!target)('Kids journey repository / real migrations', () => {
         courseAccess: { entry: [], expanded: [], reward: [] },
       }),
     ).toBe('deleted')
-    const result = await repo.advancePreparation(initial.id, null)
-    expect(result.status).toBe('advanced')
     const [after] = await conn.sql`select count(*)::int as value from members.kids_journey_earned`
     expect(after!.value).toBe(0)
   })
@@ -871,24 +452,13 @@ describe.skipIf(!target)('Kids journey repository / real migrations', () => {
     await refusal(() => repo.readSnapshot([]))
   })
 
-  test('failed audit insertion rolls back the active policy and preparation together', async () => {
-    const ready = await prepare()
-    await conn.sql`alter table members.kids_journey_revisions add constraint kids_journey_test_reject_audit check (false) not valid`
-    try {
-      await refusal(() => publish(ready))
-      expect((await repo.readSnapshot([])).policy.version).toBe(1)
-      expect(await repo.listHistory()).toHaveLength(1)
-      expect((await repo.getPreparation(ready.id))!.status).toBe('ready')
-    } finally {
-      await conn.sql`alter table members.kids_journey_revisions drop constraint kids_journey_test_reject_audit`
-    }
-  })
-
   test('missing policy after seed is unavailable and cannot silently reseed history', async () => {
     await conn.sql`delete from members.kids_journey_policy`
     await refusal(() => repo.readSnapshot([]))
     await refusal(() => repo.initializeSeed())
-    expect(await repo.listHistory()).toHaveLength(1)
+    const [history] =
+      await conn.sql`select count(*)::int as value from members.kids_journey_revisions`
+    expect(history!.value).toBe(1)
   })
 
   test('missing initializing policy with a preparation is not mistaken for a new database', async () => {
@@ -957,12 +527,14 @@ describe.skipIf(!target)('Kids journey repository / real migrations', () => {
     expect(snapshot.profiles.get(second.userId)!.earned.courseAccess.entry).toEqual([
       'primeiros-passos-2d',
     ])
-    expect((await repo.listHistory())[0]).toMatchObject({
-      actorKind: 'system',
-      actorId: null,
+    const [revision] =
+      await conn.sql`select actor_kind, actor_id, version, previous_version, cohort_hash from members.kids_journey_revisions order by version desc limit 1`
+    expect(revision).toMatchObject({
+      actor_kind: 'system',
+      actor_id: null,
       version: 1,
-      previousVersion: 0,
-      cohortHash: current.cohortHash,
+      previous_version: 0,
+      cohort_hash: current.cohortHash,
     })
     expect((await repo.initializeSeed()).version).toBe(1)
     expect(await repo.createSeedPreparation()).toBeNull()
@@ -970,33 +542,13 @@ describe.skipIf(!target)('Kids journey repository / real migrations', () => {
     expect(count!.value).toBe(2)
   })
 
-  test('admission always materializes a no-XP child and recurring capture includes it once', async () => {
+  test('admission always materializes a no-XP child once', async () => {
     const subject = owner()
     expect((await repo.initializeProfile(subject))!.version).toBe(1)
     expect((await repo.initializeProfile(subject))!.version).toBe(1)
     const [count] =
       await conn.sql`select count(*)::int as value from members.kids_journey_earned where user_id=${subject.userId}`
     expect(count!.value).toBe(1)
-    const pending = await repo.createPreparation({
-      expectedVersion: 1,
-      candidatePolicy: initialKidsJourneyPolicy(),
-      actor: { kind: 'user', id: actorId },
-      reason: 'Inclui sem XP',
-    })
-    expect(pending!.status).toBe('capturing')
-    const first = await repo.advanceCapture(
-      pending!.id,
-      pending!.captureStage,
-      pending!.captureCursor,
-    )
-    expect(first!.captureCursor).toBe(subject.userId)
-    expect(
-      await repo.advanceCapture(pending!.id, pending!.captureStage, pending!.captureCursor),
-    ).toBeNull()
-    const captured = await capture(first!)
-    const progress = await repo.advancePreparation(captured.id, null)
-    if (progress.status !== 'advanced') throw new Error('Expected profile without XP in baseline')
-    expect(progress.preparation).toMatchObject({ processed: 1, status: 'ready' })
   })
 
   test('admission captures owner before lock wait and cannot resurrect after purge', async () => {
@@ -1131,90 +683,6 @@ describe.skipIf(!target)('Kids journey repository / real migrations', () => {
     )
   })
 
-  test('V1 profile offline during liberal V2 keeps all course rights after restrictive V3', async () => {
-    const foundationId = randomUUID(),
-      extraId = randomUUID()
-    await conn.sql`insert into members.courses(id,slug,title,audience,level,track,career_slot,journey_role,status,created_at,updated_at)
-      values (${foundationId},${foundationId},'Base','kids','iniciante','2d',1,'positioned','published',now(),now()),
-      (${extraId},${extraId},'Alternativa','kids','primeiros-passos','2d',null,'extra','published',now(),now())`
-    const subject = owner()
-    await repo.initializeProfile(subject)
-    const old = (await repo.readSnapshot([subject])).profiles.get(subject.userId)!.earned
-    expect(old.courseAccess.entry).not.toContain('iniciante-2d')
-    expect(old.courseAccess.expanded).not.toContain('iniciante-2d')
-    expect(old.courseAccess.reward).not.toContain('iniciante-2d')
-    const seed = initialKidsJourneyPolicy()
-    const liberal: KidsJourneyPolicy = {
-      ...seed,
-      steps: seed.steps.map((step) => ({
-        ...step,
-        requirements: [{ kind: 'course', courseId: extraId, milestone: 'complete' }],
-      })),
-      tierAccess: seed.tierAccess.map((rule) =>
-        rule.tier === 'iniciante-2d'
-          ? {
-              ...rule,
-              opensAt: 'noob',
-              completedAt: 'noob',
-              foundation: { slot: 1, milestone: 'complete', whenMissing: 'locked' },
-            }
-          : rule,
-      ),
-    }
-    expect((await publish(await baseline(await prepare(1, liberal))))!.version).toBe(2)
-    // No GET under V2. Publication has only frozen the old extra's UUID; rank/tier rights stay V1.
-    expect((await repo.readSnapshot([subject])).profiles.get(subject.userId)!.earned).toEqual({
-      ...old,
-      courseAccess: { ...old.courseAccess, creatorCourseIds: [extraId] },
-    })
-    const restrictive: KidsJourneyPolicy = {
-      ...liberal,
-      tierAccess: liberal.tierAccess.map((rule) =>
-        rule.tier === 'iniciante-2d'
-          ? {
-              ...rule,
-              opensAt: 'god',
-              completedAt: 'god',
-              foundation: { slot: 1, milestone: 'showcase', whenMissing: 'locked' },
-            }
-          : rule,
-      ),
-    }
-    const ready = await baseline(await prepare(2, restrictive))
-    const frozen = (await repo.readSnapshot([subject])).profiles.get(subject.userId)!.earned
-    expect(frozen.level).toBe('noob')
-    expect(frozen.capabilities).toEqual([])
-    for (const kind of ['entry', 'expanded', 'reward'] as const)
-      expect(frozen.courseAccess[kind]).toContain('iniciante-2d')
-    expect([...(frozen.courseAccess.creatorCourseIds ?? [])].sort()).toEqual(
-      [extraId, foundationId].sort(),
-    )
-    expect((await publish(ready))!.version).toBe(3)
-    const snapshot = await repo.readSnapshot([subject])
-    const base = snapshot.catalog.find((course) => course.id === foundationId)!
-    for (const course of [
-      base,
-      { ...base, id: randomUUID(), slot: 2 },
-      { ...base, id: randomUUID(), slot: null, journeyRole: 'reward' as const },
-    ]) {
-      expect(
-        resolveKidsJourneyCourseLock({
-          policy: snapshot.policy.policy,
-          policyVersion: 3,
-          milestones: [],
-          earned: frozen,
-          catalog: snapshot.catalog,
-          course,
-        }).locked,
-      ).toBe(false)
-    }
-    const newcomer = owner()
-    await repo.initializeProfile(newcomer)
-    const newEarned = (await repo.readSnapshot([newcomer])).profiles.get(newcomer.userId)!.earned
-    for (const tiers of Object.values(newEarned.courseAccess))
-      expect(tiers).not.toContain('iniciante-2d')
-  })
-
   test('the QA harness refuses reuse while a client is connected', async () => {
     await refusal(() => openKidsJourneyTestDatabase(conn.url))
     expect((await conn.sql`select 1 as alive`)[0]!.alive).toBe(1)
@@ -1242,16 +710,9 @@ describe.skipIf(!target)('Kids journey repository / real migrations', () => {
         requirements: [{ kind: 'course', courseId: ids[index]!, milestone: 'complete' }],
       })),
     }
-    const restrictive: KidsJourneyPolicy = {
-      ...outgoing,
-      steps: outgoing.steps.map((step, index) => ({
-        ...step,
-        requirements: [{ kind: 'course', courseId: ids[index + 7]!, milestone: 'complete' }],
-        capabilities: [],
-      })),
-    }
-    expect((await publish(await baseline(await prepare(1, outgoing))))!.version).toBe(2)
-    return { ids, restrictive }
+    // Lote FK: a publicação pela equipe saiu; a política com os cursos entra direto no banco.
+    await conn.sql`update members.kids_journey_policy set policy=${JSON.stringify(outgoing)}::jsonb, version=2 where id='kids'`
+    return { ids }
   }
   function awardMilestone(
     subject: KidsJourneyOwner,
@@ -1292,29 +753,6 @@ describe.skipIf(!target)('Kids journey repository / real migrations', () => {
     expect(event!.source_career_slot).toBeNull()
   })
 
-  test('award hook: publication winning before the account lock evaluates the milestone under the new policy', async () => {
-    const { ids, restrictive } = await milestonePolicy()
-    const subject = owner()
-    await profile(subject)
-    const ready = await baseline(await prepare(2, restrictive))
-    await withHeldLock(`members-account:${subject.accountId}`, async (release) => {
-      const award = awardMilestone(subject, ids[0]!)
-      void award.catch(() => {})
-      try {
-        await waitForBlockedAdvisory()
-        expect((await publish(ready))!.version).toBe(3)
-        release()
-        expect((await award).newEvents).toHaveLength(1)
-      } finally {
-        release()
-        await Promise.allSettled([award])
-      }
-    })
-    const earned = (await repo.readSnapshot([subject])).profiles.get(subject.userId)!.earned
-    expect(earned.level).toBe('noob')
-    expect(earned.capabilities).toEqual([])
-  })
-
   test('award hook: Adult and filtered live course milestones do not require or recreate Kids policy', async () => {
     const adultId = randomUUID(),
       liveId = randomUUID()
@@ -1332,251 +770,5 @@ describe.skipIf(!target)('Kids journey repository / real migrations', () => {
     const [earned] =
       await conn.sql`select count(*)::int as count from members.kids_journey_earned where user_id in (${adult.userId},${child.userId})`
     expect(earned!.count).toBe(0)
-  })
-
-  for (const [name, statement] of [
-    ['catalog maintenance', 'lock table members.courses in share update exclusive mode'],
-    ['courses', 'update members.courses set title=title where false'],
-    ['lessons', 'update members.lessons set title=title where false'],
-    ['lesson_blocks', 'update members.lesson_blocks set sort_order=sort_order where false'],
-    [
-      'blocks→lessons→courses',
-      'update members.lesson_blocks set sort_order=sort_order where false; update members.lessons set title=title where false; update members.courses set title=title where false',
-    ],
-    [
-      'courses→lessons→blocks',
-      'update members.courses set title=title where false; update members.lessons set title=title where false; update members.lesson_blocks set sort_order=sort_order where false',
-    ],
-  ] as const) {
-    test(
-      name === 'catalog maintenance'
-        ? 'publication refuses a maintenance ShareUpdateExclusive lock without advancing policy/history'
-        : `publication refuses an existing RowExclusive writer on ${name} without advancing policy/history`,
-      async () => {
-        const ready = await prepare()
-        let acquired!: () => void, failed!: (error: unknown) => void, release!: () => void
-        const locked = new Promise<void>((resolve, reject) => {
-          acquired = resolve
-          failed = reject
-        })
-        const released = new Promise<void>((resolve) => {
-          release = resolve
-        })
-        const writer = conn.sql.begin(async (tx) => {
-          await tx.unsafe(statement)
-          acquired()
-          await released
-        })
-        void writer.catch(failed)
-        let result: { value: unknown; error: unknown } | undefined
-        try {
-          await locked
-          result = await publish(ready).then(
-            (value) => ({ value, error: null }),
-            (error: unknown) => ({ value: null, error }),
-          )
-        } finally {
-          release()
-          await writer
-        }
-        expect(result!.error).toBeInstanceOf(KidsJourneyCatalogBusyError)
-        expect((await repo.readSnapshot([])).policy.version).toBe(1)
-        expect((await repo.getPreparation(ready.id))!.status).toBe('ready')
-        expect(await repo.listHistory()).toHaveLength(1)
-      },
-    )
-  }
-
-  test('publication refuses a real course deletion cascading through lessons and blocks, then rejects its committed catalog', async () => {
-    const courseId = randomUUID(),
-      moduleId = randomUUID(),
-      lessonId = randomUUID(),
-      blockId = randomUUID()
-    await conn.sql`insert into members.courses(id,slug,title,audience,level,created_at,updated_at)
-      values (${courseId},${courseId},'Curso extra','kids','primeiros-passos',now(),now())`
-    await conn.sql`insert into members.modules(id,course_id,title,created_at,updated_at) values (${moduleId},${courseId},'Parte',now(),now())`
-    await conn.sql`insert into members.lessons(id,course_id,module_id,slug,title,created_at,updated_at)
-      values (${lessonId},${courseId},${moduleId},${lessonId},'Aula',now(),now())`
-    await conn.sql`insert into members.lesson_blocks(id,lesson_id,kind,sort_order,content)
-      values (${blockId},${lessonId},'studio',0,'{"kind":"studio","showcase":{"enabled":true}}'::jsonb)`
-    const ready = await prepare()
-    let acquired!: () => void, failed!: (error: unknown) => void, release!: () => void
-    const locked = new Promise<void>((resolve, reject) => {
-      acquired = resolve
-      failed = reject
-    })
-    const released = new Promise<void>((resolve) => {
-      release = resolve
-    })
-    const writer = conn.sql.begin(async (tx) => {
-      await tx`delete from members.courses where id=${courseId}`
-      const [remaining] =
-        await tx`select count(*)::int as count from members.lesson_blocks where id=${blockId}`
-      expect(remaining!.count).toBe(0)
-      acquired()
-      await released
-    })
-    void writer.catch(failed)
-    try {
-      await locked
-      await expect(publish(ready)).rejects.toBeInstanceOf(KidsJourneyCatalogBusyError)
-      expect((await repo.getPreparation(ready.id))!.status).toBe('ready')
-      expect((await repo.readSnapshot([])).policy.version).toBe(1)
-    } finally {
-      release()
-      await writer
-    }
-    // A new publication TX observes a fresh READ COMMITTED catalog after the writer committed.
-    expect(await publish(ready)).toBeNull()
-    expect((await repo.getPreparation(ready.id))!.status).toBe('stale')
-    expect((await repo.readSnapshot([])).policy.version).toBe(1)
-    expect(await repo.listHistory()).toHaveLength(1)
-  })
-
-  test('a catalog mutation between the final hash and CAS must serialize or invalidate publication without losing access', async () => {
-    const foundationId = randomUUID(),
-      alternativeId = randomUUID()
-    await conn.sql`insert into members.courses(id,slug,title,audience,level,track,career_slot,journey_role,status,created_at,updated_at)
-      values (${foundationId},${foundationId},'Base','kids','iniciante','2d',1,'positioned','published',now(),now()),
-      (${alternativeId},${alternativeId},'Alternativa','kids','primeiros-passos','2d',null,'extra','published',now(),now())`
-    const subject = owner()
-    await repo.initializeProfile(subject)
-    const seed = initialKidsJourneyPolicy()
-    const liberal: KidsJourneyPolicy = {
-      ...seed,
-      steps: seed.steps.map((step) => ({
-        ...step,
-        requirements: [{ kind: 'course', courseId: alternativeId, milestone: 'complete' }],
-      })),
-      tierAccess: seed.tierAccess.map((rule) =>
-        rule.tier === 'iniciante-2d'
-          ? {
-              ...rule,
-              opensAt: 'noob',
-              completedAt: 'hacker',
-              foundation: { slot: 1, milestone: 'showcase', whenMissing: 'open' },
-            }
-          : rule,
-      ),
-    }
-    expect((await publish(await baseline(await prepare(1, liberal))))!.version).toBe(2)
-    const restrictive: KidsJourneyPolicy = {
-      ...liberal,
-      tierAccess: liberal.tierAccess.map((rule) =>
-        rule.tier === 'iniciante-2d'
-          ? { ...rule, foundation: { ...rule.foundation, whenMissing: 'locked' } }
-          : rule,
-      ),
-    }
-    const ready = await baseline(await prepare(2, restrictive))
-    const before = (await repo.readSnapshot([subject])).profiles.get(subject.userId)!.earned
-    expect(before.courseAccess.entry).toContain('iniciante-2d')
-    expect(before.courseAccess.expanded).not.toContain('iniciante-2d')
-    expect(before.courseAccess.reward).not.toContain('iniciante-2d')
-    let acquired!: () => void, failed!: (error: unknown) => void, release!: () => void
-    const held = new Promise<void>((resolve, reject) => {
-      acquired = resolve
-      failed = reject
-    })
-    const released = new Promise<void>((resolve) => {
-      release = resolve
-    })
-    const holder = conn.sql.begin(async (tx) => {
-      await tx`select id from members.kids_journey_policy where id='kids' for update`
-      acquired()
-      await released
-    })
-    void holder.catch(failed)
-    let publication:
-      | Promise<{ value: Awaited<ReturnType<typeof publish>>; error: unknown }>
-      | undefined
-    let writer: Promise<unknown> | undefined
-    let writerCommitted = false
-    let writerFailure: unknown
-    try {
-      await held
-      publication = publish(ready).then(
-        (value) => ({ value, error: null }),
-        (error: unknown) => ({ value: null, error }),
-      )
-      const deadline = Date.now() + 2_000
-      let casBlocked = false
-      do {
-        const [state] =
-          await conn.sql`select exists(select 1 from pg_stat_activity where datname=current_database() and wait_event_type='Lock' and ltrim(query) ilike 'update %' and query ilike '%kids_journey_policy%') as blocked`
-        if (state!.blocked) {
-          casBlocked = true
-          break
-        }
-      } while (Date.now() < deadline)
-      if (!casBlocked) throw new Error('Publication did not reach the held final CAS')
-      writer = conn.sql
-        .begin(async (tx) => {
-          await tx`update members.courses set status='archived' where id=${foundationId}`
-        })
-        .then(() => {
-          writerCommitted = true
-        })
-      void writer.catch((error: unknown) => {
-        writerFailure = error
-      })
-      const writerDeadline = Date.now() + 2_000
-      let writerBlocked = false
-      do {
-        if (writerFailure) throw writerFailure
-        if (writerCommitted) break
-        const [state] =
-          await conn.sql`select exists(select 1 from pg_stat_activity where datname=current_database() and wait_event_type='Lock' and ltrim(query) ilike 'update members.courses%') as blocked`
-        if (state!.blocked) {
-          writerBlocked = true
-          break
-        }
-      } while (Date.now() < writerDeadline)
-      if (!writerCommitted && !writerBlocked)
-        throw new Error('Catalog writer neither committed nor reached the publication fence')
-      if (writerCommitted) {
-        // This window is real on the unfenced source: V2 + absent base opens rights offline.
-        const visible = await repo.readSnapshot([subject])
-        const base = visible.catalog.find((course) => course.id === foundationId)!
-        for (const course of [
-          { ...base, slot: 2 },
-          { ...base, slot: null, journeyRole: 'reward' as const },
-        ]) {
-          expect(
-            resolveKidsJourneyCourseLock({
-              policy: visible.policy.policy,
-              policyVersion: 2,
-              catalog: visible.catalog,
-              milestones: [],
-              earned: before,
-              course,
-            }).locked,
-          ).toBe(false)
-        }
-      }
-      release()
-      await holder
-      const outcome = await publication
-      expect(outcome.error).toBeNull()
-      await writer
-      if (writerCommitted && !writerBlocked) {
-        // If catalog won before CAS, an old captured hash must not be published.
-        expect(outcome.value).toBeNull()
-        expect((await repo.readSnapshot([])).policy.version).toBe(2)
-      } else {
-        // A fenced writer may commit AFTER V3. Do not prohibit legitimate later catalog edits.
-        expect(outcome.value!.version).toBe(3)
-        expect((await repo.readSnapshot([subject])).profiles.get(subject.userId)!.earned).toEqual(
-          before,
-        )
-      }
-    } finally {
-      release()
-      await Promise.allSettled([
-        holder,
-        ...(publication ? [publication] : []),
-        ...(writer ? [writer] : []),
-      ])
-    }
   })
 })

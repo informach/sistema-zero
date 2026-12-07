@@ -83,7 +83,6 @@ import { type HelpRoutesDeps, helpRoutes } from './routes/help.routes'
 import { hubAccessCheckRoutes } from './routes/hub-access-check.routes'
 import { hubModerationDeliveryRoutes } from './routes/hub-moderation-delivery.routes'
 import { type InternalRoutesDeps, internalRoutes } from './routes/internal.routes'
-import { kidsJourneyRoutes } from './routes/kids-journey.routes'
 import { kidsProfileAdmissionRoutes } from './routes/kids-profile-admission.routes'
 import { learnerRemovalPeerRoutes } from './routes/learner-removal-peer.routes'
 import { type LearningRoutesDeps, learningRoutes } from './routes/learning.routes'
@@ -105,7 +104,6 @@ import { type LiveCourseRoutesDeps, liveCourseRoutes } from './routes/live-cours
 import { liveMaterialsRoutes } from './routes/live-materials.routes'
 import { livePublicationRoutes } from './routes/live-publication.routes'
 import { liveWorkspaceRoutes } from './routes/live-workspaces.routes'
-import { masteryRoutes } from './routes/mastery.routes'
 import { type MembersRoutesDeps, membersRoutes } from './routes/members.routes'
 import { parentReportAcceptanceRoutes } from './routes/parent-report-acceptance.routes'
 import { type PensaRoutesDeps, pensaRoutes } from './routes/pensa.routes'
@@ -197,10 +195,8 @@ export interface HttpDeps {
   profileCapacity?: Parameters<typeof profileCapacityRoutes>[0]
   arquipelagoCoins?: Parameters<typeof arquipelagoCoinsRoutes>[0]
   arquipelagoInternal?: Parameters<typeof arquipelagoInternalRoutes>[0]
-  kidsJourney?: Parameters<typeof kidsJourneyRoutes>[0]
   kidsProfileAdmission?: Parameters<typeof kidsProfileAdmissionRoutes>[0]
   adultCreatorState?: Parameters<typeof adultCreatorStateRoutes>[0]
-  masteries?: Parameters<typeof masteryRoutes>[0]
   adultProfiles?: Parameters<typeof adultProfileRoutes>[0]
   liveMaterials?: LiveMaterialsService
   livePublication?: LivePublicationService
@@ -545,8 +541,6 @@ export function createServer(deps: HttpDeps) {
   app.use(cenariosPublicacoesRoutes(deps.cenarios))
   app.use(deps.adultProfiles ? adultProfileRoutes(deps.adultProfiles) : new Elysia())
   app.use(deps.adultCreatorState ? adultCreatorStateRoutes(deps.adultCreatorState) : new Elysia())
-  app.use(deps.masteries ? masteryRoutes(deps.masteries) : new Elysia())
-  app.use(deps.kidsJourney ? kidsJourneyRoutes(deps.kidsJourney) : new Elysia())
   app.use(
     creationCleanupRoutes({
       cleanup: deps.admin.creationCleanup,

@@ -1,8 +1,5 @@
 import { isReadonlyImpersonation } from '@sistemazero/member-shell/lib/act'
-import {
-  aiChatAllowed,
-  parentAllowsAiChat,
-} from '@sistemazero/member-shell/lib/kids-journey-access'
+import { aiChatAllowed, parentAllowsAiChat } from '@sistemazero/member-shell/lib/ai-chat-controls'
 import { hasTool, learnerTools } from '@sistemazero/member-shell/lib/learner-tools'
 import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/voice-transcribe'
 import { KidsBandLockedTool } from '@/components/kids/kids-band-locked-tool'

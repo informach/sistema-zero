@@ -1,6 +1,5 @@
 import { mock } from 'bun:test'
 import { canonicalJson, sha256Hex } from '@sistemazero/core/creations'
-import type { JourneyLevelSlug } from '@sistemazero/core/journey'
 import { StudioAuthoringCatalogSchema } from '@sistemazero/core/studio/authoring-catalog'
 import { lessonStudioProjectId } from '@sistemazero/core/studio/lesson-project-id'
 import { StudioPythonAnalysisAuthorizationSchema } from '@sistemazero/core/studio/python-language-authorization'
@@ -110,7 +109,6 @@ export async function pythonZappyFixture(
   })
   const state = {
     allowed: true,
-    levelSlug: 'hacker' as JourneyLevelSlug,
     adultAi: true,
     policies: 0,
     reservations: 0,
@@ -197,7 +195,6 @@ export async function pythonZappyFixture(
       return {
         status: 200,
         body: {
-          level: { slug: state.levelSlug },
           tools:
             audience === 'adult'
               ? learnerToolsFixture(state.adultAi ? ['ai'] : [], { band: 'realizador' })

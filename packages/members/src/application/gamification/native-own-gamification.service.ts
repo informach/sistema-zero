@@ -26,7 +26,7 @@ import type {
 } from '../mappers/views'
 
 export interface NativeOwnGamificationStore {
-  me(context: LearningCreationContext, presentation?: CourseAudience): Promise<GamificationMeView>
+  me(context: LearningCreationContext): Promise<GamificationMeView>
   vacation(
     context: LearningCreationContext,
     from: string | null,
@@ -91,7 +91,7 @@ export class NativeOwnGamificationService {
     const staff = context.identity.kind === 'adult_account' && isTeamRole(context.currentRole)
     // A faixa é lida uma vez: as ferramentas saem da mesma faixa (nunca divergem na resposta).
     const [stored, ageBand] = await Promise.all([
-      this.deps.store.me(context, presentation),
+      this.deps.store.me(context),
       this.deps.bands.ofLearner(context.identity, deadline.signal),
     ]).finally(() => clearTimeout(timer))
     const tools = await this.deps.tools.forSession(context.identity, ageBand.band, staff)

@@ -1,7 +1,7 @@
 import 'server-only'
 
 import type { LearnerToolsView } from '@sistemazero/core/creator-tools'
-import { aiChatAllowed } from '@sistemazero/member-shell/lib/kids-journey-access'
+import { aiChatAllowed } from '@sistemazero/member-shell/lib/ai-chat-controls'
 import { hasTool } from '@sistemazero/member-shell/lib/learner-tools'
 import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/voice-transcribe'
 import { getEnv } from '../lib/env'
