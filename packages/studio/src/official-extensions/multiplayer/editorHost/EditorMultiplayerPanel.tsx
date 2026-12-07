@@ -219,14 +219,22 @@ export function EditorMultiplayerPanel(): JSX.Element {
               canExecute: () => host.current.execution.editingAccess === 'author',
               writerEpoch: () => host.current.execution.writerEpoch ?? null,
               multiplayer: () => admission,
-              mountFrame: () => {
+              mountFrame: (staging) => {
                 const frame = window.document.createElement('iframe')
                 frame.title = t('lab.screen', { n: slot })
                 frame.dataset.player = String(slot)
                 frame.className =
                   'sz-mp-lab-frame block aspect-[4/3] w-full rounded-xl border-2 border-sz-border bg-black'
-                screen.replaceChildren(frame)
-                return { frame, release: () => frame.remove() }
+                // O provedor põe o sandbox e a origem aprovada antes de carregar o runtime.
+                frame.hidden = staging === true
+                screen.append(frame)
+                return {
+                  frame,
+                  release: () => frame.remove(),
+                  present: () => {
+                    frame.hidden = false
+                  },
+                }
               },
               onEvent: (event) => {
                 if (event.type === 'failed') report(new Error(event.message))
