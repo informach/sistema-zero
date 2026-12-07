@@ -8,7 +8,7 @@ import { render } from '@testing-library/react'
 import { PINTA_TOOL_PRESETS } from '../../core/toolCuration'
 import { PintaToolCurationProvider, useToolCuration } from './editorContext'
 
-function Curadoria(): JSX.Element {
+function Curadoria() {
   const allowTools = useToolCuration()
   return <output>{allowTools ? allowTools.join(',') : 'tudo'}</output>
 }

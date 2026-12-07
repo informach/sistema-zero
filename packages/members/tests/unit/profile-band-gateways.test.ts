@@ -36,7 +36,7 @@ describe('a faixa pela idade no Auth', () => {
       internalToken: TOKEN,
       fetchImpl,
     })
-    expect(await source.read([ANA.toUpperCase(), BIA, ANA])).toEqual(ok)
+    expect<unknown>(await source.read([ANA.toUpperCase(), BIA, ANA])).toEqual(ok)
     expect(calls[0]?.url).toBe('http://auth.internal/auth/internal/profiles/age-bands')
     const headers = new Headers(calls[0]?.init?.headers)
     expect([headers.get('x-internal-token'), headers.get('x-consumer-id')]).toEqual([
@@ -106,7 +106,7 @@ describe('a turma vigente no serviço das escolas', () => {
       hmacSecret: SECRET,
       fetchImpl,
     })
-    expect(await source.read([ANA, BIA])).toEqual(ok)
+    expect<unknown>(await source.read([ANA, BIA])).toEqual(ok)
     expect(calls[0]?.url).toBe('http://gateway.internal/institutions/internal/profile-class-bands')
     const headers = new Headers(calls[0]?.init?.headers)
     expect(headers.get('x-consumer-id')).toBe('members')

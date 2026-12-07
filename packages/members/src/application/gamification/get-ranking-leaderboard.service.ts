@@ -140,6 +140,7 @@ export class GetRankingLeaderboardService {
             ? entry.photoUrl
             : null,
         levelSlug: entry.levelSlug,
+        division: entry.division,
         ...(entry.journeyUnavailable ? { journeyUnavailable: true as const } : {}),
         ...(identity?.public ? { profileId: entry.userId } : {}),
         ...(journey ? { journey: badgeOf(journey) } : {}),

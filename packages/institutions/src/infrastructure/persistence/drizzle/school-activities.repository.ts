@@ -24,6 +24,7 @@ import type {
   SchoolRowLock,
   SchoolRun,
   SchoolStaffPerson,
+  SchoolYearRecord,
 } from '../../../domain/school'
 import type {
   ActivityInstructionRecord,
@@ -275,6 +276,10 @@ export class DrizzleSchoolActivitiesTx implements SchoolActivitiesTx {
 
   findClass(classId: string, lock?: SchoolRowLock): Promise<SchoolClassRecord | null> {
     return this.school.findClass(classId, lock)
+  }
+
+  findYear(yearId: string): Promise<SchoolYearRecord | null> {
+    return this.school.findYear(yearId)
   }
 
   contractInForce() {

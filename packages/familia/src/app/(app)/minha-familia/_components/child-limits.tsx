@@ -252,7 +252,7 @@ function ChildControlSettings({
         <LimitSwitch
           icon={<Trophy className="size-4" aria-hidden="true" />}
           label={`Deixar ${name} aparecer no ranking`}
-          hint={`Vale para o ranking do mês e para a liga da semana, os dois com as crianças da mesma faixa. Desligada, ${name} sai da lista das outras crianças e não ocupa posição, e o XP continua contando. Enquanto você não escolher, vale o padrão da faixa: desligada na Faísca e ligada nas outras.`}
+          hint={`Vale para o ranking do mês e para a liga da semana, os dois com as crianças da mesma faixa. Desligada, ${name} sai da lista das outras crianças e não ocupa posição, e o XP continua contando. Enquanto você não escolher, vale o padrão da faixa: desligada na Faísca e ligada nas outras (sem a data de nascimento, fica desligada).`}
           on={controls.ranking ?? rankingDefault}
           busy={saving !== null}
           onChange={(on) => void save({ ranking: on }, 'ranking')}

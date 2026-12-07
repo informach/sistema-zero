@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { ADULT_AGE_BAND } from '@sistemazero/core/age-bands'
 import { createLogger, type Logger, serializeError } from '@sistemazero/core/logging'
+import { parentRankingShown } from '@sistemazero/core/parent-controls'
 import { CheckAccessService } from './application/access/check-access.service'
 import { AccessCheckService } from './application/access-check/access-check.service'
 import { ProfileScopedAccessService } from './application/access-check/profile-scoped-access.service'
@@ -31,6 +32,7 @@ import { criarConferenciaDoMolda } from './application/cenarios/molda-dos-cenari
 import { PublicacoesDeCenariosService } from './application/cenarios/publicacoes.service'
 import { SendChallengeLifecycleService } from './application/challenge-lifecycle/send-challenge-lifecycle.service'
 import { GetGuardianChildrenStatsService } from './application/children-stats/get-guardian-children-stats.service'
+import { ClassRankingService } from './application/class-ranking/class-ranking.service'
 import {
   CourseAdminService,
   LessonAdminService,
@@ -174,6 +176,7 @@ import {
 import { ZappyHistoryService } from './application/zappy/zappy-history.service'
 import { ZappyKnowledgeService } from './application/zappy/zappy-knowledge.service'
 import { readPublicationSource } from './domain/course-publication/jobs'
+import { NativeOwnGamificationUnavailableError } from './domain/gamification/native-own-gamification.errors'
 import type { LiveRewardsPort } from './domain/ports/live-rewards.port'
 import type { MasteryOwner } from './domain/ports/mastery-repository.port'
 import { createStudioRuntimeHosts } from './domain/studio/runtime-hosts'
@@ -239,6 +242,7 @@ import { DrizzlePublicacoesDeCenariosRepository } from './infrastructure/persist
 import { DrizzleCertificateRepository } from './infrastructure/persistence/drizzle/certificate.repository'
 import { DrizzleChallengeConfigRepository } from './infrastructure/persistence/drizzle/challenge-config.repository'
 import { DrizzleChallengeLifecycleRepository } from './infrastructure/persistence/drizzle/challenge-lifecycle.repository'
+import { DrizzleClassRankingReader } from './infrastructure/persistence/drizzle/class-ranking.reader'
 import { DrizzleContentAdminRepository } from './infrastructure/persistence/drizzle/content-admin.repository'
 import { DrizzleCourseRepository } from './infrastructure/persistence/drizzle/course.repository'
 import { DrizzleCourseEquivalenceRepository } from './infrastructure/persistence/drizzle/course-equivalence.repository'
@@ -1283,13 +1287,19 @@ export async function createApplication(env: Env): Promise<Application> {
     avatarRepo,
     gamificationRepo,
     kidsJourneyProfiles,
+    clock,
   )
   // Trilhas por faixa (G1): a faixa de quem vê o ranking e a liga (o adulto é Realizador).
   const rankingBands: RankingBandReader = {
-    bandOf: async (userId, audience) =>
-      audience === 'adult'
-        ? ADULT_AGE_BAND
-        : ((await learnerBands.ofProfiles([userId])).get(userId.toLowerCase())?.band ?? null),
+    bandOf: async (userId, audience) => {
+      if (audience === 'adult') return ADULT_AGE_BAND
+      const view = (await learnerBands.ofProfiles([userId])).get(userId.toLowerCase())
+      // Sem retrato e com as fontes fora, a faixa é desconhecida por falha, não por falta de data
+      // de nascimento: o placar fica em pausa (503), nunca "desligado pelos pais".
+      if (!view || (view.band === null && view.stale))
+        throw new NativeOwnGamificationUnavailableError()
+      return view.band
+    },
   }
   const ranking = new ListRankingService(gamificationRepo, getAvatarsByProfiles, clock)
   const getRankingLeaderboard = new GetRankingLeaderboardService(
@@ -1339,6 +1349,13 @@ export async function createApplication(env: Env): Promise<Application> {
     adultJourney,
     moradaHouse,
     authGateway,
+    // Trilhas por faixa (G1): a criança fora do ranking não vê a posição dos outros.
+    async (viewerId) =>
+      parentRankingShown(
+        await parentControls.forChild(viewerId),
+        // Faixa desconhecida por falha: a posição some (nunca derruba o perfil público).
+        await rankingBands.bandOf(viewerId, 'kids').catch(() => null),
+      ),
   )
   const getChallenge = new GetChallengeService(gamificationRepo, challengeConfigRepo, clock)
   const challengeAdmin = new ChallengeAdminService(challengeConfigRepo, clock)
@@ -2279,6 +2296,14 @@ export async function createApplication(env: Env): Promise<Application> {
     },
     // Sistema Zero Escola, lote E6: as vagas e as licenças que o serviço das escolas grava, e a aula
     // da Jornada no tablet da escola (sessão do crachá, pela vaga da escola da sessão).
+    classRanking: {
+      internalToken: env.INTERNAL_API_TOKEN,
+      service: new ClassRankingService({
+        xp: gamificationRepo,
+        visibility: new DrizzleClassRankingReader(db),
+        clock,
+      }),
+    },
     schoolAccess: {
       internalToken: env.INTERNAL_API_TOKEN,
       service: new SchoolAccessService({ repository: schoolAccessRepository, clock, logger }),

@@ -107,7 +107,7 @@ describe('marcações do curso', () => {
   }
 
   test('só habilidades do catálogo, sem repetir', () => {
-    expect(CourseBandMarkingsSchema.parse(marcacoes)).toEqual(marcacoes)
+    expect<unknown>(CourseBandMarkingsSchema.parse(marcacoes)).toEqual(marcacoes)
     for (const torta of [
       { ...marcacoes, bnccCodes: ['EF99XX99'] },
       { ...marcacoes, bnccCodes: ['EF03CI02', 'EF03CI02'] },

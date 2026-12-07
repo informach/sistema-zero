@@ -63,6 +63,7 @@ describe('Ranking geral paginado', () => {
         firstName: 'Bia',
         photoUrl: null,
         levelSlug: 'noob',
+        division: null,
       },
       {
         position: 2,
@@ -71,6 +72,7 @@ describe('Ranking geral paginado', () => {
         firstName: 'Caio',
         photoUrl: null,
         levelSlug: 'noob',
+        division: null,
         profileId: TIED_PUBLIC,
       },
     ])
@@ -81,6 +83,7 @@ describe('Ranking geral paginado', () => {
       firstName: 'Lia',
       photoUrl: null,
       levelSlug: 'noob',
+      division: null,
     })
     expect(body.items[0]).not.toHaveProperty('userId')
     expect(body.items[0]).not.toHaveProperty('accountId')

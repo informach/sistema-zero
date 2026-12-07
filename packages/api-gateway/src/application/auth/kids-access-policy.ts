@@ -93,6 +93,8 @@ export function kidsMayAccess(
 }
 
 const SCHOOL_ACTIVITY = '/institutions/school-student/activities'
+/** Trilhas por faixa (G1b): o ranking da turma do aluno (só `GET`; a turma é a da matrícula ativa). */
+const SCHOOL_CLASS_RANKING = '/institutions/school-student/class-ranking'
 const ACTIVITY_ROUTE =
   /^\/institutions\/school-student\/activities\/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\/(open|thread|messages)$/
 const UUID = '[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}'
@@ -185,11 +187,13 @@ const SCHOOL_ATTEMPT_ROUTE =
  * E5: as rotas do aluno no tablet da escola, exatas: a lista "Da escola", abrir a atividade, ler os
  * recados e mandar um recado. Lote K: a tentativa da escola na atividade da biblioteca. C2: o player
  * comum da aula pelos caminhos nativos da lista acima (as três rotas da aula do E6 saíram). C4: o
- * mural da escola (`SCHOOL_WALL_ROUTES`). Nada mais do Members (área dos pais, compras, criações
- * livres, Minha lista) nem do Hub, do Helpdesk ou do Arquipélago.
+ * mural da escola (`SCHOOL_WALL_ROUTES`). G1b: o ranking da turma (`SCHOOL_CLASS_RANKING`). Nada
+ * mais do Members (área dos pais, compras, criações livres, Minha lista) nem do Hub, do Helpdesk ou
+ * do Arquipélago.
  */
 function schoolStudentMayAccess(pathname: string, method: string): boolean {
   if (pathname === SCHOOL_ACTIVITY) return method === 'GET'
+  if (pathname === SCHOOL_CLASS_RANKING) return method === 'GET'
   if (SCHOOL_ATTEMPT_ROUTE.test(pathname)) return method === 'POST'
   if (SCHOOL_PLAYER_ROUTES.some((route) => route.method === method && route.pattern.test(pathname)))
     return true

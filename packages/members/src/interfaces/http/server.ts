@@ -58,6 +58,7 @@ import { canonicalConversationRoutes } from './routes/canonical-conversation.rou
 import { canonicalCreationRetirementRoutes } from './routes/canonical-creation-retirement.routes'
 import { type CenariosRoutesDeps, cenariosRoutes } from './routes/cenarios.routes'
 import { cenariosPublicacoesRoutes } from './routes/cenarios-publicacoes.routes'
+import { classRankingRoutes } from './routes/class-ranking.routes'
 import { commerceFulfillmentRoutes } from './routes/commerce-fulfillment.routes'
 import { type ContentRoutesDeps, contentRoutes } from './routes/content.routes'
 import { conversationHistoryAdminRoutes } from './routes/conversation-history-admin.routes'
@@ -243,6 +244,8 @@ export interface HttpDeps {
    * da Jornada no tablet da escola. Sem eles, as rotas respondem 424 (com as mesmas guardas).
    */
   schoolAccess?: SchoolAccessRoutesDeps
+  /** Trilhas por faixa (G1): o ranking do mês da turma, para o serviço das escolas. */
+  classRanking?: Parameters<typeof classRankingRoutes>[0]
   schoolStudent?: SchoolStudentRoutesDeps
   /** C1: os rascunhos da aula da sessão do crachá (transporte privado do member-shell). */
   schoolLessonCreations?: SchoolLessonCreationsRoutesDeps
@@ -567,6 +570,7 @@ export function createServer(deps: HttpDeps) {
     schoolWorkshopsRoutes(deps.schoolWorkshops ?? { internalToken: deps.admin.internalToken }),
   )
   app.use(schoolAccessRoutes(deps.schoolAccess ?? { internalToken: deps.admin.internalToken }))
+  app.use(classRankingRoutes(deps.classRanking ?? { internalToken: deps.admin.internalToken }))
   app.use(schoolStudentRoutes(deps.schoolStudent ?? { internalToken: deps.admin.internalToken }))
   app.use(
     schoolLessonCreationsRoutes(

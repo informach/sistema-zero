@@ -65,8 +65,9 @@ export type AvisoDeCobertura = 'sem-curso' | 'bloco-desconhecido' | 'curso-depoi
  * posto DEPOIS do posto da ilha, então a criança chega à ilha antes de poder fazer o desafio).
  *
  * Trilhas por faixa (T9): desde que o Members deixou de mandar o lugar dos cursos na Jornada, os
- * cursos chegam sem posto. Curso sem posto não está "depois da ilha": ele simplesmente não tem lugar
- * na trilha, e o aviso só vale quando o curso mais cedo COM posto passa do posto da ilha.
+ * cursos chegam sem posto. Curso sem posto não está "depois da ilha": ele não tem lugar na trilha e
+ * se faz a qualquer hora. Basta UM curso sem posto ensinar o bloco para não haver aviso; o aviso só
+ * vale quando todos os cursos que ensinam têm posto e o mais cedo passa do posto da ilha.
  */
 export function coberturaDosBlocos(
   exigidos: readonly string[],

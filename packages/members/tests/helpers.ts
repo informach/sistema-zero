@@ -7,6 +7,7 @@ import {
   normalizeCapabilities,
 } from '@sistemazero/core/creator-tools'
 import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
+import { parentRankingShown } from '@sistemazero/core/parent-controls'
 import {
   canonicalHmacMessage,
   SESSION_EXPIRATION_HEADER,
@@ -569,6 +570,7 @@ export function buildApp(
     avatar,
     gamification,
     kidsJourneyProfiles,
+    clock,
   )
   // Trilhas por faixa (G1): a faixa do fake (`gamification.learnerBands`; sem entrada, Construtor).
   const rankingBands: RankingBandReader = {
@@ -1344,6 +1346,11 @@ export function buildApp(
         adultJourney,
         opts.moradaHouse,
         opts.authGateway,
+        async (viewerId) =>
+          parentRankingShown(
+            await parentControls.forChild(viewerId),
+            gamification.bandOf(viewerId),
+          ),
       ),
       moradaHouse: opts.moradaHouse,
       getRoom: new GetRoomService(room, gamification, opts.moradaHouse),

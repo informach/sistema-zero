@@ -129,7 +129,7 @@ test('ownership is captured before an awaited repository read and caller mutatio
   expect(calls).toEqual([[first]])
 })
 
-test('a failed snapshot read propagates failure and an unknown course never becomes an unlocked course', async () => {
+test('a failed snapshot read propagates failure and an unregistered profile never reads the curriculum', async () => {
   const failure = new Error('Storage unavailable')
   const failing = new KidsJourneyQueryService({
     async readSnapshot() {
@@ -142,7 +142,9 @@ test('a failed snapshot read propagates failure and an unknown course never beco
       return snapshot()
     },
   })
-  await expect(service.courseLocks(first, [randomUUID()])).rejects.toBeInstanceOf(
-    KidsJourneyUnavailableError,
-  )
+  // Trilhas por faixa (T8): a Jornada não trava mais curso; o currículo de um perfil que o
+  // retrato não registrou continua recusado (a conta do responsável no curso da criança).
+  await expect(
+    service.courseCurriculum({ userId: randomUUID(), accountId: randomUUID() }),
+  ).rejects.toBeInstanceOf(KidsJourneyUnavailableError)
 })

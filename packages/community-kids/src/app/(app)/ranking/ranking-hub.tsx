@@ -265,7 +265,7 @@ function GeneralRanking({
   return (
     <section
       className="kids-carta rounded-[2rem] px-4 pt-6 pb-6 md:px-8 md:pt-8 md:pb-8"
-      aria-label="Ranking geral por XP acumulado"
+      aria-label="Ranking do mês da sua faixa"
     >
       <Podium entries={items.slice(0, 3)} />
 
@@ -487,7 +487,7 @@ function Unavailable({ message, onRetry }: { message: string; onRetry: () => voi
  * continua valendo.
  */
 const RANKING_OFF_DESCRIPTION =
-  'Essa é uma escolha da sua família. Você continua ganhando XP em cada aula e quiz, e ele conta na sua jornada.'
+  'O ranking fica desligado para você agora, pela sua faixa ou por escolha da sua família. Você continua ganhando XP em cada aula e quiz.'
 
 /**
  * O placar geral fora do acesso desta conta ou desligado pelos pais (lote 12): recado neutro, sem

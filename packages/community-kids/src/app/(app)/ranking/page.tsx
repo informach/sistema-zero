@@ -59,7 +59,7 @@ export default async function RankingPage() {
             eyebrow="Placar da comunidade"
             eyebrowIcon={Trophy}
             title="Ranking dos Criadores"
-            subtitle="No ranking geral vale todo o XP que você já conquistou. Na sua liga, a disputa recomeça toda semana."
+            subtitle="O ranking é do mês, com as crianças da sua faixa. Na sua liga, a disputa recomeça toda semana."
           />
         }
         initialRanking={ranking}

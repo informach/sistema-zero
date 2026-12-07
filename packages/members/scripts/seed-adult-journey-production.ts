@@ -1,8 +1,10 @@
 import { AdultJourneyService } from '../src/application/adult-journey/adult-journey.service'
+import { RealizadorToolGate } from '../src/application/creator-tools/adult-tool-gate'
 import { DrizzleAdultJourneyRepository } from '../src/infrastructure/persistence/drizzle/adult-journey.repository'
 import { DrizzleContentAdminRepository } from '../src/infrastructure/persistence/drizzle/content-admin.repository'
 import { DrizzleCourseRepository } from '../src/infrastructure/persistence/drizzle/course.repository'
 import { createDbConnection } from '../src/infrastructure/persistence/drizzle/db'
+import { DrizzleToolAccessRepository } from '../src/infrastructure/persistence/drizzle/tool-access.repository'
 import {
   adultProductionSeedFailed,
   parseAdultProductionSeedArgs,
@@ -25,6 +27,7 @@ export async function main(args = process.argv.slice(2)): Promise<void> {
         new DrizzleAdultJourneyRepository(connection.db),
         courses,
         () => new Date(),
+        new RealizadorToolGate(new DrizzleToolAccessRepository(connection.db)),
       ),
       listCourses: () => courses.listPublishedCourses('adult'),
       listShowcaseCourseIds: (ids) => admin.listCourseIdsWithShowcaseBlock([...ids]),

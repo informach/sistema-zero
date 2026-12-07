@@ -32,6 +32,7 @@ import type {
   SchoolRowLock,
   SchoolSpaceRepository,
   SchoolStaffPerson,
+  SchoolYearRecord,
 } from './school'
 
 // Sistema Zero Escola, lote E4 (04/12/2026): a atividade da turma (a linha de `assignments` com
@@ -338,6 +339,8 @@ export type MessageReader = 'professor' | 'aluno'
 export interface SchoolActivitiesTx {
   institution(): Promise<SchoolInstitution | null>
   findClass(classId: string, lock?: SchoolRowLock): Promise<SchoolClassRecord | null>
+  /** Trilhas por faixa (G1b): o ano letivo da turma (o ranking só vale no ano em curso). */
+  findYear(yearId: string): Promise<SchoolYearRecord | null>
   contractInForce(): Promise<ContractRecord | null>
   staffPeople(userIds: readonly string[]): Promise<SchoolStaffPerson[]>
   /** As turmas em que a pessoa dá aula (todas as situações). */

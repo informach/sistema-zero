@@ -479,6 +479,15 @@ export interface GamificationRepository {
     audience: CourseAudience,
     weekKey: string,
   ): Promise<LeagueMembershipRecord | null>
+  /**
+   * Trilhas por faixa (G1): a divisão (tier) da liga desta semana de vários perfis (a cor em volta do
+   * avatar). Quem ainda não entrou na liga da semana fica fora do mapa.
+   */
+  leagueTiersOf(
+    userIds: readonly string[],
+    audience: CourseAudience,
+    weekKey: string,
+  ): Promise<Map<string, string>>
   /** Membership MAIS RECENTE do perfil ANTES de `beforeWeekKey` (p/ resolver o tier). */
   getMostRecentLeagueMembership(
     userId: string,

@@ -14,6 +14,7 @@ import { InstitutionSchoolService } from './application/institution-school.servi
 import { InstitutionSchoolAccessService } from './application/institution-school-access.service'
 import { InstitutionSchoolActivitiesService } from './application/institution-school-activities.service'
 import { InstitutionSchoolAdminService } from './application/institution-school-admin.service'
+import { InstitutionSchoolClassRankingService } from './application/institution-school-class-ranking.service'
 import { InstitutionSchoolPeopleService } from './application/institution-school-people.service'
 import { InstitutionSchoolStudentsService } from './application/institution-school-students.service'
 import { InstitutionSchoolWallService } from './application/institution-school-wall.service'
@@ -222,6 +223,14 @@ export function createApplication(env: Env): Application {
     logger,
   })
 
+  // Trilhas por faixa (G1b): o ranking da turma. A turma, quem vê e os alunos ativos saem do espaço
+  // da escola (a mesma transação da atividade); o XP do mês e a chave dos pais, do Members.
+  const classRanking = new InstitutionSchoolClassRankingService({
+    tenant: schoolActivitiesTenantFactory(connection.db),
+    gateway,
+    logger,
+  })
+
   // Trilhas por faixa (T3): a turma vigente e o piso de cada aluno, lidos pelo members em todas as
   // escolas (porta do sistema).
   const profileClassBands = new ProfileClassBandsService(
@@ -244,6 +253,7 @@ export function createApplication(env: Env): Application {
     schoolWorkshops,
     schoolWall,
     profileClassBands,
+    classRanking,
     requireAdminEnabled: env.REQUIRE_ADMIN,
     internalToken: env.INTERNAL_API_TOKEN,
     metricsToken: env.METRICS_TOKEN,

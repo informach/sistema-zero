@@ -27,7 +27,8 @@ function activityOpenable(audience: BandTrackAudience): SQL {
     : sql`false`
 }
 
-interface ItemRow {
+// Tipo (não interface): `db.execute<T>` exige um registro com índice.
+type ItemRow = {
   track_id: string
   kind: BandTrackItemKind
   id: string

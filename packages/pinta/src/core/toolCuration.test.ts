@@ -127,6 +127,6 @@ describe('o Pinta essencial da faixa (trilhas por faixa, T8)', async () => {
 
   it('o nível inicial do mapa inteiro cabe no essencial da faixa', () => {
     for (const tool of [...mapToolsFor('tiles'), ...mapToolsFor('objects')])
-      if (isToolInLevel('start', tool.id)) expect(preset).toContain(tool.id)
+      if (isToolInLevel('start', tool.id)) expect(preset as readonly string[]).toContain(tool.id)
   })
 })

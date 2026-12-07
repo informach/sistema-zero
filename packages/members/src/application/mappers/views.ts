@@ -315,6 +315,8 @@ export interface RankingEntryView {
   firstName: string | null
   photoUrl: string | null
   levelSlug: StudentLevelSlug | null
+  /** Trilhas por faixa (G1): a divisão da liga da semana, a cor em volta do avatar. */
+  division: import('../../domain/gamification/league').LeagueTier | null
   /** Rank enrichment unavailable; never a replacement Noob. */
   journeyUnavailable?: true
   /** Só existe quando o perfil kids aceitou ser público. */
@@ -345,6 +347,8 @@ export interface AdminRankingEntryView {
   lastActivityDate: string | null
   photoUrl: string | null
   levelSlug: StudentLevelSlug | null
+  /** Trilhas por faixa (G1): a divisão da liga da semana. */
+  division: import('../../domain/gamification/league').LeagueTier | null
   /** Rank enrichment unavailable; never a replacement Noob. */
   journeyUnavailable?: true
 }
@@ -430,6 +434,8 @@ export interface LeagueEntryView {
   photoUrl?: string | null
   /** Posto canônico; null quando a jornada Kids está indisponível. */
   levelSlug?: StudentLevelSlug | null
+  /** Trilhas por faixa (G1): a divisão da liga da semana, a cor em volta do avatar. */
+  division?: import('../../domain/gamification/league').LeagueTier | null
   journeyUnavailable?: true
   /** 1º nome do colega (só a vitrine kids revela; ausente → "Colega"). */
   firstName?: string | null

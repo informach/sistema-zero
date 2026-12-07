@@ -32,22 +32,21 @@ test('conversas históricas: caminhos exatos exigem administração ativa, audit
   expect(registry.resolve('DELETE', `${base}/source/activate`, 'v1')).toBeUndefined()
 })
 
-test('nenhum caminho administrativo do corte abre em sessão de aluno ou responsável Kids', () => {
-  for (const kind of ['student', 'parent'] as const)
+// A sessão adulta (responsável) saiu do Kids (camada 3 do corte): só a do aluno ainda existe.
+test('nenhum caminho administrativo do corte abre em sessão de aluno Kids', () => {
+  for (const kind of ['student'] as const)
     for (const [method, path] of [
       ['GET', ''],
       ['POST', '/source/activate'],
     ] as const)
       expect(
         kidsMayAccess(
-          kind === 'parent'
-            ? { kind, sessionId: crypto.randomUUID(), authenticatedAt: 1 }
-            : {
-                kind,
-                sessionId: crypto.randomUUID(),
-                deviceId: crypto.randomUUID(),
-                grantId: crypto.randomUUID(),
-              },
+          {
+            kind,
+            sessionId: crypto.randomUUID(),
+            deviceId: crypto.randomUUID(),
+            grantId: crypto.randomUUID(),
+          },
           `${base}${path}`,
           method,
           crypto.randomUUID(),

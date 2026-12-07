@@ -44,6 +44,8 @@ export const INSTITUTIONS_CONSUMER_ROUTE_IDS = [
   'members-internal-lesson-sets-list',
   'members-internal-lesson-set-get',
   'members-internal-lesson-evidence',
+  // Trilhas por faixa (G1): o ranking do mês dos alunos de uma turma (só leitura).
+  'members-internal-class-ranking',
   // E4: o conteúdo da atividade da escola (a revisão publicada) e as tentativas da biblioteca.
   'members-internal-school-content-resolve',
   'members-internal-school-content-attempts',
@@ -1065,6 +1067,15 @@ export function institutionsGateway(opts: {
         methods: ['GET'],
         pathPattern: `${espacoBase}/school/classes/:classId/students`,
       },
+      // Trilhas por faixa (G1b): o ranking do mês da turma, pela régua das telas de turma (a
+      // professora só nas turmas dela). Lê o XP no members depois da transação (o prazo dele).
+      {
+        ...espaco,
+        id: 'institutions-space-school-class-ranking',
+        methods: ['GET'],
+        pathPattern: `${espacoBase}/school/classes/:classId/ranking`,
+        timeoutMs: 15_000,
+      },
       // Revisão da A3: o que pede a atenção de quem dá aula (P1), só nas turmas da pessoa. Lê as
       // tentativas da biblioteca no members (uma leitura por atividade, juntas), como o resultado.
       {
@@ -1219,6 +1230,14 @@ export function institutionsGateway(opts: {
         maxBodyBytes: 16 * 1024,
         rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
       },
+      // G1b: o ranking da turma do aluno (a da matrícula ativa), sem id de ninguém. Lê o members.
+      {
+        ...alunoDoTablet,
+        id: 'institutions-school-student-class-ranking',
+        methods: ['GET'],
+        pathPattern: '/institutions/school-student/class-ranking',
+        timeoutMs: 15_000,
+      },
       // O tablet no Auth: preparar (poucas por IP: o código é de uso único), reconhecer, desligar, o
       // "É você?", entrar, renovar a sessão parada e sair.
       {
@@ -1364,6 +1383,14 @@ export function institutionsGateway(opts: {
         id: 'members-internal-lesson-set-get',
         methods: ['GET'],
         pathPattern: '/members/internal/lesson-sets/:id',
+      },
+      // Trilhas por faixa (G1): o ranking do mês da turma (até 60 alunos no corpo).
+      {
+        ...leituraDoMembers,
+        id: 'members-internal-class-ranking',
+        methods: ['POST'],
+        pathPattern: '/members/internal/class-ranking',
+        maxBodyBytes: 8 * 1024,
       },
       {
         ...leituraDoMembers,

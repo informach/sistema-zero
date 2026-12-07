@@ -102,7 +102,7 @@ export function RankingClient({
       <PageBand
         back={{ href: '/progresso', label: 'Seu progresso' }}
         title="Ranking e liga"
-        lead="O ranking soma todo o seu XP. A liga recomeça toda semana e junta pessoas num ritmo parecido com o seu."
+        lead="O ranking soma o seu XP do mês. A liga recomeça toda semana e junta pessoas num ritmo parecido com o seu."
       >
         {/* A liga da semana é a disputa viva: mora no palco (Estúdio à noite). */}
         <div className="mt-6">

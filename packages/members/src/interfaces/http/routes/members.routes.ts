@@ -975,7 +975,12 @@ export function membersRoutes(deps: MembersRoutesDeps) {
             (resolveUserId(headers) !== resolveAccountId(headers) || headers['x-auth-kids-context'])
           )
             throw new AccessDeniedError('Use sua conta adulta.')
-          return deps.getPublicProfile.execute(params.profileId, query.audience ?? 'kids')
+          return deps.getPublicProfile.execute(
+            params.profileId,
+            query.audience ?? 'kids',
+            // Trilhas por faixa (G1): quem vê (a criança fora do ranking não vê a posição).
+            headers['x-auth-user-id'] ? resolveUserId(headers) : undefined,
+          )
         },
         { params: PublicProfileParams, query: AudienceQuery },
       )

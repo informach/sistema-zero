@@ -20,6 +20,7 @@ import type { InstitutionSchoolService } from '../../application/institution-sch
 import type { InstitutionSchoolAccessService } from '../../application/institution-school-access.service'
 import type { InstitutionSchoolActivitiesService } from '../../application/institution-school-activities.service'
 import type { InstitutionSchoolAdminService } from '../../application/institution-school-admin.service'
+import type { InstitutionSchoolClassRankingService } from '../../application/institution-school-class-ranking.service'
 import type { InstitutionSchoolPeopleService } from '../../application/institution-school-people.service'
 import type { InstitutionSchoolStudentsService } from '../../application/institution-school-students.service'
 import type { InstitutionSchoolWallService } from '../../application/institution-school-wall.service'
@@ -67,12 +68,14 @@ import {
   SchoolContentUnavailableError,
   SchoolProfileNotInClassError,
 } from '../../domain/school-activities'
+import { SchoolClassRankingUnavailableError } from '../../domain/school-class-ranking'
 import { SchoolCapacityError } from '../../domain/school-students'
 import { SchoolWallError } from '../../domain/school-wall'
 import { InvalidInstitutionIdError } from '../../infrastructure/persistence/drizzle/tenant'
 import { activityRoutes } from './activities.routes'
 import { adminAssignmentRoutes, adminRoutes } from './admin.routes'
 import { assignmentRoutes } from './assignment.routes'
+import { classRankingSpaceRoutes, classRankingStudentRoutes } from './class-ranking.routes'
 import { enrollmentRoutes } from './enrollment.routes'
 import { invitationRoutes } from './invitation.routes'
 import { muralRoutes } from './mural.routes'
@@ -143,6 +146,11 @@ export interface HttpDeps {
   schoolWall?: InstitutionSchoolWallService
   /** Trilhas por faixa (T3): a turma vigente e o piso de cada perfil, para o members. */
   profileClassBands?: ProfileClassBandsService
+  /**
+   * Trilhas por faixa (G1b): o ranking da turma no app Escola e no tablet (este, com
+   * `schoolAccess`). Sem ele (testes de antes), essas rotas não existem.
+   */
+  classRanking?: InstitutionSchoolClassRankingService
   requireAdminEnabled?: boolean
   internalToken?: string
   /** Token do `/metrics`. Sem ele, a rota não existe (nunca aberta). */
@@ -303,6 +311,11 @@ export function createServer(deps: HttpDeps) {
         set.status = schoolError.status
         return envelope(schoolError.code, (error as Error).message)
       }
+      // G1b: o Members não deu o ranking da turma (fora, lento ou torto): indisponível.
+      if (error instanceof SchoolClassRankingUnavailableError) {
+        set.status = 503
+        return envelope('CLASS_RANKING_UNAVAILABLE', error.message)
+      }
       // C4: o mural da escola (o código e o status vêm do próprio erro).
       if (error instanceof SchoolWallError) {
         set.status = error.status
@@ -435,6 +448,19 @@ export function createServer(deps: HttpDeps) {
       app.use(
         schoolWallStudentRoutes({
           wall: deps.schoolWall,
+          access: deps.schoolAccess,
+          internalToken: deps.internalToken,
+        }),
+      )
+  }
+  if (deps.classRanking) {
+    app.use(
+      classRankingSpaceRoutes({ ranking: deps.classRanking, internalToken: deps.internalToken }),
+    )
+    if (deps.schoolAccess)
+      app.use(
+        classRankingStudentRoutes({
+          ranking: deps.classRanking,
           access: deps.schoolAccess,
           internalToken: deps.internalToken,
         }),

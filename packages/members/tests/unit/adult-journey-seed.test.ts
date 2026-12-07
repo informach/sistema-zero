@@ -191,6 +191,7 @@ function seedOnceHarness(catalog: readonly SeedCourse[]) {
         ids.flatMap((id) => (byId.has(id) ? [byId.get(id) as unknown as Course] : [])),
     },
     () => new Date('2026-10-20T12:00:00Z'),
+    DEFAULT_REALIZADOR_TOOL_GATE,
   )
   const logs: { level: string; event: string; context?: Record<string, unknown> }[] = []
   const run = () =>

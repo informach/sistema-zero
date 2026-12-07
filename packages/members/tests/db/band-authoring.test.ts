@@ -99,12 +99,13 @@ describe.skipIf(!accessRightsDatabaseUrl)('a autoria das faixas no Postgres', ()
        values ($1, $3, 'Um', 0, now(), now()), ($2, $3, 'Dois', 1, now(), now())`,
       [m1, m2, farol],
     )
-    const aulas = [randomUUID(), randomUUID(), randomUUID()]
-    for (const [index, [id, mod, order]] of [
+    const aulas = [randomUUID(), randomUUID(), randomUUID()] as const
+    const ordem: [string, string, number][] = [
       [aulas[0], m1, 0],
       [aulas[1], m1, 1],
       [aulas[2], m2, 0],
-    ].entries())
+    ]
+    for (const [index, [id, mod, order]] of ordem.entries())
       await connection.sql.unsafe(
         `insert into members.lessons (id, module_id, course_id, slug, title, sort_order, created_at, updated_at)
          values ($1, $2, $3, $4, $5, $6, now(), now())`,
@@ -128,11 +129,12 @@ describe.skipIf(!accessRightsDatabaseUrl)('a autoria das faixas no Postgres', ()
       )
     }
     // A aula 1 não tem habilidade; a 2 e a 3 têm.
-    for (const [lesson, code] of [
+    const habilidades: [string, string][] = [
       [aulas[1], 'EF03CO02'],
       [aulas[2], 'EF03CO02'],
       [aulas[2], 'EF03CO01'],
-    ])
+    ]
+    for (const [lesson, code] of habilidades)
       await connection.sql.unsafe(
         `insert into members.lesson_curriculum_refs (id, lesson_id, code, text, position, updated_by, created_at, updated_at)
          values ($1, $2, $3, 'Habilidade', (select count(*) from members.lesson_curriculum_refs where lesson_id = $2), $4, now(), now())`,

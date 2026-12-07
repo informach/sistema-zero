@@ -13,7 +13,14 @@
   página; os cursores v2 deixam de valer.
 - **Liga:** `league_membership.band` guarda a faixa de quando a pessoa entrou na liga da semana; a
   coorte é por faixa (a semana anterior fecha na faixa dela; nula nas semanas de antes das faixas).
-- A faixa de quem vê vem do `RankingBandReader` (o adulto é Realizador). ⚠️ Os testes em memória
+- **Posições** (`getRanking`, `rankProfiles`: perfil público, "Meu perfil", área dos pais) são as do
+  ranking do mês na faixa do perfil (`listRanking` com a linha dele). O perfil público esconde a
+  posição de quem vê fora do ranking. A liga adulta não tem faixa (membership com `band` nula).
+- **G1b:** `POST /members/internal/class-ranking` (só o consumidor `institutions`): o XP do mês dos
+  alunos ativos de uma turma, só de quem pode aparecer (`ClassRankingService`). O `division` (a
+  divisão da liga da semana) vai nos avatares, no ranking e na liga.
+- A faixa de quem vê vem do `RankingBandReader` (o adulto é Realizador); faixa desconhecida por
+  falha das fontes (sem retrato) vira 503 `OWN_GAMIFICATION_UNAVAILABLE`, nunca "desligado". ⚠️ Os testes em memória
   tratam o perfil sem faixa definida como Construtor (`gamification.learnerBands`).
 
 ## O Arquipélago sem a Jornada (07/12/2026, trilhas por faixa, lote T9)

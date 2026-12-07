@@ -126,10 +126,17 @@ export class GetLeagueService {
           this.repo.hasActiveAudienceAccess(accountId, audience, now, { ignoreFamilyTier: true }),
       })
     }
+    // O adulto não tem coorte por faixa (é todo Realizador): a membership dele fica sem faixa, a
+    // mesma das semanas de antes, e a coorte adulta não se divide.
     const currentBand =
-      audience === 'adult' ? ADULT_AGE_BAND : ((await this.bands?.bandOf(userId, audience)) ?? null)
+      audience === 'adult' ? null : ((await this.bands?.bandOf(userId, audience)) ?? null)
     // Antes do `ensureTier`: o perfil fora do ranking não ganha lugar na liga da semana.
-    await assertShownInRanking(this.parentControls, userId, audience, currentBand)
+    await assertShownInRanking(
+      this.parentControls,
+      userId,
+      audience,
+      audience === 'adult' ? ADULT_AGE_BAND : currentBand,
+    )
     const today = localDateSaoPaulo(now)
     const weekKey = weeklyPeriodKey(today)
     const { tier, band } = await this.ensureTier(
@@ -141,7 +148,13 @@ export class GetLeagueService {
       currentBand,
     )
 
-    const cohort = await this.repo.listLeagueCohort(audience, weekKey, tier, now, band)
+    const cohort = await this.repo.listLeagueCohort(
+      audience,
+      weekKey,
+      tier,
+      now,
+      audience === 'adult' ? undefined : band,
+    )
     const { from, to } = weekBoundsUtc(weekKey)
     const xpByUser = await this.repo.sumWeeklyXp(audience, cohort, from, to)
 
@@ -233,6 +246,7 @@ export class GetLeagueService {
         photoUrl:
           audience !== 'adult' || r.isMe || identity?.public ? (avatar?.photoUrl ?? null) : null,
         levelSlug: audience === 'kids' ? (avatar?.level ?? null) : avatar?.level,
+        division: avatar?.division ?? null,
         ...(audience === 'kids' && (avatar?.journeyUnavailable || !avatar?.level)
           ? { journeyUnavailable: true as const }
           : {}),

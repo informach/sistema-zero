@@ -53,9 +53,18 @@ export class GetPublicProfileService {
     private readonly adultJourney?: AdultJourneyService,
     private readonly morada?: import('../room/morada-house.service').MoradaHouseService,
     private readonly adultNames?: AdultPublicNamesSource | null,
+    /**
+     * Trilhas por faixa (G1): quem vê está no ranking? A criança fora dele (a chave dos pais, com o
+     * padrão da faixa: a Faísca começa fora) não vê a posição de ninguém.
+     */
+    private readonly rankingViewer?: (viewerId: string) => Promise<boolean>,
   ) {}
 
-  async execute(inputProfileId: string, audience: CourseAudience): Promise<PublicProfileView> {
+  async execute(
+    inputProfileId: string,
+    audience: CourseAudience,
+    viewerId?: string,
+  ): Promise<PublicProfileView> {
     const profileId =
       audience === 'kids' ? IdentityUuidSchema.parse(inputProfileId) : inputProfileId
     const kids =
@@ -88,8 +97,13 @@ export class GetPublicProfileService {
       this.hub.listShowcaseByAuthor(profileId, MAX_PUBLIC_GAMES, audience),
     ])
     // Ranking só faz sentido com perfil (XP); a coorte usa a conta dona do perfil.
+    const viewerSeesRanking =
+      audience !== 'kids' ||
+      !viewerId ||
+      !this.rankingViewer ||
+      (await this.rankingViewer(viewerId))
     const ranking =
-      profile?.accountId !== null && profile
+      viewerSeesRanking && profile?.accountId !== null && profile
         ? await this.gamification.getRanking(profileId, profile.accountId, audience, this.clock())
         : null
     const equipped = canonicalizeAvatarConfig(avatarConfig, profileId)

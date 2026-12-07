@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import type { AgeBand } from '@sistemazero/core/age-bands'
+import { DEFAULT_LEAGUE_TIER } from '../../src/domain/gamification/league'
 import { buildApp, grantLifetime, seedSampleCourse } from '../helpers'
 
 /**
@@ -103,6 +104,16 @@ describe('ranking e liga por faixa (trilhas por faixa, G1)', () => {
     expect(ligaAna.entries.map((e: { weeklyXp: number }) => e.weeklyXp)).toEqual([70, 40])
     const ligaCaio = await json(await get(ctx, LEAGUE, people.caio!))
     expect(ligaCaio.entries.map((e: { weeklyXp: number }) => e.weeklyXp)).toEqual([90])
+    // A cor em volta do avatar é a divisão da liga da semana (G1), no ranking e na liga.
+    expect(ligaAna.entries.map((e: { division: string | null }) => e.division)).toEqual([
+      DEFAULT_LEAGUE_TIER,
+      DEFAULT_LEAGUE_TIER,
+    ])
+    const depois = await json(await get(ctx, RANKING, people.ana!))
+    expect(depois.items.map((i: { division: string | null }) => i.division)).toEqual([
+      DEFAULT_LEAGUE_TIER,
+      DEFAULT_LEAGUE_TIER,
+    ])
   })
 
   test('o ranking é do mês: o XP do mês passado não conta', async () => {
@@ -131,5 +142,30 @@ describe('ranking e liga por faixa (trilhas por faixa, G1)', () => {
     await setRanking(ctx, people.teo!, null)
     const sozinha = await json(await get(ctx, RANKING, people.lia!))
     expect(sozinha.items.map((i: { xp: number }) => i.xp)).toEqual([30])
+  })
+
+  test('perfil público: a posição é a do mês na faixa, e quem está fora do ranking não a vê', async () => {
+    const { ctx, people } = familias({ ana: 'explorador', bia: 'explorador', lia: 'faisca' })
+    await award(ctx, people.ana!, 40)
+    await award(ctx, people.bia!, 70)
+    const perfil = async (who: { profile: string; account: string }) =>
+      json(
+        await ctx.app.handle(
+          new Request(`http://local/members/profiles/${people.ana!.profile}/public?audience=kids`, {
+            headers: headers(who),
+          }),
+        ),
+      )
+    expect((await perfil(people.bia!)).ranking).toMatchObject({ position: 2 })
+    // A Lia é da Faísca (fora do ranking por padrão): não vê a posição de ninguém.
+    expect((await perfil(people.lia!)).ranking).toBeNull()
+  })
+
+  test('sem faixa conhecida (sem data de nascimento nem turma), fora do ranking por padrão', async () => {
+    const { ctx, people } = familias({ sem: null, ana: 'explorador' })
+    await award(ctx, people.sem!, 30)
+    const fora = await get(ctx, RANKING, people.sem!)
+    expect(fora.status).toBe(403)
+    expect((await json(fora)).error.code).toBe('RANKING_HIDDEN_BY_PARENT')
   })
 })

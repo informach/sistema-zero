@@ -12,6 +12,7 @@ import {
   prepareCreatorKidsSeed,
   publishCreatorAdultSeed,
 } from '../src/application/creator-journey/creator-journey-seed-policy'
+import { RealizadorToolGate } from '../src/application/creator-tools/adult-tool-gate'
 import { KidsJourneyConfigurationService } from '../src/application/kids-journey/kids-journey-configuration.service'
 import type { Course } from '../src/domain/course/course'
 import { DrizzleAdultJourneyRepository } from '../src/infrastructure/persistence/drizzle/adult-journey.repository'
@@ -20,6 +21,7 @@ import { DrizzleCourseRepository } from '../src/infrastructure/persistence/drizz
 import { DrizzleCreatorJourneySeedRepository } from '../src/infrastructure/persistence/drizzle/creator-journey-seed.repository'
 import { createDbConnection } from '../src/infrastructure/persistence/drizzle/db'
 import { DrizzleKidsJourneyRepository } from '../src/infrastructure/persistence/drizzle/kids-journey.repository'
+import { DrizzleToolAccessRepository } from '../src/infrastructure/persistence/drizzle/tool-access.repository'
 
 const args = process.argv.slice(2)
 const command = args.shift() ?? 'plan'
@@ -160,6 +162,7 @@ if (offline) {
             new DrizzleAdultJourneyRepository(connection.db),
             new DrizzleCourseRepository(connection.db),
             () => new Date(),
+            new RealizadorToolGate(new DrizzleToolAccessRepository(connection.db)),
           )
           console.log(JSON.stringify(await publishCreatorAdultSeed(adult, plan.curricula.adult)))
         }

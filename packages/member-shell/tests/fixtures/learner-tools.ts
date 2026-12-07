@@ -40,7 +40,8 @@ export function journeyRankCapabilities(level: JourneyLevelSlug): CreatorCapabil
   const granted = initialKidsJourneyPolicy()
     .steps.filter((step) => JOURNEY_LEVEL_SLUGS.indexOf(step.level) <= rank)
     .flatMap((step) => step.capabilities)
-  return CREATOR_CAPABILITIES.filter((capability) => granted.includes(capability))
+  const earned = new Set<string>(granted)
+  return CREATOR_CAPABILITIES.filter((capability) => earned.has(capability))
 }
 
 export function journeyRankToolsFixture(level: JourneyLevelSlug): LearnerToolsView {

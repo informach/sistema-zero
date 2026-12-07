@@ -2058,7 +2058,7 @@ describe('Auth admin routes (/auth/admin/users)', () => {
     const ok = await app.handle(post(path, body, members))
     expect(ok.status).toBe(200)
     expect(ok.headers.get('cache-control')).toBe('private, no-store')
-    const result = await ok.json()
+    const result = (await ok.json()) as { bands: unknown }
     expect(result.bands).toEqual([
       { profileId: theo, band: expect.any(String) },
       { profileId: archived, band: null },

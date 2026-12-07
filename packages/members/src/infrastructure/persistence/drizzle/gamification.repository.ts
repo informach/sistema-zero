@@ -9,7 +9,6 @@ import {
 import {
   and,
   count,
-  countDistinct,
   desc,
   eq,
   gt,
@@ -57,7 +56,12 @@ import {
   emptyQualifyingByTier,
   type QualifyingByTier,
 } from '../../../domain/gamification/levels'
-import { type MissionGoalType, weeklyPeriodKey } from '../../../domain/gamification/missions'
+import {
+  type MissionGoalType,
+  monthBoundsUtc,
+  monthlyPeriodKey,
+  weeklyPeriodKey,
+} from '../../../domain/gamification/missions'
 import { studioUnlockRevision } from '../../../domain/gamification/studio-unlock-revision'
 import { LearnerProfileConflictError } from '../../../domain/learning/learner-profile.errors'
 import {
@@ -1176,66 +1180,42 @@ export class DrizzleGamificationRepository implements GamificationRepository {
     // divergem entre si (ex.: position > totalStudents). O default READ COMMITTED tira
     // um snapshot por statement (não dava a garantia do comentário); REPEATABLE READ
     // sim. É barato aqui (read-only, curto).
-    return this.db.transaction(
-      async (tx) => {
-        // A CONTA tem acesso à audiência? (matrícula de curso OU chave-mestra → pertence
-        // à coorte). Sem isso o perfil não está na vitrine → `null` (o service omite).
-        const [member] = await tx
-          .select({ u: entitlements.userId })
-          .from(entitlements)
-          .leftJoin(courses, joinCourseInAudience)
-          .where(and(eq(entitlements.userId, accountId), grantsActiveAudienceAccess))
-          .limit(1)
-        if (!member) return null
+    // A CONTA tem acesso à audiência? Sem isso o perfil não está na vitrine → `null`.
+    const [member] = await this.db
+      .select({ u: entitlements.userId })
+      .from(entitlements)
+      .leftJoin(courses, joinCourseInAudience)
+      .where(and(eq(entitlements.userId, accountId), grantsActiveAudienceAccess))
+      .limit(1)
+    if (!member) return null
+    // Trilhas por faixa (G1): a posição é a do ranking do mês, dentro da faixa do perfil (a mesma
+    // consulta da lista). Sem XP no mês, ou fora do ranking (a chave dos pais), sem posição.
+    const page = await this.monthlyBandRanking(userId, audience, now)
+    const entry = page.entries[0]
+    return entry ? { position: entry.position, totalStudents: page.totalParticipants } : null
+  }
 
-        // Coorte (estilo Netflix) = PERFIS (linhas de gamification_profiles, não-equipe)
-        // da audiência cuja CONTA (account_id) tem acesso à audiência.
-        const accountsWithEntitlement = tx
-          .select({ accountId: entitlements.userId })
-          .from(entitlements)
-          .leftJoin(courses, joinCourseInAudience)
-          .where(grantsActiveAudienceAccess)
-        const cohort = and(
-          eq(gamificationProfiles.audience, audience),
-          eq(gamificationProfiles.privileged, false),
-          gt(gamificationProfiles.xp, 0),
-          inArray(gamificationProfiles.accountId, accountsWithEntitlement),
-          shownInRanking(gamificationProfiles.userId, audience),
-        )
-
-        // XP do PERFIL requester (0 se ainda não pontuou). O perfil que os pais tiraram do
-        // ranking não tem posição (nem para ele, nem no perfil público, nem na área dos pais).
-        const [profile] = await tx
-          .select({ xp: gamificationProfiles.xp })
-          .from(gamificationProfiles)
-          .where(
-            and(
-              eq(gamificationProfiles.userId, userId),
-              eq(gamificationProfiles.audience, audience),
-              shownInRanking(gamificationProfiles.userId, audience),
-            ),
-          )
-          .limit(1)
-        const myXp = profile?.xp ?? 0
-
-        // O diretório de Alunos já cobre quem ainda não começou. Ranking é placar:
-        // sem XP positivo, o perfil ainda não participa e não recebe posição sintética.
-        if (myXp <= 0) return null
-
-        const [totalRow] = await tx
-          .select({ c: countDistinct(gamificationProfiles.userId) })
-          .from(gamificationProfiles)
-          .where(cohort)
-        // Competition ranking ("1224"): só XP ESTRITAMENTE maior conta (empate divide).
-        const [aheadRow] = await tx
-          .select({ c: countDistinct(gamificationProfiles.userId) })
-          .from(gamificationProfiles)
-          .where(and(cohort, gt(gamificationProfiles.xp, myXp)))
-
-        return { position: (aheadRow?.c ?? 0) + 1, totalStudents: totalRow?.c ?? 0 }
-      },
-      { isolationLevel: 'repeatable read' },
-    )
+  /** O ranking do mês na faixa do perfil, só com a linha dele (posição antes do filtro). */
+  private async monthlyBandRanking(userId: string, audience: CourseAudience, now: Date) {
+    const band =
+      audience === 'kids'
+        ? ((
+            await this.db
+              .select({ band: learnerBandSnapshots.band })
+              .from(learnerBandSnapshots)
+              .where(eq(learnerBandSnapshots.profileId, userId))
+              .limit(1)
+          )[0]?.band ?? null)
+        : undefined
+    return this.listRanking({
+      audience,
+      now,
+      limit: 1,
+      offset: 0,
+      userIds: [userId],
+      period: monthBoundsUtc(monthlyPeriodKey(localDateSaoPaulo(now))),
+      ...(band === undefined ? {} : { band }),
+    })
   }
 
   async listRanking(input: ListGamificationRankingInput): Promise<GamificationRankingPage> {
@@ -1504,49 +1484,21 @@ export class DrizzleGamificationRepository implements GamificationRepository {
     if (profileIds.length === 0) return new Map()
     const joinCourseInAudience = entitlementInAudience(audience)
     const grantsActiveAudienceAccess = activeAudienceAccessPredicate(audience, now)
-
-    return this.db.transaction(
-      async (tx) => {
-        const [member] = await tx
-          .select({ u: entitlements.userId })
-          .from(entitlements)
-          .leftJoin(courses, joinCourseInAudience)
-          .where(and(eq(entitlements.userId, accountId), grantsActiveAudienceAccess))
-          .limit(1)
-        if (!member) return new Map<string, number>()
-
-        const accountsWithEntitlement = tx
-          .select({ accountId: entitlements.userId })
-          .from(entitlements)
-          .leftJoin(courses, joinCourseInAudience)
-          .where(grantsActiveAudienceAccess)
-        // XP de TODA a coorte (não-equipe) numa query; ranqueia cada filho em memória.
-        const rows = await tx
-          .select({ userId: gamificationProfiles.userId, xp: gamificationProfiles.xp })
-          .from(gamificationProfiles)
-          .where(
-            and(
-              eq(gamificationProfiles.audience, audience),
-              eq(gamificationProfiles.privileged, false),
-              gt(gamificationProfiles.xp, 0),
-              inArray(gamificationProfiles.accountId, accountsWithEntitlement),
-              shownInRanking(gamificationProfiles.userId, audience),
-            ),
-          )
-        const cohortXp = rows.map((r) => r.xp)
-        const xpByUser = new Map(rows.map((r) => [r.userId, r.xp]))
-        const out = new Map<string, number>()
-        for (const profileId of profileIds) {
-          const myXp = xpByUser.get(profileId)
-          if (myXp === undefined || myXp <= 0) continue
-          // Competition ranking ("1224") — mesma regra do `getRanking`.
-          const ahead = cohortXp.filter((xp) => xp > myXp).length
-          out.set(profileId, ahead + 1)
-        }
-        return out
-      },
-      { isolationLevel: 'repeatable read' },
-    )
+    const [member] = await this.db
+      .select({ u: entitlements.userId })
+      .from(entitlements)
+      .leftJoin(courses, joinCourseInAudience)
+      .where(and(eq(entitlements.userId, accountId), grantsActiveAudienceAccess))
+      .limit(1)
+    if (!member) return new Map<string, number>()
+    // Trilhas por faixa (G1): cada filho na posição do ranking do mês da faixa dele (poucos
+    // perfis por conta: uma leitura por perfil).
+    const out = new Map<string, number>()
+    for (const profileId of profileIds) {
+      const entry = (await this.monthlyBandRanking(profileId, audience, now)).entries[0]
+      if (entry) out.set(profileId, entry.position)
+    }
+    return out
   }
 
   async hasActiveAudienceAccess(
@@ -1653,6 +1605,25 @@ export class DrizzleGamificationRepository implements GamificationRepository {
       )
       .limit(1)
     return row ?? null
+  }
+
+  async leagueTiersOf(
+    userIds: readonly string[],
+    audience: CourseAudience,
+    weekKey: string,
+  ): Promise<Map<string, string>> {
+    if (userIds.length === 0) return new Map()
+    const rows = await this.db
+      .select({ userId: leagueMembership.userId, tier: leagueMembership.tier })
+      .from(leagueMembership)
+      .where(
+        and(
+          eq(leagueMembership.audience, audience),
+          eq(leagueMembership.weekKey, weekKey),
+          inArray(leagueMembership.userId, [...userIds]),
+        ),
+      )
+    return new Map(rows.map((row) => [row.userId, row.tier]))
   }
 
   async getMostRecentLeagueMembership(

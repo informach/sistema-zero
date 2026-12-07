@@ -127,9 +127,9 @@ describe.skipIf(!accessRightsDatabaseUrl)('as ferramentas por faixa no Postgres'
           false,
         ),
       )
-    expect([...(await leitura())].sort()).toEqual(
+    expect<string[]>([...(await leitura())].sort()).toEqual(
       [
-        ...new Set([
+        ...new Set<string>([
           ...AGE_BAND_DEFAULT_CAPABILITIES.explorador,
           'molda-intermediate',
           'studio',

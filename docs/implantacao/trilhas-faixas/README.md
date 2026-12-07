@@ -39,7 +39,7 @@ fast-forward, sem push.
 | T7 | Members: fim da Jornada no acesso e na premiação | feito |
 | T8 | Ferramentas por faixa (política, contrato `tools`, consumidores, Pinta essencial) | feito |
 | T9 | Arquipélago sem a Jornada | feito |
-| G1 | Ranking do mês e liga por faixa, chave dos pais, ranking da turma | em andamento (G1a feito) |
+| G1 | Ranking do mês e liga por faixa, chave dos pais, ranking da turma | feito |
 | G2 | Recompensas, missões, medalhas, troféus, Tema do mês | |
 | U1-U4 | Telas do Kids, do Família, da Escola e do Admin | |
 | C1-C7 | Cena Viva | |
@@ -242,4 +242,28 @@ fast-forward, sem push.
   "ligado" de antes voltaram ao padrão da faixa; os "desligado" ficaram.
 - Testes: unidade, integração (ranking e liga por faixa, mês, Faísca) e SQL real num Postgres
   descartável.
+- Revisão do G1a:
+  - a posição no perfil público, no "Meu perfil" e na área dos pais passou a ser a do ranking do mês
+    na faixa (a mesma da lista);
+  - quem está fora do ranking não vê a posição dos outros no perfil público;
+  - o "Meu perfil" do Kids reconhece o padrão da faixa;
+  - a falha ao descobrir a faixa vira "placar em pausa", e não "desligado pelos pais";
+  - a liga dos adultos não se divide por faixa;
+  - textos do ranking: "do mês, com as crianças da sua faixa".
+  - ⚠️ **Operação, na promoção:** a 0296 cria o índice `xp_events_audience_created_idx` dentro da
+    transação do `db:migrate`, o que trava as escritas de XP enquanto ele é montado. Se o
+    `xp_events` de produção for grande, crie o índice antes, à mão, com
+    `CREATE INDEX CONCURRENTLY IF NOT EXISTS "xp_events_audience_created_idx" ON
+    "members"."xp_events" ("audience", "created_at");`. A migration usa `IF NOT EXISTS` e pula.
+  - Os cursores de paginação do ranking anteriores (v2) deixam de valer na virada: quem estiver com
+    a lista aberta vê o aviso de "não foi possível carregar mais" e recarrega (a tela nova do U1
+    recarrega sozinha).
+
+### G1b · Ranking da turma e divisão da liga no avatar (07/12)
+- O professor da turma (no app Escola) e o aluno dela (no tablet) veem o ranking do mês da turma,
+  quando a escola o liga naquela turma. Só aparece quem a chave dos pais (com o padrão da faixa)
+  deixa; no tablet só o apelido do crachá, sem ids. O serviço das escolas confere quem vê e a turma;
+  o members soma o XP do mês.
+- A cor em volta do avatar passa a ser a divisão da liga da semana (campo `division` nas listas e
+  nos avatares); o posto da Jornada segue no contrato até as telas trocarem (U1/U2).
 

@@ -1,3 +1,4 @@
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { CourseAudience } from '../../domain/course/course'
 import type {
   GamificationRepository,
@@ -17,6 +18,10 @@ export interface ListRankingInput {
   after?: { xp: number; userId: string }
   userIds?: string[]
   viewerUserId?: string
+  /** Trilhas por faixa (G1): o ranking do mês (o XP do período no ledger). */
+  period?: { from: Date; to: Date }
+  /** Trilhas por faixa (G1): só os perfis Kids desta faixa. */
+  band?: AgeBand | null
 }
 
 export interface ListRankingResult {
@@ -55,6 +60,7 @@ export class ListRankingService {
       lastActivityDate: entry.lastActivityDate,
       photoUrl: avatars[entry.userId]?.photoUrl ?? null,
       levelSlug: avatars[entry.userId]?.level ?? (input.audience === 'adult' ? 'noob' : null),
+      division: avatars[entry.userId]?.division ?? null,
       ...(input.audience === 'kids' && avatars[entry.userId]?.level == null
         ? { journeyUnavailable: true as const }
         : {}),

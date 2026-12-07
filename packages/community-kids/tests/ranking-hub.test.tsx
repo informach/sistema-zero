@@ -153,7 +153,9 @@ describe('central de ranking kids', () => {
   test('ranking desligado pelos pais (lote 12): recado neutro nas duas abas, sem castigo', () => {
     render(<RankingHub initialRanking={null} league={null} hiddenByParent canPublish />)
     expect(screen.getByText('O ranking está desligado para você agora')).toBeTruthy()
-    expect(screen.getByText('Essa é uma escolha da sua família.', { exact: false })).toBeTruthy()
+    expect(
+      screen.getByText('pela sua faixa ou por escolha da sua família', { exact: false }),
+    ).toBeTruthy()
     expect(screen.queryByText('Placar em pausa') === null).toBe(true)
     expect(screen.queryByRole('button', { name: 'Tentar de novo' }) === null).toBe(true)
     expect(screen.queryByText('XP é o que move o placar') === null).toBe(true)

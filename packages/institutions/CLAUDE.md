@@ -1,5 +1,31 @@
 # CLAUDE.md — @sistemazero/institutions
 
+## O ranking da turma (07/12/2026, trilhas por faixa, lote G1b)
+
+- **Rotas:** `GET /institutions/space/:id/school/classes/:classId/ranking` (app Escola, a régua das
+  telas de turma da A3: a professora só nas turmas dela, outra turma é 404; gestão e coordenação em
+  todas) e `GET /institutions/school-student/class-ranking` (tablet, a turma da matrícula ATIVA do
+  perfil do crachá; o perfil fora da matrícula é corrigido pelo Auth uma vez).
+  `class-ranking.routes.ts` e `InstitutionSchoolClassRankingService` (usa a transação da atividade;
+  porta nova `findYear`). Na borda: `institutions-space-school-class-ranking` e
+  `institutions-school-student-class-ranking` (15 s), e o `GET` exato na política do crachá
+  (`kids-access-policy.ts`).
+- **Resposta:** desligado (`classes.ranking_enabled` falso) = `{enabled: false}` e nada mais, sem ir
+  ao Members. Ligado = `{enabled: true, className, monthKey, entries}`, na ordem e com as posições do
+  Members (`POST /members/internal/class-ranking`, contrato no core; quem pode aparecer decide lá).
+  Linha: `{position, xp, firstName}`, com `firstName` = apelido do crachá (`schoolBadgeNickname`,
+  "Ana S.", o do mural); o tablet leva só `isMe` (nenhum id nem nome completo); a equipe leva
+  `enrollmentId` e `name` (o cadastro, como na lista da turma).
+- **Turma vigente** (a régua do T3): turma `ativa`, ano `ativo` com `ends_on >= hoje` (São Paulo),
+  escola não encerrada. Fora disso a equipe recebe 409 `SCHOOL_CONFLICT`; o tablet, `{enabled: false}`.
+- **Quem vai ao Members:** só as matrículas `ativa` com perfil. Turma sem nenhum: lista vazia do mês,
+  sem chamada. Mais de 60 (o teto do contrato; a turma cabe 40, então é dado torto): 503 com log
+  `institutions.class_ranking.too_many`, nunca um corte calado.
+- **Members fora, recusando ou torto** (formato do core, perfil não pedido ou repetido): 503
+  `CLASS_RANKING_UNAVAILABLE`, nunca a lista vazia.
+- Provas: `tests/application/institution-school-class-ranking.service.test.ts`,
+  `tests/integration/class-ranking-routes.test.ts` e o caso G1b do `gateway-client`.
+
 ## A faixa etária da turma (07/12/2026, trilhas por faixa, lote T3)
 
 Frente em `docs/implantacao/trilhas-faixas/README.md`.

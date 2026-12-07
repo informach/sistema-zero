@@ -1,4 +1,4 @@
-import { parentShowsStreak } from '@sistemazero/core/parent-controls'
+import { parentRankingShown, parentShowsStreak } from '@sistemazero/core/parent-controls'
 import { PalettePicker } from '@sistemazero/member-shell/components/palette-picker'
 import { isReadonlyImpersonation } from '@sistemazero/member-shell/lib/act'
 import {
@@ -113,7 +113,12 @@ export default async function ProfilePage() {
             rankingOff={
               gamification?.rankingNotInPlan
                 ? 'not-in-plan'
-                : gamification?.parentControls?.ranking === false
+                : // Trilhas por faixa (G1): a escolha dos pais ou o padrão da faixa (Faísca fora).
+                  gamification?.parentControls &&
+                    !parentRankingShown(
+                      gamification.parentControls,
+                      gamification.ageBand?.band ?? null,
+                    )
                   ? 'hidden-by-parent'
                   : gamification?.rankingUnavailable
                     ? 'unavailable'

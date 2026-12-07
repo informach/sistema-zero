@@ -149,6 +149,7 @@ describe('Instituições no gateway', () => {
         'members-internal-lesson-sets-list',
         'members-internal-lesson-set-get',
         'members-internal-lesson-evidence',
+        'members-internal-class-ranking',
         'members-internal-school-content-resolve',
         'members-internal-school-content-attempts',
         'members-internal-school-workshop-courses',
@@ -1364,6 +1365,26 @@ describe('Instituições no gateway', () => {
       timeoutMs: 15_000,
     })
     expect(registry.resolve('POST', atencao, 'v1')).toBeUndefined()
+    // Trilhas por faixa (G1b): o ranking da turma, a régua das telas de turma, com o prazo do Members.
+    const ranking = `/institutions/space/${ID}/school/classes/${TURMA}/ranking`
+    expect(registry.resolve('GET', ranking, 'v1')?.route).toMatchObject({
+      id: 'institutions-space-school-class-ranking',
+      service: 'institutions',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: tokenInterno,
+      rateLimit: { max: 120, by: 'principal' },
+      timeoutMs: 15_000,
+    })
+    expect(registry.resolve('PATCH', ranking, 'v1')).toBeUndefined()
+    expect(
+      registry.resolve('GET', '/institutions/school-student/class-ranking', 'v1')?.route,
+    ).toMatchObject({
+      id: 'institutions-school-student-class-ranking',
+      service: 'institutions',
+      transforms: tokenInterno,
+      timeoutMs: 15_000,
+    })
     // O que quem dá aula lê do Members: só leitura, com o token interno do Members.
     for (const [metodo, caminho, id] of [
       ['GET', '/members/school/journey', 'members-school-journey'],

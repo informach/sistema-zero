@@ -227,9 +227,9 @@ describe('recursos padrão das faixas', () => {
       'ai',
       'bridge',
     ])
-    expect(ordered('arquiteto')).toEqual(arquiteto)
-    expect(ordered('visionario')).toEqual(arquiteto)
-    expect(ordered('realizador')).toEqual(arquiteto)
+    expect<unknown>(ordered('arquiteto')).toEqual(arquiteto)
+    expect<unknown>(ordered('visionario')).toEqual(arquiteto)
+    expect<unknown>(ordered('realizador')).toEqual(arquiteto)
   })
 })
 

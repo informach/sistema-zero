@@ -34,10 +34,12 @@ import { AdultJourneyService } from '../src/application/adult-journey/adult-jour
 import { buildAdultJourneySeed } from '../src/application/adult-journey/adult-journey-seed'
 import { parseAdultJourneySeedArgs } from '../src/application/adult-journey/adult-journey-seed-args'
 import { runAdultJourneySeedOnce } from '../src/application/adult-journey/adult-journey-seed-once'
+import { RealizadorToolGate } from '../src/application/creator-tools/adult-tool-gate'
 import { DrizzleAdultJourneyRepository } from '../src/infrastructure/persistence/drizzle/adult-journey.repository'
 import { DrizzleContentAdminRepository } from '../src/infrastructure/persistence/drizzle/content-admin.repository'
 import { DrizzleCourseRepository } from '../src/infrastructure/persistence/drizzle/course.repository'
 import { createDbConnection } from '../src/infrastructure/persistence/drizzle/db'
+import { DrizzleToolAccessRepository } from '../src/infrastructure/persistence/drizzle/tool-access.repository'
 
 // Argumento inválido (inclusive `--once` com `--milestone`) lança antes de abrir o banco.
 const { once, apply, force, allowPartial, milestone } = parseAdultJourneySeedArgs(
@@ -59,6 +61,7 @@ try {
     new DrizzleAdultJourneyRepository(connection.db),
     courses,
     () => new Date(),
+    new RealizadorToolGate(new DrizzleToolAccessRepository(connection.db)),
   )
   const contentAdmin = new DrizzleContentAdminRepository(connection.db)
   if (once) {

@@ -138,7 +138,7 @@ describe('ficha da atividade', () => {
       learningArea: 'matematica',
       socioSkills: ['persistir-diante-do-erro'],
     }
-    expect(ActivityRecordSchema.parse(marcada)).toEqual(marcada)
+    expect<unknown>(ActivityRecordSchema.parse(marcada)).toEqual(marcada)
     for (const torta of [
       { ...record, ageBand: 'adulto' },
       { ...record, learningArea: 'Matemática' },

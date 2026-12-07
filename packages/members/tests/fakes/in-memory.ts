@@ -91,7 +91,12 @@ import {
   emptyQualifyingByTier,
   type QualifyingByTier,
 } from '../../src/domain/gamification/levels'
-import { type MissionGoalType, weeklyPeriodKey } from '../../src/domain/gamification/missions'
+import {
+  type MissionGoalType,
+  monthBoundsUtc,
+  monthlyPeriodKey,
+  weeklyPeriodKey,
+} from '../../src/domain/gamification/missions'
 import { studioUnlockRevision } from '../../src/domain/gamification/studio-unlock-revision'
 import { captureLearningStorageWindow } from '../../src/domain/learning/learning-storage-window'
 import type { LessonFactKind } from '../../src/domain/learning/legacy-lesson-fact-kind'
@@ -3351,22 +3356,22 @@ export class InMemoryGamificationRepository implements GamificationRepository {
       }
     }
     if (!accountsWithEntitlement.has(accountId)) return null
+    // Mirror do G1: a posição do ranking do mês, dentro da faixa do perfil.
+    const page = await this.monthlyBandRanking(userId, audience, now)
+    const entry = page.entries[0]
+    return entry ? { position: entry.position, totalStudents: page.totalParticipants } : null
+  }
 
-    const cohortXp: number[] = []
-    for (const [key, rec] of this.profiles) {
-      if (key !== this.profileKey(rec.userId, audience)) continue // só da audiência
-      if (this.privilegedUsers.has(rec.userId)) continue // equipe fora
-      const acc = this.accountIds.get(key)
-      if (!acc || !accountsWithEntitlement.has(acc)) continue
-      if (rec.xp <= 0) continue
-      if (this.hiddenFromRanking(rec.userId, audience)) continue
-      cohortXp.push(rec.xp)
-    }
-    if (this.hiddenFromRanking(userId, audience)) return null
-    const myXp = this.profiles.get(this.profileKey(userId, audience))?.xp ?? 0
-    if (myXp <= 0) return null
-    const ahead = cohortXp.filter((xp) => xp > myXp).length
-    return { position: ahead + 1, totalStudents: cohortXp.length }
+  private monthlyBandRanking(userId: string, audience: CourseAudience, now: Date) {
+    return this.listRanking({
+      audience,
+      now,
+      limit: 1,
+      offset: 0,
+      userIds: [userId],
+      period: monthBoundsUtc(monthlyPeriodKey(localDateSaoPaulo(now))),
+      ...(audience === 'kids' ? { band: this.bandOf(userId) } : {}),
+    })
   }
 
   async listRanking(input: ListGamificationRankingInput): Promise<GamificationRankingPage> {
@@ -3486,24 +3491,10 @@ export class InMemoryGamificationRepository implements GamificationRepository {
       }
     }
     if (!accountsWithEntitlement.has(accountId)) return new Map()
-
-    const cohortXp: number[] = []
-    const xpByUser = new Map<string, number>()
-    for (const [key, rec] of this.profiles) {
-      if (key !== this.profileKey(rec.userId, audience)) continue
-      if (this.privilegedUsers.has(rec.userId)) continue
-      const acc = this.accountIds.get(key)
-      if (!acc || !accountsWithEntitlement.has(acc)) continue
-      if (rec.xp <= 0) continue
-      if (this.hiddenFromRanking(rec.userId, audience)) continue
-      cohortXp.push(rec.xp)
-      xpByUser.set(rec.userId, rec.xp)
-    }
     const out = new Map<string, number>()
     for (const profileId of profileIds) {
-      const myXp = xpByUser.get(profileId)
-      if (myXp === undefined || myXp <= 0) continue
-      out.set(profileId, cohortXp.filter((xp) => xp > myXp).length + 1)
+      const entry = (await this.monthlyBandRanking(profileId, audience, now)).entries[0]
+      if (entry) out.set(profileId, entry.position)
     }
     return out
   }
@@ -3734,6 +3725,19 @@ export class InMemoryGamificationRepository implements GamificationRepository {
       (x) => x.userId === userId && x.audience === audience && x.weekKey === weekKey,
     )
     return m ? { weekKey: m.weekKey, tier: m.tier, band: m.band } : null
+  }
+
+  async leagueTiersOf(
+    userIds: readonly string[],
+    audience: CourseAudience,
+    weekKey: string,
+  ): Promise<Map<string, string>> {
+    const ids = new Set(userIds)
+    return new Map(
+      this.leagueMemberships
+        .filter((m) => ids.has(m.userId) && m.audience === audience && m.weekKey === weekKey)
+        .map((m) => [m.userId, m.tier]),
+    )
   }
 
   async getMostRecentLeagueMembership(

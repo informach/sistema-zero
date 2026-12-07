@@ -33,9 +33,14 @@ test('peer avatars and Admin overview use one canonical batch including register
   )
   expect(avatars.status).toBe(200)
   const batch = await avatars.json()
-  expect(batch.avatars[first]).toEqual({ photoUrl: null, level: 'architect' })
-  expect(batch.avatars[second]).toEqual({ photoUrl: null, level: 'noob' })
-  expect(batch.avatars[unknown]).toEqual({ photoUrl: null, level: null, journeyUnavailable: true })
+  expect(batch.avatars[first]).toEqual({ photoUrl: null, level: 'architect', division: null })
+  expect(batch.avatars[second]).toEqual({ photoUrl: null, level: 'noob', division: null })
+  expect(batch.avatars[unknown]).toEqual({
+    photoUrl: null,
+    level: null,
+    journeyUnavailable: true,
+    division: null,
+  })
   expect(ctx.kidsJourneySnapshots.snapshotReads).toBe(1)
   const overview = await ctx.app.handle(
     new Request(`http://localhost/members/admin/profiles-overview?profileIds=${ids}`),

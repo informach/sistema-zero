@@ -2,6 +2,7 @@ import { canonicalHmacMessage, signHmac } from '@sistemazero/core/security'
 import type { GatewayResult, InstitutionsGateway, SendEmailInput } from '../../domain/invitation'
 import type { SchoolAccessGateway } from '../../domain/school-access'
 import type { FamilyGuardianGateway, SchoolContentGateway } from '../../domain/school-activities'
+import type { SchoolClassRankingGateway } from '../../domain/school-class-ranking'
 import type { SchoolLicenseGateway } from '../../domain/school-licenses'
 import type { SchoolWallGateway } from '../../domain/school-wall'
 import type {
@@ -20,7 +21,8 @@ export type InstitutionsGatewayClient = InstitutionsGateway &
   SchoolLicenseGateway &
   SchoolWallGateway &
   SchoolWorkshopContentGateway &
-  SchoolWorkshopLiveGateway
+  SchoolWorkshopLiveGateway &
+  SchoolClassRankingGateway
 
 /**
  * Cliente institutions → api-gateway (HMAC de borda, consumidor `institutions`), no molde do
@@ -270,6 +272,15 @@ export function createInstitutionsGatewayClient(
       )
     },
 
+    // ── Trilhas por faixa (G1b): o ranking do mês dos alunos ativos de uma turma (só leitura) ──
+    classRanking(input) {
+      return post(
+        '/members/internal/class-ranking',
+        { profileIds: [...input.profileIds] },
+        membersRead,
+      )
+    },
+
     // ── E5: o acesso do aluno da escola no Auth ────────────────────────────────────────────────
     ensureLearnerProfile(input) {
       return post('/auth/internal/school/profiles', {
@@ -420,7 +431,8 @@ export function createInstitutionsGatewayClient(
  * `progressUnavailable` e o ciclo deixa o resultado pendente. E4: criar e atribuir a atividade da
  * escola respondem 502 e o resultado sai com `progressUnavailable`. E5: ativar deixa a matrícula sem
  * perfil, e os bilhetes, os crachás e os tablets respondem 502. E6: as vagas e as licenças ficam
- * no log (`institutions.school_license.*_failed`). C4: o mural da escola responde 503.
+ * no log (`institutions.school_license.*_failed`). C4: o mural da escola responde 503. G1b: o ranking
+ * da turma ligado responde 503 (`CLASS_RANKING_UNAVAILABLE`).
  */
 export function createNullInstitutionsGateway(): InstitutionsGatewayClient {
   const unavailable: GatewayResult = {
@@ -443,6 +455,7 @@ export function createNullInstitutionsGateway(): InstitutionsGatewayClient {
     cancelSchoolWorkshop: async () => unavailable,
     workshopCourse: async () => unavailable,
     schoolAttempts: async () => unavailable,
+    classRanking: async () => unavailable,
     ensureLearnerProfile: async () => unavailable,
     resolveSchoolProfiles: async () => unavailable,
     issueSchoolTickets: async () => unavailable,
