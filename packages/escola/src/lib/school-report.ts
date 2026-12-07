@@ -330,7 +330,8 @@ export function reportCsv(report: SchoolReport): string {
       ]),
     ),
   ]
-  return formatSchoolCsv(pad(['Relatório da turma', 'Sistema Zero Escola']), rows)
+  const header = ['Relatório da turma', 'Sistema Zero Escola', ...blank].slice(0, 6)
+  return formatSchoolCsv(header, rows)
 }
 
 /** "relatorio-5-b-2027-02-02-a-2027-03-12". */
