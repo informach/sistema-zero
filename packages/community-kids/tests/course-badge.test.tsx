@@ -1,9 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 import { render, screen } from '@testing-library/react'
-import { CatalogCourseCard } from '../src/components/kids/catalog-course-card'
 import { CourseCard } from '../src/components/kids/course-card'
 import { courseBadge } from '../src/lib/course-badge'
-import type { CatalogCourseView, MyCourseView } from '../src/lib/types'
+import type { MyCourseView } from '../src/lib/types'
 
 /**
  * O selo de estado do card — a outra metade do contador "N de M cursos prontos".
@@ -15,21 +14,6 @@ import type { CatalogCourseView, MyCourseView } from '../src/lib/types'
 
 const PRONTO = { completed: true, showcased: true }
 const SO_CONCLUIDO = { completed: true, showcased: false }
-
-function catalogCourse(over: Partial<CatalogCourseView>): CatalogCourseView {
-  return {
-    courseSlug: 'curso',
-    title: 'Curso',
-    subtitle: null,
-    coverImageUrl: null,
-    salesPageUrl: null,
-    hasAccess: true,
-    level: 'iniciante',
-    track: '2d',
-    createdAt: '2026-01-01T00:00:00.000Z',
-    ...over,
-  } as CatalogCourseView
-}
 
 function myCourse(over: Partial<MyCourseView>): MyCourseView {
   return {
@@ -61,73 +45,6 @@ describe('courseBadge (a régua, pura)', () => {
     expect(courseBadge({ careerSlot: 1, milestones: { completed: false, showcased: true } })).toBe(
       null,
     )
-  })
-})
-
-describe('selo no card da trilha', () => {
-  test('curso de posição concluído sem publicar mostra o que falta', () => {
-    render(
-      <CatalogCourseCard
-        course={catalogCourse({ careerSlot: 2, milestones: SO_CONCLUIDO })}
-        salesUrl={null}
-      />,
-    )
-    expect(screen.getByText('Publique no Mural')).toBeTruthy()
-  })
-
-  test('🚨 curso BÔNUS concluído mostra "Pronta!", NUNCA o pedido de Mural', () => {
-    render(
-      <CatalogCourseCard
-        course={catalogCourse({ careerSlot: null, milestones: SO_CONCLUIDO })}
-        salesUrl={null}
-      />,
-    )
-    expect(screen.getByText('Pronta!')).toBeTruthy()
-    expect(screen.queryByText('Publique no Mural')).toBeNull()
-  })
-
-  test('curso intocado (e members antigo, sem o campo) não ganha selo algum', () => {
-    const { container } = render(
-      <CatalogCourseCard course={catalogCourse({ careerSlot: 1 })} salesUrl={null} />,
-    )
-    expect(container.textContent).not.toContain('Pronta!')
-    expect(container.textContent).not.toContain('Publique no Mural')
-  })
-})
-
-describe('selo no card das "Cursos da trilha" (com a barra ao vivo)', () => {
-  test('com o progresso na tela vale só o pendente, como na home', () => {
-    // O marco é congelado e a barra é ao vivo: um curso que ganhou aula nova mostraria
-    // "Pronta!" ao lado de uma barra em 90% (full review de 11/09/2026).
-    const { rerender, container } = render(
-      <CatalogCourseCard
-        course={catalogCourse({ careerSlot: 2, milestones: PRONTO })}
-        salesUrl={null}
-        layout="linha"
-        mine={myCourse({ progress: { completedLessons: 9, totalLessons: 10, percent: 90 } })}
-      />,
-    )
-    expect(container.textContent).not.toContain('Pronta!')
-    expect(container.textContent).toContain('9 de 10 aulas')
-
-    // O que falta continua sendo dito, e sem o progresso o "Pronta!" volta (anti-vácuo).
-    rerender(
-      <CatalogCourseCard
-        course={catalogCourse({ careerSlot: 2, milestones: SO_CONCLUIDO })}
-        salesUrl={null}
-        layout="linha"
-        mine={myCourse({})}
-      />,
-    )
-    expect(screen.getByText('Publique no Mural')).toBeTruthy()
-
-    rerender(
-      <CatalogCourseCard
-        course={catalogCourse({ careerSlot: 2, milestones: PRONTO })}
-        salesUrl={null}
-      />,
-    )
-    expect(screen.getByText('Pronta!')).toBeTruthy()
   })
 })
 

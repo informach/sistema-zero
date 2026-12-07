@@ -113,7 +113,7 @@ export function childWelcomeSteps(input: ChildWelcomeInput): readonly GuideWelco
     {
       id: 'jornada',
       emoji: '🗺️',
-      text: 'Terminou um curso e publicou o jogo? O mapa mostra o seu progresso na jornada.',
+      text: 'Cada aventura que você termina fica marcada na sua trilha, em Trilhas.',
     },
     // A biblioteca de ajuda (26/09/2026): consulta, não onboarding. O guia só aponta a porta.
     {

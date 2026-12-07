@@ -121,6 +121,6 @@ function courseEyebrow(course: MyCourseView): string {
     : course.careerSlot === 1
       ? 'Primeiro da trilha'
       : typeof course.careerSlot === 'number'
-        ? 'Curso da jornada'
+        ? 'Curso da trilha'
         : 'Curso bônus'
 }

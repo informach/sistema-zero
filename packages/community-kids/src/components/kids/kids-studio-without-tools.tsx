@@ -16,8 +16,8 @@ export function KidsStudioWithoutTools() {
       chipIcon={Sparkles}
       title="Suas ferramentas vêm dos cursos"
       actions={
-        <Link href="/cursos" className="sz-btn-gradient">
-          <BookOpen className="size-4" aria-hidden /> Ir para os cursos
+        <Link href="/trilhas" className="sz-btn-gradient">
+          <BookOpen className="size-4" aria-hidden /> Ir para as trilhas
         </Link>
       }
       footnote="Nas aulas, você continua usando o Estúdio normalmente para aprender e praticar."

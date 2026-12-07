@@ -55,8 +55,8 @@ export function KidsBandLockedTool({
       chipIcon={Sparkles}
       title={bandLockedTitle(tool, opensAt)}
       actions={
-        <Link href="/cursos" className="sz-btn-gradient">
-          <BookOpen className="size-4" aria-hidden /> Ver os meus cursos
+        <Link href="/trilhas" className="sz-btn-gradient">
+          <BookOpen className="size-4" aria-hidden /> Ver as minhas trilhas
         </Link>
       }
       footnote={

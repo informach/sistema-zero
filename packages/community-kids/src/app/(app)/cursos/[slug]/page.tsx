@@ -5,11 +5,6 @@ import { notFound } from 'next/navigation'
 import { KidsBackButton } from '@/components/kids/back-button'
 import { CourseTrail } from '@/components/kids/course-trail'
 import { KidsBand } from '@/components/kids/kids-band'
-import {
-  journeyLockLevel,
-  journeyLockReason,
-  KidsLockedCourse,
-} from '@/components/kids/kids-locked-course'
 import { PublicationStatus } from '@/components/kids/publication-status'
 import { courseBadge } from '@/lib/course-badge'
 import { resolveCourseBack } from '@/lib/course-return'
@@ -31,14 +26,6 @@ export default async function CoursePage({
   const [{ slug }, { de }] = await Promise.all([params, searchParams])
   const { status, body } = await getMyCourse(slug)
   if (status === 404 || status === 403) notFound()
-  if (status === 423)
-    return (
-      <KidsLockedCourse
-        body={body}
-        reason={journeyLockReason(body)}
-        requiredLevel={journeyLockLevel(body)}
-      />
-    )
   if (status !== 200 || !body) throw new Error('Falha ao carregar o curso')
   const course = body
   if (course.viewMode === 'content_preview')
@@ -102,7 +89,8 @@ export default async function CoursePage({
             ) : null}
             <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
               Abra a aula do projeto, confira a versão que você criou e use Compartilhar no Estúdio.
-              Depois que a publicação for confirmada, este curso contará na sua jornada.
+              Depois que a publicação for confirmada, o seu jogo aparece no Mural para a turma
+              jogar.
             </p>
             {course.showcaseLessonId ? (
               <Link

@@ -2,7 +2,6 @@ import { parentShowsStreak } from '@sistemazero/core/parent-controls'
 import { LessonContentPreview } from '@sistemazero/member-shell/components/lesson-content-preview'
 import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/voice-transcribe'
 import { notFound } from 'next/navigation'
-import { journeyLockReason, KidsLockedCourse } from '@/components/kids/kids-locked-course'
 import { KidsLockedLesson } from '@/components/kids/kids-locked-lesson'
 import { getEnv } from '@/lib/env'
 import type { LessonOutlineView } from '@/lib/types'
@@ -31,8 +30,6 @@ export default async function LessonPage({
     getSession(),
   ])
   if (courseRes.status === 404 || courseRes.status === 403) notFound()
-  if (courseRes.status === 423)
-    return <KidsLockedCourse body={courseRes.body} reason={journeyLockReason(courseRes.body)} />
   if (courseRes.status !== 200 || !courseRes.body) throw new Error('Falha ao carregar o curso')
   const course = courseRes.body
 
