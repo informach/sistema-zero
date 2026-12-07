@@ -233,6 +233,9 @@ describe('revisão do C3b: o player de casa do perfil assumido da escola', () =>
     const { resetPageSessionIdForTests } = await import(
       '@sistemazero/member-shell/lib/session-fetch'
     )
+    const { disposeSchoolOriginLessonDraftCloudsForTests } = await import(
+      '@sistemazero/member-shell/lib/school-lesson-draft-transport'
+    )
     const SESSAO = '44444444-cccc-4444-8444-444444444444'
     const draft = `/api/aulas/${data.AULA}/rascunhos/lesson-pinta/${data.BLOCO_PINTA}`
     const seen: { url: string; method: string; session: string | null; viewer: string | null }[] =
@@ -309,6 +312,9 @@ describe('revisão do C3b: o player de casa do perfil assumido da escola', () =>
         ),
       ).toBe(false)
     } finally {
+      // A nuvem do rascunho de casa sobrevive ao player: desligada aqui, com o `fetch` deste caso,
+      // a nova tentativa da subida recusada não sai no arquivo seguinte (run 47756432413).
+      await disposeSchoolOriginLessonDraftCloudsForTests()
       meta.remove()
       resetPageSessionIdForTests()
       happy.setURL(previousUrl)
