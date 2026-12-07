@@ -25,6 +25,7 @@ import {
 } from '../../src/domain/gamification/journey-history-review'
 import { CurrentParentReportDelivery } from '../../src/domain/guardians/parent-report-delivery-context'
 import { LearningSubjectClassificationRequiredError } from '../../src/domain/learning/learning-subject.errors'
+import type { CreationSubjectAnchoringStore } from '../../src/domain/ports/creation-subject-anchoring.port'
 import { DrizzleCreationSubjectAnchoringStore } from '../../src/infrastructure/persistence/drizzle/creation-subject-anchoring'
 import { qualifyCreationSubjectGeneration } from '../../src/infrastructure/persistence/drizzle/creation-subject-generation'
 import { currentOwnedLessonCreationStore } from '../../src/infrastructure/persistence/drizzle/creations.repository'
@@ -777,7 +778,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         .filter(
           (item) =>
             item.subject.kind === 'learner_profile' &&
-            [busyKid, changedKid].includes(item.subject.profileId),
+            new Set<string>([busyKid, changedKid]).has(item.subject.profileId),
         )
       expect(mine).toHaveLength(2)
       const subset = { ...preview, batches: [mine] }
@@ -920,7 +921,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         .filter(
           (item) =>
             item.subject.kind === 'learner_profile' &&
-            [grows, plain].includes(item.subject.profileId),
+            new Set<string>([grows, plain]).has(item.subject.profileId),
         )
       expect(mine).toHaveLength(2)
       // O outro passa do limite depois da prévia: a aplicação também o deixa de fora.
@@ -1004,7 +1005,8 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           service(auth).preview(actor, { operation: randomUUID(), environment: 'local' }),
         ),
       ).toBeInstanceOf(CreationAnchoringSourceClosedError)
-      const store = new DrizzleCreationSubjectAnchoringStore(db())
+      // O tipo do porto: a revisão entrega a transação opaca, como no serviço.
+      const store: CreationSubjectAnchoringStore = new DrizzleCreationSubjectAnchoringStore(db())
       const refused = await failure(
         repository.apply(
           await capture(),
