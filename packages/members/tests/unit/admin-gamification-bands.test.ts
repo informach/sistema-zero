@@ -79,7 +79,7 @@ describe('rotas da equipe: placar da faixa e ficha da criança', () => {
     const board = '/members/admin/gamification/band-scoreboard?band=explorador'
     for (const method of ['POST', 'PUT', 'PATCH', 'DELETE']) {
       expect((await send(method, board)).status).toBe(404)
-      expect((await send(method, `/members/admin/learners/${randomUUID()}/scorecard`)).status).toBe(
+      expect((await send(method, `/members/admin/learner-scorecards/${randomUUID()}`)).status).toBe(
         404,
       )
     }
@@ -122,12 +122,12 @@ describe('rotas da equipe: placar da faixa e ficha da criança', () => {
   test('a ficha pede um perfil (uuid) e responde 404 quando a criança não existe', async () => {
     const { calls, get } = routesApp()
     const profileId = randomUUID()
-    expect((await get(`/members/admin/learners/${profileId}/scorecard`)).status).toBe(200)
-    expect((await get('/members/admin/learners/nao-e-uuid/scorecard')).status).not.toBe(200)
-    expect((await get(`/members/admin/learners/${MISSING}/scorecard`)).status).toBe(404)
+    expect((await get(`/members/admin/learner-scorecards/${profileId}`)).status).toBe(200)
+    expect((await get('/members/admin/learner-scorecards/nao-e-uuid')).status).not.toBe(200)
+    expect((await get(`/members/admin/learner-scorecards/${MISSING}`)).status).toBe(404)
     expect(
       (
-        await get(`/members/admin/learners/${profileId}/scorecard`, {
+        await get(`/members/admin/learner-scorecards/${profileId}`, {
           ...ADMIN,
           'x-auth-user-role': 'member',
         })

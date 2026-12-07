@@ -4063,7 +4063,7 @@ const config: GatewayConfigInput = {
       // leituras `/learners/:subjectKind/:subjectId/*` (6 segmentos).
       id: 'members-admin-learner-scorecard',
       methods: ['GET'],
-      pathPattern: '/members/admin/learners/:profileId/scorecard',
+      pathPattern: '/members/admin/learner-scorecards/:profileId',
       service: 'members',
       auth: { required: true, mode: 'any', strategies: ['jwt'] },
       authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },

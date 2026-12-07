@@ -7,7 +7,7 @@ import {
 /**
  * Trilhas por faixa (U4): o placar de cada faixa ("XP e liga") e a ficha da criança ("Trilhas e
  * conquistas"). Os contratos espelham as leituras de equipe do members
- * (`GET /members/admin/gamification/band-scoreboard` e `GET /members/admin/learners/:id/scorecard`);
+ * (`GET /members/admin/gamification/band-scoreboard` e `GET /members/admin/learner-scorecards/:id`);
  * aqui também ficam os rótulos e a planilha. Sem `server-only`: as telas importam os tipos.
  */
 
