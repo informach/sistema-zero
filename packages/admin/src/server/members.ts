@@ -134,7 +134,7 @@ export function getBandScoreboard(p: {
 
 /** Trilhas por faixa (U4): a ficha da criança, "Trilhas e conquistas" (só leitura). */
 export function getLearnerScorecard(profileId: string): Promise<GatewayResponse<ScorecardView>> {
-  return gatewayFetch(`/members/admin/learners/${enc(profileId)}/scorecard`)
+  return gatewayFetch(`/members/admin/learner-scorecards/${enc(profileId)}`)
 }
 
 /** Lista membros (admin) via gateway: `GET /members/admin/members` (JWT + RBAC). */

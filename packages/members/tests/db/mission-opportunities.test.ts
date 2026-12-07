@@ -22,6 +22,26 @@ test.skipIf(!url)(
     try {
       await prepareContentReadinessTables(conn)
       await conn.sql`create table if not exists members.xp_events(user_id uuid not null)`
+      // Trilhas por faixa (G2): as missões das trilhas leem a faixa do retrato e as trilhas
+      // publicadas (aqui nenhuma: o caso é o das missões de conteúdo).
+      await conn.sql`create table if not exists members.learner_band_snapshots(profile_id uuid primary key, band text)`
+      await conn.sql`create table if not exists members.editorial_tracks(id uuid primary key)`
+      for (const column of [
+        "name text not null default ''",
+        "objective text not null default ''",
+        'area_slug text',
+        'age_band text',
+        'next_track_id uuid',
+        "goals text[] not null default '{}'",
+        "status text not null default 'published'",
+        'archived_at timestamptz',
+        "audience text not null default 'kids'",
+        'featured boolean not null default false',
+        'sort_order integer not null default 0',
+      ])
+        await conn.sql.unsafe(
+          `alter table members.editorial_tracks add column if not exists ${column}`,
+        )
       for (const column of [
         'id uuid',
         "audience text not null default 'kids'",
@@ -49,6 +69,10 @@ test.skipIf(!url)(
         studio_submitted: 1,
         course_showcased: 1,
         course_rated: 1,
+        // Sem trilha publicada, as missões das trilhas ficam zeradas.
+        track_item: 0,
+        challenge_bonus: 0,
+        track_complete: 0,
       })
       expect(
         (await contentMissionOpportunities(conn.db, userId, 'adult', [slug])).get('quiz_passed'),
@@ -58,7 +82,7 @@ test.skipIf(!url)(
       ).toBe(0)
       await conn.sql`insert into members.lesson_blocks(id,lesson_id,kind,sort_order,content) values
       (${barrierId},${lesson1},'coming_soon',1,'{"kind":"coming_soon"}'::jsonb)`
-      expect([...(await read()).values()]).toEqual([0, 0, 0, 0, 0, 0])
+      expect([...(await read()).values()]).toEqual([0, 0, 0, 0, 0, 0, 0, 0, 0])
       await conn.sql`delete from members.lesson_blocks where id=${barrierId}`
       await conn.sql`update members.lessons set is_published=false where id=${lesson2}`
       expect((await read()).get('studio_submitted')).toBe(0)

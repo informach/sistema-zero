@@ -23,7 +23,9 @@ export const ADMIN_BAND_SCOREBOARD_MAX_LIMIT = 100
  * (`requireAdmin` sobre os `X-Auth-*` que o gateway injeta, com o token interno provando a origem).
  * - `GET /members/admin/gamification/band-scoreboard?band=&period=month|week&limit&offset`: o placar
  *   da faixa ("XP e liga"), com quem está fora do ranking e o motivo;
- * - `GET /members/admin/learners/:profileId/scorecard`: a ficha da criança ("Trilhas e conquistas").
+ * - `GET /members/admin/learner-scorecards/:profileId`: a ficha da criança ("Trilhas e conquistas").
+ *   Caminho próprio: `/members/admin/learners/:subjectKind/:subjectId/*` já existe e o Elysia recusa
+ *   outro nome de parâmetro no mesmo segmento (o servidor nem subia).
  */
 export function adminGamificationBandsRoutes(deps: AdminGamificationBandsRoutesDeps) {
   return new Elysia({ name: 'admin-gamification-bands' })
@@ -57,7 +59,7 @@ export function adminGamificationBandsRoutes(deps: AdminGamificationBandsRoutesD
       },
     )
     .get(
-      '/members/admin/learners/:profileId/scorecard',
+      '/members/admin/learner-scorecards/:profileId',
       ({ headers, params }) => {
         requireAdmin(headers, deps.requireAdminEnabled)
         return deps.scorecard.execute(params.profileId)
