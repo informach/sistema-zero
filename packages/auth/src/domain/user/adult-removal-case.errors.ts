@@ -24,3 +24,15 @@ export class AdultRemovalCaseReviewRequiredError extends DomainError {
     super('A remoção anterior precisa de revisão antes de preparar outro protocolo.')
   }
 }
+/**
+ * A execução da remoção V2 está desligada (`ADULT_REMOVAL_V2_ENABLED`): confirmar bloquearia a conta
+ * na hora e deixaria a operação parada sem quem a execute. Nada é gravado.
+ */
+export class AdultRemovalPausedError extends DomainError {
+  readonly code = 'ADULT_REMOVAL_PAUSED'
+  constructor() {
+    super(
+      'A remoção de contas está desligada neste ambiente. Nada foi bloqueado; confirme quando ela for ligada.',
+    )
+  }
+}
