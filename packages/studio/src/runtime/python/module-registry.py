@@ -36,8 +36,9 @@ class _RecordedSourceLoader(SourceFileLoader):
     def exec_module(self, module):
         # Read the bytes actually about to execute. An earlier learner write must
         # change the witness, not silently execute the original snapshot instead.
-        with open(self.path, 'rb') as stream:
-            source = stream.read()
+        # The stock loader's public data API bypasses a learner's builtins.open,
+        # exactly as normal Python imports do (including the saved-file adapter).
+        source = self.get_data(self.path)
         code = compile(source, self.path, 'exec', dont_inherit=True)
         record = self._registry.register(module, self.name, self._relative, source)
         try:

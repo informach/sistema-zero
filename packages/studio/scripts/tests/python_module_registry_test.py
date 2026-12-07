@@ -216,6 +216,15 @@ class ModuleRegistryTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 p.value(['score'])
 
+    def test_imports_keep_using_the_loader_api_when_builtin_open_is_changed(self):
+        source = ('import builtins\noriginal = builtins.open\n'
+                  'def changed(*args, **kwargs):\n    raise RuntimeError("not the import API")\n'
+                  'builtins.open = changed\ntry:\n    import helper as h\n'
+                  'finally:\n    builtins.open = original')
+        with Project({'src/main.py': source, 'src/helper.py': 'score = 7'}) as p:
+            p.execute()
+            self.assertEqual(p.value(['h', 'score'], [p.witness(), p.witness('helper', 'src/helper.py')])['observed']['value'], 7)
+
     def test_file_budget_does_not_break_legacy_execution(self):
         files = {'src/main.py': 'score = 7'}
         files.update({f'src/unused{i}.py': '' for i in range(REGISTRY.MAX_FILES)})
