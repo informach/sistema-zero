@@ -1,10 +1,11 @@
 import type { RoomService } from '../../application/rooms/room.service'
+import type { MultiplayerActor } from '../../domain/actor'
 import { RoomRefusal } from '../../domain/room-refusal'
 import { actorFromGateway, assertInternalCaller, HttpAuthError } from './identity'
 
 const MAX_BODY_BYTES = 4 * 1024
 const PRIVATE = { 'cache-control': 'private, no-store', 'content-type': 'application/json' }
-const ROOM_ROUTE = /^\/v1\/rooms\/([0-9a-f-]{36})\/(seats|close)$/i
+const ROOM_ROUTE = /^\/v1\/rooms\/([0-9a-f-]{36})\/(seats|close|connect)$/i
 
 const json = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), { status, headers: PRIVATE })
@@ -27,14 +28,21 @@ async function readBody(request: Request): Promise<Record<string, unknown> | nul
 
 export interface HttpApiDeps {
   rooms: RoomService
+  /** Troca a reserva da borda pela reserva de socket da sala (MP-18). Sem ela, a rota recusa. */
+  connect?: (
+    actor: MultiplayerActor,
+    input: { roomId: string; generation: number; reservationId: string },
+  ) => Promise<unknown>
+  /** Avisa a sala aberta neste processo que quem hospeda a encerrou. */
+  onRoomClosed?: (roomId: string) => Promise<void>
   internalToken: string | undefined
   ready: () => Promise<boolean>
   onError?: (error: unknown) => void
 }
 
 /**
- * HTTP das salas, independente de framework: o mesmo `fetch` serve sozinho agora e é montado no
- * servidor do Colyseus na 6.2. A identidade vem só da borda; o corpo escolhe a publicação ou a
+ * HTTP das salas, independente de framework: o mesmo `fetch` é montado no roteador do servidor do
+ * Colyseus (6.2). A identidade vem só da borda; o corpo escolhe a publicação ou a
  * sala, nunca quem pede.
  */
 export function createHttpApi(deps: HttpApiDeps) {
@@ -65,7 +73,17 @@ export function createHttpApi(deps: HttpApiDeps) {
       const [, roomId, action] = roomRoute as RegExpExecArray
       const input = { roomId: roomId as string, generation: body.generation as number }
       if (action === 'seats') return json(201, { seat: await deps.rooms.reserveSeat(actor, input) })
-      return json(200, await deps.rooms.close(actor, input))
+      if (action === 'connect') {
+        if (!deps.connect) throw new RoomRefusal('SERVICE_UNAVAILABLE')
+        const seat = await deps.connect(actor, {
+          ...input,
+          reservationId: body.reservationId as string,
+        })
+        return json(201, { seat })
+      }
+      const closed = await deps.rooms.close(actor, input)
+      await deps.onRoomClosed?.(input.roomId).catch(() => undefined)
+      return json(200, closed)
     } catch (error) {
       if (error instanceof RoomRefusal)
         return json(error.httpStatus, { error: { code: error.code } })

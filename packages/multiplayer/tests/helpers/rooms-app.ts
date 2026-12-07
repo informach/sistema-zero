@@ -1,0 +1,289 @@
+import { createHash, randomUUID } from 'node:crypto'
+import { createServer } from 'node:net'
+import {
+  type ConfirmedSnapshot,
+  canonicalRulesBytes,
+  type MultiplayerManifest,
+  type PublicationBinding,
+  parseMultiplayerManifest,
+  validateRules,
+} from '@sistemazero/core/multiplayer'
+import {
+  ROOM_SERVER_MESSAGES,
+  type RoomInfoMessage,
+  type RoomRefusedMessage,
+} from '@sistemazero/multiplayer-client/room-protocol'
+import { createTransportClient } from '@sistemazero/multiplayer-client/transport'
+import { createApplication, type MultiplayerApplication } from '../../src/composition-root'
+import type { MultiplayerActor } from '../../src/domain/actor'
+import type {
+  PublicationResolution,
+  PublicationResolver,
+} from '../../src/domain/ports/publication-resolver.port'
+import type { RoomArtifactSource } from '../../src/domain/ports/room-artifact-source.port'
+import { loadCommittedKernel } from '../../src/infrastructure/simulation/committed-kernel'
+import { createMultiplayerRig, type MultiplayerRig } from './rig'
+import { publicationBinding, teamActor } from './room-service'
+
+export const INTERNAL_TOKEN = 'token-interno-de-teste-sala-0001'
+
+type SdkRoom = Awaited<
+  ReturnType<ReturnType<typeof createTransportClient>['consumeSeatReservation']>
+>
+
+export function rulesHashOf(rules: unknown): string {
+  const parsed = validateRules(rules)
+  if (!parsed.ok) throw new Error('regras de teste inválidas')
+  return createHash('sha256').update(canonicalRulesBytes(parsed.value)).digest('hex')
+}
+
+export function manifestFor(
+  rules: unknown,
+  kernelHash: string,
+  minimumPlayers = 2,
+): MultiplayerManifest {
+  const parsed = validateRules(rules)
+  if (!parsed.ok) throw new Error('regras de teste inválidas')
+  const manifest = parseMultiplayerManifest({
+    formatVersion: 1,
+    mode: parsed.value.mode,
+    enabledModes: [parsed.value.mode],
+    minimumPlayers,
+    engine: {
+      engineId: parsed.value.dimension === '3d' ? 'game-3d' : 'game-2d',
+      language: 'javascript',
+      engineVersion: '1.0.0',
+      adapterVersion: '1.0.0',
+      engineHash: 'c'.repeat(64),
+      protocolVersion: 1,
+    },
+    rulesHash: rulesHashOf(rules),
+    kernelHash,
+    protocolVersion: 1,
+    limitsVersion: 1,
+  })
+  if (!manifest.ok) throw new Error('manifesto de teste inválido')
+  return manifest.value
+}
+
+/** Publicações de TESTE com manifesto próprio (a fonte confiável de verdade chega na 6.4). */
+export class ManifestPublications implements PublicationResolver {
+  readonly #items = new Map<
+    string,
+    { binding: PublicationBinding; manifest: MultiplayerManifest }
+  >()
+  register(manifest: MultiplayerManifest, overrides: Partial<PublicationBinding> = {}) {
+    const binding = publicationBinding(overrides)
+    this.#items.set(binding.publicationId, { binding, manifest })
+    return binding
+  }
+  async resolve(input: { publicationId: string }): Promise<PublicationResolution> {
+    const item = this.#items.get(input.publicationId)
+    if (!item) return { ok: false, reason: 'PUBLICATION_HIDDEN' }
+    return {
+      ok: true,
+      publication: {
+        binding: item.binding,
+        ownershipReceiptHash: 'd'.repeat(64),
+        manifest: item.manifest,
+      },
+    }
+  }
+}
+
+/** Regras de TESTE por hash: o serviço confere o hash canônico antes de usar. */
+export class RegisteredArtifacts implements RoomArtifactSource {
+  readonly #byHash = new Map<string, unknown>()
+  register(hash: string, rules: unknown) {
+    this.#byHash.set(hash, rules)
+  }
+  async rules(input: { rulesHash: string }) {
+    return this.#byHash.has(input.rulesHash)
+      ? { ok: true as const, rules: this.#byHash.get(input.rulesHash) }
+      : { ok: false as const }
+  }
+}
+
+async function availablePort(): Promise<number> {
+  const listener = createServer()
+  await new Promise<void>((resolve, reject) => {
+    listener.once('error', reject)
+    listener.listen(0, '127.0.0.1', () => resolve())
+  })
+  const address = listener.address()
+  await new Promise<void>((resolve) => listener.close(() => resolve()))
+  if (!address || typeof address === 'string') throw new Error('Sem porta de teste.')
+  return address.port
+}
+
+export interface RoomsHarness {
+  rig: MultiplayerRig
+  app: MultiplayerApplication
+  endpoint: string
+  kernelHash: string
+  publications: ManifestPublications
+  artifacts: RegisteredArtifacts
+  dispose(): Promise<void>
+}
+
+export async function startRooms(
+  options: { artifacts?: RoomArtifactSource | null } = {},
+): Promise<RoomsHarness> {
+  const rig = await createMultiplayerRig({ isolatedDatabase: true })
+  const kernel = await loadCommittedKernel()
+  const publications = new ManifestPublications()
+  const artifacts = new RegisteredArtifacts()
+  const port = await availablePort()
+  const app = createApplication(
+    {
+      NODE_ENV: 'test',
+      PORT: port,
+      HOST: '127.0.0.1',
+      MP_DATABASE_URL: rig.db.databaseUrl,
+      DATABASE_POOL_MAX: 4,
+      INTERNAL_API_TOKEN: INTERNAL_TOKEN,
+    },
+    {
+      publications,
+      artifacts: options.artifacts === null ? undefined : (options.artifacts ?? artifacts),
+      clock: rig.clock.now,
+    },
+  )
+  try {
+    await app.start()
+  } catch (error) {
+    await rig.dispose()
+    throw error
+  }
+  return {
+    rig,
+    app,
+    endpoint: `http://127.0.0.1:${port}`,
+    kernelHash: kernel.hash,
+    publications,
+    artifacts,
+    async dispose() {
+      try {
+        await app.stop()
+      } finally {
+        await rig.dispose()
+      }
+    },
+  }
+}
+
+export interface HttpResult<T> {
+  status: number
+  body: T & { error?: { code: string } }
+}
+
+export async function post<T = Record<string, unknown>>(
+  harness: RoomsHarness,
+  path: string,
+  actor: MultiplayerActor,
+  body: unknown,
+  extra: Record<string, string> = {},
+): Promise<HttpResult<T>> {
+  const response = await fetch(`${harness.endpoint}${path}`, {
+    method: 'POST',
+    headers: {
+      'content-type': 'application/json',
+      'x-internal-token': INTERNAL_TOKEN,
+      'x-auth-user-id': actor.subjectId,
+      'x-auth-user-role': actor.role,
+      'x-auth-user-status': 'active',
+      ...extra,
+    },
+    body: JSON.stringify(body),
+  })
+  return { status: response.status, body: (await response.json()) as HttpResult<T>['body'] }
+}
+
+/** Um jogador de verdade: identidade da borda, reserva, socket do SDK e o que a sala mandou. */
+export class Player {
+  readonly actor = teamActor()
+  room: SdkRoom | null = null
+  info: RoomInfoMessage | null = null
+  snapshots: ConfirmedSnapshot[] = []
+  refused: RoomRefusedMessage[] = []
+  acks: string[] = []
+  closedWith: number | null = null
+  slot: number | null = null
+
+  constructor(private readonly harness: RoomsHarness) {}
+
+  async reserve(roomId: string, generation: number) {
+    const seat = await post<{ seat: { playerSlot: number; reservationId: string } }>(
+      this.harness,
+      `/v1/rooms/${roomId}/seats`,
+      this.actor,
+      { generation },
+    )
+    return seat
+  }
+
+  async join(roomId: string, generation: number) {
+    const seat = await this.reserve(roomId, generation)
+    if (seat.status !== 201) throw new Error(`reserva recusada: ${seat.body.error?.code}`)
+    this.slot = seat.body.seat.playerSlot
+    await this.connect(roomId, generation, seat.body.seat.reservationId)
+    return this
+  }
+
+  async connect(roomId: string, generation: number, reservationId: string) {
+    const connected = await post<{ seat: unknown }>(
+      this.harness,
+      `/v1/rooms/${roomId}/connect`,
+      this.actor,
+      { generation, reservationId },
+    )
+    if (connected.status !== 201) throw new Error(`conexão recusada: ${connected.body.error?.code}`)
+    const client = createTransportClient(this.harness.endpoint)
+    const room = await client.consumeSeatReservation(
+      connected.body.seat as Parameters<typeof client.consumeSeatReservation>[0],
+    )
+    room.reconnection.enabled = false
+    room.onMessage(ROOM_SERVER_MESSAGES.room, (info: RoomInfoMessage) => {
+      this.info = info
+    })
+    room.onMessage(ROOM_SERVER_MESSAGES.snapshot, (snapshot: ConfirmedSnapshot) => {
+      this.snapshots.push(snapshot)
+    })
+    room.onMessage(ROOM_SERVER_MESSAGES.refused, (refused: RoomRefusedMessage) => {
+      this.refused.push(refused)
+    })
+    room.onMessage(ROOM_SERVER_MESSAGES.ack, (ack: { operationId: string }) => {
+      this.acks.push(ack.operationId)
+    })
+    room.onLeave((code: number) => {
+      this.closedWith = code
+    })
+    this.room = room
+    this.closedWith = null
+    return this
+  }
+
+  send(type: string, payload?: unknown) {
+    this.room!.send(type, payload ?? {})
+  }
+
+  get latest(): ConfirmedSnapshot | null {
+    return this.snapshots.at(-1) ?? null
+  }
+}
+
+export async function until(
+  check: () => boolean,
+  message: string,
+  timeoutMs = 10_000,
+): Promise<void> {
+  const deadline = Date.now() + timeoutMs
+  while (Date.now() < deadline) {
+    if (check()) return
+    await Bun.sleep(20)
+  }
+  throw new Error(`Esperava: ${message}`)
+}
+
+export const uuidN = (n: number) => `c0000000-0000-4000-8000-${String(n).padStart(12, '0')}`
+export { randomUUID }

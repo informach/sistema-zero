@@ -17,6 +17,7 @@ import {
   type RoomTransaction,
   withRoomTransaction,
 } from '../../infrastructure/persistence/drizzle/transaction'
+import { closeLockedRoom } from './close-room'
 
 type Room = typeof rooms.$inferSelect
 
@@ -396,28 +397,8 @@ export class RoomService {
     }
   }
 
-  private async closeLocked(context: RoomTransaction, room: Room, reason: string, now: Date) {
-    const closed = await new RoomRepository(context).transition({
-      roomId: room.id,
-      generation: room.generation,
-      processId: room.processId,
-      from: room.status,
-      to: 'closed',
-      now,
-      closeReason: reason,
-    })
-    if (!closed) throw new Error('A sala bloqueada mudou antes do encerramento.')
-    await new SeatRepository(context).leaveAll(room.id, now)
-    await new EventRepository(context).append({
-      id: randomUUID(),
-      roomId: room.id,
-      generation: room.generation,
-      kind: `room-${reason}`,
-      correlationId: randomUUID(),
-      createdAt: now,
-    })
-    if (!(await new SlotRepository(context).releaseClosed(room.id, room.generation)))
-      throw new Error('O slot do autor não voltou junto com o encerramento da sala.')
+  private closeLocked(context: RoomTransaction, room: Room, reason: string, now: Date) {
+    return closeLockedRoom(context, room, reason, now)
   }
 
   private async peek(roomId: string) {
