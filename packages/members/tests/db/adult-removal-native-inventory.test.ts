@@ -100,6 +100,43 @@ describe.skipIf(!accessRightsDatabaseUrl)('inventário adulto das criações por
     expect(await purge(accountId, receipt.operationId)).toEqual(receipt)
   })
 
+  test('política v6: o Pensa do adulto sai com a retirada agendada; o uso da IA dele sai, o da criança fica', async () => {
+    const accountId = randomUUID(),
+      child = randomUUID(),
+      project = randomUUID(),
+      db = database.connection.db,
+      now = new Date(at).toISOString()
+    await db.execute(
+      sql`insert into members.pensa_projects (id,user_id,account_id,audience,kind,name,status,created_at,updated_at) values (${project}::uuid,${accountId}::uuid,${accountId}::uuid,'adult','game','Projeto do adulto','active',${now}::timestamptz,${now}::timestamptz)`,
+    )
+    await db.execute(
+      sql`insert into members.studio_ai_accounts (account_id,updated_at) values (${accountId}::uuid,${now}::timestamptz)`,
+    )
+    for (const [user, audience] of [
+      [accountId, 'adult'],
+      [child, 'kids'],
+    ] as const)
+      await db.execute(
+        sql`insert into members.studio_ai_runs (id,audience,account_id,user_id,project_id,purpose,model,source,day,input_bytes,max_output_tokens,max_attempts,estimate_micro_usd,price_caps,privileged,expires_at,created_at) values (${randomUUID()}::uuid,${audience},${accountId}::uuid,${user}::uuid,'projeto','tutor','modelo','platform','2026-12-07',10,100,1,1,'{"prompt":1,"completion":1,"request":0}'::jsonb,false,${now}::timestamptz,${now}::timestamptz)`,
+      )
+    const receipt = await purge(accountId)
+    expect(receipt.deleted.pensa_projects).toBe(1)
+    expect(receipt.retained.pensa_projects).toBe(0)
+    expect(receipt.deleted.studio_ai_runs).toBe(1)
+    expect(receipt.retained.studio_ai_runs).toBe(0)
+    expect(
+      await db.execute(sql`select id from members.pensa_projects where id=${project}::uuid`),
+    ).toHaveLength(0)
+    const jobs = await db.execute<{ prefixes: string[] }>(
+      sql`select prefixes from members.pensa_deletion_jobs where id=${project}::uuid`,
+    )
+    expect(jobs[0]?.prefixes.length).toBeGreaterThan(0)
+    const runs = await db.execute<{ user_id: string }>(
+      sql`select user_id from members.studio_ai_runs where account_id=${accountId}::uuid`,
+    )
+    expect(runs.map((row) => row.user_id)).toEqual([child])
+  }, 30_000)
+
   test('criação apenas infantil de UUID igual não vira resíduo adulto por creatorA', async () => {
     const accountId = randomUUID(),
       db = database.connection.db
