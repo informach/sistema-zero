@@ -4081,7 +4081,7 @@ function canonicalCreationOwnerFields() {
 /**
  * Virada, lote V4: de onde veio a linha canônica. `native_intent` (o padrão: todo gravador nativo)
  * ou `history_import` (a importação do histórico V1, com a admissão que a escreveu). O CHECK e a FK
- * entram NOT VALID na custom 0297 e são validados num lote posterior, numa custom própria.
+ * entram NOT VALID na custom 0306 e são validados num lote posterior, numa custom própria.
  */
 function canonicalCreationProvenanceFields() {
   return {

@@ -5381,7 +5381,7 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
     hash (o sujeito e a chave da linha), nunca o conteúdo. `unfreeze --aplicar --confirmar VOLTAR
     --forcar FORCAR-VOLTA` apaga também essas linhas, se o conjunto mudado é o da prévia (o hash).
     O livro da volta grava `forced` com as contagens e o hash. O V1 nunca é tocado. As cercas da
-  cabeça selada e da geração da paleta aceitam esse DELETE só na transação da volta (0297). A
+  cabeça selada e da geração da paleta aceitam esse DELETE só na transação da volta (0306). A
   desativação exige a prova SQL de nenhuma escrita nativa: nenhuma linha canônica de família ou
   adulto com `native_intent`, toda linha importada igual ao livro e nenhuma linha do livro sumida
   (um trabalhador que apagou a cópia). A linha que sumiu por um apagamento legítimo (sujeito com
@@ -5412,19 +5412,22 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
   sucesso. `withCreationHistoryAuthority` agora roda os gatilhos adiados num comando próprio
   (`set constraints all immediate`), com o que sobra da janela, e confere a janela depois deles. O
   teste antigo não mudou; o novo (`creation-history-window`) falha sem a correção.
-- **Migrations.** Members `0296_creation_history_import` (gerada: os três livros, a pré-cópia com
+- **Migrations.** Members `0305_creation_history_import` (gerada: os três livros, a pré-cópia com
   a chave pelo plano, `digest_version` no livro das linhas, a proveniência com o padrão, os objetos
   da importação únicos por corte e, na fila da aula, a proveniência, o `ticket_hash` opcional e o
   CHECK de metadados aceitando o bilhete nulo; esse CHECK é validado na hora, numa tabela pequena:
   só as linhas da aula canônica de hoje) e
-  `0297_creation_history_import_guards` (custom: as doze constraints da proveniência NOT VALID, os
+  `0306_creation_history_import_guards` (custom: as doze constraints da proveniência NOT VALID, os
   gatilhos do corte aceitando `import_admission` e `import_commit`, a ativação ainda recusada, os
   livros só crescendo, a pré-cópia nascendo planejada, a volta junto com o controle, o bloco da
-  volta nas duas cercas e o CHECK e a FK da proveniência da fila da aula NOT VALID). Elas vão ser geradas de novo no fim, em cima da staging local da hora
-  (combinado com a coordenação, por causa da numeração da frente das trilhas).
+  volta nas duas cercas e o CHECK e a FK da proveniência da fila da aula NOT VALID). Foram geradas
+  de novo em cima da staging local com as trilhas (a 0304 é a última delas), pelo gerador oficial:
+  a 0305 saiu byte a byte igual à antiga 0296, e a 0306 tem o corpo exato da antiga 0297 (o rótulo
+  do bloco da volta nas cercas segue `-- 0297 creation_history_unfreeze`). Nenhuma migration das
+  trilhas mexe nas funções nem nas tabelas que elas tocam.
 - **O VALIDATE fica para um lote posterior.** O drizzle-kit roda as migrations pendentes numa
-  transação só: um VALIDATE junto da 0297 seguraria as travas dela durante a varredura. Depois da
-  0296 e da 0297 no ar, uma custom própria roda, para cada uma das seis tabelas
+  transação só: um VALIDATE junto da 0306 seguraria as travas dela durante a varredura. Depois da
+  0305 e da 0306 no ar, uma custom própria roda, para cada uma das seis tabelas
   (`learning_creations`, `learning_creation_inventory_floors`, `learning_studio_sealed_heads`,
   `learning_studio_sealed_objects`, `learning_pinta_causal_units`, `learning_pinta_causal_objects`):
   `ALTER TABLE "members"."<tabela>" VALIDATE CONSTRAINT "<tabela>_provenance_ck";` e
@@ -5442,7 +5445,7 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
     como retirar a cópia antiga.
   - As colunas novas mudam o `to_jsonb` das seis tabelas canônicas e da fila da aula, então o hash do inventário dos
     domínios (`subject-domain-inventory.ts`) muda para quem tem linha canônica. Uma prévia da
-    revisão da Jornada feita antes do deploy da 0296 é recusada na aplicação ("mudou desde a
+    revisão da Jornada feita antes do deploy da 0305 é recusada na aplicação ("mudou desde a
     prévia"); basta uma prévia nova depois do deploy. Escolhido documentar em vez de tirar as
     colunas do hash.
   - O caminho completo do repositório da aula com a fonte em `canonical` só roda com o registro de
@@ -5472,7 +5475,7 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
     numerado e o delta), com contagens e bytes iguais e o V1 igual byte a byte; a prova com um
     apagamento legítimo; um ADD COLUMN nas tabelas canônicas sem travar a volta; o abort e a volta
     apagando a cabeça selada, o piso com a paleta, o objeto selado, as unidades, as filas e a fila
-    da aula (as cercas da 0297);
+    da aula (as cercas da 0306);
   - a chave que falha sem parar a rodada, a retomada, a adoção no mesmo freeze e a volta;
   - o CLI de cada passo, com o abort, a volta recusada pela linha mudada, a prévia só com contagens
     e hashes e a volta forçada;

@@ -641,7 +641,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect(await cut.proof(actor)).toMatchObject({ importedRowsChanged: 0 })
 
       // Abort e volta: a cabeça selada, o piso com a geração da paleta, o objeto selado, as
-      // unidades e as filas do Pinta saem pelas cercas da 0297; o V1 fica igual.
+      // unidades e as filas do Pinta saem pelas cercas da 0306; o V1 fica igual.
       await cut.abort(actor, { run, cutId })
       const back = await cut.unfreeze(actor, { run })
       expect(back).toMatchObject({ state: 'recorded', abortedCuts: 1, forced: false })

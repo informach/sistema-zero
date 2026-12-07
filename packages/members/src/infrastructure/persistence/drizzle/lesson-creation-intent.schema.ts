@@ -123,7 +123,7 @@ export const lessonCreationIntents = members.table(
  * Virada, lote V4: a importação do histórico registra aqui os objetos do rascunho da aula
  * importado (`history_import`, com a admissão e sem bilhete: não há intenção nativa). Sem o
  * `ticket_hash`, a FK da intenção não vale para a linha importada (MATCH SIMPLE). O CHECK e a FK
- * da proveniência entram NOT VALID na custom 0297, como nas seis tabelas canônicas.
+ * da proveniência entram NOT VALID na custom 0306, como nas seis tabelas canônicas.
  */
 export const learningLessonCreationObjects = members.table(
   'learning_lesson_creation_objects',
