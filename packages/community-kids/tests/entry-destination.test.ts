@@ -6,7 +6,10 @@ const DEVICE = '55555555-5555-4555-8555-555555555555'
 const student = {
   kids: { kind: 'student' as const, sessionId: SESSION, deviceId: DEVICE, grantId: DEVICE },
 }
-const parent = { kids: { kind: 'parent' as const, sessionId: SESSION, authenticatedAt: 1 } }
+// A claim adulta antiga do Kids (`kids.parent`) saiu no corte da área dos pais (camada 3).
+const parent = {
+  kids: { kind: 'parent', sessionId: SESSION, authenticatedAt: 1 },
+} as unknown as Parameters<typeof entryRedirect>[0]
 
 describe('/login com sessão válida não pede a escolha de novo', () => {
   test('a criança vai para a área dela, ou para a aula interna do link', () => {

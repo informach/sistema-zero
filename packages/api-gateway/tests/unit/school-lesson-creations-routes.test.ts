@@ -76,7 +76,6 @@ describe('rascunhos da aula do tablet na borda (C1)', () => {
         badgeId: randomUUID(),
       },
       { kind: 'student', sessionId: randomUUID(), deviceId: randomUUID(), grantId: randomUUID() },
-      { kind: 'parent', sessionId: randomUUID(), authenticatedAt: 1 },
     ]
     for (const claim of claims)
       for (const tool of SCHOOL_LESSON_CREATION_TOOLS)
@@ -155,7 +154,6 @@ describe('a entrega do desenho do Pinta (C2b) e a galeria da aula (D3) do crach√
         badgeId: randomUUID(),
       },
       { kind: 'student', sessionId: randomUUID(), deviceId: randomUUID(), grantId: randomUUID() },
-      { kind: 'parent', sessionId: randomUUID(), authenticatedAt: 1 },
     ]
     for (const claim of claims)
       for (const kind of SCHOOL_LESSON_DELIVERY_KINDS)

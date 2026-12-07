@@ -9,11 +9,14 @@ import { sha256Hex } from '@sistemazero/core/security'
 import { and, asc, eq, inArray, type SQL, sql } from 'drizzle-orm'
 import type { AnyPgColumn, PgTable } from 'drizzle-orm/pg-core'
 import {
+  LearnerRemovalCreationsPendingError,
   LearnerRemovalPeerConflictError,
   LearnerRemovalPurposeUnavailableError,
 } from '../../../domain/account-removal/learner-removal-errors'
 import { DrizzleActivityAttemptObjectsRepository } from './activity-attempt-objects.repository'
 import { canonicalLearnerProfiles } from './canonical-learner-profile.schema'
+import { eraseCanonicalSubjectCreationsOn } from './creation-subject-erasure'
+import { learnerProfileErasureFences } from './creation-subject-erasure.schema'
 import type { Database } from './db'
 import { MEMBERS_LEARNER_COVERAGE } from './learner-removal-coverage'
 import { learnerRemovalPeerReceipts } from './learner-removal-peer.schema'
@@ -65,7 +68,7 @@ import {
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 type Budget = () => Promise<void>
 /** A versão da regra do que este par apaga. Mudou a lista, muda a versão. */
-export const MEMBERS_LEARNER_POLICY = 'members-learner-v3'
+export const MEMBERS_LEARNER_POLICY = 'members-learner-v4'
 
 type Step = { key: string; table: PgTable; where: (profileId: string) => SQL | undefined }
 const kids = (user: AnyPgColumn, audience: AnyPgColumn) => (p: string) =>
@@ -186,6 +189,9 @@ const MORE_DELETE_STEPS: { key: string; where: (p: string) => SQL }[] = [
   },
   { key: 'help_routes', where: (p) => sql`subject_kind='profile' and subject_id=${p}::uuid` },
   { key: 'help_requests', where: byProfile },
+  // O áudio fica em `creations/<perfil>/voice/`, que o apagamento das criações agenda (pasta
+  // inteira); na pasta estreita, a operação vai à revisão (`shared_creation_folder`).
+  { key: 'private_narrations', where: byProfile },
 ]
 
 const ACTIVE_PENSA = sql`('queued','running','waiting','failed')`
@@ -543,14 +549,42 @@ export class DrizzleLearnerRemovalPeerRepository {
           queued: Record<string, number> = {}
         let retained: Record<string, number> = { ambiguous_legacy_profile: 1 }
         if (!legacy) {
-          // A cerca: nenhum escritor grava mais para esta criança.
-          if (canonical && !canonical.deletedAt) {
+          // A cerca: nenhum escritor grava mais para esta criança. Com linha canônica, `deleted_at`;
+          // sem ela (só legado: a 0273 não aceita a linha sem criador nem origem da escola), a
+          // cerca própria do apagamento, sob as travas do perfil e da quota já tomadas.
+          if (canonical) {
+            if (!canonical.deletedAt) {
+              await budget()
+              await tx
+                .update(canonicalLearnerProfiles)
+                .set({ deletedAt: now })
+                .where(eq(canonicalLearnerProfiles.profileId, profileId))
+            }
+          } else {
             await budget()
             await tx
-              .update(canonicalLearnerProfiles)
-              .set({ deletedAt: now })
-              .where(eq(canonicalLearnerProfiles.profileId, profileId))
+              .insert(learnerProfileErasureFences)
+              .values({ profileId, operationId: command.operationId, fencedAt: now })
+              .onConflictDoNothing()
           }
+          // As criações (Estúdio, Pinta, Molda, entregas da aula, cópias da galeria), nos dois
+          // armazenamentos, com a retirada das pastas no R2 agendada. O que a função não pôde
+          // apagar agora (fonte das criações pausada, cópia sem pasta conhecida) desfaz tudo: o
+          // Auth tenta de novo, sem recibo.
+          const creations = await eraseCanonicalSubjectCreationsOn(
+            tx,
+            {
+              kind: 'learner_profile',
+              profileId,
+              creatorAccountSnapshotId: canonical?.creatorAccountSnapshotId ?? null,
+            },
+            budget,
+            { now, accountIds: [window.requestedBy] },
+          )
+          if (creations.pending.length) throw new LearnerRemovalCreationsPendingError()
+          for (const [table, value] of Object.entries(creations.deleted))
+            deleted[table] = value ?? 0
+          queued.creation_prefixes = creations.scheduled.prefixes.length
           const attempts = await eraseLearnerAttemptsOn(tx, profileId, budget, objects)
           Object.assign(deleted, attempts.deleted)
           Object.assign(queued, attempts.queued)
@@ -578,6 +612,10 @@ export class DrizzleLearnerRemovalPeerRepository {
             )
           }
           retained = await countRetained(tx, profileId, budget)
+          // A pasta `creations/<perfil>/` também é de um adulto: só as pastas das ferramentas Kids
+          // saem, e a voz e o resto da pasta ficam para a equipe conferir.
+          if (creations.scheduled.legacySweep === 'kids_tools_only')
+            retained.shared_creation_folder = 1
           // Os recados antigos (`teacher_threads`, mensagens em cascata) têm gatilho: fora do modo
           // `legacy` da fonte de conversas, só o caminho qualificado da exclusão adulta apaga. Aqui
           // eles ficam retidos e a operação vai à revisão, em vez de falhar para sempre.

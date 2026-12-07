@@ -13,7 +13,6 @@ import { createCertificateRoutes } from './routes/certificate'
 import { createCreationCleanupWorkerRoutes } from './routes/creation-cleanup'
 import { createCreationsRoutes } from './routes/creations'
 import { createCurrentOwnedLessonAccess } from './routes/current-owned-lesson-creations'
-import { createFamilyPlanRoutes } from './routes/family-plans'
 import { createHelpdeskRoutes } from './routes/helpdesk'
 import { createHubRoutes } from './routes/hub'
 import { createLearnerProfileRoutes } from './routes/learner-profile'
@@ -54,7 +53,6 @@ import {
   type MembersAudience,
 } from './server/clients'
 import { createFamilyPlanAccountReads } from './server/family-plan-reads'
-import { createFamilyPlanReads } from './server/family-plans'
 import { createGatewayModule } from './server/gateway'
 import { createMediaModule } from './server/media'
 import { createSchoolTabletModule } from './server/school-tablet'
@@ -117,12 +115,10 @@ export function createShell(cfg: ShellConfig) {
   const profiles = createProfilesClient(gateway)
   const hub = createHubClient(gateway, { audience: cfg.audience })
   const media = createMediaModule({ session, gateway })
-  // A Conta e a tela Planos (lote 15): os planos da conta pelo funil e as leituras diretas (o plano
-  // da família, as ofertas do plano pelo código e a da Comunidade Kids) para as páginas do Kids.
-  const familyPlans = {
-    ...createFamilyPlanReads({ session, gateway, auth, audience: cfg.audience }),
-    ...createFamilyPlanAccountReads({ gateway }),
-  }
+  // As leituras diretas do plano da família (o plano, as ofertas do plano pelo código e a da
+  // Comunidade Kids). A troca de plano pela sessão do responsável no Kids saiu (corte da área dos
+  // pais, camada 3).
+  const familyPlans = createFamilyPlanAccountReads({ gateway })
   const currentOwnedLesson = createCurrentOwnedLessonAccess({ session, gateway })
   const routes = {
     learnerProfile: createLearnerProfileRoutes(session, gateway.gatewayFetch, gateway),
@@ -147,7 +143,6 @@ export function createShell(cfg: ShellConfig) {
           }
         : {}),
     }),
-    ...createFamilyPlanRoutes({ session, gateway, auth, audience: cfg.audience }),
     ...createAdultProfileRoutes({ session, gateway }),
     ...createLiveRoutes({ session, gateway }),
     ...createStudyAccessRoutes({ session, gateway, study }),

@@ -113,10 +113,8 @@ describe('a política da sessão do crachá (E5)', () => {
         path,
         ok: false,
       })
-    // E o aluno da família e o responsável não alcançam as rotas do crachá.
-    const parent: KidsSessionClaim = { kind: 'parent', sessionId: randomUUID(), authenticatedAt: 1 }
-    for (const claim of [student, parent])
-      expect(kidsMayAccess(claim, base, 'GET', subject)).toBe(false)
+    // E o aluno da família não alcança as rotas do crachá.
+    expect(kidsMayAccess(student, base, 'GET', subject)).toBe(false)
   })
 })
 

@@ -67,7 +67,7 @@ describe('o /pensa e a sessão de suporte', () => {
       act: { sub: 'equipe-1', mode: 'write' },
     })
     expect((await clientProps()).supportReadOnly).toBe(false)
-    getSession.mockResolvedValue({ id: 'perfil-1', kids: { kind: 'parent' } })
+    getSession.mockResolvedValue({ id: 'perfil-1', kids: { kind: 'student' } })
     expect((await clientProps()).supportReadOnly).toBe(false)
   })
 })

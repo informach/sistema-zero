@@ -90,7 +90,7 @@ Foi isso que travou a F2b, que apagaria as tentativas da criança na exclusão.
 |---|---|---|---|
 | 1 ✅ | Contratos: pedido, confirmação, propósito, pedido e recibo dos pares, finalização com a lista de pares ligados | core `account-removal/learner-*.ts` | nenhum |
 | 2 ✅ | Operação no Auth: confirmar (principal, login recente, `manage_consents`), cancelar em 7 dias, bloquear o perfil, revogar sessões, ler o propósito | Auth | migration nova |
-| 3 ✅ (criações retidas; oficinas ao vivo apagadas desde a política v2) | Par do members: cerca `deleted_at`, tentativas (F2b) com `retireOwner`, fatos de lição `learner_profile`, criações (fila canônica), gamificação, live, recibo | members | migration nova (recibos) |
+| 3 ✅ (oficinas ao vivo desde a política v2; criações e narrações apagadas desde a v4) | Par do members: cerca `deleted_at`, tentativas (F2b) com `retireOwner`, fatos de lição `learner_profile`, criações (fila canônica), gamificação, live, recibo | members | migration nova (recibos) |
 | 4 ✅ | Trabalhador e finalização no Auth, com os pares ligados por variável | Auth | — |
 | 5 ✅ | Tela no Família: excluir definitivamente, o aviso dos 7 dias, cancelar, o estado | Família, member-shell, gateway | — |
 | 6 ✅ | Par do hub: posts, jogos publicados (com os comentários de outros neles), comentários, reações, leituras, recursos, mural da escola, anexos (prefixo `hub/<perfil>/` numa fila que o member-shell apaga); denúncias e decisões de moderação guardadas sem apagar e contadas em `held` | hub, member-shell, gateway | migration nova (recibos e fila) |
@@ -119,9 +119,11 @@ Foi isso que travou a F2b, que apagaria as tentativas da criança na exclusão.
     helpdesk e arquipelago). Sem algum deles, o Auth não sobe;
   - `AUTH_BASE_URL` e `AUTH_INTERNAL_TOKEN` no hub, no helpdesk e no arquipelago-api;
   - as migrations aplicadas.
-  - A finalização SÓ apaga o perfil quando nada ficou retido. Hoje as criações e as narrações do
-    Pensa ficam retidas, e a operação vai à revisão. Logo, ligar agora bloqueia e apaga o resto,
-    mas o perfil de quem tem criações fica arquivado esperando a equipe.
+  - A finalização SÓ apaga o perfil quando nada ficou retido. As criações e as narrações saem
+    desde a política `members-learner-v4` (função da virada, members 0289/0290). Ainda vão à
+    revisão: o Pensa canônico (sem escritor hoje), os recados antigos fora do modo `legacy` e a
+    pasta de criações compartilhada com um adulto (`shared_creation_folder`).
+  - Com a fonte das criações pausada, o par Members responde 503 sem recibo até ela voltar.
 - **Revisão independente (06/12/2026, noite):** corrigidos
   - o par Members, que deixava recados, conversas, ajuda, tempo de uso, controles e mais para trás
     sem declarar. Agora cada tabela do members com coluna de pessoa está classificada em
@@ -134,5 +136,7 @@ Foi isso que travou a F2b, que apagaria as tentativas da criança na exclusão.
     fica e as filas de arquivos guardam o `author_id` depois de entregues. Os anexos de OUTRAS
     pessoas nos jogos da criança passaram a sair também do R2 (fila por chave exata, hub 0040).
 - **Faltam:**
-  - criações (função da frente Escola);
+  - os escritores V1 das criações conferirem a cerca por perfil (`learner_profile_erasure_fences`):
+    hoje o construtor recusa o perfil cercado, mas os outros escritores V1 não leem essa cerca. É
+    um lote próprio da frente Escola;
   - lotes retomáveis para a criança com muitos dados.

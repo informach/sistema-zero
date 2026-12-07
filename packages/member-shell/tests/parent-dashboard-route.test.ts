@@ -13,7 +13,7 @@ const parent: SessionUser = {
   lastName: 'Teste',
   role: 'customer',
   status: 'active',
-  kids: { kind: 'parent', sessionId, authenticatedAt: 1800000000 },
+  regularSessionId: sessionId,
 }
 const view = { ...parentDashboardFixture(profileId), limits: { skills: true, topics: false } }
 const req = (query = '') =>

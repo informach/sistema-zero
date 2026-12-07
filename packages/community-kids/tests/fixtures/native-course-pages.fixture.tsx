@@ -87,7 +87,6 @@ mock.module('@/server/session', () => ({
     id: 'operador-visual',
     firstName: 'Equipe',
     role: 'admin',
-    kids: { kind: 'parent' },
   }),
 }))
 mock.module('@/server/shell', () => ({

@@ -93,9 +93,8 @@ describe('BFF do Preciso de ajuda do Pinta', () => {
     ])
   })
 
-  test('recusa pais, conta inativa, perfil sem conta responsável e suporte em modo leitura', async () => {
+  test('recusa conta inativa, perfil sem conta responsável e suporte em modo leitura', async () => {
     const refused: [User, number][] = [
-      [{ ...student, kids: { kind: 'parent', sessionId, authenticatedAt: 1_700_000_000 } }, 403],
       [{ ...student, status: 'inactive' }, 403],
       [{ ...student, activeProfile: undefined }, 403],
       // Perfil sem a conta responsável: o ator não fecha e nada é chamado.

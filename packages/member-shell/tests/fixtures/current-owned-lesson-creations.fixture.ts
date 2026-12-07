@@ -851,16 +851,17 @@ test('captured user and original cancellation do not follow a mutable options ob
   expect(f.calls).toHaveLength(1)
 })
 
-test('support, Kids parent and profile contexts never become own regular lesson access', async () => {
+test('support, Kids and profile contexts never become own regular lesson access', async () => {
   const mutations: ((user: SessionUser) => void)[] = [
     (user) => {
       user.act = { sub: randomUUID(), mode: 'write' }
     },
     (user) => {
       user.kids = {
-        kind: 'parent',
+        kind: 'student',
         sessionId: randomUUID(),
-        authenticatedAt: Math.floor(BASE / 1000),
+        deviceId: randomUUID(),
+        grantId: randomUUID(),
       }
     },
     (user) => {

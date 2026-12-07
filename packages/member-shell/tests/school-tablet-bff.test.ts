@@ -486,12 +486,12 @@ describe('a sessão do crachá fora do tablet', () => {
       institutionId: ESCOLA,
       badgeId: CRACHA,
     }
-    const parent = { kind: 'parent' as const, sessionId: SESSAO, authenticatedAt: 1 }
-    expect(kidsMayUseBff(parent, '/api/escola/atividades', 'GET', PERFIL)).toBe(true)
+    const child = { kind: 'student' as const, sessionId: SESSAO, deviceId: TABLET, grantId: CRACHA }
+    expect(kidsMayUseBff(child, '/api/escola/atividades', 'GET', PERFIL)).toBe(true)
     expect(kidsMayUseBff(school, '/api/escola/sair', 'POST', PERFIL)).toBe(true)
     // O resto do app continua com as regras de antes.
-    expect(kidsMayUseBff(parent, '/api/members/lessons/x', 'GET', PERFIL)).toBe(true)
-    expect(kidsMayUseBff(parent, '/api/hub/spaces', 'GET', PERFIL)).toBe(false)
+    expect(kidsMayUseBff(child, '/api/members/lessons/x', 'GET', PERFIL)).toBe(true)
+    expect(kidsMayUseBff(child, '/api/parents/x', 'GET', PERFIL)).toBe(false)
   })
 })
 

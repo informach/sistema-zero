@@ -16,6 +16,6 @@ export function learnerIdentity(
     if (session.activeProfile || session.kids) return null
     return { learnerId: session.id, accountId: session.id, audience }
   }
-  if (!session.activeProfile || session.kids?.kind === 'parent') return null
+  if (!session.activeProfile) return null
   return { learnerId: session.id, accountId: session.activeProfile.accountId, audience }
 }

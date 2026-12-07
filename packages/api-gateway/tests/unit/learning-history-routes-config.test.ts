@@ -44,9 +44,6 @@ test('histórico de aulas (P1-02): só a administração lê e decide, com audit
 test('histórico de aulas: nem responsável nem aluno alcançam pela sessão do Kids', () => {
   const sessionId = crypto.randomUUID()
   for (const path of [`${base}/coverage`, `${base}/decisions`]) {
-    expect(kidsMayAccess({ kind: 'parent', sessionId, authenticatedAt: 1 }, path, 'GET', ID)).toBe(
-      false,
-    )
     expect(
       kidsMayAccess(
         { kind: 'student', sessionId, deviceId: crypto.randomUUID(), grantId: crypto.randomUUID() },

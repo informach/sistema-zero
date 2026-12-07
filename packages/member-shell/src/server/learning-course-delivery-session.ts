@@ -1,8 +1,5 @@
 import type { InstitutionLinkClaim } from '@sistemazero/core/institutions'
-import {
-  type LearningCourseDeliveryActor,
-  LearningCourseDeliveryActorSchema,
-} from '@sistemazero/core/learning-identity'
+import type { LearningCourseDeliveryActor } from '@sistemazero/core/learning-identity'
 import type { SessionApp } from '@sistemazero/core/security'
 import { learningDeliveryActor } from '../lib/learning-delivery-actor'
 import { SessionUnavailableError } from '../lib/session-errors'
@@ -12,14 +9,7 @@ import type { SessionModule } from './session'
 
 function actorOf(user: SessionUser): LearningCourseDeliveryActor | null {
   if (user.act || user.status !== 'active') return null
-  if (user.kids?.kind !== 'parent') return learningDeliveryActor(user)
-  const parsed = LearningCourseDeliveryActorSchema.safeParse({
-    kind: 'parent_account',
-    accountId: user.id,
-    parentSessionId: user.kids.sessionId,
-    sessionExpiresAt: user.sessionExpiresAt,
-  })
-  return parsed.success && !user.activeProfile ? parsed.data : null
+  return learningDeliveryActor(user)
 }
 /**
  * Revisão da A4: o app e os vínculos (claim `inst`) do token verificado. O registro do download de

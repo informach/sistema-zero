@@ -26,7 +26,6 @@ import { SessionStepUpService } from '../../src/application/session/session-step
 import { StudyAccessService } from '../../src/application/study-access/study-access.service'
 import { AuthTokenService } from '../../src/application/tokens/auth-token.service'
 import type { AccessTokenClaims } from '../../src/domain/ports/token-issuer.port'
-import { newParentKidsSession } from '../../src/domain/study-access/policy'
 import { UserAggregate } from '../../src/domain/user/user.aggregate'
 import { Email } from '../../src/domain/value-objects/email'
 import { DrizzleAccessIdentityRepository } from '../../src/infrastructure/persistence/drizzle/access-identity.repository'
@@ -69,8 +68,9 @@ import { FakeMessagingClient, fakeHasher, silentLogger } from '../fakes/in-memor
 import { hs256Signing, TEST_AUDIENCE, TEST_ISSUER } from '../helpers'
 
 /**
- * Prova SQL dos DOIS portadores da sessão do responsável: a família adulta do Kids (regra de
- * sempre) e a sessão regular própria do adulto. Banco descartável próprio, migrations
+ * Prova SQL do portador da sessão do responsável: a sessão regular própria do adulto (a sessão
+ * adulta do Kids saiu no corte da área dos pais, camada 3, e a família que sobrou dela não porta
+ * mais nada). Banco descartável próprio, migrations
  * oficiais, repositórios e serviços de produção. A guarda continua em `profile_guardians`:
  * o portador só prova quem age e quando se autenticou.
  */
@@ -284,20 +284,6 @@ describe.skipIf(!configuredUrl)('sessão do responsável: dois portadores no Pos
     return { sid: claims.sid, claims, tokens }
   }
 
-  /**
-   * Sessão adulta ANTIGA do Kids (claim `kids.parent`, 12 h). O login não a emite mais desde o
-   * corte da área dos pais; as famílias que sobraram ainda passam pela mesma conferência.
-   */
-  async function kidsParentSession(person: { email: string }) {
-    const s = stack(),
-      user = await s.people.findByEmail(person.email)
-    if (!user) throw new Error('Responsável ausente.')
-    const tokens = await s.tokens.issueForUser(user, newParentKidsSession())
-    const claims = await verified(tokens.accessToken)
-    if (claims.kids?.kind !== 'parent') throw new Error('Sessão Kids do responsável ausente.')
-    return { sid: claims.kids.sessionId, claims, tokens }
-  }
-
   async function familyRow(sid: string) {
     const [row] = await current()
       .db.select()
@@ -394,15 +380,13 @@ describe.skipIf(!configuredUrl)('sessão do responsável: dois portadores no Pos
     }
   }
 
-  // ── 1. Regular com guarda = Kids com guarda ──────────────────────────────────────────
-  test('sessão regular própria com guarda confirmada vale como a sessão adulta do Kids em toda leitura de autoridade', async () => {
+  // ── 1. Regular com guarda ────────────────────────────────────────────────────────────
+  test('sessão regular própria com guarda confirmada passa em toda leitura de autoridade', async () => {
     const parent = await adult()
     const home = await household(parent.id)
     const regular = await regularSession(parent)
-    const kids = await kidsParentSession(parent)
 
     const viaRegular = await authority(parent.id, regular.sid, home)
-    const viaKids = await authority(parent.id, kids.sid, home)
     expect(viaRegular).toMatchObject({
       session: true,
       ownParentSession: true,
@@ -410,43 +394,38 @@ describe.skipIf(!configuredUrl)('sessão do responsável: dois portadores no Pos
       family: true,
       access: [true, true, true, true],
     })
-    // Mesmas decisões e as MESMAS versões de autorização: a guarda não depende do portador.
-    expect(viaRegular).toEqual(viaKids)
     expect(viaRegular.guardianVersions.every((version) => version !== null)).toBe(true)
     expect(viaRegular.familyVersion).not.toBeNull()
 
-    // `mediate` segue fora do adulto nos dois portadores.
+    // `mediate` segue fora do adulto.
     const identity = new DrizzleAccessIdentityRepository(
       current().db,
       new DrizzleStudyAccessRepository(current().db),
     )
-    for (const sid of [regular.sid, kids.sid])
-      expect(
-        (
-          await identity.scope(
-            { actor: adultActor(parent.id, sid), profileId: home.profileId, action: 'mediate' },
-            new Date(),
-          )
-        ).actorAllowed,
-      ).toBe(false)
+    expect(
+      (
+        await identity.scope(
+          {
+            actor: adultActor(parent.id, regular.sid),
+            profileId: home.profileId,
+            action: 'mediate',
+          },
+          new Date(),
+        )
+      ).actorAllowed,
+    ).toBe(false)
 
-    // Diretório por guarda e famílias: mesmo conteúdo pelos dois portadores.
+    // Diretório por guarda e famílias.
     const s = stack()
-    const lists = []
-    for (const sid of [regular.sid, kids.sid]) {
-      const resolved = await s.guardians.resolveParentSession(parent.id, sid)
-      expect(resolved.recentAuthentication).toBe(true)
-      const guarded = await s.guardians.listGuardedProfiles(resolved.actor)
-      const families = await s.guardians.listFamilies(resolved.actor)
-      expect(guarded.profiles.map((profile) => profile.profileId)).toEqual([home.profileId])
-      expect(families.families.map((family) => family.id)).toEqual([home.familyId])
-      lists.push({ guarded: guarded.profiles, families: families.families })
-    }
-    expect(lists[0]).toEqual(lists[1])
+    const resolved = await s.guardians.resolveParentSession(parent.id, regular.sid)
+    expect(resolved.recentAuthentication).toBe(true)
+    const guarded = await s.guardians.listGuardedProfiles(resolved.actor)
+    const families = await s.guardians.listFamilies(resolved.actor)
+    expect(guarded.profiles.map((profile) => profile.profileId)).toEqual([home.profileId])
+    expect(families.families.map((family) => family.id)).toEqual([home.familyId])
 
-    // Gestão dos aparelhos (estudo): lista e cria com o token regular, como com o Kids.
+    // Gestão dos aparelhos (estudo): lista e cria com o token regular.
     expect(await s.study.list(regular.claims, home.profileId)).toEqual({ grants: [] })
-    expect(await s.study.list(kids.claims, home.profileId)).toEqual({ grants: [] })
     const created = await s.study.create(regular.claims, codeCommand(home.profileId))
     expect(created).toHaveProperty('code')
     const [code] = await current()
@@ -456,7 +435,7 @@ describe.skipIf(!configuredUrl)('sessão do responsável: dois portadores no Pos
     expect(code?.accountUserId).toBe(parent.id)
   })
 
-  test('acompanhante com permissão restrita enxerga só o que a guarda dá, igual nos dois portadores', async () => {
+  test('acompanhante com permissão restrita enxerga só o que a guarda dá', async () => {
     const principal = await adult()
     const home = await household(principal.id)
     const companion = await adult()
@@ -492,9 +471,7 @@ describe.skipIf(!configuredUrl)('sessão do responsável: dois portadores no Pos
       companionActor.recentAuthentication,
     )
 
-    const companionKids = await kidsParentSession(companion)
     const viaRegular = await authority(companion.id, companionRegular.sid, home)
-    expect(viaRegular).toEqual(await authority(companion.id, companionKids.sid, home))
     // Só `read_progress`: lê e exporta; não comunica, não organiza, não gere a família.
     expect(viaRegular.guardian).toEqual([true, false, false, false])
     expect(viaRegular.access).toEqual([true, true, false, false])
@@ -530,7 +507,6 @@ describe.skipIf(!configuredUrl)('sessão do responsável: dois portadores no Pos
     ]
     for (const { stranger, targets } of cases) {
       const regular = await regularSession(stranger)
-      const kids = await kidsParentSession(stranger)
       // A sessão é válida e recém-autenticada; o que falta é a GUARDA.
       const resolved = await s.guardians.resolveParentSession(stranger.id, regular.sid)
       expect(resolved.recentAuthentication).toBe(true)
@@ -538,20 +514,17 @@ describe.skipIf(!configuredUrl)('sessão do responsável: dois portadores no Pos
       expect((await s.guardians.listFamilies(resolved.actor)).families).toEqual([])
 
       for (const target of targets) {
-        for (const sid of [regular.sid, kids.sid])
-          expect(await authority(stranger.id, sid, target)).toMatchObject({
-            ...NOTHING,
-            session: true,
-            ownParentSession: true,
-          })
-        for (const claims of [regular.claims, kids.claims]) {
-          expect(await rejectionOf(() => s.study.list(claims, target.profileId))).toMatchObject({
-            code: 'STUDY_ACCESS_REQUIRED',
-          })
-          expect(
-            await rejectionOf(() => s.study.create(claims, codeCommand(target.profileId))),
-          ).toMatchObject({ code: 'STUDY_ACCESS_REQUIRED' })
-        }
+        expect(await authority(stranger.id, regular.sid, target)).toMatchObject({
+          ...NOTHING,
+          session: true,
+          ownParentSession: true,
+        })
+        expect(
+          await rejectionOf(() => s.study.list(regular.claims, target.profileId)),
+        ).toMatchObject({ code: 'STUDY_ACCESS_REQUIRED' })
+        expect(
+          await rejectionOf(() => s.study.create(regular.claims, codeCommand(target.profileId))),
+        ).toMatchObject({ code: 'STUDY_ACCESS_REQUIRED' })
         const command = await invitationCommand(target.profileId)
         expect(
           await rejectionOf(() => s.invitations.issue(resolved.actor, command, true)),
@@ -711,30 +684,29 @@ describe.skipIf(!configuredUrl)('sessão do responsável: dois portadores no Pos
     const other = await adult()
     await refused('SID de outra conta', control.sid, other.id)
 
-    // Sessão Kids do responsável com hora no futuro ou família que não é a da claim.
-    const kids = await kidsParentSession(parent)
-    const borrowedSid = randomUUID()
-    await db.insert(refreshTokenFamilies).values({
-      id: borrowedSid,
-      userId: parent.id,
-      kidsContext: { kind: 'parent', sessionId: kids.sid, authenticatedAt: 1_796_000_000 },
-      expiresAt: new Date(Date.now() + 60 * MINUTE),
+    // Família que sobrou da sessão adulta antiga do Kids (claim `kids.parent`, gravada antes do
+    // corte da área dos pais): viva e presa ao próprio id, mesmo assim não porta o responsável.
+    const oldKids = await regularSession(parent)
+    const oldKidsContext = JSON.stringify({
+      kind: 'parent',
+      sessionId: oldKids.sid,
+      authenticatedAt: Math.floor(Date.now() / 1000),
     })
-    await refused('claim Kids de outra família', borrowedSid)
+    await current()
+      .sql`update auth.refresh_token_families set kids_context = ${oldKidsContext}::jsonb, authenticated_at = null where id = ${oldKids.sid}`
+    await refused('família da sessão adulta antiga do Kids', oldKids.sid)
 
-    // Conta com recibo de exclusão: nenhum portador (regular ou Kids) continua valendo.
+    // Conta com recibo de exclusão: o portador deixa de valer.
     await db.insert(userDeletionReceipts).values({ userId: parent.id, profileIds: [] })
     await refused('conta com recibo de exclusão (regular)', control.sid)
-    await refused('conta com recibo de exclusão (Kids)', kids.sid)
     await db.delete(userDeletionReceipts).where(eq(userDeletionReceipts.userId, parent.id))
     expect((await authority(parent.id, control.sid, home)).session).toBe(true)
 
     // Conta bloqueada: idem.
     await db.update(users).set({ status: 'blocked' }).where(eq(users.id, parent.id))
     await refused('conta bloqueada (regular)', control.sid)
-    await refused('conta bloqueada (Kids)', kids.sid)
     await db.update(users).set({ status: 'active' }).where(eq(users.id, parent.id))
-    expect((await authority(parent.id, kids.sid, home)).session).toBe(true)
+    expect((await authority(parent.id, control.sid, home)).session).toBe(true)
   })
 
   // ── 4. Login recente e confirmação de identidade ─────────────────────────────────────
@@ -1006,7 +978,7 @@ describe.skipIf(!configuredUrl)('sessão do responsável: dois portadores no Pos
     expect(cooled.messaging.sent).toEqual([])
   })
 
-  test('confirmação só existe na sessão regular própria: suporte, perfil, Kids, desktop e sessão encerrada são recusados e nada é gravado', async () => {
+  test('confirmação só existe na sessão regular própria: suporte, perfil, desktop e sessão encerrada são recusados e nada é gravado', async () => {
     const parent = await adult()
     const home = await household(parent.id)
     const operator = await adult({ role: 'superadmin' })
@@ -1017,7 +989,6 @@ describe.skipIf(!configuredUrl)('sessão do responsável: dois portadores no Pos
     const familyOf = async (refreshToken: string) =>
       (await s.refreshRepo.findByHash(sha256Hex(refreshToken)))?.familyId ?? ''
 
-    const kids = await kidsParentSession(parent)
     const support = await s.tokens.issueForUser(account, {
       impersonation: { actorId: operator.id, act: { sub: operator.id, mode: 'write' } },
     })
@@ -1032,7 +1003,6 @@ describe.skipIf(!configuredUrl)('sessão do responsável: dois portadores no Pos
       desktop: { app: 'marketing', deviceId: randomUUID(), sessionId: randomUUID() },
     }
     const foreign: [string, AccessTokenClaims][] = [
-      ['Kids do responsável', kids.claims],
       ['suporte', await verified(support.accessToken)],
       ['perfil', await verified(profile.accessToken)],
       ['desktop', desktopClaims],
@@ -1059,7 +1029,6 @@ describe.skipIf(!configuredUrl)('sessão do responsável: dois portadores no Pos
     await s.refreshRepo.revokeFamily(closed.sid)
     const other = await adult()
     const refusedFamilies: [string, string, string][] = [
-      ['Kids do responsável', parent.id, kids.sid],
       ['suporte', parent.id, await familyOf(support.refreshToken)],
       ['perfil', parent.id, await familyOf(profile.refreshToken)],
       ['revogada', parent.id, closed.sid],
@@ -1076,11 +1045,7 @@ describe.skipIf(!configuredUrl)('sessão do responsável: dois portadores no Pos
         current: false,
       })
     }
-    for (const sid of [
-      kids.sid,
-      await familyOf(support.refreshToken),
-      await familyOf(profile.refreshToken),
-    ])
+    for (const sid of [await familyOf(support.refreshToken), await familyOf(profile.refreshToken)])
       expect((await familyRow(sid)).authenticatedAt).toBeNull()
 
     // Sessão regular revogada: a prova certa não basta (o token ainda verifica a assinatura).
@@ -1140,13 +1105,6 @@ describe.skipIf(!configuredUrl)('sessão do responsável: dois portadores no Pos
     expect((await familyRow(registeredClaims.sid ?? '')).authenticatedAt).not.toBeNull()
     expect(registeredClaims.authTime).toBeNumber()
 
-    // Kids do responsável: a hora continua na claim; a coluna fica NULL e não há `auth_time`.
-    const kids = await kidsParentSession(person)
-    expect((await familyRow(kids.sid)).authenticatedAt).toBeNull()
-    expect(kids.claims.authTime).toBeUndefined()
-    expect(kids.claims.sid).toBeUndefined()
-    expect(decodeJwt(kids.tokens.accessToken).auth_time).toBeUndefined()
-
     // Família regular aberta sem autenticação (ex.: saída de perfil, troca de sessão): NULL.
     const account = (await s.people.findById(person.id)) as UserAggregate
     const unauthenticated = await s.tokens.issueForUser(account)
@@ -1179,29 +1137,6 @@ describe.skipIf(!configuredUrl)('sessão do responsável: dois portadores no Pos
     const rotatedUnknown = await s.refresh.execute({ refreshToken: unauthenticated.refreshToken })
     expect((await verified(rotatedUnknown.accessToken)).authTime).toBeUndefined()
     expect((await familyRow(unauthenticatedClaims.sid ?? '')).authenticatedAt).toBeNull()
-    // Rotação do Kids: claim e prazo intactos, sem `auth_time`.
-    const rotatedKids = await s.refresh.execute({ refreshToken: kids.tokens.refreshToken })
-    const rotatedKidsClaims = await verified(rotatedKids.accessToken)
-    expect(rotatedKidsClaims.kids).toEqual(kids.claims.kids)
-    expect(rotatedKidsClaims.authTime).toBeUndefined()
-
-    // A claim Kids só é sustentada pela família Kids: um SID regular nunca a valida.
-    expect(
-      await s.studies.validateSession(
-        {
-          kind: 'parent',
-          sessionId: byPassword.sid,
-          authenticatedAt: byPassword.claims.authTime ?? 1,
-        },
-        person.id,
-        null,
-        new Date(),
-      ),
-    ).toBe(false)
-    if (kids.claims.kids?.kind !== 'parent') throw new Error('Claim Kids ausente.')
-    expect(await s.studies.validateSession(kids.claims.kids, person.id, null, new Date())).toBe(
-      true,
-    )
   })
 
   // ── 6. As rotas reais com os headers do Gateway ──────────────────────────────────────
@@ -1209,7 +1144,6 @@ describe.skipIf(!configuredUrl)('sessão do responsável: dois portadores no Pos
     const parent = await adult()
     const home = await household(parent.id)
     const session = await regularSession(parent)
-    const kids = await kidsParentSession(parent)
     const s = stack()
     const logger = silentLogger
     const app = new Elysia()
@@ -1246,11 +1180,11 @@ describe.skipIf(!configuredUrl)('sessão do responsável: dois portadores no Pos
       [REGULAR_SESSION_HEADER]: session.sid,
       ...(authTime ? { [REGULAR_SESSION_AUTH_TIME_HEADER]: String(authTime) } : {}),
     })
-    const kidsHeaders = {
-      ...base,
+    // Headers da sessão adulta antiga do Kids (o Gateway não os injeta mais).
+    const oldKidsHeaders = {
       [KIDS_IDENTITY_HEADERS.context]: 'parent',
       [KIDS_IDENTITY_HEADERS.authTime]: String(Math.floor(Date.now() / 1000)),
-      [KIDS_IDENTITY_HEADERS.sessionId]: kids.sid,
+      [KIDS_IDENTITY_HEADERS.sessionId]: randomUUID(),
     }
     const guarded = (headers: Record<string, string>) =>
       app.handle(new Request('http://auth/auth/parents/guarded-profiles', { headers }))
@@ -1263,16 +1197,15 @@ describe.skipIf(!configuredUrl)('sessão do responsável: dois portadores no Pos
         }),
       )
 
-    // Os dois portadores leem o mesmo diretório.
     const viaRegular = await guarded(regularHeaders(session.claims.authTime))
-    const viaKids = await guarded(kidsHeaders)
     expect(viaRegular.status).toBe(200)
     expect(viaRegular.headers.get('cache-control')).toBe('private, no-store')
-    expect(await viaRegular.json()).toEqual(await viaKids.json())
 
-    // Nunca os dois juntos, nunca perfil/suporte/desktop, nunca sem a origem interna.
+    // Nunca com contexto Kids (inclusive o `parent` antigo, sozinho ou com o SID), perfil,
+    // suporte ou desktop, nunca sem a origem interna.
     for (const headers of [
-      { ...regularHeaders(), ...kidsHeaders },
+      { ...base, ...oldKidsHeaders },
+      { ...regularHeaders(), ...oldKidsHeaders },
       { ...regularHeaders(), [KIDS_IDENTITY_HEADERS.context]: 'student' },
       { ...regularHeaders(), 'x-auth-account-id': parent.id },
       { ...regularHeaders(), 'x-auth-impersonator-id': randomUUID() },
@@ -1317,9 +1250,6 @@ describe.skipIf(!configuredUrl)('sessão do responsável: dois portadores no Pos
       { code: '1' },
     ])
       expect((await stepUp(invalid, bearer)).status).toBe(400)
-    const kidsStepUp = await stepUp({ password: PASSWORD }, `Bearer ${kids.tokens.accessToken}`)
-    expect(kidsStepUp.status).toBe(403)
-    expect(await kidsStepUp.json()).toMatchObject({ error: { code: 'STEP_UP_SESSION_REQUIRED' } })
     // Campo desconhecido (ex.: e-mail de outra conta) é descartado: a conta é a do Bearer.
     const wrong = await stepUp({ password: 'senha-errada', email: other.email }, bearer)
     expect(wrong.status).toBe(401)

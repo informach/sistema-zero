@@ -451,7 +451,6 @@ describe('Instituições no gateway', () => {
     )
   })
   test('sem telas de instituição: a inscrição pelo código (lote 14) fica fora do Kids', () => {
-    const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
     const aluno: KidsSessionClaim = {
       kind: 'student',
       sessionId: crypto.randomUUID(),
@@ -479,7 +478,6 @@ describe('Instituições no gateway', () => {
       ['POST', '/auth/internal/profiles/ownership'],
       ['GET', `${inscricoes}x`],
     ] as const) {
-      expect(kidsMayAccess(responsavel, caminho, metodo, 'pai')).toBe(false)
       expect(kidsMayAccess(aluno, caminho, metodo, 'crianca')).toBe(false)
     }
   })
@@ -523,7 +521,6 @@ describe('Instituições no gateway', () => {
     }
   })
   test('sem telas de instituição: a cortesia (lote 16) e o espaço da instituição ficam fora do Kids', () => {
-    const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
     const aluno: KidsSessionClaim = {
       kind: 'student',
       sessionId: crypto.randomUUID(),
@@ -543,11 +540,6 @@ describe('Instituições no gateway', () => {
       ['POST', `${base}/${ID}/courtesy/recount`],
       ['POST', '/members/internal/families/code-plan-payers'],
     ] as const) {
-      expect({ metodo, caminho, pai: kidsMayAccess(responsavel, caminho, metodo, 'pai') }).toEqual({
-        metodo,
-        caminho,
-        pai: false,
-      })
       expect(kidsMayAccess(aluno, caminho, metodo, 'crianca')).toBe(false)
     }
   })
@@ -667,7 +659,6 @@ describe('Instituições no gateway', () => {
   })
 
   test('sem telas de instituição: o mural (lote 17) fica fora do Kids; a criança não modera nem sincroniza', () => {
-    const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
     const aluno: KidsSessionClaim = {
       kind: 'student',
       sessionId: crypto.randomUUID(),
@@ -691,11 +682,6 @@ describe('Instituições no gateway', () => {
       ['POST', `/hub//institution/${ID}/threads/${INSCRICAO}/hide`],
       ['POST', `/hub/%69nstitution/${ID}/threads/${INSCRICAO}/hide`],
     ] as const) {
-      expect({ metodo, caminho, pai: kidsMayAccess(responsavel, caminho, metodo, 'pai') }).toEqual({
-        metodo,
-        caminho,
-        pai: false,
-      })
       expect({
         metodo,
         caminho,
@@ -841,7 +827,6 @@ describe('Instituições no gateway', () => {
   })
 
   test('lote 18: o aluno e o responsável não alcançam a tarefa, o plano nem os conjuntos', () => {
-    const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
     const aluno: KidsSessionClaim = {
       kind: 'student',
       sessionId: crypto.randomUUID(),
@@ -862,11 +847,6 @@ describe('Instituições no gateway', () => {
       ['GET', `/members/internal/lesson-sets/${ID}`],
       ['POST', '/members/internal/lesson-evidence'],
     ] as const) {
-      expect({ metodo, caminho, pai: kidsMayAccess(responsavel, caminho, metodo, 'pai') }).toEqual({
-        metodo,
-        caminho,
-        pai: false,
-      })
       expect({
         metodo,
         caminho,
@@ -917,7 +897,6 @@ describe('Instituições no gateway', () => {
     )
   })
   test('sem telas de instituição: o acompanhamento e o cartão do plano (lote 19) ficam fora do Kids', () => {
-    const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
     const aluno: KidsSessionClaim = {
       kind: 'student',
       sessionId: crypto.randomUUID(),
@@ -926,21 +905,6 @@ describe('Instituições no gateway', () => {
     }
     const espaco = `/institutions/space/${ID}`
     const followUp = `${inscricoes}/${INSCRICAO}/follow-up`
-    for (const [metodo, caminho] of [
-      // O acompanhamento era do responsável até 03/12/2026.
-      ['GET', followUp],
-      ['GET', '/institutions/me/plans'],
-      ['POST', followUp],
-      ['GET', '/institutions/space'],
-      ['GET', espaco],
-      ['GET', `${espaco}/children`],
-      ['POST', `${espaco}/enrollments/${INSCRICAO}/end`],
-    ] as const)
-      expect({ metodo, caminho, pai: kidsMayAccess(responsavel, caminho, metodo, 'pai') }).toEqual({
-        metodo,
-        caminho,
-        pai: false,
-      })
     for (const [metodo, caminho] of [
       // O cartão do plano era da criança até 03/12/2026.
       ['GET', '/institutions/me/plans'],
@@ -1126,7 +1090,6 @@ describe('Instituições no gateway', () => {
   })
 
   test('E2: o aluno e o responsável do Kids não alcançam a escola', () => {
-    const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
     const aluno: KidsSessionClaim = {
       kind: 'student',
       sessionId: crypto.randomUUID(),
@@ -1143,11 +1106,6 @@ describe('Instituições no gateway', () => {
       ['GET', `${base}/${ID}/school`],
       ['POST', `${base}/${ID}/contracts`],
     ] as const) {
-      expect({ metodo, caminho, pai: kidsMayAccess(responsavel, caminho, metodo, 'pai') }).toEqual({
-        metodo,
-        caminho,
-        pai: false,
-      })
       expect({
         metodo,
         caminho,
@@ -1212,7 +1170,6 @@ describe('Instituições no gateway', () => {
     })
     expect(bncc?.audit).toBeUndefined()
     expect(registry.resolve('GET', '/members/school/curriculum-refs', 'v1')).toBeUndefined()
-    const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
     const aluno: KidsSessionClaim = {
       kind: 'student',
       sessionId: crypto.randomUUID(),
@@ -1224,7 +1181,6 @@ describe('Instituições no gateway', () => {
       ['POST', `${espaco}/invitations`],
       ['POST', '/members/school/curriculum-refs'],
     ] as const) {
-      expect(kidsMayAccess(responsavel, caminho, metodo, 'pai')).toBe(false)
       expect(kidsMayAccess(aluno, caminho, metodo, 'crianca')).toBe(false)
     }
   })
@@ -1365,12 +1321,6 @@ describe('Instituições no gateway', () => {
           allowedConsumers: ['institutions'],
         },
       })
-    const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
-    for (const [metodo, caminho] of [
-      ['GET', `${espaco}/educator-delegations`],
-      ['POST', '/institutions/internal/school-workshops/authority'],
-    ] as const)
-      expect(kidsMayAccess(responsavel, caminho, metodo, 'pai')).toBe(false)
   })
 
   test('A3: as telas do professor, com a auth do espaço e do Members; o Kids não alcança', () => {
@@ -1423,7 +1373,6 @@ describe('Instituições no gateway', () => {
     }
     expect(registry.resolve('GET', '/members/school/lessons', 'v1')).toBeUndefined()
     expect(registry.resolve('POST', '/members/school/journey', 'v1')).toBeUndefined()
-    const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
     const aluno: KidsSessionClaim = {
       kind: 'student',
       sessionId: crypto.randomUUID(),
@@ -1438,7 +1387,6 @@ describe('Instituições no gateway', () => {
       ['GET', '/members/school/library'],
       ['GET', '/members/school/formation'],
     ] as const) {
-      expect(kidsMayAccess(responsavel, caminho, metodo, 'pai')).toBe(false)
       expect(kidsMayAccess(aluno, caminho, metodo, 'crianca')).toBe(false)
     }
   })
@@ -1563,7 +1511,6 @@ describe('Instituições no gateway', () => {
   })
 
   test('E3: o aluno e o responsável do Kids não alcançam os alunos, a planilha nem a matrícula', () => {
-    const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
     const aluno: KidsSessionClaim = {
       kind: 'student',
       sessionId: crypto.randomUUID(),
@@ -1577,11 +1524,6 @@ describe('Instituições no gateway', () => {
       ['POST', `${espaco}/enrollments/${INSCRICAO}/end`],
       ['GET', `${espaco}/years/${INSCRICAO}/export`],
     ] as const) {
-      expect({ metodo, caminho, pai: kidsMayAccess(responsavel, caminho, metodo, 'pai') }).toEqual({
-        metodo,
-        caminho,
-        pai: false,
-      })
       expect({
         metodo,
         caminho,
@@ -1819,7 +1761,6 @@ describe('Instituições no gateway', () => {
   })
 
   test('E4: o aluno e o responsável do Kids não alcançam a atividade, os recados nem a aula em sala', () => {
-    const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
     const aluno: KidsSessionClaim = {
       kind: 'student',
       sessionId: crypto.randomUUID(),
@@ -1839,11 +1780,6 @@ describe('Instituições no gateway', () => {
       ['POST', '/members/internal/school-content/resolve'],
       ['POST', '/members/internal/school-content/attempts'],
     ] as const) {
-      expect({ metodo, caminho, pai: kidsMayAccess(responsavel, caminho, metodo, 'pai') }).toEqual({
-        metodo,
-        caminho,
-        pai: false,
-      })
       expect({
         metodo,
         caminho,
@@ -1853,7 +1789,6 @@ describe('Instituições no gateway', () => {
   })
 
   test('o Kids nunca alcança as rotas das instituições, nem o convite', () => {
-    const responsavel: KidsSessionClaim = { kind: 'parent', sessionId: 'qa', authenticatedAt: 1 }
     const aluno: KidsSessionClaim = {
       kind: 'student',
       sessionId: crypto.randomUUID(),
@@ -1871,7 +1806,6 @@ describe('Instituições no gateway', () => {
       '/auth/internal/institution-link-sources/apply',
     ]) {
       for (const metodo of ['GET', 'POST']) {
-        expect(kidsMayAccess(responsavel, caminho, metodo, 'pai')).toBe(false)
         expect(kidsMayAccess(aluno, caminho, metodo, 'crianca')).toBe(false)
       }
     }
@@ -2061,11 +1995,12 @@ describe('Instituições na requisição', () => {
     expect(encaminhado?.headers.get('x-auth-user-email')).toBe('equipe@example.com')
     expect(encaminhado?.headers.get('x-internal-token')).toBe(TOKEN)
 
-    // A sessão do Kids é recusada na borda, antes de ir ao Auth.
+    // A claim `kids.parent` antiga (corte da área dos pais) é ilegível: a borda recusa o token
+    // inteiro, antes de ir ao Auth.
     const kids = await pedir('POST', '/institutions/invitations/accept', 'customer', {
       kids: { kind: 'parent', sessionId: crypto.randomUUID(), authenticatedAt: 1 },
     })
-    expect(kids.status).toBe(403)
+    expect(kids.status).toBe(401)
     expect(encaminhado).toBeUndefined()
   })
 

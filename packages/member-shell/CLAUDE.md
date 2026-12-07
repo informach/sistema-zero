@@ -479,14 +479,19 @@ dos apps (`/api/members/courses/saved`, `/api/members/courses/[slug]/saved`) sã
 (o Família já tem os dois). Teste:
 `tests/saved-courses-routes.test.ts`.
 
-## Entrada infantil fecha a sessão parental local (04/12/2026, conferência Família 1.7)
+## Corte da área dos pais do Kids, camada 3 (06/12/2026)
 
-`studyPrepare.POST` confere a sessão atual e, se for `kids.parent`, exige confirmação do logout
-antes de preparar o aparelho. A sessão regular do Família é outra família de refresh: fechá-la
-não encerra a parental antiga do Kids. Auth indisponível ou logout inconclusivo recusa a entrada;
-sessão infantil e autorização do aparelho são preservadas. O resultado `sessionEnded` permite ao
-Kids avisar as outras abas pela notificação existente. `studyEnter` ainda encerra uma sessão
-parental criada entre preparar e escolher o perfil. Prova BFF: `tests/kids-study-bff.test.ts`.
+O tipo de sessão adulta do Kids (`kids.parent`, portador `kids_parent`) saiu do Core, e com ele:
+- `studyPrepare.POST` não encerra mais sessão parental (responde `{ ok: true }`, sem `sessionEnded`);
+- `readParentSession`/`parentSessionOf` só portam a sessão regular do Família;
+- `kidsMayUseBff` só conhece a criança (o responsável não usa o BFF do Kids);
+- `requireUploadSession` perdeu a opção `parentCourseDownload`; `learningCourseDeliveryActor` não monta
+  mais o ator `parent_account`; no público `kids` a conta de compra (`routes/commerce.ts`) é sempre nula;
+- apagados: `routes/family-plans.ts` (troca e cancelamento de plano no Kids), `server/family-plans.ts`
+  (`readFamilyPlanOptions`) e `routes/guardian-signup.ts`. `shell.familyPlans` é só
+  `createFamilyPlanAccountReads`. As seções abaixo que descrevem esses arquivos são histórico.
+- Fica para a etapa 3b: o ator `parent_account` no Core e os ramos `x-auth-kids-context: parent` nos
+  serviços (members, arquipelago-api), que o Gateway não manda mais.
 
 ## O que subiu do Kids com a área dos pais (04/12/2026, proposta Família 1.6)
 

@@ -17,7 +17,6 @@ import {
   ParentReauthenticationRequiredError,
   StudyAccessRequiredError,
 } from '../../src/domain/study-access/errors'
-import { newParentKidsSession } from '../../src/domain/study-access/policy'
 import { UserAggregate } from '../../src/domain/user/user.aggregate'
 import { InvalidRefreshTokenError } from '../../src/domain/user/user.errors'
 import { Email } from '../../src/domain/value-objects/email'
@@ -142,8 +141,9 @@ describe.skipIf(!databaseUrl)('Autorizações por aparelho no PostgreSQL real', 
   }
   async function parentClaims(authenticatedAt = Math.floor(Date.now() / 1000)) {
     const { tokens, issuer } = services()
+    // Sessão regular própria do responsável (a do Família), autenticada na hora pedida.
     const login = await tokens.issueForUser(account, {
-      kids: { kind: 'parent', sessionId: randomUUID(), authenticatedAt },
+      authenticatedAt: new Date(authenticatedAt * 1000),
     })
     const claims = await issuer.verifyAccessToken(login.accessToken)
     if (!claims) throw new Error('Sessão adulta ausente')
@@ -277,19 +277,6 @@ describe.skipIf(!databaseUrl)('Autorizações por aparelho no PostgreSQL real', 
     )
     expect(error).toBeInstanceOf(InvalidRefreshTokenError)
   })
-  test('logout adulto invalida o access, e authTime não muda no refresh', async () => {
-    const { tokens, issuer, refresh } = services()
-    const parent = {
-      kind: 'parent' as const,
-      sessionId: randomUUID(),
-      authenticatedAt: Math.floor(Date.now() / 1000),
-    }
-    const login = await tokens.issueForUser(account, { kids: parent })
-    const rotated = await refresh.execute({ refreshToken: login.refreshToken })
-    expect((await issuer.verifyAccessToken(rotated.accessToken))?.kids).toEqual(parent)
-    await refreshTokens.revokeFamily(parent.sessionId)
-    expect(await issuer.verifyAccessToken(rotated.accessToken)).toBeNull()
-  })
   test('tentativas são limitadas atomicamente entre requisições concorrentes', async () => {
     const now = new Date()
     const results = await Promise.all(
@@ -364,13 +351,7 @@ describe.skipIf(!databaseUrl)('Autorizações por aparelho no PostgreSQL real', 
   })
   test('HTTP real valida sessão e escopo adulto antes de alterar autorizações', async () => {
     const { service, tokens, issuer } = services()
-    const login = await tokens.issueForUser(account, {
-      kids: {
-        kind: 'parent',
-        sessionId: randomUUID(),
-        authenticatedAt: Math.floor(Date.now() / 1000),
-      },
-    })
+    const login = await tokens.issueForUser(account, { authenticatedAt: new Date() })
     const app = new Elysia()
       .onError(({ code, error, set }) => {
         const response = buildErrorResponse({ code, error, logger: silentLogger })
@@ -433,11 +414,7 @@ describe.skipIf(!databaseUrl)('Autorizações por aparelho no PostgreSQL real', 
       'KIDS_SESSION_INVALID',
     )
     const stale = await tokens.issueForUser(account, {
-      kids: {
-        kind: 'parent',
-        sessionId: randomUUID(),
-        authenticatedAt: Math.floor(Date.now() / 1000) - 901,
-      },
+      authenticatedAt: new Date(Date.now() - 901_000),
     })
     expect(
       (
@@ -578,32 +555,24 @@ describe.skipIf(!databaseUrl)('Autorizações por aparelho no PostgreSQL real', 
 
   test('sair com todas as sessões a partir do ALUNO não derruba o responsável', async () => {
     await grant()
-    const { service, issuer, tokens } = services()
-    const parent = await tokens.issueForUser(account, newParentKidsSession())
+    const { service, issuer, tokens, refresh } = services()
+    const parent = await tokens.issueForUser(account, { authenticatedAt: new Date() })
     const child = await service.enter({ deviceToken, profileId: andre.id })
     await new LogoutService(refreshTokens).execute({
       refreshToken: child.tokens.refreshToken,
       allSessions: true,
     })
     expect(await issuer.verifyAccessToken(child.tokens.accessToken)).toBeNull()
-    expect((await issuer.verifyAccessToken(parent.accessToken))?.kids?.kind).toBe('parent')
+    // A sessão regular do responsável continua viva (o refresh ainda renova).
+    const rotated = await refresh.execute({ refreshToken: parent.refreshToken })
     // O responsável continua podendo encerrar todas as sessões da conta.
     await new LogoutService(refreshTokens).execute({
-      refreshToken: parent.refreshToken,
+      refreshToken: rotated.refreshToken,
       allSessions: true,
     })
-    expect(await issuer.verifyAccessToken(parent.accessToken)).toBeNull()
-  })
-
-  test('sessão adulta do Kids vence em 12 horas e a renovação não desliza o prazo', async () => {
-    const { tokens, refresh } = services()
-    const login = await tokens.issueForUser(account, newParentKidsSession())
-    expect(login.refreshExpiresIn).toBeLessThanOrEqual(12 * 3600)
-    const before = await refreshTokens.findByHash(sha256Hex(login.refreshToken))
-    const rotated = await refresh.execute({ refreshToken: login.refreshToken })
-    const after = await refreshTokens.findByHash(sha256Hex(rotated.refreshToken))
-    expect(after?.familyExpiresAt).toEqual(before?.familyExpiresAt)
-    expect(rotated.refreshExpiresIn).toBeLessThanOrEqual(login.refreshExpiresIn)
+    expect(await errorOf(refresh.execute({ refreshToken: rotated.refreshToken }))).toBeInstanceOf(
+      InvalidRefreshTokenError,
+    )
   })
 
   test('token do aluno não leva a identidade do responsável; cliente vira customer', async () => {
@@ -660,7 +629,7 @@ describe.skipIf(!databaseUrl)('Autorizações por aparelho no PostgreSQL real', 
     const { other } = await otherFamily()
     const { tokens, issuer } = services()
     const outsider = await issuer.verifyAccessToken(
-      (await tokens.issueForUser(other, newParentKidsSession())).accessToken,
+      (await tokens.issueForUser(other, { authenticatedAt: new Date() })).accessToken,
     )
     if (!outsider) throw new Error('Sessão adulta ausente')
     expect(await errorOf(service.forgetDevice(outsider, deviceToken))).toBeInstanceOf(

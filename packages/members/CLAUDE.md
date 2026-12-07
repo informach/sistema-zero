@@ -639,11 +639,23 @@ Plano: `docs/propostas/sistema-zero-familia-2026-12-03/exclusao-da-crianca-plano
   - As operações abertas dela são canceladas, com a reserva devolvida.
 - **Recados antigos (`teacher_threads`):** só saem no modo `legacy` da fonte de conversas. Fora
   dele, o gatilho da 0213 recusa: ficam retidos e a operação vai à revisão.
-- **Retido (a operação vai à revisão):** as criações (`learning_creations` e as tabelas de
-  armazenamento), as narrações (o áudio fica em `creations/<perfil>/`) e o Pensa canônico
-  (`learning_pensa_*`, ainda sem escritor).
-  - A função `eraseCanonicalSubjectCreationsOn` da frente Escola vai apagar as criações e retirar
-    os prefixos.
+- **Criações (política `members-learner-v4`):** o par chama `eraseCanonicalSubjectCreationsOn`
+  (seção do topo) na mesma transação, logo depois da cerca.
+  - Cerca: com linha canônica, `deleted_at`; sem ela, grava `learner_profile_erasure_fences` (sob
+    as travas do perfil e da quota já tomadas) e passa `creatorAccountSnapshotId: null`.
+  - Recibo: as contagens da função entram em `deleted`, e o número de prefixos agendados no R2, em
+    `queued.creation_prefixes`. As narrações (`private_narrations`) saem também; o áudio fica em
+    `creations/<perfil>/voice/`, que a retirada da pasta leva.
+  - **Pendência da função** (fonte das criações pausada ou cópia da galeria sem pasta conhecida):
+    `LEARNER_REMOVAL_CREATIONS_PENDING` (503). A transação volta inteira, sem recibo nem cerca, e
+    o Auth tenta de novo.
+  - **Pasta estreita** (`legacySweep: 'kids_tools_only'`, o UUID do perfil aparece como conta):
+    só as pastas das ferramentas Kids saem, e o recibo traz `retained.shared_creation_folder`, que
+    manda à revisão.
+  - `studio_builder_project_deletions` fica (`held`): cerca curta do construtor, vence sozinha.
+  - ⚠️ Os escritores V1 ainda não leem a cerca por perfil (`learner_profile_erasure_fences`): fica
+    para um lote próprio da frente Escola.
+- **Retido (a operação vai à revisão):** o Pensa canônico (`learning_pensa_*`, ainda sem escritor).
   - As âncoras imutáveis ficam: `creation_subject_generations`, `subject_domain_origins`,
     `creation_profile_origins` e `creation_source_cut_items`.
 - **Perfil legado com o UUID de uma conta adulta:** o serviço passa `requestedBy`. Quando o perfil

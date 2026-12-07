@@ -23,17 +23,9 @@ describe('acesso infantil: códigos e prazo absoluto', () => {
       '2026-10-12T03:00:00.000Z',
     )
   })
-  test('não aceita contexto de aluno incompleto ou contexto adulto misturado', () => {
+  test('não aceita contexto de aluno incompleto nem a claim adulta antiga (`parent`)', () => {
     const sessionId = '71d3df1b-b2b1-4eaf-ab91-cc4b4b76d900'
     expect(parseKidsSessionClaim({ kind: 'student', sessionId })).toBeNull()
-    expect(parseKidsSessionClaim({ kind: 'parent', sessionId, authenticatedAt: -1 })).toBeNull()
-    expect(
-      parseKidsSessionClaim({ kind: 'parent', sessionId, authenticatedAt: 10, grantId: sessionId }),
-    ).toBeNull()
-    expect(parseKidsSessionClaim({ kind: 'parent', sessionId, authenticatedAt: 10 })).toEqual({
-      kind: 'parent',
-      sessionId,
-      authenticatedAt: 10,
-    })
+    expect(parseKidsSessionClaim({ kind: 'parent', sessionId, authenticatedAt: 10 })).toBeNull()
   })
 })

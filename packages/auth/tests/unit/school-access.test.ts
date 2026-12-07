@@ -273,14 +273,9 @@ describe('SchoolAccessService sem banco (E5)', () => {
     ).toBeInstanceOf(ValidationError)
   })
 
-  test('o bilhete é do Família: Kids adulto, Escola e perfil não passam; resgatar pede login recente', async () => {
+  test('o bilhete é do Família: Escola e perfil não passam; resgatar pede login recente', async () => {
     const { service, calls } = stub()
-    const kidsParent = adult({
-      sid: undefined,
-      kids: { kind: 'parent', sessionId: randomUUID(), authenticatedAt: 10 },
-    })
     for (const claims of [
-      kidsParent,
       adult({ app: 'escola' }),
       adult({ sid: undefined, pfl: { accountId: randomUUID() } }),
     ])

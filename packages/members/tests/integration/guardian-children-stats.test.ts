@@ -15,8 +15,7 @@ const headers = {
   'x-internal-token': token,
   'x-auth-user-id': actor.userId,
   'x-auth-user-status': 'active',
-  'x-auth-kids-context': 'parent',
-  'x-auth-kids-session-id': actor.sessionId,
+  'x-auth-regular-session-id': actor.sessionId,
 }
 
 test('rota antiga sem fonte parental atual é indisponível, nunca financeiro vazio autorizado', async () => {
@@ -150,7 +149,8 @@ test('sessão infantil, híbrida, suporte e repetição não alcançam fonte par
   }
   const ctx = fixture()
   expect((await ctx.read(`${actor.userId},${actor.userId}`)).status).toBe(400)
-  expect((await ctx.read(actor.userId, {}, 'adult')).status).toBe(403)
+  // A área adulta é recusada pela própria rota (o acompanhamento parental é só do público infantil).
+  expect((await ctx.read(actor.userId, {}, 'adult')).status).toBe(400)
   expect((await ctx.read(`${actor.userId},wrong`)).status).toBe(400)
   expect(ctx.calls).toHaveLength(0)
 })

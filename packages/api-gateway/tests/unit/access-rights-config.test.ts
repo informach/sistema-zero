@@ -41,9 +41,6 @@ test('o responsável lê a cobertura na área dos pais; a criança não', () => 
   expect(route?.authorize?.statuses).toEqual(['active'])
   const sessionId = crypto.randomUUID()
   const path = '/members/parents/family-access'
-  expect(kidsMayAccess({ kind: 'parent', sessionId, authenticatedAt: 1 }, path, 'GET', ID)).toBe(
-    true,
-  )
   expect(
     kidsMayAccess(
       { kind: 'student', sessionId, deviceId: crypto.randomUUID(), grantId: crypto.randomUUID() },
@@ -60,9 +57,6 @@ test('fontes da família para criar perfil: só o responsável, nunca a criança
   expect(route?.id).toBe('members-parents-family-profile-sources')
   expect(route?.authorize?.statuses).toEqual(['active'])
   const sessionId = crypto.randomUUID()
-  expect(kidsMayAccess({ kind: 'parent', sessionId, authenticatedAt: 1 }, path, 'GET', ID)).toBe(
-    true,
-  )
   expect(
     kidsMayAccess(
       { kind: 'student', sessionId, deviceId: crypto.randomUUID(), grantId: crypto.randomUUID() },

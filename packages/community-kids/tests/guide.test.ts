@@ -7,8 +7,6 @@ import {
   childWelcomeSteps,
   clearGuideFlag,
   type GuideWelcomeStepId,
-  guideDismissedKey,
-  guideWelcomeSeenKey,
   hasActionableWelcomeStep,
   readGuideFlag,
   readSessionGuideFlag,
@@ -174,10 +172,7 @@ describe('resolveChildGuideStep — fase 2, a criança na home', () => {
     ]
     expect(new Set(keys).size).toBe(3)
     expect(childGuideWelcomeSeenKey('p1')).not.toBe(childGuideWelcomeSeenKey('p2'))
-    // E não colidem com as chaves do guia dos PAIS.
-    expect(keys).not.toContain(guideWelcomeSeenKey('p1'))
     expect(keys.every((key) => key.includes(':v2:'))).toBe(true)
-    expect(guideWelcomeSeenKey('p1')).toContain(':v3:')
   })
 })
 
@@ -206,23 +201,23 @@ describe('storage do guia — fail-soft, chave por conta', () => {
     return map
   }
 
-  it('grava, lê e limpa pela chave da CONTA', () => {
+  it('grava, lê e limpa pela chave do PERFIL', () => {
     fakeStorage()
-    const key = guideDismissedKey('conta-1')
+    const key = childGuideStartDismissedKey('perfil-1')
     expect(readGuideFlag(key)).toBe(false)
     writeGuideFlag(key)
     expect(readGuideFlag(key)).toBe(true)
-    // Chave de OUTRA conta não vaza.
-    expect(readGuideFlag(guideDismissedKey('conta-2'))).toBe(false)
+    // Chave de OUTRO perfil não vaza.
+    expect(readGuideFlag(childGuideStartDismissedKey('perfil-2'))).toBe(false)
     clearGuideFlag(key)
     expect(readGuideFlag(key)).toBe(false)
   })
 
   it('as duas chaves são independentes (boas-vindas ≠ dispensa)', () => {
     fakeStorage()
-    writeGuideFlag(guideWelcomeSeenKey('conta-1'))
-    expect(readGuideFlag(guideWelcomeSeenKey('conta-1'))).toBe(true)
-    expect(readGuideFlag(guideDismissedKey('conta-1'))).toBe(false)
+    writeGuideFlag(childGuideWelcomeSeenKey('perfil-1'))
+    expect(readGuideFlag(childGuideWelcomeSeenKey('perfil-1'))).toBe(true)
+    expect(readGuideFlag(childGuideStartDismissedKey('perfil-1'))).toBe(false)
   })
 
   it('"Agora não" do avatar vale somente para a sessão atual', () => {
@@ -240,9 +235,9 @@ describe('storage do guia — fail-soft, chave por conta', () => {
 
   it('sem localStorage (modo privado) nada quebra — o guia só perde a memória', () => {
     Reflect.deleteProperty(globalThis, 'localStorage')
-    expect(readGuideFlag(guideDismissedKey('conta-1'))).toBe(false)
-    expect(() => writeGuideFlag(guideDismissedKey('conta-1'))).not.toThrow()
-    expect(() => clearGuideFlag(guideDismissedKey('conta-1'))).not.toThrow()
+    expect(readGuideFlag(childGuideStartDismissedKey('perfil-1'))).toBe(false)
+    expect(() => writeGuideFlag(childGuideStartDismissedKey('perfil-1'))).not.toThrow()
+    expect(() => clearGuideFlag(childGuideStartDismissedKey('perfil-1'))).not.toThrow()
   })
 
   it('localStorage que LANÇA (quota/Safari) também não quebra', () => {

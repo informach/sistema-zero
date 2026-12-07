@@ -68,11 +68,7 @@ const user: SessionUser = {
   lastName: '',
   role: 'admin',
   status: 'active',
-  kids: {
-    kind: 'parent',
-    sessionId: '33333333-3333-4333-8333-333333333333',
-    authenticatedAt: Date.now(),
-  },
+  regularSessionId: '33333333-3333-4333-8333-333333333333',
 }
 mock.module('@/server/session', () => ({ getSession: async () => user }))
 mock.module('@/lib/env', () => ({

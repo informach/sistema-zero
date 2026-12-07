@@ -17,7 +17,11 @@ import type { ProfileGuardianPermission, VerifiedActor } from '@sistemazero/core
 import type { GuardianshipPolicyDocument } from '@sistemazero/core/guardianship'
 import { createLogger } from '@sistemazero/core/logging'
 import type { PrepareFamilyProfileCommand } from '@sistemazero/core/profile-admission'
-import { KIDS_IDENTITY_HEADERS, sha256Hex } from '@sistemazero/core/security'
+import {
+  REGULAR_SESSION_AUTH_TIME_HEADER,
+  REGULAR_SESSION_HEADER,
+  sha256Hex,
+} from '@sistemazero/core/security'
 import { and, eq } from 'drizzle-orm'
 import { drizzle } from 'drizzle-orm/postgres-js'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
@@ -593,7 +597,7 @@ export async function startP102Stack(configuredUrl: string) {
       })
       return id
     }
-    /** Sessão parental real (família de refresh com contexto `parent` e login de agora). */
+    /** Sessão parental real: a regular própria (família sem contexto, refresh vivo, login de agora). */
     async function parentSession(userId: string) {
       const sessionId = randomUUID(),
         at = clock(),
@@ -601,10 +605,18 @@ export async function startP102Stack(configuredUrl: string) {
       await db.insert(refreshTokenFamilies).values({
         id: sessionId,
         userId,
-        kidsContext: { kind: 'parent', sessionId, authenticatedAt },
+        authenticatedAt: at,
         expiresAt: new Date(at.getTime() + 3_600_000),
         createdAt: at,
         updatedAt: at,
+      })
+      await db.insert(refreshTokens).values({
+        id: randomUUID(),
+        userId,
+        familyId: sessionId,
+        tokenHash: sha256Hex(randomUUID()),
+        expiresAt: new Date(at.getTime() + 3_600_000),
+        createdAt: at,
       })
       const actor: VerifiedActor = {
         actorId: userId,
@@ -620,9 +632,8 @@ export async function startP102Stack(configuredUrl: string) {
         'x-auth-user-id': userId,
         'x-auth-user-role': 'customer',
         'x-auth-user-status': 'active',
-        [KIDS_IDENTITY_HEADERS.context]: 'parent',
-        [KIDS_IDENTITY_HEADERS.authTime]: String(authenticatedAt),
-        [KIDS_IDENTITY_HEADERS.sessionId]: sessionId,
+        [REGULAR_SESSION_HEADER]: sessionId,
+        [REGULAR_SESSION_AUTH_TIME_HEADER]: String(authenticatedAt),
         'content-type': 'application/json',
       }
       return { sessionId, actor, headers }

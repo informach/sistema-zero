@@ -1,7 +1,6 @@
 'use client'
 
 import { UserAvatar } from '@sistemazero/member-shell/components/user-avatar'
-import { notifySessionChange } from '@sistemazero/member-shell/lib/session-fetch'
 import type { StudyProfile } from '@sistemazero/member-shell/lib/study-access'
 import { Button } from '@sistemazero/ui/button'
 import { Input } from '@sistemazero/ui/input'
@@ -77,8 +76,7 @@ export function StudentEntry({
   const gridRef = useRef<HTMLDivElement>(null)
   const prepare = useCallback(async () => {
     try {
-      const result = await studyRequest<{ sessionEnded?: boolean }>('/api/study/prepare', {})
-      if (result.sessionEnded) notifySessionChange()
+      await studyRequest('/api/study/prepare', {})
       setReady(true)
       setError('')
     } catch {

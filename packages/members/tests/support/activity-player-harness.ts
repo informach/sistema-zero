@@ -353,10 +353,10 @@ export async function openActivityPlayerHarness(
   const parentHeaders = (parent: Parent): Record<string, string> => ({
     'x-internal-token': P111_INTERNAL_TOKEN,
     'x-auth-user-status': 'active',
-    'x-auth-kids-context': 'parent',
     'x-auth-user-id': parent.userId,
     'x-auth-session-expires-at': new Date(clock().getTime() + 60_000).toISOString(),
-    'x-auth-kids-session-id': parent.sessionId,
+    // O responsável age pela sessão regular do Família (a adulta do Kids saiu na camada 3).
+    'x-auth-regular-session-id': parent.sessionId,
     'content-type': 'application/json',
   })
 

@@ -151,22 +151,9 @@ export function resolveChildGuideStep(input: ChildGuideInput): ChildGuideStep | 
 
 /** Versão explícita: mudanças relevantes no roteiro podem reapresentar o guia com segurança. */
 export const GUIDE_VERSION = 'v2'
-export const PARENT_ACCESS_GUIDE_VERSION = 'v3'
-const guideKey = (audience: 'parent' | 'child', viewerId: string, flag: string) =>
-  `sz:kids:onboarding:${audience === 'parent' ? PARENT_ACCESS_GUIDE_VERSION : GUIDE_VERSION}:${audience}:${viewerId}:${flag}`
-
-/** O modal de boas-vindas já foi concluído/fechado por esta conta neste navegador. */
-export const guideWelcomeSeenKey = (accountId: string) =>
-  guideKey('parent', accountId, 'welcome-seen')
-/** O pai concluiu ("Entendi" na bolinha) ou pulou o guia. */
-export const guideDismissedKey = (accountId: string) =>
-  guideKey('parent', accountId, 'tour-complete')
-/** O guia "Seu curso está pronto" (quem comprou só um curso para pais) já abriu uma vez. */
-export const guideCourseSeenKey = (accountId: string) =>
-  guideKey('parent', accountId, 'course-seen')
-/** O responsável fechou o guia do curso ou clicou em começar. */
-export const guideCourseDoneKey = (accountId: string) =>
-  guideKey('parent', accountId, 'course-done')
+/** Só o guia da criança: o dos pais saiu com a área dos pais do Kids (camada 3 do corte). */
+const guideKey = (audience: 'child', viewerId: string, flag: string) =>
+  `sz:kids:onboarding:${GUIDE_VERSION}:${audience}:${viewerId}:${flag}`
 
 /** O modal de boas-vindas da CRIANÇA já auto-abriu para este perfil neste navegador. */
 export const childGuideWelcomeSeenKey = (profileId: string) =>

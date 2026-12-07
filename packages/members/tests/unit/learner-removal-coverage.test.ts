@@ -54,7 +54,12 @@ describe('exclusão da criança: cobertura das tabelas do members', () => {
       .filter((name) => !MEMBERS_LEARNER_COVERAGE[name])
     expect(unclassified).toEqual([])
     expect(Object.keys(MEMBERS_LEARNER_COVERAGE).filter((name) => !tables.has(name))).toEqual([])
-    const source = ['learner-removal-peer.repository.ts', 'live-purge.ts']
+    // As criações saem pela função da virada; as tabelas dela estão nas listas do domínio.
+    const source = [
+      'learner-removal-peer.repository.ts',
+      'live-purge.ts',
+      '../../../domain/creations/creation-subject-erasure.ts',
+    ]
       .map((file) => readFileSync(path.join(DIR, file), 'utf8'))
       .join('\n')
     const camel = (name: string) =>

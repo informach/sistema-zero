@@ -1,4 +1,4 @@
-import { KIDS_IDENTITY_HEADERS, type KidsSessionClaim } from './kids-session'
+import { KIDS_IDENTITY_HEADERS } from './kids-session'
 import {
   parseRegularSessionAuthTime,
   parseRegularSessionAuthTimeHeader,
@@ -12,15 +12,14 @@ import {
  * criança) continua no Auth (`profile_guardians`/`guardian_authorities`/custódia): o portador só
  * prova QUEM está agindo e QUANDO se autenticou.
  *
- * - `kids_parent`: família adulta do Kids (claim `kids.parent`, prazo absoluto de 12 h);
- * - `regular`: sessão regular própria do adulto (família sem contexto, JWT com `sid`), a do app
- *   Família.
+ * Só a sessão regular própria do adulto (família sem contexto, JWT com `sid`), a do app Família.
+ * A sessão adulta do Kids (`kids_parent`) saiu no corte da área dos pais (camada 3, 06/12/2026).
  */
-export type GuardianSessionCarrierKind = 'kids_parent' | 'regular'
+export type GuardianSessionCarrierKind = 'regular'
 
 export type GuardianSessionCarrier = Readonly<{
   carrier: GuardianSessionCarrierKind
-  /** Id da família de refresh no Auth (o `kids.sessionId` ou o `sid` regular). */
+  /** Id da família de refresh no Auth (o `sid` regular). */
   sessionId: string
   /**
    * Segundos desde a época. `0` = hora desconhecida (família regular sem `authenticated_at`,
@@ -31,13 +30,8 @@ export type GuardianSessionCarrier = Readonly<{
 
 /** Os mesmos fatos, vindos da claim do JWT, dos headers do Gateway ou da família no banco. */
 export interface GuardianSessionFacts {
-  /** Há contexto Kids de qualquer público (inclusive ilegível)? */
+  /** Há contexto Kids de qualquer público (inclusive ilegível)? Nunca porta o responsável. */
   kidsPresent: boolean
-  /** Contexto Kids do RESPONSÁVEL já lido; `null` quando ausente, do aluno ou ilegível. */
-  kidsParent: Pick<
-    Extract<KidsSessionClaim, { kind: 'parent' }>,
-    'sessionId' | 'authenticatedAt'
-  > | null
   /** SID da sessão regular (claim `sid`, header do Gateway ou id da família sem contexto). */
   regularSessionId: unknown
   /** Hora da autenticação da sessão regular, em segundos; ausente/ilegível = desconhecida. */
@@ -52,22 +46,13 @@ export interface GuardianSessionFacts {
 /**
  * A ÚNICA regra de "esta sessão pode portar o responsável", usada pelo Auth (claims, headers e
  * família no banco) e pelos serviços que recebem os headers do Gateway (members,
- * arquipelago-api): perfil, suporte e desktop nunca portam; contexto Kids só porta quando é do
- * responsável e NUNCA convive com o SID regular.
+ * arquipelago-api): perfil, suporte, desktop e qualquer contexto Kids (aluno, crachá ou a claim
+ * antiga do responsável) nunca portam.
  */
 export function resolveGuardianSessionCarrier(
   facts: GuardianSessionFacts,
 ): GuardianSessionCarrier | null {
-  if (facts.profile || facts.impersonation || facts.desktop) return null
-  const hasRegular = facts.regularSessionId !== undefined && facts.regularSessionId !== null
-  if (facts.kidsPresent) {
-    if (hasRegular || !facts.kidsParent) return null
-    return {
-      carrier: 'kids_parent',
-      sessionId: facts.kidsParent.sessionId,
-      authenticatedAt: facts.kidsParent.authenticatedAt,
-    }
-  }
+  if (facts.profile || facts.impersonation || facts.desktop || facts.kidsPresent) return null
   const sessionId = parseRegularSessionId(facts.regularSessionId)
   if (!sessionId) return null
   return {
@@ -99,7 +84,6 @@ type GatewayHeaders = Readonly<Record<string, string | undefined>>
  * crachá no tablet da escola (E5): um aluno sem conta, nunca um adulto.
  */
 export type GatewayKidsContext =
-  | { kind: 'parent'; authenticatedAt: number }
   | { kind: 'student' }
   | { kind: 'school'; institutionId: string | null }
 
@@ -108,7 +92,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 /**
  * Lê o contexto Kids dos headers de identidade do Gateway (`x-auth-kids-*`, removidos da entrada
  * como os `x-auth-user-*`; só valem depois da prova do token interno). Ausente = sessão de outro
- * produto (ou suporte). ⚠️ Responsável com hora de login ilegível vale como login ANTIGO (0).
+ * produto (ou suporte). O contexto `parent` antigo não é mais lido (camada 3 do corte).
  * ⚠️ Quem recusa um contexto Kids recusa também o `school` (o crachá nunca vale como a conta).
  */
 export function gatewayKidsContextFromHeaders(headers: GatewayHeaders): GatewayKidsContext | null {
@@ -121,34 +105,23 @@ export function gatewayKidsContextFromHeaders(headers: GatewayHeaders): GatewayK
       institutionId: UUID.test(institutionId) ? institutionId.toLowerCase() : null,
     }
   }
-  if (kind !== 'parent') return null
-  const raw = headers[KIDS_IDENTITY_HEADERS.authTime]?.trim() ?? ''
-  const authenticatedAt = /^\d{1,12}$/.test(raw) ? Number(raw) : 0
-  return { kind: 'parent', authenticatedAt }
+  return null
 }
 
 /**
- * A sessão do RESPONSÁVEL que o Gateway declarou nos headers de identidade: a adulta do Kids
- * (`x-auth-kids-*`) OU a regular própria (`x-auth-regular-session-id` + hora em
- * `x-auth-session-auth-time`), nunca as duas, e nunca perfil, aluno, suporte ou desktop.
+ * A sessão do RESPONSÁVEL que o Gateway declarou nos headers de identidade: a regular própria
+ * (`x-auth-regular-session-id` + hora em `x-auth-session-auth-time`), nunca com contexto Kids,
+ * perfil, suporte ou desktop.
  * ⚠️ Só vale depois da prova do token interno, e o header sozinho não prova nada: quem decide
  * é o Auth, que relê a família no banco a cada pedido (guarda, autoridade da família, sessão
- * própria). O `sessionId` do Kids não é validado aqui; quem o usa confere o formato.
+ * própria).
  */
 export function guardianSessionFromGatewayHeaders(
   headers: GatewayHeaders,
 ): GuardianSessionCarrier | null {
-  const kids = gatewayKidsContextFromHeaders(headers)
   const present = (name: string) => headers[name] !== undefined
   return resolveGuardianSessionCarrier({
     kidsPresent: Object.values(KIDS_IDENTITY_HEADERS).some(present),
-    kidsParent:
-      kids?.kind === 'parent'
-        ? {
-            sessionId: headers[KIDS_IDENTITY_HEADERS.sessionId] ?? '',
-            authenticatedAt: kids.authenticatedAt,
-          }
-        : null,
     regularSessionId: headers[REGULAR_SESSION_HEADER],
     regularAuthenticatedAt: parseRegularSessionAuthTimeHeader(
       headers[REGULAR_SESSION_AUTH_TIME_HEADER],

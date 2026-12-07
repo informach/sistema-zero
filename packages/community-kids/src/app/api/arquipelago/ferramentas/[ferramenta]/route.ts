@@ -15,8 +15,7 @@ export async function GET(_request: Request, context: { params: Promise<{ ferram
   if (!['pinta', 'molda', 'estudio-completo', 'avatar'].includes(id))
     return NextResponse.json({ error: 'NOT_FOUND' }, { status: 404 })
   const session = await getSession()
-  if (!session?.activeProfile || session.kids?.kind === 'parent')
-    return NextResponse.json({ error: 'UNAUTHORIZED' }, { status: 401 })
+  if (!session?.activeProfile) return NextResponse.json({ error: 'UNAUTHORIZED' }, { status: 401 })
   if (session.act)
     return NextResponse.json(
       { situacao: 'bloqueada' },

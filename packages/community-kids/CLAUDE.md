@@ -154,10 +154,11 @@ O responsável usa só o Sistema Zero Família. ⚠️ Vence as seções mais ab
   (`parentAreaHref`, encerra a sessão da criança antes) e a Ajuda para entrar usam
   `familiaHref(...)`. A sessão parental antiga que cai na área da criança (`(app)/layout.tsx`) e
   `/perfis?manage=1` vão a `/minha-familia` do Família.
-- **Fica:** a entrada da criança (`/login/aluno`, `api/study/**`), o `StudentAreaButton` (mesmo
-  sem uso), os cheques defensivos de `kind === 'parent'` (hub e Arquipélago) e o
-  `PARENT_ACCESS_GUIDE_VERSION` da telemetria. O tipo de sessão `parent` sai na **fase 2**
-  (member-shell, auth, gateway).
+- **Fica:** a entrada da criança (`/login/aluno`, `api/study/**`) e o `StudentAreaButton` (mesmo
+  sem uso). Na camada 3 da fase 2 (06/12/2026) saíram o tipo de sessão `parent` (member-shell, auth,
+  gateway), os cheques `kind === 'parent'` (layout, `/perfis`, hub e Arquipélago), o guia dos pais
+  da telemetria (`PARENT_ACCESS_GUIDE_VERSION`, audiência `parent`) e o `api/study/forget`, que no
+  Kids sempre recusava (esquecer o aparelho é do Família).
 - Testes: `tests/familia-redirects.test.tsx` e o `e2e/login.spec.ts` (com `COMMUNITY_URL` no
   `playwright.config.ts`).
 
@@ -267,10 +268,10 @@ ainda não está liberado para você…". Testes em `tests/study-entry.test.tsx`
   confirmada, `StudentEntry` chama `notifySessionChange` para avisar as outras abas do Kids.
   Sessão infantil e autorização do aparelho são preservadas. Isso não remove o fluxo parental
   que continua necessário às páginas restantes abaixo.
-- ⚠️ **Adiado de propósito** ("os caminhos substituídos saem depois do aceite"): a sessão
-  `kids.parent`, o `/login/responsavel`, o `isParentArea` do proxy, o `parentOnly`/`parentLearning`
-  do `kids-bff-policy` e o aceite do convite de responsável continuam aqui até Conta/Planos (Etapa 2)
-  e cursos para pais, certificados e dúvidas (Aprender, 1.8/Etapa 3) chegarem ao Família.
+- **Camada 3 do corte (06/12/2026):** a sessão `kids.parent` saiu (Core, Gateway, Auth, member-shell).
+  O layout, `/perfis`, o hub e as ferramentas do Arquipélago não testam mais o responsável; o
+  `StudentEntry` não lê `sessionEnded`. Ficam o `/login/responsavel` e as páginas `/pais/*`, que só
+  encaminham ao Família.
 
 ## Marca do Sistema Zero Kids (03/12/2026)
 

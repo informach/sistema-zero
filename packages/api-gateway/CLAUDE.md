@@ -136,8 +136,12 @@ alcançam `/members/school-student`. Teste: `tests/unit/school-licenses-routes.t
 
 - `claims-user-resolver.ts` não resolve usuário para token com `kids.parent` nem para claim `kids`
   ilegível (antes a ilegível virava sessão "sem Kids", com app Família). Aluno e escola seguem.
-- O Auth não emite mais `kids.parent`. Os ramos `parent` de `kids-access-policy.ts` e
-  `header-rules.ts` ficaram inalcançáveis; saem na limpeza das camadas seguintes.
+- O Auth não emite mais `kids.parent`.
+- **Camada 3 (06/12/2026):** o tipo saiu do Core (`KidsSessionClaim` = `student | school`), então a
+  claim `kids.parent` é ilegível: `jwt.strategy.ts` responde 401 `INVALID_TOKEN` e o resolvedor devolve
+  `null`. Saíram o ramo `parent` de `kids-access-policy.ts`, o `kidsAuthTime` do `AuthenticatedUser` e
+  a injeção de `x-auth-kids-auth-time` (`header-rules.ts`). O header continua na lista de identidade:
+  é removido da entrada.
 
 ## Descoberta de perfis para consentimento (revisão117,05/12/2026)
 

@@ -122,7 +122,8 @@ function createCommerceAccount(deps: Pick<CommerceRouteDeps, 'session' | 'auth' 
       !session ||
       session.act ||
       session.activeProfile ||
-      (deps.audience === 'kids' && session.kids?.kind !== 'parent')
+      // O responsável não tem mais sessão no Kids (corte da área dos pais, camada 3).
+      deps.audience === 'kids'
     )
       return null
     // A leitura do JWT sozinha pode tolerar exp no app adulto; /auth/me revalida e renova.
