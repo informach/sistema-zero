@@ -86,6 +86,7 @@ import type {
 } from '@/lib/types'
 import { PAYMENT_METHOD_LABELS, PRODUCT_KIND_LABELS, roleLabel } from '@/lib/types'
 import { PurchasesOriginTab } from './purchases-origin-tab'
+import { ScorecardTab } from './scorecard-tab'
 
 const SOURCE_LABELS: Record<string, string> = {
   payment: 'Pagamento',
@@ -107,7 +108,8 @@ type Tab = 'overview' | 'gamification' | 'activity' | 'certificates' | 'ratings'
 
 const TABS: { id: Tab; label: string }[] = [
   { id: 'overview', label: 'Visão geral' },
-  { id: 'gamification', label: 'Jornada e conquistas' },
+  // Trilhas por faixa (U4): XP, moedas, sequência, liga, trilhas e conquistas.
+  { id: 'gamification', label: 'Trilhas e conquistas' },
   { id: 'activity', label: 'Atividade' },
   { id: 'certificates', label: 'Certificados' },
   { id: 'ratings', label: 'Avaliações' },
@@ -130,9 +132,12 @@ export function MemberDetailClient({
 
   const [detail, setDetail] = useState<MemberDetail | null>(null)
   const [loading, setLoading] = useState(true)
-  const [tab, setTab] = useState<Tab>('overview')
   const platform = usePlatform()
   const searchParams = useSearchParams()
+  // `?aba=trilhas` abre direto "Trilhas e conquistas" (o link do placar XP e liga).
+  const [tab, setTab] = useState<Tab>(() =>
+    searchParams.get('aba') === 'trilhas' ? 'gamification' : 'overview',
+  )
   // Deep-link vale na carga inicial; a seleção registra a plataforma em que foi
   // feita para não sobreviver silenciosamente a uma troca Kids ↔ Adultos.
   const [learnerSelection, setLearnerSelection] = useState<LearnerSelection>(() => ({
@@ -487,9 +492,10 @@ export function MemberDetailClient({
           {tab === 'gamification' && learner ? (
             learner.kind === 'parents' ? (
               <p className="text-muted-foreground text-sm">
-                Os cursos para pais guardam o progresso das aulas e não usam XP, moedas ou Jornada
-                do Criador.
+                Os cursos para pais guardam o progresso das aulas e não usam XP nem moedas.
               </p>
+            ) : learner.kind === 'child' ? (
+              <ScorecardTab key={learner.id} profileId={learner.id} />
             ) : (
               <GamificationTab learnerId={learner.id} audience={learner.audience} />
             )

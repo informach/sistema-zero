@@ -6,6 +6,7 @@ import {
   DEFAULT_LEAGUE_TIER,
   isLeagueTier,
   type LeagueTier,
+  leaguePosition,
   promotionCount,
   relegationCount,
   resolveTier,
@@ -57,12 +58,7 @@ export class GetLeagueService {
 
   /** Colocação 1-based de `userId` na coorte por XP da semana (empate → competition rank). */
   private rankOf(userId: string, xpByUser: Map<string, number>): number {
-    const mine = xpByUser.get(userId) ?? 0
-    let ahead = 0
-    for (const [id, xp] of xpByUser) {
-      if (id !== userId && xp > mine) ahead++
-    }
-    return ahead + 1
+    return leaguePosition(userId, xpByUser)
   }
 
   /**

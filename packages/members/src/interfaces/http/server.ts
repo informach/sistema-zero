@@ -47,6 +47,7 @@ import {
 } from './routes/activity-library.routes'
 import { activityPlayerRoutes } from './routes/activity-player.routes'
 import { type AdminRoutesDeps, adminRoutes } from './routes/admin.routes'
+import { adminGamificationBandsRoutes } from './routes/admin-gamification-bands.routes'
 import { adminLearningHistoryRoutes } from './routes/admin-learning-history.routes'
 import { adultJourneyRoutes } from './routes/adult-journey.routes'
 import { adultProfileRoutes } from './routes/adult-profile.routes'
@@ -174,6 +175,8 @@ export interface HttpDeps {
   editorial?: Parameters<typeof editorialRoutes>[0]
   /** Trilhas por faixa (T5): faixas, áreas e marcações dos cursos. */
   bandAuthoring?: Parameters<typeof bandAuthoringRoutes>[0]
+  /** Trilhas por faixa (U4): o placar da faixa ("XP e liga") e a ficha da criança, para a equipe. */
+  adminGamificationBands?: Parameters<typeof adminGamificationBandsRoutes>[0]
   /** Dúvidas das aulas (melhoria do admin, Lote 10): a triagem da equipe. */
   lessonQuestions?: Parameters<typeof lessonQuestionRoutes>[0]
   activityPlayer?: Parameters<typeof activityPlayerRoutes>[0]
@@ -661,6 +664,11 @@ export function createServer(deps: HttpDeps) {
   app.use(deps.supportRouting ? supportRoutingRoutes(deps.supportRouting) : new Elysia())
   app.use(deps.editorial ? editorialRoutes(deps.editorial) : new Elysia())
   app.use(deps.bandAuthoring ? bandAuthoringRoutes(deps.bandAuthoring) : new Elysia())
+  app.use(
+    deps.adminGamificationBands
+      ? adminGamificationBandsRoutes(deps.adminGamificationBands)
+      : new Elysia(),
+  )
   app.use(deps.lessonQuestions ? lessonQuestionRoutes(deps.lessonQuestions) : new Elysia())
   app.use(deps.activityPlayer ? activityPlayerRoutes(deps.activityPlayer) : new Elysia())
   app.use(deps.activityGuidance ? activityGuidanceRoutes(deps.activityGuidance) : new Elysia())

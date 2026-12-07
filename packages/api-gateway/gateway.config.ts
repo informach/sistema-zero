@@ -4158,6 +4158,31 @@ const config: GatewayConfigInput = {
       rateLimit: { max: 300, windowMs: 60_000, by: 'principal' },
     },
     {
+      // Trilhas por faixa (U4): o placar de cada faixa para a equipe ("XP e liga"): o ranking do
+      // mês (ou a semana) como as crianças veem, mais quem está fora e o motivo. Só leitura.
+      id: 'members-admin-gamification-band-scoreboard',
+      methods: ['GET'],
+      pathPattern: '/members/admin/gamification/band-scoreboard',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      // Trilhas por faixa (U4): a ficha da criança, aba "Trilhas e conquistas" (XP, moedas,
+      // sequência, liga, trilhas e conquistas). Só leitura; 5 segmentos, não colide com as
+      // leituras `/learners/:subjectKind/:subjectId/*` (6 segmentos).
+      id: 'members-admin-learner-scorecard',
+      methods: ['GET'],
+      pathPattern: '/members/admin/learners/:profileId/scorecard',
+      service: 'members',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: [...TEAM_ROLES], statuses: ['active'] },
+      transforms: membersInternalTransforms,
+      rateLimit: { max: 120, windowMs: 60_000, by: 'principal' },
+    },
+    {
       // Uso das ferramentas (Pensa/Pinta/Estúdio + Clube/Mural via hub best-effort)
       // por aprendiz da família — cartões da ficha (?profileIds=csv).
       id: 'members-admin-member-tool-usage',

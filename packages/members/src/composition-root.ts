@@ -55,6 +55,8 @@ import {
 } from './application/creations/creations.service'
 import { LessonDraftAccessService } from './application/creations/lesson-draft-access.service'
 import { PintaLessonDraftService } from './application/creations/pinta-lesson-draft.service'
+import { AdminBandScoreboardService } from './application/gamification/admin-band-scoreboard.service'
+import { AdminLearnerScorecardService } from './application/gamification/admin-learner-scorecard.service'
 import { AwardGamificationService } from './application/gamification/award-gamification.service'
 import { ChallengeAdminService } from './application/gamification/challenge-admin.service'
 import { ClaimMissionService } from './application/gamification/claim-mission.service'
@@ -1173,6 +1175,8 @@ export async function createApplication(env: Env): Promise<Application> {
     reader: new DrizzleLearnerTrackReader(db),
     bands: learnerBands.service,
   })
+  // Trilhas por faixa (U4): as leituras da equipe sobre o XP e a liga por faixa.
+  const adminBandScoreboardReader = new DrizzleAdminBandScoreboardReader(db)
   const guardianDashboard = new GetGuardianDashboardService({
     authority: guardianAuthority,
     reader: new DrizzleGuardianDashboardReader(db, clock),
@@ -1964,6 +1968,21 @@ export async function createApplication(env: Env): Promise<Application> {
       editorial,
       tracks: new EditorialTrackService(new DrizzleEditorialTrackRepository(db), clock),
       scope: new TeachingScope(new DrizzleTeachingCourses(db)),
+      internalToken: env.INTERNAL_API_TOKEN,
+      requireAdminEnabled: env.REQUIRE_ADMIN,
+    },
+    // Trilhas por faixa (U4): o placar da faixa e a ficha da criança, para a equipe (só leitura).
+    adminGamificationBands: {
+      scoreboard: new AdminBandScoreboardService({ reader: adminBandScoreboardReader, clock }),
+      scorecard: new AdminLearnerScorecardService({
+        directory: adminBandScoreboardReader,
+        gamification: gamificationRepo,
+        parentControls,
+        bands: learnerBands.service,
+        tracks: learnerTracks,
+        clock,
+        logger,
+      }),
       internalToken: env.INTERNAL_API_TOKEN,
       requireAdminEnabled: env.REQUIRE_ADMIN,
     },
@@ -2774,6 +2793,7 @@ import { createLearningEventDeliveryLifecycleHttpGateway } from './infrastructur
 import { createOwnParentSessionHttpGateway } from './infrastructure/gateways/own-parent-session-http.gateway'
 import { createOwnRegularSessionHttpGateway } from './infrastructure/gateways/own-regular-session-http.gateway'
 import { createStaffLearningPreviewHttpGateway } from './infrastructure/gateways/staff-learning-preview-http.gateway'
+import { DrizzleAdminBandScoreboardReader } from './infrastructure/persistence/drizzle/admin-band-scoreboard.reader'
 import { DrizzleBandAuthoringRepository } from './infrastructure/persistence/drizzle/band-authoring.repository'
 import { DrizzleBandTrackRepository } from './infrastructure/persistence/drizzle/band-track.repository'
 import { DrizzleCourseHealthRepository } from './infrastructure/persistence/drizzle/course-health.repository'

@@ -1,0 +1,254 @@
+import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
+import type { AgeBand } from '@sistemazero/core/age-bands'
+import { monthBoundsUtc, weekBoundsUtc } from '../../src/domain/gamification/missions'
+import { DrizzleAdminBandScoreboardReader } from '../../src/infrastructure/persistence/drizzle/admin-band-scoreboard.reader'
+import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
+import { DrizzleGamificationRepository } from '../../src/infrastructure/persistence/drizzle/gamification.repository'
+import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
+
+/**
+ * Trilhas por faixa (U4) no Postgres real, com todas as migrations: o placar da faixa para a equipe
+ * ("XP e liga") devolve as MESMAS posições do ranking do mês por faixa que as crianças veem
+ * (`listRanking` com `band` e `period`), mais quem está fora (a família ou o padrão da faixa), o
+ * XP do período, o total, a divisão da liga da semana e as contagens. Opt-in por
+ * `ACCESS_RIGHTS_TEST_DATABASE_URL`.
+ */
+describe.skipIf(!accessRightsDatabaseUrl)('o placar da faixa no Postgres', () => {
+  let database: Awaited<ReturnType<typeof openAccessRightsDatabase>>
+  let connection: DbConnection
+  let reader: DrizzleAdminBandScoreboardReader
+  let repo: DrizzleGamificationRepository
+  const NOW = new Date('2026-12-09T15:00:00.000Z') // quarta-feira em São Paulo
+  const WEEK = 'w:2026-12-07'
+  const MONTH = monthBoundsUtc('m:2026-12')
+  const LAST_MONTH = '2026-11-20T15:00:00.000Z'
+  const LAST_WEEK = '2026-12-02T15:00:00.000Z'
+  const THIS_WEEK = '2026-12-08T15:00:00.000Z'
+  const courseSlug = `placar-${randomUUID()}`
+
+  interface Kid {
+    profile: string
+    account: string
+  }
+  const kid = (): Kid => ({ profile: randomUUID(), account: randomUUID() })
+  const k = {
+    duda: kid(), // Explorador, 1.320 no mês
+    cometa: kid(), // Explorador, 1.180 no mês
+    raio: kid(), // Explorador, 690 no mês, a família ligou
+    empate: kid(), // Explorador, 690 no mês (empata com o Raio)
+    lua: kid(), // Explorador, 810 no mês, a família desligou
+    semMes: kid(), // Explorador, só XP do mês passado
+    semAcesso: kid(), // Explorador, a conta sem matrícula
+    equipe: kid(), // Explorador, perfil da equipe
+    faisca: kid(), // Faísca sem escolha: fora pelo padrão
+    faiscaLigada: kid(), // Faísca, a família ligou
+    inventor: kid(), // outra faixa
+  }
+
+  async function seed(
+    who: Kid,
+    band: AgeBand,
+    xp: readonly (readonly [amount: number, at: string])[],
+    options: { ranking?: boolean | null; entitled?: boolean; privileged?: boolean } = {},
+  ) {
+    const db = connection.sql
+    await db`insert into members.canonical_learner_profiles (profile_id, creator_account_snapshot_id, created_at)
+      values (${who.profile}, ${who.account}, ${NOW.toISOString()})`
+    if (options.entitled !== false)
+      await db`insert into members.entitlements
+        (id, user_id, product_id, product_kind, source_kind, source_id, access_type, course_ref, status,
+          granted_at, idempotency_key, created_at, updated_at, snapshot)
+        values (${randomUUID()}, ${who.account}, ${randomUUID()}, 'course', 'payment', ${`placar-${who.account}`},
+          'course', ${courseSlug}, 'active', ${NOW.toISOString()}, ${`placar-${who.account}`},
+          ${NOW.toISOString()}, ${NOW.toISOString()}, ${JSON.stringify({ name: 'Placar' })}::jsonb)`
+    const total = xp.reduce((sum, [amount]) => sum + amount, 0)
+    await db`insert into members.gamification_profiles
+      (id, user_id, account_id, audience, xp, streak_current, streak_best, last_activity_date, privileged,
+       coin_balance, coins_earned_today, lifetime_coins_earned, streak_freezes, created_at, updated_at)
+      values (${randomUUID()}, ${who.profile}, ${who.account}, 'kids', ${total}, 1, 1, '2026-12-08',
+        ${options.privileged === true}, 0, 0, 0, 0, ${NOW.toISOString()}, ${NOW.toISOString()})`
+    for (const [amount, at] of xp)
+      await db`insert into members.xp_events (id, user_id, audience, source_type, source_id, amount, created_at)
+        values (${randomUUID()}, ${who.profile}, 'kids', 'lesson_complete', ${randomUUID()}, ${amount}, ${at})`
+    await db`insert into members.learner_band_snapshots (profile_id, band, source, computed_on, updated_at)
+      values (${who.profile}, ${band}, 'age', '2026-12-09', ${NOW.toISOString()})`
+    if (options.ranking !== undefined)
+      await db`insert into members.parent_controls (user_id, ranking, updated_by, updated_at)
+        values (${who.profile}, ${options.ranking}, ${who.account}, ${NOW.toISOString()})`
+  }
+
+  const join = (who: Kid, tier: string, band: AgeBand, weekKey = WEEK) =>
+    connection.sql`insert into members.league_membership (id, user_id, account_id, audience, week_key, tier, band, created_at)
+      values (${randomUUID()}, ${who.profile}, ${who.account}, 'kids', ${weekKey}, ${tier}, ${band}, ${NOW.toISOString()})`
+
+  beforeAll(async () => {
+    database = await openAccessRightsDatabase()
+    connection = database.connection
+    reader = new DrizzleAdminBandScoreboardReader(connection.db)
+    repo = new DrizzleGamificationRepository(connection.db)
+    await connection.sql`insert into members.courses (id, slug, title, audience, status, created_at, updated_at)
+      values (${randomUUID()}, ${courseSlug}, 'Placar', 'kids', 'published', now(), now())`
+    await seed(k.duda, 'explorador', [
+      [1000, THIS_WEEK],
+      [320, LAST_WEEK],
+      [8090, LAST_MONTH],
+    ])
+    await seed(k.cometa, 'explorador', [
+      [1180, LAST_WEEK],
+      [4845, LAST_MONTH],
+    ])
+    await seed(
+      k.raio,
+      'explorador',
+      [
+        [690, THIS_WEEK],
+        [4130, LAST_MONTH],
+      ],
+      { ranking: true },
+    )
+    await seed(k.empate, 'explorador', [[690, LAST_WEEK]])
+    await seed(
+      k.lua,
+      'explorador',
+      [
+        [810, THIS_WEEK],
+        [4490, LAST_MONTH],
+      ],
+      { ranking: false },
+    )
+    await seed(k.semMes, 'explorador', [[300, LAST_MONTH]], { ranking: null })
+    await seed(k.semAcesso, 'explorador', [[5000, THIS_WEEK]], { entitled: false })
+    await seed(k.equipe, 'explorador', [[9000, THIS_WEEK]], { privileged: true })
+    await seed(k.faisca, 'faisca', [[200, THIS_WEEK]])
+    await seed(k.faiscaLigada, 'faisca', [[100, THIS_WEEK]], { ranking: true })
+    await seed(k.inventor, 'inventor', [[7000, THIS_WEEK]])
+    await join(k.duda, 'diamante', 'explorador')
+    await join(k.cometa, 'ouro', 'explorador')
+    await join(k.raio, 'ouro', 'explorador')
+    // A Lua entrou na liga antes de a família desligar: a divisão não aparece.
+    await join(k.lua, 'ouro', 'explorador')
+    // A semana passada não conta como a liga desta semana.
+    await join(k.empate, 'prata', 'explorador', 'w:2026-11-30')
+  })
+
+  afterAll(async () => {
+    await database?.close()
+  })
+
+  test('as posições são as do ranking do mês por faixa; quem está fora vem sem posição', async () => {
+    const page = await reader.scoreboard({
+      band: 'explorador',
+      period: MONTH,
+      weekKey: WEEK,
+      now: NOW,
+      limit: 50,
+      offset: 0,
+    })
+    const children = await repo.listRanking({
+      audience: 'kids',
+      now: NOW,
+      limit: 50,
+      offset: 0,
+      period: MONTH,
+      band: 'explorador',
+    })
+    const ranked = page.rows.filter((row) => row.position !== null)
+    expect(ranked.map((row) => [row.profileId, row.position, row.periodXp])).toEqual(
+      children.entries.map((entry) => [entry.userId, entry.position, entry.xp]),
+    )
+    const name = new Map(Object.entries(k).map(([key, who]) => [who.profile, key]))
+    const raio = ['raio', 3, 690, 4820, true, true, 'ouro']
+    const empate = ['empate', 3, 690, 690, true, null, null]
+    expect(
+      page.rows.map((row) => [
+        name.get(row.profileId),
+        row.position,
+        row.periodXp,
+        row.totalXp,
+        row.shown,
+        row.parentChoice,
+        row.division,
+      ]),
+    ).toEqual([
+      ['duda', 1, 1320, 9410, true, null, 'diamante'],
+      ['cometa', 2, 1180, 6025, true, null, 'ouro'],
+      // Empate: a mesma posição (competition rank), na ordem do id como na lista das crianças.
+      ...(k.raio.profile < k.empate.profile ? [raio, empate] : [empate, raio]),
+      // Sem posição: primeiro quem tem mais XP no período.
+      ['lua', null, 810, 5300, false, false, null],
+      ['semMes', null, 0, 300, true, null, null],
+    ])
+    expect(page.counts).toEqual({
+      inBand: 6,
+      shown: 5,
+      hiddenByFamily: 1,
+      hiddenByBandDefault: 0,
+      inLeague: 3,
+      leagueDivisions: 2,
+    })
+    expect(page.rows.find((row) => row.profileId === k.raio.profile)?.lastActivityDate).toBe(
+      '2026-12-08',
+    )
+  })
+
+  test('a semana, a paginação e a Faísca (fora pelo padrão, a não ser que a família ligue)', async () => {
+    const week = await reader.scoreboard({
+      band: 'explorador',
+      period: weekBoundsUtc(WEEK),
+      weekKey: WEEK,
+      now: NOW,
+      limit: 2,
+      offset: 0,
+    })
+    expect(week.rows.map((row) => [row.profileId, row.position, row.periodXp])).toEqual([
+      [k.duda.profile, 1, 1000],
+      [k.raio.profile, 2, 690],
+    ])
+    expect(week.counts.inBand).toBe(6)
+    const second = await reader.scoreboard({
+      band: 'explorador',
+      period: weekBoundsUtc(WEEK),
+      weekKey: WEEK,
+      now: NOW,
+      limit: 2,
+      offset: 2,
+    })
+    // Sem posição na semana: a Lua (fora, 810) e depois quem não ganhou XP nela, pelo id.
+    const zeroXp = [k.cometa, k.empate, k.semMes].map((who) => who.profile).sort()
+    expect(second.rows.map((row) => [row.profileId, row.position, row.periodXp])).toEqual([
+      [k.lua.profile, null, 810],
+      [zeroXp[0], null, 0],
+    ])
+
+    const faisca = await reader.scoreboard({
+      band: 'faisca',
+      period: MONTH,
+      weekKey: WEEK,
+      now: NOW,
+      limit: 50,
+      offset: 0,
+    })
+    expect(faisca.rows.map((row) => [row.profileId, row.position, row.shown])).toEqual([
+      [k.faiscaLigada.profile, 1, true],
+      [k.faisca.profile, null, false],
+    ])
+    expect(faisca.counts).toMatchObject({
+      inBand: 2,
+      shown: 1,
+      hiddenByFamily: 0,
+      hiddenByBandDefault: 1,
+      inLeague: 0,
+      leagueDivisions: 0,
+    })
+  })
+
+  test('a ficha confere o registro canônico da criança (apagada = não existe)', async () => {
+    expect(await reader.learnerExists(k.duda.profile)).toBe(true)
+    expect(await reader.learnerExists(randomUUID())).toBe(false)
+    const removida = randomUUID()
+    await connection.sql`insert into members.canonical_learner_profiles (profile_id, creator_account_snapshot_id, created_at, deleted_at)
+      values (${removida}, ${randomUUID()}, now(), now())`
+    expect(await reader.learnerExists(removida)).toBe(false)
+  })
+})

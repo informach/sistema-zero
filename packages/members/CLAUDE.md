@@ -1,5 +1,30 @@
 # CLAUDE.md — @sistemazero/members
 
+## XP e liga por faixa e a ficha da criança para a equipe (07/12/2026, trilhas por faixa, U4)
+
+- **Rotas** (`admin-gamification-bands.routes.ts`, `requireAdmin` + token interno, só GET; borda em
+  `gateway.config.ts`, `TEAM_ROLES`): `GET /members/admin/gamification/band-scoreboard?band=&period=month|week&limit(≤100)&offset`
+  (`AdminBandScoreboardService`) e `GET /members/admin/learners/:profileId/scorecard`
+  (`AdminLearnerScorecardService`).
+- **Placar** (`DrizzleAdminBandScoreboardReader`): a MESMA régua do `listRanking` com `band` e
+  `period` (perfil Kids de cliente, conta com acesso à vitrine, faixa do retrato, `shownInRanking`,
+  `rank()` do XP do período entre quem aparece e ganhou XP), mais quem está fora, sem posição e com
+  o motivo (`parent_controls.ranking = false` = a família; senão o padrão da faixa). A divisão é a
+  da `league_membership` da semana corrente, só de quem aparece. Contagens: na faixa, no ranking,
+  fora pela família, fora pelo padrão, na liga nesta semana e quantas divisões têm alguém da faixa
+  (não existe "grupo de liga" no modelo: a coorte é semana + divisão + faixa). Na semana, a posição
+  é a colocação na faixa pelo XP da semana (as crianças veem a semana pela liga, por divisão). Só
+  entram crianças com `gamification_profiles` (quem nunca ganhou XP não aparece).
+- **Ficha:** 404 sem o registro canônico vivo (`canonical_learner_profiles`). A faixa pelo
+  `LearnerBandService` (1,5 s; faixa desconhecida por falha = `ranking.bandKnown: false`, sem
+  afirmar o padrão nem a posição), XP total e do mês, moedas, sequência (`streakView`, a mesma do
+  `/gamification/me`), a posição no ranking do mês na faixa (`listRanking`), a liga da semana SEM
+  inscrever ninguém (a divisão guardada e a posição na coorte, `leaguePosition`, a régua do
+  `GetLeagueService`), as trilhas pelo `forChild` (melhor esforço, 4 s, `unavailable`) e as
+  conquistas (as das oficinas ao vivo só contam depois de ganhas, como no `/me`; as 6 mais recentes).
+- Testes: `tests/unit/admin-gamification-bands.test.ts` e `tests/db/admin-band-scoreboard.test.ts`
+  (as posições contra o `listRanking`; opt-in por `ACCESS_RIGHTS_TEST_DATABASE_URL`).
+
 ## Ranking do mês e liga por faixa (07/12/2026, trilhas por faixa, lote G1a, migration 0296)
 
 - **Chave dos pais:** `parent_controls.ranking` aceita `null` = o padrão da faixa

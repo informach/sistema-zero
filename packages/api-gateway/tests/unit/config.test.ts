@@ -1081,6 +1081,45 @@ describe('gateway.config.ts (configuração real)', () => {
     expect(byId.get('members-admin-gamification-ranking')?.transforms).toBeDefined()
   })
 
+  test('placar da faixa e ficha da criança (trilhas por faixa, U4): só GET, só a equipe', () => {
+    const registry = new RouteRegistry(
+      realConfig.routes.map((route) => routeConfigSchema.parse(route)),
+    )
+    const profileId = '11111111-1111-4111-8111-111111111111'
+    const expected = {
+      service: 'members',
+      methods: ['GET'],
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { roles: ['superadmin', 'admin', 'staff'], statuses: ['active'] },
+    }
+    const board = registry.resolve('GET', '/members/admin/gamification/band-scoreboard', 'v1')
+    const card = registry.resolve('GET', `/members/admin/learners/${profileId}/scorecard`, 'v1')
+    expect(board?.route).toMatchObject({
+      ...expected,
+      id: 'members-admin-gamification-band-scoreboard',
+    })
+    expect(card?.route).toMatchObject({ ...expected, id: 'members-admin-learner-scorecard' })
+    expect(board?.route.transforms).toBeDefined()
+    expect(card?.route.transforms).toBeDefined()
+    // Nada de escrita: a equipe não concede XP, moedas nem conquistas por aqui.
+    for (const method of ['POST', 'PUT', 'PATCH', 'DELETE'] as const) {
+      expect(
+        registry.resolve(method, '/members/admin/gamification/band-scoreboard', 'v1'),
+      ).toBeUndefined()
+      expect(
+        registry.resolve(method, `/members/admin/learners/${profileId}/scorecard`, 'v1'),
+      ).toBeUndefined()
+    }
+    // As leituras da ficha por sujeito (6 segmentos) continuam com as rotas delas.
+    expect(
+      registry.resolve(
+        'GET',
+        `/members/admin/learners/learner_profile/${profileId}/tool-usage`,
+        'v1',
+      )?.route.id,
+    ).toBe('members-admin-member-tool-usage')
+  })
+
   test('entrega do bloco de Molda espelha a do Pinta (POST 30/min, GET 120/min, conta ativa)', () => {
     const registry = new RouteRegistry(
       realConfig.routes.map((route) => routeConfigSchema.parse(route)),
