@@ -158,7 +158,13 @@ test('CI and deployment budgets preserve individual proofs and other job deadlin
   ).toEqual({
     'multiplayer-kernel': 20,
     typecheck: 50,
-    ci: 120,
+    ci: 5,
+    'ci-estudio': 60,
+    'ci-pacotes': 45,
+    'ci-banco': 45,
+    'ci-multiplayer': 30,
+    'ci-sandbox': 40,
+    'ci-demais': 30,
     arquipelago: 20,
     'studio-python-extensions': 15,
     'studio-storage-macos': 15,
@@ -172,17 +178,17 @@ test('CI and deployment budgets preserve individual proofs and other job deadlin
   })
   expect(deploy).toContain('needs: [ci, arquipelago, studio-python-extensions,')
   expect(
-    jobs.ci!.steps.find(
+    jobs['ci-sandbox']!.steps.find(
       (step) => step.name === 'Verificar cancelamento Python por RPC no runtime real',
     )?.['timeout-minutes'],
   ).toBe(2)
   expect(
-    jobs.ci!.steps.find(
+    jobs['ci-sandbox']!.steps.find(
       (step) => step.name === 'Provar objetivos Python com programas reais no sandbox sem rede',
     )?.['timeout-minutes'],
   ).toBe(8)
   expect(
-    jobs.ci!.steps.find(
+    jobs['ci-sandbox']!.steps.find(
       (step) => step.name === 'Provar objetivos Jogo 3D e three.js no sandbox sem rede',
     )?.['timeout-minutes'],
   ).toBe(5)

@@ -97,6 +97,9 @@ beforeEach(() => {
   pushed.length = 0
 })
 afterEach(() => {
+  // O relógio volta ao real também quando um teste de relógio falso estoura o prazo: o Bun não
+  // cancela o teste, o `finally` dele não roda, e o relógio falso vazava para os testes seguintes.
+  jest.useRealTimers()
   globalThis.fetch = originalFetch
   resetSchoolWork()
 })

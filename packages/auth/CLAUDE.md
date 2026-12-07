@@ -395,7 +395,15 @@ ADULT_REMOVAL_V2_ENABLED é false por padrão; tokens/URLs não são autorizaç�
 de ativação. Com a execução pausada (sem o worker), `POST /auth/admin/adult-removal/operations`
 recusa a confirmação com `ADULT_REMOVAL_PAUSED` (409) antes do serviço (07/12/2026): antes, ela
 bloqueava a conta na hora e a operação ficava parada sem quem a executasse. O Admin desabilita o
-botão e explica; preflight, análise e cancelamento seguem disponíveis. Reviews046 ainda bloqueia qualificação dos peers/retidos/fila.
+botão e explica; preflight, análise e cancelamento seguem disponíveis.
+Responsável único (07/12/2026, decisão da direção): `AdultRemovalCaseService.capture` e
+`AdultRemovalOperationService.confirm` recusam com `ADULT_REMOVAL_SOLE_GUARDIAN` (409) o adulto que é
+o único responsável ativo (outro responsável ativo com a conta ativa) de alguma criança ativa
+(`DrizzleAdultRemovalSoleGuardianCheck`). A regra fica nos serviços, antes do repositório: os
+testes de banco dos repositórios seguem o protocolo puro; a prova da regra está em
+`tests/db/family-identity.test.ts` e `tests/adult-removal-sole-guardian-service.test.ts`. A família
+resolve antes pela exclusão da criança ou convidando outro responsável. ⚠️ No `bun test`, o
+`expect(...).rejects` com essa chamada travou até o tempo do teste; use o `rejectionOf` do arquivo. Reviews046 ainda bloqueia qualificação dos peers/retidos/fila.
 Não habilitar nem executar purga enquanto esses critérios estiverem abertos.
 Mitigação não é aceite. Finalizer usa profile:A→users FOR UPDATE→op, igual ao
 detachment; ACK anterior continua válido após login ausente. RED SQL de lock

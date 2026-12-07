@@ -206,8 +206,14 @@ describe.skipIf(!connection)('Regression: recorder reconciliation on local Postg
       port: 0,
       hostname: '127.0.0.1',
       async fetch(request) {
-        requests++
+        // No CI os arquivos dividem o banco (TEST_DATABASE_URL). O laço do gravador também
+        // reconcilia e limpa (DELETE sem corpo) as gravações que outros arquivos deixaram ali.
+        // Este gravador falso responde só ao comando do encontro deste teste.
+        if (request.method !== 'POST') return new Response(null, { status: 204 })
         const command = (await request.json()) as Record<string, unknown>
+        if (command.occurrenceId !== f.session.occurrenceId)
+          return new Response('Outro encontro', { status: 409 })
+        requests++
         if (failing) return new Response('Transient failure', { status: 503 })
         const prefix = `live/recordings/${command.occurrenceId}/${command.jobId}/${command.generation}/`
         await provider.acceptEvent({
