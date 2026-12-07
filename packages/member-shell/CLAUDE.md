@@ -1,5 +1,17 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Virada, lote V4: os bytes da importação do histórico, no escuro (07/12/2026)
+
+- **`server/creation-history-import-files.ts`** (`copyCreationHistoryImportObjects`). Pega os
+  objetos planejados da pré-cópia no Members (`/members/internal/creation-source-cut/objects/claim`,
+  contrato em `@sistemazero/core/creations/creation-history-import-wire`), copia a chave V1 para a
+  canônica com `r2CopyObjectUgc`, lê os dois lados, abre o gzip, confere o JSON e manda a medida
+  (`/measure`). O Members só aceita bytes idênticos. Nunca apaga nada.
+- **Transporte privado.** A rota fica fora do gateway público (token interno). Nada vivo chama o
+  módulo: a V7 liga o trabalhador na rede privada para o ensaio na staging.
+- **Teste:** `tests/creation-history-import-files.test.ts` (R2 e transporte falsos). Detalhes:
+  `docs/implantacao/escola/README.md`, "Virada, lote V4: motor de importação (escuro)".
+
 ## Virada, lote V2: a limpeza da conta e a pausa do Pensa (07/12/2026)
 
 - **Worker de limpeza** (`routes/creation-cleanup.ts`). A limpeza da CONTA (job sem `scope`) apaga

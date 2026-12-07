@@ -5247,3 +5247,109 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
   espera as travas da purga; donos demais recusados nos dois; a fonte de recados sem controle recusa
   nos dois com 503). A purga de antes: `user-data-purge` (4), `legacy-creation-erasure` (10) e, de
   unidade, `legacy-creation-erasure` (8).
+
+### Virada, lote V4: motor de importação (escuro) (commit local)
+
+- **O que é.** Tudo o que copia o histórico V1 das criações para o armazenamento canônico, com
+  recibos, para a V7 ensaiar e virar na staging. Nada vivo chama o motor. Nada é ativado. As
+  linhas e os arquivos V1 nunca mudam nem saem.
+- **A unidade.** A chave do histórico (`CreationHistoryKey`: conta ou perfil, público, escopo,
+  ferramenta e item). Cada chave tem uma admissão e um commit, cada um na sua transação.
+- **Quem entra.** Só o sujeito ancorado pelo lote V3 (com a origem `creations`). Ficam de fora,
+  com o motivo: cercado (exclusão do perfil, `deleted_at` canônico ou conta encerrada), com
+  apagamento registrado, perfil da escola, origem em conflito, conta e perfil com o mesmo UUID e
+  sem âncora.
+- **A classificação.** Automática, só pelos fatos exatos do Auth para o UUID da chave: conta ativa
+  sem remoção marcada no público adulto, ou perfil ativo ou arquivado (decisão de 06/12) com o
+  mesmo criador em todas as origens. A audiência só confere a compatibilidade. Qualquer dúvida
+  fica em revisão, com o motivo (`orphan`, `missing_current_identity`, `conflicting_namespace`,
+  `insufficient_provenance`). O atestado é o próprio classificador, com hash. O vínculo de uma
+  reserva nativa do mesmo sujeito (o rascunho da aula do adulto do FAM115) também prova a chave.
+  O classificador do operador segue sem o perfil arquivado.
+- **A conversão.** A linha canônica é a própria linha V1, copiada pelo SQL (as datas com os
+  microssegundos): o mesmo id, item, revisão, `last_reserved_revision`, formato, nome, tipo,
+  impressão digital, miniatura, partes e bytes. As lápides ficam como estão. O dono é o sujeito.
+  - A chave do R2 vira a canônica pelas funções fixas do core (`canonicalCreationObjectKey` e,
+    na aula, `canonicalLessonCreationObjectKey` com o nascimento do sujeito).
+  - O JSON com chaves V1 (recibos da paleta e do Estúdio, manifesto causal, resultado da unidade
+    do Pinta) é reescrito. O livro guarda a coluna, o hash de antes, o de depois e a versão do
+    conversor (`creation-history-import-v1`).
+  - A reserva em voo não entra (`pending_*` nulos no canônico). A unidade do Pinta em voo entra
+    como expirada, sem intenção nem páginas. O livro registra a disposição.
+  - Pisos e cabeças mantêm `graph_epoch`, `requires_causal_read`, `palette_generation` e a geração
+    selada. As cercas da 0220 reconhecem o gravador verificado pelos mesmos marcadores locais, só
+    no comando que precisa deles.
+- **A proveniência.** `provenance` (`native_intent`, o padrão, ou `history_import`) e
+  `import_admission_id` nas seis tabelas canônicas espelho. Os leitores canônicos leem a linha
+  importada sem mudança.
+- **Os bytes.** A pré-cópia planeja, com o legado vivo, os objetos imutáveis de cada criação viva
+  (o principal e as partes; a revisão está na chave). O trabalhador do member-shell
+  (`server/creation-history-import-files.ts`) copia com `r2CopyObjectUgc`, lê os dois lados, abre
+  o gzip, confere o JSON e manda a medida. O Members só aceita bytes idênticos (o mesmo gzip, o
+  mesmo JSON, o mesmo tamanho) e guarda o recibo. Depois do freeze, a mesma pré-cópia pega só o
+  delta. A admissão leva os recibos para `creation_source_import_objects`. A cota é a mesma: os
+  bytes canônicos são os do V1.
+- **A rota dos bytes.** `/members/internal/creation-source-cut/objects/{claim,measure}`, só com o
+  token interno e o member-shell. Não está no gateway público nem montada no composition root.
+- **Idempotência e retomada.** Cada passo tem nonce determinístico pela rodada (`--operacao`) e
+  o hash do pedido. Repetir devolve o já feito como repetido e continua o resto. Uma queda no
+  meio retoma pelo estado (admitida sem commit vai para o commit). As travas seguem a ordem conta,
+  perfil, cota, fonte e item.
+- **Repetir depois de um corte abortado.** A linha canônica de um corte abortado é adotada só se
+  está igual ao livro e o V1 dela não mudou. Senão a chave fica bloqueada, com o motivo.
+- **Abort, volta e desativação.** O abort é o do corte. A volta ao legado (`unfreeze`) exige todo
+  corte do freeze abortado e tem o próprio livro (`creation_source_unfreezes`). A desativação exige
+  a prova SQL de nenhuma escrita nativa (nenhuma linha canônica de família ou adulto com
+  `native_intent` e toda linha importada igual ao livro). A transição só existe com a migration de
+  ativação da V7: no V4 ela sempre recusa, mostrando a prova.
+- **O CLI.** De `packages/members`, com as fontes do qualify (`DATABASE_URL`, `AUTH_BASE_URL`,
+  `AUTH_INTERNAL_TOKEN`, `CRIACOES_CORTE_SESSAO`):
+  `bun scripts/criacoes-corte.ts <precopy|freeze|capture|classify|import> --previa <arquivo> --operacao <uuid> --actor <uuid> --expect-environment <staging|local>`
+  e `... --aplicar <prévia> --resultado <arquivo> --confirmar <PRECOPIAR|CONGELAR|CAPTURAR|CLASSIFICAR|IMPORTAR>`.
+  A prévia guarda a impressão do banco; a aplicação recusa outro passo, rodada, ambiente ou
+  banco. A tela só recebe contagens; os ids ficam nos arquivos novos. `seal` e `activate` seguem
+  recusados como subcomandos futuros.
+- **A ordem para a V7.** inventory, qualify (V3), precopy com o legado vivo, o trabalhador dos
+  bytes, freeze, capture, classify, precopy de novo (o delta) e o trabalhador, import (repetir até
+  não sobrar `objects_pending`), conferir o status e a prova, depois seal e activate (V7). Para
+  desistir antes da ativação: abort do corte e unfreeze.
+- **A janela no COMMIT (o teste instável).** O `creation-source-cut.test.ts:451` terminou uma vez
+  sem erro depois da janela de 2 s. Os gatilhos adiados dos recibos (0233) rodam no COMMIT, e o
+  Postgres desliga o `statement_timeout` antes desse trabalho; nada conferia a janela depois. Um
+  COMMIT que começava dentro da janela podia esperar uma trava e terminar depois do prazo com
+  sucesso. `withCreationHistoryAuthority` agora roda os gatilhos adiados num comando próprio
+  (`set constraints all immediate`), com o que sobra da janela, e confere a janela depois deles. O
+  teste antigo não mudou; o novo (`creation-history-window`) falha sem a correção.
+- **Migrations.** Members `0296_creation_history_import` (gerada: os três livros, a proveniência
+  com o padrão e os objetos da importação únicos por corte), `0297_creation_history_import_guards`
+  (custom: as doze constraints da proveniência NOT VALID, os gatilhos do corte aceitando
+  `import_admission` e `import_commit`, a ativação ainda recusada, e os livros só crescendo) e
+  `0298_creation_history_import_provenance_validate` (custom: o VALIDATE, para um deploy separado
+  depois da 0297).
+- **Limites e riscos.**
+  - Sujeito pulado e chave em revisão ficam `needs_resolution` no manifesto. O selo de hoje exige
+    zero pendências: a V7 precisa contar só os sujeitos ativos (decisão).
+  - Depois de um unfreeze, uma chave cujo V1 mudou não ganha decisão nova: o vínculo revisado é
+    imutável e guarda o hash antigo. Ela fica bloqueada. A V7 precisa de uma regra para renovar o
+    vínculo ou evitar escrita V1 entre o unfreeze e o novo freeze (decisão).
+  - A fila dos objetos da aula (`learning_lesson_creation_objects`) não recebe os objetos
+    importados. A retirada da revisão anterior de um rascunho importado fica para a V5.
+  - Objetos pré-copiados de uma revisão que mudou antes do freeze ficam como cópia órfã no R2
+    canônico. A limpeza fica para a V8.
+  - Uma inspeção do Auth por sujeito e por janela: a vazão é limitada pelo Auth, como no V3.
+  - Os recibos do Estúdio selado mantêm o hash da prova antiga (`studio_seal_proof_sha256`); o
+    leitor selado canônico precisa aceitar a proveniência da importação na V5.
+- **Testes.** Members: `creation-history-import` (13: as chaves pelas funções fixas, a chave de
+  outro sujeito bloqueada, o JSON reescrito, o plano, a reserva em voo, a unidade expirada, as
+  filas, o classificador e os motivos, o atestado, os nonces, os recibos só de bytes idênticos),
+  `creation-history-import-migrations` (4), `creation-source-cut-objects-routes` (2) e
+  `criacoes-corte-cli` (15). Member-shell: `creation-history-import-files` (3).
+- **No Postgres real** (as migrations reais): `creation-history-import` (3: a importação completa
+  de adulto e criança com o Estúdio selado, a lápide, a reserva em voo, o rascunho da aula, o grafo
+  causal do Pinta com a paleta e as unidades, o Molda numerado e o delta depois da pré-cópia, com
+  o cercado, o apagado e o sem âncora pulados; contagens e bytes iguais por sha256; o V1 igual byte
+  a byte; o V1 grava no legado, lê e recusa na pausa; repetir não grava nada; a retomada depois de
+  uma queda; o abort, a volta ao legado e a nova rodada com adoção e a chave mudada bloqueada; o
+  CLI de cada passo) e `creation-history-window` (1). Também passaram `creation-source-cut` (2),
+  `creation-history` (8), `creation-cut-inventory` (2), `creation-source-writer-guards` (4),
+  `admin-subject-tool-usage` (6) e `learning-lesson-creations` (3).

@@ -1,5 +1,38 @@
 # CLAUDE.md — @sistemazero/members
 
+## Importação do histórico das criações, no escuro (virada, lote V4, 07/12/2026, migrations 0296 a 0298)
+
+- **O que é.** O motor que copia o histórico V1 para o canônico, com recibos, para a V7 ensaiar.
+  Nada vivo o monta; nada é ativado; o V1 nunca muda. Detalhes, ordem de operação e limites:
+  `docs/implantacao/escola/README.md`, "Virada, lote V4: motor de importação (escuro)".
+- **Onde está.** Serviço `application/creations/creation-source-cut.service.ts` (freeze, captura,
+  classificação automática, pré-cópia, importação, abort, volta ao legado, desativação recusada).
+  Repositório `creation-history-import.repository.ts`, conversão pura
+  `creation-history-import-conversion.ts`, domínio `domain/creations/creation-history-import.ts`.
+  Rota privada (não montada) `interfaces/http/routes/creation-source-cut-objects.routes.ts`. CLI
+  `scripts/criacoes-corte.ts` (precopy, freeze, capture, classify, import; `scripts/lib/criacoes-corte-steps.ts`).
+- **Proveniência.** `provenance` (`native_intent` padrão, `history_import`) e `import_admission_id`
+  nas seis tabelas canônicas espelho (`canonicalCreationProvenanceFields` em `schema.ts`). As
+  constraints entram NOT VALID na 0297 e são validadas na 0298, num deploy separado. O livro das
+  linhas importadas é `creation_history_import_rows`; a pré-cópia, `creation_history_precopies`; a
+  volta da pausa, `creation_source_unfreezes`.
+- ⚠️ **As cercas da 0220** reconhecem o gravador verificado por marcadores locais
+  (`members.pinta_graph_writer`, `pinta_palette_writer`, `studio_sealed_writer`). A importação liga
+  cada um só no comando que precisa dele: o marcador da paleta numa linha que não é a paleta recusa
+  o INSERT.
+- ⚠️ **A janela do histórico e o COMMIT.** Os gatilhos adiados dos recibos (0233) rodavam no
+  COMMIT, onde o Postgres já desligou o `statement_timeout`. `withCreationHistoryAuthority` agora os
+  roda antes (`set constraints all immediate`) com o que sobra da janela e confere a janela
+  depois. Teste: `tests/db/creation-history-window.test.ts`.
+- **Classificação.** `qualifySelection` aceita o perfil arquivado só com
+  `{ archivedProfiles: 'allow' }` (o classificador automático). `bindReviewedLearningCreation` e
+  o manifesto aceitam o vínculo de reserva nativa do mesmo sujeito.
+- **Testes:** `tests/unit/creation-history-import.test.ts`,
+  `tests/unit/creation-history-import-migrations.test.ts`,
+  `tests/unit/creation-source-cut-objects-routes.test.ts`, `tests/unit/criacoes-corte-cli.test.ts` e,
+  no banco real, `tests/db/creation-history-import.test.ts` e
+  `tests/db/creation-history-window.test.ts`.
+
 ## Apagar nos dois armazenamentos, em qualquer modo (virada, lote V2, 07/12/2026, migrations 0292 e 0293)
 
 > Migrations: a gerada `0292_legacy_creation_erasure_intents` (a tabela da intenção, esquema em
