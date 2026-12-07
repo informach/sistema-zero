@@ -20,11 +20,16 @@
  * pulados e os hashes esperados; `--aplicar` grava âncora, recibo e origem por sujeito e escreve o
  * resultado. Fontes explícitas (DATABASE_URL, AUTH_BASE_URL, AUTH_INTERNAL_TOKEN e a sessão do
  * operador em CRIACOES_CORTE_SESSAO), `--expect-environment` conferido com o ambiente de verdade.
- * Ids só nos arquivos (novos, 0600); a tela recebe contagens. Os próximos subcomandos (precopy,
- * freeze, capture, classify, import, seal, activate) chegam com os lotes V4 e V7.
+ * Ids só nos arquivos (novos, 0600); a tela recebe contagens.
+ *
+ * Lote V4 (escuro): `precopy`, `freeze`, `capture`, `classify` e `import`, cada um com
+ * `--previa <arquivo>` (só lê) e `--aplicar <prévia> --resultado <arquivo> --confirmar <PALAVRA>`,
+ * as mesmas fontes explícitas e o mesmo `--expect-environment` do qualify, pelo serviço do corte
+ * (`CreationSourceCutService`). `seal` e `activate` são subcomandos futuros (lote V7).
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { DomainError } from '@sistemazero/core/errors'
+import { CreationSourceCutService } from '../src/application/creations/creation-source-cut.service'
 import { CreationSubjectAnchoringService } from '../src/application/creations/creation-subject-anchoring.service'
 import {
   type CreationAnchoringPreview,
@@ -33,18 +38,31 @@ import {
 import { createHistoryIdentitySourceHttpGateway } from '../src/infrastructure/gateways/history-identity-source-http.gateway'
 import { createLearningEventDeliveryLifecycleHttpGateway } from '../src/infrastructure/gateways/learning-event-delivery-lifecycle-http.gateway'
 import { readCreationCutInventory } from '../src/infrastructure/persistence/drizzle/creation-cut-inventory'
+import { DrizzleCreationHistoryClassificationRepository } from '../src/infrastructure/persistence/drizzle/creation-history-classification.repository'
+import { DrizzleCreationHistoryImportRepository } from '../src/infrastructure/persistence/drizzle/creation-history-import.repository'
+import { DrizzleCreationSourceRepository } from '../src/infrastructure/persistence/drizzle/creation-source.repository'
+import { DrizzleCreationSourceCutRepository } from '../src/infrastructure/persistence/drizzle/creation-source-cut.repository'
 import { DrizzleCreationSubjectAnchoringStore } from '../src/infrastructure/persistence/drizzle/creation-subject-anchoring'
 import { createDbConnection } from '../src/infrastructure/persistence/drizzle/db'
 import { DrizzleJourneyHistoryReviewRepository } from '../src/infrastructure/persistence/drizzle/journey-history-review.repository'
 import {
+  CRIACOES_CORTE_STEP_COMMANDS,
   CRIACOES_CORTE_USAGE,
   type CriacoesCorteCommand,
+  type CriacoesCorteStepCommand,
   CriacoesCorteUsageError,
   formatCreationAnchoringPreviewSummary,
   formatCreationAnchoringResultSummary,
   formatCreationCutInventorySummary,
   parseCriacoesCorteArgs,
 } from './lib/criacoes-corte-cli'
+import {
+  type CreationCutStepFile,
+  CreationCutStepFileSchema,
+  CreationCutStepRefusedError,
+  formatCreationCutStepSummary,
+  runCreationCutStep,
+} from './lib/criacoes-corte-steps'
 
 /** Arquivo novo, só para quem roda (a lista tem ids de sujeitos). */
 function writePrivate(file: string, value: unknown) {
@@ -65,6 +83,8 @@ async function main(): Promise<number> {
     return 0
   }
   if (options.command === 'qualify') return qualify(options)
+  if ((CRIACOES_CORTE_STEP_COMMANDS as readonly string[]).includes(options.command))
+    return step(options as CriacoesCorteStepCommand)
   for (const file of [options.json, options.list])
     if (file && existsSync(file)) {
       console.error(`O arquivo ${file} já existe. Escolha um arquivo novo. Nada foi lido.`)
@@ -198,6 +218,82 @@ async function qualify(options: QualifyCommand): Promise<number> {
         'Repetir a mesma prévia com a mesma operação devolve os aplicados como repetidos e continua o resto.',
       )
     return code
+  } finally {
+    await connection.close()
+  }
+}
+
+/** Lote V4: um passo do corte. Erro sem ids nem SQL na tela; o arquivo tem o relatório inteiro. */
+async function step(options: CriacoesCorteStepCommand): Promise<number> {
+  const output = options.step === 'preview' ? options.previewFile : options.resultFile
+  if (existsSync(output)) {
+    console.error(`O arquivo ${output} já existe. Escolha um arquivo novo. Nada foi feito.`)
+    return 2
+  }
+  let preview: CreationCutStepFile | undefined
+  if (options.step === 'apply') {
+    try {
+      preview = CreationCutStepFileSchema.parse(
+        JSON.parse(readFileSync(options.previewFile, 'utf8')),
+      )
+    } catch {
+      console.error('A prévia não pôde ser lida ou não é uma prévia do corte. Nada foi feito.')
+      return 2
+    }
+    try {
+      writePrivate(options.resultFile, { reservado: true })
+    } catch {
+      console.error(`O arquivo ${options.resultFile} não pôde ser criado. Nada foi feito.`)
+      return 2
+    }
+  }
+  const connection = createDbConnection(options.databaseUrl, {
+    max: 1,
+    statementTimeoutMs: 120_000,
+  })
+  const clock = () => new Date()
+  const imports = new DrizzleCreationHistoryImportRepository(connection.db, clock)
+  const service = new CreationSourceCutService({
+    source: createHistoryIdentitySourceHttpGateway({
+      baseUrl: options.authBaseUrl,
+      internalToken: options.authInternalToken,
+      clock,
+    }),
+    controls: new DrizzleCreationSourceRepository(connection.db, clock),
+    cuts: new DrizzleCreationSourceCutRepository(connection.db, clock),
+    classifier: new DrizzleCreationHistoryClassificationRepository(connection.db, clock),
+    imports,
+    clock,
+  })
+  try {
+    const file = await runCreationCutStep(
+      {
+        command: options.command,
+        phase: options.step,
+        operation: options.operation,
+        environment: options.environment,
+        actor: options.actor,
+        ...(preview ? { preview } : {}),
+      },
+      { service, imports },
+    )
+    writeFileSync(output, `${JSON.stringify(file, null, 2)}\n`, {
+      flag: options.step === 'preview' ? 'wx' : 'w',
+      mode: 0o600,
+    })
+    console.log(formatCreationCutStepSummary(file, output))
+    return 0
+  } catch (error) {
+    const known =
+      error instanceof DomainError ||
+      error instanceof RangeError ||
+      error instanceof CreationCutStepRefusedError
+    console.error(
+      options.step === 'preview'
+        ? `Nada foi feito: ${known ? error.message : 'confira as fontes, a sessão do operador e o banco antes de repetir.'}`
+        : `O passo parou: ${known ? error.message : 'erro inesperado.'} Repetir a mesma prévia com a mesma operação devolve o já feito como repetido e continua o resto.`,
+    )
+    return 1
   } finally {
     await connection.close()
   }

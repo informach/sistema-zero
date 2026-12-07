@@ -4,6 +4,12 @@ import { afterAll, beforeEach, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { canonicalCreationObjectKey } from '@sistemazero/core/creations/canonical-object-retirement'
 import { canonicalLessonCreationObjectKey } from '@sistemazero/core/creations/lesson-creation-intent'
+import type { CriacoesCorteStep } from '../../scripts/lib/criacoes-corte-cli'
+import {
+  CreationCutStepRefusedError,
+  formatCreationCutStepSummary,
+  runCreationCutStep,
+} from '../../scripts/lib/criacoes-corte-steps'
 import { CreationSourceCutService } from '../../src/application/creations/creation-source-cut.service'
 import { CreationSubjectAnchoringService } from '../../src/application/creations/creation-subject-anchoring.service'
 import { CreationSourceMigratingError } from '../../src/domain/creations/creation.errors'
@@ -675,6 +681,92 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect(await rows('learning_creations', 'subject_id', adult)).toHaveLength(3)
       const proof = await cut.proof(actor)
       expect(proof.importedRowsChanged).toBe(0)
+    }, 180000)
+
+    test('o CLI de cada passo: prévia e aplicação, resumo sem ids, prévia de outro banco recusada', async () => {
+      const connection = database.connection
+      const storage = fakeUgcStorage()
+      const adult = randomUUID(),
+        parent = randomUUID(),
+        kid = randomUUID()
+      for (const [audience, user, account, tool, item] of [
+        ['adult', adult, adult, 'studio', 'c-pro'],
+        ['kids', kid, parent, 'molda', 'c-molda'],
+        ['kids', kid, parent, 'pinta', 'c-pinta'],
+      ] as const) {
+        const ref = `creations/${audience === 'adult' ? 'adult/' : ''}${user}/${tool}/${item}/1.json.gz`
+        await seedV1Creation(connection, {
+          audience,
+          user,
+          account,
+          tool,
+          item,
+          storageRef: ref,
+          bytes: 17,
+        })
+        storage.put(ref, { item })
+      }
+      const auth = creationAnchoringAuthFake({ clock })
+      auth.add(
+        { kind: 'adult', id: actor.userId, createdAt: adultBirth },
+        { kind: 'adult', id: adult, createdAt: adultBirth },
+        { kind: 'profile', id: kid, creator: parent, createdAt: birth },
+      )
+      const { imports, cut, anchoring } = services(auth)
+      await anchor(anchoring)
+      const operation = randomUUID()
+      const deps = { service: cut, imports }
+      const step = async (command: CriacoesCorteStep) => {
+        const preview = await runCreationCutStep(
+          { command, phase: 'preview', operation, environment: 'local', actor },
+          deps,
+        )
+        console.log(
+          `CLI ${command} --previa\n${formatCreationCutStepSummary(preview, 'previa.json')}`,
+        )
+        const applied = await runCreationCutStep(
+          { command, phase: 'apply', operation, environment: 'local', actor, preview },
+          deps,
+        )
+        console.log(
+          `CLI ${command} --aplicar\n${formatCreationCutStepSummary(applied, 'resultado.json')}`,
+        )
+        for (const text of [preview, applied].map((file) =>
+          formatCreationCutStepSummary(file, 'f'),
+        ))
+          for (const id of [adult, kid, parent]) expect(text).not.toContain(id)
+        return { preview, applied }
+      }
+      const precopy = await step('precopy')
+      expect(precopy.preview.summary).toMatchObject({ planned: 3, objects: 3 })
+      expect(precopy.applied.summary).toMatchObject({ planned: 3 })
+      expect(await drainCreationPrecopies(imports, storage)).toEqual({ measured: 3, missing: 0 })
+      // A aplicação recusa a prévia de outra rodada (e de outro banco, pela impressão).
+      expect(
+        await failure(
+          runCreationCutStep(
+            {
+              command: 'freeze',
+              phase: 'apply',
+              operation,
+              environment: 'local',
+              actor,
+              preview: {
+                ...precopy.preview,
+                command: 'freeze',
+                databaseFingerprint: 'f'.repeat(64),
+              },
+            },
+            deps,
+          ),
+        ),
+      ).toBeInstanceOf(CreationCutStepRefusedError)
+      expect((await step('freeze')).applied.summary).toMatchObject({ frozen: 1 })
+      expect((await step('capture')).applied.summary).toMatchObject({ items: 3 })
+      expect((await step('classify')).applied.summary).toMatchObject({ assigned: 3, reconciled: 3 })
+      const imported = await step('import')
+      expect(imported.preview.summary).toMatchObject({ ready: 3, committed: 0 })
+      expect(imported.applied.summary).toMatchObject({ committed: 3, committedNow: 3 })
     }, 180000)
   },
 )

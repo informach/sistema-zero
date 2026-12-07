@@ -1,0 +1,179 @@
+import { z } from 'zod'
+import type { CreationSourceCutService } from '../../src/application/creations/creation-source-cut.service'
+import type { CreationHistoryImportRepository } from '../../src/domain/ports/creation-history-import.port'
+import type { CriacoesCorteStep } from './criacoes-corte-cli'
+
+/**
+ * Lote V4 (escuro): um passo do corte (precopy, freeze, capture, classify, import) em prévia ou
+ * aplicação. A prévia só lê e guarda a impressão do banco e as contagens; a aplicação confere a
+ * prévia (passo, rodada, ambiente e impressão do banco) e grava pelo serviço do corte. O arquivo
+ * tem os ids (só para o operador); a tela recebe só as contagens.
+ */
+export const CREATION_CUT_STEP_FILE_VERSION = 'criacoes-corte-passo-v1'
+const counts = z.record(z.string(), z.union([z.number(), z.record(z.string(), z.number())]))
+export const CreationCutStepFileSchema = z.object({
+  version: z.literal(CREATION_CUT_STEP_FILE_VERSION),
+  command: z.enum(['precopy', 'freeze', 'capture', 'classify', 'import']),
+  phase: z.enum(['preview', 'apply']),
+  operation: z.uuid(),
+  environment: z.enum(['staging', 'local']),
+  database: z.string(),
+  databaseFingerprint: z.string().regex(/^[0-9a-f]{64}$/),
+  takenAt: z.string(),
+  sourceMode: z.enum(['legacy', 'frozen', 'canonical']).nullable(),
+  cutId: z.uuid().nullable(),
+  summary: counts,
+  report: z.unknown(),
+})
+export type CreationCutStepFile = z.infer<typeof CreationCutStepFileSchema>
+
+export class CreationCutStepRefusedError extends Error {}
+
+type Actor = { userId: string; sessionId: string }
+
+function flatten(report: Record<string, unknown>): CreationCutStepFile['summary'] {
+  const summary: CreationCutStepFile['summary'] = {}
+  for (const [name, value] of Object.entries(report)) {
+    if (typeof value === 'number') summary[name] = value
+    else if (
+      value &&
+      typeof value === 'object' &&
+      !Array.isArray(value) &&
+      Object.values(value).every((entry) => typeof entry === 'number')
+    )
+      summary[name] = value as Record<string, number>
+  }
+  return summary
+}
+
+export async function runCreationCutStep(
+  input: {
+    command: CriacoesCorteStep
+    phase: 'preview' | 'apply'
+    operation: string
+    environment: 'staging' | 'local'
+    actor: Actor
+    preview?: CreationCutStepFile
+  },
+  deps: { service: CreationSourceCutService; imports: CreationHistoryImportRepository },
+): Promise<CreationCutStepFile> {
+  const selection = await deps.imports.select()
+  if (input.phase === 'apply') {
+    const preview = input.preview
+    if (
+      preview?.phase !== 'preview' ||
+      preview.command !== input.command ||
+      preview.operation !== input.operation ||
+      preview.environment !== input.environment
+    )
+      throw new CreationCutStepRefusedError(
+        'A prévia é de outro passo, rodada ou ambiente. Nada foi feito.',
+      )
+    if (preview.databaseFingerprint !== selection.databaseFingerprint)
+      throw new CreationCutStepRefusedError('A prévia foi feita em outro banco. Nada foi feito.')
+  }
+  const apply = input.phase === 'apply'
+  const run = input.operation
+  let cutId = selection.openCut?.id ?? null
+  let report: Record<string, unknown>
+  switch (input.command) {
+    case 'precopy':
+      report = { ...(await deps.service.precopy(input.actor, { run, apply })) }
+      break
+    case 'freeze': {
+      if (selection.sourceMode !== 'legacy' && !apply)
+        throw new CreationCutStepRefusedError(
+          `A fonte não está no legado (${selection.sourceMode ?? 'sem controle'}). Nada foi feito.`,
+        )
+      const skipped: Record<string, number> = {}
+      for (const entry of selection.subjects)
+        if (entry.skip) skipped[entry.skip] = (skipped[entry.skip] ?? 0) + 1
+      report = {
+        subjects: selection.subjects.length,
+        importable: selection.subjects.filter((entry) => !entry.skip).length,
+        skipped,
+        frozen: 0,
+      }
+      if (apply) {
+        const result = await deps.service.freeze(input.actor, { run })
+        report.frozen = result.state === 'recorded' ? 1 : 0
+        report.replayed = result.state === 'replayed' ? 1 : 0
+      }
+      break
+    }
+    case 'capture': {
+      if (selection.sourceMode !== 'frozen')
+        throw new CreationCutStepRefusedError('A fonte não está pausada (freeze). Nada foi feito.')
+      if (!apply) {
+        report = {
+          openCut: selection.openCut ? 1 : 0,
+          openCutRevision: selection.openCut?.revision ?? 0,
+        }
+        break
+      }
+      const result = await deps.service.capture(input.actor, { run })
+      cutId = result.cut.id
+      report = {
+        begun: result.begun ? 1 : 0,
+        pages: result.pages,
+        items: result.cut.itemCount,
+        unresolved: result.cut.unresolvedCount,
+        revision: result.cut.revision,
+      }
+      break
+    }
+    case 'classify':
+    case 'import': {
+      if (!cutId)
+        throw new CreationCutStepRefusedError('Não há corte aberto deste freeze. Nada foi feito.')
+      if (input.preview?.cutId && input.preview.cutId !== cutId)
+        throw new CreationCutStepRefusedError('O corte mudou desde a prévia. Nada foi feito.')
+      report =
+        input.command === 'classify'
+          ? { ...(await deps.service.classify(input.actor, { run, cutId, apply })) }
+          : { ...(await deps.service.import(input.actor, { run, cutId, apply })) }
+      break
+    }
+  }
+  return CreationCutStepFileSchema.parse({
+    version: CREATION_CUT_STEP_FILE_VERSION,
+    command: input.command,
+    phase: input.phase,
+    operation: input.operation,
+    environment: input.environment,
+    database: selection.database,
+    databaseFingerprint: selection.databaseFingerprint,
+    takenAt: selection.takenAt,
+    sourceMode: selection.sourceMode,
+    cutId,
+    summary: flatten(report),
+    report,
+  })
+}
+
+const STEP_TITLES: Record<CriacoesCorteStep, string> = {
+  precopy: 'Pré-cópia dos arquivos (o legado segue vivo)',
+  freeze: 'Pausa da fonte (freeze)',
+  capture: 'Captura do corte',
+  classify: 'Classificação automática (só fatos exatos do Auth)',
+  import: 'Importação no escuro (admissão e commit por chave)',
+}
+
+/** O resumo da tela: só contagens, nunca ids. */
+export function formatCreationCutStepSummary(file: CreationCutStepFile, path: string): string {
+  const lines = [
+    `${STEP_TITLES[file.command]} · lote V4 · ${file.phase === 'preview' ? 'prévia, nada foi gravado' : 'aplicado'}`,
+    `Banco: ${file.database} · fonte ${file.sourceMode ?? 'sem controle'} · corte ${file.cutId ? 'aberto' : 'nenhum'}`,
+  ]
+  for (const [name, value] of Object.entries(file.summary)) {
+    if (typeof value === 'number') lines.push(`  ${name}: ${value}`)
+    else {
+      const entries = Object.entries(value)
+      lines.push(
+        `  ${name}: ${entries.length ? entries.map(([key, n]) => `${key} ${n}`).join(' · ') : 'nenhum'}`,
+      )
+    }
+  }
+  lines.push(`${file.phase === 'preview' ? 'Prévia' : 'Resultado'} em ${path}`)
+  return lines.join('\n')
+}
