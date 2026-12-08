@@ -4,8 +4,8 @@
 -- 2. O livro das operações da fonte só cresce. Uma operação canonical/2 só nasce na transação
 --    que grava o recibo `activate` do corte, ativa o corte e vira a linha de controle para ela.
 -- 3. A linha de controle só fica em canonical apontando para uma ativação cujo corte segue
---    activated (uma ativação desfeita não volta por um UPDATE). Voltar de canonical por UPDATE
---    direto segue sem gatilho (risco aceito, documentado no README da escola, lote V7a).
+--    activated (uma ativação desfeita não volta por um UPDATE). Sair de canonical só com a
+--    desativação da mesma ativação na mesma transação (o mesmo xmin); um UPDATE direto é recusado.
 -- 4. Os livros novos: os pulados do selo (só na transação do selo), a desativação (só junto com a
 --    linha de controle de volta à pausa e o recibo `deactivate`) e a renovação do vínculo revisado
 --    (só na pausa do freeze dela; nunca muda; sai em cascata com o vínculo).
