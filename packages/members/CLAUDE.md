@@ -1780,9 +1780,17 @@ Decisão preservada 4.
     (`createCohort` em `live.repository.ts`; recados "não é mais ao vivo" / "não pode mais ter
     turma"). ⚠️ Bun: `expect(promessa).rejects` com esse `LiveConflictError` travou o teste de banco;
     use `.catch((e) => e)`.
-  - Faltam: a vaga abrindo só as aulas dos encontros, a instrução mediada nessas aulas, a montagem
-    no Admin e o Família/Kids. ⚠️ Aula de curso gravado pode ter Estúdio com entrega; a sala ao vivo
-    guarda o projeto sem entrega (conferir na parte da sala).
+  - Parte 3 (feita): acesso. Sem matrícula, o gravado marcado abre pela vaga com a régua do ao
+    vivo: no caminho antigo (`CheckAccessService.requireRecordedCohortSeat`) a vaga basta, como no
+    `assertLive`; no nativo (`LearningCourseAuthorization`/`LearningLessonAuthorization`) o
+    `recorded.read` recusado cai na licença positiva E na vaga. Só as aulas dos encontros
+    (`liveLessonIds`, `LIVE_LESSON_CLOSED` nas outras), entitlement virtual `virtualLiveSeat`, nada
+    gravado. As aulas abrem pela data do encontro: o curso devolvido pela vaga vem com
+    `sequentialLock: false`, e a tela da aula respeita (`sequenceSettled` em
+    `LearnerLessonViewService.read`, que substituiu o `sequenceByAssignment` da escola).
+  - Faltam: a instrução mediada nessas aulas, a montagem no Admin e o Família/Kids. ⚠️ Aula de curso
+    gravado pode ter Estúdio com entrega; a sala ao vivo guarda o projeto sem entrega (conferir na
+    parte da sala).
 - **Testes:**
   - Core `lesson-requirements.test.ts`;
   - `tests/db/live-mediation.test.ts` (Postgres real, encontro de verdade).

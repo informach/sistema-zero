@@ -316,6 +316,37 @@ describe('Curso ao vivo — acesso pela vaga na turma', () => {
     )
   })
 
+  test('curso gravado marcado: a vaga abre só as aulas dos encontros, fora da ordem do curso', async () => {
+    const env = buildApp({ now: NOW })
+    const seeded = seedLiveCourse(env, 'published', 'curso-gravado-turma')
+    const { course, slug, lessonIds } = seeded
+    course.modality = 'recorded'
+    course.metadata = { liveCohortEligible: true }
+    const [first, second] = lessonIds as [string, string]
+    // A turma usa só a aula 2 (o curso tem a trava sequencial ligada).
+    grant(env, course.id, second, { from: -HOUR, to: 30 * DAY })
+    expect((await request(env, lessonPath(slug, second), { headers: childHeaders })).status).toBe(
+      200,
+    )
+    const closed = await request(env, lessonPath(slug, first), { headers: childHeaders })
+    expect(closed.status).toBe(403)
+    expect((await readJson(closed)).error.code).toBe('LIVE_LESSON_CLOSED')
+    const detail = await readJson(
+      await request(env, `/members/courses/${slug}`, { headers: childHeaders }),
+    )
+    const outline = detail.modules.flatMap((m: { lessons: unknown[] }) => m.lessons) as {
+      id: string
+      locked?: boolean
+    }[]
+    expect(outline.find((l) => l.id === second)?.locked).toBeFalsy()
+    expect(outline.find((l) => l.id === first)?.locked).toBe(true)
+    // Sem a marcação, a vaga não abre o curso gravado.
+    course.metadata = null
+    expect((await request(env, lessonPath(slug, second), { headers: childHeaders })).status).toBe(
+      403,
+    )
+  })
+
   test('grant revogado, vaga revogada, turma em rascunho e outra criança não abrem', async () => {
     const env = buildApp({ now: NOW })
     const { course, slug, lessonIds } = seedLiveCourse(env)
