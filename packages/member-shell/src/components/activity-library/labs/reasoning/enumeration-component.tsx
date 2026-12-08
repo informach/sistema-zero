@@ -288,7 +288,7 @@ export function EnumerationTool({
                 })
               }
             >
-              {item === '∅' ? '∅ — nenhum' : item}
+              {item === '∅' ? '∅ (nenhum)' : item}
             </Button>
           ) : (
             <div key={item} className={`${panelClass} text-sm`}>

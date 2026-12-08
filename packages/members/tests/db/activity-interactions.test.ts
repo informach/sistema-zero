@@ -386,8 +386,9 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect(view.interactions?.[0]).toMatchObject({ result: 'not_yet', submitted: true })
       const done = await complete(f.kid, view)
       expect(done.status).toBe(200)
-      expect(done.body.attempt.state).toBe('completed')
-      expect(done.body.interactions[0].result).toBe('not_yet')
+      const completed = ActivityPlayerViewSchema.parse(done.body)
+      expect(completed.attempt.state).toBe('completed')
+      expect(completed.interactions?.[0]?.result).toBe('not_yet')
     })
 
     test('avaliação esconde dicas e resultado no servidor até encerrar; depois fica imutável', async () => {
@@ -454,7 +455,8 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         review: { rubric: ['Explica o caminho seguido.'] },
       })
       expect((await rows(view))[0]?.result).toBe('recorded')
-      expect((await complete(f.kid, view)).body.attempt.state).toBe('completed')
+      const completed = ActivityPlayerViewSchema.parse((await complete(f.kid, view)).body)
+      expect(completed.attempt.state).toBe('completed')
     })
 
     test('salva e retoma, confere no servidor, conclui com apoio e premia apenas uma vez', async () => {

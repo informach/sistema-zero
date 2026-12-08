@@ -82,7 +82,7 @@ export function DataTool({ launch, state: raw, onChange, hideResults = false }: 
                         </span>
                       ) : (
                         <NumberField
-                          label={`${name}, ${columnName}${definition.target === 'missing' && index === 1 ? ' — lacuna' : ''}`}
+                          label={`${name}, ${columnName}${definition.target === 'missing' && index === 1 ? ', lacuna' : ''}`}
                           value={state.values[index] ?? 0}
                           min={
                             definition.target === 'percent' && row === state.row && opposite === 0
@@ -159,7 +159,7 @@ export function DataTool({ launch, state: raw, onChange, hideResults = false }: 
             aria-pressed={state.baseline === 5}
             onClick={() => onChange({ ...state, baseline: state.baseline === 0 ? 5 : 0 })}
           >
-            Eixo começa em {state.baseline === 0 ? '0 — mudar para 5' : '5 — voltar a 0'}
+            Eixo começa em {state.baseline === 0 ? '0. Mudar para 5' : '5. Voltar a 0'}
           </Button>
         )}
       </div>

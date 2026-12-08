@@ -126,7 +126,7 @@ function FractionBar({
             .map((weight, index) => ({ weight, index }))
             .map(({ weight, index }) => ({
               value: String(index),
-              label: `Parte ${index + 1}: ${weight}/${total} do inteiro${strip.painted[index] ? ' — pintada' : ''}`,
+              label: `Parte ${index + 1}: ${weight}/${total} do inteiro${strip.painted[index] ? ', pintada' : ''}`,
             }))}
           onChange={(value) => setSelectedPart(Number(value))}
         />

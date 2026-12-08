@@ -1,6 +1,9 @@
 import { expect, test } from 'bun:test'
 import { GlobalRegistrator } from '@happy-dom/global-registrator'
-import { ActivityInteractionDefinitionSchema } from '@sistemazero/core/activity-interactions'
+import {
+  type ActivityInteractionDefinition,
+  ActivityInteractionDefinitionSchema,
+} from '@sistemazero/core/activity-interactions'
 import {
   ACTIVITY_PIECES_CATALOG,
   createActivityPiecesInteraction,
@@ -12,8 +15,15 @@ const { act } = await import('react')
 const { createRoot } = await import('react-dom/client')
 const { ActivityPiecesEditor } = await import('../src/app/admin/bibliotecas/activity-pieces-editor')
 
-async function mount(initial = createActivityPiecesInteraction('katamino-5x3')) {
-  let value = { ...initial, hints: ['Observe os cantos.'] }
+type PiecesDefinition = Extract<ActivityInteractionDefinition, { kind: 'pieces' }>
+
+async function mount(initial: PiecesDefinition = createActivityPiecesInteraction('katamino-5x3')) {
+  const parsed = ActivityInteractionDefinitionSchema.parse({
+    ...initial,
+    hints: ['Observe os cantos.'],
+  })
+  if (parsed.kind !== 'pieces') throw new Error('Modelo de peças esperado')
+  let value: PiecesDefinition = parsed
   const container = document.createElement('div')
   document.body.append(container)
   const root = createRoot(container)

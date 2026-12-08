@@ -91,12 +91,12 @@ describe('atividade interativa no player real', () => {
     fireEvent.click(
       screen.getByRole('button', { name: definition.config.challenge.pecas[0]!.nome }),
     )
-    fireEvent.click(screen.getByRole('button', { name: 'Direita', exact: true }))
+    fireEvent.click(screen.getByRole('button', { name: 'Direita' }))
     expect(screen.getByRole('button', { name: 'Conferir resposta' })).toHaveProperty(
       'disabled',
       false,
     )
-    fireEvent.click(screen.getByRole('button', { name: 'Esquerda', exact: true }))
+    fireEvent.click(screen.getByRole('button', { name: 'Esquerda' }))
     expect(screen.getByRole('button', { name: 'Conferir resposta' })).toHaveProperty(
       'disabled',
       true,

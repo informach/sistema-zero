@@ -1,5 +1,6 @@
 'use client'
 
+import type { ActivityInteractionDefinition } from '@sistemazero/core/activity-interactions'
 import {
   ACTIVITY_PIECES_CATALOG,
   createActivityPiecesInteraction,
@@ -11,7 +12,7 @@ import { Select } from '@sistemazero/ui/select'
 import { Textarea } from '@sistemazero/ui/textarea'
 import { useState } from 'react'
 
-type PiecesDefinition = ReturnType<typeof createActivityPiecesInteraction>
+type PiecesDefinition = Extract<ActivityInteractionDefinition, { kind: 'pieces' }>
 type Props = {
   id: string
   value: PiecesDefinition

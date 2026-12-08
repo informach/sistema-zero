@@ -186,7 +186,7 @@ function PolynomialTiles({
               </tr>
               <tr>
                 <th>Produto por {s.p}</th>
-                <td>—</td>
+                <td>Não se aplica</td>
                 <td>{s.a * s.p}</td>
                 <td>{(s.b + s.a * s.p) * s.p}</td>
               </tr>

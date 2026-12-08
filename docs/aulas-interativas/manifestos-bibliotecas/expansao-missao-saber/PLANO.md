@@ -95,6 +95,13 @@ Cada entrada abaixo informa implementação, verificações executadas e pendên
 
 O [guia de importação](README.md) organiza os 29 manifestos de biblioteca, que representam **887 atividades distintas em 16 bibliotecas**. O [guia de acompanhamento e trilhas](ACOMPANHAMENTO-E-TRILHAS.md) detalha rotas, semântica e verificações.
 
+### Correções encontradas no primeiro CI completo
+
+- O checkpoint conjunto foi publicado em `2b0b081a`. O CI canônico #3849 aprovou a imagem final do Members, a prova de navegador dos laboratórios e o grupo completo de tipos que inclui Core, member-shell, Família e Gateway.
+- A suíte completa do Kids identificou sete textos dos adaptadores visuais que precisavam seguir a regra de escrita do produto e a ausência de cores dos níveis 10–12 no indicador de atividade. Foram ajustados somente os textos de interface e a apresentação do indicador; os dados autorais e os 48 módulos matemáticos permaneceram intactos.
+- A compilação dos apps identificou opções `exact` incompatíveis com o tipo de `getByRole` em um teste e o contrato mutável de `hints` no editor de peças. O teste usa a assinatura correta e o editor passou a receber a definição canônica readonly, compatível com o editor geral. O grupo Members também apontou três acessos a respostas HTTP desconhecidas em testes; esses acessos passaram a validar a resposta pelo schema canônico do player.
+- Verificação das correções: nove testes do player, três do editor de peças, cinco de copy/indicador e quatro de renderização/bundle aprovados. O typecheck do editor incluiu o componente geral que o integra. Paridade da fonte, geração dos dez manifestos de laboratório e Biome foram conferidos novamente. A nova revisão repete o CI canônico; o resultado global permanece registrado no PR.
+
 ## Validação e integração
 
 Os testes focais acompanham cada lote. O CI completo continua obrigatório antes da integração de alterações amplas em Core. O fluxo `qa/**` solicita a bateria completa quando ultrapassa seu escopo; esse gate permanece intacto. A branch exata `qa/bibliotecas-acervo-missao-saber` também dispara o `ci.yml`, com todos os grupos e provas canônicas. O job de deploy continua restrito a `staging`. O resultado global e a revisão qualificada ficam registrados no PR #337; estes checkpoints não representam integração em staging.

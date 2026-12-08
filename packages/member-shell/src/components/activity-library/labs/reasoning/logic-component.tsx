@@ -370,7 +370,7 @@ export function LogicTool({ launch, state: raw, onChange, hideResults = false }:
             ))}
           </ol>
           <NumberField
-            label="Exemplo ilustrativo — não substitui a prova"
+            label="Exemplo ilustrativo (não substitui a prova)"
             value={state.example}
             min={1}
             max={12}
