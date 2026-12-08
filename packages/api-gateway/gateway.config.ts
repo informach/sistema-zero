@@ -1731,6 +1731,30 @@ const config: GatewayConfigInput = {
       transforms: authInternalTransforms,
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
     },
+    // Suporte na área da criança (08/12/2026): a sessão de suporte da conta de um responsável lista
+    // as crianças convertidas e entra, só para olhar, na que tem a autorização `support_access`. O
+    // Auth confere a sessão de suporte, a guarda e a autorização; a entrada emite uma sessão também
+    // de leitura (controle permitido em `impersonation-write`).
+    {
+      id: 'auth-support-children',
+      methods: ['GET'],
+      pathPattern: '/auth/support/children',
+      service: 'auth',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: authInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'auth-support-child-view',
+      methods: ['POST'],
+      pathPattern: '/auth/support/children/:id/view',
+      service: 'auth',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: authInternalTransforms,
+      rateLimit: { max: 20, windowMs: 60_000, by: 'principal' },
+    },
     // Os irmãos da criança na sessão de PERFIL (Arquipélago, fase3-12): só id e nome dos outros
     // perfis ativos da mesma conta, para o BFF pôr o nome nos recordes e nas visitas do jogo. O
     // auth recusa fora da sessão de perfil; a política do Kids libera só este GET ao aluno.
