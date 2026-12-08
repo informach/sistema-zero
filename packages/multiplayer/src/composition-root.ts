@@ -15,6 +15,7 @@ import { UnavailablePublicationResolver } from './infrastructure/publication/una
 import { UnavailableArtifactSource } from './infrastructure/publication/unavailable-artifacts'
 import { loadCommittedKernel } from './infrastructure/simulation/committed-kernel'
 import { type KernelPoolOptions, KernelProcessPool } from './infrastructure/simulation/process-pool'
+import { SocketAdmission } from './infrastructure/socket/socket-admission'
 import { createHttpApi } from './interfaces/http/api'
 
 /** A varredura devolve slots de salas reservadas cujo processo dono nunca chegou. */
@@ -75,11 +76,24 @@ export function createApplication(
   let gateway: RoomGateway | undefined
   let pool: KernelProcessPool | undefined
   let roomsServer: Awaited<ReturnType<typeof createRoomsServer>> | undefined
+  // MP-20: o bilhete curto de upgrade sai daqui; o socket só entra com ele e a prova da borda.
+  const admission = new SocketAdmission(env.INTERNAL_API_TOKEN)
   const handle = createHttpApi({
     rooms,
-    connect: (actor, input) => {
-      if (!gateway) return Promise.reject(new Error('Sala ainda não está pronta.'))
-      return gateway.connect(actor, input)
+    connect: async (actor, input) => {
+      if (!gateway) throw new Error('Sala ainda não está pronta.')
+      const seat = await gateway.connect(actor, input)
+      return {
+        seat,
+        upgradeTicket: admission.issue({
+          jti: randomUUID(),
+          sub: actor.subjectId.toLowerCase(),
+          room: seat.roomId,
+          gen: input.generation,
+          node: seat.processId,
+          sid: seat.sessionId,
+        }),
+      }
     },
     onRoomClosed: async (roomId) => {
       await gateway?.shutdown(roomId, 'host-closed')
@@ -122,6 +136,7 @@ export function createApplication(
           pool,
         }),
         http: handle,
+        admission,
         log,
       })
       gateway = roomsServer.gateway

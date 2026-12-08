@@ -50,7 +50,7 @@ repositório `RAILWAY_ESCOLA_SERVICE_ID`). Assim o código chega ao staging ante
 - A árvore `.railway/` continua fixada por hash e limpa. O portão não move nem gera arquivo: mover a
   definição na hora do CI sujaria a árvore e mudaria o hash do plano.
 - A guarda do autodeploy exige o id quando o serviço está na IaC (`escola-ausente`).
-- O `check-plan` da jornada Kids recusa build, deploy e origem do `escola` no apply, como nos
+- O `check-plan` da onda Members → Auth → apps (`kids-journey-rollout.mjs`) recusa build, deploy e origem do `escola` no apply, como nos
   outros apps do member-shell.
 - Variáveis com portão (revisão da A2): o portão do `escola` também leva a `ESCOLA_URL` do
   `institutions` (o domínio do `escola`, no link do convite da equipe). O `variables.ts` só a põe na
@@ -71,10 +71,10 @@ repositório `RAILWAY_ESCOLA_SERVICE_ID`). Assim o código chega ao staging ante
 2. Abrir PR de staging para main. Além dos testes, `railway-config-plan` salva o plano de produção, vinculado ao SHA da pasta `.railway/` e ao estado remoto.
 3. Antes da primeira promoção, desligar os triggers nativos de produção e conferir `enabled=false` para todos os serviços. A mutação oficial pode remover `source.checkSuites` e também `source.branch`. O mapa literal preserva essa forma exata sem restaurar branch nem usar o default do helper GitHub. Ausência desses campos não substitui a leitura do toggle. Congelar operações externas durante a onda.
 4. Fazer merge commit. O workflow de configuração somente confere o plano salvo e a deriva, sem apply. Um plano real não vazio exige uma onda operacional de configuração por fase; não está resolvido automaticamente por este lote.
-5. Executar `Deploy produção` na ref `main`, com o SHA completo e CSV explícito. O controlador confere os nove jobs da mesma tentativa CI do PR, igualdade da árvore promovida, plano aprovado e triggers desligados. Publica Members/Auth na ordem canônica e só libera os aplicativos após V1. Selecione Members e Auth juntos quando houver mudança de backend.
+5. Executar `Deploy produção` na ref `main`, com o SHA completo e CSV explícito. O controlador confere os nove jobs da mesma tentativa CI do PR, igualdade da árvore promovida, plano aprovado e triggers desligados. Publica Members/Auth na ordem canônica e só libera os aplicativos depois da barreira do backend (seção "Onda de deploy Members → Auth → apps"). Selecione Members e Auth juntos quando houver mudança de backend.
 6. Conferir os deployments e os fluxos reais. O recibo preserva checkpoints e ACKs; falha parcial não autoriza repetir POST desconhecido nem presumir rollback.
 
-Não usar Wait for CI como barreira de dados: ele aguarda workflows completos e pode esperar o próprio job que aguarda os deployments. Fiscal mantém seleção deliberada e validação do certificado. A primeira implantação do gravador existente exige `initialize_recorder=true` e sua seleção no CSV; UUID, ausência de ativos/pendentes e barreira V1 são conferidos. Os demais serviços exigem deployment anterior saudável.
+Não usar Wait for CI como barreira de dados: ele aguarda workflows completos e pode esperar o próprio job que aguarda os deployments. Fiscal mantém seleção deliberada e validação do certificado. A primeira implantação do gravador existente exige `initialize_recorder=true` e sua seleção no CSV; UUID, ausência de ativos/pendentes e a barreira do backend são conferidos. Os demais serviços exigem deployment anterior saudável.
 
 O [plano do dono único de CD](../docs/superpowers/plans/2026-10-22-production-cd-owner.md) registra as tarefas pendentes da primeira promoção, inclusive aplicação de configuração por fases com adoção dos ACKs iniciados pelo apply. O gate atual recusa essas mudanças antes de qualquer apply. Não há alegação de configuração conciliada ou produção pronta apenas porque um plano vazio passou.
 
@@ -119,78 +119,73 @@ Guarde os planos fora da pasta `.railway/`, pois ela é fixada por hash. O apply
 Referências: [IaC Railway](https://docs.railway.com/infrastructure-as-code), [Wait for CI](https://docs.railway.com/deployments/github-autodeploys#wait-for-ci).
 
 
-## Jornada Kids — credencial de admissão
+## Admissão dos perfis Kids — credencial
 
 Auth e Members precisam do mesmo `MEMBERS_PROFILE_ADMISSION_TOKEN`, dedicado ao initializer privado
-Auth→Members. Os nomes estão em `variables.ts`; os valores devem ser provisionados no ambiente antes
-do rollout. Nenhuma credencial foi criada, consultada ou aplicada por esta implementação. Não reutilizar
-`MEMBERS_INTERNAL_TOKEN`, não publicar o valor no browser e não registrar headers/body com o segredo.
-Os dois serviços recusam boot de produção sem essa configuração; o initializer também nega token
-não configurado/ausente/incorreto fora de produção. Erro remoto mantém o mesmo perfil pending e job
-para retry durável, sem nova cobrança/ID nem fallback de concessão.
+Auth→Members, que grava o registro do perfil Kids no Members. Os nomes estão em `variables.ts`, e os
+valores já estão nos dois serviços do staging. Não reutilizar `MEMBERS_INTERNAL_TOKEN`, não publicar
+o valor no browser e não registrar headers/body com o segredo. Os dois serviços recusam boot de
+produção sem essa configuração; o initializer também nega token não configurado/ausente/incorreto
+fora de produção. Erro remoto mantém o mesmo perfil pending e job para retry durável, sem nova
+cobrança/ID. O perfil de outra conta é recusado com 409 `LEARNER_PROFILE_CONFLICT`, que o Auth trata
+encerrando a admissão.
 
-A ativação depende do runbook da jornada: provisionar seed V0, retirar criadores Auth antigos,
-capturar todos os perfis anteriores (inclusive arquivados e sem XP), materializar baseline e publicar V1
-antes de liberar o tráfego migrado. As migrations Auth preservam existentes ready; somente futuros
-nascem pending. Não habilitar rollout parcial só porque migrations, token e processos iniciaram.
-CI habilita as suites SQL Kids e Auth admission com URLs explícitas em bancos descartáveis separados;
-Auth usa um banco novo para provar a expansão sobre perfis reais anteriores à migration0023.
+A Jornada Kids saiu (lote FC2 das trilhas por faixa, 07/12/2026): a admissão não depende mais de uma
+política publicada, e a onda não roda mais o bootstrap da Jornada (seed V0, captura, baseline e
+publicação da V1). As suítes SQL do Auth admission continuam no CI com URL explícita em banco
+descartável.
 
-## Primeiro rollout canônico Kids no staging
+## Onda de deploy Members → Auth → apps
 
-O CI usa `scripts/ci/kids-journey-rollout.mjs`, exclusivamente no projeto/ambiente staging
-fixados no script. Não existe flagPython, política de fallback ou INSERT de earned no runner.
-O token dedicado de admissão foi provisionado nos dois serviços staging em19/10/2026 com
-`skipDeploys:true`; isso não muda o ambiente de containers antigos já em execução. O root
-mantém o recibo operacional local; nenhum valor está neste repositório.
+Staging (`scripts/ci/kids-journey-rollout.mjs`, fixado no projeto/ambiente staging) e produção
+(`scripts/ci/production-release.mjs`, que chama o mesmo `runKidsJourneyRollout`) usam a mesma
+barreira antes dos apps:
 
-A ordem é: preflightSSH readonly no artefato antigo → planoIaC que não antecipa backends/apps
-→ deployMembers+migrations → initializeV0 → deployAuth/retirada dos antigos → captura/baseline
-bounded na mesma preparação → publishV1/verificação → apps. `SUCCESS` e `/readyz` sozinhos
-não comprovam preservação ou retirada. O runner exige `REMOVED` de cada deployment anterior
-observado, conservando os IDs mesmo quando somem de activeDeployments; confere Auth de novo
-durante a captura e antes/depois da publicação. O container Members confirma seu SHA, service,
-ambiente e deployment antes de executar o CLI produtivo.
+1. preflight readonly: CLI Railway 5.62.1, OpenSSH e, no Members e no Auth, um único deployment
+   ativo saudável, com probe SSH no container;
+2. onda `deploy` (com Members na seleção): Members novo até `SUCCESS` (o preDeploy já rodou o
+   `db:migrate`) e os anteriores `REMOVED`; depois o Auth novo e os anteriores `REMOVED`; por fim, o
+   Members é conferido de novo e precisa ser o mesmo deployment desta onda, no mesmo SHA;
+3. onda `verify` (só apps): o Members ativo precisa ser único, saudável e versionado, e o commit dele
+   precisa ser ancestral do SHA dos apps (`git merge-base --is-ancestor`, falha fechada fora do
+   histórico). Por isso os dois workflows fazem checkout com o histórico inteiro (`fetch-depth: 0`).
 
-O deploy de staging e o controlador de produção reservam até 60 minutos por espera de
-backend e 140 minutos para a onda canônica inteira, incluindo migrações, captura e
-publicação. Em 22/10 Members levou 24min25s e Auth cerca de 56 minutos até `SUCCESS`;
-os limites anteriores de dez e trinta minutos interrompiam o operador enquanto o
-Railway ainda construía ou provisionava a réplica. Depois da barreira, os apps
-são disparados em paralelo e compartilham uma espera de 20 minutos reais, com cada chamada
-HTTP limitada a 15 segundos. O job reserva 180 minutos ao todo; os limites dos testes e do
-produto não mudam. Expirar continua bloqueando a liberação e exige retomada explícita,
-sem cancelar ou repetir automaticamente um deployment de resultado pendente.
+`SUCCESS` e `/readyz` sozinhos não comprovam a retirada: o runner exige `REMOVED` de cada deployment
+anterior observado, conservando os IDs mesmo quando somem de activeDeployments. O probe SSH, readonly,
+confere no container o ambiente, o service, o deployment, o commit e a presença das variáveis
+obrigatórias (sem imprimir valores), com um nonce contra o relay que responde exit0 antes de rodar.
+
+O deploy de staging e o controlador de produção reservam até 60 minutos por espera de backend e 140
+minutos para a onda inteira. Em 22/10 Members levou 24min25s e Auth cerca de 56 minutos até
+`SUCCESS`; os limites anteriores de dez e trinta minutos interrompiam o operador enquanto o Railway
+ainda construía ou provisionava a réplica. Depois da barreira, os apps são disparados em paralelo e
+compartilham uma espera de 20 minutos reais, com cada chamada HTTP limitada a 15 segundos. O job
+reserva 180 minutos ao todo; os limites dos testes e do produto não mudam. Expirar continua
+bloqueando a liberação e exige retomada explícita, sem cancelar ou repetir automaticamente um
+deployment de resultado pendente.
 
 Para reaproveitar uma imagem já implantada, um operador explícito pode fornecer
 `createRailwayPorts(..., { adoptDeployments: { members: { id, commitSha, imageDigest, previousIds } } })`
 ao mesmo `runKidsJourneyRollout`. A porta confere novamente destino, SHA e digest reais, único
 deployment `SUCCESS`, ausência de qualquer outro deployment pendente e `REMOVED` de todos os
-predecessores indicados. A adoção não faz POST de deploy nem substitui o probe SSH de admissão,
-as migrações, a verificação da jornada ou a barreira dos aplicativos. Não há flag de CLI nem
-adoção automática; sem essa opção, a porta continua criando um deployment novo normalmente.
+predecessores indicados. A adoção não faz POST de deploy nem substitui o probe SSH nem a barreira
+dos aplicativos. Não há flag de CLI nem adoção automática; sem essa opção, a porta continua criando
+um deployment novo normalmente.
 
-**Janela operacional:** manter congelados deploys/rollbacks externos, criadores antigos,
-import/backfill e autoria do catálogo durante toda a carga inicial. O trigger nativo staging
-fica desligado e o CI serializa sua própria onda, mas isso não é um lock contra um operador
-externo. As rechecagens detectam deriva observada, sem atomicidade crossDB. Se esse contrato
-for violado, parar e investigar a integridade da coorte antes de retomar; não assumir que um
-cursor avançado incluiu um perfil criado por uma instância antiga durante a violação. Não
-prometer zero downtime: se a onda parar após migrar o backend, apps antigos podem apresentar
+**Janela operacional:** manter congelados deploys/rollbacks externos durante a onda. O trigger
+nativo staging fica desligado e o CI serializa sua própria onda, mas isso não é um lock contra um
+operador externo: as rechecagens detectam deriva observada, sem atomicidade. Não prometer zero
+downtime: se a onda parar depois de migrar o backend, apps antigos podem apresentar
 indisponibilidade explícita até a retomada controlada.
 
-Um erro/stale/CAS/recibo malformado ou progresso canônico repetido falha o job sem liberar
-apps. O hash de progresso inclui os cursores reais e a etapa de captura, mantendo IDs privados
-no container; `processed:0` durante a passagem Auth→Members não é erro. Reexecução explícita
-normal usa initialize para recuperar a mesma preparação persistida ou reconhecer a policy já
-publicada; não reseed/reset. Após cancelamento, usar dispatch explícito com
-`services=members,auth,admin,community-kids,community` e SHA/range corretos. Push só de apps faz
-verificação readonly de published, sem migrar/republicar a política.
+Erro, recibo malformado ou deployment diferente do esperado falha o job sem liberar apps. Após
+cancelamento, usar dispatch explícito com `services=members,auth,admin,community-kids,community` e
+SHA/range corretos. Push só de apps faz a onda `verify`, sem novo deployment do backend.
 
-O applyIaC pode iniciar deployments: o guard anterior ao apply recusa mudanças de build,
-deploy ou source em Auth, Members, Admin, Community, Kids e Escola. Essas mudanças exigem uma onda
-operacional própria; não remover o guard para contornar o primeiro bootstrap. Os demais
-gates de segurança do plano continuam valendo.
+O applyIaC pode iniciar deployments: o guard anterior ao apply recusa mudanças de build, deploy ou
+source em Auth, Members, Admin, Community, Kids e Escola. Essas mudanças exigem uma onda operacional
+própria; não remover o guard para contorná-la. Os demais gates de segurança do plano continuam
+valendo.
 
 ### Identidade SSH do CI
 

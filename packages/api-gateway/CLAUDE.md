@@ -1,5 +1,55 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## A virada das criações pela administração (08/12/2026, lote V7b-admin)
+
+- `src/infrastructure/config/creation-source-cut-admin-routes.ts` (importado no `gateway.config.ts`):
+  `/members/admin/creation-source-cut/{inventory,status,steps/:step/preview,steps/:step/apply}`, só
+  `TEAM_ADMIN_ROLES`, auditoria nas escritas, 120 s e 4 MiB na aplicação. ⚠️ A rota privada dos bytes
+  (`/members/internal/creation-source-cut/objects`) nunca entra na borda. Testes:
+  `creation-source-cut-admin-routes-config.test.ts` e `creation-source-cut-objects-config.test.ts`.
+
+## Borda WSS do Multiplayer (lote 6.3, MP-20, 08/12/2026)
+
+`src/infrastructure/config/multiplayer-routes.ts` (`multiplayerGatewayFromEnv`, no `gateway.config.ts`):
+só existe com `MULTIPLAYER_URL` (portão `RAILWAY_MULTIPLAYER_SERVICE_ID`; as três variáveis do
+api-gateway moram em `.railway/staging-gates.mjs`). Sem `MULTIPLAYER_INTERNAL_TOKEN` (≥16, o
+`INTERNAL_API_TOKEN` do serviço) ou sem `MULTIPLAYER_SOCKET_ORIGINS` (origens https exatas, vírgula),
+a borda inteira do Multiplayer fica desligada com aviso.
+- **HTTP:** `POST /multiplayer/v1/rooms`, `…/rooms/:roomId/{seats,connect,close}` → `/v1/...` do serviço.
+  JWT + `authorize.roles = TEAM_ROLES` (trava da CONSTRUÇÃO, decisão de 07/12: só a equipe, só na
+  staging; a regra de quem joga é só a `HostingPolicy` do serviço), token interno, `retries: 0`,
+  corpo ≤ 4 KiB. O `kidsMayAccess` já nega `/multiplayer/*` (não está na lista do aluno nem do crachá).
+- **Socket:** `GET /multiplayer/v1/socket/:nodeBinding/:roomId?ticket=…` é upgrade REAL no Bun.serve
+  (`interfaces/ws/multiplayer.routes.ts`, registrado ANTES do catch-all HTTP; sem upgrade → 426).
+  Config em `sockets[]` (`socketRouteConfigSchema`, estrito). Ordem da autorização
+  (`application/multiplayer/authorize-upgrade.ts`): caminho (`nodeBinding` opaco
+  `[A-Za-z0-9_-]{1,64}`, sala UUID; o destino é SEMPRE o upstream do serviço) → origem exata (403) →
+  limite por IP → bilhete (401) → limite por pessoa → sockets simultâneos por pessoa (429). O
+  limitador fora do ar, ou sem resposta em `limiterTimeoutMs` (2 s), RECUSA (503, falha fechada),
+  ao contrário das rotas HTTP. Em dreno, a rota recusa (503); depois do `closeAll`, nem o upgrade
+  que já esperava o limitador vira túnel. Falha inesperada no upgrade vira 503 com log
+  `gateway.socket_failed` (só o nome do erro) e nunca sobe ao `onError` global; o `beforeSend` do
+  Sentry reduz todo evento do caminho do socket (ou com `ticket=`) ao evento protegido.
+- **Bilhete** (`application/multiplayer/upgrade-ticket.ts`): emitido pelo serviço na rota `connect`
+  (logo, nunca sem JWT + RBAC), HMAC com chave derivada do token interno, claims estritas, ≤ 30 s.
+  A borda NÃO consome o `jti` (só o processo dono, em transação). Ao processo dono vão só
+  `x-mp-upgrade-{ticket,origin,at,proof}` (prova HMAC ligada a `jti` + origem + instante); cookie,
+  `authorization`, `x-auth-*`, `x-internal-token` e a query do cliente nunca passam. O `sessionId`
+  do caminho do Colyseus vem só do bilhete.
+- **Túnel** (`infrastructure/ws/multiplayer-tunnel.ts`): bytes sem mudar, quadro ≤ `maxFrameBytes`
+  (1009; o `maxPayloadLength` do Bun é 2× o teto, para o túnel fechar tipado), balde de mensagens
+  (4429), fila de envio > 256 KiB (4103), processo dono fora/lento/fechou com código desconhecido
+  (4503), sem motivo de fechamento repassado. Os códigos são os de `room-protocol` do
+  `multiplayer-client` (conferido por teste no pacote do Multiplayer). Nada de log com query.
+- ⚠️ **Bun 1.3.11:** a promessa de `server.stop()` nunca resolve depois de um WebSocket
+  (`pendingWebSockets` não volta a zero). O `stop()` da aplicação fecha os túneis, chama
+  `server.stop()` sem esperar (falha só vira `gateway.stop_failed`) e espera `pendingRequests` zerar
+  até o teto (`stopRequestsTimeoutMs`, 10 s; o que sobrar vai para `gateway.stop_requests_pending`). Nos testes, o `stop` de um
+  servidor com WebSocket também não pode ser esperado.
+- Testes: `tests/multiplayer-wss.test.ts` (gateway escutando + processo dono WebSocket real em outra
+  porta, sem `fetch` no lugar do handshake) e, no pacote do Multiplayer,
+  `tests/integration/gateway-wss.test.ts` (duas réplicas do gateway em processos, serviço real, SDK).
+
 ## Transportes canônicos das criações (virada, lote V5, 07/12/2026)
 
 `src/infrastructure/config/canonical-creations-routes.ts` (`canonicalCreationsGatewayRoutes`, no

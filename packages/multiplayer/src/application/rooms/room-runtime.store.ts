@@ -6,7 +6,11 @@ import {
 import { and, eq, gt, inArray } from 'drizzle-orm'
 import { RoomRefusal } from '../../domain/room-refusal'
 import { RoomRepository } from '../../infrastructure/persistence/drizzle/room.repository'
-import { roomParticipants, rooms } from '../../infrastructure/persistence/drizzle/schema'
+import {
+  roomParticipants,
+  rooms,
+  upgradeTicketUses,
+} from '../../infrastructure/persistence/drizzle/schema'
 import { SeatRepository } from '../../infrastructure/persistence/drizzle/seat.repository'
 import {
   type MultiplayerDatabase,
@@ -187,18 +191,37 @@ export class RoomRuntimeStore {
 
   /**
    * A conexão consome a reserva válida desta pessoa nesta sala (a borda já conferiu que a reserva
-   * é dela antes de entregar a reserva de socket).
+   * é dela antes de entregar a reserva de socket) e, na MESMA transação, o bilhete de upgrade
+   * (MP-20): o `jti` vale uma vez, e só o processo dono grava (gatilho `room_upgrade_process_fence`).
+   * Bilhete já usado: `TICKET_INVALID`, sem tocar no lugar. O uso e o prazo do bilhete são do
+   * relógio do bilhete (o de parede, o mesmo da borda), que já conferiu o prazo; o lugar segue o
+   * relógio da sala.
    */
   consumeFor(input: {
     roomId: string
     generation: number
     profileId: string
+    ticket: { jtiHash: string; consumedAt: Date; expiresAt: Date }
   }): Promise<ConsumedSeat> {
     return this.inRoom(input.roomId, async (context, room) => {
       const now = this.deps.clock()
       if (room.generation !== input.generation || room.processId !== this.deps.processId)
         return refuse('STALE_GENERATION')
       if (room.status !== 'lobby' && room.status !== 'running') return refuse('STALE_GENERATION')
+      const used = await context.db
+        .insert(upgradeTicketUses)
+        .values({
+          jtiHash: input.ticket.jtiHash,
+          roomId: room.id,
+          generation: room.generation,
+          profileId: input.profileId.toLowerCase(),
+          processId: this.deps.processId,
+          consumedAt: input.ticket.consumedAt,
+          expiresAt: input.ticket.expiresAt,
+        })
+        .onConflictDoNothing({ target: upgradeTicketUses.jtiHash })
+        .returning({ jtiHash: upgradeTicketUses.jtiHash })
+      if (!used.length) return refuse('TICKET_INVALID')
       const seats = new SeatRepository(context)
       await seats.expireLapsed(room.id, now)
       const current = (await seats.participants(room.id)).find(

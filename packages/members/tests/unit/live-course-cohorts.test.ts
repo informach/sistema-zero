@@ -224,6 +224,7 @@ describe('turma de curso ao vivo', () => {
     const marked = f.courses.add({ modality: 'recorded', liveCohortEligible: true, lessons: 3 })
     const plain = f.courses.add({ modality: 'recorded', lessons: 2 })
     const listed = (await f.live.catalog(admin, 'admin')).courses
+    if (!listed) throw new Error('O catálogo do admin devia trazer os cursos.')
     expect(listed.find((course) => course.id === marked.course.id)?.cohortSource).toBe('recorded')
     expect(listed.find((course) => course.id === f.course.id)).not.toHaveProperty('cohortSource')
     expect(listed.some((course) => course.id === plain.course.id)).toBe(false)

@@ -342,7 +342,8 @@ fast-forward, sem push.
   de arte registrado (só os 2 troféus mudaram), em `TROPHY_FOR_BADGE`, nas dicas do Kids e do Família
   e nos ícones. Correção junto: a posse no quarto lia só a lista dos troféus da migração antiga
   (`PRESERVED_ROOM_TROPHIES`), e um troféu novo nunca viraria peça; agora vale `ROOM_TROPHY_IDS`.
-  ⚠️ Antes do deploy do cliente: subir os 4 arquivos novos aos buckets privados (`migrar.ts --r2`).
+  Os 4 arquivos novos (2 modelos e 2 miniaturas) foram para os dois buckets privados em 08/12, com o
+  OK da Helena, conferidos pelo hash das chaves do catálogo registrado.
 - A escola: a aula feita no tablet já rende XP, moedas e conquistas ao perfil da escola desde o lote
   C2 (os gravadores nativos), e por isso também os prêmios de trilha. As atividades da biblioteca não
   abrem na sessão do crachá. Mostrar a gamificação no tablet é tela (U3).
@@ -526,9 +527,9 @@ fast-forward, sem push.
 - Revisão do FC2: a barreira confere de novo, depois do Auth, que o Members ativo é o mesmo
   deployment da onda no mesmo SHA; a rota órfã do Auth `POST /auth/internal/kids-journey/profile-cohort`
   (o bootstrap era o único chamador) saiu com o serviço, o repositório e os testes dela.
-- ⚠️ Pendência: `.railway/README.md` (seção "Primeiro rollout canônico Kids") ainda descreve o
-  bootstrap. Não foi editado porque qualquer mudança em `.railway/*` redeploya todos os serviços de
-  staging; atualizar junto com a próxima mudança de `.railway`.
+- `.railway/README.md` (08/12): a seção do bootstrap virou "Onda de deploy Members → Auth → apps",
+  com a barreira atual; a da credencial virou "Admissão dos perfis Kids". Mudança em `.railway/*`
+  redeploya todos os serviços de staging na publicação que a levar.
 
 ### Integração na staging (para o lote F)
 - Ordem da promoção (revisão do U4): o members sobe ANTES do Admin, do Kids, do Família e do Escola.
@@ -590,8 +591,6 @@ fast-forward, sem push.
   apontou (rota da ficha em `/members/admin/learner-scorecards/:profileId`, testes de banco que
   montam as tabelas de outras migrations, os 10 troféus, a frase do Explorador).
 - Pendentes, fora do código desta frente:
-  - `.railway/README.md` ainda descreve o bootstrap da Jornada Kids (ver o FC2);
-  - arte dos 2 troféus novos no R2, só com o OK da Helena;
   - vídeos, narração e materiais dos 7 cursos da Faísca, com a equipe;
   - teste no tablet e com crianças da Faísca antes de promover a Cena Viva;
   - na promoção seguinte à produção: o DROP de `editorial_track_courses` com a trava e as sobras

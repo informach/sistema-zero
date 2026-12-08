@@ -1,14 +1,14 @@
 import { randomUUID } from 'node:crypto'
-import { BunWebSockets } from '@colyseus/bun-websockets'
 import { createEndpoint, createRouter, matchMaker, Server } from '@colyseus/core'
-import { MULTIPLAYER_LIMITS_V1 as limits } from '@sistemazero/core/multiplayer'
 import { AUTHORITATIVE_ROOM_NAME } from '@sistemazero/multiplayer-client/room-protocol'
 import { z } from 'zod'
 import type { RoomRuntimeStore } from '../../application/rooms/room-runtime.store'
 import type { MultiplayerActor } from '../../domain/actor'
 import { RoomRefusal } from '../../domain/room-refusal'
+import type { SocketAdmission } from '../socket/socket-admission'
 import { createAuthoritativeRoomClass } from './authoritative-room'
 import type { RoomRuntime, RoomRuntimeFactory } from './room-runtime-factory'
+import { createRoomsTransport } from './rooms-transport'
 
 const ConnectInputSchema = z.strictObject({
   roomId: z.uuid(),
@@ -138,6 +138,8 @@ export async function createRoomsServer(deps: {
   store: RoomRuntimeStore
   factory: RoomRuntimeFactory
   http: (request: Request) => Promise<Response>
+  /** Bilhete de upgrade e prova da borda (MP-20). */
+  admission: SocketAdmission
   log?: (event: string, details?: Record<string, unknown>) => void
 }) {
   const gateway = new RoomGateway({ store: deps.store, factory: deps.factory })
@@ -147,7 +149,10 @@ export async function createRoomsServer(deps: {
   for (const name of Object.keys(matchMaker.controller.DEFAULT_CORS_HEADERS))
     Reflect.deleteProperty(matchMaker.controller.DEFAULT_CORS_HEADERS, name)
   matchMaker.controller.getCorsHeaders = () => ({})
-  const transport = new BunWebSockets({ maxPayloadLength: limits.maxControlEnvelopeBytes })
+  const transport = createRoomsTransport({
+    admission: deps.admission,
+    processId: () => matchMaker.processId,
+  })
   const server = new Server({ transport, greet: false, gracefullyShutdown: false })
   const forward = (path: string, method: 'GET' | 'POST') =>
     createEndpoint(path, { method, disableBody: true }, async (ctx) =>
@@ -165,6 +170,7 @@ export async function createRoomsServer(deps: {
     AUTHORITATIVE_ROOM_NAME,
     createAuthoritativeRoomClass({
       store: deps.store,
+      admission: deps.admission,
       takeRuntime: gateway.takeRuntime,
       onConsumed: (roomId, profileId) => gateway.consumed(roomId, profileId),
       log: deps.log,

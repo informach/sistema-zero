@@ -1,4 +1,13 @@
 import { resolve } from 'node:path'
+import { resolveCreationCutEnvironment } from '../../src/application/creations/creation-cut-environment'
+import {
+  CREATION_CUT_ACCEPT_SKIPS_CONFIRMATION,
+  CREATION_CUT_QUALIFY_CONFIRMATION,
+  CREATION_CUT_STEP_COMMANDS,
+  CREATION_CUT_STEP_CONFIRMATIONS,
+  CREATION_CUT_UNFREEZE_FORCE_CONFIRMATION,
+  type CreationCutStep,
+} from '../../src/application/creations/creation-cut-steps'
 import type { CreationCutInventory } from '../../src/domain/creations/creation-cut-inventory'
 import {
   CREATION_ANCHORING_OUTCOMES,
@@ -60,49 +69,21 @@ export const CRIACOES_CORTE_LATER_COMMANDS: readonly string[] = []
 
 /**
  * Lote V4 (escuro): os passos da importação, cada um com prévia e aplicação, pelo serviço do
- * corte do Members (`CreationSourceCutService`), nunca pelo banco direto.
+ * corte do Members (`CreationSourceCutService`), nunca pelo banco direto. As listas e as palavras
+ * moram no executor (`src/application/creations/creation-cut-steps.ts`), o mesmo das rotas de
+ * administração (lote V7b-admin).
  */
-export const CRIACOES_CORTE_STEP_COMMANDS = [
-  'precopy',
-  'freeze',
-  'capture',
-  'classify',
-  'import',
-  'abort',
-  'unfreeze',
-  'seal',
-  'activate',
-  'deactivate',
-] as const
-export type CriacoesCorteStep = (typeof CRIACOES_CORTE_STEP_COMMANDS)[number]
+export const CRIACOES_CORTE_STEP_COMMANDS = CREATION_CUT_STEP_COMMANDS
+export type CriacoesCorteStep = CreationCutStep
 /** A palavra que o operador digita para gravar cada passo. */
-export const CRIACOES_CORTE_STEP_CONFIRMATIONS: Record<CriacoesCorteStep, string> = {
-  precopy: 'PRECOPIAR',
-  freeze: 'CONGELAR',
-  capture: 'CAPTURAR',
-  classify: 'CLASSIFICAR',
-  import: 'IMPORTAR',
-  abort: 'ABORTAR',
-  unfreeze: 'VOLTAR',
-  seal: 'SELAR',
-  activate: 'ATIVAR',
-  deactivate: 'DESATIVAR',
-}
-/**
- * A volta forçada (só no `unfreeze --aplicar`): apaga também as linhas importadas que mudaram
- * depois da importação, as mesmas da prévia (o hash delas). Fica gravada no livro da volta.
- */
-export const CRIACOES_CORTE_UNFREEZE_FORCE_CONFIRMATION = 'FORCAR-VOLTA'
-/**
- * Lote V7a: a segunda palavra da ativação com sujeitos pulados ativos com histórico (só no
- * `activate --aplicar`). Aceita a lista da prévia (a raiz dela); só na staging.
- */
-export const CRIACOES_CORTE_ACCEPT_SKIPS_CONFIRMATION = 'ACEITAR-PULADOS'
+export const CRIACOES_CORTE_STEP_CONFIRMATIONS = CREATION_CUT_STEP_CONFIRMATIONS
+export const CRIACOES_CORTE_UNFREEZE_FORCE_CONFIRMATION = CREATION_CUT_UNFREEZE_FORCE_CONFIRMATION
+export const CRIACOES_CORTE_ACCEPT_SKIPS_CONFIRMATION = CREATION_CUT_ACCEPT_SKIPS_CONFIRMATION
 
 export class CriacoesCorteUsageError extends Error {}
 
 /** A palavra que o operador digita para gravar (lote V3). */
-export const CRIACOES_CORTE_QUALIFY_CONFIRMATION = 'ANCORAR'
+export const CRIACOES_CORTE_QUALIFY_CONFIRMATION = CREATION_CUT_QUALIFY_CONFIRMATION
 export const CRIACOES_CORTE_PAUSE_DEFAULT_MS = 200
 export const CRIACOES_CORTE_LOCK_TIMEOUT_DEFAULT_MS = 300
 /**
@@ -236,32 +217,28 @@ function integerFlag(
 }
 
 /**
- * Onde o operador diz que roda, conferido com o ambiente de verdade: `local` exige o banco e o
- * Auth em localhost e nenhum ambiente Railway; `staging` exige `RAILWAY_ENVIRONMENT_NAME=staging`
- * (a variável que o Railway põe em todo serviço). Produção não roda no lote V3.
+ * Onde o operador diz que roda, conferido com o ambiente de verdade pela régua única da página e
+ * do CLI (`resolveCreationCutEnvironment`): `local` exige o banco e o Auth em localhost, nenhum
+ * ambiente Railway e `NODE_ENV` fora de produção; `staging` exige `RAILWAY_ENVIRONMENT_NAME`
+ * exatamente `staging` (a variável que o Railway põe em todo serviço). Produção não roda.
  */
 export function assertCriacoesCorteEnvironment(
   expected: 'staging' | 'local',
   env: Readonly<Record<string, string | undefined>>,
   urls: { databaseUrl: string; authBaseUrl: string },
 ) {
-  const railway = env.RAILWAY_ENVIRONMENT_NAME?.trim()
-  if (expected === 'staging') {
-    if (railway !== 'staging')
-      throw new CriacoesCorteUsageError(
-        'O ambiente declarado é staging, mas RAILWAY_ENVIRONMENT_NAME não é staging. Nada foi feito.',
-      )
-    return
-  }
-  const local = ['localhost', '127.0.0.1', '[::1]']
-  if (
-    railway ||
-    !local.includes(new URL(urls.databaseUrl).hostname) ||
-    !local.includes(new URL(urls.authBaseUrl).hostname)
+  const actual = resolveCreationCutEnvironment({
+    RAILWAY_ENVIRONMENT_NAME: env.RAILWAY_ENVIRONMENT_NAME,
+    NODE_ENV: env.NODE_ENV,
+    DATABASE_URL: urls.databaseUrl,
+    AUTH_BASE_URL: urls.authBaseUrl,
+  })
+  if (actual === expected) return
+  throw new CriacoesCorteUsageError(
+    expected === 'staging'
+      ? 'O ambiente declarado é staging, mas RAILWAY_ENVIRONMENT_NAME não é staging. Nada foi feito.'
+      : 'O ambiente declarado é local: o banco e o Auth precisam estar em localhost, fora do Railway e fora de NODE_ENV=production. Nada foi feito.',
   )
-    throw new CriacoesCorteUsageError(
-      'O ambiente declarado é local: o banco e o Auth precisam estar em localhost, fora do Railway. Nada foi feito.',
-    )
 }
 
 const STEP_FLAGS = [

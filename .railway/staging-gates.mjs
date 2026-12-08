@@ -29,11 +29,20 @@ export const STAGING_GATED_SERVICES = Object.freeze({
     // do serviço `escola`, que só existe depois da ativação.
     variables: Object.freeze({ institutions: Object.freeze(['ESCOLA_URL']) }),
   }),
-  // Serviço Multiplayer (salas das partidas, lote 6.1, 07/12/2026). Nenhum outro serviço ganha
-  // variável com ele por enquanto: a borda entra no lote 6.3.
+  // Serviço Multiplayer (salas das partidas, lote 6.1, 07/12/2026). Lote 6.3 (MP-20): a borda no
+  // api-gateway ganha o endereço do serviço, o token interno (o `INTERNAL_API_TOKEN` do serviço,
+  // por referência no painel) e as origens https exatas que podem abrir o socket. Criar as três
+  // no painel do api-gateway na ativação, antes da variável de repositório.
   multiplayer: Object.freeze({
     env: 'MULTIPLAYER_SERVICE_ID',
     repositoryVariable: 'RAILWAY_MULTIPLAYER_SERVICE_ID',
+    variables: Object.freeze({
+      'api-gateway': Object.freeze([
+        'MULTIPLAYER_INTERNAL_TOKEN',
+        'MULTIPLAYER_SOCKET_ORIGINS',
+        'MULTIPLAYER_URL',
+      ]),
+    }),
   }),
 })
 

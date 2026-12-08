@@ -5,6 +5,7 @@ import type {
   PintaCausalReservePage,
 } from '@sistemazero/core/creations/pinta-causal'
 import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
+import { nativeFreeToolCreationContext } from '../../domain/creations/authorized-free-tool-context'
 import type { LearningCreationContext } from '../../domain/creations/learning-creation-context'
 import type { LearningPintaCausalRepository } from '../../domain/ports/learning-pinta-causal-repository.port'
 import type { FreeToolAccessService } from './free-tool-access.service'
@@ -49,7 +50,8 @@ export class CanonicalPintaCausalService {
       },
     })
     qualified.assertCurrent()
-    const result = await work(qualified.creationContext(operation))
+    // Virada, lote V8: o perfil de origem da escola nunca é admitido por este caminho.
+    const result = await work(nativeFreeToolCreationContext(qualified, operation))
     qualified.assertCurrent()
     return { result, readReceipt: qualified.privateReadReceipt() }
   }

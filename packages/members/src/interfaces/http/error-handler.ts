@@ -68,6 +68,10 @@ const DOMAIN_STATUS: Record<string, number> = {
   // Virada, lote V1: a fonte antiga pausada (503 com Retry-After, abaixo), já virada (409) e o
   // perfil removido (410).
   CREATION_SOURCE_MIGRATING: 503,
+  // Virada das criações, lote V7b-admin (a página do Admin).
+  CREATION_CUT_STEP_REFUSED: 409,
+  CREATION_CUT_RECENT_LOGIN_REQUIRED: 403,
+  CREATION_CUT_ADMIN_ENVIRONMENT: 403,
   CREATION_REOPEN_REQUIRED: 409,
   LEARNER_PROFILE_REMOVED: 410,
   ...SCHOLARSHIP_ERROR_STATUS,

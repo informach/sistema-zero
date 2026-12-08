@@ -55,11 +55,14 @@ async function readBody(request: Request): Promise<Record<string, unknown> | nul
 
 export interface HttpApiDeps {
   rooms: RoomService
-  /** Troca a reserva da borda pela reserva de socket da sala (MP-18). Sem ela, a rota recusa. */
+  /**
+   * Troca a reserva da borda pela reserva de socket da sala (MP-18) e o bilhete curto de upgrade
+   * (MP-20), que só vale pela borda. Sem ela, a rota recusa.
+   */
   connect?: (
     actor: MultiplayerActor,
     input: { roomId: string; generation: number; reservationId: string },
-  ) => Promise<unknown>
+  ) => Promise<{ seat: unknown; upgradeTicket: string }>
   /** Avisa a sala aberta neste processo que quem hospeda a encerrou. */
   onRoomClosed?: (roomId: string) => Promise<void>
   internalToken: string | undefined
@@ -102,11 +105,11 @@ export function createHttpApi(deps: HttpApiDeps) {
       if (action === 'seats') return json(201, { seat: await deps.rooms.reserveSeat(actor, input) })
       if (action === 'connect') {
         if (!deps.connect) throw new RoomRefusal('SERVICE_UNAVAILABLE')
-        const seat = await deps.connect(actor, {
+        const admission = await deps.connect(actor, {
           ...input,
           reservationId: body.reservationId as string,
         })
-        return json(201, { seat })
+        return json(201, { seat: admission.seat, upgradeTicket: admission.upgradeTicket })
       }
       const closed = await deps.rooms.close(actor, input)
       await deps.onRoomClosed?.(input.roomId).catch(() => undefined)

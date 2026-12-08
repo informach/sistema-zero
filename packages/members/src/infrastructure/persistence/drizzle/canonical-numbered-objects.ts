@@ -85,6 +85,24 @@ async function register(
       })
 }
 
+/**
+ * Virada, lote V8: os objetos órfãos da pré-cópia entram na mesma fila de retirada canônica, pela
+ * mesma conferência de endereço (`register`). A fila confere as referências vivas antes de apagar.
+ */
+export function registerCanonicalObjectRetirement(
+  tx: Tx,
+  identity: LearningStorageIdentity,
+  input: {
+    tool: ProductCreationTool
+    itemId: string
+    objectKeys: readonly string[]
+    notBefore: Date
+  },
+  budget: () => Promise<void>,
+) {
+  return register(tx, identity, input.tool, input.itemId, input.objectKeys, input.notBefore, budget)
+}
+
 /** Antes de qualquer presign; reenvio nunca remove lease ou recibo de objeto já reclamado. */
 export async function trackCanonicalNumberedReservation(
   tx: Tx,

@@ -716,3 +716,13 @@ function pickCount(found: readonly Row[], bucket: string) {
 function entries<K extends string, V>(record: Record<K, V>) {
   return Object.entries(record) as [K, V][]
 }
+
+/** Lote V7b-admin: a pré-cópia planejada e medida (a página mostra o andamento dos bytes). */
+export async function readCreationPrecopyCounts(db: Database) {
+  const [row] = await db.execute<{ planned: number; measured: number }>(
+    sql`select count(*) filter (where state='planned')::int as planned,
+      count(*) filter (where state='measured')::int as measured
+      from members.creation_history_precopies`,
+  )
+  return { planned: Number(row?.planned ?? 0), measured: Number(row?.measured ?? 0) }
+}

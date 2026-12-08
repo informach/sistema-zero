@@ -1,0 +1,143 @@
+import { TEAM_ROLES } from '@sistemazero/core/identity'
+import type { GatewayConfigInput } from './gateway-config.schema'
+
+type Route = NonNullable<GatewayConfigInput['routes']>[number]
+type Service = GatewayConfigInput['services'][string]
+type Socket = NonNullable<GatewayConfigInput['sockets']>[number]
+
+const MIN_TOKEN_LENGTH = 16
+/** O serviço lê no máximo 4 KiB de corpo (`packages/multiplayer/src/interfaces/http/api.ts`). */
+const BODY_BYTES = 4 * 1024
+
+/** O caminho público do socket: `<prefixo>/:nodeBinding/:roomId?ticket=…`. */
+export const MULTIPLAYER_SOCKET_PATH_PREFIX = '/multiplayer/v1/socket'
+
+/**
+ * Quem alcança o Multiplayer pela borda DURANTE A CONSTRUÇÃO (decisão de 07/12/2026): só a equipe,
+ * e só na staging (a produção não tem `MULTIPLAYER_URL`). Não é a regra de quem pode jogar: essa
+ * é só a `HostingPolicy` do serviço (hoje `ConstructionTeamPolicy`, a mesma lista). Quando os
+ * direitos entrarem pela `HostingPolicy`, esta trava sai daqui (fica `statuses: ['active']`).
+ */
+const CONSTRUCTION_ROLES = [...TEAM_ROLES]
+
+function isLoopbackHost(url: URL): boolean {
+  const host = url.hostname.toLowerCase().replace(/^\[|\]$/g, '')
+  return (
+    host === 'localhost' || host === '127.0.0.1' || host === '::1' || host.endsWith('.localhost')
+  )
+}
+
+/** Lista de origens exatas `https://host[:porta]` (http só em loopback). Inválida → `null`. */
+function parseOrigins(raw: string | undefined): string[] | null {
+  const origins = (raw ?? '')
+    .split(',')
+    .map((value) => value.trim())
+    .filter(Boolean)
+  if (!origins.length) return null
+  for (const origin of origins) {
+    let url: URL
+    try {
+      url = new URL(origin)
+    } catch {
+      return null
+    }
+    const secure = url.protocol === 'https:' || (url.protocol === 'http:' && isLoopbackHost(url))
+    if (!secure || url.origin !== origin) return null
+  }
+  return origins
+}
+
+/**
+ * Serviço de salas (@sistemazero/multiplayer), lote 6.3 (MP-20). Só entra na config com
+ * `MULTIPLAYER_URL` (portão `RAILWAY_MULTIPLAYER_SERVICE_ID`: vazio = fora da onda). Rotas HTTP
+ * com JWT da equipe, token interno e sem nova tentativa (criar sala e pedir lugar não se repetem
+ * por conta da borda). O socket é upgrade real com bilhete curto, origem permitida e prova interna.
+ */
+export function multiplayerGatewayFromEnv(
+  env: Record<string, string | undefined>,
+  resilience: Omit<Service, 'name' | 'upstreamGroups'>,
+  warn: (message: string) => void,
+): { service: Service; routes: Route[]; socket: Socket } | null {
+  const rawUrl = env.MULTIPLAYER_URL?.trim() ?? ''
+  if (!rawUrl) return null
+  let url: URL
+  try {
+    url = new URL(rawUrl)
+  } catch {
+    warn('[gateway] MULTIPLAYER_URL inválida: o Multiplayer fica desligado na borda')
+    return null
+  }
+  if (env.NODE_ENV === 'production' && isLoopbackHost(url)) {
+    warn('[gateway] MULTIPLAYER_URL aponta para o próprio host em produção: Multiplayer desligado')
+    return null
+  }
+  const token = env.MULTIPLAYER_INTERNAL_TOKEN?.trim() ?? ''
+  if (token.length < MIN_TOKEN_LENGTH) {
+    warn('[gateway] MULTIPLAYER_INTERNAL_TOKEN ausente ou curto: Multiplayer desligado na borda')
+    return null
+  }
+  const origins = parseOrigins(env.MULTIPLAYER_SOCKET_ORIGINS)
+  if (!origins) {
+    warn(
+      '[gateway] MULTIPLAYER_SOCKET_ORIGINS ausente ou inválida (origens https exatas, separadas por vírgula): Multiplayer desligado na borda',
+    )
+    return null
+  }
+  const room = {
+    service: 'multiplayer',
+    methods: ['POST'],
+    auth: { required: true, mode: 'any', strategies: ['jwt'] },
+    authorize: { roles: CONSTRUCTION_ROLES, statuses: ['active'] },
+    transforms: [
+      { type: 'header-inject', options: { headers: { 'x-internal-token': token } } },
+      { type: 'path-rewrite', options: { stripPrefix: '/multiplayer' } },
+    ],
+    maxBodyBytes: BODY_BYTES,
+    retries: 0,
+    timeoutMs: 10_000,
+  } satisfies Partial<Route>
+  return {
+    service: {
+      name: 'multiplayer',
+      upstreamGroups: {
+        default: [{ url: url.toString().replace(/\/$/, ''), healthCheckPath: '/healthz' }],
+      },
+      ...resilience,
+      retry: { maxRetries: 0, baseDelayMs: 50, maxDelayMs: 1_000 },
+    },
+    routes: [
+      {
+        ...room,
+        id: 'multiplayer-room-create',
+        pathPattern: '/multiplayer/v1/rooms',
+        rateLimit: { max: 10, windowMs: 60_000, by: 'principal' },
+      },
+      {
+        ...room,
+        id: 'multiplayer-room-seat',
+        pathPattern: '/multiplayer/v1/rooms/:roomId/seats',
+        rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      },
+      {
+        ...room,
+        id: 'multiplayer-room-connect',
+        pathPattern: '/multiplayer/v1/rooms/:roomId/connect',
+        rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+      },
+      {
+        ...room,
+        id: 'multiplayer-room-close',
+        pathPattern: '/multiplayer/v1/rooms/:roomId/close',
+        rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      },
+    ],
+    socket: {
+      id: 'multiplayer-socket',
+      kind: 'multiplayer',
+      pathPrefix: MULTIPLAYER_SOCKET_PATH_PREFIX,
+      service: 'multiplayer',
+      origins,
+      internalToken: token,
+    },
+  }
+}

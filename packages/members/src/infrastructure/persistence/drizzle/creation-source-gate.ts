@@ -159,6 +159,11 @@ export class DrizzleCreationSourceGateReader implements CreationSourceModeReader
  *   canônicos (o C1 e o C3b). A galeria e a entrega do desenho pela rota de sempre e a guarda do
  *   envio antigo do Pinta seguem a régua antiga: o perfil da escola entrega só pela rota própria
  *   dele, com a admissão.
+ * - Lote V8: a régua antiga do perfil da escola (sem a opção, ou `schoolProfile: 'legacy'`) é a de
+ *   todo perfil: o V1 em `legacy` e `frozen` (como antes), o canônico em `canonical`. Depois da
+ *   virada esse perfil guarda as ferramentas livres no canônico, e a galeria de sempre abre para
+ *   ele em casa. Em `legacy` o perfil da escola passa a ler a linha de controle (sem efeito na
+ *   resposta).
  *
  * Sem a linha de controle, ou com ela inválida, fica o V1: o leitor de hoje não dependia dela.
  */
@@ -168,10 +173,12 @@ export async function subjectCreationReadSelection(
   beforeSql: () => Promise<void> = async () => {},
   options: { schoolProfile?: 'canonical' | 'legacy' } = {},
 ): Promise<CreationSqlStoreSelection> {
-  if (identity.kind === 'learner_profile' && identity.creatorAccountSnapshotId === null)
-    return options.schoolProfile === 'canonical'
-      ? canonicalCreationSqlStore(identity)
-      : LEGACY_CREATION_STORE
+  if (
+    identity.kind === 'learner_profile' &&
+    identity.creatorAccountSnapshotId === null &&
+    options.schoolProfile === 'canonical'
+  )
+    return canonicalCreationSqlStore(identity)
   await beforeSql()
   const [row] = await tx
     .select({

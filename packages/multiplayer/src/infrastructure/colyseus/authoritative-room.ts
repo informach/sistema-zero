@@ -1,4 +1,4 @@
-import { type Client, CloseCode, Room } from '@colyseus/core'
+import { type AuthContext, type Client, CloseCode, Room, ServerError } from '@colyseus/core'
 import {
   MULTIPLAYER_LIMITS_V1 as limits,
   type MultiplayerErrorCode,
@@ -7,6 +7,8 @@ import {
 import {
   parseRoomClientMessage,
   ROOM_CLIENT_MESSAGES,
+  ROOM_CLOSE_CODES,
+  ROOM_JOIN_REFUSED_CODE,
   ROOM_SERVER_MESSAGES,
   type RoomInfoMessage,
   type RoomRefusedMessage,
@@ -15,19 +17,16 @@ import { AuthorityError, type TickReport } from '../../application/rooms/room-au
 import type { ConsumedSeat, RoomRuntimeStore } from '../../application/rooms/room-runtime.store'
 import { RoomKernelError } from '../../domain/ports/room-kernel.port'
 import { RoomRefusal } from '../../domain/room-refusal'
+import type { SocketAdmission } from '../socket/socket-admission'
 import { ConnectionBudget, RoomOutputBudget } from './connection-budget'
 import { LeaseGuard } from './lease-guard'
 import type { RoomRuntime } from './room-runtime-factory'
 
-/** Códigos de fechamento da sala para o cliente (faixa 4000-4999 do WebSocket). */
-export const ROOM_CLOSE_CODES = Object.freeze({
-  replaced: 4001,
-  protocol: 4002,
-  slow: 4003,
-  ended: 4004,
-  failed: 4005,
-  fenced: 4006,
-} as const)
+/**
+ * Códigos de fechamento da sala para o cliente: o contrato mora no protocolo comum
+ * (`room-protocol`), fora da faixa 4000-4010 que o Colyseus e o SDK usam.
+ */
+export { ROOM_CLOSE_CODES }
 
 const TICK_MS = 1000 / limits.authoritativeHz
 /** Estado confirmado no ritmo dos deltas (15 Hz); efeito ou resultado próprio vai na hora. */
@@ -39,6 +38,8 @@ const encoder = new TextEncoder()
 
 export interface AuthoritativeRoomDeps {
   store: RoomRuntimeStore
+  /** Bilhete de upgrade e prova da borda (MP-20): sem os dois, ninguém entra no socket. */
+  admission: Pick<SocketAdmission, 'verify' | 'use'>
   /**
    * Entrega o runtime que o serviço já montou para esta sala, uma vez, contra o segredo da
    * criação. Sem ele, a sala não nasce: não existe matchmaking público.
@@ -178,17 +179,52 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
       return run
     }
 
-    override async onAuth(_client: Client, options: { profileId?: unknown }) {
+    /**
+     * A entrada do socket: o bilhete assinado pelo serviço, com a prova da borda, tem de ser
+     * desta sala, desta geração, desta reserva de socket (`sessionId`) e de quem recebeu o lugar.
+     * O `jti` é consumido junto com a reserva. A recusa sai como erro do Colyseus com o código do
+     * contrato na mensagem (`ROOM_JOIN_REFUSED_CODE`), nunca texto interno.
+     */
+    override async onAuth(
+      client: Client,
+      options: { profileId?: unknown },
+      context: AuthContext,
+    ): Promise<ConsumedConnection> {
+      try {
+        return await this.#admit(client, options, context)
+      } catch (error) {
+        if (!(error instanceof RoomRefusal))
+          log('room.join_failed', { name: error instanceof Error ? error.name : 'unknown' })
+        throw new ServerError(ROOM_JOIN_REFUSED_CODE, refusalOf(error))
+      }
+    }
+
+    async #admit(
+      client: Client,
+      options: { profileId?: unknown },
+      context: AuthContext,
+    ): Promise<ConsumedConnection> {
       const runtime = this.#runtime
       if (!runtime || this.#ending) throw new RoomRefusal('STALE_GENERATION')
       const profileId = options?.profileId
       if (typeof profileId !== 'string' || !UUID.test(profileId))
         throw new RoomRefusal('TICKET_INVALID')
+      const claims = deps.admission.verify(context.headers)
+      if (
+        !claims ||
+        claims.room !== runtime.opened.roomId ||
+        claims.gen !== runtime.opened.generation ||
+        claims.sid !== client.sessionId ||
+        claims.sub !== profileId.toLowerCase()
+      )
+        throw new RoomRefusal('TICKET_INVALID')
+      const ticket = deps.admission.use(claims)
       return this.#write(async (): Promise<ConsumedConnection> => {
         const seat = await deps.store.consumeFor({
           roomId: runtime.opened.roomId,
           generation: runtime.opened.generation,
           profileId,
+          ticket,
         })
         const connection = (this.#connections.get(seat.profileId) ?? 0) + 1
         this.#connections.set(seat.profileId, connection)

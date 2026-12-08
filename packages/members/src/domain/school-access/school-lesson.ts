@@ -27,6 +27,11 @@ type SchoolTabletCompletionOptions = NonNullable<Parameters<typeof coreSchoolTab
  * (`CREATION_HISTORY_UNAVAILABLE`) enquanto a fonte global for a antiga, e o desenho não prevê
  * ativar a fonte canônica só para um perfil ("não habilitar dois gravadores por perfil"). A escolha
  * mais restritiva: o tablet diz a verdade (o editor não abre e a aula não promete concluir).
+ *
+ * Virada, lote V8: com a fonte global em `canonical` a recusa não existe mais. O C1 passa a régua
+ * (`assertLessonCreationSource`) para todo contexto, a admissão do crachá diz `canonical` e este
+ * perfil lê e grava os rascunhos canônicos dele no tablet (`available`). Em `legacy` e na pausa, a
+ * recusa de antes. Prova: `tests/db/virada-v8.test.ts`.
  */
 export type SchoolTabletLessonDrafts = 'available' | 'family_profile'
 export function schoolTabletLessonDrafts(

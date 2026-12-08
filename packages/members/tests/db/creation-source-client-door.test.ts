@@ -122,7 +122,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       })
     }, 60000)
 
-    test('o envio em dia do perfil da escola lê o canônico em qualquer modo; a família segue a fonte', async () => {
+    test('o envio em dia do perfil da escola lê o canônico em qualquer modo; o resto segue a fonte (V8)', async () => {
       const connection = database.connection
       const school = {
           kind: 'learner_profile' as const,
@@ -152,7 +152,9 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         expect(
           (await subjectCreationReadSelection(connection.db, school, undefined, envioEmDia)).kind,
         ).toBe('canonical')
-        expect((await subjectCreationReadSelection(connection.db, school)).kind).toBe('legacy')
+        // Lote V8: em `canonical` o perfil da escola segue a régua de todo perfil (a galeria e a
+        // entrega em casa abrem pelo canônico); em `legacy`, acima, a régua antiga continua.
+        expect((await subjectCreationReadSelection(connection.db, school)).kind).toBe('canonical')
         expect((await subjectCreationReadSelection(connection.db, family)).kind).toBe('canonical')
       })
     }, 60000)
