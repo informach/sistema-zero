@@ -73,6 +73,20 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   da sala sai por `GET /v1/rooms/:id/artifact` só para quem tem lugar. A criação lê até 256 KiB;
   o resto, 4 KiB. A `ConstructionTeamPolicy` só deixa o próprio autor abrir a sala do projeto
   salvo.
+- **Regras na memória só com sala (revisão da 6.4).** O resolvedor só RESERVA o espaço
+  (`RoomOriginHold`); o `RoomService.create` confirma depois da transação (também na repetição
+  idempotente) e solta em qualquer outro desfecho. Nada sai para dar lugar a outra origem: sem
+  espaço (32 entradas, 256 MiB de JSON conferido, reservas pendentes contando), `CAPACITY_REACHED`.
+  Só a varredura (`retainOnly`) solta o que nenhuma sala aberta usa. Nunca guarde no resolvedor.
+- **Prazo da criação.** A conferência da cópia tem `SAVED_PROJECT_RESOLVE_TIMEOUT_MS` (7 s), dentro
+  dos 10 s da borda (teste de contrato em `saved-project-origin.test.ts`). O sinal do pedido vai da
+  API ao resolvedor e à transação: cancelado antes do commit, nada fica. Depois do commit, a mesma
+  chave de idempotência (o BFF a prende à cópia) devolve a mesma sala. Mudou um prazo, mude o outro.
+- **O jogo da sala** (`seatedOrigin`) confere o prazo do lugar como o `expireLapsed` (que é
+  preguiçoso): reserva ou volta vencida não é lugar, mesmo antes de a linha dizer `left`.
+- ⚠️ **A revisão do projeto salvo não é provada pelo serviço**: vem do Members pelo BFF, e nem o
+  recibo nem o manifesto selados a carregam. O serviço prova a cópia (`sourceHash`). Ver o recibo da
+  6.4 (ponto em aberto).
 
 ## Testes
 

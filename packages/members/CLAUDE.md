@@ -149,6 +149,10 @@ O motor da junção (o molde da J5). Desenho e limites: `docs/implantacao/escola
   legado de `withPintaSqlStore`: em `canonical`, 409 `CREATION_REOPEN_REQUIRED` com
   `canonical_subject` antes de qualquer resposta antecipada (base vencida, cota, partes). ⚠️
   Gravador V1 novo passa por um desses dois pontos. A leitura V1 segue (só leitura).
+- **A baixa com o leitor selado do Estúdio diz a fonte sempre** (revisão da 6.4 do Multiplayer):
+  com `studioReader=STUDIO_SEALED_STORAGE_READER`, `withCreationSource(..., { explicit: true })` põe
+  `creationSource: 'legacy'` também; a falha da leitura do modo continua sem fonte, e quem precisa da
+  certeza (o BFF da sala online) fecha. A lista, a baixa sem leitor e o leitor legado não mudaram.
 - **Perfil de origem da escola:** `assertLegacyCreationProfileOrigin` não recusa em `canonical`; as
   ferramentas livres dele no canônico usam `nativeFreeToolCreationContext` (nunca admite).
 - **Galeria de sempre em casa desse perfil:** abre em `canonical` (`LearnerGalleryDeliveryService`

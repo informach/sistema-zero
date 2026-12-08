@@ -12,7 +12,12 @@
 - `CallOpts.headers` (só a `idempotency-key` hoje) entra na assinatura HMAC, como a borda confere.
 - A sessão da criança não alcança `/api/multiplayer/*` (`kids-bff-policy.ts`).
 - `lib/multiplayer-online.ts`: o adaptador do Estúdio (`multiplayerOnline`), criado pelo
-  `studio-full-client` só com `multiplayerLab`.
+  `studio-full-client` só com `multiplayerLab`. A `idempotency-key` é a do PEDIDO, que o Estúdio
+  repete depois de uma falha; nunca sorteie uma por tentativa.
+- Revisão da 6.4: o BFF só abre a cópia V1 com `creationSource` explícito `legacy` ou `migrating`
+  (o Members diz a fonte sempre na baixa com `STUDIO_SEALED_STORAGE_READER`); sem a fonte, 503. A
+  chave da borda é a do pedido presa à cópia (`creationKey`: revisão e selo). O corpo é lido em
+  pedaços até 4 KiB.
 
 ## Virada, lote V8: o V1 selado em `canonical` (08/12/2026, nada mudou aqui)
 

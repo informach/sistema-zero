@@ -4,6 +4,8 @@
 
 - Prop `multiplayerOnline` (`studio/multiplayer-online.ts`), latchada e só com `multiplayerLab`. Sem
   ela, a aba "Quatro jogadores" fica só com a sala local.
+- `labOnline`: a criação leva a `idempotencyKey` do PEDIDO (a mesma em cada repetição até chegar uma
+  sala; outro projeto, chave nova), e a entrada nova aborta a abertura que ainda estava pendente.
 - `editorHost/labOnline.ts` + `OnlineRoomSection.tsx`: abrir a sala do projeto salvo, entrar com o
   código (`<sala>.<geração>`), pronto/começar, revogar ao trocar de projeto ou fontes, ao entrar
   noutra sala, ao perder o direito e ao sair. A tela usa `buildSavedMultiplayerDocument` com o
