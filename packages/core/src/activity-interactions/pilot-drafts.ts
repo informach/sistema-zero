@@ -138,6 +138,8 @@ export function createMissaoSaberDraft(
             choice: 'Escolha uma alternativa',
             numeric: 'Encontre o resultado',
             justification: 'Conte como pensou',
+            lab: 'Investigue e compare',
+            pieces: 'Monte a figura',
           }[template.interaction.kind],
           learnerDocument: null,
           workspace: { kind: 'interactive', interaction: template.interaction },

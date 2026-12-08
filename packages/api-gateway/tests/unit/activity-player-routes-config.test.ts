@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test'
+import { ACTIVITY_INTERACTION_REQUEST_MAX_BYTES } from '@sistemazero/core/activity-interactions'
 import config from '../../gateway.config'
 import { kidsMayAccess } from '../../src/application/auth/kids-access-policy'
 import { routeConfigSchema } from '../../src/infrastructure/config/gateway-config.schema'
@@ -28,7 +29,13 @@ test('player (P1-11): rotas da criança com sessão ativa, corpo limitado e fora
     ['POST', `/members/activity-attempts/${ID}/complete`, 'members-activity-attempt-action'],
     ['POST', `/members/activity-attempts/${ID}/verifications`, 'members-activity-attempt-action'],
     ['POST', `/members/activity-attempts/${ID}/measurements`, 'members-activity-attempt-action'],
-    ['POST', `/members/activity-attempts/${ID}/interactions`, 'members-activity-attempt-action'],
+    [
+      'POST',
+      `/members/activity-attempts/${ID}/interactions`,
+      'members-activity-attempt-interactions',
+    ],
+    ['GET', '/members/activity-learning', 'members-activity-learning'],
+    ['GET', '/members/activity-assessments', 'members-activity-assessments'],
     [
       'GET',
       `/members/activity-attempts/${ID}/projects/${OTHER}`,
@@ -66,12 +73,23 @@ test('player (P1-11): rotas da criança com sessão ativa, corpo limitado e fora
   expect(registry.resolve('DELETE', `/members/activity-attempts/${ID}`, 'v1')).toBeUndefined()
 })
 
+test('resposta interativa recebe teto próprio e as outras ações conservam seus limites', () => {
+  expect(
+    registry.resolve('POST', `/members/activity-attempts/${ID}/interactions`, 'v1')?.route
+      .maxBodyBytes,
+  ).toBe(ACTIVITY_INTERACTION_REQUEST_MAX_BYTES)
+  expect(
+    registry.resolve('POST', `/members/activity-attempts/${ID}/complete`, 'v1')?.route.maxBodyBytes,
+  ).toBe(2 * 1024 * 1024 + 64 * 1024)
+})
+
 test('dupla: o responsável monta e retira com auditoria; a criança não alcança essas rotas', () => {
   for (const [method, path] of [
     ['GET', `/members/parents/shared-learning-options?profileIds=${ID},${OTHER}`],
     ['POST', '/members/parents/shared-learning-sessions'],
     ['POST', `/members/parents/shared-learning-sessions/${ID}/participants/${OTHER}/withdraw`],
     ['GET', `/members/parents/children/${ID}/shared-learning-sessions`],
+    ['GET', `/members/parents/children/${ID}/activity-learning`],
   ] as const) {
     const bare = path.split('?')[0] ?? path
     const route = registry.resolve(method, bare, 'v1')?.route
@@ -155,4 +173,20 @@ test('experimentar como adulto: demonstração do responsável, escritas auditad
     expect(kidsMayAccess(student(), path, method, ID)).toBe(false)
   }
   expect(registry.resolve('DELETE', `${demo}/${OTHER}`, 'v1')).toBeUndefined()
+})
+
+test('acompanhamento familiar não amplia o escopo do crachá escolar', () => {
+  const school = {
+    kind: 'school' as const,
+    sessionId: ID,
+    deviceId: OTHER,
+    institutionId: ID,
+    badgeId: OTHER,
+  }
+  for (const path of [
+    '/members/activity-learning',
+    '/members/activity-assessments',
+    `/members/parents/children/${ID}/activity-learning`,
+  ])
+    expect(kidsMayAccess(school, path, 'GET', ID)).toBe(false)
 })

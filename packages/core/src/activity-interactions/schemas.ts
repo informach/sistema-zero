@@ -1,4 +1,19 @@
 import { z } from 'zod'
+import {
+  ActivityLabConfigSchema,
+  ActivityLabSolutionSchema,
+  ActivityLabStateSchema,
+  createActivityLabState,
+  parseActivityLabState,
+} from '../activity-labs/schemas'
+import {
+  ActivityPiecesConfigSchema,
+  ActivityPiecesSolutionSchema,
+  ActivityPiecesStateSchema,
+  createActivityPiecesState,
+  parseActivityPiecesArrangement,
+  parseActivityPiecesState,
+} from '../activity-pieces/schemas'
 import { ActivityInteractionFigureSchema } from './figures'
 import {
   ACTIVITY_GRID_COMMANDS,
@@ -13,8 +28,8 @@ import {
   ACTIVITY_NUMERIC_ANSWER_MAX,
   ActivityChoiceConfigSchema,
   ActivityChoiceSolutionSchema,
+  ActivityInteractionReviewSchema,
   ActivityJustificationConfigSchema,
-  ActivityJustificationReviewSchema,
   ActivityJustificationSolutionSchema,
   ActivityNumericConfigSchema,
   ActivityNumericSolutionSchema,
@@ -24,6 +39,8 @@ export * from './figures'
 export * from './question-schemas'
 
 export const ACTIVITY_INTERACTION_VERSION = 1
+/** Duas montagens de laboratório e registros textuais, com envelope limitado. */
+export const ACTIVITY_INTERACTION_REQUEST_MAX_BYTES = 128 * 1024
 export const ACTIVITY_INTERACTION_ORDER_MAX = 8
 export const ACTIVITY_INTERACTION_COMMANDS_MAX = 60
 export const ACTIVITY_INTERACTION_ANSWER_MAX = 80
@@ -269,6 +286,12 @@ const patternSolution = z.discriminatedUnion('mode', [
 export const LearnerActivityInteractionSchema = z
   .discriminatedUnion('kind', [
     z
+      .strictObject({ ...common, kind: z.literal('pieces'), config: ActivityPiecesConfigSchema })
+      .readonly(),
+    z
+      .strictObject({ ...common, kind: z.literal('lab'), config: ActivityLabConfigSchema })
+      .readonly(),
+    z
       .strictObject({
         ...common,
         kind: z.literal('ordering'),
@@ -304,6 +327,24 @@ export type LearnerActivityInteraction = z.infer<typeof LearnerActivityInteracti
 
 export const ActivityInteractionDefinitionSchema = z
   .discriminatedUnion('kind', [
+    z
+      .strictObject({
+        ...common,
+        kind: z.literal('pieces'),
+        config: ActivityPiecesConfigSchema,
+        solution: ActivityPiecesSolutionSchema,
+        provenance: ActivityInteractionProvenanceSchema.optional(),
+      })
+      .readonly(),
+    z
+      .strictObject({
+        ...common,
+        kind: z.literal('lab'),
+        config: ActivityLabConfigSchema,
+        solution: ActivityLabSolutionSchema,
+        provenance: ActivityInteractionProvenanceSchema.optional(),
+      })
+      .readonly(),
     z
       .strictObject({
         ...common,
@@ -362,6 +403,26 @@ export const ActivityInteractionDefinitionSchema = z
       .readonly(),
   ])
   .superRefine((definition, ctx) => {
+    if (definition.kind === 'pieces') {
+      try {
+        const arrangement = parseActivityPiecesArrangement(
+          definition.config.challenge,
+          definition.solution.referenceArrangement,
+        )
+        if (
+          definition.config.challenge.pecas.some(
+            (piece) => !Object.hasOwn(arrangement.poses, piece.id),
+          )
+        )
+          throw new Error('A referência precisa conter todas as peças.')
+      } catch (error) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['solution', 'referenceArrangement'],
+          message: error instanceof Error ? error.message : 'Montagem de referência inválida.',
+        })
+      }
+    }
     if (definition.kind === 'choice') {
       const ids = new Set(definition.config.choices.map((choice) => choice.id))
       if (!ids.has(definition.solution.answerId))
@@ -498,6 +559,8 @@ export type ActivityInteractionProvenance = z.infer<typeof ActivityInteractionPr
 
 export const ActivityInteractionStateSchema = z
   .discriminatedUnion('kind', [
+    ActivityLabStateSchema,
+    ActivityPiecesStateSchema,
     z
       .strictObject({
         kind: z.literal('ordering'),
@@ -541,7 +604,7 @@ export const ActivityInteractionEvaluationSchema = z
     result: z.enum(['passed', 'not_yet', 'recorded']),
     feedback: z.string().trim().min(1).max(ACTIVITY_INTERACTION_FEEDBACK_MAX),
     summary: z.string().min(1).max(1_200),
-    review: ActivityJustificationReviewSchema.optional(),
+    review: ActivityInteractionReviewSchema.optional(),
   })
   .refine((evaluation) => !evaluation.review || evaluation.result === 'recorded', {
     path: ['review'],
@@ -569,6 +632,10 @@ export function createActivityInteractionState(
   definition: LearnerActivityInteraction,
 ): ActivityInteractionState {
   switch (definition.kind) {
+    case 'lab':
+      return createActivityLabState(definition.config)
+    case 'pieces':
+      return createActivityPiecesState(definition.config)
     case 'ordering':
       return { kind: 'ordering', order: definition.config.steps.map((step) => step.id) }
     case 'grid_path':
@@ -626,5 +693,7 @@ export function parseActivityInteractionState(
     state.answer.length > definition.config.maxLength
   )
     throw new Error('A justificativa ultrapassa o limite desta atividade.')
+  if (definition.kind === 'lab') return parseActivityLabState(definition.config, state)
+  if (definition.kind === 'pieces') return parseActivityPiecesState(definition.config, state)
   return state
 }

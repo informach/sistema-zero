@@ -5,13 +5,23 @@ import {
   ActivityPlayerViewSchema,
   LearnerLibraryPageSchema,
   type RecordActivityInteractionCommand,
+  RecordActivityInteractionCommandSchema,
 } from '@sistemazero/core/activity-attempts'
+import { evaluateActivityInteraction } from '@sistemazero/core/activity-interactions/evaluate'
+import { createActivityLabState } from '@sistemazero/core/activity-labs'
+import { createActivityLabInteraction } from '@sistemazero/core/activity-labs/editorial'
 import {
   ActivityDraftContentSchema,
   ActivityPublicationContentSchema,
 } from '@sistemazero/core/activity-library'
-import { eq } from 'drizzle-orm'
+import { eq, sql } from 'drizzle-orm'
 import { interactiveFixture } from '../../../core/tests/support/activity-interactive-fixture'
+import {
+  ACTIVITY_INTERACTION_EVALUATOR_RELEASE,
+  ACTIVITY_INTERACTION_PAYLOAD_MAX_BYTES,
+  ActivityInteractionPayloadSchema,
+  activityInteractionPayloadJsonbBytes,
+} from '../../src/domain/activity-attempts/interactive-response'
 import {
   attemptProjectRevisions,
   participationEvidence,
@@ -136,6 +146,224 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         variants: base.variants.map((variant) => ({ ...variant, interactionPolicy: { mode } })),
       })
     }
+
+    const labWithLongReview = (character: string) => {
+      const base = createActivityLabInteraction({
+        family: 'L01',
+        mode: 'agrupar-e-contar',
+        grade: 2,
+        variant: 0,
+      })
+      const definition = {
+        ...base,
+        solution: {
+          ...base.solution,
+          rubric: Array.from({ length: 6 }, () => character.repeat(1600)),
+          transferRubric: Array.from({ length: 6 }, () => character.repeat(1600)),
+        },
+      }
+      const original = interactiveFixture()
+      const publication = ActivityPublicationContentSchema.parse({
+        ...original,
+        variants: original.variants.map((variant) => ({
+          ...variant,
+          steps: variant.steps.map((step) => ({
+            ...step,
+            workspace: { kind: 'interactive', interaction: definition },
+          })),
+        })),
+      })
+      const state = {
+        ...createActivityLabState(definition.config),
+        stage: 'transfer' as const,
+        prediction: character.repeat(1000),
+        observation: character.repeat(1000),
+        explanation: character.repeat(2000),
+        answer: '4',
+        transferAnswer: '5',
+      }
+      return { definition, publication, state }
+    }
+
+    test('recusa o envelope ampliado pela rubrica antes do SQL e desfaz versão, evidência e operação', async () => {
+      const fixture = labWithLongReview('\u0001')
+      const f = await startNew(fixture.publication)
+      const input = command(f.view, { state: fixture.state })
+      expect(RecordActivityInteractionCommandSchema.safeParse(input).success).toBe(true)
+      expect(new TextEncoder().encode(JSON.stringify(input)).byteLength).toBeLessThan(32 * 1024)
+      const evaluation = evaluateActivityInteraction(fixture.definition, fixture.state)
+      const payload = ActivityInteractionPayloadSchema.parse({
+        version: 1,
+        state: fixture.state,
+        feedback: evaluation.feedback,
+        summary: evaluation.summary,
+        submitted: true,
+        review: evaluation.review,
+      })
+      expect(activityInteractionPayloadJsonbBytes(payload)).toBeGreaterThan(
+        ACTIVITY_INTERACTION_PAYLOAD_MAX_BYTES,
+      )
+      const rejected = await action(f.kid, f.view, input)
+      expect(rejected.status).toBe(400)
+      expect(rejected.body.error?.code).toBe('VALIDATION_ERROR')
+      expect(rejected.body.error?.message).toContain('Sua resposta continua nesta tela')
+      const restored = await get(f.kid, f.view)
+      expect(restored.attempt.version).toBe(f.view.attempt.version)
+      expect(restored.attempt.state).toBe(f.view.attempt.state)
+      expect(await rows(restored)).toHaveLength(0)
+
+      // O mesmo id pode ser usado para salvar o trabalho: a tentativa rejeitada não ganhou ledger.
+      const saved = await action(f.kid, restored, { ...input, action: 'save' })
+      expect(saved.status).toBe(200)
+      const savedView = ActivityPlayerViewSchema.parse(saved.body)
+      expect(savedView.attempt.version).toBe(f.view.attempt.version + 1)
+      expect(savedView.interactions?.[0]?.state).toEqual(fixture.state)
+      expect(savedView.interactions?.[0]?.result).toBe('saved')
+      expect(await rows(savedView)).toHaveLength(1)
+    })
+
+    test('persiste resposta e duas rubricas UTF-8 grandes sem truncar e sem liberar a avaliação antes da conclusão', async () => {
+      const fixture = labWithLongReview('漢')
+      const publication = ActivityPublicationContentSchema.parse({
+        ...fixture.publication,
+        variants: fixture.publication.variants.map((variant) => ({
+          ...variant,
+          interactionPolicy: { mode: 'assessment' },
+        })),
+      })
+      const f = await startNew(publication)
+      for (const invalidText of ['\u0000', '\ud800', '\udc00']) {
+        const rejected = await action(
+          f.kid,
+          f.view,
+          command(f.view, { state: { ...fixture.state, explanation: invalidText } }),
+        )
+        expect(rejected.status).toBe(400)
+        expect(rejected.body.error?.code).toBe('VALIDATION_ERROR')
+        expect(rejected.body.error?.message).toContain('Sua resposta continua nesta tela')
+      }
+      expect((await get(f.kid, f.view)).attempt.version).toBe(f.view.attempt.version)
+      expect(await rows(f.view)).toHaveLength(0)
+      const submitted = await action(
+        f.kid,
+        f.view,
+        command(f.view, {
+          state: fixture.state,
+          support: { access: true, solutionHint: false, openedHints: 0 },
+        }),
+      )
+      expect(submitted.status).toBe(200)
+      const view = ActivityPlayerViewSchema.parse(submitted.body)
+      expect(view.interactions?.[0]?.result).toBe('pending')
+      expect(view.interactions?.[0]).not.toHaveProperty('review')
+      const evidence = (await rows(view))[0]
+      expect(evidence?.evaluatorRelease).toBe(ACTIVITY_INTERACTION_EVALUATOR_RELEASE)
+      const payload = ActivityInteractionPayloadSchema.parse(evidence?.interactionPayload)
+      expect(payload.state).toEqual(fixture.state)
+      expect(payload.review).toEqual({
+        rubric: fixture.definition.solution.rubric,
+        transferRubric: fixture.definition.solution.transferRubric,
+      })
+      const sizes = await h.db.execute<{ bytes: number }>(
+        sql`select octet_length(${JSON.stringify(payload)}::jsonb::text) as bytes`,
+      )
+      const bytes = sizes[0]?.bytes
+      if (bytes === undefined) throw new Error('Tamanho ausente')
+      expect(bytes).toBeGreaterThan(64 * 1024)
+      expect(bytes).toBeLessThanOrEqual(ACTIVITY_INTERACTION_PAYLOAD_MAX_BYTES)
+      expect(activityInteractionPayloadJsonbBytes(payload)).toBeGreaterThanOrEqual(bytes)
+      const done = await complete(f.kid, view)
+      expect(done.status).toBe(200)
+      const completed = ActivityPlayerViewSchema.parse(done.body)
+      expect(completed.attempt.completionMode).toBe('independent')
+      expect(completed.interactions?.[0]?.state).toEqual(fixture.state)
+      expect(completed.interactions?.[0]?.review).toEqual(payload.review)
+    })
+
+    test('o cálculo do envelope cobre espaços JSONB, UTF-8, escapes e expansão dos números', async () => {
+      const fixture = labWithLongReview('a')
+      const payload = ActivityInteractionPayloadSchema.parse({
+        version: 1,
+        state: {
+          ...fixture.state,
+          toolState: {
+            numbers: [5e-324, -5e-324, 1e-7, 1.25e-7, 1e21, -1.7976931348623157e308, 0, 1.25],
+            empty: {},
+            nested: [{ text: 'Ação 漢 🎲\n\t\u0001"\\' }, false, null],
+          },
+        },
+        feedback: '',
+        summary: '',
+      })
+      const sizes = await h.db.execute<{ bytes: number }>(
+        sql`select octet_length(${JSON.stringify(payload)}::jsonb::text) as bytes`,
+      )
+      const bytes = sizes[0]?.bytes
+      if (bytes === undefined) throw new Error('Tamanho ausente')
+      expect(activityInteractionPayloadJsonbBytes(payload)).toBeGreaterThanOrEqual(bytes)
+      expect(activityInteractionPayloadJsonbBytes(payload) - bytes).toBeLessThan(10)
+      expect(new TextEncoder().encode(JSON.stringify(payload)).byteLength).toBeLessThan(bytes)
+    })
+
+    test('apoio de acesso é distinto de pista; salvar e reenviar preservam o apoio da mesma etapa', async () => {
+      const f = await startNew(modeContent('practice'))
+      const access = await action(
+        f.kid,
+        f.view,
+        command(f.view, {
+          action: 'save',
+          support: { access: true, solutionHint: false, openedHints: 0 },
+        }),
+      )
+      expect(access.status).toBe(200)
+      const accessView = ActivityPlayerViewSchema.parse(access.body)
+      expect(accessView.interactions?.[0]).toMatchObject({
+        withSupport: false,
+        support: { access: true, solutionHint: false, openedHints: 0 },
+      })
+      const hinted = await action(
+        f.kid,
+        accessView,
+        command(accessView, {
+          support: { access: false, solutionHint: false, openedHints: 1 },
+        }),
+      )
+      expect(hinted.status).toBe(200)
+      const hintView = ActivityPlayerViewSchema.parse(hinted.body)
+      expect(hintView.interactions?.[0]).toMatchObject({
+        withSupport: true,
+        support: { access: true, solutionHint: false, openedHints: 1 },
+      })
+      const reSent = await action(
+        f.kid,
+        hintView,
+        command(hintView, {
+          support: { access: false, solutionHint: false, openedHints: 0 },
+        }),
+      )
+      expect(reSent.status).toBe(200)
+      const restored = await get(f.kid, ActivityPlayerViewSchema.parse(reSent.body))
+      expect(restored.interactions?.[0]).toMatchObject({
+        withSupport: true,
+        support: { access: true, solutionHint: false, openedHints: 1 },
+      })
+      const evidence = await rows(restored)
+      expect(evidence).toHaveLength(3)
+      expect(evidence[0]?.withSupport).toBe(false)
+      expect(evidence[1]?.withSupport).toBe(true)
+      expect(evidence[2]?.withSupport).toBe(true)
+      expect(
+        (
+          await action(
+            f.kid,
+            restored,
+            command(restored, {
+              support: { access: false, solutionHint: false, openedHints: 4 },
+            }),
+          )
+        ).status,
+      ).toBe(400)
+    })
 
     test('prática aceita tentativa válida incorreta e não aceita envio vazio nem só salvamento', async () => {
       const f = await startNew(modeContent('practice'))

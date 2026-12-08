@@ -33,7 +33,10 @@ import {
   VariantSuccessorCommandSchema,
   VerifyAttemptCommandSchema,
 } from '@sistemazero/core/activity-attempts'
-import { parseActivityInteractionState } from '@sistemazero/core/activity-interactions'
+import {
+  mergeActivityInteractionSupport,
+  parseActivityInteractionState,
+} from '@sistemazero/core/activity-interactions'
 import {
   evaluateActivityInteraction,
   isActivityInteractionAnswered,
@@ -54,6 +57,7 @@ import {
 import {
   ACTIVITY_INTERACTION_EVALUATOR_RELEASE,
   ActivityInteractionPayloadSchema,
+  assertActivityInteractionPayloadSize,
 } from '../../domain/activity-attempts/interactive-response'
 import {
   citedLearnerMaterial,
@@ -1117,6 +1121,8 @@ export class ActivityAttemptService {
       throw new ValidationError('Resposta inválida para esta atividade.')
     }
     const answered = isActivityInteractionAnswered(step.workspace.interaction, state)
+    if ((command.support?.openedHints ?? 0) > step.workspace.interaction.hints.length)
+      throw new ValidationError('A quantidade de pistas não corresponde a esta atividade.')
     if (
       command.action === 'submit' &&
       attempt.policy.policyVersion === 'sz-activity-attempt-v3' &&
@@ -1158,6 +1164,28 @@ export class ActivityAttemptService {
           { state: 'in_progress' },
           now,
         )
+        const previousInteraction = (
+          await this.deps.repository.latestInteractions(attempt.id, tx)
+        ).find((item) => item.stepId === command.stepId)
+        const previousPayload = previousInteraction
+          ? ActivityInteractionPayloadSchema.parse(previousInteraction.interactionPayload)
+          : undefined
+        const support = mergeActivityInteractionSupport(
+          command,
+          previousInteraction
+            ? {
+                withSupport: previousInteraction.withSupport,
+                ...(previousPayload?.support ? { support: previousPayload.support } : {}),
+              }
+            : undefined,
+        )
+        const interactionPayload = {
+          ...payload,
+          ...(support.support ? { support: support.support } : {}),
+        }
+        // O envelope inclui a devolutiva privada e os apoios conservados da etapa. Se exceder
+        // o CHECK do banco, a transação desfaz também o CAS e não consome a operação.
+        assertActivityInteractionPayloadSize(interactionPayload)
         await this.deps.repository.insertEvidence(
           tx,
           [
@@ -1172,9 +1200,9 @@ export class ActivityAttemptService {
               result: evaluation?.result ?? 'saved',
               source: evaluation ? 'system' : 'learner',
               actorId: learner.profileId,
-              withSupport: command.withSupport,
+              withSupport: support.withSupport,
               statement: null,
-              interactionPayload: payload,
+              interactionPayload,
               evaluatorRelease: evaluation ? ACTIVITY_INTERACTION_EVALUATOR_RELEASE : null,
               operationId: command.operationId,
             },
@@ -1291,6 +1319,7 @@ export class ActivityAttemptService {
           summary: payload.data.summary,
           ...(payload.data.submitted !== undefined ? { submitted: payload.data.submitted } : {}),
           ...(payload.data.review ? { review: payload.data.review } : {}),
+          ...(payload.data.support ? { support: payload.data.support } : {}),
           withSupport: item.withSupport,
           recordedAt: item.recordedAt.toISOString(),
         })

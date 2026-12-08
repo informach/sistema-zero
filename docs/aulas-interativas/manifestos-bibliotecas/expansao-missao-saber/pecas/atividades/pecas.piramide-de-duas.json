@@ -1,0 +1,343 @@
+{
+  "schemaVersion": 1,
+  "kind": "activity",
+  "sourceNamespace": "informach.missao-saber.pecas",
+  "key": "pecas.piramide-de-duas",
+  "contentVersion": 1,
+  "content": {
+    "title": "Pirâmide de duas peças",
+    "description": "Junte as duas metades iguais para formar uma pirâmide de faces triangulares.",
+    "objectives": [
+      {
+        "key": "montar",
+        "observableResult": "Combinar, girar e reposicionar as peças para preencher o alvo, revendo os encaixes.",
+        "criterionKeys": ["encaixe"]
+      }
+    ],
+    "criteria": [
+      {
+        "key": "encaixe",
+        "statement": "Montar o alvo com todas as peças sem sobreposição ou peças para fora.",
+        "verification": "interactive_check",
+        "scope": "creator_action",
+        "requiresAuthorialChange": false,
+        "ruleRef": "interactive-response-v1"
+      }
+    ],
+    "skillsPracticed": ["planejar", "testar"],
+    "curricularReferences": [],
+    "startingInstructions": "Junte as duas metades iguais para formar uma pirâmide de faces triangulares.\n\nEscolha uma peça e use os botões ou o teclado para movê-la e girá-la. Você também pode arrastar. Salve a montagem para continuar depois; use Conferir quando quiser testar o encaixe.",
+    "playtestProcedure": [],
+    "homeGuide": null,
+    "professionalGuide": null,
+    "homeGuidance": [
+      "Convide a criança a escolher uma peça de cada vez e dizer onde pretende colocá-la. Ajude na leitura e nos controles quando necessário.",
+      "Quando uma tentativa não encaixar, pergunte o que ela pode girar ou reposicionar. Registre o apoio sem transformá-lo em desconto.",
+      "Você pode explorar a mesma ideia com formas de papel ou blocos disponíveis em casa. A montagem salva permite fazer pausas."
+    ],
+    "professionalGuidance": [
+      "Observe as tentativas de decomposição, rotação e recomposição. O encaixe conferido descreve esta tarefa; não é um diagnóstico nem um retrato geral da criança.",
+      "A faixa e os anos são uma adaptação editorial das faixas a–d da fonte. A faixa d significa 8º ano em diante; revise mediação, linguagem e referências antes de publicar.",
+      "A correção aceita qualquer montagem geometricamente válida. A montagem de referência e a estratégia permanecem na autoria da equipe."
+    ],
+    "variants": [
+      {
+        "key": "familia",
+        "title": "Montar em família",
+        "modality": "interactive",
+        "interactionPolicy": {
+          "mode": "mastery"
+        },
+        "audience": "home",
+        "devices": ["desktop", "tablet", "phone"],
+        "format": "solve",
+        "authorialContribution": "Escolher os encaixes, testar giros e construir a própria montagem.",
+        "requiredChanges": [],
+        "baseline": null,
+        "solution": null,
+        "estimatedMinutes": 20,
+        "prerequisites": [],
+        "supports": [
+          "Ler o objetivo com alguém.",
+          "Usar os botões ou o teclado no lugar do arrasto."
+        ],
+        "alternatives": [
+          "Salvar, fazer uma pausa e continuar a montagem.",
+          "Usar as diferentes vistas nos desafios de sólidos."
+        ],
+        "steps": [
+          {
+            "key": "montagem",
+            "title": "Monte as peças",
+            "learnerDocument": null,
+            "workspace": {
+              "kind": "interactive",
+              "interaction": {
+                "version": 1,
+                "prompt": "Junte as duas metades iguais para formar uma pirâmide de faces triangulares.",
+                "hints": [],
+                "kind": "pieces",
+                "config": {
+                  "challenge": {
+                    "id": "piramide-de-duas",
+                    "nome": "Pirâmide de duas peças",
+                    "conhecidoComo": "Quebra-cabeça da pirâmide de 2 peças",
+                    "faixa": "b",
+                    "objetivo": "Junte as duas metades iguais para formar uma pirâmide de faces triangulares.",
+                    "tipo": "livre-espaco",
+                    "pecas": [
+                      {
+                        "id": "metade-1",
+                        "nome": "Metade de cima",
+                        "cor": "#2FBF6B",
+                        "vertices": [
+                          [1, 1, 1],
+                          [-1, -1, 1],
+                          [1, 0, 0],
+                          [0, 1, 0],
+                          [-1, 0, 0],
+                          [0, -1, 0]
+                        ]
+                      },
+                      {
+                        "id": "metade-2",
+                        "nome": "Outra metade",
+                        "cor": "#8B5CF6",
+                        "vertices": [
+                          [1, 1, 1],
+                          [-1, -1, 1],
+                          [1, 0, 0],
+                          [0, 1, 0],
+                          [-1, 0, 0],
+                          [0, -1, 0]
+                        ]
+                      }
+                    ],
+                    "alvo": [[1, 1, 1], [-1, -1, 1], [1, -1, -1], [-1, 1, -1]]
+                  },
+                  "initialArrangement": {
+                    "tipo": "livre-espaco",
+                    "poses": {
+                      "metade-1": {
+                        "x": -1.5,
+                        "y": -3.5,
+                        "z": -1,
+                        "o": 0
+                      },
+                      "metade-2": {
+                        "x": 1.5,
+                        "y": -3.5,
+                        "z": -1,
+                        "o": 0
+                      }
+                    }
+                  }
+                },
+                "solution": {
+                  "engineVersion": "pieces-v1",
+                  "explanation": "As faces quadradas se encostam, mas uma das peças precisa ficar de cabeça para baixo e girada um quarto de volta.",
+                  "referenceArrangement": {
+                    "tipo": "livre-espaco",
+                    "poses": {
+                      "metade-1": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "o": 0
+                      },
+                      "metade-2": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "o": 4
+                      }
+                    }
+                  }
+                },
+                "provenance": {
+                  "repository": "informach/informach-apps",
+                  "commit": "e26917c48774e10cd3587b060056de831790f597",
+                  "path": "apps/missao-saber/src/features/pecas",
+                  "sourceActivityId": "piramide-de-duas",
+                  "sourceVersion": 1,
+                  "adaptationVersion": 1
+                }
+              }
+            },
+            "learning": {
+              "skillKey": "espaco",
+              "problemFamilyKey": "pecas:piramide-de-duas",
+              "purpose": "independent-practice",
+              "domain": "common",
+              "sourceItemId": "piramide-de-duas"
+            },
+            "criterionKeys": ["encaixe"],
+            "assets": []
+          }
+        ]
+      },
+      {
+        "key": "profissional",
+        "title": "Montar com mediação",
+        "modality": "interactive",
+        "interactionPolicy": {
+          "mode": "mastery"
+        },
+        "audience": "professional",
+        "devices": ["desktop", "tablet", "phone"],
+        "format": "solve",
+        "authorialContribution": "Escolher os encaixes, testar giros e construir a própria montagem.",
+        "requiredChanges": [],
+        "baseline": null,
+        "solution": null,
+        "estimatedMinutes": 20,
+        "prerequisites": [],
+        "supports": [
+          "Ler o objetivo com alguém.",
+          "Usar os botões ou o teclado no lugar do arrasto."
+        ],
+        "alternatives": [
+          "Salvar, fazer uma pausa e continuar a montagem.",
+          "Usar as diferentes vistas nos desafios de sólidos."
+        ],
+        "steps": [
+          {
+            "key": "montagem",
+            "title": "Monte as peças",
+            "learnerDocument": null,
+            "workspace": {
+              "kind": "interactive",
+              "interaction": {
+                "version": 1,
+                "prompt": "Junte as duas metades iguais para formar uma pirâmide de faces triangulares.",
+                "hints": [],
+                "kind": "pieces",
+                "config": {
+                  "challenge": {
+                    "id": "piramide-de-duas",
+                    "nome": "Pirâmide de duas peças",
+                    "conhecidoComo": "Quebra-cabeça da pirâmide de 2 peças",
+                    "faixa": "b",
+                    "objetivo": "Junte as duas metades iguais para formar uma pirâmide de faces triangulares.",
+                    "tipo": "livre-espaco",
+                    "pecas": [
+                      {
+                        "id": "metade-1",
+                        "nome": "Metade de cima",
+                        "cor": "#2FBF6B",
+                        "vertices": [
+                          [1, 1, 1],
+                          [-1, -1, 1],
+                          [1, 0, 0],
+                          [0, 1, 0],
+                          [-1, 0, 0],
+                          [0, -1, 0]
+                        ]
+                      },
+                      {
+                        "id": "metade-2",
+                        "nome": "Outra metade",
+                        "cor": "#8B5CF6",
+                        "vertices": [
+                          [1, 1, 1],
+                          [-1, -1, 1],
+                          [1, 0, 0],
+                          [0, 1, 0],
+                          [-1, 0, 0],
+                          [0, -1, 0]
+                        ]
+                      }
+                    ],
+                    "alvo": [[1, 1, 1], [-1, -1, 1], [1, -1, -1], [-1, 1, -1]]
+                  },
+                  "initialArrangement": {
+                    "tipo": "livre-espaco",
+                    "poses": {
+                      "metade-1": {
+                        "x": -1.5,
+                        "y": -3.5,
+                        "z": -1,
+                        "o": 0
+                      },
+                      "metade-2": {
+                        "x": 1.5,
+                        "y": -3.5,
+                        "z": -1,
+                        "o": 0
+                      }
+                    }
+                  }
+                },
+                "solution": {
+                  "engineVersion": "pieces-v1",
+                  "explanation": "As faces quadradas se encostam, mas uma das peças precisa ficar de cabeça para baixo e girada um quarto de volta.",
+                  "referenceArrangement": {
+                    "tipo": "livre-espaco",
+                    "poses": {
+                      "metade-1": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "o": 0
+                      },
+                      "metade-2": {
+                        "x": 0,
+                        "y": 0,
+                        "z": 0,
+                        "o": 4
+                      }
+                    }
+                  }
+                },
+                "provenance": {
+                  "repository": "informach/informach-apps",
+                  "commit": "e26917c48774e10cd3587b060056de831790f597",
+                  "path": "apps/missao-saber/src/features/pecas",
+                  "sourceActivityId": "piramide-de-duas",
+                  "sourceVersion": 1,
+                  "adaptationVersion": 1
+                }
+              }
+            },
+            "learning": {
+              "skillKey": "espaco",
+              "problemFamilyKey": "pecas:piramide-de-duas",
+              "purpose": "independent-practice",
+              "domain": "common",
+              "sourceItemId": "piramide-de-duas"
+            },
+            "criterionKeys": ["encaixe"],
+            "assets": []
+          }
+        ]
+      }
+    ],
+    "record": {
+      "levels": {
+        "from": 4,
+        "to": 5
+      },
+      "suggestedAges": {
+        "from": 9,
+        "to": 10
+      },
+      "primaryArea": "ma-formas-transformacoes",
+      "secondaryAreas": [],
+      "ageBand": "construtor",
+      "learningArea": "matematica"
+    },
+    "learning": {
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "sourceKey": "pecas:piramide-de-duas",
+      "sourceKind": "pieces",
+      "skillKeys": ["espaco"],
+      "prerequisiteKeys": [],
+      "trackKeys": [],
+      "stage": "challenge",
+      "gradeRange": {
+        "from": 4,
+        "to": 5
+      }
+    }
+  }
+}

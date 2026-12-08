@@ -45,6 +45,7 @@ import {
   ActivityLibraryNotFoundError,
   ActivityPublicationRefusedError,
 } from '../../../domain/activity-library/errors'
+import { activityInteractionAuthoringIssues } from '../../../domain/activity-library/interaction-authoring'
 import { canonicalJson } from '../../../domain/shared/stable-json'
 import { readCommercialActivityLibraries } from './activity-library-commercial-directory'
 import { searchCommercialActivityLibraries } from './activity-library-commercial-search'
@@ -838,7 +839,11 @@ export class DrizzleActivityLibraryRepository {
         const materials = diagnosis.content
           ? await this.materialIssues(tx, activityMaterialBindings(diagnosis.content))
           : { issues: [], snapshot: [] }
-        const issues = [...diagnosis.issues, ...materials.issues].slice(0, 200)
+        const issues = [
+          ...diagnosis.issues,
+          ...(diagnosis.content ? activityInteractionAuthoringIssues(diagnosis.content) : []),
+          ...materials.issues,
+        ].slice(0, 200)
         const content = diagnosis.content ?? draftContent
         const [row] = await tx
           .insert(activityPreviews)
@@ -965,7 +970,10 @@ export class DrizzleActivityLibraryRepository {
         }
         await this.assertNotAuthor(tx, preview.draftId, actorId)
         const content = ActivityPublicationContentSchema.parse(preview.content)
-        const qualification = qualifyEditorialReview(content, command.criteria)
+        const qualification = [
+          ...activityInteractionAuthoringIssues(content),
+          ...qualifyEditorialReview(content, command.criteria),
+        ]
         if (command.decision === 'approved' && qualification.length > 0) {
           const first = qualification[0] as ActivityPublicationIssue
           throw refused(first.code, first.message, qualification)
@@ -1125,6 +1133,9 @@ export class DrizzleActivityLibraryRepository {
               .from(activityRevisions)
               .where(eq(activityRevisions.activityId, activity.id))
             const content = ActivityPublicationContentSchema.parse(preview.content)
+            const authoringIssues = activityInteractionAuthoringIssues(content)
+            const firstIssue = authoringIssues[0]
+            if (firstIssue) throw refused(firstIssue.code, firstIssue.message, authoringIssues)
             const [row] = await tx
               .insert(activityRevisions)
               .values({

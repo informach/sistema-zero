@@ -1,5 +1,8 @@
 import { describe, expect, mock, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { ACTIVITY_INTERACTION_REQUEST_MAX_BYTES } from '@sistemazero/core/activity-interactions'
+import { createActivityLabState } from '@sistemazero/core/activity-labs'
+import { createActivityLabInteraction } from '@sistemazero/core/activity-labs/editorial'
 import type { SessionUser } from '../src/lib/types'
 
 mock.module('server-only', () => ({}))
@@ -59,6 +62,33 @@ function harness(user: SessionUser | null = student, invalidResponse = false) {
 }
 
 describe('respostas interativas no BFF da Biblioteca', () => {
+  test('as duas montagens e textos UTF-8 do laboratório cabem no transporte; excesso continua recusado', async () => {
+    const definition = createActivityLabInteraction({
+      family: 'L01',
+      mode: 'agrupar-e-contar',
+      grade: 2,
+      variant: 0,
+    })
+    const state = {
+      ...createActivityLabState(definition.config),
+      prediction: '漢'.repeat(1000),
+      observation: '漢'.repeat(1000),
+      explanation: '漢'.repeat(2000),
+      answer: '漢'.repeat(1000),
+      transferAnswer: '漢'.repeat(1000),
+    }
+    const body = { ...command, action: 'save', state }
+    expect(new TextEncoder().encode(JSON.stringify(body)).byteLength).toBeGreaterThan(16 * 1024)
+    const h = harness()
+    expect((await h.post(body)).status).toBe(409)
+    expect(h.calls[0]?.body).toEqual(body)
+    const oversized = harness()
+    expect(
+      (await oversized.post({ ...body, extra: 'x'.repeat(ACTIVITY_INTERACTION_REQUEST_MAX_BYTES) }))
+        .status,
+    ).toBe(413)
+    expect(oversized.calls).toHaveLength(0)
+  })
   test('repassa estado, versão e operação sem fabricar resultado nem trocar o conflito por sucesso', async () => {
     const h = harness()
     expect((await h.post(command)).status).toBe(409)

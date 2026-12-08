@@ -21,10 +21,10 @@ Implementação autorizada em 8 de dezembro de 2026. Cada lote deve ser registra
 | 0 | Plano, fonte fixada e checkpoint remoto | Identidade da base e inventário | Publicado no PR #337 |
 | 1 | Escolhas, respostas numéricas, justificativas e figuras; editor e player nativos | Parsing, correção, projeção sem gabarito, legado e UI | Publicado: `8e0fca9c` |
 | 2 | Missões em etapas e políticas de prática/avaliação | Conclusão no servidor, persistência, feedback e retomada | Publicado: `8e0fca9c` |
-| 3 | Snapshot e conversor completo; manifestos por faixa/tema; importação incremental | 3.308 identidades, limites, separação dos bancos, exportação e reimportação | Acervo publicado: `a8dd8fb6`; fluxo de múltiplas partes no checkpoint seguinte |
-| 4 | Laboratórios básicos e apoio em casa | Estados, avaliadores, acessibilidade e edição | Pendente |
-| 5 | Diagnósticos, simulados, trilhas e acompanhamento por habilidade | Reserva dos itens, resultado postergado, novidade e evidências | Pendente |
-| 6 | Laboratórios avançados e 15 desafios de peças, incluindo espaço | Geometria, persistência, controles e conclusão | Pendente |
+| 3 | Snapshot e conversor completo; manifestos por faixa/tema; importação incremental | 3.308 identidades, limites, separação dos bancos, exportação e reimportação | Acervo: `a8dd8fb6`; múltiplas partes: `9a167746` |
+| 4 | Laboratórios básicos e apoio em casa | Estados, avaliadores, acessibilidade e edição | Implementado no checkpoint conjunto 4–6 |
+| 5 | Diagnósticos, simulados, trilhas e acompanhamento por habilidade | Reserva dos itens, resultado postergado, novidade e evidências | Implementado no checkpoint conjunto 4–6 |
+| 6 | Laboratórios avançados e 15 desafios de peças, incluindo espaço | Geometria, persistência, controles e conclusão | Implementado no checkpoint conjunto 4–6 |
 
 ## Decisões de produto
 
@@ -73,6 +73,28 @@ Cada entrada abaixo informa implementação, verificações executadas e pendên
 - O resumo mostra arquivos concluídos e restantes. Usuários com permissão apenas de leitura podem percorrer as prévias, sem executar a importação.
 - Testes DOM cobrem duas partes com destinos diferentes, repetição após resposta de rede perdida e prévia com permissão de leitura; a suíte existente de importação e o Biome passaram.
 
+### Lotes 4–6: laboratórios, peças, trilhas e acompanhamento
+
+- Os laboratórios básicos e avançados compartilham o mesmo contrato nativo: 19 famílias, 379 modos, dois casos por atividade e o ciclo Prever → Experimentar → Observar → Explicar → Novo caso. Os 48 módulos matemáticos preservam o programa da fonte; o port foi comparado por hash e transpilação.
+- São 379 rascunhos em cinco bibliotecas e dez manifestos. A distribuição considera os vínculos curriculares reais da fonte: 23 Explorador, 38 Construtor, 84 Inventor, 106 Arquiteto e 128 Visionário. O editor permite alterar textos, rubricas e as duas montagens iniciais.
+- Os 15 desafios de peças usam malhas, polígonos e sólidos. O servidor aceita montagens alternativas geometricamente válidas e recusa sobreposição, lacunas e partes fora do alvo. A validação privada da prévia, aprovação e publicação impede desafios que já começam resolvidos; guardar o rascunho continua possível.
+- O Admin importa 14 trilhas editáveis em rascunho, preservando 432 referências ordenadas, fingerprint e replay idempotente. As edições de trilhas existentes são mantidas. O índice integral, incluindo os complementos, fica junto do recibo. Bancos reservados não entram na prática; as faixas das atividades prevalecem sobre sugestões divergentes da fonte.
+- Kids possui catálogo próprio de diagnósticos e simulados. Kids e Família mostram acompanhamento por habilidade e histórico com revisão, datas e novidade das famílias de problemas. Resultados de avaliação permanecem retidos até encerrar. Repetições e justificativas não são convertidas em certificação de domínio.
+- Ajuda para ler e usar os controles é registrada separadamente das pistas de solução. O histórico conserva esses apoios ao reenviar ou retomar; pistas abertas não são multiplicadas pelo número de envios. O vínculo e a sessão do responsável são relidos, e respostas tardias não aparecem ao trocar de criança.
+- Gateway, BFF e Members aceitam até 128 KiB no comando de interação. O payload final também é conferido contra o limite JSONB de 128 KiB, incluindo texto, duas rubricas, escapes, números e apoio. Uma recusa desfaz versão, evidência e operação, sem truncar a resposta. O avaliador desta entrega usa `activity-interactions-v4`; recibos antigos continuam legíveis.
+- A prova do player real percorre o grafo de imports antes do tree-shaking e compila o bundle: catálogo editorial, soluções, motores privados e verificador de peças ficam fora do navegador. As provas de compilação foram isoladas em processos para evitar interferência entre dois `Bun.build` na mesma suíte.
+
+#### Verificações do checkpoint
+
+- Core integrado: **109 testes em 12 arquivos, 124.470 asserções**, sem falhas, incluindo formatos anteriores, políticas, conversor, manifestos, laboratórios, peças e acompanhamento.
+- PostgreSQL real com migrations oficiais: **20 testes**, sem skips, para respostas, acompanhamento e importação dos 18 manifestos/14 trilhas. Cobrem replay, concorrência de versão, guarda revogada, resultado retido, apoios, Unicode, payload acima do limite e rollback. A mudança posterior da constante de release e o guard privado de autoria receberam testes focais; a integração global permanece a cargo do CI.
+- Member-shell conjunto: **22 testes, 6.418 asserções**, incluindo fluxo dos laboratórios, peças, painel e fronteira do bundle. Player Kids: **nove testes**, incluindo apoios, recarga, conflito e exigência de movimentar as peças antes do envio.
+- Admin conjunto: **30 testes**; contratos, Gateway, BFF, HTTP e troca de criança do lote de acompanhamento também passaram. Typechecks focais de Core, Admin, member-shell e repositórios Members passaram; o Core completo foi compilado durante a integração. A tentativa local ampla do Members excedeu a memória e não é apresentada como aprovada.
+- Chromium com CSS e fontes Kids reais: **57 layouts**, cobrindo as 19 famílias em 1440, 390 e 320 px, teclado, desfazer, novo caso e ocultação de resultados. A inspeção visual corrigiu tokens de cor ausentes e preenchimentos SVG inválidos. Esta prova também foi incluída no workflow canônico.
+- Geradores, paridade da fonte, Biome dos arquivos alterados e `git diff --check` conferidos. Os testes dos controles do workflow preservam todos os grupos, limites e a restrição de deploy a staging.
+
+O [guia de importação](README.md) organiza os 29 manifestos de biblioteca, que representam **887 atividades distintas em 16 bibliotecas**. O [guia de acompanhamento e trilhas](ACOMPANHAMENTO-E-TRILHAS.md) detalha rotas, semântica e verificações.
+
 ## Validação e integração
 
-Os testes focais acompanham cada lote. O CI completo continua obrigatório antes da integração de alterações amplas em Core. O fluxo `qa/**` pode solicitar o CI completo por ultrapassar seu escopo; isso deve permanecer visível, sem alterar os gates para contorná-los. Esta sessão não realiza merge nem deploy em staging.
+Os testes focais acompanham cada lote. O CI completo continua obrigatório antes da integração de alterações amplas em Core. O fluxo `qa/**` solicita a bateria completa quando ultrapassa seu escopo; esse gate permanece intacto. A branch exata `qa/bibliotecas-acervo-missao-saber` também dispara o `ci.yml`, com todos os grupos e provas canônicas. O job de deploy continua restrito a `staging`. O resultado global e a revisão qualificada ficam registrados no PR #337; estes checkpoints não representam integração em staging.

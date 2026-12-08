@@ -9,6 +9,8 @@ import {
   createActivityInteractionState,
   type LearnerActivityInteraction,
 } from '@sistemazero/core/activity-interactions'
+import { isActivityLabAnswered } from '@sistemazero/core/activity-labs'
+import { isActivityPiecesAnswered } from '@sistemazero/core/activity-pieces'
 import { Button } from '@sistemazero/ui/button'
 import { CheckCircle2, Lightbulb, Save } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
@@ -49,7 +51,8 @@ export function ActivityInteractiveWorkspace({
     () => response?.state ?? createActivityInteractionState(interaction),
   )
   const [withSupport, setWithSupport] = useState(response?.withSupport ?? false)
-  const [hintCount, setHintCount] = useState(0)
+  const [accessSupport, setAccessSupport] = useState(response?.support?.access ?? false)
+  const [hintCount, setHintCount] = useState(response?.support?.openedHints ?? 0)
   const [dirty, setDirty] = useState(false)
   const [result, setResult] = useState(response)
   const [error, setError] = useState<string | null>(null)
@@ -60,11 +63,15 @@ export function ActivityInteractiveWorkspace({
   const delayedFeedback = feedbackMode === 'after_finish'
   const recordingExplanation = interaction.kind === 'justification'
   const hasResponse =
-    state.kind === 'choice'
-      ? state.choiceId !== null
-      : state.kind === 'numeric' || state.kind === 'justification'
-        ? state.answer.trim().length > 0
-        : true
+    interaction.kind === 'lab' && state.kind === 'lab'
+      ? isActivityLabAnswered(interaction.config, state)
+      : interaction.kind === 'pieces' && state.kind === 'pieces'
+        ? isActivityPiecesAnswered(interaction.config, state)
+        : state.kind === 'choice'
+          ? state.choiceId !== null
+          : state.kind === 'numeric' || state.kind === 'justification'
+            ? state.answer.trim().length > 0
+            : true
   const instructionsToRead = [
     interaction.prompt,
     ...(interaction.figure ? [interaction.figure.title, interaction.figure.description] : []),
@@ -113,7 +120,14 @@ export function ActivityInteractiveWorkspace({
 
   async function record(action: 'save' | 'submit') {
     if (disabled || inFlight.current) return
-    const input = { expectedVersion, stepId, action, state, withSupport }
+    const input = {
+      expectedVersion,
+      stepId,
+      action,
+      state,
+      withSupport,
+      support: { access: accessSupport, solutionHint: withSupport, openedHints: hintCount },
+    }
     const key = JSON.stringify(input)
     if (pending.current?.key !== key) pending.current = { key, operationId: crypto.randomUUID() }
     inFlight.current = true
@@ -125,7 +139,11 @@ export function ActivityInteractiveWorkspace({
         operationId: pending.current.operationId,
       })
       pending.current = null
-      setResult(next.interactions?.find((item) => item.stepId === stepId))
+      const saved = next.interactions?.find((item) => item.stepId === stepId)
+      setResult(saved)
+      setWithSupport(saved?.withSupport ?? withSupport)
+      setAccessSupport(saved?.support?.access ?? accessSupport)
+      setHintCount(saved?.support?.openedHints ?? hintCount)
       setDirty(false)
       onDirty(false)
       onView(next)
@@ -157,13 +175,21 @@ export function ActivityInteractiveWorkspace({
     try {
       const next = await api.get(attemptId)
       const saved = next.interactions?.find((item) => item.stepId === stepId)
-      const restoredSupport = !!saved?.withSupport || hintCount > 0
+      const restoredHintCount = Math.max(saved?.support?.openedHints ?? 0, hintCount)
+      const restoredAccess = !!saved?.support?.access || accessSupport
+      const restoredSupport = !!saved?.withSupport || withSupport || restoredHintCount > 0
       const stillOpen = ['created', 'in_progress', 'paused', 'ready_for_review'].includes(
         next.attempt.state,
       )
-      const supportChanged = stillOpen && restoredSupport !== (saved?.withSupport ?? false)
+      const supportChanged =
+        stillOpen &&
+        (restoredSupport !== (saved?.withSupport ?? false) ||
+          restoredAccess !== (saved?.support?.access ?? false) ||
+          restoredHintCount !== (saved?.support?.openedHints ?? 0))
       setState(saved?.state ?? createActivityInteractionState(interaction))
       setWithSupport(restoredSupport)
+      setAccessSupport(restoredAccess)
+      setHintCount(restoredHintCount)
       setResult(saved)
       setDirty(supportChanged)
       setConflict(false)
@@ -196,6 +222,7 @@ export function ActivityInteractiveWorkspace({
         interaction={interaction}
         state={state}
         disabled={disabled}
+        hideResults={delayedFeedback}
         onChange={(next) => {
           setState(next)
           markDirty()
@@ -241,6 +268,19 @@ export function ActivityInteractiveWorkspace({
             <input
               type="checkbox"
               className="size-5"
+              checked={accessSupport}
+              disabled={disabled || response?.support?.access === true}
+              onChange={(event) => {
+                setAccessSupport(event.target.checked)
+                markDirty()
+              }}
+            />
+            Recebi ajuda para ler ou usar os botões
+          </label>
+          <label className="flex min-h-11 items-center gap-3 text-sm font-semibold">
+            <input
+              type="checkbox"
+              className="size-5"
               checked={withSupport}
               disabled={disabled || hintCount > 0 || response?.withSupport === true}
               onChange={(event) => {
@@ -270,7 +310,11 @@ export function ActivityInteractiveWorkspace({
               onClick={() => record('submit')}
             >
               <CheckCircle2 className="size-4" aria-hidden="true" />{' '}
-              {delayedFeedback || recordingExplanation ? 'Registrar resposta' : 'Conferir resposta'}
+              {interaction.kind === 'lab'
+                ? 'Registrar investigação'
+                : delayedFeedback || recordingExplanation
+                  ? 'Registrar resposta'
+                  : 'Conferir resposta'}
             </Button>
           </div>
         </>
@@ -327,6 +371,16 @@ export function ActivityInteractiveWorkspace({
               ))}
             </ul>
           </div>
+          {result.review.transferRubric ? (
+            <div className="space-y-2">
+              <h4 className="font-semibold">No novo caso</h4>
+              <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed">
+                {result.review.transferRubric.map((criterion) => (
+                  <li key={criterion}>{criterion}</li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
           {result.review.sampleResponse ? (
             <div className="space-y-2 rounded-xl bg-muted/40 p-4">
               <h4 className="font-semibold">Um jeito de explicar</h4>
@@ -338,6 +392,7 @@ export function ActivityInteractiveWorkspace({
           <ZappyOuvirButton
             textos={[
               ...result.review.rubric,
+              ...(result.review.transferRubric ?? []),
               ...(result.review.sampleResponse ? [result.review.sampleResponse] : []),
             ]}
             rotulo="Ouvir as referências"

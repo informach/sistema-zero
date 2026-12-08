@@ -11,6 +11,8 @@ import {
 import { Button } from '@sistemazero/ui/button'
 import { ArrowDown, ArrowUp, CornerUpLeft, Eraser, Flag, MapPin, X } from 'lucide-react'
 import { ActivityInteractionFigureView } from './activity-interaction-figure'
+import { ActivityLabFields } from './labs/activity-lab-fields'
+import { ActivityPiecesFields } from './pieces/activity-pieces-fields'
 
 const DIRECTIONS: Record<ActivityGridCommand, { label: string; symbol: string }> = {
   N: { label: 'Para cima', symbol: '↑' },
@@ -25,6 +27,7 @@ type InteractionFieldsProps = Readonly<{
   interaction: LearnerActivityInteraction
   state: ActivityInteractionState
   disabled: boolean
+  hideResults?: boolean
   onChange: (state: ActivityInteractionState) => void
 }>
 
@@ -44,8 +47,32 @@ function InteractionResponseFields({
   interaction,
   state,
   disabled,
+  hideResults = false,
   onChange,
 }: InteractionFieldsProps) {
+  if (interaction.kind === 'pieces' && state.kind === 'pieces') {
+    return (
+      <ActivityPiecesFields
+        id={id}
+        config={interaction.config}
+        state={state}
+        disabled={disabled}
+        onChange={onChange}
+      />
+    )
+  }
+  if (interaction.kind === 'lab' && state.kind === 'lab') {
+    return (
+      <ActivityLabFields
+        id={id}
+        config={interaction.config}
+        state={state}
+        disabled={disabled}
+        hideResults={hideResults}
+        onChange={onChange}
+      />
+    )
+  }
   if (interaction.kind === 'choice' && state.kind === 'choice') {
     return (
       <fieldset className="flex min-w-0 flex-col gap-3" disabled={disabled}>

@@ -106,7 +106,48 @@ export const ActivityJustificationReviewSchema = z
   })
   .readonly()
 
-export const ActivityInteractionReviewSchema = ActivityJustificationReviewSchema
+export const ActivityInteractionReviewSchema = z
+  .strictObject({
+    ...ActivityJustificationReviewSchema.unwrap().shape,
+    transferRubric: ActivityJustificationReviewSchema.unwrap().shape.rubric.optional(),
+  })
+  .readonly()
+
+/** Apoio de acesso não equivale a uma pista sobre como resolver a tarefa. */
+export const ActivityInteractionSupportSchema = z
+  .strictObject({
+    access: z.boolean(),
+    solutionHint: z.boolean(),
+    openedHints: z.number().int().min(0).max(4),
+  })
+  .readonly()
+export type ActivityInteractionSupport = z.infer<typeof ActivityInteractionSupportSchema>
+
+/** O histórico da mesma etapa conserva os apoios já declarados, inclusive ao trocar de aba. */
+export function mergeActivityInteractionSupport(
+  current: { withSupport: boolean; support?: ActivityInteractionSupport },
+  previous?: { withSupport: boolean; support?: ActivityInteractionSupport },
+): { withSupport: boolean; support?: ActivityInteractionSupport } {
+  const support =
+    current.support || previous?.support
+      ? {
+          access: !!current.support?.access || !!previous?.support?.access,
+          solutionHint: !!current.support?.solutionHint || !!previous?.support?.solutionHint,
+          openedHints: Math.max(
+            current.support?.openedHints ?? 0,
+            previous?.support?.openedHints ?? 0,
+          ),
+        }
+      : undefined
+  return {
+    withSupport:
+      current.withSupport ||
+      !!previous?.withSupport ||
+      !!support?.solutionHint ||
+      (support?.openedHints ?? 0) > 0,
+    ...(support ? { support } : {}),
+  }
+}
 
 export const ActivityJustificationSolutionSchema = z
   .strictObject({

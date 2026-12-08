@@ -16,6 +16,11 @@ import { ArrowDown, ArrowUp, Plus, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { checkboxClass } from './activity-fields'
 import { ActivityFigureEditor } from './activity-figure-editor'
+import { ActivityLabEditor, createDefaultActivityLabInteraction } from './activity-lab-editor'
+import {
+  ActivityPiecesEditor,
+  createDefaultActivityPiecesInteraction,
+} from './activity-pieces-editor'
 import { ChoiceFields, JustificationFields, NumericFields } from './activity-question-fields'
 import { ACTIVITY_QUESTION_TEMPLATES } from './activity-question-templates'
 
@@ -37,6 +42,8 @@ const kindLabels = {
   choice: 'Escolher uma resposta',
   numeric: 'Responder com um número',
   justification: 'Explicar o raciocínio',
+  lab: 'Investigar em um laboratório',
+  pieces: 'Montar figuras e sólidos',
 }
 const bandLabels = { explorador: 'Explorador', construtor: 'Construtor', inventor: 'Inventor' }
 const commandLabels = { N: '↑ Cima', E: '→ Direita', S: '↓ Baixo', W: '← Esquerda' }
@@ -145,10 +152,14 @@ export function ActivityInteractionEditor({ id, value, disabled, onChange }: Edi
             onChange={(event) => {
               const kind = event.target.value
               const template =
-                kind === 'choice' || kind === 'numeric' || kind === 'justification'
-                  ? ACTIVITY_QUESTION_TEMPLATES[kind]
-                  : MISSAO_SABER_PILOT_ACTIVITIES.find((item) => item.interaction.kind === kind)
-                      ?.interaction
+                kind === 'pieces'
+                  ? createDefaultActivityPiecesInteraction()
+                  : kind === 'lab'
+                    ? createDefaultActivityLabInteraction()
+                    : kind === 'choice' || kind === 'numeric' || kind === 'justification'
+                      ? ACTIVITY_QUESTION_TEMPLATES[kind]
+                      : MISSAO_SABER_PILOT_ACTIVITIES.find((item) => item.interaction.kind === kind)
+                          ?.interaction
               if (!template) return
               const next = structuredClone(template)
               setHintsText({ source: next.hints.join('\n'), text: next.hints.join('\n') })
@@ -202,7 +213,20 @@ export function ActivityInteractionEditor({ id, value, disabled, onChange }: Edi
           rows={3}
           maxLength={1600}
           value={value.prompt}
-          onChange={(event) => onChange({ ...value, prompt: event.target.value })}
+          onChange={(event) =>
+            onChange(
+              value.kind === 'lab'
+                ? {
+                    ...value,
+                    prompt: event.target.value,
+                    config: {
+                      ...value.config,
+                      activity: { ...value.config.activity, prompt: event.target.value },
+                    },
+                  }
+                : { ...value, prompt: event.target.value },
+            )
+          }
         />
       </Field>
       <Field
@@ -244,6 +268,12 @@ export function ActivityInteractionEditor({ id, value, disabled, onChange }: Edi
       {value.kind === 'justification' ? (
         <JustificationFields id={id} value={value} disabled={disabled} onChange={onChange} />
       ) : null}
+      {value.kind === 'lab' ? (
+        <ActivityLabEditor id={id} value={value} disabled={disabled} onChange={onChange} />
+      ) : null}
+      {value.kind === 'pieces' ? (
+        <ActivityPiecesEditor id={id} value={value} disabled={disabled} onChange={onChange} />
+      ) : null}
       <ActivityFigureEditor
         id={`${id}-figure`}
         value={value.figure}
@@ -264,7 +294,11 @@ export function ActivityInteractionEditor({ id, value, disabled, onChange }: Edi
           id={`${id}-explanation`}
           rows={2}
           maxLength={
-            value.kind === 'choice' || value.kind === 'numeric' || value.kind === 'justification'
+            value.kind === 'choice' ||
+            value.kind === 'numeric' ||
+            value.kind === 'justification' ||
+            value.kind === 'lab' ||
+            value.kind === 'pieces'
               ? 4000
               : 800
           }

@@ -1,7 +1,9 @@
 import { z } from 'zod'
 import {
+  ACTIVITY_INTERACTION_REQUEST_MAX_BYTES,
   ActivityInteractionReviewSchema,
   ActivityInteractionStateSchema,
+  ActivityInteractionSupportSchema,
 } from '../activity-interactions'
 import {
   type ActivityPublicationContent,
@@ -196,7 +198,14 @@ export const RecordActivityInteractionCommandSchema = z
     action: z.enum(['save', 'submit']),
     state: ActivityInteractionStateSchema,
     withSupport: z.boolean(),
+    support: ActivityInteractionSupportSchema.optional(),
   })
+  .refine(
+    (command) =>
+      new TextEncoder().encode(JSON.stringify(command)).byteLength <=
+      ACTIVITY_INTERACTION_REQUEST_MAX_BYTES,
+    'A resposta ultrapassa o limite de tamanho permitido.',
+  )
   .readonly()
 export type RecordActivityInteractionCommand = z.infer<
   typeof RecordActivityInteractionCommandSchema
@@ -206,6 +215,7 @@ export const ActivityInteractionViewSchema = z
   .strictObject({
     stepId: IdentityUuidSchema,
     state: ActivityInteractionStateSchema,
+    support: ActivityInteractionSupportSchema.optional(),
     result: z.enum(['saved', 'passed', 'not_yet', 'recorded', 'pending']),
     submitted: z.boolean().optional(),
     review: ActivityInteractionReviewSchema.optional(),
@@ -382,7 +392,7 @@ export function deriveCompletionPolicy(
       variant.steps.some(
         (step) =>
           step.workspace.kind === 'interactive' &&
-          step.workspace.interaction.kind === 'justification',
+          ['justification', 'lab', 'pieces'].includes(step.workspace.interaction.kind),
       ))
   const mode = variant.interactionPolicy?.mode ?? 'mastery'
   const criteria = new Map(content.criteria.map((criterion) => [criterion.id, criterion]))
@@ -429,7 +439,8 @@ export function deriveCompletionPolicy(
         ...(flexible
           ? {
               acceptance:
-                workspace.interaction.kind === 'justification'
+                workspace.interaction.kind === 'justification' ||
+                (workspace.interaction.kind === 'lab' && mode === 'mastery')
                   ? ('recorded' as const)
                   : mode === 'mastery'
                     ? ('correct' as const)
