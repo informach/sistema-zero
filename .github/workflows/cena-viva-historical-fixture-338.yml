@@ -1,0 +1,62 @@
+name: PR 338 — captura verificável do motor publicado
+on:
+  push:
+    branches: [qa/cena-viva-historical-fixture-338]
+permissions:
+  contents: read
+jobs:
+  capture:
+    name: Reconstruir bytes históricos e conferir hashes publicados
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - run: bun install --frozen-lockfile
+      - name: Capturar cópias que já passaram na revisão anterior
+        run: |
+          mkdir -p .cache/pr338-historical
+          cat > .cache/capture-published.ts <<'TS'
+          import { createHash } from 'node:crypto'
+          import { writeFileSync } from 'node:fs'
+          import published from '../packages/studio/scripts/fixtures/project-run-context-browser-2026-11-28.json'
+          import portable from '../packages/studio/src/extensions/projectRunContextFactory.generated.json'
+          import { mapTwoDBootstrap } from '../packages/studio/src/official-extensions/map-2d/bootstrap'
+          import { mapTwoDRegionalEngineBootstrap } from '../packages/studio/src/official-extensions/map-2d/regionBootstrap'
+          const digest = (text: string) => createHash('sha256').update(text).digest('hex')
+          if (digest(published.factorySource) !== published.factorySha256) throw new Error('Factory histórica alterada')
+          const engines = {
+            complete: await mapTwoDBootstrap('g2d'),
+            regional: await mapTwoDRegionalEngineBootstrap('g2d'),
+          }
+          const expected = {
+            complete: 'e0205c39c3e5509ea2f2247efe0f411f990d65af02819f5e3bb7d0e72b40fd30',
+            regional: '995b3fd57e489452853136d7551bdd34b97584eeac200170e77b0d23d23cd763',
+          }
+          const records = []
+          for (const [name, canonical] of Object.entries(engines)) {
+            const copy = published.copies.find(item => item.extensionId === 'game-2d' && item.canonicalSha256 === digest(canonical))
+            if (!copy || canonical.indexOf(portable) < 0 || canonical.indexOf(portable) !== canonical.lastIndexOf(portable)) throw new Error('Origem canônica não comprovada: ' + name)
+            const browser = canonical.replace(portable, published.factorySource)
+            if (digest(browser) !== copy.browserSha256 || digest(browser) !== expected[name as keyof typeof expected]) throw new Error('Bytes históricos não comprovados: ' + name)
+            writeFileSync('.cache/pr338-historical/' + name + '.js', browser)
+            records.push({ name, canonicalSha256: copy.canonicalSha256, browserSha256: copy.browserSha256, bytes: Buffer.byteLength(browser) })
+          }
+          writeFileSync('.cache/pr338-historical/provenance.json', JSON.stringify({
+            reconstructionCommit: '15547c443bc6ea49f7dff38b7e440314ac2c4e4c',
+            publishedSourceCommit: published.sourceCommit,
+            factorySha256: published.factorySha256,
+            records,
+          }, null, 2) + '\n')
+          console.log(JSON.stringify(records))
+          TS
+          bun --no-env-file .cache/capture-published.ts
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pr338-historical-engines
+          path: .cache/pr338-historical/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
