@@ -1389,3 +1389,23 @@ O resolvedor file-local e `python-activity-structure.ts` nominal ainda precisam 
 substituídos na integração final; não servem como fallback silencioso. Não houve
 ativação de catálogo, mudança de projetos/progresso/recompensas ou implantação neste
 lote. A meta de 15s e o aceite hospedado completo continuam abertos.
+
+
+#### Lote em andamento — curadoria do SDK original (08/12/2026)
+
+Usar um projeto técnico de código controlado, com o mesmo SDK/configuração, para
+capturar o ambiente antes do script e importar apenas os módulos SDK solicitados.
+Os arquivos privados do aluno/inicial/solução NÃO vão a essa execução. O transporte
+é o protocolo functionReturns já existente: um cabeçalho e páginas limitadas, sem
+relaxar a cota das sondas ordinárias. SDK antigo sem esse protocolo é indisponível;
+nenhum relatório de compilador novo é relabelado como SDK original.
+
+- [ ] Produtor limitado de módulos, membros, exports, aliases de cache e nomes
+  iniciais/builtins; leitura por dicionário sem getters dinâmicos.
+- [ ] Contrato de aliases reais de APIs por identidade do objeto; não unificar
+  escalares só porque o Python os internou ou os valores coincidem.
+- [ ] Preparação privada do bootstrap e leitura/verificação de páginas, SDK e
+  revisões distintos (alvo original e projeto técnico). Guardar colisões potenciais
+  de módulos autorais com dependências do bootstrap como técnicas.
+- [ ] Provas CPython e SDK real, projeção no Core e regressões remotas. O serviço
+  hospedado, os objetos/sprites e o julgamento continuam sendo integração seguinte.

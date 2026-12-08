@@ -261,7 +261,11 @@ export function prepareStudioPythonNamespace(input: {
         module,
         member.name,
         member.module === null
-          ? { kind: 'external', module: name, name: member.name }
+          ? {
+              kind: 'external',
+              module: member.origin?.module ?? name,
+              name: member.origin?.member ?? member.name,
+            }
           : { kind: 'module', module: loadSdk(member.module).id },
       )
     }
@@ -297,9 +301,30 @@ export function prepareStudioPythonNamespace(input: {
     if (module.kind !== 'module') return moduleValue(load(`${module.id}.${name}`))
     return unresolved()
   }
+  const implicitModuleNames = new Set([
+    '__name__',
+    '__package__',
+    '__loader__',
+    '__spec__',
+    '__file__',
+    '__cached__',
+    '__builtins__',
+    '__doc__',
+  ])
   const follow = (module: Module, path: readonly string[], builtin = false): Slot | undefined => {
     spend(path.length)
     let slot = read(module, path[0] ?? unresolved(), builtin)
+    if (!slot && module.source === 'project' && implicitModuleNames.has(path[0] ?? ''))
+      slot = {
+        storage: {
+          module: module.id,
+          file: module.file,
+          name: path[0] ?? unresolved(),
+          binding: null,
+          event: null,
+        },
+        value: unknown(),
+      }
     if (!slot && builtin) {
       const initial = builtinNames.get(path[0] ?? '')
       if (initial)
@@ -391,8 +416,10 @@ export function prepareStudioPythonNamespace(input: {
       facts: bindings,
     })
     sourceModules.push(module)
-    if (id === '__main__')
+    if (id === '__main__') {
+      for (const name of sdk.mainUnknown ?? []) setSlot(module, name, unknown())
       for (const entry of sdk.mainGlobals) setSlot(module, entry.name, sdkValue(entry.target))
+    }
     if (!bindings || !namespace || module.opaque) {
       module.state = 'ready'
       return module

@@ -44,6 +44,12 @@ export const StudioPythonNamespaceSdkSchema = z
               z.strictObject({
                 name: StudioPythonPublicNameSchema,
                 module: StudioPythonModuleNameSchema.nullable(),
+                origin: z
+                  .strictObject({
+                    module: StudioPythonModuleNameSchema,
+                    member: StudioPythonPublicNameSchema,
+                  })
+                  .optional(),
               }),
             )
             .max(limits.bindings)
@@ -67,12 +73,19 @@ export const StudioPythonNamespaceSdkSchema = z
       .max(limits.bindingScopes)
       .optional(),
     mainGlobals: z.array(initial).max(limits.bindings),
+    mainUnknown: z.array(StudioPythonPublicNameSchema).max(limits.bindings).optional(),
     builtins: z.array(initial).max(limits.bindings),
   })
   .superRefine((sdk, ctx) => {
     const fail = (message: string) => ctx.addIssue({ code: 'custom', message })
     const modules = new Map(sdk.modules.map((module) => [module.name, module]))
     if (modules.size !== sdk.modules.length) fail('O contrato SDK repete um módulo.')
+    const memberIndexes = new Map(
+      sdk.modules.map((module) => [
+        module.name,
+        new Map((module.members ?? []).map((member) => [member.name, member])),
+      ]),
+    )
     const aliases = new Map((sdk.cacheAliases ?? []).map((alias) => [alias.name, alias.module]))
     if (aliases.size !== (sdk.cacheAliases?.length ?? 0))
       fail('O contrato SDK repete um alias de cache.')
@@ -91,7 +104,12 @@ export const StudioPythonNamespaceSdkSchema = z
           fail('O alias SDK não corresponde ao atributo do pai.')
       }
     }
-    let names = sdk.mainGlobals.length + sdk.builtins.length
+    let names = sdk.mainGlobals.length + sdk.builtins.length + (sdk.mainUnknown?.length ?? 0)
+    if (
+      new Set(sdk.mainUnknown).size !== (sdk.mainUnknown?.length ?? 0) ||
+      sdk.mainUnknown?.some((name) => sdk.mainGlobals.some((entry) => entry.name === name))
+    )
+      fail('O contrato SDK repete um nome inicial desconhecido.')
     for (const module of sdk.modules) {
       if (module.name === '__main__') fail('O SDK não pode substituir o módulo do projeto.')
       names +=
@@ -115,9 +133,21 @@ export const StudioPythonNamespaceSdkSchema = z
         if (!owner || owner.kind === 'module' || (module.preloaded && !owner.preloaded))
           fail('A hierarquia SDK é inconclusiva.')
       }
-      for (const member of module.members ?? [])
+      for (const member of module.members ?? []) {
         if (member.module !== null && !modules.has(member.module))
           fail('O membro SDK aponta para módulo ausente.')
+        if (member.origin) {
+          const original = memberIndexes.get(member.origin.module)?.get(member.origin.member)
+          if (
+            member.module !== null ||
+            !original ||
+            original.module !== null ||
+            original.origin ||
+            (module.name === member.origin.module && member.name === member.origin.member)
+          )
+            fail('O alias de valor SDK precisa apontar diretamente para um membro canônico.')
+        }
+      }
     }
     if (names > limits.bindingTokens) fail('O contrato SDK excede o orçamento público.')
     for (const entries of [sdk.mainGlobals, sdk.builtins]) {
@@ -128,7 +158,7 @@ export const StudioPythonNamespaceSdkSchema = z
         if (
           !module ||
           (entry.target.member !== null &&
-            !module.members?.some((member) => member.name === entry.target.member))
+            !memberIndexes.get(module.name)?.has(entry.target.member))
         )
           fail('O nome inicial SDK não possui contrato explícito.')
       }
