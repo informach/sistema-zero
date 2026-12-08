@@ -119,7 +119,8 @@ jobs:
       - name: Repetir os palcos e a galeria que acusou desenho atrasado
         if: matrix.browser == 'chromium'
         working-directory: packages/studio
-        run: bunx playwright test e2e/cena-viva-expansion.spec.ts e2e/examples-gallery.spec.ts --project=chromium --grep="Cena Viva|cena-viva:Chame o amigo: cria" --repeat-each=10
+        run: |
+          bunx playwright test e2e/cena-viva-expansion.spec.ts e2e/examples-gallery.spec.ts --project=chromium --grep="Cena Viva|cena-viva:Chame o amigo: cria" --repeat-each=10
       - name: Repetir importação, edição, reabertura e exportação dez vezes
         if: matrix.browser == 'webkit'
         working-directory: packages/studio
