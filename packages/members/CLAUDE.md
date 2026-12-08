@@ -7820,3 +7820,11 @@ query/audiencekids; Pinta S2S exige sujeito learner e ticketKids, sem inferênci
 Prova Authreal3/21 e PG4/16 são separadas dos dublês de codecs; dados staging47sem
 binding continuam hold. Política V1 não é30/90adultlesson: não representar novo acesso
 com grant FREE/child fictício. Nova fonte comercial continua dependente dessa entrega.
+
+## Suporte na área da criança (08/12/2026)
+
+`interfaces/http/learning-storage-request.ts` aceita a sessão `kids.support` (ator do suporte em
+leitura) como a do aluno e exige que o Auth devolva o escopo com `verifiedActor.supportCaseId`
+igual à própria sessão; qualquer outra sessão de suporte segue recusada. Ela só chega por GET (o
+Gateway barra o resto) e o Auth só a autoriza a `read`. Desenho:
+`docs/propostas/sistema-zero-familia-2026-12-03/suporte-na-crianca-2026-12-08.md`.

@@ -1275,3 +1275,15 @@ member-shell. O worker já chamava a rota nativa do Members; sem este registro
 a borda devolvia404 e o cron reportava tombstoneCompactionFailed. Não usar
 JWT, curinga de edição ou consumidor genérico. Compactação legada não remove
 os tombstones privados activity-demo-private, que precisam impedir PUT tardio.
+
+## Suporte na área da criança (08/12/2026)
+
+- Claim `kids.support` (`{ kind: 'support', sessionId }`): o token é da criança (`pfl`), sempre
+  com o ator do suporte (`act`) em leitura; sem um deles, `jwt.strategy` e o
+  `claims-user-resolver` recusam. `x-auth-kids-context: support`.
+- `kidsMayAccess`: o contexto `support` só faz GET nas rotas da criança (nenhuma escrita; sair é
+  o logout público). A introspecção (`/auth/kids/session/validate`) confere a cada pedido a
+  família, o operador, a guarda e a autorização `support_access`.
+- Rotas `auth-support-children` (GET) e `auth-support-child-view` (POST); a entrada é controle
+  permitido em leitura no `impersonation-write` (a sessão que ela emite é sempre de leitura).
+- Desenho e texto aprovado: `docs/propostas/sistema-zero-familia-2026-12-03/suporte-na-crianca-2026-12-08.md`.
