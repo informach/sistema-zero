@@ -79,4 +79,63 @@ describe.skipIf(!databaseUrl)('Instrução mediada no encontro ao vivo (PostgreS
     )
     expect(other.size).toBe(0)
   })
+
+  test('turma de curso gravado marcado: a sala abre a parte e ela conta como instrução mediada', async () => {
+    let now = new Date('2026-11-08T17:00:00.000Z')
+    const live = new LiveService(
+      new DrizzleLiveRepository(connection.db),
+      () => now,
+      { assertOwnership: async () => ({ name: 'Caio' }) },
+      { mediaReady: true, courses: liveCourses },
+    )
+    const admin: LiveActor = {
+      id: randomUUID(),
+      accountId: randomUUID(),
+      name: 'Ana',
+      staff: true,
+      admin: true,
+    }
+    const caio: LiveActor = {
+      id: randomUUID(),
+      accountId: randomUUID(),
+      name: 'Caio',
+      staff: false,
+    }
+    const { course, lessons } = liveCourses.add({
+      lessons: 3,
+      sections: 3,
+      modality: 'recorded',
+      liveCohortEligible: true,
+    })
+    const lesson = lessons[2]!
+    const { cohort, sessions } = await live.createCohort(admin, course.id, {
+      title: 'Turma do gravado',
+      timeZone: 'America/Sao_Paulo',
+      capacity: 4,
+      accessDays: 30,
+      teacherIds: [admin.id],
+      deliveryMode: 'onsite',
+      schedule: [
+        { startsAt: now.toISOString(), endsAt: '2026-11-08T18:00:00.000Z', lessonId: lesson.id },
+      ],
+    })
+    await live.updateCohort(admin, cohort.id, { status: 'open' })
+    await live.enroll(admin, cohort.id, {
+      accountId: caio.accountId,
+      learnerId: caio.id,
+      learnerName: 'Caio',
+    })
+    const session = sessions[0]!
+    await live.control(admin, session.id, undefined, { kind: 'start' })
+    now = new Date('2026-11-08T17:05:00.000Z')
+    await live.join(caio, session.id, { deviceId: randomUUID(), takeover: false })
+    await live.control(admin, session.id, undefined, { kind: 'admit', learnerId: caio.id })
+    now = new Date('2026-11-08T17:10:00.000Z')
+    const third = lesson.sectionIds[2]!
+    await live.control(admin, session.id, undefined, { kind: 'open-section', sectionId: third })
+    const mediated = await connection.db.transaction((tx) =>
+      readLiveMediatedSections(tx, caio.id, lesson.id),
+    )
+    expect([...mediated]).toEqual([third])
+  }, 30_000)
 })

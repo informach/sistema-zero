@@ -437,11 +437,15 @@ export function LiveAdmin({
                   <div>
                     <h2 className="text-lg font-semibold">{course.title}</h2>
                     <p className="text-sm text-muted-foreground">
-                      {course.lessons.length === 0
-                        ? 'Nenhuma aula publicada ainda'
-                        : course.lessons.length === 1
-                          ? '1 aula publicada: 1 encontro por turma'
-                          : `${course.lessons.length} aulas publicadas: ${course.lessons.length} encontros por turma`}
+                      {course.cohortSource === 'recorded'
+                        ? course.lessons.length === 0
+                          ? 'Curso gravado, sem aula publicada ainda'
+                          : `Curso gravado com ${course.lessons.length} ${course.lessons.length === 1 ? 'aula publicada' : 'aulas publicadas'}: cada turma escolhe as aulas dos encontros`
+                        : course.lessons.length === 0
+                          ? 'Nenhuma aula publicada ainda'
+                          : course.lessons.length === 1
+                            ? '1 aula publicada: 1 encontro por turma'
+                            : `${course.lessons.length} aulas publicadas: ${course.lessons.length} encontros por turma`}
                     </p>
                   </div>
                   <div className="flex flex-wrap gap-2">
@@ -599,6 +603,13 @@ function CohortCreateDialog({
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [created, setCreated] = useState<LiveCohort | null>(null)
+  // Curso gravado marcado "pode ser usado em turma ao vivo": a equipe escolhe as aulas dos
+  // encontros (a família recebe só essas). No curso ao vivo, cada aula publicada é um encontro.
+  const recordedSource = course.cohortSource === 'recorded'
+  const [pickedLessons, setPickedLessons] = useState<string[]>([])
+  const encounterLessons = recordedSource
+    ? course.lessons.filter((lesson) => pickedLessons.includes(lesson.id))
+    : course.lessons
   // Qual dos dois botões do formulário mandou: o clique marca antes de o `submit` disparar.
   const openAfterCreate = useRef(false)
 
@@ -641,8 +652,16 @@ function CohortCreateDialog({
       setError(selection.error)
       return
     }
+    if (encounterLessons.length === 0) {
+      setError('Escolha ao menos uma aula para os encontros da turma.')
+      return
+    }
+    if (encounterLessons.length > MAX_COHORT_ENCOUNTERS) {
+      setError(`Uma turma tem até ${MAX_COHORT_ENCOUNTERS} encontros.`)
+      return
+    }
     const schedule = buildSchedule(
-      course.lessons.map((_, index) => ({
+      encounterLessons.map((_, index) => ({
         start: String(data.get(`start-${index}`) ?? ''),
         end: String(data.get(`end-${index}`) ?? ''),
       })),
@@ -672,7 +691,13 @@ function CohortCreateDialog({
       accessDays: Number(data.get('days')),
       teacherIds: selection.teacherIds,
       teacherNames: selection.teacherNames,
-      schedule: schedule.schedule,
+      // No curso gravado, cada encontro diz a aula (na ordem do curso).
+      schedule: recordedSource
+        ? schedule.schedule.map((item, index) => ({
+            ...item,
+            lessonId: encounterLessons[index]!.id,
+          }))
+        : schedule.schedule,
       ...(recordingPolicy ? { recordingPolicy: recordingPolicy.policy } : {}),
       ...(sale.sale ? { sale: sale.sale } : {}),
     }
@@ -891,7 +916,37 @@ function CohortCreateDialog({
           minimum={minimum}
           onMinimum={setMinimum}
         />
-        {course.lessons.map((lesson, index) => (
+        {recordedSource ? (
+          <fieldset className="space-y-2 rounded-lg border p-3" disabled={busy}>
+            <legend className="px-2 text-sm font-medium">Aulas dos encontros</legend>
+            <p className="text-xs text-muted-foreground">
+              Este curso é gravado. Escolha as aulas que viram encontros, até{' '}
+              {MAX_COHORT_ENCOUNTERS}. A família da turma recebe só essas aulas, não o curso
+              inteiro.
+            </p>
+            {course.lessons.map((lesson) => (
+              <label key={lesson.id} className="flex items-center gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  name="encounter-lesson"
+                  data-encounter-lesson
+                  value={lesson.id}
+                  checked={pickedLessons.includes(lesson.id)}
+                  onChange={(event) =>
+                    setPickedLessons((current) =>
+                      event.target.checked
+                        ? [...current, lesson.id]
+                        : current.filter((id) => id !== lesson.id),
+                    )
+                  }
+                  className="size-4"
+                />
+                {lesson.title}
+              </label>
+            ))}
+          </fieldset>
+        ) : null}
+        {encounterLessons.map((lesson, index) => (
           <fieldset
             key={lesson.id}
             className="grid gap-3 rounded-lg border p-3 sm:grid-cols-2"
@@ -916,6 +971,8 @@ function CohortCreateDialog({
 }
 
 const DEFAULT_RETENTION_DAYS = 30
+/** O teto de encontros de uma turma (o members confere de novo). */
+const MAX_COHORT_ENCOUNTERS = 24
 
 /** A política que a tela manda, conferida pela régua do Core antes de sair. */
 function recordingPolicyOf(

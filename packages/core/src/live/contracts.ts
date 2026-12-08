@@ -106,6 +106,11 @@ export interface LiveCourseRef {
 export interface LiveCourseSummary extends LiveCourseRef {
   description: string
   coverImageUrl: string | null
+  /**
+   * `recorded`: curso gravado marcado "pode ser usado em turma ao vivo" (a turma escolhe as aulas
+   * dos encontros). Ausente = curso ao vivo (uma data por aula publicada).
+   */
+  cohortSource?: 'recorded'
   /** Aulas publicadas, na ordem do curso: uma por encontro. */
   lessons: { id: string; title: string }[]
 }

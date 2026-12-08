@@ -1,3 +1,4 @@
+import { cohortCourseSource } from '@sistemazero/core/course/modality'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { SectionProjectLiveContextSchema } from '@sistemazero/core/learning'
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
@@ -21,6 +22,7 @@ import { withLearningLessonRead } from './learning-lesson-context'
 import { assertLearningStudioBaseline } from './learning-studio-binding.repository'
 import { withPrivateLearningStorage } from './private-learning-storage'
 import {
+  courses,
   learningLessonSubjects,
   liveAccessGrants,
   liveCohorts,
@@ -55,7 +57,15 @@ export class DrizzleLearningLiveProjectReader implements LearningLiveProjectRead
         query.lessonId,
         this.clock,
         async (tx, owner, { identity, course }) => {
-          if (identity.kind !== 'learner_profile' || course.modality !== 'live')
+          if (identity.kind !== 'learner_profile') throw new LiveAccessError()
+          // Curso de turma: ao vivo, ou gravado marcado "pode ser usado em turma ao vivo".
+          const [marking] = await tx
+            .select({ metadata: courses.metadata })
+            .from(courses)
+            .where(eq(courses.id, course.id))
+          if (
+            cohortCourseSource({ modality: course.modality, metadata: marking?.metadata }) === null
+          )
             throw new LiveAccessError()
           const selected = query.live.context
           if (!selected.sessionId || !selected.blockId) throw new LiveAccessError()
