@@ -146,6 +146,8 @@ export function activityPlayerRoutes(deps: ActivityPlayerRoutesDeps) {
               return deps.attempts.verify(input, params.attemptId, body)
             case 'participation-records':
               return deps.attempts.recordParticipation(input, params.attemptId, body)
+            case 'interactions':
+              return deps.attempts.recordInteraction(input, params.attemptId, body)
             case 'complete':
               return deps.attempts.complete(input, params.attemptId, body)
             case 'measurements':
@@ -164,6 +166,7 @@ export function activityPlayerRoutes(deps: ActivityPlayerRoutesDeps) {
               t.Literal('variant-successors'),
               t.Literal('verifications'),
               t.Literal('participation-records'),
+              t.Literal('interactions'),
               t.Literal('complete'),
               t.Literal('measurements'),
             ]),

@@ -1,6 +1,9 @@
 'use client'
 
-import type { ActivityMaterialRecord } from '@sistemazero/core/activity-library'
+import {
+  type ActivityMaterialRecord,
+  INTERACTIVE_CRITERION_RULE_REF,
+} from '@sistemazero/core/activity-library'
 import { Button } from '@sistemazero/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@sistemazero/ui/card'
 import { Input } from '@sistemazero/ui/input'
@@ -8,6 +11,7 @@ import { Field } from '@sistemazero/ui/label'
 import { Select } from '@sistemazero/ui/select'
 import { Textarea } from '@sistemazero/ui/textarea'
 import { Plus, Trash2 } from 'lucide-react'
+import { addInteractiveVariant } from '@/lib/activity-interactive'
 import {
   addCriterion,
   addObjective,
@@ -39,6 +43,10 @@ export function DraftContentEditor({
   disabled: boolean
 }) {
   const edit = (change: (next: EditableDraft) => void) => onChange(editDraft(content, change))
+  const interactive =
+    content.variants.length > 0 &&
+    content.variants.every((variant) => variant.modality === 'interactive')
+  const hasProject = content.variants.some((variant) => variant.modality !== 'interactive')
   const criterionOptions = content.criteria.map((criterion, index) => ({
     value: criterion.id,
     label: `Critério ${index + 1}${criterion.statement ? `: ${criterion.statement}` : ''}`,
@@ -96,7 +104,11 @@ export function DraftContentEditor({
           <Field
             label="Como experimentar"
             htmlFor="draft-playtest"
-            hint="Um passo por linha: o que a criança faz para testar o que criou."
+            hint={
+              interactive
+                ? 'Opcional: como explorar outras estratégias depois de resolver.'
+                : 'Um passo por linha: o que a criança faz para testar o que criou.'
+            }
           >
             <LinesField
               id="draft-playtest"
@@ -244,8 +256,9 @@ export function DraftContentEditor({
         <CardHeader>
           <CardTitle>Critérios e objetivos</CardTitle>
           <CardDescription>
-            O que se confere no projeto da criança. Pelo menos um critério no projeto precisa pedir
-            mudança autoral: é ele que mostra a lacuna que a criança preenche.
+            {interactive
+              ? 'Cada etapa interativa aponta para um critério de resposta. A regra configurada na etapa decide a conferência; reflexões podem ter critérios de observação.'
+              : 'O que se confere no projeto da criança. Pelo menos um critério no projeto precisa pedir mudança autoral: é ele que mostra a lacuna que a criança preenche.'}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -301,7 +314,11 @@ export function DraftContentEditor({
                         const item = next.criteria[index]
                         if (!item) return
                         item.verification = (event.target.value || null) as typeof item.verification
-                        if (item.verification !== 'native_check') item.ruleRef = null
+                        if (item.verification === 'interactive_check') {
+                          item.ruleRef = INTERACTIVE_CRITERION_RULE_REF
+                          item.scope = 'creator_action'
+                          item.requiresAuthorialChange = false
+                        } else if (item.verification !== 'native_check') item.ruleRef = null
                       })
                     }
                   >
@@ -334,21 +351,23 @@ export function DraftContentEditor({
                   />
                 </Field>
               ) : null}
-              <label className="flex items-center gap-2 text-sm">
-                <input
-                  type="checkbox"
-                  className={checkboxClass}
-                  checked={criterion.requiresAuthorialChange}
-                  disabled={disabled || criterion.scope === 'creator_action'}
-                  onChange={(event) =>
-                    edit((next) => {
-                      const item = next.criteria[index]
-                      if (item) item.requiresAuthorialChange = event.target.checked
-                    })
-                  }
-                />
-                Pede mudança autoral (o projeto base não cumpre)
-              </label>
+              {!interactive ? (
+                <label className="flex items-center gap-2 text-sm">
+                  <input
+                    type="checkbox"
+                    className={checkboxClass}
+                    checked={criterion.requiresAuthorialChange}
+                    disabled={disabled || criterion.scope === 'creator_action'}
+                    onChange={(event) =>
+                      edit((next) => {
+                        const item = next.criteria[index]
+                        if (item) item.requiresAuthorialChange = event.target.checked
+                      })
+                    }
+                  />
+                  Pede mudança autoral (o projeto base não cumpre)
+                </label>
+              ) : null}
               <div>
                 <Button
                   type="button"
@@ -467,6 +486,42 @@ export function DraftContentEditor({
               }
             />
           </Field>
+          {interactive ? (
+            <>
+              <Field
+                label="Orientações para a família"
+                htmlFor="draft-home-guidance"
+                hint="Uma por linha. Nas atividades interativas, podem substituir o arquivo do guia."
+              >
+                <LinesField
+                  id="draft-home-guidance"
+                  value={content.homeGuidance ?? []}
+                  disabled={disabled}
+                  onChange={(lines) =>
+                    edit((next) => {
+                      next.homeGuidance = lines
+                    })
+                  }
+                />
+              </Field>
+              <Field
+                label="Orientações para o profissional"
+                htmlFor="draft-professional-guidance"
+                hint="Uma por linha. Necessárias para variantes com profissional quando não houver arquivo."
+              >
+                <LinesField
+                  id="draft-professional-guidance"
+                  value={content.professionalGuidance ?? []}
+                  disabled={disabled}
+                  onChange={(lines) =>
+                    edit((next) => {
+                      next.professionalGuidance = lines
+                    })
+                  }
+                />
+              </Field>
+            </>
+          ) : null}
         </CardContent>
       </Card>
 
@@ -476,9 +531,9 @@ export function DraftContentEditor({
             Variantes e etapas
           </h2>
           <p className="text-sm text-muted-foreground">
-            Cada variante é um jeito de fazer a atividade (aparelho, público, formato). A primeira
-            etapa com projeto começa do projeto base e precisa vir seguida de uma etapa de
-            experimentar.
+            {interactive
+              ? 'Cada variante oferece desafios interativos e pode terminar com uma reflexão. Os enunciados ficam na própria tela.'
+              : 'Cada variante é um jeito de fazer a atividade (aparelho, público, formato). A primeira etapa com projeto começa do projeto base e precisa vir seguida de uma etapa de experimentar.'}
           </p>
         </div>
         {content.variants.map((variant, index) => (
@@ -510,10 +565,24 @@ export function DraftContentEditor({
           type="button"
           variant="outline"
           disabled={disabled || content.variants.length >= 24}
-          onClick={() => edit((next) => void next.variants.push(newVariant()))}
+          onClick={() =>
+            interactive
+              ? onChange(addInteractiveVariant(content))
+              : edit((next) => void next.variants.push(newVariant()))
+          }
         >
           <Plus className="size-4" /> Adicionar variante
         </Button>
+        {!interactive && !hasProject ? (
+          <Button
+            type="button"
+            variant="outline"
+            disabled={disabled || content.variants.length >= 24}
+            onClick={() => onChange(addInteractiveVariant(content))}
+          >
+            <Plus className="size-4" /> Adicionar variante interativa
+          </Button>
+        ) : null}
       </section>
     </div>
   )

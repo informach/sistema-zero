@@ -614,6 +614,24 @@ nunca concede acesso. O "Joguei esta versão" segue para jogos sem a extensão. 
 adulto não passa `onRoundPlayed`. Testes: `tests/training-round.test.ts` e, no Kids,
 `activity-play-stage-rounds.test.tsx` e o caso "o jogo conta a partida" de `activity-player.test.tsx`.
 
+## Controles públicos dos desafios interativos (08/12/2026)
+
+`ActivityInteractionFields` (`components/activity-library/activity-interaction-fields.tsx`) é a
+peça visual compartilhada por tentativa e demonstração do adulto: recebe `interaction` público,
+`state`, `disabled` e `onChange`, sem solução ou acesso ao avaliador. Ordenação, comandos de
+percurso e padrões usam os tokens/componentes do Sistema Zero e controles acessíveis por teclado.
+Prompt/dicas e persistência ficam no consumidor. `traceActivityGridPath` só desenha a trajetória;
+não concede conclusão. A tentativa envia respostas ao servidor; a demonstração do Família mantém
+escolhas locais, sem chamar interações da criança. Não importar `/activity-interactions/evaluate`
+ou `/activity-interactions/pilot` em componentes do cliente.
+
+O BFF `routes/activity-player.ts` aceita `POST /api/bibliotecas/tentativas/:attemptId/interactions`
+pela ação da tentativa já existente. Confere `RecordActivityInteractionCommandSchema` estrito,
+sessão da criança e permissão de escrita; preserva a versão/operação e os conflitos do Members.
+O corpo segue limitado a 16 KiB. Resultado, identidade e solução enviados pelo navegador são
+recusados antes da rede; a resposta de sucesso passa por `ActivityPlayerViewSchema`. Não usa R2.
+Teste: `tests/activity-interaction-routes.test.ts`.
+
 ## Estúdio da variante no player (Jogo de Treino, Etapa 3, 05/12/2026)
 
 `ActivityStudioEditor` e `ActivityStudioWorkspace` recebem `studio?: ActivityVariantStudio` (o player

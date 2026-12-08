@@ -89,7 +89,7 @@ export function diagnoseActivityDraft(
   const issues: ActivityPublicationIssue[] = []
   for (const [variantIndex, variant] of draft.variants.entries()) {
     for (const [stepIndex, step] of variant.steps.entries())
-      if (step.learnerDocument === null)
+      if (step.learnerDocument === null && variant.modality !== 'interactive')
         issues.push(
           issue(
             'LEARNER_DOCUMENT_REQUIRED',
@@ -97,7 +97,7 @@ export function diagnoseActivityDraft(
             'Cada etapa precisa do documento completo da criança.',
           ),
         )
-    if (variant.solution === null)
+    if (variant.solution === null && variant.modality !== 'interactive')
       issues.push(
         issue(
           'SOLUTION_REQUIRED',
@@ -106,13 +106,24 @@ export function diagnoseActivityDraft(
         ),
       )
   }
-  if (draft.variants.some((variant) => variant.audience === 'home') && !draft.homeGuide)
+  if (
+    draft.variants.some((variant) => variant.audience === 'home') &&
+    !draft.homeGuide &&
+    (draft.variants.some(
+      (variant) => variant.audience === 'home' && variant.modality !== 'interactive',
+    ) ||
+      !draft.homeGuidance?.length)
+  )
     issues.push(
       issue('GUIDE_REQUIRED', ['homeGuide'], 'A oferta doméstica precisa de guia para a família.'),
     )
   if (
     draft.variants.some((variant) => variant.audience === 'professional') &&
-    !draft.professionalGuide
+    !draft.professionalGuide &&
+    (draft.variants.some(
+      (variant) => variant.audience === 'professional' && variant.modality !== 'interactive',
+    ) ||
+      !draft.professionalGuidance?.length)
   )
     issues.push(
       issue(
@@ -214,7 +225,9 @@ export function qualifyEditorialReview(
         issue(
           'BASELINE_ALREADY_SATISFIES',
           ['criteria'],
-          `O projeto de partida de "${variant.title}" já cumpre todos os critérios.`,
+          variant.modality === 'interactive'
+            ? `O desafio "${variant.title}" já começa com todos os critérios atendidos.`
+            : `O projeto de partida de "${variant.title}" já cumpre todos os critérios.`,
         ),
       )
     for (const row of rows) {

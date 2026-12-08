@@ -1,6 +1,11 @@
 import { z } from 'zod'
+import {
+  LearnerActivityInteractionSchema,
+  toLearnerActivityInteraction,
+} from '../activity-interactions'
 import { IdentityUuidSchema } from '../identity'
 import {
+  ActivityModalitySchema,
   ActivityPublicationContentSchema,
   ActivityStepSchema,
   ActivityVariantSchema,
@@ -11,6 +16,19 @@ import { ActivityVariantStudioSchema } from './studio-config'
 
 const variant = ActivityVariantSchema.unwrap().shape
 const step = ActivityStepSchema.unwrap().shape
+const workspaces = step.workspace.unwrap().options
+/** Explicit allowlist: the editorial interaction contains a private solution. */
+export const LearnerActivityWorkspaceSchema = z
+  .discriminatedUnion('kind', [
+    workspaces[0],
+    workspaces[1],
+    z.strictObject({
+      kind: z.literal('interactive'),
+      interaction: LearnerActivityInteractionSchema,
+    }),
+    workspaces[3],
+  ])
+  .readonly()
 
 /** The student response is a separate allowlist, not an editorial document with fields hidden in CSS. */
 export const LearnerActivityContentSchema = z
@@ -18,6 +36,7 @@ export const LearnerActivityContentSchema = z
     title: z.string().trim().min(1).max(160),
     variantId: IdentityUuidSchema,
     variantTitle: variant.title,
+    modality: ActivityModalitySchema.optional(),
     devices: variant.devices,
     format: variant.format,
     estimatedMinutes: variant.estimatedMinutes,
@@ -45,7 +64,7 @@ export const LearnerActivityContentSchema = z
       .min(1)
       .max(40)
       .readonly(),
-    baseline: ActivityProjectRefSchema,
+    baseline: ActivityProjectRefSchema.nullable(),
     /** O Estúdio da variante (paleta, extensões, montador); ausente = o Estúdio de sempre. */
     studio: ActivityVariantStudioSchema.optional(),
     steps: z
@@ -55,13 +74,13 @@ export const LearnerActivityContentSchema = z
             id: step.id,
             title: step.title,
             learnerDocument: step.learnerDocument,
-            workspace: step.workspace,
+            workspace: LearnerActivityWorkspaceSchema,
             criterionIds: step.criterionIds,
             assets: step.assets,
           })
           .readonly(),
       )
-      .min(2)
+      .min(1)
       .max(64)
       .readonly(),
   })
@@ -81,6 +100,7 @@ export function toLearnerActivityContent(
     title: content.title,
     variantId: selected.id,
     variantTitle: selected.title,
+    ...(selected.modality ? { modality: selected.modality } : {}),
     devices: selected.devices,
     format: selected.format,
     estimatedMinutes: selected.estimatedMinutes,
@@ -95,7 +115,13 @@ export function toLearnerActivityContent(
         id,
         title,
         learnerDocument,
-        workspace,
+        workspace:
+          workspace.kind === 'interactive'
+            ? {
+                kind: 'interactive',
+                interaction: toLearnerActivityInteraction(workspace.interaction),
+              }
+            : workspace,
         criterionIds,
         assets,
       }),

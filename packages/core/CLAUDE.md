@@ -1,5 +1,33 @@
 # CLAUDE.md — @sistemazero/core
 
+## Biblioteca: desafios interativos com o mesmo histórico (08/12/2026)
+
+- `activity-library`: `variant.modality?: 'project' | 'interactive'`; ausência mantém projeto.
+  Nunca materialize um default em revisões legadas: seus bytes/hash e regras devem continuar iguais.
+  Interativa usa `format: 'solve'`, `baseline: null`, `solution: null`, `requiredChanges: []` e
+  etapas `interactive` ou `reflection`. O caminho de projeto conserva construção, alteração autoral,
+  documentos e experimentação obrigatórios. Não usar projetos fictícios para publicar um puzzle.
+- Workspace editorial `{kind:'interactive', interaction: ActivityInteractionDefinition}` contém
+  solução privada. `toLearnerActivityContent` projeta por allowlist com `toLearnerActivityInteraction`.
+  O schema público também recusa a solução; nunca espalhar o workspace editorial no DTO infantil.
+  A etapa interativa tem um critério `interactive_check`, `scope: creator_action`, sem mudança autoral,
+  com `ruleRef = INTERACTIVE_CRITERION_RULE_REF` (`interactive-response-v1`). O `native_check` continua
+  exclusivo do Estúdio. Guias inline `homeGuidance?`/`professionalGuidance?` substituem arquivos só
+  para interativas; `learnerDocument: null` usa as instruções inline da modalidade.
+- `/activity-interactions` é framework-free e seguro para o navegador: schemas, estados parciais,
+  projeção pública e helpers visuais. `/activity-interactions/evaluate` avalia no servidor a definição
+  fixada; `/activity-interactions/pilot` contém conteúdo com soluções e só entra na autoria da equipe.
+  Motores iniciais: `ordering`, `grid_path`, `pattern`. Não executar código editorial arbitrário.
+- `activity-attempts`: `RecordActivityInteractionCommandSchema` recebe `save|submit`, estado,
+  `operationId`, `expectedVersion`, etapa e apoio. Não aceita resultado declarado. O serviço confere
+  o estado contra a configuração da revisão. `view.interactions?` traz a última resposta própria de
+  cada etapa; `facts.interactions?` alimenta o requisito `interactive_response`. Salvar ou responder
+  errado depois de um acerto invalida aquele acerto para conclusão; apoio não reduz mérito.
+- Política v1 continua lendo/concluindo projetos antigos. V2 aceita uma etapa e exige resposta
+  conferida de cada desafio; reflexão continua declaração separada. Telemetria agregada não é usada
+  como evidência de conclusão. Testes: `tests/activity-interactive-contracts.test.ts` e os testes
+  anteriores de biblioteca, autoria, Estúdio, reflexão e tentativas.
+
 ## A junção do perfil da escola no da família (lote M do Sistema Zero Escola, 08/12/2026)
 
 Subpath novo `@sistemazero/core/profile-merge` (não reexportado no barrel). Os pares

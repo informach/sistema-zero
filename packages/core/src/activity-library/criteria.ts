@@ -2,10 +2,13 @@ import { z } from 'zod'
 import { ContentRefSchema } from '../contracts'
 import { IdentityUuidSchema } from '../identity'
 
+/** A resposta é conferida pela interação publicada da etapa, nunca pelo navegador. */
+export const INTERACTIVE_CRITERION_RULE_REF = 'interactive-response-v1'
+
 const criterionFields = {
   id: IdentityUuidSchema,
   statement: z.string().trim().min(1).max(4_000),
-  verification: z.enum(['native_check', 'editorial_observation']),
+  verification: z.enum(['native_check', 'editorial_observation', 'interactive_check']),
   ruleRef: ContentRefSchema,
 }
 /** A required change is editorial intent, not a declaration that the baseline was evaluated. */

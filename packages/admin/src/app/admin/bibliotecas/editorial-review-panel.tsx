@@ -62,6 +62,11 @@ export function EditorialReviewPanel({
     issues: ReturnType<typeof activityErrorIssues>
   } | null>(null)
   const ids = useRef(pendingRequestIds())
+  const interactiveVariants = new Set(
+    content.variants
+      .filter((variant) => variant.modality === 'interactive')
+      .map((variant) => variant.id),
+  )
 
   const criterionText = new Map(
     content.criteria.map((criterion, index) => [
@@ -115,8 +120,9 @@ export function EditorialReviewPanel({
       <CardHeader>
         <CardTitle>Revisão editorial</CardTitle>
         <CardDescription>
-          Outra pessoa da equipe, que não salvou este rascunho, abre o projeto base e a solução e
-          diz o que cada um cumpre.
+          {interactiveVariants.size
+            ? 'Outra pessoa da equipe, que não salvou este rascunho, confere enunciados, exemplos, regras e respostas válidas. Registre o que uma tentativa incompleta e uma solução válida mostram em cada critério.'
+            : 'Outra pessoa da equipe, que não salvou este rascunho, abre o projeto base e a solução e diz o que cada um cumpre.'}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-5 text-sm">
@@ -182,14 +188,20 @@ export function EditorialReviewPanel({
                     {criterionText.get(observation.criterionId)}
                   </legend>
                   <ObservationSelect
-                    label="Projeto base"
+                    label={
+                      interactiveVariants.has(observation.variantId)
+                        ? 'Tentativa incompleta'
+                        : 'Projeto base'
+                    }
                     id={`review-${index}-baseline`}
                     value={observation.baseline}
                     disabled={busy}
                     onChange={(baseline) => update(index, { baseline })}
                   />
                   <ObservationSelect
-                    label="Solução"
+                    label={
+                      interactiveVariants.has(observation.variantId) ? 'Resposta válida' : 'Solução'
+                    }
                     id={`review-${index}-solution`}
                     value={observation.solution}
                     disabled={busy}

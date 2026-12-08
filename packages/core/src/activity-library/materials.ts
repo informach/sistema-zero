@@ -14,7 +14,7 @@ export const ActivityLibrarySlugSchema = z
   .regex(ACTIVITY_LIBRARY_SLUG_PATTERN)
 export const ActivityToolSchema = z.enum(['studio', 'pinta', 'molda', 'pensa'])
 export const ActivityDeviceSchema = z.enum(['desktop', 'tablet', 'phone'])
-export const ActivityFormatSchema = z.enum(['build', 'complete', 'adapt'])
+export const ActivityFormatSchema = z.enum(['build', 'complete', 'adapt', 'solve'])
 /** Os nomes que as telas mostram (Admin e Família): uma régua só. */
 export const ACTIVITY_TOOL_LABELS = {
   studio: 'Estúdio',
@@ -31,6 +31,7 @@ export const ACTIVITY_FORMAT_LABELS = {
   build: 'Construir do zero',
   complete: 'Completar',
   adapt: 'Adaptar',
+  solve: 'Resolver um desafio',
 } as const satisfies Record<z.infer<typeof ActivityFormatSchema>, string>
 const referenceFields = { materialId: ContentRefSchema, sha256: Sha256Schema }
 export const LearnerDocumentRefSchema = z

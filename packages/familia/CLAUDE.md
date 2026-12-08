@@ -304,6 +304,23 @@ Os cursos para pais (catálogo Kids, `learner: parents`) abrem aqui, com a sess�
 - Testes: `tests/course-reads.test.ts` e o bloco "os cursos para pais no Aprender" de
   `tests/learn-shelves.test.tsx`.
 
+## Bibliotecas: desafios interativos no guia e na demonstração (08/12/2026)
+
+- `GuideContent` mostra `homeGuidance` inline e, nas variantes `modality: 'interactive'`,
+  "O que a criança pratica". `tool` pode ser `null`: apresentar "Desafio interativo", sem
+  pressupor Estúdio nem documento externo. Variantes antigas continuam com o guia de projeto.
+- `DemoClient` usa `ActivityInteractionFields` do member-shell e a projeção pública do Core;
+  nunca importa avaliador, piloto editorial nem solução. Prompt e dicas estão na própria tela.
+  As escolhas ficam no estado React, entre etapas; abrir de novo, mudar conta/criança ou perder
+  a sessão descarta esse estado. Não há endpoint de resposta de demonstração, avaliação,
+  salvamento, conclusão ou evidência da criança. A tela explica esse limite.
+- Instruções baixáveis só aparecem com `learnerDocument` presente. As mesmas capacidades e
+  prazos do servidor continuam valendo: interagir exige `canEdit && canExecute`, consulta exige
+  `canRead`; a troca de sessão fecha a tela. A continuidade da interativa não promete exportar
+  escolhas locais. Projeto/Estúdio conserva o salvamento e a exportação já existentes.
+- Testes: `tests/activity-libraries.test.tsx` e `tests/demo-client.test.tsx` cobrem guia inline,
+  exploração sem requisição de resposta, documento nulo, consulta bloqueada e troca de conta.
+
 ## Bibliotecas: a promessa do treino organizado (Jogo de Treino, 05/12/2026)
 
 `LIBRARY_PROMISE` (`components/familia/learn/libraries/library-promise.ts`) entra no `lead` da aba

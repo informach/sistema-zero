@@ -35,6 +35,7 @@ import {
 } from '@/lib/activity-library'
 import { ErrorNote } from './activity-fields'
 import { stateVariant } from './libraries-list'
+import { MissaoSaberImport } from './missao-saber-import'
 
 type Failure = { message: string; issues: ReturnType<typeof activityErrorIssues> }
 const failureOf = (error: unknown): Failure => ({
@@ -192,6 +193,15 @@ export function LibraryDetail({
         </p>
       ) : null}
       <ErrorNote message={failure?.message ?? null} issues={failure?.issues} />
+
+      {canWrite ? (
+        <MissaoSaberImport
+          key={library.id}
+          libraryId={library.id}
+          curriculumFramework={library.curriculumFramework}
+          onOpenDraft={onOpenDraft}
+        />
+      ) : null}
 
       <Card>
         <CardHeader>
