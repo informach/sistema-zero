@@ -3,8 +3,14 @@ import { spawnSync } from 'node:child_process'
 import { mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
-import { StudioPythonBindingsSchema } from '@sistemazero/core/studio/python-bindings'
-import { studioPythonExecutionRevision } from '@sistemazero/core/studio/python-execution-content'
+import {
+  type StudioPythonBindings,
+  StudioPythonBindingsSchema,
+} from '@sistemazero/core/studio/python-bindings'
+import {
+  studioPythonExecutionRevision,
+  verifyStudioPythonExecutionMetadata,
+} from '@sistemazero/core/studio/python-execution-content'
 import { prepareStudioPythonNamespace } from '@sistemazero/core/studio/python-namespace'
 import { StudioPythonNamespaceSdkSchema } from '@sistemazero/core/studio/python-namespace-sdk'
 import {
@@ -41,11 +47,11 @@ async function target(file = 'lesson/main.py') {
     directories: ['lesson'],
     files: [{ path: file, kind: 'source', sha256: 'c'.repeat(64), byteLength: 15 }],
   }
-  return {
+  return verifyStudioPythonExecutionMetadata({
     ...content,
     projectId: 'original_project',
     revision: await studioPythonExecutionRevision(content),
-  }
+  })
 }
 async function prepared(roots: string[], file?: string) {
   return prepareStudioPythonSdkCuration({
@@ -83,7 +89,7 @@ const fixtureSchema = z.strictObject({
   header: z.unknown(),
   pages: z.array(z.string()),
   data: z.unknown(),
-  programs: z.record(z.string(), StudioPythonBindingsSchema),
+  programs: z.record(z.string(), z.unknown()),
 })
 async function native() {
   expect(process.env.GITHUB_ACTIONS).toBe('true')
@@ -104,7 +110,11 @@ async function native() {
       maxBuffer: 4 * 1024 * 1024,
     })
     expect(fixture.status, fixture.stderr).toBe(0)
-    return fixtureSchema.parse(JSON.parse(fixture.stdout))
+    const parsed = fixtureSchema.parse(JSON.parse(fixture.stdout))
+    const programs: Record<string, StudioPythonBindings> = {}
+    for (const [name, facts] of Object.entries(parsed.programs))
+      programs[name] = StudioPythonBindingsSchema.parse(facts)
+    return { ...parsed, programs }
   } finally {
     await rm(directory, { recursive: true, force: true })
   }
