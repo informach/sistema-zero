@@ -6510,8 +6510,11 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
 - O rascunho copiado e a revisão nova da escolha "Escola" passam pela fila da aula com
   `profile_merge`; salvar de novo esse rascunho depois da junção precisa da conferência no navegador
   (o caminho da retirada da revisão anterior com a proveniência nova).
-- O saldo de moedas é preso em zero quando os gastos de S passariam do saldo de F; a volta devolve o
-  valor do livro (o saldo de S pode ficar diferente do de antes nesse caso).
+- Moedas (revisão do lote M): só passam até o saldo de S; o débito de uma compra (avatar, quarto) só
+  vai junto com o item, e fica em S quando F já tem o item. O livro guarda o que foi aplicado de cada
+  lado, e a volta devolve a S só o que F ainda tem: nenhuma moeda nasce do nada.
+- `activity_attempts.family_id` não muda quando a tentativa vai para F (na coorte b é a mesma família;
+  nas coortes a e c a tentativa da escola não tem família).
 - A exclusão da criança com uma junção feita vai para a revisão da equipe (o histórico escolar no
   Auth), e o livro da junção fica com a equipe.
 - O hash do inventário dos domínios (`subject-domain-inventory.ts`) muda com a coluna nova nas
