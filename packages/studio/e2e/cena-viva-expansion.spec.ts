@@ -52,11 +52,11 @@ function compactDiagnosticUrls(text: string): string {
 }
 
 async function state(surface: Surface): Promise<CenaState> {
-  return surface
-    .locator('body')
-    .evaluate(() =>
-      (window as unknown as { SZCenaViva: { estado(): CenaState } }).SZCenaViva.estado(),
-    )
+  const read = () =>
+    (window as unknown as { SZCenaViva: { estado(): CenaState } }).SZCenaViva.estado()
+  // Na exportação a página já identifica o documento: ler window não exige resolver/adotar body.
+  // A prévia mantém a resolução do FrameLocator, que acompanha o iframe atual do editor.
+  return 'evaluate' in surface ? surface.evaluate(read) : surface.locator('body').evaluate(read)
 }
 
 async function expectPicture(surface: Surface, kind: string, label: string) {
