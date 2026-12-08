@@ -1377,6 +1377,16 @@ Plano: `docs/propostas/sistema-zero-familia-2026-12-03/exclusao-da-crianca-plano
       duas, como antes. O perfil legado ambíguo vai direto ao recibo, sem etapa.
     - Uma etapa sozinha maior que a janela ainda não termina. Se aparecer, o passo é dividir a
       etapa ou apagar em lotes por tabela.
+  - **Travas do Pensa (08/12/2026):** antes do perfil, cada etapa trava `members-account` e
+    `ai-usage` da conta criadora e de todas as contas de `pensaAccounts`:
+    - as que pagam operações abertas;
+    - as donas dos projetos da criança;
+    - as responsáveis por ela nos projetos em que entrou (`pensa_project_members.account_id`).
+
+    A cópia e a restauração (`pensa-checkpoints` `protect`) travam `ai-usage` da conta do ator,
+    depois a linha do projeto e por fim `creation-quota`. Sem a conta do ator no conjunto, a etapa
+    do Pensa (com a quota já tomada) e a cópia esperavam uma pela outra (40P01), mesmo sem operação
+    aberta. A prova é `tests/db/pensa-native-learner-removal.test.ts`.
 - **Oficinas ao vivo (política `members-learner-v2`):** `purgeLiveLearner` (`live-purge.ts`) é o
   mesmo apagamento da conta (`purgeLiveAccount`), só com o perfil e sem a conta, para não levar os
   irmãos. Apaga a vaga, os acessos, os projetos da sala e as revisões, o progresso, as tentativas,
