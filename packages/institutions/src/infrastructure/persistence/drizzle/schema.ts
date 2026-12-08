@@ -1698,6 +1698,37 @@ export const classSessions = institutionsSchema.table(
   ],
 )
 
+/**
+ * Lote M do Sistema Zero Escola: a junção do perfil da escola (S) no perfil da família (F), lado do
+ * serviço das escolas. Uma linha por junção do Auth (só da equipe: o espaço da escola não lê), com o
+ * consentimento, o inventário conferido, o livro de cada linha movida (a de antes e a de depois) e os
+ * recibos. `institution_id` é a escola da matrícula (nula quando S não tem matrícula aqui).
+ */
+export const profileMergeReceipts = institutionsSchema.table(
+  'profile_merge_receipts',
+  {
+    runId: uuid().primaryKey(),
+    institutionId: uuid(),
+    sourceProfileId: uuid().notNull(),
+    targetProfileId: uuid().notNull(),
+    state: text().$type<'applied' | 'reverted'>().notNull(),
+    consentHash: text().notNull(),
+    inventoryHash: text(),
+    rows: jsonb().$type<unknown[]>().notNull(),
+    applyReceipt: jsonb().$type<Record<string, unknown>>(),
+    revertReceipt: jsonb().$type<Record<string, unknown>>(),
+    appliedAt: timestamp({ withTimezone: true, precision: 6 }),
+    revertedAt: timestamp({ withTimezone: true, precision: 6 }),
+  },
+  (t) => [
+    index('profile_merge_receipts_source_idx').on(t.sourceProfileId),
+    check(
+      'profile_merge_receipts_state_check',
+      sql`${t.state} in ('applied','reverted') and (${t.state} = 'reverted') = (${t.revertedAt} is not null) and ${t.consentHash} ~ '^[0-9a-f]{64}$' and ${t.sourceProfileId} <> ${t.targetProfileId}`,
+    ),
+  ],
+)
+
 export const schema = {
   institutions,
   invitations,
@@ -1726,4 +1757,5 @@ export const schema = {
   assignmentThreads,
   assignmentMessages,
   classSessions,
+  profileMergeReceipts,
 }

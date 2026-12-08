@@ -1,0 +1,530 @@
+import { SCHOOL_ENROLLMENT_OPEN_STATUSES } from '@sistemazero/core/institutions'
+import {
+  PROFILE_MERGE_ITEM_MAX,
+  type ProfileMergeCounts,
+  type ProfileMergeItem,
+  type ProfileMergePair,
+  type ProfileMergePeerApplyRequest,
+  type ProfileMergePeerPreview,
+  type ProfileMergePeerReceipt,
+  type ProfileMergePeerRevertRequest,
+  profileMergePeerReceiptHash,
+} from '@sistemazero/core/profile-merge'
+import { sha256Hex } from '@sistemazero/core/security'
+import { type SQL, sql } from 'drizzle-orm'
+import { profileMergeChanged } from '../../../domain/profile-merge'
+import type { Database } from './db'
+import { type Transaction, withStaff } from './tenant'
+
+type Json = Record<string, unknown>
+type LedgerRow = {
+  table: string
+  op: 'update' | 'recipient_move' | 'result_swap'
+  key: Json
+  original: Json
+  after: Json
+}
+
+/** As vagas do E6 acompanham as matrículas abertas que mudam de perfil (antes e depois). */
+export interface ProfileMergeSeats {
+  registrationsChanging<T>(
+    institutionId: string,
+    registrationIds: readonly string[],
+    work: () => Promise<T>,
+  ): Promise<T>
+}
+
+const OPEN_ENROLLMENT: readonly string[] = SCHOOL_ENROLLMENT_OPEN_STATUSES
+
+function rows<T>(result: unknown): T[] {
+  return [...(result as Iterable<T>)]
+}
+function activityItemKey(assignmentId: string) {
+  return `institutions:activity:${assignmentId}`
+}
+/** Um id estável para a troca dos resultados (o lugar de passagem da mesma atividade). */
+function parkingId(runId: string, assignmentId: string) {
+  const hex = sha256Hex(`profile-merge-parking:${runId}:${assignmentId}`)
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-4${hex.slice(13, 16)}-8${hex.slice(17, 20)}-${hex.slice(20, 32)}`
+}
+
+/** As atualizações simples de dono (tabela, coluna e o filtro do perfil de S). */
+const SIMPLE: readonly {
+  table: string
+  set: (target: string, source: string) => SQL
+  where: (source: string) => SQL
+}[] = [
+  {
+    table: 'assignment_messages',
+    set: (target) => sql`author_user_id = ${target}::uuid`,
+    where: (source) => sql`s.author_kind = 'aluno' and s.author_user_id = ${source}::uuid`,
+  },
+  {
+    table: 'enrollment_authorization_decisions',
+    set: (target) => sql`profile_id = ${target}::uuid`,
+    where: (source) => sql`s.profile_id = ${source}::uuid`,
+  },
+]
+
+/**
+ * Lote M do Sistema Zero Escola: o par do serviço das escolas na junção do perfil da escola no da
+ * família. Sempre pela porta da equipe (`withStaff`): a junção atravessa escolas. As matrículas
+ * abertas mudam de perfil pela régua das vagas do E6 (`registrationsChanging`, fora da transação).
+ */
+export class DrizzleProfileMergeInstitutionsRepository {
+  constructor(
+    private readonly db: Database,
+    private readonly seats: ProfileMergeSeats | null,
+    private readonly clock: () => Date = () => new Date(),
+  ) {}
+
+  async preview(runId: string, pair: ProfileMergePair): Promise<ProfileMergePeerPreview> {
+    const inventory = await withStaff(this.db, (tx) => this.inventory(tx, pair))
+    return {
+      peer: 'institutions',
+      runId,
+      pair,
+      moves: inventory.moves,
+      kept: inventory.kept,
+      items: inventory.items.slice(0, PROFILE_MERGE_ITEM_MAX),
+      inventoryHash: inventory.hash,
+      previewedAt: this.clock().toISOString(),
+    }
+  }
+
+  async apply(request: ProfileMergePeerApplyRequest): Promise<ProfileMergePeerReceipt> {
+    const replay = await this.replay(request.runId, 'apply', request.consentHash)
+    if (replay) return replay
+    const { sourceProfileId: S, targetProfileId: F } = request.pair
+    const inventory = await withStaff(this.db, (tx) => this.inventory(tx, request.pair))
+    if (inventory.hash !== request.inventoryHash) throw profileMergeChanged()
+    const ledger: LedgerRow[] = []
+    const moved: ProfileMergeCounts = {}
+    const swapped: ProfileMergeCounts = {}
+    const count = (bucket: ProfileMergeCounts, table: string, n: number) => {
+      if (n) bucket[table] = (bucket[table] ?? 0) + n
+    }
+    // As matrículas da turma, escola por escola; as abertas pela régua das vagas.
+    for (const [institutionId, enrollments] of inventory.enrollments) {
+      const open = enrollments.filter((row) => OPEN_ENROLLMENT.includes(row.status))
+      const work = () =>
+        withStaff(this.db, (tx) =>
+          this.update(
+            tx,
+            'class_enrollments',
+            sql`profile_id = ${F}::uuid, updated_at = now()`,
+            sql`s.institution_id = ${institutionId}::uuid and s.profile_id = ${S}::uuid`,
+          ),
+        )
+      const changed =
+        open.length && this.seats
+          ? await this.seats.registrationsChanging(
+              institutionId,
+              [...new Set(open.map((row) => row.registrationId))],
+              work,
+            )
+          : await work()
+      ledger.push(...changed)
+      count(moved, 'class_enrollments', changed.length)
+    }
+    const now = this.clock()
+    return withStaff(this.db, async (tx) => {
+      await tx.execute(sql`select set_config('lock_timeout', '5s', true)`)
+      for (const entry of SIMPLE) {
+        const changed = await this.update(tx, entry.table, entry.set(F, S), entry.where(S))
+        ledger.push(...changed)
+        count(moved, entry.table, changed.length)
+      }
+      // A atividade recebida (o modelo das famílias): a que F não tem vai; a dos dois segue a escolha.
+      for (const recipient of inventory.recipients) {
+        if (recipient.collides) {
+          if (request.choices[activityItemKey(recipient.assignmentId)] !== 'school') continue
+          ledger.push(await this.swapResults(tx, request.runId, recipient.assignmentId, S, F))
+          count(swapped, 'assignment_results', 1)
+          continue
+        }
+        ledger.push(await this.moveRecipient(tx, recipient.assignmentId, S, F))
+        count(moved, 'assignment_recipients', 1)
+      }
+      // A inscrição antiga das famílias, quando F não tem outra aberta na mesma conta.
+      const legacy = await this.update(
+        tx,
+        'enrollments',
+        sql`profile_id = ${F}::uuid, child_ref = ${`profile:${F}`}, updated_at = now()`,
+        sql`s.profile_id = ${S}::uuid and not exists (select 1 from institutions.enrollments f
+          where f.institution_id = s.institution_id and f.account_id = s.account_id and f.child_ref = ${`profile:${F}`})`,
+      )
+      ledger.push(...legacy)
+      count(moved, 'enrollments', legacy.length)
+      // Os rascunhos e o plano das atividades.
+      const drafts = await this.update(
+        tx,
+        'assignments',
+        sql`draft_profile_ids = array_replace(draft_profile_ids, ${S}::uuid, ${F}::uuid), updated_at = now()`,
+        sql`${S}::uuid = any(s.draft_profile_ids) and not (${F}::uuid = any(s.draft_profile_ids))`,
+      )
+      const plans = await this.update(
+        tx,
+        'assignments',
+        sql`plan_profile_id = ${F}::uuid, updated_at = now()`,
+        sql`s.plan_profile_id = ${S}::uuid and not exists (select 1 from institutions.assignments f
+          where f.institution_id = s.institution_id and f.plan_profile_id = ${F}::uuid)`,
+      )
+      ledger.push(...drafts, ...plans)
+      count(moved, 'assignments', drafts.length + plans.length)
+      // A agenda das oficinas que tirava S de um encontro passa a tirar F.
+      const schedules = await this.update(
+        tx,
+        'workshop_schedules',
+        sql`materialization = jsonb_set(materialization, '{excludedProfileIds}',
+          (select coalesce(jsonb_agg(case when value = to_jsonb(${S}::text) then to_jsonb(${F}::text) else value end), '[]'::jsonb)
+           from jsonb_array_elements(materialization->'excludedProfileIds')))`,
+        sql`s.materialization ? 'excludedProfileIds' and s.materialization->'excludedProfileIds' ? ${S}`,
+      )
+      ledger.push(...schedules)
+      count(moved, 'workshop_schedules', schedules.length)
+      const receipt = receiptOf(request, 'apply', moved, swapped, inventory.kept, {}, now)
+      await tx.execute(sql`insert into institutions.profile_merge_receipts
+        (run_id, institution_id, source_profile_id, target_profile_id, state, consent_hash, inventory_hash, rows, apply_receipt, applied_at)
+        values (${request.runId}::uuid, ${inventory.institutionId}::uuid, ${S}::uuid, ${F}::uuid, 'applied',
+          ${request.consentHash}, ${request.inventoryHash}, ${JSON.stringify(ledger)}::jsonb,
+          ${JSON.stringify(receipt)}::jsonb, ${now})`)
+      return receipt
+    })
+  }
+
+  async revert(request: ProfileMergePeerRevertRequest): Promise<ProfileMergePeerReceipt> {
+    const replay = await this.replay(request.runId, 'revert', request.consentHash)
+    if (replay) return replay
+    const now = this.clock()
+    const [run] = await withStaff(this.db, async (tx) =>
+      rows<{ state: string; consent_hash: string; rows: LedgerRow[] }>(
+        await tx.execute(sql`select state, consent_hash, rows from institutions.profile_merge_receipts
+          where run_id = ${request.runId}::uuid`),
+      ),
+    )
+    if (!run) {
+      const empty = receiptOf(request, 'revert', {}, {}, {}, {}, now)
+      await withStaff(this.db, (tx) =>
+        tx.execute(sql`insert into institutions.profile_merge_receipts
+          (run_id, institution_id, source_profile_id, target_profile_id, state, consent_hash, inventory_hash, rows, revert_receipt, reverted_at)
+          values (${request.runId}::uuid, null, ${request.pair.sourceProfileId}::uuid, ${request.pair.targetProfileId}::uuid,
+            'reverted', ${request.consentHash}, null, '[]'::jsonb, ${JSON.stringify(empty)}::jsonb, ${now})`),
+      )
+      return empty
+    }
+    if (run.consent_hash !== request.consentHash || run.state !== 'applied')
+      throw profileMergeChanged()
+    const moved: ProfileMergeCounts = {}
+    const preserved: ProfileMergeCounts = {}
+    const bump = (bucket: ProfileMergeCounts, table: string) => {
+      bucket[table] = (bucket[table] ?? 0) + 1
+    }
+    const entries = [...run.rows].reverse()
+    // As matrículas abertas voltam pela régua das vagas, escola por escola.
+    const enrollments = entries.filter((entry) => entry.table === 'class_enrollments')
+    const byInstitution = new Map<string, LedgerRow[]>()
+    for (const entry of enrollments) {
+      const institutionId = String(entry.original.institution_id)
+      byInstitution.set(institutionId, [...(byInstitution.get(institutionId) ?? []), entry])
+    }
+    for (const [institutionId, list] of byInstitution) {
+      const work = () =>
+        withStaff(this.db, async (tx) => {
+          const outcomes: boolean[] = []
+          for (const entry of list) outcomes.push(await this.restore(tx, entry))
+          return outcomes
+        })
+      const open = list.filter((entry) => OPEN_ENROLLMENT.includes(String(entry.original.status)))
+      const outcomes =
+        open.length && this.seats
+          ? await this.seats.registrationsChanging(
+              institutionId,
+              [...new Set(open.map((entry) => String(entry.original.registration_id)))],
+              work,
+            )
+          : await work()
+      for (const done of outcomes) bump(done ? moved : preserved, 'class_enrollments')
+    }
+    return withStaff(this.db, async (tx) => {
+      for (const entry of entries.filter((row) => row.table !== 'class_enrollments')) {
+        const done =
+          entry.op === 'recipient_move'
+            ? await this.undoRecipient(tx, entry)
+            : entry.op === 'result_swap'
+              ? await this.undoSwap(tx, request.runId, entry)
+              : await this.restore(tx, entry)
+        bump(done ? moved : preserved, entry.table)
+      }
+      const receipt = receiptOf(request, 'revert', moved, {}, {}, preserved, now)
+      await tx.execute(sql`update institutions.profile_merge_receipts set state = 'reverted',
+        revert_receipt = ${JSON.stringify(receipt)}::jsonb, reverted_at = ${now}
+        where run_id = ${request.runId}::uuid`)
+      return receipt
+    })
+  }
+
+  // ── Apoio ──────────────────────────────────────────────────────────────────────────────────
+
+  private async replay(runId: string, action: 'apply' | 'revert', consentHash: string) {
+    const [row] = await withStaff(this.db, async (tx) =>
+      rows<{ consent_hash: string; apply_receipt: unknown; revert_receipt: unknown }>(
+        await tx.execute(sql`select consent_hash, apply_receipt, revert_receipt
+          from institutions.profile_merge_receipts where run_id = ${runId}::uuid`),
+      ),
+    )
+    if (!row) return null
+    if (row.consent_hash !== consentHash) throw profileMergeChanged()
+    const stored = (
+      action === 'apply' ? row.apply_receipt : row.revert_receipt
+    ) as ProfileMergePeerReceipt | null
+    if (stored) return { ...stored, replay: true }
+    if (action === 'apply') throw profileMergeChanged()
+    return null
+  }
+
+  /** Atualiza as linhas do `where` (alias `s`, com `id`), guardando a de antes e a de depois. */
+  private async update(tx: Transaction, table: string, set: SQL, where: SQL): Promise<LedgerRow[]> {
+    const changed = rows<{ original: Json; after: Json }>(
+      await tx.execute(sql`with picked as (select s.id, to_jsonb(s) as original from ${sql.raw(`institutions.${table}`)} s where ${where} for update)
+        update ${sql.raw(`institutions.${table}`)} t set ${set}
+        from picked where t.id = picked.id
+        returning picked.original as original, to_jsonb(t) as after`),
+    )
+    return changed.map((row) => ({ table, op: 'update', key: { id: row.after.id }, ...row }))
+  }
+
+  /** Volta uma linha ao que era, se ela segue como a junção deixou. */
+  private async restore(tx: Transaction, entry: LedgerRow): Promise<boolean> {
+    const table = sql.raw(`institutions.${entry.table}`)
+    const columns = Object.keys(entry.original).filter((column) => /^[a-z_]+$/.test(column))
+    const done = rows<{ id: string }>(
+      await tx.execute(sql`update ${table} t set ${sql.join(
+        columns.map((column) => sql`${sql.raw(`"${column}"`)} = r.${sql.raw(`"${column}"`)}`),
+        sql`, `,
+      )} from jsonb_populate_record(null::${table}, ${JSON.stringify(entry.original)}::jsonb) r
+        where t.id = ${String(entry.key.id)}::uuid and to_jsonb(t) = ${JSON.stringify(entry.after)}::jsonb
+        returning t.id`),
+    )
+    return done.length > 0
+  }
+
+  /** A atividade que só S recebeu vai para F: o destinatário novo, o resultado e o de S sai. */
+  private async moveRecipient(
+    tx: Transaction,
+    assignmentId: string,
+    S: string,
+    F: string,
+  ): Promise<LedgerRow> {
+    const [original] = rows<{ row: Json }>(
+      await tx.execute(sql`select to_jsonb(r) as row from institutions.assignment_recipients r
+        where r.assignment_id = ${assignmentId}::uuid and r.profile_id = ${S}::uuid for update`),
+    )
+    if (!original) throw profileMergeChanged()
+    await tx.execute(sql`insert into institutions.assignment_recipients (assignment_id, institution_id, profile_id, enrollment_id, created_at)
+      select assignment_id, institution_id, ${F}::uuid, enrollment_id, created_at from institutions.assignment_recipients
+      where assignment_id = ${assignmentId}::uuid and profile_id = ${S}::uuid`)
+    await tx.execute(sql`update institutions.assignment_results set profile_id = ${F}::uuid
+      where assignment_id = ${assignmentId}::uuid and profile_id = ${S}::uuid`)
+    await tx.execute(sql`delete from institutions.assignment_recipients
+      where assignment_id = ${assignmentId}::uuid and profile_id = ${S}::uuid`)
+    return {
+      table: 'assignment_recipients',
+      op: 'recipient_move',
+      key: { assignment_id: assignmentId },
+      original: original.row,
+      after: { ...original.row, profile_id: F },
+    }
+  }
+
+  private async undoRecipient(tx: Transaction, entry: LedgerRow): Promise<boolean> {
+    const assignmentId = String(entry.key.assignment_id)
+    const S = String(entry.original.profile_id),
+      F = String(entry.after.profile_id)
+    const [present] = rows<{ ok: boolean }>(
+      await tx.execute(sql`select exists (select 1 from institutions.assignment_recipients
+        where assignment_id = ${assignmentId}::uuid and profile_id = ${F}::uuid)
+        and not exists (select 1 from institutions.assignment_recipients
+        where assignment_id = ${assignmentId}::uuid and profile_id = ${S}::uuid) as ok`),
+    )
+    if (!present?.ok) return false
+    await tx.execute(sql`insert into institutions.assignment_recipients (assignment_id, institution_id, profile_id, enrollment_id, created_at)
+      select assignment_id, institution_id, ${S}::uuid, enrollment_id, created_at from institutions.assignment_recipients
+      where assignment_id = ${assignmentId}::uuid and profile_id = ${F}::uuid`)
+    await tx.execute(sql`update institutions.assignment_results set profile_id = ${S}::uuid
+      where assignment_id = ${assignmentId}::uuid and profile_id = ${F}::uuid`)
+    await tx.execute(sql`delete from institutions.assignment_recipients
+      where assignment_id = ${assignmentId}::uuid and profile_id = ${F}::uuid`)
+    return true
+  }
+
+  /** A escolha "Escola" na atividade dos dois: os resultados trocam de dono, por um lugar de passagem. */
+  private async swapResults(
+    tx: Transaction,
+    runId: string,
+    assignmentId: string,
+    S: string,
+    F: string,
+  ): Promise<LedgerRow> {
+    const parking = parkingId(runId, assignmentId)
+    await this.exchange(tx, assignmentId, S, F, parking)
+    return {
+      table: 'assignment_results',
+      op: 'result_swap',
+      key: { assignment_id: assignmentId },
+      original: { S, F },
+      after: { S, F },
+    }
+  }
+
+  private async undoSwap(tx: Transaction, runId: string, entry: LedgerRow): Promise<boolean> {
+    const assignmentId = String(entry.key.assignment_id)
+    await this.exchange(
+      tx,
+      assignmentId,
+      String(entry.original.F),
+      String(entry.original.S),
+      parkingId(runId, assignmentId),
+    )
+    return true
+  }
+
+  private async exchange(
+    tx: Transaction,
+    assignmentId: string,
+    from: string,
+    to: string,
+    parking: string,
+  ) {
+    await tx.execute(sql`insert into institutions.assignment_recipients (assignment_id, institution_id, profile_id, enrollment_id, created_at)
+      select assignment_id, institution_id, ${parking}::uuid, enrollment_id, created_at from institutions.assignment_recipients
+      where assignment_id = ${assignmentId}::uuid and profile_id = ${from}::uuid`)
+    await tx.execute(sql`update institutions.assignment_results set profile_id = ${parking}::uuid
+      where assignment_id = ${assignmentId}::uuid and profile_id = ${from}::uuid`)
+    await tx.execute(sql`update institutions.assignment_results set profile_id = ${from}::uuid
+      where assignment_id = ${assignmentId}::uuid and profile_id = ${to}::uuid`)
+    await tx.execute(sql`update institutions.assignment_results set profile_id = ${to}::uuid
+      where assignment_id = ${assignmentId}::uuid and profile_id = ${parking}::uuid`)
+    await tx.execute(sql`delete from institutions.assignment_recipients
+      where assignment_id = ${assignmentId}::uuid and profile_id = ${parking}::uuid`)
+  }
+
+  private async inventory(tx: Transaction, pair: ProfileMergePair) {
+    const { sourceProfileId: S, targetProfileId: F } = pair
+    const enrollmentRows = rows<{
+      id: string
+      institutionId: string
+      registrationId: string
+      status: string
+      digest: string
+    }>(
+      await tx.execute(sql`select id::text, institution_id::text as "institutionId", registration_id::text as "registrationId",
+          status, md5(to_jsonb(s)::text) as digest
+        from institutions.class_enrollments s where s.profile_id = ${S}::uuid order by id`),
+    )
+    const enrollments = new Map<string, typeof enrollmentRows>()
+    for (const row of enrollmentRows)
+      enrollments.set(row.institutionId, [...(enrollments.get(row.institutionId) ?? []), row])
+    const recipients = rows<{
+      assignmentId: string
+      collides: boolean
+      label: string | null
+      schoolDone: boolean | null
+      familyDone: boolean | null
+      digest: string
+    }>(
+      await tx.execute(sql`select r.assignment_id::text as "assignmentId",
+          exists (select 1 from institutions.assignment_recipients f where f.assignment_id = r.assignment_id and f.profile_id = ${F}::uuid) as collides,
+          (select a.lessons->0->>'title' from institutions.assignments a where a.id = r.assignment_id) as label,
+          (select x.did_lessons from institutions.assignment_results x where x.assignment_id = r.assignment_id and x.profile_id = ${S}::uuid) as "schoolDone",
+          (select x.did_lessons from institutions.assignment_results x where x.assignment_id = r.assignment_id and x.profile_id = ${F}::uuid) as "familyDone",
+          md5(to_jsonb(r)::text || coalesce((select to_jsonb(x)::text from institutions.assignment_results x where x.assignment_id = r.assignment_id and x.profile_id = ${S}::uuid), '')) as digest
+        from institutions.assignment_recipients r where r.profile_id = ${S}::uuid order by r.assignment_id`),
+    )
+    const moves: ProfileMergeCounts = {}
+    const kept: ProfileMergeCounts = {}
+    const digests = [
+      `class_enrollments:${enrollmentRows.map((row) => row.digest).join(',')}`,
+      `assignment_recipients:${recipients.map((row) => `${row.digest}:${row.collides}`).join(',')}`,
+    ]
+    if (enrollmentRows.length) moves.class_enrollments = enrollmentRows.length
+    const free = recipients.filter((row) => !row.collides).length
+    if (free) moves.assignment_recipients = free
+    const counted: readonly { name: string; sql: SQL; bucket: ProfileMergeCounts }[] = [
+      ...SIMPLE.map((entry) => ({
+        name: entry.table,
+        sql: sql`select count(*)::int as n, md5(string_agg(md5(to_jsonb(s)::text), ',' order by s.id)) as digest
+          from ${sql.raw(`institutions.${entry.table}`)} s where ${entry.where(S)}`,
+        bucket: moves,
+      })),
+      {
+        name: 'enrollments',
+        sql: sql`select count(*)::int as n, md5(string_agg(md5(to_jsonb(s)::text), ',' order by s.id)) as digest
+          from institutions.enrollments s where s.profile_id = ${S}::uuid`,
+        bucket: moves,
+      },
+      {
+        name: 'assignments',
+        sql: sql`select count(*)::int as n, md5(string_agg(md5(to_jsonb(s)::text), ',' order by s.id)) as digest
+          from institutions.assignments s where s.plan_profile_id = ${S}::uuid or ${S}::uuid = any(s.draft_profile_ids)`,
+        bucket: moves,
+      },
+      {
+        name: 'workshop_schedules',
+        sql: sql`select count(*)::int as n, md5(string_agg(md5(to_jsonb(s)::text), ',' order by s.id)) as digest
+          from institutions.workshop_schedules s where s.materialization->'excludedProfileIds' ? ${S}`,
+        bucket: moves,
+      },
+    ]
+    for (const entry of counted) {
+      const [stat] = rows<{ n: number; digest: string | null }>(await tx.execute(entry.sql))
+      digests.push(`${entry.name}:${stat?.digest ?? ''}`)
+      if (stat?.n) entry.bucket[entry.name] = stat.n
+    }
+    const items: ProfileMergeItem[] = recipients
+      .filter((row) => row.collides)
+      .map((row) => ({
+        key: activityItemKey(row.assignmentId),
+        kind: 'activity',
+        label: (row.label || 'Atividade da escola').slice(0, 160),
+        school: { at: null, summary: row.schoolDone ? 'Aulas feitas' : 'Em andamento' },
+        family: { at: null, summary: row.familyDone ? 'Aulas feitas' : 'Em andamento' },
+      }))
+    return {
+      moves,
+      kept,
+      items,
+      enrollments,
+      recipients,
+      institutionId: enrollmentRows[0]?.institutionId ?? null,
+      hash: sha256Hex(
+        JSON.stringify({ purpose: 'institutions_profile_merge_inventory_v1', pair, digests }),
+      ),
+    }
+  }
+}
+
+function receiptOf(
+  request: ProfileMergePeerApplyRequest | ProfileMergePeerRevertRequest,
+  action: 'apply' | 'revert',
+  moved: ProfileMergeCounts,
+  swapped: ProfileMergeCounts,
+  kept: ProfileMergeCounts,
+  preserved: ProfileMergeCounts,
+  now: Date,
+): ProfileMergePeerReceipt {
+  const base = {
+    peer: 'institutions' as const,
+    runId: request.runId,
+    pair: request.pair,
+    action,
+    state: action === 'apply' ? ('applied' as const) : ('reverted' as const),
+    consentHash: request.consentHash,
+    moved,
+    swapped,
+    kept,
+    preserved,
+    completedAt: now.toISOString(),
+  }
+  return { ...base, replay: false, receiptHash: profileMergePeerReceiptHash(base) }
+}

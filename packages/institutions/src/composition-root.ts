@@ -21,6 +21,7 @@ import { InstitutionSchoolWallService } from './application/institution-school-w
 import { InstitutionSchoolWorkshopsService } from './application/institution-school-workshops.service'
 import { type MuralSyncCycleHandle, startMuralSyncCycle } from './application/mural-sync-cycle'
 import { ProfileClassBandsService } from './application/profile-class-bands.service'
+import { ProfileMergeInstitutionsPeerService } from './application/profile-merge/profile-merge-peer.service'
 import { SchoolLicenseSyncService } from './application/school-license-sync.service'
 import type { Env } from './infrastructure/config/env'
 import {
@@ -46,6 +47,7 @@ import {
   tenantRepositoryFactory,
 } from './infrastructure/persistence/drizzle/institution.repository'
 import { DrizzleProfileClassBandsRepository } from './infrastructure/persistence/drizzle/profile-class-bands.repository'
+import { DrizzleProfileMergeInstitutionsRepository } from './infrastructure/persistence/drizzle/profile-merge.repository'
 import {
   DrizzleSchoolStaffRepository,
   schoolTenantFactory,
@@ -237,6 +239,13 @@ export function createApplication(env: Env): Application {
     new DrizzleProfileClassBandsRepository(connection.db),
   )
 
+  // Lote M do Sistema Zero Escola: o par da junção do perfil da escola no da família (o Auth chama
+  // direto; o propósito volta pela borda). As matrículas abertas mudam pela régua das vagas (E6).
+  const profileMergePeer = new ProfileMergeInstitutionsPeerService({
+    repository: new DrizzleProfileMergeInstitutionsRepository(connection.db, licenses),
+    gateway,
+  })
+
   const app = createServer({
     logger,
     service,
@@ -253,6 +262,7 @@ export function createApplication(env: Env): Application {
     schoolWorkshops,
     schoolWall,
     profileClassBands,
+    profileMergePeer,
     classRanking,
     requireAdminEnabled: env.REQUIRE_ADMIN,
     internalToken: env.INTERNAL_API_TOKEN,
