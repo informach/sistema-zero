@@ -1,4 +1,5 @@
 import { parentDirectoryProfileId } from '@sistemazero/core/family-identity/parent-directory'
+import { ActivityLearningPanel } from '@sistemazero/member-shell/components/activity-library/activity-learning-panel'
 import Link from 'next/link'
 import { PageBand, PageBody } from '@/components/community/page'
 import { LearnTabs } from '@/components/familia/learn/learn-tabs'
@@ -83,6 +84,11 @@ export default async function LibrariesPage({
               kids={children}
               child={child}
               areaNames={areaNames}
+            />
+            <ActivityLearningPanel
+              endpoint={`/api/familia/children/${child.id}/bibliotecas/acompanhamento`}
+              subjectKey={`${viewerId}:${child.id}`}
+              viewerId={viewerId}
             />
             {/* A vitrine é da conta (a compra é da família): só a sessão regular própria compra. */}
             {isOwnCheckoutSession(session) ? <LibraryOffers viewerId={viewerId} /> : null}

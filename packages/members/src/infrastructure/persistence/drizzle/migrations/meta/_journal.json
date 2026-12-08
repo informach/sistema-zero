@@ -2192,6 +2192,13 @@
       "when": 1796744509811,
       "tag": "0312_activity_manifests",
       "breakpoints": true
+    },
+    {
+      "idx": 313,
+      "version": "7",
+      "when": 1796749217310,
+      "tag": "0313_activity_response_modes",
+      "breakpoints": true
     }
   ]
 }

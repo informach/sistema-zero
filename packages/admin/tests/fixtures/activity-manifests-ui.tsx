@@ -400,6 +400,82 @@ test('trocar destino descarta resposta de prévia que terminou tarde', async () 
   expect(document.querySelector('[aria-label="Prévia da importação"]') === null).toBe(true)
 })
 
+async function selectParts(manifests: readonly ActivityManifest[]) {
+  const control = document.querySelector<HTMLInputElement>('input[type=file]')!
+  expect(control.multiple).toBe(true)
+  const files = manifests.map(
+    (manifest, index) =>
+      new File([JSON.stringify(manifest)], `parte-${index + 1}.json`, { type: 'application/json' }),
+  )
+  Object.defineProperty(control, 'files', { configurable: true, value: files })
+  await act(async () => {
+    control.dispatchEvent(new Event('change', { bubbles: true }))
+    await Promise.resolve()
+  })
+}
+
+test('várias partes mantêm o destino, a ordem e a conferência de cada arquivo sem sair da seleção', async () => {
+  const sent = server()
+  const { imported } = await renderImport(MANIFEST_LIBRARY_ID)
+  const second = { ...activityManifestFixture, key: 'segunda-atividade' }
+  await selectParts([activityManifestFixture, second])
+  expect(document.body.textContent?.includes('Arquivo 1 de 2: parte-1.json')).toBe(true)
+  await click('Conferir importação')
+  await click('Aplicar importação')
+  expect(imported).toHaveLength(0)
+  expect(button('Abrir atividade importada').disabled).toBe(true)
+  await click('Carregar próxima parte')
+  expect(document.body.textContent?.includes('Arquivo 2 de 2: parte-2.json')).toBe(true)
+  expect(document.body.textContent?.includes('1 de 2 arquivos importados')).toBe(true)
+  expect(document.querySelector('[aria-label="Prévia da importação"]') === null).toBe(true)
+  expect(JSON.parse(document.querySelector('textarea')!.value).key).toBe(second.key)
+  await click('Conferir importação')
+  await click('Aplicar importação')
+  expect(document.body.textContent?.includes('2 de 2 arquivos importados')).toBe(true)
+  const applies = sent
+    .filter((request) => request.path.endsWith('/apply'))
+    .map((request) => ApplyActivityManifestCommandSchema.parse(request.body))
+  expect(applies.map((request) => request.targetLibraryId)).toEqual([
+    MANIFEST_LIBRARY_ID,
+    MANIFEST_LIBRARY_ID,
+  ])
+  expect(applies.map((request) => request.manifest.key)).toEqual([
+    activityManifestFixture.key,
+    second.key,
+  ])
+  expect(applies[0]!.operationId).not.toBe(applies[1]!.operationId)
+  await click('Abrir atividade importada')
+  expect(imported).toHaveLength(1)
+})
+
+test('a fila não avança sem confirmação e repete o mesmo pedido quando a rede falha', async () => {
+  const sent = server({ failApply: 1 })
+  await renderImport(MANIFEST_LIBRARY_ID)
+  await selectParts([activityManifestFixture, { ...activityManifestFixture, key: 'parte-dois' }])
+  await click('Conferir importação')
+  await click('Aplicar importação')
+  expect(document.body.textContent?.includes('0 de 2 arquivos importados')).toBe(true)
+  expect(document.body.textContent?.includes('Carregar próxima parte')).toBe(false)
+  await click('Repetir a mesma importação')
+  const applies = sent.filter((request) => request.path.endsWith('/apply'))
+  expect(applies[0]!.body).toEqual(applies[1]!.body)
+  expect(document.body.textContent?.includes('1 de 2 arquivos importados')).toBe(true)
+  await click('Carregar próxima parte')
+  expect(document.body.textContent?.includes('Arquivo 2 de 2')).toBe(true)
+})
+
+test('a equipe de leitura confere todas as partes sem aplicar nem perder a seleção', async () => {
+  const sent = server()
+  await renderImport(MANIFEST_LIBRARY_ID, false)
+  await selectParts([activityManifestFixture, { ...activityManifestFixture, key: 'segunda-parte' }])
+  await click('Conferir importação')
+  expect(button('Aplicar importação').disabled).toBe(true)
+  await click('Próximo arquivo para conferir')
+  await click('Conferir importação')
+  expect(sent).toHaveLength(2)
+  expect(sent.every((request) => request.path.endsWith('/preview'))).toBe(true)
+})
+
 function captureDownload() {
   const blobs: Blob[] = [],
     files: string[] = [],

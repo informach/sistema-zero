@@ -37,6 +37,7 @@ export const LearnerActivityContentSchema = z
     variantId: IdentityUuidSchema,
     variantTitle: variant.title,
     modality: ActivityModalitySchema.optional(),
+    interactionPolicy: variant.interactionPolicy,
     devices: variant.devices,
     format: variant.format,
     estimatedMinutes: variant.estimatedMinutes,
@@ -91,6 +92,7 @@ export type LearnerActivityContent = z.infer<typeof LearnerActivityContentSchema
 export function toLearnerActivityContent(
   input: unknown,
   variantId: string,
+  options: Readonly<{ revealAssessmentHints?: boolean }> = {},
 ): LearnerActivityContent | null {
   const content = ActivityPublicationContentSchema.parse(input),
     selectedId = IdentityUuidSchema.parse(variantId)
@@ -101,6 +103,7 @@ export function toLearnerActivityContent(
     variantId: selected.id,
     variantTitle: selected.title,
     ...(selected.modality ? { modality: selected.modality } : {}),
+    ...(selected.interactionPolicy ? { interactionPolicy: selected.interactionPolicy } : {}),
     devices: selected.devices,
     format: selected.format,
     estimatedMinutes: selected.estimatedMinutes,
@@ -119,7 +122,13 @@ export function toLearnerActivityContent(
           workspace.kind === 'interactive'
             ? {
                 kind: 'interactive',
-                interaction: toLearnerActivityInteraction(workspace.interaction),
+                interaction: {
+                  ...toLearnerActivityInteraction(workspace.interaction),
+                  ...(selected.interactionPolicy?.mode === 'assessment' &&
+                  !options.revealAssessmentHints
+                    ? { hints: [] }
+                    : {}),
+                },
               }
             : workspace,
         criterionIds,

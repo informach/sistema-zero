@@ -1,0 +1,1374 @@
+[
+  {
+    "id": "formas-e-posicoes-1",
+    "version": 1,
+    "title": "Lados e cantos",
+    "skillId": "formas-e-posicoes",
+    "objective": "Reconhecer triângulo, quadrado, retângulo e círculo pelos lados e cantos.",
+    "introduction": "Para reconhecer uma figura, conte os lados e os cantos. O triângulo tem 3 lados e 3 cantos. O retângulo tem 4 lados e 4 cantos retos, como o canto de uma folha; no quadrado, os 4 lados são iguais. O círculo é redondo e não tem lados retos nem cantos.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": [],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "formas-e-posicoes-1-1",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:figuras",
+        "prompt": "Quantos lados tem um triângulo?",
+        "explanation": "Tri quer dizer três: 3 lados.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para reconhecer uma figura, conte os lados e os cantos.",
+          "Veja como se resolve. Tri quer dizer três: 3 lados."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 4,
+            "feedback": "4 lados tem o quadrado."
+          }
+        ]
+      },
+      {
+        "id": "formas-e-posicoes-1-2",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:figuras",
+        "prompt": "Qual figura não tem nenhum canto?",
+        "explanation": "O círculo é todo redondo.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para reconhecer uma figura, conte os lados e os cantos.",
+          "Veja como se resolve. O círculo é todo redondo."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["O triângulo", "O quadrado", "O círculo"],
+        "answer": "O círculo",
+        "misconceptions": {
+          "O quadrado": "O quadrado tem 4 cantos. O círculo é todo redondo.",
+          "O triângulo": "O triângulo tem 3 cantos. O círculo é todo redondo."
+        }
+      },
+      {
+        "id": "formas-e-posicoes-1-3",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:figuras",
+        "prompt": "Quantos cantos têm juntos um quadrado e um triângulo?",
+        "explanation": "4 + 3 = 7.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para reconhecer uma figura, conte os lados e os cantos.",
+          "Veja como se resolve. 4 + 3 = 7."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 7,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 2,
+            "feedback": "2 é o número de figuras; a pergunta é sobre os cantos."
+          }
+        ]
+      },
+      {
+        "id": "formas-e-posicoes-1-4",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:figuras",
+        "prompt": "Uma figura tem 4 lados e 4 cantos retos: dois lados compridos e dois curtos. Ela é:",
+        "explanation": "Lados compridos e curtos, com 4 cantos retos: é um retângulo.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para reconhecer uma figura, conte os lados e os cantos.",
+          "Veja como se resolve. Lados compridos e curtos, com 4 cantos retos: é um retângulo."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["Um quadrado", "Um retângulo", "Um triângulo"],
+        "answer": "Um retângulo",
+        "misconceptions": {
+          "Um quadrado": "No quadrado todos os lados são iguais. Lados compridos e curtos, com 4 cantos retos: é um retângulo.",
+          "Um triângulo": "O triângulo tem 3 lados. Lados compridos e curtos, com 4 cantos retos: é um retângulo."
+        }
+      },
+      {
+        "id": "formas-e-posicoes-1-5",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:figuras",
+        "prompt": "Um desenho tem 2 quadrados e 1 triângulo, todos separados. Quantos lados há ao todo?",
+        "explanation": "4 + 4 + 3 = 11.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para reconhecer uma figura, conte os lados e os cantos.",
+          "Veja como se resolve. 4 + 4 + 3 = 11."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 11,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 3,
+            "feedback": "3 é o número de figuras."
+          }
+        ]
+      },
+      {
+        "id": "formas-e-posicoes-1-6",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:figuras",
+        "prompt": "Qual objeto tem a forma de um círculo?",
+        "explanation": "A moeda é redonda.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para reconhecer uma figura, conte os lados e os cantos.",
+          "Veja como se resolve. A moeda é redonda."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": [
+          "Uma fatia de pizza vista de cima",
+          "Uma porta vista de frente",
+          "Uma moeda vista de frente"
+        ],
+        "answer": "Uma moeda vista de frente",
+        "misconceptions": {
+          "Uma porta vista de frente": "A porta parece um retângulo. A moeda é redonda.",
+          "Uma fatia de pizza vista de cima": "A fatia parece um triângulo. A moeda é redonda."
+        }
+      },
+      {
+        "id": "formas-e-posicoes-1-7",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:figuras",
+        "prompt": "Um quadrado grande foi cortado ao meio, de um lado ao outro, formando dois retângulos. Quantos cantos têm os dois retângulos juntos?",
+        "explanation": "Cada retângulo tem 4 cantos: 4 + 4 = 8.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para reconhecer uma figura, conte os lados e os cantos.",
+          "Veja como se resolve. Cada retângulo tem 4 cantos: 4 + 4 = 8."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 8,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 4,
+            "feedback": "4 cantos tem um retângulo só; são dois."
+          }
+        ]
+      },
+      {
+        "id": "formas-e-posicoes-1-8",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:figuras",
+        "prompt": "Todo quadrado também é um retângulo?",
+        "explanation": "O quadrado tem 4 lados e 4 cantos retos, como o retângulo; só que com os lados iguais.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para reconhecer uma figura, conte os lados e os cantos.",
+          "Veja como se resolve. O quadrado tem 4 lados e 4 cantos retos, como o retângulo; só que com os lados iguais."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": [
+          "Não, o retângulo precisa ter lados diferentes",
+          "Sim, é um retângulo com os 4 lados iguais",
+          "Não, porque o quadrado tem mais cantos"
+        ],
+        "answer": "Sim, é um retângulo com os 4 lados iguais",
+        "misconceptions": {
+          "Não, o retângulo precisa ter lados diferentes": "O retângulo só precisa ter 4 cantos retos, e o quadrado tem. O quadrado tem 4 lados e 4 cantos retos, como o retângulo; só que com os lados iguais.",
+          "Não, porque o quadrado tem mais cantos": "Os dois têm 4 cantos. O quadrado tem 4 lados e 4 cantos retos, como o retângulo; só que com os lados iguais."
+        }
+      }
+    ]
+  },
+  {
+    "id": "formas-e-posicoes-2",
+    "version": 1,
+    "title": "Sólidos à nossa volta",
+    "skillId": "formas-e-posicoes",
+    "objective": "Reconhecer cubo, bola (esfera), cilindro, cone e caixa pelas faces e pelo que rola.",
+    "introduction": "O dado é um cubo, a bola é uma esfera, a lata é um cilindro e o chapéu de festa é um cone. Esses sólidos ocupam espaço. Os que têm partes redondas podem rolar; os que só têm partes planas não rolam.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["formas-e-posicoes-1"],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "formas-e-posicoes-2-1",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:solidos",
+        "prompt": "Qual objeto tem a forma de um cubo?",
+        "explanation": "O dado tem 6 faces quadradas iguais.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. O dado é um cubo, a bola é uma esfera, a lata é um cilindro e o chapéu de festa é um cone.",
+          "Veja como se resolve. O dado tem 6 faces quadradas iguais."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["Um dado", "Uma lata de milho", "Uma bola"],
+        "answer": "Um dado",
+        "misconceptions": {
+          "Uma bola": "A bola é uma esfera. O dado tem 6 faces quadradas iguais.",
+          "Uma lata de milho": "A lata é um cilindro. O dado tem 6 faces quadradas iguais."
+        }
+      },
+      {
+        "id": "formas-e-posicoes-2-2",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:solidos",
+        "prompt": "Quantas faces tem um cubo?",
+        "explanation": "Em cima, embaixo, frente, trás e dois lados: 6.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. O dado é um cubo, a bola é uma esfera, a lata é um cilindro e o chapéu de festa é um cone.",
+          "Veja como se resolve. Em cima, embaixo, frente, trás e dois lados: 6."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 4,
+            "feedback": "Esqueceu as faces de cima e de baixo."
+          }
+        ]
+      },
+      {
+        "id": "formas-e-posicoes-2-3",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:solidos",
+        "prompt": "Qual destes sólidos rola em qualquer direção?",
+        "explanation": "A esfera é redonda por todos os lados.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. O dado é um cubo, a bola é uma esfera, a lata é um cilindro e o chapéu de festa é um cone.",
+          "Veja como se resolve. A esfera é redonda por todos os lados."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["A bola", "A caixa de sapato", "O dado"],
+        "answer": "A bola",
+        "misconceptions": {
+          "O dado": "O dado tem faces planas: tomba de face em face, não rola liso como a bola. A esfera é redonda por todos os lados.",
+          "A caixa de sapato": "A caixa também tem faces planas. A esfera é redonda por todos os lados."
+        }
+      },
+      {
+        "id": "formas-e-posicoes-2-4",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:solidos",
+        "prompt": "Um chapéu de festa tem a forma de:",
+        "explanation": "O cone tem uma ponta e a base redonda.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. O dado é um cubo, a bola é uma esfera, a lata é um cilindro e o chapéu de festa é um cone.",
+          "Veja como se resolve. O cone tem uma ponta e a base redonda."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["Um cubo", "Um cilindro", "Um cone"],
+        "answer": "Um cone",
+        "misconceptions": {
+          "Um cubo": "O cubo tem 6 faces quadradas. O cone tem uma ponta e a base redonda.",
+          "Um cilindro": "O cilindro não tem ponta. O cone tem uma ponta e a base redonda."
+        }
+      },
+      {
+        "id": "formas-e-posicoes-2-5",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:solidos",
+        "prompt": "Uma lata de milho fechada tem uma tampa plana e redonda em cima. Quantas partes planas e redondas ela tem ao todo?",
+        "explanation": "A tampa de cima e o fundo.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. O dado é um cubo, a bola é uma esfera, a lata é um cilindro e o chapéu de festa é um cone.",
+          "Veja como se resolve. A tampa de cima e o fundo."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 2,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 1,
+            "feedback": "Esqueceu o fundo da lata."
+          }
+        ]
+      },
+      {
+        "id": "formas-e-posicoes-2-6",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:solidos",
+        "prompt": "Uma caixa de sapato, olhada bem de cima, parece:",
+        "explanation": "A tampa da caixa é retangular.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. O dado é um cubo, a bola é uma esfera, a lata é um cilindro e o chapéu de festa é um cone.",
+          "Veja como se resolve. A tampa da caixa é retangular."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["Um retângulo", "Um triângulo", "Um círculo"],
+        "answer": "Um retângulo",
+        "misconceptions": {
+          "Um círculo": "Não tem partes redondas. A tampa da caixa é retangular.",
+          "Um triângulo": "Não tem três lados. A tampa da caixa é retangular."
+        }
+      },
+      {
+        "id": "formas-e-posicoes-2-7",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:solidos",
+        "prompt": "Quantas faces têm 2 dados juntos?",
+        "explanation": "Cada dado tem 6 faces: 6 + 6 = 12.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. O dado é um cubo, a bola é uma esfera, a lata é um cilindro e o chapéu de festa é um cone.",
+          "Veja como se resolve. Cada dado tem 6 faces: 6 + 6 = 12."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 12,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 6,
+            "feedback": "6 são as faces de um dado só."
+          }
+        ]
+      },
+      {
+        "id": "formas-e-posicoes-2-8",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:solidos",
+        "prompt": "Qual sólido pode rolar, mas também pode ficar parado em pé?",
+        "explanation": "Deitado, rola; em pé, fica parado.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. O dado é um cubo, a bola é uma esfera, a lata é um cilindro e o chapéu de festa é um cone.",
+          "Veja como se resolve. Deitado, rola; em pé, fica parado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["Uma lata (cilindro)", "Um dado (cubo)", "Uma bola (esfera)"],
+        "answer": "Uma lata (cilindro)",
+        "misconceptions": {
+          "Uma bola (esfera)": "A bola rola de qualquer jeito e não fica parada em pé. Deitado, rola; em pé, fica parado.",
+          "Um dado (cubo)": "O dado tem faces planas e só tomba de face em face. Deitado, rola; em pé, fica parado."
+        }
+      }
+    ]
+  },
+  {
+    "id": "formas-e-posicoes-3",
+    "version": 1,
+    "title": "Direita, esquerda e entre",
+    "skillId": "formas-e-posicoes",
+    "objective": "Usar em cima, embaixo, à esquerda, à direita, entre, na frente e atrás.",
+    "introduction": "Para dizer onde uma coisa está, usamos palavras como em cima, embaixo, à esquerda, à direita, entre, na frente e atrás. A esquerda e a direita dependem de para onde a gente está olhando.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["formas-e-posicoes-2"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "formas-e-posicoes-3-1",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:posicao",
+        "prompt": "Numa estante, o livro azul está em cima do verde, e o verde está em cima do vermelho. Qual livro está no meio?",
+        "explanation": "Azul em cima, verde no meio, vermelho embaixo.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para dizer onde uma coisa está, usamos palavras como em cima, embaixo, à esquerda, à direita, entre, na frente e atrás.",
+          "Veja como se resolve. Azul em cima, verde no meio, vermelho embaixo."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["O verde", "O azul", "O vermelho"],
+        "answer": "O verde",
+        "misconceptions": {
+          "O azul": "O azul está em cima de todos. Azul em cima, verde no meio, vermelho embaixo.",
+          "O vermelho": "O vermelho está embaixo de todos. Azul em cima, verde no meio, vermelho embaixo."
+        }
+      },
+      {
+        "id": "formas-e-posicoes-3-2",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:posicao",
+        "prompt": "Numa fila, Lua é a terceira contando da frente. Quantas crianças estão na frente dela?",
+        "explanation": "A primeira e a segunda.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para dizer onde uma coisa está, usamos palavras como em cima, embaixo, à esquerda, à direita, entre, na frente e atrás.",
+          "Veja como se resolve. A primeira e a segunda."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 2,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 3,
+            "feedback": "3 é a posição da Lua; na frente dela há 2."
+          }
+        ]
+      },
+      {
+        "id": "formas-e-posicoes-3-3",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:posicao",
+        "prompt": "Da esquerda para a direita estão: gato, cachorro, coelho e pato. Quem está entre o cachorro e o pato?",
+        "explanation": "Gato, cachorro, coelho, pato: entre o cachorro e o pato está o coelho.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para dizer onde uma coisa está, usamos palavras como em cima, embaixo, à esquerda, à direita, entre, na frente e atrás.",
+          "Veja como se resolve. Gato, cachorro, coelho, pato: entre o cachorro e o pato está o coelho."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["O gato", "O coelho", "O pato"],
+        "answer": "O coelho",
+        "misconceptions": {
+          "O gato": "O gato está na ponta esquerda, fora do trecho. Gato, cachorro, coelho, pato: entre o cachorro e o pato está o coelho.",
+          "O pato": "O pato é um dos limites, não o que está entre. Gato, cachorro, coelho, pato: entre o cachorro e o pato está o coelho."
+        }
+      },
+      {
+        "id": "formas-e-posicoes-3-4",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:posicao",
+        "prompt": "Você está de frente para um amigo. Ele estica o braço direito para o lado. Para você, esse braço está:",
+        "explanation": "De frente, os lados ficam trocados.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para dizer onde uma coisa está, usamos palavras como em cima, embaixo, à esquerda, à direita, entre, na frente e atrás.",
+          "Veja como se resolve. De frente, os lados ficam trocados."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["Do seu lado direito", "Do seu lado esquerdo", "Bem na sua frente"],
+        "answer": "Do seu lado esquerdo",
+        "misconceptions": {
+          "Do seu lado direito": "Se vocês estivessem lado a lado, olhando para o mesmo lado, seria a direita. De frente, os lados ficam trocados.",
+          "Bem na sua frente": "O braço está esticado para o lado, não para a frente. De frente, os lados ficam trocados."
+        }
+      },
+      {
+        "id": "formas-e-posicoes-3-5",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:posicao",
+        "prompt": "Numa fila de 7 crianças, Beto está no meio. Quantas crianças estão atrás dele?",
+        "explanation": "3 na frente, Beto e 3 atrás.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para dizer onde uma coisa está, usamos palavras como em cima, embaixo, à esquerda, à direita, entre, na frente e atrás.",
+          "Veja como se resolve. 3 na frente, Beto e 3 atrás."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 4,
+            "feedback": "Contou o Beto junto com as de trás."
+          }
+        ]
+      },
+      {
+        "id": "formas-e-posicoes-3-6",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:posicao",
+        "prompt": "O gato está debaixo da mesa. A bola está em cima da mesa. Então:",
+        "explanation": "A mesa fica entre eles.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para dizer onde uma coisa está, usamos palavras como em cima, embaixo, à esquerda, à direita, entre, na frente e atrás.",
+          "Veja como se resolve. A mesa fica entre eles."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": [
+          "A bola está acima do gato",
+          "Os dois estão no mesmo lugar",
+          "O gato está acima da bola"
+        ],
+        "answer": "A bola está acima do gato",
+        "misconceptions": {
+          "O gato está acima da bola": "O gato está embaixo. A mesa fica entre eles.",
+          "Os dois estão no mesmo lugar": "Um está em cima e o outro embaixo. A mesa fica entre eles."
+        }
+      },
+      {
+        "id": "formas-e-posicoes-3-7",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:posicao",
+        "prompt": "Num prédio, os andares vão do 1º ao 8º. Rita mora no 5º. Quantos andares há acima do dela?",
+        "explanation": "6º, 7º e 8º.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para dizer onde uma coisa está, usamos palavras como em cima, embaixo, à esquerda, à direita, entre, na frente e atrás.",
+          "Veja como se resolve. 6º, 7º e 8º."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 4,
+            "feedback": "Contou o andar da Rita junto; acima dela ficam o 6º, o 7º e o 8º."
+          }
+        ]
+      },
+      {
+        "id": "formas-e-posicoes-3-8",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:posicao",
+        "prompt": "Ana está atrás de Bia, e Bia está atrás de Caio. Quem está na frente de todos?",
+        "explanation": "Caio, depois Bia, depois Ana.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para dizer onde uma coisa está, usamos palavras como em cima, embaixo, à esquerda, à direita, entre, na frente e atrás.",
+          "Veja como se resolve. Caio, depois Bia, depois Ana."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["Caio", "Bia", "Ana"],
+        "answer": "Caio",
+        "misconceptions": {
+          "Ana": "Ana está atrás de todos. Caio, depois Bia, depois Ana.",
+          "Bia": "Bia está no meio. Caio, depois Bia, depois Ana."
+        }
+      },
+      {
+        "id": "formas-e-posicoes-3-9",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:metodo-organizado",
+        "prompt": "Coloque em ordem os passos para achar um brinquedo escondido com pistas de posição.",
+        "explanation": "Cada pista ajuda a achar o lugar; no fim, conferir mostra que nenhuma pista ficou de fora.",
+        "hints": [
+          "O que você faz primeiro?",
+          "O primeiro passo é ler a primeira pista.",
+          "A ordem completa é: ler a primeira pista, depois achar o lugar que a primeira pista indica, depois ler a próxima pista e ajustar o lugar, depois conferir se o lugar achado combina com todas as pistas."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "represent",
+            "label": "Achar o lugar que a primeira pista indica"
+          },
+          {
+            "id": "solve",
+            "label": "Ler a próxima pista e ajustar o lugar"
+          },
+          {
+            "id": "verify",
+            "label": "Conferir se o lugar achado combina com todas as pistas"
+          },
+          {
+            "id": "understand",
+            "label": "Ler a primeira pista"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "formas-e-posicoes-3-10",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:argumentacao-1",
+        "prompt": "Explique por que, de frente para um amigo, o braço direito dele fica do seu lado esquerdo.",
+        "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta.",
+        "hints": [
+          "Comece dizendo qual ideia você usou.",
+          "Mostre um exemplo ou uma conta que ajude a entender.",
+          "Termine respondendo à pergunta."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua explicação. Se quiser, fale e um adulto escreve para você.",
+          "minLength": 12,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa bem a ideia da missão: posição e ponto de vista.",
+          "Mostra um exemplo ou uma conta.",
+          "Termina respondendo à pergunta."
+        ],
+        "sampleResponse": "Quando fico de frente para o meu amigo, ele está virado para o lado contrário do meu. Por isso o lado direito dele fica do meu lado esquerdo."
+      }
+    ]
+  },
+  {
+    "id": "formas-e-posicoes-4",
+    "version": 1,
+    "title": "Caminhos na malha",
+    "skillId": "formas-e-posicoes",
+    "objective": "Seguir e dar instruções de caminho com passos para cima, baixo, esquerda e direita.",
+    "introduction": "Numa malha de quadradinhos, um caminho é uma lista de passos: 2 para a direita, 1 para cima. Conte os passos com o dedo para não se perder.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["formas-e-posicoes-3"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "formas-e-posicoes-4-1",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:caminho",
+        "prompt": "Um robô anda 2 passos para a direita e depois 2 para a esquerda. Onde ele para?",
+        "explanation": "Os passos para a esquerda desfazem os da direita.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Numa malha de quadradinhos, um caminho é uma lista de passos: 2 para a direita, 1 para cima.",
+          "Veja como se resolve. Os passos para a esquerda desfazem os da direita."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["4 passos à esquerda", "2 passos à direita", "No mesmo lugar onde começou"],
+        "answer": "No mesmo lugar onde começou",
+        "misconceptions": {
+          "2 passos à direita": "Ele voltou os 2 passos. Os passos para a esquerda desfazem os da direita.",
+          "4 passos à esquerda": "Ele andou só 2 para a esquerda. Os passos para a esquerda desfazem os da direita."
+        }
+      },
+      {
+        "id": "formas-e-posicoes-4-2",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:caminho",
+        "prompt": "Um coelho anda 3 casas para cima e depois 2 casas para cima. Quantas casas para cima ele andou ao todo?",
+        "explanation": "3 + 2 = 5.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Numa malha de quadradinhos, um caminho é uma lista de passos: 2 para a direita, 1 para cima.",
+          "Veja como se resolve. 3 + 2 = 5."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 5,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 1,
+            "feedback": "Os dois caminhos são para cima; somam."
+          }
+        ]
+      },
+      {
+        "id": "formas-e-posicoes-4-3",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:caminho",
+        "prompt": "Para ir de uma casa até a casa que fica 3 à direita e 1 acima, o caminho é:",
+        "explanation": "Direita 3, cima 1.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Numa malha de quadradinhos, um caminho é uma lista de passos: 2 para a direita, 1 para cima.",
+          "Veja como se resolve. Direita 3, cima 1."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": [
+          "3 passos para a esquerda e 1 para cima",
+          "1 passo para a direita e 3 para cima",
+          "3 passos para a direita e 1 para cima"
+        ],
+        "answer": "3 passos para a direita e 1 para cima",
+        "misconceptions": {
+          "1 passo para a direita e 3 para cima": "Trocou as quantidades. Direita 3, cima 1.",
+          "3 passos para a esquerda e 1 para cima": "O destino está à direita, não à esquerda. Direita 3, cima 1."
+        }
+      },
+      {
+        "id": "formas-e-posicoes-4-4",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:caminho",
+        "prompt": "Uma formiga anda 4 casas para a direita, depois 1 para a esquerda. A quantas casas à direita do começo ela está?",
+        "explanation": "4 − 1 = 3.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Numa malha de quadradinhos, um caminho é uma lista de passos: 2 para a direita, 1 para cima.",
+          "Veja como se resolve. 4 − 1 = 3."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 5,
+            "feedback": "Andar para a esquerda volta; é conta de menos."
+          }
+        ]
+      },
+      {
+        "id": "formas-e-posicoes-4-5",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:caminho",
+        "prompt": "Uma malha tem 3 linhas e 3 colunas de quadradinhos. Quantos quadradinhos ela tem?",
+        "explanation": "3 linhas de 3: 9.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Numa malha de quadradinhos, um caminho é uma lista de passos: 2 para a direita, 1 para cima.",
+          "Veja como se resolve. 3 linhas de 3: 9."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["3", "9", "6"],
+        "answer": "9",
+        "misconceptions": {
+          "3": "3 é só uma linha. 3 linhas de 3: 9.",
+          "6": "Somou 3 com 3; cada linha tem 3 quadradinhos. 3 linhas de 3: 9."
+        }
+      },
+      {
+        "id": "formas-e-posicoes-4-6",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:caminho",
+        "prompt": "Uma formiga anda pelas linhas de uma malha de 2 por 2 quadradinhos, do canto de baixo à esquerda até o canto de cima à direita. Cada passo é um lado de quadradinho, e ela só vai para a direita ou para cima. Quantos passos ela dá?",
+        "explanation": "2 passos para a direita e 2 para cima.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Numa malha de quadradinhos, um caminho é uma lista de passos: 2 para a direita, 1 para cima.",
+          "Veja como se resolve. 2 passos para a direita e 2 para cima."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 4,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 2,
+            "feedback": "É preciso andar 2 para a direita e também 2 para cima."
+          }
+        ]
+      },
+      {
+        "id": "formas-e-posicoes-4-7",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:caminho",
+        "prompt": "Duas formigas saem do mesmo lugar. Uma anda 1 para cima e 2 para a direita. A outra anda 2 para a direita e 1 para cima. Onde elas param?",
+        "explanation": "São os mesmos passos, em outra ordem.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Numa malha de quadradinhos, um caminho é uma lista de passos: 2 para a direita, 1 para cima.",
+          "Veja como se resolve. São os mesmos passos, em outra ordem."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["No mesmo lugar", "Longe uma da outra", "Uma do lado da outra"],
+        "answer": "No mesmo lugar",
+        "misconceptions": {
+          "Uma do lado da outra": "Os passos são iguais. São os mesmos passos, em outra ordem.",
+          "Longe uma da outra": "Nenhuma andou mais que a outra. São os mesmos passos, em outra ordem."
+        }
+      },
+      {
+        "id": "formas-e-posicoes-4-8",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:caminho",
+        "prompt": "Para explicar um caminho a um amigo, o mais importante é dizer:",
+        "explanation": "Quantidade e direção formam o caminho.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Numa malha de quadradinhos, um caminho é uma lista de passos: 2 para a direita, 1 para cima.",
+          "Veja como se resolve. Quantidade e direção formam o caminho."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": [
+          "Só o lugar de chegada",
+          "Só para que lado ir",
+          "Quantos passos dar e para que lado"
+        ],
+        "answer": "Quantos passos dar e para que lado",
+        "misconceptions": {
+          "Só o lugar de chegada": "Sem os passos e os lados, o amigo não sabe como chegar. Quantidade e direção formam o caminho.",
+          "Só para que lado ir": "Sem quantos passos, o amigo não sabe onde parar. Quantidade e direção formam o caminho."
+        }
+      },
+      {
+        "id": "formas-e-posicoes-4-9",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:verificacao-de-solucao",
+        "prompt": "Na missão “Caminhos na malha”, você resolveu uma atividade. Coloque em ordem os passos para conferir a resposta.",
+        "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A conferência termina olhando a resposta de novo.",
+          "A ordem completa é: ler de novo a pergunta, depois olhar o desenho ou a conta que fiz, depois fazer a conta de novo, com calma, depois ver se a resposta combina com a história."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "solve",
+            "label": "Fazer a conta de novo, com calma"
+          },
+          {
+            "id": "verify",
+            "label": "Ver se a resposta combina com a história"
+          },
+          {
+            "id": "understand",
+            "label": "Ler de novo a pergunta"
+          },
+          {
+            "id": "represent",
+            "label": "Olhar o desenho ou a conta que fiz"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "formas-e-posicoes-4-10",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:argumentacao-2",
+        "prompt": "Explique por que duas formigas que dão os mesmos passos, em ordens diferentes, param no mesmo lugar.",
+        "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta.",
+        "hints": [
+          "Comece dizendo qual ideia você usou.",
+          "Mostre um exemplo ou uma conta que ajude a entender.",
+          "Termine respondendo à pergunta."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua explicação. Se quiser, fale e um adulto escreve para você.",
+          "minLength": 12,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa bem a ideia da missão: posição e ponto de vista.",
+          "Mostra um exemplo ou uma conta.",
+          "Termina respondendo à pergunta."
+        ],
+        "sampleResponse": "Uma formiga anda 1 para cima e 2 para a direita; a outra anda 2 para a direita e 1 para cima. As duas andaram, no total, 2 para a direita e 1 para cima. A ordem muda o caminho, mas não o lugar de chegada."
+      }
+    ]
+  },
+  {
+    "id": "formas-e-posicoes-5",
+    "version": 2,
+    "title": "Montar e ver",
+    "skillId": "formas-e-posicoes",
+    "objective": "Montar figuras com peças e imaginar o que aparece de cada lado.",
+    "introduction": "Com peças podemos montar figuras novas. Dois triângulos iguais, como os de um quadrado cortado de um canto ao outro, formam um quadrado; quatro quadradinhos formam um quadrado maior. Olhando de cima ou de lado, as coisas parecem diferentes.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "challenge",
+    "prerequisites": ["formas-e-posicoes-4"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "formas-e-posicoes-5-1",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:montar",
+        "prompt": "Quantos quadradinhos iguais formam um quadrado de 2 quadradinhos de lado?",
+        "explanation": "2 fileiras de 2: 4.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Com peças podemos montar figuras novas.",
+          "Veja como se resolve. 2 fileiras de 2: 4."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 4,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 2,
+            "feedback": "2 é o lado; o quadrado tem 2 fileiras de 2."
+          }
+        ]
+      },
+      {
+        "id": "formas-e-posicoes-5-2",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:montar",
+        "prompt": "Dois triângulos iguais, juntos pelo lado maior, podem formar:",
+        "explanation": "Cortar um quadrado de um canto ao outro dá dois triângulos iguais; juntos de novo, formam o quadrado.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Com peças podemos montar figuras novas.",
+          "Veja como se resolve. Cortar um quadrado de um canto ao outro dá dois triângulos iguais; juntos de novo, formam o quadrado."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["Um triângulo maior", "Um círculo", "Um quadrado"],
+        "answer": "Um quadrado",
+        "misconceptions": {
+          "Um triângulo maior": "Juntando pelo lado maior aparecem 4 cantos, não 3. Cortar um quadrado de um canto ao outro dá dois triângulos iguais; juntos de novo, formam o quadrado.",
+          "Um círculo": "Triângulos têm lados retos; não formam figuras redondas. Cortar um quadrado de um canto ao outro dá dois triângulos iguais; juntos de novo, formam o quadrado."
+        }
+      },
+      {
+        "id": "formas-e-posicoes-5-3",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:montar",
+        "prompt": "Uma torre tem 4 cubos empilhados. Olhando de cima, quantos quadrados você vê?",
+        "explanation": "De cima só aparece o cubo do topo.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Com peças podemos montar figuras novas.",
+          "Veja como se resolve. De cima só aparece o cubo do topo."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 1,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 4,
+            "feedback": "4 quadrados aparecem de frente, não de cima."
+          }
+        ]
+      },
+      {
+        "id": "formas-e-posicoes-5-4",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:montar",
+        "prompt": "Um copo, olhado bem de cima, parece:",
+        "explanation": "A boca do copo é redonda.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Com peças podemos montar figuras novas.",
+          "Veja como se resolve. A boca do copo é redonda."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["Um triângulo", "Um quadrado", "Um círculo"],
+        "answer": "Um círculo",
+        "misconceptions": {
+          "Um quadrado": "O copo não tem cantos. A boca do copo é redonda.",
+          "Um triângulo": "O copo não tem lados retos. A boca do copo é redonda."
+        }
+      },
+      {
+        "id": "formas-e-posicoes-5-5",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:montar",
+        "prompt": "Com 6 palitos iguais, quantos triângulos separados dá para fazer?",
+        "explanation": "Cada triângulo usa 3 palitos: 6 ÷ 3 = 2.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Com peças podemos montar figuras novas.",
+          "Veja como se resolve. Cada triângulo usa 3 palitos: 6 ÷ 3 = 2."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 2,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 3,
+            "feedback": "3 é quantos palitos cada triângulo usa."
+          }
+        ]
+      },
+      {
+        "id": "formas-e-posicoes-5-6",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:montar",
+        "prompt": "Três cubos estão lado a lado, da esquerda para a direita. Olhando de frente, você vê:",
+        "explanation": "Cada cubo mostra uma face quadrada.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Com peças podemos montar figuras novas.",
+          "Veja como se resolve. Cada cubo mostra uma face quadrada."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["1 quadrado", "3 círculos", "3 quadrados lado a lado"],
+        "answer": "3 quadrados lado a lado",
+        "misconceptions": {
+          "1 quadrado": "De frente aparecem os três. Cada cubo mostra uma face quadrada.",
+          "3 círculos": "Cubos não têm faces redondas. Cada cubo mostra uma face quadrada."
+        }
+      },
+      {
+        "id": "formas-e-posicoes-5-7",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:montar",
+        "prompt": "Com 8 palitos iguais, quantos quadrados separados dá para fazer?",
+        "explanation": "Cada quadrado usa 4 palitos: 8 ÷ 4 = 2.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Com peças podemos montar figuras novas.",
+          "Veja como se resolve. Cada quadrado usa 4 palitos: 8 ÷ 4 = 2."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 2,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 4,
+            "feedback": "4 é quantos palitos cada quadrado usa."
+          }
+        ]
+      },
+      {
+        "id": "formas-e-posicoes-5-8",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:montar",
+        "prompt": "Dobrei uma folha ao meio e fiz um furo pequeno, longe da dobra e das bordas, que atravessa as duas partes. Quando abro a folha, quantos furos separados aparecem?",
+        "explanation": "O furo passou pelas duas partes da folha.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Com peças podemos montar figuras novas.",
+          "Veja como se resolve. O furo passou pelas duas partes da folha."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["4", "1", "2"],
+        "answer": "2",
+        "misconceptions": {
+          "1": "As duas partes foram furadas. O furo passou pelas duas partes da folha.",
+          "4": "4 seria com duas dobras. O furo passou pelas duas partes da folha."
+        }
+      },
+      {
+        "id": "formas-e-posicoes-5-9",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:comparacao-de-metodos",
+        "prompt": "Na missão “Montar e ver”, coloque em ordem os passos para resolver uma atividade de dois jeitos e comparar.",
+        "explanation": "Resolver de dois jeitos e comparar ajuda a ter certeza da resposta.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A escolha vem só depois de comparar.",
+          "A ordem completa é: pensar em dois jeitos de resolver, depois resolver dos dois jeitos, depois comparar as duas respostas, depois escolher a resposta e explicar por quê."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "verify",
+            "label": "Escolher a resposta e explicar por quê"
+          },
+          {
+            "id": "understand",
+            "label": "Pensar em dois jeitos de resolver"
+          },
+          {
+            "id": "represent",
+            "label": "Resolver dos dois jeitos"
+          },
+          {
+            "id": "solve",
+            "label": "Comparar as duas respostas"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "formas-e-posicoes-5-10",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:argumentacao-3",
+        "prompt": "Explique por que, olhando uma torre de cubos de cima, só aparece um quadrado.",
+        "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta.",
+        "hints": [
+          "Comece dizendo qual ideia você usou.",
+          "Mostre um exemplo ou uma conta que ajude a entender.",
+          "Termine respondendo à pergunta."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua explicação. Se quiser, fale e um adulto escreve para você.",
+          "minLength": 12,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa bem a ideia da missão: posição e ponto de vista.",
+          "Mostra um exemplo ou uma conta.",
+          "Termina respondendo à pergunta."
+        ],
+        "sampleResponse": "De cima eu só vejo o topo do cubo que está em cima de todos. Os outros cubos ficam escondidos embaixo dele. Por isso aparece só um quadrado."
+      }
+    ]
+  },
+  {
+    "id": "formas-e-posicoes-recuperacao-1",
+    "version": 1,
+    "title": "Formas e posições: novo encontro 1",
+    "skillId": "formas-e-posicoes",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "formas-e-posicoes-recuperacao-1-1",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:figuras",
+        "prompt": "Um desenho tem dois triângulos separados. Quantos lados eles têm juntos?",
+        "explanation": "Cada triângulo tem 3 lados: 3 + 3 = 6.",
+        "hints": [
+          "Conte os lados retos da figura.",
+          "Triângulos têm três lados e quadriláteros têm quatro.",
+          "Cada triângulo tem 3 lados: 3 + 3 = 6."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "formas-e-posicoes-recuperacao-1-2",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:posicao",
+        "prompt": "Da esquerda para a direita estão uma bola, um livro e um copo. O que está imediatamente à direita do livro?",
+        "explanation": "Na ordem dada, o copo vem logo depois do livro.",
+        "hints": [
+          "Use a mesma direção de leitura indicada na pergunta.",
+          "Localize o vizinho imediato, sem pular objetos.",
+          "Na ordem dada, o copo vem logo depois do livro."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["Bola", "Copo", "Livro"],
+        "answer": "Copo",
+        "misconceptions": {
+          "Bola": "Esta alternativa não corresponde às condições da pergunta. Na ordem dada, o copo vem logo depois do livro.",
+          "Livro": "Confira esta alternativa usando a relação pedida. Na ordem dada, o copo vem logo depois do livro."
+        }
+      },
+      {
+        "id": "formas-e-posicoes-recuperacao-1-3",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:solidos",
+        "prompt": "Qual objeto tem forma mais parecida com uma esfera?",
+        "explanation": "A bola tem superfície arredondada em todas as direções.",
+        "hints": [
+          "Pense se a superfície é plana ou curva.",
+          "Uma bola tem superfície curva; uma caixa tem faces planas.",
+          "A bola tem superfície arredondada em todas as direções."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["Dado comum", "Caixa de sapatos", "Bola de futebol"],
+        "answer": "Bola de futebol",
+        "misconceptions": {
+          "Caixa de sapatos": "Esta alternativa não corresponde às condições da pergunta. A bola tem superfície arredondada em todas as direções.",
+          "Dado comum": "Confira esta alternativa usando a relação pedida. A bola tem superfície arredondada em todas as direções."
+        }
+      }
+    ]
+  },
+  {
+    "id": "formas-e-posicoes-recuperacao-2",
+    "version": 1,
+    "title": "Formas e posições: novo encontro 2",
+    "skillId": "formas-e-posicoes",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "formas-e-posicoes-recuperacao-2-1",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:figuras",
+        "prompt": "Um quadrado e um retângulo estão separados. Quantos lados têm juntos?",
+        "explanation": "São 4 lados em cada figura: 8 ao todo.",
+        "hints": [
+          "Conte os lados retos da figura.",
+          "Triângulos têm três lados e quadriláteros têm quatro.",
+          "São 4 lados em cada figura: 8 ao todo."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 8,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "formas-e-posicoes-recuperacao-2-2",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:posicao",
+        "prompt": "Numa fila, da frente para trás, estão Eva, Ivo e Léo. Quem está entre Eva e Léo?",
+        "explanation": "Ivo ocupa a posição do meio.",
+        "hints": [
+          "Use a mesma direção de leitura indicada na pergunta.",
+          "Localize o vizinho imediato, sem pular objetos.",
+          "Ivo ocupa a posição do meio."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["Ivo", "Léo", "Eva"],
+        "answer": "Ivo",
+        "misconceptions": {
+          "Eva": "Esta alternativa não corresponde às condições da pergunta. Ivo ocupa a posição do meio.",
+          "Léo": "Confira esta alternativa usando a relação pedida. Ivo ocupa a posição do meio."
+        }
+      },
+      {
+        "id": "formas-e-posicoes-recuperacao-2-3",
+        "skillId": "formas-e-posicoes",
+        "familyId": "formas-e-posicoes:learn:solidos",
+        "prompt": "Um dado comum tem forma de cubo. Quantas faces planas ele tem?",
+        "explanation": "O cubo tem 6 faces quadradas.",
+        "hints": [
+          "Pense se a superfície é plana ou curva.",
+          "Uma bola tem superfície curva; uma caixa tem faces planas.",
+          "O cubo tem 6 faces quadradas."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  }
+]

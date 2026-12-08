@@ -1,4 +1,9 @@
+import { evaluateActivityLab } from '../activity-labs/evaluate'
+import { isActivityLabAnswered } from '../activity-labs/schemas'
+import { evaluateActivityPieces } from '../activity-pieces/evaluate'
+import { isActivityPiecesAnswered } from '../activity-pieces/schemas'
 import { shortestActivityGridPath, traceActivityGridPath } from './grid'
+import { readActivityNumericAnswer } from './numeric'
 import { activityPatternTerm } from './pattern'
 import {
   type ActivityInteractionDefinition,
@@ -10,7 +15,8 @@ import {
 
 /**
  * O chamador fornece a definição da revisão FIXADA no servidor, nunca a recebida da criança.
- * Conferir uma tarefa não diagnostica domínio geral. Texto de reflexão é tratado fora deste motor.
+ * Conferir uma tarefa não diagnostica domínio geral. Justificativas são registradas,
+ * sem classificar o texto como correto nem usá-lo como comprovação automática de domínio.
  */
 export function evaluateActivityInteraction(
   input: ActivityInteractionDefinition,
@@ -28,6 +34,76 @@ export function evaluateActivityInteraction(
       feedback,
       summary: summary.slice(0, 1_200),
     })
+
+  if (definition.kind === 'lab' && state.kind === 'lab')
+    return ActivityInteractionEvaluationSchema.parse(
+      evaluateActivityLab(definition.config, definition.solution, state),
+    )
+  if (definition.kind === 'pieces' && state.kind === 'pieces')
+    return ActivityInteractionEvaluationSchema.parse(
+      evaluateActivityPieces(definition.config, definition.solution, state),
+    )
+
+  if (definition.kind === 'choice' && state.kind === 'choice') {
+    if (state.choiceId === null)
+      return result(false, 'Escolha uma alternativa antes de conferir.', 'Ainda sem alternativa.')
+    const choice = definition.config.choices.find((entry) => entry.id === state.choiceId)
+    if (!choice) throw new Error('A alternativa não pertence à atividade fixada.')
+    const passed = state.choiceId === definition.solution.answerId
+    return result(
+      passed,
+      passed
+        ? definition.solution.explanation
+        : (definition.solution.feedbackByChoiceId[state.choiceId] ??
+            definition.solution.explanation),
+      `Alternativa registrada: ${choice.label}`,
+    )
+  }
+
+  if (definition.kind === 'numeric' && state.kind === 'numeric') {
+    const summary = state.answer.trim()
+      ? `Resposta registrada: ${state.answer.trim()}.`
+      : 'Ainda sem resposta numérica.'
+    const reading = readActivityNumericAnswer(definition.config, definition.solution, state.answer)
+    if (!reading.valid) return result(false, reading.message, summary)
+    const matches = (value: number) =>
+      Math.abs(value - definition.solution.value) <= definition.solution.tolerance
+    if (reading.readings.some((entry) => matches(entry.value)))
+      return result(true, definition.solution.explanation, summary)
+    const misread = definition.solution.misreads.find((candidate) =>
+      reading.readings.some(
+        (entry) => Math.abs(entry.value - candidate.value) <= definition.solution.tolerance,
+      ),
+    )
+    if (misread) return result(false, misread.feedback, summary)
+    const first = reading.readings[0]
+    if (!first) throw new Error('Não foi possível ler a resposta numérica.')
+    return result(
+      false,
+      `Seu valor ficou ${first.value > definition.solution.value ? 'acima' : 'abaixo'} do esperado. Confira as etapas do cálculo e tente novamente.`,
+      summary,
+    )
+  }
+
+  if (definition.kind === 'justification' && state.kind === 'justification') {
+    if (!state.answer.trim())
+      return result(
+        false,
+        'Conte como você pensou antes de registrar sua resposta.',
+        'Ainda sem justificativa.',
+      )
+    return ActivityInteractionEvaluationSchema.parse({
+      result: 'recorded',
+      feedback: definition.solution.explanation,
+      summary: 'Justificativa registrada para reflexão e conversa.',
+      review: {
+        ...(definition.solution.sampleResponse
+          ? { sampleResponse: definition.solution.sampleResponse }
+          : {}),
+        rubric: definition.solution.rubric,
+      },
+    })
+  }
 
   if (definition.kind === 'ordering' && state.kind === 'ordering') {
     const label = (id: string) =>
@@ -124,6 +200,42 @@ export function evaluateActivityInteraction(
     )
   }
   throw new Error('A resposta não corresponde à atividade fixada.')
+}
+
+/**
+ * Distingue uma resposta enviada de um rascunho vazio. Uma resposta incorreta
+ * pode estar completa; justificativas não ganham um mínimo artificial de caracteres.
+ * A definição vem da revisão fixada no servidor, assim como no avaliador.
+ */
+export function isActivityInteractionAnswered(
+  input: ActivityInteractionDefinition,
+  rawState: unknown,
+): boolean {
+  const definition = ActivityInteractionDefinitionSchema.parse(input)
+  let state: ReturnType<typeof parseActivityInteractionState>
+  try {
+    state = parseActivityInteractionState(definition, rawState)
+  } catch {
+    return false
+  }
+  if (definition.kind === 'lab' && state.kind === 'lab')
+    return isActivityLabAnswered(definition.config, state)
+  if (definition.kind === 'pieces' && state.kind === 'pieces')
+    return isActivityPiecesAnswered(definition.config, state)
+  if (definition.kind === 'ordering' && state.kind === 'ordering')
+    return state.order.length === definition.config.steps.length
+  if (definition.kind === 'grid_path' && state.kind === 'grid_path')
+    return state.commands.length > 0
+  if (definition.kind === 'pattern' && state.kind === 'pattern')
+    return definition.config.answerKind === 'integer'
+      ? /^-?\d{1,7}$/.test(state.answer.trim())
+      : state.answer !== ''
+  if (definition.kind === 'choice' && state.kind === 'choice') return state.choiceId !== null
+  if (definition.kind === 'numeric' && state.kind === 'numeric')
+    return readActivityNumericAnswer(definition.config, definition.solution, state.answer).valid
+  if (definition.kind === 'justification' && state.kind === 'justification')
+    return state.answer.trim().length > 0
+  return false
 }
 
 export { activityPatternTerm } from './pattern'

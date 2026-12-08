@@ -1,5 +1,6 @@
 # CI do monorepo: roda em TODO PR para a main (check obrigatório no ruleset
-# `protege-main`) e em push na staging (canário — quebra aparece antes do PR).
+# `protege-main`), em push na staging e na branch da expansão do acervo (Core
+# alcança mais de dez pacotes e exige a bateria completa antes da integração).
 # O passo global roda sem a variável dos bancos descartáveis, então os tests/db
 # usam passos explícitos no Postgres dedicado para provar invariantes críticas.
 # O Studio executa a suíte Chromium completa em três shards contra build de
@@ -18,7 +19,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [staging]
+    branches: [staging, qa/bibliotecas-acervo-missao-saber]
   workflow_dispatch:
     inputs:
       services:
@@ -1105,9 +1106,9 @@ jobs:
   virada-browser:
     name: virada-browser
     runs-on: ubuntu-24.04
-    # Virada, lote V6: as provas de navegador da porta dos clientes (Kids e Família), num job
-    # próprio para não apertar o limite do community-kids-e2e. Dois builds de fixture e duas
-    # páginas; a pausa espera 1 s nos dublês.
+    # Virada, lote V6, e laboratórios: provas da porta dos clientes (Kids e Família) e das
+    # 19 famílias de ferramentas, com fontes Kids, três larguras e controles reais. Job
+    # próprio para não apertar o limite do community-kids-e2e; reutiliza o mesmo Chromium.
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
@@ -1131,6 +1132,19 @@ jobs:
         run: |
           node packages/community-kids/tests/virada-v6-aula-browser.mjs
           node packages/familia/tests/virada-v6-aula-browser.mjs
+
+      - name: Laboratórios, famílias básicas e avançadas no navegador Kids
+        run: node packages/member-shell/tests/activity-labs-browser.mjs
+
+      - name: Capturas de falha dos laboratórios
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: laboratorios-browser-falha-${{ github.sha }}
+          path: .cache/fase1-familias/laboratorios/
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 7
 
   community-kids-e2e:
     name: community-kids-e2e

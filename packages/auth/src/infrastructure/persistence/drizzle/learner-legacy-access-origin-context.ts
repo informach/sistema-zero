@@ -4,14 +4,20 @@ import type { Database } from './db'
 import { readLearnerCreationIntent, readLearnerFamilyOrigin } from './learner-legacy-origin-facts'
 import { readLearnerStorageProvenance } from './learner-storage-provenance'
 import { readCurrentStudentSession, readCurrentStudyAuthorization } from './study-session-state'
+import { readSupportStudyScope, type SupportSessionValidator } from './support-study-scope'
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
-/** Common factual reads only. The owning producer retains its original window and response contract. */
+/**
+ * Common factual reads only. The owning producer retains its original window and response contract.
+ * Suporte na área da criança (08/12/2026): sem a sessão de estudo, a sessão `kids.support` (só
+ * leitura) pela mesma régua do armazenamento (`readSupportStudyScope`). Sem o validador, recusa.
+ */
 export async function readLearnerLegacyOriginContext(
   tx: Tx,
   actor: LearnerStorageScopeRequest,
   at: Date,
   beforeRead: (validUntil?: Date) => Promise<void>,
+  support?: SupportSessionValidator,
 ) {
   await beforeRead()
   const session = await readCurrentStudentSession(tx, actor.userId, actor.sessionId, at)
@@ -24,7 +30,7 @@ export async function readLearnerLegacyOriginContext(
         at,
         beforeRead,
       )
-    : null
+    : await readSupportStudyScope(tx, support, actor, at)
   if (!scope) return null
   const intent = await readLearnerCreationIntent(tx, actor.profileId, () =>
     beforeRead(scope.validUntil),

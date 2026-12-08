@@ -1,0 +1,1389 @@
+[
+  {
+    "id": "sequencias-iniciais-1",
+    "version": 1,
+    "title": "O que se repete",
+    "skillId": "sequencias-iniciais",
+    "objective": "Descobrir o pedaço que se repete num padrão de cores ou formas e continuar.",
+    "introduction": "Num padrão, um pedaço se repete sempre igual: bola, quadrado, bola, quadrado. Descobrir esse pedaço ajuda a saber o que vem depois.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": [],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "sequencias-iniciais-1-1",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:repeticao",
+        "prompt": "O padrão é: vermelho, azul, vermelho, azul, vermelho, ... Qual cor vem depois?",
+        "explanation": "O pedaço que se repete é vermelho, azul.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Num padrão, um pedaço se repete sempre igual: bola, quadrado, bola, quadrado.",
+          "Veja como se resolve. O pedaço que se repete é vermelho, azul."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["Verde", "Vermelho", "Azul"],
+        "answer": "Azul",
+        "misconceptions": {
+          "Vermelho": "Depois do vermelho vem o azul. O pedaço que se repete é vermelho, azul.",
+          "Verde": "Verde não aparece no padrão. O pedaço que se repete é vermelho, azul."
+        }
+      },
+      {
+        "id": "sequencias-iniciais-1-2",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:repeticao",
+        "prompt": "O padrão é: estrela, lua, lua, estrela, lua, lua, ... Quantas figuras tem o pedaço que se repete?",
+        "explanation": "Estrela, lua, lua: 3 figuras.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Num padrão, um pedaço se repete sempre igual: bola, quadrado, bola, quadrado.",
+          "Veja como se resolve. Estrela, lua, lua: 3 figuras."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 2,
+            "feedback": "2 são os tipos de figura; o pedaço tem 3 figuras: estrela, lua, lua."
+          }
+        ]
+      },
+      {
+        "id": "sequencias-iniciais-1-3",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:repeticao",
+        "prompt": "O padrão é: bola, bola, quadrado, bola, bola, quadrado, ... Qual figura vem depois do segundo quadrado?",
+        "explanation": "Depois do quadrado o pedaço recomeça com bola.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Num padrão, um pedaço se repete sempre igual: bola, quadrado, bola, quadrado.",
+          "Veja como se resolve. Depois do quadrado o pedaço recomeça com bola."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["Quadrado", "Triângulo", "Bola"],
+        "answer": "Bola",
+        "misconceptions": {
+          "Quadrado": "Não há dois quadrados seguidos. Depois do quadrado o pedaço recomeça com bola.",
+          "Triângulo": "Triângulo não faz parte do padrão. Depois do quadrado o pedaço recomeça com bola."
+        }
+      },
+      {
+        "id": "sequencias-iniciais-1-4",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:repeticao",
+        "prompt": "Num colar o padrão é: branca, preta, branca, preta. Se o colar tem 10 contas, quantas são pretas?",
+        "explanation": "Metade das 10: 5 pretas.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Num padrão, um pedaço se repete sempre igual: bola, quadrado, bola, quadrado.",
+          "Veja como se resolve. Metade das 10: 5 pretas."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 5,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 10,
+            "feedback": "10 são todas as contas; metade é preta."
+          }
+        ]
+      },
+      {
+        "id": "sequencias-iniciais-1-5",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:repeticao",
+        "prompt": "Qual destas sequências tem um padrão que se repete?",
+        "explanation": "Sol, chuva se repete sempre.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Num padrão, um pedaço se repete sempre igual: bola, quadrado, bola, quadrado.",
+          "Veja como se resolve. Sol, chuva se repete sempre."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": [
+          "sol, sol, chuva, sol, chuva, chuva",
+          "sol, chuva, sol, chuva, sol, chuva",
+          "sol, sol, sol, chuva"
+        ],
+        "answer": "sol, chuva, sol, chuva, sol, chuva",
+        "misconceptions": {
+          "sol, sol, chuva, sol, chuva, chuva": "Não há um pedaço que se repete igual. Sol, chuva se repete sempre.",
+          "sol, sol, sol, chuva": "Não se repete: acaba sem voltar a começar. Sol, chuva se repete sempre."
+        }
+      },
+      {
+        "id": "sequencias-iniciais-1-6",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:repeticao",
+        "prompt": "O padrão é: A, B, C, A, B, C, ... Qual é a posição da segunda letra C?",
+        "explanation": "A primeira C é a 3ª; a segunda é a 6ª.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Num padrão, um pedaço se repete sempre igual: bola, quadrado, bola, quadrado.",
+          "Veja como se resolve. A primeira C é a 3ª; a segunda é a 6ª."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 3,
+            "feedback": "3 é a posição da primeira C."
+          }
+        ]
+      },
+      {
+        "id": "sequencias-iniciais-1-7",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:repeticao",
+        "prompt": "O padrão é: palma, palma, pé, palma, palma, pé, ... Qual é o 7º movimento?",
+        "explanation": "O pedaço tem 3 movimentos; o 7º recomeça: palma.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Num padrão, um pedaço se repete sempre igual: bola, quadrado, bola, quadrado.",
+          "Veja como se resolve. O pedaço tem 3 movimentos; o 7º recomeça: palma."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["Palma", "Pé", "Pulo"],
+        "answer": "Palma",
+        "misconceptions": {
+          "Pé": "Pé é o 3º, o 6º e o 9º. O pedaço tem 3 movimentos; o 7º recomeça: palma.",
+          "Pulo": "Pulo não faz parte do padrão. O pedaço tem 3 movimentos; o 7º recomeça: palma."
+        }
+      },
+      {
+        "id": "sequencias-iniciais-1-8",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:repeticao",
+        "prompt": "Numa fila de azulejos o padrão é: azul, azul, amarelo. Em 9 azulejos, quantos são amarelos?",
+        "explanation": "Cada grupo de 3 tem 1 amarelo; 9 azulejos têm 3 grupos.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Num padrão, um pedaço se repete sempre igual: bola, quadrado, bola, quadrado.",
+          "Veja como se resolve. Cada grupo de 3 tem 1 amarelo; 9 azulejos têm 3 grupos."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 6,
+            "feedback": "6 são os azuis."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sequencias-iniciais-2",
+    "version": 1,
+    "title": "De 2 em 2, de 5 em 5",
+    "skillId": "sequencias-iniciais",
+    "objective": "Contar pulando de 2, de 5 e de 10 para a frente e para trás.",
+    "introduction": "Contar pulando é mais rápido: de 2 em 2 (2, 4, 6), de 5 em 5 (5, 10, 15), de 10 em 10 (10, 20, 30). Também dá para pular para trás: 20, 18, 16.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["sequencias-iniciais-1"],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "sequencias-iniciais-2-1",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:pulos",
+        "prompt": "Contando de 2 em 2: 2, 4, 6, 8, ... Qual número vem depois do 8?",
+        "explanation": "8 + 2 = 10.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Contar pulando é mais rápido: de 2 em 2 (2, 4, 6), de 5 em 5 (5, 10, 15), de 10 em 10 (10, 20, 30).",
+          "Veja como se resolve. 8 + 2 = 10."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 10,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 9,
+            "feedback": "O pulo é de 2, não de 1."
+          }
+        ]
+      },
+      {
+        "id": "sequencias-iniciais-2-2",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:pulos",
+        "prompt": "Contando de 5 em 5: 5, 10, 15, ... Qual número NÃO aparece?",
+        "explanation": "De 5 em 5 só aparecem números terminados em 0 ou 5.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Contar pulando é mais rápido: de 2 em 2 (2, 4, 6), de 5 em 5 (5, 10, 15), de 10 em 10 (10, 20, 30).",
+          "Veja como se resolve. De 5 em 5 só aparecem números terminados em 0 ou 5."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["20", "25", "22"],
+        "answer": "22",
+        "misconceptions": {
+          "20": "20 aparece: 15, 20. De 5 em 5 só aparecem números terminados em 0 ou 5.",
+          "25": "25 aparece: 20, 25. De 5 em 5 só aparecem números terminados em 0 ou 5."
+        }
+      },
+      {
+        "id": "sequencias-iniciais-2-3",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:pulos",
+        "prompt": "Contando de 10 em 10 a partir do 10, qual é o 5º número?",
+        "explanation": "10, 20, 30, 40, 50.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Contar pulando é mais rápido: de 2 em 2 (2, 4, 6), de 5 em 5 (5, 10, 15), de 10 em 10 (10, 20, 30).",
+          "Veja como se resolve. 10, 20, 30, 40, 50."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 50,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 15,
+            "feedback": "Somou 10 com 5; o 5º número é 50."
+          }
+        ]
+      },
+      {
+        "id": "sequencias-iniciais-2-4",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:pulos",
+        "prompt": "A sequência 30, 25, 20, 15, ... está:",
+        "explanation": "Cada número é 5 a menos.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Contar pulando é mais rápido: de 2 em 2 (2, 4, 6), de 5 em 5 (5, 10, 15), de 10 em 10 (10, 20, 30).",
+          "Veja como se resolve. Cada número é 5 a menos."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["Aumentando de 5 em 5", "Diminuindo de 10 em 10", "Diminuindo de 5 em 5"],
+        "answer": "Diminuindo de 5 em 5",
+        "misconceptions": {
+          "Aumentando de 5 em 5": "Os números estão ficando menores. Cada número é 5 a menos.",
+          "Diminuindo de 10 em 10": "30 para 25 é só 5 a menos. Cada número é 5 a menos."
+        }
+      },
+      {
+        "id": "sequencias-iniciais-2-5",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:pulos",
+        "prompt": "Contando para trás de 2 em 2: 20, 18, 16, ... Qual vem depois do 16?",
+        "explanation": "16 − 2 = 14.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Contar pulando é mais rápido: de 2 em 2 (2, 4, 6), de 5 em 5 (5, 10, 15), de 10 em 10 (10, 20, 30).",
+          "Veja como se resolve. 16 − 2 = 14."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 14,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 18,
+            "feedback": "18 já apareceu; contando para trás, o próximo é menor."
+          }
+        ]
+      },
+      {
+        "id": "sequencias-iniciais-2-6",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:pulos",
+        "prompt": "Para saber quantas meias há em 8 pares, a forma mais rápida é:",
+        "explanation": "Cada par tem 2 meias.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Contar pulando é mais rápido: de 2 em 2 (2, 4, 6), de 5 em 5 (5, 10, 15), de 10 em 10 (10, 20, 30).",
+          "Veja como se resolve. Cada par tem 2 meias."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["Contar de 10 em 10", "Contar de 1 em 1 até 8", "Contar de 2 em 2 até 16"],
+        "answer": "Contar de 2 em 2 até 16",
+        "misconceptions": {
+          "Contar de 1 em 1 até 8": "Contar até 8 conta os pares, não as meias. Cada par tem 2 meias.",
+          "Contar de 10 em 10": "Pular de 10 passa do certo. Cada par tem 2 meias."
+        }
+      },
+      {
+        "id": "sequencias-iniciais-2-7",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:pulos",
+        "prompt": "Rita guarda 5 moedas por dia. Depois de 6 dias, quantas moedas ela guardou?",
+        "explanation": "5, 10, 15, 20, 25, 30.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Contar pulando é mais rápido: de 2 em 2 (2, 4, 6), de 5 em 5 (5, 10, 15), de 10 em 10 (10, 20, 30).",
+          "Veja como se resolve. 5, 10, 15, 20, 25, 30."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 30,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 11,
+            "feedback": "Somou 5 com 6; são 6 dias de 5 moedas."
+          }
+        ]
+      },
+      {
+        "id": "sequencias-iniciais-2-8",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:pulos",
+        "prompt": "Qual número falta: 12, 14, __, 18?",
+        "explanation": "De 2 em 2: 12, 14, 16, 18.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Contar pulando é mais rápido: de 2 em 2 (2, 4, 6), de 5 em 5 (5, 10, 15), de 10 em 10 (10, 20, 30).",
+          "Veja como se resolve. De 2 em 2: 12, 14, 16, 18."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["15", "17", "16"],
+        "answer": "16",
+        "misconceptions": {
+          "15": "15 é ímpar; a sequência é de pares. De 2 em 2: 12, 14, 16, 18.",
+          "17": "17 é ímpar; a sequência é de pares. De 2 em 2: 12, 14, 16, 18."
+        }
+      }
+    ]
+  },
+  {
+    "id": "sequencias-iniciais-3",
+    "version": 1,
+    "title": "Sequências que crescem",
+    "skillId": "sequencias-iniciais",
+    "objective": "Descobrir quanto uma sequência cresce ou diminui e achar o próximo número.",
+    "introduction": "Algumas sequências crescem sempre o mesmo tanto: 3, 6, 9, 12 cresce de 3 em 3. Para descobrir, veja quanto se soma de um número para o outro.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["sequencias-iniciais-2"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "sequencias-iniciais-3-1",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:crescer",
+        "prompt": "A sequência é 3, 6, 9, 12, ... Qual é o próximo número?",
+        "explanation": "Cresce de 3 em 3: 12 + 3 = 15.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Algumas sequências crescem sempre o mesmo tanto: 3, 6, 9, 12 cresce de 3 em 3.",
+          "Veja como se resolve. Cresce de 3 em 3: 12 + 3 = 15."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 15,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 13,
+            "feedback": "O pulo é de 3, não de 1."
+          }
+        ]
+      },
+      {
+        "id": "sequencias-iniciais-3-2",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:crescer",
+        "prompt": "Na sequência 4, 8, 12, 16, cada número é:",
+        "explanation": "8 − 4 = 4, 12 − 8 = 4.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Algumas sequências crescem sempre o mesmo tanto: 3, 6, 9, 12 cresce de 3 em 3.",
+          "Veja como se resolve. 8 − 4 = 4, 12 − 8 = 4."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "choice",
+        "options": [
+          "2 a mais que o anterior",
+          "4 a mais que o anterior",
+          "8 a mais que o anterior"
+        ],
+        "answer": "4 a mais que o anterior",
+        "misconceptions": {
+          "2 a mais que o anterior": "2 a mais daria 4, 6, 8. 8 − 4 = 4, 12 − 8 = 4.",
+          "8 a mais que o anterior": "8 a mais daria 4, 12, 20. 8 − 4 = 4, 12 − 8 = 4."
+        }
+      },
+      {
+        "id": "sequencias-iniciais-3-3",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:crescer",
+        "prompt": "Uma planta tinha 5 folhas e ganha 2 folhas por semana. Quantas folhas terá depois de 3 semanas?",
+        "explanation": "5, 7, 9, 11.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Algumas sequências crescem sempre o mesmo tanto: 3, 6, 9, 12 cresce de 3 em 3.",
+          "Veja como se resolve. 5, 7, 9, 11."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 11,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 7,
+            "feedback": "7 é depois de 1 semana só; são 3 semanas."
+          }
+        ]
+      },
+      {
+        "id": "sequencias-iniciais-3-4",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:crescer",
+        "prompt": "Qual número falta: 10, 20, __, 40, 50?",
+        "explanation": "De 10 em 10.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Algumas sequências crescem sempre o mesmo tanto: 3, 6, 9, 12 cresce de 3 em 3.",
+          "Veja como se resolve. De 10 em 10."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["30", "25", "35"],
+        "answer": "30",
+        "misconceptions": {
+          "25": "25 seria pulo de 5. De 10 em 10.",
+          "35": "35 não está no pulo de 10. De 10 em 10."
+        }
+      },
+      {
+        "id": "sequencias-iniciais-3-5",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:crescer",
+        "prompt": "A sequência é 60, 50, 40, 30, ... Qual é o próximo número?",
+        "explanation": "Diminui de 10 em 10: 30 − 10 = 20.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Algumas sequências crescem sempre o mesmo tanto: 3, 6, 9, 12 cresce de 3 em 3.",
+          "Veja como se resolve. Diminui de 10 em 10: 30 − 10 = 20."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 20,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 40,
+            "feedback": "40 já apareceu; a sequência está diminuindo."
+          }
+        ]
+      },
+      {
+        "id": "sequencias-iniciais-3-6",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:crescer",
+        "prompt": "Uma torre cresce assim: 1 bloco, depois 3, depois 5, depois 7. Quantos blocos ela terá no próximo passo?",
+        "explanation": "Cresce de 2 em 2.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Algumas sequências crescem sempre o mesmo tanto: 3, 6, 9, 12 cresce de 3 em 3.",
+          "Veja como se resolve. Cresce de 2 em 2."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["8", "9", "14"],
+        "answer": "9",
+        "misconceptions": {
+          "8": "8 somaria só 1. Cresce de 2 em 2.",
+          "14": "14 dobraria o 7. Cresce de 2 em 2."
+        }
+      },
+      {
+        "id": "sequencias-iniciais-3-7",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:crescer",
+        "prompt": "Qual número falta: 7, 10, __, 16?",
+        "explanation": "Cresce de 3 em 3: 10 + 3 = 13.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Algumas sequências crescem sempre o mesmo tanto: 3, 6, 9, 12 cresce de 3 em 3.",
+          "Veja como se resolve. Cresce de 3 em 3: 10 + 3 = 13."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 13,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 11,
+            "feedback": "11 somou só 1 ao 10; o pulo é de 3."
+          }
+        ]
+      },
+      {
+        "id": "sequencias-iniciais-3-8",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:crescer",
+        "prompt": "Um menino disse que a sequência 2, 4, 6 continua com 7. O que ele errou?",
+        "explanation": "6 + 2 = 8.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Algumas sequências crescem sempre o mesmo tanto: 3, 6, 9, 12 cresce de 3 em 3.",
+          "Veja como se resolve. 6 + 2 = 8."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": [
+          "Ela dobra; depois do 6 vem 12",
+          "Nada; ela cresce de 1 em 1",
+          "Depois do 6 vem 8, de 2 em 2"
+        ],
+        "answer": "Depois do 6 vem 8, de 2 em 2",
+        "misconceptions": {
+          "Nada; ela cresce de 1 em 1": "De 2 para 4 e de 4 para 6 cresce 2, não 1. 6 + 2 = 8.",
+          "Ela dobra; depois do 6 vem 12": "Dobrar daria 2, 4, 8; mas de 4 foi para 6. 6 + 2 = 8."
+        }
+      },
+      {
+        "id": "sequencias-iniciais-3-9",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:metodo-organizado",
+        "prompt": "Coloque em ordem os passos para achar o número que falta.",
+        "explanation": "A regra vem dos números conhecidos e é conferida no fim.",
+        "hints": [
+          "O que você faz primeiro?",
+          "O primeiro passo é olhar os números que estão lá.",
+          "A ordem completa é: olhar os números que estão lá, depois descobrir quanto se soma ou tira de um para o outro, depois usar essa regra para achar o que falta, depois conferir a regra com todos os números."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "represent",
+            "label": "Descobrir quanto se soma ou tira de um para o outro"
+          },
+          {
+            "id": "solve",
+            "label": "Usar essa regra para achar o que falta"
+          },
+          {
+            "id": "verify",
+            "label": "Conferir a regra com todos os números"
+          },
+          {
+            "id": "understand",
+            "label": "Olhar os números que estão lá"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "sequencias-iniciais-3-10",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:argumentacao-1",
+        "prompt": "Explique por que 2, 4, 6 não continua com 7.",
+        "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta.",
+        "hints": [
+          "Comece dizendo qual ideia você usou.",
+          "Mostre um exemplo ou uma conta que ajude a entender.",
+          "Termine respondendo à pergunta."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua explicação. Se quiser, fale e um adulto escreve para você.",
+          "minLength": 12,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa bem a ideia da missão: a regra da sequência.",
+          "Mostra um exemplo ou uma conta.",
+          "Termina respondendo à pergunta."
+        ],
+        "sampleResponse": "De 2 para 4 somei 2, de 4 para 6 somei 2. Então a regra é somar 2. Depois do 6 vem 6 + 2 = 8. O 7 somaria só 1, e isso não segue a regra."
+      }
+    ]
+  },
+  {
+    "id": "sequencias-iniciais-4",
+    "version": 1,
+    "title": "Figuras que crescem",
+    "skillId": "sequencias-iniciais",
+    "objective": "Contar peças em figuras que crescem passo a passo e prever o próximo passo.",
+    "introduction": "Algumas figuras crescem: cada passo ganha mais peças. Conte as peças de cada passo e veja quantas foram acrescentadas; assim dá para prever o próximo.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["sequencias-iniciais-3"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "sequencias-iniciais-4-1",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:figuras-crescem",
+        "prompt": "Um trenzinho tem 2 vagões no passo 1, 4 no passo 2 e 6 no passo 3. Quantos vagões terá no passo 4?",
+        "explanation": "Cresce de 2 em 2.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Algumas figuras crescem: cada passo ganha mais peças.",
+          "Veja como se resolve. Cresce de 2 em 2."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 8,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 7,
+            "feedback": "O trenzinho ganha 2 vagões por passo, não 1."
+          }
+        ]
+      },
+      {
+        "id": "sequencias-iniciais-4-2",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:figuras-crescem",
+        "prompt": "Uma escada de blocos tem 1 bloco no primeiro degrau, 2 no segundo, 3 no terceiro. Quantos blocos há na escada de 3 degraus ao todo?",
+        "explanation": "1 + 2 + 3 = 6.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Algumas figuras crescem: cada passo ganha mais peças.",
+          "Veja como se resolve. 1 + 2 + 3 = 6."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["9", "6", "3"],
+        "answer": "6",
+        "misconceptions": {
+          "3": "3 é só o último degrau. 1 + 2 + 3 = 6.",
+          "9": "9 contaria 3 blocos em cada degrau. 1 + 2 + 3 = 6."
+        }
+      },
+      {
+        "id": "sequencias-iniciais-4-3",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:figuras-crescem",
+        "prompt": "Uma flor desenhada tem 5 pétalas. Quantas pétalas têm 4 flores iguais?",
+        "explanation": "5, 10, 15, 20.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Algumas figuras crescem: cada passo ganha mais peças.",
+          "Veja como se resolve. 5, 10, 15, 20."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 20,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 9,
+            "feedback": "Somou 4 com 5; são 4 flores de 5 pétalas."
+          }
+        ]
+      },
+      {
+        "id": "sequencias-iniciais-4-4",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:figuras-crescem",
+        "prompt": "Com palitos: 1 quadrado usa 4 palitos; 2 quadrados colados usam 7; 3 quadrados colados usam 10. Cada quadrado a mais acrescenta:",
+        "explanation": "7 − 4 = 3 e 10 − 7 = 3.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Algumas figuras crescem: cada passo ganha mais peças.",
+          "Veja como se resolve. 7 − 4 = 3 e 10 − 7 = 3."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["4 palitos", "3 palitos", "7 palitos"],
+        "answer": "3 palitos",
+        "misconceptions": {
+          "4 palitos": "O novo quadrado aproveita um palito do anterior. 7 − 4 = 3 e 10 − 7 = 3.",
+          "7 palitos": "7 é o total de 2 quadrados. 7 − 4 = 3 e 10 − 7 = 3."
+        }
+      },
+      {
+        "id": "sequencias-iniciais-4-5",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:figuras-crescem",
+        "prompt": "Numa fileira de quadrados colados, 1 quadrado usa 4 palitos, 2 usam 7 e 3 usam 10. Quantos palitos são usados para 4 quadrados?",
+        "explanation": "10 + 3 = 13.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Algumas figuras crescem: cada passo ganha mais peças.",
+          "Veja como se resolve. 10 + 3 = 13."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 13,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 16,
+            "feedback": "16 daria 4 palitos por quadrado, mas os quadrados colados dividem palitos."
+          }
+        ]
+      },
+      {
+        "id": "sequencias-iniciais-4-6",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:figuras-crescem",
+        "prompt": "Uma pirâmide de latas tem 1 lata em cima, 2 no meio e 3 na base. Quantas latas há ao todo?",
+        "explanation": "1 + 2 + 3 = 6.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Algumas figuras crescem: cada passo ganha mais peças.",
+          "Veja como se resolve. 1 + 2 + 3 = 6."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["6", "5", "3"],
+        "answer": "6",
+        "misconceptions": {
+          "3": "3 é só a base. 1 + 2 + 3 = 6.",
+          "5": "Faltou uma lata. 1 + 2 + 3 = 6."
+        }
+      },
+      {
+        "id": "sequencias-iniciais-4-7",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:figuras-crescem",
+        "prompt": "Um desenho tem 3 estrelas no passo 1, 6 no passo 2 e 9 no passo 3. Quantas estrelas terá no passo 5?",
+        "explanation": "Cresce de 3 em 3: 9, 12, 15.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Algumas figuras crescem: cada passo ganha mais peças.",
+          "Veja como se resolve. Cresce de 3 em 3: 9, 12, 15."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 15,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 12,
+            "feedback": "12 é o passo 4; falta mais um."
+          }
+        ]
+      },
+      {
+        "id": "sequencias-iniciais-4-8",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:figuras-crescem",
+        "prompt": "Para prever o próximo passo de uma figura que cresce, o que se faz primeiro?",
+        "explanation": "O acréscimo mostra a regra.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Algumas figuras crescem: cada passo ganha mais peças.",
+          "Veja como se resolve. O acréscimo mostra a regra."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": [
+          "Contar só as peças do primeiro passo",
+          "Ver quantas peças entram a cada passo",
+          "Contar só as peças do último passo"
+        ],
+        "answer": "Ver quantas peças entram a cada passo",
+        "misconceptions": {
+          "Contar só as peças do primeiro passo": "Um passo só não mostra como a figura cresce. O acréscimo mostra a regra.",
+          "Contar só as peças do último passo": "O último passo sozinho não mostra quanto entra de um para o outro. O acréscimo mostra a regra."
+        }
+      },
+      {
+        "id": "sequencias-iniciais-4-9",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:verificacao-de-solucao",
+        "prompt": "Na missão “Figuras que crescem”, você resolveu uma atividade. Coloque em ordem os passos para conferir a resposta.",
+        "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A conferência termina olhando a resposta de novo.",
+          "A ordem completa é: ler de novo a pergunta, depois olhar o desenho ou a conta que fiz, depois fazer a conta de novo, com calma, depois ver se a resposta combina com a história."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "solve",
+            "label": "Fazer a conta de novo, com calma"
+          },
+          {
+            "id": "verify",
+            "label": "Ver se a resposta combina com a história"
+          },
+          {
+            "id": "understand",
+            "label": "Ler de novo a pergunta"
+          },
+          {
+            "id": "represent",
+            "label": "Olhar o desenho ou a conta que fiz"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "sequencias-iniciais-4-10",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:argumentacao-2",
+        "prompt": "Numa fileira de quadrados feitos com palitos, 1 quadrado usa 4 palitos e 2 quadrados usam 7. Explique por que cada quadrado novo usa só 3 palitos.",
+        "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta.",
+        "hints": [
+          "Comece dizendo qual ideia você usou.",
+          "Mostre um exemplo ou uma conta que ajude a entender.",
+          "Termine respondendo à pergunta."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua explicação. Se quiser, fale e um adulto escreve para você.",
+          "minLength": 12,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa bem a ideia da missão: a regra da sequência.",
+          "Mostra um exemplo ou uma conta.",
+          "Termina respondendo à pergunta."
+        ],
+        "sampleResponse": "O quadrado novo fica colado no anterior. Um dos lados ele divide com o vizinho, então só precisa de 3 palitos novos. Por isso 1 quadrado usa 4, 2 usam 7, e cada quadrado a mais soma 3."
+      }
+    ]
+  },
+  {
+    "id": "sequencias-iniciais-5",
+    "version": 1,
+    "title": "Achar o que falta",
+    "skillId": "sequencias-iniciais",
+    "objective": "Completar sequências com um número ou uma figura que falta e explicar a regra.",
+    "introduction": "Quando falta um pedaço numa sequência, descubra a regra olhando os vizinhos. Depois confira: a regra funciona para todos os números?",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "challenge",
+    "prerequisites": ["sequencias-iniciais-4"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "sequencias-iniciais-5-1",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:falta",
+        "prompt": "Qual número falta: 5, 10, 15, __, 25?",
+        "explanation": "De 5 em 5.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando falta um pedaço numa sequência, descubra a regra olhando os vizinhos.",
+          "Veja como se resolve. De 5 em 5."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 20,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 16,
+            "feedback": "O pulo é de 5: 15 + 5 = 20."
+          }
+        ]
+      },
+      {
+        "id": "sequencias-iniciais-5-2",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:falta",
+        "prompt": "Qual figura falta: triângulo, círculo, triângulo, __, triângulo?",
+        "explanation": "Triângulo e círculo se alternam.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando falta um pedaço numa sequência, descubra a regra olhando os vizinhos.",
+          "Veja como se resolve. Triângulo e círculo se alternam."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["Quadrado", "Círculo", "Triângulo"],
+        "answer": "Círculo",
+        "misconceptions": {
+          "Triângulo": "Depois do triângulo vem o círculo. Triângulo e círculo se alternam.",
+          "Quadrado": "Quadrado não aparece no padrão. Triângulo e círculo se alternam."
+        }
+      },
+      {
+        "id": "sequencias-iniciais-5-3",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:falta",
+        "prompt": "Qual número falta: 40, 35, __, 25, 20?",
+        "explanation": "Diminui de 5 em 5.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando falta um pedaço numa sequência, descubra a regra olhando os vizinhos.",
+          "Veja como se resolve. Diminui de 5 em 5."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 30,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 40,
+            "feedback": "35 + 5 = 40 sobe, mas a sequência desce: 35 − 5 = 30."
+          }
+        ]
+      },
+      {
+        "id": "sequencias-iniciais-5-4",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:falta",
+        "prompt": "Na sequência 2, 4, 6, 9, 10, qual número está errado?",
+        "explanation": "De 2 em 2, depois do 6 viria o 8.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando falta um pedaço numa sequência, descubra a regra olhando os vizinhos.",
+          "Veja como se resolve. De 2 em 2, depois do 6 viria o 8."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["O 10", "O 9", "O 4"],
+        "answer": "O 9",
+        "misconceptions": {
+          "O 4": "2, 4 está certo. De 2 em 2, depois do 6 viria o 8.",
+          "O 10": "10 está certo: 8 + 2. De 2 em 2, depois do 6 viria o 8."
+        }
+      },
+      {
+        "id": "sequencias-iniciais-5-5",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:falta",
+        "prompt": "Qual número falta: 1, 3, 5, __, 9?",
+        "explanation": "Números ímpares, de 2 em 2.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando falta um pedaço numa sequência, descubra a regra olhando os vizinhos.",
+          "Veja como se resolve. Números ímpares, de 2 em 2."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 7,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 6,
+            "feedback": "6 é par; a sequência é de ímpares."
+          }
+        ]
+      },
+      {
+        "id": "sequencias-iniciais-5-6",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:falta",
+        "prompt": "Qual regra serve para 11, 21, 31, 41?",
+        "explanation": "21 − 11 = 10.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando falta um pedaço numa sequência, descubra a regra olhando os vizinhos.",
+          "Veja como se resolve. 21 − 11 = 10."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["Somar 11", "Somar 1", "Somar 10"],
+        "answer": "Somar 10",
+        "misconceptions": {
+          "Somar 1": "Somar 1 daria 12. 21 − 11 = 10.",
+          "Somar 11": "Somar 11 daria 22. 21 − 11 = 10."
+        }
+      },
+      {
+        "id": "sequencias-iniciais-5-7",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:falta",
+        "prompt": "Hoje é segunda-feira, dia 3. A semana tem 7 dias. Em que dia do mês vai ser a próxima segunda-feira?",
+        "explanation": "3 + 7 = 10.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando falta um pedaço numa sequência, descubra a regra olhando os vizinhos.",
+          "Veja como se resolve. 3 + 7 = 10."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 10,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 4,
+            "feedback": "4 é o dia seguinte, uma terça; a próxima segunda é 7 dias depois."
+          }
+        ]
+      },
+      {
+        "id": "sequencias-iniciais-5-8",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:falta",
+        "prompt": "Depois de achar o número que falta, por que conferir a regra com todos os números?",
+        "explanation": "Conferir mostra se a regra está certa.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando falta um pedaço numa sequência, descubra a regra olhando os vizinhos.",
+          "Veja como se resolve. Conferir mostra se a regra está certa."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": [
+          "Porque o que falta é sempre o maior",
+          "Porque a regra sempre muda no meio",
+          "Porque a regra pode servir só para alguns números"
+        ],
+        "answer": "Porque a regra pode servir só para alguns números",
+        "misconceptions": {
+          "Porque a regra sempre muda no meio": "Numa sequência com regra, ela não muda; conferir mostra se você achou a regra certa. Conferir mostra se a regra está certa.",
+          "Porque o que falta é sempre o maior": "O número que falta pode estar em qualquer lugar. Conferir mostra se a regra está certa."
+        }
+      },
+      {
+        "id": "sequencias-iniciais-5-9",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:comparacao-de-metodos",
+        "prompt": "Na missão “Achar o que falta”, coloque em ordem os passos para resolver uma atividade de dois jeitos e comparar.",
+        "explanation": "Resolver de dois jeitos e comparar ajuda a ter certeza da resposta.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A escolha vem só depois de comparar.",
+          "A ordem completa é: pensar em dois jeitos de resolver, depois resolver dos dois jeitos, depois comparar as duas respostas, depois escolher a resposta e explicar por quê."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "verify",
+            "label": "Escolher a resposta e explicar por quê"
+          },
+          {
+            "id": "understand",
+            "label": "Pensar em dois jeitos de resolver"
+          },
+          {
+            "id": "represent",
+            "label": "Resolver dos dois jeitos"
+          },
+          {
+            "id": "solve",
+            "label": "Comparar as duas respostas"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "sequencias-iniciais-5-10",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:argumentacao-3",
+        "prompt": "Explique como você descobriu o número que falta em 7, 10, __, 16.",
+        "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta.",
+        "hints": [
+          "Comece dizendo qual ideia você usou.",
+          "Mostre um exemplo ou uma conta que ajude a entender.",
+          "Termine respondendo à pergunta."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua explicação. Se quiser, fale e um adulto escreve para você.",
+          "minLength": 12,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa bem a ideia da missão: a regra da sequência.",
+          "Mostra um exemplo ou uma conta.",
+          "Termina respondendo à pergunta."
+        ],
+        "sampleResponse": "De 7 para 10 são 3 a mais. Então a regra é somar 3, e o que falta é 10 + 3 = 13. Conferi: 13 + 3 = 16."
+      }
+    ]
+  },
+  {
+    "id": "sequencias-iniciais-recuperacao-1",
+    "version": 1,
+    "title": "Sequências: novo encontro 1",
+    "skillId": "sequencias-iniciais",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "sequencias-iniciais-recuperacao-1-1",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:repeticao",
+        "prompt": "Repete-se círculo, quadrado, círculo, quadrado. Qual figura vem na 9ª posição?",
+        "explanation": "As posições ímpares são círculos; 9 é ímpar.",
+        "hints": [
+          "Descubra o grupo que aparece de novo.",
+          "Continue na mesma ordem do grupo.",
+          "As posições ímpares são círculos; 9 é ímpar."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["Triângulo", "Quadrado", "Círculo"],
+        "answer": "Círculo",
+        "misconceptions": {
+          "Quadrado": "Esta alternativa não corresponde às condições da pergunta. As posições ímpares são círculos; 9 é ímpar.",
+          "Triângulo": "Confira esta alternativa usando a relação pedida. As posições ímpares são círculos; 9 é ímpar."
+        }
+      },
+      {
+        "id": "sequencias-iniciais-recuperacao-1-2",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:pulos",
+        "prompt": "Partindo do 5, um sapo dá 4 pulos de 2 números para a frente. Em que número chega?",
+        "explanation": "5 + 2 + 2 + 2 + 2 = 13.",
+        "hints": [
+          "Cada pulo acrescenta a mesma quantidade.",
+          "Conte quantos pulos foram dados a partir do início.",
+          "5 + 2 + 2 + 2 + 2 = 13."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 13,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "sequencias-iniciais-recuperacao-1-3",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:falta",
+        "prompt": "Somando sempre 3: 7, 10, __, 16. Que número falta?",
+        "explanation": "10 + 3 = 13 e 13 + 3 = 16.",
+        "hints": [
+          "Compare os números dos dois lados do espaço.",
+          "O mesmo passo precisa funcionar antes e depois do número que falta.",
+          "10 + 3 = 13 e 13 + 3 = 16."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 13,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  },
+  {
+    "id": "sequencias-iniciais-recuperacao-2",
+    "version": 1,
+    "title": "Sequências: novo encontro 2",
+    "skillId": "sequencias-iniciais",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "sequencias-iniciais-recuperacao-2-1",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:repeticao",
+        "prompt": "Repete-se palma, palma, estalo. Quantos estalos há nos primeiros 12 sons?",
+        "explanation": "São quatro grupos de 3 sons, cada um com um estalo.",
+        "hints": [
+          "Descubra o grupo que aparece de novo.",
+          "Continue na mesma ordem do grupo.",
+          "São quatro grupos de 3 sons, cada um com um estalo."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 4,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "sequencias-iniciais-recuperacao-2-2",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:pulos",
+        "prompt": "Começando em 30, contamos de 5 em 5 para trás: 30, 25, 20. Qual vem depois?",
+        "explanation": "20 − 5 = 15.",
+        "hints": [
+          "Cada pulo acrescenta a mesma quantidade.",
+          "Conte quantos pulos foram dados a partir do início.",
+          "20 − 5 = 15."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 15,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "sequencias-iniciais-recuperacao-2-3",
+        "skillId": "sequencias-iniciais",
+        "familyId": "sequencias-iniciais:learn:falta",
+        "prompt": "Contando de 10 em 10: 12, __, 32, 42. Que número falta?",
+        "explanation": "12 + 10 = 22, depois 32.",
+        "hints": [
+          "Compare os números dos dois lados do espaço.",
+          "O mesmo passo precisa funcionar antes e depois do número que falta.",
+          "12 + 10 = 22, depois 32."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 22,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  }
+]

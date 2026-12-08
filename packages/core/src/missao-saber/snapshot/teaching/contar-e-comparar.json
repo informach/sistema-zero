@@ -1,0 +1,1381 @@
+[
+  {
+    "id": "contar-e-comparar-1",
+    "version": 1,
+    "title": "Quantos são?",
+    "skillId": "contar-e-comparar",
+    "objective": "Contar objetos com cuidado, em grupos de dez, e ler números até 100.",
+    "introduction": "Para contar muitas coisas, junte de 10 em 10. Cada grupo de 10 é uma dezena. As que sobram são as unidades. 3 dezenas e 4 unidades são 34.",
+    "lab": null,
+    "free": true,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": [],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "contar-e-comparar-1-1",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:dezenas",
+        "prompt": "Lia tem 4 pacotes com 10 figurinhas e mais 3 figurinhas soltas. Quantas figurinhas ela tem?",
+        "explanation": "4 dezenas e 3 unidades: 43.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para contar muitas coisas, junte de 10 em 10.",
+          "Veja como se resolve. 4 dezenas e 3 unidades: 43."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 43,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 7,
+            "feedback": "Somou 4 com 3, mas cada pacote tem 10 figurinhas."
+          }
+        ]
+      },
+      {
+        "id": "contar-e-comparar-1-2",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:dezenas",
+        "prompt": "O número 52 tem quantas dezenas?",
+        "explanation": "52 é 5 dezenas e 2 unidades.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para contar muitas coisas, junte de 10 em 10.",
+          "Veja como se resolve. 52 é 5 dezenas e 2 unidades."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["2", "5", "52"],
+        "answer": "5",
+        "misconceptions": {
+          "2": "2 são as unidades. 52 é 5 dezenas e 2 unidades.",
+          "52": "52 é o número inteiro, não as dezenas. 52 é 5 dezenas e 2 unidades."
+        }
+      },
+      {
+        "id": "contar-e-comparar-1-3",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:dezenas",
+        "prompt": "Quantas unidades há em 6 dezenas?",
+        "explanation": "Cada dezena tem 10: 6 × 10 = 60.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para contar muitas coisas, junte de 10 em 10.",
+          "Veja como se resolve. Cada dezena tem 10: 6 × 10 = 60."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 60,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 6,
+            "feedback": "6 são as dezenas; cada dezena tem 10 unidades."
+          }
+        ]
+      },
+      {
+        "id": "contar-e-comparar-1-4",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:dezenas",
+        "prompt": "Qual número tem 7 dezenas e 0 unidades?",
+        "explanation": "7 dezenas são 70.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para contar muitas coisas, junte de 10 em 10.",
+          "Veja como se resolve. 7 dezenas são 70."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["70", "17", "7"],
+        "answer": "70",
+        "misconceptions": {
+          "7": "7 seria 7 unidades. 7 dezenas são 70.",
+          "17": "17 é 1 dezena e 7 unidades. 7 dezenas são 70."
+        }
+      },
+      {
+        "id": "contar-e-comparar-1-5",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:dezenas",
+        "prompt": "Na sala há 2 caixas com 10 lápis e mais 8 lápis na mesa. Quantos lápis há ao todo?",
+        "explanation": "2 dezenas e 8 unidades: 28.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para contar muitas coisas, junte de 10 em 10.",
+          "Veja como se resolve. 2 dezenas e 8 unidades: 28."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 28,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 10,
+            "feedback": "Somou 2 com 8; cada caixa tem 10 lápis."
+          }
+        ]
+      },
+      {
+        "id": "contar-e-comparar-1-6",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:dezenas",
+        "prompt": "Qual é o número que vem logo depois de 39?",
+        "explanation": "Depois de 39 fecha uma dezena: 40.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para contar muitas coisas, junte de 10 em 10.",
+          "Veja como se resolve. Depois de 39 fecha uma dezena: 40."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["310", "30", "40"],
+        "answer": "40",
+        "misconceptions": {
+          "30": "30 vem antes de 39. Depois de 39 fecha uma dezena: 40.",
+          "310": "310 junta o 3 com o 10; mas 10 unidades viram mais 1 dezena: 40. Depois de 39 fecha uma dezena: 40."
+        }
+      },
+      {
+        "id": "contar-e-comparar-1-7",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:dezenas",
+        "prompt": "Qual é o número que vem logo antes de 60?",
+        "explanation": "59 e depois 60.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para contar muitas coisas, junte de 10 em 10.",
+          "Veja como se resolve. 59 e depois 60."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 59,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 61,
+            "feedback": "61 vem depois de 60, não antes."
+          }
+        ]
+      },
+      {
+        "id": "contar-e-comparar-1-8",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:dezenas",
+        "prompt": "Para contar 35 bolinhas sem errar, o jeito mais fácil é:",
+        "explanation": "3 montinhos de 10 e mais 5 soltas.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para contar muitas coisas, junte de 10 em 10.",
+          "Veja como se resolve. 3 montinhos de 10 e mais 5 soltas."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": [
+          "Fazer montinhos de 10 e contar as soltas",
+          "Contar de 2 em 2 sem separar",
+          "Contar bem rápido de 1 em 1"
+        ],
+        "answer": "Fazer montinhos de 10 e contar as soltas",
+        "misconceptions": {
+          "Contar de 2 em 2 sem separar": "Contar de 2 em 2 ajuda, mas sem montinhos é fácil perder a conta. 3 montinhos de 10 e mais 5 soltas.",
+          "Contar bem rápido de 1 em 1": "Contar rápido de 1 em 1 é fácil de errar. 3 montinhos de 10 e mais 5 soltas."
+        }
+      }
+    ]
+  },
+  {
+    "id": "contar-e-comparar-2",
+    "version": 1,
+    "title": "Mais ou menos?",
+    "skillId": "contar-e-comparar",
+    "objective": "Comparar números e quantidades e dizer quantos a mais ou a menos.",
+    "introduction": "Para comparar dois números, olhe primeiro as dezenas: 41 tem mais dezenas que 38, então 41 é maior. Para saber quantos a mais, conte do menor até o maior.",
+    "lab": null,
+    "free": true,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["contar-e-comparar-1"],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "contar-e-comparar-2-1",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:comparar",
+        "prompt": "Qual número é maior: 47 ou 74?",
+        "explanation": "74 tem 7 dezenas; 47 tem 4.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para comparar dois números, olhe primeiro as dezenas: 41 tem mais dezenas que 38, então 41 é maior.",
+          "Veja como se resolve. 74 tem 7 dezenas; 47 tem 4."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["47", "São iguais", "74"],
+        "answer": "74",
+        "misconceptions": {
+          "47": "47 tem menos dezenas. 74 tem 7 dezenas; 47 tem 4.",
+          "São iguais": "Têm os mesmos algarismos em lugares diferentes. 74 tem 7 dezenas; 47 tem 4."
+        }
+      },
+      {
+        "id": "contar-e-comparar-2-2",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:comparar",
+        "prompt": "Ana tem 12 balas e Beto tem 9. Quantas balas Ana tem a mais?",
+        "explanation": "Do 9 até o 12 faltam 3.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para comparar dois números, olhe primeiro as dezenas: 41 tem mais dezenas que 38, então 41 é maior.",
+          "Veja como se resolve. Do 9 até o 12 faltam 3."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 21,
+            "feedback": "21 soma as balas; a pergunta é quantas a mais."
+          }
+        ]
+      },
+      {
+        "id": "contar-e-comparar-2-3",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:comparar",
+        "prompt": "Em qual grupo há menos crianças: 15 no pátio ou 51 na quadra?",
+        "explanation": "15 tem 1 dezena; 51 tem 5.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para comparar dois números, olhe primeiro as dezenas: 41 tem mais dezenas que 38, então 41 é maior.",
+          "Veja como se resolve. 15 tem 1 dezena; 51 tem 5."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["Na quadra, com 51", "Nos dois é igual", "No pátio, com 15"],
+        "answer": "No pátio, com 15",
+        "misconceptions": {
+          "Na quadra, com 51": "51 é o grupo maior. 15 tem 1 dezena; 51 tem 5.",
+          "Nos dois é igual": "15 e 51 são números diferentes. 15 tem 1 dezena; 51 tem 5."
+        }
+      },
+      {
+        "id": "contar-e-comparar-2-4",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:comparar",
+        "prompt": "Caio leu 20 páginas e Duda leu 26. Quantas páginas Duda leu a mais que Caio?",
+        "explanation": "26 − 20 = 6.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para comparar dois números, olhe primeiro as dezenas: 41 tem mais dezenas que 38, então 41 é maior.",
+          "Veja como se resolve. 26 − 20 = 6."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 46,
+            "feedback": "46 soma as páginas; a pergunta é a diferença."
+          }
+        ]
+      },
+      {
+        "id": "contar-e-comparar-2-5",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:comparar",
+        "prompt": "Qual lista está em ordem do menor para o maior?",
+        "explanation": "Cada número é maior que o anterior.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para comparar dois números, olhe primeiro as dezenas: 41 tem mais dezenas que 38, então 41 é maior.",
+          "Veja como se resolve. Cada número é maior que o anterior."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["8, 28, 18, 80", "80, 28, 18, 8", "8, 18, 28, 80"],
+        "answer": "8, 18, 28, 80",
+        "misconceptions": {
+          "80, 28, 18, 8": "Essa está do maior para o menor. Cada número é maior que o anterior.",
+          "8, 28, 18, 80": "28 é maior que 18, então vem depois. Cada número é maior que o anterior."
+        }
+      },
+      {
+        "id": "contar-e-comparar-2-6",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:comparar",
+        "prompt": "Uma cesta tem 30 laranjas e outra tem 5 a menos. Quantas laranjas tem a segunda cesta?",
+        "explanation": "30 − 5 = 25.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para comparar dois números, olhe primeiro as dezenas: 41 tem mais dezenas que 38, então 41 é maior.",
+          "Veja como se resolve. 30 − 5 = 25."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 25,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 35,
+            "feedback": "5 a menos é tirar, não juntar."
+          }
+        ]
+      },
+      {
+        "id": "contar-e-comparar-2-7",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:comparar",
+        "prompt": "Qual número está entre 49 e 51?",
+        "explanation": "49, 50, 51.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para comparar dois números, olhe primeiro as dezenas: 41 tem mais dezenas que 38, então 41 é maior.",
+          "Veja como se resolve. 49, 50, 51."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["50", "52", "48"],
+        "answer": "50",
+        "misconceptions": {
+          "48": "48 vem antes de 49. 49, 50, 51.",
+          "52": "52 vem depois de 51. 49, 50, 51."
+        }
+      },
+      {
+        "id": "contar-e-comparar-2-8",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:comparar",
+        "prompt": "Mia tem 8 adesivos. Quantos faltam para ela ter 15?",
+        "explanation": "De 8 até 15 faltam 7.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para comparar dois números, olhe primeiro as dezenas: 41 tem mais dezenas que 38, então 41 é maior.",
+          "Veja como se resolve. De 8 até 15 faltam 7."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 7,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 23,
+            "feedback": "23 soma 8 com 15; a pergunta é quanto falta."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "contar-e-comparar-3",
+    "version": 1,
+    "title": "Juntar e separar",
+    "skillId": "contar-e-comparar",
+    "objective": "Resolver problemas de juntar, acrescentar, tirar e separar com números até 100.",
+    "introduction": "Juntar e acrescentar aumentam: usamos a conta de mais. Tirar, perder e dar diminuem: usamos a conta de menos. Pense no que aconteceu com as coisas antes de escolher a conta.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["contar-e-comparar-2"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "contar-e-comparar-3-1",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:juntar-separar",
+        "prompt": "Numa árvore havia 14 passarinhos. Chegaram mais 6. Quantos passarinhos ficaram na árvore?",
+        "explanation": "14 + 6 = 20.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Juntar e acrescentar aumentam: usamos a conta de mais.",
+          "Veja como se resolve. 14 + 6 = 20."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 20,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 8,
+            "feedback": "Chegar mais passarinhos aumenta; é conta de mais."
+          }
+        ]
+      },
+      {
+        "id": "contar-e-comparar-3-2",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:juntar-separar",
+        "prompt": "Léo tinha 25 bolinhas e deu 10 para o irmão. Com quantas ficou?",
+        "explanation": "Deu, então diminuiu: 25 − 10 = 15.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Juntar e acrescentar aumentam: usamos a conta de mais.",
+          "Veja como se resolve. Deu, então diminuiu: 25 − 10 = 15."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["10", "35", "15"],
+        "answer": "15",
+        "misconceptions": {
+          "10": "10 foi o que ele deu. Deu, então diminuiu: 25 − 10 = 15.",
+          "35": "Dar faz ficar com menos. Deu, então diminuiu: 25 − 10 = 15."
+        }
+      },
+      {
+        "id": "contar-e-comparar-3-3",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:juntar-separar",
+        "prompt": "Numa festa havia 18 balões vermelhos e 12 azuis. Quantos balões havia ao todo?",
+        "explanation": "18 + 12 = 30.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Juntar e acrescentar aumentam: usamos a conta de mais.",
+          "Veja como se resolve. 18 + 12 = 30."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 30,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 6,
+            "feedback": "Ao todo é juntar os dois grupos."
+          }
+        ]
+      },
+      {
+        "id": "contar-e-comparar-3-4",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:juntar-separar",
+        "prompt": "Um ônibus tinha 30 pessoas. Desceram 8 no ponto. Quantas continuaram no ônibus?",
+        "explanation": "30 − 8 = 22.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Juntar e acrescentar aumentam: usamos a conta de mais.",
+          "Veja como se resolve. 30 − 8 = 22."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["38", "22", "8"],
+        "answer": "22",
+        "misconceptions": {
+          "8": "8 foi quem desceu. 30 − 8 = 22.",
+          "38": "Descer do ônibus diminui. 30 − 8 = 22."
+        }
+      },
+      {
+        "id": "contar-e-comparar-3-5",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:juntar-separar",
+        "prompt": "Bia tinha algumas figurinhas. Ganhou 5 e ficou com 17. Quantas ela tinha antes?",
+        "explanation": "17 − 5 = 12.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Juntar e acrescentar aumentam: usamos a conta de mais.",
+          "Veja como se resolve. 17 − 5 = 12."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 12,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 22,
+            "feedback": "Somou; se ela ganhou 5 e ficou com 17, antes tinha menos."
+          }
+        ]
+      },
+      {
+        "id": "contar-e-comparar-3-6",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:juntar-separar",
+        "prompt": "Seu Zé tinha 40 bananas na banca. Vendeu 12 de manhã e 10 à tarde. Quantas sobraram?",
+        "explanation": "40 − 12 − 10 = 18.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Juntar e acrescentar aumentam: usamos a conta de mais.",
+          "Veja como se resolve. 40 − 12 − 10 = 18."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["62", "28", "18"],
+        "answer": "18",
+        "misconceptions": {
+          "28": "28 tira só as da manhã. 40 − 12 − 10 = 18.",
+          "62": "62 juntou tudo em vez de tirar. 40 − 12 − 10 = 18."
+        }
+      },
+      {
+        "id": "contar-e-comparar-3-7",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:juntar-separar",
+        "prompt": "Um pote tem 50 biscoitos. Comeram alguns e sobraram 32. Quantos foram comidos?",
+        "explanation": "50 − 32 = 18.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Juntar e acrescentar aumentam: usamos a conta de mais.",
+          "Veja como se resolve. 50 − 32 = 18."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 18,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 82,
+            "feedback": "Comer diminui; a conta é 50 − 32."
+          }
+        ]
+      },
+      {
+        "id": "contar-e-comparar-3-8",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:juntar-separar",
+        "prompt": "'Dudu tinha 20 carrinhos e ganhou 7. Com quantos ele ficou?' Qual conta resolve?",
+        "explanation": "Ganhar aumenta a quantidade.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Juntar e acrescentar aumentam: usamos a conta de mais.",
+          "Veja como se resolve. Ganhar aumenta a quantidade."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["7 − 20", "20 + 7", "20 − 7"],
+        "answer": "20 + 7",
+        "misconceptions": {
+          "20 − 7": "Ganhar não diminui. Ganhar aumenta a quantidade.",
+          "7 − 20": "Inverteu a ordem; não dá para tirar 20 de 7, e ganhar aumenta. Ganhar aumenta a quantidade."
+        }
+      },
+      {
+        "id": "contar-e-comparar-3-9",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:metodo-organizado",
+        "prompt": "Coloque em ordem os passos para resolver um problema de conta.",
+        "explanation": "Primeiro entender, depois escolher a conta, fazer e conferir.",
+        "hints": [
+          "O que você faz primeiro?",
+          "O primeiro passo é ler o problema com calma.",
+          "A ordem completa é: ler o problema com calma, depois pensar se a quantidade aumenta ou diminui, depois fazer a conta, depois conferir se a resposta combina com a história."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "represent",
+            "label": "Pensar se a quantidade aumenta ou diminui"
+          },
+          {
+            "id": "solve",
+            "label": "Fazer a conta"
+          },
+          {
+            "id": "verify",
+            "label": "Conferir se a resposta combina com a história"
+          },
+          {
+            "id": "understand",
+            "label": "Ler o problema com calma"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "contar-e-comparar-3-10",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:argumentacao-1",
+        "prompt": "Léo tinha 25 bolinhas e deu 10 para o irmão. Explique por que essa é uma conta de menos.",
+        "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta.",
+        "hints": [
+          "Comece dizendo qual ideia você usou.",
+          "Mostre um exemplo ou uma conta que ajude a entender.",
+          "Termine respondendo à pergunta."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua explicação. Se quiser, fale e um adulto escreve para você.",
+          "minLength": 12,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa bem a ideia da missão: a escolha da conta.",
+          "Mostra um exemplo ou uma conta.",
+          "Termina respondendo à pergunta."
+        ],
+        "sampleResponse": "Quando o Léo dá bolinhas, elas saem da mão dele e vão para o irmão. Então ele fica com menos do que tinha. Se tinha 25 e deu 10, desenho 25 bolinhas e risco 10: sobram 15."
+      }
+    ]
+  },
+  {
+    "id": "contar-e-comparar-4",
+    "version": 1,
+    "title": "Dobro, metade e grupos",
+    "skillId": "contar-e-comparar",
+    "objective": "Entender dobro, metade e grupos iguais com números pequenos.",
+    "introduction": "O dobro é duas vezes a quantidade: o dobro de 6 é 12. A metade é dividir em duas partes iguais: a metade de 10 é 5. Grupos iguais podem ser contados de 2 em 2, de 5 em 5 ou de 10 em 10.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["contar-e-comparar-3"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "contar-e-comparar-4-1",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:dobro-metade",
+        "prompt": "Qual é o dobro de 8?",
+        "explanation": "8 + 8 = 16.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. O dobro é duas vezes a quantidade: o dobro de 6 é 12.",
+          "Veja como se resolve. 8 + 8 = 16."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 16,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 4,
+            "feedback": "4 é a metade de 8; o dobro é 8 + 8."
+          }
+        ]
+      },
+      {
+        "id": "contar-e-comparar-4-2",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:dobro-metade",
+        "prompt": "Qual é a metade de 20?",
+        "explanation": "20 dividido em duas partes iguais: 10 e 10.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. O dobro é duas vezes a quantidade: o dobro de 6 é 12.",
+          "Veja como se resolve. 20 dividido em duas partes iguais: 10 e 10."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["10", "2", "40"],
+        "answer": "10",
+        "misconceptions": {
+          "2": "2 é o número de partes. 20 dividido em duas partes iguais: 10 e 10.",
+          "40": "40 é o dobro de 20. 20 dividido em duas partes iguais: 10 e 10."
+        }
+      },
+      {
+        "id": "contar-e-comparar-4-3",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:dobro-metade",
+        "prompt": "Três crianças ganharam 5 balas cada uma. Quantas balas foram ao todo?",
+        "explanation": "5 + 5 + 5 = 15.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. O dobro é duas vezes a quantidade: o dobro de 6 é 12.",
+          "Veja como se resolve. 5 + 5 + 5 = 15."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 15,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 8,
+            "feedback": "Somou 3 com 5; são 3 grupos de 5."
+          }
+        ]
+      },
+      {
+        "id": "contar-e-comparar-4-4",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:dobro-metade",
+        "prompt": "João tem 14 anos e sua irmã tem metade da idade dele. Quantos anos ela tem?",
+        "explanation": "14 dividido por 2 é 7.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. O dobro é duas vezes a quantidade: o dobro de 6 é 12.",
+          "Veja como se resolve. 14 dividido por 2 é 7."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["12", "28", "7"],
+        "answer": "7",
+        "misconceptions": {
+          "12": "12 tiraria só 2 anos. 14 dividido por 2 é 7.",
+          "28": "28 é o dobro. 14 dividido por 2 é 7."
+        }
+      },
+      {
+        "id": "contar-e-comparar-4-5",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:dobro-metade",
+        "prompt": "Uma bicicleta tem 2 rodas. Quantas rodas têm 6 bicicletas?",
+        "explanation": "2, 4, 6, 8, 10, 12.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. O dobro é duas vezes a quantidade: o dobro de 6 é 12.",
+          "Veja como se resolve. 2, 4, 6, 8, 10, 12."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 12,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 8,
+            "feedback": "Somou 6 com 2; cada uma das 6 bicicletas tem 2 rodas."
+          }
+        ]
+      },
+      {
+        "id": "contar-e-comparar-4-6",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:dobro-metade",
+        "prompt": "Vovó colocou 12 laranjas em 2 cestas, com a mesma quantidade em cada uma. Quantas laranjas ficaram em cada cesta?",
+        "explanation": "Metade de 12 é 6.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. O dobro é duas vezes a quantidade: o dobro de 6 é 12.",
+          "Veja como se resolve. Metade de 12 é 6."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["24", "10", "6"],
+        "answer": "6",
+        "misconceptions": {
+          "10": "10 e 2 não são partes iguais. Metade de 12 é 6.",
+          "24": "24 é o dobro de 12. Metade de 12 é 6."
+        }
+      },
+      {
+        "id": "contar-e-comparar-4-7",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:dobro-metade",
+        "prompt": "Quantos dedos há em 4 mãos? Conte de 5 em 5.",
+        "explanation": "5, 10, 15, 20.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. O dobro é duas vezes a quantidade: o dobro de 6 é 12.",
+          "Veja como se resolve. 5, 10, 15, 20."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 20,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 9,
+            "feedback": "Somou 4 com 5; cada mão tem 5 dedos."
+          }
+        ]
+      },
+      {
+        "id": "contar-e-comparar-4-8",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:dobro-metade",
+        "prompt": "Se o dobro de um número é 18, o número é:",
+        "explanation": "9 + 9 = 18.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. O dobro é duas vezes a quantidade: o dobro de 6 é 12.",
+          "Veja como se resolve. 9 + 9 = 18."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["16", "9", "36"],
+        "answer": "9",
+        "misconceptions": {
+          "16": "16 tirou 2 de 18; o número que somado com ele mesmo dá 18 é 9. 9 + 9 = 18.",
+          "36": "36 é o dobro de 18. 9 + 9 = 18."
+        }
+      },
+      {
+        "id": "contar-e-comparar-4-9",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:verificacao-de-solucao",
+        "prompt": "Na missão “Dobro, metade e grupos”, você resolveu uma atividade. Coloque em ordem os passos para conferir a resposta.",
+        "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A conferência termina olhando a resposta de novo.",
+          "A ordem completa é: ler de novo a pergunta, depois olhar o desenho ou a conta que fiz, depois fazer a conta de novo, com calma, depois ver se a resposta combina com a história."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "solve",
+            "label": "Fazer a conta de novo, com calma"
+          },
+          {
+            "id": "verify",
+            "label": "Ver se a resposta combina com a história"
+          },
+          {
+            "id": "understand",
+            "label": "Ler de novo a pergunta"
+          },
+          {
+            "id": "represent",
+            "label": "Olhar o desenho ou a conta que fiz"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "contar-e-comparar-4-10",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:argumentacao-2",
+        "prompt": "Explique por que a metade de 40 é 20.",
+        "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta.",
+        "hints": [
+          "Comece dizendo qual ideia você usou.",
+          "Mostre um exemplo ou uma conta que ajude a entender.",
+          "Termine respondendo à pergunta."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua explicação. Se quiser, fale e um adulto escreve para você.",
+          "minLength": 12,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa bem a ideia da missão: a escolha da conta.",
+          "Mostra um exemplo ou uma conta.",
+          "Termina respondendo à pergunta."
+        ],
+        "sampleResponse": "Metade é repartir em duas partes iguais. 40 são 4 dezenas. Ponho 2 dezenas em cada parte, e cada parte fica com 20. Confiro: 20 + 20 = 40. Então a metade de 40 é 20."
+      }
+    ]
+  },
+  {
+    "id": "contar-e-comparar-5",
+    "version": 1,
+    "title": "Pensar antes de contar",
+    "skillId": "contar-e-comparar",
+    "objective": "Escolher a conta certa e conferir se a resposta faz sentido.",
+    "introduction": "Antes de fazer a conta, pense se a quantidade vai aumentar ou diminuir. Depois de resolver, confira se a resposta faz sentido com a história.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "challenge",
+    "prerequisites": ["contar-e-comparar-4"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "contar-e-comparar-5-1",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:pensar",
+        "prompt": "Numa fila há 9 crianças. A Rita é a quarta, contando da frente. Quantas crianças estão atrás dela?",
+        "explanation": "3 na frente, Rita e 5 atrás: 3 + 1 + 5 = 9.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Antes de fazer a conta, pense se a quantidade vai aumentar ou diminuir.",
+          "Veja como se resolve. 3 na frente, Rita e 5 atrás: 3 + 1 + 5 = 9."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 5,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 6,
+            "feedback": "Contou a Rita junto com as de trás."
+          }
+        ]
+      },
+      {
+        "id": "contar-e-comparar-5-2",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:pensar",
+        "prompt": "Um menino disse que tinha 10 balas, comeu 3 e ficou com 13. O que está errado?",
+        "explanation": "Comer diminui: 10 − 3 = 7, e não 13.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Antes de fazer a conta, pense se a quantidade vai aumentar ou diminuir.",
+          "Veja como se resolve. Comer diminui: 10 − 3 = 7, e não 13."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "choice",
+        "options": [
+          "Ele deveria ficar com 3",
+          "Ele deveria ficar com 7",
+          "Ele deveria ficar com 10"
+        ],
+        "answer": "Ele deveria ficar com 7",
+        "misconceptions": {
+          "Ele deveria ficar com 10": "10 é o que ele tinha antes de comer. Comer diminui: 10 − 3 = 7, e não 13.",
+          "Ele deveria ficar com 3": "3 é o que ele comeu, não o que sobrou. Comer diminui: 10 − 3 = 7, e não 13."
+        }
+      },
+      {
+        "id": "contar-e-comparar-5-3",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:pensar",
+        "prompt": "Uma escada tem 10 degraus. Pedro já subiu 6. Quantos faltam para chegar ao topo?",
+        "explanation": "10 − 6 = 4.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Antes de fazer a conta, pense se a quantidade vai aumentar ou diminuir.",
+          "Veja como se resolve. 10 − 6 = 4."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 4,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 16,
+            "feedback": "Faltam degraus; a conta é de menos."
+          }
+        ]
+      },
+      {
+        "id": "contar-e-comparar-5-4",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:pensar",
+        "prompt": "Na sala há 12 meninas e 10 meninos. Quantas crianças há na sala?",
+        "explanation": "12 + 10 = 22.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Antes de fazer a conta, pense se a quantidade vai aumentar ou diminuir.",
+          "Veja como se resolve. 12 + 10 = 22."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["12", "2", "22"],
+        "answer": "22",
+        "misconceptions": {
+          "2": "2 é a diferença, não o total. 12 + 10 = 22.",
+          "12": "12 são só as meninas. 12 + 10 = 22."
+        }
+      },
+      {
+        "id": "contar-e-comparar-5-5",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:pensar",
+        "prompt": "Uma caixa tem 6 ovos. Quantos ovos há em 3 caixas iguais?",
+        "explanation": "6 + 6 + 6 = 18.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Antes de fazer a conta, pense se a quantidade vai aumentar ou diminuir.",
+          "Veja como se resolve. 6 + 6 + 6 = 18."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 18,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 9,
+            "feedback": "Somou 6 com 3; são 3 caixas de 6."
+          }
+        ]
+      },
+      {
+        "id": "contar-e-comparar-5-6",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:pensar",
+        "prompt": "Qual resposta faz sentido para 'quantos anos tem a avó da Júlia'?",
+        "explanation": "Avós costumam ter entre 50 e 90 anos.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Antes de fazer a conta, pense se a quantidade vai aumentar ou diminuir.",
+          "Veja como se resolve. Avós costumam ter entre 50 e 90 anos."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["68", "680", "6"],
+        "answer": "68",
+        "misconceptions": {
+          "6": "6 anos é idade de criança. Avós costumam ter entre 50 e 90 anos.",
+          "680": "Ninguém tem 680 anos. Avós costumam ter entre 50 e 90 anos."
+        }
+      },
+      {
+        "id": "contar-e-comparar-5-7",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:pensar",
+        "prompt": "Tomás tinha 30 reais. Gastou 12 no lanche e 8 no gibi. Quanto sobrou?",
+        "explanation": "30 − 12 − 8 = 10.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Antes de fazer a conta, pense se a quantidade vai aumentar ou diminuir.",
+          "Veja como se resolve. 30 − 12 − 8 = 10."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 10,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 18,
+            "feedback": "18 tira só o lanche; ele também comprou o gibi."
+          }
+        ]
+      },
+      {
+        "id": "contar-e-comparar-5-8",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:pensar",
+        "prompt": "Depois de fazer uma conta, conferir a resposta serve para:",
+        "explanation": "Uma resposta que não combina com a história mostra que algo deu errado.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Antes de fazer a conta, pense se a quantidade vai aumentar ou diminuir.",
+          "Veja como se resolve. Uma resposta que não combina com a história mostra que algo deu errado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": [
+          "Deixar a conta mais rápida",
+          "Descobrir a resposta sem fazer a conta",
+          "Ver se ela combina com a história"
+        ],
+        "answer": "Ver se ela combina com a história",
+        "misconceptions": {
+          "Descobrir a resposta sem fazer a conta": "Conferir vem depois da conta; não a substitui. Uma resposta que não combina com a história mostra que algo deu errado.",
+          "Deixar a conta mais rápida": "Conferir leva um pouco mais de tempo, mas evita erros. Uma resposta que não combina com a história mostra que algo deu errado."
+        }
+      },
+      {
+        "id": "contar-e-comparar-5-9",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:comparacao-de-metodos",
+        "prompt": "Na missão “Pensar antes de contar”, coloque em ordem os passos para resolver uma atividade de dois jeitos e comparar.",
+        "explanation": "Resolver de dois jeitos e comparar ajuda a ter certeza da resposta.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A escolha vem só depois de comparar.",
+          "A ordem completa é: pensar em dois jeitos de resolver, depois resolver dos dois jeitos, depois comparar as duas respostas, depois escolher a resposta e explicar por quê."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "verify",
+            "label": "Escolher a resposta e explicar por quê"
+          },
+          {
+            "id": "understand",
+            "label": "Pensar em dois jeitos de resolver"
+          },
+          {
+            "id": "represent",
+            "label": "Resolver dos dois jeitos"
+          },
+          {
+            "id": "solve",
+            "label": "Comparar as duas respostas"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "contar-e-comparar-5-10",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:argumentacao-3",
+        "prompt": "Explique por que 'comeu 3 e ficou com 13' está errado, se ele tinha 10.",
+        "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta.",
+        "hints": [
+          "Comece dizendo qual ideia você usou.",
+          "Mostre um exemplo ou uma conta que ajude a entender.",
+          "Termine respondendo à pergunta."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua explicação. Se quiser, fale e um adulto escreve para você.",
+          "minLength": 12,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa bem a ideia da missão: a escolha da conta.",
+          "Mostra um exemplo ou uma conta.",
+          "Termina respondendo à pergunta."
+        ],
+        "sampleResponse": "Comer faz as balas sumirem, então ele tem que ficar com menos de 10. Se comeu 3, fica com 10 − 3 = 7. Ficar com 13 seria ganhar balas, não comer."
+      }
+    ]
+  },
+  {
+    "id": "contar-e-comparar-recuperacao-1",
+    "version": 1,
+    "title": "Contar e comparar: novo encontro 1",
+    "skillId": "contar-e-comparar",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.",
+    "lab": null,
+    "free": true,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "contar-e-comparar-recuperacao-1-1",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:dezenas",
+        "prompt": "Há 4 saquinhos com 10 sementes cada e mais 7 sementes soltas. Quantas sementes há?",
+        "explanation": "40 + 7 = 47.",
+        "hints": [
+          "Uma dezena reúne dez unidades.",
+          "Conte as dezenas e acrescente as unidades soltas.",
+          "40 + 7 = 47."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 47,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "contar-e-comparar-recuperacao-1-2",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:comparar",
+        "prompt": "Bia tem 28 cartões e Rui tem 35. Quantos cartões faltam para Bia ter a mesma quantidade que Rui?",
+        "explanation": "35 − 28 = 7.",
+        "hints": [
+          "Compare primeiro as dezenas.",
+          "Para saber quanto falta, subtraia o menor do maior.",
+          "35 − 28 = 7."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 7,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "contar-e-comparar-recuperacao-1-3",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:juntar-separar",
+        "prompt": "Havia 16 crianças no pátio. Chegaram 9 e depois saíram 4. Quantas ficaram?",
+        "explanation": "16 + 9 − 4 = 21.",
+        "hints": [
+          "Acompanhe o que entra e o que sai.",
+          "Some quando chegam objetos e subtraia quando saem.",
+          "16 + 9 − 4 = 21."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 21,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  },
+  {
+    "id": "contar-e-comparar-recuperacao-2",
+    "version": 1,
+    "title": "Contar e comparar: novo encontro 2",
+    "skillId": "contar-e-comparar",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.",
+    "lab": null,
+    "free": true,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "contar-e-comparar-recuperacao-2-1",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:dezenas",
+        "prompt": "Uma caixa tem 63 lápis. Separamos 6 grupos de 10. Quantos lápis ficam soltos?",
+        "explanation": "63 − 60 = 3.",
+        "hints": [
+          "Uma dezena reúne dez unidades.",
+          "Subtraia do total as dezenas que já foram agrupadas.",
+          "63 − 60 = 3."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "contar-e-comparar-recuperacao-2-2",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:comparar",
+        "prompt": "Uma cesta tem 42 maçãs e outra 29. Quantas maçãs a primeira tem a mais?",
+        "explanation": "42 − 29 = 13.",
+        "hints": [
+          "Compare primeiro as dezenas.",
+          "Para saber quanto falta, subtraia o menor do maior.",
+          "42 − 29 = 13."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 13,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "contar-e-comparar-recuperacao-2-3",
+        "skillId": "contar-e-comparar",
+        "familyId": "contar-e-comparar:learn:juntar-separar",
+        "prompt": "De 31 peças, 8 foram guardadas. Depois mais 6 peças foram trazidas. Quantas peças ficaram fora da caixa?",
+        "explanation": "31 − 8 + 6 = 29.",
+        "hints": [
+          "Acompanhe o que entra e o que sai.",
+          "Some quando chegam objetos e subtraia quando saem.",
+          "31 − 8 + 6 = 29."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 29,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  }
+]

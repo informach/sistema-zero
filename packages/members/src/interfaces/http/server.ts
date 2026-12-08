@@ -1,5 +1,9 @@
 import { swagger } from '@elysiajs/swagger'
-import { ACTIVITY_MANIFEST_COMMAND_MAX_BYTES } from '@sistemazero/core/activity-manifests'
+import { ACTIVITY_INTERACTION_REQUEST_MAX_BYTES } from '@sistemazero/core/activity-interactions'
+import {
+  ACTIVITY_MANIFEST_COMMAND_MAX_BYTES,
+  ACTIVITY_TRACK_IMPORT_MAX_BYTES,
+} from '@sistemazero/core/activity-manifests'
 import {
   type AccountDeletionFence,
   assertAccountMutationAllowed,
@@ -39,6 +43,7 @@ import { accessRightsInternalRoutes } from './routes/access-rights-internal.rout
 import { activityAttemptObjectsRoutes } from './routes/activity-attempt-objects.routes'
 import { activityDemoPrivateRoutes } from './routes/activity-demo-private.routes'
 import { activityGuidanceRoutes } from './routes/activity-guidance.routes'
+import { activityLearningRoutes } from './routes/activity-learning.routes'
 import {
   ACTIVITY_DRAFT_BODY_BYTES,
   ACTIVITY_DRAFT_SAVE_PATH,
@@ -52,6 +57,7 @@ import {
   activityManifestRoutes,
 } from './routes/activity-manifests.routes'
 import { activityPlayerRoutes } from './routes/activity-player.routes'
+import { activityTrackImportRoutes } from './routes/activity-track-import.routes'
 import { type AdminRoutesDeps, adminRoutes } from './routes/admin.routes'
 import { adminGamificationBandsRoutes } from './routes/admin-gamification-bands.routes'
 import { adminLearningHistoryRoutes } from './routes/admin-learning-history.routes'
@@ -86,7 +92,10 @@ import {
   coursePublicationRoutes,
 } from './routes/course-publication.routes'
 import { creationCleanupRoutes } from './routes/creation-cleanup.routes'
-import { creationSourceCutAdminRoutes } from './routes/creation-source-cut-admin.routes'
+import {
+  CREATION_CUT_ADMIN_APPLY_BODY_BYTES,
+  creationSourceCutAdminRoutes,
+} from './routes/creation-source-cut-admin.routes'
 import {
   type CreationSourceCutObjectsRoutesDeps,
   creationSourceCutObjectsRoutes,
@@ -219,6 +228,8 @@ export interface HttpDeps {
   activityLibraryAdmin?: Parameters<typeof activityLibraryAdminRoutes>[0]
   activityLibraryInternal?: Parameters<typeof activityLibraryInternalRoutes>[0]
   activityManifests?: Parameters<typeof activityManifestRoutes>[0]
+  activityLearning?: Parameters<typeof activityLearningRoutes>[0]
+  activityTrackImport?: Parameters<typeof activityTrackImportRoutes>[0]
   profileCapacity?: Parameters<typeof profileCapacityRoutes>[0]
   arquipelagoCoins?: Parameters<typeof arquipelagoCoinsRoutes>[0]
   arquipelagoInternal?: Parameters<typeof arquipelagoInternalRoutes>[0]
@@ -407,6 +418,10 @@ function bodyLimitForPath(pathname: string, env: Env): number {
   if (ACTIVITY_DRAFT_SAVE_PATH.test(pathname)) return ACTIVITY_DRAFT_BODY_BYTES
   if (ACTIVITY_REVIEW_PATH.test(pathname)) return ACTIVITY_REVIEW_BODY_BYTES
   if (ACTIVITY_MANIFEST_COMMAND_PATH.test(pathname)) return ACTIVITY_MANIFEST_COMMAND_MAX_BYTES
+  if (/^\/members\/admin\/activity-track-import\/(preview|apply)$/.test(pathname))
+    return ACTIVITY_TRACK_IMPORT_MAX_BYTES + 65_536
+  if (/^\/members\/activity-attempts\/[^/]+\/interactions$/.test(pathname))
+    return ACTIVITY_INTERACTION_REQUEST_MAX_BYTES
   // Uma definição fixada/restauração pode conter o documento inteiro, limitado a 8 MiB.
   if (
     /^\/members\/cenarios\/cenarios\/[^/]+\/lotes$/.test(pathname) ||
@@ -416,6 +431,10 @@ function bodyLimitForPath(pathname: string, env: Env): number {
   )
     return CENARIOS_DOCUMENTO_BODY_BYTES
   if (/^\/members\/(?:adult\/)?pensa\/projects\/[^/]+\/draft$/.test(pathname)) return 512 * 1024
+  // Virada das criações (V7b-admin): o selo da prévia leva o arquivo inteiro do passo (as chaves da
+  // classificação e da importação); o mesmo teto da rota do gateway e do esquema da rota.
+  if (/^\/members\/admin\/creation-source-cut\/steps\/[a-z]+\/apply$/.test(pathname))
+    return CREATION_CUT_ADMIN_APPLY_BODY_BYTES
   return env.MAX_REQUEST_BODY_BYTES
 }
 
@@ -435,6 +454,7 @@ export function createServer(deps: HttpDeps) {
     deps.env.MAX_REQUEST_BODY_BYTES,
     deps.env.MAX_STUDIO_BODY_BYTES,
     CREATION_PROOF_BODY_BYTES,
+    CREATION_CUT_ADMIN_APPLY_BODY_BYTES,
     1024 * 1024,
   )
   const app = new Elysia({
@@ -678,6 +698,10 @@ export function createServer(deps: HttpDeps) {
       : new Elysia(),
   )
   app.use(deps.schoolTeaching ? schoolTeachingRoutes(deps.schoolTeaching) : new Elysia())
+  app.use(deps.activityLearning ? activityLearningRoutes(deps.activityLearning) : new Elysia())
+  app.use(
+    deps.activityTrackImport ? activityTrackImportRoutes(deps.activityTrackImport) : new Elysia(),
+  )
   app.use(contentRoutes(deps.content))
   app.use(deps.coursePublication ? coursePublicationRoutes(deps.coursePublication) : new Elysia())
   app.use(internalRoutes(deps.internal))
