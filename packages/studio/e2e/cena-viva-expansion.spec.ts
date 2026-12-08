@@ -248,12 +248,34 @@ for (const palco of ['2d', '3d'] as const) {
     await page.getByRole('button', { name: 'Programa · script.js', exact: true }).first().click()
     const editor = page.locator('.monaco-editor').first()
     await expect(editor).toBeVisible()
-    await editor.locator('.view-line').first().click()
-    await page.keyboard.press('ControlOrMeta+A')
-    await page.keyboard.insertText(editedSource)
+    const input = editor.locator('textarea.inputarea')
+    await input.focus()
+    // A busca nativa seleciona apenas o sinal. Inserir o arquivo inteiro por evento de teclado
+    // aciona autoindent/fechamento de chaves do Monaco e não representa esta pequena edição.
+    const modifier = await page.evaluate(() =>
+      navigator.userAgent.includes('Macintosh') ? 'Meta' : 'Control',
+    )
+    await input.press(`${modifier}+f`)
+    const find = editor.locator('.find-widget')
+    await expect(find).toBeVisible()
     await expect
-      .poll(async () => JSON.stringify(await readProjectStorageRecord(page, projectFilesKey(id))))
-      .toContain('coracao')
+      .poll(() => find.evaluate((node) => node.contains(document.activeElement)))
+      .toBe(true)
+    await page.keyboard.press(`${modifier}+A`)
+    await page.keyboard.insertText('"lua"')
+    await page.keyboard.press('Enter')
+    await page.keyboard.press('Escape')
+    await expect(input).toBeFocused()
+    await page.keyboard.insertText('"coracao"')
+    // Conferir o arquivo completo impede que um texto inválido com a palavra certa seja aceito.
+    await expect
+      .poll(async () => {
+        const saved = (await readProjectStorageRecord(page, projectFilesKey(id))) as
+          | { files?: Record<string, string> }
+          | undefined
+        return saved?.files?.['script.js']?.replace(/\r\n/g, '\n')
+      })
+      .toBe(editedSource.replace(/\r\n/g, '\n'))
     await page.getByRole('button', { name: 'Blocos', exact: true }).click()
     await expect(page.locator('.blocklyMainBackground').first()).toBeVisible()
     await expect

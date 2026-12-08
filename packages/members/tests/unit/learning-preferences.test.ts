@@ -22,7 +22,7 @@ const paint: CreatorToolPreference = {
   presetRef: { id: 'pinta-safe-entry', version: 1 },
   detail: 'expanded',
 }
-const empty = { version: 1, tools: {} }
+const empty = { version: 1 as const, tools: {} }
 
 function appFor(deps: Parameters<typeof learningPreferencesRoutes>[0]) {
   return new Elysia({ prefix: '/members' })
