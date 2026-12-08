@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import type { Logger } from '@sistemazero/core/logging'
 import { Elysia } from 'elysia'
 import { resolveClientIp } from '../../application/pipeline/context'
 import { errorResponse } from '../../application/pipeline/responses'
@@ -10,6 +11,9 @@ export interface SocketRoutesDeps {
   env: Pick<Env, 'TRUST_PROXY' | 'TRUSTED_PROXY_HOPS'>
   sockets: readonly SocketRouteConfig[]
   transport: SocketTransport
+  logger: Logger
+  /** Desligamento em curso (dreno): nenhum upgrade novo. */
+  getDraining: () => boolean
 }
 
 /**
@@ -26,22 +30,36 @@ export function socketRoutes(deps: SocketRoutesDeps) {
         return errorResponse(426, 'UPGRADE_REQUIRED', 'Esta rota só aceita WebSocket', {
           upgrade: 'websocket',
         })
+      if (deps.getDraining())
+        return errorResponse(503, 'SERVICE_UNAVAILABLE', 'Borda em desligamento')
       const clientIp = resolveClientIp(
         server.requestIP(request)?.address ?? '',
         request.headers,
         deps.env.TRUST_PROXY,
         deps.env.TRUSTED_PROXY_HOPS,
       )
-      const result = await deps.transport.upgrade(
-        {
-          requestId: randomUUID(),
-          clientIp,
-          request,
-          url: new URL(request.url),
-          accept: (handlers: ClientSocketHandlers) => server.upgrade(request, { data: handlers }),
-        },
-        route,
-      )
+      const requestId = randomUUID()
+      let result: Awaited<ReturnType<SocketTransport['upgrade']>>
+      try {
+        result = await deps.transport.upgrade(
+          {
+            requestId,
+            clientIp,
+            request,
+            url: new URL(request.url),
+            accept: (handlers: ClientSocketHandlers) => server.upgrade(request, { data: handlers }),
+          },
+          route,
+        )
+      } catch (error) {
+        // Nunca sobe ao `onError` global: lá o evento levaria a URL (com o bilhete) ao Sentry.
+        deps.logger.error('gateway.socket_failed', {
+          route: route.id,
+          requestId,
+          error: error instanceof Error ? error.name : 'unknown',
+        })
+        return errorResponse(503, 'SERVICE_UNAVAILABLE', 'Serviço indisponível')
+      }
       if (result.kind === 'upgraded') return undefined
       return errorResponse(
         result.status,

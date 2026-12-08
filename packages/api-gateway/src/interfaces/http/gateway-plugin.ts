@@ -147,6 +147,8 @@ export function createGatewayApp(deps: GatewayAppDeps) {
           env: deps.env,
           sockets: deps.sockets?.routes ?? [],
           transport: deps.sockets?.transport ?? noSocketTransport,
+          logger: deps.logger,
+          getDraining: deps.getDraining,
         }),
       )
       .all('/*', ({ request, server }) => {

@@ -70,6 +70,8 @@ export interface CreateApplicationOptions {
   forwarder?: Forwarder
   /** Logger sobrescrito (testes — conferir o que vai para o log). */
   logger?: Logger
+  /** Teto da espera pelo HTTP em voo no desligamento (ms). Padrão: 10 s, abaixo do watchdog de 15 s. */
+  stopRequestsTimeoutMs?: number
 }
 
 /**
@@ -331,8 +333,21 @@ export async function createApplication(
         // O `stop()` fecha a escuta na hora, mas no Bun 1.3.11 a promessa dele nunca resolve
         // depois de um WebSocket (o `pendingWebSockets` não volta a zero nem com o socket fechado
         // e coletado). Os túneis já fecharam acima; aqui só se espera o HTTP em voo terminar.
-        void server.stop()
-        while (server.pendingRequests > 0) await Bun.sleep(25)
+        try {
+          server.stop().catch((error: unknown) =>
+            logger.warn('gateway.stop_failed', {
+              error: error instanceof Error ? error.name : 'unknown',
+            }),
+          )
+        } catch (error) {
+          logger.warn('gateway.stop_failed', {
+            error: error instanceof Error ? error.name : 'unknown',
+          })
+        }
+        const deadline = Date.now() + (opts.stopRequestsTimeoutMs ?? 10_000)
+        while (server.pendingRequests > 0 && Date.now() < deadline) await Bun.sleep(25)
+        if (server.pendingRequests > 0)
+          logger.warn('gateway.stop_requests_pending', { pending: server.pendingRequests })
       }
       await store.kill()
     },

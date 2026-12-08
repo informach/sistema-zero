@@ -56,12 +56,27 @@ const refuse = (
 export function createUpgradeAuthorizer(deps: UpgradeAuthorizerDeps) {
   const now = deps.now ?? (() => Date.now())
 
-  async function within(key: string, max: number): Promise<'ok' | 'limited' | 'unavailable'> {
+  /**
+   * Uma consulta ao limitador. Erro ou falta de resposta no prazo (Redis travado sem lançar)
+   * viram `unavailable`: o upgrade é recusado, nunca liberado nem pendurado.
+   */
+  async function within(
+    key: string,
+    max: number,
+    timeoutMs: number,
+  ): Promise<'ok' | 'limited' | 'unavailable'> {
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const expired = new Promise<'unavailable'>((resolve) => {
+      timer = setTimeout(() => resolve('unavailable'), timeoutMs)
+    })
+    const checked = deps.rateLimiter.check(key, max, MINUTE_MS).then(
+      (decision) => (decision.allowed ? ('ok' as const) : ('limited' as const)),
+      () => 'unavailable' as const,
+    )
     try {
-      const decision = await deps.rateLimiter.check(key, max, MINUTE_MS)
-      return decision.allowed ? 'ok' : 'limited'
-    } catch {
-      return 'unavailable'
+      return await Promise.race([checked, expired])
+    } finally {
+      clearTimeout(timer)
     }
   }
 
@@ -83,6 +98,7 @@ export function createUpgradeAuthorizer(deps: UpgradeAuthorizerDeps) {
     const byIp = await within(
       `socket:${route.id}:ip:${input.clientIp}`,
       route.limits.upgradesPerMinutePerIp,
+      route.limits.limiterTimeoutMs,
     )
     if (byIp === 'unavailable') return refuse(503, 'SERVICE_UNAVAILABLE', 'Limitador indisponível')
     if (byIp === 'limited') return refuse(429, 'RATE_LIMITED', 'Muitas tentativas', 60)
@@ -98,6 +114,7 @@ export function createUpgradeAuthorizer(deps: UpgradeAuthorizerDeps) {
     const bySubject = await within(
       `socket:${route.id}:sub:${claims.sub}`,
       route.limits.upgradesPerMinutePerSubject,
+      route.limits.limiterTimeoutMs,
     )
     if (bySubject === 'unavailable')
       return refuse(503, 'SERVICE_UNAVAILABLE', 'Limitador indisponível')

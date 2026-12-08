@@ -258,6 +258,8 @@ export const socketRouteConfigSchema = z.strictObject({
         .positive()
         .default(16 * 1024),
       upstreamOpenTimeoutMs: z.number().int().positive().default(5_000),
+      /** Prazo do limitador (Redis): sem resposta nele, o upgrade é recusado (falha fechada). */
+      limiterTimeoutMs: z.number().int().positive().max(10_000).default(2_000),
       /** Sem bytes nem pong por este tempo, o Bun fecha (com ping automático no meio). */
       idleTimeoutSeconds: z.number().int().min(10).max(960).default(60),
     })

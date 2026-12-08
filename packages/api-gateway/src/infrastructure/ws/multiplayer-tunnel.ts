@@ -48,7 +48,8 @@ export class MessageBucket {
  * e o resultado é declarado como `WebSocket`. Em tempo de execução é sempre o Bun.
  */
 function openUpstreamSocket(url: string, headers: Readonly<Record<string, string>>): WebSocket {
-  const socket: WebSocket = Reflect.construct(WebSocket, [url, { headers: { ...headers } }])
+  const options: Bun.WebSocketOptions = { headers: { ...headers } }
+  const socket: WebSocket = Reflect.construct(WebSocket, [url, options])
   return socket
 }
 
@@ -121,7 +122,13 @@ class Tunnel {
     let upstream: WebSocket
     try {
       upstream = openUpstreamSocket(this.upstreamUrl, this.upstreamHeaders)
-    } catch {
+    } catch (error) {
+      // Só o nome: a mensagem do construtor pode trazer a URL (com o sessionId do bilhete).
+      this.deps.logger.warn('gateway.socket_upstream_invalid', {
+        route: this.route.id,
+        requestId: this.context.requestId,
+        error: error instanceof Error ? error.name : 'unknown',
+      })
       this.finish(SOCKET_CLOSE_CODES.unavailable, 1000, 'gateway', 'upstream-invalid')
       return
     }
@@ -234,6 +241,14 @@ export function createMultiplayerSocketTransport(
 ): SocketTransport {
   const now = deps.now ?? (() => Date.now())
   const tunnels = new Set<Tunnel>()
+  /** Depois do `closeAll` (desligamento), nenhum túnel novo nasce, nem de upgrade já em curso. */
+  let closing = false
+  const unavailable = {
+    kind: 'refused' as const,
+    status: 503,
+    code: 'SERVICE_UNAVAILABLE',
+    message: 'Serviço indisponível',
+  }
   return {
     get activeTunnels() {
       return tunnels.size
@@ -244,6 +259,10 @@ export function createMultiplayerSocketTransport(
         headers: context.request.headers,
         clientIp: context.clientIp,
       })
+      if (closing) {
+        if (decision.ok) decision.release()
+        return unavailable
+      }
       if (!decision.ok) {
         deps.logger.info('gateway.socket_refused', {
           route: route.id,
@@ -297,6 +316,7 @@ export function createMultiplayerSocketTransport(
       return { kind: 'upgraded' }
     },
     closeAll(code) {
+      closing = true
       for (const tunnel of [...tunnels]) tunnel.finish(code, 1000, 'gateway', 'shutdown')
     },
   }

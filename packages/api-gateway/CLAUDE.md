@@ -17,7 +17,11 @@ a borda inteira do Multiplayer fica desligada com aviso.
   (`application/multiplayer/authorize-upgrade.ts`): caminho (`nodeBinding` opaco
   `[A-Za-z0-9_-]{1,64}`, sala UUID; o destino é SEMPRE o upstream do serviço) → origem exata (403) →
   limite por IP → bilhete (401) → limite por pessoa → sockets simultâneos por pessoa (429). O
-  limitador fora do ar RECUSA (503, falha fechada), ao contrário das rotas HTTP.
+  limitador fora do ar, ou sem resposta em `limiterTimeoutMs` (2 s), RECUSA (503, falha fechada),
+  ao contrário das rotas HTTP. Em dreno, a rota recusa (503); depois do `closeAll`, nem o upgrade
+  que já esperava o limitador vira túnel. Falha inesperada no upgrade vira 503 com log
+  `gateway.socket_failed` (só o nome do erro) e nunca sobe ao `onError` global; o `beforeSend` do
+  Sentry reduz todo evento do caminho do socket (ou com `ticket=`) ao evento protegido.
 - **Bilhete** (`application/multiplayer/upgrade-ticket.ts`): emitido pelo serviço na rota `connect`
   (logo, nunca sem JWT + RBAC), HMAC com chave derivada do token interno, claims estritas, ≤ 30 s.
   A borda NÃO consome o `jti` (só o processo dono, em transação). Ao processo dono vão só
@@ -31,7 +35,8 @@ a borda inteira do Multiplayer fica desligada com aviso.
   `multiplayer-client` (conferido por teste no pacote do Multiplayer). Nada de log com query.
 - ⚠️ **Bun 1.3.11:** a promessa de `server.stop()` nunca resolve depois de um WebSocket
   (`pendingWebSockets` não volta a zero). O `stop()` da aplicação fecha os túneis, chama
-  `server.stop()` sem esperar e espera só `pendingRequests` zerar. Nos testes, o `stop` de um
+  `server.stop()` sem esperar (falha só vira `gateway.stop_failed`) e espera `pendingRequests` zerar
+  até o teto (`stopRequestsTimeoutMs`, 10 s; o que sobrar vai para `gateway.stop_requests_pending`). Nos testes, o `stop` de um
   servidor com WebSocket também não pode ser esperado.
 - Testes: `tests/multiplayer-wss.test.ts` (gateway escutando + processo dono WebSocket real em outra
   porta, sem `fetch` no lugar do handshake) e, no pacote do Multiplayer,
