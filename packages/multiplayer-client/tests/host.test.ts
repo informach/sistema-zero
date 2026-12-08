@@ -228,6 +228,34 @@ describe('host do navegador (MP-21): a sala online pela borda', () => {
     expect(r.admissions).toEqual([1])
   })
 
+  test('a saída que a sala não confirma no prazo encerra o socket e a sessão (falha fechada)', async () => {
+    const stuck = new FakeRoomConnection()
+    stuck.leave = () => new Promise<void>(() => {})
+    const r = rig({ join: async () => stuck, leaveTimeoutMs: 5 })
+    const session = await createHostSession(r.config)
+    const outcome = await Promise.race([
+      session.close().then(() => 'fechou'),
+      new Promise((resolve) => setTimeout(() => resolve('pendurou'), 500)),
+    ])
+    expect(outcome).toBe('fechou')
+    expect(stuck.ofType(ROOM_CLIENT_MESSAGES.leave)).toEqual([{}])
+    expect(stuck.terminated).toBe(1)
+    expect(await session.closed).toBe('left')
+    expect(session.control('start')).toBe(false)
+  })
+
+  test('a saída que falha também encerra o socket', async () => {
+    const broken = new FakeRoomConnection()
+    broken.leave = async () => {
+      throw new Error('socket já caiu')
+    }
+    const r = rig({ join: async () => broken })
+    const session = await createHostSession(r.config)
+    await session.close()
+    expect(broken.terminated).toBe(1)
+    expect(await session.closed).toBe('left')
+  })
+
   test('o sinal de quem hospeda encerra a sessão como saída', async () => {
     const controller = new AbortController()
     const r = rig({ signal: controller.signal })

@@ -99,6 +99,7 @@ describe('adaptador da sala online do laboratório (BFF do app)', () => {
             leaves.push(callback)
           },
           async leave() {},
+          terminate() {},
         }),
         reconnectDelaysMs: [1, 1, 1, 1, 1],
         sleep: async () => {},

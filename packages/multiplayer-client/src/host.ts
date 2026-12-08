@@ -27,6 +27,8 @@ export interface HostRoomConnection {
   onMessage(type: string, callback: (payload: unknown) => void): void
   onLeave(callback: (code: number) => void): void
   leave(consented?: boolean): Promise<unknown>
+  /** Fecha o socket já, sem esperar a sala (a saída que não confirmou no prazo). */
+  terminate(): void
 }
 
 /** A admissão que o BFF devolve: a reserva de socket, o bilhete e o endereço público da borda. */
@@ -82,9 +84,17 @@ export interface HostSessionConfig {
   reconnectDelaysMs?: readonly number[]
   /** Só testes: a espera entre tentativas. */
   sleep?: (ms: number, signal: AbortSignal) => Promise<void>
+  /** Só testes: o prazo da saída consentida (padrão `LEAVE_TIMEOUT_MS`). */
+  leaveTimeoutMs?: number
 }
 
 const DEFAULT_RECONNECT_DELAYS_MS = [250, 500, 1_000, 2_000, 4_000] as const
+/**
+ * O prazo da saída consentida: uma ida e volta pela borda até a sala. Passado o prazo (ou se a
+ * saída falhar), o host fecha o socket sem esperar; para a sala, é uma queda e o lugar segue as
+ * regras de volta do servidor. Mesma ordem do prazo do limitador da borda (2 s).
+ */
+const LEAVE_TIMEOUT_MS = 2_000
 /** A saída consentida do Colyseus (`CloseCode.CONSENTED`). */
 const CONSENTED = 4000
 /**
@@ -211,6 +221,7 @@ export function hostConnectionOf(
       room.onLeave((code: number) => callback(code))
     },
     leave: (consented) => room.leave(consented),
+    terminate: () => room.connection.close(),
   }
 }
 
@@ -228,6 +239,7 @@ export function createGatewayJoin(options: { headers?: Record<string, string> } 
 export async function createHostSession(config: HostSessionConfig): Promise<HostSession> {
   const delays = config.reconnectDelaysMs ?? DEFAULT_RECONNECT_DELAYS_MS
   const sleep = config.sleep ?? defaultSleep
+  const leaveTimeoutMs = config.leaveTimeoutMs ?? LEAVE_TIMEOUT_MS
   const lifetime = new AbortController()
   const signal = lifetime.signal
   let status: HostSessionStatus = 'connected'
@@ -321,7 +333,7 @@ export async function createHostSession(config: HostSessionConfig): Promise<Host
         return finish(ACCESS_ENDED.has(code) ? 'access-ended' : 'ended')
       }
       if (closing || done) {
-        await next.leave(true).catch(() => undefined)
+        await leaveWithin(next, false)
         return
       }
       status = 'connected'
@@ -332,18 +344,44 @@ export async function createHostSession(config: HostSessionConfig): Promise<Host
     finish('transport')
   }
 
+  /**
+   * A saída consentida com prazo. Sem confirmação no prazo (ou com falha), o socket fecha já:
+   * falha fechada, nada fica aberto esperando a sala.
+   */
+  async function leaveWithin(target: HostRoomConnection, announce: boolean) {
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const outcome = await Promise.race([
+      Promise.resolve()
+        .then(() => {
+          if (announce) target.send(ROOM_CLIENT_MESSAGES.leave, {})
+          return target.leave(true)
+        })
+        .then(
+          () => 'confirmed' as const,
+          (error: unknown) => {
+            console.error('[multiplayer] a saída da sala falhou', error)
+            return 'failed' as const
+          },
+        ),
+      new Promise<'expired'>((resolve) => {
+        timer = setTimeout(() => resolve('expired'), leaveTimeoutMs)
+      }),
+    ])
+    clearTimeout(timer)
+    if (outcome === 'confirmed') return
+    if (outcome === 'expired') console.error('[multiplayer] a saída da sala não confirmou no prazo')
+    try {
+      target.terminate()
+    } catch (error) {
+      console.error('[multiplayer] o socket da sala não fechou', error)
+    }
+  }
+
   async function close() {
     if (done || closing) return
     closing = true
     const current = connection
-    if (current) {
-      try {
-        current.send(ROOM_CLIENT_MESSAGES.leave, {})
-        await current.leave(true)
-      } catch (error) {
-        console.error('[multiplayer] a saída da sala não confirmou', error)
-      }
-    }
+    if (current) await leaveWithin(current, true)
     finish('left')
   }
 

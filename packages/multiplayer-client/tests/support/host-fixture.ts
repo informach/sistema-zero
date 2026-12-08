@@ -67,9 +67,14 @@ export class FakeRoomConnection implements HostRoomConnection {
   readonly handlers = new Map<string, (payload: unknown) => void>()
   leaveHandler: ((code: number) => void) | null = null
   leftConsented: boolean | null = null
+  /** Quantas vezes o host encerrou o socket sem esperar a sala. */
+  terminated = 0
 
   send(type: string, payload: unknown) {
     this.sent.push({ type, payload })
+  }
+  terminate() {
+    this.terminated++
   }
   onMessage(type: string, callback: (payload: unknown) => void) {
     this.handlers.set(type, callback)
