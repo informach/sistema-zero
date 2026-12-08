@@ -71,6 +71,8 @@ export interface CreationClassifyReport {
   skipped: Counts<CreationHistoryImportSkip>
   pending: Counts<string>
   reconciled: number
+  /** Lote V7a: chaves mudadas depois de uma volta ao legado, decididas de novo (renovação). */
+  renewed: number
   /** Só no arquivo: cada chave decidida (sujeito, motivo); nunca na tela. */
   decisions: { keyHash: string; userId: string; decision: string }[]
 }
@@ -251,6 +253,7 @@ export class CreationSourceCutService {
       skipped: {},
       pending: {},
       reconciled: 0,
+      renewed: 0,
       decisions: [],
     }
     const candidates: CreationCutItemView[] = []
@@ -285,10 +288,17 @@ export class CreationSourceCutService {
           continue
         }
         if (classification.state === 'anchored') continue
-        if (classification.reason !== 'unclassified') {
+        // Lote V7a: a chave cujo V1 mudou depois de uma volta ao legado (a decisão da cabeça é de
+        // outro hash) decide de novo; o vínculo revisado ganha uma renovação na mesma transação.
+        const renewal =
+          item.staleDecision &&
+          (classification.reason === 'origin_unproven' ||
+            classification.reason === 'binding_unproven')
+        if (classification.reason !== 'unclassified' && !renewal) {
           bump(report.pending, classification.reason)
           continue
         }
+        if (renewal) report.renewed++
         const facts = await this.withAuthority(actor, [item.key.userId], async (authority) =>
           HistoryIdentityRecordSchema.parse(
             authority.inspection.records.find((record) => record.id === item.key.userId),

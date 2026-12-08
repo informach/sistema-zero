@@ -246,6 +246,8 @@ export class DrizzleCreationHistoryClassificationRepository
             sourceHash: captured.sourceHash,
             at,
             beforeSql: () => current.beforeSql(tx),
+            // Virada, lote V7a: no freeze atual, a renovação do vínculo de uma chave mudada.
+            ...(source.operationId ? { freezeOperationId: source.operationId } : {}),
           })
         await current.beforeSql(tx)
         await tx

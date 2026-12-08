@@ -460,7 +460,32 @@ export class DrizzleCreationHistoryImportRepository implements CreationHistoryIm
         const byKey = new Map(
           Array.from(summaries).map((row) => [`${row.plan}\n${row.key}`, row.summary] as const),
         )
+        // Lote V7a: a decisão da cabeça com outro hash do V1 (a chave mudou depois de uma volta).
+        const decisionIds = [
+          ...new Set<string>(
+            checked.flatMap((item) =>
+              item.snapshot.classification.decisionId
+                ? [item.snapshot.classification.decisionId]
+                : [],
+            ),
+          ),
+        ]
+        const decided = new Map<string, string>()
+        if (decisionIds.length) {
+          await current.beforeSql(tx)
+          const rows = await tx.execute<{ id: string; source: string }>(
+            sql`select id::text as id, source_hash as source from members.creation_history_decisions
+              where id in (${sql.join(
+                decisionIds.map((id) => sql`${id}::uuid`),
+                sql`,`,
+              )})`,
+          )
+          for (const row of rows) decided.set(row.id, row.source)
+        }
         return checked.map((item) => {
+          const classification = item.snapshot.classification,
+            decision = classification.decisionId,
+            decidedSource = decision === null ? undefined : decided.get(decision)
           const summary = CreationHistorySummarySchema.safeParse(
             byKey.get(`${item.planId}\n${item.snapshot.keyHash}`),
           )
@@ -474,6 +499,10 @@ export class DrizzleCreationHistoryImportRepository implements CreationHistoryIm
             snapshot: item.snapshot,
             origins: [...summary.data.origins],
             originCount: summary.data.originCount,
+            staleDecision:
+              classification.state === 'needs_resolution' &&
+              decidedSource !== undefined &&
+              decidedSource !== item.snapshot.sourceHash,
           }
         })
       },
