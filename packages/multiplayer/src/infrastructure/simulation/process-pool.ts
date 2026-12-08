@@ -267,7 +267,10 @@ class PooledKernel implements RoomKernel {
     try {
       reply = await this.#call('step', { frame })
     } catch (error) {
-      this.#retire()
+      // Com o processo de pé (pedido recusado antes de sair, por exemplo), a sessão sai dele pelo
+      // descarte; só o processo perdido leva a sessão junto.
+      if (this.owner.lost) this.#retire()
+      else await this.dispose()
       throw error instanceof RoomKernelError ? error : new RoomKernelError('SERVICE_UNAVAILABLE')
     }
     if (exceedsWorkBudget(reply.work)) {
