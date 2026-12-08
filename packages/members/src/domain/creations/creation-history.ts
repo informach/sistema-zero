@@ -353,10 +353,12 @@ export class CreationHistoryConflictError extends DomainError {
     super('A captura ou decisão mudou. Confira o estado canônico antes de tentar novamente.')
   }
 }
+/** A original de uma falha inesperada fica só em `cause`, no processo (nunca na resposta HTTP). */
 export class CreationHistoryUnavailableError extends DomainError {
   readonly code = 'CREATION_HISTORY_UNAVAILABLE'
-  constructor() {
+  constructor(cause?: unknown) {
     super('Não foi possível conferir este histórico agora. Tente novamente.')
+    if (cause !== undefined) this.cause = cause
   }
 }
 

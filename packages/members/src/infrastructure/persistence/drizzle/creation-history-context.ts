@@ -124,7 +124,8 @@ export async function withCreationHistoryAuthority<T>(
       error instanceof LearningIdentityUnavailableError ||
       sqlFailureMatches(error, ['55P03', '57014', '40001', 'PZ004'])
     )
-      throw new CreationHistoryUnavailableError()
+      // A original (e a cadeia dela) segue em `cause`, só no processo.
+      throw new CreationHistoryUnavailableError(error)
     throw error
   }
 }

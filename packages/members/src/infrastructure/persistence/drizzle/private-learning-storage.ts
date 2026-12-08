@@ -26,7 +26,8 @@ export async function withPrivateLearningStorage<T>(operation: () => Promise<T>)
       error instanceof PintaPaletteWriteError
     )
       throw error
-    if (transientSqlFailure(error)) throw new LearningIdentityUnavailableError()
-    throw new LearningStorageUnavailableError()
+    // A original segue em `cause` (só no processo, para o diagnóstico; a resposta leva o código).
+    if (transientSqlFailure(error)) throw new LearningIdentityUnavailableError(error)
+    throw new LearningStorageUnavailableError(error)
   }
 }
