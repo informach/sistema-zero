@@ -1,5 +1,9 @@
 import { TEAM_ADMIN_ROLES, TEAM_ROLES } from '@sistemazero/core/identity'
 import type { GatewayConfigInput } from './gateway-config.schema'
+import {
+  PROFILE_MERGE_CONSUMER_ROUTE_IDS,
+  profileMergeInstitutionsRoutes,
+} from './profile-merge-routes'
 import { schoolLessonAssignmentGatewayRoutes } from './school-lesson-assignment-routes'
 import {
   SCHOOL_LICENSES_CONSUMER_ROUTE_IDS,
@@ -71,6 +75,8 @@ export const INSTITUTIONS_CONSUMER_ROUTE_IDS = [
   'auth-internal-guardian-authorization',
   // C4: o mural da escola (o envio e a decisão no hub; a fonte do jogo no Members).
   ...SCHOOL_WALL_CONSUMER_ROUTE_IDS,
+  // Lote M: o propósito da junção do perfil da escola no da família, relido no Auth.
+  ...PROFILE_MERGE_CONSUMER_ROUTE_IDS,
 ] as const
 
 /**
@@ -1468,6 +1474,8 @@ export function institutionsGateway(opts: {
         hubTransforms: opts.hubTransforms ?? [],
         membersTransforms: opts.membersTransforms ?? [],
       }),
+      // Lote M: o propósito da junção, relido pelo serviço das escolas.
+      ...profileMergeInstitutionsRoutes(opts.authTransforms ?? []),
     ],
   }
 }

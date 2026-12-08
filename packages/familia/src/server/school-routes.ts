@@ -3,6 +3,7 @@ import type { SessionUser } from '@sistemazero/member-shell/lib/types'
 import { createChildrenSchoolAccessReader } from '@/lib/children-school-access-reader'
 import { createChildSchoolRoutes, readChildrenSchools, readChildSchool } from './child-school'
 import { readParentLearnerDirectory } from './parent-learner-directory'
+import { createProfileMergeRoutes } from './profile-merge'
 import { createSchoolTicketRoutes } from './school-ticket'
 import { shell } from './shell'
 
@@ -11,6 +12,12 @@ import { shell } from './shell'
  * app. As fábricas moram em `school-ticket.ts` e `child-school.ts` (testadas sem o shell).
  */
 export const schoolTicketRoutes = createSchoolTicketRoutes({
+  getSession: () => shell.session.getSession(),
+  gatewayFetch: (path, opts) => shell.gateway.gatewayFetch(path, opts),
+})
+
+/** Lote M: a junção do perfil da escola no da família (a fábrica em `profile-merge.ts`). */
+export const profileMergeRoutes = createProfileMergeRoutes({
   getSession: () => shell.session.getSession(),
   gatewayFetch: (path, opts) => shell.gateway.gatewayFetch(path, opts),
 })

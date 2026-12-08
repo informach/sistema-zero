@@ -6409,4 +6409,11 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
 
 | Sublote | O quê | Commit |
 |---|---|---|
-| M-1 | Esta nota de desenho | (este commit) |
+| M-1 | Esta nota de desenho | `46080cf267` |
+| M-2 | Contrato no core (`@sistemazero/core/profile-merge`) | `5e7b6450ae` |
+| M-3 | Auth: o coordenador (M1) e os passos do Auth (M5), migration auth `0058_profile_merge_runs` | `7352618b72` |
+| M-4 | Members: o motor (M2), migrations members `0309_profile_merge` e `0310_profile_merge_provenance` | `fefb496bec` |
+| M-5 | Hub (M3), migration hub `0041_profile_merge_receipts` | `15c40bcd6c` |
+| M-6 | Serviço das escolas (M4), migrations institutions `0038_m_juncao_recibos` e `0039_m_juncao_recibos_rls` | `c7ff8d84e7` |
+| M-6b | Serviço das escolas: a aplicação e a volta numa transação só | `183bcb4340` |
+| M-7 | Borda e BFF do Família | (este commit) |

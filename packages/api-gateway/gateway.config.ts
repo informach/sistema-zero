@@ -54,6 +54,7 @@ import {
   pintaCausalRoutes,
   studioSealedRoutes,
 } from './src/infrastructure/config/pinta-causal-routes'
+import { profileMergeGatewayRoutes } from './src/infrastructure/config/profile-merge-routes'
 import { scholarshipGatewayRoutes } from './src/infrastructure/config/scholarship-routes'
 import {
   schoolLessonCreationsGatewayRoutes,
@@ -1677,6 +1678,8 @@ const config: GatewayConfigInput = {
     ...familyIdentityGatewayRoutes(authInternalTransforms),
     ...familyMembershipGatewayRoutes(authInternalTransforms),
     ...adultRemovalAdminGatewayRoutes(authInternalTransforms),
+    // Lote M do Sistema Zero Escola: a junção do perfil da escola no da família.
+    ...profileMergeGatewayRoutes(authInternalTransforms),
     {
       id: 'auth-profiles-list',
       methods: ['GET'],
