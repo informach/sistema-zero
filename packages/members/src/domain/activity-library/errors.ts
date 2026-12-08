@@ -30,6 +30,23 @@ export class ActivityLibraryConflictError extends DomainError {
   readonly code = 'ACTIVITY_LIBRARY_CONFLICT'
 }
 
+export class ActivityManifestError extends DomainError {
+  constructor(
+    readonly code:
+      | 'ACTIVITY_MANIFEST_PREVIEW_STALE'
+      | 'ACTIVITY_MANIFEST_CONFLICT'
+      | 'ACTIVITY_MANIFEST_OPERATION_CONFLICT'
+      | 'ACTIVITY_MANIFEST_NOT_PORTABLE',
+    message: string,
+    readonly issues: readonly Readonly<{
+      path: readonly (string | number)[]
+      message: string
+    }>[] = [],
+  ) {
+    super(message)
+  }
+}
+
 /** Não transforma fonte lenta ou indisponível em biblioteca inexistente. */
 export class ActivityLibraryCommercialUnavailableError extends DomainError {
   readonly code = 'ACTIVITY_LIBRARY_COMMERCIAL_UNAVAILABLE'
@@ -64,6 +81,10 @@ export class ActivityRevisionWithdrawnError extends DomainError {
 export const ACTIVITY_LIBRARY_ERROR_STATUS: Record<string, number> = {
   ACTIVITY_LIBRARY_NOT_FOUND: 404,
   ACTIVITY_LIBRARY_CONFLICT: 409,
+  ACTIVITY_MANIFEST_PREVIEW_STALE: 409,
+  ACTIVITY_MANIFEST_CONFLICT: 409,
+  ACTIVITY_MANIFEST_OPERATION_CONFLICT: 409,
+  ACTIVITY_MANIFEST_NOT_PORTABLE: 422,
   ACTIVITY_LIBRARY_COMMERCIAL_UNAVAILABLE: 503,
   ACTIVITY_ACCESS_DENIED: 403,
   ACTIVITY_ACCESS_UNAVAILABLE: 503,

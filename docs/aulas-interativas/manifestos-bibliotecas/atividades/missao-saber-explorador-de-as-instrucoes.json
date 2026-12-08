@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "kind": "activity",
+  "sourceNamespace": "informach.missao-saber",
+  "key": "missao-saber-explorador-de-as-instrucoes",
+  "contentVersion": 1,
+  "content": {
+    "title": "Dê as instruções",
+    "description": "Monte uma sequência de setas para levar o personagem até o destino.",
+    "objectives": [
+      {
+        "key": "objetivo-principal",
+        "observableResult": "Criar, executar e alterar uma sequência curta de movimentos na malha.",
+        "criterionKeys": ["resolver-desafio"]
+      }
+    ],
+    "criteria": [
+      {
+        "key": "resolver-desafio",
+        "statement": "Criar, executar e alterar uma sequência curta de movimentos na malha.",
+        "verification": "interactive_check",
+        "scope": "creator_action",
+        "requiresAuthorialChange": false,
+        "ruleRef": "interactive-response-v1"
+      }
+    ],
+    "skillsPracticed": ["passos", "testar"],
+    "curricularReferences": [],
+    "startingInstructions": "Leve o personagem de A até B. Cada seta anda uma casa. Você pode desfazer e experimentar outro caminho. Use as dicas se precisar. Você pode salvar e continuar depois.",
+    "playtestProcedure": [],
+    "homeGuide": null,
+    "professionalGuide": null,
+    "homeGuidance": [
+      "Combine o significado das setas e deixe a criança experimentar. Desfazer um comando faz parte da atividade.",
+      "Conversa opcional: Você consegue chegar ao mesmo lugar mudando a ordem de algumas setas?",
+      "Para criar depois, se quiser: Desenhe outro destino em papel e convide alguém a montar uma sequência de setas."
+    ],
+    "professionalGuidance": [
+      "Observe a relação entre comando e movimento. Registre a estratégia explicada pela criança, sem usar velocidade como medida de aprendizagem.",
+      "Conversa opcional: Você consegue chegar ao mesmo lugar mudando a ordem de algumas setas?",
+      "Extensão de criação: Desenhe outro destino em papel e convide alguém a montar uma sequência de setas."
+    ],
+    "variants": [
+      {
+        "key": "familia",
+        "title": "Explorar em família",
+        "modality": "interactive",
+        "audience": "home",
+        "devices": ["desktop", "tablet", "phone"],
+        "format": "solve",
+        "authorialContribution": "A criança constrói sua resposta, testa e revisa sua estratégia.",
+        "requiredChanges": [],
+        "baseline": null,
+        "solution": null,
+        "estimatedMinutes": 6,
+        "prerequisites": [],
+        "supports": [
+          "Ler o enunciado em voz alta quando necessário.",
+          "Olhe onde está o começo e onde está o destino.",
+          "Use uma seta para mudar de linha ou de coluna.",
+          "Você pode desfazer o último passo sem apagar tudo."
+        ],
+        "alternatives": [
+          "Fazer uma pausa e continuar a mesma tentativa.",
+          "Explicar o raciocínio em voz alta, sem exigir texto escrito."
+        ],
+        "steps": [
+          {
+            "key": "resolver",
+            "title": "Monte o caminho",
+            "learnerDocument": null,
+            "workspace": {
+              "kind": "interactive",
+              "interaction": {
+                "version": 1,
+                "prompt": "Leve o personagem de A até B. Cada seta anda uma casa. Você pode desfazer e experimentar outro caminho.",
+                "hints": [
+                  "Olhe onde está o começo e onde está o destino.",
+                  "Use uma seta para mudar de linha ou de coluna.",
+                  "Você pode desfazer o último passo sem apagar tudo."
+                ],
+                "kind": "grid_path",
+                "config": {
+                  "bounds": {
+                    "minX": 0,
+                    "maxX": 3,
+                    "minY": 0,
+                    "maxY": 3
+                  },
+                  "start": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "target": {
+                    "x": 2,
+                    "y": 2
+                  },
+                  "obstacles": [],
+                  "allowedCommands": ["N", "E", "S", "W"],
+                  "maxCommands": 16
+                },
+                "solution": {
+                  "goal": "reach",
+                  "explanation": "Sua sequência levou o personagem ao destino. Outras ordens de movimentos também podem chegar lá."
+                },
+                "provenance": {
+                  "repository": "informach/informach-apps",
+                  "commit": "452dc1c4644c39fc21a70f7d888966c7e4bc1b79",
+                  "path": "apps/missao-saber/src/features/labs/runtime/elementary/routes.ts",
+                  "sourceActivityId": "L07.instrucoes-malha",
+                  "sourceVersion": 1,
+                  "adaptationVersion": 1
+                }
+              }
+            },
+            "criterionKeys": ["resolver-desafio"],
+            "assets": []
+          }
+        ]
+      },
+      {
+        "key": "profissional",
+        "title": "Explorar com mediação",
+        "modality": "interactive",
+        "audience": "professional",
+        "devices": ["desktop", "tablet", "phone"],
+        "format": "solve",
+        "authorialContribution": "A criança constrói sua resposta, testa e revisa sua estratégia.",
+        "requiredChanges": [],
+        "baseline": null,
+        "solution": null,
+        "estimatedMinutes": 6,
+        "prerequisites": [],
+        "supports": [
+          "Ler o enunciado em voz alta quando necessário.",
+          "Olhe onde está o começo e onde está o destino.",
+          "Use uma seta para mudar de linha ou de coluna.",
+          "Você pode desfazer o último passo sem apagar tudo."
+        ],
+        "alternatives": [
+          "Fazer uma pausa e continuar a mesma tentativa.",
+          "Explicar o raciocínio em voz alta, sem exigir texto escrito."
+        ],
+        "steps": [
+          {
+            "key": "resolver",
+            "title": "Monte o caminho",
+            "learnerDocument": null,
+            "workspace": {
+              "kind": "interactive",
+              "interaction": {
+                "version": 1,
+                "prompt": "Leve o personagem de A até B. Cada seta anda uma casa. Você pode desfazer e experimentar outro caminho.",
+                "hints": [
+                  "Olhe onde está o começo e onde está o destino.",
+                  "Use uma seta para mudar de linha ou de coluna.",
+                  "Você pode desfazer o último passo sem apagar tudo."
+                ],
+                "kind": "grid_path",
+                "config": {
+                  "bounds": {
+                    "minX": 0,
+                    "maxX": 3,
+                    "minY": 0,
+                    "maxY": 3
+                  },
+                  "start": {
+                    "x": 0,
+                    "y": 0
+                  },
+                  "target": {
+                    "x": 2,
+                    "y": 2
+                  },
+                  "obstacles": [],
+                  "allowedCommands": ["N", "E", "S", "W"],
+                  "maxCommands": 16
+                },
+                "solution": {
+                  "goal": "reach",
+                  "explanation": "Sua sequência levou o personagem ao destino. Outras ordens de movimentos também podem chegar lá."
+                },
+                "provenance": {
+                  "repository": "informach/informach-apps",
+                  "commit": "452dc1c4644c39fc21a70f7d888966c7e4bc1b79",
+                  "path": "apps/missao-saber/src/features/labs/runtime/elementary/routes.ts",
+                  "sourceActivityId": "L07.instrucoes-malha",
+                  "sourceVersion": 1,
+                  "adaptationVersion": 1
+                }
+              }
+            },
+            "criterionKeys": ["resolver-desafio"],
+            "assets": []
+          }
+        ]
+      }
+    ],
+    "record": {
+      "levels": {
+        "from": 1,
+        "to": 3
+      },
+      "suggestedAges": {
+        "from": 7,
+        "to": 8
+      },
+      "primaryArea": "pc-algoritmos-sequencia",
+      "secondaryAreas": ["ma-localizacao-caminhos"],
+      "ageBand": "explorador"
+    }
+  }
+}

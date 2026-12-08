@@ -27,6 +27,7 @@ import {
   pendingRequestIds,
 } from '@/lib/activity-library'
 import { ErrorNote, IssueList } from './activity-fields'
+import { ActivityManifestExport } from './activity-manifest-export'
 import { DraftContentEditor } from './draft-content-editor'
 import { EditorialReviewPanel } from './editorial-review-panel'
 import { MeasurementsPanel, measurementLabels } from './measurements-panel'
@@ -300,6 +301,12 @@ export function DraftWorkspace({
         </p>
       ) : null}
       <ErrorNote message={failure?.message ?? null} issues={failure?.issues} />
+
+      <ActivityManifestExport
+        target={{ kind: 'activity', id: loaded.draft.activityId }}
+        disabled={dirty || busy !== null}
+        disabledReason="Salve o rascunho antes de exportar. O arquivo leva a versão salva, sem as alterações ainda abertas no editor."
+      />
 
       {materialContinuation ? (
         <section aria-label="Materiais disponíveis para o rascunho" className="space-y-2">

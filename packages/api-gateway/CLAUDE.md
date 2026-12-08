@@ -416,6 +416,14 @@ escreve com `audit`; rascunho e revisão com corpo de 1 MB, mesmo valor do Membe
 `ADMIN_HMAC_SECRET` (opcional; o mesmo valor no Admin). A leitura infantil não tem rota até a
 P1-11. Teste: `tests/unit/activity-library-routes-config.test.ts`.
 
+Manifestos V1 (08/12/2026): `POST activity-manifests/preview` permite equipe;
+`POST activity-manifests/apply` exige administração, conta ativa e auditoria. O teto
+`ACTIVITY_MANIFEST_COMMAND_MAX_BYTES` do Core é compartilhado com Members e BFF (arquivo
+até 2 MiB, mais 64 KiB para o comando; até 50 atividades). As duas rotas têm prazo de 45 s
+e `retries: 0`; o Admin repete o mesmo `operationId` quando falta a resposta. A exportação
+`GET activity-libraries/:libraryId/manifest` e `GET library-activities/:activityId/manifest`
+é da equipe, sem escrita. Nenhuma dessas rotas é acessível pelo Kids.
+
 ## Histórico de aprendizagem (P1-02 A1+A2 etapa 1, 02/12/2026)
 
 learning-history-routes.ts: ids members-admin-learning-history-* (NÃO usar o prefixo

@@ -246,6 +246,8 @@ export const MEMBERS_LEARNER_COVERAGE: Record<string, LearnerRemovalCoverage> = 
   kids_journey_preparations: notChild(STAFF),
   kids_journey_revisions: notChild(STAFF),
   activity_library_operations: notChild(STAFF),
+  activity_manifest_libraries: notChild(STAFF),
+  activity_manifest_activities: notChild(STAFF),
   activity_draft_authors: notChild(STAFF),
   scholarship_programs: notChild('programa de bolsas'),
   activities: notChild(STAFF),
