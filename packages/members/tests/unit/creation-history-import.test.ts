@@ -16,9 +16,11 @@ import {
   creationHistoryReceiptsRoot,
 } from '../../src/domain/creations/creation-history-import'
 import {
+  CREATION_HISTORY_PENSA_ADULT_MISPLACED,
   CREATION_IN_FLIGHT_COLUMNS,
   canonicalImportObjectKey,
   creationRowImportObjects,
+  misplacedPensaAdultGame,
   planCreationHistoryKeyImport,
 } from '../../src/infrastructure/persistence/drizzle/creation-history-import-conversion'
 
@@ -434,5 +436,121 @@ describe('virada, lote V4: recibos dos bytes', () => {
         receipt,
       ),
     ).toBe(true)
+  })
+})
+
+describe('virada, lote V7a2: o jogo do Pensa do adulto fora do lugar (portão 7)', () => {
+  const game = `pensa-${randomUUID().replaceAll('-', '')}`
+  const misplacedMain = `creations/${adult}/studio/${game}/3.json.gz`
+  const misplacedPart = `creations/${adult}/studio/${game}/parts/${hash(7)}.3.gz`
+  const row = (overrides: Record<string, unknown> = {}) => ({
+    id: randomUUID(),
+    user_id: adult,
+    account_id: adult,
+    audience: 'adult',
+    tool: 'studio',
+    item_id: game,
+    revision: 3,
+    last_reserved_revision: 3,
+    storage_ref: misplacedMain,
+    parts: [{ hash: hash(7), bytes: 12, rev: 3 }],
+    bytes: 52,
+    pending_revision: null,
+    pending_bytes: null,
+    palette_write_receipt: null,
+    studio_seal_receipt: null,
+    causal_manifest: null,
+    ...overrides,
+  })
+  const adultKey = (tail: string) =>
+    canonicalCreationObjectKey(
+      adultTarget.identity,
+      `creations/adult/${adult}/studio/${game}/${tail}`,
+    )
+  const plan = (
+    value: Record<string, unknown>,
+    target: typeof adultTarget | typeof kidTarget = adultTarget,
+  ) =>
+    planCreationHistoryKeyImport({
+      key: key({ userId: adult, physicalAudience: 'adult' }),
+      target,
+      rows: [{ source: 'creations', row: value, digest: 'a'.repeat(64) }],
+    })
+
+  test('a forma exata: os bytes saem da chave fora do lugar e vão para a chave canônica de sempre do adulto', () => {
+    expect(misplacedPensaAdultGame(adultTarget, row())).toEqual({
+      accountId: adult,
+      itemId: game,
+      revision: 3,
+      parts: [{ hash: hash(7), bytes: 12, rev: 3 }],
+    })
+    const imported = plan(row())
+    expect(imported.objects.map((entry) => [entry.role, entry.sourceKey, entry.targetKey])).toEqual(
+      [
+        ['main', misplacedMain, adultKey('3.json.gz')],
+        ['part', misplacedPart, adultKey(`parts/${hash(7)}.3.gz`)],
+      ],
+    )
+    expect(imported.rows[0]?.set.storage_ref).toBe(adultKey('3.json.gz'))
+    // O destino é o mesmo da linha bem guardada; a origem e o fecho (com o nome do mapeamento) não.
+    const placed = plan(row({ storage_ref: `creations/adult/${adult}/studio/${game}/3.json.gz` }))
+    expect(placed.objects.map((entry) => entry.targetKey)).toEqual(
+      imported.objects.map((entry) => entry.targetKey),
+    )
+    expect(placed.objects.map((entry) => entry.sourceKey)).toEqual([
+      `creations/adult/${adult}/studio/${game}/3.json.gz`,
+      `creations/adult/${adult}/studio/${game}/parts/${hash(7)}.3.gz`,
+    ])
+    expect(
+      misplacedPensaAdultGame(adultTarget, row({ storage_ref: placed.objects[0]?.sourceKey })),
+    ).toBeNull()
+    expect(imported.objects[0]?.closureHash).not.toBe(placed.objects[0]?.closureHash)
+    expect(CREATION_HISTORY_PENSA_ADULT_MISPLACED).toBe('pensa-adult-misplaced-v1')
+    // Determinístico: a mesma linha dá o mesmo plano.
+    expect(
+      plan(row({ id: imported.objects[0]?.rowId })).objects.map((entry) => entry.planHash),
+    ).toEqual(imported.objects.map((entry) => entry.planHash))
+    // Sem partes também vale.
+    expect(plan(row({ parts: [], bytes: 40 })).objects.map((entry) => entry.sourceKey)).toEqual([
+      misplacedMain,
+    ])
+  })
+
+  test('qualquer outra forma segue key_unmappable', () => {
+    const other = randomUUID()
+    const refused: Record<string, unknown>[] = [
+      // Outro item que não é o jogo do Pensa, ou o id do jogo fora do formato.
+      { item_id: 'meu-jogo', storage_ref: `creations/${adult}/studio/meu-jogo/3.json.gz` },
+      {
+        item_id: `pensa-${randomUUID()}`,
+        storage_ref: `creations/${adult}/studio/pensa-${randomUUID()}/3.json.gz`,
+      },
+      // Outra ferramenta, outra conta, outra revisão na chave.
+      { tool: 'molda', storage_ref: `creations/${adult}/molda/${game}/3.json.gz` },
+      { storage_ref: `creations/${other}/studio/${game}/3.json.gz` },
+      { storage_ref: `creations/${adult}/studio/${game}/2.json.gz` },
+      // A chave enviada (em voo) ou do Estúdio selado.
+      { storage_ref: `creations/${adult}/studio/${game}/3.upload.gz` },
+      { studio_seal_receipt: { gzipSha256: hash(1), manifestBytes: 40 } },
+      // Uma parte de outra revisão, uma parte selada ou uma parte com campo a mais.
+      { parts: [{ hash: hash(7), bytes: 12, rev: 2 }] },
+      { parts: [{ hash: hash(7), bytes: 12, nonce: randomUUID(), gzipSha256: hash(2) }] },
+      { parts: [{ hash: hash(7), bytes: 12, rev: 3, key: misplacedPart }] },
+    ]
+    for (const overrides of refused) {
+      expect(misplacedPensaAdultGame(adultTarget, row(overrides))).toBeNull()
+      expect(blocked(() => plan(row(overrides)))).toBe('key_unmappable')
+    }
+    // A linha Kids com a mesma chave é de outro sujeito: nunca o mapeamento do adulto.
+    const kidsRow = row({ audience: 'kids', user_id: kid, account_id: parent })
+    expect(misplacedPensaAdultGame(kidTarget, kidsRow)).toBeNull()
+    expect(misplacedPensaAdultGame(adultTarget, row({ audience: 'kids' }))).toBeNull()
+    // O alvo de outro adulto também não.
+    const otherTarget = {
+      ...adultTarget,
+      identity: { kind: 'adult_account' as const, accountId: other },
+    }
+    expect(misplacedPensaAdultGame(otherTarget, row())).toBeNull()
+    expect(blocked(() => plan(row(), otherTarget))).toBe('key_unmappable')
   })
 })

@@ -1,3 +1,4 @@
+import { creationPartStorageKey, creationStorageKey } from '@sistemazero/core/creations'
 import { canonicalCreationObjectKey } from '@sistemazero/core/creations/canonical-object-retirement'
 import type { CreationHistoryKey } from '@sistemazero/core/creations/creation-history-key'
 import { creationCutValueHash } from '@sistemazero/core/creations/creation-source-cut'
@@ -137,6 +138,73 @@ export function canonicalImportObjectKey(target: CreationHistoryImportTarget, v1
 }
 
 /**
+ * Virada, lote V7a2 (portão 7 da V7b): o jogo do Pensa do ADULTO fora do lugar. Antes da correção
+ * do lote V6b (`pensaGameObjectKeys`), a restauração do Pensa do adulto no V1 gravava o arquivo
+ * principal e as partes em `creations/<conta>/studio/<jogo>/...` em vez de
+ * `creations/adult/<conta>/studio/<jogo>/...`, e publicava a linha com esse `storage_ref` (todas
+ * as partes na revisão da própria linha). A régua de sempre recusaria a chave (`key_unmappable`).
+ *
+ * Só esta forma, exata, ganha o mapeamento: a linha do adulto (`audience='adult'`, a mesma conta
+ * do sujeito), o Estúdio, o item do jogo do Pensa (`pensa-<projeto sem hífens>`, o `pensaGameId`),
+ * o `storage_ref` igual à chave Kids da própria revisão e toda parte `{hash, bytes, rev}` nessa
+ * revisão. A origem dos bytes é a chave fora do lugar; o destino é a chave canônica de sempre do
+ * adulto, pelas mesmas funções do core (a chave V1 que devia ter sido). O nome do mapeamento entra
+ * no fecho do plano. Qualquer outra forma segue `key_unmappable`.
+ */
+export const CREATION_HISTORY_PENSA_ADULT_MISPLACED = 'pensa-adult-misplaced-v1'
+const PENSA_GAME_ITEM = /^pensa-[0-9a-f]{32}$/
+
+export interface MisplacedPensaAdultGame {
+  accountId: string
+  itemId: string
+  revision: number
+  parts: { hash: string; bytes: number; rev: number }[]
+}
+
+export function misplacedPensaAdultGame(
+  target: CreationHistoryImportTarget,
+  row: Record<string, unknown>,
+): MisplacedPensaAdultGame | null {
+  const { audience, tool, item_id: itemId, user_id: userId, revision } = row
+  if (audience !== 'adult' || tool !== 'studio') return null
+  if (typeof itemId !== 'string' || !PENSA_GAME_ITEM.test(itemId)) return null
+  if (typeof userId !== 'string' || typeof row.storage_ref !== 'string') return null
+  if (typeof revision !== 'number' || !Number.isSafeInteger(revision) || revision < 1) return null
+  if (target.identity.kind !== 'adult_account' || target.identity.accountId !== userId) return null
+  if (row.studio_seal_receipt !== null && row.studio_seal_receipt !== undefined) return null
+  if (row.storage_ref !== creationStorageKey(userId, 'studio', itemId, revision)) return null
+  const raw = row.parts === null || row.parts === undefined ? [] : row.parts
+  if (!Array.isArray(raw)) return null
+  const parts: MisplacedPensaAdultGame['parts'] = []
+  for (const part of raw) {
+    if (!part || typeof part !== 'object') return null
+    const { hash, bytes, rev, ...rest } = part as Record<string, unknown>
+    if (Object.keys(rest).length || typeof hash !== 'string' || typeof bytes !== 'number')
+      return null
+    if (typeof rev !== 'number' || rev !== revision) return null
+    parts.push({ hash, bytes, rev })
+  }
+  return { accountId: userId, itemId, revision, parts }
+}
+
+/** A chave canônica do principal da linha: a fora do lugar do Pensa adulto, ou a régua de sempre. */
+function importedMainKey(target: CreationHistoryImportTarget, row: Record<string, unknown>) {
+  const misplaced = misplacedPensaAdultGame(target, row)
+  return misplaced
+    ? canonicalImportObjectKey(
+        target,
+        creationStorageKey(
+          misplaced.accountId,
+          'studio',
+          misplaced.itemId,
+          misplaced.revision,
+          'adult',
+        ),
+      )
+    : canonicalImportObjectKey(target, text(row.storage_ref))
+}
+
+/**
  * Os objetos de um rascunho da aula importado, como a fila `learning_lesson_creation_objects`
  * os registra: o principal na revisão da linha e cada parte na revisão em que subiu. Fora da aula
  * (ou sem arquivo), nada.
@@ -203,29 +271,49 @@ export function creationRowImportObjects(
   const main = text(storageRef)
   if (main.endsWith('.upload.gz')) throw new CreationHistoryImportBlockedError('key_unmappable')
   const facts = rowObjectFacts(row, parts)
+  // Lote V7a2: o jogo do Pensa do adulto fora do lugar lê os bytes da chave fora do lugar e vai para
+  // a chave canônica de sempre (`mapped`, a chave V1 que devia ter sido).
+  const misplaced = misplacedPensaAdultGame(target, row)
   const sources: {
     key: string
+    mapped: string
     role: 'main' | 'part'
     expectedBytes: number | null
     expectedGzipSha256: string | null
-  }[] = [{ key: main, role: 'main', ...facts.main }]
+  }[] = [
+    {
+      key: main,
+      mapped: misplaced
+        ? creationStorageKey(userId, 'studio', itemId, misplaced.revision, 'adult')
+        : main,
+      role: 'main',
+      ...facts.main,
+    },
+  ]
   for (const part of parts) {
-    let key: string
+    let key: string, mapped: string
     try {
-      key = resolveCreationPartKey(
-        {
-          userId,
-          tool: tool as Parameters<typeof resolveCreationPartKey>[0]['tool'],
-          itemId,
-          audience,
-        },
-        part,
-      )
+      if (misplaced && 'rev' in part) {
+        key = creationPartStorageKey(userId, 'studio', itemId, part.hash, part.rev)
+        mapped = creationPartStorageKey(userId, 'studio', itemId, part.hash, part.rev, 'adult')
+      } else {
+        key = resolveCreationPartKey(
+          {
+            userId,
+            tool: tool as Parameters<typeof resolveCreationPartKey>[0]['tool'],
+            itemId,
+            audience,
+          },
+          part,
+        )
+        mapped = key
+      }
     } catch {
       throw new CreationHistoryImportBlockedError('key_unmappable')
     }
     sources.push({
       key,
+      mapped,
       role: 'part',
       expectedBytes: positive(part.bytes),
       expectedGzipSha256: 'gzipSha256' in part ? part.gzipSha256 : null,
@@ -234,7 +322,7 @@ export function creationRowImportObjects(
   const rowId = text(row.id),
     revision = typeof row.revision === 'number' ? row.revision : 0
   const entries = sources.map((source) => {
-    const targetKey = canonicalImportObjectKey(target, source.key),
+    const targetKey = canonicalImportObjectKey(target, source.mapped),
       codec = codecOf(tool, source.role, source.key, parts.length > 0)
     return {
       sourceKey: source.key,
@@ -249,6 +337,8 @@ export function creationRowImportObjects(
   })
   const closureHash = creationCutValueHash('import_closure', {
     converter: CREATION_HISTORY_IMPORT_CONVERTER,
+    // Só na forma fora do lugar: o resto dos fechos segue byte a byte igual.
+    ...(misplaced ? { mapping: CREATION_HISTORY_PENSA_ADULT_MISPLACED } : {}),
     tool,
     itemId,
     revision: row.revision ?? null,
@@ -323,9 +413,7 @@ function convertRow(
         rowKey: text(row.id),
         set: {
           storage_ref:
-            storageRef === null || storageRef === undefined
-              ? null
-              : canonicalImportObjectKey(target, text(storageRef)),
+            storageRef === null || storageRef === undefined ? null : importedMainKey(target, row),
           ...Object.fromEntries(CREATION_IN_FLIGHT_COLUMNS.map((column) => [column, null])),
         },
         inFlight: inFlightOf(row),
