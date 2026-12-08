@@ -1,4 +1,6 @@
 import { afterAll, beforeAll, describe, expect, mock, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
+import { FreeToolAccessReadReceiptSchema } from '@sistemazero/core/creations/free-tool-access'
 import {
   STUDIO_SEALED_STORAGE_READER,
   studioSealedBlobKey,
@@ -12,6 +14,7 @@ import {
   hostConnectionOf,
 } from '@sistemazero/multiplayer-client/host'
 import { joinThroughGateway } from '@sistemazero/multiplayer-client/transport'
+import type { CallOpts, GatewayResponse } from '../../../member-shell/src/server/gateway'
 import { familyProject } from '../../../studio/tests/multiplayer/fixtures'
 import type { MultiplayerActor } from '../../src/domain/actor'
 import {
@@ -41,6 +44,11 @@ import {
  * - serviço de salas de verdade (Postgres, kernel e a compilação do servidor);
  * - host do navegador de verdade (`createHostSession`) e a execução online do Estúdio, a mesma
  *   interface da sala local que a prévia usa.
+ *
+ * Etapa 6.4b: a mesma sala com a fonte canônica do sujeito (`creationSource: canonical_subject`,
+ * Virada V7b). O V1 só avisa a fonte (a cópia dele está congelada e é OUTRA); o BFF lê a revisão
+ * selada de agora pelo transporte canônico (o cliente privado e o assinador de verdade, com o recibo
+ * da leitura da ferramenta) e o serviço confere e compila a cópia nos endereços do sujeito.
  */
 
 mock.module('server-only', () => ({}))
@@ -52,11 +60,16 @@ const { createOnlineMultiplayerExecution } = await import(
 const enabled = Boolean(process.env.MP_TEST_DATABASE_URL)
 const PROJECT = '01JF8ZQ2V3X4Y5Z6A7B8C9D0EF'
 
-function savedJogo2d() {
+function savedJogo2d(extraAsset = false) {
   return {
     ...familyProject('cooperative', 'game-2d'),
     id: PROJECT,
-    assets: [{ id: 'heroi', name: 'heroi', kind: 'image', dataUrl: TINY_PNG, source: 'upload' }],
+    assets: [
+      { id: 'heroi', name: 'heroi', kind: 'image', dataUrl: TINY_PNG, source: 'upload' },
+      ...(extraAsset
+        ? [{ id: 'moeda', name: 'moeda', kind: 'image', dataUrl: TINY_PNG, source: 'upload' }]
+        : []),
+    ],
   }
 }
 
@@ -84,6 +97,57 @@ function ticketOf(sealed: SealedProject, revision: number) {
   }
 }
 
+/**
+ * A baixa do transporte canônico (`/members/internal/free-creations/adult/download`) como o Members
+ * responde à dona: a revisão selada de agora nos endereços do sujeito e o recibo da leitura da
+ * ferramenta, ecoando o ator que o BFF mandou.
+ */
+function canonicalDownloadOf(
+  sealed: SealedProject,
+  revision: number,
+  command: { actor: { kind: 'adult_account'; accountId: string } & Record<string, unknown> },
+) {
+  const at = Date.now()
+  return {
+    result: {
+      storageKey: sealed.manifestKey,
+      revision,
+      bytes: sealed.receipt.manifestBytes,
+      summary: {
+        tool: 'studio',
+        itemId: PROJECT,
+        name: 'Coleta da conta nova',
+        kind: 'game',
+        itemUpdatedAt: new Date(at).toISOString(),
+        revision,
+        formatVersion: sealed.receipt.requirements.projectFormat,
+        bytes: sealed.receipt.manifestBytes,
+        thumb: null,
+        syncedAt: new Date(at).toISOString(),
+      },
+      parts: sealed.parts.map((part) => ({ storageKey: part.storageKey, ...part.ref })),
+      studioSealReceipt: sealed.receipt,
+    },
+    readReceipt: FreeToolAccessReadReceiptSchema.parse({
+      purpose: 'free_tool_access_read_v1',
+      request: {
+        purpose: 'free_tool_access_v1',
+        actor: command.actor,
+        selection: {
+          resource: { kind: 'free_tool', tool: 'studio' },
+          catalogAudience: 'adult',
+          operation: 'export_own',
+        },
+      },
+      identity: { kind: 'adult_account', accountId: command.actor.accountId },
+      generationCreatedAt: '2026-01-01T00:00:00.123456Z',
+      observationHash: '4'.repeat(64),
+      checkedAt: new Date(at).toISOString(),
+      validUntil: new Date(at + 1500).toISOString(),
+    }),
+  }
+}
+
 function recordingHost() {
   let pushes = 0
   let resolveClosed: (reason: BridgeCloseReason) => void = () => {}
@@ -108,8 +172,13 @@ describe.skipIf(!enabled)('Etapa 6.4: a sala online do projeto salvo, pela borda
   let gateway: GatewayProcess
   let storage: ReturnType<typeof startSealedStorage>
   let sealed: SealedProject
+  /** 6.4b: a dona com a fonte canônica, a revisão selada da conta nova e a cópia V1 congelada. */
+  let canonicalSealed: SealedProject
+  let frozenV1: SealedProject
   const author = teamActor()
+  const canonicalAuthor = teamActor()
   const revision = 7
+  const canonicalRevision = 12
 
   beforeAll(async () => {
     sealed = sealProject(savedJogo2d(), {
@@ -117,6 +186,20 @@ describe.skipIf(!enabled)('Etapa 6.4: a sala online do projeto salvo, pela borda
       audience: 'kids',
       itemId: PROJECT,
     })
+    // A conta nova guarda outra versão (dois materiais); a cópia V1 congelada tem um só.
+    canonicalSealed = sealProject(
+      savedJogo2d(true),
+      { userId: canonicalAuthor.subjectId, audience: 'adult', itemId: PROJECT },
+      { canonical: { kind: 'adult_account', accountId: canonicalAuthor.subjectId } },
+    )
+    frozenV1 = sealProject(savedJogo2d(), {
+      userId: canonicalAuthor.subjectId,
+      audience: 'kids',
+      itemId: PROJECT,
+    })
+    // As duas ficam legíveis no armazenamento: abrir a congelada seria um erro silencioso.
+    for (const copy of [canonicalSealed, frozenV1])
+      for (const [storageKey, bytes] of copy.objects) sealed.objects.set(storageKey, bytes)
     storage = startSealedStorage(sealed.objects)
     harness = await startRooms({ savedProjectStorageBaseUrl: storage.base })
     gateway = await startGateway(harness.endpoint)
@@ -128,17 +211,44 @@ describe.skipIf(!enabled)('Etapa 6.4: a sala online do projeto salvo, pela borda
     await storage?.stop()
   }, 60_000)
 
-  /** Os endereços que o BFF assinaria para a cópia da autora (o R2 de mentira só serve estes). */
+  /** Os endereços que o BFF assinaria para as cópias das autoras (o R2 de mentira só serve estes). */
   function signedUrls(): Map<string, string> {
-    const plan = savedProjectRequest(storage.base, sealed, {
-      projectId: PROJECT,
-      revision,
-      audience: 'kids',
-    })
-    return new Map([
-      [plan.source.storageKey, plan.source.url],
-      ...plan.parts.map((part) => [part.storageKey, part.url] as const),
-    ])
+    return new Map(
+      [sealed, canonicalSealed, frozenV1].flatMap((copy) => {
+        const plan = savedProjectRequest(storage.base, copy, {
+          projectId: PROJECT,
+          revision,
+          audience: 'kids',
+        })
+        return [
+          [plan.source.storageKey, plan.source.url] as const,
+          ...plan.parts.map((part) => [part.storageKey, part.url] as const),
+        ]
+      }),
+    )
+  }
+
+  /**
+   * O transporte canônico do Members: só a dona da conta nova tem a revisão de agora; para quem está
+   * no V1 (`legacy`), o Members recusa pedindo para reabrir pelo V1.
+   */
+  function canonicalDoor(actor: MultiplayerActor, path: string, body: unknown) {
+    const command = body as {
+      actor: { kind: 'adult_account'; accountId: string } & Record<string, unknown>
+      input: { tool: string; itemId: string; catalogAudience: string; studioReader?: string }
+    }
+    if (
+      actor === canonicalAuthor &&
+      path === '/members/internal/free-creations/adult/download' &&
+      command.input.tool === 'studio' &&
+      command.input.itemId === PROJECT &&
+      command.input.studioReader === STUDIO_SEALED_STORAGE_READER
+    )
+      return { status: 200, body: canonicalDownloadOf(canonicalSealed, canonicalRevision, command) }
+    return {
+      status: 409,
+      body: { error: { code: 'CREATION_REOPEN_REQUIRED' }, details: { creationSource: 'legacy' } },
+    }
   }
 
   /** O BFF de uma pessoa da equipe, falando com a borda real. */
@@ -169,6 +279,8 @@ describe.skipIf(!enabled)('Etapa 6.4: a sala online do projeto salvo, pela borda
       })
       return { status: response.status, body: await response.json().catch(() => null) }
     }
+    // A conta adulta da equipe fala por si (o ator do transporte canônico sai daqui).
+    const regularSessionId = randomUUID()
     return createMultiplayerRoutes({
       session: {
         audience: 'kids',
@@ -180,18 +292,30 @@ describe.skipIf(!enabled)('Etapa 6.4: a sala online do projeto salvo, pela borda
           role: actor.role,
           status: 'active',
           sessionExpiresAt: new Date(Date.now() + 600_000).toISOString(),
+          regularSessionId,
         }),
       },
       gateway: {
         gatewayFetch: (path, opts) => call(path, opts, false),
         gatewayFetchDual: (path, opts) => call(path, opts, true),
+        // A mesma assinatura do módulo do gateway (`opts` opcional, `T` com padrão).
+        gatewayFetchHmac: async <T = unknown>(path: string, opts: CallOpts = {}) =>
+          canonicalDoor(actor, path, opts.body) as GatewayResponse<T>,
       },
-      // O Members só dá o bilhete da cópia a quem a guardou.
+      // O Members só dá o bilhete da cópia a quem a guardou. Para a dona da conta nova, o V1 só
+      // avisa a fonte: o bilhete é o da cópia V1 congelada (outra versão do projeto).
       members: {
         getCreationDownload: async (_tool, itemId, reader) =>
-          actor === author && itemId === PROJECT && reader === STUDIO_SEALED_STORAGE_READER
+          itemId === PROJECT && reader === STUDIO_SEALED_STORAGE_READER && actor === author
             ? { status: 200, body: ticketOf(sealed, revision) }
-            : { status: 404, body: { error: { code: 'NOT_FOUND' } } },
+            : itemId === PROJECT &&
+                reader === STUDIO_SEALED_STORAGE_READER &&
+                actor === canonicalAuthor
+              ? {
+                  status: 200,
+                  body: { ...ticketOf(frozenV1, 3), creationSource: 'canonical_subject' },
+                }
+              : { status: 404, body: { error: { code: 'NOT_FOUND' } } },
       },
       presignGet: async (storageKey) => signedUrls().get(storageKey) ?? `${storage.base}ausente`,
       socketUrl: () => gateway.url,
@@ -366,6 +490,125 @@ describe.skipIf(!enabled)('Etapa 6.4: a sala online do projeto salvo, pela borda
     const closed = await routes.close.POST(request({ generation }), params(roomId))
     expect(closed.status).toBe(200)
     for (const p of players.slice(0, 3)) expect(await p.session.closed).toBe('ended')
+    expect(await executions[0]!.closed).toBe('disposed')
+  }, 120_000)
+
+  test('6.4b: com a fonte canônica, quatro pessoas jogam a revisão selada da conta nova, nunca a cópia V1 congelada', async () => {
+    const readsBefore = storage.reads.length
+    const routes = bff(canonicalAuthor)
+    const created = await routes.rooms.POST(
+      request(
+        { origin: { kind: 'saved-project', projectId: PROJECT } },
+        { 'idempotency-key': key() },
+      ),
+    )
+    const createdBody: { room: { roomId: string; generation: number } } = await created.json()
+    expect(created.status).toBe(201)
+    const { roomId, generation } = createdBody.room
+    // A sala guarda a revisão de agora da conta nova e o hash do manifesto canônico conferido.
+    const [row] = await harness.rig.db.sql<
+      {
+        origin_kind: string
+        project_id: string
+        revision: string
+        source_hash: string
+        audience: string
+        author_profile_id: string
+      }[]
+    >`select origin_kind, project_id, revision, source_hash, audience, author_profile_id
+      from multiplayer.rooms where id=${roomId}`
+    expect(row).toEqual({
+      origin_kind: 'saved-project',
+      project_id: PROJECT,
+      revision: String(canonicalRevision),
+      source_hash: canonicalSealed.receipt.jsonSha256,
+      audience: 'adult',
+      author_profile_id: canonicalAuthor.subjectId,
+    })
+    // O serviço leu só os endereços canônicos do sujeito; a cópia V1 congelada nem foi tocada.
+    const reads = storage.reads.slice(readsBefore)
+    expect(reads.sort()).toEqual(
+      [canonicalSealed.manifestKey, ...canonicalSealed.parts.map((part) => part.storageKey)].sort(),
+    )
+    expect(reads.every((read) => read.startsWith('subject-creations/v1/adult_account/'))).toBe(true)
+
+    const players = [
+      await participate(canonicalAuthor, roomId, generation),
+      await participate(teamActor(), roomId, generation),
+      await participate(teamActor(), roomId, generation),
+      await participate(teamActor(), roomId, generation),
+    ]
+    await until(
+      () => players.every((p) => (p.session.info?.players.length ?? 0) === 4),
+      'as quatro pessoas na sala',
+      15_000,
+    )
+    for (const p of players) expect(p.session.control('ready')).toBe(true)
+    await until(() => (players[0]!.session.info?.ready.length ?? 0) === 4, 'todas prontas', 15_000)
+    expect(players[0]!.session.control('start')).toBe(true)
+    await until(() => players.every((p) => p.session.latest !== null), 'o primeiro estado', 15_000)
+
+    // Todos recebem a versão da conta nova (dois materiais), conferida e compilada pelo servidor.
+    const artifacts = await Promise.all(
+      players.map(async (p) => {
+        const response = await p.routes.artifact.GET(
+          new Request('https://kids.test/x'),
+          params(roomId),
+        )
+        expect(response.status).toBe(200)
+        const artifact: {
+          project: { id: string; assets: { id: string }[] }
+          rules: unknown
+          declarationRules: unknown
+        } = await response.json()
+        return artifact
+      }),
+    )
+    for (const artifact of artifacts) {
+      expect(artifact.project.id).toBe(PROJECT)
+      expect(artifact.project.assets.map((asset) => asset.id).sort()).toEqual(['heroi', 'moeda'])
+    }
+
+    const executions = await Promise.all(
+      players.map((p, index) =>
+        createOnlineMultiplayerExecution({
+          session: p.session,
+          rules: artifacts[index]!.rules,
+          signal: new AbortController().signal,
+        }),
+      ),
+    )
+    const hosts = executions.map((execution) => {
+      const host = recordingHost()
+      execution.attach(host)
+      return host
+    })
+    expect(executions.map((e) => e.context.playerSlot).sort()).toEqual([1, 2, 3, 4])
+    expect(new Set(executions.map((e) => e.context.rulesHash)).size).toBe(1)
+    await until(
+      () => hosts.every((host) => host.pushes() > 2),
+      'estados confirmados nas pontes',
+      15_000,
+    )
+    const second = executions[1]!
+    const move = second.rules.actions.find(
+      (action) => multiplayerActionChannel(action) === 'movement',
+    )
+    if (!move) throw new Error('as regras do Jogo 2D salvo não têm ação de movimento')
+    const values = move.arguments.map(() => 0)
+    for (let n = 0; n < 10; n++) {
+      second.sink.sendInput({ action: move.id, values }, new AbortController().signal)
+      await Bun.sleep(40)
+    }
+    await until(
+      () => (players[1]!.session.latest?.privateState.lastInputSeq ?? 0) > 0,
+      'o controle confirmado pelo servidor',
+      15_000,
+    )
+
+    const closed = await routes.close.POST(request({ generation }), params(roomId))
+    expect(closed.status).toBe(200)
+    for (const p of players) expect(await p.session.closed).toBe('ended')
     expect(await executions[0]!.closed).toBe('disposed')
   }, 120_000)
 

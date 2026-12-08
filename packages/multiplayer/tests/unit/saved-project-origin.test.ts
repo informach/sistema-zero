@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import type { LearningStorageIdentity } from '@sistemazero/core/learning-identity'
 import type { RoomOrigin } from '@sistemazero/core/multiplayer/room-origin'
 import { COMMITTED_KERNEL_HASH } from '@sistemazero/multiplayer-sim/committed-kernel'
 import { compileSavedMultiplayerProject } from '@sistemazero/studio/multiplayer-saved-project'
@@ -47,15 +48,21 @@ function setup(
     sealedFor?: string
     tamper?: (s: SealedProject) => void
     artifacts?: SavedProjectArtifacts
+    /** O espaço da cópia selada e o que o BFF declara no pedido (o do sujeito atestado). */
+    audience?: 'kids' | 'adult'
+    requestAudience?: 'kids' | 'adult'
+    /** A cópia no armazenamento canônico desse sujeito (Virada, 6.4b). */
+    canonical?: LearningStorageIdentity
   } = {},
 ) {
   const actor = options.actor ?? team()
   const raw = project()
-  const sealed = sealProject(raw, {
-    userId: options.sealedFor ?? actor.subjectId,
-    audience: 'kids',
-    itemId: raw.id,
-  })
+  const audience = options.audience ?? 'kids'
+  const sealed = sealProject(
+    raw,
+    { userId: options.sealedFor ?? actor.subjectId, audience, itemId: raw.id },
+    options.canonical ? { canonical: options.canonical } : {},
+  )
   options.tamper?.(sealed)
   const storage = startSealedStorage(sealed.objects)
   stops.push(() => storage.stop())
@@ -70,7 +77,7 @@ function setup(
   const request = savedProjectRequest(storage.base, sealed, {
     projectId: raw.id,
     revision: 7,
-    audience: 'kids',
+    audience: options.requestAudience ?? audience,
   })
   return { actor, raw, sealed, storage, artifacts, resolver, request }
 }
@@ -117,6 +124,67 @@ describe('origem "projeto salvo": a cópia selada, conferida e compilada no serv
     })
     // Recusado antes de ler qualquer byte.
     expect(s.storage.reads).toEqual([])
+  })
+
+  test('a revisão selada da conta nova (armazenamento canônico) do próprio autor abre como a V1', async () => {
+    for (const subject of ['adult_account', 'learner_profile'] as const) {
+      const actor = team()
+      const audience = subject === 'adult_account' ? 'adult' : 'kids'
+      const canonical: LearningStorageIdentity =
+        subject === 'adult_account'
+          ? { kind: 'adult_account', accountId: actor.subjectId }
+          : {
+              kind: 'learner_profile',
+              profileId: actor.subjectId,
+              creatorAccountSnapshotId: randomUUID(),
+            }
+      const s = setup({ actor, audience, canonical })
+      expect(s.request.source.storageKey.startsWith(`subject-creations/v1/${subject}/`)).toBe(true)
+      const result = await s.resolver.resolve({ actor, origin: s.request, now: now() })
+      if (!result.ok) throw new Error(`recusado (${subject}): ${result.reason}`)
+      // A mesma origem da cópia V1: o projeto, a revisão e o SHA-256 do manifesto conferido.
+      expect(result.room.origin).toEqual({
+        kind: 'saved-project',
+        projectId: s.raw.id,
+        revision: 7,
+        sourceHash: s.sealed.receipt.jsonSha256,
+        accountId: actor.accountId,
+        profileId: actor.subjectId,
+        audience,
+      })
+      expect(s.storage.reads.sort()).toEqual(
+        [s.sealed.manifestKey, ...s.sealed.parts.map((part) => part.storageKey)].sort(),
+      )
+      result.room.hold?.release()
+    }
+  })
+
+  test('a cópia canônica de outra pessoa ou de outro tipo de sujeito não abre, antes da rede', async () => {
+    const actor = team()
+    const other = randomUUID()
+    const cases = [
+      // A conta nova de outra pessoa, nos endereços assinados dela.
+      setup({
+        actor,
+        audience: 'adult',
+        sealedFor: other,
+        canonical: { kind: 'adult_account', accountId: other },
+      }),
+      // A conta adulta da própria pessoa declarada como o espaço do perfil (outro prefixo).
+      setup({
+        actor,
+        audience: 'adult',
+        requestAudience: 'kids',
+        canonical: { kind: 'adult_account', accountId: actor.subjectId },
+      }),
+    ]
+    for (const s of cases) {
+      expect(await s.resolver.resolve({ actor, origin: s.request, now: now() })).toEqual({
+        ok: false,
+        reason: 'OWNERSHIP_UNRESOLVED',
+      })
+      expect(s.storage.reads).toEqual([])
+    }
   })
 
   test('endereço fora do armazenamento configurado é recusado antes da rede', async () => {

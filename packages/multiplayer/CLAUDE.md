@@ -69,7 +69,9 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   `MP_SAVED_PROJECT_STORAGE_BASE_URL`, caminho exato da chave), só a cópia do perfil da borda
   (chave física ou `subject-creations/v1/<tipo>/`), confere o recibo (bytes, manifesto, cada
   parte) e compila com `@sistemazero/studio/multiplayer-saved-project`. As regras e o projeto
-  conferidos ficam em `SavedProjectArtifacts` (memória do processo; saem sem sala aberta). O jogo
+  conferidos ficam em `SavedProjectArtifacts` (memória do processo; saem sem sala aberta). A cópia
+  canônica (Virada, 6.4b) é o mesmo selo imutável no prefixo do sujeito, com o `audience` do
+  sujeito (`adult` → `adult_account`, `kids` → `learner_profile`); a origem não muda. O jogo
   da sala sai por `GET /v1/rooms/:id/artifact` só para quem tem lugar. A criação lê até 256 KiB;
   o resto, 4 KiB. A `ConstructionTeamPolicy` só deixa o próprio autor abrir a sala do projeto
   salvo.

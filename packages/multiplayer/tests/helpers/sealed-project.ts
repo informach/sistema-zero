@@ -1,5 +1,6 @@
 import { createHash, randomUUID } from 'node:crypto'
 import { gzipSync } from 'node:zlib'
+import { canonicalCreationObjectKey } from '@sistemazero/core/creations/canonical-object-retirement'
 import {
   STUDIO_SEALED_PARTS_VERSION,
   STUDIO_SEALED_STORAGE_PROTOCOL,
@@ -8,6 +9,7 @@ import {
   type StudioSealedReceipt,
   studioSealedBlobKey,
 } from '@sistemazero/core/creations/studio-sealed-storage'
+import type { LearningStorageIdentity } from '@sistemazero/core/learning-identity'
 import type { SavedProjectRoomRequest } from '@sistemazero/multiplayer-client/room-protocol'
 
 const sha256 = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex')
@@ -28,11 +30,18 @@ export interface SealedProject {
 /**
  * Sela um projeto como o "Guardado na sua conta" do Estúdio (`sz-studio-parts` v2): o manifesto
  * com o programa sem os materiais e cada material numa parte endereçada pelo conteúdo.
+ *
+ * `canonical`: a cópia no armazenamento canônico do sujeito (Virada), nos endereços que o Members
+ * deriva (`canonicalCreationObjectKey`): o mesmo selo imutável, com o prefixo do sujeito.
  */
 export function sealProject(
   project: { formatVersion: number; assets?: unknown[] } & Record<string, unknown>,
   locator: { userId: string; audience: 'kids' | 'adult'; itemId: string },
+  options: { canonical?: LearningStorageIdentity } = {},
 ): SealedProject {
+  const { canonical } = options
+  const at = (physical: string) =>
+    canonical ? canonicalCreationObjectKey(canonical, physical) : physical
   const nonce = randomUUID()
   const objects = new Map<string, Uint8Array>()
   const parts: SealedProject['parts'] = []
@@ -42,7 +51,7 @@ export function sealProject(
     const hash = sha256(json)
     const gz = gzipSync(json)
     const partNonce = randomUUID()
-    const storageKey = studioSealedBlobKey(locator, partNonce, 'sealed', hash)
+    const storageKey = at(studioSealedBlobKey(locator, partNonce, 'sealed', hash))
     objects.set(storageKey, gz)
     hashes.push(hash)
     parts.push({
@@ -70,7 +79,7 @@ export function sealProject(
   })
   const json = encoder.encode(JSON.stringify(manifest))
   const gz = gzipSync(json)
-  const manifestKey = studioSealedBlobKey(locator, nonce, 'sealed')
+  const manifestKey = at(studioSealedBlobKey(locator, nonce, 'sealed'))
   objects.set(manifestKey, gz)
   return {
     receipt: {
