@@ -232,6 +232,37 @@ describe('modalidade no formulário do curso', () => {
     },
     UI_TIMEOUT,
   )
+
+  test(
+    '"pode ser usado em turma ao vivo" só aparece no gravado e vai em todo salvamento',
+    async () => {
+      const sent = capture()
+      const recorded = { ...live, modality: 'recorded', liveCohortEligible: true }
+      await mount(
+        <CourseFormDialog
+          open
+          editing={recorded as unknown as Editing}
+          onClose={() => {}}
+          onSaved={() => {}}
+        />,
+      )
+      const box = document.querySelector<HTMLInputElement>('#clivecohort')
+      expect(box?.checked).toBe(true)
+      await act(async () => box!.click())
+      await act(async () => button('Salvar').click())
+      await settle()
+      expect(sent.find((call) => call.method === 'PATCH')?.body).toMatchObject({
+        modality: 'recorded',
+        liveCohortEligible: false,
+      })
+      // No curso ao vivo a opção some e vai sempre desligada.
+      await act(async () =>
+        choose(document.querySelector<HTMLSelectElement>('#cmodality')!, 'live'),
+      )
+      expect(document.querySelector('#clivecohort') === null).toBe(true)
+    },
+    UI_TIMEOUT,
+  )
 })
 
 describe('lista de cursos: selo e filtro, sem a Jornada', () => {

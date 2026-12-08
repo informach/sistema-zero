@@ -1,4 +1,8 @@
-import { type CourseModality, courseModalityOf } from '@sistemazero/core/course/modality'
+import {
+  type CourseModality,
+  cohortCourseSource,
+  courseModalityOf,
+} from '@sistemazero/core/course/modality'
 import type { LiveStudioConfig } from '@sistemazero/core/live'
 import { and, asc, eq, inArray, ne } from 'drizzle-orm'
 import type {
@@ -83,6 +87,7 @@ export class DrizzleLiveCourseRepository implements LiveCoursePort {
       coverImageUrl: row.coverImageUrl,
       status: row.status,
       modality: courseModality(row),
+      cohortSource: cohortCourseSource({ modality: courseModality(row), metadata: row.metadata }),
       lessons: lessonsByCourse.get(row.id) ?? [],
     }))
   }

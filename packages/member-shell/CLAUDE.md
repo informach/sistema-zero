@@ -720,7 +720,10 @@ A área dos pais mudou para o Família (CLAUDE.md de lá); o que os DOIS apps us
   (`AuthSessionAccessToken`, sem `refreshToken`) e a rota regrava só ele (`setAccessCookie`).
   ⚠️ Até 08/12/2026 ela exigia `refreshToken` e toda confirmação certa virava 503: nenhuma ação
   com login recente funcionava no Família (excluir criança, código de aparelho...). Teste
-  `tests/session-step-up-routes.test.ts`. Recusa suporte, perfil, Kids e sessão sem `regularSessionId`.
+  `tests/session-step-up-routes.test.ts`. A prova vai por `gatewayFetchOnce` (uma vez, sem
+  refresh-on-401: com o `gatewayFetch` cada senha/código errado contava duas vezes e um refresh
+  recusado deslogava; o access perto de vencer é renovado antes, sem a prova; teste em
+  `tests/gateway-hmac.test.ts`). Recusa suporte, perfil, Kids e sessão sem `regularSessionId`.
 - `lib/study-request.ts` (cliente de `/api/study/*`, `/api/familia/*` e `/api/parents/*` com
   `sessionFetch` e frase própria por código; `CONNECTION_MESSAGE`), `lib/study-access.ts`
   (`requestedStudyDestination`, o `?aluno=` das duas áreas), `lib/profile-allowance.ts`

@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import type { CohortCourseSource } from '@sistemazero/core/course/modality'
 import { ValidationError } from '@sistemazero/core/errors'
 import { TEACHING_ROLES, TEAM_ADMIN_ROLES } from '@sistemazero/core/identity'
 import {
@@ -308,6 +309,7 @@ const sessionSummaries = (
 const courseSummary = ({
   status: _status,
   modality: _modality,
+  cohortSource: _cohortSource,
   ...course
 }: LiveCourseRecord): LiveCourseSummary => course
 const recordingSummary = (item: LiveOccurrence): LiveRecordingSummary => {
@@ -339,6 +341,35 @@ const sameName = (left: string, right: string) =>
   left.trim().toLocaleLowerCase('pt-BR') === right.trim().toLocaleLowerCase('pt-BR')
 /** A pending reservation repeated within this window is the same click, not a second seat. */
 const PENDING_ENROLLMENT_IDEMPOTENCY_MS = 10 * 60_000
+
+/**
+ * The lessons of a new cohort, one per encounter. Live course: every published lesson in the
+ * course order (an explicit `lessonId` must match its position). Recorded course marked for
+ * cohorts: each encounter names its lesson, a subset of the published ones in increasing course
+ * order, never repeated.
+ */
+function cohortEncounterLessons(
+  course: Pick<LiveCourseRecord, 'lessons'>,
+  source: CohortCourseSource,
+  schedule: LiveCreateCohort['schedule'],
+): { id: string; title: string }[] {
+  if (source === 'live') {
+    if (schedule.length !== course.lessons.length)
+      throw new ValidationError('Agende uma data para cada aula publicada do curso.')
+    if (
+      schedule.some((item, order) => item.lessonId && item.lessonId !== course.lessons[order]?.id)
+    )
+      throw new ValidationError('No curso ao vivo, cada encontro é a aula daquela posição.')
+    return course.lessons
+  }
+  const order = course.lessons.map((lesson) => lesson.id)
+  const positions = schedule.map((item) => (item.lessonId ? order.indexOf(item.lessonId) : -1))
+  if (positions.some((position) => position < 0))
+    throw new ValidationError('Escolha, para cada encontro, uma aula publicada deste curso.')
+  if (positions.some((position, i) => i > 0 && position <= (positions[i - 1] ?? -1)))
+    throw new ValidationError('Os encontros seguem a ordem das aulas do curso, sem repetir aula.')
+  return positions.map((position) => course.lessons[position]!)
+}
 
 function validTeachers(teacherIds: string[]) {
   if (
@@ -506,19 +537,26 @@ export class LiveService {
   }
 
   /**
-   * A cohort of a LIVE course: one encounter per PUBLISHED lesson, in the course order. The
-   * course summary is kept in the cohort (lists, platform filter, the room's lesson address).
+   * A cohort of a LIVE course: one encounter per PUBLISHED lesson, in the course order. A cohort
+   * of a RECORDED course marked "pode ser usado em turma ao vivo" (08/12/2026): each encounter
+   * names its lesson, a subset of the published ones in increasing course order; the seat then
+   * opens only those lessons. The course summary is kept in the cohort (lists, platform filter,
+   * the room's lesson address).
    */
   async createCohort(actor: LiveActor, courseId: string, input: LiveCreateCohort) {
     this.requireStaff(actor)
     const course = await this.requireCourses().findCourse(courseId)
     if (!course) throw new LiveNotFoundError()
-    if (course.modality !== 'live')
-      throw new ValidationError('Turmas são só de cursos ao vivo. Este curso é gravado.')
+    const courseSource = course.cohortSource
+    if (!courseSource)
+      throw new ValidationError(
+        'Este curso é gravado e não está marcado para turma. Marque "Pode ser usado em turma ao vivo" no curso.',
+      )
     if (course.status === 'archived') throw new LiveConflictError('Este curso está arquivado.')
     if (!course.lessons.length)
       throw new ValidationError('Publique as aulas do curso antes de criar a turma.')
-    if (course.lessons.length > 24)
+    const encounterLessons = cohortEncounterLessons(course, courseSource, input.schedule)
+    if (encounterLessons.length > 24)
       throw new ValidationError('Uma turma tem até 24 encontros: o curso tem aulas demais.')
     const deliveryMode = input.deliveryMode ?? 'online_live'
     if (!isLiveDeliveryMode(deliveryMode))
@@ -540,12 +578,10 @@ export class LiveService {
     }
     const teacherIds = validTeachers(input.teacherIds)
     const teacherNames = teacherNamesFor(teacherIds, input.teacherNames)
-    if (input.schedule.length !== course.lessons.length)
-      throw new ValidationError('Agende uma data para cada aula publicada do curso.')
     // The content plan of each encounter is pinned now: a later publication of the lesson never
     // changes a cohort silently (decisão preservada 3).
     const contentPlans: LiveSessionContentPlan[] = []
-    for (const [order, lesson] of course.lessons.entries())
+    for (const [order, lesson] of encounterLessons.entries())
       contentPlans.push(await this.pinContentPlan(lesson.id, input.schedule[order]?.parts))
     const cohort: LiveCohort = {
       id: this.id(),
@@ -553,6 +589,8 @@ export class LiveService {
       programId: '',
       courseId: course.id,
       course: { id: course.id, slug: course.slug, title: course.title, audience: course.audience },
+      // Absent = live (every cohort before 08/12/2026); the readers default to it.
+      ...(courseSource === 'recorded' ? { courseSource } : {}),
       title: text(input.title, 160),
       timeZone: input.timeZone,
       deliveryMode,
@@ -589,7 +627,7 @@ export class LiveService {
       } catch {
         throw new ValidationError('Confira o fuso, a duração do acesso e as datas da turma.')
       }
-      const lesson = course.lessons[order]!
+      const lesson = encounterLessons[order]!
       return {
         id: sessionId,
         cohortId: cohort.id,

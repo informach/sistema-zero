@@ -1764,9 +1764,33 @@ Decisão preservada 4.
   - `calculateSectionProgress` passa `mediatedBlockIds` por parte;
   - `learningLessonRequirements` faz o mesmo no formato antigo;
   - o Core (`lessonCompletionRequirements`) só troca a trava de vídeo.
-- ⚠️ **Ainda não:** curso GRAVADO como fonte de turma. Precisa de uma marcação editorial "adequada
-  para oficina" (a proposta diz que o Sistema Zero declara a adequação), que não existe; hoje a turma
-  é só de curso ao vivo.
+- **Curso GRAVADO como fonte de turma (em andamento, 08/12/2026):** decisões dela (07/12): a equipe
+  marca no Admin; a família ganha só as aulas dos encontros, nunca o curso inteiro; a parte aberta
+  pelo educador conta como vista (quiz e construção seguem exigidos).
+  - Parte 1 (feita): marcação `metadata.liveCohortEligible` (Core `recordedCourseLiveCohortEligible`
+    e `cohortCourseSource` em `core/course/modality`), sem migration. Só no gravado: ausente preserva,
+    virar ao vivo apaga, e desmarcar com turma do curso dá 409 `COURSE_COHORT_SOURCE_LOCKED` sob a
+    mesma trava da troca de modalidade (`updateCourse`). `CourseView.liveCohortEligible`; caixa
+    "Pode ser usado em turma ao vivo" no formulário do curso do Admin.
+  - Parte 2 (feita): `createCohort` aceita o gravado marcado (`LiveCourseRecord.cohortSource`).
+    Cada intervalo do `schedule` diz a aula (`lessonId`): subconjunto das publicadas, em ordem
+    crescente do curso, sem repetir, até 24 (`cohortEncounterLessons`). No ao vivo segue uma data por
+    aula publicada (`lessonId` ausente ou igual à da posição). A turma guarda `courseSource:
+    'recorded'` (ausente = ao vivo) e o repositório confere a origem de novo sob a trava do curso
+    (`createCohort` em `live.repository.ts`; recados "não é mais ao vivo" / "não pode mais ter
+    turma"). ⚠️ Bun: `expect(promessa).rejects` com esse `LiveConflictError` travou o teste de banco;
+    use `.catch((e) => e)`.
+  - Parte 3 (feita): acesso. Sem matrícula, o gravado marcado abre pela vaga com a régua do ao
+    vivo: no caminho antigo (`CheckAccessService.requireRecordedCohortSeat`) a vaga basta, como no
+    `assertLive`; no nativo (`LearningCourseAuthorization`/`LearningLessonAuthorization`) o
+    `recorded.read` recusado cai na licença positiva E na vaga. Só as aulas dos encontros
+    (`liveLessonIds`, `LIVE_LESSON_CLOSED` nas outras), entitlement virtual `virtualLiveSeat`, nada
+    gravado. As aulas abrem pela data do encontro: o curso devolvido pela vaga vem com
+    `sequentialLock: false`, e a tela da aula respeita (`sequenceSettled` em
+    `LearnerLessonViewService.read`, que substituiu o `sequenceByAssignment` da escola).
+  - Faltam: a instrução mediada nessas aulas, a montagem no Admin e o Família/Kids. ⚠️ Aula de curso
+    gravado pode ter Estúdio com entrega; a sala ao vivo guarda o projeto sem entrega (conferir na
+    parte da sala).
 - **Testes:**
   - Core `lesson-requirements.test.ts`;
   - `tests/db/live-mediation.test.ts` (Postgres real, encontro de verdade).
