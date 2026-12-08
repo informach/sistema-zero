@@ -19,5 +19,5 @@
 
 - Trilha Criação de Jogos · Faísca, item 3 (proposta Cena Viva de 06/12/2026). Referência: EI03CO08, EI03CO09. Como observar (do guia): Relaciona o toque ao efeito.
 - Faixa e marcações (painel do curso no Admin, ou `bun scripts/cursos/trilha-por-faixa.ts marcar --ator <seu id>`): faixa Faísca, área Criação de Jogos, BNCC EI03CO08, EI03CO09, competências: Reconhecer o que sente.
-- Extensão inicial: Cena Viva, palco 2D. A aula usa o editor no jeito da faixa Faísca (a plataforma liga, C7b).
+- Extensão inicial: Cena Viva, palco 2D. A aula usa o editor no jeito da faixa Faísca, que a plataforma liga para a faixa (C7b, na staging desde 08/12/2026).
 - Gerado por `docs/aulas-interativas-tecnico/qa/gerar-faixa-faisca-cena-viva.ts`; não editar os arquivos gerados à mão.
