@@ -1,6 +1,6 @@
 import { canonicalCreationObjectKey } from '@sistemazero/core/creations/canonical-object-retirement'
 import type { LearningStorageIdentity } from '@sistemazero/core/learning-identity'
-import { and, eq, sql } from 'drizzle-orm'
+import { and, eq, gte, isNull, lt, sql } from 'drizzle-orm'
 import { creationPartStorageKey, creationStorageKey } from '../../../domain/creations/creation'
 import { LearnerProfileRemovedError } from '../../../domain/creations/creation.errors'
 import { CreationObjectNotPromotableError } from '../../../domain/creations/creation-object-state.errors'
@@ -27,9 +27,10 @@ type Part = { hash: string; bytes: number; rev: number }
  *
  * Roda DENTRO da transação do Pensa (`DrizzlePensaCheckpointsRepository.protect`), com as travas
  * dela, nesta ordem: `ai-usage` → o projeto → `creation-quota` → a fonte (compartilhada) → o item
- * (`lockCanonicalPensaGame`) → a linha `FOR UPDATE`. Nunca toma `members-account` nem
- * `learner-profile`: a purga e a exclusão da criança tomam `members-account` antes de `ai-usage`,
- * e o Pensa toma `ai-usage` primeiro.
+ * (`lockCanonicalPensaGame`) → a linha `FOR UPDATE`. Não acrescenta `members-account` nem
+ * `learner-profile`: a purga e a exclusão da criança tomam `members-account` antes de `ai-usage`.
+ * As travas novas (a fonte e o item) vêm depois de `creation-quota`, como nos gravadores. O ciclo
+ * antigo entre o projeto e `creation-quota` com a exclusão da criança não muda (ver o README).
  *
  * A autoridade é a mesma do V1: o `PensaActor` que o BFF assina (HMAC), mais os fatos do banco
  * conferidos sob `creation-quota` (`assertCanonicalPensaWriter`).
@@ -78,6 +79,18 @@ export function canonicalPensaPartKey(
       learningAudience(identity.kind),
     ),
   )
+}
+
+/**
+ * A revisão da restauração no canônico: acima da reservada, da viva e da pendente. A V4 copia os
+ * contadores como estão, então `last_reserved_revision + 1` poderia ser a chave da revisão viva.
+ */
+export function canonicalPensaNextRevision(row: {
+  lastReservedRevision: number
+  revision: number
+  pendingRevision: number | null
+}): number {
+  return Math.max(row.lastReservedRevision, row.revision, row.pendingRevision ?? 0) + 1
 }
 
 /** O mesmo idioma da reserva nativa: a trava por chave do item, depois da fonte. */
@@ -169,13 +182,21 @@ export async function reserveCanonicalPensaRestore(
   )
   // Escrita à mão 1 de 2 (sem função do store para isto; os três motivos estão no topo do
   // arquivo): só o contador monotônico da reserva, como a restauração do V1. Sem `pending_*`: a
-  // cópia é do servidor, e o publicar confere os objetos registrados.
+  // cópia é do servidor, e o publicar confere os objetos registrados. A condição repete a régua da
+  // revisão nova (acima da reservada e da viva).
   const reserved = await tx
     .update(learningCreations)
     .set({ lastReservedRevision: input.revision })
-    .where(ownRow(identity, input.creationId))
+    .where(
+      and(
+        ownRow(identity, input.creationId),
+        lt(learningCreations.lastReservedRevision, input.revision),
+        lt(learningCreations.revision, input.revision),
+      ),
+    )
     .returning({ id: learningCreations.id })
-  if (reserved.length !== 1) throw new LearnerProfileConflictError()
+  if (reserved.length !== 1)
+    pensaError('REVISION_CONFLICT', 'O jogo mudou. Confira a versão atual.')
 }
 
 /**
@@ -243,6 +264,8 @@ export async function publishCanonicalPensaRestore(
   input: {
     current: { id: string; storageRef: string | null; parts: readonly Part[] }
     itemId: string
+    /** A revisão viva que a reserva viu (`baseSaveRevision`). */
+    baseRevision: number
     revision: number
     storageRef: string
     creation: {
@@ -259,7 +282,8 @@ export async function publishCanonicalPensaRestore(
   await assertCanonicalPensaWriter(tx, identity)
   const parts = input.creation.parts.map((part) => ({ ...part, rev: input.revision }))
   // Escrita à mão 2 de 2 (sem função do store para isto; os três motivos estão no topo do
-  // arquivo): as colunas que a restauração do V1 grava, nada além.
+  // arquivo): as colunas que a restauração do V1 grava, nada além. A condição é a defesa em
+  // profundidade da troca: a reserva ainda vale, nada pendente e a revisão viva é a base.
   const published = await tx
     .update(learningCreations)
     .set({
@@ -274,9 +298,20 @@ export async function publishCanonicalPensaRestore(
       itemUpdatedAt: input.at,
       syncedAt: input.at,
     })
-    .where(ownRow(identity, input.current.id))
+    .where(
+      and(
+        ownRow(identity, input.current.id),
+        gte(learningCreations.lastReservedRevision, input.revision),
+        isNull(learningCreations.pendingRevision),
+        eq(learningCreations.revision, input.baseRevision),
+      ),
+    )
     .returning({ id: learningCreations.id })
-  if (published.length !== 1) throw new LearnerProfileConflictError()
+  if (published.length !== 1)
+    pensaError(
+      'REVISION_CONFLICT',
+      'O projeto mudou durante a cópia. O estado atual foi preservado.',
+    )
   await retireCanonicalCreationReferences(
     tx,
     identity,

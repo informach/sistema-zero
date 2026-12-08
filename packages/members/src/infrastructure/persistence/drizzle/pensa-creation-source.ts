@@ -2,7 +2,11 @@ import type { LearningStorageIdentity } from '@sistemazero/core/learning-identit
 import type * as P from '@sistemazero/core/pensa'
 import { and, eq, isNull, sql } from 'drizzle-orm'
 import type { CourseAudience } from '../../../domain/course/course'
-import type { CreationTool } from '../../../domain/creations/creation'
+import {
+  type CreationTool,
+  creationPartStorageKey,
+  creationStorageKey,
+} from '../../../domain/creations/creation'
 import { CreationSourceMigratingError } from '../../../domain/creations/creation.errors'
 import {
   CreationHistoryConflictError,
@@ -10,6 +14,7 @@ import {
   CreationSourceStateSchema,
 } from '../../../domain/creations/creation-history'
 import type { CreationSourceMode } from '../../../domain/ports/creation-source-mode.port'
+import { canonicalPensaGameKey, canonicalPensaPartKey } from './canonical-pensa-game-writer'
 import type { Database } from './db'
 import { creationSourceControls, creations, learningCreations } from './schema'
 
@@ -97,6 +102,40 @@ export function pensaCreationIdentity(actor: {
         profileId: actor.profileId,
         creatorAccountSnapshotId: actor.accountId,
       }
+}
+
+/**
+ * Os endereços do jogo (o arquivo principal e as partes) no armazenamento da fonte. No V1, com o
+ * público (lote V6b, correção): antes, a cópia e a restauração do adulto montavam
+ * `creations/<conta>/...` em vez de `creations/adult/<conta>/...`. No canônico, as funções fixas
+ * do core.
+ */
+export function pensaGameObjectKeys(
+  store: PensaCreationStore,
+  actor: { profileId: string; accountId: string; audience?: P.PensaActor['audience'] },
+  itemId: string,
+) {
+  const audience = actor.audience === 'adult' ? 'adult' : 'kids',
+    identity = pensaCreationIdentity(actor)
+  return {
+    main: (revision: number) =>
+      store.kind === 'canonical'
+        ? canonicalPensaGameKey(identity, itemId, revision)
+        : creationStorageKey(actor.profileId, 'studio', itemId, revision, audience),
+    part: (hash: string, rev: number) =>
+      store.kind === 'canonical'
+        ? canonicalPensaPartKey(identity, itemId, { hash, rev })
+        : creationPartStorageKey(actor.profileId, 'studio', itemId, hash, rev, audience),
+  }
+}
+
+/**
+ * Lote V6b: o que vai para a limpeza do Pensa (`pensa_deletion_jobs`). Um destino canônico nunca
+ * vai: a reserva já o registrou para a retirada canônica, que confere as referências vivas antes de
+ * apagar. O V1 e a pasta do Pensa seguem como antes.
+ */
+export function pensaDeletionPrefixes(destinations: readonly string[]): string[] {
+  return destinations.filter((key) => !key.startsWith('subject-creations/'))
 }
 
 export interface PensaCreationOwner {

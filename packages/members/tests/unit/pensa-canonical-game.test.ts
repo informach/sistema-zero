@@ -6,8 +6,10 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import type { LearningStorageIdentity } from '@sistemazero/core/learning-identity'
+import { getTableColumns } from 'drizzle-orm'
 import { drizzle } from 'drizzle-orm/pg-proxy'
 import {
+  CreationNotFoundError,
   CreationSourceMigratingError,
   LearnerProfileRemovedError,
 } from '../../src/domain/creations/creation.errors'
@@ -20,6 +22,7 @@ import { PensaProjectError } from '../../src/domain/pensa/project.errors'
 import {
   assertCanonicalPensaWriter,
   canonicalPensaGameKey,
+  canonicalPensaNextRevision,
   canonicalPensaPartKey,
   canonicalPensaRestoreReady,
   canonicalPensaUsedBytes,
@@ -27,13 +30,18 @@ import {
   publishCanonicalPensaRestore,
   reserveCanonicalPensaRestore,
 } from '../../src/infrastructure/persistence/drizzle/canonical-pensa-game-writer'
+import type { Database } from '../../src/infrastructure/persistence/drizzle/db'
+import { DrizzlePensaCanonicalCreations } from '../../src/infrastructure/persistence/drizzle/pensa-canonical-creations.reader'
 import {
   lockPensaCreationSource,
   pensaCreationIdentity,
   pensaCreationStore,
+  pensaDeletionPrefixes,
+  pensaGameObjectKeys,
   readPensaCreationSourceMode,
   selectPensaCreation,
 } from '../../src/infrastructure/persistence/drizzle/pensa-creation-source'
+import { learningCreations } from '../../src/infrastructure/persistence/drizzle/schema'
 
 type Tx = Parameters<typeof reserveCanonicalPensaRestore>[0]
 type Answer = (text: string, params: unknown[]) => unknown[] | undefined
@@ -194,6 +202,32 @@ describe('o armazenamento do jogo', () => {
     )
   })
 
+  test('os endereços do jogo levam o público nos dois armazenamentos (o adulto corrigido no V1)', () => {
+    const v1Kids = pensaGameObjectKeys(
+      pensaCreationStore('legacy'),
+      { profileId, accountId },
+      itemId,
+    )
+    expect(v1Kids.main(3)).toBe(`creations/${profileId}/studio/${itemId}/3.json.gz`)
+    expect(v1Kids.part(hash, 3)).toBe(`creations/${profileId}/studio/${itemId}/parts/${hash}.3.gz`)
+    const v1Adult = pensaGameObjectKeys(
+      pensaCreationStore('frozen'),
+      { profileId: accountId, accountId, audience: 'adult' },
+      itemId,
+    )
+    expect(v1Adult.main(3)).toBe(`creations/adult/${accountId}/studio/${itemId}/3.json.gz`)
+    expect(v1Adult.part(hash, 3)).toBe(
+      `creations/adult/${accountId}/studio/${itemId}/parts/${hash}.3.gz`,
+    )
+    const canonical = pensaGameObjectKeys(
+      pensaCreationStore('canonical'),
+      { profileId: accountId, accountId, audience: 'adult' },
+      itemId,
+    )
+    expect(canonical.main(3)).toBe(canonicalPensaGameKey(adult, itemId, 3))
+    expect(canonical.part(hash, 3)).toBe(canonicalPensaPartKey(adult, itemId, { hash, rev: 3 }))
+  })
+
   test('a trava do item é a da reserva nativa', async () => {
     const { tx, log } = fakeTx()
     await lockCanonicalPensaGame(tx, kids, itemId)
@@ -270,21 +304,52 @@ describe('a restauração canônica', () => {
     expect(reserved?.text).toContain('set "last_reserved_revision" = ')
     expect(reserved?.text).not.toContain('"pending_revision"')
     expect(reserved?.text).not.toContain('"revision" = ')
+    // A condição repete a régua: a revisão nova fica acima da reservada e da viva.
+    expect(reserved?.text).toContain('"last_reserved_revision" < ')
+    expect(reserved?.text).toContain('"learning_creations"."revision" < ')
     expect(reserved?.params).toContain(5)
     expect(log.indexOf(registered!)).toBeLessThan(log.indexOf(reserved!))
-    // Sem a linha (outro sujeito), nada passa.
+    // Sem a linha (outro sujeito, ou a revisão já passou), nada passa.
     const missing = fakeTx()
+    const error = await refusal(() =>
+      reserveCanonicalPensaRestore(missing.tx, kids, {
+        creationId,
+        itemId,
+        revision: 5,
+        parts: [],
+        at,
+      }),
+    )
+    expect(error).toBeInstanceOf(PensaProjectError)
+    expect(error instanceof PensaProjectError && error.code).toBe('REVISION_CONFLICT')
+  })
+
+  test('a revisão nova fica acima da reservada, da viva e da pendente', () => {
     expect(
-      await refusal(() =>
-        reserveCanonicalPensaRestore(missing.tx, kids, {
-          creationId,
-          itemId,
-          revision: 5,
-          parts: [],
-          at,
-        }),
-      ),
-    ).toBeInstanceOf(LearnerProfileConflictError)
+      canonicalPensaNextRevision({ lastReservedRevision: 3, revision: 3, pendingRevision: null }),
+    ).toBe(4)
+    // A V4 copia os contadores como estão: a reservada + 1 seria a chave da revisão viva.
+    expect(
+      canonicalPensaNextRevision({ lastReservedRevision: 3, revision: 4, pendingRevision: null }),
+    ).toBe(5)
+    expect(
+      canonicalPensaNextRevision({ lastReservedRevision: 3, revision: 2, pendingRevision: 6 }),
+    ).toBe(7)
+  })
+
+  test('a limpeza do Pensa nunca leva um destino canônico', () => {
+    const live = canonicalPensaGameKey(kids, itemId, 4)
+    expect(
+      pensaDeletionPrefixes([
+        `creations/${profileId}/pensa/projeto/checkpoints/a/game.json.gz`,
+        `creations/${profileId}/studio/${itemId}/5.json.gz`,
+        live,
+        canonicalPensaPartKey(kids, itemId, { hash, rev: 5 }),
+      ]),
+    ).toEqual([
+      `creations/${profileId}/pensa/projeto/checkpoints/a/game.json.gz`,
+      `creations/${profileId}/studio/${itemId}/5.json.gz`,
+    ])
   })
 
   test('o publicar exige os destinos exatos da revisão reservada e os objetos promovíveis', async () => {
@@ -336,6 +401,7 @@ describe('a restauração canônica', () => {
         ],
       },
       itemId,
+      baseRevision: 4,
       revision: 5,
       storageRef: canonicalPensaGameKey(kids, itemId, 5),
       creation: {
@@ -366,6 +432,11 @@ describe('a restauração canônica', () => {
       expect(published?.text).toContain(`"${column}" = `)
     for (const untouched of ['pending_revision', 'last_reserved_revision', 'thumb', 'deleted_at'])
       expect(published?.text).not.toContain(`"${untouched}" = `)
+    // A defesa em profundidade: a reserva ainda vale, nada pendente e a revisão viva é a base.
+    expect(published?.text).toContain('"last_reserved_revision" >= ')
+    expect(published?.text).toContain('"pending_revision" is null')
+    expect(published?.text).toContain('"learning_creations"."revision" = ')
+    expect(published?.params).toContain(4)
     expect(published?.params).toContain(JSON.stringify([{ hash, bytes: 4, rev: 5 }]))
     const retired = log.find(
       (entry) =>
@@ -381,10 +452,103 @@ describe('a restauração canônica', () => {
     expect(retired?.params).not.toContain(canonicalPensaPartKey(kids, itemId, { hash, rev: 5 }))
   })
 
+  test('o publicar sem a linha nas condições da troca recusa como conflito', async () => {
+    const error = await refusal(() =>
+      publishCanonicalPensaRestore(fakeTx().tx, kids, {
+        current: { id: creationId, storageRef: null, parts: [] },
+        itemId,
+        baseRevision: 4,
+        revision: 5,
+        storageRef: canonicalPensaGameKey(kids, itemId, 5),
+        creation: {
+          name: 'Jogo',
+          kind: 'pro',
+          bytes: 1,
+          formatVersion: 1,
+          contentFingerprint: null,
+          parts: [],
+        },
+        at,
+      }),
+    )
+    expect(error instanceof PensaProjectError && error.code).toBe('REVISION_CONFLICT')
+  })
+
   test('a cota soma o uso canônico do sujeito pela seleção canônica', async () => {
     const { tx, log } = fakeTx([['from "members"."learning_creations"', [['studio', 1, '30']]]])
     expect(await canonicalPensaUsedBytes(tx, kids)).toBe(30)
     expect(log[0]?.text).toContain('"subject_kind" = ')
     expect(log[0]?.text).toContain('"storage_ref" is not null')
+  })
+})
+
+describe('o contexto da equipe no canônico', () => {
+  /** A linha inteira na ordem das colunas da tabela (o pg-proxy devolve posições). */
+  function canonicalRow(values: Record<string, unknown>) {
+    return Object.keys(getTableColumns(learningCreations)).map((key) =>
+      key in values ? values[key] : null,
+    )
+  }
+  const row = (creator: string | null) =>
+    canonicalRow({
+      id: randomUUID(),
+      audience: 'kids',
+      userId: profileId,
+      accountId: creator,
+      tool: 'studio',
+      itemId,
+      name: 'Jogo dos pares',
+      kind: 'pro',
+      itemUpdatedAt: '2026-12-08T12:00:00.000Z',
+      revision: 2,
+      formatVersion: 1,
+      lastReservedRevision: 2,
+      bytes: 10,
+      storageRef: canonicalPensaGameKey(kids, itemId, 2),
+      parts: [],
+      createdAt: '2026-12-08T12:00:00.000Z',
+      syncedAt: '2026-12-08T12:00:00.000Z',
+      subjectKind: 'learner_profile',
+      storageOriginKey: creator ?? 'institution',
+      provenance: 'native_intent',
+    })
+  const reader = (tx: Tx) => new DrizzlePensaCanonicalCreations(tx as unknown as Database)
+
+  test('as listas filtram o criador, como a escrita do Pensa', async () => {
+    const { tx, log } = fakeTx()
+    expect(await reader(tx).list(kids, 'molda')).toEqual([])
+    expect(log[0]?.text).toContain('"subject_kind" = ')
+    expect(log[0]?.text).toContain('"creator_account_snapshot_id" = ')
+    expect(log[0]?.params).toContain(accountId)
+  })
+
+  test('o perfil de origem escolar assumido em casa (criador nulo) não mostra nada', async () => {
+    const institutional: LearningStorageIdentity = {
+      kind: 'learner_profile',
+      profileId,
+      creatorAccountSnapshotId: null,
+      provenance: {
+        kind: 'institution',
+        institutionId: randomUUID(),
+        registrationId: randomUUID(),
+      },
+    }
+    const { tx, log } = fakeTx([['from "members"."learning_creations"', [row(null)]]])
+    expect(await reader(tx).list(institutional, 'molda')).toEqual([])
+    expect(await reader(tx).get(institutional, 'studio', itemId)).toBeNull()
+    expect(log).toHaveLength(0)
+  })
+
+  test('o jogo e a baixa só valem com o mesmo criador', async () => {
+    const same = fakeTx([['from "members"."learning_creations"', [row(accountId)]]])
+    expect((await reader(same.tx).get(kids, 'studio', itemId))?.revision).toBe(2)
+    expect((await reader(same.tx).download(kids, 'studio', itemId)).storageKey).toBe(
+      canonicalPensaGameKey(kids, itemId, 2),
+    )
+    const other = fakeTx([['from "members"."learning_creations"', [row(randomUUID())]]])
+    expect(await reader(other.tx).get(kids, 'studio', itemId)).toBeNull()
+    expect(await refusal(() => reader(other.tx).download(kids, 'studio', itemId))).toBeInstanceOf(
+      CreationNotFoundError,
+    )
   })
 })

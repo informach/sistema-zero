@@ -10,6 +10,7 @@ import {
   lockPensaCreationSource,
   pensaCreationStore,
   pensaCreationWhere,
+  pensaDeletionPrefixes,
   readPensaCreationSourceMode,
   selectPensaCreation,
 } from './pensa-creation-source'
@@ -511,13 +512,16 @@ export class DrizzlePensaProjectRepository {
   ) {
     if (operation.status === 'succeeded' || operation.status === 'cancelled') return
     if (operation.kind === 'restore' && Array.isArray(operation.output.files)) {
-      const destinations = operation.output.files.flatMap((file) =>
-        file &&
-        typeof file === 'object' &&
-        'destination' in file &&
-        typeof file.destination === 'string'
-          ? [file.destination]
-          : [],
+      // Virada, lote V6b: um destino canônico fica com a retirada canônica (registrado na reserva).
+      const destinations = pensaDeletionPrefixes(
+        operation.output.files.flatMap((file) =>
+          file &&
+          typeof file === 'object' &&
+          'destination' in file &&
+          typeof file.destination === 'string'
+            ? [file.destination]
+            : [],
+        ),
       )
       if (destinations.length)
         await tx.insert(pensaDeletionJobs).values({
@@ -827,7 +831,11 @@ export class DrizzlePensaProjectRepository {
         id: projectId,
         accountId: actor.accountId,
         profileId: actor.profileId,
-        prefixes: [...people.map((p) => `creations/${p}/pensa/${projectId}/`), ...abandoned],
+        // Virada, lote V6b: os destinos canônicos ficam com a retirada canônica.
+        prefixes: [
+          ...people.map((p) => `creations/${p}/pensa/${projectId}/`),
+          ...pensaDeletionPrefixes(abandoned),
+        ],
         notBefore: new Date(now.getTime() + 600_000),
         createdAt: now,
         updatedAt: now,

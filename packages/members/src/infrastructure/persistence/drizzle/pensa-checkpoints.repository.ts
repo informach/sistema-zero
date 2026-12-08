@@ -2,17 +2,11 @@ import { randomUUID } from 'node:crypto'
 import * as P from '@sistemazero/core/pensa'
 import { and, count, desc, eq, isNull, ne, or, sql } from 'drizzle-orm'
 import { z } from 'zod'
-import {
-  CREATION_LIMITS,
-  creationPartStorageKey,
-  creationStorageKey,
-  hasStudioSealedStorage,
-} from '../../../domain/creations/creation'
+import { CREATION_LIMITS, hasStudioSealedStorage } from '../../../domain/creations/creation'
 import { CreationSourceMigratingError } from '../../../domain/creations/creation.errors'
 import { pensaError } from '../../../domain/pensa/project.errors'
 import {
-  canonicalPensaGameKey,
-  canonicalPensaPartKey,
+  canonicalPensaNextRevision,
   canonicalPensaRestoreReady,
   canonicalPensaUsedBytes,
   lockCanonicalPensaGame,
@@ -24,6 +18,8 @@ import {
   lockPensaCreationSource,
   pensaCreationIdentity,
   pensaCreationStore,
+  pensaDeletionPrefixes,
+  pensaGameObjectKeys,
   selectPensaCreation,
 } from './pensa-creation-source'
 import {
@@ -132,13 +128,16 @@ export class DrizzlePensaCheckpointsRepository {
     actor: P.PensaActor,
     files: Array<{ destination: string }>,
     now: Date,
-  ) {
+  ): Promise<string | null> {
+    // Lote V6b: os destinos canônicos ficam com a retirada canônica (registrados na reserva).
+    const prefixes = pensaDeletionPrefixes(files.map((f) => f.destination))
+    if (!prefixes.length) return null
     const id = randomUUID()
     await tx.insert(pensaDeletionJobs).values({
       id,
       accountId: actor.accountId,
       profileId: actor.profileId,
-      prefixes: files.map((f) => f.destination),
+      prefixes,
       notBefore: new Date(now.getTime() + 600_000),
       createdAt: now,
       updatedAt: now,
@@ -221,14 +220,8 @@ export class DrizzlePensaCheckpointsRepository {
       const store = pensaCreationStore(creationSourceMode)
       const identity = pensaCreationIdentity(actor)
       const gameItem = { tool: 'studio' as const, itemId: pensaGameId(projectId) }
-      const gameKey = (revision: number) =>
-        store.kind === 'canonical'
-          ? canonicalPensaGameKey(identity, gameItem.itemId, revision)
-          : creationStorageKey(actor.profileId, 'studio', gameItem.itemId, revision)
-      const gamePartKey = (hash: string, rev: number) =>
-        store.kind === 'canonical'
-          ? canonicalPensaPartKey(identity, gameItem.itemId, { hash, rev })
-          : creationPartStorageKey(actor.profileId, 'studio', gameItem.itemId, hash, rev)
+      // Os endereços com o público, nos dois armazenamentos (o adulto em `creations/adult/<conta>/`).
+      const keys = pensaGameObjectKeys(store, actor, gameItem.itemId)
       if (store.kind === 'canonical') await lockCanonicalPensaGame(tx, identity, gameItem.itemId)
       const creation = await selectPensaCreation(
         tx,
@@ -294,7 +287,7 @@ export class DrizzlePensaCheckpointsRepository {
         const files = [
           { source: creation.storageRef, destination: `${prefix}/game.json.gz` },
           ...parts.map((p) => ({
-            source: gamePartKey(p.hash, p.rev),
+            source: keys.part(p.hash, p.rev),
             destination: `${prefix}/${p.hash}.gz`,
           })),
         ]
@@ -448,15 +441,20 @@ export class DrizzlePensaCheckpointsRepository {
             'QUOTA_EXCEEDED',
             'Há muitas ideias guardadas para reunir nesta restauração. Organize-as antes de continuar.',
           )
-        const nextSaveRevision = creation.lastReservedRevision + 1
+        // No canônico, acima da reservada, da viva e da pendente (a V4 copia os contadores como
+        // estão); no V1, como sempre.
+        const nextSaveRevision =
+          store.kind === 'canonical'
+            ? canonicalPensaNextRevision(creation)
+            : creation.lastReservedRevision + 1
         // A origem é a cópia guardada na pasta do Pensa (também a de antes da ativação, que nunca
         // muda); o destino é o endereço da revisão reservada no armazenamento da fonte.
         const files = manifest.files.map((f, i) => ({
           source: f.destination,
           destination:
             i === 0
-              ? gameKey(nextSaveRevision)
-              : gamePartKey(snapshot.creation.parts[i - 1]!.hash, nextSaveRevision),
+              ? keys.main(nextSaveRevision)
+              : keys.part(snapshot.creation.parts[i - 1]!.hash, nextSaveRevision),
         }))
         const impact = P.analyzePensaChange(state.revision, { ...snapshot.revision, technical })
         const affected = new Set([
@@ -731,6 +729,7 @@ export class DrizzlePensaCheckpointsRepository {
             parts: gamePartsSchema.parse(creation.parts),
           },
           itemId: creation.itemId,
+          baseRevision: output.baseSaveRevision,
           revision: output.nextSaveRevision,
           storageRef: output.files[0]!.destination,
           creation: snapshot.creation,
