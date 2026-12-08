@@ -128,6 +128,11 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           kind: 'learner_profile' as const,
           profileId: randomUUID(),
           creatorAccountSnapshotId: null,
+          provenance: {
+            kind: 'institution' as const,
+            institutionId: randomUUID(),
+            registrationId: randomUUID(),
+          },
         },
         family = {
           kind: 'learner_profile' as const,

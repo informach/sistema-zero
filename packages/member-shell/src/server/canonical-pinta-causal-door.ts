@@ -117,9 +117,14 @@ export function createCanonicalPintaCausalDoor(deps: {
         user = current.user
         delivery = current.actor
       }
+      // Estreita pelo `kind` em cada leitura: um booleano guardado antes não estreita o `let`.
       const learner = delivery.kind === 'learner_profile',
-        sessionId = learner ? delivery.actor.sessionId : delivery.sessionId,
-        subjectId = learner ? delivery.actor.profileId : delivery.accountId,
+        sessionId =
+          delivery.kind === 'learner_profile' ? delivery.actor.sessionId : delivery.sessionId,
+        subjectId =
+          delivery.kind === 'learner_profile' ? delivery.actor.profileId : delivery.accountId,
+        accountId =
+          delivery.kind === 'learner_profile' ? delivery.actor.userId : delivery.accountId,
         catalogAudience = learner ? ('kids' as const) : ('adult' as const)
       if (
         req.headers.get('x-sz-session') !== sessionId ||
@@ -128,7 +133,7 @@ export function createCanonicalPintaCausalDoor(deps: {
         return { status: 409, reason: 'viewer-mismatch' }
       const actor = PintaCausalActorSchema.safeParse({
         userId: subjectId,
-        accountId: learner ? delivery.actor.userId : delivery.accountId,
+        accountId,
         audience: catalogAudience,
         ...(isPrivilegedRole(user.role) ? { privileged: true } : {}),
       })

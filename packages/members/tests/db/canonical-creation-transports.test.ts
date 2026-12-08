@@ -35,6 +35,7 @@ import {
   CreationSourceMigratingError,
 } from '../../src/domain/creations/creation.errors'
 import { AccessDeniedError } from '../../src/domain/entitlement/entitlement.errors'
+import { LearningConflictError } from '../../src/domain/learning/learning.errors'
 import { DrizzleLiveHomeCreationIndex } from '../../src/infrastructure/live/live-home-projects'
 import { DrizzleWorkOwnership } from '../../src/infrastructure/persistence/drizzle/access-work-ownership.repository'
 import { DrizzleCreationHistoryClassificationRepository } from '../../src/infrastructure/persistence/drizzle/creation-history-classification.repository'
@@ -538,7 +539,16 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         (
           await subjectCreationReadSelection(
             db(),
-            { kind: 'learner_profile', profileId: randomUUID(), creatorAccountSnapshotId: null },
+            {
+              kind: 'learner_profile',
+              profileId: randomUUID(),
+              creatorAccountSnapshotId: null,
+              provenance: {
+                kind: 'institution',
+                institutionId: randomUUID(),
+                registrationId: randomUUID(),
+              },
+            },
             undefined,
             { schoolProfile: 'canonical' },
           )

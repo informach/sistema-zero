@@ -222,10 +222,13 @@ test('virada, lote V6: com a fonte canônica, copia do objeto canônico da aula 
     '@sistemazero/core/creations/lesson-creation-intent'
   )
   const { creationStorageKey } = await import('@sistemazero/core/creations')
+  // O perfil do teste nasceu de uma conta: o dono canônico é o da conta (sem proveniência).
+  const creatorAccountSnapshotId = user.activeProfile?.accountId
+  if (!creatorAccountSnapshotId) throw Error('O perfil do teste precisa da conta')
   const identity = {
     kind: 'learner_profile' as const,
     profileId: user.id,
-    creatorAccountSnapshotId: user.activeProfile?.accountId ?? null,
+    creatorAccountSnapshotId,
   }
   const birth = '2026-12-05T12:00:00.123456Z'
   const f = fixture()

@@ -38,7 +38,7 @@ createRoot(node).render(
           viewerSessionId={SESSAO}
           lessonDraftsEnabled
           creationSharingEnabled={false}
-          viewer={{ ...user, id: CONTA }}
+          viewer={user}
           shareUrl={null}
         />
       </CommunityFrame>

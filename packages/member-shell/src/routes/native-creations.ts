@@ -289,7 +289,9 @@ export function createNativeCreationRoutes(deps: {
     })
   const now = () => (deps.clock ?? Date.now)()
   type Who = { user: SessionUser; catalogAudience: 'kids' | 'adult' }
-  const mismatch = (): never => {
+  // Declaração de função (não `const`): o TypeScript só estreita o fluxo depois de uma chamada
+  // `never` declarada assim.
+  function mismatch(): never {
     throw new Error('A resposta do Members não corresponde ao pedido.')
   }
 

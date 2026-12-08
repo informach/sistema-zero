@@ -306,6 +306,8 @@ function canalEscola(
     gzipped = new Map<string, { bytes: Uint8Array; sha256: string }>()
   let timer: ReturnType<typeof setTimeout> | null = null,
     running: Promise<void> | null = null,
+    /** A volta do laço que `running` guarda (só ela solta `running` ao terminar). */
+    runToken: object | null = null,
     /** O bloco que `runOne` está subindo agora (fora da fila, mas ainda sem desfecho). */
     active: string | null = null,
     disposed = false
@@ -732,7 +734,10 @@ function canalEscola(
     if (running) return running
     // Virada, lote V6: o laço começa depois de `running` guardado. Sem isto, um `drain` sem nada
     // vencido (um `confirm` no meio da espera) terminava antes da atribuição, `running` ficava
-    // preso numa promessa já resolvida e a nova tentativa agendada nunca rodava.
+    // preso numa promessa já resolvida e a nova tentativa agendada nunca rodava. A volta é
+    // reconhecida por um marcador criado antes do laço (o laço não cita a própria promessa).
+    const token = {}
+    runToken = token
     const run: Promise<void> = (async () => {
       await null
       try {
@@ -749,7 +754,10 @@ function canalEscola(
           await runOne(blockId)
         }
       } finally {
-        if (running === run) running = null
+        if (runToken === token) {
+          running = null
+          runToken = null
+        }
       }
     })()
     running = run

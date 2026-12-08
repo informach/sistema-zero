@@ -567,7 +567,7 @@ export interface CreationsWire {
   removeBody(input: {
     baseRevision: number
     maxFormatVersion?: number
-    paletteWrite?: { protocol: string; baseGeneration: string }
+    paletteWrite?: { protocol: string; baseGeneration: string | null }
   }): Record<string, unknown>
   /**
    * O envio de um documento único fora do Estúdio e da paleta (o envio numerado no canônico).

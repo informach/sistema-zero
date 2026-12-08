@@ -92,7 +92,7 @@ describe('a fonte das criações pela borda do Members', () => {
       ['canonical', 'canonical_subject'],
       ['fails', undefined],
     ] as const
-    let reference: string | null = null
+    let reference = ''
     for (const [mode, expected] of answers) {
       const ctx = buildApp({
         creationSource: {
@@ -155,7 +155,7 @@ describe('a fonte das criações pela borda do Members', () => {
   })
 
   test('lote V6: a leitura de acesso das ferramentas diz a fonte só fora do legacy', async () => {
-    let reference: string | null = null
+    let reference = ''
     for (const [mode, expected] of [
       ['legacy', undefined],
       ['frozen', 'migrating'],

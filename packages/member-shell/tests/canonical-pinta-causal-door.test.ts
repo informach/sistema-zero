@@ -83,8 +83,8 @@ function harness(session: SessionUser = kid) {
     },
     refresh: { refreshSession: async () => ({ state: 'expired' }) as never },
     gateway: {
-      gatewayFetchHmac: async <T>(path: string, opts: CallOpts) => {
-        calls.push({ path, body: opts.body as Record<string, unknown> })
+      gatewayFetchHmac: async <T>(path: string, opts?: CallOpts) => {
+        calls.push({ path, body: opts?.body as Record<string, unknown> })
         return reply(path) as GatewayResponse<T>
       },
     },
@@ -241,11 +241,12 @@ describe('virada, lote V6: a fila causal do Pinta pela porta canônica', () => {
 
   test('outra página ou outro perfil: nada sai', async () => {
     const h = harness()
-    for (const extra of [
+    const extras: Array<Record<string, string>> = [
       { 'x-sz-session': randomUUID(), 'x-sz-viewer': PROFILE },
       { 'x-sz-session': SESSION, 'x-sz-viewer': ACCOUNT },
       {},
-    ]) {
+    ]
+    for (const extra of extras) {
       const response = await h.routes.pintaCausalGraph.GET(get('/graph?reader=7', extra))
       expect(response.status).toBe(409)
       expect(await response.json()).toEqual({ reason: 'viewer-mismatch' })
