@@ -4,7 +4,7 @@ import {
   STUDIO_SEALED_STORAGE_PROTOCOL,
   studioSealedBlobKey,
 } from '@sistemazero/core/creations/studio-sealed-storage'
-import type { CreationDownloadTicketView, SessionUser } from '../src/lib/types'
+import type { SessionUser } from '../src/lib/types'
 import type { CallOpts, GatewayResponse } from '../src/server/gateway'
 
 mock.module('server-only', () => ({}))
@@ -26,12 +26,13 @@ function user(role = 'admin'): SessionUser {
   }
 }
 
-function ticketFor(owner: SessionUser, overrides: Partial<CreationDownloadTicketView> = {}) {
+/** O bilhete como o Members manda (o corpo chega como `unknown` ao BFF, que o confere). */
+function ticketFor(owner: SessionUser, overrides: { summary?: Record<string, unknown> } = {}) {
   const nonce = randomUUID()
   const partNonce = randomUUID()
   const hash = 'e'.repeat(64)
   const locator = { userId: owner.id, audience: 'kids' as const, itemId: projectId }
-  const ticket: CreationDownloadTicketView = {
+  const ticket = {
     storageKey: studioSealedBlobKey(locator, nonce, 'sealed'),
     revision: 7,
     bytes: 120,
@@ -39,7 +40,7 @@ function ticketFor(owner: SessionUser, overrides: Partial<CreationDownloadTicket
       tool: 'studio',
       itemId: projectId,
       name: 'Coleta',
-      kind: null,
+      kind: 'game',
       revision: 7,
       bytes: 120,
       formatVersion: 3,
@@ -182,8 +183,7 @@ describe('BFF da sala online (só a equipe, só o projeto salvo de quem pede)', 
 
   test('cópia sem selo, de outro projeto ou com chave de outra pessoa não vira sala', async () => {
     const owner = user()
-    const unsealed = ticketFor(owner)
-    delete unsealed.studioSealReceipt
+    const { studioSealReceipt: _receipt, ...unsealed } = ticketFor(owner)
     for (const ticket of [
       unsealed,
       ticketFor(owner, { summary: { ...ticketFor(owner).summary, itemId: 'outro' } }),
