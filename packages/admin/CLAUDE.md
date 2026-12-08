@@ -9,9 +9,14 @@
   por um esquema estrito). ⚠️ O navegador nunca monta a prévia: ela volta como um selo opaco do
   Members e vai de volta igual.
 - **Confirmar a identidade** (`server/session-step-up.ts`, `app/api/session/step-up`): o mesmo
-  `POST /auth/session/step-up` do Família; os tokens novos viram os cookies do painel. Use para outra
-  ação que peça login recente.
-- Testes: `tests/creation-cut-bff.test.ts`, `tests/creation-cut-ui.test.tsx`, `tests/nav.test.ts`.
+  `POST /auth/session/step-up` do Família. Use para outra ação que peça login recente.
+  - O Auth devolve só o access novo (sem `refreshToken`): `setAccessCookie` regrava só ele, e o
+    cookie do refresh fica.
+  - ⚠️ A prova vai por `gatewayFetchWithoutRetry`, nunca pelo `gatewayFetch`: o refresh-on-401
+    mandaria a mesma senha ou código de novo e contaria o erro duas vezes. O access vencido é
+    renovado antes, sem a prova.
+- Testes: `tests/creation-cut-bff.test.ts`, `tests/creation-cut-ui.test.tsx`, `tests/nav.test.ts`,
+  `tests/session-step-up-no-retry.test.ts`.
   Detalhes: `docs/implantacao/escola/README.md`, "Virada, lote V7b-admin".
 
 ## O padrão do ranking pela idade no placar e na ficha (07/12/2026)

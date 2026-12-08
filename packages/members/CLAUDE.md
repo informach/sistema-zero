@@ -9,6 +9,14 @@
 - ⚠️ O ator sai só dos cabeçalhos do Gateway (`creationCutAdminActor`); a prévia é um selo cifrado
   com o token interno (nunca confiar numa prévia montada pelo navegador); pausar, ativar, desativar,
   abortar e voltar pedem login recente (15 min). Só staging e local.
+- ⚠️ **Revisão de segurança (08/12/2026):**
+  - o ambiente sai só de `resolveCreationCutEnvironment` (`creation-cut-environment.ts`), a régua
+    da página e do CLI, que falha fechada: `staging` só com `RAILWAY_ENVIRONMENT_NAME` exatamente
+    `staging`; `local` só sem Railway, com o banco e o Auth em loopback e fora de produção;
+  - a autoridade reaproveitada do serviço do corte é da mesma pessoa e da mesma sessão;
+  - o arquivo do passo é `criacoes-corte-passo-v2`, com o `binding` (o freeze, o corte aberto e, na
+    desativação, a ativação que a prévia viu). A aplicação recusa quando ele não é o de agora, e a
+    prévia v1 pede uma nova. Passo novo grava e confere o vínculo no executor.
 - Os passos longos aceitam `budgetMs` (o serviço do corte e a ancoragem): `partial` e repetir.
 - ⚠️ As falhas trocadas por "indisponível" levam a original em `cause` (nunca na resposta HTTP).
 - Detalhes: `docs/implantacao/escola/README.md`, "Virada, lote V7b-admin".
