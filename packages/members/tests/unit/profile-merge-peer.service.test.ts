@@ -1,5 +1,9 @@
 import { describe, expect, test } from 'bun:test'
-import { type ProfileMergePurpose, profileMergeChoicesHash } from '@sistemazero/core/profile-merge'
+import {
+  type ProfileMergePeerReceipt,
+  type ProfileMergePurpose,
+  profileMergeChoicesHash,
+} from '@sistemazero/core/profile-merge'
 import { ProfileMergePeerService } from '../../src/application/profile-merge/profile-merge-peer.service'
 import {
   ProfileMergeChangedError,
@@ -59,6 +63,7 @@ function service(options: {
   copy?: 'copied' | 'existing' | 'missing' | 'conflict'
   objects?: boolean
   moves?: Record<string, number>
+  stored?: ProfileMergePeerReceipt
 }) {
   const calls: string[] = []
   const copied: string[] = []
@@ -89,6 +94,7 @@ function service(options: {
         }
       },
       objectPlan: async () => options.plan ?? [],
+      storedReceipt: async () => options.stored ?? null,
       apply: async (_request, _target, set) => {
         calls.push(`apply:${[...set].join(',')}`)
         return {} as never
@@ -159,6 +165,32 @@ describe('ProfileMergePeerService (Members)', () => {
       )
       expect(calls).toEqual([])
     }
+  })
+
+  test('a repetição de uma aplicação já feita devolve o recibo sem copiar nem gravar', async () => {
+    const stored = {
+      peer: 'members',
+      runId: RUN,
+      pair,
+      action: 'apply',
+      state: 'applied',
+      consentHash,
+      moved: { xp_events: 1 },
+      swapped: {},
+      kept: {},
+      preserved: {},
+      completedAt: now.toISOString(),
+      replay: true,
+      receiptHash: 'e'.repeat(64),
+    } satisfies ProfileMergePeerReceipt
+    const { merges, calls, copied } = service({
+      allows: 'apply',
+      plan: [{ sourceKey: 'a', targetKey: 'b' }],
+      stored,
+    })
+    expect(await merges.apply(apply)).toEqual(stored)
+    expect(copied).toEqual([])
+    expect(calls).toEqual([])
   })
 
   test('a volta relê o propósito da volta', async () => {

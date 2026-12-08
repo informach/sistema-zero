@@ -17,7 +17,10 @@ import {
 import type { ProfileMergePurposeSource } from '../../infrastructure/gateways/profile-merge-purpose-http.gateway'
 import type { DrizzleProfileMergeRepository } from '../../infrastructure/persistence/drizzle/profile-merge.repository'
 
-type Repository = Pick<DrizzleProfileMergeRepository, 'preview' | 'objectPlan' | 'apply' | 'revert'>
+type Repository = Pick<
+  DrizzleProfileMergeRepository,
+  'preview' | 'objectPlan' | 'apply' | 'revert' | 'storedReceipt'
+>
 
 /**
  * Lote M do Sistema Zero Escola: o par Members da junção. Antes de qualquer coisa, relê no Auth o
@@ -80,6 +83,14 @@ export class ProfileMergePeerService {
     if (request.action !== 'apply' || request.peer !== 'members')
       throw new ProfileMergePurposeMismatchError()
     const { target, assertCurrent } = await this.authorized(request)
+    // A repetição de uma aplicação já feita devolve o recibo antes de copiar qualquer byte (a
+    // escolha "Escola" de um rascunho pediria uma revisão nova, que ficaria solta no R2).
+    const stored = await this.deps.repository.storedReceipt(
+      request.runId,
+      'apply',
+      request.consentHash,
+    )
+    if (stored) return stored
     const plan = await this.deps.repository.objectPlan(request.pair, target, request.choices)
     const copied = new Set<string>()
     if (plan.length) {

@@ -17,6 +17,7 @@ import { type SQL, sql } from 'drizzle-orm'
 import {
   ProfileMergeChangedError,
   ProfileMergeCreationSourceRequiredError,
+  ProfileMergePreviewTimeoutError,
   ProfileMergeQuotaExceededError,
   ProfileMergeTargetNotReadyError,
   ProfileMergeTooManyItemsError,
@@ -25,16 +26,30 @@ import {
   creationItemKey,
   isMergePaletteRow,
   lessonItemKey,
+  MEMBERS_MERGE_ACTIVITY_ATTEMPTS,
+  MEMBERS_MERGE_ATTEMPT_DEPENDENTS,
   MEMBERS_MERGE_FACT_TABLES,
+  MEMBERS_MERGE_ITEM_DEBITS,
   MEMBERS_MERGE_KEPT_TABLES,
+  MEMBERS_MERGE_REWARD_TOTALS_TABLE,
   MERGE_COPIED_TOOLS,
+  MERGE_CREATION_COMPANIONS,
   MERGE_LESSON_TOOLS,
+  type MergeAttemptDependent,
   type MergeFactTable,
   type MergeOwnerShape,
+  type MergeRewardApplied,
+  type MergeRewardTotals,
   type MergeSubjectAddress,
   mergeCopiedRowId,
   mergeCreationObjectKeys,
+  mergeNaturalKey,
   mergePintaUnitCopy,
+  mergeRewardApply,
+  mergeRewardFromRecord,
+  mergeRewardIsZero,
+  mergeRewardRecord,
+  mergeRewardRevert,
   mergeTargetObjectKey,
   mergeTargetObjectKeyAtRevision,
   mergeWriterMarkers,
@@ -43,23 +58,53 @@ import {
 import { readCreationSourceState } from './creation-source-control'
 import { assertCanonicalCreationSource } from './creation-source-gate'
 import type { Database } from './db'
+import { sqlFailureMatches } from './transient-sql-failure'
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 type Executor = Pick<Tx, 'execute'>
 type Json = Record<string, unknown>
 
 const ACCOUNT_COLUMNS = ['account_id', 'creator_account_snapshot_id', 'creator_account_id'] as const
-/** As tabelas que andam com as criações canônicas (a régua da importação da V4). */
-const CREATION_COMPANIONS = [
-  'learning_creation_inventory_floors',
-  'learning_studio_sealed_heads',
-  'learning_studio_sealed_objects',
-  'learning_pinta_causal_units',
-  'learning_pinta_causal_objects',
-] as const
+const CREATION_COMPANIONS = MERGE_CREATION_COMPANIONS
 const INST_COLUMN = 'institution_origin_sha256'
+const ACTIVITY_ATTEMPTS = MEMBERS_MERGE_ACTIVITY_ATTEMPTS
+
+/** A data de agora como parâmetro: o postgres.js do Drizzle recusa um `Date` cru no SQL. */
+const at = (date: Date) => sql`${date.toISOString()}::timestamptz`
+
+interface StoredRun {
+  state: string
+  consent_hash: string
+  apply_receipt: unknown
+  revert_receipt: unknown
+}
+
+/**
+ * O que fazer com a junção que já tem linha no Members: a repetição devolve o recibo gravado (o
+ * mesmo consentimento); outro consentimento, ou aplicar o que já voltou, é mudança.
+ */
+function storedDecision(
+  row: StoredRun | undefined,
+  action: 'apply' | 'revert',
+  consentHash: string,
+): ProfileMergePeerReceipt | 'proceed' {
+  if (!row) return 'proceed'
+  if (row.consent_hash !== consentHash) throw new ProfileMergeChangedError()
+  if (action === 'apply') {
+    if (row.state === 'applied' && row.apply_receipt)
+      return { ...(row.apply_receipt as ProfileMergePeerReceipt), replay: true }
+    throw new ProfileMergeChangedError()
+  }
+  if (row.state === 'reverted' && row.revert_receipt)
+    return { ...(row.revert_receipt as ProfileMergePeerReceipt), replay: true }
+  if (row.state === 'applied') return 'proceed'
+  throw new ProfileMergeChangedError()
+}
 /** O teto da transação do par (o pré-deploy e os gravadores esperam menos que isso). */
 const LOCK_TIMEOUT = '5s'
+/** A prévia inteira (o Auth espera 20 s pelos pares) e cada comando dela. */
+const PREVIEW_BUDGET_MS = 12_000
+const PREVIEW_STATEMENT_TIMEOUT = '4s'
 
 interface TableColumns {
   all: Set<string>
@@ -109,12 +154,47 @@ function sameKey(spec: MergeFactTable, left: string, right: string): SQL {
   )
 }
 
-/** A colisão de cada linha de S com F: a chave natural, ou a tentativa aberta na mesma atividade. */
+/**
+ * A colisão de cada linha de S com F: a chave natural, ou a tentativa aberta na mesma atividade.
+ * Nas moedas, também o gasto preso a um item que F já tem: o item fica em S, e o gasto com ele.
+ */
 function collision(spec: MergeFactTable, targetId: string): SQL {
-  if (spec.table === 'activity_attempts')
+  if (spec.table === ACTIVITY_ATTEMPTS.table)
     return sql`exists (select 1 from ${table(spec.table)} f where f.profile_id = ${targetId}::uuid and ((s.shared_session_id is null and f.shared_session_id is null and f.activity_id = s.activity_id and s.state in ('created','in_progress','paused','ready_for_review') and f.state in ('created','in_progress','paused','ready_for_review')) or (s.shared_session_id is not null and f.shared_session_id = s.shared_session_id)))`
   if (!spec.key.length) return sql`false`
-  return sql`exists (select 1 from ${table(spec.table)} f where ${ownerWhere(spec.owner, 'f', targetId)} and ${sameKey(spec, 'f', 's')})`
+  const natural = sql`exists (select 1 from ${table(spec.table)} f where ${ownerWhere(spec.owner, 'f', targetId)} and ${sameKey(spec, 'f', 's')})`
+  if (spec.table !== 'coin_events') return natural
+  const items = MEMBERS_MERGE_ITEM_DEBITS.map(
+    (debit) =>
+      sql`(s.source_type = ${debit.sourceType} and exists (select 1 from ${table(debit.inventory)} f where ${ownerWhere('user_audience', 'f', targetId)}
+        and right(s.source_id, length(s.user_id::text) + 1 + length(f.${ident(debit.item)})) = s.user_id::text || ':' || f.${ident(debit.item)}))`,
+  )
+  return sql`(${natural} or ${sql.join(items, sql` or `)})`
+}
+
+/**
+ * A linha do alias tem, nas colunas dadas, os valores da linha guardada no livro. Cada valor sai de
+ * uma subconsulta sem correlação (calculada uma vez), então a primeira coluna (o id ou o dono, nunca
+ * nula) usa o índice; as outras aceitam o nulo.
+ */
+function matchesRow(alias: string, name: string, columns: readonly string[], row: Json): SQL {
+  const json = JSON.stringify(row)
+  return sql.join(
+    columns.map((column, index) => {
+      const value = sql`(select r.${ident(column)} from jsonb_populate_record(null::${table(name)}, ${json}::jsonb) r)`
+      return index === 0
+        ? sql`${sql.raw(alias)}.${ident(column)} = ${value}`
+        : sql`${sql.raw(alias)}.${ident(column)} is not distinct from ${value}`
+    }),
+    sql` and `,
+  )
+}
+
+/** O dono de destino ainda livre para a chave natural da linha (a volta nunca colide). */
+function destinationFree(name: string, row: Json): SQL {
+  const key = mergeNaturalKey(name)
+  if (!key) return sql`true`
+  return sql`not exists (select 1 from ${table(name)} x where x.ctid <> t.ctid and ${matchesRow('x', name, key, row)})`
 }
 
 function rows<T>(result: unknown): T[] {
@@ -155,27 +235,45 @@ export class DrizzleProfileMergeRepository {
 
   // ── A prévia ───────────────────────────────────────────────────────────────────────────────
 
+  /**
+   * Só lê (nenhum byte é copiado aqui) e cabe no prazo do Auth para a prévia dos pares (20 s): cada
+   * comando tem um teto curto e a prévia inteira um orçamento menor que o prazo; passou, recusa com
+   * `ProfileMergePreviewTimeoutError` (a junção fica indisponível, sem nada gravado).
+   */
   async preview(runId: string, pair: ProfileMergePair, target: ProfileMergeTargetFacts) {
-    return this.db.transaction(
-      async (tx) => {
-        await this.assertSourceCanonical(tx, 'snapshot')
-        const addresses = await this.addresses(tx, pair, target)
-        const inventory = await this.inventory(tx, pair, addresses)
-        if (inventory.items.length > PROFILE_MERGE_ITEM_MAX)
-          throw new ProfileMergeTooManyItemsError()
-        return {
-          peer: 'members',
-          runId,
-          pair,
-          moves: inventory.moves,
-          kept: inventory.kept,
-          items: inventory.items,
-          inventoryHash: inventory.hash,
-          previewedAt: this.clock().toISOString(),
-        } satisfies ProfileMergePeerPreview
-      },
-      { isolationLevel: 'repeatable read', accessMode: 'read only' },
-    )
+    const deadline = this.clock().getTime() + PREVIEW_BUDGET_MS
+    const budget = () => {
+      if (this.clock().getTime() > deadline) throw new ProfileMergePreviewTimeoutError()
+    }
+    try {
+      return await this.db.transaction(
+        async (tx) => {
+          await tx.execute(
+            sql`select set_config('statement_timeout', ${PREVIEW_STATEMENT_TIMEOUT}, true)`,
+          )
+          await this.assertSourceCanonical(tx, 'snapshot')
+          const addresses = await this.addresses(tx, pair, target)
+          const inventory = await this.inventory(tx, pair, addresses, budget)
+          if (inventory.items.length > PROFILE_MERGE_ITEM_MAX)
+            throw new ProfileMergeTooManyItemsError()
+          return {
+            peer: 'members',
+            runId,
+            pair,
+            moves: inventory.moves,
+            kept: inventory.kept,
+            items: inventory.items,
+            inventoryHash: inventory.hash,
+            previewedAt: this.clock().toISOString(),
+          } satisfies ProfileMergePeerPreview
+        },
+        { isolationLevel: 'repeatable read', accessMode: 'read only' },
+      )
+    } catch (cause) {
+      // O teto do comando (57014) é o mesmo prazo, visto pelo Postgres.
+      if (sqlFailureMatches(cause, ['57014'])) throw new ProfileMergePreviewTimeoutError()
+      throw cause
+    }
   }
 
   /** Os objetos que a aplicação vai pedir (lidos fora da transação, para a cópia dos bytes). */
@@ -203,10 +301,11 @@ export class DrizzleProfileMergeRepository {
     copied: ReadonlySet<string>,
     assertCurrent: () => void,
   ): Promise<ProfileMergePeerReceipt> {
-    const replay = await this.replay(request.runId, 'apply', request.consentHash)
+    const replay = await this.storedReceipt(request.runId, 'apply', request.consentHash)
     if (replay) return replay
     return this.db.transaction(async (tx) => {
       await tx.execute(sql`select set_config('lock_timeout', ${LOCK_TIMEOUT}, true)`)
+      await this.lockRun(tx, request.runId)
       await this.lockPair(tx, request.pair, target.creatorAccountId)
       try {
         await assertCanonicalCreationSource(tx, async () => assertCurrent(), 'share')
@@ -217,12 +316,14 @@ export class DrizzleProfileMergeRepository {
         await tx.execute(
           sql`select pg_advisory_xact_lock(hashtextextended(${`gamification:${id}`}, 0))`,
         )
-      const [again] = rows<{ state: string }>(
-        await tx.execute(
-          sql`select state from members.profile_merge_runs where run_id = ${request.runId}::uuid for update`,
-        ),
+      // Sob as travas: a outra chamada da mesma junção que aplicou enquanto esta esperava devolve o
+      // recibo dela (a repetição), nunca "mudou".
+      const stored = storedDecision(
+        await this.readRun(tx, request.runId),
+        'apply',
+        request.consentHash,
       )
-      if (again) throw new ProfileMergeChangedError()
+      if (stored !== 'proceed') return stored
       const addresses = await this.addresses(tx, request.pair, target)
       const inventory = await this.inventory(tx, request.pair, addresses)
       if (inventory.hash !== request.inventoryHash) throw new ProfileMergeChangedError()
@@ -237,14 +338,19 @@ export class DrizzleProfileMergeRepository {
       const columns = await this.columns(
         tx,
         MEMBERS_MERGE_FACT_TABLES.map((spec) => spec.table).concat(
-          'activity_attempts',
-          'gamification_profiles',
+          ACTIVITY_ATTEMPTS.table,
+          MEMBERS_MERGE_ATTEMPT_DEPENDENTS.map((dependent) => dependent.table),
+          MEMBERS_MERGE_REWARD_TOTALS_TABLE,
         ),
       )
       const chosen = (key: string) => request.choices[key]
       const schoolLessons = inventory.lessons.filter((id) => chosen(lessonItemKey(id)) === 'school')
       const familyLessons = inventory.lessons.filter((id) => chosen(lessonItemKey(id)) === 'family')
+      const count = (bucket: ProfileMergeCounts, name: string, n: number) => {
+        if (n) bucket[name] = (bucket[name] ?? 0) + n
+      }
 
+      let movedAttempts: Json[] = []
       for (const spec of [...MEMBERS_MERGE_FACT_TABLES, ACTIVITY_ATTEMPTS]) {
         const meta = columns.get(spec.table)
         if (!meta) throw new ProfileMergeChangedError()
@@ -268,12 +374,46 @@ export class DrizzleProfileMergeRepository {
             : collision(spec, request.pair.targetProfileId)
         }`
         const moved = await this.move(tx, spec, meta, where, 'source_to_target', addresses, ledger)
-        if (moved) counts.moved[spec.table] = (counts.moved[spec.table] ?? 0) + moved
+        count(counts.moved, spec.table, moved.length)
+        if (spec === ACTIVITY_ATTEMPTS) movedAttempts = moved
       }
 
+      // O que anda com as tentativas que foram: a vaga de S na dupla, a evidência e a autoria das
+      // revisões do projeto (as da dupla dessas tentativas também).
+      const attemptIds = movedAttempts.map((row) => String(row.id))
+      const sessionIds = movedAttempts.flatMap((row) =>
+        typeof row.shared_session_id === 'string' ? [row.shared_session_id] : [],
+      )
+      if (attemptIds.length)
+        for (const dependent of MEMBERS_MERGE_ATTEMPT_DEPENDENTS) {
+          const meta = columns.get(dependent.table)
+          if (!meta) throw new ProfileMergeChangedError()
+          const moved = await this.move(
+            tx,
+            dependent,
+            meta,
+            sql`${ownerWhere(dependent.owner, 's', request.pair.sourceProfileId)} and ${dependentFollows(
+              dependent,
+              { attempts: uuidArray(attemptIds), sessions: uuidArray(sessionIds) },
+            )}`,
+            'source_to_target',
+            addresses,
+            ledger,
+          )
+          count(counts.moved, dependent.table, moved.length)
+        }
+
       const rewards = ledger.rewards()
-      if (rewards.xp || rewards.coins)
-        await this.adjustRewards(tx, request.pair, rewards, columns, addresses, ledger)
+      if (rewards.xp || rewards.coins || rewards.lifetime)
+        await this.adjustRewards(
+          tx,
+          request.runId,
+          request.pair,
+          rewards,
+          columns,
+          addresses,
+          ledger,
+        )
 
       const creations = await this.creationPlan(tx, request.pair, addresses, request.choices)
       const wanted = creations.flatMap((entry) => entry.objects.map((object) => object.targetKey))
@@ -292,11 +432,13 @@ export class DrizzleProfileMergeRepository {
         {},
         now,
       )
+      // O que mudou de fato nos totais (depois dos limites), não a soma dos eventos.
+      const deltas = ledger.applied ? mergeRewardRecord(ledger.applied) : {}
       await tx.execute(sql`insert into members.profile_merge_runs
         (run_id, source_profile_id, target_profile_id, state, consent_hash, inventory_hash, reward_deltas, apply_receipt, applied_at)
         values (${request.runId}::uuid, ${request.pair.sourceProfileId}::uuid, ${request.pair.targetProfileId}::uuid,
-          'applied', ${request.consentHash}, ${request.inventoryHash}, ${JSON.stringify(rewards)}::jsonb,
-          ${JSON.stringify(receipt)}::jsonb, ${now})`)
+          'applied', ${request.consentHash}, ${request.inventoryHash}, ${JSON.stringify(deltas)}::jsonb,
+          ${JSON.stringify(receipt)}::jsonb, ${at(now)})`)
       await ledger.flush(tx)
       return receipt
     })
@@ -309,24 +451,20 @@ export class DrizzleProfileMergeRepository {
     target: ProfileMergeTargetFacts,
     assertCurrent: () => void,
   ): Promise<ProfileMergePeerReceipt> {
-    const replay = await this.replay(request.runId, 'revert', request.consentHash)
+    const replay = await this.storedReceipt(request.runId, 'revert', request.consentHash)
     if (replay) return replay
     return this.db.transaction(async (tx) => {
       await tx.execute(sql`select set_config('lock_timeout', ${LOCK_TIMEOUT}, true)`)
+      await this.lockRun(tx, request.runId)
       await this.lockPair(tx, request.pair, target.creatorAccountId)
       for (const id of [request.pair.sourceProfileId, request.pair.targetProfileId].sort())
         await tx.execute(
           sql`select pg_advisory_xact_lock(hashtextextended(${`gamification:${id}`}, 0))`,
         )
-      const [run] = rows<{
-        state: string
-        consent_hash: string
-        reward_deltas: { xp: number; coins: number; lifetime: number }
-      }>(
-        await tx.execute(
-          sql`select state, consent_hash, reward_deltas from members.profile_merge_runs where run_id = ${request.runId}::uuid for update`,
-        ),
-      )
+      const run = await this.readRun(tx, request.runId)
+      // Sob as travas: a outra chamada que já voltou enquanto esta esperava devolve o recibo dela.
+      const stored = storedDecision(run, 'revert', request.consentHash)
+      if (stored !== 'proceed') return stored
       const now = this.clock()
       const moved: ProfileMergeCounts = {}
       const preserved: ProfileMergeCounts = {}
@@ -336,22 +474,19 @@ export class DrizzleProfileMergeRepository {
         await tx.execute(sql`insert into members.profile_merge_runs
           (run_id, source_profile_id, target_profile_id, state, consent_hash, inventory_hash, reward_deltas, revert_receipt, applied_at, reverted_at)
           values (${request.runId}::uuid, ${request.pair.sourceProfileId}::uuid, ${request.pair.targetProfileId}::uuid,
-            'reverted', ${request.consentHash}, null, '{}'::jsonb, ${JSON.stringify(empty)}::jsonb, null, ${now})`)
+            'reverted', ${request.consentHash}, null, '{}'::jsonb, ${JSON.stringify(empty)}::jsonb, null, ${at(now)})`)
         return empty
       }
-      if (run.consent_hash !== request.consentHash || run.state !== 'applied')
-        throw new ProfileMergeChangedError()
       const addresses = await this.addresses(tx, request.pair, target)
       const ledgerRows = rows<{
         seq: number
         table_name: string
         op: string
-        key_after: Json | null
         original: Json | null
         after: Json | null
       }>(
         await tx.execute(
-          sql`select seq, table_name, op, key_after, original, after from members.profile_merge_rows where run_id = ${request.runId}::uuid order by seq desc`,
+          sql`select seq, table_name, op, original, after from members.profile_merge_rows where run_id = ${request.runId}::uuid order by seq desc`,
         ),
       )
       const tables = [...new Set(ledgerRows.map((row) => row.table_name))]
@@ -372,33 +507,53 @@ export class DrizzleProfileMergeRepository {
           where subject_kind = 'learner_profile' and subject_id = ${addresses.target.profileId}::uuid and tool = 'pinta'`)
       const receipt = receiptOf(request, 'revert', moved, {}, {}, preserved, now)
       await tx.execute(sql`update members.profile_merge_runs
-        set state = 'reverted', revert_receipt = ${JSON.stringify(receipt)}::jsonb, reverted_at = ${now}
+        set state = 'reverted', revert_receipt = ${JSON.stringify(receipt)}::jsonb, reverted_at = ${at(now)}
         where run_id = ${request.runId}::uuid`)
       return receipt
     })
   }
 
+  // ── A cerca do perfil que foi juntado ──────────────────────────────────────────────────────
+
+  /**
+   * O perfil da escola que o Members já juntou em outro (a junção aplicada e não desfeita): a borda
+   * recusa as gravações dele, mesmo com o token de acesso ainda válido (a cerca do Auth arquiva S,
+   * mas o token dura até 15 minutos). Uma leitura pelo índice da origem.
+   */
+  async isMergedAway(profileId: string): Promise<boolean> {
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(profileId))
+      return false
+    const [row] = rows<{ merged: boolean }>(
+      await this.db.execute(
+        sql`select exists (select 1 from members.profile_merge_runs where source_profile_id = ${profileId}::uuid and state = 'applied') as merged`,
+      ),
+    )
+    return row?.merged === true
+  }
+
   // ── Apoio ──────────────────────────────────────────────────────────────────────────────────
 
-  private async replay(runId: string, action: 'apply' | 'revert', consentHash: string) {
-    const [row] = rows<{
-      state: string
-      consent_hash: string
-      apply_receipt: unknown
-      revert_receipt: unknown
-    }>(
-      await this.db.execute(
+  /**
+   * O recibo gravado de uma junção que já tem linha (a repetição, com o mesmo consentimento), ou
+   * `null` para seguir. O par confere antes de copiar os bytes, e a transação confere de novo sob
+   * as travas.
+   */
+  async storedReceipt(
+    runId: string,
+    action: 'apply' | 'revert',
+    consentHash: string,
+  ): Promise<ProfileMergePeerReceipt | null> {
+    const decision = storedDecision(await this.readRun(this.db, runId), action, consentHash)
+    return decision === 'proceed' ? null : decision
+  }
+
+  private async readRun(tx: Executor, runId: string): Promise<StoredRun | undefined> {
+    const [row] = rows<StoredRun>(
+      await tx.execute(
         sql`select state, consent_hash, apply_receipt, revert_receipt from members.profile_merge_runs where run_id = ${runId}::uuid`,
       ),
     )
-    if (!row) return null
-    if (row.consent_hash !== consentHash) throw new ProfileMergeChangedError()
-    const stored = (
-      action === 'apply' ? row.apply_receipt : row.revert_receipt
-    ) as ProfileMergePeerReceipt | null
-    if (stored) return { ...stored, replay: true }
-    if (action === 'apply') throw new ProfileMergeChangedError()
-    return null
+    return row
   }
 
   /** A fonte das criações precisa estar em `canonical` (a recusa tipada). */
@@ -408,6 +563,17 @@ export class DrizzleProfileMergeRepository {
     )
     if (state?.mode !== 'canonical')
       throw new ProfileMergeCreationSourceRequiredError(state?.mode ?? 'unknown')
+  }
+
+  /**
+   * A trava da junção (a primeira de todas, como no Hub e no serviço das escolas): duas chamadas da
+   * mesma junção nunca andam juntas, e a segunda encontra a linha que a primeira gravou (a repetição).
+   * Nenhum outro gravador do Members toma esta trava, então ela não inverte a ordem de ninguém.
+   */
+  private async lockRun(tx: Tx, runId: string) {
+    await tx.execute(
+      sql`select pg_advisory_xact_lock(hashtextextended(${`profile-merge-run:${runId}`}, 0))`,
+    )
   }
 
   /** A ordem de travas do Members: a conta criadora de F, os dois perfis e as duas cotas, em ordem. */
@@ -506,12 +672,19 @@ export class DrizzleProfileMergeRepository {
    * O inventário do par: o que vai, o que fica, os itens que colidem e o hash (as linhas de S e as
    * de F nas chaves que colidem, pelo conteúdo).
    */
-  private async inventory(tx: Executor, pair: ProfileMergePair, addresses: Addresses) {
+  private async inventory(
+    tx: Executor,
+    pair: ProfileMergePair,
+    addresses: Addresses,
+    /** O orçamento da prévia, conferido antes de cada comando (a aplicação não tem). */
+    budget: () => void = () => {},
+  ) {
     const moves: ProfileMergeCounts = {}
     const kept: ProfileMergeCounts = {}
     const digests: string[] = []
     const lessonSet = new Set<string>()
     for (const spec of [...MEMBERS_MERGE_FACT_TABLES, ACTIVITY_ATTEMPTS]) {
+      budget()
       const [stat] = rows<{
         total: number
         colliding: number
@@ -536,6 +709,7 @@ export class DrizzleProfileMergeRepository {
       const total = stat?.total ?? 0
       const colliding = stat?.colliding ?? 0
       if (spec.lesson && colliding) {
+        budget()
         for (const row of rows<{ lesson_id: string }>(
           await tx.execute(sql`select distinct s.lesson_id::text as lesson_id from ${table(spec.table)} s
             where ${ownerWhere(spec.owner, 's', pair.sourceProfileId)} and ${collision(spec, pair.targetProfileId)}`),
@@ -545,17 +719,47 @@ export class DrizzleProfileMergeRepository {
       if (total - (spec.lesson ? 0 : colliding) > 0)
         moves[spec.table] = total - (spec.lesson ? 0 : colliding)
     }
-    for (const entry of MEMBERS_MERGE_KEPT_TABLES) {
-      const [stat] = rows<{ total: number }>(
-        await tx.execute(
-          sql`select count(*)::int as total from ${table(entry.table)} s where ${ownerWhere(entry.owner, 's', pair.sourceProfileId)}`,
-        ),
+    // O que anda com as tentativas da Biblioteca que vão (a dupla, a evidência e a autoria).
+    for (const dependent of MEMBERS_MERGE_ATTEMPT_DEPENDENTS) {
+      const movable = sql`exists (select 1 from ${table(ACTIVITY_ATTEMPTS.table)} s
+        where ${ownerWhere(ACTIVITY_ATTEMPTS.owner, 's', pair.sourceProfileId)} and not ${collision(ACTIVITY_ATTEMPTS, pair.targetProfileId)}
+          and (d.attempt_id = s.id${
+            dependent.follows === 'attempt_or_session'
+              ? sql` or (d.shared_session_id is not null and d.shared_session_id = s.shared_session_id)`
+              : sql``
+          }))`
+      budget()
+      const [stat] = rows<{ total: number; movable: number; digest: string | null }>(
+        await tx.execute(sql`select count(*)::int as total, (count(*) filter (where ${movable}))::int as movable,
+          md5(string_agg(md5(to_jsonb(d)::text), ',' order by md5(to_jsonb(d)::text))) as digest
+          from ${table(dependent.table)} d where ${ownerWhere(dependent.owner, 'd', pair.sourceProfileId)}`),
       )
-      if (stat?.total) kept[entry.table] = stat.total
+      digests.push(`${dependent.table}:${stat?.digest ?? ''}`)
+      if (stat?.movable) moves[dependent.table] = stat.movable
+      if (stat && stat.total > stat.movable) kept[dependent.table] = stat.total - stat.movable
     }
+    // O que fica em S, só contado: um comando só para todas as tabelas (a prévia tem prazo).
+    budget()
+    const [counted] = rows<Record<string, number | string | null>>(
+      await tx.execute(
+        sql`select ${sql.join(
+          MEMBERS_MERGE_KEPT_TABLES.map(
+            (entry, index) =>
+              sql`(select count(*)::int from ${table(entry.table)} s where ${ownerWhere(entry.owner, 's', pair.sourceProfileId)}) as ${ident(`k${index}`)}`,
+          ),
+          sql`, `,
+        )}`,
+      ),
+    )
+    MEMBERS_MERGE_KEPT_TABLES.forEach((entry, index) => {
+      const total = Number(counted?.[`k${index}`] ?? 0)
+      const label = entry.count ?? entry.table
+      if (total) kept[label] = (kept[label] ?? 0) + total
+    })
     const lessons = [...lessonSet].sort()
     const items: ProfileMergeItem[] = []
     if (lessons.length) {
+      budget()
       const info = rows<{
         id: string
         title: string
@@ -585,6 +789,7 @@ export class DrizzleProfileMergeRepository {
       }
     }
     // As criações canônicas de S: o que é copiado, o que fica e os rascunhos da aula nos dois.
+    budget()
     const creations = rows<Json>(
       await tx.execute(sql`select s.id::text, s.tool::text as tool, s.item_id, s.kind, s.name, s.revision, s.storage_ref, s.bytes,
           to_char(s.item_updated_at at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"') as updated_at,
@@ -599,6 +804,7 @@ export class DrizzleProfileMergeRepository {
     // unidades e os objetos do Pinta e os pisos): o inventário muda se qualquer uma mudar. As de F
     // não entram (F segue em uso em casa; o piso de F é somado na hora, sob as travas).
     for (const companion of CREATION_COMPANIONS) {
+      budget()
       const [stat] = rows<{ digest: string | null }>(
         await tx.execute(sql`select md5(string_agg(md5(to_jsonb(s)::text), ',' order by md5(to_jsonb(s)::text))) as digest
           from ${table(companion)} s where s.subject_kind = 'learner_profile'
@@ -606,6 +812,7 @@ export class DrizzleProfileMergeRepository {
       )
       digests.push(`${companion}:${stat?.digest ?? ''}`)
     }
+    budget()
     const targetFloors = await this.floorsOf(tx, pair.targetProfileId)
     let bytes = 0
     const perTool = new Map<string, number>()
@@ -645,6 +852,7 @@ export class DrizzleProfileMergeRepository {
       perTool.set(tool, (perTool.get(tool) ?? 0) + 1)
     }
     if (bytes || perTool.size) {
+      budget()
       const usage = rows<{ tool: string; items: number; bytes: number }>(
         await tx.execute(sql`select tool::text as tool, count(*)::int as items, coalesce(sum(bytes),0)::bigint as bytes
           from members.learning_creations where subject_kind = 'learner_profile' and subject_id = ${pair.targetProfileId}::uuid
@@ -682,7 +890,7 @@ export class DrizzleProfileMergeRepository {
     direction: 'source_to_target' | 'target_to_source',
     addresses: Addresses,
     ledger: Ledger,
-  ): Promise<number> {
+  ): Promise<Json[]> {
     const owner = ownerColumns(spec.owner)
     const toTarget = direction === 'source_to_target'
     const sets: SQL[] = [
@@ -710,13 +918,14 @@ export class DrizzleProfileMergeRepository {
         after: row.after,
         reward: toTarget ? spec.reward : undefined,
       })
-    return result.length
+    return result.map((row) => row.after)
   }
 
   /**
    * A aula escolhida "Escola": o que F tinha nela vai para S e o que S tinha vai para F. Tabelas de
    * chave natural: guardar a linha de F, apagar, mover a de S e devolver a de F com o dono S (na
-   * mesma transação). Tabelas de id: só o dono muda.
+   * mesma transação). Tabelas de id: só o dono muda, e a de S vai primeiro; a volta das de F deixa
+   * de fora as que acabaram de chegar (senão a linha de S iria e voltaria).
    */
   private async swapLessons(
     tx: Tx,
@@ -730,15 +939,7 @@ export class DrizzleProfileMergeRepository {
   ) {
     const inLessons = sql` and s.lesson_id = any(${uuidArray(lessons)})`
     if (!spec.key.length) {
-      const back = await this.move(
-        tx,
-        spec,
-        meta,
-        sql`${ownerWhere(spec.owner, 's', pair.targetProfileId)}${inLessons}`,
-        'target_to_source',
-        addresses,
-        ledger,
-      )
+      if (!meta.all.has('id')) throw new Error(`A tabela ${spec.table} precisa de id para a troca.`)
       const forth = await this.move(
         tx,
         spec,
@@ -748,8 +949,20 @@ export class DrizzleProfileMergeRepository {
         addresses,
         ledger,
       )
-      if (back) counts.swapped[spec.table] = (counts.swapped[spec.table] ?? 0) + back
-      if (forth) counts.moved[spec.table] = (counts.moved[spec.table] ?? 0) + forth
+      const arrived = forth.map((row) => String(row.id))
+      const back = await this.move(
+        tx,
+        spec,
+        meta,
+        sql`${ownerWhere(spec.owner, 's', pair.targetProfileId)}${inLessons}${
+          arrived.length ? sql` and not (s.id = any(${uuidArray(arrived)}))` : sql``
+        }`,
+        'target_to_source',
+        addresses,
+        ledger,
+      )
+      if (back.length) counts.swapped[spec.table] = (counts.swapped[spec.table] ?? 0) + back.length
+      if (forth.length) counts.moved[spec.table] = (counts.moved[spec.table] ?? 0) + forth.length
       return
     }
     const gone = rows<{ original: Json }>(
@@ -767,7 +980,7 @@ export class DrizzleProfileMergeRepository {
       addresses,
       ledger,
     )
-    if (forth) counts.moved[spec.table] = (counts.moved[spec.table] ?? 0) + forth
+    if (forth.length) counts.moved[spec.table] = (counts.moved[spec.table] ?? 0) + forth.length
     const owner = ownerColumns(spec.owner)
     for (const row of gone) {
       const moved: Json = { ...row.original, [owner.id]: addresses.source.profileId }
@@ -785,6 +998,19 @@ export class DrizzleProfileMergeRepository {
     meta: TableColumns,
     row: Json,
   ): Promise<Json> {
+    const inserted = await this.insertJsonIfFree(tx, name, meta, row, false)
+    if (!inserted) throw new ProfileMergeChangedError()
+    return inserted
+  }
+
+  /** Grava a linha guardada; com `skipTaken`, o lugar já ocupado não grava (devolve `null`). */
+  private async insertJsonIfFree(
+    tx: Executor,
+    name: string,
+    meta: TableColumns,
+    row: Json,
+    skipTaken = true,
+  ): Promise<Json | null> {
     const cols = sql.join(
       meta.insertable.map((column) => ident(column)),
       sql`, `,
@@ -792,51 +1018,103 @@ export class DrizzleProfileMergeRepository {
     const [inserted] = rows<{ after: Json }>(
       await tx.execute(sql`insert into ${table(name)} as ins (${cols})
         select ${cols} from jsonb_populate_record(null::${table(name)}, ${JSON.stringify(row)}::jsonb)
+        ${skipTaken ? sql`on conflict do nothing` : sql``}
         returning to_jsonb(ins.*) as after`),
     )
-    if (!inserted) throw new ProfileMergeChangedError()
-    return inserted.after
+    return inserted?.after ?? null
   }
 
-  /** O total de XP e o saldo de moedas de F somam o que foi; o de S diminui igual. */
+  /** Os totais de XP e moedas dos dois perfis, travados (a linha inteira, para a cópia). */
+  private async rewardTotals(tx: Executor, pair: ProfileMergePair) {
+    const found = rows<{
+      user_id: string
+      xp: number | string
+      coin_balance: number | string
+      lifetime_coins_earned: number | string
+      row: Json
+    }>(
+      await tx.execute(sql`select g.user_id::text as user_id, g.xp, g.coin_balance, g.lifetime_coins_earned, to_jsonb(g) as row
+        from members.gamification_profiles g
+        where g.user_id = any(${uuidArray([pair.sourceProfileId, pair.targetProfileId])}) and g.audience = 'kids'
+        order by g.id for update`),
+    )
+    const side = (id: string) => {
+      const row = found.find((candidate) => candidate.user_id === id)
+      return row
+        ? {
+            row: row.row,
+            totals: {
+              xp: Number(row.xp),
+              coins: Number(row.coin_balance),
+              lifetime: Number(row.lifetime_coins_earned),
+            } satisfies MergeRewardTotals,
+          }
+        : null
+    }
+    return { target: side(pair.targetProfileId), source: side(pair.sourceProfileId) }
+  }
+
+  /** Soma os deltas dados aos totais de um perfil. */
+  private async addTotals(tx: Executor, profileId: string, delta: MergeRewardTotals) {
+    await tx.execute(sql`update members.gamification_profiles
+      set xp = xp + ${delta.xp}, coin_balance = coin_balance + ${delta.coins},
+        lifetime_coins_earned = lifetime_coins_earned + ${delta.lifetime}, updated_at = now()
+      where user_id = ${profileId}::uuid and audience = 'kids'`)
+  }
+
+  /**
+   * O total de XP de F soma o que foi e o de S diminui igual; as moedas passam de um lado para o
+   * outro sem criar nem destruir (`mergeRewardApply`). O livro guarda o que mudou DE FATO em cada
+   * lado, e a volta desfaz por ele. F ainda sem perfil de gamificação ganha um novo, com a sequência
+   * e o resto do de S e os totais zerados (os totais vêm pela soma, como no outro caso): o de S fica
+   * em S, e a volta devolve os totais por `reward_adjust`, nunca pelo perfil inteiro.
+   */
   private async adjustRewards(
     tx: Tx,
+    runId: string,
     pair: ProfileMergePair,
-    rewards: { xp: number; coins: number; lifetime: number },
+    moved: MergeRewardTotals,
     columns: Map<string, TableColumns>,
     addresses: Addresses,
     ledger: Ledger,
   ) {
-    const meta = columns.get('gamification_profiles')
+    const meta = columns.get(MEMBERS_MERGE_REWARD_TOTALS_TABLE)
     if (!meta) throw new ProfileMergeChangedError()
-    const [target] = rows<{ id: string }>(
-      await tx.execute(
-        sql`select id::text from members.gamification_profiles where user_id = ${pair.targetProfileId}::uuid and audience = 'kids' for update`,
-      ),
-    )
+    const totals = await this.rewardTotals(tx, pair)
+    const zero: MergeRewardTotals = { xp: 0, coins: 0, lifetime: 0 }
+    let target = totals.target?.totals ?? null
     if (!target) {
-      // F ainda sem perfil de gamificação: o de S vai inteiro (os eventos de S já foram).
-      await this.move(
-        tx,
-        { table: 'gamification_profiles', owner: 'user_audience' },
-        meta,
-        ownerWhere('user_audience', 's', pair.sourceProfileId),
-        'source_to_target',
-        addresses,
-        ledger,
-      )
-      ledger.applied = { xp: 0, coins: 0, lifetime: 0 }
-      return
+      // Nenhum dos dois tem totais: os eventos foram, não há saldo para somar.
+      if (!totals.source) return
+      const copy: Json = {
+        ...totals.source.row,
+        id: mergeCopiedRowId(runId, String(totals.source.row.id)),
+        user_id: addresses.target.profileId,
+        xp: 0,
+        coin_balance: 0,
+        lifetime_coins_earned: 0,
+        coins_earned_today: 0,
+        created_at: this.clock().toISOString(),
+        updated_at: this.clock().toISOString(),
+      }
+      if (meta.account) copy[meta.account] = addresses.target.creatorAccountId
+      if (meta.inst) copy[INST_COLUMN] = null
+      const after = await this.insertJson(tx, MEMBERS_MERGE_REWARD_TOTALS_TABLE, meta, copy)
+      ledger.push({
+        table: MEMBERS_MERGE_REWARD_TOTALS_TABLE,
+        op: 'object_copy',
+        original: totals.source.row,
+        after,
+      })
+      target = zero
     }
-    await tx.execute(sql`update members.gamification_profiles
-      set xp = xp + ${rewards.xp}, coin_balance = greatest(0, coin_balance + ${rewards.coins}),
-        lifetime_coins_earned = lifetime_coins_earned + ${rewards.lifetime}, updated_at = now()
-      where id = ${target.id}::uuid`)
-    await tx.execute(sql`update members.gamification_profiles
-      set xp = greatest(0, xp - ${rewards.xp}), coin_balance = greatest(0, coin_balance - ${rewards.coins}),
-        lifetime_coins_earned = greatest(0, lifetime_coins_earned - ${rewards.lifetime}), updated_at = now()
-      where user_id = ${pair.sourceProfileId}::uuid and audience = 'kids'`)
-    ledger.applied = { xp: rewards.xp, coins: rewards.coins, lifetime: rewards.lifetime }
+    // Sem a linha de S não há saldo de onde as moedas saiam: só o XP e o total ganho somam em F.
+    const applied = totals.source
+      ? mergeRewardApply(moved, target, totals.source.totals)
+      : { target: mergeRewardApply({ ...moved, coins: 0 }, target, zero).target, source: zero }
+    await this.addTotals(tx, pair.targetProfileId, applied.target)
+    if (totals.source) await this.addTotals(tx, pair.sourceProfileId, applied.source)
+    ledger.applied = applied
   }
 
   /** Os pisos de um sujeito, por ferramenta (a linha inteira). */
@@ -1179,7 +1457,13 @@ export class DrizzleProfileMergeRepository {
     }
   }
 
-  /** Desfaz uma linha do livro; o que F mudou depois da junção fica onde está. */
+  /**
+   * Desfaz uma linha do livro; o que F mudou depois da junção fica onde está. A troca da aula
+   * ("Escola") volta na ordem inversa da aplicação (`swap_out`, `to_target`, `swap_in`): a cópia
+   * da linha de F que foi para S sai (`swap_in`), a linha de S volta para S (`to_target`, com o lugar
+   * dela livre) e a linha de F volta para F (`swap_out`, só com o lugar livre). Nenhum passo colide:
+   * o lugar ocupado preserva, nunca derruba a transação.
+   */
   private async undo(
     tx: Tx,
     entry: { table_name: string; op: string; original: Json | null; after: Json | null },
@@ -1190,25 +1474,10 @@ export class DrizzleProfileMergeRepository {
   ): Promise<'undone' | 'preserved'> {
     const name = entry.table_name
     // A linha pela chave (o id, ou o dono e a chave natural), nunca por varredura do conteúdo.
-    const locate = (row: Json): SQL => {
-      const spec = MEMBERS_MERGE_FACT_TABLES.find((candidate) => candidate.table === name)
-      const keyColumns = meta.all.has('id')
-        ? ['id']
-        : spec
-          ? [
-              ownerColumns(spec.owner).id,
-              ...Object.keys(ownerColumns(spec.owner).fixed),
-              ...spec.key,
-            ]
-          : ['subject_kind', 'subject_id', 'tool']
-      return sql`(${sql.join(
-        keyColumns.map((column) => sql`t.${ident(column)}`),
-        sql`, `,
-      )}) is not distinct from (select ${sql.join(
-        keyColumns.map((column) => sql`r.${ident(column)}`),
-        sql`, `,
-      )} from jsonb_populate_record(null::${table(name)}, ${JSON.stringify(row)}::jsonb) r)`
-    }
+    const keyColumns = meta.all.has('id')
+      ? ['id']
+      : (mergeNaturalKey(name) ?? ['subject_kind', 'subject_id', 'tool'])
+    const locate = (row: Json): SQL => matchesRow('t', name, keyColumns, row)
     const unchanged = async () => {
       if (!entry.after) return false
       const [hit] = rows<{ ok: boolean }>(
@@ -1217,37 +1486,40 @@ export class DrizzleProfileMergeRepository {
       )
       return hit?.ok === true
     }
-    const restore = async (row: Json) => {
+    // Devolve a linha ao estado guardado, só se o lugar de destino da chave natural está livre.
+    const restore = async (row: Json, keepCounter = false) => {
       const cols = meta.insertable.filter((column) => column in row)
-      await tx.execute(sql`update ${table(name)} t set ${sql.join(
-        cols.map((column) => sql`${ident(column)} = r.${ident(column)}`),
-        sql`, `,
-      )} from jsonb_populate_record(null::${table(name)}, ${JSON.stringify(row)}::jsonb) r
-        where ${locate(entry.after as Json)}`)
+      const updated = rows<{ ok: number }>(
+        await tx.execute(sql`update ${table(name)} t set ${sql.join(
+          cols.map((column) =>
+            keepCounter && column === 'last_reserved_revision'
+              ? sql`${ident(column)} = greatest(t.${ident(column)}, r.${ident(column)})`
+              : sql`${ident(column)} = r.${ident(column)}`,
+          ),
+          sql`, `,
+        )} from jsonb_populate_record(null::${table(name)}, ${JSON.stringify(row)}::jsonb) r
+          where ${locate(entry.after as Json)} and ${destinationFree(name, row)}
+          returning 1 as ok`),
+      )
+      return updated.length > 0
     }
     switch (entry.op) {
       case 'to_target':
       case 'to_source':
         if (!entry.original || !(await unchanged())) return 'preserved'
-        await restore(entry.original)
-        return 'undone'
+        return (await restore(entry.original)) ? 'undone' : 'preserved'
       case 'swap_in': {
-        // A linha de F que foi para S volta a F quando o lugar dela em F está livre.
-        if (!entry.original || !(await unchanged())) return 'preserved'
-        await tx.execute(sql`delete from ${table(name)} t where ${locate(entry.after as Json)}`)
-        try {
-          await tx.execute(sql`savepoint profile_merge_swap`)
-          await this.insertJson(tx, name, meta, entry.original)
-          await tx.execute(sql`release savepoint profile_merge_swap`)
-          return 'undone'
-        } catch {
-          await tx.execute(sql`rollback to savepoint profile_merge_swap`)
-          await this.insertJson(tx, name, meta, entry.after as Json)
-          return 'preserved'
-        }
-      }
-      case 'swap_out':
+        // A cópia da linha de F que a troca deixou em S sai; a linha de F volta no `swap_out`.
+        if (!entry.after || !(await unchanged())) return 'preserved'
+        await tx.execute(sql`delete from ${table(name)} t where ${locate(entry.after)}`)
         return 'undone'
+      }
+      case 'swap_out': {
+        // A linha de F volta a F quando o lugar dela está livre (a de S já voltou para S).
+        if (!entry.original) return 'preserved'
+        const back = await this.insertJsonIfFree(tx, name, meta, entry.original)
+        return back ? 'undone' : 'preserved'
+      }
       case 'creation_copy': {
         if (!entry.after || !(await unchanged())) return 'preserved'
         // A cópia vira lápide pelo gravador verificado da ferramenta dela (a régua da V4).
@@ -1258,7 +1530,7 @@ export class DrizzleProfileMergeRepository {
           kind: entry.after.kind,
         })
         await this.markers(tx, marks)
-        await tx.execute(sql`update members.learning_creations set deleted_at = ${now}
+        await tx.execute(sql`update members.learning_creations set deleted_at = ${at(now)}
           where id = ${String(entry.after.id)}::uuid and deleted_at is null`)
         await this.markers(tx, { studio: false, palette: false, graph: false })
         if (marks.graph) effects.graphChanged = true
@@ -1277,18 +1549,28 @@ export class DrizzleProfileMergeRepository {
           if (entry.original.tool === 'pinta') effects.graphChanged = true
           return 'undone'
         }
-        await restore(entry.original)
-        return 'undone'
+        // O rascunho de F volta à revisão de antes, mas a reserva das revisões só anda para a
+        // frente: a próxima gravação de F nunca reusa o número (nem a chave no R2) da junção.
+        return (await restore(entry.original, true)) ? 'undone' : 'preserved'
       case 'reward_adjust': {
-        const applied = (entry.after ?? {}) as { xp?: number; coins?: number; lifetime?: number }
-        await tx.execute(sql`update members.gamification_profiles
-          set xp = greatest(0, xp - ${applied.xp ?? 0}), coin_balance = greatest(0, coin_balance - ${applied.coins ?? 0}),
-            lifetime_coins_earned = greatest(0, lifetime_coins_earned - ${applied.lifetime ?? 0}), updated_at = now()
-          where user_id = ${addresses.target.profileId}::uuid and audience = 'kids'`)
-        await tx.execute(sql`update members.gamification_profiles
-          set xp = xp + ${applied.xp ?? 0}, coin_balance = coin_balance + ${applied.coins ?? 0},
-            lifetime_coins_earned = lifetime_coins_earned + ${applied.lifetime ?? 0}, updated_at = now()
-          where user_id = ${addresses.source.profileId}::uuid and audience = 'kids'`)
+        // Cada lado desfaz o que mudou nele; as moedas voltam só até o que F ainda tem.
+        const totals = await this.rewardTotals(tx, {
+          sourceProfileId: addresses.source.profileId,
+          targetProfileId: addresses.target.profileId,
+        })
+        const zero: MergeRewardTotals = { xp: 0, coins: 0, lifetime: 0 }
+        const back: MergeRewardApplied = mergeRewardRevert(
+          mergeRewardFromRecord(entry.after),
+          totals.target?.totals ?? zero,
+          totals.source?.totals ?? zero,
+        )
+        if (!totals.target || !totals.source) {
+          // Um lado sem a linha: as moedas não têm de onde sair nem para onde ir.
+          back.target.coins = 0
+          back.source.coins = 0
+        }
+        if (totals.target) await this.addTotals(tx, addresses.target.profileId, back.target)
+        if (totals.source) await this.addTotals(tx, addresses.source.profileId, back.source)
         return 'undone'
       }
       default:
@@ -1298,12 +1580,14 @@ export class DrizzleProfileMergeRepository {
   }
 }
 
-/** As tentativas da Biblioteca (a da escola e as de casa): sem chave natural, com a colisão própria. */
-const ACTIVITY_ATTEMPTS: MergeFactTable = {
-  table: 'activity_attempts',
-  owner: 'profile',
-  key: [],
-  policy: 'move',
+/** As linhas do dependente da tentativa que seguem as tentativas (e as duplas) que foram para F. */
+function dependentFollows(
+  dependent: MergeAttemptDependent,
+  ids: { attempts: SQL; sessions: SQL },
+): SQL {
+  return dependent.follows === 'attempt'
+    ? sql`s.attempt_id = any(${ids.attempts})`
+    : sql`(s.attempt_id = any(${ids.attempts}) or s.shared_session_id = any(${ids.sessions}))`
 }
 
 /** O livro da aplicação, gravado no fim da transação, em ordem. */
@@ -1315,7 +1599,8 @@ class Ledger {
     after: Json | null
     reward?: 'xp' | 'coins'
   }[] = []
-  applied: { xp: number; coins: number; lifetime: number } | null = null
+  /** O que mudou de fato nos totais de cada lado (`adjustRewards`). */
+  applied: MergeRewardApplied | null = null
 
   constructor(private readonly runId: string) {}
 
@@ -1341,12 +1626,12 @@ class Ledger {
 
   async flush(tx: Executor) {
     const all = [...this.entries]
-    if (this.applied && (this.applied.xp || this.applied.coins || this.applied.lifetime))
+    if (this.applied && !mergeRewardIsZero(this.applied))
       all.push({
-        table: 'gamification_profiles',
+        table: MEMBERS_MERGE_REWARD_TOTALS_TABLE,
         op: 'reward_adjust',
         original: null,
-        after: this.applied,
+        after: mergeRewardRecord(this.applied),
       })
     for (let start = 0; start < all.length; start += 200) {
       const chunk = all.slice(start, start + 200)

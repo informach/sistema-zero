@@ -16,9 +16,20 @@ import { resolveCreationPartKey } from '@sistemazero/core/creations/studio-seale
  * - `subject`: `subject_id` + `subject_kind = 'learner_profile'` (as tabelas `learning_*`);
  * - `user_audience`: `user_id` + `audience = 'kids'` (a gamificação e as recompensas);
  * - `profile`: `profile_id`;
- * - `user_only`: `user_id` sozinho (um por perfil).
+ * - `user_only`: `user_id` sozinho (um por perfil);
+ * - `learner`: `learner_id` (as oficinas ao vivo);
+ * - `actor`: `actor_id` (quem fez: a evidência da tentativa, as operações e as oficinas);
+ * - `writer`: `writer_profile_id` (quem gravou a revisão do projeto da tentativa).
  */
-export type MergeOwnerShape = 'user_kind' | 'subject' | 'user_audience' | 'profile' | 'user_only'
+export type MergeOwnerShape =
+  | 'user_kind'
+  | 'subject'
+  | 'user_audience'
+  | 'profile'
+  | 'user_only'
+  | 'learner'
+  | 'actor'
+  | 'writer'
 
 export interface MergeFactTable {
   table: string
@@ -141,6 +152,13 @@ export const MEMBERS_MERGE_FACT_TABLES: readonly MergeFactTable[] = [
   },
   { table: 'mastery_awards', owner: 'user_audience', key: ['mastery_id', 'level'], policy: 'move' },
   { table: 'learner_retained_capabilities', owner: 'profile', key: ['capability'], policy: 'move' },
+  // O que a Jornada antiga já tinha liberado (congelado na T8): vai pela capacidade, como o retido.
+  {
+    table: 'learner_legacy_journey_capabilities',
+    owner: 'profile',
+    key: ['capability'],
+    policy: 'move',
+  },
   { table: 'certificates_issued', owner: 'user_kind', key: ['course_id'], policy: 'move' },
   // O avatar, o quarto e a casa: o de F fica quando F tem; os inventários vão pelo item.
   { table: 'avatar_inventory', owner: 'user_audience', key: ['part_id'], policy: 'move' },
@@ -152,12 +170,62 @@ export const MEMBERS_MERGE_FACT_TABLES: readonly MergeFactTable[] = [
 ]
 
 /**
+ * As tentativas da Biblioteca (a da escola e as de casa): sem chave natural, com a colisão própria
+ * no repositório (a tentativa aberta na mesma atividade, ou a mesma dupla).
+ */
+export const MEMBERS_MERGE_ACTIVITY_ATTEMPTS: MergeFactTable = {
+  table: 'activity_attempts',
+  owner: 'profile',
+  key: [],
+  policy: 'move',
+}
+
+/** O que anda junto com a tentativa da Biblioteca que vai para F. */
+export interface MergeAttemptDependent {
+  table: string
+  owner: MergeOwnerShape
+  /** A chave natural além do dono (a volta confere que o lugar em S está livre). */
+  key: readonly string[]
+  /**
+   * `attempt`: as linhas de S cuja tentativa foi para F; `attempt_or_session`: também as da dupla
+   * dessa tentativa (a revisão do projeto compartilhado gravada por S).
+   */
+  follows: 'attempt' | 'attempt_or_session'
+}
+
+/**
+ * Depois das tentativas, na ordem: a vaga de S na dupla da tentativa movida (sem ela, F ficaria
+ * com a tentativa e S na dupla), a evidência que S registrou nela e as revisões do projeto que S
+ * gravou (a autoria vai para F; o resto da linha fica igual).
+ */
+export const MEMBERS_MERGE_ATTEMPT_DEPENDENTS: readonly MergeAttemptDependent[] = [
+  {
+    table: 'shared_learning_participants',
+    owner: 'profile',
+    key: ['session_id'],
+    follows: 'attempt',
+  },
+  { table: 'participation_evidence', owner: 'actor', key: [], follows: 'attempt' },
+  { table: 'attempt_project_revisions', owner: 'writer', key: [], follows: 'attempt_or_session' },
+]
+
+/** Uma tabela que fica em S, só contada; `count` soma várias numa contagem só do recibo. */
+export interface MergeKeptTable {
+  table: string
+  owner: MergeOwnerShape
+  count?: string
+}
+
+/**
  * O que fica em S, só contado na prévia e no recibo: conversas (guardam o contexto em que
  * nasceram), ajuda, acessos comerciais (nunca se transferem), a faixa e as execuções da trilha (a
- * faixa não muda neste lote), as chaves dos pais e o tempo de uso (vale o de F), a liga da semana e
- * as sugestões.
+ * faixa não muda neste lote), as chaves dos pais e o tempo de uso (vale o de F), a liga da semana,
+ * as sugestões, os avisos recebidos, as oficinas ao vivo (a vaga e a sala são da turma em que S
+ * entrou), o Pensa (projetos com outras crianças e o uso de IA pago pela conta), o armazenamento
+ * antigo das criações (com a fonte em `canonical`, o histórico já foi importado) e o trabalho em
+ * andamento das criações de S (intenções, cópias da galeria e o construtor, que vencem sozinhos).
  */
-export const MEMBERS_MERGE_KEPT_TABLES: readonly { table: string; owner: MergeOwnerShape }[] = [
+export const MEMBERS_MERGE_KEPT_TABLES: readonly MergeKeptTable[] = [
   { table: 'teacher_threads', owner: 'user_audience' },
   { table: 'learning_conversations', owner: 'subject' },
   { table: 'zappy_conversations', owner: 'user_only' },
@@ -169,8 +237,203 @@ export const MEMBERS_MERGE_KEPT_TABLES: readonly { table: string; owner: MergeOw
   { table: 'parent_controls', owner: 'user_only' },
   { table: 'profile_preferences', owner: 'user_only' },
   { table: 'usage_time_days', owner: 'user_only' },
+  { table: 'usage_time_clocks', owner: 'user_only' },
   { table: 'activity_suggestions', owner: 'profile' },
+  { table: 'activity_attempt_operations', owner: 'actor' },
+  { table: 'teacher_broadcast_recipients', owner: 'profile' },
+  { table: 'system_team_broadcast_recipients', owner: 'profile' },
+  { table: 'kids_journey_preparation_owners', owner: 'user_only' },
+  { table: 'studio_ai_runs', owner: 'user_audience' },
+  // As oficinas ao vivo.
+  { table: 'live_enrollments', owner: 'learner', count: 'live_workshops' },
+  { table: 'live_audit', owner: 'actor', count: 'live_workshops' },
+  { table: 'live_media_connections', owner: 'actor', count: 'live_workshops' },
+  { table: 'live_workspaces', owner: 'learner', count: 'live_workshops' },
+  { table: 'live_presence', owner: 'actor', count: 'live_workshops' },
+  { table: 'live_replay_positions', owner: 'learner', count: 'live_workshops' },
+  { table: 'live_learning_progress', owner: 'learner', count: 'live_workshops' },
+  { table: 'live_learning_attempts', owner: 'learner', count: 'live_workshops' },
+  // O Pensa, o antigo e o canônico, e as narrações dele.
+  { table: 'pensa_projects', owner: 'user_audience', count: 'pensa' },
+  { table: 'pensa_project_members', owner: 'profile', count: 'pensa' },
+  { table: 'pensa_project_roles', owner: 'profile', count: 'pensa' },
+  { table: 'pensa_project_messages', owner: 'profile', count: 'pensa' },
+  { table: 'pensa_checkpoints', owner: 'profile', count: 'pensa' },
+  { table: 'private_narrations', owner: 'profile', count: 'pensa' },
+  { table: 'learning_pensa_bindings', owner: 'subject', count: 'pensa' },
+  { table: 'learning_pensa_checkpoints', owner: 'subject', count: 'pensa' },
+  { table: 'learning_pensa_cleanup_jobs', owner: 'subject', count: 'pensa' },
+  { table: 'learning_pensa_commands', owner: 'subject', count: 'pensa' },
+  { table: 'learning_pensa_effects', owner: 'subject', count: 'pensa' },
+  { table: 'learning_pensa_messages', owner: 'subject', count: 'pensa' },
+  { table: 'learning_pensa_narrations', owner: 'subject', count: 'pensa' },
+  { table: 'learning_pensa_objects', owner: 'subject', count: 'pensa' },
+  { table: 'learning_pensa_operations', owner: 'subject', count: 'pensa' },
+  { table: 'learning_pensa_participants', owner: 'subject', count: 'pensa' },
+  { table: 'learning_pensa_projects', owner: 'subject', count: 'pensa' },
+  { table: 'learning_pensa_revisions', owner: 'subject', count: 'pensa' },
+  // O armazenamento antigo das criações (V1).
+  { table: 'creations', owner: 'user_audience', count: 'legacy_creations' },
+  { table: 'creation_subject_bindings', owner: 'user_only', count: 'legacy_creations' },
+  { table: 'creation_inventory_floors', owner: 'user_audience', count: 'legacy_creations' },
+  { table: 'studio_sealed_heads', owner: 'user_audience', count: 'legacy_creations' },
+  { table: 'studio_sealed_objects', owner: 'user_audience', count: 'legacy_creations' },
+  { table: 'pinta_causal_units', owner: 'user_audience', count: 'legacy_creations' },
+  { table: 'pinta_causal_objects', owner: 'user_audience', count: 'legacy_creations' },
+  // O trabalho das criações em andamento.
+  { table: 'lesson_creation_intents', owner: 'subject', count: 'pending_creation_work' },
+  { table: 'numbered_creation_intents', owner: 'subject', count: 'pending_creation_work' },
+  { table: 'gallery_copy_attempts', owner: 'user_only', count: 'pending_creation_work' },
+  { table: 'studio_builder_jobs', owner: 'user_audience', count: 'pending_creation_work' },
 ]
+
+/** Sem coluna de dono: as linhas seguem a mãe, que fica em S. */
+export const MEMBERS_MERGE_FOLLOWING_TABLES: readonly { table: string; parent: string }[] = [
+  { table: 'teacher_messages', parent: 'teacher_threads' },
+  { table: 'learning_conversation_messages', parent: 'learning_conversations' },
+  { table: 'help_routes', parent: 'help_requests' },
+  { table: 'help_route_events', parent: 'help_requests' },
+  { table: 'creation_subject_binding_renewals', parent: 'creation_subject_bindings' },
+]
+
+/** As tabelas que andam com as criações canônicas (a régua da importação da V4). */
+export const MERGE_CREATION_COMPANIONS = [
+  'learning_creation_inventory_floors',
+  'learning_studio_sealed_heads',
+  'learning_studio_sealed_objects',
+  'learning_pinta_causal_units',
+  'learning_pinta_causal_objects',
+] as const
+
+/** As criações canônicas: COPIADAS para F (a linha nova, as filas e os pisos), nunca movidas. */
+export const MEMBERS_MERGE_COPIED_TABLES: readonly string[] = [
+  'learning_creations',
+  ...MERGE_CREATION_COMPANIONS,
+  'learning_lesson_creation_objects',
+  'learning_molda_objects',
+]
+
+/** A gamificação: os totais andam pelos eventos movidos (`reward_adjust` no livro). */
+export const MEMBERS_MERGE_REWARD_TOTALS_TABLE = 'gamification_profiles'
+
+/** O livro da própria junção (apagado com o perfil, nunca movido). */
+export const MEMBERS_MERGE_LEDGER_TABLES = ['profile_merge_runs', 'profile_merge_rows'] as const
+
+/**
+ * O gasto de moedas preso a um item (a compra da peça do avatar, do quarto e da casa): a chave de
+ * origem termina em `<comprador>:<item>`. O gasto vai para F só junto com o item; se F já tem o
+ * item, o item e o gasto ficam em S (F não paga pelo que não recebe).
+ */
+export const MEMBERS_MERGE_ITEM_DEBITS: readonly {
+  sourceType: string
+  inventory: string
+  item: string
+}[] = [
+  { sourceType: 'spend_cosmetic', inventory: 'avatar_inventory', item: 'part_id' },
+  { sourceType: 'spend_room', inventory: 'room_inventory', item: 'item_id' },
+]
+
+// ── Os totais de XP e moedas ──────────────────────────────────────────────────────────────────
+
+export interface MergeRewardTotals {
+  xp: number
+  coins: number
+  lifetime: number
+}
+
+/** O que mudou de fato em cada lado (F e S), gravado no livro para a volta. */
+export interface MergeRewardApplied {
+  target: MergeRewardTotals
+  source: MergeRewardTotals
+}
+
+const nonNegative = (delta: number, balance: number) => Math.max(delta, -Math.max(0, balance)) + 0
+
+/**
+ * A aplicação: F soma o XP e o total ganho que foram, e S perde o mesmo, sem ficar negativo. As
+ * moedas são um saldo: só PASSAM de um lado para o outro (o que entra em F sai de S), limitadas ao
+ * que o lado que paga tem. Nunca se cria nem se destrói moeda.
+ */
+export function mergeRewardApply(
+  moved: MergeRewardTotals,
+  target: MergeRewardTotals,
+  source: MergeRewardTotals,
+): MergeRewardApplied {
+  const coins =
+    moved.coins > 0
+      ? Math.min(moved.coins, Math.max(0, source.coins))
+      : Math.max(moved.coins, -Math.max(0, target.coins))
+  return {
+    target: {
+      xp: nonNegative(moved.xp, target.xp),
+      coins,
+      lifetime: nonNegative(moved.lifetime, target.lifetime),
+    },
+    source: {
+      xp: nonNegative(-moved.xp, source.xp),
+      coins: 0 - coins,
+      lifetime: nonNegative(-moved.lifetime, source.lifetime),
+    },
+  }
+}
+
+/**
+ * A volta: cada lado desfaz o que mudou nele (o XP e o total ganho, sem ficar negativo); as moedas
+ * voltam só até o que o lado que devolve ainda tem (F pode ter gastado depois): o que S recebe é o
+ * que saiu de F, então a volta também não cria moeda.
+ */
+export function mergeRewardRevert(
+  applied: MergeRewardApplied,
+  target: MergeRewardTotals,
+  source: MergeRewardTotals,
+): MergeRewardApplied {
+  const sent = applied.target.coins
+  const back =
+    sent > 0
+      ? Math.min(sent, Math.max(0, target.coins))
+      : Math.max(sent, -Math.max(0, source.coins))
+  return {
+    target: {
+      xp: nonNegative(-applied.target.xp, target.xp),
+      coins: 0 - back,
+      lifetime: nonNegative(-applied.target.lifetime, target.lifetime),
+    },
+    source: {
+      xp: nonNegative(-applied.source.xp, source.xp),
+      coins: back,
+      lifetime: nonNegative(-applied.source.lifetime, source.lifetime),
+    },
+  }
+}
+
+/** O formato plano do livro (`reward_adjust` e `reward_deltas`). */
+export function mergeRewardRecord(applied: MergeRewardApplied): Record<string, number> {
+  return {
+    xp: applied.target.xp,
+    coins: applied.target.coins,
+    lifetime: applied.target.lifetime,
+    source_xp: applied.source.xp,
+    source_coins: applied.source.coins,
+    source_lifetime: applied.source.lifetime,
+  }
+}
+
+export function mergeRewardFromRecord(record: Record<string, unknown> | null): MergeRewardApplied {
+  const n = (key: string) => {
+    const value = Number(record?.[key] ?? 0)
+    return Number.isFinite(value) ? value : 0
+  }
+  return {
+    target: { xp: n('xp'), coins: n('coins'), lifetime: n('lifetime') },
+    source: { xp: n('source_xp'), coins: n('source_coins'), lifetime: n('source_lifetime') },
+  }
+}
+
+export function mergeRewardIsZero(applied: MergeRewardApplied): boolean {
+  return [applied.target, applied.source].every(
+    (side) => side.xp === 0 && side.coins === 0 && side.lifetime === 0,
+  )
+}
 
 /** As colunas do dono, por forma: a coluna do id e os filtros fixos. */
 export function ownerColumns(shape: MergeOwnerShape): {
@@ -188,7 +451,33 @@ export function ownerColumns(shape: MergeOwnerShape): {
       return { id: 'profile_id', fixed: {} }
     case 'user_only':
       return { id: 'user_id', fixed: {} }
+    case 'learner':
+      return { id: 'learner_id', fixed: {} }
+    case 'actor':
+      return { id: 'actor_id', fixed: {} }
+    case 'writer':
+      return { id: 'writer_profile_id', fixed: {} }
   }
+}
+
+function movedSpec(tableName: string): MergeFactTable | MergeAttemptDependent | undefined {
+  return [
+    ...MEMBERS_MERGE_FACT_TABLES,
+    MEMBERS_MERGE_ACTIVITY_ATTEMPTS,
+    ...MEMBERS_MERGE_ATTEMPT_DEPENDENTS,
+  ].find((candidate) => candidate.table === tableName)
+}
+
+/**
+ * A chave natural de uma tabela que a junção move (o dono, os filtros fixos e a chave; no singular,
+ * só o dono), ou `null` quando a linha só tem id e nunca colide. A volta acha por ela a linha sem
+ * `id` e confere que o lugar de destino está livre.
+ */
+export function mergeNaturalKey(tableName: string): readonly string[] | null {
+  const spec = movedSpec(tableName)
+  if (!spec || (!spec.key.length && !('policy' in spec && spec.policy === 'singleton'))) return null
+  const owner = ownerColumns(spec.owner)
+  return [owner.id, ...Object.keys(owner.fixed), ...spec.key]
 }
 
 // ── As criações canônicas ─────────────────────────────────────────────────────────────────────

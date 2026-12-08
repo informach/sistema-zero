@@ -70,3 +70,14 @@ export class ProfileMergePurposeUnavailableError extends DomainError {
     super('A junção não pôde ser conferida agora.')
   }
 }
+
+/**
+ * A prévia passou do tempo dela no Members (o Auth espera a prévia dos pares por 20 s): a junção
+ * fica indisponível agora, sem nada gravado. → 503
+ */
+export class ProfileMergePreviewTimeoutError extends DomainError {
+  readonly code = 'PROFILE_MERGE_PREVIEW_TIMEOUT'
+  constructor() {
+    super('A prévia da junção demorou demais.')
+  }
+}
