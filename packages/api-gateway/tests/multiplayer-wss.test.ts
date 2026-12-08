@@ -1,6 +1,5 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 import { createHmac, randomUUID } from 'node:crypto'
-import { createServer } from 'node:net'
 import type { Logger } from '@sistemazero/core/logging'
 import type { KidsSessionClaim } from '@sistemazero/core/security'
 import type { ServerWebSocket } from 'bun'
@@ -28,16 +27,12 @@ const TOKEN = 'token-interno-de-teste-da-borda-0001'
 const ORIGIN = 'https://kids.staging.sistemazero.test'
 const NODE = 'proc_A1b2C3'
 
-async function availablePort(): Promise<number> {
-  const listener = createServer()
-  await new Promise<void>((resolve, reject) => {
-    listener.once('error', reject)
-    listener.listen(0, '127.0.0.1', () => resolve())
-  })
-  const address = listener.address()
-  await new Promise<void>((resolve) => listener.close(() => resolve()))
-  if (!address || typeof address === 'string') throw new Error('Sem porta de teste.')
-  return address.port
+/** Uma porta livre: abre um socket TCP na porta 0, lê a porta e fecha. */
+function availablePort(): number {
+  const listener = Bun.listen({ hostname: '127.0.0.1', port: 0, socket: { data() {} } })
+  const port = listener.port
+  listener.stop(true)
+  return port
 }
 
 const b64url = (value: Buffer | string) => Buffer.from(value).toString('base64url')
@@ -107,7 +102,7 @@ function upstream(): Upstream {
         url: `${url.pathname}${url.search}`,
         headers: Object.fromEntries(request.headers),
       })
-      if (srv.upgrade(request, { data: {} })) return undefined
+      if (srv.upgrade(request)) return undefined
       return new Response('não é websocket', { status: 400 })
     },
     websocket: {
@@ -189,7 +184,7 @@ async function gateway(
   config: GatewayConfigInput,
   options: { store?: GatewayStore; logger?: Logger } = {},
 ): Promise<Harness> {
-  const port = await availablePort()
+  const port = availablePort()
   const recorded = recordingLogger()
   const app = await createApplication(
     loadEnv({ LOG_LEVEL: 'debug', SHUTDOWN_DRAIN_MS: '0', PORT: String(port) }),
@@ -564,7 +559,7 @@ describe('MP-20: a borda WSS do Multiplayer', () => {
   })
 
   test('processo dono fora do ar: o cliente fecha com SERVICE_UNAVAILABLE, sem tentar de novo por conta própria', async () => {
-    const port = await availablePort()
+    const port = availablePort()
     const gw = await gateway(configFor(port))
     const { claims, value } = ticket()
     const client = connect(gw.port, socketPath(claims, value))
@@ -683,7 +678,7 @@ describe('MP-20: configuração da borda do Multiplayer', () => {
   })
 
   test('socket com serviço inexistente ou origem curinga não sobe', async () => {
-    const port = await availablePort()
+    const port = availablePort()
     const env2 = loadEnv({ LOG_LEVEL: 'error', SHUTDOWN_DRAIN_MS: '0', PORT: String(port) })
     await expect(
       createApplication(env2, {

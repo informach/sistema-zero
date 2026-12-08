@@ -41,6 +41,17 @@ export class MessageBucket {
   }
 }
 
+/**
+ * O WebSocket do Bun com cabeçalhos no aperto de mão (`new WebSocket(url, { headers })`). Quem
+ * compila este arquivo com a lib DOM (os testes do Members e da IA sobem o gateway) recebe o tipo do
+ * navegador, que não tem a forma com opções; por isso o construtor é chamado por `Reflect.construct`
+ * e o resultado é declarado como `WebSocket`. Em tempo de execução é sempre o Bun.
+ */
+function openUpstreamSocket(url: string, headers: Readonly<Record<string, string>>): WebSocket {
+  const socket: WebSocket = Reflect.construct(WebSocket, [url, { headers: { ...headers } }])
+  return socket
+}
+
 const byteLength = (message: string | Buffer) =>
   typeof message === 'string' ? Buffer.byteLength(message) : message.byteLength
 
@@ -109,7 +120,7 @@ class Tunnel {
   #connectUpstream() {
     let upstream: WebSocket
     try {
-      upstream = new WebSocket(this.upstreamUrl, { headers: { ...this.upstreamHeaders } })
+      upstream = openUpstreamSocket(this.upstreamUrl, this.upstreamHeaders)
     } catch {
       this.finish(SOCKET_CLOSE_CODES.unavailable, 1000, 'gateway', 'upstream-invalid')
       return

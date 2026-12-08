@@ -81,7 +81,6 @@ interface GatewayProcess {
  */
 async function startGateway(serviceEndpoint: string): Promise<GatewayProcess> {
   const port = await availablePort()
-  const stderr: string[] = []
   const child = Bun.spawn([process.execPath, '--no-env-file', 'src/index.ts'], {
     cwd: resolve(import.meta.dir, '../../../api-gateway'),
     // Só o que a config real exige para subir (como o teste de boot do gateway) e o Multiplayer.
@@ -105,14 +104,17 @@ async function startGateway(serviceEndpoint: string): Promise<GatewayProcess> {
     stdout: 'ignore',
     stderr: 'pipe',
   })
-  void (async () => {
-    for await (const chunk of child.stderr) stderr.push(new TextDecoder().decode(chunk))
-  })()
+  // O texto do stderr fica pronto quando o processo termina (só é lido na falha do boot).
+  const stderrText = new Response(child.stderr).text()
+  const failure = async (message: string) => {
+    child.kill()
+    await child.exited
+    return new Error(`${message}: ${await stderrText}`)
+  }
   const url = `http://127.0.0.1:${port}`
   const deadline = Date.now() + 60_000
   while (Date.now() < deadline) {
-    if (child.exitCode !== null)
-      throw new Error(`a borda não subiu (${child.exitCode}): ${stderr.join('')}`)
+    if (child.exitCode !== null) throw await failure(`a borda não subiu (${child.exitCode})`)
     const ready = await fetch(`${url}/health`).then(
       (response) => response.ok,
       () => false,
@@ -120,10 +122,7 @@ async function startGateway(serviceEndpoint: string): Promise<GatewayProcess> {
     if (ready) break
     await Bun.sleep(100)
   }
-  if (Date.now() >= deadline) {
-    child.kill()
-    throw new Error(`a borda não respondeu: ${stderr.join('')}`)
-  }
+  if (Date.now() >= deadline) throw await failure('a borda não respondeu')
   return {
     url,
     async stop() {
