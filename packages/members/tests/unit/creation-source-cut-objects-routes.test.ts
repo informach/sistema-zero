@@ -6,6 +6,7 @@ import { CreationHistoryObjectMismatchError } from '../../src/domain/creations/c
 import type { CreationHistoryImportRepository } from '../../src/domain/ports/creation-history-import.port'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 import { creationSourceCutObjectsRoutes } from '../../src/interfaces/http/routes/creation-source-cut-objects.routes'
+import { buildApp } from '../helpers'
 
 const sha = (n: number) => n.toString(16).padStart(64, '0')
 const entry = {
@@ -97,4 +98,41 @@ test('claim vazio responde 204; o recibo só passa com o corpo estrito', async (
   expect(calls).toEqual([['measure', body]])
   const refused = await app('secret', [entry], true).send('measure', body)
   expect(refused.status).toBeGreaterThanOrEqual(400)
+})
+
+test('lote V7a: montada no servidor do Members com o token interno; sem a dependência, não existe', async () => {
+  const claims: unknown[] = []
+  const imports: Pick<CreationHistoryImportRepository, 'claimPrecopies' | 'measurePrecopy'> = {
+    claimPrecopies: async (input) => {
+      claims.push(input)
+      return []
+    },
+    measurePrecopy: async () => ({ state: 'measured' }),
+  }
+  const send = (
+    target: { handle(request: Request): Promise<Response> },
+    headers: Record<string, string>,
+  ) =>
+    target.handle(
+      new Request('http://members/members/internal/creation-source-cut/objects/claim', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', ...headers },
+        body: JSON.stringify({ after: null, limit: 10 }),
+      }),
+    )
+  const mounted = buildApp({
+    creationSourceCutObjects: { internalToken: 'segredo-dos-bytes', imports },
+  }).app
+  const trusted = { 'x-internal-token': 'segredo-dos-bytes', 'x-consumer-id': 'member-shell' }
+  expect((await send(mounted, trusted)).status).toBe(204)
+  expect(claims).toEqual([{ after: null, limit: 10 }])
+  // Outro consumidor, outro token ou uma identidade de usuário: recusa sem chamar o repositório.
+  for (const headers of [
+    { ...trusted, 'x-consumer-id': 'api-gateway' },
+    { ...trusted, 'x-internal-token': 'outro' },
+    { ...trusted, 'x-auth-user-id': 'alguém' },
+  ])
+    expect((await send(mounted, headers)).status).toBe(401)
+  expect(claims).toHaveLength(1)
+  expect((await send(buildApp().app, trusted)).status).toBe(404)
 })

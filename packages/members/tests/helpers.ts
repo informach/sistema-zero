@@ -247,6 +247,8 @@ export function buildApp(
     internalToken?: string
     /** Virada, lote V6: a fonte global que a lista e a baixa V1 dizem ao cliente. */
     creationSource?: import('../src/domain/ports/creation-source-mode.port').CreationSourceModeReader
+    /** Virada, lote V7a: a rota privada dos bytes da importação (sem ela, a rota não existe). */
+    creationSourceCutObjects?: import('../src/interfaces/http/routes/creation-source-cut-objects.routes').CreationSourceCutObjectsRoutesDeps
     requireAdmin?: boolean
     /** Limites da quota de IA (default 50/dia + 500/mês — os de produção). */
     aiLimits?: { daily: number; monthly: number }
@@ -1209,6 +1211,9 @@ export function buildApp(
     readiness: opts.readiness ?? (async () => ({ ready: true, checks: { db: 'ok' } })),
     coursePromotion: opts.coursePromotion,
     coursePromotionSource: opts.coursePromotionSource,
+    ...(opts.creationSourceCutObjects
+      ? { creationSourceCutObjects: opts.creationSourceCutObjects }
+      : {}),
     members: {
       ...(opts.creationSource ? { creationSource: opts.creationSource } : {}),
       journeyCopies: opts.journeyCopies,
