@@ -11,6 +11,7 @@ import {
 } from '@sistemazero/multiplayer-client/host'
 import { type JSX, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { Button } from '#ui'
+import { javaScriptProject } from '../../../core/editableProject'
 import { buildSavedMultiplayerDocument } from '../../../runtime/javascript/multiplayerDocument'
 import { prepareEditableStudioProject } from '../../../state/editableProjectValidation'
 import { StudioStoresContext } from '../../../state/storesContext'
@@ -117,8 +118,11 @@ export function OnlineRoomSection({
       async present({ session: host, artifact, signal }) {
         const target = screen.current
         if (!target) throw new OnlineRoomRefusal('screen')
-        const project = await prepareEditableStudioProject(artifact.project)
-        if (!project) throw new OnlineRoomRefusal('document')
+        const prepared = await prepareEditableStudioProject(artifact.project)
+        if (!prepared) throw new OnlineRoomRefusal('document')
+        // A sala online abre só motores JavaScript (o servidor compila só eles).
+        const project = javaScriptProject(prepared)
+        if (!project) throw new OnlineRoomRefusal('engine')
         const support = labSupport(project)
         if (!support.ok || isLabPythonEngine(support.engineId))
           throw new OnlineRoomRefusal('engine')
