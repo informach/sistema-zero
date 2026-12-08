@@ -1,5 +1,5 @@
 {
-  "id": "3c2976de-f5ed-4d87-b681-e2fdf2304ea5",
+  "id": "27bbb5a5-08ea-4ee8-8a63-5de84d9e8cda",
   "prevId": "c8bd2a65-691d-4c38-aaf7-b6d1e0428b71",
   "version": "7",
   "dialect": "postgresql",
@@ -7897,6 +7897,12 @@
           "primaryKey": false,
           "notNull": false
         },
+        "lease_token": {
+          "name": "lease_token",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
         "last_error": {
           "name": "last_error",
           "type": "text",
@@ -7940,7 +7946,7 @@
             }
           ],
           "isUnique": true,
-          "where": "\"auth\".\"profile_merge_runs\".\"state\" in ('previewing','preview','consented','running','reverting')",
+          "where": "\"auth\".\"profile_merge_runs\".\"state\" in ('previewing','preview','consented','running','reverting','failed')",
           "concurrently": false,
           "method": "btree",
           "with": {}
@@ -7956,7 +7962,7 @@
             }
           ],
           "isUnique": true,
-          "where": "\"auth\".\"profile_merge_runs\".\"state\" in ('previewing','preview','consented','running','reverting')",
+          "where": "\"auth\".\"profile_merge_runs\".\"state\" in ('previewing','preview','consented','running','reverting','failed')",
           "concurrently": false,
           "method": "btree",
           "with": {}
@@ -7978,7 +7984,7 @@
             }
           ],
           "isUnique": false,
-          "where": "\"auth\".\"profile_merge_runs\".\"state\" in ('running','reverting')",
+          "where": "\"auth\".\"profile_merge_runs\".\"state\" in ('consented','running','reverting')",
           "concurrently": false,
           "method": "btree",
           "with": {}

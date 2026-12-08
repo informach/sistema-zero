@@ -11,6 +11,7 @@ import { profileMergePeerReceiptHash } from '@sistemazero/core/profile-merge'
 import { ProfileMergeService } from '../../src/application/profile-merge/profile-merge.service'
 import type { ProfileMergePeerClient } from '../../src/domain/ports/profile-merge-peer.port'
 import {
+  ProfileMergeConsentMismatchError,
   ProfileMergeNotAllowedError,
   ProfileMergePeerPendingError,
   ProfileMergePeerRefusedError,
@@ -18,6 +19,8 @@ import {
 } from '../../src/domain/profile-merge/errors'
 import {
   nextProfileMergeStep,
+  PROFILE_MERGE_MAX_ATTEMPTS,
+  type ProfileMergeLease,
   type ProfileMergeWork,
   type StepRecord,
 } from '../../src/infrastructure/persistence/drizzle/profile-merge.repository'
@@ -114,12 +117,18 @@ function fakeRepository(log: string[]) {
       steps: Record<string, StepRecord>
       attempts: number
       peers: ProfileMergePeerPreview[]
+      leaseToken: string | null
+      origin: ProfileMergeView['origin']
     },
     stored: null as null | { peers: ProfileMergePeerPreview[] } | { reason: ProfileMergeReason },
+    claims: 0,
+    sweeps: 0,
+    sweepGate: null as null | Promise<void>,
+    consented: null as null | { target: Date; source: Date | null },
   }
   const view = (): ProfileMergeView => ({
     runId: RUN,
-    origin: 'taken_provisional',
+    origin: state.run?.origin ?? 'taken_provisional',
     state: (state.run?.state ?? 'previewing') as ProfileMergeView['state'],
     source: { profileId: S, name: 'Bruno' },
     target: { profileId: F, name: 'Bruno' },
@@ -131,14 +140,36 @@ function fakeRepository(log: string[]) {
     consentedAt: null,
     finishedAt: null,
   })
+  const held = (lease: ProfileMergeLease, expected?: string) =>
+    state.run !== null &&
+    state.run.leaseToken === lease.token &&
+    (expected === undefined || state.run.state === expected)
+  const record = (step: ProfileMergeStep, value: Omit<StepRecord, 'at'>) => {
+    if (!state.run) return null
+    state.run.steps[step] = { ...state.run.steps[step], ...value, at: now.toISOString() }
+    state.run.attempts = 0
+    return { ...state.run.steps }
+  }
+  const fresh = (origin: ProfileMergeView['origin'] = 'taken_provisional') => {
+    state.run = {
+      state: 'previewing',
+      reason: null,
+      steps: {},
+      attempts: 0,
+      peers: [],
+      leaseToken: null,
+      origin,
+    }
+  }
   const repository = {
     state,
+    fresh,
     startFromProfiles: async () => {
-      state.run = { state: 'previewing', reason: null, steps: {}, attempts: 0, peers: [] }
+      fresh()
       return { run: view(), created: true }
     },
     startFromTicket: async () => {
-      state.run = { state: 'previewing', reason: null, steps: {}, attempts: 0, peers: [] }
+      fresh('school_ticket')
       return { run: view(), created: true }
     },
     storePreview: async (
@@ -146,7 +177,7 @@ function fakeRepository(log: string[]) {
       result: { peers: ProfileMergePeerPreview[] } | { reason: ProfileMergeReason },
     ) => {
       state.stored = result
-      if (!state.run) return
+      if (state.run?.state !== 'previewing') return
       if ('reason' in result) {
         state.run.state = 'unavailable'
         state.run.reason = result.reason
@@ -158,23 +189,37 @@ function fakeRepository(log: string[]) {
     read: async () => view(),
     readForStaff: async () => view(),
     candidates: async () => [],
-    consent: async () => {
+    consent: async (
+      _actor: unknown,
+      _id: string,
+      _command: unknown,
+      authorized: { target: Date; source: Date | null },
+    ) => {
+      state.consented = authorized
       if (state.run) state.run.state = 'consented'
       return view()
     },
     purpose: async () => {
       throw new Error('não usado')
     },
+    sweep: async () => {
+      state.sweeps += 1
+      if (state.sweepGate) await state.sweepGate
+    },
     claim: async (): Promise<ProfileMergeWork[]> => {
       const run = state.run
       if (!run || !['consented', 'running', 'reverting'].includes(run.state)) return []
       if (run.state === 'consented') run.state = 'running'
+      state.claims += 1
+      run.leaseToken = `token-${state.claims}`
       return [
         {
           runId: RUN,
-          origin: 'taken_provisional',
+          leaseToken: run.leaseToken,
+          origin: run.origin,
           state: run.state as 'running' | 'reverting',
           pair,
+          sourceAccountUserId: ACTOR.actorId,
           consentHash: 'c'.repeat(64),
           choices: {},
           peers: run.peers.length
@@ -185,45 +230,76 @@ function fakeRepository(log: string[]) {
         },
       ]
     },
-    recordStep: async (_id: string, step: ProfileMergeStep, record: Omit<StepRecord, 'at'>) => {
-      if (state.run)
-        state.run.steps[step] = { ...state.run.steps[step], ...record, at: now.toISOString() }
-      if (state.run) state.run.attempts = 0
-    },
-    finish: async (_id: string, final: 'done' | 'reverted' | 'failed') => {
+    renewLease: async (lease: ProfileMergeLease, expected: string) => held(lease, expected),
+    recordStep: async (
+      lease: ProfileMergeLease,
+      expected: string,
+      step: ProfileMergeStep,
+      value: Omit<StepRecord, 'at'>,
+    ) => (held(lease, expected) ? record(step, value) : null),
+    finish: async (
+      lease: ProfileMergeLease,
+      from: string,
+      final: 'done' | 'reverted',
+    ): Promise<boolean> => {
+      if (!held(lease, from) || !state.run) return false
       log.push(`finish:${final}`)
-      if (state.run) state.run.state = final
+      state.run.state = final
+      state.run.leaseToken = null
+      return true
     },
-    startReverting: async (_id: string, reason: ProfileMergeReason) => {
+    startReverting: async (lease: ProfileMergeLease, reason: ProfileMergeReason) => {
+      if (!held(lease, 'running') || !state.run) return null
       log.push(`reverting:${reason}`)
-      if (state.run) {
-        state.run.state = 'reverting'
-        state.run.reason = reason
-        state.run.attempts = 0
-      }
+      state.run.state = 'reverting'
+      state.run.reason = reason
+      state.run.attempts = 0
+      return { ...state.run.steps }
     },
     requestRevert: async () => {
       if (state.run) state.run.state = 'reverting'
     },
-    fail: async () => {
-      if (!state.run) return 0
-      state.run.attempts += 1
-      return state.run.attempts
+    failStep: async (
+      lease: ProfileMergeLease,
+      expected: 'running' | 'reverting',
+      step: ProfileMergeStep,
+    ): Promise<'retry' | 'reverting' | 'failed' | 'lost'> => {
+      if (!held(lease, expected) || !state.run) return 'lost'
+      const run = state.run
+      run.leaseToken = null
+      run.attempts += 1
+      if (run.attempts < PROFILE_MERGE_MAX_ATTEMPTS) return 'retry'
+      if (expected === 'reverting') {
+        run.state = 'failed'
+        return 'failed'
+      }
+      if (step === 'members' || step === 'hub' || step === 'institutions')
+        run.steps[step] = { state: 'done', receipt: { uncertain: true }, at: now.toISOString() }
+      log.push('reverting:step_failed')
+      run.state = 'reverting'
+      run.reason = 'step_failed'
+      run.attempts = 0
+      return 'reverting'
     },
-    applyFence: async () => {
+    applyFence: async (lease: ProfileMergeLease) => {
+      if (!held(lease, 'running')) return null
       log.push('apply:auth_fence')
-      return { status: 'active' }
+      return record('auth_fence', { state: 'done', before: { status: 'active' } })
     },
-    revertFence: async () => {
-      log.push('revert:auth_fence')
+    revertFence: async (lease: ProfileMergeLease, maxProfiles: number | null) => {
+      if (!held(lease, 'reverting')) return null
+      log.push(`revert:auth_fence:${maxProfiles}`)
+      return record('auth_fence', { state: 'reverted' })
     },
-    applyLink: async () => {
+    applyLink: async (lease: ProfileMergeLease) => {
+      if (!held(lease, 'running')) return null
       log.push('apply:auth_link')
-      return { learner: null }
+      return record('auth_link', { state: 'done', before: { learner: null } })
     },
-    revertLink: async () => {
+    revertLink: async (lease: ProfileMergeLease) => {
+      if (!held(lease, 'reverting')) return null
       log.push('revert:auth_link')
-      return { preserved: 0 }
+      return record('auth_link', { state: 'reverted', receipt: { preserved: 0 } })
     },
   }
   return repository
@@ -233,6 +309,7 @@ function service(
   log: string[],
   behavior: Partial<Record<ProfileMergePeer, PeerBehavior>> = {},
   allowed: (profileId: string) => boolean = () => true,
+  options: { previewWaitMs?: number } = {},
 ) {
   const repository = fakeRepository(log)
   const merges = new ProfileMergeService({
@@ -249,7 +326,9 @@ function service(
       }),
     } as never,
     provisionalWork: { hasWork: async () => true },
+    allowance: { getAllowance: async () => ({ maxProfiles: 4 }) },
     logger: { warn() {}, error() {} },
+    ...options,
   })
   return { merges, repository }
 }
@@ -348,7 +427,7 @@ describe('ProfileMergeService', () => {
       'apply:hub',
       'reverting:changed',
       'revert:members',
-      'revert:auth_fence',
+      'revert:auth_fence:4',
       'finish:reverted',
     ])
     expect(repository.state.run?.reason).toBe('changed')
@@ -373,7 +452,7 @@ describe('ProfileMergeService', () => {
     expect(log).toEqual(['apply:members', 'reverting:step_failed'])
     await merges.runCycle(1)
     // O Members desfaz pelo livro dele (sem nada aplicado, não muda nada); depois a cerca.
-    expect(log.slice(2)).toEqual(['revert:members', 'revert:auth_fence', 'finish:reverted'])
+    expect(log.slice(2)).toEqual(['revert:members', 'revert:auth_fence:4', 'finish:reverted'])
   })
 
   test('na volta, tentativas esgotadas deixam a junção para a equipe', async () => {
@@ -405,8 +484,144 @@ describe('ProfileMergeService', () => {
           peers: peers([]).slice(0, 2),
           guardianAuthority: { authorize: async () => ({}) } as never,
           provisionalWork: { hasWork: async () => false },
+          allowance: { getAllowance: async () => ({ maxProfiles: 0 }) },
           logger: { warn() {}, error() {} },
         }),
     ).toThrow()
+  })
+
+  test('a prévia lenta: o começo responde em previewing e a prévia termina sozinha', async () => {
+    const log: string[] = []
+    let release = () => {}
+    const slow = new Promise<void>((resolve) => {
+      release = resolve
+    })
+    const { merges, repository } = service(
+      log,
+      {
+        hub: {
+          preview: async () => {
+            await slow
+            return previewOf('hub')
+          },
+        },
+      },
+      () => true,
+      { previewWaitMs: 5 },
+    )
+    const view = await merges.start(ACTOR, pair)
+    expect(view.state).toBe('previewing')
+    expect(repository.state.run?.state).toBe('previewing')
+    release()
+    for (let index = 0; index < 20 && repository.state.run?.state === 'previewing'; index++)
+      await new Promise((resolve) => setTimeout(resolve, 0))
+    expect(repository.state.run?.state).toBe('preview')
+    await merges.stopWorker()
+  })
+
+  test('outro trabalhador pegou a junção: o passo não grava e este para', async () => {
+    const log: string[] = []
+    let stolen = false
+    const { merges, repository } = service(log, {
+      members: {
+        apply: async () => {
+          // A resposta demorou e o arrendamento passou para outro trabalhador.
+          if (repository.state.run) repository.state.run.leaseToken = 'outro-trabalhador'
+          stolen = true
+          return receiptFor('members', 'apply', 'c'.repeat(64))
+        },
+      },
+    })
+    await merges.start(ACTOR, pair)
+    log.length = 0
+    if (repository.state.run) repository.state.run.state = 'consented'
+    expect(await merges.runCycle(1)).toEqual({ [RUN]: 'lost' })
+    expect(stolen).toBe(true)
+    expect(log).toEqual(['apply:auth_fence', 'apply:members'])
+    expect(repository.state.run?.steps.members).toBeUndefined()
+    expect(repository.state.run?.state).toBe('running')
+  })
+
+  test('a volta relê os passos do banco (não a cópia da pegada)', async () => {
+    const log: string[] = []
+    const { merges, repository } = service(log, {
+      hub: {
+        apply: async () => {
+          // O banco tem um passo que a cópia do trabalhador não viu (o passo incerto do hub).
+          if (repository.state.run)
+            repository.state.run.steps.hub = {
+              state: 'done',
+              receipt: { uncertain: true },
+              at: now.toISOString(),
+            }
+          throw new ProfileMergePeerRefusedError('changed')
+        },
+      },
+    })
+    await merges.start(ACTOR, pair)
+    log.length = 0
+    if (repository.state.run) repository.state.run.state = 'consented'
+    await merges.runCycle(1)
+    expect(log).toEqual([
+      'apply:auth_fence',
+      'apply:members',
+      'apply:hub',
+      'reverting:changed',
+      'revert:hub',
+      'revert:members',
+      'revert:auth_fence:4',
+      'finish:reverted',
+    ])
+  })
+
+  test('o empurrão do consentimento espera a volta em andamento e corre logo depois', async () => {
+    const log: string[] = []
+    const { merges, repository } = service(log)
+    repository.fresh()
+    if (repository.state.run) repository.state.run.state = 'preview'
+    let open = () => {}
+    repository.state.sweepGate = new Promise<void>((resolve) => {
+      open = resolve
+    })
+    merges.startWorker(60_000)
+    expect(repository.state.sweeps).toBe(1)
+    await merges.consent(ACTOR, RUN, {
+      previewHash: 'a'.repeat(64),
+      choices: {},
+      acknowledged: true,
+    })
+    // A volta do trabalhador ainda está na varredura: o empurrão não abre outra ao lado.
+    expect(repository.state.sweeps).toBe(1)
+    expect(repository.state.claims).toBe(0)
+    open()
+    for (let index = 0; index < 50 && repository.state.sweeps < 2; index++)
+      await new Promise((resolve) => setTimeout(resolve, 0))
+    await merges.stopWorker()
+    expect(repository.state.sweeps).toBe(2)
+    expect(repository.state.claims).toBe(1)
+    expect(repository.state.run?.state).toBe('done')
+    expect(log.filter((entry) => entry === 'apply:auth_fence')).toEqual(['apply:auth_fence'])
+  })
+
+  test('na coorte b, o consentimento exige a guarda de agora também em S', async () => {
+    const log: string[] = []
+    const { merges, repository } = service(log, {}, (profileId) => profileId !== S)
+    repository.fresh('taken_provisional')
+    if (repository.state.run) repository.state.run.state = 'preview'
+    const error = await merges
+      .consent(ACTOR, RUN, { previewHash: 'a'.repeat(64), choices: {}, acknowledged: true })
+      .catch((caught) => caught)
+    expect(error).toBeInstanceOf(ProfileMergeConsentMismatchError)
+    expect(repository.state.consented).toBeNull()
+
+    const allowedBoth = service([], {}, () => true)
+    allowedBoth.repository.fresh('taken_provisional')
+    await allowedBoth.merges.consent(ACTOR, RUN, {
+      previewHash: 'a'.repeat(64),
+      choices: {},
+      acknowledged: true,
+    })
+    expect(allowedBoth.repository.state.consented?.source).toBeInstanceOf(Date)
+    await allowedBoth.merges.stopWorker()
   })
 })

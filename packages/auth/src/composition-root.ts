@@ -665,6 +665,8 @@ export async function createApplication(env: Env): Promise<Application> {
           admissionToken: env.MEMBERS_PROFILE_ADMISSION_TOKEN,
           timeoutMs: Math.min(env.MEMBERS_REQUEST_TIMEOUT_MS, 1_500),
         }),
+        // A volta da cerca só reativa S (coorte b) se a conta ainda tiver lugar no teto.
+        allowance: profileAllowance,
         logger,
       })
     : null

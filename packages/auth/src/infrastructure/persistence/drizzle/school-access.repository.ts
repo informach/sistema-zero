@@ -42,6 +42,11 @@ import {
 import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
 import {
+  expireStaleProfileMergeRuns,
+  PROFILE_MERGE_HOLDING_STATES,
+  profileMergeRunsOf,
+} from './profile-merge.repository'
+import {
   institutionBadges as badges,
   institutionDeviceCodes as deviceCodes,
   institutionDevices as devices,
@@ -722,22 +727,18 @@ export class DrizzleSchoolAccessRepository implements SchoolAccessRepository {
       if (!learner || learner.linkMode !== null || learner.profileId !== ticket.profileId)
         return { outcome: 'used' as const }
       let profileId = ticket.profileId
-      // Lote M: enquanto uma junção prende o perfil da escola (a prévia, o consentimento ou os
-      // passos), assumir o provisório é recusado como bilhete já usado. Ligar outro perfil segue
-      // para a pergunta do trabalho, e a junção do mesmo adulto é devolvida igual.
+      // Lote M: enquanto uma junção prende o perfil da escola (a prévia, o consentimento, os passos
+      // ou a volta que não terminou), assumir o provisório é recusado como bilhete já usado. Ligar
+      // outro perfil segue para a pergunta do trabalho, e a junção do mesmo adulto é devolvida igual.
+      // A prévia abandonada (vencida ou parada) solta o bilhete aqui mesmo, sob as travas.
+      await expireStaleProfileMergeRuns(tx, input.now, profileMergeRunsOf([ticket.profileId]))
       const [merging] = await tx
         .select({ id: profileMergeRuns.id })
         .from(profileMergeRuns)
         .where(
           and(
             eq(profileMergeRuns.sourceProfileId, ticket.profileId),
-            inArray(profileMergeRuns.state, [
-              'previewing',
-              'preview',
-              'consented',
-              'running',
-              'reverting',
-            ]),
+            inArray(profileMergeRuns.state, [...PROFILE_MERGE_HOLDING_STATES]),
           ),
         )
         .limit(1)

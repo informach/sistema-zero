@@ -1,11 +1,13 @@
-import { and, eq, isNotNull, ne, or } from 'drizzle-orm'
+import { and, eq, inArray, isNotNull, ne, or } from 'drizzle-orm'
 import { AccountRemovalRequiredError } from '../../../domain/family/family.errors'
 import type { Database } from './db'
+import { PROFILE_MERGE_HOLDING_STATES } from './profile-merge.repository'
 import {
   adultRemovalOperations,
   familyAccounts,
   familyMembers,
   profileGuardians,
+  profileMergeRuns,
   profiles,
 } from './schema'
 
@@ -53,4 +55,24 @@ export async function assertLegacyAccountCascadeAllowed(
     )
     .limit(1)
   if (protectedProfile) throw new AccountRemovalRequiredError()
+  // Lote M: um perfil da conta preso numa junção do perfil da escola (viva ou `failed`, como S ou
+  // como F) não sai pela cascata: a equipe resolve a junção antes.
+  const [merging] = await db
+    .select({ id: profileMergeRuns.id })
+    .from(profileMergeRuns)
+    .innerJoin(
+      profiles,
+      or(
+        eq(profiles.id, profileMergeRuns.sourceProfileId),
+        eq(profiles.id, profileMergeRuns.targetProfileId),
+      ),
+    )
+    .where(
+      and(
+        eq(profiles.accountUserId, userId),
+        inArray(profileMergeRuns.state, [...PROFILE_MERGE_HOLDING_STATES]),
+      ),
+    )
+    .limit(1)
+  if (merging) throw new AccountRemovalRequiredError()
 }
