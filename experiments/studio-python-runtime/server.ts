@@ -358,6 +358,28 @@ const publicProbe =
       )
     : undefined
 const inspectionProbe = await createPythonInspectionProbe(release, runtime.url.origin)
+/**
+ * Os cabeçalhos medidos nas páginas do produto, por `?pagina=`: `estudio` é o editor clássico
+ * (COOP same-origin, sem COEP) e `pro` é o /estudio/pro e o /arquipelago (COOP same-origin e COEP
+ * credentialless, `community-kids/next.config.ts` e `familia/next.config.ts`). Sem o parâmetro,
+ * a página fica como sempre foi.
+ */
+const PRODUCT_PAGE_HEADERS: Record<string, Record<string, string>> = {
+  estudio: { 'Cross-Origin-Opener-Policy': 'same-origin' },
+  pro: {
+    'Cross-Origin-Opener-Policy': 'same-origin',
+    'Cross-Origin-Embedder-Policy': 'credentialless',
+  },
+}
+function probePage(request: Request, title: string, script: string) {
+  const page = new URL(request.url).searchParams.get('pagina')
+  const headers = page === null ? {} : PRODUCT_PAGE_HEADERS[page]
+  if (!headers) return new Response('Página desconhecida', { status: 400 })
+  return new Response(
+    `<!doctype html><meta charset="utf-8"><title>${title}</title><body><script type="module" src="${script}"></script>`,
+    { headers: { 'Content-Type': 'text/html', ...headers } },
+  )
+}
 const host = Bun.serve({
   hostname: '127.0.0.1',
   port: hostPort,
@@ -454,10 +476,7 @@ const host = Bun.serve({
     if (path === '/analysis-host.mjs')
       return new Response(analysisHostSource, { headers: { 'Content-Type': 'text/javascript' } })
     if (path === '/analysis')
-      return new Response(
-        '<!doctype html><meta charset="utf-8"><title>Python analysis probe</title><body><script type="module" src="/analysis-host.mjs"></script>',
-        { headers: { 'Content-Type': 'text/html' } },
-      )
+      return probePage(request, 'Python analysis probe', '/analysis-host.mjs')
     if (path.startsWith('/project/')) {
       try {
         return Response.json(await qualifiedProject(path.slice('/project/'.length)))
@@ -466,10 +485,7 @@ const host = Bun.serve({
       }
     }
     if (path === '/provider')
-      return new Response(
-        '<!doctype html><meta charset="utf-8"><title>Python provider probe</title><body><script type="module" src="/provider-host.mjs"></script>',
-        { headers: { 'Content-Type': 'text/html' } },
-      )
+      return probePage(request, 'Python provider probe', '/provider-host.mjs')
     if (path.startsWith('/fixture/')) {
       try {
         return Response.json(await qualifiedFixture(path.slice('/fixture/'.length)))
