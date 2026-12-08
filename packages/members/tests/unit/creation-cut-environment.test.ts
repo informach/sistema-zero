@@ -5,10 +5,7 @@
  */
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import {
-  CreationCutAdminEnvironmentError,
-  type CreationCutAdminService,
-} from '../../src/application/creations/creation-cut-admin.service'
+import { CreationCutAdminEnvironmentError } from '../../src/application/creations/creation-cut-admin.service'
 import { resolveCreationCutEnvironment } from '../../src/application/creations/creation-cut-environment'
 import { createCreationCutAdmin } from '../../src/creation-cut-admin.composition'
 import type { Database } from '../../src/infrastructure/persistence/drizzle/db'
@@ -100,8 +97,9 @@ describe('virada das criações: o ambiente (página e CLI)', () => {
       if (!service) throw new Error('a página não foi montada')
       return service
     }
-    const environmentOf = (service: CreationCutAdminService) =>
-      (service as unknown as { deps: { environment: string | null } }).deps.environment
+    // O serviço montado sai tipado como o recorte das rotas; o ambiente fica nas dependências dele.
+    const environmentOf = (service: unknown) =>
+      (service as { deps: { environment: string | null } }).deps.environment
     const actor = { userId: randomUUID(), sessionId: randomUUID() }
 
     // Antes: a variável ausente virava `local` mesmo com o banco do Railway e NODE_ENV=production.
