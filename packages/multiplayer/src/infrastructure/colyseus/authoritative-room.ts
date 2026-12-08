@@ -474,7 +474,7 @@ export function createAuthoritativeRoomClass(deps: AuthoritativeRoomDeps) {
 }
 
 /** Fila de envio do socket do Bun (bytes ainda não escritos). Outros transportes: zero. */
-function bufferedBytes(client: Client): number {
+export function bufferedBytes(client: Client): number {
   const ws = (client as unknown as { ref?: { ws?: { getBufferedAmount?: () => number } } }).ref?.ws
   const amount = typeof ws?.getBufferedAmount === 'function' ? ws.getBufferedAmount() : 0
   return Number.isFinite(amount) ? amount : 0

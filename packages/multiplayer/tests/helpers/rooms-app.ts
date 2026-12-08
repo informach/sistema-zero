@@ -14,6 +14,7 @@ import {
   type RoomRefusedMessage,
 } from '@sistemazero/multiplayer-client/room-protocol'
 import { createTransportClient } from '@sistemazero/multiplayer-client/transport'
+import type { RoomRuntimeStore } from '../../src/application/rooms/room-runtime.store'
 import { createApplication, type MultiplayerApplication } from '../../src/composition-root'
 import type { MultiplayerActor } from '../../src/domain/actor'
 import type {
@@ -127,7 +128,10 @@ export interface RoomsHarness {
 }
 
 export async function startRooms(
-  options: { artifacts?: RoomArtifactSource | null } = {},
+  options: {
+    artifacts?: RoomArtifactSource | null
+    wrapRuntimeStore?: (store: RoomRuntimeStore) => RoomRuntimeStore
+  } = {},
 ): Promise<RoomsHarness> {
   const rig = await createMultiplayerRig({ isolatedDatabase: true })
   const kernel = await loadCommittedKernel()
@@ -147,6 +151,7 @@ export async function startRooms(
       publications,
       artifacts: options.artifacts === null ? undefined : (options.artifacts ?? artifacts),
       clock: rig.clock.now,
+      wrapRuntimeStore: options.wrapRuntimeStore,
     },
   )
   try {
@@ -205,6 +210,8 @@ export class Player {
   room: SdkRoom | null = null
   info: RoomInfoMessage | null = null
   snapshots: ConfirmedSnapshot[] = []
+  /** Quando cada estado chegou (relógio do processo do teste). */
+  snapshotTimes: number[] = []
   refused: RoomRefusedMessage[] = []
   acks: string[] = []
   closedWith: number | null = null
@@ -248,6 +255,7 @@ export class Player {
     })
     room.onMessage(ROOM_SERVER_MESSAGES.snapshot, (snapshot: ConfirmedSnapshot) => {
       this.snapshots.push(snapshot)
+      this.snapshotTimes.push(performance.now())
     })
     room.onMessage(ROOM_SERVER_MESSAGES.refused, (refused: RoomRefusedMessage) => {
       this.refused.push(refused)
@@ -281,6 +289,20 @@ export async function until(
   while (Date.now() < deadline) {
     if (check()) return
     await Bun.sleep(20)
+  }
+  throw new Error(`Esperava: ${message}`)
+}
+
+/** Espera uma conferência assíncrona (banco, por exemplo) ficar verdadeira. */
+export async function untilAsync(
+  check: () => Promise<boolean>,
+  message: string,
+  timeoutMs = 10_000,
+): Promise<void> {
+  const deadline = Date.now() + timeoutMs
+  while (Date.now() < deadline) {
+    if (await check()) return
+    await Bun.sleep(50)
   }
   throw new Error(`Esperava: ${message}`)
 }

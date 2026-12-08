@@ -1,0 +1,106 @@
+import { afterEach, expect } from 'bun:test'
+import { randomUUID } from 'node:crypto'
+import { MULTIPLAYER_LIMITS_V1 as limits } from '@sistemazero/core/multiplayer'
+import race2d from '../../../multiplayer-sim/tests/fixtures/2d-race.json'
+import { RoomService } from '../../src/application/rooms/room.service'
+import { RoomRuntimeStore } from '../../src/application/rooms/room-runtime.store'
+import { RoomRuntimeFactory } from '../../src/infrastructure/colyseus/room-runtime-factory'
+import { ConstructionTeamPolicy } from '../../src/infrastructure/policy/construction-team.policy'
+import { loadCommittedKernel } from '../../src/infrastructure/simulation/committed-kernel'
+import { KernelProcessPool } from '../../src/infrastructure/simulation/process-pool'
+import { dbTest } from '../helpers/db-test'
+import { createMultiplayerRig, type MultiplayerRig } from '../helpers/rig'
+import { key, refusalCode, teamActor } from '../helpers/room-service'
+import { ManifestPublications, manifestFor } from '../helpers/rooms-app'
+
+const rigs: MultiplayerRig[] = []
+const pools: KernelProcessPool[] = []
+afterEach(async () => {
+  await Promise.all(pools.splice(0).map((pool) => pool.dispose()))
+  await Promise.all(rigs.splice(0).map((rig) => rig.dispose()))
+})
+
+async function setup() {
+  const rig = await createMultiplayerRig()
+  rigs.push(rig)
+  const kernel = await loadCommittedKernel()
+  const processId = randomUUID()
+  const publications = new ManifestPublications()
+  const rooms = new RoomService({
+    db: rig.db.orm,
+    policy: new ConstructionTeamPolicy(),
+    publications,
+    clock: rig.clock.now,
+    processId,
+  })
+  const store = new RoomRuntimeStore({ db: rig.db.orm, clock: rig.clock.now, processId })
+  const binding = publications.register(manifestFor(race2d, kernel.hash))
+  const created = await rooms.create(teamActor(), {
+    publicationId: binding.publicationId,
+    idempotencyKey: key(),
+  })
+  return { rig, kernel, rooms, store, created }
+}
+
+async function status(rig: MultiplayerRig, roomId: string) {
+  const [row] = await rig.db.sql<
+    { status: string; close_reason: string | null }[]
+  >`select status, close_reason from multiplayer.rooms where id=${roomId}`
+  return row
+}
+
+dbTest(
+  'sala aberta sem dono que renove a posse fecha na varredura e devolve slot e vaga',
+  async () => {
+    const { rig, rooms, store, created } = await setup()
+    await store.open(created.roomId)
+    expect((await status(rig, created.roomId))?.status).toBe('lobby')
+    rig.clock.set(new Date(rig.clock.now().getTime() + limits.processLeaseMs + 1_000).toISOString())
+    const swept = await rooms.sweepAbandoned()
+    expect(swept.closed).toBe(1)
+    expect(await status(rig, created.roomId)).toEqual({
+      status: 'closed',
+      close_reason: 'owner-lost',
+    })
+    const [free] = await rig.db.sql<
+      { slots: number; leases: number }[]
+    >`select (select count(*)::integer from multiplayer.author_room_slots where room_id is not null) as slots,
+             (select count(*)::integer from multiplayer.host_room_leases) as leases`
+    expect(free).toEqual({ slots: 0, leases: 0 })
+  },
+  30_000,
+)
+
+dbTest(
+  'sala que já abriu não reabre na mesma geração (só a recuperação, com geração nova)',
+  async () => {
+    const { store, created } = await setup()
+    await store.open(created.roomId)
+    expect(await refusalCode(store.open(created.roomId))).toBe('STALE_GENERATION')
+  },
+  30_000,
+)
+
+dbTest(
+  'falha depois de abrir a sala no banco fecha a sala na hora',
+  async () => {
+    const { rig, kernel, store, created } = await setup()
+    const pool = new KernelProcessPool({ kernelPath: kernel.path, kernelHash: kernel.hash })
+    pools.push(pool)
+    const factory = new RoomRuntimeFactory({
+      store,
+      artifacts: {
+        async rules() {
+          throw new Error('fonte de regras fora do ar')
+        },
+      },
+      pool,
+    })
+    await expect(factory.create(created.roomId)).rejects.toThrow()
+    expect(await status(rig, created.roomId)).toEqual({
+      status: 'closed',
+      close_reason: 'create-failed',
+    })
+  },
+  30_000,
+)

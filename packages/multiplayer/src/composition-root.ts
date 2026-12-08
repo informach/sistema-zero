@@ -38,6 +38,8 @@ export function createApplication(
     publications?: PublicationResolver
     artifacts?: RoomArtifactSource
     kernel?: Partial<Pick<KernelPoolOptions, 'entry' | 'maxProcesses' | 'maxRoomsPerProcess'>>
+    /** Só testes: envolve o que a sala grava (banco pendurado ou recusando, por exemplo). */
+    wrapRuntimeStore?: (store: RoomRuntimeStore) => RoomRuntimeStore
     clock?: () => Date
     log?: (event: string, details?: Record<string, unknown>) => void
   } = {},
@@ -57,11 +59,12 @@ export function createApplication(
     clock: overrides.clock ?? (() => new Date()),
     processId,
   })
-  const runtime = new RoomRuntimeStore({
+  const baseRuntime = new RoomRuntimeStore({
     db,
     clock: overrides.clock ?? (() => new Date()),
     processId,
   })
+  const runtime = overrides.wrapRuntimeStore?.(baseRuntime) ?? baseRuntime
   let gateway: RoomGateway | undefined
   let pool: KernelProcessPool | undefined
   let roomsServer: Awaited<ReturnType<typeof createRoomsServer>> | undefined
