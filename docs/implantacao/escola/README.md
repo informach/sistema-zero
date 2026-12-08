@@ -5848,8 +5848,13 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
     `creation-source:creations` e lê a linha de controle `FOR SHARE`, como os gravadores;
   - se a fotografia e a trava discordam, a fonte mudou no meio do pedido: 503 da pausa, com o
     `retry-after`.
-  Ele lê só a linha de controle, como a régua da V5 e da V6. Quando a V7a trouxer o leitor
-  versionado da ativação, a troca é nessa função.
+  Feito na junção com a V7a: em `canonical`, os dois acessos conferem o registro da ativação com a
+  mesma função da régua dos transportes (`assertCreationSourceActivation`, exportada do
+  `creation-source-gate.ts`): o V2 íntegro pelo leitor versionado, com o vínculo ao corte ativado,
+  e `after.mode`, `version` e `operationId` iguais aos da linha de controle; senão, conflito. Em
+  `legacy` e `frozen` nenhum registro é lido. Na fotografia, um conflito relê a linha de controle
+  uma vez, como a régua: igual, o conflito fica; mudou, vale o estado novo (`legacy` e `frozen` são
+  o V1; `canonical` confere de novo). Sem a linha, ou com ela inválida, a fotografia segue no V1.
 - **As travas (o que vale de fato; corrigido na revisão).** O Pensa toma `ai-usage` da conta de
   quem pede → a linha do projeto (`FOR UPDATE`, na carga) → `creation-quota` do perfil → a fonte
   (compartilhada) → o item (só no canônico, como a reserva nativa) → a linha da criação
@@ -5960,8 +5965,10 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
 
 #### Testes
 
-- Members: `pensa-canonical-game` (22, unidade, com a transação falsa: o leitor do modo nos dois
-  acessos, o 503 quando a fonte muda, o V1 e o canônico pela fonte, os endereços com o público (o
+- Members: `pensa-canonical-game` (24, unidade, com a transação falsa: o leitor do modo nos dois
+  acessos, o registro da ativação em `canonical` (o íntegro passa; o ausente, o adulterado, o de
+  outra ativação e o corte desativado recusam), a releitura da fotografia, o 503 quando a fonte
+  muda, o V1 e o canônico pela fonte, os endereços com o público (o
   adulto corrigido no V1), a trava do item, a autoridade, a revisão nova acima da viva, a limpeza
   sem destinos canônicos, a reserva e a publicação com as condições da troca, a conferência antes
   de publicar, a retirada, a cota e o contexto canônico filtrando o criador). Também passaram
@@ -5985,8 +5992,10 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
     canônico na limpeza do Pensa), e o leitor e o gravador nativos de verdade aceitam a linha
     restaurada (uma escrita selada por cima);
   - revisão: uma escrita nativa selada entre a reserva e a confirmação da restauração nunca se perde;
-  - revisão: a fonte que muda entre a carga e a trava dá a pausa; o registro canônico da criança
-    apagado ou de outro criador recusa a restauração, e o vivo passa pelo ramo principal;
+  - revisão: a fonte que muda entre a carga e a trava dá a pausa (desde a junção com a V7a, a
+    mudança é o freeze de verdade, uma transação só, enquanto a cópia espera a cota; a fixture só
+    tira a fonte de `canonical` pela desativação); o registro canônico da criança apagado ou de
+    outro criador recusa a restauração, e o vivo passa pelo ramo principal;
   - revisão: o adulto, com a cópia e a restauração com partes no V1 em `creations/adult/`, o
     prefixo do adulto no canônico e o namespace encerrado recusando o gravador.
 
@@ -5996,8 +6005,12 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
   de um mapeamento na importação da V4 (ver "Limites legados conhecidos").
 - O ciclo antigo de travas entre o Pensa (a cópia sem operação aberta) e a exclusão da criança
   segue até a correção na frente Família (ver "As travas").
-- O leitor do modo do Pensa lê só a linha de controle, como a régua da V6. Quando a V7a trocar o
-  leitor da fonte e a fixture de ativação, conferir esta função e as provas de banco do lote.
+- Resolvido na junção com a V7a: o leitor do modo do Pensa confere o registro da ativação, e as
+  provas de banco entram em `canonical` pela ativação de verdade da fixture (o freeze, o corte, o
+  selo e a ativação, com os pulos aceitos pela raiz da prévia). Como a fotografia da carga do
+  projeto também confere o registro, um registro da ativação adulterado agora recusa a carga, e
+  com ela a exclusão da criança e as purgas que carregam projetos do Pensa (o mesmo conflito da
+  régua dos transportes).
 - O Pensa grava num item importado com proveniência `history_import`. A prova da desativação conta
   isso como escrita nativa, como qualquer gravação do NativeFree depois da ativação.
 - A restauração canônica não confere o piso de formato nem a licença (paridade com o V1). Uma versão

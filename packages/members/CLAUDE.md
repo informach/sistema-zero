@@ -4773,8 +4773,9 @@ Preparação recomenda extensões oficiais; cursos e tutor ensinam a implementa�
 - **O jogo segue a fonte das criações (virada, lote V6b).** A carga, a cópia, as missões, as artes
   e o contexto da equipe leem o V1 em `legacy` e `frozen` e o canônico em `canonical`; a
   restauração grava no V1, recebe a pausa em `frozen` e usa `canonical-pensa-game-writer.ts` em
-  `canonical`. O modo sai de um leitor só (`readPensaCreationSourceMode`, a troca pelo leitor
-  versionado da V7a é ali). ⚠️ As travas do Pensa: `ai-usage` → projeto → `creation-quota` → fonte
+  `canonical`. O modo sai de um leitor só (`readPensaCreationSourceMode`; em `canonical` ele
+  confere o registro da ativação com `assertCreationSourceActivation`, a mesma função da régua dos
+  transportes). ⚠️ As travas do Pensa: `ai-usage` → projeto → `creation-quota` → fonte
   → item → linha; o lote não acrescentou `members-account` nem `learner-profile`. Há um ciclo
   antigo com a exclusão da criança (o projeto antes da cota no Pensa, a cota antes dos projetos na
   etapa do Pensa da exclusão, quando a conta de quem pede não está entre as travadas); a correção é

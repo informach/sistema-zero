@@ -960,7 +960,14 @@ test.skipIf(!enabled)(
       await f.savedGame(1)
       await setV1Game(f, [{ hash: H1, bytes: 4, rev: 1 }], fpA)
       const target = await checkpoint(f, '1')
-      // A cópia carrega o projeto em `legacy` e para na cota; a fonte vira antes da trava dela.
+      // A cópia da V4 e o registro canônico da criança, ainda em `legacy` (a ativação de verdade
+      // pula o sujeito, que já grava no canônico, e aceita o pulo pela raiz da prévia).
+      await importV1Game(f)
+      await insertCanonicalProfile(f)
+      // A cópia carrega o projeto em `legacy` e para na cota; a fonte muda antes da trava dela pelo
+      // caminho legal de uma transação só (o freeze, que não toma a cota): a fotografia diz
+      // `legacy` e a trava diz `frozen`. Desde a revisão da V7a, a fonte só sai de `canonical`
+      // pela desativação, então a prova não troca a fonte por fora.
       let release: () => void = () => {}
       const released = new Promise<void>((resolve) => {
         release = resolve
@@ -992,14 +999,12 @@ test.skipIf(!enabled)(
         },
       )
       await lockWaiters(f, 1, () => settled)
-      await withCreationSourceMode(f.conn, 'canonical', async () => {
-        release()
-        await blocker
-        expect(await copy).toBeInstanceOf(CreationSourceMigratingError)
-      })
+      await freeze(f)
+      release()
+      await blocker
+      expect(await copy).toBeInstanceOf(CreationSourceMigratingError)
 
-      await importV1Game(f)
-      await insertCanonicalProfile(f)
+      // Da pausa para `canonical`: o corte, o selo e a ativação de verdade desta pausa.
       await withCreationSourceMode(f.conn, 'canonical', async () => {
         await checkpoint(f, '1')
         const own = eq(canonicalLearnerProfiles.profileId, f.actor.profileId)

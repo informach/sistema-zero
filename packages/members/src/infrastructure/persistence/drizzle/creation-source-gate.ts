@@ -55,7 +55,7 @@ export async function assertCanonicalCreationSource(
   }
   const state = await readCreationSourceControl(tx, beforeSql, access)
   try {
-    await assertActivationOf(tx, beforeSql, state)
+    await assertCreationSourceActivation(tx, beforeSql, state)
   } catch (error) {
     if (access !== 'snapshot' || !(error instanceof CreationHistoryConflictError)) throw error
     const again = await readCreationSourceControl(tx, beforeSql, 'snapshot')
@@ -65,7 +65,7 @@ export async function assertCanonicalCreationSource(
       again.operationId === state.operationId
     )
       throw error
-    await assertActivationOf(tx, beforeSql, again)
+    await assertCreationSourceActivation(tx, beforeSql, again)
   }
 }
 
@@ -90,7 +90,16 @@ async function readCreationSourceControl(
   return state.data
 }
 
-async function assertActivationOf(
+/**
+ * A conferência do registro da ativação (lote V7a), a mesma da régua dos transportes. Fora de
+ * `canonical`, recusa pela semântica do V1 (`canonicalCreationSourceRefusal`) antes de ler o
+ * registro. Em `canonical`, o registro V2 íntegro pelo leitor versionado
+ * (`readVersionedCreationSourceOperation`, com o vínculo ao corte ativado) e o estado prometido
+ * (`after.mode`, `version` e `operationId`) igual ao da linha de controle; senão,
+ * `CreationHistoryConflictError`. Exportada para o Pensa (lote V6b), que lê o modo pela própria
+ * régua e confere o registro só em `canonical`.
+ */
+export async function assertCreationSourceActivation(
   tx: CreationHistoryTransaction,
   beforeSql: () => Promise<void>,
   state: CreationSourceState,

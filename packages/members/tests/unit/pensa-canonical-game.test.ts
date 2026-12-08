@@ -42,6 +42,7 @@ import {
   selectPensaCreation,
 } from '../../src/infrastructure/persistence/drizzle/pensa-creation-source'
 import { learningCreations } from '../../src/infrastructure/persistence/drizzle/schema'
+import { activationRecordFixture } from '../support/creation-source-activation-record-fixture'
 
 type Tx = Parameters<typeof reserveCanonicalPensaRestore>[0]
 type Answer = (text: string, params: unknown[]) => unknown[] | undefined
@@ -97,29 +98,59 @@ const hash = 'a'.repeat(64),
   otherHash = 'b'.repeat(64)
 
 describe('o modo da fonte no Pensa', () => {
-  test('a fotografia lê só a linha de controle, sem trava; sem a linha ou inválida, o V1', async () => {
-    for (const mode of ['legacy', 'frozen', 'canonical'] as const) {
-      const { tx, log } = fakeTx([control(mode)])
+  // Lote V7a: em canonical, o registro da ativação (V2) e o vínculo com o corte ativado.
+  const activation = activationRecordFixture(operation)
+  const activated = (
+    record: unknown[] | null = activation.row,
+    linked = true,
+  ): Array<[string, Answer | unknown[]]> => [
+    ['"creation_source_operations"', record ? [record] : []],
+    ['"creation_source_cuts"', [{ ok: linked }]],
+  ]
+  const noLock = (log: Array<{ text: string }>) => {
+    for (const entry of log) {
+      expect(entry.text).not.toContain('pg_advisory')
+      expect(entry.text).not.toContain('for share')
+    }
+  }
+
+  test('a fotografia: legacy e frozen leem só a linha de controle; canonical confere o registro da ativação; sem a linha ou inválida, o V1', async () => {
+    for (const mode of ['legacy', 'frozen'] as const) {
+      const { tx, log } = fakeTx([control(mode), ...activated()])
       expect(await readPensaCreationSourceMode(tx, 'snapshot')).toBe(mode)
       expect(log).toHaveLength(1)
       expect(log[0]?.text).toContain('"creation_source_controls"')
-      expect(log[0]?.text).not.toContain('pg_advisory')
-      expect(log[0]?.text).not.toContain('for share')
+      noLock(log)
     }
+    const { tx, log } = fakeTx([control('canonical'), ...activated()])
+    expect(await readPensaCreationSourceMode(tx, 'snapshot')).toBe('canonical')
+    expect(log.map((entry) => entry.text)).toHaveLength(3)
+    expect(log[0]?.text).toContain('"creation_source_controls"')
+    expect(log[1]?.text).toContain('"creation_source_operations"')
+    expect(log[2]?.text).toContain('"creation_source_cuts"')
+    noLock(log)
     expect(await readPensaCreationSourceMode(fakeTx().tx, 'snapshot')).toBe('legacy')
     const invalid = fakeTx([['"creation_source_controls"', [['canonical', 1, operation]]]])
     expect(await readPensaCreationSourceMode(invalid.tx, 'snapshot')).toBe('legacy')
   })
 
-  test('quem grava toma a trava compartilhada da fonte e lê a linha FOR SHARE', async () => {
-    const { tx, log } = fakeTx([control('canonical')])
+  test('quem grava toma a trava compartilhada da fonte, lê a linha FOR SHARE e, em canonical, o registro da ativação', async () => {
+    const { tx, log } = fakeTx([control('canonical'), ...activated()])
     expect(await readPensaCreationSourceMode(tx, 'share')).toBe('canonical')
-    expect(log).toHaveLength(2)
+    expect(log).toHaveLength(4)
     expect(log[0]?.text).toContain(
       "pg_advisory_xact_lock_shared(hashtextextended('creation-source:creations',0))",
     )
     expect(log[1]?.text).toContain('"creation_source_controls"')
     expect(log[1]?.text).toContain('for share')
+    expect(log[2]?.text).toContain('"creation_source_operations"')
+    expect(log[3]?.text).toContain('"creation_source_cuts"')
+    // Fora de canonical, nenhum registro é lido.
+    for (const mode of ['legacy', 'frozen'] as const) {
+      const blocked = fakeTx([control(mode), ...activated()])
+      expect(await readPensaCreationSourceMode(blocked.tx, 'share')).toBe(mode)
+      expect(blocked.log).toHaveLength(2)
+    }
     expect(await refusal(() => readPensaCreationSourceMode(fakeTx().tx, 'share'))).toBeInstanceOf(
       CreationHistoryUnavailableError,
     )
@@ -129,15 +160,86 @@ describe('o modo da fonte no Pensa', () => {
     )
   })
 
+  test('canonical sem um registro de ativação íntegro e igual à linha de controle recusa', async () => {
+    // O registro ausente, o registro adulterado, o de outra ativação e o corte que não está mais
+    // ativado: os dois acessos recusam (na fotografia, a releitura vê a mesma linha).
+    const forged = [...activation.row]
+    forged[6] = {}
+    const other = activationRecordFixture(randomUUID()).row
+    for (const answers of [
+      activated(null),
+      activated(forged),
+      activated(other),
+      activated(activation.row, false),
+    ])
+      for (const access of ['share', 'snapshot'] as const)
+        expect(
+          await refusal(() =>
+            readPensaCreationSourceMode(fakeTx([control('canonical'), ...answers]).tx, access),
+          ),
+        ).toBeInstanceOf(CreationHistoryConflictError)
+  })
+
+  test('na fotografia, o conflito relê a linha de controle uma vez: igual recusa, mudou vale o estado novo', async () => {
+    const second = randomUUID(),
+      secondActivation = activationRecordFixture(second)
+    /** A linha de controle muda na segunda leitura; o registro existe só para `withRecord`. */
+    function changing(after: unknown[] | null, withRecord?: string) {
+      let reads = 0
+      return fakeTx([
+        [
+          '"creation_source_controls"',
+          () => {
+            reads += 1
+            return reads === 1 ? [[...controlRows.canonical]] : after ? [after] : []
+          },
+        ],
+        [
+          '"creation_source_operations"',
+          (_text, params) =>
+            withRecord && params.includes(withRecord) ? [secondActivation.row] : [],
+        ],
+        ['"creation_source_cuts"', [{ ok: true }]],
+      ])
+    }
+    // Uma desativação cometeu entre a linha e o registro: vale a pausa (o V1).
+    const paused = changing(['frozen', 1, randomUUID()])
+    expect(await readPensaCreationSourceMode(paused.tx, 'snapshot')).toBe('frozen')
+    expect(
+      paused.log.filter((entry) => entry.text.includes('"creation_source_controls"')),
+    ).toHaveLength(2)
+    // A linha de controle sumiu na releitura: o V1, como sem a linha.
+    expect(await readPensaCreationSourceMode(changing(null).tx, 'snapshot')).toBe('legacy')
+    // Uma ativação nova, com o registro íntegro: canonical de novo, conferido.
+    const reactivated = changing(['canonical', 2, second], second)
+    expect(await readPensaCreationSourceMode(reactivated.tx, 'snapshot')).toBe('canonical')
+    // A mesma linha: o conflito fica.
+    expect(
+      await refusal(() =>
+        readPensaCreationSourceMode(changing([...controlRows.canonical]).tx, 'snapshot'),
+      ),
+    ).toBeInstanceOf(CreationHistoryConflictError)
+    // Quem grava não relê: o conflito sai direto.
+    expect(
+      await refusal(() =>
+        readPensaCreationSourceMode(changing(['frozen', 1, randomUUID()]).tx, 'share'),
+      ),
+    ).toBeInstanceOf(CreationHistoryConflictError)
+  })
+
   test('a fonte que mudou entre a carga e a trava dá o 503 da pausa', async () => {
-    expect(await lockPensaCreationSource(fakeTx([control('legacy')]).tx, 'legacy')).toBe('legacy')
+    expect(
+      await lockPensaCreationSource(fakeTx([control('legacy'), ...activated()]).tx, 'legacy'),
+    ).toBe('legacy')
     for (const [snapshot, locked] of [
       ['legacy', 'frozen'],
       ['frozen', 'canonical'],
       ['canonical', 'legacy'],
     ] as const)
       expect(
-        await refusal(() => lockPensaCreationSource(fakeTx([control(locked)]).tx, snapshot)),
+        await refusal(() =>
+          lockPensaCreationSource(fakeTx([control(locked), ...activated()]).tx, snapshot),
+        ),
       ).toBeInstanceOf(CreationSourceMigratingError)
   })
 })

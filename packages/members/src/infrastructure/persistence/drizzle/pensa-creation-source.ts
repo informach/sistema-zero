@@ -11,37 +11,76 @@ import { CreationSourceMigratingError } from '../../../domain/creations/creation
 import {
   CreationHistoryConflictError,
   CreationHistoryUnavailableError,
+  type CreationSourceState,
   CreationSourceStateSchema,
 } from '../../../domain/creations/creation-history'
 import type { CreationSourceMode } from '../../../domain/ports/creation-source-mode.port'
 import { canonicalPensaGameKey, canonicalPensaPartKey } from './canonical-pensa-game-writer'
+import type { CreationHistoryTransaction } from './creation-history-context'
+import { assertCreationSourceActivation } from './creation-source-gate'
 import type { Database } from './db'
 import { creationSourceControls, creations, learningCreations } from './schema'
-
-type Reader = Pick<Database, 'select' | 'execute'>
 
 /**
  * Virada, lote V6b: o ÚNICO leitor do modo da fonte das criações no Pensa.
  *
- * - `snapshot` (leituras: carregar o projeto, o contexto da equipe): só a linha de controle da
+ * - `snapshot` (leituras: carregar o projeto, o contexto da equipe): a linha de controle da
  *   fotografia, sem trava. Sem a linha, ou com ela inválida, fica o V1, como em
  *   `subjectCreationReadSelection` (o leitor de hoje não dependia dela).
  * - `share` (a cópia, a restauração, as missões e as artes): a mesma trava compartilhada e a mesma
  *   linha de controle `FOR SHARE` do gatilho 0219 e dos gravadores canônicos
  *   (`assertCanonicalCreationSource`). O freeze, a ativação e a volta esperam esta transação.
  *
- * Lê só a linha de controle, como a régua da V5 e da V6. Quando a V7a trouxer o leitor versionado
- * da ativação (`readVersionedCreationSourceOperation`, dentro de `readCreationSourceState`), a troca
- * é aqui, num lugar só.
+ * Em `canonical`, os dois acessos conferem o registro da ativação com a mesma função da régua dos
+ * transportes (`assertCreationSourceActivation`, lote V7a): o V2 íntegro pelo leitor versionado e o
+ * estado prometido igual ao da linha de controle; senão, `CreationHistoryConflictError`. Em
+ * `legacy` e `frozen` nada muda: nenhum registro é lido. Na fotografia, como na régua desde a
+ * revisão da V7a: um conflito relê a linha de controle uma vez; igual, o conflito fica; mudou, vale
+ * o estado novo (`legacy` e `frozen` são o V1; `canonical` confere de novo).
  */
 export async function readPensaCreationSourceMode(
-  tx: Reader,
+  tx: CreationHistoryTransaction,
   access: 'snapshot' | 'share',
 ): Promise<CreationSourceMode> {
-  if (access === 'share')
+  if (access === 'share') {
     await tx.execute(
       sql`select pg_advisory_xact_lock_shared(hashtextextended('creation-source:creations',0))`,
     )
+    const state = await readPensaSourceControl(tx, 'share')
+    if (state === 'missing') throw new CreationHistoryUnavailableError()
+    if (state === 'invalid') throw new CreationHistoryConflictError()
+    if (state.mode === 'canonical') await assertCreationSourceActivation(tx, noBudget, state)
+    return state.mode
+  }
+  const state = await readPensaSourceControl(tx, 'snapshot')
+  if (state === 'missing' || state === 'invalid') return 'legacy'
+  if (state.mode !== 'canonical') return state.mode
+  try {
+    await assertCreationSourceActivation(tx, noBudget, state)
+    return 'canonical'
+  } catch (error) {
+    if (!(error instanceof CreationHistoryConflictError)) throw error
+    const again = await readPensaSourceControl(tx, 'snapshot')
+    if (again === 'missing' || again === 'invalid') return 'legacy'
+    if (
+      again.mode === state.mode &&
+      again.version === state.version &&
+      again.operationId === state.operationId
+    )
+      throw error
+    if (again.mode !== 'canonical') return again.mode
+    await assertCreationSourceActivation(tx, noBudget, again)
+    return 'canonical'
+  }
+}
+
+const noBudget = async () => {}
+
+/** A linha de controle (o estado validado), ou por que ela não vale. */
+async function readPensaSourceControl(
+  tx: CreationHistoryTransaction,
+  access: 'snapshot' | 'share',
+): Promise<CreationSourceState | 'missing' | 'invalid'> {
   const query = tx
     .select({
       mode: creationSourceControls.mode,
@@ -52,11 +91,9 @@ export async function readPensaCreationSourceMode(
     .where(eq(creationSourceControls.id, 'creations'))
     .limit(1)
   const [row] = access === 'share' ? await query.for('share') : await query
-  const state = row ? CreationSourceStateSchema.safeParse(row) : null
-  if (access === 'snapshot') return state?.success ? state.data.mode : 'legacy'
-  if (!row) throw new CreationHistoryUnavailableError()
-  if (!state?.success) throw new CreationHistoryConflictError()
-  return state.data.mode
+  if (!row) return 'missing'
+  const state = CreationSourceStateSchema.safeParse(row)
+  return state.success ? state.data : 'invalid'
 }
 
 /**
@@ -65,7 +102,7 @@ export async function readPensaCreationSourceMode(
  * `retry-after`; o cliente repete o mesmo pedido.
  */
 export async function lockPensaCreationSource(
-  tx: Reader,
+  tx: CreationHistoryTransaction,
   snapshot: CreationSourceMode,
 ): Promise<CreationSourceMode> {
   const mode = await readPensaCreationSourceMode(tx, 'share')
