@@ -13,6 +13,8 @@ import {
 } from '@sistemazero/multiplayer-client/transport'
 import race2d from '../../../multiplayer-sim/tests/fixtures/2d-race.json'
 import type { MultiplayerActor } from '../../src/domain/actor'
+import { jtiHash } from '../../src/infrastructure/socket/socket-admission'
+import { rawHandshake, refusedHandshake } from '../helpers/raw-handshake'
 import { key, teamActor } from '../helpers/room-service'
 import {
   INTERNAL_TOKEN,
@@ -213,6 +215,14 @@ describe.skipIf(!enabled)('MP-20: o socket passa pela borda de verdade', () => {
     return row?.count ?? -1
   }
 
+  /** O `jti` do bilhete (a parte 1 é o JSON das claims em base64url). */
+  const jtiOf = (ticket: string) =>
+    (
+      JSON.parse(Buffer.from(ticket.split('.')[0] ?? '', 'base64url').toString('utf8')) as {
+        jti: string
+      }
+    ).jti
+
   test('um segundo socket não reutiliza o ticket de upgrade', async () => {
     const host = new GatewayPlayer(gatewayA.url)
     const room = await host.openRoom(harness)
@@ -223,6 +233,8 @@ describe.skipIf(!enabled)('MP-20: o socket passa pela borda de verdade', () => {
     first.onMessage(ROOM_SERVER_MESSAGES.room, (message: RoomInfoMessage) => {
       info = message
     })
+    // A reserva do Colyseus (uso único) recusa o segundo socket antes do `onAuth`; o `jti` do
+    // banco é a garantia por baixo dela, provada no teste seguinte.
     await expect(joinThroughGateway(gatewayA.url, admission, options)).rejects.toMatchObject({
       code: 'TICKET_INVALID',
     })
@@ -230,6 +242,53 @@ describe.skipIf(!enabled)('MP-20: o socket passa pela borda de verdade', () => {
     expect(await ticketUses(room.roomId)).toBe(1)
     await until(() => info !== null, 'a sala falou com o primeiro socket')
     await first.leave(true)
+  }, 60_000)
+
+  test('o jti já usado é recusado pelo processo dono, mesmo com a reserva de socket intacta', async () => {
+    // Revisão da 6.3, achado 2: o teste anterior para no Colyseus. Aqui a reserva de socket é
+    // nova e válida, e só o `jti` (já gravado no banco) separa a entrada da recusa. Sem o insert
+    // em `upgrade_ticket_uses` no `onAuth`, esta entrada passaria.
+    const host = new GatewayPlayer(gatewayA.url)
+    const room = await host.openRoom(harness)
+    const admission = await host.admission(room.roomId, room.generation)
+    const now = Date.now()
+    await harness.rig.db.sql`
+      insert into multiplayer.upgrade_ticket_uses
+        (jti_hash, room_id, generation, profile_id, process_id, consumed_at, expires_at)
+      values (${jtiHash(jtiOf(admission.upgradeTicket))}, ${room.roomId}, ${room.generation},
+        ${host.actor.subjectId}, ${harness.app.processId}, ${new Date(now)}, ${new Date(now + 15_000)})`
+    await expect(
+      joinThroughGateway(gatewayA.url, admission, { headers: { origin: ORIGIN } }),
+    ).rejects.toMatchObject({ code: 'TICKET_INVALID' })
+    expect(await ticketUses(room.roomId)).toBe(1)
+    // O lugar da pessoa no banco não foi tocado: continua reservado.
+    const [row] = await harness.rig.db.sql<{ status: string }[]>`
+      select status from multiplayer.room_participants
+      where room_id=${room.roomId} and profile_id=${host.actor.subjectId}`
+    expect(row?.status).toBe('reserved')
+  }, 60_000)
+
+  test('handshake sem Upgrade (ou com Upgrade estranho) e sem prova não queima a reserva da pessoa', async () => {
+    // Revisão da 6.3, achado 1: o Bun responde 101 só com o Sec-WebSocket-Key, e o Colyseus só
+    // chamava o beforeUpgrade com `Upgrade: websocket`. Quem soubesse processId, sala e sessionId
+    // queimava a reserva de socket da pessoa legítima.
+    const host = new GatewayPlayer(gatewayA.url)
+    const room = await host.openRoom(harness)
+    const admission = await host.admission(room.roomId, room.generation)
+    const { seat } = admission
+    if (!seat.processId) throw new Error('reserva sem processId')
+    const port = Number(new URL(harness.endpoint).port)
+    const path = `/${seat.processId}/${seat.roomId}?sessionId=${seat.sessionId}`
+    for (const upgrade of [[], ['connection: Upgrade', 'upgrade: foo']])
+      expect(refusedHandshake(await rawHandshake(port, path, upgrade))).toBe(true)
+    expect(refusedHandshake(await rawHandshake(port, '/', []))).toBe(true)
+    expect(await ticketUses(room.roomId)).toBe(0)
+    // A reserva continua valendo pela borda.
+    const joined = await joinThroughGateway(gatewayA.url, admission, {
+      headers: { origin: ORIGIN },
+    })
+    expect(await ticketUses(room.roomId)).toBe(1)
+    await joined.leave(true)
   }, 60_000)
 
   test('sem a prova da borda não há ingresso direto no processo dono', async () => {
@@ -283,6 +342,11 @@ describe.skipIf(!enabled)('MP-20: o socket passa pela borda de verdade', () => {
       info = message
     })
     await until(() => info !== null, 'a sala falou pela réplica B')
+    // O mesmo bilhete, de volta pela réplica A: recusado.
+    await expect(
+      joinThroughGateway(gatewayA.url, admission, { headers: { origin: ORIGIN } }),
+    ).rejects.toMatchObject({ code: 'TICKET_INVALID' })
+    expect(await ticketUses(room.roomId)).toBe(1)
     await joined.leave(true)
   }, 60_000)
 

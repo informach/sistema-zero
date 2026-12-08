@@ -1,7 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { BunWebSockets } from '@colyseus/bun-websockets'
 import { createEndpoint, createRouter, matchMaker, Server } from '@colyseus/core'
-import { MULTIPLAYER_LIMITS_V1 as limits } from '@sistemazero/core/multiplayer'
 import { AUTHORITATIVE_ROOM_NAME } from '@sistemazero/multiplayer-client/room-protocol'
 import { z } from 'zod'
 import type { RoomRuntimeStore } from '../../application/rooms/room-runtime.store'
@@ -10,6 +8,7 @@ import { RoomRefusal } from '../../domain/room-refusal'
 import type { SocketAdmission } from '../socket/socket-admission'
 import { createAuthoritativeRoomClass } from './authoritative-room'
 import type { RoomRuntime, RoomRuntimeFactory } from './room-runtime-factory'
+import { createRoomsTransport } from './rooms-transport'
 
 const ConnectInputSchema = z.strictObject({
   roomId: z.uuid(),
@@ -150,22 +149,9 @@ export async function createRoomsServer(deps: {
   for (const name of Object.keys(matchMaker.controller.DEFAULT_CORS_HEADERS))
     Reflect.deleteProperty(matchMaker.controller.DEFAULT_CORS_HEADERS, name)
   matchMaker.controller.getCorsHeaders = () => ({})
-  const transport = new BunWebSockets({
-    maxPayloadLength: limits.maxControlEnvelopeBytes,
-    // Sem a prova da borda para ESTE caminho e ESTE sessionId não há handshake (nem o "ping" do
-    // Colyseus). A sala ainda confere a geração, a reserva e consome o `jti` (onAuth).
-    beforeUpgrade: (request, context) => {
-      const claims = deps.admission.verify(context.headers)
-      const url = new URL(request.url)
-      if (
-        !claims ||
-        claims.node !== matchMaker.processId ||
-        url.pathname !== `/${claims.node}/${claims.room}` ||
-        url.searchParams.get('sessionId') !== claims.sid
-      )
-        return new Response(null, { status: 401 })
-      return undefined
-    },
+  const transport = createRoomsTransport({
+    admission: deps.admission,
+    processId: () => matchMaker.processId,
   })
   const server = new Server({ transport, greet: false, gracefullyShutdown: false })
   const forward = (path: string, method: 'GET' | 'POST') =>

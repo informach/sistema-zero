@@ -10,6 +10,7 @@ import { dbTest } from '../helpers/db-test'
 import { createMultiplayerRig, type MultiplayerRig } from '../helpers/rig'
 import { key, refusalCode, teamActor } from '../helpers/room-service'
 import { ManifestPublications, manifestFor } from '../helpers/rooms-app'
+import { sqlRejection } from '../helpers/sql-error'
 
 /**
  * MP-20: o `jti` do bilhete de upgrade vale UMA vez, gravado pelo processo dono na mesma transação
@@ -121,6 +122,42 @@ dbTest(
       ),
     ).toBe('STALE_GENERATION')
     expect(await uses(rig, created.roomId)).toBe(0)
+  },
+  30_000,
+)
+
+dbTest(
+  'o gatilho do banco recusa o uso gravado por outro processo, por outra geração ou em sala fechada',
+  async () => {
+    // Revisão da 6.3, achado 2: a recusa acima é da aplicação (STALE_GENERATION). Aqui o insert vai
+    // direto ao banco, sem a aplicação no meio, e quem recusa é o gatilho `guard_upgrade_ticket`.
+    const { rig, created, processId, store, host } = await openedRoomWithTwoSeats()
+    const insert = (overrides: { processId?: string; generation?: number }) => {
+      const now = Date.now()
+      return rig.db.sql`
+        insert into multiplayer.upgrade_ticket_uses
+          (jti_hash, room_id, generation, profile_id, process_id, consumed_at, expires_at)
+        values (${jtiHash(randomUUID())}, ${created.roomId}, ${overrides.generation ?? created.generation},
+          ${host.subjectId}, ${overrides.processId ?? processId}, ${new Date(now)},
+          ${new Date(now + 15_000)})`
+    }
+    expect(await sqlRejection(insert({ processId: randomUUID() }))).toEqual({
+      code: '23514',
+      constraint: 'room_upgrade_process_fence',
+    })
+    expect(await sqlRejection(insert({ generation: created.generation + 1 }))).toEqual({
+      code: '23514',
+      constraint: 'room_write_generation_fence',
+    })
+    // O dono, na geração certa, grava; depois de a sala fechar, nem ele.
+    await insert({})
+    expect(await uses(rig, created.roomId)).toBe(1)
+    expect(await store(processId).close(created.roomId, created.generation, 'teste')).toBe(true)
+    expect(await sqlRejection(insert({}))).toEqual({
+      code: '23514',
+      constraint: 'room_write_closed',
+    })
+    expect(await uses(rig, created.roomId)).toBe(1)
   },
   30_000,
 )
