@@ -11,19 +11,31 @@
   `DrizzleCreationSourceModeReader` e `assertCanonicalCreationSource`. ⚠️ Leitor novo da fonte em
   `canonical` usa este, nunca a linha de controle sozinha (a dica adiantada é a exceção).
 - **Ativar e desativar:** `creation-source-activation.repository.ts` (CAS sob a trava exclusiva;
-  a prova no registro V2; a desativação compara com a linha de base das linhas nativas). Serviço
-  do corte: `seal`, `activate`, `deactivate`. CLI: `seal` (SELAR), `activate` (ATIVAR),
-  `deactivate` (DESATIVAR).
+  a prova no registro V2; a linha de base nativa por sujeito na coluna `native_baseline`, que o
+  leitor V2 não lê; a desativação compara sujeito a sujeito, sem o sujeito fechado). Serviço do
+  corte: `seal`, `activate`, `deactivate`. CLI: `seal` (SELAR), `activate` (ATIVAR, e
+  `--aceitar-pulados ACEITAR-PULADOS` só na staging), `deactivate` (DESATIVAR). O CLI roda no
+  processo, pelo serviço (não há rota de admin). ⚠️ Sair de `canonical` só pela desativação: a
+  0308 recusa o UPDATE direto da linha de controle.
+- ⚠️ **Pulados ativos com histórico:** a ativação recusa (`active_skipped_subjects`) sem a raiz
+  aceita da prévia. Em produção, resolver cada um antes; nunca aceitar.
+- **Trabalhador dos bytes:** a rota privada `creation-source-cut-objects.routes.ts` está montada
+  (token interno e member-shell; fora do gateway). O operador roda
+  `scripts/criacoes/copiar-bytes.ts` (raiz), que leva a entrada do member-shell
+  (`creation-history-copy-run.ts`) ao community-kids pelo `railway ssh`.
 - **Selo:** só sujeito pulado pode ficar pendente; o livro `creation_source_cut_skips` guarda o
   motivo (`creation-source-cut-skips.ts`; a régua em `creation-history-import-skips.ts`).
 - **Renovação do vínculo:** `creation_subject_binding_renewals`; o vínculo efetivo é a renovação
   mais nova (`effectiveCreationBindingSql` em `learning-creation-context.ts`). ⚠️ Leitor novo do
   vínculo revisado usa o vínculo efetivo.
 - **Suporte no grafo canônico do Pinta:** `support: true` só nas leituras
-  (`support-pinta-causal.reader.ts`, `SupportPintaReadScope`); escrita com a marca recusa.
-- ⚠️ **Testes de banco em `canonical`:** `tests/support/creation-source-mode-fixture.ts` faz uma
-  ativação de verdade (`prepareCreationSourceActivation`, logo depois de abrir o banco, antes da
-  semente V1 de sujeito ativo). Operação `canonical` falsa não passa mais (o leitor V2 e a 0308).
+  (`support-pinta-causal.reader.ts`, `SupportPintaReadScope`); escrita com a marca recusa; o
+  perfil da escola e o sujeito cercado ou excluído recusam.
+- ⚠️ **Testes de banco em `canonical`:** `tests/support/creation-source-mode-fixture.ts` entra
+  pela ativação de verdade (`enterCanonicalCreationSource`) e sai pela desativação, o abort e a
+  volta (`leaveCanonicalCreationSource`). Depois de escrita nativa a fonte fica em `canonical`:
+  a prova que semeia V1 depois disso usa outro banco. O selo recusa V1 de sujeito ativo sem
+  importação: semeie esse V1 depois da virada, ou importe-o antes.
 - **A ancoragem do lote V3** conta só os cortes do freeze atual.
 - **Pensa:** fica no V1 até a frente V6b (o canônico com a restauração); a V7b exige a V6b.
 
@@ -71,8 +83,8 @@
   (`native-free-creations.composition.ts`), rotas `/members/internal/free-creations/{learner,adult}/*`
   e `.../pinta/*`, com a régua em `onBeforeHandle` para todo sujeito.
 - ⚠️ **Testes de banco em `canonical`:** desde o lote V7a, a fixture
-  `tests/support/creation-source-mode-fixture.ts` (`useCreationSourceMode`) aponta para uma ativação
-  de verdade, só no banco descartável. A semente V1 grava com `legacy` (o gatilho 0219).
+  `tests/support/creation-source-mode-fixture.ts` faz a ativação e a volta de verdade (ver o lote
+  V7a acima). A semente V1 grava com `legacy` (o gatilho 0219).
 - **Rascunho da aula importado:** resolvido pela segunda revisão do V4. A importação registra os
   objetos em `learning_lesson_creation_objects` (`history_import`), e apagar ou substituir pelo
   caminho canônico passa a retirar o objeto anterior.
@@ -90,7 +102,7 @@
   os pulados, a ativação e a desativação).
   Repositório `creation-history-import.repository.ts`, conversão pura
   `creation-history-import-conversion.ts`, domínio `domain/creations/creation-history-import.ts`.
-  Rota privada (não montada) `interfaces/http/routes/creation-source-cut-objects.routes.ts`. CLI
+  Rota privada (montada desde o lote V7a, fora do gateway) `interfaces/http/routes/creation-source-cut-objects.routes.ts`. CLI
   `scripts/criacoes-corte.ts` (precopy, freeze, capture, classify, import; `scripts/lib/criacoes-corte-steps.ts`).
 - **Proveniência.** `provenance` (`native_intent` padrão, `history_import`) e `import_admission_id`
   nas seis tabelas canônicas espelho (`canonicalCreationProvenanceFields` em `schema.ts`). As

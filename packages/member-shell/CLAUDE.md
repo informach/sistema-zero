@@ -46,8 +46,12 @@
   o R2 recusa com 412). Destino igual: só mede; diferente (uma chave reaproveitada com a cópia da
   linha antiga): conta em `conflicts` e não mede. O Members pula o sujeito cercado ou apagado no
   claim e na medida.
-- **Transporte privado.** A rota fica fora do gateway público (token interno). Nada vivo chama o
-  módulo: a V7 liga o trabalhador na rede privada para o ensaio na staging.
+- **Transporte privado.** A rota fica fora do gateway público (token interno). Nenhuma rota viva
+  chama o módulo. Desde o lote V7a, `server/creation-history-copy-run.ts` é a entrada de UMA passada:
+  o operador a roda pelo `railway ssh` no community-kids (ou no community), que tem o R2 das
+  criações (`scripts/criacoes/copiar-bytes.ts`, na raiz; o empacotamento usa `conditions: ['react-server']`).
+  Ela confere o ambiente, o serviço e o R2, aceita só o endereço `*.railway.internal` do Members e
+  devolve contagens. Teste: `tests/creation-history-copy-run.test.ts`.
 - **Teste:** `tests/creation-history-import-files.test.ts` (R2 e transporte falsos). Detalhes:
   `docs/implantacao/escola/README.md`, "Virada, lote V4: motor de importação (escuro)".
 
