@@ -30,7 +30,7 @@ const ORIGIN = 'https://cena-viva-exportada.test'
 let projects: Record<Palco, Project>
 
 // O PWA não tem servidor de verdade nesta origem; interceptamos todos os arquivos public/.
-test.use({ serviceWorkers: 'block' })
+test.use({ serviceWorkers: 'block', trace: 'retain-on-failure' })
 test.beforeAll(() => {
   projects = JSON.parse(
     execFileSync(
@@ -40,6 +40,16 @@ test.beforeAll(() => {
     ),
   ) as Record<Palco, Project>
 })
+
+/** Mantém a origem e linha/coluna do stack sem despejar o script inteiro em base64 no CI. */
+function compactDiagnosticUrls(text: string): string {
+  return text.replace(/data:[^,\s]*;base64,([a-z\d+/=]{120,})/gi, (url, payload: string) =>
+    url.replace(
+      payload,
+      `${payload.slice(0, 24)}…[${payload.length} caracteres]…${payload.slice(-16)}`,
+    ),
+  )
+}
 
 async function state(surface: Surface): Promise<CenaState> {
   return surface
@@ -234,11 +244,74 @@ for (const palco of ['2d', '3d'] as const) {
     page,
   }) => {
     test.setTimeout(120_000)
-    const errors: string[] = []
-    page.on('pageerror', (error) => errors.push(error.message))
+    let phase = 'preparação'
+    const errors: {
+      phase: string
+      pageUrl: string
+      message: string
+      stack: string | undefined
+    }[] = []
+    const diagnosticContext = () => ({ phase, pageUrl: compactDiagnosticUrls(page.url()) })
+    page.on('pageerror', (error) => {
+      const entry = {
+        ...diagnosticContext(),
+        message: compactDiagnosticUrls(error.message),
+        stack: error.stack === undefined ? undefined : compactDiagnosticUrls(error.stack),
+      }
+      errors.push(entry)
+      // O log sobrevive mesmo quando a tentativa seguinte passa e o CI não envia artefatos.
+      console.error('[Cena Viva pageerror]', JSON.stringify(entry))
+    })
+    page.on('requestfailed', (request) => {
+      if (request.resourceType() !== 'script') return
+      console.error(
+        '[Cena Viva requestfailed]',
+        JSON.stringify({
+          ...diagnosticContext(),
+          resourceUrl: compactDiagnosticUrls(request.url()),
+          failure: request.failure()?.errorText,
+        }),
+      )
+    })
+    page.on('console', (message) => {
+      if (message.type() !== 'error') return
+      const location = message.location()
+      console.error(
+        '[Cena Viva console.error]',
+        JSON.stringify({
+          ...diagnosticContext(),
+          message: compactDiagnosticUrls(message.text()),
+          location: { ...location, url: compactDiagnosticUrls(location.url) },
+        }),
+      )
+    })
+    // Rede e console são contexto; a exigência continua sendo nenhum pageerror, sem limpar a lista.
+    const expectCleanRuntime = () => expect(errors, `Erros acumulados até ${phase}`).toEqual([])
+    await page.addInitScript(() => {
+      // Só observação. Capturamos o console nativo antes do interceptor, sem enviar ao jogo.
+      const report = console.error.bind(console)
+      const compactUrl = (value: string) =>
+        value.replace(/data:([^,\s]*);base64,[a-z\d+/=]+/gi, 'data:$1;base64,[abreviado]')
+      window.addEventListener('error', (event) => {
+        if (!(event instanceof ErrorEvent)) return
+        report(
+          '[Cena Viva frame error]',
+          JSON.stringify({
+            frameUrl: compactUrl(location.href),
+            filename: compactUrl(event.filename),
+            line: event.lineno,
+            column: event.colno,
+            readyState: document.readyState,
+            runtime: typeof (window as unknown as { SZCenaViva?: unknown }).SZCenaViva,
+          }),
+        )
+      })
+    })
     await page.setViewportSize({ width: 1440, height: 1000 })
+    phase = 'importação inicial'
     await importProject(page, projects[palco])
     await expect(page.locator('.blocklyMainBackground').first()).toBeVisible()
+    expectCleanRuntime()
     const id = decodeURIComponent(new URL(page.url()).pathname.split('/').at(-1)!)
     // Editar pela Ponte atravessa Monaco, parser, codec e as duas partições duráveis.
     // O destinatário de lua passa a esperar coração; sol continua sendo outro sinal.
@@ -253,10 +326,13 @@ for (const palco of ['2d', '3d'] as const) {
     const signalLineIndex = signalLines[0]!
     const signalLine = sourceLines[signalLineIndex]!
     const signalEnd = signalLine.indexOf('"lua"') + 1 + 'lua'.length
+    phase = 'abertura da Ponte'
     await page.getByRole('button', { name: 'Ponte', exact: true }).click()
     await page.getByRole('button', { name: 'Programa · script.js', exact: true }).first().click()
     const editor = page.locator('.monaco-editor').first()
     await expect(editor).toBeVisible()
+    expectCleanRuntime()
+    phase = 'edição e salvamento na Ponte'
     const input = editor.locator('textarea.inputarea')
     await input.focus()
     // A Ponte carrega o editor básico, sem a busca do Pro. Vamos do fim à linha curta do sinal
@@ -291,6 +367,8 @@ for (const palco of ['2d', '3d'] as const) {
         return saved?.files?.['script.js']?.replace(/\r\n/g, '\n')
       })
       .toBe(editedSource.replace(/\r\n/g, '\n'))
+    expectCleanRuntime()
+    phase = 'retorno aos blocos'
     await page.getByRole('button', { name: 'Blocos', exact: true }).click()
     await expect(page.locator('.blocklyMainBackground').first()).toBeVisible()
     await expect
@@ -298,6 +376,8 @@ for (const palco of ['2d', '3d'] as const) {
       .toContain('"SINAL":"coracao"')
     const saved = await readProjectStorageRecord(page, projectBlocksKey(id))
     expect(JSON.stringify(saved)).toContain('coracao')
+    expectCleanRuntime()
+    phase = 'reabertura do projeto'
     await page.reload()
     await expect(page.locator('.blocklyMainBackground').first()).toBeVisible()
     expect(await readProjectStorageRecord(page, projectBlocksKey(id))).toEqual(saved)
@@ -310,21 +390,35 @@ for (const palco of ['2d', '3d'] as const) {
     expect(pictures).toEqual(
       expect.arrayContaining([CENA_SIGNAL_ICONS.coracao, CENA_STAR_COUNTS[2]]),
     )
+    expectCleanRuntime()
+    phase = 'abertura da prévia reaberta'
     const preview = await showPreview(page)
     await expectStage(page, preview, palco)
+    expectCleanRuntime()
+    phase = 'interação com a prévia'
     await exerciseStage(preview, palco)
+    expectCleanRuntime()
+    phase = 'download do projeto editado'
     const downloaded = await nativeDownload(page)
     expect(downloaded.files['script.js']).toContain('coracao')
     expect(JSON.stringify(downloaded.blocksState)).toContain('sz_cv_repetir_ate')
+    expectCleanRuntime()
     // A importação do arquivo baixado recebe outra identidade e conserva o programa editado.
+    phase = 'reimportação do projeto baixado'
     await importProject(page, downloaded)
     expect(new URL(page.url()).pathname.split('/').at(-1)).not.toBe(id)
+    expectCleanRuntime()
+    phase = 'abertura da prévia reimportada'
     await expectStage(page, await showPreview(page), palco)
+    expectCleanRuntime()
     // Fora do editor: os mesmos arquivos minificados que entram no ZIP de publicação.
+    phase = 'abertura da exportação'
     await openExport(page, downloaded)
     await expect(page.locator('iframe')).toHaveCount(0)
     await expectStage(page, page, palco)
+    expectCleanRuntime()
+    phase = 'interação com a exportação'
     await exerciseStage(page, palco)
-    expect(errors).toEqual([])
+    expectCleanRuntime()
   })
 }
