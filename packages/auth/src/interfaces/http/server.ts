@@ -77,6 +77,7 @@ import type { SchoolAccessService } from '../../application/school-access/school
 import type { SessionStepUpService } from '../../application/session/session-step-up.service'
 import type { StaffOperationsService } from '../../application/staff/staff-operations.service'
 import type { StudyAccessService } from '../../application/study-access/study-access.service'
+import type { SupportChildViewService } from '../../application/support-child-view/support-child-view.service'
 import type { FamilyDirectoryReader } from '../../domain/ports/family-directory.port'
 import type { ProfileRepository } from '../../domain/ports/profile-repository.port'
 import type { TokenIssuer } from '../../domain/ports/token-issuer.port'
@@ -149,6 +150,7 @@ import { staffConversationAuthorityRoutes } from './routes/staff-conversation-au
 import { staffLearningPreviewRoutes } from './routes/staff-learning-preview.routes'
 import { staffRecipientDirectoryRoutes } from './routes/staff-recipient-directory.routes'
 import { studyAccessRoutes } from './routes/study-access.routes'
+import { supportChildViewRoutes } from './routes/support-child-view.routes'
 import { teamOperationAuthorityRoutes } from './routes/team-operation-authority.routes'
 
 export interface HttpDeps {
@@ -266,6 +268,8 @@ export interface HttpDeps {
   createImpersonationToken: CreateImpersonationTokenService
   exchangeImpersonationToken: ExchangeImpersonationTokenService
   changeImpersonationMode: ChangeImpersonationModeService
+  /** Suporte na área da criança (`/auth/support/*`), com a autorização `support_access`. */
+  supportChildView?: SupportChildViewService
   /** Confirmação de identidade da sessão regular própria (`/auth/session/step-up*`). */
   sessionStepUp?: SessionStepUpService
   /** Report dos pais (S2S members): identidade mínima em lote (users/emails + profiles/batch). */
@@ -780,6 +784,16 @@ export function createServer(deps: HttpDeps) {
         exchange: deps.exchangeImpersonationToken,
         changeMode: deps.changeImpersonationMode,
       }),
+    )
+    .use(
+      deps.supportChildView
+        ? supportChildViewRoutes({
+            service: deps.supportChildView,
+            internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+            trustProxy: deps.env.TRUST_PROXY,
+            trustedProxyHops: deps.env.TRUSTED_PROXY_HOPS,
+          })
+        : new Elysia(),
     )
     .use(
       deps.sessionStepUp

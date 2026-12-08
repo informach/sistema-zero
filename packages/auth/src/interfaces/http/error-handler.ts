@@ -55,6 +55,7 @@ const DOMAIN_STATUS: Record<string, number> = {
   ACCOUNT_DELETION_IN_PROGRESS: 409,
   // Impersonação (admin "entra como" um usuário na community).
   IMPERSONATION_FORBIDDEN: 403,
+  SUPPORT_CHILD_VIEW_NOT_ALLOWED: 403,
   TARGET_NOT_IMPERSONABLE: 409,
   INVALID_IMPERSONATION_TOKEN: 401,
   // Perfis (estilo Netflix).

@@ -40,7 +40,9 @@ export function createJoseTokenIssuer(opts: JoseTokenIssuerOptions): TokenIssuer
   return {
     async issueAccessToken(user: UserAggregate, opts?: IssueAccessTokenOptions) {
       const nowSeconds = Math.floor(Date.now() / 1000)
-      const student = opts?.kids?.kind === 'student'
+      // O suporte na área da criança leva o token da criança: sem e-mail, nome nem telefone do
+      // responsável (a régua do aluno).
+      const student = opts?.kids?.kind === 'student' || opts?.kids?.kind === 'support'
       const claims: Record<string, unknown> = {
         // A equipe conserva o papel também como aluno (cria e testa os jogos pelos perfis
         // antes das crianças clientes); o Gateway segue barrando admin/financeiro/área dos
@@ -74,7 +76,11 @@ export function createJoseTokenIssuer(opts: JoseTokenIssuerOptions): TokenIssuer
       if (opts?.kids) {
         // E5: a sessão do crachá da escola não tem conta e sai só pelo emissor próprio.
         if (opts.kids.kind === 'school') throw new Error('A sessão da escola tem emissor próprio')
-        if (opts.act || (opts.kids.kind === 'student') !== Boolean(opts.profile))
+        // Suporte na área da criança: sempre com o perfil e com o ator do suporte em modo leitura.
+        if (opts.kids.kind === 'support') {
+          if (!opts.profile || !opts.act || opts.act.mode === 'write')
+            throw new Error('Suporte na área da criança exige o perfil e o ator em leitura')
+        } else if (opts.act || (opts.kids.kind === 'student') !== Boolean(opts.profile))
           throw new Error('Contexto Kids incompatível com o perfil')
         claims.kids = opts.kids
       }
@@ -221,7 +227,14 @@ function toClaims(payload: JWTPayload): AccessTokenClaims | null {
   const inst = parseInstitutionLinkClaims(payload.inst)
   // Fora do formato some (o gateway deduz o app pelo contexto); nunca derruba o token.
   const app = parseSessionApp(payload.app)
-  if (kids && ((kids.kind === 'student') !== Boolean(pfl) || payload.act)) return null
+  // Suporte na área da criança: sempre perfil + ator do suporte em leitura (o inverso do aluno).
+  if (kids?.kind === 'support') {
+    const act =
+      payload.act && typeof payload.act === 'object'
+        ? (payload.act as Record<string, unknown>)
+        : null
+    if (!pfl || !act || act.mode === 'write') return null
+  } else if (kids && ((kids.kind === 'student') !== Boolean(pfl) || payload.act)) return null
   // E5: a sessão do crachá da escola não tem conta: nunca `pfl`, `act` nem `inst`, e o `sub` é o
   // perfil (um uuid).
   if (
@@ -233,7 +246,7 @@ function toClaims(payload: JWTPayload): AccessTokenClaims | null {
     return null
   // O aluno (da família ou da escola) não traz a identidade do responsável (ver `issueAccessToken`):
   // os campos ficam vazios aqui e ninguém no Auth os lê numa sessão de aluno.
-  const student = kids?.kind === 'student' || kids?.kind === 'school'
+  const student = kids?.kind === 'student' || kids?.kind === 'school' || kids?.kind === 'support'
   if (!sub || !role || !status || (!student && (!email || !firstName || !lastName))) return null
 
   return {

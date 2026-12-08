@@ -105,6 +105,7 @@ import { SchoolAccessService } from './application/school-access/school-access.s
 import { SessionStepUpService } from './application/session/session-step-up.service'
 import { StaffOperationsService } from './application/staff/staff-operations.service'
 import { StudyAccessService } from './application/study-access/study-access.service'
+import { SupportChildViewService } from './application/support-child-view/support-child-view.service'
 import { AuthTokenService } from './application/tokens/auth-token.service'
 import type { Env } from './infrastructure/config/env'
 import { createAdultRemovalPeerHttpGateway } from './infrastructure/gateways/adult-removal-peer-http.gateway'
@@ -190,6 +191,7 @@ import { DrizzleStaffConversationAuthorityRepository } from './infrastructure/pe
 import { DrizzleStaffLearningPreviewRepository } from './infrastructure/persistence/drizzle/staff-learning-preview.repository'
 import { DrizzleStaffRecipientDirectoryRepository } from './infrastructure/persistence/drizzle/staff-recipient-directory.repository'
 import { DrizzleStudyAccessRepository } from './infrastructure/persistence/drizzle/study-access.repository'
+import { DrizzleSupportChildViewRepository } from './infrastructure/persistence/drizzle/support-child-view.repository'
 import { DrizzleTeamOperationAuthorityRepository } from './infrastructure/persistence/drizzle/team-operation-authority.repository'
 import { DrizzleUserRepository } from './infrastructure/persistence/drizzle/user.repository'
 import { createBunPasswordHasher } from './infrastructure/security/bun-password-hasher'
@@ -283,6 +285,15 @@ export async function createApplication(env: Env): Promise<Application> {
       : createNullMessagingClient(logger)
 
   const signing = await loadSigningMaterial(env, logger)
+  // Suporte na área da criança: guarda + autorização `support_access`, conferidas a cada pedido.
+  const supportChildView = new DrizzleSupportChildViewRepository(
+    db,
+    new DrizzleConsentRepository(
+      db,
+      () => new Date(),
+      () => crypto.randomUUID(),
+    ),
+  )
   const tokenIssuer = createJoseTokenIssuer({
     validateDesktopSession: (claims) =>
       claims.desktop
@@ -291,15 +302,23 @@ export async function createApplication(env: Env): Promise<Application> {
     validateKidsSession: (claims) =>
       !claims.kids
         ? Promise.resolve(false)
-        : claims.kids.kind === 'school'
-          ? // E5: a sessão do crachá da escola tem leitor próprio (tablet, crachá e perfil de agora).
-            schoolAccessRepository.validateSession(claims.kids, claims.sub, new Date())
-          : studyAccessRepository.validateSession(
+        : claims.kids.kind === 'support'
+          ? supportChildView.validateSession(
               claims.kids,
-              claims.pfl?.accountId ?? claims.sub,
-              claims.pfl ? claims.sub : null,
+              claims.pfl?.accountId ?? '',
+              claims.sub,
+              claims.act?.sub,
               new Date(),
-            ),
+            )
+          : claims.kids.kind === 'school'
+            ? // E5: a sessão do crachá da escola tem leitor próprio (tablet, crachá e perfil de agora).
+              schoolAccessRepository.validateSession(claims.kids, claims.sub, new Date())
+            : studyAccessRepository.validateSession(
+                claims.kids,
+                claims.pfl?.accountId ?? claims.sub,
+                claims.pfl ? claims.sub : null,
+                new Date(),
+              ),
     signing,
     issuer: env.JWT_ISSUER,
     audience: env.JWT_AUDIENCE,
@@ -354,6 +373,7 @@ export async function createApplication(env: Env): Promise<Application> {
     impersonationSessions,
     logger,
     studyAccessRepository,
+    supportChildView,
   )
   const logout = new LogoutService(refreshTokens)
   const getMe = new GetMeService(users)
@@ -651,6 +671,15 @@ export async function createApplication(env: Env): Promise<Application> {
     impersonationSessions,
     refreshTokens,
   )
+  const supportChildViewService = new SupportChildViewService({
+    authority: supportChildView,
+    users,
+    profiles: profilesRepo,
+    impersonationSessions,
+    refreshTokens,
+    authTokens,
+    logger,
+  })
   const exitProfileSession = new ExitProfileSessionService(
     users,
     hasher,
@@ -900,6 +929,7 @@ export async function createApplication(env: Env): Promise<Application> {
     createImpersonationToken,
     exchangeImpersonationToken,
     changeImpersonationMode,
+    supportChildView: supportChildViewService,
     sessionStepUp,
     // Report dos pais (S2S members): identidade mínima em lote.
     users,

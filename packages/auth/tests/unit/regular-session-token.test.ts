@@ -80,3 +80,36 @@ test('verificador rejeita SID malformado e SID regular misturado com outros cont
     expect(await f.issuer.verifyAccessToken(signed)).toBeNull()
   }
 })
+
+test('suporte na área da criança: token da criança com o ator em leitura, nunca em escrita nem sem perfil', async () => {
+  const f = fixture(),
+    actorId = randomUUID(),
+    profileId = randomUUID(),
+    sessionId = randomUUID(),
+    issued = await f.tokens.issueForUser(f.user, {
+      kids: { kind: 'support', sessionId },
+      profile: { profileId, claim: { accountId: f.user.id, name: 'Bia', nickname: 'Bia' } },
+      impersonation: { actorId, act: { sub: actorId, mode: 'readonly' } },
+    }),
+    claims = decodeJwt(issued.accessToken)
+  expect(claims.kids).toEqual({ kind: 'support', sessionId })
+  expect(claims.sub).toBe(profileId)
+  expect(claims.act).toMatchObject({ sub: actorId, mode: 'readonly' })
+  // O token fica no navegador como o da criança: sem e-mail nem nome do adulto, sem SID regular.
+  expect(claims.email).toBeUndefined()
+  expect(claims.sid).toBeUndefined()
+  expect(f.refresh.families.get(sessionId)).toBeDefined()
+  await expect(
+    f.issuer.issueAccessToken(f.user, {
+      kids: { kind: 'support', sessionId },
+      profile: { profileId, accountId: f.user.id },
+      act: { sub: actorId, mode: 'write' },
+    }),
+  ).rejects.toThrow('Suporte na área da criança')
+  await expect(
+    f.issuer.issueAccessToken(f.user, {
+      kids: { kind: 'support', sessionId },
+      act: { sub: actorId, mode: 'readonly' },
+    }),
+  ).rejects.toThrow('Suporte na área da criança')
+})
