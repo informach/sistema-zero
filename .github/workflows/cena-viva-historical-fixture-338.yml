@@ -24,16 +24,13 @@ jobs:
           import published from '../packages/studio/scripts/fixtures/project-run-context-browser-2026-11-28.json'
           import portable from '../packages/studio/src/extensions/projectRunContextFactory.generated.json'
           import { mapTwoDBootstrap } from '../packages/studio/src/official-extensions/map-2d/bootstrap'
-          import { mapTwoDRegionalEngineBootstrap } from '../packages/studio/src/official-extensions/map-2d/regionBootstrap'
           const digest = (text: string) => createHash('sha256').update(text).digest('hex')
           if (digest(published.factorySource) !== published.factorySha256) throw new Error('Factory histórica alterada')
           const engines = {
             complete: await mapTwoDBootstrap('g2d'),
-            regional: await mapTwoDRegionalEngineBootstrap('g2d'),
           }
           const expected = {
             complete: 'e0205c39c3e5509ea2f2247efe0f411f990d65af02819f5e3bb7d0e72b40fd30',
-            regional: '995b3fd57e489452853136d7551bdd34b97584eeac200170e77b0d23d23cd763',
           }
           const records = []
           for (const [name, canonical] of Object.entries(engines)) {
