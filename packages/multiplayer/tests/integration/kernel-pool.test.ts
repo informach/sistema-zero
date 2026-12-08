@@ -129,11 +129,42 @@ describe('pool de processos do kernel', () => {
   }, 60_000)
 
   test('frame fora do formato é recusado e a sessão sai do processo', async () => {
-    const kernels = await pool()
-    const room = await open(kernels.forRoom({ roomId: crypto.randomUUID(), generation: 1 }))
-    expect(await codeOf(room.step({ ...empty(1), tick: -5 } as KernelFrame))).toBe('RULES_INVALID')
-    expect(kernels.stats().rooms).toBe(0)
-  }, 30_000)
+    const kernel = await loadCommittedKernel()
+    const kernels = new KernelProcessPool({
+      kernelPath: kernel.path,
+      kernelHash: kernel.hash,
+      maxProcesses: 1,
+    })
+    pools.push(kernels)
+    // Mais ciclos que as oito sessões do processo: uma sessão esquecida lotaria o processo.
+    for (let cycle = 0; cycle < 12; cycle++) {
+      const room = await open(kernels.forRoom({ roomId: crypto.randomUUID(), generation: 1 }))
+      expect(await codeOf(room.step({ ...empty(1), tick: -5 } as KernelFrame))).toBe(
+        'RULES_INVALID',
+      )
+      expect(kernels.stats().rooms).toBe(0)
+    }
+    const after = await open(kernels.forRoom({ roomId: crypto.randomUUID(), generation: 1 }))
+    await after.dispose()
+  }, 60_000)
+
+  test('pedido que não cabe no quadro falha sem derrubar o processo e tira a sessão dele', async () => {
+    const kernel = await loadCommittedKernel()
+    const kernels = new KernelProcessPool({
+      kernelPath: kernel.path,
+      kernelHash: kernel.hash,
+      maxProcesses: 1,
+    })
+    pools.push(kernels)
+    for (let cycle = 0; cycle < 12; cycle++) {
+      const room = await open(kernels.forRoom({ roomId: crypto.randomUUID(), generation: 1 }))
+      const huge = { ...empty(room.state.tick + 1), padding: 'x'.repeat(600_000) }
+      expect(await codeOf(room.step(huge as unknown as KernelFrame))).toBe('RULES_BUDGET_EXCEEDED')
+      expect(kernels.stats()).toMatchObject({ processes: 1, rooms: 0 })
+    }
+    const after = await open(kernels.forRoom({ roomId: crypto.randomUUID(), generation: 1 }))
+    await after.dispose()
+  }, 60_000)
 
   test('trabalho medido acima de 100 ms acaba a sala pelo orçamento', async () => {
     const events: KernelPoolEvent[] = []
