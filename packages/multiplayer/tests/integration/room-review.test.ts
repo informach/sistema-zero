@@ -85,7 +85,7 @@ dbTest(
     await old.room!.leave(false)
     await until(() => old.closedWith !== null, 'queda')
     await untilAsync(
-async () =>
+      async () =>
         (await participant(harness, roomId, old.actor.subjectId))?.status === 'reconnecting',
       'queda gravada',
     )
@@ -159,9 +159,13 @@ dbTest(
     await two.room!.leave(false)
     await until(() => releaseDrop !== null, 'queda segurada no banco')
     holdDrop = false
-    await two.join(roomId, generation)
-    await until(() => two.snapshots.length > 0 && two.info !== null, 'voltou')
+    // A pessoa volta enquanto a gravação da queda da conexão antiga ainda não terminou.
+    two.snapshots = []
+    const rejoin = two.join(roomId, generation)
+    await Bun.sleep(500)
     releaseDrop!()
+    await rejoin
+    await until(() => two.snapshots.length > 0 && two.info !== null, 'voltou')
     await Bun.sleep(500)
     expect((await participant(harness, roomId, two.actor.subjectId))?.status).toBe('connected')
   },
@@ -185,7 +189,7 @@ dbTest(
     two.send(ROOM_CLIENT_MESSAGES.leave)
     await until(() => two.closedWith !== null, 'saída')
     await untilAsync(
-async () => (await participant(harness, roomId, two.actor.subjectId))?.status === 'left',
+      async () => (await participant(harness, roomId, two.actor.subjectId))?.status === 'left',
       'saída gravada depois do erro',
       10_000,
     )
