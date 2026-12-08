@@ -1,6 +1,6 @@
 import { createHash, randomUUID } from 'node:crypto'
 import { MULTIPLAYER_LIMITS_V1, type PublicationBinding } from '@sistemazero/core/multiplayer'
-import { and, asc, eq, lte } from 'drizzle-orm'
+import { and, asc, eq, inArray, lte } from 'drizzle-orm'
 import { z } from 'zod'
 import type { MultiplayerActor } from '../../domain/actor'
 import type { HostingPolicy } from '../../domain/ports/hosting-policy.port'
@@ -295,8 +295,9 @@ export class RoomService {
   }
 
   /**
-   * Varredura das salas reservadas cujo processo dono nunca chegou. Uma sala que falha não para
-   * as outras: cada uma tem a própria transação, e as falhas são contadas à parte.
+   * Varredura das salas sem dono: a reservada cujo processo nunca chegou e a aberta cuja posse
+   * venceu sem renovação (processo caído ou cercado). Até a recuperação (6.5), a sala sem dono
+   * fecha e devolve slot e vaga. Uma sala que falha não para as outras.
    */
   async sweepAbandoned(): Promise<{ closed: number; failed: number }> {
     const now = this.deps.clock()
@@ -307,7 +308,12 @@ export class RoomService {
         hostProfileId: rooms.hostProfileId,
       })
       .from(rooms)
-      .where(and(eq(rooms.status, 'reserved'), lte(rooms.leaseUntil, now)))
+      .where(
+        and(
+          inArray(rooms.status, ['reserved', 'lobby', 'running', 'recovering']),
+          lte(rooms.leaseUntil, now),
+        ),
+      )
       .orderBy(asc(rooms.id))
       .limit(100)
     let closed = 0
@@ -333,8 +339,14 @@ export class RoomService {
       async (context) => {
         const room = await context.lockRoom(candidate.id)
         const at = this.deps.clock()
-        if (room?.status !== 'reserved' || room.leaseUntil > at) return false
-        await this.closeLocked(context, room, 'reservation-expired', at)
+        if (!room || room.status === 'closed' || room.status === 'draining' || room.leaseUntil > at)
+          return false
+        await this.closeLocked(
+          context,
+          room,
+          room.status === 'reserved' ? 'reservation-expired' : 'owner-lost',
+          at,
+        )
         return true
       },
     )

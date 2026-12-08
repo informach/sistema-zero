@@ -122,21 +122,19 @@ export class RoomRuntimeStore {
     return this.inRoom(roomId, async (context, room) => {
       const now = this.deps.clock()
       if (room.processId !== this.deps.processId) return refuse('STALE_GENERATION')
-      if (room.status === 'reserved') {
-        if (room.leaseUntil <= now) return refuse('STALE_GENERATION')
-        const opened = await new RoomRepository(context).transition({
-          roomId: room.id,
-          generation: room.generation,
-          processId: room.processId,
-          from: 'reserved',
-          to: 'lobby',
-          now,
-          leaseUntil: new Date(now.getTime() + MULTIPLAYER_LIMITS_V1.processLeaseMs),
-        })
-        if (!opened) return refuse('STALE_GENERATION')
-      } else if (room.status !== 'lobby' && room.status !== 'running') {
-        return refuse('STALE_GENERATION')
-      }
+      // Só a reserva nova abre. Sala que já abriu (e foi cercada ou caiu) volta só pela
+      // recuperação, com geração nova: nunca revive na mesma geração.
+      if (room.status !== 'reserved' || room.leaseUntil <= now) return refuse('STALE_GENERATION')
+      const opened = await new RoomRepository(context).transition({
+        roomId: room.id,
+        generation: room.generation,
+        processId: room.processId,
+        from: 'reserved',
+        to: 'lobby',
+        now,
+        leaseUntil: new Date(now.getTime() + MULTIPLAYER_LIMITS_V1.processLeaseMs),
+      })
+      if (!opened) return refuse('STALE_GENERATION')
       return {
         roomId: room.id,
         generation: room.generation,
@@ -184,6 +182,40 @@ export class RoomRuntimeStore {
         now: this.deps.clock(),
       })
       if (!moved) return refuse('STALE_GENERATION')
+    })
+  }
+
+  /**
+   * A conexão consome a reserva válida desta pessoa nesta sala (a borda já conferiu que a reserva
+   * é dela antes de entregar a reserva de socket).
+   */
+  consumeFor(input: {
+    roomId: string
+    generation: number
+    profileId: string
+  }): Promise<ConsumedSeat> {
+    return this.inRoom(input.roomId, async (context, room) => {
+      const now = this.deps.clock()
+      if (room.generation !== input.generation || room.processId !== this.deps.processId)
+        return refuse('STALE_GENERATION')
+      if (room.status !== 'lobby' && room.status !== 'running') return refuse('STALE_GENERATION')
+      const seats = new SeatRepository(context)
+      await seats.expireLapsed(room.id, now)
+      const current = (await seats.participants(room.id)).find(
+        (row) =>
+          row.profileId === input.profileId.toLowerCase() &&
+          row.reservationId !== null &&
+          row.reservationUntil !== null &&
+          row.reservationUntil > now,
+      )
+      if (!current?.reservationId) return refuse('TICKET_INVALID')
+      const row = await seats.consume({
+        roomId: room.id,
+        reservationId: current.reservationId,
+        now,
+      })
+      if (!row) return refuse('TICKET_INVALID')
+      return { profileId: row.profileId, slot: row.slot, seatEpoch: row.seatEpoch }
     })
   }
 
@@ -238,14 +270,26 @@ export class RoomRuntimeStore {
    * Vence reservas e reconexões fora do prazo e devolve quem ainda conta entre os quatro. A sala
    * usa para tirar do kernel quem caiu e não voltou (ou pediu o lugar e nunca conectou).
    */
-  seats(roomId: string): Promise<{ profileId: string; slot: number; status: string }[]> {
+  seats(
+    roomId: string,
+  ): Promise<
+    { profileId: string; slot: number; seatEpoch: number; status: string; returning: boolean }[]
+  > {
     return this.inRoom(roomId, async (context, room) => {
       if (room.processId !== this.deps.processId) return []
+      const now = this.deps.clock()
       const seats = new SeatRepository(context)
-      await seats.expireLapsed(room.id, this.deps.clock())
+      await seats.expireLapsed(room.id, now)
       return (await seats.participants(room.id))
         .filter((row) => row.status !== 'left')
-        .map((row) => ({ profileId: row.profileId, slot: row.slot, status: row.status }))
+        .map((row) => ({
+          profileId: row.profileId,
+          slot: row.slot,
+          seatEpoch: row.seatEpoch,
+          status: row.status,
+          // Tem uma reserva válida: está voltando (ou trocando de conexão) agora.
+          returning: row.reservationUntil !== null && row.reservationUntil > now,
+        }))
     })
   }
 

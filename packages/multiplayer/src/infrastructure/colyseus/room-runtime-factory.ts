@@ -13,6 +13,8 @@ import type { KernelProcessPool } from '../simulation/process-pool'
 
 export interface RoomRuntime {
   opened: OpenedRoom
+  /** Instante de antes da abertura no banco: a posse conta daqui (relógio do processo). */
+  openedAt: number
   authority: RoomAuthority
   onKernelLost(listener: (code: MultiplayerErrorCode) => void): () => void
 }
@@ -50,7 +52,20 @@ export class RoomRuntimeFactory {
   ) {}
 
   async create(roomId: string): Promise<RoomRuntime> {
+    const openedAt = performance.now()
     const opened = await this.deps.store.open(roomId)
+    try {
+      return await this.#assemble(opened, openedAt)
+    } catch (error) {
+      // Qualquer falha depois de abrir no banco fecha a sala na hora (slot e vaga voltam).
+      await this.deps.store
+        .close(opened.roomId, opened.generation, 'create-failed')
+        .catch(() => false)
+      throw error instanceof RoomRefusal ? error : new RoomRefusal('SERVICE_UNAVAILABLE')
+    }
+  }
+
+  async #assemble(opened: OpenedRoom, openedAt: number): Promise<RoomRuntime> {
     const refuse = async (code: MultiplayerErrorCode, reason: string): Promise<never> => {
       await this.deps.store.close(opened.roomId, opened.generation, reason).catch(() => false)
       throw new RoomRefusal(code)
@@ -77,6 +92,6 @@ export class RoomRuntimeFactory {
       kernels,
       seed: serverSeed,
     })
-    return { opened, authority, onKernelLost: (listener) => kernels.onLost(listener) }
+    return { opened, openedAt, authority, onKernelLost: (listener) => kernels.onLost(listener) }
   }
 }
