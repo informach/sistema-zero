@@ -2,6 +2,7 @@ import { AsyncLocalStorage } from 'node:async_hooks'
 import { randomUUID } from 'node:crypto'
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import { type CourseLearner, courseLearnerOf } from '@sistemazero/core/course/learner'
+import { recordedCourseLiveCohortEligible } from '@sistemazero/core/course/modality'
 import { isPaidCodePlanEntitlement } from '@sistemazero/core/family-tier'
 import { ForbiddenError } from '@sistemazero/core/http'
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
@@ -26,6 +27,7 @@ import {
 } from '../../src/domain/course/course'
 import {
   CloneSameAudienceError,
+  CourseCohortSourceLockedError,
   CourseConflictError,
   CourseModalityLockedError,
   DuplicateSlugError,
@@ -862,6 +864,7 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
       modality,
       learner,
       distribution,
+      liveCohortEligible,
       ...rest
     } = fields
     // Mirror do `buildCourseMetadata` do repo Drizzle: as DUAS chaves geridas pelo form
@@ -876,6 +879,8 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
       .map((type) => type.trim())
       .filter((type) => type.length > 0)
     if (blocks.length > 0) metadata.studioUnlockBlocks = [...new Set(blocks)]
+    if (liveCohortEligible && (modality ?? 'recorded') === 'recorded')
+      metadata.liveCohortEligible = true
     const course: Course = {
       id: randomUUID(),
       version: 0,
@@ -907,6 +912,16 @@ export class InMemoryCourseRepository implements CourseRepository, ContentAdminR
     // Mirror do SQL: trocar a modalidade só sem turma das oficinas.
     if (this.courses[idx]?.modality !== course.modality && this.liveCohortCourseIds.has(course.id))
       throw new CourseModalityLockedError()
+    // Mirror do SQL: desmarcar "pode ser usado em turma ao vivo" também só sem turma.
+    const previous = this.courses[idx]
+    if (
+      previous &&
+      previous.modality === course.modality &&
+      recordedCourseLiveCohortEligible(previous) &&
+      !recordedCourseLiveCohortEligible(course) &&
+      this.liveCohortCourseIds.has(course.id)
+    )
+      throw new CourseCohortSourceLockedError()
     this.courses[idx] = {
       ...course,
       ...(distribution ? distributionFromChoice(distribution) : {}),

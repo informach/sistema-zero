@@ -477,6 +477,8 @@ export interface CourseView {
    * members antigo.
    */
   studioUnlockBlocks?: string[]
+  /** Curso gravado que pode ser usado em turma ao vivo (o members antigo não manda). */
+  liveCohortEligible?: boolean
   /** Slug do curso de ORIGEM quando este é um clone; `null`/ausente senão. */
   clonedFrom?: string | null
   /**

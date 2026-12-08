@@ -6,7 +6,10 @@ import { createBlankProjectSnapshot } from '@sistemazero/studio/blank-project'
 import { eq, sql as query } from 'drizzle-orm'
 import { readMigrationFiles } from 'drizzle-orm/migrator'
 import { GetStudioUnlocksService } from '../../src/application/studio-unlocks/get-studio-unlocks.service'
-import { CourseModalityLockedError } from '../../src/domain/course/course.errors'
+import {
+  CourseCohortSourceLockedError,
+  CourseModalityLockedError,
+} from '../../src/domain/course/course.errors'
 import { studioUnlockRevision } from '../../src/domain/gamification/studio-unlock-revision'
 import type { AwardXpEventInput } from '../../src/domain/ports/gamification-repository.port'
 import { DrizzleContentAdminRepository } from '../../src/infrastructure/persistence/drizzle/content-admin.repository'
@@ -308,6 +311,35 @@ describe.skipIf(!url)('Cursos ao vivo — PostgreSQL', () => {
       expect(error).toBeInstanceOf(CourseModalityLockedError)
       // O resto do curso segue editável com a turma.
       expect(await content.updateCourse({ ...locked, title: 'Novo título' })).toBe(true)
+    },
+    SLOW,
+  )
+
+  test(
+    'desmarcar "pode ser usado em turma ao vivo" só sem turma (mesma trava)',
+    async () => {
+      const content = new DrizzleContentAdminRepository(get().db)
+      const repo = new DrizzleCourseRepository(get().db)
+      const eligible = { liveCohortEligible: true }
+      const withCohort = await insertCourse({ metadata: eligible })
+      await insertCohort({ courseId: withCohort.id, lessonIds: withCohort.lessonIds })
+      const locked = await repo.findCourseById(withCohort.id)
+      if (!locked) throw new Error('curso ausente')
+      let error: unknown
+      try {
+        await content.updateCourse({ ...locked, metadata: null })
+      } catch (caught) {
+        error = caught
+      }
+      expect(error).toBeInstanceOf(CourseCohortSourceLockedError)
+      expect((await repo.findCourseById(withCohort.id))?.metadata).toEqual(eligible)
+      // Manter a marcação e mudar o resto segue livre com a turma.
+      expect(await content.updateCourse({ ...locked, title: 'Outro título' })).toBe(true)
+
+      const free = await insertCourse({ metadata: eligible })
+      const current = await repo.findCourseById(free.id)
+      if (!current) throw new Error('curso ausente')
+      expect(await content.updateCourse({ ...current, metadata: null })).toBe(true)
     },
     SLOW,
   )

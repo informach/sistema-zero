@@ -1764,9 +1764,16 @@ Decisão preservada 4.
   - `calculateSectionProgress` passa `mediatedBlockIds` por parte;
   - `learningLessonRequirements` faz o mesmo no formato antigo;
   - o Core (`lessonCompletionRequirements`) só troca a trava de vídeo.
-- ⚠️ **Ainda não:** curso GRAVADO como fonte de turma. Precisa de uma marcação editorial "adequada
-  para oficina" (a proposta diz que o Sistema Zero declara a adequação), que não existe; hoje a turma
-  é só de curso ao vivo.
+- **Curso GRAVADO como fonte de turma (em andamento, 08/12/2026):** decisões dela (07/12): a equipe
+  marca no Admin; a família ganha só as aulas dos encontros, nunca o curso inteiro; a parte aberta
+  pelo educador conta como vista (quiz e construção seguem exigidos).
+  - Parte 1 (feita): marcação `metadata.liveCohortEligible` (Core `recordedCourseLiveCohortEligible`
+    e `cohortCourseSource` em `core/course/modality`), sem migration. Só no gravado: ausente preserva,
+    virar ao vivo apaga, e desmarcar com turma do curso dá 409 `COURSE_COHORT_SOURCE_LOCKED` sob a
+    mesma trava da troca de modalidade (`updateCourse`). `CourseView.liveCohortEligible`; caixa
+    "Pode ser usado em turma ao vivo" no formulário do curso do Admin.
+  - Faltam: criar a turma com o curso gravado (subconjunto de aulas), a vaga abrindo só as aulas dos
+    encontros, a instrução mediada nessas aulas, a montagem no Admin e o Família/Kids.
 - **Testes:**
   - Core `lesson-requirements.test.ts`;
   - `tests/db/live-mediation.test.ts` (Postgres real, encontro de verdade).
