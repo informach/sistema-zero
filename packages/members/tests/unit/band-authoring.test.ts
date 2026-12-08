@@ -373,7 +373,7 @@ describe('a autoria das faixas (T5)', () => {
     const sql = readFileSync(
       path.join(
         import.meta.dir,
-        '../../src/infrastructure/persistence/drizzle/migrations/0292_band_authoring.sql',
+        '../../src/infrastructure/persistence/drizzle/migrations/0297_band_authoring.sql',
       ),
       'utf8',
     )
