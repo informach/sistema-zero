@@ -7,8 +7,7 @@ import type { Project } from '../src/core/project'
 import { buildClassicFileMap } from '../src/export/fileMap'
 import { defaultMinifiers } from '../src/export/minify'
 import { CENA_SIGNAL_ICONS, CENA_STAR_COUNTS } from '../src/official-extensions/cena-viva/icons'
-import { projectBlocksKey } from '../src/state/projectStorageKeys'
-import { pasteBlocklyBlocks } from './helpers/blockly'
+import { projectBlocksKey, projectFilesKey } from '../src/state/projectStorageKeys'
 import { hasCompositedCanvasPixels } from './helpers/canvasPixels'
 import { readProjectStorageRecord } from './projectStorageInspection'
 
@@ -240,19 +239,26 @@ for (const palco of ['2d', '3d'] as const) {
     await page.setViewportSize({ width: 1440, height: 1000 })
     await importProject(page, projects[palco])
     await expect(page.locator('.blocklyMainBackground').first()).toBeVisible()
-    // A colagem usa a interface real e precisa ser confirmada no armazenamento.
-    await pasteBlocklyBlocks(page, {
-      type: 'sz_frame_cv_sinal',
-      fields: { QUEM: 'pronta:estrela', SINAL: 'coracao' },
-      next: {
-        block: {
-          type: 'sz_cv_se',
-          fields: { COND: 'estrelas-0' },
-          inputs: { FAZER: { block: { type: 'sz_cv_reiniciar_estrelas' } } },
-        },
-      },
-    })
     const id = decodeURIComponent(new URL(page.url()).pathname.split('/').at(-1)!)
+    // Editar pela Ponte atravessa Monaco, parser, codec e as duas partições duráveis.
+    // O destinatário de lua passa a esperar coração; sol continua sendo outro sinal.
+    const editedSource = projects[palco].files['script.js'].replace('"lua"', '"coracao"')
+    expect(editedSource).not.toBe(projects[palco].files['script.js'])
+    await page.getByRole('button', { name: 'Ponte', exact: true }).click()
+    await page.getByRole('button', { name: 'script.js', exact: true }).first().click()
+    const editor = page.locator('.monaco-editor').first()
+    await expect(editor).toBeVisible()
+    await editor.locator('.view-line').first().click()
+    await page.keyboard.press('ControlOrMeta+A')
+    await page.keyboard.insertText(editedSource)
+    await expect
+      .poll(async () => JSON.stringify(await readProjectStorageRecord(page, projectFilesKey(id))))
+      .toContain('coracao')
+    await page.getByRole('button', { name: 'Blocos', exact: true }).click()
+    await expect(page.locator('.blocklyMainBackground').first()).toBeVisible()
+    await expect
+      .poll(async () => JSON.stringify(await readProjectStorageRecord(page, projectBlocksKey(id))))
+      .toContain('"SINAL":"coracao"')
     const saved = await readProjectStorageRecord(page, projectBlocksKey(id))
     expect(JSON.stringify(saved)).toContain('coracao')
     await page.reload()
@@ -265,7 +271,7 @@ for (const palco of ['2d', '3d'] as const) {
         nodes.map((node) => node.getAttribute('href') ?? node.getAttribute('xlink:href')),
       )
     expect(pictures).toEqual(
-      expect.arrayContaining([CENA_SIGNAL_ICONS.coracao, CENA_STAR_COUNTS[0]]),
+      expect.arrayContaining([CENA_SIGNAL_ICONS.coracao, CENA_STAR_COUNTS[2]]),
     )
     const preview = await showPreview(page)
     await expectStage(page, preview, palco)

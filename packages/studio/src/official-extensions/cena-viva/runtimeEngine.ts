@@ -185,7 +185,7 @@ export const cenaEngineSource = `
   function startScript(script, signal) {
     if (signal) {
       if (signal.trail.indexOf(script) >= 0) { halt(signal.from, 'Esse sinal voltou ao mesmo programa. A sequência parou; mude um dos sinais e rode de novo.'); return false; }
-      if (signal.budget.left <= 0) { halt(signal.from, 'Muitos sinais foram enviados juntos. A sequência parou; coloque uma espera e rode de novo.'); return false; }
+      if (signal.budget.left <= 0) { halt(signal.from, 'Muitos sinais nesta sequência. Ela parou; use menos blocos de sinal e rode de novo.'); return false; }
       signal.budget.left -= 1;
     }
     S.threads.forEach(function (t) { if (t.script === script) stopThread(t); });

@@ -128,9 +128,9 @@ describe('motor da Cena Viva', () => {
     // - 35.036: a primeira medida (a maior parte nas figuras SVG das artes prontas e das caras);
     // - 38.433: a revisão do C3 (o Parar volta ao começo, o som para) e a casca comum aos dois
     //   palcos (C6), com a vista 2D à parte.
-    // - 54.581: condições pictóricas, contagem inicial/restauração, repetir até com guardas e
+    // - 54.574: condições pictóricas, contagem inicial/restauração, repetir até com guardas e
     //   sinais cooperativos; inclui o HUD comum e suas figuras de estado. Teto de 55.500:
-    //   919 caracteres de folga (1,7%), sem retirar a composição com o Jogo 2D inteiro.
+    //   926 caracteres de folga (1,7%), sem retirar a composição com o Jogo 2D inteiro.
     expect(cenaVivaRuntime.startsWith(gameTwoDRuntime)).toBe(true)
     const layer = cenaVivaRuntime.length - gameTwoDRuntime.length
     expect(layer).toBeLessThanOrEqual(55_500)

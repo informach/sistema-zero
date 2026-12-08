@@ -152,7 +152,7 @@ describe('Cena Viva: emitir e receber o mesmo sinal', () => {
       ['sol', 'sol'],
       ['lua', 'lua'],
       ['coracao', 'coração'],
-    ]) {
+    ] as const) {
       send.setFieldValue(token, 'SINAL')
       receive.setFieldValue(token, 'SINAL')
       const picture = chosenPicture(send, 'SINAL')
