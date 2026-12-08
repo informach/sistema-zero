@@ -2043,7 +2043,8 @@ export async function readNativeCreationRowsOn(
         encode(sha256(convert_to(string_agg(x.f, E'\n' order by x.f collate "C"),'UTF8')),'hex') as hash
       from (${sql.join(parts, sql` union all `)}) x
       where not ${subjectClosedSql(sql.raw('x.subject_kind'), sql.raw('x.subject_id'), sql.raw('x.creator_account_snapshot_id'))}
-      group by 1 order by 1 collate "C"`,
+      group by x.subject_kind, x.subject_id
+      order by x.subject_kind collate "C", x.subject_id::text collate "C"`,
   )
   return Array.from(rows).map((row) => ({
     subject: String(row.subject),

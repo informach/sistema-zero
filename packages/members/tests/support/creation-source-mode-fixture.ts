@@ -79,9 +79,30 @@ async function control(connection: Connection) {
 export async function enterCanonicalCreationSource(connection: Connection): Promise<string> {
   const before = await control(connection)
   if (before.mode === 'canonical' && before.operationId) return before.operationId
-  const { service, state, actor } = services(connection)
+  const { service, actor } = services(connection)
   const run = randomUUID()
-  if (before.mode === 'legacy') await service.freeze(actor, { run })
+  if (before.mode !== 'legacy') return activateFrozenSource(connection, run)
+  await service.freeze(actor, { run })
+  try {
+    return await activateFrozenSource(connection, run)
+  } catch (error) {
+    // A pausa que a fixture abriu volta ao legado (o corte abortado e a volta), para uma recusa
+    // não deixar o banco pausado para as provas seguintes; a falha original segue.
+    await (async () => {
+      const selection = await connection.sql<{ id: string }[]>`select k.id::text as id
+        from members.creation_source_cuts k
+        join members.creation_source_controls c on c.operation_id=k.freeze_operation_id
+        where c.id='creations' and c.mode='frozen' and k.state<>'aborted'`
+      for (const cut of selection) await service.abort(actor, { run, cutId: cut.id })
+      await service.unfreeze(actor, { run })
+    })().catch(() => undefined)
+    throw error
+  }
+}
+
+/** O corte aberto da pausa de agora (ou um novo): captura, selo e ativação. */
+async function activateFrozenSource(connection: Connection, run: string): Promise<string> {
+  const { service, state, actor } = services(connection)
   const captured = await service.capture(actor, { run })
   const cutId = captured.cut.id
   if (captured.cut.state !== 'manifest_sealed') {

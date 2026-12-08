@@ -672,14 +672,17 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       return id
     }
 
-    /** A exclusão de verdade (a cerca e o apagamento nos dois armazenamentos), com a fonte pausada. */
-    async function erase(profileId: string, parent: string) {
+    /**
+     * A exclusão de verdade (a cerca e o apagamento nos dois armazenamentos), com a fonte pausada.
+     * O perfil só do V1 (sem linha canônica do perfil) vai sem conta criadora, como a Família faz.
+     */
+    async function erase(profileId: string) {
       await q()`insert into members.learner_profile_erasure_fences (profile_id,operation_id,fenced_at)
         values (${profileId},${randomUUID()},${clock().toISOString()})`
       await db().transaction((tx) =>
         eraseCanonicalSubjectCreationsOn(
           tx,
-          { kind: 'learner_profile', profileId, creatorAccountSnapshotId: parent },
+          { kind: 'learner_profile', profileId, creatorAccountSnapshotId: null },
           async () => {},
           { now: clock() },
         ),
@@ -702,7 +705,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       await s.cut.classify(actor, { run, cutId, apply: true })
 
       // Entre a captura e o selo: a primeira criança é excluída (o V1 dela sai).
-      await erase(early, seeded.ids.parent)
+      await erase(early)
 
       // Entre a admissão e o commit: a segunda criança é admitida e então excluída.
       const { authority } = await inspectCreationHistoryAuthority(
@@ -726,7 +729,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         expectedRevision: view.revision,
         ...state.admission,
       })
-      await erase(late, seeded.ids.parent)
+      await erase(late)
 
       const imported = await s.cut.import(actor, { run, cutId, apply: true })
       expect(imported.blocked).toEqual({})
