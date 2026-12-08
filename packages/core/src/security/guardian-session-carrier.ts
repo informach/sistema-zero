@@ -86,6 +86,8 @@ type GatewayHeaders = Readonly<Record<string, string | undefined>>
 export type GatewayKidsContext =
   | { kind: 'student' }
   | { kind: 'school'; institutionId: string | null }
+  /** Suporte na área da criança (`KidsSessionClaim` `support`): só leitura. */
+  | { kind: 'support' }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
@@ -98,6 +100,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 export function gatewayKidsContextFromHeaders(headers: GatewayHeaders): GatewayKidsContext | null {
   const kind = headers[KIDS_IDENTITY_HEADERS.context]?.trim()
   if (kind === 'student') return { kind: 'student' }
+  if (kind === 'support') return { kind: 'support' }
   if (kind === 'school') {
     const institutionId = headers[KIDS_IDENTITY_HEADERS.institutionId]?.trim() ?? ''
     return {
