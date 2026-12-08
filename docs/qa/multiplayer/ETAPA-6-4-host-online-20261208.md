@@ -137,7 +137,7 @@ Cada achado foi conferido no código. O teste foi escrito antes e reprovou (o `b
 | Abertura duplicada: `labOnline.enter()` não abortava um `opening` pendente. | `labOnline.test.ts`: "duas entradas ao mesmo tempo…" (reprovou: o sinal da primeira não abortava). | `b0c51b68ee`: a entrada nova aborta a abertura pendente; a sessão que chega depois fecha sem virar a atual. |
 | Saída sem prazo: `host.close()` esperava `leave(true)` sem prazo. | `host.test.ts`: "a saída que a sala não confirma no prazo…" e "a saída que falha também encerra o socket" (reprovaram: pendurou e não fechou o socket). | `447a34ff3d`: 2 s para a saída consentida (uma ida e volta pela borda, a ordem do prazo do limitador). Sem confirmação, ou com falha, `terminate()` fecha o socket (`connection.close()` do SDK pinado). A volta que chega depois do fechamento usa o mesmo prazo. |
 | Corpo sem limite: o `readJson` do BFF lia tudo antes de medir. | `multiplayer-routes.test.ts`: "o corpo é lido com limite…" (reprovou: leu 1025 pedaços). | `1b64ce4ba6`: leitura em pedaços até 4 KiB; o `content-length` declarado acima do teto recusa antes. |
-| Revisão não conferida. | Não há teste: a correção pedida não é possível só com os bytes (abaixo). | Em aberto, com proposta. `09742e5212` só tirou a comparação do valor com ele mesmo: agora a criação também confere que a origem é a cópia do recibo (`sourceHash`), e o comentário diz o que o serviço prova. |
+| Revisão não conferida. | Não há teste: a correção pedida não é possível só com os bytes (abaixo). | Risco residual aceito (abaixo). `09742e5212` só tirou a comparação do valor com ele mesmo: agora a criação também confere que a origem é a cópia do recibo (`sourceHash`), e o comentário diz o que o serviço prova. |
 
 ### Achado 4 em detalhe: prazo, cancelamento e idempotência
 
@@ -157,16 +157,22 @@ Cada achado foi conferido no código. O teste foi escrito antes e reprovou (o `b
 - O editor já tratava `legacy` como a ausência (`creationSourceFromServer` e `observeSource`), então nada muda para ele.
 - No BFF da sala online, só abre a cópia V1 com `creationSource` `legacy` ou `migrating`. Sem a fonte, a resposta é 503 `SERVICE_UNAVAILABLE`, antes de assinar qualquer endereço. `canonical_subject` continua com `SAVED_PROJECT_SOURCE_PENDING`.
 
-### Revisão não conferida: por que fica em aberto
+### Revisão não conferida: risco residual aceito
+
+**Decisão de 08/12/2026: risco residual aceito, sem mexer no Members agora.** O motivo:
+- O BFF faz parte da fronteira de confiança. Ele já carrega o JWT e a prova HMAC, e um BFF comprometido já poderia fazer coisa pior.
+- O serviço confere a identidade e os bytes (`sourceHash`), e só abre cópias do próprio perfil.
+- O assunto volta na MP-27, quando a revisão publicada fica presa pelo runtime, ou antes de abrir para crianças (Etapa 5). Nessa hora entra a opção (a): o Members assina perfil, projeto, revisão, nonce e hash.
+
+O levantamento que levou à decisão:
 
 - O pedido era prender a revisão aos bytes conferidos, pelo manifesto ou pelo hash. Mas nem o recibo selado (`StudioSealedReceiptSchema`) nem o manifesto (`StudioSealedManifestSchema`) têm a revisão.
 - A chave do selo usa um `nonce` aleatório, sem a revisão. O documento do projeto também não tem um contador da nuvem.
 - Quem sabe qual revisão é a última é só o Members. O serviço prova a cópia (`sourceHash`), não a revisão.
 - Um BFF comprometido ainda pode escolher uma cópia antiga do próprio perfil que continue no armazenamento. O BFF apaga a revisão anterior depois do commit, mas por melhor esforço.
-- **Opções (precisam da decisão da dona e mexem no Members):**
-  - (a) o Members assina `(perfil, projeto, revisão, nonce, jsonSha256)` com uma chave que o Multiplayer confere;
+- As opções levantadas mexem no Members:
+  - (a) o Members assina `(perfil, projeto, revisão, nonce, jsonSha256)` com uma chave que o Multiplayer confere (a escolhida para quando o assunto voltar);
   - (b) o Multiplayer pergunta ao Members a cópia corrente, com um endereço e um token próprios.
-- Nenhuma das duas cabe no "mínimo" combinado para o Members nesta revisão.
 
 ## Provas
 
@@ -180,11 +186,18 @@ Cada achado foi conferido no código. O teste foi escrito antes e reprovou (o `b
   - `multiplayer/tests/unit/http-api.test.ts`: 14 de 14;
   - `multiplayer/tests/unit/room-origin.test.ts`: 6 de 6.
 - **Biome** nos arquivos mexidos: limpo.
-- **CI focado** (`48142447579`, push na `qa/multiplayer-etapa6-4-f`): o plano recusou, porque o diff para a staging passa de 10 pacotes e tem o Core do lote. Foi cancelado.
-- **CI completo:** `ci.yml` por `workflow_dispatch` na `qa/multiplayer-etapa6-4-f`, SHA `6f9f9cf15cf0d6d08bf45d3fc6c6e20625ff438e`, rodada `48142473473`. Em andamento quando este recibo foi comitado; o resultado entra no relatório.
+- **CI focado** (`48142447579` na ref `f` e `48150119340` na ref `g`): o plano recusou nas duas, porque o diff para a staging passa de 10 pacotes e tem o Core do lote. Foram cancelados.
+- **CI completo, 1ª rodada** (`48142473473`, ref `qa/multiplayer-etapa6-4-f`, SHA `6f9f9cf15c`): duas falhas do lote.
+  - `typecheck-0`: o `toEqual` do teste novo do Members (`creation-download-explicit-source.test.ts`) não passava nos tipos.
+  - `ci-multiplayer`: o `online-host.test.ts` monta à mão o bilhete do Members para o BFF real, e o bilhete não tinha `creationSource`. O BFF passou a recusar sem a fonte, como deve, e respondeu 503.
+  - Correção no commit `516a3acdda`, só nos dois testes. Nessa rodada, `ci-estudio`, `ci-pacotes` e os e2e ficaram verdes.
+- **CI completo, 2ª rodada** (`48150126019`, ref `qa/multiplayer-etapa6-4-g`, SHA `516a3acddaed027f0455f3899f6cce26c935d6af`):
+  - Verdes: `ci-multiplayer`, `typecheck-0` a `typecheck-3`, `multiplayer-kernel`, `ci-banco`, `ci-sandbox`, `ci-demais`, os e2e do Estúdio (Chromium 1 a 3, Firefox, Firefox WebGL e WebKit), `community-kids-e2e`, `molda-cenarios-e2e`, `virada-browser`, `arquipelago`, `studio-python-extensions`, `members-image`, `desktop-windows` e `studio-storage-macos`.
+  - `ci-estudio`, tentativa 1: falhou `src/official-extensions/multiplayer/bridge/localExecution.test.ts` > "fonte prepara o SDK com a confirmação própria e atualiza consultas pelo Worker e portas reais", com `RUNTIME_BUDGET_EXCEEDED` (o orçamento de CPU do kernel no runner). O código do Estúdio é o mesmo da 1ª rodada, onde o job passou. **Repetição declarada:** `gh run rerun --failed` (tentativa 2), ainda em andamento quando este recibo foi comitado.
+  - `ci-pacotes`, tentativas 1 e 2: falhou `community-kids/tests/activity-interactive-player.test.tsx` > "atividade interativa no player real > conflito ao concluir oferece recarga e usa a versão atualizada" (passou do prazo de 5 s). O teste é de **outra frente** (Bibliotecas, `d07404f480`); os commits do lote não mexem no `community-kids`, e o job passou na 1ª rodada. Não bloqueia o lote.
 
 ## Pendências
 
 - **Prova no navegador (Playwright):** abrir a sala do projeto salvo, entrar com o código noutra sessão da equipe, jogar, cair e voltar, e sair. Hoje há o ponta a ponta com o SDK e a borda em processos (`online-host.test.ts`), mas não com o editor num navegador de verdade.
 - **Fonte canônica do sujeito:** o projeto guardado na conta nova (`creationSource: canonical_subject`) segue recusado (`SAVED_PROJECT_SOURCE_PENDING`). A sala online dele depende da leitura canônica.
-- **Revisão provada pelo serviço:** em aberto, com as opções (a) e (b) acima.
+- **Revisão provada pelo serviço:** risco residual aceito (acima). Volta na MP-27 ou antes da Etapa 5, com a opção (a).
