@@ -5815,7 +5815,9 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
   projeção fixa do core). Uma linha canônica com o principal fora do prefixo recusa a cópia.
 - Sem migration.
 
-### Virada, lote V6b: o Pensa no armazenamento canônico (commit local)
+### Virada, lote V6b: o Pensa no armazenamento canônico (na staging)
+
+Publicado na staging em `02c8d813c4` (junto do lote V7a e das migrations 0307 e 0308).
 
 #### Nota de desenho (antes do código)
 
@@ -6020,7 +6022,10 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
 - O BFF do Pensa copia para o destino que o Members devolve, sem conferir o formato da chave. Os
   endereços canônicos dependem só do Members (as funções fixas do core).
 
-### Virada, lote V7a: ativação (código) (commit local)
+### Virada, lote V7a: ativação (código) (na staging)
+
+Publicado na staging em `02c8d813c4` (as migrations 0307 e 0308 aplicadas). Nada foi ativado: a
+fonte segue em `legacy` até a V7b.
 
 #### Nota de desenho
 
@@ -6193,7 +6198,8 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
 #### Roteiro do operador para a V7b (staging)
 
 - **Antes de tudo (portões, cada um bloqueia a V7b):**
-  1. A frente V6b (o Pensa no canônico, com a restauração) publicada na staging.
+  1. ~~A frente V6b (o Pensa no canônico, com a restauração) publicada na staging.~~ Feito: na
+     staging em `02c8d813c4`.
   2. A migração das famílias legadas da frente Família (item 2): a família sem `family_accounts`,
      sem responsáveis e com `custodyKind` nulo, com criança canônica, não termina a exclusão.
   3. O recarregamento forçado das abas (portão a). As abertas antes da V6 não têm a porta dos
@@ -6212,7 +6218,8 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
   6. O trabalhador dos bytes, até não sobrar objeto planejado (abaixo).
   7. As linhas V1 de jogos adultos do Pensa restauradas fora de `creations/adult/<conta>/` (antes
      da correção do V6b) ganham um mapeamento na importação. Sem ele, a importação as pula como
-     `key_unmappable` e o jogo do adulto some do canônico (ver o lote V6b).
+     `key_unmappable` e o jogo do adulto some do canônico (ver o lote V6b). Código no lote V7a2
+     (abaixo); fecha quando o lote V7a2 estiver na staging.
 - **Deploy do members durante a virada.** O `db:migrate` do preDeploy roda sem `lock_timeout`.
   A 0307 pede ACCESS EXCLUSIVE em `creation_source_operations` e `creation_source_cut_operations`,
   e enquanto ela espera, toda inserção nas tabelas canônicas espera junto. Não publicar o members
@@ -6271,3 +6278,59 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
   o V1 nunca muda. Depois de escrita nativa, só para frente: corrigir no canônico. Para ativar
   de novo depois de uma desativação, use uma `--operacao` nova. Nenhum UPDATE direto tira a fonte
   de `canonical`: a 0308 recusa sem a desativação na mesma transação.
+
+### Virada, lote V7a2: portões da V7b (commit local)
+
+#### O jogo do Pensa do adulto fora do lugar (portão 7)
+
+- **O problema.** Antes da correção do lote V6b (`pensaGameObjectKeys`), a restauração do Pensa do
+  adulto no V1 gravava o arquivo principal e as partes em `creations/<conta>/studio/<jogo>/...`, sem
+  o `adult/`, e publicava a linha com esse `storage_ref` (as partes na revisão da própria linha). A
+  régua da importação recusava a chave (`key_unmappable`): a chave pulava, e depois da ativação o
+  jogo sumiria do canônico.
+- **O mapeamento (importação).** `misplacedPensaAdultGame`, em
+  `creation-history-import-conversion.ts`, aceita só a forma exata: a linha do adulto
+  (`audience='adult'`) da mesma conta do sujeito, o Estúdio, o item do jogo do Pensa
+  (`pensa-<projeto sem hífens>`, o `pensaGameId`), sem recibo do Estúdio selado, o `storage_ref`
+  igual à chave Kids da própria revisão (`creations/<conta>/studio/<jogo>/<revisão>.json.gz`) e toda
+  parte `{hash, bytes, rev}` nessa revisão. A origem dos bytes é a chave fora do lugar; o destino é
+  a chave canônica de sempre do adulto, pelas mesmas funções do core (a chave V1 que devia ter sido),
+  e o `storage_ref` da linha canônica é esse destino. O trabalhador dos bytes copia da origem fora
+  do lugar, como qualquer objeto. O nome do mapeamento (`pensa-adult-misplaced-v1`) entra no fecho
+  do plano, que a pré-cópia, a admissão e o commit guardam; os outros fechos seguem byte a byte
+  iguais. Qualquer outra forma segue `key_unmappable`.
+- **A retirada.** A purga da conta já levava `creations/<conta>/` inteira. O apagamento das
+  criações do adulto (a remoção adulta) agendava só
+  `creations/adult/<conta>/`. Agora, antes de apagar as linhas V1, ele agenda a pasta exata de cada
+  jogo fora do lugar (`creations/<conta>/studio/<jogo>/`) na limpeza do Pensa
+  (`pensa_deletion_jobs`, escopo `pensa` do trabalhador, que apaga os prefixos dados), com um id
+  determinístico por conta e jogo. Com uma linha Kids do mesmo UUID e do mesmo item (o perfil-padrão
+  legado), nada é agendado: a pasta é dele também. O recibo do apagamento não muda (a política
+  segue a mesma).
+- **O que fica de fora.** Uma linha do adulto editada no Estúdio depois da restauração antiga (o
+  principal já em `creations/adult/`) que reaproveite uma parte gravada fora do lugar: a chave da
+  parte, derivada da linha, aponta para `creations/adult/` e os bytes não estão lá. O V1 de hoje
+  também não abre essa parte; na importação, o trabalhador conta o objeto em `missing` e a chave
+  fica bloqueada. Investigar caso a caso, se aparecer.
+
+#### O impasse (40P01) como falha de tente de novo
+
+- A frente Família notou que `transientSqlFailure` não tinha o 40P01: um impasse virava
+  `LEARNING_STORAGE_UNAVAILABLE`. No impasse o Postgres desfaz a transação inteira, e os pontos que
+  chamam `transientSqlFailure` só convertem depois de a transação rejeitar e relançam um erro de
+  indisponível (503): repetir é refazer o pedido do zero, como já acontece com o 55P03 e o 57014.
+  Nenhum continua a transação nem repete no lugar. Entrou o 40P01.
+
+#### Migrations
+
+- Nenhuma.
+
+#### Testes
+
+- Members: `creation-history-import` (16: a forma aceita e cada recusa do mapeamento),
+  `transient-sql-failure` (3), `creation-subject-erasure` (27), `legacy-creation-erasure` (8).
+- **No Postgres real (escritos, rodam no CI):** `creation-history-import` (o jogo fora do lugar:
+  a pré-cópia com a origem fora do lugar e o destino canônico do adulto, os bytes copiados, a
+  admissão com os recibos e a linha canônica na chave do adulto) e `creation-subject-erasure` (a
+  limpeza do Pensa agendada para o jogo fora do lugar; nada para o bem guardado nem para o item com
+  linha Kids do mesmo UUID; repetir não agenda de novo).
