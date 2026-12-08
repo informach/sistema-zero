@@ -1,4 +1,8 @@
-import type { CreationCutView } from '@sistemazero/core/creations/creation-source-cut'
+import type {
+  CreationCutSkips,
+  CreationCutView,
+  CreationSourceActivate,
+} from '@sistemazero/core/creations/creation-source-cut'
 import {
   canonicalHistoryIdentityRecords,
   type HistoryIdentityRecord,
@@ -34,6 +38,7 @@ import type {
   CreationHistoryClassificationRepository,
   CreationSourceRepository,
 } from '../../domain/ports/creation-history-repository.port'
+import type { CreationSourceActivationRepository } from '../../domain/ports/creation-source-activation.port'
 import type { CreationSourceCutRepository } from '../../domain/ports/creation-source-cut-repository.port'
 import type { HistoryIdentitySource } from '../../domain/ports/history-identity-source.port'
 import {
@@ -76,6 +81,35 @@ export interface CreationClassifyReport {
   /** Só no arquivo: cada chave decidida (sujeito, motivo); nunca na tela. */
   decisions: { keyHash: string; userId: string; decision: string }[]
 }
+/** Lote V7a: a prévia e a aplicação do selo (a lista dos pulados só no arquivo). */
+export interface CreationSealReport {
+  items: number
+  skippedItems: number
+  skippedUnresolved: number
+  activeUnresolved: number
+  reasons: Counts<string>
+  skips: CreationCutSkips
+  sealed: number
+  skipList: {
+    keyHash: string
+    subjectKind: string
+    subjectId: string
+    reason: string
+    classification: string
+  }[]
+}
+/** Lote V7a: o comando da prévia da ativação que a aplicação manda (as raízes e o manifesto). */
+export type CreationActivationExpected = Pick<
+  CreationSourceActivate,
+  | 'cutId'
+  | 'expectedRevision'
+  | 'freeze'
+  | 'manifestHash'
+  | 'importsRoot'
+  | 'objectsRoot'
+  | 'drainReceiptHash'
+  | 'retirementRoot'
+>
 export interface CreationImportReport {
   items: number
   committed: number
@@ -94,7 +128,8 @@ export interface CreationImportReport {
  * Virada, lote V4 (escuro): o serviço do corte. Liga o freeze, a captura, a classificação
  * automática, a pré-cópia, a admissão e o commit de cada chave, o abort e a volta da pausa. Cada
  * passo tem nonce determinístico pela rodada (`run`): repetir a rodada repete as operações (replay)
- * e continua o resto. Nada vivo monta este serviço; a ativação é da V7.
+ * e continua o resto. Nada vivo monta este serviço: só o CLI do operador. O lote V7a acrescenta o
+ * selo com os pulados, a ativação e a desativação.
  */
 export class CreationSourceCutService {
   #cached: { ids: string; at: number; authority: CreationHistoryAuthorityInput } | null = null
@@ -105,6 +140,7 @@ export class CreationSourceCutService {
       cuts: CreationSourceCutRepository
       classifier: CreationHistoryClassificationRepository
       imports: CreationHistoryImportRepository
+      activation: CreationSourceActivationRepository
       clock: () => Date
     },
   ) {}
@@ -659,24 +695,108 @@ export class CreationSourceCutService {
   }
 
   /**
-   * A desativação depois da ativação exige a prova SQL de nenhuma escrita nativa. A transição
-   * (canonical → frozen) só existe com a migration de ativação da V7: aqui ela sempre recusa,
-   * mostrando a prova.
+   * Virada, lote V7a: o selo do manifesto. A prévia mostra os pulados (com o motivo) e as chaves
+   * pendentes de sujeito ativo; a aplicação sela com os pulados da prévia (`expected`, o arquivo
+   * do operador) e recusa se mudaram ou se sobrou chave pendente de sujeito ativo.
    */
-  async deactivate(actor: CreationHistoryActor): Promise<never> {
-    const proof: CreationNativeWriteProof = await this.withAuthority(
-      actor,
-      [actor.userId],
-      (authority) => this.deps.imports.nativeWriteProof(authority),
+  async seal(
+    actor: CreationHistoryActor,
+    input: { run: string; cutId: string; apply: boolean; expected?: CreationCutSkips },
+  ): Promise<CreationSealReport> {
+    const preview = await this.withAuthority(actor, [actor.userId], (authority) =>
+      this.deps.cuts.previewSeal(authority, input.cutId),
     )
-    const selection = await this.deps.imports.select()
-    throw new CreationSourceDeactivationRefusedError(
-      selection.sourceMode !== 'canonical'
-        ? `A fonte não está virada (${selection.sourceMode ?? 'sem controle'}): não há o que desativar.`
-        : proof.zeroNativeWrites
-          ? 'A desativação grava junto com a ativação (lote V7). Nada foi feito.'
-          : 'Houve escrita nativa depois da virada: desativar perderia trabalho. Nada foi feito.',
+    const reasons: Counts<string> = {}
+    for (const entry of preview.skips) bump(reasons, entry.reason)
+    const report: CreationSealReport = {
+      items: preview.items,
+      skippedItems: preview.summary.items,
+      skippedUnresolved: preview.summary.unresolved,
+      activeUnresolved: preview.activeUnresolved,
+      reasons,
+      skips: preview.summary,
+      sealed: 0,
+      skipList: preview.skips.map((entry) => ({
+        keyHash: entry.keyHash,
+        subjectKind: entry.subjectKind,
+        subjectId: entry.subjectId,
+        reason: entry.reason,
+        classification: entry.classification,
+      })),
+    }
+    if (!input.apply) return report
+    const id = creationHistoryImportNonce(input.run, 'seal', input.cutId)
+    const previous = await this.recorded(actor, id)
+    if (previous) {
+      report.sealed = previous.result.view.state === 'manifest_sealed' ? 1 : 0
+      return report
+    }
+    const view = preview.manifest
+    await this.withAuthority(actor, [actor.userId], (authority) =>
+      this.deps.cuts.execute(authority, {
+        purpose: 'creation_source_cut_v1',
+        action: 'seal_manifest',
+        id,
+        cutId: input.cutId,
+        expectedRevision: view.revision,
+        expectedChainHash: view.chainHash,
+        expectedSkips: input.expected ?? preview.summary,
+      }),
     )
+    report.sealed = 1
+    return report
+  }
+
+  /**
+   * Virada, lote V7a: a ativação (CAS de frozen com o corte selado para canonical). A prévia mostra
+   * as provas, os bloqueios e o comando; a aplicação manda o comando da prévia (`expected`) e o
+   * repositório confere tudo de novo sob a trava exclusiva da fonte.
+   */
+  async activate(
+    actor: CreationHistoryActor,
+    input: { run: string; cutId: string; apply: boolean; expected?: CreationActivationExpected },
+  ) {
+    const preview = await this.withAuthority(actor, [actor.userId], (authority) =>
+      this.deps.activation.preview(authority, input.cutId),
+    )
+    if (!input.apply) return { preview, state: null }
+    const command = { ...preview.command, ...(input.expected ?? {}) }
+    const result = await this.withAuthority(actor, [actor.userId], (authority) =>
+      this.deps.activation.activate(authority, {
+        purpose: 'creation_source_cut_v1',
+        action: 'activate',
+        id: creationHistoryImportNonce(input.run, 'activate', input.cutId),
+        ...command,
+      }),
+    )
+    return { preview, state: result.state }
+  }
+
+  /**
+   * Virada, lote V7a: a desativação (canonical de volta à pausa), só com a prova SQL de nenhuma
+   * escrita nativa desde a ativação. Depois de escrita nativa, só para frente: recusa.
+   */
+  async deactivate(actor: CreationHistoryActor, input: { run: string; apply: boolean }) {
+    const preview = await this.withAuthority(actor, [actor.userId], (authority) =>
+      this.deps.activation.deactivationPreview(authority),
+    )
+    if (!input.apply) return { preview, state: null }
+    if (!preview.proof.zeroNativeWrites)
+      throw new CreationSourceDeactivationRefusedError(
+        'Houve escrita nativa depois da virada: depois de escrita nativa, só para frente. Nada foi feito.',
+      )
+    const result = await this.withAuthority(actor, [actor.userId], (authority) =>
+      this.deps.activation.deactivate(authority, {
+        purpose: 'creation_source_cut_v1',
+        action: 'deactivate',
+        id: creationHistoryImportNonce(input.run, 'deactivate', preview.activation.command.id),
+        cutId: preview.cut.id,
+        expectedRevision: preview.cut.revision,
+        activationOperationId: preview.activation.command.id,
+        expectedChainHash: preview.cut.chainHash,
+      }),
+    )
+    return { preview, state: result.state }
   }
 
   async status(actor: CreationHistoryActor, cutId: string): Promise<CreationImportStatus> {

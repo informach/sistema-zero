@@ -238,13 +238,13 @@ describe('criacoes-corte.ts: argumentos', () => {
     ).toBe('--json e --lista precisam de arquivos diferentes.')
   })
 
-  test('seal e activate são subcomandos futuros (lote V7) e apontam o serviço administrativo', () => {
-    for (const command of CRIACOES_CORTE_LATER_COMMANDS) {
+  test('lote V7a: seal, activate e deactivate são passos do corte, não mais subcomandos futuros', () => {
+    expect(CRIACOES_CORTE_LATER_COMMANDS).toEqual([])
+    for (const command of ['seal', 'activate', 'deactivate']) {
       const message = usage(() => parseCriacoesCorteArgs([command], env))
-      expect(message).toContain('subcomando futuro')
-      expect(message).toContain('serviço administrativo do Members')
+      expect(message).not.toContain('subcomando futuro')
+      expect(message).toBe('Use --previa <arquivo> ou --aplicar <arquivo da prévia>.')
     }
-    expect(CRIACOES_CORTE_LATER_COMMANDS).toEqual(['seal', 'activate'])
     expect(CRIACOES_CORTE_STEP_COMMANDS).toEqual([
       'precopy',
       'freeze',
@@ -253,6 +253,9 @@ describe('criacoes-corte.ts: argumentos', () => {
       'import',
       'abort',
       'unfreeze',
+      'seal',
+      'activate',
+      'deactivate',
     ])
   })
 })
@@ -637,6 +640,9 @@ describe('criacoes-corte.ts lote V4: os passos do corte', () => {
       import: 'IMPORTAR',
       abort: 'ABORTAR',
       unfreeze: 'VOLTAR',
+      seal: 'SELAR',
+      activate: 'ATIVAR',
+      deactivate: 'DESATIVAR',
     })
   })
 

@@ -1,11 +1,15 @@
+import { CreationCutSkipsSchema } from '@sistemazero/core/creations/creation-source-cut'
 import { z } from 'zod'
-import type { CreationSourceCutService } from '../../src/application/creations/creation-source-cut.service'
+import type {
+  CreationActivationExpected,
+  CreationSourceCutService,
+} from '../../src/application/creations/creation-source-cut.service'
 import type { CreationHistoryImportRepository } from '../../src/domain/ports/creation-history-import.port'
 import type { CriacoesCorteStep } from './criacoes-corte-cli'
 
 /**
- * Lote V4 (escuro): um passo do corte (precopy, freeze, capture, classify, import, abort, unfreeze) em prévia ou
- * aplicação. A prévia só lê e guarda a impressão do banco e as contagens; a aplicação confere a
+ * Lote V4 (escuro): um passo do corte (precopy, freeze, capture, classify, import, abort, unfreeze;
+ * no lote V7a também seal, activate e deactivate) em prévia ou aplicação. A prévia só lê e guarda a impressão do banco e as contagens; a aplicação confere a
  * prévia (passo, rodada, ambiente e impressão do banco) e grava pelo serviço do corte. O arquivo
  * tem os ids (só para o operador); a tela recebe só as contagens.
  */
@@ -13,7 +17,18 @@ export const CREATION_CUT_STEP_FILE_VERSION = 'criacoes-corte-passo-v1'
 const counts = z.record(z.string(), z.union([z.number(), z.record(z.string(), z.number())]))
 export const CreationCutStepFileSchema = z.object({
   version: z.literal(CREATION_CUT_STEP_FILE_VERSION),
-  command: z.enum(['precopy', 'freeze', 'capture', 'classify', 'import', 'abort', 'unfreeze']),
+  command: z.enum([
+    'precopy',
+    'freeze',
+    'capture',
+    'classify',
+    'import',
+    'abort',
+    'unfreeze',
+    'seal',
+    'activate',
+    'deactivate',
+  ]),
   phase: z.enum(['preview', 'apply']),
   operation: z.uuid(),
   environment: z.enum(['staging', 'local']),
@@ -28,6 +43,19 @@ export const CreationCutStepFileSchema = z.object({
 export type CreationCutStepFile = z.infer<typeof CreationCutStepFileSchema>
 
 export class CreationCutStepRefusedError extends Error {}
+
+/** Lote V7a: o comando da prévia da ativação, guardado no arquivo do operador. */
+const sha = z.string().regex(/^[0-9a-f]{64}$/)
+export const CreationActivationExpectedSchema = z.strictObject({
+  cutId: z.uuid(),
+  expectedRevision: z.number().int().min(0),
+  freeze: z.strictObject({ operationId: z.uuid(), version: z.literal(1) }),
+  manifestHash: sha,
+  importsRoot: sha,
+  objectsRoot: sha,
+  drainReceiptHash: sha,
+  retirementRoot: sha,
+})
 
 type Actor = { userId: string; sessionId: string }
 
@@ -182,6 +210,99 @@ export async function runCreationCutStep(
       report.forced = result.forced ? 1 : 0
       break
     }
+    case 'seal': {
+      if (selection.sourceMode !== 'frozen')
+        throw new CreationCutStepRefusedError('A fonte não está pausada (freeze). Nada foi feito.')
+      if (!cutId)
+        throw new CreationCutStepRefusedError('Não há corte aberto deste freeze. Nada foi feito.')
+      if (input.preview?.cutId && input.preview.cutId !== cutId)
+        throw new CreationCutStepRefusedError('O corte mudou desde a prévia. Nada foi feito.')
+      let expected: z.infer<typeof CreationCutSkipsSchema> | undefined
+      if (apply) {
+        const seen = z.object({ skips: CreationCutSkipsSchema }).safeParse(input.preview?.report)
+        if (!seen.success)
+          throw new CreationCutStepRefusedError(
+            'A prévia não tem os pulados do selo. Faça a prévia de novo. Nada foi feito.',
+          )
+        expected = seen.data.skips
+      }
+      report = {
+        ...(await deps.service.seal(input.actor, {
+          run,
+          cutId,
+          apply,
+          ...(expected ? { expected } : {}),
+        })),
+      }
+      break
+    }
+    case 'activate': {
+      if (selection.sourceMode !== 'frozen')
+        throw new CreationCutStepRefusedError('A fonte não está pausada (freeze). Nada foi feito.')
+      if (!cutId)
+        throw new CreationCutStepRefusedError('Não há corte selado deste freeze. Nada foi feito.')
+      if (input.preview?.cutId && input.preview.cutId !== cutId)
+        throw new CreationCutStepRefusedError('O corte mudou desde a prévia. Nada foi feito.')
+      let expected: CreationActivationExpected | undefined
+      if (apply) {
+        const seen = z
+          .object({ command: CreationActivationExpectedSchema })
+          .safeParse(input.preview?.report)
+        if (!seen.success)
+          throw new CreationCutStepRefusedError(
+            'A prévia não tem o comando da ativação. Faça a prévia de novo. Nada foi feito.',
+          )
+        expected = seen.data.command
+      }
+      const result = await deps.service.activate(input.actor, {
+        run,
+        cutId,
+        apply,
+        ...(expected ? { expected } : {}),
+      })
+      const preview = result.preview
+      report = {
+        keys: preview.imports.keys,
+        commits: preview.imports.commits,
+        itemsWithoutCommit: preview.itemsWithoutCommit,
+        admissionsWithoutCommit: preview.admissionsWithoutCommit,
+        objects: { measured: preview.objects.measured, planned: preview.objects.planned },
+        objectsUnequal: preview.objects.unequal,
+        rows: preview.rows,
+        nativeRows: preview.native.rows,
+        skipped: preview.cut.skipped?.items ?? 0,
+        drainPending: preview.blockers.drain_pending ?? 0,
+        blockers: { ...preview.blockers },
+        activated: result.state === 'recorded' ? 1 : 0,
+        replayed: result.state === 'replayed' ? 1 : 0,
+        drainReadyAt: preview.drainReadyAt,
+        command: preview.command,
+      }
+      break
+    }
+    case 'deactivate': {
+      if (selection.sourceMode !== 'canonical')
+        throw new CreationCutStepRefusedError(
+          'A fonte não está virada (canonical). Nada foi feito.',
+        )
+      const result = await deps.service.deactivate(input.actor, { run, apply })
+      const proof = result.preview.proof
+      cutId = result.preview.cut.id
+      report = {
+        nativeRows: proof.nativeRows,
+        baselineRows: proof.baselineRows,
+        nativeChanged: proof.nativeHash === proof.baselineHash ? 0 : 1,
+        intentsSinceActivation: proof.intentsSinceActivation,
+        importedRows: proof.importedRows,
+        importedRowsChanged: proof.importedRowsChanged,
+        importedRowsMissing: proof.importedRowsMissing,
+        erasedDuringFreeze: proof.erasedDuringFreeze,
+        zeroNativeWrites: proof.zeroNativeWrites ? 1 : 0,
+        deactivated: result.state === 'recorded' ? 1 : 0,
+        replayed: result.state === 'replayed' ? 1 : 0,
+      }
+      break
+    }
   }
   return CreationCutStepFileSchema.parse({
     version: CREATION_CUT_STEP_FILE_VERSION,
@@ -207,12 +328,17 @@ const STEP_TITLES: Record<CriacoesCorteStep, string> = {
   import: 'Importação no escuro (admissão e commit por chave)',
   abort: 'Abort do corte aberto',
   unfreeze: 'Volta ao legado (apaga a cópia importada; o V1 nunca muda)',
+  seal: 'Selo do manifesto (os pulados ficam registrados, com o motivo)',
+  activate: 'Ativação da fonte canônica (CAS da pausa com o corte selado)',
+  deactivate: 'Desativação (de volta à pausa, só sem escrita nativa)',
 }
+
+const V7A_STEPS = new Set<CriacoesCorteStep>(['seal', 'activate', 'deactivate'])
 
 /** O resumo da tela: só contagens, nunca ids. */
 export function formatCreationCutStepSummary(file: CreationCutStepFile, path: string): string {
   const lines = [
-    `${STEP_TITLES[file.command]} · lote V4 · ${file.phase === 'preview' ? 'prévia, nada foi gravado' : 'aplicado'}`,
+    `${STEP_TITLES[file.command]} · lote ${V7A_STEPS.has(file.command) ? 'V7a' : 'V4'} · ${file.phase === 'preview' ? 'prévia, nada foi gravado' : 'aplicado'}`,
     `Banco: ${file.database} · fonte ${file.sourceMode ?? 'sem controle'} · corte ${file.cutId ? 'aberto' : 'nenhum'}`,
   ]
   for (const [name, value] of Object.entries(file.summary)) {

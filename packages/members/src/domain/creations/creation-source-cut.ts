@@ -451,3 +451,33 @@ export class CreationCutActiveUnresolvedError extends DomainError {
 export class CreationSourceActivationRefusedError extends DomainError {
   readonly code = 'CREATION_SOURCE_ACTIVATION_REFUSED'
 }
+
+/** Virada, lote V7a: o que ainda impede a ativação, cada um com a contagem (só a prévia mostra). */
+export const CREATION_SOURCE_ACTIVATION_BLOCKERS = {
+  cut_not_sealed: 'o corte não está selado',
+  drain_pending: 'a folga da drenagem (20 min desde o freeze) ainda não passou',
+  items_without_commit: 'chave de sujeito ativo sem importação confirmada',
+  admissions_without_commit: 'admissão sem commit',
+  objects_unmeasured: 'arquivo sem recibo medido',
+  objects_unequal: 'arquivo medido diferente da origem',
+  imported_rows_changed: 'linha importada diferente do livro',
+  imported_rows_missing: 'linha importada sumida sem apagamento legítimo',
+  imported_rows_outside_cut: 'linha importada fora deste corte',
+} as const
+export type CreationSourceActivationBlocker = keyof typeof CREATION_SOURCE_ACTIVATION_BLOCKERS
+
+/** A prévia da ativação, só lendo: as provas e o comando que a ativação vai conferir de novo. */
+export interface CreationSourceActivationPreview {
+  cut: CreationCutView
+  drain: CreationSourceDrainReceipt
+  drainReadyAt: string
+  imports: { keys: number; commits: number; root: string }
+  itemsWithoutCommit: number
+  admissionsWithoutCommit: number
+  objects: { measured: number; planned: number; unequal: number; root: string }
+  retirementRoot: string
+  rows: { importedRows: number; changed: number; outside: number; missing: number; erased: number }
+  native: { rows: number; hash: string }
+  blockers: Partial<Record<CreationSourceActivationBlocker, number>>
+  command: Omit<CreationSourceActivate, 'purpose' | 'action' | 'id'>
+}

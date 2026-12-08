@@ -1945,3 +1945,90 @@ function rowKeyOf(entry: CreationHistoryV1Row): string {
       return String(row.op_id)
   }
 }
+
+/**
+ * Virada, lote V7a: a prova SQL das linhas importadas de UM corte, na transação de quem chama (a
+ * ativação e a desativação, sob a trava exclusiva da fonte):
+ *
+ * - `importedRows`: as linhas `history_import` das seis tabelas canônicas;
+ * - `changed`: as que não batem mais com o livro (pela projeção da versão do livro);
+ * - `outside`: as que nenhum livro deste corte cobre (a cópia de um corte abortado que este corte
+ *   não adotou viraria viva com a fonte em `canonical`);
+ * - `missing` e `erased`: as linhas do livro deste corte que sumiram, à parte as de um apagamento
+ *   legítimo (sujeito apagado ou cercado).
+ */
+export async function readCreationImportProofOn(
+  tx: Tx,
+  beforeSql: () => Promise<void>,
+  cutId: string,
+) {
+  const tables = PURGE_ORDER
+  const sum = (part: (table: CreationHistoryImportTable) => SQL) =>
+    sql.join(
+      tables.map((table) => sql`(${part(table)})`),
+      sql`+`,
+    )
+  const imported = (table: CreationHistoryImportTable) =>
+    sql`select count(*) from members.${sql.identifier(table)} c where c.provenance='history_import'`
+  const changed = (table: CreationHistoryImportTable) =>
+    sql`select count(*) from members.${sql.identifier(table)} c where c.provenance='history_import' and not ${ledgerKeepsRow(table)}`
+  const outside = (table: CreationHistoryImportTable) =>
+    sql`select count(*) from members.${sql.identifier(table)} c where c.provenance='history_import'
+      and not exists(select 1 from ${creationHistoryImportRows} r join ${operations} o on o.id=r.admission_id
+        where r.cut_id=${cutId}::uuid and r.target_table=${table} and r.row_key=${purgeRowKey(table)}
+          and c.subject_kind=o.target_kind and c.subject_id=o.target_id)`
+  const gone = (table: CreationHistoryImportTable, closed: boolean) =>
+    sql`select count(*) from ${creationHistoryImportRows} r join ${operations} o on o.id=r.admission_id
+      where r.cut_id=${cutId}::uuid and r.target_table=${table}
+        and not exists(select 1 from members.${sql.identifier(table)} c
+          where ${purgeRowKey(table)}=r.row_key and c.subject_kind=o.target_kind and c.subject_id=o.target_id)
+        and ${closed ? sql`` : sql`not `}${subjectClosedSql(sql.raw('o.target_kind'), sql.raw('o.target_id'), sql.raw('o.target_creator_account_snapshot_id'))}`
+  await beforeSql()
+  const [row] = await tx.execute<Row>(sql`select (${sum(imported)})::int as imported,
+    (${sum(changed)})::int as changed, (${sum(outside)})::int as outside,
+    (${sum((table) => gone(table, false))})::int as missing,
+    (${sum((table) => gone(table, true))})::int as erased`)
+  return {
+    importedRows: Number(row?.imported ?? 0),
+    changed: Number(row?.changed ?? 0),
+    outside: Number(row?.outside ?? 0),
+    missing: Number(row?.missing ?? 0),
+    erased: Number(row?.erased ?? 0),
+  }
+}
+
+/**
+ * Virada, lote V7a: a impressão das linhas nativas de família e adulto nas seis tabelas canônicas
+ * (`native_intent`, criador não nulo): a ativação guarda como linha de base e a desativação
+ * compara. Cada linha pela tabela, o sujeito, a chave e o hash da projeção fixa. O perfil da
+ * escola (criador nulo) grava nativo em qualquer modo e fica de fora.
+ */
+export async function readNativeCreationRowsOn(tx: Tx, beforeSql: () => Promise<void>) {
+  const parts = PURGE_ORDER.map(
+    (table) =>
+      sql`select ${table}::text||':'||c.subject_kind||':'||c.subject_id::text||':'||${purgeRowKey(table)}||':'||${creationHistoryRowDigest('c', table)} as f
+        from members.${sql.identifier(table)} c
+        where c.provenance='native_intent' and c.creator_account_snapshot_id is not null`,
+  )
+  await beforeSql()
+  const [row] = await tx.execute<{ rows: number; hash: string }>(
+    sql`select count(*)::int as rows, encode(sha256(convert_to(coalesce(string_agg(x.f, E'\n' order by x.f collate "C"),''),'UTF8')),'hex') as hash
+      from (${sql.join(parts, sql` union all `)}) x`,
+  )
+  return { rows: Number(row?.rows ?? 0), hash: String(row?.hash ?? '') }
+}
+
+/** Virada, lote V7a: as intenções nativas de família e adulto aceitas desde um instante. */
+export async function countNativeCreationIntentsSinceOn(
+  tx: Tx,
+  beforeSql: () => Promise<void>,
+  since: string,
+) {
+  await beforeSql()
+  const [row] = await tx.execute<{ n: number }>(sql`select (
+      (select count(*) from members.numbered_creation_intents i
+        where i.creator_account_snapshot_id is not null and i.accepted_at>=${since}::timestamptz)
+      + (select count(*) from members.lesson_creation_intents i
+        where i.creator_account_snapshot_id is not null and i.accepted_at>=${since}::timestamptz))::int as n`)
+  return Number(row?.n ?? 0)
+}

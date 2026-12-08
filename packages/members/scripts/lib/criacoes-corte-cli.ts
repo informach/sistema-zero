@@ -32,22 +32,29 @@ export const CRIACOES_CORTE_USAGE = [
   'e grava a seleção e os hashes esperados; a aplicação grava âncora, recibo e origem por sujeito.',
   'CRIACOES_CORTE_SESSAO é a sessão atual do operador (--actor), conferida pelo Auth.',
   '',
-  '  ... <precopy|freeze|capture|classify|import|abort|unfreeze> --previa <arquivo> --operacao <uuid> \\',
+  '  ... <precopy|freeze|capture|classify|import|abort|unfreeze|seal|activate|deactivate> \\',
+  '    --previa <arquivo> --operacao <uuid> \\',
   '    --actor <uuid> --expect-environment <staging|local>',
   '  ... <passo> --aplicar <prévia> --resultado <arquivo> --operacao <uuid> --actor <uuid> \\',
   '    --expect-environment <staging|local> \\',
-  '    --confirmar <PRECOPIAR|CONGELAR|CAPTURAR|CLASSIFICAR|IMPORTAR|ABORTAR|VOLTAR> [--forcar FORCAR-VOLTA]',
+  '    --confirmar <PRECOPIAR|CONGELAR|CAPTURAR|CLASSIFICAR|IMPORTAR|ABORTAR|VOLTAR|SELAR|ATIVAR|DESATIVAR> \\',
+  '    [--forcar FORCAR-VOLTA]',
   '',
   'Lote V4 (escuro): precopy planeja a cópia dos arquivos com o legado vivo; freeze pausa a fonte;',
   'capture abre o corte e captura as chaves; classify decide só pelos fatos exatos do Auth;',
   'import admite e confirma cada chave com os recibos dos bytes; abort aborta o corte aberto;',
   'unfreeze volta ao legado e apaga a cópia importada. Se uma linha importada mudou, a prévia do',
   'unfreeze lista as contagens e os hashes, e só --forcar FORCAR-VOLTA (com essa prévia) apaga',
-  'também essas linhas. O V1 nunca é tocado. seal e activate chegam com a V7.',
+  'também essas linhas. O V1 nunca é tocado.',
+  '',
+  'Lote V7a: seal sela o manifesto (os sujeitos pulados ficam no livro do selo, com o motivo;',
+  'chave pendente de sujeito ativo recusa); activate vira a fonte para o canônico (CAS de frozen',
+  'com o corte selado, com as provas de novo sob a trava); deactivate volta à pausa só com a',
+  'prova de nenhuma escrita nativa desde a ativação. A prévia mostra os bloqueios e as provas.',
 ].join('\n')
 
-/** Subcomandos futuros: selar o manifesto e ativar a fonte chegam com o lote V7. */
-export const CRIACOES_CORTE_LATER_COMMANDS = ['seal', 'activate'] as const
+/** Subcomandos ainda por vir (nenhum desde o lote V7a: seal, activate e deactivate chegaram). */
+export const CRIACOES_CORTE_LATER_COMMANDS: readonly string[] = []
 
 /**
  * Lote V4 (escuro): os passos da importação, cada um com prévia e aplicação, pelo serviço do
@@ -61,6 +68,9 @@ export const CRIACOES_CORTE_STEP_COMMANDS = [
   'import',
   'abort',
   'unfreeze',
+  'seal',
+  'activate',
+  'deactivate',
 ] as const
 export type CriacoesCorteStep = (typeof CRIACOES_CORTE_STEP_COMMANDS)[number]
 /** A palavra que o operador digita para gravar cada passo. */
@@ -72,6 +82,9 @@ export const CRIACOES_CORTE_STEP_CONFIRMATIONS: Record<CriacoesCorteStep, string
   import: 'IMPORTAR',
   abort: 'ABORTAR',
   unfreeze: 'VOLTAR',
+  seal: 'SELAR',
+  activate: 'ATIVAR',
+  deactivate: 'DESATIVAR',
 }
 /**
  * A volta forçada (só no `unfreeze --aplicar`): apaga também as linhas importadas que mudaram
@@ -141,7 +154,7 @@ export function parseCriacoesCorteArgs(
   const command = args.shift()
   if (command === undefined) throw new CriacoesCorteUsageError(CRIACOES_CORTE_USAGE)
   if (command === '--help' || command === '-h' || command === 'ajuda') return { command: 'help' }
-  if ((CRIACOES_CORTE_LATER_COMMANDS as readonly string[]).includes(command))
+  if (CRIACOES_CORTE_LATER_COMMANDS.includes(command))
     throw new CriacoesCorteUsageError(
       `"${command}" é um subcomando futuro: chega com o lote V7 e vai passar pelo serviço administrativo do Members, nunca pelo banco direto. Hoje existem inventory, qualify, ${CRIACOES_CORTE_STEP_COMMANDS.join(', ')}.`,
     )
