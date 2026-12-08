@@ -1109,9 +1109,10 @@ jobs:
       - name: Instalar dependências (lockfile congelado)
         run: bun install --frozen-lockfile
 
-      - name: Instalar Chromium do Playwright
-        working-directory: packages/community-kids
-        run: bunx playwright install --with-deps chromium
+      # Os executores das provas abrem o `playwright-core` do Estúdio (1.65.1); o `bunx` dentro
+      # do Kids instala a revisão do `@playwright/test` dele, que não é a mesma (CI 47956485749).
+      - name: Instalar Chromium do playwright-core do Estúdio
+        run: node packages/studio/node_modules/playwright-core/cli.js install --with-deps chromium
 
       - name: Virada, lote V6, a porta dos clientes na aula (Kids e Família)
         run: |
