@@ -25,6 +25,11 @@ export interface LessonDraftState {
    * formato daqui). Tentar de novo não resolve: a pílula oferece atualizar a página.
    */
   outdated?: boolean
+  /**
+   * Virada, lote V6: a fonte das criações está em pausa para a virada. O trabalho espera neste
+   * aparelho e sobe sozinho depois; a pílula diz isso com calma (`rascunho.migrando`).
+   */
+  migrating?: boolean
 }
 
 /**

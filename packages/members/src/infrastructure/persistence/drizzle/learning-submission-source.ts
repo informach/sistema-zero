@@ -11,10 +11,12 @@ import type {
   LearningStorageIdentity,
 } from '@sistemazero/core/learning-identity'
 import { and, eq, inArray } from 'drizzle-orm'
+import { pintaLessonSourceKey } from '../../../domain/creations/pinta-lesson-seal'
 import { LearningConflictError } from '../../../domain/learning/learning.errors'
 import { isSchoolLearningStorageContext } from '../../../domain/learning/school-learning-storage-context'
 import { isSchoolOriginLearningStorageContext } from '../../../domain/learning/school-origin-learning-storage-context'
 import type { LearningSubmissionDeliveryCommand } from '../../../domain/ports/learning-submission-delivery-repository.port'
+import { subjectCreationReadSelection } from './creation-source-gate'
 import { readCreationRecord } from './creations.repository'
 import type { Database } from './db'
 import { learningAudience, learningSubjectCoordinates } from './learning-subject-coordinates'
@@ -175,28 +177,59 @@ export async function assertLearningSubmissionSource(
       ? project.items.map((item) => item.itemId).sort()
       : [command.blockId],
     tool = isGallerySubmission(project) ? project.tool : 'lesson-pinta'
-  const locked = await tx
-    .select({ id: creations.id })
-    .from(creations)
-    .where(
-      and(
-        eq(creations.userId, owner.userId),
-        eq(creations.audience, audience),
-        eq(creations.tool, tool),
-        inArray(creations.itemId, ids),
-      ),
-    )
-    .for('share')
+  // Virada, lote V6: o gêmeo canônico. Com a fonte em `canonical`, a família e o adulto entregam do
+  // armazenamento canônico (as mesmas conferências, as linhas e as travas de lá); em `legacy` e
+  // `frozen`, o V1 como sempre. A seleção lê a linha de controle na mesma fotografia.
+  const selection = await subjectCreationReadSelection(tx, identity)
+  const locked =
+    selection.kind === 'canonical'
+      ? await tx
+          .select({ id: learningCreations.id })
+          .from(learningCreations)
+          .where(
+            and(
+              eq(learningCreations.subjectKind, identity.kind),
+              eq(learningCreations.userId, owner.userId),
+              eq(learningCreations.tool, tool),
+              inArray(learningCreations.itemId, ids),
+            ),
+          )
+          .for('share')
+      : await tx
+          .select({ id: creations.id })
+          .from(creations)
+          .where(
+            and(
+              eq(creations.userId, owner.userId),
+              eq(creations.audience, audience),
+              eq(creations.tool, tool),
+              inArray(creations.itemId, ids),
+            ),
+          )
+          .for('share')
   if (locked.length !== ids.length) throw new LearningConflictError()
   if (isGallerySubmission(project)) {
     for (const item of project.items) {
       if (item.causalSha256) {
         if (project.tool !== 'pinta') throw new LearningConflictError()
-        const head = await readCommittedPintaItem(tx, { ...owner, audience }, item, 'archive')
+        const head = await readCommittedPintaItem(
+          tx,
+          { ...owner, audience },
+          item,
+          'archive',
+          selection,
+        )
         if (head.entry.coverage !== 'certified' || head.entry.sha256 !== item.causalSha256)
           throw new LearningConflictError()
       } else {
-        const row = await readCreationRecord(tx, owner.userId, project.tool, item.itemId, audience)
+        const row = await readCreationRecord(
+          tx,
+          owner.userId,
+          project.tool,
+          item.itemId,
+          audience,
+          selection,
+        )
         if (
           !row ||
           row.accountId !== owner.accountId ||
@@ -215,6 +248,7 @@ export async function assertLearningSubmissionSource(
       'lesson-pinta',
       command.blockId,
       audience,
+      selection,
     )
     if (
       !row ||
@@ -222,8 +256,19 @@ export async function assertLearningSubmissionSource(
       row.deletedAt ||
       row.formatVersion !== 8 ||
       row.revision !== project.source.revision ||
-      row.storageRef !==
-        pintaLessonDraftSealedKey(owner.userId, command.blockId, row.revision, audience) ||
+      !row.storageRef ||
+      (selection.kind === 'canonical'
+        ? !pintaLessonSourceKey(
+            row.storageRef,
+            owner.userId,
+            command.blockId,
+            row.revision,
+            audience,
+          ) ||
+          row.storageRef ===
+            pintaLessonDraftSealedKey(owner.userId, command.blockId, row.revision, audience)
+        : row.storageRef !==
+          pintaLessonDraftSealedKey(owner.userId, command.blockId, row.revision, audience)) ||
       row.contentFingerprint !== command.contentFingerprint
     )
       throw new LearningConflictError()

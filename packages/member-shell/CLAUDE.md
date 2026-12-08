@@ -1,5 +1,19 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Virada, lote V6: a porta dos clientes (07/12/2026)
+
+- `lib/canonical-creations-cloud.ts`: o fio canônico de `createCreationsCloud` (`CreationsWire`), a
+  fábrica `creationsCloudFor(source, opções)`, `creationSourceFromServer` e
+  `lessonDraftCloudForSource` (os rascunhos da aula). Use a fábrica em todo cliente novo das
+  criações; `createCreationsCloud` direto ignora a fonte.
+- A fonte vem do servidor: `lessonDraftSource` na leitura da aula (`canonical_subject`,
+  `migrating`), `creationSource` em `/members/access`, na lista e na baixa V1, e
+  `details.creationSource` na recusa `CREATION_REOPEN_REQUIRED`. Em `legacy`, nada muda.
+- BFF novo: `/api/criacoes/livres/studio/:id/seal/:op`, a paleta nos endereços do item reservado e
+  `/api/criacoes/livres/pinta/causal/*` (a porta canônica de `routes/pinta-causal.ts`).
+- As marcas `sz:creations-synced:*` são as mesmas nos dois lados. Detalhes, testes e riscos:
+  `docs/implantacao/escola/README.md`, "Virada, lote V6".
+
 ## Transportes canônicos de todo sujeito, no escuro (virada, lote V5, 07/12/2026)
 
 - `routes/native-creations.ts` (`createNativeCreationRoutes`, no `createShell`): os rascunhos da aula

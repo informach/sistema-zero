@@ -145,6 +145,7 @@ test('every Ubuntu job prepares signed sources before its first apt or Playwrigh
     'ci-banco',
     'ci-multiplayer',
     'arquipelago',
+    'virada-browser',
     'community-kids-e2e',
     'studio-e2e-chromium',
     'studio-e2e-firefox',

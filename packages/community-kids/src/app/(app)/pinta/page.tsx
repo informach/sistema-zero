@@ -74,6 +74,8 @@ export default async function PintaPage() {
       narrationEnabled={Boolean(getEnv().ELEVENLABS_API_KEY)}
       // O Pinta essencial nas faixas sem o Pinta completo (Faísca e Explorador).
       allowTools={pintaAllowToolsFromTools(tools)}
+      // Virada, lote V6: onde as criações moram (a leitura de acesso diz só fora do legacy).
+      creationSource={res.body?.creationSource}
     />
   )
 }

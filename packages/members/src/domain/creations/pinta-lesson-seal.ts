@@ -78,3 +78,6 @@ export function authorizePintaLessonSeal(
   if (!matches(row.pending)) return mismatch
   return { ok: true, storageRef }
 }
+
+/** Lote V6: a regra do endereço do desenho completo mora no core (o BFF usa a mesma). */
+export { pintaLessonSourceKey } from '@sistemazero/core/creations/pinta-lesson-storage'

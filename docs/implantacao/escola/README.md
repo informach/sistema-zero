@@ -5616,3 +5616,201 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
   `school-lesson-player` (5), `school-wall-source` (5), `school-origin-free-creations` (4). Também
   `creation-source-writer-guards` (4), `access-rights-p103` (20), `learning-storage-context` (295) e
   o boot do composition root (`pinta-causal-http`, 1).
+
+### Virada, lote V6: a porta dos clientes (commit local)
+
+#### Nota de desenho (antes do código)
+
+- **O que é.** Todo cliente das criações nos apps (Kids, Família e Escola) aprende a usar os
+  transportes canônicos da V5, pelo contrato `CreationsCloud`. Em `legacy` nada muda: o cliente é o
+  mesmo objeto V1 de hoje. Nada vira em nenhum ambiente antes da V7.
+- **Os clientes e o transporte de hoje.**
+
+  | Cliente | Hoje (V1) | O gêmeo canônico |
+  | --- | --- | --- |
+  | Estúdio selado (livre) | `/api/creations/studio/:id/seal/:op` | `/api/criacoes/livres/studio/:id/seal/:op` (novo, sobre o NativeFree `studio-head`, `reserve`, `studio-ticket`, `confirm`, `remove`) |
+  | Pinta causal | `/api/pinta/causal/*` | `/api/criacoes/livres/pinta/causal/*` (novo, sobre `/members/internal/free-creations/*/pinta/*`) |
+  | Paleta do Pinta | `/api/creations/pinta/<paleta>/{upload,commit,download}` | `/api/criacoes/livres/pinta/<paleta>/{reservar,confirmar,baixar}` e o DELETE (novo, sobre `palette-head`, `palette-ticket`, `reserve` e `confirm`) |
+  | Pinta sem causal e Molda | `/api/creations/:tool/:id/{upload,commit}` | o envio numerado da V5 (`reservar`, `confirmar`) |
+  | Listar, baixar, apagar (todos) | `/api/creations/:tool...` | `/api/criacoes/livres/:tool...` (V5) |
+  | Cenários (lê os moldes do Molda) | a lista e a baixa do Molda | as mesmas do Molda canônico (Cenários não guarda criações por este caminho) |
+  | Arquipélago (lê a aparência) | a lista e a baixa de cada ferramenta | as mesmas, canônicas |
+  | Rascunhos da aula (Kids e Família) | `/api/creations/lesson-*` (V1) e a fachada atual do adulto | `/api/criacoes/aulas/:aula/rascunhos/:tool/:bloco/*` (V5) |
+  | Galeria da aula e entrega do Pinta da aula | o V1 (`gallery-prepare`, `pinta-document-delivery`) | o mesmo pedido; o Members lê o canônico em `canonical` |
+
+- **Uma fila, dois fios.** `createCreationsCloud` ganha um "fio" (os endereços e os corpos de cada
+  operação). A fila, o estado, a base vencida, a lista por páginas e a descida são os mesmos. O fio
+  V1 é o de hoje, byte a byte. O fio canônico fica em `lib/canonical-creations-cloud.ts`. A fábrica
+  `creationsCloudFor(source, opções)`:
+  - `canonical`: a nuvem no fio canônico;
+  - `migrating`: a nuvem no fio V1 (as leituras V1 seguem na pausa), com o texto "migrando" e a fila
+    esperando o `retry-after`;
+  - ausente ou `legacy`: a nuvem V1 de hoje, que só troca de fio quando o servidor manda (abaixo).
+- **Como o cliente aprende a fonte do sujeito.** Sempre pelo servidor, nunca pelo navegador, e sem
+  pedido novo em `legacy`:
+  - na aula, pela leitura da aula (`lessonDraftSource`): `canonical_subject` (família e adulto, só
+    em `canonical`), `migrating` (na pausa) e nada em `legacy`. O perfil da escola segue com
+    `canonical` e `school_origin_preparing` (C3b), nos transportes dele;
+  - nas ferramentas livres, nas leituras que já acontecem: a lista e a baixa V1 levam
+    `creationSource` (`migrating` ou `canonical_subject`) só fora do `legacy`. O Members lê a linha de
+    controle junto (uma leitura curta, sem trava). Em `legacy` a resposta é igual à de hoje;
+  - nas escritas: a recusa `CREATION_REOPEN_REQUIRED` diz de onde veio em `details.creationSource`.
+    Do gravador V1 em `canonical`: `canonical_subject` (a nuvem passa para o fio canônico e repete o
+    trabalho, sem perder a fila). Do transporte canônico em `legacy`: `legacy` (volta ao fio V1). A
+    mesma recusa sem o campo (o Estúdio do plano restaurado, por exemplo) segue como hoje.
+- **As marcas `sz:creations-synced:*` valem dos dois lados.** A V4 copia cada linha com o mesmo
+  `id`, `item_id`, revisão e `last_reserved_revision`. Então a revisão que este aparelho conhece
+  segue sendo a base certa no canônico, e as marcas não são zeradas: as mesmas chaves de hoje
+  (`sz:creations-synced:<ferramenta>:<perfil>` e `sz:creations-synced:lesson-<ferramenta>:[adult:]<perfil>`).
+  As filas locais (o IndexedDB do Pinta causal, o rascunho no disco) também não mudam. Só o perfil
+  da escola segue com as marcas próprias do C3b.
+- **O estado "migrando".** Na pausa, a fila guarda o trabalho neste aparelho e tenta de novo
+  depois do `retry-after`, sem contar tentativa. O selo diz, curto e calmo, que o trabalho está
+  guardado neste aparelho (o texto de cada app abaixo). Depois da pausa, a fila esvazia no lado que
+  o servidor indicar: no V1 se a virada voltou atrás, no canônico se ela foi ativada.
+- **Entregas.** A galeria da aula e a entrega do desenho do Pinta da aula, da família e do adulto,
+  em `canonical`: o Members lê o canônico (o leitor, as chaves das partes e o gêmeo de
+  `assertLearningSubmissionSource`), e o seletor da galeria lista pelo fio do sujeito. Em `legacy` e
+  `frozen`, o V1 como hoje.
+- **"Envio em dia" do perfil da escola (decisão).** O perfil da escola passa a ler os rascunhos
+  canônicos no "envio em dia" e na verificação de projeto, porque os rascunhos dele são canônicos.
+  Isso vale também em `legacy`, só para esse perfil (a lista exata das mudanças em `legacy` está em
+  "Por que `legacy` não muda", abaixo).
+- **O que não muda em `legacy`.** As rotas V1, os corpos, as marcas, as filas e os textos. A nuvem
+  de toda ferramenta em `legacy` é o mesmo objeto V1 de hoje. As leituras de fonte novas só respondem
+  algo fora do `legacy`. O custo novo em `legacy` é a leitura curta da linha de controle na lista e
+  na baixa V1 do Members, sem efeito na resposta.
+
+#### O que foi feito
+
+- **O valor distinto (Members).** `lessonDraftSource: 'canonical_subject'` para a família e o adulto,
+  só com a fonte em `canonical`. Em `legacy`, nada; na pausa, `migrating`. O perfil da escola segue
+  com `canonical` e `school_origin_preparing` (C3b). O tipo do member-shell aceita o valor novo.
+- **A fonte nas leituras (Members).** A lista e a baixa V1 (`/members/creations/...`) e a leitura de
+  acesso das ferramentas (`/members/access`) levam `creationSource` (`migrating` ou
+  `canonical_subject`) só fora do `legacy`, com a leitura curta da linha de controle
+  (`DrizzleCreationSourceGateReader`). Em `legacy`, a resposta é igual, byte a byte (provado).
+- **A recusa que diz a fonte (Members).** `CreationReopenRequiredError` ganha `creationSource`: o
+  gravador V1 em `canonical` diz `canonical_subject`; o transporte canônico em `legacy` diz
+  `legacy`. Vai em `details.creationSource`. A recusa de sempre (sem o campo) não muda.
+- **A nuvem (member-shell).** `createCreationsCloud` ganhou o fio (`CreationsWire`): a base, o fim
+  dos endereços, o corpo do DELETE, o envio de documento único e o endereço causal. O fio V1 é o de
+  sempre. `lib/canonical-creations-cloud.ts` tem o fio canônico (o envio numerado da V5 com a
+  miniatura declarada pelo hash, o Estúdio selado, a paleta e a fila causal nos endereços
+  canônicos), a fábrica `creationsCloudFor(source, opções)`, `creationSourceFromServer` e a fábrica
+  dos rascunhos da aula (`lessonDraftCloudForSource`).
+- **O BFF que faltava (member-shell e os três apps).**
+  - `/api/criacoes/livres/studio/:id/seal/:op`: o Estúdio selado sobre o NativeFree, com as respostas
+    do V1 (`signNativeStudioUpload`, `proveNativeStudioWrite`; o conflito vira a base vencida ou o
+    pedido de reabrir, como no V1).
+  - A paleta do Pinta nos endereços do item reservado (`baixar?paletteWrite=`, `reservar`,
+    `confirmar` e o DELETE), com os endereços projetados pelo sujeito do recibo.
+  - `/api/criacoes/livres/pinta/causal/*`: as rotas causais ganharam a porta. A V1 é a de sempre; a
+    canônica (`server/canonical-pinta-causal-door.ts`) fala com o grafo canônico, confere o recibo
+    e projeta os endereços. As regras do protocolo são as mesmas.
+  - O envio numerado aceita `{ request, thumb }` (o hash da miniatura confere antes de reservar).
+  - A lista e a baixa V1 do BFF repassam `creationSource`; a recusa repassa a indicação.
+- **Os clientes portados.**
+  - Estúdio (o livre e o Pro), Pinta, Molda e Cenários: pela fábrica, com a fonte que a página
+    recebe de `/members/access` (Kids e Família). O Cenários e o Arquipélago não recebem a fonte da
+    página e seguem a indicação da lista e da baixa V1 (eles só leem).
+  - Os rascunhos da aula: o player do Kids (curso e oficina), do Família e do Escola escolhem pela
+    leitura da aula. `canonical_subject` usa o transporte de todo sujeito da V5
+    (`createCanonicalSubjectLessonDraftCloud`, o mesmo protocolo do C3b, com as marcas da nuvem V1 e
+    os desenhos do Pinta de antes do formato completo). `migrating` usa a nuvem da pausa
+    (`createMigratingLessonDraftCloud`).
+- **Entregas (Members e member-shell).** Com a fonte em `canonical`, a família e o adulto entregam
+  do canônico: o leitor das criações (`DrizzleLearningCreationReader`, pela
+  `subjectCreationReadSelection`), as partes da galeria no mesmo prefixo do arquivo principal, o
+  gêmeo de `assertLearningSubmissionSource` (as linhas e as travas do canônico) e o objeto canônico do
+  desenho da aula (`pintaLessonSourceKey`, no domínio). O seletor da galeria lista pela fonte da
+  leitura da aula (o player passa `creationSource`). O pedido do navegador não muda.
+- **"Envio em dia" do perfil da escola.** `subjectCreationReadSelection` lê o canônico para o perfil
+  sem criador só quando o leitor pede (`schoolProfile: 'canonical'`): os fatos da seção (o "envio em
+  dia") e a verificação de projeto. A galeria e a entrega do desenho pela rota de sempre e a guarda do
+  envio antigo do Pinta seguem a régua antiga: o perfil da escola entrega só pela rota própria dele,
+  com a admissão (revisão).
+- **O texto "migrando".**
+  - O selo das ferramentas: rótulo "Guardado no aparelho" e texto "Estamos organizando as criações.
+    Seu trabalho está guardado neste aparelho e vai para a conta daqui a pouco."
+  - A pílula do rascunho da aula: "Estamos organizando as criações. Está guardado neste aparelho"
+    (`rascunho.migrando`, o mesmo tom do "Sem internet").
+  - Sem aviso de erro e sem anúncio ao leitor de tela; sem travessão.
+- **Correção achada no caminho.** A fila do rascunho da aula do C1 e do C3b ficava presa quando um
+  `confirm` chegava no meio de uma espera (`running` guardava uma promessa já resolvida e a nova
+  tentativa agendada nunca rodava). O laço agora começa depois de `running` guardado.
+
+#### Por que `legacy` não muda (e o que muda, exatamente)
+
+- **O que muda em `legacy`:**
+  - o perfil da escola (sem criador) lê os rascunhos canônicos dele nos fatos da seção (o "envio em
+    dia") e na verificação de projeto; antes lia o V1, sempre vazio para ele. A família e o adulto
+    não mudam;
+  - a fila do rascunho da aula do tablet e da casa do perfil da escola (C1 e C3b) não fica mais presa
+    quando um `confirm` chega no meio de uma espera (a correção do laço);
+  - por dentro, o Members lê a linha de controle na lista e na baixa V1 e em `/members/access`, sem
+    efeito na resposta.
+- A nuvem de toda ferramenta em `legacy` usa o fio V1 de sempre; a troca de fio só acontece quando
+  o servidor indica, e as indicações só existem fora do `legacy`.
+- A prova direta: `canonical-creations-cloud` compara a nuvem da fábrica (`legacy` e sem fonte) com a
+  nuvem V1 de antes, chamada por chamada e corpo por corpo; as integrações do Members comparam a
+  lista, a baixa e a leitura de acesso byte a byte com e sem a porta da fonte; o player do Kids sem
+  o campo só fala com `/api/creations/*`.
+- Os testes de antes seguem verdes sem mudança: `creations-cloud` (62), `creations-routes` (72),
+  `pinta-causal-routes` (23), `pinta-palette-writes` (5), `studio-sealed-cloud` (9),
+  `school-lesson-draft-transport` (14), `lesson-draft-cloud` do Kids (12), `studio-cloud` do Kids
+  (48), `gallery-delivery` (11), `pinta-lesson-delivery` (9).
+
+#### Testes
+
+- Member-shell: `canonical-creations-cloud` (14), `canonical-pinta-causal-door` (5),
+  `canonical-lesson-drafts` (7), `native-creations-routes` (11, 4 novos), `adult-lesson-draft-scope`
+  (7, 1 novo), `lesson-draft-status` (5, 1 novo), `gallery-choices` (8, 2 novos).
+- Kids: `canonical-subject-lesson-player` (2), `cloud-status` (8, o rótulo cabe na barra).
+- Members: `creation-source-migrating-routes` (5, 2 novos), `canonical-creation-transports` (15),
+  `creation-source-writer-guards` (16), `learning-submission-source` (6, 1 novo).
+- **No Postgres real (escritos, rodam no CI):** `creation-source-client-door` (3: o valor do
+  servidor pela linha de controle de verdade, a fonte na lista e na leitura de acesso, o envio em
+  dia da escola) e os casos novos em `canonical-creation-transports` (a linha importada lida pela
+  régua da galeria, a parte no prefixo canônico, o gêmeo da conferência da entrega).
+- **Navegador (escritos, rodam no CI, no job próprio `virada-browser`):** `community-kids/tests/virada-v6-aula-browser.mjs`
+  e `familia/tests/virada-v6-aula-browser.mjs`: `legacy` como hoje (a nuvem V1, a entrega de
+  sempre), a pausa com o texto calmo e a fila que esvazia no V1 depois do descongelamento, e o
+  canônico com o mesmo bloco e a base das marcas. A entrega com a fonte canônica não é simulada
+  ali: a rota de verdade é provada no member-shell (`pinta-lesson-delivery`).
+- **Revisão independente (07/12):** a entrega canônica do desenho da aula passava no Members e
+  parava no BFF (a régua do endereço agora mora no core, `pintaLessonSourceKey`); o rascunho do
+  Estúdio importado como projeto inteiro abre pela régua da nuvem V1; a fachada do adulto repassa
+  `details.creationSource`; as nuvens da aula pela fonte ficam numa coleção por sujeito e nunca
+  descartam trabalho por guardar; as leituras também voltam ao V1 pela recusa que diz a fonte; o
+  suporte lê o grafo canônico do Pinta só para ler; o canônico do perfil da escola vale só no
+  "envio em dia" e na verificação de projeto.
+
+#### Não feito no V6 (com o motivo)
+
+- O Pensa segue no V1 (a cópia e a restauração): o canônico precisa de um gravador próprio (decisão
+  da V5).
+- Uma aba aberta antes da ativação nas ferramentas livres troca de fio na primeira recusa com a
+  indicação, mas o Estúdio selado com uma reserva V1 em voo (o ACK perdido) refaz a reserva no
+  canônico. O caso raro fica com o recado de reabrir.
+- O Cenários guarda os cenários no armazenamento próprio dele, fora deste caminho; só os moldes do
+  Molda seguem a fonte.
+- As provas de navegador cobrem a aula (o rascunho do Pinta). As ferramentas livres no navegador
+  ficam com as provas de unidade do fio e do BFF; a V7 faz a fumaça no navegador de verdade.
+
+#### Riscos em aberto para a V7
+
+- **Lista da V7:** a ativação precisa recarregar à força as abas abertas antes da V6 (elas não têm a
+  porta dos clientes). As abertas depois da V6 seguem a fonte sozinhas, mas o Pinta causal precisa
+  da fonte da página: recarregar também as abas abertas antes da ativação.
+
+- O bloqueante da V5 continua: `readCreationSourceState` e o `DrizzleCreationSourceModeReader` só
+  leem o registro do freeze. A régua da V6 lê só a linha de controle (`DrizzleCreationSourceGateReader`).
+- A troca de fio nas ferramentas livres depende da página receber `creationSource` (Estúdio, Pinta e
+  Molda) ou de uma leitura V1 antes de usar o que veio dela. O Pinta causal precisa da página: a
+  leitura causal V1 não diz a fonte. A V7 deve recarregar as páginas abertas depois de ativar.
+- O rascunho da aula importado do V1 em formato 8 é lido pelo transporte de todo sujeito como gzip
+  do documento (o mesmo do C3b). A V7 confere um rascunho selado importado no navegador.
+- A galeria da família deriva a chave canônica das partes pelo prefixo do arquivo principal (a
+  projeção fixa do core). Uma linha canônica com o principal fora do prefixo recusa a cópia.
+- Sem migration.

@@ -1,6 +1,7 @@
 import { PintaCausalGalleryPageSchema } from '@sistemazero/core/creations/pinta-causal'
 import { GALLERY_DRAWING_KINDS, type GallerySelection } from '@sistemazero/core/learning'
 import type { ApiError } from './api'
+import type { CreationSource } from './canonical-creations-cloud'
 import type { CreationIndexView, CreationSummaryView } from './types'
 
 /** Um trabalho no seletor da galeria da aula. */
@@ -71,9 +72,15 @@ export async function loadGalleryChoices(options: {
   /** O perfil já se mostrou causal nesta janela (a adoção não volta atrás). */
   mode?: GalleryLoad['mode']
   cursor?: GalleryCursor
+  /**
+   * Virada, lote V6: a fonte que a leitura da aula disse. `canonical`: a lista e a leitura causal
+   * do armazenamento canônico (`/api/criacoes/livres/...`); senão, as de sempre.
+   */
+  source?: CreationSource
 }): Promise<GalleryLoad> {
   const { tool, get, cursor } = options
   const headers = { 'x-sz-viewer': options.viewerId }
+  const canonical = options.source === 'canonical'
 
   async function causal(
     from: Extract<GalleryCursor, { mode: 'causal' }> | undefined,
@@ -84,7 +91,10 @@ export async function loadGalleryChoices(options: {
       : ''
     let body: unknown
     try {
-      body = await get<unknown>(`/api/pinta/causal/gallery${query}`, headers)
+      body = await get<unknown>(
+        `${canonical ? '/api/criacoes/livres/pinta/causal' : '/api/pinta/causal'}/gallery${query}`,
+        headers,
+      )
     } catch (error) {
       // Protocolo desligado neste servidor ou perfil fora da lista: nada a conferir, nada a enviar.
       if (statusOf(error) === 404) throw UNSUPPORTED
@@ -119,7 +129,7 @@ export async function loadGalleryChoices(options: {
   const after = cursor?.mode === 'legacy' ? `&cursor=${encodeURIComponent(cursor.cursor)}` : ''
   try {
     const result = await get<{ items: CreationIndexView[]; nextCursor: string | null }>(
-      `/api/members/creations/${tool}?limit=100${after}`,
+      `${canonical ? `/api/criacoes/livres/${tool}` : `/api/members/creations/${tool}`}?limit=100${after}`,
       headers,
     )
     return {

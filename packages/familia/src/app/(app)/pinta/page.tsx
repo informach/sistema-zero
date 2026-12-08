@@ -24,6 +24,7 @@ export default async function PintaPage() {
       studioAvailable={state.studioAvailable}
       // O Realizador tem o Pinta completo; só uma política editada sem ele daria o essencial.
       allowTools={pintaAllowToolsFromTools(state.tools)}
+      creationSource={state.creationSource}
     />
   )
 }

@@ -718,6 +718,38 @@ test('virada, lote V1: a fonte das criações pausada chega como 503 com o códi
   }
 })
 
+test('virada, lote V6: a recusa de reabrir chega ao navegador com a fonte indicada (a nuvem troca)', async () => {
+  for (const creationSource of ['canonical_subject', 'legacy'] as const) {
+    const f = fixture()
+    f.state.status = 409
+    f.state.sourceError = {
+      error: { code: 'CREATION_REOPEN_REQUIRED' },
+      details: { creationSource },
+    }
+    const response = await f.routes.creationsUploadUrl.POST(
+      f.request('POST', {
+        name: 'Rascunho',
+        kind: 'model',
+        bytes: 10,
+        itemUpdatedAt: new Date(BASE).toISOString(),
+      }),
+      f.context,
+    )
+    expect(response.status).toBe(409)
+    expect(await response.json()).toMatchObject({
+      error: { code: 'CREATION_REOPEN_REQUIRED' },
+      details: { creationSource },
+    })
+    expect(f.puts).toEqual([])
+  }
+  // A mesma recusa sem a fonte segue sem `details`.
+  const g = fixture()
+  g.state.status = 409
+  g.state.sourceError = { error: { code: 'CREATION_REOPEN_REQUIRED' } }
+  const plain = await g.routes.creationsList.GET(g.request(), g.context)
+  expect('details' in ((await plain.json()) as object)).toBe(false)
+})
+
 test('Members current-actor denial is403 while source and local lifecycle outages remain explicit503', async () => {
   for (const [code, status] of [
     ['CURRENT_LEARNING_ACTOR_DENIED', 403],

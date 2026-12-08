@@ -12,5 +12,8 @@ import { CreationReopenRequiredError, CreationSourceMigratingError } from './cre
  */
 export function canonicalCreationSourceRefusal(mode: CreationSourceMode): Error | null {
   if (mode === 'canonical') return null
-  return mode === 'frozen' ? new CreationSourceMigratingError() : new CreationReopenRequiredError()
+  // Lote V6: a recusa em `legacy` leva `creationSource: 'legacy'` (o cliente volta ao V1).
+  return mode === 'frozen'
+    ? new CreationSourceMigratingError()
+    : new CreationReopenRequiredError('legacy')
 }

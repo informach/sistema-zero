@@ -91,8 +91,12 @@ export class DrizzleCreationSourceGateReader implements CreationSourceModeReader
  *
  * - `legacy` e `frozen`: o V1, como hoje (em `frozen` o V1 só lê).
  * - `canonical`: o canônico, para a família (perfil com criador) e o adulto.
- * - O perfil da escola fica como hoje: este leitor lê o V1 para ele (os caminhos canônicos dele são
- *   outros e seguem iguais). Mudar isso é uma decisão (ver o README da escola, lote V5).
+ * - O perfil da escola (sem criador): o V1, como antes (vazio para ele), salvo quando o leitor pede
+ *   `schoolProfile: 'canonical'`. Lote V6 (decisão): o "envio em dia" (os fatos da seção) e a
+ *   verificação de projeto pedem o canônico, em qualquer modo, porque os rascunhos dele são
+ *   canônicos (o C1 e o C3b). A galeria e a entrega do desenho pela rota de sempre e a guarda do
+ *   envio antigo do Pinta seguem a régua antiga: o perfil da escola entrega só pela rota própria
+ *   dele, com a admissão.
  *
  * Sem a linha de controle, ou com ela inválida, fica o V1: o leitor de hoje não dependia dela.
  */
@@ -100,9 +104,12 @@ export async function subjectCreationReadSelection(
   tx: Pick<Database, 'select'>,
   identity: LearningStorageIdentity,
   beforeSql: () => Promise<void> = async () => {},
+  options: { schoolProfile?: 'canonical' | 'legacy' } = {},
 ): Promise<CreationSqlStoreSelection> {
   if (identity.kind === 'learner_profile' && identity.creatorAccountSnapshotId === null)
-    return LEGACY_CREATION_STORE
+    return options.schoolProfile === 'canonical'
+      ? canonicalCreationSqlStore(identity)
+      : LEGACY_CREATION_STORE
   await beforeSql()
   const [row] = await tx
     .select({

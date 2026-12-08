@@ -1,5 +1,11 @@
 # CLAUDE.md — @sistemazero/pinta
 
+## Virada, lote V6 (07/12/2026)
+
+A nuvem das criações desta ferramenta vem da fábrica `creationsCloudFor` do member-shell
+(`lib/canonical-creations-cloud.ts`): em `legacy`, a nuvem V1 de sempre; com a fonte canônica, o
+transporte canônico, com as mesmas marcas. Detalhes: `docs/implantacao/escola/README.md`.
+
 ## A curadoria da caixa tem contexto próprio (07/12/2026, trilhas por faixa, lote T8b)
 
 - `adapter.allowTools` (o bloco de aula e, agora, o Pinta essencial da faixa) chega pelo

@@ -17,6 +17,10 @@ import {
   LiveLessonSkeleton,
   useLiveLesson,
 } from '@sistemazero/member-shell/components/live/use-live-lesson'
+import {
+  creationSourceFromServer,
+  lessonDraftCloudForSource,
+} from '@sistemazero/member-shell/lib/canonical-creations-cloud'
 import type { LiveLessonSlotProps } from '@sistemazero/member-shell/lib/live/lesson-slot'
 import { schoolOriginLessonDraftCloudFor } from '@sistemazero/member-shell/lib/school-lesson-draft-transport'
 import { useLessonRefresh } from '@sistemazero/member-shell/lib/use-lesson-refresh'
@@ -30,7 +34,6 @@ import { LessonActionEvidence } from '@/components/kids/lesson-action-evidence'
 import { KidsMascotAnimated } from '@/components/kids/mascot-animated'
 import { apiSend } from '@/lib/api'
 import { conclusaoRecusada } from '@/lib/lesson-copy'
-import { lessonDraftCloudFor } from '@/lib/lesson-draft-cloud'
 import { schoolOriginLessonPlayer } from '@/lib/school-origin-lesson'
 import type { LessonCompleteResult, LessonDetailView } from '@/lib/types'
 
@@ -127,7 +130,12 @@ function KidsLiveLessonPlayer({
       draftSource !== 'school_origin_preparing'
         ? draftSource === 'canonical'
           ? schoolOriginLessonDraftCloudFor({ lessonId: lesson.id, viewerId })
-          : lessonDraftCloudFor(viewerId)
+          : // Virada, lote V6: `canonical_subject` (o transporte de todo sujeito), `migrating` (a
+            // nuvem da pausa) ou nada (a nuvem V1 de sempre, `lessonDraftCloudFor`).
+            lessonDraftCloudForSource(creationSourceFromServer(draftSource), {
+              lessonId: lesson.id,
+              viewerId,
+            })
         : null,
     [lessonDraftsEnabled, viewerId, draftSource, lesson.id],
   )
@@ -175,6 +183,10 @@ function KidsLiveLessonPlayer({
       // C3b: em casa, o perfil assumido da escola envia o desenho do Pinta pelo objeto canônico
       // (revisão do C3b) e a galeria segue fechada; antes da admissão, o editor não abre.
       ...schoolOriginLessonPlayer(draftSource),
+      // Virada, lote V6: o seletor da galeria lista do armazenamento que a leitura da aula indicou.
+      ...(creationSourceFromServer(draftSource) === 'legacy'
+        ? {}
+        : { creationSource: creationSourceFromServer(draftSource) }),
       // ⭐ O bloco Estúdio é o projeto AO VIVO (com a ajuda da professora) e publica no Mural.
       liveWorkspace: slot.liveWorkspace ? { ...slot.liveWorkspace, publishToMural: true } : null,
       // A dúvida da criança vai à equipe do encontro (o servidor confere a vaga atual).

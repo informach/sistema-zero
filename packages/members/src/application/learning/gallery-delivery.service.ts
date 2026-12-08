@@ -51,6 +51,19 @@ import type { StudioGallerySourceService } from './studio-gallery-source.service
  * O pedido da galeria como a borda o recebe: o contrato do core + a marca da voz para texto
  * (14/10/2026). `messageSpoken` acompanha o recado até a entrega; ausente = digitado.
  */
+
+/**
+ * Virada, lote V6: a parte mora no mesmo armazenamento do arquivo principal. Com a fonte em
+ * `canonical`, o principal é canônico (`subject-creations/v1/<sujeito>/creations/...`) e a parte é a
+ * mesma chave V1 com o mesmo prefixo (a projeção fixa do core). No V1, a chave de sempre.
+ */
+function physicalPartKey(storageRef: string, logicalKey: string): string {
+  const canonical = /^(subject-creations\/v1\/(?:learner_profile|adult_account)\/)creations\//.exec(
+    storageRef,
+  )
+  return canonical ? `${canonical[1]}${logicalKey}` : logicalKey
+}
+
 export type GalleryDeliveryRequest = GalleryDeliveryInput & { messageSpoken?: boolean }
 export type GalleryDeliveryActor = LearningActor & { creationViewer?: CanonicalCreationViewer }
 
@@ -208,9 +221,12 @@ export class GalleryDeliveryService {
       copies.push({ source: source.storageRef, destination: item.storageKey })
       for (const part of source.parts)
         copies.push({
-          source: resolveCreationPartKey(
-            { userId: actor.userId, tool, itemId: source.itemId, audience: ownerAudience },
-            part,
+          source: physicalPartKey(
+            source.storageRef,
+            resolveCreationPartKey(
+              { userId: actor.userId, tool, itemId: source.itemId, audience: ownerAudience },
+              part,
+            ),
           ),
           destination: `${prefix}/parts/${part.hash}.gz`,
         })

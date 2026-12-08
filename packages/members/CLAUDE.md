@@ -1,5 +1,19 @@
 # CLAUDE.md — @sistemazero/members
 
+## Virada, lote V6: a fonte para os clientes (07/12/2026)
+
+- `lessonDraftSource: 'canonical_subject'` para a família e o adulto só com a fonte em `canonical`.
+- `creationSource` na lista e na baixa V1 e em `/members/access`, só fora do `legacy`
+  (`withCreationSource`, em `creations.routes.ts`).
+- `CreationReopenRequiredError(creationSource)`: `details.creationSource` diz de onde veio a recusa.
+- A galeria e a entrega do desenho da aula leem o canônico em `canonical`
+  (`DrizzleLearningCreationReader`, o gêmeo de `assertLearningSubmissionSource`,
+  `pintaLessonSourceKey` em `domain/creations/pinta-lesson-seal.ts`).
+- Decisão: o envio em dia e a verificação de projeto do perfil da escola leem o canônico em
+  qualquer modo (`subjectCreationReadSelection(..., { schoolProfile: 'canonical' })`); a galeria, a
+  entrega pela rota de sempre e a guarda do envio antigo do Pinta seguem a régua antiga.
+- Detalhes: `docs/implantacao/escola/README.md`, "Virada, lote V6".
+
 ## Transportes canônicos de todo sujeito, no escuro (virada, lote V5, 07/12/2026, sem migration)
 
 - **O que é.** O caminho canônico das criações para a criança da família, o adulto e o perfil da

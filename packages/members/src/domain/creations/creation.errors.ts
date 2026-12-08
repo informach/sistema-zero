@@ -75,10 +75,16 @@ export class CreationSourceMigratingError extends DomainError {
 /**
  * Virada, lote V1: a fonte já é a nova (`canonical`). O gravador antigo não reabre; o editor abre a
  * criação de novo pelo caminho novo (o código que os clientes já conhecem). → 409.
+ *
+ * Lote V6: `creationSource` diz ao cliente de onde veio a recusa (vai em `details.creationSource`):
+ * `canonical_subject` quando o gravador V1 recusa com a fonte em `canonical` (o cliente passa ao
+ * transporte canônico) e `legacy` quando o transporte canônico recusa com a fonte em `legacy` (o
+ * cliente volta ao V1). Sem o campo, a recusa de sempre (o Estúdio do plano restaurado).
  */
+export type CreationSourceHint = 'canonical_subject' | 'legacy'
 export class CreationReopenRequiredError extends DomainError {
   readonly code = 'CREATION_REOPEN_REQUIRED'
-  constructor() {
+  constructor(readonly creationSource?: CreationSourceHint) {
     super('Abra a criação de novo para continuar. O que você fez continua neste aparelho.')
   }
 }

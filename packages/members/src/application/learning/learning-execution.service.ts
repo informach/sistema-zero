@@ -783,12 +783,11 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
    * Virada, lote V5: `lessonDraftSource` para todo sujeito de uma sessão de conta.
    *
    * - O perfil de origem institucional: a regra do C3b, igual (abaixo).
-   * - A família e o adulto: só `migrating` com a fonte em `frozen` (a pausa da virada; o cliente de
-   *   hoje trata como a nuvem de sempre, e o V1 responde 503 com `retry-after`). Em `legacy` e em
-   *   `canonical`, sem o campo, como antes: o cliente de hoje leva `canonical` ao transporte da
-   *   casa da escola, então o valor da família e do adulto vem com a V6, distinto
-   *   (`canonical_subject`), junto com o cliente. A leitura do modo vai junto com a da aula; se
-   *   falha, fica sem o campo.
+   * - A família e o adulto: `migrating` com a fonte em `frozen` (a pausa da virada; a fila guarda e
+   *   o V1 responde 503 com `retry-after`) e, lote V6, `canonical_subject` com a fonte em
+   *   `canonical` (o cliente usa o transporte canônico de todo sujeito). Em `legacy`, sem o campo,
+   *   como antes. O valor é distinto de `canonical`, que leva ao transporte da casa da escola. A
+   *   leitura do modo vai junto com a da aula; se falha, fica sem o campo.
    */
   private async lessonDraftSource(
     request: LearningExecutionRequest,
@@ -805,7 +804,8 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
     } catch {
       return undefined
     }
-    return mode === 'frozen' ? ('migrating' as const) : undefined
+    if (mode === 'frozen') return 'migrating' as const
+    return mode === 'canonical' ? ('canonical_subject' as const) : undefined
   }
 
   /**
