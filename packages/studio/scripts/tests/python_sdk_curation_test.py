@@ -190,6 +190,26 @@ class SdkCurationTests(unittest.TestCase):
             self.assertIsNone(module(data, 'sdk_fixture')['members'])
             self.assertIsNone(module(data, 'sdk_fixture')['starExports'])
 
+    def test_opaque_defining_module_uses_a_real_complete_alias_provider(self):
+        with SdkEnvironment() as env:
+            env.modules['sdk_fixture'].new_api = object()
+            _, _, data = env.collect(['sdk_alias'])
+            self.assertIsNone(module(data, 'sdk_fixture')['members'])
+            self.assertNotIn('origin', member(data, 'sdk_alias', 'advance'))
+            self.assertEqual(next(row for row in data['mainGlobals'] if row['name'] == 'Actor')['target'], {'module': 'sdk_alias', 'member': 'Actor'})
+            members = {(m['name'], row['name']): row for m in data['modules'] for row in m['members'] or []}
+            for row in members.values():
+                if 'origin' in row:
+                    target = members[(row['origin']['module'], row['origin']['member'])]
+                    self.assertNotIn('origin', target)
+
+    def test_a_unique_interned_scalar_provider_does_not_grant_a_global_alias(self):
+        with SdkEnvironment() as env:
+            del env.modules['sdk_alias'].count
+            _, _, data = env.collect(['sdk_fixture'])
+            self.assertIn('count', data['mainUnknown'])
+            self.assertFalse(any(row['name'] == 'count' for row in data['mainGlobals']))
+
     def test_invalid_public_identifiers_prevent_a_public_wildcard_claim(self):
         with SdkEnvironment() as env:
             # The snapshot has already been taken, so this is an SDK mutation,

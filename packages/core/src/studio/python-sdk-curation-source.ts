@@ -165,8 +165,13 @@ def _sz_sdk_collect(roots):
                 all_values.setdefault(id(value), []).append(pair)
                 if identity in preloaded:
                     baseline_values.setdefault(id(value), []).append(pair)
+    allowed_origins = None
+    origin_cache = {}
     def value_origin(value):
-        candidates = all_values.get(id(value), [])
+        if id(value) in origin_cache:
+            return origin_cache[id(value)]
+        candidates = [pair for pair in all_values.get(id(value), [])
+                      if allowed_origins is None or pair[0] in allowed_origins]
         if not candidates or _sz_sdk_scalar(value):
             return None
         module_name, member_name = None, None
@@ -186,19 +191,18 @@ def _sz_sdk_collect(roots):
             exact = [pair for pair in candidates if pair[0] == owner and
                      (member_name is None or pair[1] == member_name)]
             if exact:
-                return sorted(exact)[0]
-        baseline = baseline_values.get(id(value), [])
-        return sorted(baseline or candidates)[0]
+                origin_cache[id(value)] = sorted(exact)[0]
+                return origin_cache[id(value)]
+        baseline = [pair for pair in baseline_values.get(id(value), []) if pair in candidates]
+        origin_cache[id(value)] = sorted(baseline or candidates)[0]
+        return origin_cache[id(value)]
     def initial_target(name, value):
         if id(value) in canonical:
             return {'module': canonical[id(value)], 'member': None}
-        origin = value_origin(value)
-        if origin is not None:
-            return {'module': origin[0], 'member': origin[1]}
-        candidates = [pair for pair in baseline_values.get(id(value), []) if pair[1] == name]
-        if len(candidates) != 1:
+        if _sz_sdk_scalar(value):
             return None
-        return {'module': candidates[0][0], 'member': candidates[0][1]}
+        origin = value_origin(value)
+        return {'module': origin[0], 'member': origin[1]} if origin is not None else None
     globals_out, unknown = [], []
     for name, value in initial_entries.items():
         target = initial_target(name, value)
@@ -209,6 +213,11 @@ def _sz_sdk_collect(roots):
     if 'builtins' not in by_name:
         raise RuntimeError('O SDK não expôs o módulo de builtins.')
     wanted = set(requested + ['builtins'] + [entry['target']['module'] for entry in globals_out])
+    # Preserve alternate real providers for injected names. Their preferred
+    # defining module may later prove opaque (e.g. a running game module).
+    for value in initial_entries.values():
+        if not _sz_sdk_scalar(value):
+            wanted.update(pair[0] for pair in all_values.get(id(value), []))
     # Include parents, actual module-valued members and the parents needed by
     # baseline cache aliases. These relationships are object identities, not names guessed from __module__.
     queue = list(wanted)
@@ -277,10 +286,6 @@ def _sz_sdk_collect(roots):
                     target = canonical.get(id(value))
                     row = {'name': member, 'module': target if target in wanted else None}
                     members.append(row)
-                    if target is None and not member.startswith('__'):
-                        origin = value_origin(value)
-                        if origin is not None and origin != (name, member):
-                            row['origin'] = {'module': origin[0], 'member': origin[1]}
                 complete_names = all(_sz_sdk_name(key) for key in original if not key.startswith('_'))
                 if original_all is not None and all(_sz_sdk_name(key) and key in original for key in original_all):
                     exports = list(dict.fromkeys(original_all))
@@ -291,6 +296,25 @@ def _sz_sdk_collect(roots):
             raise RuntimeError('O inventário público SDK excede o orçamento.')
         modules.append({'name': name, 'kind': kind, 'preloaded': identity in preloaded,
                         'members': members, 'starExports': exports})
+    # Canonicalize only AFTER every provider's inventory is validated. Never
+    # emit dangling origins into an opaque module or infer aliases by metadata.
+    allowed_origins = {module['name'] for module in modules if module['members'] is not None}
+    origin_cache.clear()
+    for module in modules:
+        captured = tables[by_name[module['name']]]
+        for row in module['members'] or []:
+            value = captured[0][row['name']]
+            if id(value) not in canonical and not row['name'].startswith('__'):
+                origin = value_origin(value)
+                if origin is not None and origin != (module['name'], row['name']):
+                    row['origin'] = {'module': origin[0], 'member': origin[1]}
+    globals_out, unknown = [], []
+    for name, value in initial_entries.items():
+        target = initial_target(name, value)
+        if target is None:
+            unknown.append(name)
+        else:
+            globals_out.append({'name': name, 'target': target})
     aliases = []
     for name in sorted(wanted):
         identity = by_name[name]
@@ -305,13 +329,6 @@ def _sz_sdk_collect(roots):
                     if captured is None or captured[0].get(member) is not objects[identity]:
                         raise RuntimeError('O alias de cache não corresponde ao atributo do pai.')
                 aliases.append({'name': alias, 'module': name})
-    # Aliased providers must use the same canonical value identity as ordinary imports.
-    origins = {(module['name'], row['name']): row.get('origin') for module in modules for row in module['members'] or []}
-    for entry in globals_out:
-        target = entry['target']
-        origin = origins.get((target['module'], target['member']))
-        if origin is not None:
-            entry['target'] = origin
     builtins_table = next(module for module in modules if module['name'] == 'builtins')
     if builtins_table['members'] is None:
         raise RuntimeError('Os builtins mudaram durante a curadoria.')

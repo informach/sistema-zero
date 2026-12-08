@@ -97,7 +97,7 @@ async function native() {
       maxBuffer: 4 * 1024 * 1024,
     })
     expect(suite.status, suite.stderr).toBe(0)
-    expect(suite.stderr).toMatch(/Ran 15 tests/)
+    expect(suite.stderr).toMatch(/Ran 17 tests/)
     const fixture = spawnSync('python3', ['-I', '-B', script, source, '--fixture'], {
       encoding: 'utf8',
       timeout: 20000,
