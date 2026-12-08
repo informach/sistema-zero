@@ -65,6 +65,8 @@ function ticketFor(owner: SessionUser, overrides: { summary?: Record<string, unk
       jsonSha256: 'b'.repeat(64),
       manifestBytes: 120,
     },
+    // A baixa com o leitor selado diz a fonte sempre (Members, revisão da 6.4).
+    creationSource: 'legacy',
     ...overrides,
   }
   return ticket
@@ -165,7 +167,7 @@ describe('BFF da sala online (só a equipe, só o projeto salvo de quem pede)', 
     expect(call?.kind).toBe('dual')
     expect(call?.path).toBe('/multiplayer/v1/rooms')
     expect(call?.opts.method).toBe('POST')
-    expect(call?.opts.headers).toEqual(KEY)
+    expect(Object.keys(call?.opts.headers ?? {})).toEqual(['idempotency-key'])
     const origin = JSON.parse(JSON.stringify(call?.opts.body)).origin
     expect(Object.keys(origin).sort()).toEqual(
       ['audience', 'kind', 'parts', 'projectId', 'receipt', 'revision', 'source'].sort(),
@@ -218,6 +220,72 @@ describe('BFF da sala online (só a equipe, só o projeto salvo de quem pede)', 
     )
     expect(response.status).toBe(409)
     expect((await response.json()).error.code).toBe('SAVED_PROJECT_SOURCE_PENDING')
+  })
+
+  test('a baixa sem a fonte explícita (a leitura do modo falhou no Members) não abre a cópia V1', async () => {
+    const owner = user()
+    const { creationSource: _source, ...silent } = ticketFor(owner)
+    for (const ticket of [silent, { ...ticketFor(owner), creationSource: 'outra' }]) {
+      const s = setup({ session: owner, ticket: { status: 200, body: ticket } })
+      const response = await s.routes.rooms.POST(
+        post({ origin: { kind: 'saved-project', projectId } }, KEY),
+      )
+      expect(response.status).toBe(503)
+      expect((await response.json()).error.code).toBe('SERVICE_UNAVAILABLE')
+      expect(s.calls).toEqual([])
+      expect(s.presigned).toEqual([])
+    }
+    // Na pausa da virada (`migrating`) a cópia V1 ainda é a última: abre.
+    const frozen = setup({
+      session: owner,
+      ticket: { status: 200, body: { ...ticketFor(owner), creationSource: 'migrating' } },
+    })
+    expect(
+      (await frozen.routes.rooms.POST(post({ origin: { kind: 'saved-project', projectId } }, KEY)))
+        .status,
+    ).toBe(201)
+  })
+
+  test('a chave da borda é a do pedido presa à cópia: repetir reaproveita, outra cópia é outro pedido', async () => {
+    const owner = user()
+    const first = ticketFor(owner)
+    const keys: string[] = []
+    for (const ticket of [first, first, { ...ticketFor(owner), revision: 8 }]) {
+      const s = setup({ session: owner, ticket: { status: 200, body: ticket } })
+      const response = await s.routes.rooms.POST(
+        post({ origin: { kind: 'saved-project', projectId } }, KEY),
+      )
+      expect(response.status).toBe(201)
+      const key = s.calls[0]?.opts.headers?.['idempotency-key'] ?? ''
+      expect(key).toMatch(/^[A-Za-z0-9_-]{16,128}$/)
+      keys.push(key)
+    }
+    expect(keys[0]).toBe(keys[1] as string)
+    expect(keys[2]).not.toBe(keys[0] as string)
+    expect(keys[0]).not.toBe(KEY['idempotency-key'])
+  })
+
+  test('o corpo é lido com limite: o que passa de 4 KiB para de ser lido e é recusado', async () => {
+    let pulled = 0
+    const chunk = new TextEncoder().encode(`{"origin":"${'x'.repeat(1010)}`)
+    const endless = new ReadableStream<Uint8Array>({
+      pull(controller) {
+        pulled++
+        if (pulled > 1024) controller.close()
+        else controller.enqueue(chunk)
+      },
+    })
+    const s = setup()
+    const response = await s.routes.rooms.POST(
+      new Request('https://kids.test/api/multiplayer/salas', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', ...KEY },
+        body: endless,
+      }),
+    )
+    expect(response.status).toBe(400)
+    expect(pulled).toBeLessThan(16)
+    expect(s.calls).toEqual([])
   })
 
   test('a entrada pede o lugar e o bilhete, e devolve o endereço público do socket', async () => {

@@ -89,15 +89,60 @@ const notFound = () => json({ error: { code: 'NOT_FOUND' } }, 404)
 const invalid = () => json({ error: { code: 'INVALID_INPUT' } }, 400)
 const conflict = (code: string, message: string) => json({ error: { code, message } }, 409)
 
+/** O pedido do navegador é pequeno (o projeto ou a geração); nada passa deste teto. */
+const MAX_BODY_BYTES = 4096
+
+/**
+ * Lê o corpo em pedaços e para no teto, sem ler o resto: corpo declarado ou lido acima de 4 KiB é
+ * recusado.
+ */
 async function readJson(request: Request): Promise<unknown> {
   if (!/^application\/json(?:;|$)/i.test(request.headers.get('content-type') ?? '')) return null
-  const text = await request.text()
-  if (text.length > 4096) return null
+  if (Number(request.headers.get('content-length') ?? '0') > MAX_BODY_BYTES) return null
+  const reader = request.body?.getReader()
+  if (!reader) return null
+  const chunks: Uint8Array[] = []
+  let size = 0
   try {
-    return JSON.parse(text)
+    for (;;) {
+      const { done, value } = await reader.read()
+      if (done) break
+      size += value.byteLength
+      if (size > MAX_BODY_BYTES) {
+        await reader.cancel().catch(() => undefined)
+        return null
+      }
+      chunks.push(value)
+    }
+  } finally {
+    reader.releaseLock()
+  }
+  const bytes = new Uint8Array(size)
+  let offset = 0
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset)
+    offset += chunk.byteLength
+  }
+  try {
+    return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes))
   } catch {
     return null
   }
+}
+
+/**
+ * A chave da criação na borda: a do pedido do navegador presa à cópia que o Members indicou
+ * (revisão e selo). Repetir o mesmo pedido sobre a mesma cópia (a resposta perdida num 504)
+ * devolve a sala já criada; outra cópia é outro pedido, sem colidir com a chave antiga.
+ */
+async function creationKey(clientKey: string, revision: number, nonce: string): Promise<string> {
+  const digest = await crypto.subtle.digest(
+    'SHA-256',
+    new TextEncoder().encode(
+      JSON.stringify(['multiplayer-room-create', clientKey, revision, nonce]),
+    ),
+  )
+  return `sala-${Buffer.from(digest).toString('base64url')}`
 }
 
 export function createMultiplayerRoutes(deps: MultiplayerRoutesDeps) {
@@ -137,6 +182,11 @@ export function createMultiplayerRoutes(deps: MultiplayerRoutesDeps) {
             'SAVED_PROJECT_SOURCE_PENDING',
             'Este projeto está guardado na conta nova; a sala online dele ainda não abre.',
           )
+        // Falha fechada: só a cópia V1 que o Members diz, explicitamente, ser a última (`legacy`, ou
+        // `migrating` na pausa da virada). Sem a fonte (a leitura do modo falhou), nada abre: a
+        // cópia V1 pode estar congelada atrás da conta nova.
+        if (ticket.data.creationSource !== 'legacy' && ticket.data.creationSource !== 'migrating')
+          return json({ error: { code: 'SERVICE_UNAVAILABLE' } }, 503)
         if (ticket.data.summary.tool !== 'studio' || ticket.data.summary.itemId !== projectId)
           return conflict('SAVED_PROJECT_UNREADABLE', 'Salve o projeto de novo e tente outra vez.')
         let signed: Awaited<ReturnType<typeof signCreationDownload>>
@@ -202,7 +252,13 @@ export function createMultiplayerRoutes(deps: MultiplayerRoutesDeps) {
           await deps.gateway.gatewayFetchDual('/multiplayer/v1/rooms', {
             method: 'POST',
             body: { origin },
-            headers: { 'idempotency-key': idempotencyKey },
+            headers: {
+              'idempotency-key': await creationKey(
+                idempotencyKey,
+                ticket.data.revision,
+                signed.studioSealReceipt.nonce,
+              ),
+            },
           }),
         )
       },
