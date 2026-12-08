@@ -3,6 +3,7 @@ import {
   PROFILE_MERGE_LIVE_STATES,
   PROFILE_MERGE_STEPS,
   ProfileMergePairSchema,
+  type ProfileMergePeerApplyRequest,
   type ProfileMergePeerPreview,
   ProfileMergePeerReceiptSchema,
   ProfileMergePeerRequestSchema,
@@ -142,7 +143,7 @@ describe('profile-merge: a prévia e as escolhas', () => {
 
 describe('profile-merge: o pedido, o propósito e o recibo', () => {
   const consentHash = 'd'.repeat(64)
-  const apply = ProfileMergePeerRequestSchema.parse({
+  const parsedApply = ProfileMergePeerRequestSchema.parse({
     purpose: 'profile_merge_peer_v1',
     action: 'apply',
     peer: 'members',
@@ -152,6 +153,9 @@ describe('profile-merge: o pedido, o propósito e o recibo', () => {
     inventoryHash: 'a'.repeat(64),
     choices: { 'members:lesson:aula-1': 'school' },
   })
+  // O esquema devolve a união das três ações; o recibo confere só a aplicação ou a volta.
+  if (parsedApply.action !== 'apply') throw new Error('O pedido do teste é uma aplicação.')
+  const apply: ProfileMergePeerApplyRequest = parsedApply
   const purpose = (over: Record<string, unknown> = {}) =>
     ProfileMergePurposeSchema.parse({
       source: 'auth-profile-merge-purpose-v1',

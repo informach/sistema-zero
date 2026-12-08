@@ -9,6 +9,7 @@ import type {
 } from '@sistemazero/core/profile-merge'
 import { profileMergePeerReceiptHash } from '@sistemazero/core/profile-merge'
 import { ProfileMergeService } from '../../src/application/profile-merge/profile-merge.service'
+import type { GuardianAuthorizationRepository } from '../../src/domain/ports/guardian-authorization-repository.port'
 import type { ProfileMergePeerClient } from '../../src/domain/ports/profile-merge-peer.port'
 import {
   ProfileMergeConsentMismatchError,
@@ -312,19 +313,20 @@ function service(
   options: { previewWaitMs?: number } = {},
 ) {
   const repository = fakeRepository(log)
+  const guardianAuthority: GuardianAuthorizationRepository = {
+    authorize: async (request) => ({
+      actor: request.actor,
+      profileId: request.profileId,
+      permission: request.permission,
+      allowed: allowed(request.profileId),
+      authorizationVersion: allowed(request.profileId) ? 1 : null,
+      validUntil: new Date(Date.now() + 1_500).toISOString(),
+    }),
+  }
   const merges = new ProfileMergeService({
     repository: repository as never,
     peers: peers(log, behavior),
-    guardianAuthority: {
-      authorize: async (request) => ({
-        actor: request.actor,
-        profileId: request.profileId,
-        permission: request.permission,
-        allowed: allowed(request.profileId),
-        authorizationVersion: allowed(request.profileId) ? 1 : null,
-        validUntil: new Date(Date.now() + 1_500).toISOString(),
-      }),
-    } as never,
+    guardianAuthority,
     provisionalWork: { hasWork: async () => true },
     allowance: { getAllowance: async () => ({ maxProfiles: 4 }) },
     logger: { warn() {}, error() {} },

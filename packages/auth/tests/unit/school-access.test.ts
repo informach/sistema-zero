@@ -601,18 +601,20 @@ describe('SchoolAccessService sem banco (E5)', () => {
     const { service } = stub({ checkTicket } as never)
     const claims = adult({ app: 'familia' })
     const off = await service.checkTicket(claims, { code: 'K7QM-4P2X', birthDate: '2016-03-14' })
-    // Desligada, a resposta de antes, sem o campo.
-    expect(off).toEqual({
-      status: 'ok',
+    // Desligada, a resposta de antes, sem o campo. A resposta esperada é a do bilhete válido (não a
+    // união com a do bilhete já resgatado, que não tem o campo da junção).
+    const before = {
+      status: 'ok' as const,
       student: {
         name: 'Theo Almeida Costa',
         className: '5º ano B',
         institutionName: 'Escola Ipê Amarelo',
       },
       expiresAt: '2026-12-20T12:00:00.000Z',
-    })
+    }
+    expect(off).toEqual(before)
     service.useProfileMerges({ startFromTicket: async () => ({}) as never })
     const on = await service.checkTicket(claims, { code: 'K7QM-4P2X', birthDate: '2016-03-14' })
-    expect(on).toEqual({ ...off, profileMergeAvailable: true })
+    expect(on).toEqual({ ...before, profileMergeAvailable: true })
   })
 })
