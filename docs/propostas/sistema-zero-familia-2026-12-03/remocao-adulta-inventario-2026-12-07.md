@@ -28,6 +28,31 @@ os recibos dos pares `members` e `hub` têm zero em todas as categorias `require
   de UUID igual não trava mais). Continuam travando: `teacher_threads` e
   `conversation_history_unqualified` (recados antigos não importados).
 
+- Members v7 (08/12/2026), para a fonte de recados em `legacy`, que é o caso da staging:
+  - as conversas do próprio adulto com a professora (`audience='adult'`) saem direto;
+  - as de público Kids com o mesmo UUID ficam guardadas sem travar
+    (`ambiguous_legacy_teacher_threads`);
+  - antes, o members respondia 503 e a conta ficava bloqueada.
+
+  No modo `canonical` nada muda: o recado não importado nem classificado continua travando até a
+  importação.
+
+- Teste de ponta a ponta na staging (08/12/2026), com uma conta de teste: tópicos, comentário, um
+  tópico com resposta de outro adulto e uma avaliação de curso. Resultado do par Hub v4 conferido
+  pelo outro adulto:
+  - o tópico sem resposta sumiu (404);
+  - o tópico com resposta ficou como "Conteúdo removido", sem autor;
+  - a resposta do outro adulto ficou;
+  - o comentário da conta removida sumiu.
+
+  O par members recusou com a fonte em `legacy`, o que levou à v7, e a V2 foi desligada de novo
+  até ela publicar.
+
+  Ficaram de fora:
+  - o Pensa do adulto, que só abre depois da formação avançada;
+  - a criança com dois responsáveis, porque a staging não tem política de responsabilidade inicial
+    publicada e o Família não deixa criar criança.
+
 - Hub v4 (decisão da direção, 07/12/2026, `adult-removal-native-erasure.ts`): os tópicos do adulto
   saem, ou ficam no lugar como "Conteúdo removido" (sem texto, sem capa, autor
   `00000000-0000-0000-0000-000000000000`) quando outra pessoa respondeu; o mesmo nos comentários com

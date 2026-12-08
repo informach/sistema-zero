@@ -188,7 +188,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       await db.execute(sql`drop function members.qa_cross_subject_delete()`)
       time = Date.now()
       const receipt = await repository.purge(command, purpose())
-      expect(receipt.policy).toBe('members-adult-namespace-v6')
+      expect(receipt.policy).toBe('members-adult-namespace-v7')
       expect(receipt.privateCleanup).toMatchObject({
         state: 'confirmed',
         operationId: receipt.operationId,

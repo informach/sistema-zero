@@ -522,7 +522,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           await seed(database, 'learner_profile', child, account, false)
           if (mode !== 'legacy') await setSourceMode(database, mode)
           const receipt = await removeAdult(database, account, randomUUID(), moment)
-          expect(receipt.policy).toBe('members-adult-namespace-v6')
+          expect(receipt.policy).toBe('members-adult-namespace-v7')
           // Desde a política v6 (07/12/2026), as criações do adulto saem pelo apagamento de um
           // sujeito, em qualquer modo da fonte, e as contagens retidas delas ficam em zero.
           expect(receipt.deleted.creations).toBe(3)
