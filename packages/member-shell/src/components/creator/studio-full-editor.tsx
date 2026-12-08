@@ -1,5 +1,6 @@
 'use client'
 
+import type { CreatorPresentationResolution } from '@sistemazero/core/creator-tools'
 import { useFreeStudioRuntime } from '@sistemazero/member-shell/components/studio/use-free-runtime'
 import type { StudioTier } from '@sistemazero/member-shell/lib/studio-tier'
 import type {
@@ -45,6 +46,7 @@ export function StudioFullEditor({
   tutor,
   theme,
   tier,
+  extensionPresentation,
   showExamples,
   multiplayerLab,
   recordedSpeechAllowed = false,
@@ -66,6 +68,10 @@ export function StudioFullEditor({
   tutor: StudioTutorConfig | undefined
   theme: 'light' | 'dark'
   tier: StudioTier
+  extensionPresentation?: Pick<
+    CreatorPresentationResolution,
+    'offeredIds' | 'initialIds' | 'detail'
+  >
   showExamples: boolean
   multiplayerLab?: boolean
   /** O gravador das falas da Cena Viva (a chave dos pais, decidida no servidor do host). */
@@ -299,6 +305,9 @@ export function StudioFullEditor({
               state.project.programmingLanguage === 'python'
                 ? pythonAllowedExtensions
                 : tier.allowedExtensions
+            }
+            extensionPresentation={
+              state.project.programmingLanguage === 'python' ? undefined : extensionPresentation
             }
             editingAccess={pythonUnavailable ? 'observer' : undefined}
             runtimeEnvironment={pythonUnavailable ? undefined : runtime.environment}

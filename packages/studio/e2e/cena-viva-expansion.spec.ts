@@ -245,7 +245,7 @@ for (const palco of ['2d', '3d'] as const) {
     const editedSource = projects[palco].files['script.js'].replace('"lua"', '"coracao"')
     expect(editedSource).not.toBe(projects[palco].files['script.js'])
     await page.getByRole('button', { name: 'Ponte', exact: true }).click()
-    await page.getByRole('button', { name: 'script.js', exact: true }).first().click()
+    await page.getByRole('button', { name: 'Programa · script.js', exact: true }).first().click()
     const editor = page.locator('.monaco-editor').first()
     await expect(editor).toBeVisible()
     await editor.locator('.view-line').first().click()

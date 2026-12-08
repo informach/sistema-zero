@@ -1,3 +1,4 @@
+import { StudioCreationRefusedError } from '@sistemazero/core/studio/creation-refusal'
 import type { JSX } from 'react'
 import {
   lazy,
@@ -49,6 +50,12 @@ import {
 } from '../state/projectPersistenceEvents'
 import { captureProjectStorageScope } from '../state/projectStorageRuntime'
 import { type ProjectSortOrder, useSettingsStore } from '../state/settingsStore'
+import {
+  isJavaScriptCreationSelectionOffered,
+  isJavaScriptExtensionOffered,
+  JAVASCRIPT_CREATION_ENGINES,
+  type StudioExtensionPresentation,
+} from '../studio/extension-presentation'
 import { type StudioHostChromeStatus, useStudioHostChrome } from '../studio/host-chrome'
 import { useSharedT } from '../studio/shared-i18n'
 import { type StudioTheme, StudioThemeProvider } from '../studio/theme'
@@ -119,6 +126,10 @@ export interface ProjectListProps {
   cenaVivaOtherGames?: boolean
   /** Extensões que a jornada permite; usadas também pelo aviso de importação. */
   allowedExtensions?: readonly string[]
+  /** Oferta de novas criações JavaScript; não filtra projetos guardados nem importações. */
+  extensionPresentation?: StudioExtensionPresentation
+  /** Repertório conferido pelo host, usado quando um ponto de partida materializa blocos. */
+  grantedBlockIds?: readonly string[]
   /**
    * Tema FIXADO pelo host (ex.: a comunidade controla claro/escuro). Quando
    * definido, a lista segue ESTE tema e ESCONDE o botão de alternar — assim o
@@ -218,6 +229,8 @@ export function ProjectList({
   cenaVivaCreation,
   cenaVivaOtherGames = false,
   allowedExtensions,
+  extensionPresentation,
+  grantedBlockIds,
   theme: themeProp,
   showExamples = false,
   exampleFilesBaseUrl,
@@ -236,14 +249,19 @@ export function ProjectList({
   const cenaVivaOffered =
     cenaVivaCreation !== undefined &&
     javascriptAvailable &&
-    (!allowedExtensions || allowedExtensions.includes(CENA_VIVA_EXTENSION_ID))
+    isJavaScriptExtensionOffered(CENA_VIVA_EXTENSION_ID, allowedExtensions, extensionPresentation)
   /** "Outro jogo" na escolha do palco: o Explorador sempre; a Faísca com outros jogos liberados. */
   const otherGamesOffered =
     cenaVivaCreation === 'explorador' ||
     cenaVivaOtherGames ||
     pythonCreation !== undefined ||
-    !allowedExtensions ||
-    allowedExtensions.some((id) => id !== CENA_VIVA_EXTENSION_ID)
+    (extensionPresentation
+      ? extensionPresentation.offeredIds.some(
+          (id) =>
+            id !== CENA_VIVA_EXTENSION_ID &&
+            isJavaScriptExtensionOffered(id, allowedExtensions, extensionPresentation),
+        )
+      : !allowedExtensions || allowedExtensions.some((id) => id !== CENA_VIVA_EXTENSION_ID))
   /** "Novo projeto": a escolha do palco da Cena Viva (Faísca e Explorador) ou a janela de sempre. */
   const openCreation = () => {
     if (!cenaVivaOffered) {
@@ -471,6 +489,8 @@ export function ProjectList({
   creationJavaScriptAvailable.current = javascriptAvailable
   const javaScriptAuthorization = useRef(authorizeJavaScript)
   javaScriptAuthorization.current = authorizeJavaScript
+  const creationPresentation = useRef({ allowedExtensions, extensionPresentation, grantedBlockIds })
+  creationPresentation.current = { allowedExtensions, extensionPresentation, grantedBlockIds }
 
   const creationSequence = useRef(0)
   const creationMounted = useRef(true)
@@ -487,6 +507,24 @@ export function ProjectList({
     const scope = captureProjectStorageScope()
     const sequence = ++creationSequence.current
     const python = opts && 'programmingLanguage' in opts ? opts : null
+    const requestedExtensions =
+      opts?.kind === 'cena-viva'
+        ? [CENA_VIVA_EXTENSION_ID]
+        : opts && 'extensionIds' in opts
+          ? opts.extensionIds
+          : opts
+            ? []
+            : (initialExtensions ?? [])
+    const selectionOffered = () =>
+      isJavaScriptCreationSelectionOffered(
+        requestedExtensions,
+        creationPresentation.current.allowedExtensions,
+        creationPresentation.current.extensionPresentation,
+      )
+    if (!python && !selectionOffered())
+      throw new StudioCreationRefusedError(
+        'Esta criação não está sendo oferecida agora. Escolha outro ponto de partida.',
+      )
     const current = () =>
       creationMounted.current &&
       creationSequence.current === sequence &&
@@ -500,6 +538,7 @@ export function ProjectList({
             ),
           )
         : creationJavaScriptAvailable.current &&
+          selectionOffered() &&
           (!opts ||
             !('templateId' in opts) ||
             Boolean(
@@ -517,20 +556,35 @@ export function ProjectList({
           scope.signal,
         )
       if (!current()) return
+      const starter =
+        opts?.kind === 'cena-viva'
+          ? (await import('../official-extensions/cena-viva/starter')).cenaVivaStarterIR(opts.palco)
+          : null
+      if (starter && creationPresentation.current.grantedBlockIds !== undefined) {
+        const [{ buildWorkspaceStateFromIR }, { unavailableJavaScriptStarterBlocks }] =
+          await Promise.all([
+            import('../blockly/workspaceState'),
+            import('../studio/starter-blocks'),
+          ])
+        if (
+          unavailableJavaScriptStarterBlocks(
+            buildWorkspaceStateFromIR(starter),
+            creationPresentation.current.grantedBlockIds,
+          ).length > 0
+        )
+          throw new StudioCreationRefusedError(
+            'Este ponto de partida usa blocos que você ainda não conquistou.',
+          )
+      }
+      if (!current()) return
       const created =
         python && environment
           ? await createPythonProject(name, python.kind, environment, { isCurrent: current })
           : opts && 'templateId' in opts
             ? await createProProject(name, opts.templateId, { isCurrent: current })
-            : opts?.kind === 'cena-viva'
+            : starter
               ? // A Cena Viva já nasce com o palco escolhido nos dados do projeto.
-                await createProjectFromIR(
-                  name,
-                  (await import('../official-extensions/cena-viva/starter')).cenaVivaStarterIR(
-                    opts.palco,
-                  ),
-                  { isCurrent: current },
-                )
+                await createProjectFromIR(name, starter, { isCurrent: current })
               : // O ponto de partida manda (D5: "Em branco" = nenhuma extensão); sem ele, o padrão
                 // do host de antes.
                 await createProject(
@@ -1009,10 +1063,12 @@ export function ProjectList({
               pythonDiscovery={pythonDiscovery}
               templates={templates}
               existingNames={existingNames}
-              javascriptStartingExtensions={JS_STARTING_EXTENSIONS.filter(
-                (id) => !allowedExtensions || allowedExtensions.includes(id),
-              )}
+              javascriptStartingExtensions={(extensionPresentation
+                ? JAVASCRIPT_CREATION_ENGINES
+                : JS_STARTING_EXTENSIONS
+              ).filter((id) => !allowedExtensions || allowedExtensions.includes(id))}
               defaultStartingExtensions={initialExtensions}
+              extensionPresentation={extensionPresentation}
             />
           </Suspense>
         ) : null}

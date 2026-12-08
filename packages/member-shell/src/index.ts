@@ -196,6 +196,7 @@ export function createShell(cfg: ShellConfig) {
       profiles,
       media,
       paletteCookie,
+      ...(cfg.audience === 'kids' ? { schoolTablet } : {}),
     }),
     ...createHubRoutes({ hub, members, media, session, audience: cfg.audience }),
     ...createHelpdeskRoutes({ gateway, session, audience: cfg.audience }),

@@ -3,16 +3,15 @@ import { randomUUID } from 'node:crypto'
 import { ForbiddenError, UnauthorizedError } from '@sistemazero/core/http'
 import {
   type LearnerStorageScopeRequest,
-  type LearningStorageContext,
   ResolvedLearnerStorageScopeSchema,
 } from '@sistemazero/core/learning-identity'
-import type { PalettePreference } from '@sistemazero/core/palette'
 import { Elysia } from 'elysia'
 import { LearningPreferencesService } from '../../src/application/profile-preferences/learning-preferences.service'
 import { LearningIdentityUnavailableError } from '../../src/domain/learning/learning-identity.errors'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 import { createLearningStorageRequest } from '../../src/interfaces/http/learning-storage-request'
 import { learningPreferencesRoutes } from '../../src/interfaces/http/routes/learning-preferences.routes'
+import { InMemoryLearningPreferencesRepository } from '../fakes/learning-preferences-in-memory'
 
 const base = Date.parse('2026-12-01T00:00:00Z'),
   creator = randomUUID(),
@@ -315,17 +314,8 @@ test('UUID case is normalized before matching the private scope', async () => {
 
 test('prepared HTTP endpoints derive subject from headers, reject injected context and preserve namespaces', async () => {
   const h = harness(),
-    data = new Map<string, PalettePreference>()
-  const key = (c: LearningStorageContext) =>
-    c.kind === 'adult_account' ? `account:${c.accountId}` : `profile:${c.scope.identity.profileId}`
-  const preferences = new LearningPreferencesService({
-    async getPalette(c) {
-      return data.get(key(c)) ?? null
-    },
-    async setPalette(c, value) {
-      data.set(key(c), value)
-    },
-  })
+    repository = new InMemoryLearningPreferencesRepository(),
+    preferences = new LearningPreferencesService(repository)
   const app = new Elysia({ prefix: '/members' })
     .onError({ as: 'global' }, ({ code, error, set }) => {
       const result = buildErrorResponse({
@@ -363,8 +353,14 @@ test('prepared HTTP endpoints derive subject from headers, reject injected conte
   expect((await app.handle(request('PUT', adultHeaders, { palette: 'pink' }))).status).toBe(200)
   const childResponse = await app.handle(request('GET', h.headers)),
     adultResponse = await app.handle(request('GET', adultHeaders))
-  expect(await childResponse.json()).toEqual({ palette: 'green' })
-  expect(await adultResponse.json()).toEqual({ palette: 'pink' })
+  expect(await childResponse.json()).toEqual({
+    palette: 'green',
+    creatorTools: { version: 1, tools: {} },
+  })
+  expect(await adultResponse.json()).toEqual({
+    palette: 'pink',
+    creatorTools: { version: 1, tools: {} },
+  })
   expect(childResponse.headers.get('cache-control')).toBe('private, no-store')
   expect(
     (
@@ -383,7 +379,7 @@ test('prepared HTTP endpoints derive subject from headers, reject injected conte
   expect(
     (await app.handle(request('GET', { ...h.headers, 'x-internal-token': 'wrong' }))).status,
   ).toBe(401)
-  expect(data.get(`profile:${actor.profileId}`)).toBe('green')
+  expect(await repository.getPalette(await h.request().resolve())).toBe('green')
 })
 
 test('suporte na área da criança: só a sessão kids.support em leitura, com o caso reconhecido pelo Auth', async () => {

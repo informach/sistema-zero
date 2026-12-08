@@ -1,5 +1,22 @@
 # @sistemazero/studio
 
+## Oferta de extensões JavaScript (L0, 08/12/2026)
+
+- `extensionPresentation` em `StudioProps`, `LearningConfig` e `ProjectListProps` só organiza
+  **novas escolhas**: `offeredIds`, `initialIds` (até dois) e `detail: initial | expanded`.
+  Ausente conserva a vitrine anterior; `offeredIds: []` oferece nenhuma extensão. Python mantém
+  seu catálogo verificado. `allowExtensions`/`allowedExtensions` continuam sendo os direitos
+  de abrir, executar e importar; nunca usar a oferta para filtrar um documento salvo.
+- A janela nova e o painel de extensões mostram as escolhas adicionais em **Mais criações**.
+  Uma criação instala só o motor escolhido. Extensões já instaladas permanecem visíveis para
+  continuidade, inclusive fora da oferta. Se a preferência chega com a janela aberta, a escolha
+  atual permanece visível; se o direito ou a oferta a retiram, a pessoa precisa escolher de novo.
+- `starter-blocks.ts` confere os blocos materializados de um modelo contra o repertório e o
+  catálogo, antes de gravar. As áreas estruturais e sombras literais de fábrica conservam a
+  semântica da paleta; conquistar um comando não autoriza os demais comandos do modelo.
+  A conferência nunca saneia ou recorta blocos de projetos existentes. Os sete pontos de partida
+  iniciam sem programas prontos; Cena Viva também prepara palco e elenco nos dados do projeto.
+
 ## Cena Viva: estados visuais e sinais (CV1–CV4, 08/12/2026)
 
 - A extensão `cena-viva` 0.2.0 acrescenta oito blocos aos 23 anteriores, nas mesmas seis

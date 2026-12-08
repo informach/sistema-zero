@@ -12,6 +12,7 @@ import { sanitizeFetchOrigins } from '../preview/csp'
 import { DEFAULT_HEARTBEAT_TIMEOUT_MS, DEFAULT_LOOP_BUDGET_MS } from '../preview/limits'
 import { type PythonLearningLevel, resolvePythonLearningLevel } from '../python/learning'
 import type { StudioLimits } from '../state/projectStore'
+import type { StudioExtensionPresentation } from './extension-presentation'
 
 /** @deprecated Compatibility only; configure StudioTutorConfig for the Studio assistant UI. */
 export interface StudioAIConfig {
@@ -124,6 +125,8 @@ export interface LearningConfig {
   grantedBlockIds?: readonly string[]
   /** IDs de extensões que podem ser oferecidas para instalação. */
   allowExtensions?: readonly string[]
+  /** Oferta/apresentação JavaScript, sem alterar acesso ou conteúdo de projetos existentes. */
+  extensionPresentation?: StudioExtensionPresentation
   /** Nomes de categoria sempre visíveis. */
   allowCategories?: readonly string[]
   /** Se o aluno pode revelar o avançado (toggle nas configurações). */
@@ -137,6 +140,7 @@ export interface LearningConfigInput {
   allowBlocks?: readonly string[]
   grantedBlockIds?: readonly string[]
   allowExtensions?: readonly string[]
+  extensionPresentation?: StudioExtensionPresentation
   allowCategories?: readonly string[]
   allowLevelReveal?: boolean
 }
@@ -154,6 +158,7 @@ export function resolveLearning(input?: LearningConfigInput): LearningConfig {
     allowBlocks: input?.allowBlocks,
     grantedBlockIds: input?.grantedBlockIds,
     allowExtensions: input?.allowExtensions,
+    extensionPresentation: input?.extensionPresentation,
     allowCategories: input?.allowCategories,
     allowLevelReveal: input?.allowLevelReveal ?? true,
   }

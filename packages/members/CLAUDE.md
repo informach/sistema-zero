@@ -1,5 +1,27 @@
 # CLAUDE.md — @sistemazero/members
 
+## L0: preferências de apresentação por ferramenta (08/12/2026, migration 0312)
+
+- `learning_preferences.creator_tool_preferences` é JSONB versionado, no mesmo sujeito
+  `(subject_kind, subject_id)` da cor. Não guarda idade, habilidade, concessões ou permissões.
+  A tabela legada `profile_preferences` não é copiada nem reinterpretada.
+- `GET /members/preferences` e as duas formas de `PUT` devolvem `{palette, creatorTools}`.
+  O PUT aceita **ou** `{palette}` **ou** `{tool, preference}`, conforme o schema estrito do Core.
+  `preference: null` remove somente a escolha daquela ferramenta. O corpo nunca escolhe o dono.
+- As escritas retornam o snapshot na mesma instrução SQL. Palette não regrava o JSON; o patch
+  JSONB altera uma ferramenta, preservando irmãos e campos futuros no envelope, item, preset e
+  apoios. O leitor tolerante projeta apenas campos conhecidos e não grava defaults no GET.
+  Envelope desconhecido/inválido recusa alteração de ferramenta com 409
+  `INVALID_STATE_TRANSITION`; mudar a cor ainda preserva integralmente esse JSON.
+- `presetRef` identifica a versão exata; `detail: expanded` não troca motor nem concede recurso.
+  Preferências de apoio são desejos de apresentação. Autorizações continuam no host.
+- A sessão de crachá é despachada para `schoolLearningRequest` antes do leitor de conta. A mesma
+  fonte escolar existente confere principal, instituição, SID, proveniência e prazo no Auth;
+  ausência/recusa da fonte falha fechada. Nunca se fabrica uma conta adulta para guardar a escolha.
+- `tests/unit/learning-preferences.test.ts` cobre contrato/isolamento e o teste DB homônimo cobre
+  upgrade, concorrência, chaves futuras e sujeito escolar com o harness de migrations reais.
+  O DB exige `ACCESS_RIGHTS_TEST_DATABASE_URL` local descartável; skip não qualifica SQL.
+
 ## Respostas interativas da Biblioteca (08/12/2026, migration 0311)
 
 - `POST /members/activity-attempts/:attemptId/interactions` recebe o comando estrito do Core:

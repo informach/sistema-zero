@@ -93,6 +93,7 @@ export function studioTierFromTools(
     ...(privileged ? {} : { allowBlocks: palette }),
     hasPalette: privileged || palette.length > 0 || python,
     allowedExtensions,
+    presentationPolicy: { band: tools.band, catalog: tools.catalog },
     initialExtensions: cenaViva ? [CENA_VIVA_EXTENSION_ID] : [],
     ...(cenaViva ? { cenaViva, cenaVivaOtherGames: otherGames } : {}),
     allowedModes: bridge ? ['blocks', 'bridge'] : ['blocks'],

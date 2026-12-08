@@ -151,6 +151,7 @@ function StudioCoreBody({
   allowBlocks,
   grantedBlockIds,
   allowExtensions,
+  extensionPresentation,
   allowCategories,
   allowLevelReveal,
   tutor,
@@ -293,8 +294,8 @@ function StudioCoreBody({
   // Course/extension authority can change without replacing the learner's document.
   // Lesson level and curation keep their existing per-instance lifetime.
   const learning = useMemo(
-    () => ({ ...curation, grantedBlockIds, allowExtensions }),
-    [curation, grantedBlockIds, allowExtensions],
+    () => ({ ...curation, grantedBlockIds, allowExtensions, extensionPresentation }),
+    [curation, grantedBlockIds, allowExtensions, extensionPresentation],
   )
   // `previewSecurity`/`learning` saem de fora do BaseStudioConfig de propósito
   // (ver config.ts) e são anexados SÓ aqui — a anotação ResolvedStudioConfig

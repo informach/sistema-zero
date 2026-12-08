@@ -279,6 +279,11 @@ export const learningPreferences = members.table(
     subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
     subjectId: uuid('subject_id').notNull(),
     palette: varchar('palette', { length: 32 }).$type<Palette>(),
+    // JSON bruto conserva chaves de versões futuras; o Core projeta a leitura conhecida.
+    creatorToolPreferences: jsonb('creator_tool_preferences')
+      .$type<Record<string, unknown>>()
+      .notNull()
+      .default(sql`'{"version":1,"tools":{}}'::jsonb`),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
   (t) => [

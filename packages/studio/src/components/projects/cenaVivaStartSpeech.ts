@@ -30,7 +30,7 @@ export const CENA_VIVA_START_CHOICES = [
 export const CENA_VIVA_START_OTHER = {
   title: 'Outro jogo',
   speech: 'Outro jogo. Um jogo com os outros blocos que você já ganhou.',
-  hint: 'Em branco, Jogo 2D, Jogo 3D ou Python, com os outros blocos que você já ganhou.',
+  hint: 'Escolha entre os outros começos disponíveis para os blocos que você já ganhou.',
 } as const
 
 /** As duas falhas, com a frase de cada uma (dita e escrita). */

@@ -196,6 +196,8 @@ const SCHOOL_ATTEMPT_ROUTE =
  * do Arquipélago.
  */
 function schoolStudentMayAccess(pathname: string, method: string): boolean {
+  // L0: apenas a apresentação do próprio perfil comprovado pelo Auth. Nenhuma concessão muda.
+  if (pathname === '/members/preferences') return method === 'GET' || method === 'PUT'
   if (pathname === SCHOOL_ACTIVITY) return method === 'GET'
   if (pathname === SCHOOL_CLASS_RANKING) return method === 'GET'
   if (SCHOOL_ATTEMPT_ROUTE.test(pathname)) return method === 'POST'

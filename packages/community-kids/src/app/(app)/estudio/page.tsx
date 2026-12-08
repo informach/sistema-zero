@@ -1,3 +1,4 @@
+import { isReadonlyImpersonation } from '@sistemazero/member-shell/lib/act'
 import { learnerTools, learnerToolsForSession } from '@sistemazero/member-shell/lib/learner-tools'
 import { isPrivilegedRole } from '@sistemazero/member-shell/lib/studio-tier'
 import { studioExampleFilesBase } from '@sistemazero/member-shell/server/studio-example-files'
@@ -101,6 +102,7 @@ export default async function EstudioPage({
       viewerId={session?.id ?? null}
       {...services}
       tier={tier}
+      preferencesReadOnly={isReadonlyImpersonation(session)}
       showExamples={showExamples}
       // Laboratório do Multiplayer: só a equipe, pelo mesmo papel da conta.
       multiplayerLab={showExamples}
