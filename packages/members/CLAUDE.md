@@ -4654,8 +4654,12 @@ Preparação recomenda extensões oficiais; cursos e tutor ensinam a implementa�
   restauração grava no V1, recebe a pausa em `frozen` e usa `canonical-pensa-game-writer.ts` em
   `canonical`. O modo sai de um leitor só (`readPensaCreationSourceMode`, a troca pelo leitor
   versionado da V7a é ali). ⚠️ As travas do Pensa: `ai-usage` → projeto → `creation-quota` → fonte
-  → item → linha; nunca `members-account` nem `learner-profile` (a purga e a exclusão da criança
-  tomam `members-account` antes de `ai-usage`). Detalhes, limites legados e riscos: seção "Virada,
+  → item → linha; o lote não acrescentou `members-account` nem `learner-profile`. Há um ciclo
+  antigo com a exclusão da criança (o projeto antes da cota no Pensa, a cota antes dos projetos na
+  etapa do Pensa da exclusão, quando a conta de quem pede não está entre as travadas); a correção é
+  na exclusão (frente Família). No canônico, a revisão da restauração é `max(reservada, viva,
+  pendente) + 1` e os destinos canônicos nunca vão para `pensa_deletion_jobs`. No V1, as chaves do
+  jogo levam o público (o adulto em `creations/adult/`). Detalhes, limites e riscos: seção "Virada,
   lote V6b" em `docs/implantacao/escola/README.md`.
 - Operação falha SEM orçamento (`pensaOperationRetryable`, `domain/pensa/operation-budget.ts`)
   sai com `retryable: false` e o app esconde "Tentar de novo"; o retry dela responde
