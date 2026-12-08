@@ -592,7 +592,9 @@ describe.skipIf(!accessRightsDatabaseUrl)(
 
       // O V1 não mudou (o delta entrou antes do freeze); o status e a prova.
       expect(await dumpV1(connection)).toBe(v1WithDelta)
-      expect(v1WithDelta.startsWith(v1Before.slice(0, 20))).toBe(true)
+      // O delta mudou o V1 antes do freeze. O retrato ordena pelo texto da linha, que começa pelo
+      // id (um UUID aleatório): comparar um prefixo dependia da sorte da ordenação.
+      expect(v1WithDelta).not.toBe(v1Before)
       const status = await cut.status(actor, cutId)
       console.log('V4 status', JSON.stringify(status))
       expect(status.inFlightDropped).toBe(2)
