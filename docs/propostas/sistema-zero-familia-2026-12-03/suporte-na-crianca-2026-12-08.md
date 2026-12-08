@@ -114,3 +114,22 @@ sessões" pela sessão de suporte derrubava a família; a lista de irmãos apare
 Lacunas de funcionamento (recusam, não liberam): na área da criança vista pelo suporte, os
 downloads de material, o Pensa, o player de atividades, o perfil da criança e o Arquipélago ainda
 respondem recusa ou erro, porque só aceitam a sessão do aluno. Ficam para a conferência na staging.
+
+## Conferência na staging (08/12, família de QA)
+
+- O texto do `support_access` está publicado na staging (política `825f80ea`, hash `687a5d90…`,
+  conferido igual ao texto aprovado).
+- Ligar a autorização no Família, entrar pelo Admin ("Entrar como" no Kids) e abrir a área da
+  criança funcionou: a lista mostra a criança com `supportAllowed: true`, a entrada responde 200, a
+  faixa diz "Sessão de suporte somente leitura" e o token leva `kids.support` com o operador.
+- Escrita recusada: `IMPERSONATION_READONLY`.
+- Desligar a autorização derruba a sessão na hora (401 "Acesso encerrado ou vencido" e o Kids
+  manda ao login).
+- **Defeito achado e corrigido:** a lista de cursos (Início, Trilhas) caía em erro, porque a origem
+  das aulas no Auth (`readLearnerLegacyOriginContext`, V1 e V2) só aceitava a sessão de estudo. A
+  conferência do suporte virou uma função comum (`readSupportStudyScope`), usada pelo armazenamento
+  e pela origem. Prova: o caso novo de `packages/auth/tests/db/support-child-view.test.ts`.
+- **Ainda recusam o suporte** (só leitura, nada é liberado a mais): a gamificação, as missões, o
+  avatar, o quarto e as trilhas da faixa (`ownPersonaActor` do Members recusa toda sessão de
+  suporte) e os murais da criança no Hub (`/hub/my-walls`, `KIDS_ONLY`). Abrir essas leituras ao
+  suporte é decisão à parte.

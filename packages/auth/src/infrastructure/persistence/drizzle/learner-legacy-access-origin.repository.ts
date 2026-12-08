@@ -10,6 +10,7 @@ import { StudyAuthorityUnavailableError } from '../../../domain/study-access/err
 import type { Database } from './db'
 import { readLearnerLegacyOriginContext } from './learner-legacy-access-origin-context'
 import { isSqlWindowFailure } from './sql-window-failure'
+import type { SupportSessionValidator } from './support-study-scope'
 
 /** Estudo e origem financeira V1 factual no mesmo snapshot; nenhum criador/delegador vira licença. */
 export class DrizzleLearnerLegacyAccessOriginRepository
@@ -18,6 +19,8 @@ export class DrizzleLearnerLegacyAccessOriginRepository
   constructor(
     private readonly db: Database,
     private readonly clock: () => Date,
+    /** Suporte na área da criança (08/12/2026): a régua da sessão `kids.support`. */
+    private readonly support?: SupportSessionValidator,
   ) {}
   async read(input: LearnerLegacyAccessOriginRequest): Promise<LearnerLegacyAccessOriginScope> {
     const request = LearnerLegacyAccessOriginRequestSchema.parse(input),
@@ -45,6 +48,7 @@ export class DrizzleLearnerLegacyAccessOriginRepository
                 if (validUntil) deadline = Math.min(deadline, validUntil.getTime())
                 assertCurrent()
               },
+              this.support,
             )
           let output: LearnerLegacyAccessOriginScope
           // O contrato V1 não representa alocação. Não projetar o responsável atual como pagador.

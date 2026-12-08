@@ -1717,6 +1717,11 @@ Decisão e texto aprovado: `docs/propostas/sistema-zero-familia-2026-12-03/supor
 - `validateSession` roda a cada verificação de JWT (`validateKidsSession`), na renovação
   (`RefreshService.kidsSessionValid`), no escopo de aprendizagem (`learner-storage.repository`,
   `supportCaseId` = a própria sessão) e no controle de acesso (`access-identity`, só `read`).
+- ⚠️ A conferência do escopo é UMA só: `readSupportStudyScope` (`support-study-scope.ts`), no
+  formato de `readCurrentStudyAuthorization`. Leitor que só conhece a sessão de estudo
+  (`readCurrentStudentSession`) recusa o suporte: foi o que deixou a lista de cursos da criança em
+  403 na staging (a origem das aulas V1/V2, `readLearnerLegacyOriginContext`, agora a usa). Leitor
+  novo que o suporte precise atravessar recebe o validador e chama essa função.
 - ⚠️ Nenhuma sessão Kids troca de modo (`ChangeImpersonationModeService` recusa `kidsContext`):
   trocar emitiria uma sessão de perfil sem o contexto, fora do teto e da autorização (achado da
   revisão). O logout de "todas as sessões" pela sessão de suporte só encerra a si mesma.
