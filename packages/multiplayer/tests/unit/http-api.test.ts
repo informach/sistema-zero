@@ -270,17 +270,16 @@ describe('HTTP das salas', () => {
   test('toda rota da API está no roteador do servidor das salas, com o método dela', () => {
     // O roteador do Colyseus só repassa o que está registrado: sem isso, a rota responde 404 no
     // serviço de verdade, mesmo com a API pronta (achado no ponta a ponta da 6.4).
-    expect([...ROOMS_HTTP_ROUTES].sort()).toEqual(
-      [
-        ['/healthz', 'GET'],
-        ['/readyz', 'GET'],
-        ['/v1/rooms', 'POST'],
-        ['/v1/rooms/:roomId/seats', 'POST'],
-        ['/v1/rooms/:roomId/close', 'POST'],
-        ['/v1/rooms/:roomId/connect', 'POST'],
-        ['/v1/rooms/:roomId/artifact', 'GET'],
-      ].sort(),
-    )
+    const expected: Array<readonly [string, 'POST' | 'GET']> = [
+      ['/healthz', 'GET'],
+      ['/readyz', 'GET'],
+      ['/v1/rooms', 'POST'],
+      ['/v1/rooms/:roomId/seats', 'POST'],
+      ['/v1/rooms/:roomId/close', 'POST'],
+      ['/v1/rooms/:roomId/connect', 'POST'],
+      ['/v1/rooms/:roomId/artifact', 'GET'],
+    ]
+    expect([...ROOMS_HTTP_ROUTES].sort()).toEqual(expected.sort())
   })
 
   test('corpo que para no meio, abaixo do teto, é recusado no prazo da leitura', async () => {
