@@ -1,5 +1,25 @@
 # CLAUDE.md — @sistemazero/admin
 
+## Bibliotecas: autoria e importação de desafios interativos (08/12/2026)
+
+- A variante `modality: 'interactive'` usa `format: 'solve'` e desafios `ordering`, `grid_path`
+  ou `pattern`. `ActivityInteractionEditor` (`bibliotecas/activity-interaction-editor.tsx`) edita
+  enunciado, pistas, cartões/dependências, mapa e padrões por campos visuais, sem JSON livre.
+  `DraftContentEditor` oferece guias inline; `EditorialReviewPanel` preserva a revisão normal.
+- `MissaoSaberImport` prepara um modelo por vez na biblioteca escolhida: **9 modelos, 3 por faixa**
+  Explorador (7–8), Construtor (9–10) e Inventor (11–12). POST cria o rascunho; PUT grava o conteúdo.
+  A mesma preparação conserva requestIds e rascunho ao repetir uma falha. Não gera aprovação,
+  revisão publicada, licença ou venda. O módulo `/activity-interactions/pilot` contém soluções:
+  seu uso é editorial, nunca no bundle da criança. Idade, faixa e nível são marcações separadas.
+- Bibliotecas com política curricular continuam exigindo referências; os modelos não inventam
+  códigos BNCC. Outra pessoa da equipe revisa a prévia antes de publicar. Esta entrega não
+  publicou bibliotecas/atividades remotamente. Preserve componentes e tokens visuais do Admin;
+  o conteúdo aproveitado do Missão Saber não traz o CSS nem a interface daquele aplicativo.
+- Testes: `activity-interaction-editor.test.tsx`, `missao-saber-import.test.tsx` (fixture isolada),
+  `activity-libraries-ui.test.ts` e regressões de autoria. Os typechecks focais verificados estão
+  verdes; a checagem completa continua pendente no CI. Evidências e limites em
+  `docs/bibliotecas-de-atividades/atividades-interativas-2026-12-08.md`.
+
 ## A virada das criações (08/12/2026, lote V7b-admin)
 
 - **Aba "Virada das criações"** em Configuração, Transição (`/admin/virada-das-criacoes`, só

@@ -17,7 +17,7 @@ import {
   type ActivityPublicationContent,
   ActivityPublicationContentSchema,
 } from '../src/activity-library'
-import { first, fixture } from './support/activity-library-fixture'
+import { first, fixture, required } from './support/activity-library-fixture'
 
 const PROFILE = randomUUID()
 const SIBLING = randomUUID()
@@ -158,7 +158,7 @@ describe('política derivada da variante publicada', () => {
     const start = policy.steps[0]?.start
     expect(start).toEqual({
       kind: 'material',
-      materialId: first(content.variants).baseline.materialId,
+      materialId: required(first(content.variants).baseline).materialId,
       sha256: BASELINE_SHA,
     })
   })

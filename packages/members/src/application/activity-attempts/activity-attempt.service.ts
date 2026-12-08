@@ -9,6 +9,7 @@ import {
   type ActivityAttemptCard,
   type ActivityAttemptState,
   type ActivityCompletionPolicy,
+  ActivityInteractionViewSchema,
   type ActivityPlayerView,
   ActivityPlayerViewSchema,
   type AttemptCompletionFacts,
@@ -25,12 +26,15 @@ import {
   type LearnerLibraryPage,
   LearnerLibraryPageSchema,
   OPEN_ATTEMPT_STATES,
+  RecordActivityInteractionCommandSchema,
   RecordParticipationCommandSchema,
   RestartAttemptCommandSchema,
   StartActivityAttemptCommandSchema,
   VariantSuccessorCommandSchema,
   VerifyAttemptCommandSchema,
 } from '@sistemazero/core/activity-attempts'
+import { parseActivityInteractionState } from '@sistemazero/core/activity-interactions'
+import { evaluateActivityInteraction } from '@sistemazero/core/activity-interactions/evaluate'
 import { toLearnerActivityContent } from '@sistemazero/core/activity-library'
 import { ValidationError } from '@sistemazero/core/errors'
 import type { SectionObjectiveRule } from '@sistemazero/core/learning'
@@ -44,6 +48,10 @@ import {
   revisionRowIdFor,
   sha256Hex,
 } from '../../domain/activity-attempts/attempt'
+import {
+  ACTIVITY_INTERACTION_EVALUATOR_RELEASE,
+  ActivityInteractionPayloadSchema,
+} from '../../domain/activity-attempts/interactive-response'
 import {
   citedLearnerMaterial,
   latestRevisionOf,
@@ -94,6 +102,7 @@ type Repository = Pick<
   | 'insertRevision'
   | 'evidence'
   | 'insertEvidence'
+  | 'latestInteractions'
   | 'findSharedSession'
   | 'setOperator'
   | 'lockAttempt'
@@ -1073,6 +1082,100 @@ export class ActivityAttemptService {
   }
 
   /**
+   * Guarda uma resposta ou confere a regra interativa da revisão fixada. Salvar é um evento de
+   * trabalho, sem aprovação. A resposta atual é individual, mesmo quando há uma dupla; não
+   * fabrica contribuição, conclusão, prêmio nem interpretação pedagógica.
+   */
+  async recordInteraction(input: ActivityLearnerInput, attemptId: string, raw: unknown) {
+    const command = parse(RecordActivityInteractionCommandSchema, raw)
+    const learner = await this.learner(input)
+    const attempt = await this.own(learner, attemptId)
+    await this.allowed(
+      learner,
+      attempt.libraryId,
+      command.action === 'submit' ? 'execute' : 'edit',
+      attempt.id,
+    )
+    const pinned = await this.continuable(attempt.revisionId, attempt.variantId)
+    const step = pinned.content.variants
+      .find((variant) => variant.id === attempt.variantId)
+      ?.steps.find((item) => item.id === command.stepId)
+    if (
+      step?.workspace.kind !== 'interactive' ||
+      !attempt.policy.steps.some(
+        (item) => item.stepId === command.stepId && item.workspace === 'interactive',
+      )
+    )
+      throw attemptErrors.stepInvalid()
+    let state: ReturnType<typeof parseActivityInteractionState>
+    try {
+      state = parseActivityInteractionState(step.workspace.interaction, command.state)
+    } catch {
+      throw new ValidationError('Resposta inválida para esta atividade.')
+    }
+    const evaluation =
+      command.action === 'submit'
+        ? evaluateActivityInteraction(step.workspace.interaction, state)
+        : null
+    const payload = ActivityInteractionPayloadSchema.parse({
+      version: 1,
+      state,
+      feedback: evaluation?.feedback ?? '',
+      summary: evaluation?.summary ?? '',
+    })
+    const now = this.deps.clock()
+    await this.deps.repository.inLearnerOperation(
+      learner,
+      this.deps.library,
+      { revisionId: attempt.revisionId, requireCurrent: false, attemptId: attempt.id },
+      {
+        actorId: learner.profileId,
+        operationId: command.operationId,
+        kind: 'attempt.interaction',
+        requestHash: requestHashOf('attempt.interaction', attemptId, command),
+      },
+      now,
+      async (tx) => {
+        // inLearnerOperation já trava a tentativa e consulta o ledger antes deste callback.
+        // O replay repete o recibo; uma segunda aba com outra operação encontra a versão nova.
+        await this.deps.repository.casAttempt(
+          tx,
+          attempt.id,
+          command.expectedVersion,
+          OPEN_ATTEMPT_STATES,
+          { state: 'in_progress' },
+          now,
+        )
+        await this.deps.repository.insertEvidence(
+          tx,
+          [
+            {
+              id: evidenceIdFor(attempt.id, command.operationId, 'interaction'),
+              attemptId: attempt.id,
+              kind: 'interactive_response',
+              stepId: command.stepId,
+              criterionId: null,
+              projectRevision: null,
+              projectSha256: null,
+              result: evaluation?.result ?? 'saved',
+              source: evaluation ? 'system' : 'learner',
+              actorId: learner.profileId,
+              withSupport: command.withSupport,
+              statement: null,
+              interactionPayload: payload,
+              evaluatorRelease: evaluation ? ACTIVITY_INTERACTION_EVALUATOR_RELEASE : null,
+              operationId: command.operationId,
+            },
+          ],
+          now,
+        )
+        return { recorded: true }
+      },
+    )
+    return this.view(learner, await this.own(learner, attemptId))
+  }
+
+  /**
    * Conclui só com todos os requisitos da política (lidos na mesma transação, com a tentativa e
    * a dupla travadas). Falta só confirmação com papel e ninguém pode confirmar: encerra em
    * `closed_pending_validation`, sem data de conclusão e sem prêmio. Concluída, rende o prêmio da
@@ -1139,6 +1242,7 @@ export class ActivityAttemptService {
     facts: AttemptCompletionFacts
     revisions: readonly ProjectRevisionRecord[]
     evidence: readonly EvidenceRecord[]
+    interactions: readonly ReturnType<typeof ActivityInteractionViewSchema.parse>[]
   }> {
     const revisions = await this.deps.repository.revisions(this.ownerOf(attempt), tx)
     let attemptIds = [attempt.id]
@@ -1154,6 +1258,29 @@ export class ActivityAttemptService {
     }
     const evidence = await this.deps.repository.evidence(attemptIds, tx)
     const own = evidence.filter((item) => item.attemptId === attempt.id)
+    const interactionSteps = new Set(
+      attempt.policy.steps
+        .filter((step) => step.workspace === 'interactive')
+        .map((step) => step.stepId),
+    )
+    const interactionRows = interactionSteps.size
+      ? await this.deps.repository.latestInteractions(attempt.id, tx)
+      : []
+    const interactions = interactionRows
+      .filter((item) => interactionSteps.has(item.stepId))
+      .map((item) => {
+        const payload = ActivityInteractionPayloadSchema.safeParse(item.interactionPayload)
+        if (!payload.success) throw new ActivityAccessUnavailableError()
+        return ActivityInteractionViewSchema.parse({
+          stepId: item.stepId,
+          state: payload.data.state,
+          result: item.result,
+          feedback: payload.data.feedback,
+          summary: payload.data.summary,
+          withSupport: item.withSupport,
+          recordedAt: item.recordedAt.toISOString(),
+        })
+      })
     const startSha256: Record<string, string | null> = {}
     for (const step of attempt.policy.steps) {
       if (step.workspace !== 'project') continue
@@ -1167,6 +1294,7 @@ export class ActivityAttemptService {
     return {
       revisions,
       evidence,
+      interactions,
       facts: {
         profileId: attempt.profileId,
         startSha256,
@@ -1203,6 +1331,11 @@ export class ActivityAttemptService {
             role: item.source as 'guardian' | 'teacher' | 'professional',
             result: item.result as 'confirmed' | 'not_yet',
           })),
+        interactions: interactions.map(({ stepId, result, withSupport }) => ({
+          stepId,
+          result,
+          withSupport,
+        })),
         confirmerAvailable,
       },
     }
@@ -1215,7 +1348,7 @@ export class ActivityAttemptService {
     if (pinned.revision.withdrawal?.blocksExecution) throw new ActivityRevisionWithdrawnError()
     const content = toLearnerActivityContent(pinned.content, attempt.variantId)
     if (!content) throw new ActivityAccessDeniedError()
-    const { facts, revisions, evidence } = await this.facts(attempt, true)
+    const { facts, revisions, evidence, interactions } = await this.facts(attempt, true)
     const decision = decideAttemptCompletion(attempt.policy, facts)
     const missing = decision.kind === 'complete' ? [] : decision.missing
     const latestChecks = new Map<string, (typeof evidence)[number]>()
@@ -1243,6 +1376,7 @@ export class ActivityAttemptService {
         revision: item.projectRevision,
         result: item.result,
       })),
+      ...(interactions.length ? { interactions } : {}),
       missing,
       context: {
         kind: 'activity',

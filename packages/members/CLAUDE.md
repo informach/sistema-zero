@@ -1,5 +1,30 @@
 # CLAUDE.md — @sistemazero/members
 
+## Respostas interativas da Biblioteca (08/12/2026, migration 0311)
+
+- `POST /members/activity-attempts/:attemptId/interactions` recebe o comando estrito do Core:
+  `operationId`, `expectedVersion`, `stepId`, `action: save | submit`, `state` e `withSupport`.
+  `ActivityAttemptService.recordInteraction` valida o estado contra a definição da revisão FIXADA.
+  Salvar registra `saved`; só `submit` chama o avaliador determinístico de
+  `@sistemazero/core/activity-interactions/evaluate`. Resultado e gabarito nunca vêm do cliente.
+- A operação usa a mesma identidade, licença, prazo original, retirada por segurança, travas e
+  ledger das tentativas existentes. O CAS avança `attempt.version` em cada resposta: outra aba
+  com versão antiga recebe conflito, e replay do mesmo pedido não duplica estado nem evidência.
+- `participation_evidence.interaction_payload` guarda estado limitado e feedback versionados;
+  `kind = interactive_response` distingue resposta de projeto, declaração e confirmação.
+  `saved` tem fonte `learner`; `passed/not_yet` têm fonte `system` e versão do avaliador.
+  A migration gerada acrescenta a coluna e amplia as CHECKs, sem tabela nova. A exclusão e a
+  junção de perfis seguem a dependência existente da tentativa; o payload não contém perfil.
+- `latestInteractions` lê a última resposta de CADA etapa da própria tentativa, sem o teto do
+  histórico. Respostas de outra criança da dupla não completam a atividade. Salvar novamente
+  invalida a conferência anterior; o histórico permanece. `facts.interactions` alimenta a política
+  v2; `complete` continua sendo a única conclusão e premiação, na mesma transação.
+- Não cria régua, PDI, diagnóstico ou inferência de habilidade. A visão expõe resposta, resultado
+  local da tarefa, ajuda declarada e data. Atividades de projeto v1 conservam seus requisitos.
+- Prova de integração: `tests/db/activity-interactions.test.ts` usa o harness oficial e as
+  migrations reais (`ACCESS_RIGHTS_TEST_DATABASE_URL` local descartável). Sem essa variável, o
+  teste é pulado; isso não qualifica a persistência SQL.
+
 ## A junção do perfil da escola no da família (lote M do Sistema Zero Escola, 08/12/2026, migrations 0309 e 0310)
 
 O motor da junção (o molde da J5). Desenho e limites: `docs/implantacao/escola/README.md`, "Lote M".

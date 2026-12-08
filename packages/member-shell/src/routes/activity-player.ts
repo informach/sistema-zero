@@ -15,6 +15,7 @@ import {
   GuardianCatalogueQuerySchema,
   LearnerLibraryAccessSchema,
   LearnerLibraryPageSchema,
+  RecordActivityInteractionCommandSchema,
   SharedLearningSessionListSchema,
   SharedLearningSessionViewSchema,
 } from '@sistemazero/core/activity-attempts'
@@ -121,6 +122,7 @@ const ATTEMPT_ACTIONS = new Set([
   'variant-successors',
   'verifications',
   'participation-records',
+  'interactions',
   'complete',
   'measurements',
 ])
@@ -601,6 +603,22 @@ export function createActivityPlayerRoutes(deps: {
           action === 'verifications' ? ATTEMPT_PROJECT_MAX_BYTES + 16 * 1024 : 16 * 1024,
         )
         if (body instanceof Response) return body
+        if (action === 'interactions') {
+          const command = RecordActivityInteractionCommandSchema.safeParse(body)
+          if (!command.success) return failure('INVALID_BODY', 'Resposta inválida.', 400)
+          return guarded(
+            request,
+            () =>
+              forward(
+                request,
+                `/members/activity-attempts/${attemptId}/interactions`,
+                'POST',
+                ActivityPlayerViewSchema,
+                command.data,
+              ),
+            'activity.interaction_failed',
+          )
+        }
         if (action === 'measurements') {
           // Medição agregada do Jogo de Treino: corpo pelo contrato do Core, recibo próprio.
           const command = ActivityMeasurementsCommandSchema.safeParse(body)

@@ -223,12 +223,12 @@ describe('materials, licenses and withdrawals', () => {
     const bindings = activityMaterialBindings(content)
     const audienceOf = (materialId: string) =>
       bindings.filter((item) => item.materialId === materialId).map((item) => item.audience)
-    expect(audienceOf(variant.solution.materialId)).toEqual(['reviewer'])
-    expect(audienceOf(variant.baseline.materialId)).toEqual(['learner'])
+    expect(audienceOf(required(variant.solution).materialId)).toEqual(['reviewer'])
+    expect(audienceOf(required(variant.baseline).materialId)).toEqual(['learner'])
     expect(audienceOf(required(content.homeGuide).materialId)).toEqual(['guardian'])
     expect(audienceOf(required(content.professionalGuide).materialId)).toEqual(['professional'])
     for (const step of variant.steps)
-      expect(audienceOf(step.learnerDocument.materialId)).toEqual(['learner'])
+      expect(audienceOf(required(step.learnerDocument).materialId)).toEqual(['learner'])
     expect(new Set(bindings.map((item) => `${item.audience}:${item.materialId}`)).size).toBe(
       bindings.length,
     )

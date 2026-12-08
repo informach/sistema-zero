@@ -220,6 +220,7 @@ import {
   uuid,
   varchar,
 } from 'drizzle-orm/pg-core'
+import type { ActivityInteractionPayload } from '../../../domain/activity-attempts/interactive-response'
 import type { AvatarConfig } from '../../../domain/avatar/avatar-config'
 import type { CourseAudience } from '../../../domain/course/course'
 import type { CourseDestination, CourseOrigin } from '../../../domain/course/course-distribution'
@@ -7275,6 +7276,7 @@ export const participationEvidence = members.table(
     withSupport: boolean('with_support').notNull().default(false),
     statement: text('statement'),
     evaluatorRelease: text('evaluator_release'),
+    interactionPayload: jsonb('interaction_payload').$type<ActivityInteractionPayload>(),
     operationId: uuid('operation_id').notNull(),
     recordedAt: timestamp('recorded_at', { withTimezone: true }).notNull(),
   },
@@ -7282,11 +7284,15 @@ export const participationEvidence = members.table(
     unique('participation_evidence_operation_uq').on(t.attemptId, t.operationId, t.criterionId),
     check(
       'participation_evidence_kind_check',
-      sql`${t.kind} in ('project_check', 'participation', 'confirmation')`,
+      sql`${t.kind} in ('project_check', 'participation', 'confirmation', 'interactive_response')`,
     ),
     check(
       'participation_evidence_result_check',
-      sql`(${t.kind} = 'project_check' and ${t.result} in ('passed', 'not_yet', 'technical_unavailable') and ${t.source} = 'system' and ${t.criterionId} is not null and ${t.projectSha256} is not null) or (${t.kind} = 'participation' and ${t.result} = 'declared' and ${t.source} = 'learner') or (${t.kind} = 'confirmation' and ${t.result} in ('confirmed', 'not_yet') and ${t.source} in ('guardian', 'teacher', 'professional') and ${t.criterionId} is not null)`,
+      sql`(${t.kind} = 'project_check' and ${t.result} in ('passed', 'not_yet', 'technical_unavailable') and ${t.source} = 'system' and ${t.criterionId} is not null and ${t.projectSha256} is not null) or (${t.kind} = 'participation' and ${t.result} = 'declared' and ${t.source} = 'learner') or (${t.kind} = 'confirmation' and ${t.result} in ('confirmed', 'not_yet') and ${t.source} in ('guardian', 'teacher', 'professional') and ${t.criterionId} is not null) or (${t.kind} = 'interactive_response' and ${t.criterionId} is null and ${t.projectRevision} is null and ${t.projectSha256} is null and ${t.statement} is null and ((${t.result} = 'saved' and ${t.source} = 'learner' and ${t.evaluatorRelease} is null) or (${t.result} in ('passed', 'not_yet') and ${t.source} = 'system' and ${t.evaluatorRelease} is not null)))`,
+    ),
+    check(
+      'participation_evidence_interaction_check',
+      sql`(${t.kind} = 'interactive_response' and ${t.interactionPayload} is not null and jsonb_typeof(${t.interactionPayload}) = 'object' and ${t.interactionPayload} @> '{"version":1}'::jsonb and coalesce(jsonb_typeof(${t.interactionPayload}->'state') = 'object', false) and octet_length(${t.interactionPayload}::text) <= 16384) or (${t.kind} <> 'interactive_response' and ${t.interactionPayload} is null)`,
     ),
     check(
       'participation_evidence_statement_check',

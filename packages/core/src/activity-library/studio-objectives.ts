@@ -92,6 +92,7 @@ type DraftLike = Readonly<{
         | Readonly<{ kind: 'project'; tool: string }>
         | Readonly<{ kind: 'playtest'; projectStepId: string }>
         | Readonly<{ kind: 'reflection' }>
+        | Readonly<{ kind: 'interactive' }>
         | null
     }>[]
   }>[]

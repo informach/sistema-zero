@@ -8,6 +8,7 @@ import {
   ActivityCurricularPracticeSchema,
   ActivityDeviceSchema,
   ActivityFormatSchema,
+  ActivityModalitySchema,
   ActivityPublicationContentSchema,
   ActivityRecordViewSchema,
   ActivityToolSchema,
@@ -149,13 +150,16 @@ export const ActivityMediationGuideSchema = z.strictObject({
   playtestProcedure: texts,
   /** Existe um guia em documento para a família (o arquivo em si é servido à parte). */
   hasHomeGuideDocument: z.boolean(),
+  /** Orientações inline só dos desafios interativos, sem gabarito. */
+  homeGuidance: z.array(text).max(40).optional(),
   variants: z
     .array(
       z.strictObject({
         variantId: IdentityUuidSchema,
         title: z.string().max(160),
+        modality: ActivityModalitySchema.optional(),
         format: ActivityFormatSchema,
-        tool: ActivityToolSchema,
+        tool: ActivityToolSchema.nullable(),
         devices: z.array(ActivityDeviceSchema).max(3),
         estimatedMinutes: z.number().int().min(1).max(240),
         authorialContribution: text,
@@ -167,7 +171,7 @@ export const ActivityMediationGuideSchema = z.strictObject({
           .array(
             z.strictObject({
               title: z.string().max(160),
-              kind: z.enum(['project', 'playtest', 'reflection']),
+              kind: z.enum(['project', 'playtest', 'reflection', 'interactive']),
             }),
           )
           .max(64),
@@ -208,11 +212,13 @@ export function toActivityMediationGuide(
     startingInstructions: content.startingInstructions,
     playtestProcedure: content.playtestProcedure,
     hasHomeGuideDocument: content.homeGuide !== null,
+    ...(content.homeGuidance ? { homeGuidance: content.homeGuidance } : {}),
     variants: variants.map((variant) => ({
       variantId: variant.id,
       title: variant.title,
+      ...(variant.modality ? { modality: variant.modality } : {}),
       format: variant.format,
-      tool: variant.baseline.tool,
+      tool: variant.baseline?.tool ?? null,
       devices: variant.devices,
       estimatedMinutes: variant.estimatedMinutes,
       authorialContribution: variant.authorialContribution,
@@ -276,7 +282,7 @@ export const GuardianActivityDemoSchema = z.strictObject({
     .array(
       z.strictObject({
         stepId: IdentityUuidSchema,
-        kind: z.enum(['project', 'playtest', 'reflection']),
+        kind: z.enum(['project', 'playtest', 'reflection', 'interactive']),
         /** Etapa de projeto (a própria) ou a jogada (`playtest`); `null` na reflexão. */
         projectStepId: IdentityUuidSchema.nullable(),
         latestRevision: z.number().int().min(0),

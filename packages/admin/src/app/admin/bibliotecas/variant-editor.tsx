@@ -10,8 +10,10 @@ import { Select } from '@sistemazero/ui/select'
 import { Textarea } from '@sistemazero/ui/textarea'
 import { ArrowDown, ArrowUp, Plus, Trash2 } from 'lucide-react'
 import { ActivityStudioObjectivesEditor } from '@/components/editor/game-objectives-editor'
+import { newInteraction } from '@/lib/activity-interactive'
 import {
   DEVICE_LABELS,
+  type DeepMutable,
   type EditableStep,
   type EditableVariant,
   FORMAT_LABELS,
@@ -29,10 +31,11 @@ import {
   type ProjectRef,
   ProjectRefField,
 } from './activity-fields'
+import { ActivityInteractionEditor } from './activity-interaction-editor'
 import { VariantStudioFields } from './variant-studio-fields'
 
 type Option = { value: string; label: string }
-type WorkspaceKind = 'none' | 'project' | 'playtest' | 'reflection'
+type WorkspaceKind = 'none' | 'project' | 'playtest' | 'reflection' | 'interactive'
 
 function stepLabel(step: EditableStep, index: number): string {
   return `Etapa ${index + 1}${step.title ? `: ${step.title}` : ''}`
@@ -60,6 +63,7 @@ export function VariantEditor({
   onRemove: () => void
 }) {
   const id = `variant-${variant.id}`
+  const interactive = variant.modality === 'interactive'
   const learnerAssets: Option[] = materials
     .filter((material) => material.state === 'confirmed' && material.audience === 'learner')
     .map((material) => ({ value: material.id, label: material.title }))
@@ -105,6 +109,9 @@ export function VariantEditor({
         </div>
       </CardHeader>
       <CardContent className="grid gap-4">
+        <p className="text-sm font-medium">
+          {interactive ? 'Atividade interativa' : 'Atividade de criação'}
+        </p>
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="Nome da variante" htmlFor={`${id}-title`}>
             <Input
@@ -150,7 +157,11 @@ export function VariantEditor({
             >
               <option value="">Escolha</option>
               {Object.entries(FORMAT_LABELS).map(([value, label]) => (
-                <option key={value} value={value}>
+                <option
+                  key={value}
+                  value={value}
+                  disabled={interactive ? value !== 'solve' : value === 'solve'}
+                >
                   {label}
                 </option>
               ))}
@@ -184,7 +195,10 @@ export function VariantEditor({
             })
           }
         />
-        <Field label="Contribuição autoral" htmlFor={`${id}-authorial`}>
+        <Field
+          label={interactive ? 'O que a criança decide e experimenta' : 'Contribuição autoral'}
+          htmlFor={`${id}-authorial`}
+        >
           <Textarea
             id={`${id}-authorial`}
             rows={2}
@@ -199,18 +213,20 @@ export function VariantEditor({
           />
         </Field>
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label="Mudanças pedidas" htmlFor={`${id}-changes`} hint="Uma por linha.">
-            <LinesField
-              id={`${id}-changes`}
-              value={variant.requiredChanges}
-              disabled={disabled}
-              onChange={(lines) =>
-                onChange((next) => {
-                  next.requiredChanges = lines
-                })
-              }
-            />
-          </Field>
+          {!interactive ? (
+            <Field label="Mudanças pedidas" htmlFor={`${id}-changes`} hint="Uma por linha.">
+              <LinesField
+                id={`${id}-changes`}
+                value={variant.requiredChanges}
+                disabled={disabled}
+                onChange={(lines) =>
+                  onChange((next) => {
+                    next.requiredChanges = lines
+                  })
+                }
+              />
+            </Field>
+          ) : null}
           <Field label="Alternativas" htmlFor={`${id}-alternatives`} hint="Uma por linha.">
             <LinesField
               id={`${id}-alternatives`}
@@ -248,62 +264,66 @@ export function VariantEditor({
             />
           </Field>
         </div>
-        <ProjectRefField
-          label="Projeto base (o que a criança recebe)"
-          audience={SLOT_AUDIENCE.baseline}
-          value={variant.baseline}
-          materials={materials}
-          disabled={disabled}
-          onChange={(ref) =>
-            onChange((next) => {
-              next.baseline = ref
-            })
-          }
-        />
-        <ProjectRefField
-          label="Solução (só a revisão vê)"
-          audience={SLOT_AUDIENCE.solution}
-          value={variant.solution}
-          materials={materials}
-          disabled={disabled}
-          onChange={(ref) =>
-            onChange((next) => {
-              next.solution = ref
-            })
-          }
-        />
-
-        <div className="space-y-2">
-          <p className="text-sm font-medium">Objetivos do Estúdio (conferência automática)</p>
-          <p className="text-sm text-muted-foreground">
-            O critério com conferência automática aponta para a identificação de um objetivo daqui
-            (studio-objective:identificação). A criança nunca vê estas regras.
-          </p>
-          <fieldset disabled={disabled} className="min-w-0">
-            <ActivityStudioObjectivesEditor
-              value={(variant.studioObjectives ?? []) as SectionJavaScriptProjectCheck[]}
-              onChange={(list) =>
+        {!interactive ? (
+          <>
+            <ProjectRefField
+              label="Projeto base (o que a criança recebe)"
+              audience={SLOT_AUDIENCE.baseline}
+              value={variant.baseline}
+              materials={materials}
+              disabled={disabled}
+              onChange={(ref) =>
                 onChange((next) => {
-                  next.studioObjectives = list.length
-                    ? (list as NonNullable<EditableVariant['studioObjectives']>)
-                    : undefined
+                  next.baseline = ref
                 })
               }
             />
-          </fieldset>
-        </div>
+            <ProjectRefField
+              label="Solução (só a revisão vê)"
+              audience={SLOT_AUDIENCE.solution}
+              value={variant.solution}
+              materials={materials}
+              disabled={disabled}
+              onChange={(ref) =>
+                onChange((next) => {
+                  next.solution = ref
+                })
+              }
+            />
 
-        {!variant.baseline || variant.baseline.tool === 'studio' ? (
-          <VariantStudioFields
-            variantId={variant.id}
-            value={variant.studio}
-            disabled={disabled}
-            onChange={(studio) =>
-              onChange((next) => {
-                next.studio = studio
-              })
-            }
-          />
+            <div className="space-y-2">
+              <p className="text-sm font-medium">Objetivos do Estúdio (conferência automática)</p>
+              <p className="text-sm text-muted-foreground">
+                O critério com conferência automática aponta para a identificação de um objetivo
+                daqui (studio-objective:identificação). A criança nunca vê estas regras.
+              </p>
+              <fieldset disabled={disabled} className="min-w-0">
+                <ActivityStudioObjectivesEditor
+                  value={(variant.studioObjectives ?? []) as SectionJavaScriptProjectCheck[]}
+                  onChange={(list) =>
+                    onChange((next) => {
+                      next.studioObjectives = list.length
+                        ? (list as NonNullable<EditableVariant['studioObjectives']>)
+                        : undefined
+                    })
+                  }
+                />
+              </fieldset>
+            </div>
+
+            {!variant.baseline || variant.baseline.tool === 'studio' ? (
+              <VariantStudioFields
+                variantId={variant.id}
+                value={variant.studio}
+                disabled={disabled}
+                onChange={(studio) =>
+                  onChange((next) => {
+                    next.studio = studio
+                  })
+                }
+              />
+            ) : null}
+          </>
         ) : null}
 
         <div className="space-y-3">
@@ -312,6 +332,7 @@ export function VariantEditor({
             <StepEditor
               key={step.id}
               variantId={variant.id}
+              interactive={interactive}
               step={step}
               index={stepIndex}
               steps={variant.steps}
@@ -346,6 +367,7 @@ export function VariantEditor({
 
 function StepEditor({
   variantId,
+  interactive,
   step,
   index,
   steps,
@@ -358,6 +380,7 @@ function StepEditor({
   onRemove,
 }: {
   variantId: string
+  interactive: boolean
   step: EditableStep
   index: number
   steps: readonly EditableStep[]
@@ -407,6 +430,8 @@ function StepEditor({
   function setKind(next: WorkspaceKind) {
     onChange((draft) => {
       if (next === 'none') draft.workspace = null
+      else if (next === 'interactive')
+        draft.workspace = { kind: 'interactive', interaction: newInteraction() }
       else if (next === 'reflection') draft.workspace = { kind: 'reflection' }
       else if (next === 'playtest')
         draft.workspace = projectSteps[0]
@@ -472,7 +497,10 @@ function StepEditor({
         </Button>
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
-        <Field label="Documento da criança" htmlFor={`${id}-document`}>
+        <Field
+          label={interactive ? 'Documento complementar (opcional)' : 'Documento da criança'}
+          htmlFor={`${id}-document`}
+        >
           <MaterialRefSelect
             id={`${id}-document`}
             kind="learner_document"
@@ -495,19 +523,41 @@ function StepEditor({
             onChange={(event) => setKind(event.target.value as WorkspaceKind)}
           >
             <option value="none">Escolha</option>
-            <option
-              value="project"
-              disabled={earlierProjects.length === 0 && firstLearnerFile === undefined}
-            >
-              Trabalha num projeto
-            </option>
-            <option value="playtest" disabled={projectSteps.length === 0}>
-              Experimenta um projeto
-            </option>
+            {interactive ? (
+              <option value="interactive">Resolve um desafio interativo</option>
+            ) : (
+              <>
+                <option
+                  value="project"
+                  disabled={earlierProjects.length === 0 && firstLearnerFile === undefined}
+                >
+                  Trabalha num projeto
+                </option>
+                <option value="playtest" disabled={projectSteps.length === 0}>
+                  Experimenta um projeto
+                </option>
+              </>
+            )}
             <option value="reflection">Reflete</option>
           </Select>
         </Field>
       </div>
+
+      {workspace?.kind === 'interactive' ? (
+        <ActivityInteractionEditor
+          id={id}
+          value={workspace.interaction}
+          disabled={disabled}
+          onChange={(interaction) =>
+            onChange((next) => {
+              if (next.workspace?.kind === 'interactive')
+                next.workspace.interaction = structuredClone(interaction) as DeepMutable<
+                  typeof interaction
+                >
+            })
+          }
+        />
+      ) : null}
 
       {workspace?.kind === 'project' ? (
         <div className="grid gap-3 rounded-xl bg-muted/40 p-3">

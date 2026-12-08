@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, mock, test } from 'bun:test'
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 
 let editorSaved: ((saved: { revision: number; sha256: string; text: string }) => void) | null = null
 let playedProject: unknown = null
@@ -137,6 +137,57 @@ const demo = (revisionCurrent = true) => ({
     { stepId: CLOSE, kind: 'reflection', projectStepId: null, latestRevision: 0 },
   ],
 })
+
+const interactiveDemo = () => {
+  const projectDemo = demo()
+  return {
+    ...projectDemo,
+    content: {
+      ...projectDemo.content,
+      title: 'Passos de uma criação',
+      modality: 'interactive',
+      format: 'solve',
+      baseline: null,
+      steps: [
+        {
+          id: BUILD,
+          title: 'Organizar os passos',
+          learnerDocument: null,
+          workspace: {
+            kind: 'interactive',
+            interaction: {
+              kind: 'ordering',
+              version: 1,
+              prompt: 'Como você organizaria o começo de uma criação?',
+              hints: ['Pense no que precisa acontecer antes de testar.'],
+              config: {
+                steps: [
+                  { id: 'testar', label: 'Testar' },
+                  { id: 'planejar', label: 'Planejar' },
+                  { id: 'criar', label: 'Criar' },
+                ],
+              },
+            },
+          },
+          criterionIds: [CRITERION],
+          assets: [],
+        },
+        {
+          id: CLOSE,
+          title: 'Contar',
+          learnerDocument: null,
+          workspace: { kind: 'reflection' },
+          criterionIds: [],
+          assets: [],
+        },
+      ],
+    },
+    steps: [
+      { stepId: BUILD, kind: 'interactive', projectStepId: null, latestRevision: 0 },
+      { stepId: CLOSE, kind: 'reflection', projectStepId: null, latestRevision: 0 },
+    ],
+  }
+}
 
 const originalFetch = globalThis.fetch
 type Call = { path: string; method: string; body: unknown; viewer: string | null }
@@ -279,6 +330,82 @@ describe('a tela de experimentar como adulto', () => {
     expect(materialFileName('Construir a régua', 'application/pdf')).toBe('construir-a-regua.pdf')
     expect(materialFileName('Ação!', 'text/html; charset=utf-8')).toBe('acao.html')
     expect(materialFileName('***', 'application/octet-stream')).toBe('instrucoes')
+  })
+})
+
+describe('a demonstração de um desafio interativo', () => {
+  test('explora com instrução inline, mantém escolhas entre etapas e não registra respostas', async () => {
+    install(() => Response.json(interactiveDemo()))
+    render(<DemoClient {...props} />)
+    expect(await screen.findByText('Como você organizaria o começo de uma criação?')).toBeTruthy()
+    expect(screen.getByText('Uma ajuda para explorar')).toBeTruthy()
+    expect(screen.getByText(/suas escolhas ficam apenas nesta tela/)).toBeTruthy()
+    expect(screen.queryByTestId('editor') === null).toBe(true)
+    expect(screen.queryByRole('button', { name: /Baixar/ }) === null).toBe(true)
+    for (const name of [/Conferir/, /Concluir/, /Enviar/, /Salvar/])
+      expect(screen.queryByRole('button', { name }) === null).toBe(true)
+
+    fireEvent.click(screen.getByRole('button', { name: 'Subir: Planejar' }))
+    expect(
+      within(screen.getByRole('list', { name: 'Ordem dos passos' })).getAllByRole('listitem')[0]
+        ?.textContent,
+    ).toContain('Planejar')
+    fireEvent.click(screen.getByRole('button', { name: '2. Contar' }))
+    expect(screen.getByText(/conta como pensou para resolver o desafio/)).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: '1. Organizar os passos' }))
+    expect(
+      within(screen.getByRole('list', { name: 'Ordem dos passos' })).getAllByRole('listitem')[0]
+        ?.textContent,
+    ).toContain('Planejar')
+    expect(calls).toHaveLength(1)
+    expect(calls[0]?.path).toBe(`${base}/demonstracoes`)
+  })
+
+  test('a consulta sem permissão de execução mantém os controles bloqueados', async () => {
+    const current = interactiveDemo()
+    install(() =>
+      Response.json({
+        ...current,
+        capabilities: {
+          ...current.capabilities,
+          state: 'continuity',
+          canEdit: false,
+          canExecute: false,
+          readUntil: new Date(Date.now() + 86400000).toISOString(),
+        },
+      }),
+    )
+    render(<DemoClient {...props} />)
+    const move = await screen.findByRole('button', { name: 'Subir: Planejar' })
+    expect(move.hasAttribute('disabled')).toBe(true)
+    fireEvent.click(move)
+    expect(
+      within(screen.getByRole('list', { name: 'Ordem dos passos' })).getAllByRole('listitem')[0]
+        ?.textContent,
+    ).toContain('Testar')
+    expect(screen.getByText(/O prazo para explorar terminou/)).toBeTruthy()
+    expect(screen.queryByText(/baixar o que salvou/) === null).toBe(true)
+    expect(calls).toHaveLength(1)
+  })
+
+  test('trocar de conta descarta as escolhas locais e mudar a sessão fecha a demonstração', async () => {
+    install(() => Response.json(interactiveDemo()))
+    const view = render(<DemoClient {...props} />)
+    fireEvent.click(await screen.findByRole('button', { name: 'Subir: Planejar' }))
+    const nextViewer = 'eeeeeeee-aaaa-4eee-8eee-eeeeeeeeeeee'
+    view.rerender(<DemoClient {...props} viewerId={nextViewer} />)
+    await screen.findByRole('button', { name: 'Subir: Planejar' })
+    expect(
+      within(screen.getByRole('list', { name: 'Ordem dos passos' })).getAllByRole('listitem')[0]
+        ?.textContent,
+    ).toContain('Testar')
+    expect(calls.at(-1)?.viewer).toBe(nextViewer)
+    act(() => window.dispatchEvent(new Event('sz:session-changed')))
+    expect(
+      await screen.findByText('A sessão mudou. Abra a atividade de novo para continuar.'),
+    ).toBeTruthy()
+    expect(screen.queryByRole('list', { name: 'Ordem dos passos' }) === null).toBe(true)
+    expect(calls).toHaveLength(2)
   })
 })
 
