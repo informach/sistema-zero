@@ -2,6 +2,7 @@ import { afterEach, expect } from 'bun:test'
 import { MULTIPLAYER_LIMITS_V1 as limits } from '@sistemazero/core/multiplayer'
 import { ROOM_CLIENT_MESSAGES } from '@sistemazero/multiplayer-client/room-protocol'
 import race2d from '../../../multiplayer-sim/tests/fixtures/2d-race.json'
+import race3d from '../../../multiplayer-sim/tests/fixtures/3d-race.json'
 import cards from '../../../multiplayer-sim/tests/fixtures/rules/cards.json'
 import { ROOM_CLOSE_CODES } from '../../src/infrastructure/colyseus/authoritative-room'
 import { dbTest } from '../helpers/db-test'
@@ -367,32 +368,55 @@ dbTest(
 )
 
 dbTest(
-  'duas salas ao mesmo tempo, cooperação e turnos com cartas ocultas: o privado nunca vai a outro',
+  'três salas ao mesmo tempo, cooperação, turnos com cartas ocultas e ação 3D: o privado nunca vai a outro',
   async () => {
     const harness = await rooms()
     const coop = await openRoom(harness, race2d)
     const turns = await openRoom(harness, cards)
-    const coopPlayers = [coop.host, new Player(harness)]
-    const turnPlayers = [turns.host, new Player(harness), new Player(harness)]
-    for (const player of coopPlayers) await player.join(coop.roomId, coop.generation)
-    for (const player of turnPlayers) await player.join(turns.roomId, turns.generation)
-    await Promise.all([startMatch(coop.host, coopPlayers), startMatch(turns.host, turnPlayers)])
-    await Bun.sleep(400)
-    for (const player of [...coopPlayers, ...turnPlayers]) {
-      expect(player.snapshots.length).toBeGreaterThan(0)
-      for (const snapshot of player.snapshots) {
-        expect(snapshot.privateState.playerSlot).toBe(player.slot as 1 | 2 | 3 | 4)
-        for (const entity of snapshot.privateState.entities)
-          expect(entity.ownerSlot).toBe(player.slot as 1 | 2 | 3 | 4)
+    const action = await openRoom(harness, race3d)
+    const groups = [
+      { room: coop, players: [coop.host, new Player(harness)] },
+      { room: turns, players: [turns.host, new Player(harness), new Player(harness)] },
+      { room: action, players: [action.host, new Player(harness)] },
+    ]
+    for (const group of groups)
+      for (const player of group.players)
+        await player.join(group.room.roomId, group.room.generation)
+    await Promise.all(groups.map((group) => startMatch(group.room.host, group.players)))
+    // Na ação competitiva, controles e um tiro de verdade passam pelo socket.
+    const shooter = groups[2]!.players[0]!
+    for (let n = 1; n <= 10; n++)
+      shooter.send(ROOM_CLIENT_MESSAGES.input, {
+        seq: (shooter.latest?.publicState.tick ?? 0) + n,
+        tick: shooter.latest?.publicState.tick ?? 0,
+        action: 'move',
+        values: [0.5, 0.5, 0],
+      })
+    shooter.send(ROOM_CLIENT_MESSAGES.command, {
+      ...collect(uuidN(60)),
+      action: 'fire',
+      entityId: null,
+      values: [],
+      viewTick: shooter.latest?.publicState.tick ?? 0,
+    })
+    await until(
+      () => shooter.snapshots.some((s) => s.outcomes.some((o) => o.operationId === uuidN(60))),
+      'o tiro confirmado na ação 3D',
+    )
+    await Bun.sleep(300)
+    for (const group of groups) {
+      for (const player of group.players) {
+        expect(player.snapshots.length).toBeGreaterThan(0)
+        for (const snapshot of player.snapshots) {
+          expect(snapshot.simulationId).toBe(group.room.roomId)
+          expect(snapshot.privateState.playerSlot).toBe(player.slot as 1 | 2 | 3 | 4)
+          for (const entity of snapshot.privateState.entities)
+            expect(entity.ownerSlot).toBe(player.slot as 1 | 2 | 3 | 4)
+        }
       }
     }
-    expect(new Set(coopPlayers.flatMap((p) => p.snapshots.map((s) => s.simulationId)))).toEqual(
-      new Set([coop.roomId]),
-    )
-    expect(new Set(turnPlayers.flatMap((p) => p.snapshots.map((s) => s.simulationId)))).toEqual(
-      new Set([turns.roomId]),
-    )
-    for (const snapshot of turnPlayers.flatMap((p) => p.snapshots))
+    expect(groups[2]!.players[0]!.latest!.publicState.mode).toBe('competitive-action')
+    for (const snapshot of groups[1]!.players.flatMap((p) => p.snapshots))
       for (const entity of snapshot.publicState.entities)
         if (entity.definitionId === 'hand') expect(entity.fields).toEqual([])
   },
