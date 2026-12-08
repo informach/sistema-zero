@@ -140,7 +140,7 @@ export interface CreationImportReport {
  * selo com os pulados, a ativação e a desativação.
  */
 export class CreationSourceCutService {
-  #cached: { ids: string; at: number; authority: CreationHistoryAuthorityInput } | null = null
+  #cached: { key: string; at: number; authority: CreationHistoryAuthorityInput } | null = null
   constructor(
     private readonly deps: {
       source: HistoryIdentitySource
@@ -164,21 +164,26 @@ export class CreationSourceCutService {
     return () => this.deps.clock().getTime() >= until
   }
 
-  /** Uma inspeção por janela; uma janela vencida no meio repete o passo uma vez, com outra. */
+  /**
+   * Uma inspeção por janela; uma janela vencida no meio repete o passo uma vez, com outra. A
+   * inspeção reaproveitada é da MESMA pessoa e da MESMA sessão (revisão de segurança, 08/12/2026):
+   * a página da administração serve todas as administradoras com uma instância só, e a autoridade
+   * de uma nunca vale para a outra (o recibo gravaria o ator errado).
+   */
   private async withAuthority<T>(
     actor: CreationHistoryActor,
     ids: readonly string[],
     work: (authority: CreationHistoryAuthorityInput) => Promise<T>,
   ): Promise<T> {
-    const key = ids.join(',')
+    const key = JSON.stringify([actor.userId, actor.sessionId, ids])
     for (let attempt = 0; ; attempt++) {
       const now = this.deps.clock().getTime()
       const cached = this.#cached
       const authority =
-        cached && cached.ids === key && now - cached.at < AUTHORITY_REUSE_MS
+        cached && cached.key === key && now - cached.at < AUTHORITY_REUSE_MS
           ? cached.authority
           : (await inspectCreationHistoryAuthority(this.deps, actor, ids)).authority
-      this.#cached = { ids: key, at: authority.startedAt, authority }
+      this.#cached = { key, at: authority.startedAt, authority }
       try {
         return await work(authority)
       } catch (error) {
