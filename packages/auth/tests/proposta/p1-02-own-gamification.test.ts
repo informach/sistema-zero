@@ -46,6 +46,8 @@ const configured = p102DatabaseUrl(),
           'studio_submitted',
           'mural_comment',
           'clube_thread',
+          // Trilhas por faixa (G2): conta os itens concluídos (`course_complete`/`activity_complete`).
+          'track_item',
         ]),
         target: z.number().int(),
       }),
@@ -243,7 +245,8 @@ describe.skipIf(!configured)('G3 próprio com Auth e Members reais', () => {
       shelfBody: unknown = await shelfResponse.json()
     expect({ status: shelfResponse.status, body: shelfBody }).toMatchObject({ status: 200 })
     const mission = MissionShelf.parse(shelfBody).daily.find(
-      (item) => item.goalType !== 'clube_thread',
+      // A missão que conta o próprio tipo no ledger (o Clube pede posse; a de trilha conta outros tipos).
+      (item) => item.goalType !== 'clube_thread' && item.goalType !== 'track_item',
     )
     if (!mission) throw new Error('Missão universal ausente.')
     // Marco factual privado da fixture: não fabrica autoridade Auth nem licença. O claim lê o ledger real.
