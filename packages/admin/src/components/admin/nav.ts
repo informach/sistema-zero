@@ -234,12 +234,12 @@ export const NAV_GROUPS: NavGroup[] = [
         roles: ADMINISTRACAO,
       },
       {
-        // A troca para o registro novo: o histórico de aprendizagem antigo (administração) e a
-        // sombra e o inventário dos direitos antigos.
+        // A troca para o registro novo: o histórico de aprendizagem antigo (administração), a
+        // sombra e o inventário dos direitos antigos e a virada das criações (administração).
         label: 'Transição',
         href: '/admin/historico-aprendizagem',
         icon: History,
-        alsoMatch: ['/admin/membros/direitos'],
+        alsoMatch: ['/admin/membros/direitos', '/admin/virada-das-criacoes'],
         fallbackHref: '/admin/membros/direitos',
       },
     ],
@@ -254,6 +254,7 @@ export const NAV_GROUPS: NavGroup[] = [
 export const RESTRICTED_PATHS: readonly { prefix: string; roles: readonly string[] }[] = [
   { prefix: '/admin/origem-das-vendas', roles: ADMINISTRACAO },
   { prefix: '/admin/historico-aprendizagem', roles: ADMINISTRACAO },
+  { prefix: '/admin/virada-das-criacoes', roles: ADMINISTRACAO },
 ]
 
 /** Destino do item para a comunidade do filtro (o item com `platformHref` muda de tela). */
@@ -358,6 +359,8 @@ export const TRANSICAO_TABS: readonly SectionTab[] = [
   },
   // Os direitos são da Comunidade dos Criadores: a tela não segue o filtro de público.
   { label: 'Direitos', href: '/admin/membros/direitos' },
+  // Lote V7b-admin: os passos da virada das criações (só a administração).
+  { label: 'Virada das criações', href: '/admin/virada-das-criacoes', roles: ADMINISTRACAO },
 ]
 
 /** As abas que o papel e a comunidade do filtro veem, na ordem da lista. */

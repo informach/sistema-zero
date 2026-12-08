@@ -108,6 +108,7 @@ describe('nav — as cinco partes do menu (proposta de melhoria do admin, 03/12/
       ['/admin/verificacao-de-idade', '/admin/autorizacoes'],
       ['/admin/responsabilidade-inicial', '/admin/autorizacoes'],
       ['/admin/membros/direitos', '/admin/historico-aprendizagem'],
+      ['/admin/virada-das-criacoes', '/admin/historico-aprendizagem'],
       ['/admin/equipe', '/admin/equipe'],
       ['/admin/publicacao', '/admin/publicacao'],
       ['/admin/faixas', '/admin/faixas'],
@@ -195,6 +196,11 @@ describe('nav — papéis', () => {
     expect(pathIsRoleRestricted('/admin/historico-aprendizagem')).toBe(true)
     expect(canAccessSection('staff', '/admin/historico-aprendizagem')).toBe(false)
     expect(canAccessSection('admin', '/admin/historico-aprendizagem')).toBe(true)
+    // Lote V7b-admin: a virada das criações é só da administração.
+    expect(pathIsRoleRestricted('/admin/virada-das-criacoes')).toBe(true)
+    expect(canAccessSection('staff', '/admin/virada-das-criacoes')).toBe(false)
+    expect(canAccessSection('admin', '/admin/virada-das-criacoes')).toBe(true)
+    expect(canAccessSection('superadmin', '/admin/virada-das-criacoes')).toBe(true)
     expect(canAccessSection('staff', '/admin/membros/direitos')).toBe(true)
   })
 
@@ -240,6 +246,11 @@ describe('nav — abas', () => {
       'Preços familiares',
     )
     expect(visibleTabs(TRANSICAO_TABS, 'staff', 'adult').map((t) => t.label)).toEqual(['Direitos'])
+    expect(visibleTabs(TRANSICAO_TABS, 'admin', 'adult').map((t) => t.label)).toEqual([
+      'Histórico de aprendizagem',
+      'Direitos',
+      'Virada das criações',
+    ])
     expect(visibleTabs(CURSOS_TABS, 'staff', 'kids').map((t) => t.label)).not.toContain(
       'Cenários 3D',
     )
