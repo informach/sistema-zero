@@ -134,8 +134,31 @@ mais de 10 pacotes.
 
 ## CI completo final
 
-Ref `qa/python-firefox-coep-final2`, no commit deste recibo. O número da rodada e o resultado entram
-logo abaixo, num commit só de docs.
+Ref `qa/python-firefox-coep-final2`, SHA `4ac7e9f68c6d3a6d22d8d238d5a6724818e544d7` (o commit do
+recibo com os dois consertos), `gh workflow run ci.yml`, rodada **48033091272: success**.
+- Todos os jobs estão verdes: `ci`, as partes `ci-*`, os quatro `typecheck-*`, as três partes do
+  `studio-e2e-chromium`, `studio-e2e-firefox`, `-firefox-webgl` e `-webkit`, `community-kids-e2e`,
+  `arquipelago`, `molda-cenarios-e2e`, `desktop-windows`, `studio-storage-macos`,
+  `virada-browser`, `members-image`, `multiplayer-kernel` e `studio-python-extensions`.
+- O `deploy-staging` foi pulado, como deve ser fora da staging.
+- No `studio-python-extensions`, o e2e novo deu **18 de 18** (1,0 min): Chromium, Firefox e WebKit;
+  `estudio` e `pro`; analisador, Turtle e proposta Python.
+
+## Imagem qualificada desta ref
+
+`gh workflow run studio-runtime-image.yml --ref qa/python-firefox-coep-final2`, rodada
+**48033098104: success**. O artefato é `studio-runtime-image-4ac7e9f68c6d3a6d22d8d238d5a6724818e544d7`
+(511 MB) e vence em 11/12/2026 09:56 UTC. A imagem leva o perfil `228e2cba…4016`.
+
+Ela serve para o deploy enquanto a staging integrada tiver o mesmo fingerprint. Se a integração
+não mexer em `packages/studio-runtime`, `packages/core/src/studio` nem nos arquivos de
+`core/src/learning` e `core/src/creations/utf8.ts` que entram no perfil, o fingerprint é o mesmo.
+Ainda assim, o `EXPECTED_SHA` do script precisa ser o SHA da árvore de onde ele roda, e o artefato
+traz `source-sha.txt` desta ref. Por isso, o passo da seção de deploy confere `source-sha.txt` e
+manda usar a rodada da própria staging. Para reaproveitar esta imagem, pule só essa conferência:
+o script ainda compara os três perfis antes de enviar.
+
+Esta anotação entrou depois, num commit só de docs.
 
 ## Deploy do studio-runtime no staging (não feito; passo para a dona)
 
