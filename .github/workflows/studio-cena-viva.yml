@@ -36,12 +36,6 @@ on:
       - 'packages/community-kids/src/app/api/escola/membros/preferences/**'
       - '.github/workflows/studio-cena-viva.yml'
   workflow_dispatch:
-    inputs:
-      browser_repetitions:
-        description: Repetições da prova dos navegadores para investigar intermitência
-        type: choice
-        options: ['1', '10']
-        default: '1'
 
 permissions:
   contents: read
@@ -148,8 +142,6 @@ jobs:
 
   browsers:
     name: Palcos 2D e 3D — ${{ matrix.browser }}
-    env:
-      CENA_VIVA_BROWSER_REPETITIONS: ${{ github.event.inputs.browser_repetitions || '1' }}
     strategy:
       fail-fast: false
       matrix:
@@ -185,11 +177,11 @@ jobs:
       - name: Importar, editar, salvar, reabrir e executar o export
         if: matrix.browser != 'firefox'
         working-directory: packages/studio
-        run: bunx playwright test e2e/canvas-pixels.spec.ts e2e/cena-viva-expansion.spec.ts --project=${{ matrix.browser }} --repeat-each="$CENA_VIVA_BROWSER_REPETITIONS"
+        run: bunx playwright test e2e/canvas-pixels.spec.ts e2e/cena-viva-expansion.spec.ts --project=${{ matrix.browser }}
       - name: Mesma prova no Firefox com WebGL real
         if: matrix.browser == 'firefox'
         working-directory: packages/studio
-        run: xvfb-run -a -s "-screen 0 1440x1000x24" bunx playwright test e2e/canvas-pixels.spec.ts e2e/cena-viva-expansion.spec.ts --project=firefox --headed --repeat-each="$CENA_VIVA_BROWSER_REPETITIONS"
+        run: xvfb-run -a -s "-screen 0 1440x1000x24" bunx playwright test e2e/canvas-pixels.spec.ts e2e/cena-viva-expansion.spec.ts --project=firefox --headed
       - name: Guardar diagnósticos dos navegadores
         if: always()
         uses: actions/upload-artifact@v4
