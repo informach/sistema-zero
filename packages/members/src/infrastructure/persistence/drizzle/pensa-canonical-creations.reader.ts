@@ -24,6 +24,10 @@ import { learningCreations } from './schema'
  * mesmos recortes das leituras V1 de antes (`CreationsRepository.list`/`get` e
  * `GetCreationDownloadService`), pela seleção canônica do sujeito; as chaves do R2 pelas funções
  * fixas do core (`canonicalCreationObjectKey`). Quem escolhe o modo é a carga do projeto.
+ *
+ * O criador entra no filtro (`creator_account_snapshot_id` = a conta do sujeito), o mesmo de
+ * `pensaCreationWhere`: um perfil de origem escolar assumido em casa (criador nulo) não mostra nada,
+ * como o V1, que não tinha linha dele.
  */
 export class DrizzlePensaCanonicalCreations {
   constructor(private readonly db: Database) {}
@@ -33,6 +37,7 @@ export class DrizzlePensaCanonicalCreations {
     const selection = canonicalCreationSqlStore(identity),
       owner = learningSubjectCoordinates(identity),
       audience = learningAudience(identity.kind)
+    if (owner.accountId === null) return []
     const rows = await this.db
       .select({
         tool: learningCreations.tool,
@@ -52,6 +57,7 @@ export class DrizzlePensaCanonicalCreations {
         and(
           eq(learningCreations.userId, owner.userId),
           eq(learningCreations.audience, audience),
+          eq(learningCreations.accountId, owner.accountId),
           eq(learningCreations.tool, tool),
           aliveCommittedCreations(selection),
         ),
@@ -66,13 +72,14 @@ export class DrizzlePensaCanonicalCreations {
     })
   }
 
-  get(
+  async get(
     identity: LearningStorageIdentity,
     tool: CreationTool,
     itemId: string,
   ): Promise<CreationRecord | null> {
     const owner = learningSubjectCoordinates(identity)
-    return readCreationRecord(
+    if (owner.accountId === null) return null
+    const record = await readCreationRecord(
       this.db,
       owner.userId,
       tool,
@@ -80,6 +87,8 @@ export class DrizzlePensaCanonicalCreations {
       learningAudience(identity.kind),
       canonicalCreationSqlStore(identity),
     )
+    // Uma linha de outro criador não é deste sujeito para o Pensa (a baixa responde "não achei").
+    return record && record.accountId === owner.accountId ? record : null
   }
 
   /** O bilhete de baixa: o arquivo principal da linha e as partes nos endereços canônicos. */
