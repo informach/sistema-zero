@@ -7,12 +7,16 @@ o Auth chama direto, com o token interno e `x-consumer-id: auth` (`requireIntern
 `ProfileMergeInstitutionsPeerService` relê o propósito no Auth pela borda (`profileMergePurpose` no
 cliente do gateway, rota `auth-internal-profile-merge-purpose`). O repositório
 (`DrizzleProfileMergeInstitutionsRepository`) é sempre `withStaff`. As matrículas da turma de S vão
-para F (as abertas por `registrationsChanging`, a régua das vagas do E6); as mensagens do aluno, as
-decisões de autorização, a inscrição antiga das famílias, os rascunhos e o plano das atividades e a
-agenda das oficinas também. A atividade recebida pelos dois é item
-(`institutions:activity:<atividade>`; "Escola" troca os resultados por um destinatário de passagem).
+para F (as abertas por `registrationsChanging`, a régua das vagas do E6); as mensagens do aluno, a
+inscrição antiga das famílias, os rascunhos e o plano das atividades e a agenda das oficinas também.
+A atividade recebida pelos dois é item (`institutions:activity:<atividade>`; "Escola" troca os
+resultados por um destinatário de passagem).
 ⚠️ `profile_merge_receipts` é só da equipe: está em `TABLES` e em `STAFF_ONLY_TABLES` da bateria de
 isolamento, com as duas políticas (0039, custom) e o bloco no teste do journal.
+- **As decisões de autorização ficam em S** (`KEPT` do repositório, contadas em `kept` e no hash do
+  inventário): `enrollment_authorization_decisions` é append-only e nominal, e a 0013 tira UPDATE e
+  DELETE da equipe. O primeiro desenho as movia, e qualquer aplicação caía com 42501 (`permission
+  denied`) já no plano, com ou sem linha de S. Nunca dê UPDATE nessa tabela a ninguém para a junção.
 - **Repetição:** a aplicação e a volta pegam a trava da junção
   (`institutions-profile-merge-run:<runId>`) dentro da transação e releem o recibo com `for update`:
   o mesmo pedido (também em paralelo) devolve o recibo gravado; a volta da troca dos resultados

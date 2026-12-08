@@ -5661,6 +5661,15 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     const F = '2b2b2b2b-2b2b-4b2b-8b2b-2b2b2b2b2b2b'
     const matricula = semente.A.matricula ?? ''
     await connection.sql`update institutions.class_enrollments set profile_id = ${S} where id = ${matricula}`
+    // A decisão da família é append-only e nominal (a 0013 tira UPDATE da equipe): fica em S, só
+    // contada na prévia.
+    await withStaff(connection.db, (tx) =>
+      tx.execute(sql`
+        insert into institutions.enrollment_authorization_decisions (institution_id, enrollment_id,
+          profile_id, actor_id, version, text, decided_at)
+        values (${A}, ${inscricaoA}, ${S}, ${FAMILIA_A}, ${ENROLLMENT_AUTHORIZATION_VERSION},
+          'Texto da autorização.', now())`),
+    )
     const changing: string[][] = []
     const seated: string[][] = []
     const repo = new DrizzleProfileMergeInstitutionsRepository(connection.db, {
@@ -5676,6 +5685,8 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     const runId = '3c3c3c3c-3c3c-4c3c-8c3c-3c3c3c3c3c3c'
     const preview = await repo.preview(runId, pair)
     expect(preview.moves.class_enrollments).toBe(1)
+    expect(preview.moves.enrollment_authorization_decisions).toBeUndefined()
+    expect(preview.kept.enrollment_authorization_decisions).toBe(1)
     const request = {
       purpose: 'profile_merge_peer_v1' as const,
       action: 'apply' as const,
@@ -5688,10 +5699,15 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     }
     const receipt = await repo.apply(request)
     expect(receipt.moved.class_enrollments).toBe(1)
+    expect(receipt.kept.enrollment_authorization_decisions).toBe(1)
     expect(changing).toEqual([[A, semente.A.cadastro ?? '']])
     const [moved] = await connection.sql<{ profile_id: string }[]>`
       select profile_id from institutions.class_enrollments where id = ${matricula}`
     expect(moved?.profile_id).toBe(F)
+    const decided = await connection.sql<{ profile_id: string }[]>`
+      select profile_id::text from institutions.enrollment_authorization_decisions
+      where profile_id in (${S}, ${F})`
+    expect(decided.map((row) => row.profile_id)).toEqual([S])
     // O livro é só da equipe: o espaço da escola não lê.
     expect(
       await sqlState(() =>

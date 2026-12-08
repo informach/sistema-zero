@@ -127,9 +127,16 @@ const SIMPLE: readonly {
     set: (target) => sql`author_user_id = ${target}::uuid`,
     where: (source) => sql`s.author_kind = 'aluno' and s.author_user_id = ${source}::uuid`,
   },
+]
+
+/**
+ * O que fica em S, só contado na prévia (`kept`). As decisões de autorização da família são
+ * append-only e nominais (a 0013 tira UPDATE e DELETE da equipe): a decisão fica com o perfil que a
+ * família escolheu quando assinou, presa à inscrição dela, nunca reatribuída.
+ */
+const KEPT: readonly { table: string; where: (source: string) => SQL }[] = [
   {
     table: 'enrollment_authorization_decisions',
-    set: (target) => sql`profile_id = ${target}::uuid`,
     where: (source) => sql`s.profile_id = ${source}::uuid`,
   },
 ]
@@ -600,6 +607,12 @@ export class DrizzleProfileMergeInstitutionsRepository {
           from institutions.workshop_schedules s where s.materialization->'excludedProfileIds' ? ${S}`,
         bucket: moves,
       },
+      ...KEPT.map((entry) => ({
+        name: entry.table,
+        sql: sql`select count(*)::int as n, md5(string_agg(md5(to_jsonb(s)::text), ',' order by s.id)) as digest
+          from ${sql.raw(`institutions.${entry.table}`)} s where ${entry.where(S)}`,
+        bucket: kept,
+      })),
     ]
     for (const entry of counted) {
       const [stat] = rows<{ n: number; digest: string | null }>(await tx.execute(entry.sql))

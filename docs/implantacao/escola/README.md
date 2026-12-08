@@ -6392,7 +6392,9 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
   e moderação vista ficam em S, só contados na prévia (`kept`).
 - **M4, serviço das escolas.** As matrículas da turma (abertas, pela régua das vagas do E6, e as
   encerradas), os destinatários e os resultados das atividades, as mensagens do aluno, os rascunhos
-  e o plano das atividades, as decisões de autorização e as intenções de identidade vão para F. A
+  e o plano das atividades e as intenções de identidade vão para F. As decisões de autorização da
+  família ficam em S, só contadas na prévia (`kept`): a tabela é append-only e nominal (a 0013 tira
+  UPDATE e DELETE da equipe; correção depois do CI, que caía com 42501 em toda aplicação). A
   atividade recebida pelos dois é um item ("Escola" troca; "Família" deixa a de S em S). O livro
   é uma tabela só da equipe (`profile_merge_receipts`, com a RLS, a bateria de isolamento e o teste
   do journal).
