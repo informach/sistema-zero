@@ -1,3 +1,5 @@
+import { STEP_UP_PROOF_REFUSAL_MESSAGES } from './session-step-up'
+
 /**
  * Virada das criações, lote V7b-admin: o que a página "Virada das criações" mostra (sem servidor).
  * Os passos, a ordem, os textos e os rótulos das contagens. O Members confere tudo de novo; aqui só
@@ -252,6 +254,8 @@ const ERROR_MESSAGES: Readonly<Record<string, string>> = {
     'Não foi possível conferir a sua sessão ou o banco agora. Tente de novo em instantes.',
   FORBIDDEN: 'Só a administração, na própria conta, conduz a virada.',
   UNAUTHORIZED: 'Entre de novo com a sua conta da administração.',
+  // A senha ou o código errado em "Confirme a sua identidade" (o painel mostra; a sessão segue).
+  ...STEP_UP_PROOF_REFUSAL_MESSAGES,
 }
 
 export function creationCutErrorMessage(error: { code?: string; message?: string } | null) {

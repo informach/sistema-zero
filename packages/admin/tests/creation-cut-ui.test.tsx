@@ -175,6 +175,49 @@ describe('a página "Virada das criações"', () => {
     expect(page.container.querySelector('[data-step-up]') !== null).toBe(true)
     await page.close()
   })
+
+  test('a senha errada na confirmação fica no painel, sem mandar ao login', async () => {
+    const happyDOM = (window as unknown as { happyDOM: { setURL(url: string): void } }).happyDOM
+    const originalUrl = window.location.href
+    happyDOM.setURL('http://localhost/admin/virada-das-criacoes')
+    const calls = server((call) =>
+      call.url.endsWith('/api/session/step-up')
+        ? Response.json(
+            { error: { code: 'INVALID_CREDENTIALS', message: 'A senha não confere.' } },
+            { status: 401 },
+          )
+        : Response.json(
+            { error: { code: 'CREATION_CUT_RECENT_LOGIN_REQUIRED', message: 'Confirme.' } },
+            { status: 403 },
+          ),
+    )
+    const page = await open()
+    try {
+      const freeze = card(page.container, 'freeze')
+      await click(button(freeze, 'Ver prévia'))
+      await type(freeze.querySelector('input') as HTMLInputElement, 'CONGELAR')
+      await click(button(freeze, 'Aplicar'))
+      const panel = page.container.querySelector('[data-step-up]') as HTMLElement | null
+      expect(panel !== null).toBe(true)
+      if (!panel) return
+      await type(
+        panel.querySelector('#virada-step-up-password') as HTMLInputElement,
+        'senha-errada',
+      )
+      await click(button(panel, 'Confirmar'))
+      const sent = calls.filter((call) => call.url.endsWith('/api/session/step-up'))
+      expect(sent.map((call) => call.body)).toEqual([{ password: 'senha-errada' }])
+      // O recado da recusa no painel, e a página continua a mesma (sem /login).
+      expect(panel.querySelector('[role="status"]')?.textContent).toBe(
+        creationCutErrorMessage({ code: 'INVALID_CREDENTIALS' }),
+      )
+      expect(page.container.querySelector('[data-step-up]') !== null).toBe(true)
+      expect(window.location.pathname).toBe('/admin/virada-das-criacoes')
+    } finally {
+      await page.close()
+      happyDOM.setURL(originalUrl)
+    }
+  })
 })
 
 describe('os textos da página', () => {

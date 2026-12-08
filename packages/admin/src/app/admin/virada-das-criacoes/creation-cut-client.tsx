@@ -28,6 +28,7 @@ import {
   creationCutSummaryLabel,
   newCreationCutOperation,
 } from '@/lib/creation-cut'
+import { STEP_UP_PROOF_REFUSAL_CODES } from '@/lib/session-step-up'
 
 const OPERATION_KEY = 'virada-das-criacoes-operacao'
 
@@ -461,10 +462,13 @@ function StepUpPanel({ onDone }: { onDone: () => void }) {
     setBusy(true)
     setMessage(null)
     try {
+      // A senha ou o código errado volta 401 com o código da recusa: fica no painel, sem ir ao
+      // login. O 401 da sessão que caiu segue para o login.
       await apiSend(
         '/api/session/step-up',
         'POST',
         code.trim() ? { code: code.trim() } : { password },
+        { refusalCodesOn401: STEP_UP_PROOF_REFUSAL_CODES },
       )
       setPassword('')
       setCode('')

@@ -55,6 +55,9 @@ const preview = await import('../src/app/api/creation-cut/steps/[step]/preview/r
 const apply = await import('../src/app/api/creation-cut/steps/[step]/apply/route')
 const stepUp = await import('../src/app/api/session/step-up/route')
 const stepUpRequest = await import('../src/app/api/session/step-up/request/route')
+const { STEP_UP_PROOF_REFUSAL_CODES, STEP_UP_PROOF_REFUSAL_MESSAGES } = await import(
+  '../src/lib/session-step-up'
+)
 
 const OPERATION = '3d1c2f5e-7b8a-4c9d-8e0f-1a2b3c4d5e6f'
 const post = (body: unknown) =>
@@ -189,4 +192,30 @@ test('a prova da confirmação nunca passa pelo refresh-on-401 do gatewayFetch',
       retryOn401: false,
     },
   ])
+})
+
+test('o 401 da confirmação sai explícito: a prova recusada com o código dela, o resto como sessão que caiu', async () => {
+  const body = async (response: Response) => ({
+    status: response.status,
+    ...((await response.json()) as Record<string, unknown>),
+  })
+  for (const code of STEP_UP_PROOF_REFUSAL_CODES) {
+    reply = { status: 401, body: { error: { code, message: 'Credenciais inválidas' } } }
+    expect(await body(await stepUp.POST(post({ password: 'errada' })))).toEqual({
+      status: 401,
+      error: { code, message: STEP_UP_PROOF_REFUSAL_MESSAGES[code] },
+    })
+  }
+  // A sessão que caiu no Auth (ou um 401 sem corpo) nunca vira recusa da prova: o cliente vai ao login.
+  for (const failure of [
+    { error: { code: 'UNAUTHORIZED', message: 'Entre novamente para continuar.' } },
+    null,
+  ]) {
+    reply = { status: 401, body: failure }
+    expect(await body(await stepUp.POST(post({ password: 'segredo' })))).toEqual({
+      status: 401,
+      error: { code: 'UNAUTHENTICATED', message: 'Entre de novo para continuar.' },
+    })
+  }
+  expect(accessCookies).toEqual([])
 })

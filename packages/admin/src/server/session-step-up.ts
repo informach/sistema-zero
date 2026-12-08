@@ -1,5 +1,6 @@
 import 'server-only'
 import { z } from 'zod'
+import { isStepUpProofRefusal, STEP_UP_PROOF_REFUSAL_MESSAGES } from '@/lib/session-step-up'
 import { type GatewayResponse, gatewayFetch, gatewayFetchWithoutRetry } from './gateway'
 import { type AuthSessionAccessToken, getSession, setAccessCookie } from './session'
 
@@ -37,6 +38,21 @@ const failure = (status: number, body: unknown): GatewayResponse<unknown> =>
     : { status: 503, body: { error: { code: 'SERVICE_UNAVAILABLE' } } }
 
 /**
+ * O 401 da confirmação, explícito para o cliente distinguir: a prova recusada (a senha ou o código
+ * errado, `INVALID_CREDENTIALS`/`INVALID_OTP`, a sessão segue viva e o painel mostra o recado) ou a
+ * sessão que caiu (`UNAUTHENTICATED`, o cliente vai ao login).
+ */
+function unauthorizedStepUp(body: unknown): GatewayResponse<unknown> {
+  const code = (body as { error?: { code?: unknown } } | null)?.error?.code
+  if (isStepUpProofRefusal(code))
+    return { status: 401, body: { error: { code, message: STEP_UP_PROOF_REFUSAL_MESSAGES[code] } } }
+  return {
+    status: 401,
+    body: { error: { code: 'UNAUTHENTICATED', message: 'Entre de novo para continuar.' } },
+  }
+}
+
+/**
  * Lote V7b-admin: confirmar a identidade na sessão da administração antes dos passos da virada que
  * mudam a fonte viva (o mesmo \`POST /auth/session/step-up\` do Família). O Auth renova o
  * \`auth_time\` da MESMA sessão e devolve só o access novo: ele regrava o cookie do access, e o do
@@ -62,6 +78,7 @@ export async function confirmAdminStepUp(body: unknown): Promise<GatewayResponse
   } catch {
     return { status: 503, body: { error: { code: 'SERVICE_UNAVAILABLE' } } }
   }
+  if (res.status === 401) return unauthorizedStepUp(res.body)
   if (res.status !== 200 && res.status !== 201) return failure(res.status, res.body)
   const tokens = (res.body as { tokens?: unknown } | null)?.tokens
   if (!isAccessToken(tokens))
