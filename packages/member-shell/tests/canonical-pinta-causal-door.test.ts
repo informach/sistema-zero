@@ -264,8 +264,8 @@ describe('virada, lote V6: a fila causal do Pinta pela porta canônica', () => {
     h.answer(() => ({ status: 200, body: { result: page, readReceipt: receipt('read_own') } }))
     const read = await h.routes.pintaCausalGraph.GET(get('/graph?reader=7'))
     expect(read.status).toBe(200)
-    // A identidade do aluno da sessão, sem o `act`.
-    expect(h.calls[0]?.body).toMatchObject({ actor: learningDeliveryActor(kid) })
+    // A identidade do aluno da sessão, sem o `act`, com a marca da leitura de suporte (lote V7a).
+    expect(h.calls[0]?.body).toMatchObject({ actor: learningDeliveryActor(kid), support: true })
     const opId = randomUUID()
     const write = await h.routes.pintaCausalAbort.POST(
       new Request(`http://app.test/api/criacoes/livres/pinta/causal/units/${opId}/abort`, {
