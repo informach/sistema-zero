@@ -1,7 +1,7 @@
 import 'server-only'
 import { z } from 'zod'
-import { type GatewayResponse, gatewayFetch } from './gateway'
-import { type AuthTokens, getSession, setSessionCookies } from './session'
+import { type GatewayResponse, gatewayFetch, gatewayFetchWithoutRetry } from './gateway'
+import { type AuthSessionAccessToken, getSession, setAccessCookie } from './session'
 
 /** Exatamente uma prova: a senha da conta ou o código que o Auth mandou ao e-mail da conta. */
 const StepUpBody = z.union([
@@ -14,13 +14,20 @@ const StepUpBody = z.union([
   }),
 ])
 
-function isTokens(value: unknown): value is AuthTokens {
+/**
+ * O Auth devolve só o access novo da MESMA sessão (`AuthSessionAccessToken`, sem `refreshToken`):
+ * exigir o refresh aqui fazia toda confirmação certa virar 503 (08/12/2026, o mesmo do Família).
+ */
+function isAccessToken(value: unknown): value is AuthSessionAccessToken {
   if (!value || typeof value !== 'object') return false
   const tokens = value as Record<string, unknown>
   return (
     typeof tokens.accessToken === 'string' &&
-    typeof tokens.refreshToken === 'string' &&
-    typeof tokens.refreshExpiresIn === 'number'
+    tokens.accessToken.length > 0 &&
+    tokens.tokenType === 'Bearer' &&
+    typeof tokens.expiresIn === 'number' &&
+    typeof tokens.refreshExpiresIn === 'number' &&
+    tokens.refreshExpiresIn > 0
   )
 }
 
@@ -32,7 +39,9 @@ const failure = (status: number, body: unknown): GatewayResponse<unknown> =>
 /**
  * Lote V7b-admin: confirmar a identidade na sessão da administração antes dos passos da virada que
  * mudam a fonte viva (o mesmo \`POST /auth/session/step-up\` do Família). O Auth renova o
- * \`auth_time\` da MESMA sessão e devolve os tokens novos, que viram os cookies do painel.
+ * \`auth_time\` da MESMA sessão e devolve só o access novo: ele regrava o cookie do access, e o do
+ * refresh fica. A prova vai uma vez só (\`gatewayFetchWithoutRetry\`): o refresh-on-401 mandaria a
+ * mesma senha ou o mesmo código de novo e contaria o erro duas vezes.
  */
 export async function confirmAdminStepUp(body: unknown): Promise<GatewayResponse<unknown>> {
   if (!(await getSession())) return { status: 401, body: { error: { code: 'UNAUTHENTICATED' } } }
@@ -46,14 +55,19 @@ export async function confirmAdminStepUp(body: unknown): Promise<GatewayResponse
     }
   let res: GatewayResponse<unknown>
   try {
-    res = await gatewayFetch('/auth/session/step-up', { method: 'POST', body: parsed.data })
+    res = await gatewayFetchWithoutRetry('/auth/session/step-up', {
+      method: 'POST',
+      body: parsed.data,
+    })
   } catch {
     return { status: 503, body: { error: { code: 'SERVICE_UNAVAILABLE' } } }
   }
   if (res.status !== 200 && res.status !== 201) return failure(res.status, res.body)
   const tokens = (res.body as { tokens?: unknown } | null)?.tokens
-  if (!isTokens(tokens)) return { status: 503, body: { error: { code: 'SERVICE_UNAVAILABLE' } } }
-  await setSessionCookies(tokens)
+  if (!isAccessToken(tokens))
+    return { status: 503, body: { error: { code: 'SERVICE_UNAVAILABLE' } } }
+  // Regrava só o access: o refresh vigente continua sendo a credencial da sessão.
+  await setAccessCookie(tokens)
   return { status: 200, body: { ok: true } }
 }
 
