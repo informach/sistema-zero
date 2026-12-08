@@ -91,6 +91,8 @@ const courseFields = (b: CourseInput | CourseUpdateInput): CourseFields => ({
   studioUnlockBlocks: Object.hasOwn(b, 'studioUnlockBlocks')
     ? (b.studioUnlockBlocks ?? null)
     : undefined,
+  // Ausente preserva (régua do currículo do Estúdio).
+  liveCohortEligible: b.liveCohortEligible,
 })
 const moduleFields = (b: ModuleInput): ModuleFields => ({
   title: b.title,

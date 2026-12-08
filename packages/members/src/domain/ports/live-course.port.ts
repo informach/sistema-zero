@@ -1,10 +1,15 @@
-import type { CourseModality } from '@sistemazero/core/course/modality'
+import type { CohortCourseSource, CourseModality } from '@sistemazero/core/course/modality'
 import type { LiveCourseSummary, LiveStudioConfig } from '@sistemazero/core/live'
 
 /** Um curso lido pelas oficinas: o resumo público + o que decide se ele pode ter turma. */
 export interface LiveCourseRecord extends LiveCourseSummary {
   status: 'draft' | 'published' | 'archived'
   modality: CourseModality
+  /**
+   * Se o curso pode ter turma (`cohortCourseSource`): `live`, `recorded` (gravado marcado "pode ser
+   * usado em turma ao vivo") ou `null`.
+   */
+  cohortSource: CohortCourseSource | null
 }
 
 /** As partes da aula PUBLICADA, na ordem (a estrutura publicada, `lesson_structures`). */

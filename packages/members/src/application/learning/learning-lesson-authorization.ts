@@ -1,6 +1,7 @@
 import type { AccessAction, AccessDecision } from '@sistemazero/core/access-rights'
 import type { CommerceAccessSource } from '@sistemazero/core/commerce'
 import { isParentsCourse } from '@sistemazero/core/course/learner'
+import { recordedCourseLiveCohortEligible } from '@sistemazero/core/course/modality'
 import { ForbiddenError } from '@sistemazero/core/http'
 import { IdentityUuidSchema, isTeamRole } from '@sistemazero/core/identity'
 import {
@@ -92,6 +93,9 @@ export class LearningLessonAuthorization {
       context.kind === 'adult_account' ? context.accountId : context.scope.identity.profileId
     if (subjectId !== actor.userId) throw new LearningIdentityUnavailableError()
     let commerceAccessSource: AuthorizedLearningLesson['commerceAccessSource'] = null
+    // Aberta só pela vaga (ao vivo, ou gravado marcado sem matrícula): a aula abre pela data do
+    // encontro, não pela ordem do curso, então a trava sequencial não vale aqui.
+    let seatOnly = false
     let grantDeadline = Infinity
     // Jornada única (J4c): o curso só vale no destino dele (app atestado, sujeito, equipe).
     if (!actor.privileged && actor.session && !courseServesSession(course, actor.session))
@@ -154,10 +158,19 @@ export class LearningLessonAuthorization {
         isParentsCourse(course)
       )
         throw new AccessDeniedError()
-      if (course.modality === 'recorded') {
-        // A regra vigente é V1 com comparação em sombra. A origem vem do Auth,
-        // separada do criador histórico e do responsável que autorizou esta Study.
-        const access = await this.deps.recorded.read(context, course, action)
+      // A regra vigente é V1 com comparação em sombra. A origem vem do Auth,
+      // separada do criador histórico e do responsável que autorizou esta Study.
+      // Curso gravado marcado "pode ser usado em turma ao vivo" (08/12/2026): sem matrícula ou
+      // licença, vale a régua do ao vivo (licença positiva E vaga na aula), nunca o curso inteiro.
+      const access =
+        course.modality === 'recorded'
+          ? await this.deps.recorded.read(context, course, action).catch((error: unknown) => {
+              if (error instanceof AccessDeniedError && recordedCourseLiveCohortEligible(course))
+                return null
+              throw error
+            })
+          : null
+      if (access) {
         access.assertCurrent()
         grantDeadline = Math.min(grantDeadline, Date.parse(access.validUntil))
         if (access.entitlement && !access.teamAccess) {
@@ -189,6 +202,7 @@ export class LearningLessonAuthorization {
           }),
           seat = open.find((item) => item.lessonId === lesson.id)
         if (!seat) throw new AccessDeniedError()
+        seatOnly = true
         grantDeadline = Math.min(grantDeadline, seat.endsAt.getTime())
       }
     }
@@ -210,7 +224,7 @@ export class LearningLessonAuthorization {
     return {
       context: qualified,
       lesson,
-      course,
+      course: seatOnly ? { ...course, sequentialLock: false } : course,
       commerceAccessSource,
       privileged: actor.privileged,
       assertCurrent,

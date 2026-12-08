@@ -180,6 +180,49 @@ describe('Curso ao vivo — modalidade na autoria', () => {
     expect(same.status).toBe(200)
   })
 
+  test('"pode ser usado em turma ao vivo": só no gravado, ausente preserva e preso com turma', async () => {
+    const env = buildApp({ now: NOW })
+    const created = await readJson(await create(env, { liveCohortEligible: true }))
+    expect(created.liveCohortEligible).toBe(true)
+    // Build antigo do Admin (sem o campo) não tira a marcação.
+    const untouched = await readJson(await patch(env, created.id, { title: 'Outro' }))
+    expect(untouched.liveCohortEligible).toBe(true)
+    // Com turma, desmarcar é recusado e nada muda.
+    env.liveLessonAccess.assignTeacher(STAFF, created.id)
+    const locked = await patch(env, created.id, { liveCohortEligible: false })
+    expect(locked.status).toBe(409)
+    expect((await readJson(locked)).error.code).toBe('COURSE_COHORT_SOURCE_LOCKED')
+    expect(env.courses.courses.find((c) => c.id === created.id)?.metadata).toMatchObject({
+      liveCohortEligible: true,
+    })
+    // Marcar de novo (o Admin manda o campo em todo salvamento) não é troca.
+    expect((await patch(env, created.id, { liveCohortEligible: true })).status).toBe(200)
+
+    // Sem turma, desmarca; num curso ao vivo a marcação nunca fica.
+    const other = await readJson(
+      await create(env, { slug: 'outro-gravado', liveCohortEligible: true }),
+    )
+    const dropped = await readJson(
+      await patch(env, other.id, { slug: 'outro-gravado', liveCohortEligible: false }),
+    )
+    expect(dropped.liveCohortEligible).toBe(false)
+    const live = await readJson(
+      await create(env, { slug: 'curso-ao-vivo', modality: 'live', liveCohortEligible: true }),
+    )
+    expect(live.liveCohortEligible).toBe(false)
+    const turned = await readJson(
+      await patch(env, other.id, { slug: 'outro-gravado', liveCohortEligible: true }),
+    )
+    expect(turned.liveCohortEligible).toBe(true)
+    const nowLive = await readJson(
+      await patch(env, other.id, { slug: 'outro-gravado', modality: 'live' }),
+    )
+    expect(nowLive.liveCohortEligible).toBe(false)
+    expect(env.courses.courses.find((c) => c.id === other.id)?.metadata ?? {}).not.toHaveProperty(
+      'liveCohortEligible',
+    )
+  })
+
   test('a listagem do Admin filtra pela modalidade e o clone preserva a modalidade', async () => {
     const env = buildApp({ now: NOW })
     await create(env)
@@ -269,6 +312,37 @@ describe('Curso ao vivo — acesso pela vaga na turma', () => {
     // Passado o prazo, nada abre.
     env.clockRef.now = new Date(NOW.getTime() + 40 * DAY)
     expect((await request(env, lessonPath(slug, first), { headers: childHeaders })).status).toBe(
+      403,
+    )
+  })
+
+  test('curso gravado marcado: a vaga abre só as aulas dos encontros, fora da ordem do curso', async () => {
+    const env = buildApp({ now: NOW })
+    const seeded = seedLiveCourse(env, 'published', 'curso-gravado-turma')
+    const { course, slug, lessonIds } = seeded
+    course.modality = 'recorded'
+    course.metadata = { liveCohortEligible: true }
+    const [first, second] = lessonIds as [string, string]
+    // A turma usa só a aula 2 (o curso tem a trava sequencial ligada).
+    grant(env, course.id, second, { from: -HOUR, to: 30 * DAY })
+    expect((await request(env, lessonPath(slug, second), { headers: childHeaders })).status).toBe(
+      200,
+    )
+    const closed = await request(env, lessonPath(slug, first), { headers: childHeaders })
+    expect(closed.status).toBe(403)
+    expect((await readJson(closed)).error.code).toBe('LIVE_LESSON_CLOSED')
+    const detail = await readJson(
+      await request(env, `/members/courses/${slug}`, { headers: childHeaders }),
+    )
+    const outline = detail.modules.flatMap((m: { lessons: unknown[] }) => m.lessons) as {
+      id: string
+      locked?: boolean
+    }[]
+    expect(outline.find((l) => l.id === second)?.locked).toBeFalsy()
+    expect(outline.find((l) => l.id === first)?.locked).toBe(true)
+    // Sem a marcação, a vaga não abre o curso gravado.
+    course.metadata = null
+    expect((await request(env, lessonPath(slug, second), { headers: childHeaders })).status).toBe(
       403,
     )
   })

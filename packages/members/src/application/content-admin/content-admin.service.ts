@@ -5,7 +5,7 @@ import {
   signatureCredentialsIssue,
 } from '@sistemazero/core/course/certificate'
 import { defaultCourseDestination } from '@sistemazero/core/course/distribution'
-import type { CourseModality } from '@sistemazero/core/course/modality'
+import { type CourseModality, LIVE_COHORT_ELIGIBLE_KEY } from '@sistemazero/core/course/modality'
 import { ValidationError } from '@sistemazero/core/errors'
 import {
   artSlotCourseIssues,
@@ -240,6 +240,7 @@ export class CourseAdminService {
       salesPageUrl,
       salesOfferRef,
       studioUnlockBlocks,
+      liveCohortEligible,
       audience,
       sequentialLock,
       videoBeforeActivity,
@@ -326,6 +327,8 @@ export class CourseAdminService {
         salesPageUrl,
         salesOfferRef,
         studioUnlockBlocks,
+        liveCohortEligible,
+        modality: nextModality,
       }),
     }
     assertParentsCourse(merged)
@@ -424,6 +427,8 @@ function withCourseMetadata(
     salesPageUrl: string | null
     salesOfferRef?: string | null
     studioUnlockBlocks?: string[] | null
+    liveCohortEligible?: boolean
+    modality: CourseModality
   },
 ): Record<string, unknown> | null {
   const next: Record<string, unknown> = { ...(metadata ?? {}) }
@@ -439,6 +444,13 @@ function withCourseMetadata(
     if (blocks.length > 0) next.studioUnlockBlocks = blocks
     else delete next.studioUnlockBlocks
   }
+  // "Pode ser usado em turma ao vivo": ausente preserva; só fica no curso gravado (o ao vivo já é
+  // de turma, e virar ao vivo apaga a marcação).
+  if (patch.liveCohortEligible !== undefined) {
+    if (patch.liveCohortEligible) next[LIVE_COHORT_ELIGIBLE_KEY] = true
+    else delete next[LIVE_COHORT_ELIGIBLE_KEY]
+  }
+  if (patch.modality !== 'recorded') delete next[LIVE_COHORT_ELIGIBLE_KEY]
   return Object.keys(next).length > 0 ? next : null
 }
 

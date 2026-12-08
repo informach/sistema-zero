@@ -1029,6 +1029,20 @@ jobs:
           name: native-turtle-adoption-browser
           include-hidden-files: true
           path: .cache/multiplayer-native-turtle-host-browser
+      # A distribuição Python real (servida pelo studio-runtime) sob os cabeçalhos do /estudio e do
+      # /estudio/pro e /arquipelago (COEP credentialless). O Firefox só aceita o quadro de outra
+      # origem se o documento dele mandar COEP próprio (sem isso: blockedByCOEP).
+      - name: Provar o Python sob os cabeçalhos do Estúdio e do Pro nos três navegadores
+        timeout-minutes: 8
+        working-directory: packages/studio
+        run: node node_modules/@playwright/test/cli.js test --config playwright.python-pro-host-embedder.config.ts
+      - name: Preservar falhas do Python sob os cabeçalhos do Estúdio e do Pro
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: python-pro-host-embedder-browser
+          include-hidden-files: true
+          path: .cache/python-pro-host-embedder-browser
 
   studio-storage-macos:
     name: studio-storage-macos

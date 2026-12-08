@@ -35,7 +35,11 @@ function routes(upstream: { status: number; body: unknown }) {
       },
     },
     gateway: {
-      gatewayFetch: async (path: string, init?: unknown) => {
+      // A prova nunca vai pela chamada que gira o refresh e repete em 401.
+      gatewayFetch: async () => {
+        throw new Error('a prova não pode ir pelo gatewayFetch')
+      },
+      gatewayFetchOnce: async (path: string, init?: unknown) => {
         sent.push({ path, init })
         return upstream
       },
@@ -72,10 +76,12 @@ describe('confirmação de login recente do Família', () => {
 
   test('senha errada volta como o Auth respondeu, sem gravar cookie', async () => {
     const refused = { error: { code: 'INVALID_CREDENTIALS' } }
-    const { built, written } = routes({ status: 401, body: refused })
+    const { built, written, sent } = routes({ status: 401, body: refused })
     const res = await built.sessionStepUp.POST(confirm({ password: 'errada' }))
     expect(res.status).toBe(401)
     await expect(res.json()).resolves.toEqual(refused)
     expect(written).toEqual([])
+    // Uma tentativa errada conta uma vez: a prova foi mandada uma vez só.
+    expect(sent).toHaveLength(1)
   })
 })
