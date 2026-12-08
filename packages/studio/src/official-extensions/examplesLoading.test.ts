@@ -165,10 +165,21 @@ const goldenCatalogs = {
     sha256: '4ade54953c92688d1ef610205c086b1eecd884d0e4aa73fdaa1be8ff2c97ab17',
   },
   'cena-viva': {
-    count: 4,
-    // 07/12/2026: Um programa na Cena Viva (o da foto da proposta), Dança dos sinos, Acende e
-    // apaga e Minha historinha.
-    sha256: '40697c0b17a4733d501926b220140f9b25e88f03c8b5e152ad521d306878e50b',
+    count: 8,
+    // 08/12/2026: os quatro exemplos de estados visuais entram depois dos quatro anteriores,
+    // que conservam conteúdo e ordem. Os hashes são da saída validada e sanitizada do loader.
+    names: [
+      'Um programa na Cena Viva',
+      'Dança dos sinos',
+      'Acende e apaga',
+      'Minha historinha',
+      'Pula com a luz',
+      'A luz manda parar',
+      'Monte seu céu',
+      'Chame o amigo',
+    ],
+    sha256: 'da4c6da489c499ad473d4714cdb28a09b381927e513264227ac8565655f18351',
+    previousSha256: '40697c0b17a4733d501926b220140f9b25e88f03c8b5e152ad521d306878e50b',
   },
 } as const
 
@@ -182,6 +193,14 @@ describe('catálogos lazy das extensões oficiais', () => {
 
       const examples = await loadExtensionExamples(extension)
       expect(examples).toHaveLength(golden.count + (sceneExample ? 1 : 0))
+      if (extension.manifest.id === 'cena-viva') {
+        const cenaViva = goldenCatalogs['cena-viva']
+        expect(examples.map((example) => example.name)).toEqual(cenaViva.names)
+        const previousSha256 = createHash('sha256')
+          .update(JSON.stringify(examples.slice(0, 4)))
+          .digest('hex')
+        expect(previousSha256).toBe(cenaViva.previousSha256)
+      }
       // A adição da cena não pode alterar nenhum exemplo publicado nem sua ordem.
       const previous = sceneExample
         ? examples.filter((e) => !e.name.startsWith('A Vila e a Floresta'))
