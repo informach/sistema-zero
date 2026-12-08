@@ -342,7 +342,8 @@ fast-forward, sem push.
   de arte registrado (só os 2 troféus mudaram), em `TROPHY_FOR_BADGE`, nas dicas do Kids e do Família
   e nos ícones. Correção junto: a posse no quarto lia só a lista dos troféus da migração antiga
   (`PRESERVED_ROOM_TROPHIES`), e um troféu novo nunca viraria peça; agora vale `ROOM_TROPHY_IDS`.
-  ⚠️ Antes do deploy do cliente: subir os 4 arquivos novos aos buckets privados (`migrar.ts --r2`).
+  Os 4 arquivos novos (2 modelos e 2 miniaturas) foram para os dois buckets privados em 08/12, com o
+  OK da Helena, conferidos pelo hash das chaves do catálogo registrado.
 - A escola: a aula feita no tablet já rende XP, moedas e conquistas ao perfil da escola desde o lote
   C2 (os gravadores nativos), e por isso também os prêmios de trilha. As atividades da biblioteca não
   abrem na sessão do crachá. Mostrar a gamificação no tablet é tela (U3).
@@ -590,7 +591,6 @@ fast-forward, sem push.
   apontou (rota da ficha em `/members/admin/learner-scorecards/:profileId`, testes de banco que
   montam as tabelas de outras migrations, os 10 troféus, a frase do Explorador).
 - Pendentes, fora do código desta frente:
-  - arte dos 2 troféus novos no R2, só com o OK da Helena;
   - vídeos, narração e materiais dos 7 cursos da Faísca, com a equipe;
   - teste no tablet e com crianças da Faísca antes de promover a Cena Viva;
   - na promoção seguinte à produção: o DROP de `editorial_track_courses` com a trava e as sobras
