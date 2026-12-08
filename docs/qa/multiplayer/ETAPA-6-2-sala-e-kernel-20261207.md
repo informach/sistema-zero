@@ -152,6 +152,49 @@ O teste novo do pool (`descartar com um passo em voo…`) reproduz de forma dete
   - "Testes DB members (Postgres real)": Ajuda do Pinta, Pinta causal, adoção do Pinta, reconciliação do gravador, oportunidades de missão e leitor do Estúdio;
   - no passo dos pacotes (sem bloquear): `community-kids` e um teste de moderação do Hub no Admin.
 
+## Revisão independente (07/12/2026)
+
+Dez achados e quatro dúvidas. Cada um foi conferido no código e todos se confirmaram. O teste veio antes da correção.
+
+**Onde a falha foi registrada:**
+- Os testes que rodam aqui (autoridade, pool, paridade e posse) falharam localmente antes da correção.
+- Os que precisam de banco e Colyseus falharam em rodadas só de QA sobre o código sem correção:
+  - `47971696397`: posse e achado 4. O arquivo da sala tinha caracteres de controle, introduzidos por mim e corrigidos em `29c16f30e5`.
+  - `47972586375`: os doze testes de achado falham; o 13º é a prova da fila do socket, que passa.
+
+| Achado | Teste que reproduz | Correção |
+| --- | --- | --- |
+| 1 (ALTA): troca de ocupante herdava estado privado, controle e época | `room-authority-review.test.ts` (troca de ocupante) `88c4a5f771`; `room-review.test.ts` (achado 1) `a8100ff401` | `781d4ed6aa` (ocupante com identidade na autoridade), `245d483b9f` (sala: ocupante = perfil + época do banco; entrega e ação só para o dono da vaga no kernel; a varredura compara a identidade) |
+| 2 (MÉDIA): entrada ou saída durante o começo | `room-authority-review.test.ts` (começo) `88c4a5f771` | `781d4ed6aa` (janela `starting`: saída vira `player-left`, entrada vai para a janela segura) |
+| 3 (MÉDIA): posse com o banco fora | `room-lease.test.ts` (pendurado e recusando) `a8100ff401`; `lease-guard.test.ts` `1af133fd00` | `1af133fd00` (`LeaseGuard`: instante de antes do pedido, uma renovação em voo; prazos do cliente do banco), `245d483b9f` (tick e manutenção conferem a posse) |
+| 4 (MÉDIA): sala aberta sem dono nunca fechava; reabria na mesma geração; falha depois de abrir | `tests/db/room-owner.test.ts` `a8100ff401` | `f76034de5f` (varredura fecha a posse vencida como `owner-lost`; só a reserva nova abre; falha da montagem fecha na hora) |
+| 5 (MÉDIA): `POST /connect` não idempotente | `room-review.test.ts` (achado 5) `a8100ff401` | `245d483b9f` (uma reserva de socket por pessoa, reaproveitada por 8 s; o socket consome a reserva válida dessa pessoa) |
+| 6 (BAIXA): queda tardia marcava como caído quem já voltou | `room-review.test.ts` (achado 6) `a8100ff401` | `245d483b9f` (gravações do lugar em fila, com conferência da conexão; a queda não marca quem tem volta em andamento) |
+| 7 (BAIXA): saída durante o recomeço | `room-authority-review.test.ts` (recomeço) `88c4a5f771` | `781d4ed6aa` (janela `restarting`; quem pediu para sair sai da lista) |
+| 8 (BAIXA): sessão esquecida no processo | `kernel-pool.test.ts` (pedido que não cabe no quadro, mais o teste fortalecido do frame fora do formato) `4c937bc904` | `efd23274df` (com o processo de pé, a sessão sai pelo descarte) |
+| 9 (BAIXA): erro de banco engolido na saída e na queda | `room-review.test.ts` (achado 9) `a8100ff401` | `245d483b9f` (erro registrado e nova tentativa; a varredura grava a queda perdida) |
+| 10 (BAIXA): `CAPACITY_REACHED` no começo encerrava a sala; recomeço recusado como `STALE_GENERATION` | `room-authority-review.test.ts` (capacidade e passo em voo) `88c4a5f771`; `room-review.test.ts` (achado 10) `a8100ff401` | `781d4ed6aa` (operações em fila, sem recusa por ocupada; abertura recusada deixa a sala no lobby), `245d483b9f` (sem rodada aberta, só o pedido é recusado) |
+
+**Dúvidas:**
+- **`markRunning` falhando depois do começo:** era real. Teste em `room-review.test.ts` (`a8100ff401`). Agora a sala grava "partida rodando" antes de abrir a rodada; sem a gravação, recusa `SERVICE_UNAVAILABLE` sem partida pela metade (`245d483b9f`).
+- **Fila de envio do socket:** `client.ref.ws.getBufferedAmount()` existe no Bun 1.3.11 com o Colyseus 0.18.30. A prova com a sala de verdade está em `room-review.test.ts`.
+- **Estado maior que a rajada de saída:** ficava parado em silêncio. Agora acaba a sala por `RUNTIME_BUDGET_EXCEEDED` (`planDelivery`, teste em `room-protocol-budget.test.ts`, `245d483b9f`).
+- **Corpo HTTP:** o servidor do Colyseus aceita corpos grandes e o serviço lia tudo antes de medir. Agora lê em pedaços e para em 4 KiB. O corpo sem fim responde 422 sem esperar (`3b2d193430`, teste em `room-review.test.ts`).
+
+**Lacuna da paridade (`c7ac629155`):**
+- O cenário híbrido joga a fase de turnos ("passar a vez" e fim de vez pelo relógio da sala) e depois a ação.
+- A cooperação 2D ganhou uma rajada de 40 ações num tick: as duas salas aceitam 32 e recusam 8.
+- Os quatro cenários pausam dez passos e retomam.
+- Ficou fora: o controle enviado durante a pausa. A sala local desta base ainda recusa controle pausado; a regra nova está no lote 4.1, que não entrou na base. Quando entrar, esse caso entra na comparação.
+
+**Provas da revisão:**
+- Locais, sem banco: autoridade 8/8, revisão da autoridade 5/5, guarda da posse 4/4, protocolo e orçamentos 8/8, HTTP 10/10, pool 11/11, paridade 5/5.
+- QA com banco real: `47973194894` (duas falhas de teste meu: a conta da varredura olhava o banco compartilhado e o ajudante não repassava as opções do kernel, corrigidas em `3dbaddc272`) e `47973743106`, verde, 103 de 103, tipos verdes.
+- **CI completo** (variante de QA, com o passo dos pacotes sem bloquear o Multiplayer): run `47974238733`, sobre `3dbaddc272`.
+  - Verde: os quatro grupos de tipos, os cinco jobs de e2e do Estúdio (Firefox inclusive), Molda Cenários, Kids, kernel, Python, armazenamento, Arquipélago, desktop e imagem do Members.
+  - "Multiplayer (serviço de salas, banco e transporte reais)": 120 de 120, sem pular nenhum.
+  - Vermelho, fora deste lote, já na base `cb537dd03e`: "Testes DB members" (Pinta, gravador, missões, leitor e escritor do Estúdio, paleta e `parent_controls`).
+
 ## O que ficou aberto
 
 - **Publicação resolvida de verdade:** 6.4. Até lá, a fonte de regras de produção recusa tudo e nenhuma sala abre fora dos testes.
