@@ -310,8 +310,9 @@ describe('origem de Institutions staging qualificada após native off', () => {
       institutions: { type: 'github', repo: 'informach/sistema-zero' },
       escola: { type: 'github', repo: 'informach/sistema-zero' },
       ai: { type: 'github', repo: 'informach/sistema-zero' },
+      multiplayer: { type: 'github', repo: 'informach/sistema-zero' },
     })
-    for (const name of ['institutions', 'escola', 'ai'])
+    for (const name of ['institutions', 'escola', 'ai', 'multiplayer'])
       expect(qualifiedStagingSource(name)).toEqual({
         type: 'github',
         repo: 'informach/sistema-zero',
@@ -675,5 +676,99 @@ describe('app Escola só no staging (A1 do Sistema Zero Escola)', () => {
       expect(declaration?.[1]).not.toContain(`'${key}'`)
     const staging = source.slice(source.indexOf('  staging: {'), source.indexOf('  production: {'))
     expect(staging).toContain("    escola: ['STUDIO_CLASSIC_SHELL_ENABLED'],")
+  })
+})
+
+describe('serviço Multiplayer só no staging, atrás do portão (lote 6.1)', () => {
+  const read = (path: string) => readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8')
+  const multiplayerBuild = {
+    ...build,
+    address: 'service.multiplayer',
+    after: { builder: 'DOCKERFILE', dockerfilePath: 'packages/multiplayer/Dockerfile' },
+  }
+  const stagingPlan = (changes: unknown[]) => ({
+    ...plan(changes),
+    environmentId: railwayEnvironments.staging,
+  })
+  const multiplayerId = '5c1d2e3f-4a5b-4c6d-8e7f-9a0b1c2d3e4f'
+  type Resource = { type?: string; name: string; build?: unknown; deploy?: unknown }
+  async function servicesOf(environment: 'staging' | 'production', id: string | undefined) {
+    // Só a fronteira do SDK é trocada: a definição real lê as pastas e as listas reais.
+    mock.module('railway/iac', () => ({
+      defineRailway: (factory: unknown) => factory,
+      service: (name: string, config: object) => ({ type: 'service', name, ...config }),
+      github: (repo: string, options: object) => ({ type: 'github', repo, ...options }),
+      image: (reference: string) => ({ type: 'image', reference }),
+      postgres: (name: string, config: object) => ({ type: 'postgres', name, ...config }),
+      project: (name: string, config: object) => ({ name, ...config }),
+      volume: (name: string, config: object) => ({ type: 'volume', name, ...config }),
+      preserve: () => ({ preserve: true }),
+    }))
+    const { default: define } = (await import('../../.railway/railway.ts')) as unknown as {
+      default: (context: object) => { resources: Resource[] }
+    }
+    const previous = process.env.MULTIPLAYER_SERVICE_ID
+    if (id === undefined) delete process.env.MULTIPLAYER_SERVICE_ID
+    else process.env.MULTIPLAYER_SERVICE_ID = id
+    try {
+      return define({
+        projectId: '415d5a1c-5f75-432c-8445-b395d0977ce3',
+        environment,
+        environmentId: railwayEnvironments[environment],
+      }).resources.filter((resource) => resource.type === 'service')
+    } finally {
+      if (previous === undefined) delete process.env.MULTIPLAYER_SERVICE_ID
+      else process.env.MULTIPLAYER_SERVICE_ID = previous
+    }
+  }
+
+  test('o gate atualiza build e deploy do serviço existente, mas nunca o cria', () => {
+    expect(validatePinnedPlan(stagingPlan([multiplayerBuild]), 'staging', tree)).toBe(1)
+    expect(() =>
+      validatePinnedPlan(
+        stagingPlan([{ ...multiplayerBuild, kind: 'resource.create' }]),
+        'staging',
+        tree,
+      ),
+    ).toThrow('escopo')
+  })
+
+  test('sem o id a IaC não declara o Multiplayer; com o id declara o build e o deploy da definição', async () => {
+    for (const id of [undefined, ''])
+      expect((await servicesOf('staging', id)).map((item) => item.name)).not.toContain(
+        'multiplayer',
+      )
+    const declared = (await servicesOf('staging', multiplayerId)).find(
+      (item) => item.name === 'multiplayer',
+    )
+    const definition = JSON.parse(read('.railway/staging-services/multiplayer.json')) as {
+      build: unknown
+      deploy: unknown
+    }
+    expect(declared?.build).toEqual(definition.build)
+    expect(declared?.deploy).toEqual(definition.deploy)
+    expect((await servicesOf('production', multiplayerId)).map((item) => item.name)).not.toContain(
+      'multiplayer',
+    )
+    await expect(servicesOf('staging', 'nao-e-uuid')).rejects.toThrow(
+      'RAILWAY_MULTIPLAYER_SERVICE_ID',
+    )
+  })
+
+  test('a definição migra antes de subir, confere o banco na saúde e as variáveis ficam só no staging', () => {
+    const definition = JSON.parse(read('.railway/staging-services/multiplayer.json')) as {
+      deploy: { preDeployCommand: string[]; healthcheckPath: string }
+    }
+    expect(definition.deploy.preDeployCommand).toEqual([
+      'bun run --filter @sistemazero/multiplayer db:migrate',
+    ])
+    expect(definition.deploy.healthcheckPath).toBe('/readyz')
+    const source = read('.railway/variables.ts')
+    const common = source.slice(0, source.indexOf('const extra:'))
+    const declaration = common.match(/ {2}multiplayer: \[([\s\S]*?)\n {2}\]/)
+    for (const key of ['MP_DATABASE_URL', 'INTERNAL_API_TOKEN', 'APP_ENV', 'NODE_ENV', 'PORT'])
+      expect(declaration?.[1]).toContain(`'${key}'`)
+    expect(declaration?.[1]).not.toContain(`'DATABASE_URL'`)
+    expect(source.slice(source.indexOf('  production: {'))).not.toMatch(/\bmultiplayer:/)
   })
 })

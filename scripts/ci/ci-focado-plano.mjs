@@ -11,6 +11,8 @@ const SEPARATE = new Set([
   '@sistemazero/molda',
   '@sistemazero/studio',
   '@sistemazero/multiplayer-sim',
+  // Serviço de salas: Postgres, Redis e o kernel qualificado (scripts/multiplayer/test-foundation.ts).
+  '@sistemazero/multiplayer',
 ])
 
 export function readWorkspaces(root = '.') {

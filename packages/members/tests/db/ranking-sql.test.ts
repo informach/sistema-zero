@@ -459,10 +459,18 @@ async function ensureTables(conn: DbConnection) {
     source text not null default 'age',
     computed_on date not null default current_date,
     updated_at timestamptz not null default now())`)
-  // Proteção do menor (07/12/2026, migration 0304): o padrão do ranking segue a faixa da IDADE.
-  await conn.sql.unsafe(
-    'alter table members.learner_band_snapshots add column if not exists age_band text',
-  )
+  // O banco é compartilhado: outra bateria pode ter criado a tabela mínima antes (só a faixa).
+  // As colunas que esta bateria usa entram de qualquer jeito. Proteção do menor (07/12/2026,
+  // migration 0304): o padrão do ranking segue a faixa da IDADE.
+  for (const column of [
+    "source text not null default 'age'",
+    'computed_on date not null default current_date',
+    'updated_at timestamptz not null default now()',
+    'age_band text',
+  ])
+    await conn.sql.unsafe(
+      `alter table members.learner_band_snapshots add column if not exists ${column}`,
+    )
   // Os perfis Kids destas baterias são do Construtor (faixa em que o ranking aparece por padrão),
   // como o repositório em memória: o retrato nasce e some com o perfil.
   await conn.sql.unsafe(`create or replace function members.test_ranking_band() returns trigger

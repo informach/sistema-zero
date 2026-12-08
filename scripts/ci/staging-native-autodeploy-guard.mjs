@@ -29,7 +29,8 @@ export function stagingIacDefinitions() {
  * Escola (A1 do Sistema Zero Escola, só no staging) segue a IaC: quando a definição dele está na IaC
  * do staging, o id é obrigatório (`escola-ausente`), porque o `config apply` pode publicá-lo. Com a
  * definição atrás do portão (`.railway/staging-gates.mjs`) e a variável vazia, ele não está na IaC
- * nem na onda, e não há o que conferir.
+ * nem na onda, e não há o que conferir. O Multiplayer (lote 6.1) segue a mesma regra
+ * (`multiplayer-ausente`, `multiplayer-invalido`).
  */
 export function stagingNativeServiceIds(
   workflow,
@@ -51,22 +52,29 @@ export function stagingNativeServiceIds(
       throw new NativeAutodeployGuardError('institutions-ausente')
     services.institutions = institutionId
   }
-  let escolaInIac
-  try {
-    escolaInIac =
-      iac.definitions.includes('escola') && stagingGateState('escola', env, iac.gates) !== 'inativo'
-  } catch {
-    throw new NativeAutodeployGuardError('escola-invalido')
-  }
-  const escolaId = env.ESCOLA_SERVICE_ID
-  if (escolaInIac || escolaId) {
-    if (!escolaId) throw new NativeAutodeployGuardError('escola-ausente')
-    if (!uuidPattern.test(escolaId) || services.escola)
-      throw new NativeAutodeployGuardError('escola-invalido')
-    services.escola = escolaId
+  for (const [name, variable] of STAGING_ONLY_GATED) {
+    let inIac
+    try {
+      inIac = iac.definitions.includes(name) && stagingGateState(name, env, iac.gates) !== 'inativo'
+    } catch {
+      throw new NativeAutodeployGuardError(`${name}-invalido`)
+    }
+    const id = env[variable]
+    if (inIac || id) {
+      if (!id) throw new NativeAutodeployGuardError(`${name}-ausente`)
+      if (!uuidPattern.test(id) || services[name])
+        throw new NativeAutodeployGuardError(`${name}-invalido`)
+      services[name] = id
+    }
   }
   return services
 }
+
+/** Serviços só do staging que nascem atrás de portão: o Escola (A1) e o Multiplayer (lote 6.1). */
+const STAGING_ONLY_GATED = [
+  ['escola', 'ESCOLA_SERVICE_ID'],
+  ['multiplayer', 'MULTIPLAYER_SERVICE_ID'],
+]
 
 /** Só consulta o toggle real. Source/checkSuites não comprovam que autodeploy está desligado. */
 export async function requireStagingNativeDisabled(input, options = {}) {

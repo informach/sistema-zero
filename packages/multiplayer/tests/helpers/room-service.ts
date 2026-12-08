@@ -1,0 +1,103 @@
+import { randomUUID } from 'node:crypto'
+import { type PublicationBinding, parseMultiplayerManifest } from '@sistemazero/core/multiplayer'
+import { RoomService } from '../../src/application/rooms/room.service'
+import type { MultiplayerActor } from '../../src/domain/actor'
+import type { HostingPolicy } from '../../src/domain/ports/hosting-policy.port'
+import type {
+  PublicationResolution,
+  PublicationResolver,
+} from '../../src/domain/ports/publication-resolver.port'
+import { RoomRefusal } from '../../src/domain/room-refusal'
+import { ConstructionTeamPolicy } from '../../src/infrastructure/policy/construction-team.policy'
+import type { MultiplayerRig } from './rig'
+
+export function teamActor(role = 'admin'): MultiplayerActor {
+  const id = randomUUID()
+  return { subjectId: id, accountId: id, role, delegatedSession: false }
+}
+
+export function publicationBinding(overrides: Partial<PublicationBinding> = {}) {
+  return {
+    publicationId: randomUUID(),
+    revision: 'r1',
+    accountId: randomUUID(),
+    profileId: randomUUID(),
+    audience: 'kids',
+    ownershipVersion: 1,
+    space: { kind: 'public', id: null },
+    ...overrides,
+  } satisfies PublicationBinding
+}
+
+const manifest = (() => {
+  const parsed = parseMultiplayerManifest({
+    formatVersion: 1,
+    mode: 'cooperative',
+    enabledModes: ['cooperative'],
+    minimumPlayers: 2,
+    engine: {
+      engineId: 'game-2d',
+      language: 'javascript',
+      engineVersion: '1.0.0',
+      adapterVersion: '1.0.0',
+      engineHash: 'c'.repeat(64),
+      protocolVersion: 1,
+    },
+    rulesHash: 'a'.repeat(64),
+    kernelHash: 'b'.repeat(64),
+    protocolVersion: 1,
+    limitsVersion: 1,
+  })
+  if (!parsed.ok) throw new Error('Manifesto de teste inválido.')
+  return parsed.value
+})()
+
+/**
+ * Fonte de publicação de TESTE: devolve o vínculo cadastrado aqui, como a fonte confiável faria.
+ * Não decide direito (isso é da `HostingPolicy` real) e não conta nada: limites vêm do SQL.
+ */
+export class RegisteredPublications implements PublicationResolver {
+  private readonly items = new Map<string, PublicationBinding>()
+  register(binding: PublicationBinding) {
+    this.items.set(binding.publicationId, binding)
+    return binding
+  }
+  async resolve(input: { publicationId: string }): Promise<PublicationResolution> {
+    const binding = this.items.get(input.publicationId)
+    if (!binding) return { ok: false, reason: 'PUBLICATION_HIDDEN' }
+    return {
+      ok: true,
+      publication: { binding, ownershipReceiptHash: 'd'.repeat(64), manifest },
+    }
+  }
+}
+
+export function roomService(
+  rig: MultiplayerRig,
+  options: {
+    publications?: PublicationResolver
+    policy?: HostingPolicy
+    clock?: () => Date
+  } = {},
+) {
+  return new RoomService({
+    db: rig.db.orm,
+    policy: options.policy ?? new ConstructionTeamPolicy(),
+    publications: options.publications ?? new RegisteredPublications(),
+    clock: options.clock ?? rig.clock.now,
+    processId: randomUUID(),
+  })
+}
+
+export const key = () => `k-${randomUUID()}`
+
+/** Recusa tipada sem o matcher assíncrono profundo do Bun (ver sql-error.ts). */
+export async function refusalCode(operation: Promise<unknown>): Promise<string> {
+  try {
+    await operation
+  } catch (error) {
+    if (error instanceof RoomRefusal) return error.code
+    throw error
+  }
+  throw new Error('O serviço aceitou uma operação que deveria recusar.')
+}

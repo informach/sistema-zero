@@ -232,3 +232,24 @@ test('CLI em ref de produção falha antes de consultar e sem imprimir segredo',
   expect(child.stderr).toContain('ref-nao-staging')
   expect(child.stdout + child.stderr).not.toContain(token)
 })
+
+test('o Multiplayer segue o mesmo portão do Escola: fora sem a variável, conferido com o id', () => {
+  const workflow = readFileSync('.github/workflows/ci.yml', 'utf8')
+  const base = { INSTITUTIONS_SERVICE_ID: ids[3] }
+  expect(stagingIacDefinitions()).toContain('multiplayer')
+  expect(Object.hasOwn(stagingNativeServiceIds(workflow, base), 'multiplayer')).toBe(false)
+  expect(
+    stagingNativeServiceIds(workflow, { ...base, MULTIPLAYER_SERVICE_ID: ids[5] }).multiplayer,
+  ).toBe(ids[5])
+  expect(() =>
+    stagingNativeServiceIds(workflow, { ...base, MULTIPLAYER_SERVICE_ID: 'nao-e-uuid' }),
+  ).toThrow('multiplayer-invalido')
+  const semPortao = { definitions: ['multiplayer', 'institutions'], gates: {} }
+  expect(() => stagingNativeServiceIds(workflow, base, semPortao)).toThrow('multiplayer-ausente')
+  // O deploy espelha: o id entra no mapa e o caminho do pacote chama o add_multiplayer.
+  expect(workflow).toContain(`MULTIPLAYER_SERVICE_ID: \${{ vars.RAILWAY_MULTIPLAYER_SERVICE_ID }}`)
+  expect(workflow).toContain(
+    `[ -n "\${MULTIPLAYER_SERVICE_ID:-}" ] && SVC_ID[multiplayer]="$MULTIPLAYER_SERVICE_ID"`,
+  )
+  expect(workflow).toContain('packages/multiplayer/*) add_multiplayer ;;')
+})
