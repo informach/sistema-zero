@@ -228,7 +228,7 @@ describe('a atividade da escola (E4)', () => {
       service.create(A, { classId: quinto, content: jornada }, paula),
     )
     expect(naoKids).toBeInstanceOf(SchoolContentUnavailableError)
-    expect((naoKids as Error).message).toContain('Jornada das crianças')
+    expect((naoKids as Error).message).toContain('trilhas das crianças')
     gateway.refused.delete(AULA)
     // A resposta torta do Members (outro id) também é 502, nunca grava.
     gateway.contents.set(AULA, aula(rev(1), { id: CURSO }))
