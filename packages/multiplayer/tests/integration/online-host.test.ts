@@ -232,7 +232,11 @@ describe.skipIf(!enabled)('Etapa 6.4: a sala online do projeto salvo, pela borda
    * O transporte canônico do Members: só a dona da conta nova tem a revisão de agora; para quem está
    * no V1 (`legacy`), o Members recusa pedindo para reabrir pelo V1.
    */
-  function canonicalDoor(actor: MultiplayerActor, path: string, body: unknown) {
+  function canonicalDoor(
+    actor: MultiplayerActor,
+    path: string,
+    body: unknown,
+  ): GatewayResponse<unknown> {
     const command = body as {
       actor: { kind: 'adult_account'; accountId: string } & Record<string, unknown>
       input: { tool: string; itemId: string; catalogAudience: string; studioReader?: string }

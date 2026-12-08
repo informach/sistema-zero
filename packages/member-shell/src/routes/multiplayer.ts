@@ -194,10 +194,15 @@ export function createMultiplayerRoutes(deps: MultiplayerRoutesDeps) {
     // Só a sessão que fala por si (a conta adulta ou o perfil); suporte e crachá não leem a conta nova.
     const actor = learningDeliveryActor(user)
     if (!actor) return { status: 403, code: 'FORBIDDEN', settled: null }
-    const expected = {
-      tool: 'studio' as const,
+    const expected: {
+      tool: 'studio'
+      itemId: string
+      catalogAudience: 'kids' | 'adult'
+      studioReader: typeof STUDIO_SEALED_STORAGE_READER
+    } = {
+      tool: 'studio',
       itemId: projectId,
-      catalogAudience: actor.kind === 'learner_profile' ? ('kids' as const) : ('adult' as const),
+      catalogAudience: actor.kind === 'learner_profile' ? 'kids' : 'adult',
       studioReader: STUDIO_SEALED_STORAGE_READER,
     }
     try {

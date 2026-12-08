@@ -199,17 +199,16 @@ function setup(
       gatewayFetchHmac: async <T = unknown>(path: string, opts: CallOpts = {}) => {
         const body = opts.body as CanonicalCommand
         canonicalCalls.push({ path, body })
-        return (
-          options.canonical
-            ? options.canonical(body)
-            : {
-                status: 409,
-                body: {
-                  error: { code: 'CREATION_REOPEN_REQUIRED' },
-                  details: { creationSource: 'legacy' },
-                },
-              }
-        ) as GatewayResponse<T>
+        const reply: GatewayResponse<unknown> = options.canonical
+          ? options.canonical(body)
+          : {
+              status: 409,
+              body: {
+                error: { code: 'CREATION_REOPEN_REQUIRED' },
+                details: { creationSource: 'legacy' },
+              },
+            }
+        return reply as GatewayResponse<T>
       },
       gatewayFetchDual: async (path, opts) => {
         calls.push({ kind: 'dual', path, opts })
