@@ -3,17 +3,23 @@ import { createHmac, randomUUID } from 'node:crypto'
 import type { Logger } from '@sistemazero/core/logging'
 import type { KidsSessionClaim } from '@sistemazero/core/security'
 import type { ServerWebSocket } from 'bun'
+import { Elysia } from 'elysia'
 import { kidsMayAccess } from '../src/application/auth/kids-access-policy'
 import { type Application, createApplication } from '../src/composition-root'
 import type { GatewayStore } from '../src/domain/ports/gateway-store.port'
-import { SOCKET_CLOSE_CODES } from '../src/domain/ws/socket-transport.port'
+import { SOCKET_CLOSE_CODES, type SocketTransport } from '../src/domain/ws/socket-transport.port'
 import { loadEnv } from '../src/infrastructure/config/env'
-import type { GatewayConfigInput } from '../src/infrastructure/config/gateway-config.schema'
+import {
+  type GatewayConfigInput,
+  socketRouteConfigSchema,
+} from '../src/infrastructure/config/gateway-config.schema'
 import {
   MULTIPLAYER_SOCKET_PATH_PREFIX,
   multiplayerGatewayFromEnv,
 } from '../src/infrastructure/config/multiplayer-routes'
+import { protectedGatewayEvent } from '../src/infrastructure/observability/sentry'
 import { createInMemoryStore } from '../src/infrastructure/store/in-memory-store'
+import { socketRoutes } from '../src/interfaces/ws/multiplayer.routes'
 import { recordingLogger } from './helpers'
 
 /**
@@ -182,13 +188,23 @@ afterEach(async () => {
 
 async function gateway(
   config: GatewayConfigInput,
-  options: { store?: GatewayStore; logger?: Logger } = {},
+  options: {
+    store?: GatewayStore
+    logger?: Logger
+    env?: Record<string, string>
+    stopRequestsTimeoutMs?: number
+  } = {},
 ): Promise<Harness> {
   const port = availablePort()
   const recorded = recordingLogger()
   const app = await createApplication(
-    loadEnv({ LOG_LEVEL: 'debug', SHUTDOWN_DRAIN_MS: '0', PORT: String(port) }),
-    { rawConfig: config, store: options.store, logger: options.logger ?? recorded.logger },
+    loadEnv({ LOG_LEVEL: 'debug', SHUTDOWN_DRAIN_MS: '0', PORT: String(port), ...options.env }),
+    {
+      rawConfig: config,
+      store: options.store,
+      logger: options.logger ?? recorded.logger,
+      stopRequestsTimeoutMs: options.stopRequestsTimeoutMs,
+    },
   )
   await app.start()
   cleanup.push(() => app.stop())
@@ -473,41 +489,77 @@ describe('MP-20: a borda WSS do Multiplayer', () => {
     expect(up.received.length).toBeLessThanOrEqual(20)
   })
 
-  test('limite de upgrades por pessoa e de sockets simultâneos; limitador fora do ar recusa (falha fechada)', async () => {
+  test('a vaga de socket simultâneo volta quando um socket fecha (isolada do limite de taxa)', async () => {
     const up = upstream()
     cleanup.push(() => up.stop())
+    // Taxa folgada: só a vaga de sockets simultâneos decide aqui.
     const gw = await gateway(
-      configFor(up.port, { limits: { upgradesPerMinutePerSubject: 3, maxSocketsPerSubject: 2 } }),
+      configFor(up.port, { limits: { upgradesPerMinutePerSubject: 30, maxSocketsPerSubject: 2 } }),
     )
     const sub = randomUUID()
     const room = randomUUID()
-    const first = ticket({ sub, room })
-    const second = ticket({ sub, room })
-    const third = ticket({ sub, room })
+    const [first, second, third, fourth] = [1, 2, 3, 4].map(() => ticket({ sub, room }))
+    if (!first || !second || !third || !fourth) throw new Error('bilhetes')
     const a = connect(gw.port, socketPath(first.claims, first.value))
     const b = connect(gw.port, socketPath(second.claims, second.value))
     expect(await a.opened).toBe(true)
     expect(await b.opened).toBe(true)
-    // Dois sockets abertos: o terceiro da mesma pessoa é recusado.
+    // Dois sockets abertos: o terceiro da mesma pessoa é recusado pela vaga.
     expect(await handshakeStatus(gw.port, socketPath(third.claims, third.value))).toBe(429)
     a.ws.close()
     await a.closed
-    // A quarta tentativa estoura a taxa de upgrades por pessoa (3 por minuto).
-    const fourth = ticket({ sub, room })
-    expect(await handshakeStatus(gw.port, socketPath(fourth.claims, fourth.value))).toBe(429)
+    await until(
+      () => gw.logs.filter((entry) => entry.message === 'gateway.socket_closed').length === 1,
+      'o túnel fechado devolveu a vaga',
+    )
+    // A vaga voltou: o quarto abre (a taxa, de 30 por minuto, está longe).
+    expect(await connect(gw.port, socketPath(fourth.claims, fourth.value)).opened).toBe(true)
+  })
 
+  test('a taxa de upgrades por pessoa vale mesmo com os sockets fechados', async () => {
+    const up = upstream()
+    cleanup.push(() => up.stop())
+    const gw = await gateway(
+      configFor(up.port, { limits: { upgradesPerMinutePerSubject: 2, maxSocketsPerSubject: 5 } }),
+    )
+    const sub = randomUUID()
+    const room = randomUUID()
+    for (let n = 0; n < 2; n++) {
+      const { claims, value } = ticket({ sub, room })
+      const client = connect(gw.port, socketPath(claims, value))
+      expect(await client.opened).toBe(true)
+      client.ws.close()
+      await client.closed
+    }
+    const third = ticket({ sub, room })
+    expect(await handshakeStatus(gw.port, socketPath(third.claims, third.value))).toBe(429)
+  })
+
+  test('limitador fora do ar ou pendurado recusa com 503 (falha fechada, com prazo)', async () => {
     const broken: GatewayStore = {
       ...createInMemoryStore(),
       async slidingWindow() {
         throw new Error('limitador fora do ar')
       },
     }
-    const up2 = upstream()
-    cleanup.push(() => up2.stop())
-    const gw2 = await gateway(configFor(up2.port), { store: broken })
+    const up = upstream()
+    cleanup.push(() => up.stop())
+    const gw = await gateway(configFor(up.port), { store: broken })
     const lone = ticket()
-    expect(await handshakeStatus(gw2.port, socketPath(lone.claims, lone.value))).toBe(503)
-    expect(up2.upgrades).toHaveLength(0)
+    expect(await handshakeStatus(gw.port, socketPath(lone.claims, lone.value))).toBe(503)
+    // Redis que trava sem lançar: o upgrade não fica pendurado.
+    const hanging: GatewayStore = {
+      ...createInMemoryStore(),
+      slidingWindow: () => new Promise(() => {}),
+    }
+    const gw2 = await gateway(configFor(up.port, { limits: { limiterTimeoutMs: 200 } }), {
+      store: hanging,
+    })
+    const started = performance.now()
+    const stuck = ticket()
+    expect(await handshakeStatus(gw2.port, socketPath(stuck.claims, stuck.value))).toBe(503)
+    expect(performance.now() - started).toBeLessThan(2_000)
+    expect(up.upgrades).toHaveLength(0)
   })
 
   test('códigos de fechamento sanitizados: o tipado passa sem motivo; o resto vira SERVICE_UNAVAILABLE', async () => {
@@ -577,6 +629,134 @@ describe('MP-20: a borda WSS do Multiplayer', () => {
     await gw.app.stop()
     expect((await client.closed).code).toBe(SOCKET_CLOSE_CODES.unavailable)
     await until(() => up.closes.length === 1, 'o processo dono fechou junto')
+  })
+
+  test('durante o dreno do desligamento, a rota do socket não aceita upgrade novo', async () => {
+    const up = upstream()
+    cleanup.push(() => up.stop())
+    const gw = await gateway(configFor(up.port), { env: { SHUTDOWN_DRAIN_MS: '800' } })
+    const stopping = gw.app.stop()
+    const { claims, value } = ticket()
+    expect(await handshakeStatus(gw.port, socketPath(claims, value))).toBe(503)
+    await stopping
+    expect(up.upgrades).toHaveLength(0)
+  })
+
+  test('upgrade esperando o limitador no desligamento não vira túnel órfão', async () => {
+    const up = upstream()
+    cleanup.push(() => up.stop())
+    const entered = Promise.withResolvers<void>()
+    const release = Promise.withResolvers<void>()
+    const base = createInMemoryStore()
+    const slow: GatewayStore = {
+      ...base,
+      async slidingWindow(key, windowMs, now) {
+        entered.resolve()
+        await release.promise
+        return base.slidingWindow(key, windowMs, now)
+      },
+    }
+    const gw = await gateway(configFor(up.port), { store: slow })
+    const { claims, value } = ticket()
+    const pending = handshakeStatus(gw.port, socketPath(claims, value))
+    await entered.promise
+    // O desligamento fecha os túneis na hora; o upgrade que ainda esperava o limitador continua.
+    const stopping = gw.app.stop()
+    release.resolve()
+    expect(await pending).toBe(503)
+    await stopping
+    expect(up.upgrades).toHaveLength(0)
+  })
+
+  test('o desligamento espera o HTTP em voo só até o teto, e registra o que ficou', async () => {
+    const hang = Bun.serve({
+      hostname: '127.0.0.1',
+      port: 0,
+      fetch: (request) =>
+        new URL(request.url).pathname === '/healthz'
+          ? new Response('ok')
+          : new Promise<Response>(() => {}),
+    })
+    cleanup.push(() => {
+      void hang.stop(true)
+    })
+    const config = configFor(hang.port ?? 0)
+    config.services.multiplayer = {
+      ...config.services.multiplayer,
+      name: 'multiplayer',
+      upstreamGroups: config.services.multiplayer?.upstreamGroups ?? {},
+      timeoutMs: 30_000,
+    }
+    config.routes = [
+      {
+        id: 'lenta',
+        methods: ['GET'],
+        pathPattern: '/lenta',
+        service: 'multiplayer',
+        auth: 'public',
+      },
+    ]
+    const gw = await gateway(config, { stopRequestsTimeoutMs: 300 })
+    const inFlight = fetch(`http://127.0.0.1:${gw.port}/lenta`).catch(() => null)
+    await Bun.sleep(100)
+    const started = performance.now()
+    await gw.app.stop()
+    expect(performance.now() - started).toBeLessThan(2_000)
+    expect(gw.logs.some((entry) => entry.message === 'gateway.stop_requests_pending')).toBe(true)
+    void inFlight
+  })
+
+  test('falha inesperada no upgrade responde 503 sem levar a query (bilhete) ao log nem ao Sentry', async () => {
+    const recorded = recordingLogger()
+    const route = socketRouteConfigSchema.parse(socketRoute())
+    const throwing: SocketTransport = {
+      activeTunnels: 0,
+      async upgrade() {
+        throw new Error('falha inesperada no transporte')
+      },
+      closeAll() {},
+    }
+    const port = availablePort()
+    const app = new Elysia()
+      .use(
+        socketRoutes({
+          env: { TRUST_PROXY: false, TRUSTED_PROXY_HOPS: 1 },
+          sockets: [route],
+          transport: throwing,
+          logger: recorded.logger,
+          getDraining: () => false,
+        }),
+      )
+      .listen(port)
+    cleanup.push(() => {
+      void app.server?.stop(true)
+    })
+    const { claims, value } = ticket()
+    expect(await handshakeStatus(port, socketPath(claims, value))).toBe(503)
+    const logged = JSON.stringify(recorded.entries)
+    expect(logged.includes('gateway.socket_failed')).toBe(true)
+    expect(logged.includes(value)).toBe(false)
+    expect(logged.includes('ticket=')).toBe(false)
+    // O evento do Sentry de um pedido do socket sai mínimo: sem URL, query nem mensagem.
+    const event = protectedGatewayEvent({
+      type: undefined,
+      event_id: 'a'.repeat(32),
+      message: 'falha',
+      request: {
+        url: `http://gw.local${socketPath(claims, value)}`,
+        query_string: `ticket=${value}`,
+      },
+      breadcrumbs: [{ message: `GET ${socketPath(claims, value)}` }],
+    })
+    expect(JSON.stringify(event).includes(value)).toBe(false)
+    expect(JSON.stringify(event).includes('ticket')).toBe(false)
+    // Evento de outra rota segue como era.
+    const other = protectedGatewayEvent({
+      type: undefined,
+      message: 'outra',
+      request: { url: 'http://gw.local/members/x' },
+    })
+    expect(other.message).toBe('outra')
   })
 })
 
