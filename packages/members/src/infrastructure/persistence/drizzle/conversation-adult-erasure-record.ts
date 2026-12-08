@@ -77,7 +77,8 @@ export async function readConversationAdultErasure(tx: Tx, conversationId: strin
     (peer.policy !== 'members-adult-namespace-v3' &&
       peer.policy !== 'members-adult-namespace-v4' &&
       peer.policy !== 'members-adult-namespace-v5' &&
-      peer.policy !== 'members-adult-namespace-v6') ||
+      peer.policy !== 'members-adult-namespace-v6' &&
+      peer.policy !== 'members-adult-namespace-v7') ||
     peer.command.namespace !== 'members' ||
     peer.command.target.accountId !== row.targetAccountId ||
     peer.command.operationId !== row.operationId ||

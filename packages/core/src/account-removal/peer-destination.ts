@@ -143,6 +143,16 @@ const MEMBERS_V6_DISPOSITIONS = {
 } as const
 
 /**
+ * Members v7 (08/12/2026): com a fonte de recados ainda em `legacy`, as conversas do próprio adulto
+ * com a professora saem direto; as de público Kids com o UUID da conta (o perfil-padrão legado da
+ * criança) ficam guardadas sem travar, como os outros ambíguos.
+ */
+const MEMBERS_V7_DISPOSITIONS = {
+  ...MEMBERS_V6_DISPOSITIONS,
+  ambiguous_legacy_teacher_threads: 'ambiguous_preserved',
+} as const
+
+/**
  * Hub v4 (decisão da direção, 07/12/2026): o conteúdo do adulto (tópicos, comentários, anexos e
  * reservas) sai ou fica no lugar sem texto e sem autor; as denúncias, os recursos e a moderação
  * ficam como registro da equipe; os registros antigos sem classificação (podem ser da criança de
@@ -183,13 +193,15 @@ export function qualifyAdultRemovalPeerDestination(input: AdultRemovalPeerReceip
           // v6 (07/12/2026): as mesmas chaves; as criações do adulto (V1 e canônicas) são
           // apagadas pelo apagamento do sujeito, e a contagem retida delas fica em zero.
           { policy: 'members-adult-namespace-v6', dispositions: MEMBERS_V6_DISPOSITIONS },
+          { policy: 'members-adult-namespace-v7', dispositions: MEMBERS_V7_DISPOSITIONS },
         ]
       : [{ policy: 'hub-adult-namespace-v4', dispositions: HUB_V4_DISPOSITIONS }]),
   ].find((policy) => policy.policy === receipt.policy)
   if (!policy) return { state: 'review_required', reason: 'unknown_policy' }
   if (
     (receipt.policy === 'members-adult-namespace-v5' ||
-      receipt.policy === 'members-adult-namespace-v6') &&
+      receipt.policy === 'members-adult-namespace-v6' ||
+      receipt.policy === 'members-adult-namespace-v7') &&
     (!receipt.privateCleanup ||
       receipt.privateCleanup.operationId !== receipt.operationId ||
       receipt.privateCleanup.accountId !== receipt.target.accountId)
