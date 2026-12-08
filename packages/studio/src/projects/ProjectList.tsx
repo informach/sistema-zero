@@ -561,14 +561,10 @@ export function ProjectList({
           ? (await import('../official-extensions/cena-viva/starter')).cenaVivaStarterIR(opts.palco)
           : null
       if (starter && creationPresentation.current.grantedBlockIds !== undefined) {
-        const [{ buildWorkspaceStateFromIR }, { unavailableJavaScriptStarterBlocks }] =
-          await Promise.all([
-            import('../blockly/workspaceState'),
-            import('../studio/starter-blocks'),
-          ])
+        const { unavailableJavaScriptStarterBlocksFromIR } = await import('./projectFromIR')
         if (
-          unavailableJavaScriptStarterBlocks(
-            buildWorkspaceStateFromIR(starter),
+          unavailableJavaScriptStarterBlocksFromIR(
+            starter,
             creationPresentation.current.grantedBlockIds,
           ).length > 0
         )

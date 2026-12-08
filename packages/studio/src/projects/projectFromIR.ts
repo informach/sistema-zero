@@ -5,6 +5,19 @@ import { assignStableIdsToIR, type SZIRV2 } from '#ir'
 import { findExtension, OFFICIAL_CATALOG } from '#official-extensions'
 import { registerBlockContracts } from '../blockly/blockContracts'
 import { createEmptyProject, type Project, type ProjectAsset } from '../core/project'
+import { unavailableJavaScriptStarterBlocks } from '../studio/starter-blocks'
+
+/**
+ * A conferência do começo usa a mesma entrada sob demanda que já materializa o projeto.
+ * Importar o serializador e o catálogo separadamente na lista cria entradas extras no bundle
+ * dos modos, mesmo quando a criança nunca abre a janela de nova criação.
+ */
+export function unavailableJavaScriptStarterBlocksFromIR(
+  ir: SZIRV2,
+  grantedBlockIds: readonly string[] | undefined,
+): readonly string[] {
+  return unavailableJavaScriptStarterBlocks(buildWorkspaceStateFromIR(ir), grantedBlockIds)
+}
 
 /**
  * Um projeto de blocos novo a partir de uma IR pronta: o caminho único da galeria de exemplos
