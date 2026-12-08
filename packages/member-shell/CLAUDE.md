@@ -1,5 +1,18 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Virada, lote V8: o V1 selado em `canonical` (08/12/2026, nada mudou aqui)
+
+- Com a fonte em `canonical`, toda escrita V1 do Members recusa com 409 `CREATION_REOPEN_REQUIRED` e
+  `details.creationSource: 'canonical_subject'` antes de qualquer outra resposta (base vencida, cota,
+  partes, a recusa do perfil de origem da escola). O BFF V1 (`routes/creations.ts`,
+  `studio-sealed-writes.ts`, `pinta-palette-writes.ts`, `pinta-causal.ts` com `source-canonical`,
+  `pinta-lesson-draft.ts` e a fachada do adulto) repassa a indicação, e a porta da V6
+  (`creationsCloudFor`, a fila causal, o Estúdio selado) passa ao transporte canônico. ⚠️ Rota V1
+  nova no BFF repassa o corpo da recusa (`details`) sem trocar o código.
+- O recado `CREATION_PROFILE_SCHOOL_ORIGIN` só aparece fora de `canonical`. A galeria de sempre do
+  perfil de origem da escola abre no Members em `canonical`, mas o player do Kids segue com a
+  galeria da aula (D3) para ele. Detalhes: `docs/implantacao/escola/README.md`, "Virada, lote V8".
+
 ## Virada, lote V6: a porta dos clientes (07/12/2026)
 
 - `lib/canonical-creations-cloud.ts`: o fio canônico de `createCreationsCloud` (`CreationsWire`), a

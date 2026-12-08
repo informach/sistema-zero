@@ -1,5 +1,29 @@
 # CLAUDE.md — @sistemazero/members
 
+## Virada, lote V8: o V1 selado e as travas da transição fora (08/12/2026, sem migration)
+
+- **Só em `canonical`.** A produção fica em `legacy` por semanas: em `legacy` e `frozen` as respostas
+  são as de antes. Detalhes, a tabela por modo e o que a produção precisa:
+  `docs/implantacao/escola/README.md`, "Virada, lote V8".
+- **V1 selado:** `refuseLegacyCreationWriteWhenCanonical` (`creation-source-control.ts`) no começo
+  de `CreationSqlStore.write` com o store antigo (escopo legado e de sujeito) e da escrita do ramo
+  legado de `withPintaSqlStore`: em `canonical`, 409 `CREATION_REOPEN_REQUIRED` com
+  `canonical_subject` antes de qualquer resposta antecipada (base vencida, cota, partes). ⚠️
+  Gravador V1 novo passa por um desses dois pontos. A leitura V1 segue (só leitura).
+- **Perfil de origem da escola:** `assertLegacyCreationProfileOrigin` não recusa em `canonical`; as
+  ferramentas livres dele no canônico usam `nativeFreeToolCreationContext` (nunca admite).
+- **Galeria de sempre em casa desse perfil:** abre em `canonical` (`LearnerGalleryDeliveryService`
+  com `creationSource`); `subjectCreationReadSelection` sem a opção trata o perfil da escola como
+  todo perfil; `assertLearningSubmissionSource` manda a galeria sem a impressão (a de sempre) à
+  conferência de todo perfil. A galeria do D3 leva sempre a impressão.
+- **Perfil da família no tablet:** já abria em `canonical` desde a revisão do C3 (prova nova).
+- **Compactação canônica:** `DrizzleCanonicalCreationTombstonesRepository`, chamada por
+  `CompactCreationTombstonesService` quando o V1 recusa com o 409 (só em `canonical`); a mesma
+  retenção e o mesmo lote, 24 h de folga depois da ativação
+  (`CANONICAL_TOMBSTONE_ACTIVATION_GRACE_MS`), nenhum objeto apagado (a fila de retirada canônica
+  confere as referências).
+- **Testes:** `tests/unit/virada-v8.test.ts` e, no banco real, `tests/db/virada-v8.test.ts`.
+
 ## Virada, lote V7a: ativação da fonte canônica (código) (08/12/2026, migrations 0307 e 0308)
 
 - **O que é.** O código da ativação (V7b é a operação, depois). Nada ativa em ambiente real.
