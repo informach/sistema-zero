@@ -20,7 +20,7 @@ function fake(replies: Record<string, { status: number; body: unknown }>) {
 const signal = () => new AbortController().signal
 
 describe('adaptador da sala online do laboratório (BFF do app)', () => {
-  test('criar manda só o projeto, com chave de idempotência nova, e devolve sala e geração', async () => {
+  test('criar manda só o projeto, com a chave do pedido (a mesma na repetição), e devolve sala e geração', async () => {
     const f = fake({
       'POST /api/multiplayer/salas': {
         status: 201,
@@ -28,15 +28,18 @@ describe('adaptador da sala online do laboratório (BFF do app)', () => {
       },
     })
     const online = createMultiplayerOnlineAdapter(f.request)
-    expect(await online.createRoom({ projectId: 'p1', signal: signal() })).toEqual({
-      roomId: ROOM,
-      generation: 1,
-    })
-    const [call] = f.calls
-    expect(JSON.parse(String(call?.init.body))).toEqual({
-      origin: { kind: 'saved-project', projectId: 'p1' },
-    })
-    expect(new Headers(call?.init.headers).get('idempotency-key')).toMatch(/^sala-[0-9a-f-]{36}$/)
+    const idempotencyKey = 'sala-a0000000-0000-4000-8000-000000000001'
+    for (let attempt = 0; attempt < 2; attempt++)
+      expect(
+        await online.createRoom({ projectId: 'p1', idempotencyKey, signal: signal() }),
+      ).toEqual({ roomId: ROOM, generation: 1 })
+    expect(f.calls).toHaveLength(2)
+    for (const call of f.calls) {
+      expect(JSON.parse(String(call.init.body))).toEqual({
+        origin: { kind: 'saved-project', projectId: 'p1' },
+      })
+      expect(new Headers(call.init.headers).get('idempotency-key')).toBe(idempotencyKey)
+    }
   })
 
   test('a recusa do BFF vira o código; resposta fora do formato não vira admissão', async () => {

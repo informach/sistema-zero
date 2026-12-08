@@ -42,15 +42,14 @@ export function createMultiplayerOnlineAdapter(
   const room = (roomId: string, action: string) => `${BASE}/${encodeURIComponent(roomId)}/${action}`
 
   return {
-    async createRoom({ projectId, signal }) {
+    async createRoom({ projectId, idempotencyKey, signal }) {
       const body = await call(
         BASE,
         {
           ...json({ origin: { kind: 'saved-project', projectId } }),
-          headers: {
-            'content-type': 'application/json',
-            'idempotency-key': `sala-${crypto.randomUUID()}`,
-          },
+          // A chave é do PEDIDO (o Estúdio repete a mesma depois de um 504): o servidor devolve a
+          // sala que já criou em vez de prender outra vaga.
+          headers: { 'content-type': 'application/json', 'idempotency-key': idempotencyKey },
         },
         signal,
       )

@@ -175,7 +175,13 @@ describe('laboratório online no editor (só a equipe): abrir, entrar, jogar e r
     const r = rig()
     const session = createOnlineLabSession(r.deps)
     await session.open()
-    expect(r.created).toEqual([{ projectId: PROJECT, signal: expect.any(AbortSignal) }])
+    expect(r.created).toEqual([
+      {
+        projectId: PROJECT,
+        idempotencyKey: expect.stringMatching(/^sala-[0-9a-f-]{36}$/),
+        signal: expect.any(AbortSignal),
+      },
+    ])
     expect(r.sessions).toHaveLength(1)
     expect(session.state).toMatchObject({ phase: 'lobby', room: { roomId: ROOM, generation: 1 } })
     await session.leave()
@@ -269,6 +275,73 @@ describe('laboratório online no editor (só a equipe): abrir, entrar, jogar e r
     await again.leave()
     expect(again.state.phase).toBe('closed')
     expect(r.sessions[1]!.closes).toBe(1)
+  })
+
+  test('duas entradas ao mesmo tempo: a abertura pendente é abortada e só uma sessão fica', async () => {
+    const pending: { signal: AbortSignal; resolve: () => void }[] = []
+    const r = rig()
+    r.deps = {
+      ...r.deps,
+      openSession: ({ signal }) =>
+        new Promise((resolve) => {
+          const fake = fakeSession()
+          r.sessions.push(fake)
+          pending.push({ signal, resolve: () => resolve(fake.session) })
+        }),
+    }
+    const session = createOnlineLabSession(r.deps)
+    const first = session.join(`${ROOM}.1`)
+    const second = session.join(`${ROOM}.1`)
+    await settle()
+    expect(pending).toHaveLength(2)
+    expect(pending[0]!.signal.aborted).toBe(true)
+    expect(pending[1]!.signal.aborted).toBe(false)
+    pending[0]!.resolve()
+    pending[1]!.resolve()
+    await Promise.all([first, second])
+    // A sessão que chegou depois de abortada fecha; a da segunda entrada é a que vale.
+    expect(r.sessions[0]!.closes).toBe(1)
+    expect(r.sessions[1]!.closes).toBe(0)
+    expect(session.state.phase).toBe('lobby')
+    await session.leave()
+    expect(r.sessions[1]!.closes).toBe(1)
+  })
+
+  test('a criação que falhou repete com a MESMA chave; sala recebida ou outro projeto, chave nova', async () => {
+    const keys: string[] = []
+    let failures = 2
+    const r = rig()
+    r.deps = {
+      ...r.deps,
+      online: {
+        ...r.deps.online,
+        async createRoom(input) {
+          keys.push(input.idempotencyKey)
+          if (failures-- > 0) throw new OnlineRoomRefusal('HTTP_504')
+          return { roomId: ROOM, generation: 1 }
+        },
+      },
+    }
+    const session = createOnlineLabSession(r.deps)
+    await session.open()
+    await session.open()
+    await session.open()
+    expect(session.state.phase).toBe('lobby')
+    expect(keys).toHaveLength(3)
+    expect(new Set(keys).size).toBe(1)
+    expect(keys[0]).toMatch(/^sala-[0-9a-f-]{36}$/)
+    await session.leave()
+    // Depois de uma sala recebida, abrir de novo é outro pedido.
+    await session.open()
+    expect(keys[3]).not.toBe(keys[0])
+    await session.leave()
+    // Outro projeto também.
+    failures = 1
+    await session.open()
+    r.setProject({ id: 'outro' })
+    await session.open()
+    expect(keys[5]).not.toBe(keys[4])
+    await session.leave()
   })
 
   test('código inválido não abre nada', async () => {

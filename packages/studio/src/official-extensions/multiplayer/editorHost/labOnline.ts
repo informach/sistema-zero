@@ -121,6 +121,12 @@ export function createOnlineLabSession(deps: OnlineLabDeps): OnlineLabSession {
     leaving: boolean
   } | null = null
   let opening: AbortController | null = null
+  /**
+   * O pedido de criação que ainda não trouxe sala: repetir o mesmo pedido (a resposta perdida num
+   * 504, outro clique) leva a mesma chave e o servidor devolve a sala que já criou. Sala recebida
+   * ou outro projeto, pedido novo.
+   */
+  let pendingCreate: { projectId: string; idempotencyKey: string } | null = null
 
   function set(next: Partial<OnlineLabState>) {
     state = { ...state, ...next }
@@ -195,6 +201,9 @@ export function createOnlineLabSession(deps: OnlineLabDeps): OnlineLabSession {
   }
 
   async function enter(room: { roomId: string; generation: number }) {
+    // Outra entrada ainda abrindo perde a vez: a sessão dela, se chegar, fecha sem virar a atual.
+    opening?.abort()
+    opening = null
     if (current) await teardown('closed', null)
     const lifetime = new AbortController()
     opening = lifetime
@@ -263,9 +272,17 @@ export function createOnlineLabSession(deps: OnlineLabDeps): OnlineLabSession {
       opening?.abort()
       opening = controller
       set({ phase: 'opening', problem: null })
+      if (pendingCreate?.projectId !== project.id)
+        pendingCreate = { projectId: project.id, idempotencyKey: `sala-${crypto.randomUUID()}` }
+      const request = pendingCreate
       let room: { roomId: string; generation: number }
       try {
-        room = await deps.online.createRoom({ projectId: project.id, signal: controller.signal })
+        room = await deps.online.createRoom({
+          projectId: request.projectId,
+          idempotencyKey: request.idempotencyKey,
+          signal: controller.signal,
+        })
+        if (pendingCreate === request) pendingCreate = null
       } catch (error) {
         if (controller.signal.aborted) return
         set({ phase: 'failed', room: null, problem: { code: codeOf(error) } })

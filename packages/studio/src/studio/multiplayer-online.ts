@@ -11,6 +11,11 @@ export interface StudioMultiplayerOnline {
   /** Cria a sala do projeto salvo (a cópia guardada na conta de quem pede). */
   createRoom(input: {
     readonly projectId: string
+    /**
+     * A mesma a cada repetição do MESMO pedido (a resposta que se perdeu num 504, por exemplo):
+     * o servidor devolve a sala já criada em vez de prender outra vaga.
+     */
+    readonly idempotencyKey: string
     readonly signal: AbortSignal
   }): Promise<{ roomId: string; generation: number }>
   /** Uma admissão nova (lugar, bilhete e o endereço público do socket). */
