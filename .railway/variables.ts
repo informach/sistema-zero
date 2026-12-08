@@ -640,6 +640,9 @@ const extra: Record<string, Record<string, string[]>> = {
       'AI_HMAC_SECRET',
       'AI_INTERNAL_TOKEN',
       'AI_URL',
+      // Borda do Multiplayer (lote 6.3, MP-20): `MULTIPLAYER_URL`, `MULTIPLAYER_INTERNAL_TOKEN` e
+      // `MULTIPLAYER_SOCKET_ORIGINS` entram pelo portão do serviço (`staging-gates.mjs`), só com
+      // `RAILWAY_MULTIPLAYER_SERVICE_ID` preenchida. Sem elas, a borda não tem rota nem socket.
     ],
     fiscal: [],
     marketing: [],
