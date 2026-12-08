@@ -35,7 +35,7 @@ await runFamiliaComponentBrowser(
     await page.getByText('Tablets da escola', { exact: true }).waitFor()
     await page.getByText('Da escola', { exact: true }).waitFor()
     await page.getByText('Desligada pela escola', { exact: true }).waitFor()
-    await page.getByText(/No ano de Theo, a regra da escola deixa a conversa/).waitFor()
+    await page.getByText(/Na faixa de Theo, a regra da escola deixa a conversa/).waitFor()
     await page
       .getByText('Você pode desligar mais coisas, nunca ligar o que a escola desligou.')
       .waitFor()

@@ -2,7 +2,6 @@ import 'server-only'
 import { PintaAccountSession } from '@sistemazero/member-shell/components/creator/pinta-account-session'
 import { LessonContentPreview } from '@sistemazero/member-shell/components/lesson-content-preview'
 import { movedCourseFromBody } from '@sistemazero/member-shell/lib/course-view'
-import { creatorCourseLockFromBody } from '@sistemazero/member-shell/lib/creator-journey-presentation'
 import { getEnv } from '@sistemazero/member-shell/lib/env'
 import { classicShellUrlForHost } from '@sistemazero/member-shell/lib/studio-classic-shell-host'
 import type { LessonOutlineView, StudyCourseDetailView } from '@sistemazero/member-shell/lib/types'
@@ -23,7 +22,7 @@ import { isCourseSlug, isLessonId, readCourse, readLesson } from './course-reads
 import { requireEscolaSection } from './escola'
 
 /**
- * A4: as páginas do curso e da aula no Escola, as mesmas nas duas áreas (`/jornada/cursos/...` e
+ * A4: as páginas do curso e da aula no Escola, as mesmas nas duas áreas (`/trilhas/cursos/...` e
  * `/formacao/cursos/...`). Os `page.tsx` só chamam estas funções com a área. O portão é o de toda
  * página (sessão estrita do Escola, vínculo de equipe, área da função); quem decide o acesso ao
  * curso é o Members (o app atestado, o vínculo e a licença do professor). Molde: as páginas
@@ -39,23 +38,13 @@ export async function escolaCoursePage(section: CourseSection, slug: string) {
   if (!access) return null
   const read = await readCourse(slug)
   if (read.status === 404) notFound()
-  // Jornada única (J7): a cópia antiga `-adulto` mudou para o curso da Jornada.
+  // Jornada única (J7): a cópia antiga `-adulto` mudou para o curso canônico.
   const moved = read.status === 409 ? movedCourseFromBody(read.raw) : null
   if (moved) redirect(escolaCourseHref(section, moved.courseSlug))
   if (read.status === 403) return <CursoView data={{ section, state: 'forbidden' }} />
-  if (read.status === 423) {
-    // Revisão da A4: no Escola só a Jornada trava o curso inteiro (a trilha não tem trava de posto).
-    if (section !== 'jornada') redirect(escolaCourseHref('jornada', slug))
-    const lock = creatorCourseLockFromBody(read.raw, 'adult')
-    return (
-      <CursoView
-        data={{ section, state: 'locked', lock: { title: lock.title, message: lock.message } }}
-      />
-    )
-  }
   if (read.status !== 200 || !read.body || !isStudy(read.body))
     return <CursoView data={{ section, state: 'error' }} />
-  // Revisão da A4: o curso mora na área do tipo dele (a Jornada ou a Formação).
+  // Revisão da A4: o curso mora na área do tipo dele (as Trilhas ou a Formação).
   const owner = courseSectionOf(read.body)
   if (owner === null) notFound()
   if (owner && owner !== section) redirect(escolaCourseHref(owner, slug))
@@ -70,7 +59,7 @@ export async function escolaLessonPage(section: CourseSection, slug: string, les
   const courseHref = escolaCourseHref(section, slug)
   const [courseRead, lessonRead] = await Promise.all([readCourse(slug), readLesson(slug, lessonId)])
   if (courseRead.status === 404) notFound()
-  // Jornada única (J7): a cópia antiga mudou para o curso da Jornada (a aula pelo mapa da prova).
+  // Jornada única (J7): a cópia antiga mudou para o curso canônico (a aula pelo mapa da prova).
   const moved =
     (lessonRead.status === 409 ? movedCourseFromBody(lessonRead.raw) : null) ??
     (courseRead.status === 409 ? movedCourseFromBody(courseRead.raw) : null)
@@ -85,25 +74,11 @@ export async function escolaLessonPage(section: CourseSection, slug: string, les
       <LessonNotice
         kicker={sectionKicker(section)}
         title="Esta aula não abre para a sua conta agora"
-        message="A Jornada do professor e as trilhas da formação abrem para a equipe da escola enquanto o contrato estiver em vigor. Se a sua escola tem contrato, fale com a gestão."
+        message="Os cursos das trilhas e da formação abrem para a equipe da escola enquanto o contrato estiver em vigor. Se a sua escola tem contrato, fale com a gestão."
         href={back.href}
         cta={back.label}
       />
     )
-  if (courseRead.status === 423) {
-    // Revisão da A4: no Escola só a Jornada trava o curso inteiro (a trilha não tem trava de posto).
-    if (section !== 'jornada') redirect(escolaLessonHref('jornada', slug, lessonId))
-    const lock = creatorCourseLockFromBody(courseRead.raw, 'adult')
-    return (
-      <LessonNotice
-        kicker={sectionKicker(section)}
-        title={lock.title}
-        message={lock.message}
-        href={back.href}
-        cta={back.label}
-      />
-    )
-  }
   if (courseRead.status !== 200 || !courseRead.body)
     return (
       <LessonNotice
@@ -116,7 +91,7 @@ export async function escolaLessonPage(section: CourseSection, slug: string, les
       />
     )
   const course = courseRead.body
-  // Revisão da A4: a aula mora na área do tipo do curso (a Jornada ou a Formação).
+  // Revisão da A4: a aula mora na área do tipo do curso (as Trilhas ou a Formação).
   const owner = isStudy(course) ? courseSectionOf(course) : undefined
   if (owner === null) notFound()
   if (owner && owner !== section) redirect(escolaLessonHref(owner, slug, lessonId))

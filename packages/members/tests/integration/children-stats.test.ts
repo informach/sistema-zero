@@ -1,6 +1,5 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import type { ParentJourneyView } from '@sistemazero/core/journey'
 import { buildApp, grantAllKidsCourses, grantLifetime, seedSampleCourse } from '../helpers'
 
 const TOKEN = 'internal-token-16-chars!!'
@@ -15,7 +14,6 @@ type ChildStats = {
   projectsCount: number
   submissionsCount: number
   rankingPosition: number | null
-  career?: ParentJourneyView
 }
 
 // A CONTA vem do header confiável `x-auth-user-id` (o gateway o injeta após o JWT) —
@@ -35,7 +33,7 @@ const now = new Date('2026-06-18T12:00:00.000Z')
 
 // Serviço V1 do cron. A autorização HTTP atual tem provas em guardian-children-stats.test.
 describe('projeção V1 periódica (serviço, sem autorização HTTP)', () => {
-  test('shared ownership keeps journey, tools and pending publications separate between siblings', async () => {
+  test('irmãos da mesma conta voltam separados, sem o posto da Jornada', async () => {
     const ctx = buildApp({ internalToken: TOKEN })
     const account = randomUUID()
     const first = randomUUID()
@@ -48,7 +46,6 @@ describe('projeção V1 periódica (serviço, sem autorização HTTP)', () => {
       false,
       'primeiros-passos',
       '2d',
-      1,
     )
     grantAllKidsCourses(ctx.entitlements, { userId: account })
     grantLifetime(ctx.entitlements, { userId: account, courseRef: 'estudio-completo' })
@@ -79,31 +76,13 @@ describe('projeção V1 periódica (serviço, sem autorização HTTP)', () => {
         audience: 'kids',
       }),
     })
-    expect(await response.json()).toMatchObject({
-      children: expect.arrayContaining([
-        expect.objectContaining({
-          profileId: first,
-          career: expect.objectContaining({
-            level: 'coder',
-            pendingPublications: [],
-            tools: expect.arrayContaining([
-              expect.objectContaining({ id: 'estudio-completo', state: 'available' }),
-              expect.objectContaining({ id: 'molda', state: 'not-included' }),
-            ]),
-          }),
-        }),
-        expect.objectContaining({
-          profileId: second,
-          career: expect.objectContaining({
-            level: 'noob',
-            pendingPublications: [{ courseSlug: foundation.slug, title: 'Curso Demo' }],
-            tools: expect.arrayContaining([
-              expect.objectContaining({ id: 'estudio-completo', state: 'career-locked' }),
-            ]),
-          }),
-        }),
-      ]),
-    })
+    const body = (await response.json()) as { children: ChildStats[] }
+    // Lote FK: sem o posto nem as ferramentas pela Jornada; cada irmão com o próprio progresso.
+    expect(body.children.map((child) => child.profileId).sort()).toEqual([first, second].sort())
+    for (const child of body.children) {
+      expect(child).not.toHaveProperty('career')
+      expect(child.xp).toBe(10)
+    }
   })
   test('resume cada filho da CONTA; perfil de outra conta NÃO vaza', async () => {
     const ctx = buildApp({ internalToken: TOKEN })

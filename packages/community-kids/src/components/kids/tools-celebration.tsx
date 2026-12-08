@@ -17,10 +17,8 @@ import { KidsMascotAnimated } from './mascot-animated'
  * Comemoração de FERRAMENTA NOVA — a criança tornou um curso elegível (concluiu um bônus ou
  * concluiu e publicou um curso com posição), e os blocos ensinados entraram no Estúdio para sempre.
  *
- * É o caso COMUM (7 de cada 8 cursos de um degrau); quando o curso também faz subir de
- * nível, este overlay não aparece: o ganho entra DENTRO da `LevelUpCelebration`, para a
- * criança nunca encarar três festas em fila (decisão da usuária). Quem decide é o
- * `CelebrationWatcher`.
+ * Quem decide é o `CelebrationWatcher`, que mostra uma festa por vez: as das trilhas (faixa
+ * nova, trilha completa, desafio) vêm antes, e esta depois.
  *
  * ⚠️ Confete SEM som, de propósito: esta festa pode acontecer a cada curso. Nos cursos com
  * vitrine, ela vem logo depois da `MuralCelebration`, que já tocou o som; nos bônus sem projeto,

@@ -1,5 +1,62 @@
 # CLAUDE.md — @sistemazero/familia
 
+## O padrão do ranking pela idade (07/12/2026)
+
+- Aba Limites: o `rankingDefault` que o members devolve com as chaves é pela faixa da IDADE (a turma
+  da escola não liga o ranking); o texto diz "desligada até os 6 anos e ligada a partir dos 7".
+  O recado do Zappy (`zappyArrives`) usa o `zappyInTools` que vem com as chaves (o Zappy está hoje
+  nas ferramentas, pela régua da idade; `null` = a tela não afirma nada), e nunca a faixa da tela,
+  que pode ser a da turma. O `ChildLimits` não recebe mais a faixa.
+
+
+## O curso sem a Jornada (07/12/2026, trilhas por faixa, lote FC1)
+
+- O próximo curso do Início segue as trilhas do adulto: `nextTrackCourse(view, courses)` em
+  `lib/learn-shelves.ts` (trilhas Realizador e livres, na ordem; o primeiro curso não feito que a
+  pessoa tem; sem isso, o primeiro em andamento, senão o primeiro a começar). A página lê
+  `shell.members.bandTracksReadonly()` em melhor esforço.
+- A publicação pendente na comemoração da aula usa a régua única (concluído, sem publicação e com
+  `showcaseLessonId`); no adulto o detalhe não traz marcos, então não aparece.
+
+## As Maestrias saíram do BFF (07/12/2026, trilhas por faixa, lote FK)
+
+Saíram as rotas `app/api/members/journey/masteries/**`; os redirecionamentos de `/maestrias`
+(`lib/familia-routes.ts`) continuam.
+
+## Trilhas por faixa nas telas (07/12/2026, lote U2)
+
+As seções mais abaixo sobre a Jornada do Criador e o menu "Criar jogos" são histórico. Hoje:
+
+- **Menu:** "Criar" no lugar de "Criar jogos": `/criar` é a página das ferramentas e das criações;
+  o Mural foi para a Comunidade (`/comunidade/mural`). Endereços em `lib/familia-routes.ts`.
+- **Aprender:** as trilhas Realizador do adulto, os guias das faixas dos filhos
+  (`components/familia/learn/children-band-cards.tsx`) e a página da trilha
+  (`learn/band-track-page.tsx`, endereço em `lib/familia-routes.ts`, `trilhaHref`). Sugerir
+  atividade filtra pela faixa no servidor (`learn/libraries/libraries-client.tsx`, `band` e
+  `bandMode` na consulta; as livres entram em "Da faixa").
+- **Minha família:** a faixa e as trilhas do filho vêm do resumo dos pais na versão 2
+  (`tracks: read | unavailable`, em melhor esforço; `guarded-child-progress.tsx`). A faixa
+  desconhecida (`stale`) não diz que falta a data de nascimento. A aba Limites traz o ranking pelo
+  padrão da faixa, as falas gravadas e o recado do Zappy (`child-limits.tsx`). A aba Perfil explica
+  a faixa (`child-band-explainer.tsx`).
+- **Nomes das faixas:** do catálogo da autoria, pelo `components/familia/band-names-provider.tsx`
+  (`bandNamesFrom` de `@sistemazero/core/band-authoring`), com os padrões do core sem o catálogo.
+- **Seu progresso:** o do adulto com as trilhas. A Jornada adulta (etapas, Maestrias, linha de
+  etapas) saiu; os endereços dela (`/cursos/etapa/:level`, `/maestrias`) vão para Aprender pelo
+  `FAMILIA_REDIRECTS` (308).
+- Divergências registradas no README da frente (`docs/implantacao/trilhas-faixas/README.md`, U2).
+
+
+## As ferramentas pela faixa Realizador (07/12/2026, trilhas por faixa, lote T8b)
+
+- `server/creative-tools.ts` lê o `tools` do `/gamification/me` (`learnerTools`) e monta o nível do
+  Estúdio com `studioTierFromTools`; o estado devolve `tools` no lugar da `journey`.
+- `lib/tool-lock.ts`: os motivos do cadeado são `plan` (sem a licença; `earned` quando a ferramenta
+  já faz parte da faixa), `band` (a faixa Realizador não a libera: só com a política editada pela
+  equipe) e `no-blocks` (o Estúdio sem bloco conquistado nos cursos). Saíram as etapas da jornada no
+  cadeado (`toolStageTitle`, `currentStageHref`).
+- Molda, Molda Cenários, Pinta (com `pintaAllowToolsFromTools`), Pensa, Estúdio, conta e Arquipélago
+  leem `state.tools`. As telas da Jornada adulta saíram no U2 (seção acima).
 
 ## Virada, lote V6: a porta dos clientes (07/12/2026)
 
@@ -516,7 +573,8 @@ Tela de referência: `docs/propostas/sistema-zero-familia-2026-12-03/telas/apren
   salvo que o catálogo não mostra mais fica de fora), uma prateleira por trilha ("Ver trilha" →
   `/aprender/trilhas/<eixo>`) e "Todos os cursos" com os cartões deitados de sempre. Aba de trilha:
   uma prateleira por nível. ⚠️ Nada de duração ou professor: o catálogo ainda não tem. Não inventar.
-- **Trilhas editoriais (Etapa 3, 05/12/2026)**: a página lê também `listPublishedTracksReadonly()`
+- **Trilhas editoriais (Etapa 3, 05/12/2026; histórico: a vitrine saiu no lote FE de 07/12, as
+  trilhas vêm de `bandTracksReadonly`)**: a página lia também `listPublishedTracksReadonly()`
   (member-shell, `GET /members/tracks?audience=adult`, corpo conferido com
   `publishedTrackListSchema` de `@sistemazero/core/editorial`; falha = `null` = as prateleiras
   editoriais somem e o resto segue). `editorialShelves` (`lib/learn-shelves.ts`) casa cada curso da

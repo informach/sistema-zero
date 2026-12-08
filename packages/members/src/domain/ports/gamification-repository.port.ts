@@ -1,3 +1,4 @@
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
 import type { CourseAudience } from '../course/course'
 import type { QualifyingByTier } from '../gamification/levels'
@@ -76,6 +77,17 @@ export type XpSourceType =
   // Objetivo EXTRA da parte cumprido pela primeira vez (18/10/2026): XP puro, sem moeda;
   // sourceId = uuid determinístico de aula + parte + objetivo.
   | 'objective_extra'
+  // Trilhas por faixa (G2, 07/12/2026), todas com XP real e moedas no teto diário:
+  // `activity_complete` = atividade da biblioteca concluída (sourceId = atividade; vale como uma
+  // aula); `track_complete` = trilha completa (sourceId = trilha; a da faixa atual, de faixas
+  // anteriores ou livre); `challenge_bonus` = o item feito como desafio (sourceId = o curso ou a
+  // atividade) rende de novo o XP e as moedas que rendeu. Detectados no próprio award.
+  | 'activity_complete'
+  | 'track_complete'
+  | 'challenge_bonus'
+  // O complemento do desafio: o conteúdo do curso feito como desafio pago DEPOIS da conclusão (o
+  // baú da última unidade, um quiz ou projeto aprovado depois) conta de novo; sourceId = a fonte.
+  | 'challenge_extra'
 
 export interface XpEventInput {
   sourceType: XpSourceType
@@ -241,6 +253,16 @@ export interface ListGamificationRankingInput {
   userIds?: string[]
   /** Solicita a própria linha fora da paginação, sem inseri-la artificialmente. */
   viewerUserId?: string
+  /**
+   * Trilhas por faixa (G1): o XP do período (o ranking do mês), somado no ledger, no lugar do XP
+   * total do perfil. Ausente = o XP total (a lista do admin).
+   */
+  period?: { from: Date; to: Date }
+  /**
+   * Trilhas por faixa (G1): só os perfis Kids desta faixa no retrato guardado (`null` = sem faixa
+   * conhecida). Ausente = todos (o adulto e a lista do admin).
+   */
+  band?: AgeBand | null
 }
 
 /**
@@ -357,16 +379,6 @@ export interface GamificationRepository {
    */
   getStudioUnlockRevision(userId: string, audience: CourseAudience): Promise<string>
   /**
-   * Versão em LOTE do `listQualifyingJourneySlots` — slots qualificados por
-   * degrau de VÁRIOS perfis numa query só (para o BFF derivar o nível/aura de
-   * cada autor do fórum kids sem N+1). Mapa id→qualificados; perfil sem marco algum
-   * some do mapa (o serviço trata como zero → nível Faísca/noob).
-   */
-  listQualifyingJourneySlotsForProfiles(
-    profileIds: string[],
-    audience: CourseAudience,
-  ): Promise<Map<string, QualifyingByTier>>
-  /**
    * Colocação do PERFIL no ranking de XP da VITRINE. Coorte (estilo Netflix) =
    * PERFIS (linhas de `gamification_profiles`, `privileged=false`) cuja CONTA
    * (`account_id`) tem ≥1 matrícula em curso da audiência. O `userId` é o perfil
@@ -386,10 +398,9 @@ export interface GamificationRepository {
    */
   listRanking(input: ListGamificationRankingInput): Promise<GamificationRankingPage>
   /**
-   * Colocação no ranking da vitrine para VÁRIOS perfis da MESMA conta numa só passada
-   * (área dos pais). A coorte/total da audiência é idêntica p/ todos os irmãos — só a
-   * posição varia por XP do perfil; resolver a coorte UMA vez evita o fan-out de N
-   * transações `getRanking`. Map vazio = conta sem matrícula na audiência (sem acesso).
+   * Colocação no ranking para VÁRIOS perfis da MESMA conta (área dos pais): a posição do mês
+   * na faixa de cada perfil (G1), uma leitura por faixa, não por perfil. Map vazio = conta
+   * sem matrícula na audiência (sem acesso); sem posição = fora do ranking ou sem XP no mês.
    * Competition ranking (mesma regra do `getRanking`).
    */
   rankProfiles(
@@ -432,7 +443,7 @@ export interface GamificationRepository {
   countEventsInPeriod(
     userId: string,
     audience: CourseAudience,
-    sourceTypes: MissionGoalType[],
+    sourceTypes: XpSourceType[],
     from: Date,
     to: Date,
   ): Promise<number>
@@ -468,6 +479,16 @@ export interface GamificationRepository {
     audience: CourseAudience,
     weekKey: string,
   ): Promise<LeagueMembershipRecord | null>
+  /**
+   * Trilhas por faixa (G1): a divisão (tier) da liga desta semana de vários perfis (a cor em volta do
+   * avatar). Quem ainda não entrou na liga da semana, ou está fora do ranking (a chave dos pais ou
+   * o padrão da faixa), fica fora do mapa: o avatar sem cor.
+   */
+  leagueTiersOf(
+    userIds: readonly string[],
+    audience: CourseAudience,
+    weekKey: string,
+  ): Promise<Map<string, string>>
   /** Membership MAIS RECENTE do perfil ANTES de `beforeWeekKey` (p/ resolver o tier). */
   getMostRecentLeagueMembership(
     userId: string,
@@ -482,6 +503,8 @@ export interface GamificationRepository {
     weekKey: string,
     tier: string,
     now: Date,
+    /** Trilhas por faixa (G1): a faixa de quem entra na liga da semana (a coorte é por faixa). */
+    band?: AgeBand | null,
   ): Promise<void>
   /**
    * userIds da coorte (audiência, semana, tier), filtrando matrícula ativa da conta. A chave dos
@@ -492,6 +515,8 @@ export interface GamificationRepository {
     weekKey: string,
     tier: string,
     now: Date,
+    /** Trilhas por faixa (G1): só a coorte desta faixa (`null` = as semanas de antes das faixas). */
+    band?: AgeBand | null,
   ): Promise<string[]>
   /** Soma de XP por perfil na janela `[from, to)` (XP da semana, do ledger). */
   sumWeeklyXp(
@@ -519,6 +544,8 @@ export interface GamificationRepository {
 export interface LeagueMembershipRecord {
   weekKey: string
   tier: string
+  /** Trilhas por faixa (G1): a faixa da coorte; nula nas semanas de antes das faixas. */
+  band: AgeBand | null
 }
 
 export interface ClaimMissionInput {

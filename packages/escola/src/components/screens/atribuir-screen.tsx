@@ -36,12 +36,12 @@ export function AtribuirView({ data }: { data: AtribuirData }) {
           }
           text={
             data.library
-              ? 'Turma sem biblioteca atribui só as aulas da Jornada. Escolha uma aula na Jornada.'
+              ? 'Turma sem biblioteca atribui só as aulas dos cursos. Escolha uma aula nas Trilhas.'
               : 'A gestão ou a coordenação da escola escolhe quem dá aula em cada turma.'
           }
           action={
-            <a className="escola-btn" href="/jornada">
-              Ir para a Jornada
+            <a className="escola-btn" href="/trilhas">
+              Ir para as Trilhas
             </a>
           }
         />
@@ -54,13 +54,13 @@ export function AtribuirView({ data }: { data: AtribuirData }) {
           }
           text={
             data.state === 'sem-conteudo'
-              ? 'Ela pode ter saído do ar. Escolha outra na Jornada ou na Biblioteca Escolar.'
-              : 'Escolha uma aula na Jornada ou uma atividade da Biblioteca Escolar e toque em Atribuir.'
+              ? 'Ela pode ter saído do ar. Escolha outra nas Trilhas ou na Biblioteca Escolar.'
+              : 'Escolha uma aula nas Trilhas ou uma atividade da Biblioteca Escolar e toque em Atribuir.'
           }
           action={
             <div className="escola-wrap">
-              <a className="escola-btn" href="/jornada">
-                Escolher na Jornada
+              <a className="escola-btn" href="/trilhas">
+                Escolher nas Trilhas
               </a>
               <a className="escola-btn2" href="/atividades">
                 Escolher na biblioteca

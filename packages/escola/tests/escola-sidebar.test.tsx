@@ -27,7 +27,7 @@ describe('menu lateral do Escola', () => {
       { name: 'Alunos e famílias', href: '/alunos' },
       { name: 'Atividades', href: '/atividades' },
       { name: 'Oficinas', href: '/oficinas' },
-      { name: 'Jornada', href: '/jornada' },
+      { name: 'Trilhas', href: '/trilhas' },
       { name: 'Formação', href: '/formacao' },
       { name: 'Equipe', href: '/equipe' },
       { name: 'Tablets e crachás', href: '/tablets' },
@@ -58,7 +58,7 @@ describe('menu lateral do Escola', () => {
     )
   })
 
-  test('o professor vê só Turmas, Atividades, Oficinas, Jornada e Formação, sem o grupo UNIDADE', () => {
+  test('o professor vê só Turmas, Atividades, Oficinas, Trilhas e Formação, sem o grupo UNIDADE', () => {
     const { container } = render(
       <EscolaSidebarView
         staffRole="professor"
@@ -71,7 +71,7 @@ describe('menu lateral do Escola', () => {
       { name: 'Turmas', href: '/turmas' },
       { name: 'Atividades', href: '/atividades' },
       { name: 'Oficinas', href: '/oficinas' },
-      { name: 'Jornada', href: '/jornada' },
+      { name: 'Trilhas', href: '/trilhas' },
       { name: 'Formação', href: '/formacao' },
     ])
     expect(screen.queryByRole('list', { name: 'Unidade' }) === null).toBe(true)

@@ -699,3 +699,36 @@ describe('C4: o mural da escola pela borda (o hub e o Members)', () => {
     ).toBe(502)
   })
 })
+
+describe('Trilhas por faixa (G1b): o ranking da turma no Members', () => {
+  const ANA = '66666666-6666-4666-8666-666666666661'
+  const BIA = '66666666-6666-4666-8666-666666666662'
+
+  test('é um POST assinado como institutions, só com os perfis, no caminho interno exato', async () => {
+    const { client, pedidos } = cliente(async () =>
+      Response.json({ monthKey: 'm:2027-03', entries: [] }),
+    )
+    const result = await client.classRanking({ profileIds: [ANA, BIA] })
+    expect(result).toEqual({ status: 200, body: { monthKey: 'm:2027-03', entries: [] } })
+    expect(new URL(pedidos[0]?.url ?? '').pathname).toBe('/members/internal/class-ranking')
+    expect(JSON.parse(pedidos[0]?.body ?? '{}')).toEqual({ profileIds: [ANA, BIA] })
+    expect(pedidos[0]?.headers['x-consumer-id']).toBe('institutions')
+    expect(pedidos[0] ? assinaturaValida(pedidos[0]) : false).toBe(true)
+    // No tablet vai quem vê.
+    await client.classRanking({ profileIds: [ANA, BIA], viewerProfileId: BIA })
+    expect(JSON.parse(pedidos[1]?.body ?? '{}')).toEqual({
+      profileIds: [ANA, BIA],
+      viewerProfileId: BIA,
+    })
+  })
+
+  test('a rede fora vira 502 e o cliente nulo responde 502', async () => {
+    const { client } = cliente(async () => {
+      throw new TypeError('rede fora')
+    })
+    expect((await client.classRanking({ profileIds: [ANA] })).status).toBe(502)
+    expect((await createNullInstitutionsGateway().classRanking({ profileIds: [ANA] })).status).toBe(
+      502,
+    )
+  })
+})

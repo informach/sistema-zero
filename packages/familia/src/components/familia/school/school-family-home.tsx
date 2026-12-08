@@ -49,7 +49,7 @@ export function SchoolFamilySection({ items }: { items: readonly SchoolFamilyChi
           </h2>
           <ul className="m-0 flex list-none flex-col gap-2.5 p-0 text-sm">
             {[
-              'As aulas da Jornada e as atividades que a professora passar',
+              'As aulas dos cursos e as atividades que a professora passar',
               'No tablet da escola, com o crachá',
               'Aqui no Família: as atividades da escola e os recados da professora',
             ].map((line) => (

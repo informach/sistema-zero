@@ -1,6 +1,6 @@
 import { z } from 'zod'
+import { AgeBandSchema, LearnerAgeBandViewSchema } from '../age-bands'
 import { IdentityUuidSchema } from '../identity'
-import { CreatorJourneyViewSchema, JOURNEY_LEVEL_SLUGS } from '../journey'
 import { SKILL_IDS } from '../skills'
 
 const Count = z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER)
@@ -15,15 +15,42 @@ const Skills = z
 /** Local read_progress projection. Absence/limits are explicit; no source IDs, account or authority. */
 export const ParentDashboardSchema = z
   .strictObject({
-    schemaVersion: z.literal(1),
+    // Trilhas por faixa (U2): a faixa e as trilhas da criança no lugar da Jornada (versão 2).
+    schemaVersion: z.literal(2),
     profileId: IdentityUuidSchema,
-    journey: z.strictObject({
-      policyVersion: Count.positive(),
-      mode: z.enum(['active', 'paused']),
-      level: z.enum(JOURNEY_LEVEL_SLUGS),
-      nextLevel: z.enum(JOURNEY_LEVEL_SLUGS).nullable(),
-      curriculum: CreatorJourneyViewSchema.nullable(),
-    }),
+    /**
+     * A faixa efetiva da criança (a da idade, a da turma ou o piso depois da turma). Sem faixa:
+     * `stale: false` = falta a data de nascimento; `stale: true` = não deu para ler agora.
+     */
+    band: LearnerAgeBandViewSchema,
+    /**
+     * As trilhas da faixa dela, lidas em melhor esforço: `unavailable` = não deu para ler a tempo
+     * (as fontes da faixa ou as trilhas), e o resto do resumo vale do mesmo jeito.
+     */
+    tracks: z.discriminatedUnion('state', [
+      z.strictObject({
+        state: z.literal('read'),
+        /** Quantos itens feitos e o próximo, na ordem da autoria. */
+        items: z
+          .array(
+            z.strictObject({
+              id: IdentityUuidSchema,
+              name: z.string(),
+              areaSlug: z.string().nullable(),
+              ageBand: AgeBandSchema.nullable(),
+              done: Count,
+              total: Count,
+              /** O título do próximo item a fazer; `null` com a trilha completa. */
+              next: z.string().nullable(),
+            }),
+          )
+          .max(50)
+          .readonly(),
+        /** A trilha desafio (os itens da faixa seguinte); `null` sem desafio. */
+        challenges: z.strictObject({ band: AgeBandSchema, done: Count, total: Count }).nullable(),
+      }),
+      z.strictObject({ state: z.literal('unavailable') }),
+    ]),
     gamification: z.discriminatedUnion('state', [
       z.strictObject({
         state: z.literal('recorded'),
@@ -79,17 +106,15 @@ export const ParentDashboardSchema = z
     limits: z.strictObject({ skills: z.boolean(), topics: z.boolean() }),
   })
   .superRefine((view, ctx) => {
-    const curriculum = view.journey.curriculum
     if (
-      curriculum &&
-      (curriculum.level !== view.journey.level ||
-        curriculum.nextLevel !== view.journey.nextLevel ||
-        curriculum.paused !== (view.journey.mode === 'paused'))
+      view.tracks.state === 'read' &&
+      (view.tracks.items.some((track) => track.done > track.total) ||
+        (view.tracks.challenges && view.tracks.challenges.done > view.tracks.challenges.total))
     )
       ctx.addIssue({
         code: 'custom',
-        path: ['journey'],
-        message: 'O resumo não corresponde ao currículo projetado.',
+        path: ['tracks'],
+        message: 'Trilha com mais feitos que itens.',
       })
     if (
       new Set(view.learningTopics.map((topic) => topic.lessonId)).size !==

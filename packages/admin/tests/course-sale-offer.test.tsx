@@ -101,7 +101,7 @@ test('curso para pais escolhe a oferta avulsa de venda e ela vai no PATCH', asyn
       return paged(path, OFFERS)
     }
     if (path.startsWith('/api/catalog/products')) return paged(path, PRODUCTS)
-    return Response.json(path.includes('/journey/') ? { policy: {} } : {})
+    return Response.json({})
   }) as unknown as typeof fetch
   const course = {
     id: '11111111-1111-1111-1111-111111111111',
@@ -118,8 +118,6 @@ test('curso para pais escolhe a oferta avulsa de venda e ela vai no PATCH', asyn
     learner: 'parents',
     level: 'iniciante',
     track: '2d',
-    careerSlot: null,
-    journeyRole: 'reward',
     sequentialLock: true,
     videoBeforeActivity: false,
     studioUnlockBlocks: [],
@@ -129,15 +127,7 @@ test('curso para pais escolhe a oferta avulsa de venda e ela vai no PATCH', asyn
   const root = createRoot(container)
   try {
     await act(async () => {
-      root.render(
-        <CourseFormDialog
-          open
-          editing={course}
-          journeyCourses={[]}
-          onClose={() => {}}
-          onSaved={() => {}}
-        />,
-      )
+      root.render(<CourseFormDialog open editing={course} onClose={() => {}} onSaved={() => {}} />)
     })
     await act(async () => new Promise((r) => setTimeout(r, 0)))
     const select = document.querySelector('#salesOfferRef') as HTMLSelectElement | null
@@ -171,7 +161,7 @@ test('revisão do Lote 6: com o catálogo fora, a oferta guardada continua escol
     const path = String(url)
     if (path.startsWith('/api/catalog/'))
       return Response.json({ error: { code: 'UPSTREAM', message: 'fora' } }, { status: 502 })
-    return Response.json(path.includes('/journey/') ? { policy: {} } : {})
+    return Response.json({})
   }) as unknown as typeof fetch
   const course = {
     id: '11111111-1111-1111-1111-111111111111',
@@ -188,8 +178,6 @@ test('revisão do Lote 6: com o catálogo fora, a oferta guardada continua escol
     learner: 'parents',
     level: 'iniciante',
     track: '2d',
-    careerSlot: null,
-    journeyRole: 'reward',
     sequentialLock: true,
     videoBeforeActivity: false,
     studioUnlockBlocks: [],
@@ -199,15 +187,7 @@ test('revisão do Lote 6: com o catálogo fora, a oferta guardada continua escol
   const root = createRoot(container)
   try {
     await act(async () => {
-      root.render(
-        <CourseFormDialog
-          open
-          editing={course}
-          journeyCourses={[]}
-          onClose={() => {}}
-          onSaved={() => {}}
-        />,
-      )
+      root.render(<CourseFormDialog open editing={course} onClose={() => {}} onSaved={() => {}} />)
     })
     await act(async () => new Promise((r) => setTimeout(r, 0)))
     const select = document.querySelector('#salesOfferRef') as HTMLSelectElement | null

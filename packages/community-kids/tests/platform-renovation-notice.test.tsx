@@ -9,7 +9,6 @@ import {
   RENOVATION_CAMPAIGN,
   startRenovationVisit,
 } from '../src/lib/platform-renovation-visit'
-import { kidsView } from './kids-journey-fixtures'
 
 function notice(profileId: string | null = 'child-a', enabled = true) {
   return (
@@ -111,7 +110,6 @@ describe('aviso temporário por visita da criança', () => {
 
   it('mostra aviso, guia e conquista em sequência, sem sobrepor nem perder a conquista', async () => {
     localStorage.clear()
-    localStorage.setItem('sz:kids:level:overlay-child', 'coder')
     const fetchSpy = spyOn(globalThis, 'fetch').mockResolvedValue(
       new Response(null, { status: 204 }),
     )
@@ -126,21 +124,23 @@ describe('aviso temporário por visita da criança', () => {
             startAvailable
           />
           <CelebrationWatcher
-            journey={kidsView(['studio', 'pinta', 'ai', 'pensa'], 'hacker')}
             toolsRevision={null}
             ownsStudio={false}
             profileKey="overlay-child"
+            name="Ana"
+            bandCelebration={{
+              band: 'inventor',
+              source: 'age',
+              coins: 100,
+              at: new Date().toISOString(),
+            }}
           />
         </PlatformRenovationNotice>,
       )
       expect(screen.getAllByRole('dialog')).toHaveLength(1)
       expect(screen.getByRole('dialog').getAttribute('aria-label')).toBe('Tem novidade por aqui!')
-      expect(localStorage.getItem('sz:kids:level:overlay-child')).toBe('coder')
       fireEvent.click(screen.getByRole('button', { name: 'Continuar' }))
       await screen.findByRole('button', { name: /Vamos lá/ })
-      await waitFor(() =>
-        expect(localStorage.getItem('sz:kids:level:overlay-child')).toBe('hacker'),
-      )
       expect(screen.getAllByRole('dialog')).toHaveLength(1)
       fireEvent.click(screen.getByRole('button', { name: /Vamos lá/ }))
       await waitFor(() =>

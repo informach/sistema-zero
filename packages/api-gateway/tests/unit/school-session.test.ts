@@ -333,3 +333,63 @@ describe('as rotas do E5 na borda', () => {
       })
   })
 })
+
+describe('Trilhas por faixa (G1b): o ranking da turma na borda', () => {
+  const ranking = '/institutions/school-student/class-ranking'
+  const institutions = institutionsGatewayFromEnv(
+    {
+      INSTITUTIONS_URL: 'http://institutions.local:3016',
+      INSTITUTIONS_INTERNAL_TOKEN: 'institutions-internal-qa-token',
+      INSTITUTIONS_HMAC_SECRET: 'h'.repeat(32),
+    },
+    { timeoutMs: 15_000 },
+    () => {},
+  )
+  if (!institutions) throw new Error('com a URL o módulo deveria existir')
+
+  test('a sessão do crachá lê o ranking da turma só com GET, no caminho exato', () => {
+    const subject = randomUUID()
+    expect(kidsMayAccess(school, ranking, 'GET', subject)).toBe(true)
+    expect(kidsMayAccess(school, `${ranking}?x=1`, 'GET', subject)).toBe(true)
+    for (const [method, path] of [
+      ['POST', ranking],
+      ['PUT', ranking],
+      ['DELETE', ranking],
+      ['GET', `${ranking}/${ACTIVITY}`],
+      ['GET', '/INSTITUTIONS/school-student/class-ranking'],
+      ['GET', `${ranking}/..%2f..%2fspace/${SCHOOL}/school/classes/${ACTIVITY}/ranking`],
+      // A rota do app Escola continua fora do alcance do tablet.
+      ['GET', `/institutions/space/${SCHOOL}/school/classes/${ACTIVITY}/ranking`],
+      // E o ranking da turma no Members só o serviço das escolas pede (HMAC).
+      ['POST', '/members/internal/class-ranking'],
+    ] as const)
+      expect({ method, path, ok: kidsMayAccess(school, path, method, subject) }).toEqual({
+        method,
+        path,
+        ok: false,
+      })
+    // O aluno da família não alcança a rota do crachá.
+    expect(kidsMayAccess(student, ranking, 'GET', subject)).toBe(false)
+  })
+
+  test('as duas rotas existem na borda, só leitura, com o prazo da leitura no Members', () => {
+    const registry = new RouteRegistry(
+      [...realConfig.routes, ...institutions.routes].map((route) => routeConfigSchema.parse(route)),
+    )
+    const space = `/institutions/space/${SCHOOL}/school/classes/${ACTIVITY}/ranking`
+    for (const [path, id] of [
+      [ranking, 'institutions-school-student-class-ranking'],
+      [space, 'institutions-space-school-class-ranking'],
+    ] as const) {
+      expect(registry.resolve('GET', path, 'v1')?.route).toMatchObject({
+        id,
+        service: 'institutions',
+        auth: { required: true, mode: 'any', strategies: ['jwt'] },
+        authorize: { statuses: ['active'] },
+        rateLimit: { max: 120, by: 'principal' },
+        timeoutMs: 15_000,
+      })
+      expect(registry.resolve('POST', path, 'v1')).toBeUndefined()
+    }
+  })
+})

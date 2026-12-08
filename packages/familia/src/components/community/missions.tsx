@@ -26,6 +26,10 @@ const labels: Record<string, string> = {
   studio_published: 'Publicar seus jogos',
   studio_remix: 'Criar versões de outros jogos',
   live_encounter: 'Participar de oficinas ao vivo',
+  // Trilhas por faixa (G2).
+  track_item: 'Fazer itens das trilhas',
+  challenge_bonus: 'Experimentar desafios',
+  track_complete: 'Completar trilhas',
 }
 
 const CADENCES = [

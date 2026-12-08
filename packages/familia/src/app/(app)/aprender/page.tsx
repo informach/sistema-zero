@@ -3,33 +3,36 @@ import { requireStudyCourses, studyCoursesOf } from '@sistemazero/member-shell/l
 import { BookOpen } from 'lucide-react'
 import Link from 'next/link'
 import { PageBand, PageBody } from '@/components/community/page'
+import { type BandGuide, ChildrenBandGuides } from '@/components/familia/learn/children-band-cards'
 import { LearnCatalog } from '@/components/familia/learn/learn-catalog'
 import { LearnTabs } from '@/components/familia/learn/learn-tabs'
 import { FAMILIA_ROUTES } from '@/lib/familia-routes'
 import {
-  editorialShelves,
+  bandTrackCards,
   learnCoursesOf,
   type SavedCourseRef,
   withParentCourses,
 } from '@/lib/learn-shelves'
+import { readFamilyChildren } from '@/server/family-children'
 import {
   listCatalog,
   listMyCourses,
   listParentCatalog,
   listParentCourses,
-  listPublishedTracksReadonly,
   listSavedCoursesReadonly,
 } from '@/server/members'
+import { getSession } from '@/server/session'
+import { shell } from '@/server/shell'
 
 export const dynamic = 'force-dynamic'
 
 /**
  * Aprender (proposta Família 1.8, tela "Aprender"): busca no alto, abas e prateleiras
  * ("Continue assistindo", "Minha lista", uma por trilha, "Todos os cursos"). Dá para seguir uma
- * trilha ou abrir direto qualquer curso. A Jornada do Criador mora em Criar jogos. O catálogo traz o
- * acesso, o nível, o eixo e os marcos; Meus cursos traz as aulas feitas; a lista vem do Members
- * (`GET /members/courses/saved`) e, se falhar, só a lista some (o resto da página segue). As
- * trilhas editoriais (`GET /members/tracks?audience=adult`) também: sem leitura, só elas somem. Os cursos para pais
+ * trilha ou abrir direto qualquer curso. O catálogo traz o acesso; Meus cursos traz as aulas feitas;
+ * a lista vem do Members (`GET /members/courses/saved`) e, se falhar, só a lista some (o resto da
+ * página segue). As trilhas (trilhas por faixa, U2: a faixa Realizador e as livres, da leitura de
+ * trilhas do members) também: sem leitura, só elas somem. Os cursos para pais
  * (catálogo Kids, proposta Família #32) entram na prateleira "Para pais".
  */
 export default async function CatalogPage() {
@@ -39,13 +42,26 @@ export default async function CatalogPage() {
   if (collection.body?.viewMode === 'content_preview')
     return <CourseCollectionPreview courses={collection.body.courses} skin="adult" />
   const myCourses = requireStudyCourses(collection.body)
-  const [catalog, savedRead, tracks, parentCatalog, parentCollection] = await Promise.all([
-    listCatalog().catch(() => null),
-    listSavedCoursesReadonly().catch(() => null),
-    listPublishedTracksReadonly().catch(() => null),
-    listParentCatalog().catch(() => null),
-    listParentCourses().catch(() => null),
-  ])
+  const [catalog, savedRead, tracks, parentCatalog, parentCollection, bandsCatalog, family] =
+    await Promise.all([
+      listCatalog().catch(() => null),
+      listSavedCoursesReadonly().catch(() => null),
+      shell.members.bandTracksReadonly().catch(() => null),
+      listParentCatalog().catch(() => null),
+      listParentCourses().catch(() => null),
+      // As faixas (o curso guia de cada uma) e os filhos: "Guias das faixas dos seus filhos".
+      shell.members.ageBandsReadonly().catch(() => null),
+      // Melhor esforço como as outras leituras: sem a sessão ou os filhos, só os guias somem.
+      getSession()
+        .then((session) => readFamilyChildren(session, { photos: false }))
+        .catch((error: unknown) => {
+          console.warn(
+            'Aprender: sem a sessão ou os filhos, os guias das faixas ficam de fora.',
+            error,
+          )
+          return []
+        }),
+    ])
   const catalogAvailable = catalog?.status === 200 && Array.isArray(catalog.body?.courses)
   const adultCourses = learnCoursesOf(
     catalogAvailable ? (catalog.body?.courses ?? []) : [],
@@ -64,6 +80,18 @@ export default async function CatalogPage() {
       : []
   const courses = withParentCourses(adultCourses, parentCourses)
   const empty = catalogAvailable && parentAvailable && courses.length === 0
+  // O guia de cada faixa é um curso para pais (marcado na autoria); sem curso no catálogo dos pais,
+  // a faixa fica sem cartão.
+  const parentById = new Map(
+    (parentCatalog?.status === 200 ? (parentCatalog.body?.courses ?? []) : []).map((course) => [
+      course.courseId,
+      course,
+    ]),
+  )
+  const guides: BandGuide[] = (bandsCatalog?.bands ?? []).flatMap((band) => {
+    const course = band.guideCourseId ? parentById.get(band.guideCourseId) : undefined
+    return course ? [{ band: band.band, slug: course.courseSlug, title: course.title }] : []
+  })
   const saved: SavedCourseRef[] | null =
     savedRead?.status === 200 && savedRead.body ? [...savedRead.body.courses] : null
 
@@ -110,12 +138,12 @@ export default async function CatalogPage() {
           </section>
         ) : null}
         {courses.length > 0 ? (
-          <LearnCatalog
-            courses={courses}
-            saved={saved}
-            editorial={editorialShelves(tracks ?? [], courses)}
-          />
+          <LearnCatalog courses={courses} saved={saved} bandTracks={bandTrackCards(tracks)} />
         ) : null}
+        <ChildrenBandGuides
+          family={family.map((child) => ({ id: child.id, name: child.name }))}
+          guides={guides}
+        />
       </PageBody>
     </>
   )

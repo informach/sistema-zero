@@ -1,0 +1,22 @@
+{
+  "build": {
+    "builder": "DOCKERFILE",
+    "dockerfilePath": "packages/multiplayer/Dockerfile",
+    "watchPatterns": [
+      "/packages/multiplayer/**",
+      "/packages/multiplayer-client/**",
+      "/packages/multiplayer-sim/**",
+      "/packages/core/**",
+      "/bun.lock",
+      "/package.json",
+      "/.dockerignore",
+      "/.railway/**"
+    ]
+  },
+  "deploy": {
+    "preDeployCommand": ["bun run --filter @sistemazero/multiplayer db:migrate"],
+    "startCommand": "bun run --filter @sistemazero/multiplayer start",
+    "healthcheckPath": "/readyz",
+    "restartPolicyMaxRetries": 3
+  }
+}

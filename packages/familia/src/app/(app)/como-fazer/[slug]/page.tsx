@@ -46,7 +46,7 @@ export default async function AdultHelpTutorialPage({
   const unlocked =
     capability &&
     state.kind === 'ready' &&
-    state.journey.capabilities.includes(capability) &&
+    state.tools.capabilities.includes(capability) &&
     state.access[tutorial?.toolRef ?? ''] === true
 
   if (!tutorial)

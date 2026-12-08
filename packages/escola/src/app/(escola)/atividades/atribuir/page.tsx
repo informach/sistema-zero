@@ -13,7 +13,7 @@ export const metadata = { title: 'Atribuir atividade' }
 const one = (value: string | string[] | undefined) =>
   typeof value === 'string' && isUuid(value) ? value.toLowerCase() : null
 
-/** O conteúdo pedido no endereço: a aula da Jornada (`?aula=`) ou a atividade (`?atividade=`). */
+/** O conteúdo pedido no endereço: a aula de um curso (`?aula=`) ou a atividade (`?atividade=`). */
 async function readContent(
   lessonId: string | null,
   activityId: string | null,
@@ -26,7 +26,7 @@ async function readContent(
     return {
       kind: 'jornada_aula',
       id: card.lessonId,
-      label: `Jornada · ${card.courseTitle} · aula ${card.number}`,
+      label: `Curso · ${card.courseTitle} · aula ${card.number}`,
       title: card.title,
       meta: card.minutes ? `cerca de ${card.minutes} min` : card.courseTitle,
       tabletCompletion: card.tabletCompletion,
@@ -81,7 +81,8 @@ export default async function AtribuirPage({
       if (!klass) data = { state: 'sem-turma', library }
       else {
         const students = await readClassStudents(access.link.institutionId, klass.id)
-        const param = lessonId ? `aula=${lessonId}` : `atividade=${activityId}`
+        const someStudents = query.para === 'alunos'
+        const param = `${lessonId ? `aula=${lessonId}` : `atividade=${activityId}`}${someStudents ? '&para=alunos' : ''}`
         data = {
           state: 'pronto',
           content,
@@ -89,6 +90,7 @@ export default async function AtribuirPage({
           classId: klass.id,
           students: students.ok ? students.data.students : null,
           baseHref: `/atividades/atribuir?${param}`,
+          initialAudience: someStudents ? 'alunos' : 'turma',
         }
       }
     }

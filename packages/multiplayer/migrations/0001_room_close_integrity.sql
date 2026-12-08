@@ -1,0 +1,2 @@
+ALTER TABLE "multiplayer"."rooms" DROP CONSTRAINT "rooms_closed_shape";--> statement-breakpoint
+ALTER TABLE "multiplayer"."rooms" ADD CONSTRAINT "rooms_closed_shape" CHECK ((("multiplayer"."rooms"."status" = 'closed' and "multiplayer"."rooms"."closed_at" is not null and "multiplayer"."rooms"."close_reason" ~ '^[a-z][a-z0-9.-]{0,95}$') or ("multiplayer"."rooms"."status" <> 'closed' and "multiplayer"."rooms"."closed_at" is null and "multiplayer"."rooms"."close_reason" is null)) is true);

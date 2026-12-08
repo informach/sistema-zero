@@ -109,15 +109,7 @@ test('o curso oferece catálogos por linguagem com JavaScript como padrão', asy
   const root = createRoot(container)
   try {
     await act(async () => {
-      root.render(
-        <CourseFormDialog
-          open
-          editing={null}
-          journeyCourses={[]}
-          onClose={() => {}}
-          onSaved={() => {}}
-        />,
-      )
+      root.render(<CourseFormDialog open editing={null} onClose={() => {}} onSaved={() => {}} />)
     })
     const language = document.querySelector<HTMLSelectElement>(
       '[aria-label="Linguagem das ferramentas"]',
@@ -352,7 +344,6 @@ test.each([
   const requests: Record<string, unknown>[] = []
   globalThis.fetch = Object.assign(
     async (_url: RequestInfo | URL, init?: RequestInit) => {
-      if (String(_url).startsWith('/api/members/journey/')) return Response.json({ policy: {} })
       if (init?.method === 'PATCH') {
         requests.push(JSON.parse(String(init.body)))
         return Response.json({})
@@ -373,7 +364,6 @@ test.each([
     audience,
     modality,
     level: 'iniciante',
-    careerSlot: null,
     sequentialLock: true,
     version: 7,
     createdAt: '',
@@ -386,13 +376,7 @@ test.each([
   try {
     await act(async () =>
       root.render(
-        <CourseFormDialog
-          open
-          editing={editing}
-          journeyCourses={[]}
-          onClose={() => {}}
-          onSaved={() => {}}
-        />,
+        <CourseFormDialog open editing={editing} onClose={() => {}} onSaved={() => {}} />,
       ),
     )
     await act(async () => button(document, 'Salvar').click())
@@ -402,7 +386,6 @@ test.each([
       expect(document.body.textContent).toContain(
         'O uso no Estúdio Completo depende do acesso ao produto.',
       )
-      expect(document.querySelector('#journey-slot')).toBeNull()
       expect(document.querySelector('#csequentiallock')).toBeNull()
       expect(document.querySelector('#cvideobeforeactivity')).toBeNull()
       if (audience === 'adult') {
@@ -411,6 +394,14 @@ test.each([
         )
         expect(document.body.textContent).not.toContain('A oficina não concede a paleta')
       }
+    } else {
+      // Sem a Jornada, o curso Kids gravado concede as ferramentas só pela conclusão (o members
+      // concede com o fato de conclusão do curso, sem pedir o Mural).
+      expect(document.body.textContent).toContain(
+        'A criança recebe as ferramentas quando conclui todas as aulas.',
+      )
+      expect(document.body.textContent).not.toContain('publica no Mural')
+      expect(document.body.textContent).not.toContain('Jornada do Criador')
     }
     await act(async () => {
       const select = document.querySelector<HTMLSelectElement>(
@@ -431,10 +422,9 @@ test.each([
       sequentialLock: true,
       studioUnlockBlocks: ['sz_js_repeat', ...pythonCourseBlockClosure(['sz_py_print'])],
     })
-    if (modality === 'live') {
-      expect(requests[0]).toHaveProperty('careerSlot', null)
-      expect(requests[0]).not.toHaveProperty('journeyRole')
-    }
+    // A Jornada saiu: curso fora dela não manda posição nem papel (ausente preserva no members).
+    expect(requests[0]).not.toHaveProperty('careerSlot')
+    expect(requests[0]).not.toHaveProperty('journeyRole')
     expect(editing.studioUnlockBlocks).toEqual(['sz_js_repeat', 'sz_py_print'])
   } finally {
     await act(async () => root.unmount())

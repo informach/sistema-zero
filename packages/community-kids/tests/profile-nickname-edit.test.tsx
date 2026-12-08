@@ -62,15 +62,7 @@ function stubFetch(profile: ProfileView) {
 
 async function abrir(profile = perfil()) {
   stubFetch(profile)
-  render(
-    <ProfileClient
-      profile={profile}
-      ranking={null}
-      level={null}
-      levelHint={null}
-      avatarPhotoUrl={null}
-    />,
-  )
+  render(<ProfileClient profile={profile} ranking={null} avatarPhotoUrl={null} />)
   fireEvent.click(screen.getByRole('button', { name: 'Editar perfil' }))
   return await screen.findByLabelText<HTMLInputElement>('Apelido')
 }
@@ -150,8 +142,6 @@ describe('Meu perfil: o ranking desligado pelos pais (lote 12)', () => {
         profile={perfil()}
         ranking={null}
         rankingOff={rankingOff}
-        level={null}
-        levelHint={null}
         avatarPhotoUrl={null}
       />,
     )

@@ -6,7 +6,6 @@ import {
 } from '@sistemazero/arquipelago-contracts'
 import { createLogger } from '@sistemazero/core/logging'
 import { LeiturasDosMembros } from '../../src/application/leituras-dos-membros'
-import { ConferenciaDoMapa } from '../../src/application/mapa-das-ilhas'
 import { ServicoDaEquipe } from '../../src/application/servico-da-equipe'
 import { ServicoDaFamilia } from '../../src/application/servico-da-familia'
 import { ServicoDasCartas } from '../../src/application/servico-das-cartas'
@@ -55,7 +54,6 @@ function montar(cobertura?: ReadonlySet<string> | null) {
       new DesafiosEmMemoria(),
       membros,
       new LeiturasDosMembros(membros),
-      new ConferenciaDoMapa(membros, logger),
       () => AGORA,
     ),
     desafios: desafiosDesligados(politica),

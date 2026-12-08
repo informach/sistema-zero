@@ -91,7 +91,13 @@ export { creationSubjectGenerations } from './creation-subject-generation.schema
 export * from './pensa-subject-schema'
 
 import type { AccessAction, AccessDecision, ResourceRef } from '@sistemazero/core/access-rights'
+import { AGE_BANDS, type AgeBand } from '@sistemazero/core/age-bands'
 import type { StudioAiFundingSource } from '@sistemazero/core/ai-credits'
+import {
+  LEARNING_AREA_AUDIENCES,
+  type LearningAreaAudience,
+} from '@sistemazero/core/band-authoring'
+import type { BandTrackItemKind, BandTrackStatus } from '@sistemazero/core/band-tracks'
 import type { CourseLearner } from '@sistemazero/core/course/learner'
 import type { CourseModality } from '@sistemazero/core/course/modality'
 import type { ModuleAnimation } from '@sistemazero/core/course/module-animation'
@@ -119,7 +125,12 @@ import type {
   StudioSealedReceipt,
 } from '@sistemazero/core/creations/studio-sealed-storage'
 import type { StudioSealedTicket } from '@sistemazero/core/creations/studio-sealed-writer'
+import {
+  CREATOR_CAPABILITIES as TOOL_CAPABILITIES,
+  type CreatorCapability as ToolCapability,
+} from '@sistemazero/core/creator-tools'
 import type { HelpTutorialDocument } from '@sistemazero/core/help'
+import { INSTITUTION_GRADES, type InstitutionGrade } from '@sistemazero/core/institutions'
 import type {
   AdultCreatorCapability,
   AdultJourneyPolicy,
@@ -163,6 +174,7 @@ import type { MoradaHouse } from '@sistemazero/core/morada'
 import type { Palette } from '@sistemazero/core/palette'
 import type { PensaOperationStep, PensaOperationView } from '@sistemazero/core/pensa'
 import type { ScholarshipRenewal, ScholarshipScope } from '@sistemazero/core/scholarships'
+import { SOCIOEMOTIONAL_SKILLS, type SocioemotionalSkill } from '@sistemazero/core/socioemotional'
 import type {
   StudioProAssistanceJournal,
   StudioProBuilderCost,
@@ -321,7 +333,8 @@ export const parentControls = members.table(
     aiChat: boolean('ai_chat').notNull().default(true),
     streak: boolean('streak').notNull().default(true),
     clube: boolean('clube').notNull().default(true),
-    ranking: boolean('ranking').notNull().default(true),
+    /** `null` = o padrão da faixa etária (trilhas por faixa, G1: desligado na Faísca). */
+    ranking: boolean('ranking'),
     dailyLimitMinutes: integer('daily_limit_minutes'),
     limitWarning: boolean('limit_warning').notNull().default(true),
     /**
@@ -334,6 +347,8 @@ export const parentControls = members.table(
     // Oficinas ao vivo (05/12/2026): microfone e chat da criança, conferidos no servidor da sala.
     liveVoice: boolean('live_voice').notNull().default(true),
     liveChat: boolean('live_chat').notNull().default(true),
+    /** Trilhas por faixa (U2): falas gravadas nos projetos (Cena Viva), desligada por padrão. */
+    recordedVoices: boolean('recorded_voices').notNull().default(false),
     /** Quem gravou por último: a conta do responsável (ou quem fez o suporte). */
     updatedBy: uuid('updated_by').notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
@@ -520,11 +535,28 @@ export const courses = members.table(
     origin: text('origin').$type<CourseOrigin>().notNull().default('app_specific'),
     destination: text('destination').$type<CourseDestination>(),
     metadata: jsonb('metadata').$type<Record<string, unknown>>(),
+    // Trilhas por faixa (T5, migration 0292): a faixa do curso (nula = ainda sem faixa: não entra em
+    // trilha das crianças), "para todas as idades", a área principal (slug permanente) e o curso de
+    // apoio de uma faixa anterior. Gravados só pela rota das marcações (`band-markings`).
+    ageBand: text('age_band').$type<AgeBand>(),
+    allAges: boolean('all_ages').notNull().default(false),
+    primaryAreaSlug: text('primary_area_slug').references(() => learningAreas.slug, {
+      onDelete: 'restrict',
+    }),
+    supportCourseId: uuid('support_course_id').references((): AnyPgColumn => courses.id, {
+      onDelete: 'set null',
+    }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
   },
   (t) => [
     uniqueIndex('courses_slug_uq').on(t.slug),
+    check(
+      'courses_age_band_check',
+      sql`${t.ageBand} is null or ${t.ageBand} in (${sqlList(AGE_BANDS)})`,
+    ),
+    check('courses_support_course_check', sql`${t.supportCourseId} is distinct from ${t.id}`),
+    index('courses_age_band_idx').on(t.ageBand),
     uniqueIndex('courses_career_slot_uq')
       .on(t.audience, t.level, t.track, t.careerSlot)
       .where(sql`${t.careerSlot} is not null`),
@@ -560,6 +592,186 @@ export const courses = members.table(
     check(
       'courses_parents_off_journey_check',
       sql`${t.learner} = 'child' or (${t.audience} = 'kids' and ${t.modality} = 'recorded' and ${t.careerSlot} is null)`,
+    ),
+  ],
+)
+
+// ── Trilhas por faixa (T5, migration 0292) ──────────────────────────────────────────────────────
+
+/**
+ * As áreas das trilhas (a trilha é área × faixa). O `slug` é permanente: revisões publicadas de
+ * atividades o guardam. Área não se apaga, arquiva. As padrão (`DEFAULT_LEARNING_AREAS` do core)
+ * entram pela migration 0292.
+ */
+export const learningAreas = members.table(
+  'learning_areas',
+  {
+    slug: text('slug').primaryKey(),
+    name: varchar('name', { length: 60 }).notNull(),
+    fromBand: text('from_band').$type<AgeBand>().notNull(),
+    toBand: text('to_band').$type<AgeBand>().notNull(),
+    audience: text('audience').$type<LearningAreaAudience>().notNull(),
+    sortOrder: smallint('sort_order').notNull().default(0),
+    archivedAt: timestamp('archived_at', { withTimezone: true }),
+    updatedBy: uuid('updated_by'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    check(
+      'learning_areas_slug_check',
+      sql`${t.slug} ~ '^[a-z0-9]+(-[a-z0-9]+)*$' and char_length(${t.slug}) between 2 and 40`,
+    ),
+    check('learning_areas_name_check', sql`char_length(btrim(${t.name})) between 2 and 60`),
+    check(
+      'learning_areas_bands_check',
+      sql`${t.fromBand} in (${sqlList(AGE_BANDS)}) and ${t.toBand} in (${sqlList(AGE_BANDS)}) and array_position(array[${sqlList(AGE_BANDS)}]::text[], ${t.fromBand}) <= array_position(array[${sqlList(AGE_BANDS)}]::text[], ${t.toBand})`,
+    ),
+    check(
+      'learning_areas_audience_check',
+      sql`${t.audience} in (${sqlList(LEARNING_AREA_AUDIENCES)}) and (${t.audience} = 'learners' or ${t.fromBand} = 'realizador')`,
+    ),
+    check('learning_areas_sort_check', sql`${t.sortOrder} between 0 and 999`),
+  ],
+)
+
+/**
+ * O que a equipe mudou em cada faixa (as idades são fixas). Nulo = o padrão do core
+ * (`AGE_BAND_DEFINITIONS`); a vista junta os dois (`ageBandSettingsView`).
+ */
+export const ageBandSettings = members.table(
+  'age_band_settings',
+  {
+    band: text('band').$type<AgeBand>().primaryKey(),
+    displayName: varchar('display_name', { length: 30 }),
+    color: varchar('color', { length: 7 }),
+    phrase: varchar('phrase', { length: 200 }),
+    suggestedGrades: jsonb('suggested_grades').$type<InstitutionGrade[]>(),
+    guideCourseId: uuid('guide_course_id').references(() => courses.id, { onDelete: 'set null' }),
+    updatedBy: uuid('updated_by').notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    check('age_band_settings_band_check', sql`${t.band} in (${sqlList(AGE_BANDS)})`),
+    check(
+      'age_band_settings_color_check',
+      sql`${t.color} is null or ${t.color} ~ '^#[0-9a-f]{6}$'`,
+    ),
+    check(
+      'age_band_settings_grades_check',
+      sql`${t.suggestedGrades} is null or (jsonb_typeof(${t.suggestedGrades}) = 'array' and ${t.suggestedGrades} <@ to_jsonb(array[${sqlList(INSTITUTION_GRADES)}]::text[]))`,
+    ),
+  ],
+)
+
+/**
+ * Trilhas por faixa (T8, migration 0294): as ferramentas que cada faixa libera (Faixas › Recursos das
+ * ferramentas). Sem linha, vale o padrão do core (`AGE_BAND_DEFAULT_CAPABILITIES`).
+ */
+export const ageBandToolPolicy = members.table(
+  'age_band_tool_policy',
+  {
+    band: text('band').$type<AgeBand>().primaryKey(),
+    capabilities: jsonb('capabilities').$type<ToolCapability[]>().notNull(),
+    updatedBy: uuid('updated_by').notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    check('age_band_tool_policy_band_check', sql`${t.band} in (${sqlList(AGE_BANDS)})`),
+    check(
+      'age_band_tool_policy_capabilities_check',
+      sql`jsonb_typeof(${t.capabilities}) = 'array' and ${t.capabilities} <@ to_jsonb(array[${sqlList(TOOL_CAPABILITIES)}]::text[])`,
+    ),
+  ],
+)
+
+/**
+ * Trilhas por faixa (T8): o que alguma faixa já liberou para a criança. Nada liberado é retirado: se
+ * ela entra numa turma de faixa menor, continua com o que tinha. Apagado com a criança.
+ */
+export const learnerRetainedCapabilities = members.table(
+  'learner_retained_capabilities',
+  {
+    profileId: uuid('profile_id').notNull(),
+    capability: text('capability').$type<ToolCapability>().notNull(),
+    /** A faixa que liberou primeiro. */
+    band: text('band').$type<AgeBand>().notNull(),
+    grantedAt: timestamp('granted_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    primaryKey({ name: 'learner_retained_capabilities_pk', columns: [t.profileId, t.capability] }),
+    check(
+      'learner_retained_capabilities_capability_check',
+      sql`${t.capability} in (${sqlList(TOOL_CAPABILITIES)})`,
+    ),
+    check('learner_retained_capabilities_band_check', sql`${t.band} in (${sqlList(AGE_BANDS)})`),
+  ],
+)
+
+/**
+ * Trilhas por faixa (T8): o que a Jornada do Criador tinha dado a cada criança, congelado na migração
+ * 0295 a partir de `kids_journey_earned`. É a fonte do "nada ganho é retirado" para a Jornada: o
+ * `kids_journey_earned` ainda é reprojetado por caminhos antigos (Maestrias, admissão do perfil,
+ * publicação da política) até eles saírem, e não pode mais liberar ferramenta. Só leitura depois da
+ * migração; a remoção da criança apaga as linhas.
+ */
+export const learnerLegacyJourneyCapabilities = members.table(
+  'learner_legacy_journey_capabilities',
+  {
+    profileId: uuid('profile_id').notNull(),
+    capability: text('capability').$type<ToolCapability>().notNull(),
+    frozenAt: timestamp('frozen_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    primaryKey({
+      name: 'learner_legacy_journey_capabilities_pk',
+      columns: [t.profileId, t.capability],
+    }),
+    check(
+      'learner_legacy_journey_capabilities_capability_check',
+      sql`${t.capability} in (${sqlList(TOOL_CAPABILITIES)})`,
+    ),
+  ],
+)
+
+/**
+ * As habilidades da BNCC do curso todo (as das aulas ficam em `lesson_curriculum_refs` e entram
+ * sozinhas). Só o código: o texto vem do catálogo oficial do core (`findBnccSkill`).
+ */
+export const courseCurriculumRefs = members.table(
+  'course_curriculum_refs',
+  {
+    courseId: uuid('course_id')
+      .notNull()
+      .references(() => courses.id, { onDelete: 'cascade' }),
+    code: varchar('code', { length: 16 }).notNull(),
+    position: smallint('position').notNull(),
+  },
+  (t) => [
+    primaryKey({ name: 'course_curriculum_refs_pk', columns: [t.courseId, t.code] }),
+    uniqueIndex('course_curriculum_refs_position_uq').on(t.courseId, t.position),
+    check(
+      'course_curriculum_refs_code_check',
+      sql`${t.code} ~ '^(EI|EF|EM)[0-9]{2}[A-Z]{2,3}[0-9]{2,3}$'`,
+    ),
+    check('course_curriculum_refs_position_check', sql`${t.position} between 0 and 19`),
+  ],
+)
+
+/** As competências socioemocionais que o curso pede de verdade (prática, nunca nota). */
+export const courseSocioSkills = members.table(
+  'course_socio_skills',
+  {
+    courseId: uuid('course_id')
+      .notNull()
+      .references(() => courses.id, { onDelete: 'cascade' }),
+    skill: text('skill').$type<SocioemotionalSkill>().notNull(),
+  },
+  (t) => [
+    primaryKey({ name: 'course_socio_skills_pk', columns: [t.courseId, t.skill] }),
+    check(
+      'course_socio_skills_skill_check',
+      sql`${t.skill} in (${sqlList(SOCIOEMOTIONAL_SKILLS)})`,
     ),
   ],
 )
@@ -1544,6 +1756,15 @@ export const xpSourceTypeEnum = members.enum('xp_source_type', [
   // Objetivo EXTRA da parte cumprido pela primeira vez (18/10/2026): XP puro (5), sem moeda.
   // sourceId = uuid determinístico de aula + parte + objetivo (1 vez por objetivo).
   'objective_extra',
+  // Trilhas por faixa (G2, 07/12/2026): atividade da biblioteca concluída (sourceId = atividade;
+  // vale como uma aula), trilha completa (sourceId = trilha) e o bônus do item feito como desafio
+  // (sourceId = o curso ou a atividade; o XP e as moedas que o item rendeu, de novo).
+  'activity_complete',
+  'track_complete',
+  'challenge_bonus',
+  // O complemento do desafio (G2): o que o item feito como desafio rende DEPOIS da conclusão (o baú
+  // da última unidade, um quiz ou projeto aprovado depois) conta de novo. sourceId = a fonte.
+  'challenge_extra',
 ])
 
 // Origem de um evento de moeda Zappy (carteira, fatia 06/2026). Faucets (ganho)
@@ -1573,6 +1794,13 @@ export const coinSourceTypeEnum = members.enum('coin_source_type', [
   'arquipelago_debit',
   // Adoção operacional de posse, sempre amount 0. Não é prêmio nem compra nova.
   'arquipelago_gallery_adoption',
+  // Trilhas por faixa (G2, 07/12/2026): as moedas das fontes novas de XP (no teto diário) e o
+  // presente da faixa nova por aniversário (sourceId = a faixa; sem XP e fora do teto).
+  'activity_complete',
+  'track_complete',
+  'challenge_bonus',
+  'challenge_extra',
+  'band_gift',
 ])
 
 // Perfil agregado (1 linha por aluno POR VITRINE — XP/streak kids e adult são
@@ -1686,6 +1914,8 @@ export const xpEvents = members.table(
       t.sourceId,
     ),
     index('xp_events_user_created_idx').on(t.userId, t.createdAt),
+    // Trilhas por faixa (G1): o ranking do mês soma o XP do público no mês.
+    index('xp_events_audience_created_idx').on(t.audience, t.createdAt),
     // Replay do ranking: audiência + XIDs que não eram visíveis no snapshot original.
     index('xp_events_ranking_snapshot_idx').on(t.audience, t.transactionId, t.userId),
   ],
@@ -1846,12 +2076,21 @@ export const leagueMembership = members.table(
     audience: courseAudienceEnum('audience').notNull().default('kids'),
     weekKey: text('week_key').notNull(),
     tier: text('tier').notNull(),
+    /**
+     * Trilhas por faixa (G1): a faixa da pessoa quando entrou na liga da semana; a coorte é por
+     * faixa. Nula nas semanas de antes das faixas.
+     */
+    band: text('band').$type<AgeBand>(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
   },
   (t) => [
     uniqueIndex('league_membership_user_week_uq').on(t.userId, t.audience, t.weekKey),
-    // Coorte da semana (audiência, semana, tier) — o board e o fechamento varrem por aqui.
-    index('league_membership_cohort_idx').on(t.audience, t.weekKey, t.tier),
+    // Coorte da semana (audiência, semana, faixa, tier): o board e o fechamento varrem por aqui.
+    index('league_membership_band_cohort_idx').on(t.audience, t.weekKey, t.band, t.tier),
+    check(
+      'league_membership_band_check',
+      sql`${t.band} is null or ${t.band} in (${sqlList(AGE_BANDS)})`,
+    ),
   ],
 )
 
@@ -3842,7 +4081,7 @@ function canonicalCreationOwnerFields() {
 /**
  * Virada, lote V4: de onde veio a linha canônica. `native_intent` (o padrão: todo gravador nativo)
  * ou `history_import` (a importação do histórico V1, com a admissão que a escreveu). O CHECK e a FK
- * entram NOT VALID na custom 0297 e são validados num lote posterior, numa custom própria.
+ * entram NOT VALID na custom 0306 e são validados num lote posterior, numa custom própria.
  */
 function canonicalCreationProvenanceFields() {
   return {
@@ -7499,6 +7738,7 @@ export { canonicalCreationRetirementReceipts } from './canonical-creation-retire
 export { learningMoldaObjects } from './canonical-molda-objects.schema'
 export { contentRoles, editorialChecks, editorialItems } from './editorial.schema'
 export { hubModerationDeliveryReceipts } from './hub-moderation-delivery.schema'
+export { learnerBandSnapshots } from './learner-band.schema'
 export {
   learningLessonCreationObjects,
   lessonCreationIntents,
@@ -7525,9 +7765,30 @@ export const editorialTracks = members.table(
     createdByUserId: uuid('created_by_user_id').notNull(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+    // Trilhas por faixa (T6, migration 0293): a área e a faixa da trilha (faixa nula = livre, para
+    // todas as idades), a trilha seguinte (de onde saem os desafios desta faixa), as metas ("nesta
+    // trilha você vai") e o estado de publicação. Os itens moram em `editorial_track_items`.
+    areaSlug: text('area_slug').references(() => learningAreas.slug, { onDelete: 'restrict' }),
+    ageBand: text('age_band').$type<AgeBand>(),
+    nextTrackId: uuid('next_track_id').references((): AnyPgColumn => editorialTracks.id, {
+      onDelete: 'set null',
+    }),
+    goals: jsonb('goals').$type<string[]>().notNull().default([]),
+    status: text('status').$type<BandTrackStatus>().notNull().default('published'),
   },
   (t) => [
     check('editorial_tracks_audience_check', sql`${t.audience} in ('kids','adult')`),
+    check(
+      'editorial_tracks_age_band_check',
+      sql`${t.ageBand} is null or (${t.ageBand} in (${sqlList(AGE_BANDS)}) and (${t.audience} = 'adult') = (${t.ageBand} = 'realizador'))`,
+    ),
+    check('editorial_tracks_status_check', sql`${t.status} in ('draft','published')`),
+    check(
+      'editorial_tracks_goals_check',
+      sql`jsonb_typeof(${t.goals}) = 'array' and jsonb_array_length(${t.goals}) <= 8`,
+    ),
+    check('editorial_tracks_next_check', sql`${t.nextTrackId} is distinct from ${t.id}`),
+    index('editorial_tracks_band_idx').on(t.audience, t.ageBand, t.status),
     check('editorial_tracks_name_check', sql`char_length(${t.name}) between 3 and 120`),
     check('editorial_tracks_objective_check', sql`char_length(${t.objective}) between 10 and 500`),
     check('editorial_tracks_order_check', sql`${t.sortOrder} >= 0 and ${t.version} >= 1`),
@@ -7535,6 +7796,11 @@ export const editorialTracks = members.table(
   ],
 )
 
+/**
+ * Histórico (lote FE, 07/12/2026): ninguém lê nem escreve; a 0293 copiou para
+ * `editorial_track_items`. Fica até a promoção seguinte à produção (expandir e contrair), quando sai
+ * numa migration própria com a trava antes do DROP.
+ */
 export const editorialTrackCourses = members.table(
   'editorial_track_courses',
   {
@@ -7551,6 +7817,45 @@ export const editorialTrackCourses = members.table(
     uniqueIndex('editorial_track_courses_position_uq').on(t.trackId, t.position),
     index('editorial_track_courses_course_idx').on(t.courseId),
     check('editorial_track_courses_position_check', sql`${t.position} >= 0`),
+  ],
+)
+
+/**
+ * Trilhas por faixa (T6, migration 0293): os itens de cada trilha, em ordem: um curso ou uma
+ * atividade da biblioteca, por referência (um curso, um progresso em todas as trilhas). `challenge`
+ * = o item vale como desafio para a faixa anterior à da trilha. Substitui `editorial_track_courses`
+ * (copiada aqui na 0293; a tabela antiga sai no lote final).
+ */
+export const editorialTrackItems = members.table(
+  'editorial_track_items',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    trackId: uuid('track_id')
+      .notNull()
+      .references(() => editorialTracks.id, { onDelete: 'cascade' }),
+    kind: text('kind').$type<BandTrackItemKind>().notNull(),
+    courseId: uuid('course_id').references(() => courses.id, { onDelete: 'cascade' }),
+    activityId: uuid('activity_id').references((): AnyPgColumn => activities.id, {
+      onDelete: 'cascade',
+    }),
+    position: integer('position').notNull(),
+    challenge: boolean('challenge').notNull().default(false),
+  },
+  (t) => [
+    uniqueIndex('editorial_track_items_position_uq').on(t.trackId, t.position),
+    uniqueIndex('editorial_track_items_course_uq')
+      .on(t.trackId, t.courseId)
+      .where(sql`${t.courseId} is not null`),
+    uniqueIndex('editorial_track_items_activity_uq')
+      .on(t.trackId, t.activityId)
+      .where(sql`${t.activityId} is not null`),
+    index('editorial_track_items_course_idx').on(t.courseId),
+    index('editorial_track_items_activity_idx').on(t.activityId),
+    check(
+      'editorial_track_items_kind_check',
+      sql`(${t.kind} = 'course' and ${t.courseId} is not null and ${t.activityId} is null) or (${t.kind} = 'activity' and ${t.activityId} is not null and ${t.courseId} is null)`,
+    ),
+    check('editorial_track_items_position_check', sql`${t.position} >= 0`),
   ],
 )
 

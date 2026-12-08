@@ -47,19 +47,26 @@ export async function useCreationSourceMode(
     set mode='canonical', version=2, operation_id=${existing.id} where id='creations'`
 }
 
-/** Roda `work` com a fonte no modo pedido e volta ao modo de antes, mesmo se `work` falhar. */
+/**
+ * Roda `work` com a fonte no modo pedido e devolve a linha de controle EXATA de antes (modo, versão e
+ * operação: também uma pausa `frozen` de um corte em andamento), mesmo se `work` falhar.
+ */
 export async function withCreationSourceMode<T>(
   connection: DbConnection,
   mode: 'legacy' | 'canonical',
   work: () => Promise<T>,
 ): Promise<T> {
-  const [current] = await connection.sql<{ mode: string }[]>`
-    select mode from members.creation_source_controls where id='creations'`
-  const previous = current?.mode === 'canonical' ? 'canonical' : 'legacy'
+  const sql = connection.sql
+  const [previous] = await sql<{ mode: string; version: number; operationId: string | null }[]>`
+    select mode, version, operation_id::text as "operationId"
+    from members.creation_source_controls where id='creations'`
+  if (!previous) throw new Error('A linha de controle da fonte das criações não existe.')
   await useCreationSourceMode(connection, mode)
   try {
     return await work()
   } finally {
-    await useCreationSourceMode(connection, previous)
+    await sql`update members.creation_source_controls
+      set mode=${previous.mode}, version=${previous.version}, operation_id=${previous.operationId}
+      where id='creations'`
   }
 }

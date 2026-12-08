@@ -1,4 +1,5 @@
 import 'server-only'
+import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { LearningSubject } from '@sistemazero/core/learning-identity'
 import type { SubjectToolUsage } from '@sistemazero/core/learning-identity/tool-usage'
 import {
@@ -7,6 +8,7 @@ import {
   type LessonSetView,
 } from '@sistemazero/core/lesson-sets'
 import type { StudioAuthoringOptions } from '@sistemazero/core/studio/authoring-catalog'
+import type { ScoreboardPageRaw, ScoreboardPeriod, ScorecardView } from '@/lib/band-scoreboard'
 import { LESSON_SET_NOT_FOUND_MESSAGE } from '@/lib/lesson-sets'
 import type { PensaFunnelView } from '@/lib/pensa-funnel'
 import type {
@@ -85,8 +87,6 @@ export interface AdminRankingEntryRaw {
   xp: number
   lastActivityDate: string | null
   photoUrl: string | null
-  levelSlug: string | null
-  journeyUnavailable?: true
 }
 
 export interface AdminRankingPageRaw {
@@ -115,6 +115,26 @@ export function getAdminRanking(p: {
       userIds: p.userIds === undefined ? undefined : p.userIds.join(',') || '-',
     },
   })
+}
+
+/**
+ * Trilhas por faixa (U4): o placar de uma faixa ("XP e liga"), o ranking do mês ou da semana como
+ * as crianças veem, mais quem está fora: `GET /members/admin/gamification/band-scoreboard`.
+ */
+export function getBandScoreboard(p: {
+  band: AgeBand
+  period: ScoreboardPeriod
+  limit: number
+  offset: number
+}): Promise<GatewayResponse<ScoreboardPageRaw>> {
+  return gatewayFetch('/members/admin/gamification/band-scoreboard', {
+    query: { band: p.band, period: p.period, limit: p.limit, offset: p.offset },
+  })
+}
+
+/** Trilhas por faixa (U4): a ficha da criança, "Trilhas e conquistas" (só leitura). */
+export function getLearnerScorecard(profileId: string): Promise<GatewayResponse<ScorecardView>> {
+  return gatewayFetch(`/members/admin/learner-scorecards/${enc(profileId)}`)
 }
 
 /** Lista membros (admin) via gateway: `GET /members/admin/members` (JWT + RBAC). */
@@ -168,8 +188,8 @@ export function getMember(
 export interface ProfileOverviewView {
   profileId: string
   xp: number
-  levelSlug: string | null
-  journeyUnavailable?: true
+  /** Lote FK: a faixa do retrato guardado no lugar do posto (`null` sem retrato ou sem faixa). */
+  ageBand: import('@sistemazero/core/age-bands').AgeBand | null
   streakCurrent: number
   lastActivityDate: string | null
   pendingSubmissions: number

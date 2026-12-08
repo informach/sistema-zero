@@ -46,6 +46,8 @@ function service(downloads: MaterialDownloadLog | undefined, audience: CourseAud
     expectedStorageRefHash: createHash('sha256').update(attachment.url).digest('hex'),
   }
   grantLifetime(context.entitlements, { userId: input.accountId, courseRef: slug })
+  // O perfil Kids admitido na conta (o acesso ao curso Kids confere o registro, lote FC1).
+  if (audience === 'kids') context.kidsJourneySnapshots.owners.set(userId, input.accountId)
   const warnings: string[] = []
   const record = new RecordMaterialDownloadService(
     new GetAttachmentDownloadService(context.checkAccess, context.courses, context.progress),

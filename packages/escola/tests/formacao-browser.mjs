@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import { runEscolaScreenBrowser } from './fixtures/escola-component-browser.mjs'
 
-// P9 Formação (A3): a trilha em andamento, as trilhas com o progresso, os encontros, a Jornada do
-// professor e o certificado; sem trilha publicada, o texto do que vem.
+// P9 Formação (A3): a trilha em andamento, as trilhas com o progresso, os encontros, o caminho para
+// as Trilhas e o certificado; sem trilha publicada, o texto do que vem.
 await runEscolaScreenBrowser(
   {
     entry: 'tests/fixtures/formacao-browser.tsx',
@@ -19,7 +19,11 @@ await runEscolaScreenBrowser(
   async ({ page, origin, capture }) => {
     await page.getByText('Mediador de criação · aula 2: Perguntar em vez de resolver').waitFor()
     await page.getByText('Revisão do primeiro mês').waitFor()
-    await page.getByText('Faísca · 2 de 8 aulas', { exact: false }).waitFor()
+    await page.getByRole('heading', { name: 'As trilhas das suas turmas' }).waitFor()
+    assert.equal(
+      await page.getByRole('link', { name: 'Ir para as Trilhas' }).getAttribute('href'),
+      '/trilhas',
+    )
     await capture('formacao')
     const [download] = await Promise.all([
       page.waitForEvent('download'),

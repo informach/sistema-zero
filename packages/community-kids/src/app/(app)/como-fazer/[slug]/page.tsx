@@ -9,7 +9,7 @@ import { KidsPageHeader } from '@/components/kids/kids-page-header'
 import { backToSection, HELP_NAV } from '@/components/kids/nav'
 import { HELP_COLLECTION_ICON } from '@/lib/help-collections'
 import { resolveHelpReturn } from '@/lib/help-return'
-import { getCreativeTools } from '@/server/creator-journey'
+import { getCreativeTools } from '@/server/creative-tools'
 import {
   getHelpTutorialReadonly,
   listHelpCollectionsReadonly,
@@ -86,7 +86,7 @@ export default async function TutorialPage({
             <HelpToolNotice
               tool={tutorial.toolRef}
               state={tool?.state ?? null}
-              requiredLevel={tool?.requiredLevel}
+              opensAt={tool?.opensAt}
               studioCurriculum={tool?.studioCurriculum}
             />
           </div>

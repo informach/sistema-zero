@@ -1,0 +1,113 @@
+import { and, asc, eq, inArray, sql } from 'drizzle-orm'
+import type { PostgresJsDatabase } from 'drizzle-orm/postgres-js'
+import { authorRoomSlots, rooms } from './schema'
+
+export type MultiplayerDatabase = PostgresJsDatabase<Record<string, never>>
+type Transaction = Parameters<Parameters<MultiplayerDatabase['transaction']>[0]>[0]
+export interface RoomLockScope {
+  authorProfileId: string
+  hostProfileIds: readonly string[]
+}
+export function normalizedUuid(value: string): string {
+  if (!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(value))
+    throw new Error('Identificador de lock inválido.')
+  return value.toLowerCase()
+}
+
+/** Internal unit of work, not authorization. Services must prove ownership and rights first. */
+export class RoomTransaction {
+  private active = true
+  private readonly lockedRooms = new Set<string>()
+  private lastRoomLock = ''
+  constructor(
+    readonly db: Transaction,
+    readonly scope: RoomLockScope,
+    readonly slots: readonly (typeof authorRoomSlots.$inferSelect)[],
+  ) {}
+  assertActive() {
+    if (!this.active) throw new Error('A transação de sala já terminou.')
+  }
+  finish() {
+    this.active = false
+  }
+  assertHost(hostProfileId: string) {
+    this.assertActive()
+    if (!this.scope.hostProfileIds.includes(normalizedUuid(hostProfileId)))
+      throw new Error('Anfitrião fora do escopo de locks.')
+  }
+  async lockRoom(roomId: string) {
+    this.assertActive()
+    roomId = normalizedUuid(roomId)
+    if (!this.lockedRooms.has(roomId) && roomId < this.lastRoomLock)
+      throw new Error('Bloqueie salas distintas em ordem de identificador.')
+    const [room] = await this.db
+      .select()
+      .from(rooms)
+      .where(
+        and(
+          eq(rooms.id, roomId),
+          eq(rooms.authorProfileId, this.scope.authorProfileId),
+          inArray(rooms.hostProfileId, this.scope.hostProfileIds),
+        ),
+      )
+      .for('update')
+    if (!room) return null
+    if (room.authorProfileId !== this.scope.authorProfileId)
+      throw new Error('Autor fora do escopo de locks.')
+    this.assertHost(room.hostProfileId)
+    this.lockedRooms.add(roomId)
+    this.lastRoomLock = roomId > this.lastRoomLock ? roomId : this.lastRoomLock
+    return room
+  }
+  rememberInsertedRoom(roomId: string) {
+    this.assertActive()
+    this.lockedRooms.add(normalizedUuid(roomId))
+  }
+  assertRoom(roomId: string) {
+    this.assertActive()
+    if (!this.lockedRooms.has(normalizedUuid(roomId)))
+      throw new Error('A sala precisa ser bloqueada antes da escrita.')
+  }
+}
+
+export async function withRoomTransaction<T>(
+  db: MultiplayerDatabase,
+  input: RoomLockScope,
+  work: (context: RoomTransaction) => Promise<T>,
+): Promise<T> {
+  // Snapshot before awaiting. Hash collisions only serialize unrelated owners, never bypass locks.
+  const scope = Object.freeze({
+    authorProfileId: normalizedUuid(input.authorProfileId),
+    hostProfileIds: Object.freeze([...new Set(input.hostProfileIds.map(normalizedUuid))].sort()),
+  })
+  if (!scope.hostProfileIds.length || scope.hostProfileIds.length > 4)
+    throw new Error('Escopo de anfitriões inválido.')
+  return db.transaction(async (transaction) => {
+    await transaction.execute(sql`set local lock_timeout='1500ms'`)
+    await transaction.execute(sql`set local statement_timeout='5000ms'`)
+    await transaction.execute(
+      sql`select pg_advisory_xact_lock(hashtextextended(${`mp.author:${scope.authorProfileId}`},0))`,
+    )
+    for (const host of scope.hostProfileIds)
+      await transaction.execute(
+        sql`select pg_advisory_xact_lock(hashtextextended(${`mp.host:${host}`},0))`,
+      )
+    await transaction
+      .insert(authorRoomSlots)
+      .values([1, 2, 3].map((slot) => ({ profileId: scope.authorProfileId, slot })))
+      .onConflictDoNothing()
+    const slots = await transaction
+      .select()
+      .from(authorRoomSlots)
+      .where(eq(authorRoomSlots.profileId, scope.authorProfileId))
+      .orderBy(asc(authorRoomSlots.slot))
+      .for('update')
+    if (slots.length !== 3) throw new Error('Registro de slots do autor incompleto.')
+    const context = new RoomTransaction(transaction, scope, slots)
+    try {
+      return await work(context)
+    } finally {
+      context.finish()
+    }
+  })
+}

@@ -1,10 +1,10 @@
 import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared-runtime'
 import { createRoot } from 'react-dom/client'
+import { ComunidadeTabs } from '../../src/components/familia/comunidade-tabs'
 import {
   FamilyShowcase,
   MuralAudienceSwitch,
 } from '../../src/components/familia/criar/family-showcase'
-import { CriarTabs } from '../../src/components/familia/criar-tabs'
 import type { FamilyShowcaseState } from '../../src/lib/family-showcase'
 
 const router = { back() {}, forward() {}, refresh() {}, push() {}, replace() {}, prefetch() {} }
@@ -64,7 +64,7 @@ function Fixture() {
       <header className="sz-band">
         <div className="sz-page flex flex-col gap-4 pt-8 pb-6">
           <h1 className="sz-h1 m-0">Criar jogos</h1>
-          <CriarTabs current="mural" />
+          <ComunidadeTabs current="mural" />
           <MuralAudienceSwitch current="familia" />
         </div>
       </header>

@@ -81,6 +81,7 @@ export function PintaClient({
   narrationEnabled = false,
   onCompletionControlChange,
   initialCanvas,
+  allowTools,
 }: {
   viewerId: string | null
   audience?: 'adult' | 'kids'
@@ -91,7 +92,18 @@ export function PintaClient({
   onCompletionControlChange?: (control: EmbeddedCreationControl | null) => void
   /** O molde de um objeto do Arquipélago: o Pinta abre (ou reabre) a planificação dele. */
   initialCanvas?: PintaInitialCanvas
+  /**
+   * Trilhas por faixa (T8): as ferramentas da caixa (o Pinta essencial, `pintaAllowToolsFromTools`).
+   * Ausente = o Pinta completo.
+   */
+  allowTools?: readonly string[]
 }) {
+  // O servidor manda uma lista nova a cada render: pelo CONTEÚDO, o adapter só muda quando muda.
+  const allowToolsKey = allowTools ? JSON.stringify(allowTools) : null
+  const stableAllowTools = useMemo<readonly string[] | undefined>(
+    () => (allowToolsKey ? (JSON.parse(allowToolsKey) as string[]) : undefined),
+    [allowToolsKey],
+  )
   // A conta do Pinta (fila causal e paletas negociadas) vale para todo aluno desde 23/11/2026, sem
   // flag: o escopo vem do servidor (`PintaAccountSession`) e cobre também o Pinta do Arquipélago.
   const account = usePintaAccount(viewerId, audience)
@@ -293,6 +305,7 @@ export function PintaClient({
     const taskSession = missionSession
     return {
       theme,
+      ...(stableAllowTools ? { allowTools: stableAllowTools } : {}),
       studioOwned: canSendDrawing,
       // "Abrir o Estúdio" (link no sucesso da ponte).
       onOpenStudio: () =>
@@ -360,6 +373,7 @@ export function PintaClient({
     }
     // ⚠️ `theme` saiu do dep array: virou constante (sem tema escuro nesta plataforma).
   }, [
+    stableAllowTools,
     studioAvailable,
     router,
     handoff,

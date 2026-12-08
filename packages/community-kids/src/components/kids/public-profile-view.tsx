@@ -6,7 +6,6 @@ import { badgeInfo, badgeTone } from './badges'
 import { KidsBand } from './kids-band'
 import { KidsEyebrow } from './kids-eyebrow'
 import { KidsSectionHeader } from './kids-section-header'
-import { LevelBadge } from './level-badge'
 import { backToSection } from './nav'
 import { LazyRoomCanvas } from './room/lazy-room-canvas'
 
@@ -52,7 +51,6 @@ export function PublicProfileView({ profile }: { profile: PublicProfileDTO }) {
             <AvatarWithAura
               photoUrl={profile.avatarPhotoUrl ?? null}
               name={profile.name}
-              levelSlug={profile.level?.slug}
               size="xl"
               // O quadrado de vidro do "Meu perfil": sobre o azul do herói, o círculo sumiria.
               className="kids-marca-vidro size-24 shrink-0 rounded-[1.5rem] md:size-[6.5rem]"
@@ -66,7 +64,6 @@ export function PublicProfileView({ profile }: { profile: PublicProfileDTO }) {
                 >
                   {profile.name}
                 </h1>
-                <LevelBadge levelSlug={profile.level?.slug} variant="destaque" />
               </div>
               <p className="mt-4 flex flex-wrap items-center gap-2 font-bold text-[0.8125rem]">
                 <span className={VIDRO}>

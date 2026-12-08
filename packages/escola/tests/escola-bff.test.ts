@@ -173,6 +173,51 @@ describe('A2: as mutações do BFF do Escola', () => {
     })
   })
 
+  test('trilhas por faixa: a turma leva a faixa e o ranking; o PATCH só mexe nos dois', async () => {
+    reply = { status: 201, body: { class: { id: CONVITE } } }
+    const ANO = '7c9e6679-7425-40de-944b-e07fc1f90ae7'
+    const criada = await dispatchSpaceRoute(
+      pedido('POST', {
+        schoolYearId: ANO,
+        name: '2º A',
+        grade: 'ef2',
+        shift: 'manha',
+        ageBand: 'faisca',
+        rankingEnabled: true,
+      }),
+      ['turmas'],
+    )
+    expect(criada.status).toBe(201)
+    expect(calls.at(-1)?.opts.body).toEqual({
+      schoolYearId: ANO,
+      name: '2º A',
+      grade: 'ef2',
+      shift: 'manha',
+      ageBand: 'faisca',
+      rankingEnabled: true,
+    })
+    reply = { status: 200, body: { class: { id: CONVITE } } }
+    const editada = await dispatchSpaceRoute(
+      pedido('PATCH', { rankingEnabled: false, name: 'outro', capacity: 10 }),
+      ['turmas', CONVITE],
+    )
+    expect(editada.status).toBe(200)
+    expect(calls.at(-1)).toEqual({
+      path: `/institutions/space/${ESCOLA}/school/classes/${CONVITE}`,
+      opts: { method: 'PATCH', body: { rankingEnabled: false } },
+    })
+    const torta = await dispatchSpaceRoute(pedido('PATCH', { rankingEnabled: 'sim' }), [
+      'turmas',
+      CONVITE,
+    ])
+    expect(torta.status).toBe(400)
+    verdict = { ok: true, user: user('professor') }
+    expect(
+      (await dispatchSpaceRoute(pedido('PATCH', { rankingEnabled: true }), ['turmas', CONVITE]))
+        .status,
+    ).toBe(403)
+  })
+
   test('a planilha vai com o teto de 512 KB e o prazo maior', async () => {
     reply = { status: 201, body: { batch: { id: CONVITE } } }
     const csv = `nome;turma;nascimento\n${'Ana;5º B;14/03/2016\n'.repeat(1000)}`

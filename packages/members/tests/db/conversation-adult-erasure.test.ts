@@ -188,7 +188,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       await db.execute(sql`drop function members.qa_cross_subject_delete()`)
       time = Date.now()
       const receipt = await repository.purge(command, purpose())
-      expect(receipt.policy).toBe('members-adult-namespace-v5')
+      expect(receipt.policy).toBe('members-adult-namespace-v6')
       expect(receipt.privateCleanup).toMatchObject({
         state: 'confirmed',
         operationId: receipt.operationId,
@@ -480,7 +480,8 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         )
       try {
         let blocked = false
-        const until = performance.now() + 700
+        // Folga para a purga chegar ao recibo (desde a política v6 ela também apaga as criações).
+        const until = performance.now() + 5000
         while (performance.now() < until) {
           const [row] = await connection<
             { n: number }[]

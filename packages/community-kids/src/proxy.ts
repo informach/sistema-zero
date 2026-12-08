@@ -16,6 +16,8 @@ export const proxy = createMemberProxy({
   // de SELEÇÃO — isenta do gate de perfil abaixo.
   protectedPrefixes: [
     '/cursos',
+    // Trilhas por faixa (U1): as trilhas da criança.
+    '/trilhas',
     // Lote K (K7): Atividades (Para fazer, Minhas bibliotecas e Continuar).
     '/atividades',
     // Bibliotecas de atividades (P1-11), dentro de Cursos.

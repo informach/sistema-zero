@@ -235,26 +235,26 @@ describe('collectAuthorIds', () => {
 
 describe('attachAuthorAvatars', () => {
   const AVATARS = {
-    [ME]: { photoUrl: 'https://r2/me.webp', level: 'god' },
-    [OTHER]: { photoUrl: null, level: 'noob' },
+    [ME]: { photoUrl: 'https://r2/me.webp' },
+    [OTHER]: { photoUrl: 'https://r2/other.webp' },
   }
 
-  test('anexa avatar+nível pelo authorId CRU; sobrevive à redação posterior', () => {
+  test('anexa o avatar pelo authorId CRU; sobrevive à redação posterior', () => {
     const enriched = attachAuthorAvatars(
       { id: 't', authorId: OTHER, authorKind: 'learner_profile' },
       AVATARS,
     ) as {
       authorAvatarUrl?: string | null
-      authorLevel?: string | null
     }
-    expect(enriched.authorLevel).toBe('noob')
-    // Depois de redigir, o avatar/nível continuam (são estruturais, `...item`).
+    expect(enriched.authorAvatarUrl).toBe('https://r2/other.webp')
+    expect(enriched).not.toHaveProperty('authorLevel')
+    // Depois de redigir, o avatar continua (é estrutural, `...item`).
     const redacted = redactAuthors(enriched, ME, true) as {
       authorId: string | null
-      authorLevel?: string | null
+      authorAvatarUrl?: string | null
     }
     expect(redacted.authorId).toBeNull()
-    expect(redacted.authorLevel).toBe('noob')
+    expect(redacted.authorAvatarUrl).toBe('https://r2/other.webp')
   })
 
   test('página: enriquece cada item; autor fora do mapa fica intacto', () => {
@@ -266,9 +266,9 @@ describe('attachAuthorAvatars', () => {
         ],
       },
       AVATARS,
-    ) as { items: { authorAvatarUrl?: string | null; authorLevel?: string | null }[] }
-    expect(out.items[0]?.authorLevel).toBe('god')
-    expect(out.items[1]?.authorLevel).toBeUndefined()
+    ) as { items: { authorAvatarUrl?: string | null }[] }
+    expect(out.items[0]?.authorAvatarUrl).toBe('https://r2/me.webp')
+    expect(out.items[1]?.authorAvatarUrl).toBeUndefined()
   })
 })
 
@@ -318,12 +318,10 @@ test('perfil adulto privado não volta a ser público por snapshot antigo do Hub
     authorProfileId: OTHER,
     authorDisplayName: 'Nome escolhido',
     authorAvatarUrl: null,
-    authorJourney: null,
   })
 })
 
-test('adulto: foto e etapa só de quem mostra o perfil, nunca de um retrato antigo do Hub', () => {
-  const journey = { position: 3, total: 8, title: 'Inventor(a)' }
+test('adulto: foto só de quem mostra o perfil, nunca de um retrato antigo do Hub; sem etapa', () => {
   const page = {
     items: [
       {
@@ -337,19 +335,16 @@ test('adulto: foto e etapa só de quem mostra o perfil, nunca de um retrato anti
   }
   const out = attachAdultPublicIdentities(
     page,
-    new Map([['user-public', { nickname: 'Ana', photoUrl: 'https://cdn/ana.png', journey }]]),
+    new Map([['user-public', { nickname: 'Ana', photoUrl: 'https://cdn/ana.png' }]]),
   ) as { items: Record<string, unknown>[] }
-  expect(out.items[0]).toMatchObject({
-    authorPublic: false,
-    authorAvatarUrl: null,
-    authorJourney: null,
-  })
+  expect(out.items[0]).toMatchObject({ authorPublic: false, authorAvatarUrl: null })
   expect(out.items[1]).toMatchObject({
     authorPublic: true,
     authorDisplayName: 'Ana',
     authorAvatarUrl: 'https://cdn/ana.png',
-    authorJourney: journey,
   })
+  // O adulto é da faixa Realizador (lote FA): nenhuma etapa da Jornada adulta vai ao Mural.
+  expect(out.items.some((item) => 'authorJourney' in item)).toBe(false)
 })
 
 test('UUID igual sozinho não marca posse e os diretórios não atravessam namespaces', () => {
@@ -368,7 +363,7 @@ test('UUID igual sozinho não marca posse e os diretórios não atravessam names
       both,
       new Map([[ME, { nickname: 'Adulto público', photoUrl: 'https://adult.test/photo' }]]),
     ),
-    { [ME]: { photoUrl: 'https://child.test/avatar', level: 'noob' } },
+    { [ME]: { photoUrl: 'https://child.test/avatar' } },
   )
   expect(enriched).toMatchObject({
     items: [

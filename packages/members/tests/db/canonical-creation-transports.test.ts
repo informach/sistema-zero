@@ -35,7 +35,6 @@ import {
   CreationSourceMigratingError,
 } from '../../src/domain/creations/creation.errors'
 import { AccessDeniedError } from '../../src/domain/entitlement/entitlement.errors'
-import { LearningConflictError } from '../../src/domain/learning/learning.errors'
 import { DrizzleLiveHomeCreationIndex } from '../../src/infrastructure/live/live-home-projects'
 import { DrizzleWorkOwnership } from '../../src/infrastructure/persistence/drizzle/access-work-ownership.repository'
 import { DrizzleCreationHistoryClassificationRepository } from '../../src/infrastructure/persistence/drizzle/creation-history-classification.repository'
@@ -212,8 +211,13 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       const adultKey = (tail: string) => `creations/adult/${ids.adult}/${tail}`
 
       // O V1 de sempre: a criança K (Molda com parte, Estúdio, rascunho da aula do Pinta) e o adulto A
-      // (Molda e rascunho da aula do Estúdio).
+      // (Molda e rascunho da aula do Estúdio). Os arquivos primeiro: a linha V1 guarda os fatos deles
+      // (os bytes do principal e de cada parte), que a importação da V4 confere com o recibo.
       const kidMoldaRef = kidKey('molda/k-molda/2.json.gz')
+      const kidMoldaFile = storage.put(kidMoldaRef, { molda: 'cena' })
+      const kidMoldaPart = storage.put(kidKey(`molda/k-molda/parts/${part(2)}.1.gz`), {
+        mesh: [1, 2, 3],
+      })
       const kidMoldaId = await seedV1Creation(connection, {
         audience: 'kids',
         user: ids.kid,
@@ -223,12 +227,11 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         kind: 'model',
         revision: 2,
         storageRef: kidMoldaRef,
-        bytes: 90,
-        parts: [{ hash: part(2), bytes: 60, rev: 1 }],
+        bytes: kidMoldaFile.bytes + kidMoldaPart.bytes,
+        parts: [{ hash: part(2), bytes: kidMoldaPart.bytes, rev: 1 }],
       })
-      storage.put(kidMoldaRef, { molda: 'cena' })
-      storage.put(kidKey(`molda/k-molda/parts/${part(2)}.1.gz`), { mesh: [1, 2, 3] })
       const kidStudioRef = kidKey('studio/k-jogo/1.json.gz')
+      const kidStudioFile = storage.put(kidStudioRef, { project: 'jogo' })
       await seedV1Creation(connection, {
         audience: 'kids',
         user: ids.kid,
@@ -236,10 +239,10 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         tool: 'studio',
         item: 'k-jogo',
         storageRef: kidStudioRef,
-        bytes: 30,
+        bytes: kidStudioFile.bytes,
       })
-      storage.put(kidStudioRef, { project: 'jogo' })
       const kidLessonRef = kidKey(`lesson-pinta/${ids.block}/1.json.gz`)
+      const kidLessonFile = storage.put(kidLessonRef, { lesson: 'pinta' })
       await seedV1Creation(connection, {
         audience: 'kids',
         user: ids.kid,
@@ -247,10 +250,10 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         tool: 'lesson-pinta',
         item: ids.block,
         storageRef: kidLessonRef,
-        bytes: 12,
+        bytes: kidLessonFile.bytes,
       })
-      storage.put(kidLessonRef, { lesson: 'pinta' })
       const adultMoldaRef = adultKey('molda/a-molda/1.json.gz')
+      const adultMoldaFile = storage.put(adultMoldaRef, { molda: 'adulto' })
       const adultMoldaId = await seedV1Creation(connection, {
         audience: 'adult',
         user: ids.adult,
@@ -259,10 +262,10 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         item: 'a-molda',
         kind: 'model',
         storageRef: adultMoldaRef,
-        bytes: 40,
+        bytes: adultMoldaFile.bytes,
       })
-      storage.put(adultMoldaRef, { molda: 'adulto' })
       const adultLessonRef = adultKey(`lesson-studio/${ids.adultBlock}/1.json.gz`)
+      const adultLessonFile = storage.put(adultLessonRef, { lesson: 'adulto' })
       await seedV1Creation(connection, {
         audience: 'adult',
         user: ids.adult,
@@ -270,9 +273,8 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         tool: 'lesson-studio',
         item: ids.adultBlock,
         storageRef: adultLessonRef,
-        bytes: 15,
+        bytes: adultLessonFile.bytes,
       })
-      storage.put(adultLessonRef, { lesson: 'adulto' })
       await grant(ids.parent)
 
       const kidSession = {
@@ -401,9 +403,14 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect(canonicalBefore?.count).toBe(0)
       // O V1 serve como antes: lê, a posse é a do V1 e o V1 grava.
       expect((await legacy.get(ids.kid, 'molda', 'k-molda'))?.revision).toBe(2)
-      expect(await ownership.owns(ids.kid, { tool: 'molda', workId: kidMoldaId })).toBe(true)
+      expect(
+        await ownership.owns(ids.kid, { kind: 'created_work', tool: 'molda', workId: kidMoldaId }),
+      ).toBe(true)
       expect((await subjectCreationReadSelection(db(), kidIdentity)).kind).toBe('legacy')
       expect((await home.candidates(ids.kid, 10)).map((c) => c.itemId)).toEqual(['k-jogo'])
+      // O V1 grava como antes; os bytes reservados são os do arquivo que sobe (os fatos da linha).
+      const legacyRef = kidKey('molda/k-legado/1.json.gz')
+      const legacyFile = storage.put(legacyRef, { molda: 'legado' })
       const v1Write = await legacy.reserveUpload({
         userId: ids.kid,
         accountId: ids.parent,
@@ -413,14 +420,12 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         kind: 'model',
         itemUpdatedAt: real(),
         now: real(),
-        bytes: 11,
+        bytes: legacyFile.bytes,
         baseRevision: 0,
         thumb: null,
         limits,
       })
       expect(v1Write).toMatchObject({ ok: true })
-      const legacyRef = kidKey('molda/k-legado/1.json.gz')
-      storage.put(legacyRef, { molda: 'legado' })
       expect(
         await legacy.commit({
           userId: ids.kid,
@@ -508,7 +513,9 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         select (select id::text from members.learning_creations where subject_id=${ids.kid} and item_id='k-molda') as kid,
           (select id::text from members.learning_creations where subject_id=${ids.adult} and item_id='a-molda') as adult`
       expect(canonicalIds).toEqual({ kid: kidMoldaId, adult: adultMoldaId })
-      expect(await ownership.owns(ids.kid, { tool: 'molda', workId: kidMoldaId })).toBe(true)
+      expect(
+        await ownership.owns(ids.kid, { kind: 'created_work', tool: 'molda', workId: kidMoldaId }),
+      ).toBe(true)
       expect((await subjectCreationReadSelection(db(), kidIdentity)).kind).toBe('canonical')
       expect((await subjectCreationReadSelection(db(), adultIdentity)).kind).toBe('canonical')
       expect(
@@ -517,6 +524,11 @@ describe.skipIf(!accessRightsDatabaseUrl)(
             kind: 'learner_profile',
             profileId: randomUUID(),
             creatorAccountSnapshotId: null,
+            provenance: {
+              kind: 'institution',
+              institutionId: randomUUID(),
+              registrationId: randomUUID(),
+            },
           })
         ).kind,
         // A régua antiga para o perfil da escola (a galeria e a entrega pela rota de sempre).
@@ -650,7 +662,13 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         select id::text as id from members.learning_creations
         where subject_id=${ids.kid} and item_id like 'nova-%'`
       if (!nativeKid) throw new Error('A obra nova da criança devia existir no canônico.')
-      expect(await ownership.owns(ids.kid, { tool: 'molda', workId: nativeKid.id })).toBe(true)
+      expect(
+        await ownership.owns(ids.kid, {
+          kind: 'created_work',
+          tool: 'molda',
+          workId: nativeKid.id,
+        }),
+      ).toBe(true)
       // Gravar por cima de uma obra importada: a revisão nova sobre a importada (a mesma régua da base).
       const over = {
         ...kidMolda,
@@ -690,16 +708,13 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         canonicalLessonCreationObjectKey(kidIdentity, birth, kidLessonRef),
       )
       expect((await t.lessons.read(adultLessonTarget)).item?.revision).toBe(1)
-      // Limite registrado (para a V7): os objetos do rascunho importado não estão na fila dos objetos
-      // da aula (`learning_lesson_creation_objects` exige a intenção, que a importação não tem).
-      // Apagar ou substituir o rascunho importado pelo caminho canônico recusa com o conflito, sem
-      // mudar nada. Quando a retirada dos objetos importados existir, este caso passa a apagar.
+      // Apagar o rascunho importado pelo caminho canônico: a importação da V4 registra os objetos dele
+      // na fila da aula (`history_import`), então a retirada da revisão anterior acha cada um.
       expect(
-        await failure(
-          t.lessons.remove(adultLessonTarget, { baseRevision: 1, maxFormatVersion: 1 }),
-        ),
-      ).toBeInstanceOf(LearningConflictError)
-      expect((await t.lessons.read(adultLessonTarget)).item?.revision).toBe(1)
+        (await t.lessons.remove(adultLessonTarget, { baseRevision: 1, maxFormatVersion: 1 }))
+          .result,
+      ).toMatchObject({ ok: true, deleted: true })
+      expect((await t.lessons.read(adultLessonTarget)).item).toBeNull()
 
       // A lista da casa da oficina: em canonical, a linha canônica; em legacy, só o V1.
       await q().begin(async (tx) => {
@@ -729,7 +744,13 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         'Obra',
       )
       expect((await subjectCreationReadSelection(db(), kidIdentity)).kind).toBe('legacy')
-      expect(await ownership.owns(ids.kid, { tool: 'molda', workId: nativeKid.id })).toBe(false)
+      expect(
+        await ownership.owns(ids.kid, {
+          kind: 'created_work',
+          tool: 'molda',
+          workId: nativeKid.id,
+        }),
+      ).toBe(false)
       expect(await failure(t.free.list(kid.actor, kidMolda))).toBeInstanceOf(
         CreationReopenRequiredError,
       )

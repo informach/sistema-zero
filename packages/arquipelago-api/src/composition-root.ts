@@ -2,7 +2,6 @@ import { createLogger, type Logger } from '@sistemazero/core/logging'
 import { DireitoAoJogo } from './application/direito-ao-jogo'
 import { ServicoDaExclusaoDaCrianca } from './application/exclusao-da-crianca'
 import { LeiturasDosMembros } from './application/leituras-dos-membros'
-import { ConferenciaDoMapa } from './application/mapa-das-ilhas'
 import { ServicoDaEquipe } from './application/servico-da-equipe'
 import { ServicoDaFamilia } from './application/servico-da-familia'
 import { ServicoDaGaleria } from './application/servico-da-galeria'
@@ -87,14 +86,12 @@ export function createApplication(env: Env): Application {
     (jogador) => galeria.aparenciasPagas(jogador),
     direito,
   )
-  const mapa = new ConferenciaDoMapa(membros, logger)
   const leituras = new LeiturasDosMembros(membros)
   const cartas = new ServicoDasCartas(politica, leituras)
   const equipe = new ServicoDaEquipe(
     new DrizzleRepositorioDeDesafios(connection.db),
     membros,
     leituras,
-    mapa,
     undefined,
     undefined,
     repertorioPlanejado.fontes,
@@ -239,7 +236,6 @@ export function createApplication(env: Env): Application {
     readiness: async () => {
       await connection.sql`select 1`
     },
-    mapaDasIlhas: () => mapa.situacao().situacao,
   })
 
   let server: ReturnType<typeof app.listen> | null = null
@@ -262,8 +258,6 @@ export function createApplication(env: Env): Application {
         desafios: env.ARQUIPELAGO_DESAFIOS,
         moedas: moedas !== null,
       })
-      // Não segura a subida: o resultado sai no log e no /readyz.
-      void mapa.conferir()
     },
     async stop() {
       await server?.stop()

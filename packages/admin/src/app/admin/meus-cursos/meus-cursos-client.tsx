@@ -20,7 +20,7 @@ const AUDIENCE_TEXT = { kids: 'Kids', adult: 'Família' } as const
 
 /**
  * Meus cursos (melhoria do admin, Lote 16): os cursos em que a pessoa é autora ou revisora, com a
- * Saúde de cada um e o atalho para a Publicação e para as dúvidas. É a tela "Cursos e trilhas" do
+ * Saúde de cada um e o atalho para a Publicação e para as dúvidas. É a tela "Cursos" do
  * professor; quem é da equipe também a abre para ver os cursos em que trabalha.
  */
 export function MeusCursosClient() {

@@ -1,7 +1,6 @@
 import type { CheckAccessService } from './application/access/check-access.service'
 import type { AccessDecisionService } from './application/access-rights/access-decision.service'
-import type { AdultJourneyService } from './application/adult-journey/adult-journey.service'
-import type { KidsJourneyQueryService } from './application/kids-journey/kids-journey-query.service'
+import type { KidsProfileRegistry } from './application/gamification/get-gamification.service'
 import { LearnerCertificateService } from './application/learning/learner-certificate.service'
 import { LearnerCertificateNameService } from './application/learning/learner-certificate-name.service'
 import { LearnerContentDownloadService } from './application/learning/learner-content-download.service'
@@ -43,10 +42,10 @@ export function createLearningCourseExecution(input: {
   legacyAccess: Pick<CheckAccessService, 'requireById'>
   recorded: Pick<LearnerLegacyRecordedAccessService, 'read' | 'collection'>
   entitlements: Pick<EntitlementRepository, 'listActiveByUser'>
-  adultJourney: Pick<AdultJourneyService, 'courseState'>
   decisions: Pick<AccessDecisionService, 'decide'>
   rights: Pick<AccessRightsRepository, 'evidence'>
-  journey: Pick<KidsJourneyQueryService, 'courseState'>
+  /** Lote FC1: o perfil Kids admitido na conta (no lugar do currículo da Jornada). */
+  kidsRegistry: KidsProfileRegistry
   preview: StaffLearningPreviewAuthority
   regular: OwnRegularSessionAuthority
   certificateIdentity: LearnerCertificateIdentityAuthority
@@ -60,7 +59,6 @@ export function createLearningCourseExecution(input: {
       recorded: input.recorded,
       decisions: input.decisions,
       rights: input.rights,
-      journey: input.journey,
       preview: input.preview,
       regular: input.regular,
       live: new DrizzleLearningLiveLessonReader(db),
@@ -71,7 +69,7 @@ export function createLearningCourseExecution(input: {
     authorization,
     parentCatalog: new LearnerParentCatalogService({
       own,
-      catalog: new DrizzleLearningParentCatalogReader(db, clock, input.journey),
+      catalog: new DrizzleLearningParentCatalogReader(db, clock, input.kidsRegistry),
     }),
     collection: new LearnerCoursesService({
       own,
@@ -79,8 +77,7 @@ export function createLearningCourseExecution(input: {
       entitlements: input.entitlements,
       courses: input.courses,
       facts: new DrizzleLearningCourseCollectionReader(db, clock),
-      journey: input.journey,
-      adultJourney: input.adultJourney,
+      kidsRegistry: input.kidsRegistry,
       clock,
     }),
     materialActors: new ResolveLearningCourseDeliveryActorService({

@@ -1,0 +1,172 @@
+import Link from 'next/link'
+import { redirect } from 'next/navigation'
+import {
+  areaColor,
+  BandChip,
+  Cap,
+  LooseItemRow,
+  ReviewTrackRow,
+  Thumb,
+  TrackCard,
+  TrackProgressBar,
+} from '@/components/kids/band-tracks/track-parts'
+import { KidsBand } from '@/components/kids/kids-band'
+import {
+  areaName,
+  bandName,
+  challengeGroups,
+  mainTrack,
+  trackAction,
+  trackProgressLine,
+} from '@/lib/band-tracks'
+import { ageBandsReadonly, bandTracksReadonly } from '@/server/members'
+import { getSession } from '@/server/session'
+
+export const dynamic = 'force-dynamic'
+
+/**
+ * Trilhas por faixa (U1, prancha "Trilhas da faixa"): a trilha principal da faixa, as outras trilhas
+ * dela, os desafios que vêm da faixa seguinte, o que é para todas as idades e as trilhas das faixas
+ * anteriores ("para relembrar"). O que aparece é decidido no Members.
+ */
+export default async function TrilhasPage() {
+  const session = await getSession()
+  if (!session) redirect('/login')
+  const [view, catalog] = await Promise.all([bandTracksReadonly(), ageBandsReadonly()])
+  if (!view) throw new Error('Não foi possível abrir as trilhas agora. Tente de novo.')
+  const band = view.band.band
+  const main = mainTrack(view)
+  const others = [...view.official.filter((track) => track.id !== main?.id), ...view.free]
+  const challenges = challengeGroups(view)
+  const reviewBands = [...new Set(view.review.flatMap((track) => track.ageBand ?? []))]
+  return (
+    <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
+      <header className="flex flex-wrap items-start justify-between gap-4">
+        <div className="flex min-w-0 flex-col gap-2">
+          <h1 className="sz-display text-[2.75rem] leading-none">Trilhas</h1>
+          <p className="m-0 text-[1.1875rem] text-muted-foreground">
+            {band
+              ? `Você está na faixa ${bandName(band, catalog)}. Escolha uma trilha e vá no seu ritmo.`
+              : 'Escolha uma trilha e vá no seu ritmo.'}
+          </p>
+        </div>
+        {band ? <BandChip band={band} catalog={catalog} large /> : null}
+      </header>
+
+      {!band ? (
+        <p role="status" className="m-0 rounded-2xl bg-white px-5 py-4 font-bold">
+          Para ver as trilhas da sua idade, peça para um adulto da sua família colocar a sua data de
+          nascimento no seu perfil.
+        </p>
+      ) : null}
+
+      {main ? (
+        <Link
+          href={`/trilhas/${main.id}`}
+          className="kids-carta flex flex-wrap items-center gap-6 p-6"
+        >
+          <Thumb
+            color={areaColor(main.areaSlug)}
+            label={areaName(main.areaSlug, catalog) ?? main.name}
+            className="h-[9.375rem] w-[16.25rem]"
+          />
+          <span className="flex min-w-0 flex-[1_1_20rem] flex-col gap-2">
+            <Cap>Sua trilha principal</Cap>
+            <span className="sz-display text-[1.875rem] leading-tight">{main.name}</span>
+            <span className="text-muted-foreground">
+              {main.objective} {main.total} {main.total === 1 ? 'aventura' : 'aventuras'}.
+            </span>
+            <TrackProgressBar done={main.done} total={main.total} className="max-w-[26rem]" />
+            <span className="text-muted-foreground text-sm">{trackProgressLine(main)}</span>
+          </span>
+          <span className="sz-btn-gradient min-h-14 px-6 text-lg">{trackAction(main)}</span>
+        </Link>
+      ) : null}
+
+      {others.length > 0 ? (
+        <section aria-labelledby="mais-trilhas" className="flex flex-col gap-3.5">
+          <h2 id="mais-trilhas" className="sz-display text-[1.375rem]">
+            {main ? 'Mais trilhas da sua faixa' : 'Trilhas'}
+          </h2>
+          <div className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,16.25rem),1fr))]">
+            {others.map((track) => (
+              <TrackCard key={track.id} track={track} catalog={catalog} />
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {challenges.length > 0 ? (
+        <section
+          aria-labelledby="desafios"
+          className="flex flex-col gap-3 rounded-3xl border-2 border-[#c98c00] border-dashed bg-[#fffaf0] p-6"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 id="desafios" className="sz-display text-[1.375rem]">
+              Desafios para quem quer ir além
+            </h2>
+            <span className="rounded-full bg-(--sz-kids-amarelo) px-3 py-0.5 font-extrabold text-sm">
+              Faz quando quiser
+            </span>
+          </div>
+          <p className="m-0 text-muted-foreground">
+            Coisas um pouco mais difíceis, que vêm da próxima faixa. Pode tentar, parar e voltar
+            depois.
+          </p>
+          <div className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,21.25rem),1fr))]">
+            {challenges.map((group) => (
+              <Link
+                key={group.trackId}
+                href={`/trilhas/desafio?trilha=${group.trackId}`}
+                className="kids-carta flex flex-col gap-3 border-[#c98c00]! bg-[#fffaf0]! p-6"
+              >
+                <span className="font-extrabold text-[1.1875rem]">
+                  Desafio · {areaName(group.areaSlug, catalog) ?? group.trackName}
+                </span>
+                <span className="text-muted-foreground text-sm">
+                  {group.items.length === 1 ? '1 desafio' : `${group.items.length} desafios`} ·{' '}
+                  {group.items.map((item) => item.title).join(' e ')}
+                </span>
+                <span className="kids-3d kids-3d--sol inline-flex min-h-[2.375rem] w-fit items-center rounded-full bg-(--sz-kids-amarelo) px-3.5 font-extrabold text-sm">
+                  {group.items.length === 1 ? 'Ver desafio' : 'Ver desafios'}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {view.allAges.length > 0 || view.review.length > 0 ? (
+        <div className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,21.25rem),1fr))]">
+          {view.allAges.length > 0 ? (
+            <section aria-labelledby="todas-as-idades" className="kids-carta flex flex-col p-7">
+              <h2 id="todas-as-idades" className="sz-display mb-2 text-[1.375rem]">
+                Para todas as idades
+              </h2>
+              {view.allAges.map((item) => (
+                <LooseItemRow key={`${item.kind}:${item.id}`} item={item} />
+              ))}
+            </section>
+          ) : null}
+          {view.review.length > 0 ? (
+            <section aria-labelledby="relembrar" className="kids-carta flex flex-col p-7">
+              <h2 id="relembrar" className="sz-display text-[1.375rem]">
+                Para relembrar
+              </h2>
+              <p className="m-0 mb-2 text-muted-foreground text-sm">
+                Trilhas{' '}
+                {reviewBands.length === 1 && reviewBands[0]
+                  ? `da faixa ${bandName(reviewBands[0], catalog)}`
+                  : 'das faixas anteriores'}
+                . Abertas para rever quando quiser.
+              </p>
+              {view.review.map((track) => (
+                <ReviewTrackRow key={track.id} track={track} catalog={catalog} />
+              ))}
+            </section>
+          ) : null}
+        </div>
+      ) : null}
+    </KidsBand>
+  )
+}

@@ -112,7 +112,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       )
     }
 
-    test('criador A removido, autorizador B atual e UUID igual: XP, moedas, Jornada e currículo continuam infantis', async () => {
+    test('criador A removido, autorizador B atual e UUID igual: XP, moedas e currículo continuam infantis', async () => {
       const s = child(true),
         { db } = database.connection
       const receipt = await removeAdult(s.creator)
@@ -162,7 +162,8 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         .select()
         .from(kidsJourneyEarned)
         .where(eq(kidsJourneyEarned.userId, s.profileId))
-      expect(earned).toMatchObject({ accountId: s.creator, policyVersion: 1 })
+      // Trilhas por faixa (T7b): o award não mexe mais na Jornada (ela fica como histórico).
+      expect(earned).toBeUndefined()
       const [grant] = await db
         .select()
         .from(studioBlockGrants)

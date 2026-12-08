@@ -1322,7 +1322,7 @@ export class DrizzleCreationHistoryImportRepository implements CreationHistoryIm
           createdAt: record.createdAt,
         })
         // As cercas da 0220/0290 reconhecem o gravador verificado no DELETE das criações; a cabeça
-        // selada e a geração da paleta aceitam o DELETE só com a volta gravada nesta transação (0297).
+        // selada e a geração da paleta aceitam o DELETE só com a volta gravada nesta transação (0306).
         // Só o canônico: o V1 nunca é tocado.
         await current.beforeSql(tx)
         await tx.execute(sql`select set_config('members.studio_sealed_writer','studio-sealed-v1',true),

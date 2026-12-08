@@ -1,5 +1,75 @@
 # CLAUDE.md — @sistemazero/institutions
 
+## O ranking da turma (07/12/2026, trilhas por faixa, lote G1b)
+
+- **Rotas:** `GET /institutions/space/:id/school/classes/:classId/ranking` (app Escola, a régua das
+  telas de turma da A3: a professora só nas turmas dela, outra turma é 404; gestão e coordenação em
+  todas) e `GET /institutions/school-student/class-ranking` (tablet, a turma da matrícula ATIVA do
+  perfil do crachá; o perfil fora da matrícula é corrigido pelo Auth uma vez).
+  `class-ranking.routes.ts` e `InstitutionSchoolClassRankingService` (usa a transação da atividade;
+  porta nova `findYear`). Na borda: `institutions-space-school-class-ranking` e
+  `institutions-school-student-class-ranking` (15 s), e o `GET` exato na política do crachá
+  (`kids-access-policy.ts`).
+- **Resposta:** desligado (`classes.ranking_enabled` falso) = `{enabled: false}` e nada mais, sem ir
+  ao Members. Ligado = `{enabled: true, className, monthKey, entries}`, na ordem e com as posições do
+  Members (`POST /members/internal/class-ranking`, contrato no core; quem pode aparecer decide lá).
+  Linha: `{position, xp, firstName}`, com `firstName` = apelido do crachá (`schoolBadgeNickname`,
+  "Ana S.", o do mural); o tablet leva só `isMe` (nenhum id nem nome completo); a equipe leva
+  `enrollmentId` e `name` (o cadastro, como na lista da turma).
+- **Turma vigente** (a régua do T3): turma `ativa`, ano `ativo` com `ends_on >= hoje` (São Paulo),
+  escola não encerrada. Fora disso a equipe recebe 409 `SCHOOL_CONFLICT`; o tablet, `{enabled: false}`.
+- **Quem vai ao Members:** só as matrículas `ativa` com perfil. Turma sem nenhum: lista vazia do mês,
+  sem chamada. Mais de 60 (o teto do contrato; a turma cabe 40, então é dado torto): 503 com log
+  `institutions.class_ranking.too_many`, nunca um corte calado.
+- **Members fora, recusando ou torto** (formato do core, perfil não pedido ou repetido): 503
+  `CLASS_RANKING_UNAVAILABLE`, nunca a lista vazia.
+- Provas: `tests/application/institution-school-class-ranking.service.test.ts`,
+  `tests/integration/class-ranking-routes.test.ts` e o caso G1b do `gateway-client`.
+
+## A faixa etária da turma (07/12/2026, trilhas por faixa, lote T3)
+
+Frente em `docs/implantacao/trilhas-faixas/README.md`.
+- **Colunas:** `classes.age_band` (obrigatória; CHECK `classes_age_band_check` com
+  `SCHOOL_CLASS_AGE_BANDS`, sem `realizador`) e `classes.ranking_enabled` (padrão falso). Migration
+  `0036`: coluna nula, preenchimento pelo ano escolar (a régua de `suggestedSchoolClassAgeBand`, que um
+  teste confere lendo o SQL) e só então `NOT NULL`. ⚠️ Todo `insert` cru em `classes` (bateria SQL)
+  precisa dizer `age_band`.
+- **Serviço:** `createClass` usa a faixa sugerida quando não vem; `ageBand`/`rankingEnabled` errados
+  dão 400 `SCHOOL_INVALID`. `updateClass` muda os dois. A faixa vale para o aluno enquanto a turma
+  está vigente, em casa também (o members compõe com `effectiveAgeBand`).
+- **Leitura do members:** `POST /institutions/internal/profile-class-bands`
+  (`profile-class-bands.routes.ts`, `requireInternalConsumer('members')`, `private, no-store`; gateway
+  `institutions-internal-profile-class-bands`, HMAC só do members). `ProfileClassBandsService` valida
+  com o zod do core e responde na ordem pedida; `DrizzleProfileClassBandsRepository` (`withStaff`,
+  índice parcial `class_enrollments_profile_idx`):
+  - vigente = matrícula `ativa`, turma `ativa`, ano `ativo` com `ends_on >= hoje` (São Paulo) e escola
+    não `encerrada`; em duas escolas, a ativada por último;
+  - piso = a matrícula que chegou a ser ativada, num ano que COMEÇOU (`ativo`/`encerrado` com o
+    primeiro dia passado), terminada depois do primeiro dia e em que algo terminou de verdade (a
+    matrícula, a turma, o ano ou a escola). ⚠️ Nunca "não vigente": a turma do ano seguinte, ainda
+    `planejado` (o `move` da virada), não é piso. Vale a que terminou por último; o fim de cada uma é
+    o primeiro que aconteceu, nunca depois de agora (`least` entre o fim da matrícula, o fim da
+    turma, 0h do dia seguinte ao fim do ano em São Paulo e, na escola encerrada, o `updated_at` dela,
+    porque a escola não guarda a data do encerramento).
+  - Só saem ids, a faixa e o último dia do ano letivo (`endsOn`, para o members mostrar até quando a
+    faixa da turma vale): nunca nome, turma por nome ou escola por nome.
+  - ⚠️ A matrícula encerrada some com a retenção de 90 dias (`delete_after`), e o `profile_id` só é
+    gravado nas matrículas abertas (E5): o piso que vale para sempre é o que o members guarda no
+    retrato da faixa (que nunca desce), não esta leitura.
+- **Editar a faixa:** depois do último dia do ano letivo (ou com o ano encerrado), `updateClass`
+  recusa trocar a faixa (409 `SCHOOL_CONFLICT`): ela é o piso de quem passou pela turma.
+- **Até uma faixa acima da sugerida (proteção do menor, decisão de 07/12/2026):** `createClass` e
+  `updateClass` só aceitam `allowedSchoolClassAgeBands(grade)` do core (a sugerida pelo ano escolar,
+  qualquer uma abaixo ou a logo acima). Fora disso, 400 `SCHOOL_CLASS_AGE_BAND_TOO_HIGH`
+  (`SchoolClassAgeBandTooHighError`, código no core) com a frase "Neste ano escolar (1º ano), a faixa
+  da turma vai até Explorador: …". O ano escolar não muda depois de criada a turma, então a mudança
+  confere pelo `grade` gravado. A régua vale na ESCRITA: a turma gravada antes fora do limite continua
+  legível, e só a faixa nova é conferida (renomear ou repetir a própria faixa passa; descer para dentro
+  do limite pode). O motivo: uma turma de 5 anos marcada Construtor dava à criança Zappy e Pensa em
+  casa.
+- Entre escolas não há trava de uma matrícula por aluno (a recusa revelaria a outra escola); dentro
+  da escola, `class_enrollments_open_uq` já garante uma aberta por cadastro.
+
 ## Gravação das turmas online (06/12/2026, oficinas da escola E-8)
 
 - **Coluna:** `workshop_schedules.recording_retention_days`, migration `0035`.
@@ -510,8 +580,8 @@ Contrato (fonte da verdade): `docs/familias-e-escolas/contratos/lote-19-area.md`
   `ended_by = 'instituicao'` com a autorização do mural zerada e o pedido de sincronização no mesmo
   UPDATE/transação (`DrizzleEnrollmentTenantRepository.endByInstitution`), e empurra o mural na
   clínica depois do commit. A vista da inscrição da família ganhou `endedBy`.
-- **A borda pelo serviço:** `profileAges` (`POST /auth/internal/profiles/ages`) e `journeyLevels`
-  (`POST /members/internal/journey-levels`), até 60 por chamada, conferidos pelas guardas do core;
+- **A borda pelo serviço:** `profileAges` e `journeyLevels` foram apagados no E1a/E1b (as rotas
+  `/auth/internal/profiles/ages` e `/members/internal/journey-levels` não existem mais);
   `lessonEvidence` manda `timelineSince`/`skillsSince` só quando vêm. Falha = dado ausente, nunca
   erro; o cliente nulo responde 502.
 - **Rotas** (`area.routes.ts`, prefixo `/institutions`, token interno e `private, no-store`; ids

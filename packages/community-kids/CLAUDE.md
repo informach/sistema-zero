@@ -7,6 +7,93 @@ As páginas do Estúdio, do Estúdio Pro, do Pinta e do Molda passam `creationSo
 da aula (`lessonDraftCloudForSource`). Em `legacy`, a nuvem V1 de sempre. Prova de navegador:
 `tests/virada-v6-aula-browser.mjs`. Detalhes: `docs/implantacao/escola/README.md`, "Virada, lote V6".
 
+## O ranking pelo padrão da idade (proteção do menor, 07/12/2026)
+
+- `rankingShownFor` (`lib/gamification-label.ts`): a escolha dos pais; sem ela, o `rankingDefault`
+  que o members manda pronto no `/gamification/me` (pela faixa da IDADE: desligado na Faísca e sem
+  idade conhecida). Nunca deduzir da `ageBand` (a faixa da turma). Sem o campo (members antigo),
+  desligado. As ferramentas já chegam sem o Zappy quando a idade não o libera (`tools`).
+  Teste: `tests/ranking-shown.test.ts`.
+
+## As falas gravadas: a chave dos pais e a recusa pública (proteção do menor, 07/12/2026)
+
+- **O gravador da Cena Viva** aparece só com a chave "Falas gravadas" dos pais (`recordedVoices`,
+  aba Limites do Família): `studioRecordedSpeechAllowed(session, gamification)` em
+  `lib/recorded-speech.ts` (perfil de aluno, sem sessão de suporte e `parentAllowsRecordedVoices`
+  do core; módulo leve de propósito: os testes das páginas trocam o `server/studio-services` por um
+  dublê). Vai no `prepareStudioServices` (Estúdio livre, Pro e o Estúdio do Arquipélago, pelo
+  `studioConfig`) e na aula (`recordedSpeech` do `LessonPlayer`).
+- **Mandar ao mural da escola:** `schoolWallSendText` traduz `SCHOOL_WALL_RECORDED_VOICE` na frase
+  do core (é a autora quem manda). Teste: `tests/school-mural.test.tsx`.
+- Testes do gravador: `tests/recorded-speech.test.ts` (a regra: suporte, crachá da escola, chave
+  ausente, desligada e ligada; e a página da aula repassando a chave, pelo fixture
+  `fixtures/lesson-recorded-speech.fixture.ts` em processo à parte) e o fixture do Arquipélago
+  (`fixtures/arquipelago-tool-access.ts`, o `studioConfig` com `recordedSpeechAllowed`).
+
+
+## O curso sem a Jornada (07/12/2026, trilhas por faixa, lote FC1)
+
+- **Continuar do Início:** `lib/course-state.ts` (`pickContinueCourse(courses, tracks)`): o primeiro
+  curso não feito da trilha principal da faixa (`mainTrack`) que a criança tem; sem trilha, o
+  primeiro curso em andamento, senão o primeiro a começar. `courseState`/`COURSE_STATE_RANK`
+  ordenam os "Outros cursos". Saiu o `courseJourneyState`/`nextJourneyCourse` do core.
+- **Publicação pendente:** `lib/course-badge.ts` virou `coursePublicationPending` (concluído, sem
+  publicação e com `showcaseLessonId`), igual para todos os cursos: a seção `#publicar` do detalhe
+  e a comemoração da última aula usam a mesma régua. O cartão da home e o herói não têm mais o
+  estado "publicar" (a lista não sabe se o curso tem projeto do Mural); saiu
+  `components/kids/course-badge-chip.tsx`. O sobretítulo do cartão é sempre "Curso".
+
+## A criança sem a Jornada (07/12/2026, trilhas por faixa, lote FK)
+
+Saíram as rotas do BFF das Maestrias (`app/api/members/journey/masteries/**`); os endereços
+`/maestrias` continuam levando às trilhas. As chaves de IA vêm de
+`@sistemazero/member-shell/lib/ai-chat-controls` (era `kids-journey-access`). O autor do Clube/Mural
+não traz mais `authorLevel`.
+
+## Trilhas por faixa nas telas (07/12/2026, lote U1)
+
+As seções mais abaixo que falam da Jornada do Criador (mapa, postos, Maestrias, linha do tempo,
+comemoração de posto) são histórico: essas telas saíram. Hoje:
+
+- **Trilhas:** `app/(app)/trilhas` (as da faixa, as "para relembrar" e as livres), `trilhas/[id]`
+  (uma trilha, com os itens em ordem e a marca de desafio) e `trilhas/desafio` (a trilha desafio,
+  calculada no members). Regras de tela em `lib/band-tracks.ts` (`mainTrack`, `nextItem`,
+  `itemStatus`, `challengeGroups`, `alsoIn`) e as peças em `components/kids/band-tracks/`.
+- **Menu:** "Trilhas" no lugar de "Cursos" (`components/kids/nav.ts`), com a faixa no cartão do
+  menu. Os endereços antigos (`/cursos/trilha/[level]`, `/maestrias`, `/maestrias/[areaId]`) são
+  páginas que só redirecionam (308) para as trilhas.
+- **Início:** `components/kids/home/track-home-cards.tsx` (Sua trilha, o desafio, Minha semana) e
+  `home/faisca-home.tsx` (o Início da Faísca: três cartões grandes, moedas, missão de hoje e
+  conquistas, com o botão Ouvir).
+- **Perfil:** Minhas faixas e os selos das trilhas (`components/kids/my-bands.tsx`).
+- **Ranking:** ranking do mês e liga da semana dentro da faixa (`app/(app)/ranking`). Com a chave
+  dos pais desligada (padrão na Faísca), a página explica e não lista ninguém. A aura do avatar
+  mostra a divisão da liga (`avatar-with-aura.tsx`, `lib/league-info.ts`).
+- **Criar:** a capa de cada ferramenta e o que chega na próxima faixa (`lib/next-band-tools.ts`).
+- **Comemorações:** trilha completa, item feito como desafio e faixa nova
+  (`components/kids/track-celebrations.tsx`, regras em `lib/track-celebrations.ts`; o que já foi
+  visto fica no `localStorage` por perfil, `seenStorageKey`). Substituem a subida de nível.
+- **Remix:** o remix travado diz a faixa em que o código chega (`lib/remix-lock.ts`).
+- **Tablet da escola:** a aba Ranking (`app/escola/(tablet)/ranking`) aparece só quando a turma
+  liga o ranking (`navItemsForSession(kind, { rankingShown })`).
+- Divergências registradas no README da frente (`docs/implantacao/trilhas-faixas/README.md`, U1).
+
+## As ferramentas pela faixa etária (07/12/2026, trilhas por faixa, lote T8b)
+
+- Toda porta de ferramenta lê o `tools` do `/gamification/me` (`learnerTools`, do member-shell):
+  Estúdio (`server/studio-gate.ts`: `locked` com `band` ou `no-blocks`), Pro
+  (`server/studio-pro-access.ts`: o catálogo da equipe só com papel de equipe), Pinta, Pensa, Molda,
+  Molda Cenários, remix, atalho "Criar no Estúdio" (`lib/studio-cta.ts`), Arquipélago e o menu
+  (`server/creative-tools.ts`, antes `creator-journey.ts`; estados `available`, `band-locked`,
+  `not-included`, `unavailable`, com `opensAt`).
+- Ferramenta da conta que a faixa ainda não traz: `KidsBandLockedTool` ("O Pensa chega na faixa
+  Construtor"). Produto não comprado: `KidsLockedProduct` com a faixa em que chega
+  (`lib/tool-opens-at.ts`: `toolOpensAtBand`, `toolInBand`). Saíram as telas
+  `kids-journey-locked-*` e `lib/molda-tool-access.ts`.
+- Pinta essencial: a página passa `allowTools={pintaAllowToolsFromTools(tools)}` ao `PintaClient`.
+- A Jornada saiu das telas no U1 (seção acima). Os nomes das faixas vêm do catálogo da autoria
+  (`/members/age-bands`), com os padrões do core quando ele não responde.
+
 ## O aceite conjunto da Escola (06/12/2026, lote C5)
 
 O K3 (`components/escola/school-activity-view.tsx`) diz "A turma só vê se você mandar para o mural
@@ -170,6 +257,8 @@ O responsável usa só o Sistema Zero Família. ⚠️ Vence as seções mais ab
   `playwright.config.ts`).
 
 ## Trilhas editoriais em Cursos (proposta Família, Etapa 3, 05/12/2026)
+
+⚠️ **Histórico (07/12/2026, trilhas por faixa, lote FE):** a vitrine `GET /members/tracks`, o `listPublishedTracksReadonly` e o `publishedTrackListSchema` saíram; as trilhas vêm de `bandTracksReadonly` (as trilhas por faixa). O texto abaixo descreve o que existia.
 
 - **Prateleira "Trilhas"** (`components/kids/editorial-tracks.tsx`, server): depois da entrada das
   Atividades, nas duas versões da página de Cursos. Lê `listPublishedTracksReadonly()` (público

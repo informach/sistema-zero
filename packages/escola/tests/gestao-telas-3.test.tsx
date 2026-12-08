@@ -35,9 +35,8 @@ const { ImpressosView } = await import('../src/components/screens/impressos-scre
 const { printSummaryText } = await import('../src/components/screens/impressos-form')
 const { TabletsView, deviceSituation } = await import('../src/components/screens/tablets-screen')
 const { RelatoriosView } = await import('../src/components/screens/relatorios-screen')
-const { aggregateReport, defaultPeriod, inPeriod, reportCsv, reportFileName } = await import(
-  '../src/lib/school-report'
-)
+const { aggregateReport, defaultPeriod, inPeriod, reportCsv, reportFileName, reportPeriods } =
+  await import('../src/lib/school-report')
 const data = await import('./fixtures/escola-data')
 
 async function flush() {
@@ -109,8 +108,16 @@ function report() {
       },
     ],
     refs: new Map([
-      [LESSON, [{ code: 'EF05CO04', text: 'Criar e simular algoritmos =SOMA(1)', position: 0 }]],
+      [
+        LESSON,
+        {
+          refs: [{ code: 'EF05CO04', text: 'Criar e simular algoritmos =SOMA(1)', position: 0 }],
+          socioSkills: ['persistir-diante-do-erro' as const],
+        },
+      ],
     ]),
+    // U3: a aula da atividade é desafio na faixa da turma.
+    challengeContent: new Set([LESSON]),
   })
 }
 
@@ -122,9 +129,19 @@ describe('A2: G12, as contas do relatório', () => {
       {
         code: 'EF05CO04',
         text: 'Criar e simular algoritmos =SOMA(1)',
-        where: ['Jornada · A Chave do Farol · aula 1'],
+        component: 'Computação',
+        where: ['Curso · A Chave do Farol · aula 1'],
+        items: 1,
         withRecord: 2,
+        // "Concluiu" e "Feita antes" contam como sozinhos.
+        alone: 2,
+        withSupport: 0,
       },
+    ])
+    expect(r.concluded).toBe(2)
+    expect(r.challengeStudents).toBe(2)
+    expect(r.socio).toEqual([
+      { skill: 'persistir-diante-do-erro', label: 'Persistir diante do erro', items: 1 },
     ])
     expect(r.activities[1]).toMatchObject({ unread: true, withRecord: 0 })
     expect(reportFileName(r)).toBe('relatorio-4-a-2027-02-02-a-2027-03-12')
@@ -136,6 +153,56 @@ describe('A2: G12, as contas do relatório', () => {
     expect(csv).toContain('EF05CO04;')
     expect(csv).not.toContain(';=SOMA')
     expect(csv).toContain('Sem leitura agora')
+  })
+
+  test('U3: os períodos prontos (o 1º trimestre e o ano todo) e nenhum antes do ano começar', () => {
+    expect(reportPeriods(new Date('2027-06-10T15:00:00.000Z'), '2027-02-01')).toEqual([
+      { label: '1º trimestre', from: '2027-02-01', to: '2027-04-30' },
+      { label: 'Ano todo', from: '2027-02-01', to: '2027-06-10' },
+    ])
+    // No meio do 1º trimestre, ele vai até hoje.
+    expect(reportPeriods(new Date(data.NOW), '2027-02-01')[0]?.to).toBe('2027-03-10')
+    expect(reportPeriods(new Date(data.NOW), '2027-08-01')).toEqual([])
+  })
+
+  test('U3: a BNCC da atividade da biblioteca entra pelo catálogo; quem concluiu com apoio conta à parte', () => {
+    const activity = {
+      ...data.activities[0]!,
+      id: 'biblioteca',
+      content: { ...data.activities[0]!.content, kind: 'biblioteca_atividade' as const, id: 'atv' },
+    }
+    const row = (id: string, progress: string) => ({ enrollmentId: id, progress }) as never
+    const r = aggregateReport({
+      schoolName: 'Escola',
+      className: '4º A',
+      students: 3,
+      from: '2027-02-02',
+      to: '2027-03-12',
+      activities: [
+        { activity, rows: [row('a', 'concluiu_sem_apoio'), row('b', 'concluiu_com_apoio')] },
+      ],
+      refs: new Map(),
+      libraryCodes: new Map([['atv', ['EF05MA08']]]),
+      challengeContent: null,
+    })
+    expect(
+      r.refs.map((ref) => [ref.code, ref.component, ref.items, ref.alone, ref.withSupport]),
+    ).toEqual([['EF05MA08', 'Matemática', 1, 1, 1]])
+    expect(r.refs[0]?.text.length).toBeGreaterThan(0)
+    expect(r.challengeStudents).toBeNull()
+    // Sem a leitura do catálogo, o relatório diz que as habilidades não carregaram.
+    expect(
+      aggregateReport({
+        schoolName: 'Escola',
+        className: '4º A',
+        students: 3,
+        from: '2027-02-02',
+        to: '2027-03-12',
+        activities: [{ activity, rows: [] }],
+        refs: new Map(),
+        libraryCodes: null,
+      }).refsUnavailable,
+    ).toBe(true)
   })
 
   test('o período: do começo do ano letivo até hoje, pelo dia de São Paulo', () => {
@@ -317,11 +384,12 @@ describe('A2: G10, G11 e G12 na tela', () => {
     render(
       <RelatoriosView
         data={{
-          classes: [{ id: data.T4A, name: '4º A' }],
+          classes: [{ id: data.T4A, name: '4º A', ageBand: 'construtor' as const }],
           classId: data.T4A,
           from: '2027-02-02',
           to: '2027-03-12',
-          tab: 'bncc',
+          filter: null,
+          periods: null,
           report: report(),
           error: null,
         }}
@@ -383,11 +451,12 @@ describe('A2: G10, G11 e G12 na tela', () => {
     render(
       <RelatoriosView
         data={{
-          classes: [{ id: data.T4A, name: '4º A' }],
+          classes: [{ id: data.T4A, name: '4º A', ageBand: 'construtor' as const }],
           classId: data.T4A,
           from: '2027-02-02',
           to: '2027-03-12',
-          tab: 'uso',
+          filter: null,
+          periods: null,
           report: cheio,
           error: null,
         }}
@@ -396,27 +465,43 @@ describe('A2: G10, G11 e G12 na tela', () => {
     expect(screen.getByText('Mostrando só a atividade mais recente do período.')).toBeTruthy()
   })
 
-  test('G12: as abas, as contas e os links de baixar com a turma e o período', () => {
+  test('G12 (Esc-Relatorio): a turma com a faixa, os períodos, os números, a tabela e o filtro', () => {
     const base = {
-      classes: [{ id: data.T4A, name: '4º A' }],
+      classes: [
+        { id: data.T4A, name: '4º A', ageBand: 'construtor' as const },
+        { id: data.T5B, name: '5º B', ageBand: 'construtor' as const },
+      ],
       classId: data.T4A,
       from: '2027-02-02',
       to: '2027-03-12',
+      periods: [
+        { label: '1º trimestre', from: '2027-02-02', to: '2027-03-12' },
+        { label: 'Ano todo', from: '2027-02-02', to: '2027-03-12' },
+      ],
+      filter: null,
       report: report(),
       error: null,
     }
-    const { unmount } = render(<RelatoriosView data={{ ...base, tab: 'bncc' }} />)
+    const { unmount } = render(<RelatoriosView data={base} />)
+    expect(
+      screen.getByRole('link', { name: '4º A · Construtor' }).getAttribute('aria-current'),
+    ).toBe('page')
     expect(screen.getByText('EF05CO04')).toBeTruthy()
     expect(screen.getByText('2 de 24')).toBeTruthy()
+    expect(screen.getByText('alunos que fizeram desafio')).toBeTruthy()
+    expect(screen.getByText('registrado como prática, sem nota')).toBeTruthy()
+    expect(screen.getByText('Sem leitura agora')).toBeTruthy()
+    // O filtro por componente leva o resto do endereço junto.
+    expect(screen.getByRole('link', { name: 'Computação' }).getAttribute('href')).toBe(
+      `/relatorios?turma=${data.T4A}&de=2027-02-02&ate=2027-03-12&componente=Computa%C3%A7%C3%A3o`,
+    )
     // Revisão da A2: baixar é botão (fetch), não link para o JSON cru.
     expect(screen.queryByRole('link', { name: 'Baixar a planilha' }) === null).toBe(true)
     expect(screen.getByRole('button', { name: 'Baixar a planilha' })).toBeTruthy()
     unmount()
-    const uso = render(<RelatoriosView data={{ ...base, tab: 'uso' }} />)
-    expect(screen.getByText('Sem leitura agora')).toBeTruthy()
-    uso.unmount()
-    render(<RelatoriosView data={{ ...base, tab: 'habilidades' }} />)
-    expect(screen.getByText('As habilidades do Mapa ainda não aparecem aqui')).toBeTruthy()
+    render(<RelatoriosView data={{ ...base, filter: 'socioemocionais' }} />)
+    expect(screen.queryByText('EF05CO04') === null).toBe(true)
+    expect(screen.getByText('Persistir diante do erro')).toBeTruthy()
   })
 
   test('G12 sem turmas e com o relatório fora do ar', () => {
@@ -424,7 +509,8 @@ describe('A2: G10, G11 e G12 na tela', () => {
       classId: null,
       from: '2027-02-02',
       to: '2027-03-12',
-      tab: 'bncc' as const,
+      filter: null,
+      periods: null,
       report: null,
     }
     const { unmount } = render(<RelatoriosView data={{ ...base, classes: [], error: null }} />)
@@ -434,7 +520,7 @@ describe('A2: G10, G11 e G12 na tela', () => {
       <RelatoriosView
         data={{
           ...base,
-          classes: [{ id: data.T4A, name: '4º A' }],
+          classes: [{ id: data.T4A, name: '4º A', ageBand: 'construtor' as const }],
           error: 'O relatório não carregou agora.',
         }}
       />,

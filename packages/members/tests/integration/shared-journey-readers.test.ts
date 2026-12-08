@@ -53,8 +53,6 @@ describe('vitrine e endereço do adulto depois da conversão (J7)', () => {
       workloadHours: 1,
       level: 'iniciante',
       track: '2d',
-      careerSlot: null,
-      journeyRole: 'reward',
       modality: 'recorded',
       learner: 'child',
       metadata: null,

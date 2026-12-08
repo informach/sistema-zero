@@ -36,36 +36,26 @@ test('quem faz e quem revisa só a administração muda', () => {
   expect(route?.authorize?.roles).toEqual(['superadmin', 'admin'])
 })
 
-test('trilhas: a equipe lê, a administração monta e qualquer conta ativa lê a vitrine', () => {
-  for (const [method, path, roles] of [
-    ['GET', '/members/admin/editorial/tracks', TEAM],
-    ['POST', '/members/admin/editorial/tracks', ['superadmin', 'admin']],
-    ['PATCH', `/members/admin/editorial/tracks/${ID}`, ['superadmin', 'admin']],
-    ['PUT', '/members/admin/editorial/track-order', ['superadmin', 'admin']],
-    ['GET', `/members/admin/editorial/tracks/${ID}/stats`, TEAM],
-  ] as const) {
-    const route = registry.resolve(method, path, 'v1')?.route
-    expect([method, path, route?.id.startsWith('members-editorial-track')]).toEqual([
+test('as trilhas antigas saíram da borda (lote FE): a autoria é a das trilhas por faixa', () => {
+  for (const [method, path] of [
+    ['GET', '/members/admin/editorial/tracks'],
+    ['POST', '/members/admin/editorial/tracks'],
+    ['PATCH', `/members/admin/editorial/tracks/${ID}`],
+    ['PUT', '/members/admin/editorial/track-order'],
+    ['GET', `/members/admin/editorial/tracks/${ID}/stats`],
+    ['GET', '/members/tracks'],
+  ] as const)
+    expect([method, path, registry.resolve(method, path, 'v1')?.route.id ?? null]).toEqual([
       method,
       path,
-      true,
+      null,
     ])
-    expect(route?.authorize?.roles).toEqual([...roles])
-  }
-  const vitrine = registry.resolve('GET', '/members/tracks', 'v1')?.route
-  expect(vitrine?.id).toBe('members-editorial-tracks-published')
-  expect(vitrine?.authorize).toEqual({ statuses: ['active'] })
-  expect(vitrine?.auth).toMatchObject({ required: true, strategies: ['jwt'] })
-  expect(registry.resolve('POST', '/members/tracks', 'v1')).toBeUndefined()
+  expect(config.routes.some((route) => route.id.startsWith('members-editorial-track'))).toBe(false)
 })
 
 test('a criança e a sessão dos pais não alcançam a Publicação', () => {
   const sessionId = crypto.randomUUID()
-  for (const path of [
-    '/members/admin/editorial/items',
-    '/members/admin/content-roles',
-    '/members/admin/editorial/tracks',
-  ]) {
+  for (const path of ['/members/admin/editorial/items', '/members/admin/content-roles']) {
     expect(
       kidsMayAccess(
         { kind: 'student', sessionId, deviceId: crypto.randomUUID(), grantId: crypto.randomUUID() },
@@ -117,7 +107,7 @@ test('papel Professor: só as rotas de conteúdo liberadas; cobrança, contas e 
   expect(mine?.authorize?.roles).toEqual(TEACHING)
   // Trilhas, autoria e a escolha de autor e revisor seguem com a equipe.
   for (const [method, path] of [
-    ['GET', '/members/admin/editorial/tracks'],
+    ['GET', '/members/admin/band-tracks'],
     ['PUT', '/members/admin/content-roles'],
     ['POST', '/members/admin/editorial/items'],
     ['GET', '/members/admin/courses'],

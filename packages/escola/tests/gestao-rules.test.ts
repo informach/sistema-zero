@@ -114,7 +114,7 @@ describe('A2: a Visão da unidade (G2, G3 e G4)', () => {
   })
 
   test('o nome da atividade e o próximo encontro', () => {
-    expect(activityLabel(activities[0]!)).toBe('Jornada · A Chave do Farol · aula 1')
+    expect(activityLabel(activities[0]!)).toBe('Curso · A Chave do Farol · aula 1')
     expect(nextMeeting(implantation.steps, now)?.title).toBe('Revisão do primeiro mês')
   })
 })
@@ -138,15 +138,16 @@ describe('A2: contrato, equipe e turmas', () => {
     expect(personSituation({ ...people[5]!, status: 'expired' }).text).toBe('Convite vencido')
   })
 
-  test('quem pode dar aula e a dica do Zappy de cada ano escolar', () => {
+  test('quem pode dar aula e a dica do Zappy de cada faixa', () => {
     expect(teacherOptions(people).map((t) => t.name)).toEqual([
       'Carla Mendes',
       'Júlia Martins',
       'Marcos Lima',
       'Paula Ribeiro',
     ])
-    expect(zappyTip('ef5')).toContain('fica desligada, em qualquer aparelho')
-    expect(zappyTip('ef6')).toContain('só funciona quando o professor liga durante a aula')
-    expect(zappyTip('em1')).toContain('a escola escolhe a regra')
+    expect(zappyTip('explorador')).toContain('fica desligada, em qualquer aparelho')
+    // O 4º e o 5º ano (faixa Construtor) passaram a ter o Zappy na aula (decisão de 07/12/2026).
+    expect(zappyTip('construtor')).toContain('só funciona quando o professor liga durante a aula')
+    expect(zappyTip('visionario')).toContain('a escola escolhe a regra')
   })
 })

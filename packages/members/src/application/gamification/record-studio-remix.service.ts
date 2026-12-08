@@ -1,10 +1,10 @@
 import { creativeToolAccessRef } from '@sistemazero/core/creations'
 import type { CourseAudience } from '../../domain/course/course'
+import type { AdultToolGate } from '../../domain/creator-tools/tool-access'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import { ESTUDIO_ACCESS_REF } from '../../domain/gamification/missions'
 import type { HubGateway } from '../../domain/ports/hub-gateway.port'
 import type { AccessCheckService } from '../access-check/access-check.service'
-import type { AdultJourneyService } from '../adult-journey/adult-journey.service'
 import type { AwardGamificationService } from './award-gamification.service'
 
 export type RecordStudioRemixResult =
@@ -32,7 +32,8 @@ export class RecordStudioRemixService {
     private readonly accessCheck: AccessCheckService,
     private readonly hub: HubGateway,
     private readonly award: AwardGamificationService,
-    private readonly adultJourney?: AdultJourneyService,
+    /** Lote FA: as ferramentas do adulto (a faixa Realizador). */
+    private readonly adultTools?: AdultToolGate,
   ) {}
 
   async execute(input: {
@@ -43,9 +44,9 @@ export class RecordStudioRemixService {
     privileged: boolean
   }): Promise<RecordStudioRemixResult> {
     if (input.audience === 'adult') {
-      if (input.userId !== input.accountId || !this.adultJourney)
+      if (input.userId !== input.accountId || !this.adultTools)
         throw new AccessDeniedError('Conta adulta inválida')
-      await this.adultJourney.assert(input.userId, 'studio', input.privileged)
+      await this.adultTools.assert(input.userId, 'studio', input.privileged)
     }
     const accessRef = creativeToolAccessRef(ESTUDIO_ACCESS_REF, input.audience)
     if (!input.privileged) {

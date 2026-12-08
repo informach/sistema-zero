@@ -38,6 +38,8 @@ export function galleryLesson(
   }
   grantLifetime(env.entitlements, { userId: owner.accountId, courseRef: course.slug })
   grantLifetime(env.entitlements, { userId: owner.accountId, courseRef: 'pinta' })
+  // O perfil admitido na conta (a linha da admissão), como o Auth faria ao criá-lo.
+  env.kidsJourneySnapshots.owners.set(owner.userId, owner.accountId)
   const lessonId = course.lessonIds[0],
     blockId = randomUUID(),
     quizId = randomUUID(),

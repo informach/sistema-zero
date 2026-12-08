@@ -2,14 +2,15 @@
  * Sistema Zero Escola, lote A3 (05/12/2026): o que quem dá aula lê do Members no app Escola (telas
  * P1, P3, P4, P7 e P9). Só a sessão do app Escola com vínculo de equipe com uma escola chega a
  * estas leituras (`/members/school/*`). É conteúdo de autoria da equipe do Sistema Zero (o mesmo
- * para todas as escolas), mais o progresso da PRÓPRIA conta de quem lê (a Jornada do professor).
+ * para todas as escolas), mais o progresso da PRÓPRIA conta de quem lê (o que o professor fez com a própria conta).
  * Nenhuma delas lê dado de aluno.
  *
  * Sem zod e sem nada de servidor: roda no navegador.
  */
 
-import type { CreatorPostLevel } from '../journey/creator-curriculum'
+import type { AgeBand } from '../age-bands'
 import { isGalleryBlock } from '../learning/gallery-config'
+import type { SocioemotionalSkill } from '../socioemotional'
 
 /** Até quantas aulas cabem num pedido do cartão da aula (`POST /members/school/lessons`). */
 export const SCHOOL_TEACHING_LESSONS_MAX = 20
@@ -20,50 +21,72 @@ export interface SchoolTeachingRefView {
   text: string
 }
 
-/** Uma aula do curso da Jornada no mapa do professor (P4). */
-export interface SchoolJourneyLessonView {
+/** Uma aula de um curso nas Trilhas do professor (U3), para atribuir aula por aula. */
+export interface SchoolCourseLessonView {
   lessonId: string
   title: string
   /** A posição da aula no curso (1, 2, 3...), a mesma do "aula 3" da atividade. */
   number: number
   minutes: number | null
-  /** Quando a conta de quem lê concluiu a aula (a Jornada do professor), ou `null`. */
+  /** Quando a conta de quem lê concluiu a aula, ou `null`. */
   completedAt: string | null
 }
 
-/** Os cursos de cada posto que o mapa mostra: os da trilha (2D e 3D) e a missão. */
-export const SCHOOL_JOURNEY_COURSE_ROLES = ['base2d', 'base3d', 'mission'] as const
-export type SchoolJourneyCourseRole = (typeof SCHOOL_JOURNEY_COURSE_ROLES)[number]
-
-export interface SchoolJourneyCourseView {
-  role: SchoolJourneyCourseRole
-  courseId: string
-  slug: string
-  title: string
-  lessons: SchoolJourneyLessonView[]
-}
-
-/** O posto aberto no mapa (P4). */
-export interface SchoolJourneyStageView {
-  level: CreatorPostLevel
-  title: string
-  genre: string | null
-  goal: string | null
-  courses: SchoolJourneyCourseView[]
-}
-
 /**
- * `GET /members/school/journey?level=`: os postos do currículo publicado (as abas) e o posto pedido
- * (sem `level`, o primeiro). Os ids são os canônicos da Jornada compartilhada: são os que a escola
- * atribui (a atividade `jornada_aula`).
+ * Um item de uma trilha da faixa nas Trilhas do professor (trilhas por faixa, U3: prancha
+ * Esc-Trilhas): o curso (com as aulas no ar, que a escola atribui uma a uma) ou a atividade da
+ * biblioteca. Só entra o curso que a escola atribui (o canônico das crianças, publicado).
  */
-export interface SchoolJourneyView {
-  stages: { level: CreatorPostLevel; title: string }[]
-  stage: SchoolJourneyStageView | null
+export interface SchoolBandTrackItemView {
+  kind: 'course' | 'activity'
+  id: string
+  /** O endereço do curso (`null` na atividade). */
+  slug: string | null
+  title: string
+  subtitle: string | null
+  /** A descrição do curso, para o cartão ao lado (`null` sem descrição ou na atividade). */
+  description: string | null
+  /** As aulas no ar do curso; `null` na atividade. */
+  lessons: SchoolCourseLessonView[] | null
+  /** A atividade é da Biblioteca Escolar (a escola atribui pelo P5); `false` no curso. */
+  schoolLibrary: boolean
+  /** Quem lê concluiu todas as aulas do curso com a própria conta (a atividade: sempre `false`). */
+  done: boolean
+  /** As habilidades da BNCC do item (as do curso e as das aulas), sem repetir. */
+  bnccCodes: string[]
+  /** As competências socioemocionais marcadas no curso. */
+  socioSkills: SocioemotionalSkill[]
+}
+
+export interface SchoolBandTrackView {
+  id: string
+  name: string
+  objective: string
+  areaSlug: string | null
+  goals: string[]
+  items: SchoolBandTrackItemView[]
 }
 
 /**
- * `POST /members/school/lessons` `{lessonIds}`: o cartão de cada aula da Jornada (P4 "Ver aula", P1
+ * `GET /members/school/band-tracks?band=`: as trilhas publicadas de uma faixa, para quem dá aula
+ * (trilhas por faixa, U3). As áreas (o nome de cada uma, na ordem da autoria), as trilhas da faixa,
+ * os desafios (os itens marcados como desafio nas trilhas seguintes, da faixa à frente) e o guia da
+ * faixa. O progresso é o da própria conta de quem lê; nada de aluno.
+ */
+export interface SchoolBandTracksView {
+  band: AgeBand
+  areas: { slug: string; name: string }[]
+  tracks: SchoolBandTrackView[]
+  challenges: {
+    band: AgeBand
+    items: (SchoolBandTrackItemView & { trackId: string; trackName: string })[]
+  } | null
+  /** O curso que a autoria marcou como guia da faixa (`null` sem guia no ar). */
+  guide: { slug: string; title: string } | null
+}
+
+/**
+ * `POST /members/school/lessons` `{lessonIds}`: o cartão de cada aula de curso (Trilhas "Ver aula", P1
  * "Antes da aula de hoje" e P7). C2: o tablet usa o player comum e a regra real da aula decide.
  * `tabletCompletion: false` só quando a aula pede o que a sessão do crachá não alcança (o envio do
  * desenho do Pinta, a entrega pela galeria, o certificado, um material para baixar ou uma ação na

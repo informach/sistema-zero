@@ -1,14 +1,21 @@
 import { describe, expect, test } from 'bun:test'
-import type { AdultJourneyView } from '@sistemazero/core/journey'
+import { JOURNEY_LEVEL_SLUGS } from '@sistemazero/core/journey'
+import { isBlockTypeAllowed } from '../../studio/src/core/levels'
 import {
-  adultStudioTier,
   canShowJavaScriptCreation,
   canShowPythonCreation,
   drawerSnapshotsForBlocks,
   drawersForBlocks,
   extensionsForBlocks,
   groupDrawersByFamily,
+  studioTierFromTools,
 } from '../src/server/studio-unlocks'
+import {
+  journeyRankToolsFixture,
+  learnerToolsFixture,
+  staffToolsFixture,
+} from './fixtures/learner-tools'
+import { resolveStudioTier as legacyStudioTier } from './fixtures/legacy-studio-tier'
 
 test('JavaScript creation requires known JavaScript achievements, independently of Python', () => {
   for (const blocks of [[], ['sz_py_pass'], ['sz_js_unknown']])
@@ -43,22 +50,119 @@ describe('Python creation offer follows earned language', () => {
   })
 })
 
-test('adult Python course access does not grant JavaScript blocks, extensions or Pro', () => {
-  const journey: AdultJourneyView = {
-    audience: 'adult',
-    policyVersion: 1,
-    configured: true,
-    capabilities: ['studio'],
-    stages: [],
-  }
-  const tier = adultStudioTier(journey, 'user', ['sz_py_print'])
-  expect(tier).toMatchObject({ freeStudio: true, hasPalette: true, allowBlocks: [], pro: false })
-  expect(tier.allowedExtensions).toEqual([])
-  expect(adultStudioTier(journey, 'user', ['sz_py_unknown']).hasPalette).toBe(false)
-  expect(adultStudioTier(journey, 'admin', [])).toMatchObject({
-    hasPalette: true,
-    freeStudio: true,
-    pro: true,
+describe('studioTierFromTools: the Studio modes come from the band tools', () => {
+  test('tools govern the modes independently of rank, without granting curriculum blocks', () => {
+    const tools = learnerToolsFixture(['studio', 'bridge', 'pro'])
+    const tier = studioTierFromTools(tools, [
+      'sz_g2d_create_ship',
+      'sz_g2d_create_ship',
+      'removed-id',
+    ])
+    expect(tier).toMatchObject({
+      freeStudio: true,
+      pro: true,
+      bridge: true,
+      hasPalette: true,
+      allowBlocks: ['sz_g2d_create_ship'],
+      allowedExtensions: ['game-2d'],
+      initialExtensions: [],
+    })
+    expect(tier.allowedModes).toEqual(['blocks', 'bridge'])
+    expect(
+      studioTierFromTools(learnerToolsFixture([], { band: 'realizador' }), ['sz_g2d_create_ship']),
+    ).toMatchObject({ freeStudio: false, pro: false, bridge: false })
+    expect(studioTierFromTools(tools, ['removed-id'])).toMatchObject({
+      hasPalette: false,
+      allowBlocks: [],
+    })
+  })
+
+  test('Ponte and Pro require the Studio', () => {
+    const tier = studioTierFromTools(learnerToolsFixture(['bridge', 'pro', 'ai']), [
+      'sz_g2d_create_ship',
+    ])
+    expect(tier).toMatchObject({
+      freeStudio: false,
+      bridge: false,
+      pro: false,
+      canCreateProProject: false,
+      canPromoteToPro: false,
+    })
+    expect(tier.allowedModes).toEqual(['blocks'])
+    expect(studioTierFromTools(learnerToolsFixture(['studio', 'pro']), []).allowedModes).toEqual([
+      'blocks',
+    ])
+  })
+
+  test('Jogo de Treino segue a regra dos cursos: aparece com bloco ganho, some sem ele, equipe vê', () => {
+    const learner = learnerToolsFixture(['studio'])
+    expect(
+      [
+        ...(studioTierFromTools(learner, ['sz_jt_answer', 'sz_g2d_create_ship'])
+          .allowedExtensions ?? []),
+      ].sort(),
+    ).toEqual(['game-2d', 'jogo-de-treino'])
+    expect(studioTierFromTools(learner, ['sz_g2d_create_ship']).allowedExtensions).not.toContain(
+      'jogo-de-treino',
+    )
+    expect(studioTierFromTools(staffToolsFixture(), []).allowedExtensions).toContain(
+      'jogo-de-treino',
+    )
+  })
+
+  test('Python course access does not grant JavaScript blocks, extensions or Pro', () => {
+    const tools = learnerToolsFixture(['studio', 'bridge'])
+    const tier = studioTierFromTools(tools, ['sz_py_print', 'sz_py_turtle_turtle_forward'])
+    expect(tier).toMatchObject({ freeStudio: true, hasPalette: true, allowBlocks: [], pro: false })
+    expect(tier.allowedExtensions).toEqual([])
+    expect(studioTierFromTools(tools, ['sz_py_not_a_real_block']).hasPalette).toBe(false)
+    const mixed = studioTierFromTools(tools, ['sz_py_print', 'sz_g2d_create_ship'])
+    expect(mixed.allowBlocks).toEqual(['sz_g2d_create_ship'])
+    expect(mixed.allowedExtensions).toEqual(['game-2d'])
+  })
+
+  test('only the whole catalog sent by Members (`all`) lifts the palette, never a rank', () => {
+    const tier = studioTierFromTools(staffToolsFixture(), [])
+    expect(tier).toMatchObject({ freeStudio: true, pro: true, bridge: true, hasPalette: true })
+    expect(tier).not.toHaveProperty('allowBlocks')
+    expect(tier.allowedExtensions).toContain('game-3d')
+    // The whole catalog does not grant modes the tools do not have.
+    expect(studioTierFromTools(learnerToolsFixture([], { catalog: 'all' }), [])).toMatchObject({
+      freeStudio: false,
+      pro: false,
+      bridge: false,
+      hasPalette: true,
+    })
+    // Every capability with the earned catalog (an adult Realizador) keeps the earned palette.
+    const adult = studioTierFromTools({ ...staffToolsFixture(), catalog: 'earned' }, [
+      'sz_g2d_create_ship',
+    ])
+    expect(adult).toMatchObject({ pro: true, allowBlocks: ['sz_g2d_create_ship'] })
+    expect(adult.allowedExtensions).toEqual(['game-2d'])
+  })
+
+  test('the tools each Journey rank used to give keep the previous modes and curriculum rights', () => {
+    for (const level of JOURNEY_LEVEL_SLUGS) {
+      const blocks = ['sz_g2d_create_ship']
+      const actual = studioTierFromTools(journeyRankToolsFixture(level), blocks)
+      const previous = legacyStudioTier(level, undefined, { blocks, extensions: ['game-2d'] })
+      for (const key of [
+        'freeStudio',
+        'bridge',
+        'pro',
+        'canCreateProProject',
+        'canPromoteToPro',
+        'allowedModes',
+        'allowBlocks',
+        'allowedExtensions',
+        'initialExtensions',
+      ] as const)
+        expect(actual[key], `${level}.${key}`).toEqual(previous[key])
+      // Explicit palettes restrict the real Studio even though its catalog geometry has a high ceiling.
+      const profile = { level: actual.level, allowBlocks: actual.allowBlocks }
+      expect(isBlockTypeAllowed('sz_g2d_create_ship', 'iniciante-2d', profile)).toBe(true)
+      expect(isBlockTypeAllowed('sz_js_class', 'avancado-2d', profile)).toBe(false)
+    }
   })
 })
 

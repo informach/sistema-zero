@@ -161,6 +161,9 @@ function parentPageQuery(request: Request): Record<string, string> | Response {
     limit: String(data.limit),
     ...(data.after === undefined ? {} : { after: data.after }),
     ...(data.libraryId === undefined ? {} : { libraryId: data.libraryId }),
+    ...(data.band === undefined || data.bandMode === undefined
+      ? {}
+      : { band: data.band, bandMode: data.bandMode }),
   }
 }
 

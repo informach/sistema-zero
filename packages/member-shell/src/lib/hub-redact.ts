@@ -1,8 +1,6 @@
 // Helper PURO (sem `server-only`) — privacidade do aluno na comunidade. Vive em
 // `lib/` p/ ser testável (o `routes/hub.ts` é `server-only` e não importa em teste).
 
-import type { AdultJourneyBadgeView } from './types'
-
 /**
  * Esconde o `authorId` CRU de TERCEIROS antes de a thread/comentário chegar ao browser
  * (o UUID opaco nunca sai do servidor para outras pessoas). O id do PRÓPRIO viewer é
@@ -72,16 +70,14 @@ export interface AdultPublicIdentity {
   nickname?: string | null
   /** A foto do avatar 3D (ausente sem foto). */
   photoUrl?: string
-  /** A etapa da jornada adulta, para o anel da cor (ausente sem jornada). */
-  journey?: AdultJourneyBadgeView
 }
 
 /**
  * Adult opt-in is live: a historical Hub snapshot cannot re-enable a private profile.
  *
- * Nome, foto e etapa de quem mostra o perfil (19/10/2026: o anel da cor da etapa no Mural e no
- * Clube). Quem NÃO mostra fica sem nada disso, inclusive uma foto que um registro antigo do Hub
- * trouxesse: a escolha da pessoa é lida agora, nunca do retrato.
+ * Nome e foto de quem mostra o perfil. Quem NÃO mostra fica sem nada disso, inclusive uma foto que
+ * um registro antigo do Hub trouxesse: a escolha da pessoa é lida agora, nunca do retrato. O adulto
+ * não tem mais etapa (lote FA, 07/12/2026).
  */
 export function attachAdultPublicIdentities(
   body: unknown,
@@ -105,23 +101,20 @@ export function attachAdultPublicIdentities(
         authorPublic: false,
         authorDisplayName: null,
         authorAvatarUrl: null,
-        authorJourney: null,
       }
     return {
       ...body,
       authorPublic: true,
       authorDisplayName: identity.nickname?.trim() || 'Criador(a)',
       authorAvatarUrl: identity.photoUrl ?? null,
-      authorJourney: identity.journey ?? null,
     }
   }
   return body
 }
 
-/** Avatar+nível de um autor (do members em lote) para o `attachAuthorAvatars`. */
+/** O avatar de um autor (do members em lote) para o `attachAuthorAvatars`. */
 export interface AuthorAvatarInfo {
   photoUrl: string | null
-  level: string | null
 }
 
 /**
@@ -151,7 +144,8 @@ export function collectAuthorIds(
 }
 
 /**
- * Anexa `authorAvatarUrl`/`authorLevel` a cada tópico/comentário pelo `authorId` CRU.
+ * Anexa `authorAvatarUrl` a cada tópico/comentário pelo `authorId` CRU (o posto da Jornada saiu no
+ * lote FK).
  * Roda ANTES do `redactAuthors` (que zera o id). Estrutural → os campos sobrevivem à
  * redação (que faz `...item`). Autor sem avatar no mapa → item intacto (boneco padrão).
  */
@@ -171,7 +165,7 @@ export function attachAuthorAvatars<T>(body: T, avatars: Record<string, AuthorAv
         ? avatars[item.authorId]
         : undefined
     if (!info) return body
-    return { ...item, authorAvatarUrl: info.photoUrl, authorLevel: info.level } as unknown as T
+    return { ...item, authorAvatarUrl: info.photoUrl } as unknown as T
   }
   return body
 }

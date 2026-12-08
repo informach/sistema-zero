@@ -4,7 +4,6 @@ import type {
   KidsJourneyCourseFact,
   KidsJourneyEarned,
   KidsJourneyPolicy,
-  KidsJourneyView,
 } from '@sistemazero/core/journey'
 import type { FamilyLearnerMaterializationCommand } from '@sistemazero/core/profile-admission'
 import type { LearnerMaterializationV2Command } from '@sistemazero/core/profile-admission/materialization-v2'
@@ -14,11 +13,6 @@ import type { CourseLevel, CourseTrack } from '../course/course'
 export interface KidsJourneyOwner {
   userId: string
   accountId: string | null
-}
-
-export interface KidsJourneyProfileState {
-  journey: KidsJourneyView
-  milestones: readonly KidsCourseMilestone[]
 }
 
 /** Raw tags are needed for field-by-field fallback of pre-snapshot XP events. */
@@ -95,17 +89,6 @@ export interface KidsJourneyPreparation {
   updatedAt: Date
 }
 
-export interface KidsJourneyRevision extends KidsJourneyPolicyRecord {
-  previousVersion: number
-  preparationId: string
-  actorKind: 'system' | 'user'
-  actorId: string | null
-  reason: string
-  draftHash: string
-  catalogHash: string
-  cohortHash: string
-}
-
 export type KidsJourneyActor = { kind: 'system' } | { kind: 'user'; id: string }
 
 export type KidsJourneyPreparationProgress =
@@ -152,19 +135,13 @@ export interface KidsJourneyRepository {
     expectedVersion: number,
     earned: KidsJourneyEarned,
   ): Promise<'frozen' | 'conflict' | 'deleted'>
-  createPreparation(input: {
-    expectedVersion: number
-    candidatePolicy: KidsJourneyPolicy
-    actor: KidsJourneyActor
-    reason: string
-  }): Promise<KidsJourneyPreparation | null>
   getPreparation(id: string): Promise<KidsJourneyPreparation | null>
   /** Freeze exactly the next bounded owner under the outgoing policy, atomically with cursor. */
   advancePreparation(
     id: string,
     expectedCursor: string | null,
   ): Promise<KidsJourneyPreparationProgress>
-  /** Low-level only: consumers must stay disconnected until the T3 award hook is deployed. */
+  /** Só a carga inicial (`origin: 'seed'`, ator do sistema); a publicação da equipe saiu (lote FK). */
   publishPrepared(input: {
     preparationId: string
     expectedVersion: number
@@ -173,5 +150,4 @@ export interface KidsJourneyRepository {
     cohortHash: string
     actor: KidsJourneyActor
   }): Promise<KidsJourneyPolicyRecord | null>
-  listHistory(beforeVersion?: number, limit?: number): Promise<readonly KidsJourneyRevision[]>
 }

@@ -37,7 +37,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('exclusão da criança: as criações 
     values (${randomUUID().replaceAll('-', '')},${profile},${account},10,1,'ready',${randomUUID()},${iso},${iso})`
     return { account, profile }
   }
-  const purge = (account: string, profile: string, operationId = randomUUID()) =>
+  const purge = (account: string, profile: string, operationId: string = randomUUID()) =>
     new DrizzleLearnerRemovalPeerRepository(database.connection.db, () => at).purge(
       {
         purpose: 'learner_removal_peer_v1',

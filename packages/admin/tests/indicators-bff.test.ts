@@ -34,7 +34,7 @@ const indicators = {
   scope: 'tudo',
   parentActivation: { newParents: 20, activated: 10, rate: 0.5 },
   weeklyUsage: [{ weekStart: '2026-11-30', activeChildren: 10, minutes: 100 }],
-  journeyLevels: [],
+  bandCounts: [],
   activitySteps: [],
   courseRatings: [],
   biggestDrops: [],

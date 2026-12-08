@@ -103,7 +103,6 @@ function fixture(distribution: Distribution, licensed = true) {
     unused as never,
     clock,
     unused as never,
-    { courseState: async () => ({ locks: new Map(), courseContexts: new Map() }) } as never,
     { adultCopiesOf: async () => [], adultJourneyConverted: async () => true },
     {
       staffJourneyLicensed: async (user: string, ids: readonly string[]) => {
@@ -129,7 +128,6 @@ function fixture(distribution: Distribution, licensed = true) {
     recorded: unused as never,
     decisions: unused as never,
     rights: unused as never,
-    journey: unused as never,
     live: unused as never,
     preview: unused as never,
     regular: regular as never,

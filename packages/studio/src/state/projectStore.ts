@@ -397,6 +397,8 @@ export interface NewAssetInput {
   height?: number
   /** `lesson-art` só nasce do HOST (o desenho da vaga de arte); por aqui entra como `upload`. */
   source?: ProjectAsset['source']
+  /** `microphone`: o som saiu do gravador do Estúdio (a fala da criança). Só vale em `audio`. */
+  capture?: ProjectAsset['capture']
   libId?: string
   libRevision?: number
   /** Origem da criação quando `libId` é `personal:<id>` (ver `ProjectAsset.libOrigin`). */
@@ -1604,6 +1606,9 @@ export function createProjectStore(
           kind,
           dataUrl: input.dataUrl,
           source: input.source === 'library' ? 'library' : 'upload',
+          ...(kind === 'audio' && input.capture === 'microphone'
+            ? { capture: 'microphone' as const }
+            : {}),
           ...(license ? { license } : {}),
           ...(isImage && typeof input.width === 'number' && input.width > 0
             ? { width: input.width }

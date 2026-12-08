@@ -1,4 +1,3 @@
-import { nextJourneyCourse } from '@sistemazero/core/journey'
 import { CourseCollectionPreview } from '@sistemazero/member-shell/components/course-collection-preview'
 import { requireStudyCourses, studyCourseOf } from '@sistemazero/member-shell/lib/course-view'
 import { BookOpen, Play, Search } from 'lucide-react'
@@ -9,7 +8,6 @@ import { ContinueCard, CurrentModuleCard } from '@/components/community/home/con
 import { RecadosCard } from '@/components/community/home/recados-card'
 import { RhythmCard } from '@/components/community/home/rhythm-card'
 import { ShowcaseNews } from '@/components/community/home/showcase-news'
-import { AdultCreatorNextStep } from '@/components/community/journey/creator'
 import { PageBody, SectionHeader } from '@/components/community/page'
 import { ChildLaterNotice } from '@/components/familia/home/child-later-notice'
 import { ChildWeekSection } from '@/components/familia/home/child-week'
@@ -17,7 +15,7 @@ import { SavedShelf } from '@/components/familia/home/saved-shelf'
 import { SchoolOnlyHome } from '@/components/familia/school/school-only-home'
 import { greetingFor } from '@/lib/course-levels'
 import { nextLessonOf } from '@/lib/course-outline'
-import { type LearnCourse, savedShelf } from '@/lib/learn-shelves'
+import { type LearnCourse, nextTrackCourse, savedShelf } from '@/lib/learn-shelves'
 import { readFamilyChildren } from '@/server/family-children'
 import {
   getMyCourse,
@@ -38,9 +36,9 @@ export const dynamic = 'force-dynamic'
 /**
  * O Início do Família (proposta 1.8, telas "Início" com e sem filho): no alto, a saudação, a busca
  * (leva ao Aprender), o cartão "Continuar" e o ritmo; embaixo, "A semana do filho" por criança, o
- * aviso de quem deixou a criança para depois, o próximo passo da Jornada, o módulo atual, os
- * recados, "Minha lista", os cursos da pessoa e as novidades do Mural. Cada parte some sozinha
- * quando o dado não existe.
+ * aviso de quem deixou a criança para depois, o próximo curso pela ordem das trilhas, o módulo
+ * atual, os recados, "Minha lista", os cursos da pessoa e as novidades do Mural. Cada parte some
+ * sozinha quando o dado não existe.
  */
 export default async function HomePage() {
   const collection = await listMyCourses()
@@ -50,28 +48,26 @@ export default async function HomePage() {
     return <CourseCollectionPreview courses={collection.body.courses} skin="adult" />
   const nativeCourses = requireStudyCourses(collection.body)
   const user = await getSession()
-  const [courses, threads, unread, gamification, catalog, saved, children, identity] =
-    await Promise.all([
-      Promise.resolve(collection),
-      listTeacherThreadsReadonly().catch(() => null),
-      getTeacherThreadsUnreadReadonly().catch(() => null),
-      shell.members.getGamificationReadonly({ withRanking: true }).catch(() => null),
-      // O catálogo dá ao próximo passo da jornada o curso que ainda não está em Meus cursos.
-      listCatalog().catch(() => null),
-      listSavedCoursesReadonly().catch(() => null),
-      readFamilyChildren(user),
-      user && isOwnAdultAccountSession(user) ? readPublicIdentityReadonly() : null,
-    ])
+  const [courses, threads, unread, catalog, saved, children, identity, tracks] = await Promise.all([
+    Promise.resolve(collection),
+    listTeacherThreadsReadonly().catch(() => null),
+    getTeacherThreadsUnreadReadonly().catch(() => null),
+    listCatalog().catch(() => null),
+    listSavedCoursesReadonly().catch(() => null),
+    readFamilyChildren(user),
+    user && isOwnAdultAccountSession(user) ? readPublicIdentityReadonly() : null,
+    // As trilhas do adulto (Realizador e livres): o próximo curso segue a ordem delas. Melhor
+    // esforço: sem a leitura, vale o continuar de sempre.
+    shell.members.bandTracksReadonly().catch(() => null),
+  ])
   if (courses.status !== 200)
     throw new Error('Não foi possível consultar seus cursos. Tente novamente.')
   const myCourses = nativeCourses
-  const curriculum =
-    gamification?.status === 200 ? gamification.body?.journey?.curriculum : undefined
-  const nextCourse = nextJourneyCourse(myCourses)
+  const nextCourse = nextTrackCourse(tracks, myCourses)
   const detail = nextCourse ? await getMyCourse(nextCourse.courseSlug).catch(() => null) : null
   const course = studyCourseOf(detail?.status === 200 ? detail.body : null)
   const candidate = course ? nextLessonOf(course) : null
-  // Curso já concluído (o "publicar" da jornada) não tem aula para continuar: o cartão sai.
+  // Curso cujas aulas já estão todas feitas não tem aula para continuar: o cartão sai.
   const next = candidate && !candidate.lesson.completed ? candidate : null
 
   const recentThreads = threads?.status === 200 ? (threads.body?.threads ?? []).slice(0, 2) : []
@@ -182,9 +178,6 @@ export default async function HomePage() {
       <PageBody>
         <ChildWeekSection profiles={children} />
         {childLater ? <ChildLaterNotice /> : null}
-        {curriculum ? (
-          <AdultCreatorNextStep view={curriculum} catalog={catalogCourses} mine={myCourses} />
-        ) : null}
         {next && course ? (
           <div className="flex flex-col items-start gap-7 lg:flex-row">
             <div className="w-full min-w-0 flex-1">
@@ -214,7 +207,7 @@ export default async function HomePage() {
               </Link>
             }
           />
-          {myCourses.filter((item) => item.careerLock?.locked !== true).length === 0 ? (
+          {myCourses.length === 0 ? (
             <div className="sz-card flex flex-col items-center gap-3 px-6 py-14 text-center">
               <BookOpen className="size-10 text-muted-foreground" aria-hidden />
               <p className="font-bold">Nenhum curso liberado ainda</p>
@@ -224,13 +217,11 @@ export default async function HomePage() {
             </div>
           ) : (
             <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {myCourses
-                .filter((item) => item.careerLock?.locked !== true)
-                .map((item) => (
-                  <li key={item.courseSlug}>
-                    <CourseCard course={item} />
-                  </li>
-                ))}
+              {myCourses.map((item) => (
+                <li key={item.courseSlug}>
+                  <CourseCard course={item} />
+                </li>
+              ))}
             </ul>
           )}
         </section>

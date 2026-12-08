@@ -1,16 +1,16 @@
 import { getEnv } from '@sistemazero/member-shell/lib/env'
 import {
-  hasKidsCapability,
-  kidsJourneyAccess,
-} from '@sistemazero/member-shell/lib/kids-journey-access'
-import { KidsJourneyLockedMolda } from '@/components/kids/kids-journey-locked-molda'
+  hasTool,
+  learnerTools,
+  moldaToolAccessFromTools,
+} from '@sistemazero/member-shell/lib/learner-tools'
+import { KidsBandLockedTool } from '@/components/kids/kids-band-locked-tool'
 import { KidsLockedMolda } from '@/components/kids/kids-locked-molda'
 import { KidsMoldaUnavailable } from '@/components/kids/kids-molda-unavailable'
 import { MoldaClient } from '@/components/kids/molda-client'
 import { ToolRouteRecado } from '@/components/kids/tool-route-recado'
-import { moldaToolAccessFor } from '@/lib/molda-tool-access'
 import { canOpenPensaStudioTask } from '@/lib/pensa-capabilities'
-import { toolEarnedInJourney, toolOpensAtLevel } from '@/lib/tool-opens-at'
+import { toolInBand, toolOpensAtBand } from '@/lib/tool-opens-at'
 import {
   checkCenariosAccessReadonly,
   checkMoldaAccessReadonly,
@@ -51,23 +51,28 @@ export default async function MoldaPage() {
   if (res.status !== 200) return <ToolRouteRecado screen={KidsMoldaUnavailable} />
   const hasAccess = res.body?.access?.molda === true
   if (!hasAccess) {
-    const lockedJourney = gam?.status === 200 ? kidsJourneyAccess(gam.body) : null
-    const opensAt = toolOpensAtLevel('molda', lockedJourney)
-    const earned = toolEarnedInJourney('molda', lockedJourney)
+    const lockedTools = gam?.status === 200 ? learnerTools(gam.body) : null
+    const opensAt = toolOpensAtBand('molda', lockedTools)
+    const earned = toolInBand('molda', lockedTools)
     return <ToolRouteRecado screen={<KidsLockedMolda opensAt={opensAt} earned={earned} />} />
   }
   if (gam?.status !== 200) return <ToolRouteRecado screen={KidsMoldaUnavailable} />
-  const journey = kidsJourneyAccess(gam.body)
-  if (!journey) return <ToolRouteRecado screen={KidsMoldaUnavailable} />
-  if (!hasKidsCapability(journey, 'molda')) {
-    return <ToolRouteRecado screen={KidsJourneyLockedMolda} />
+  // As ferramentas da faixa (Trilhas por faixa, T8); sem a leitura, indisponível.
+  const tools = learnerTools(gam.body)
+  if (!tools) return <ToolRouteRecado screen={KidsMoldaUnavailable} />
+  if (!hasTool(tools, 'molda')) {
+    return (
+      <ToolRouteRecado
+        screen={<KidsBandLockedTool tool="molda" opensAt={toolOpensAtBand('molda', tools)} />}
+      />
+    )
   }
   const studioAvailable = canOpenPensaStudioTask({
     studioProductOwned: res.body?.access?.['estudio-completo'] === true,
-    journey,
+    tools,
     unlocks: unlocksRes,
   })
-  const toolAccess = moldaToolAccessFor({ journey })
+  const toolAccess = moldaToolAccessFromTools(tools)
   return (
     <MoldaClient
       key={session?.id ?? 'local'}

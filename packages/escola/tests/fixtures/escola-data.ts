@@ -10,7 +10,7 @@ import type {
   SchoolStudentView,
   SchoolYearView,
 } from '@sistemazero/core/institutions'
-import { schoolImportSummary } from '@sistemazero/core/institutions'
+import { schoolImportSummary, suggestedSchoolClassAgeBand } from '@sistemazero/core/institutions'
 import { SCHOOL_PRICE_BANDS, schoolMonthlyPrice } from '@sistemazero/core/school-pricing'
 
 /**
@@ -61,6 +61,8 @@ function klass(
     status: 'ativa',
     zappyRule: null,
     zappy: grade === 'ef6' ? 'em_aula' : 'desligado',
+    ageBand: suggestedSchoolClassAgeBand(grade),
+    rankingEnabled: false,
     teachers: teacher ? [{ ...teacher, role: 'professor', active: true }] : [],
     students,
     libraryCovered,

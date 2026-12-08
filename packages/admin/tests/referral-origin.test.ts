@@ -137,6 +137,11 @@ describe('números e textos', () => {
   test('planilha com separador ; e aspas quando precisa', () => {
     expect(toCsv([['a;b', 'c"d', 1]])).toBe('﻿"a;b";"c""d";1')
   })
+  test('planilha neutraliza fórmula no texto e deixa os números como vieram', () => {
+    expect(toCsv([['=HYPERLINK("x")', '+1', '-a', '@b', 'Ana', -5]])).toBe(
+      `﻿"'=HYPERLINK(""x"")";'+1;'-a;'@b;Ana;-5`,
+    )
+  })
   test('as formas das respostas: serviço antigo ou erro não quebram a tela', () => {
     expect(isOriginReport({ items: [] })).toBe(false)
     expect(isOriginDetail({})).toBe(false)

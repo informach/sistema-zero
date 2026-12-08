@@ -210,6 +210,9 @@ test('promoção usa o aceite original do objeto; liberar lease após DELETE inc
       attempts: 0,
       completedAt: null,
       receiptHash: null,
+      // Virada, lote V4: a proveniência da fila da aula (o gravador nativo, sem admissão).
+      provenance: 'native_intent',
+      importAdmissionId: null,
     }
   expect(() => assertLessonCreationObjectRow(row, ticket, ticket.generationCreatedAt)).not.toThrow()
   const changes: Partial<typeof row>[] = [

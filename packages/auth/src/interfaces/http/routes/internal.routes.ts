@@ -1,5 +1,6 @@
 import { Elysia, t } from 'elysia'
 import type { EnsureBuyerService } from '../../../application/ensure-buyer/ensure-buyer.service'
+import type { ReadProfileAgeBandsService } from '../../../application/internal/read-profile-age-bands.service'
 import type { WriteAuditLogService } from '../../../application/internal/write-audit-log/write-audit-log.service'
 import type { CreatePasswordTokenService } from '../../../application/password-reset/create-password-token.service'
 import type { CreateProfileService } from '../../../application/profiles/create-profile.service'
@@ -14,6 +15,7 @@ import {
   WriteAuditBody,
 } from '../dtos'
 import { requireInternalToken } from '../internal-auth'
+import { internalProfileAgeBandsRoutes } from './internal-profile-age-bands.routes'
 import { internalProfileIdentitiesRoutes } from './internal-profile-identities.routes'
 
 export interface InternalRoutesDeps {
@@ -31,6 +33,8 @@ export interface InternalRoutesDeps {
   /** Identidade mínima do responsável + nomes das crianças (report dos pais, S2S members). */
   users: UserRepository
   profiles: ProfileRepository
+  /** Faixa etária pela data de nascimento (trilhas por faixa, S2S members). */
+  readProfileAgeBands: Pick<ReadProfileAgeBandsService, 'execute'>
   /**
    * Outro adulto da família (o segundo responsável) também escolhe a criança numa vaga da oficina:
    * a régua da seleção da compra. Ausente = só o titular da conta do perfil.
@@ -306,6 +310,12 @@ export function internalRoutes(deps: InternalRoutesDeps) {
       .use(
         internalProfileIdentitiesRoutes({
           profiles: deps.profiles,
+          internalToken: deps.internalToken,
+        }),
+      )
+      .use(
+        internalProfileAgeBandsRoutes({
+          read: deps.readProfileAgeBands,
           internalToken: deps.internalToken,
         }),
       )

@@ -142,40 +142,37 @@ export function canonicalPintaCausalRoutes(deps: CanonicalPintaCausalRoutesDeps)
       .post('/graph/page', ({ body }) => {
         const c = decode(PageBody, body, kind),
           input = c.input
-        return withPrivateLearningStorage(() =>
-          !('mode' in input)
-            ? causal.page(c.actor, input)
-            : input.mode === 'gallery'
-              ? causal.galleryPage(c.actor, {
-                  catalogAudience: input.catalogAudience,
-                  ...(input.epoch ? { epoch: input.epoch } : {}),
-                  ...(input.cursor ? { cursor: input.cursor } : {}),
-                })
-              : causal.archivePage(c.actor, {
-                  catalogAudience: input.catalogAudience,
-                  ...(input.epoch ? { epoch: input.epoch } : {}),
-                  ...(input.cursor ? { cursor: input.cursor } : {}),
-                }),
-        )
+        // Um embrulho por ramo: cada leitura tem o tipo dela (a união não infere um só `T`).
+        if (!('mode' in input)) return withPrivateLearningStorage(() => causal.page(c.actor, input))
+        const query = {
+          catalogAudience: input.catalogAudience,
+          ...(input.epoch ? { epoch: input.epoch } : {}),
+          ...(input.cursor ? { cursor: input.cursor } : {}),
+        }
+        return input.mode === 'gallery'
+          ? withPrivateLearningStorage(() => causal.galleryPage(c.actor, query))
+          : withPrivateLearningStorage(() => causal.archivePage(c.actor, query))
       })
       .post('/graph/item', ({ body }) => {
         const c = decode(ItemBody, body, kind),
           input = c.input
-        return withPrivateLearningStorage(() => {
-          if (!('mode' in input)) return causal.item(c.actor, input)
-          if (input.mode === 'gallery')
-            return causal.galleryItem(c.actor, {
+        if (!('mode' in input)) return withPrivateLearningStorage(() => causal.item(c.actor, input))
+        if (input.mode === 'gallery')
+          return withPrivateLearningStorage(() =>
+            causal.galleryItem(c.actor, {
               catalogAudience: input.catalogAudience,
               itemId: input.itemId,
               revision: input.revision,
-            })
-          return causal.archiveItem(c.actor, {
+            }),
+          )
+        return withPrivateLearningStorage(() =>
+          causal.archiveItem(c.actor, {
             catalogAudience: input.catalogAudience,
             epoch: input.epoch,
             itemId: input.itemId,
             revision: input.revision,
-          })
-        })
+          }),
+        )
       })
       .post('/units/reserve', ({ body }) => {
         const c = decode(ReserveBody, body, kind)

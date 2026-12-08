@@ -1,8 +1,4 @@
-import {
-  hasKidsCapability,
-  isKidsStaffPreview,
-  type KidsJourneyAccess,
-} from '@sistemazero/member-shell/lib/kids-journey-access'
+import type { LearnerToolsView } from '@sistemazero/core/creator-tools'
 
 /** A resposta de `getStudioUnlocksReadonly()`, ou `null` quando a busca falhou. */
 export interface StudioUnlocksResult {
@@ -15,9 +11,8 @@ export interface StudioUnlocksResult {
  *
  * São TRÊS condições, e cada uma já foi um clique morto real:
  * - a **posse** do produto (vendido à parte);
- * - o **`freeStudio`** da jornada: o Estúdio LIVRE só abre no Construtor. Uma Faísca com o
- *   produto comprado e o catálogo vazio cai no estado "Você está em dia!", e o botão a levava
- *   direto para a tela de Estúdio bloqueado pela jornada;
+ * - o **Estúdio** nas ferramentas da faixa (`tools`): sem ele, o botão levaria direto para a tela
+ *   de Estúdio travado pela faixa;
  * - algum **bloco conquistado** nos cursos (desde 02/10/2026 eles são a paleta inteira, sem
  *   reserva). Sem a terceira, um Construtor sem nenhum bloco via o atalho e caía na porta
  *   trancada do `/estudio` (`studioGate`).
@@ -30,11 +25,12 @@ export interface StudioUnlocksResult {
  */
 export function canOpenFreeStudio(
   ownsStudio: boolean,
-  journey: KidsJourneyAccess | null,
+  tools: LearnerToolsView | null,
   unlocks: StudioUnlocksResult | null,
 ): boolean {
-  if (!ownsStudio || !journey || !hasKidsCapability(journey, 'studio')) return false
-  if (isKidsStaffPreview(journey)) return true
+  if (!ownsStudio || !tools?.capabilities.includes('studio')) return false
+  // A equipe (`catalog: 'all'`) não depende dos blocos conquistados.
+  if (tools.catalog === 'all') return true
   const blocks = unlocks?.status === 200 && unlocks.body ? unlocks.body.blocks : null
   return blocks === null || blocks.length > 0
 }

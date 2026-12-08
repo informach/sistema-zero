@@ -93,6 +93,7 @@ export function StudioFullClient({
   moldaOwned = false,
   narrationEnabled = false,
   voiceInputEnabled = false,
+  recordedSpeechAllowed = false,
   onCompletionControlChange,
   embeddedInArquipelago = false,
 }: {
@@ -148,6 +149,11 @@ export function StudioFullClient({
   moldaOwned?: boolean
   narrationEnabled?: boolean
   voiceInputEnabled?: boolean
+  /**
+   * O gravador das falas da Cena Viva: a chave "Falas gravadas" dos pais, decidida pela página no
+   * servidor (só o Kids passa). Desligado (o padrão), o gravador não aparece.
+   */
+  recordedSpeechAllowed?: boolean
   onCompletionControlChange?: (control: EmbeddedCreationControl | null) => void
   embeddedInArquipelago?: boolean
 }) {
@@ -891,6 +897,7 @@ export function StudioFullClient({
               tier={tier}
               showExamples={showExamples}
               multiplayerLab={multiplayerLab}
+              recordedSpeechAllowed={recordedSpeechAllowed}
               professional={proAvailable && tier.canPromoteToPro}
               taskSession={taskSession}
               pintaLibrary={pintaLibrary}

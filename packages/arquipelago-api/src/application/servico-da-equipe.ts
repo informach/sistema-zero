@@ -49,7 +49,6 @@ import {
   SemPermissaoDeEscritaError,
 } from './erros'
 import type { LeiturasDosMembros } from './leituras-dos-membros'
-import type { ConferenciaDoMapa } from './mapa-das-ilhas'
 
 /**
  * A seção Jogo do Admin: cadastro dos desafios com trava de revisão, a análise feita pelo Members
@@ -61,7 +60,6 @@ export class ServicoDaEquipe {
     private readonly repo: RepositorioDeDesafios,
     private readonly membros: PortaDosMembros | null,
     private readonly leituras: LeiturasDosMembros,
-    private readonly mapa: ConferenciaDoMapa,
     private readonly agora: () => Date = () => new Date(),
     private readonly novoId: () => string = randomUUID,
     private readonly fontesPlanejadas: readonly FontePlanejadaDeBlocos[] = [],
@@ -147,9 +145,8 @@ export class ServicoDaEquipe {
     return this.mudarSituacao(equipe, id, revisaoBase, 'ativo')
   }
 
-  /** O mapa das ilhas conferido contra a jornada e de onde se aprende cada cartão dos Lumis. */
+  /** De onde se aprende cada cartão dos Lumis. */
   async cobertura(_equipe: Equipe, publico: 'kids' | 'adulto') {
-    const situacao = this.mapa.situacao()
     const curriculo = await this.leituras.curriculo(publico === 'kids' ? 'kids' : 'adult')
     // Cartão não é de ilha: o "depois do posto da ilha" não se aplica (limite = a Lenda).
     const porBloco = new Map(
@@ -160,10 +157,6 @@ export class ServicoDaEquipe {
       ).map((c) => [c.bloco, c]),
     )
     return {
-      mapa: {
-        situacao: situacao.situacao,
-        ...(situacao.situacao === 'com-problemas' ? { problemas: situacao.problemas } : {}),
-      },
       cartas: CARTAS_LUMI.map((carta) => {
         const c = carta.bloco ? porBloco.get(carta.bloco) : undefined
         return {

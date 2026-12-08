@@ -96,7 +96,7 @@ import { ALL_CORNERS, type RectCornerMask } from '../../../vector/rectCorners'
 import { DEFAULT_STROKE_WIDTH, DEFAULT_STYLE, type ShapeStyle } from '../../../vector/shapes'
 import { usePintaApp } from '../../appContext'
 import { useToast } from '../../ui/Toast'
-import { useEditor, useEditorStores, useSession } from '../editorContext'
+import { useEditor, useEditorStores, useSession, useToolCuration } from '../editorContext'
 import { isPintaModalOpen, useActionShortcuts } from '../useActionShortcuts'
 import { useToolShortcuts } from '../useToolShortcuts'
 import {
@@ -344,7 +344,8 @@ export function useVectorEditor(): VectorEditorContextValue {
 }
 
 export function VectorEditorScope({ children }: { children: ReactNode }): JSX.Element | null {
-  const { editor, session, allowTools } = useEditorStores()
+  const { editor, session } = useEditorStores()
+  const allowTools = useToolCuration()
   const { showToast } = useToast()
   const asset = useEditor((state) => state.asset)
   const animationId = useSession((state) => state.animationId)

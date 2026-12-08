@@ -3,6 +3,8 @@ import {
   applyParentControlsPatch,
   DEFAULT_PARENT_CONTROLS,
   isParentDailyLimit,
+  parentAllowsRecordedVoices,
+  parentRankingShown,
   parentShowsStreak,
   parseParentControlsPatch,
 } from '../src/parent-controls'
@@ -13,7 +15,8 @@ describe('chaves dos pais', () => {
       aiChat: true,
       streak: true,
       clube: true,
-      ranking: true,
+      // Trilhas por faixa (G1): o ranking segue o padrão da faixa até os pais escolherem.
+      ranking: null,
       dailyLimitMinutes: null,
       limitWarning: true,
       // E6: o "Feita antes" da escola nasce desligado (compartilhar é escolha da família).
@@ -21,6 +24,8 @@ describe('chaves dos pais', () => {
       // Oficinas ao vivo: voz e chat ligados, como antes.
       liveVoice: true,
       liveChat: true,
+      // Trilhas por faixa (U2): as falas gravadas da Cena Viva nascem desligadas.
+      recordedVoices: false,
     })
     expect(Object.isFrozen(DEFAULT_PARENT_CONTROLS)).toBe(true)
   })
@@ -65,10 +70,36 @@ describe('chaves dos pais', () => {
     expect(parentShowsStreak(undefined)).toBe(true)
   })
 
+  test('o gravador das falas só aparece com a chave ligada; sem o campo, fica desligado', () => {
+    expect(parentAllowsRecordedVoices({ parentControls: { recordedVoices: true } })).toBe(true)
+    expect(parentAllowsRecordedVoices({ parentControls: { recordedVoices: false } })).toBe(false)
+    expect(parentAllowsRecordedVoices({ parentControls: {} })).toBe(false)
+    expect(parentAllowsRecordedVoices({ parentControls: DEFAULT_PARENT_CONTROLS })).toBe(false)
+    expect(parentAllowsRecordedVoices({})).toBe(false)
+    expect(parentAllowsRecordedVoices(null)).toBe(false)
+    expect(parentAllowsRecordedVoices(undefined)).toBe(false)
+  })
+
   test('aplicar o pedido muda só o que veio', () => {
     expect(applyParentControlsPatch(DEFAULT_PARENT_CONTROLS, { aiChat: false })).toEqual({
       ...DEFAULT_PARENT_CONTROLS,
       aiChat: false,
     })
+  })
+})
+
+describe('o ranking pela faixa (trilhas por faixa, G1)', () => {
+  test('sem escolha dos pais: desligado na Faísca e sem faixa; ligado nas outras faixas', () => {
+    expect(parentRankingShown(DEFAULT_PARENT_CONTROLS, 'faisca')).toBe(false)
+    expect(parentRankingShown(null, null)).toBe(false)
+    expect(parentRankingShown(null, 'explorador')).toBe(true)
+    expect(parentRankingShown({ ranking: null }, 'realizador')).toBe(true)
+  })
+
+  test('a escolha dos pais vale nos dois sentidos, e `null` volta ao padrão', () => {
+    expect(parentRankingShown({ ranking: true }, 'faisca')).toBe(true)
+    expect(parentRankingShown({ ranking: false }, 'inventor')).toBe(false)
+    expect(parseParentControlsPatch({ ranking: null })).toEqual({ ranking: null })
+    expect(parseParentControlsPatch({ ranking: 'sim' })).toBeNull()
   })
 })

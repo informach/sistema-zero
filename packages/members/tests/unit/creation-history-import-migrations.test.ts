@@ -50,8 +50,8 @@ const tagOf = (name: string) => {
 const IMPORT = tagOf('creation_history_import'),
   GUARDS = tagOf('creation_history_import_guards')
 
-describe('virada, lote V4: migrations da importação (0296 e 0297)', () => {
-  test('0296 só acrescenta colunas com padrão e os livros novos, sem constraint de proveniência', () => {
+describe('virada, lote V4: migrations da importação (0305 e 0306)', () => {
+  test('0305 só acrescenta colunas com padrão e os livros novos, sem constraint de proveniência', () => {
     const sql = migration(IMPORT)
     for (const table of CREATION_HISTORY_IMPORT_TABLES) {
       expect(sql).toContain(
@@ -101,7 +101,7 @@ describe('virada, lote V4: migrations da importação (0296 e 0297)', () => {
     ).toBe(false)
   })
 
-  test('0297 cria as doze constraints NOT VALID e abre só as duas ações da importação', () => {
+  test('0306 cria as doze constraints NOT VALID e abre só as duas ações da importação', () => {
     const parts = statements(GUARDS)
     for (const table of CREATION_HISTORY_IMPORT_TABLES)
       for (const name of [`${table}_provenance_ck`, `${table}_import_admission_fk`]) {
@@ -140,7 +140,7 @@ describe('virada, lote V4: migrations da importação (0296 e 0297)', () => {
       ).toBe(true)
   })
 
-  test('0297: as cercas da cabeça selada e da paleta são o corpo anterior mais o bloco da volta', () => {
+  test('0306: as cercas da cabeça selada e da paleta são o corpo anterior mais o bloco da volta', () => {
     const parts = statements(GUARDS)
     const guardsIndex = journal.entries.findIndex((entry) => entry.tag === GUARDS)
     // O corpo mais novo de cada função nas migrations ANTERIORES (hoje a 0290; depois da geração
@@ -153,7 +153,8 @@ describe('virada, lote V4: migrations da importação (0296 e 0297)', () => {
             found = part.replace('CREATE FUNCTION', 'CREATE OR REPLACE FUNCTION')
       return found
     }
-    // Tira o bloco novo (do comentário `0297 creation_history_unfreeze` até `-- /0297`).
+    // Tira o bloco novo (do comentário `0297 creation_history_unfreeze` até `-- /0297`: o rótulo
+    // do bloco guarda o número de quando o corpo foi escrito; a migration agora é a 0306).
     const strip = (text: string | undefined) => {
       if (!text) return null
       const start = text.indexOf('  -- 0297 creation_history_unfreeze:'),
@@ -184,7 +185,7 @@ describe('virada, lote V4: migrations da importação (0296 e 0297)', () => {
 
   test('o VALIDATE não entra neste lote: nenhuma migration valida a proveniência', () => {
     // O drizzle-kit roda as pendentes numa transação só e seguraria as travas das duas
-    // migrations juntas; o VALIDATE vai num lote posterior, depois da 0296 e da 0297 no ar.
+    // migrations juntas; o VALIDATE vai num lote posterior, depois da 0305 e da 0306 no ar.
     const tags = journal.entries.map((entry) => entry.tag)
     expect(tags).toContain(GUARDS)
     expect(tags.some((tag) => tag.includes('provenance_validate'))).toBe(false)

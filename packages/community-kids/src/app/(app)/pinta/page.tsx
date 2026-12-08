@@ -1,15 +1,16 @@
 import { getEnv } from '@sistemazero/member-shell/lib/env'
 import {
-  hasKidsCapability,
-  kidsJourneyAccess,
-} from '@sistemazero/member-shell/lib/kids-journey-access'
-import { KidsJourneyLockedPinta } from '@/components/kids/kids-journey-locked-pinta'
+  hasTool,
+  learnerTools,
+  pintaAllowToolsFromTools,
+} from '@sistemazero/member-shell/lib/learner-tools'
+import { KidsBandLockedTool } from '@/components/kids/kids-band-locked-tool'
 import { KidsLockedPinta } from '@/components/kids/kids-locked-pinta'
 import { KidsPintaUnavailable } from '@/components/kids/kids-pinta-unavailable'
 import { PintaClient } from '@/components/kids/pinta-client'
 import { ToolRouteRecado } from '@/components/kids/tool-route-recado'
 import { canOpenPensaStudioTask } from '@/lib/pensa-capabilities'
-import { toolEarnedInJourney, toolOpensAtLevel } from '@/lib/tool-opens-at'
+import { toolInBand, toolOpensAtBand } from '@/lib/tool-opens-at'
 import {
   checkPintaAccessReadonly,
   getGamificationReadonly,
@@ -45,20 +46,25 @@ export default async function PintaPage() {
   if (res.status !== 200) return <ToolRouteRecado screen={KidsPintaUnavailable} />
   const hasAccess = res.body?.access?.pinta === true
   if (!hasAccess) {
-    const lockedJourney = gam?.status === 200 ? kidsJourneyAccess(gam.body) : null
-    const opensAt = toolOpensAtLevel('pinta', lockedJourney)
-    const earned = toolEarnedInJourney('pinta', lockedJourney)
+    const lockedTools = gam?.status === 200 ? learnerTools(gam.body) : null
+    const opensAt = toolOpensAtBand('pinta', lockedTools)
+    const earned = toolInBand('pinta', lockedTools)
     return <ToolRouteRecado screen={<KidsLockedPinta opensAt={opensAt} earned={earned} />} />
   }
   if (gam?.status !== 200) return <ToolRouteRecado screen={KidsPintaUnavailable} />
-  const journey = kidsJourneyAccess(gam.body)
-  if (!journey) return <ToolRouteRecado screen={KidsPintaUnavailable} />
-  if (!hasKidsCapability(journey, 'pinta')) {
-    return <ToolRouteRecado screen={KidsJourneyLockedPinta} />
+  // As ferramentas da faixa (Trilhas por faixa, T8); sem a leitura, indisponível.
+  const tools = learnerTools(gam.body)
+  if (!tools) return <ToolRouteRecado screen={KidsPintaUnavailable} />
+  if (!hasTool(tools, 'pinta')) {
+    return (
+      <ToolRouteRecado
+        screen={<KidsBandLockedTool tool="pinta" opensAt={toolOpensAtBand('pinta', tools)} />}
+      />
+    )
   }
   const studioAvailable = canOpenPensaStudioTask({
     studioProductOwned: res.body?.access?.['estudio-completo'] === true,
-    journey,
+    tools,
     unlocks: unlocksRes,
   })
   return (
@@ -66,6 +72,8 @@ export default async function PintaPage() {
       viewerId={session?.id ?? null}
       studioAvailable={studioAvailable}
       narrationEnabled={Boolean(getEnv().ELEVENLABS_API_KEY)}
+      // O Pinta essencial nas faixas sem o Pinta completo (Faísca e Explorador).
+      allowTools={pintaAllowToolsFromTools(tools)}
       // Virada, lote V6: onde as criações moram (a leitura de acesso diz só fora do legacy).
       creationSource={res.body?.creationSource}
     />

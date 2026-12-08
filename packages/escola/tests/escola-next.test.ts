@@ -67,10 +67,13 @@ describe('o destino depois de entrar (next)', () => {
       kind: 'redirect',
       to: `/login?next=${encodeURIComponent(aula)}`,
     })
-    expect(safeEscolaNext('/jornada/cursos/a-chave-do-farol')).toBe(
-      '/jornada/cursos/a-chave-do-farol',
+    expect(safeEscolaNext('/trilhas/cursos/a-chave-do-farol')).toBe(
+      '/trilhas/cursos/a-chave-do-farol',
     )
-    expect(sectionGate(anonymous, 'jornada', '//exemplo.com/jornada')).toEqual({
+    // Trilhas por faixa (U3): a Jornada não é mais área do Escola (o endereço antigo é levado às
+    // Trilhas pelo next.config antes da página); como destino do login, não vale.
+    expect(safeEscolaNext('/jornada/cursos/a-chave-do-farol')).toBeNull()
+    expect(sectionGate(anonymous, 'trilhas', '//exemplo.com/trilhas')).toEqual({
       kind: 'redirect',
       to: '/login',
     })

@@ -1,3 +1,4 @@
+import { type AgeBand, rankingVisibleByDefault } from '@sistemazero/core/age-bands'
 import type {
   GuardianAuthorizationRequest,
   ParentProfileActor,
@@ -48,7 +49,41 @@ export class ParentControlsService {
      */
     private readonly school?: Pick<SchoolZappyService, 'control'> &
       Partial<Pick<SchoolZappyService, 'parentView'>>,
+    /**
+     * Trilhas por faixa (G1): a faixa da criança pela IDADE, para o padrão do ranking (Faísca e sem
+     * idade conhecida desligado; a turma não liga, decisão de 07/12/2026).
+     */
+    private readonly bands?: { ageBandOf(profileId: string): Promise<AgeBand | null> },
+    /**
+     * Proteção do menor (07/12/2026): o Zappy está hoje nas ferramentas da criança (a faixa com a
+     * régua da idade, o guardado e a Jornada; o `ToolAccessService`)?
+     */
+    private readonly tools?: { zappyInTools(profileId: string): Promise<boolean> },
   ) {}
+
+  /**
+   * O Zappy está nas ferramentas da criança hoje (a aba Limites diz quando ele ainda não aparece)?
+   * Só o booleano: a faixa da idade não sai daqui. `null` = não deu para ler agora (a tela não
+   * afirma nada). Só depois de `read`/`save` autorizarem os pais para este perfil. As chaves dos pais
+   * e a regra da escola ficam de fora: elas aparecem na própria tela.
+   */
+  async zappyInTools(profileId: string): Promise<boolean | null> {
+    if (!this.tools) return null
+    try {
+      return await this.tools.zappyInTools(profileId)
+    } catch {
+      return null
+    }
+  }
+
+  /**
+   * O padrão do ranking pela faixa da idade da criança, quando os pais não escolheram (a tela de
+   * limites mostra o estado que vale). Só depois de `read`/`save` autorizarem os pais para este
+   * perfil. Diz só ligado ou desligado: a faixa da idade não sai daqui.
+   */
+  async rankingDefault(profileId: string): Promise<boolean> {
+    return rankingVisibleByDefault((await this.bands?.ageBandOf(profileId)) ?? null)
+  }
 
   /** Leitura exige autorização para os controles, independente de quem paga. */
   async read(actor: ParentProfileActor, profileId: string): Promise<ParentControls> {

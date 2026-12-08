@@ -28,7 +28,6 @@ import {
   ContentNotFoundError,
   LessonNotFoundError,
   NoPublishedLessonError,
-  NoShowcaseBlockError,
 } from '../../src/domain/course/course.errors'
 import { quizGateFingerprint } from '../../src/domain/course/quiz'
 import { LessonDraftConflictError } from '../../src/domain/learning/lesson-draft.errors'
@@ -317,8 +316,6 @@ export class InMemoryLessonDraftRepository implements LessonDraftRepository {
         ? await startArtSlotGuard(this.courses, lesson.courseId)
         : null
     const previousSections = this.learning.structures.get(lessonId)
-    const hadShowcase =
-      (await this.courses.listCourseIdsWithShowcaseBlock([lesson.courseId])).length > 0
     const blocks = draft.document.blocks.map((b, sortOrder) => {
       const content = canonicalizeBlockContent(
         parsePublishedLessonBlock(b.content),
@@ -353,15 +350,6 @@ export class InMemoryLessonDraftRepository implements LessonDraftRepository {
       for (const block of blocks)
         if (block.content.kind === 'pinta' && block.content.chain)
           await assertPintaChainTypeMatches(this.courses, lesson.courseId, block.content, block.id)
-      const course = await this.courses.findCourseById(lesson.courseId)
-      if (
-        hadShowcase &&
-        course?.status === 'published' &&
-        course.audience === 'kids' &&
-        course.careerSlot !== null &&
-        !(await this.courses.listCourseIdsWithShowcaseBlock([lesson.courseId])).length
-      )
-        throw new NoShowcaseBlockError()
     } catch (error) {
       this.courses.blocks = previous
       throw error

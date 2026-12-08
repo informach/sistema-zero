@@ -372,8 +372,8 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
           insert into institutions.school_years (institution_id, label, starts_on, ends_on, status)
           values (${institutionId}, '2027', '2027-02-01', '2027-12-15', 'ativo') returning id`)
         const [turma] = await tx.execute<{ id: string }>(sql`
-          insert into institutions.classes (institution_id, school_year_id, name, grade, shift)
-          values (${institutionId}, ${ano?.id}, '5º A', 'ef5', 'manha') returning id`)
+          insert into institutions.classes (institution_id, school_year_id, name, grade, shift, age_band)
+          values (${institutionId}, ${ano?.id}, '5º A', 'ef5', 'manha', 'construtor') returning id`)
         await tx.execute(sql`
           insert into institutions.class_teachers (class_id, institution_id, user_id)
           values (${turma?.id}, ${institutionId}, ${user})`)
@@ -2370,8 +2370,8 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     for (const statement of [
       sql`insert into institutions.school_years (institution_id, label, starts_on, ends_on)
           values (${A}, 'Intruso', '2028-02-01', '2028-12-15')`,
-      sql`insert into institutions.classes (institution_id, school_year_id, name, grade, shift)
-          values (${A}, ${semente.A.ano}, 'Intrusa', 'ef5', 'manha')`,
+      sql`insert into institutions.classes (institution_id, school_year_id, name, grade, shift, age_band)
+          values (${A}, ${semente.A.ano}, 'Intrusa', 'ef5', 'manha', 'construtor')`,
       sql`insert into institutions.class_teachers (class_id, institution_id, user_id)
           values (${semente.A.turma}, ${A}, ${PROF_SEMENTE_B})`,
       sql`update institutions.classes set institution_id = ${A} where id = ${semente.B.turma}`,
@@ -2381,8 +2381,8 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
       ).toBe('42501')
     // Com o institution_id de B, o ano e a turma de A não existem para a FK composta.
     for (const statement of [
-      sql`insert into institutions.classes (institution_id, school_year_id, name, grade, shift)
-          values (${B}, ${semente.A.ano}, 'Intrusa', 'ef5', 'manha')`,
+      sql`insert into institutions.classes (institution_id, school_year_id, name, grade, shift, age_band)
+          values (${B}, ${semente.A.ano}, 'Intrusa', 'ef5', 'manha', 'construtor')`,
       sql`insert into institutions.class_teachers (class_id, institution_id, user_id)
           values (${semente.A.turma}, ${B}, ${PROF_SEMENTE_B})`,
     ])
@@ -2487,38 +2487,50 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
       ],
       [
         '41 alunos',
-        sql`insert into institutions.classes (institution_id, school_year_id, name, grade, shift, capacity)
-            values (${A}, ${semente.A.ano}, '6º A', 'ef6', 'tarde', 41)`,
+        sql`insert into institutions.classes (institution_id, school_year_id, name, grade, shift, age_band, capacity)
+            values (${A}, ${semente.A.ano}, '6º A', 'ef6', 'tarde', 'inventor', 41)`,
         '23514',
       ],
       [
-        'o Zappy escolhido no 6º ano',
-        sql`insert into institutions.classes (institution_id, school_year_id, name, grade, shift, zappy_rule)
-            values (${A}, ${semente.A.ano}, '6º A', 'ef6', 'tarde', 'livre')`,
+        'o Zappy escolhido fora da faixa Visionário',
+        sql`insert into institutions.classes (institution_id, school_year_id, name, grade, shift, age_band, zappy_rule)
+            values (${A}, ${semente.A.ano}, '6º A', 'ef6', 'tarde', 'inventor', 'livre')`,
+        '23514',
+      ],
+      [
+        'o Zappy escolhido no médio com a faixa Arquiteto (a faixa decide, não o ano)',
+        sql`insert into institutions.classes (institution_id, school_year_id, name, grade, shift, age_band, zappy_rule)
+            values (${A}, ${semente.A.ano}, '1ª série B', 'em1', 'tarde', 'arquiteto', 'livre')`,
+        '23514',
+      ],
+      [
+        'a faixa de adulto numa turma',
+        sql`insert into institutions.classes (institution_id, school_year_id, name, grade, shift, age_band)
+            values (${A}, ${semente.A.ano}, '6º A', 'ef6', 'tarde', 'realizador')`,
         '23514',
       ],
       [
         'turno fora da lista',
-        sql`insert into institutions.classes (institution_id, school_year_id, name, grade, shift)
-            values (${A}, ${semente.A.ano}, '6º A', 'ef6', 'madrugada')`,
+        sql`insert into institutions.classes (institution_id, school_year_id, name, grade, shift, age_band)
+            values (${A}, ${semente.A.ano}, '6º A', 'ef6', 'madrugada', 'inventor')`,
         '23514',
       ],
       [
         'encerrada sem a data',
-        sql`insert into institutions.classes (institution_id, school_year_id, name, grade, shift, status)
-            values (${A}, ${semente.A.ano}, '6º A', 'ef6', 'tarde', 'encerrada')`,
+        sql`insert into institutions.classes (institution_id, school_year_id, name, grade, shift, age_band, status)
+            values (${A}, ${semente.A.ano}, '6º A', 'ef6', 'tarde', 'inventor', 'encerrada')`,
         '23514',
       ],
       [
         'o mesmo nome de turma no ano',
-        sql`insert into institutions.classes (institution_id, school_year_id, name, grade, shift)
-            values (${A}, ${semente.A.ano}, '5º A', 'ef5', 'tarde')`,
+        sql`insert into institutions.classes (institution_id, school_year_id, name, grade, shift, age_band)
+            values (${A}, ${semente.A.ano}, '5º A', 'ef5', 'tarde', 'construtor')`,
         '23505',
       ],
       [
         'a turma no ano de B (também na equipe)',
-        sql`insert into institutions.classes (institution_id, school_year_id, name, grade, shift)
-            values (${A}, ${semente.B.ano}, '7º A', 'ef7', 'manha')`,
+        sql`insert into institutions.classes (institution_id, school_year_id, name, grade, shift, age_band)
+            values (${A}, ${semente.B.ano}, '7º A', 'ef7', 'manha', 'inventor')`,
         '23503',
       ],
       [
@@ -2676,8 +2688,8 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     // O médio escolhe a regra; a cobrança cancelada libera o mês; a implantação é uma só.
     expect(
       await naEquipe(sql`
-        insert into institutions.classes (institution_id, school_year_id, name, grade, shift, zappy_rule)
-        values (${A}, ${semente.A.ano}, '1ª série A', 'em1', 'noite', 'livre')`),
+        insert into institutions.classes (institution_id, school_year_id, name, grade, shift, age_band, zappy_rule)
+        values (${A}, ${semente.A.ano}, '1ª série A', 'em1', 'noite', 'visionario', 'livre')`),
     ).toBeNull()
     expect(
       await naEquipe(
@@ -2835,7 +2847,8 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
       },
       gestao,
     )
-    expect([quinto.zappy, medio.zappy]).toEqual(['desligado', 'livre'])
+    // O 5º ano é da faixa Construtor: o Zappy só na aula (decisão de 07/12/2026).
+    expect([quinto.zappy, medio.zappy]).toEqual(['em_aula', 'livre'])
     expect(
       (
         (await erroDe(() =>
@@ -2918,7 +2931,7 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
         grade: 'ef5',
         shift: 'manha',
         students: 0,
-        zappy: 'desligado',
+        zappy: 'em_aula',
         libraryCovered: true,
         teachers: [{ userId: PAULA, name: 'Paula Ribeiro' }],
       },
@@ -5278,6 +5291,11 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
 
   test('E4: a aula em sala no SQL de verdade: a janela do Zappy, a rota interna, o fim e duas aberturas ao mesmo tempo', async () => {
     const { C, quinto, sexto, PERFIL, paula, gestao, activities } = await escolaE4('escola-e4-aula')
+    // A regra desliga o Zappy nas faixas Faísca e Explorador: a turma do perfil passa ao 3º ano.
+    await withStaff(connection.db, (tx) =>
+      tx.execute(sql`update institutions.classes
+        set grade = 'ef3', name = '3º ano A', age_band = 'explorador' where id = ${quinto.id}`),
+    )
     expect(
       await erroDe(() => activities.openSession(C, quinto.id, { zappyWindow: true }, paula)),
     ).toBeInstanceOf(SchoolInvalidError)
@@ -5298,7 +5316,7 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     expect(
       await activities.classSessionStatus({ institutionId: C, classId: sexto.id }),
     ).toMatchObject({ open: true, zappy: 'em_aula', zappyOn: true, sessionId: aula.id })
-    // O 5º ano: a regra desliga o Zappy, com ou sem aula; o perfil acha a turma dele.
+    // O 3º ano (Explorador): a regra desliga o Zappy, com ou sem aula; o perfil acha a turma dele.
     expect(
       await activities.classSessionStatus({ institutionId: C, profileId: PERFIL }),
     ).toMatchObject({ classId: quinto.id, zappy: 'desligado', open: false, zappyOn: false })

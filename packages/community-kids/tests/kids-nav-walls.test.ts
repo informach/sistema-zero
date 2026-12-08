@@ -45,7 +45,8 @@ const comunidade = NAV_ITEMS.find((item) => item.href === '/comunidade')
 if (!comunidade) throw new Error('a Comunidade sumiu do menu')
 const hrefs = (view: MyWallsView | null) =>
   visibleChildren(comunidade, null, navWallsOf(view)).map((child) => child.href)
-const TODAY = ['/comunidade', CREATORS_WALL_HREF, '/clube-dos-criadores', '/ranking']
+// O Ranking virou item do menu (trilhas por faixa, U1): não é mais filho da Comunidade.
+const TODAY = ['/comunidade', CREATORS_WALL_HREF, '/clube-dos-criadores']
 const notInPlan: MyWallsView = { creators: 'not-in-plan', walls: [], defaultWall: null }
 
 describe('o menu e o Mural dos Criadores', () => {
@@ -64,7 +65,7 @@ describe('o menu e o Mural dos Criadores', () => {
 
   test('not-in-plan: o Mural dos Criadores sai e o resto da Comunidade fica', () => {
     expect(navWallsOf(notInPlan)).toEqual({ hideCreators: true })
-    expect(hrefs(notInPlan)).toEqual(['/comunidade', '/clube-dos-criadores', '/ranking'])
+    expect(hrefs(notInPlan)).toEqual(['/comunidade', '/clube-dos-criadores'])
   })
 
   test('um mural de instituição devolvido pelo hub não vira item do menu', () => {
@@ -77,7 +78,6 @@ describe('o menu e o Mural dos Criadores', () => {
     expect(hrefs({ ...view, creators: 'not-in-plan' })).toEqual([
       '/comunidade',
       '/clube-dos-criadores',
-      '/ranking',
     ])
   })
 

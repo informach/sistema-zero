@@ -1,4 +1,5 @@
 import { PintaClient } from '@sistemazero/member-shell/components/creator/pinta-client'
+import { pintaAllowToolsFromTools } from '@sistemazero/member-shell/lib/learner-tools'
 import { ToolNotice } from '@/components/community/tool-notice'
 import { toolLock } from '@/lib/tool-lock'
 import { getCreativeToolsState } from '@/server/creative-tools'
@@ -13,7 +14,7 @@ export default async function PintaPage() {
         readOnly={state.kind === 'readonly'}
       />
     )
-  if (state.access.pinta !== true || !state.journey.capabilities.includes('pinta'))
+  if (state.access.pinta !== true || !state.tools.capabilities.includes('pinta'))
     return <ToolNotice tool="pinta" lock={toolLock('pinta', state)} />
   return (
     <PintaClient
@@ -21,6 +22,8 @@ export default async function PintaPage() {
       audience="adult"
       viewerId={state.session.id}
       studioAvailable={state.studioAvailable}
+      // O Realizador tem o Pinta completo; só uma política editada sem ele daria o essencial.
+      allowTools={pintaAllowToolsFromTools(state.tools)}
       creationSource={state.creationSource}
     />
   )

@@ -9,7 +9,7 @@ import { assertInternalCaller, resolveCourseSession } from '../auth'
  * vínculo de equipe com uma escola (os cabeçalhos que só a borda injeta, `x-auth-app` e
  * `x-auth-institutions`), da conta adulta. A sessão de perfil, a do Kids, a de outro app e a de
  * suporte (`x-auth-impersonator-id` ou o modo de impersonação) recebem 403. Devolve a conta de quem
- * pede (a Jornada do professor é a progressão dela).
+ * pede (o que o professor fez com a própria conta).
  */
 export function assertSchoolStaffSession(headers: Record<string, string | undefined>): string {
   const userId = headers['x-auth-user-id']
@@ -31,7 +31,7 @@ export function assertSchoolStaffSession(headers: Record<string, string | undefi
 }
 
 export interface SchoolTeachingRoutesDeps {
-  service: Pick<SchoolTeachingService, 'journey' | 'lessons' | 'library' | 'formation'>
+  service: Pick<SchoolTeachingService, 'bandTracks' | 'lessons' | 'library' | 'formation'>
   internalToken?: string
 }
 
@@ -39,8 +39,8 @@ export interface SchoolTeachingRoutesDeps {
  * A3 (Sistema Zero Escola, telas do professor): o que quem dá aula lê no app Escola. Só leitura, com
  * a régua `assertSchoolStaffSession`.
  *
- * - `GET /members/school/journey?level=` (P4): os postos do currículo publicado e o posto pedido,
- *   com os cursos da trilha, a missão, as aulas e as conclusões da própria conta.
+ * - `GET /members/school/band-tracks?band=` (trilhas por faixa, U3): as trilhas publicadas da
+ *   faixa, com as aulas de cada curso, os desafios, o guia da faixa e as conclusões da própria conta.
  * - `POST /members/school/lessons` `{lessonIds}` (até 20; P1, P4 e P7): o cartão de cada aula.
  * - `GET /members/school/library` (P3): a Biblioteca Escolar publicada e o resumo das atividades.
  * - `GET /members/school/formation` (P9): as trilhas da formação (cursos do destino `escola`).
@@ -52,11 +52,12 @@ export function schoolTeachingRoutes(deps: SchoolTeachingRoutesDeps) {
       set.headers['cache-control'] = 'private, no-store'
     })
     .get(
-      '/journey',
-      ({ headers, query }) => deps.service.journey(assertSchoolStaffSession(headers), query.level),
+      '/band-tracks',
+      ({ headers, query }) =>
+        deps.service.bandTracks(assertSchoolStaffSession(headers), query.band),
       {
         query: t.Object(
-          { level: t.Optional(t.String({ maxLength: 40, pattern: '^[a-z]+$' })) },
+          { band: t.String({ maxLength: 20, pattern: '^[a-z]+$' }) },
           { additionalProperties: false },
         ),
       },

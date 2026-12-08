@@ -1,10 +1,10 @@
-import { kidsJourneyAccess } from '@sistemazero/member-shell/lib/kids-journey-access'
+import { learnerToolsForSession } from '@sistemazero/member-shell/lib/learner-tools'
 import { redirect } from 'next/navigation'
 import { KidsLockedStudio } from '@/components/kids/kids-locked-studio'
 import { KidsStudioUnavailable } from '@/components/kids/kids-studio-unavailable'
 import { StudioProClient } from '@/components/kids/studio-pro-client'
 import { ToolRouteRecado } from '@/components/kids/tool-route-recado'
-import { toolEarnedInJourney, toolOpensAtLevel } from '@/lib/tool-opens-at'
+import { toolInBand, toolOpensAtBand } from '@/lib/tool-opens-at'
 import {
   checkCreativeToolsAccessReadonly,
   getGamificationReadonly,
@@ -53,13 +53,13 @@ export default async function EstudioProPage({
   if (res.status !== 200 || gam?.status !== 200) {
     return <ToolRouteRecado screen={KidsStudioUnavailable} />
   }
-  const journey = kidsJourneyAccess(gam.body)
-  if (!journey) return <ToolRouteRecado screen={KidsStudioUnavailable} />
+  const tools = learnerToolsForSession(gam.body, session)
+  if (!tools) return <ToolRouteRecado screen={KidsStudioUnavailable} />
   const access = resolveStudioProAccess({
     language: 'any',
     session,
     studioAccess: res.body?.access?.['estudio-completo'] === true,
-    journey,
+    tools,
     blocks: unlocks?.status === 200 && unlocks.body ? unlocks.body.blocks : null,
   })
   if (
@@ -68,13 +68,13 @@ export default async function EstudioProPage({
   )
     return <ToolRouteRecado screen={KidsStudioUnavailable} />
   if (!access.allowed && access.code === 'STUDIO_ACCESS_REQUIRED') {
-    const opensAt = toolOpensAtLevel('estudio-completo', journey)
-    const earned = toolEarnedInJourney('estudio-completo', journey)
+    const opensAt = toolOpensAtBand('estudio-completo', tools)
+    const earned = toolInBand('estudio-completo', tools)
     return <ToolRouteRecado screen={<KidsLockedStudio opensAt={opensAt} earned={earned} />} />
   }
   // A página é protegida pelo proxy, mas mantém o redirect defensivo para URL direta.
   if (!access.allowed) redirect('/estudio')
-  const services = await readServices(session, journey, gam.body)
+  const services = await readServices(session, tools, gam.body)
 
   return (
     <StudioProClient

@@ -22,7 +22,7 @@ import {
 } from '../../studio/src/modes/pro/proEngineCopies'
 import { type ProBuildRequest, readBuildRequest } from '../../studio-runtime/src/contracts'
 import type { preflightStudioProBuild } from '../src/server/studio-pro-runtime'
-import { pensaKidsJourney } from './pensa-fixtures'
+import { pensaTools } from './pensa-fixtures'
 
 mock.module('server-only', () => ({}))
 process.env.JWT_HS256_SECRET ??= 'builder-route-test-secret-with-32-characters'
@@ -61,6 +61,10 @@ async function fixture(
     session?: unknown
     access?: boolean
     level?: string
+    /** As ferramentas da faixa no `/gamification/me` (por padrão, as do posto); null = ausentes. */
+    tools?: unknown
+    /** A chave dos pais da conversa com IA. */
+    aiChat?: boolean
     finishFails?: boolean
     pensaStatus?: number
     canCreateJavaScript?: boolean
@@ -135,7 +139,12 @@ async function fixture(
       status: 200,
       body: {
         level: { slug: options.level ?? 'god' },
-        kidsJourney: options.level === 'noob' ? pensaKidsJourney('noob', []) : pensaKidsJourney(),
+        ...(options.tools === null
+          ? {}
+          : {
+              tools: options.tools ?? (options.level === 'noob' ? pensaTools([]) : pensaTools()),
+            }),
+        ...(options.aiChat === undefined ? {} : { parentControls: { aiChat: options.aiChat } }),
       },
     }),
     studioBuilder: async (actor: unknown, command: StudioProBuilderCommand) => {
@@ -468,6 +477,15 @@ describe('Studio builder browser boundary', () => {
       [{ session: { ...user, act: { sub: 'support', mode: 'readonly' } } }, 403],
       [{ access: false }, 403],
       [{ session: { ...user, role: 'student' }, level: 'noob' }, 403],
+      // As ferramentas da faixa: ausentes ou malformadas = indisponível, nunca liberado.
+      [{ tools: null }, 503],
+      [{ tools: { capabilities: ['studio', 'pro', 'ai'] } }, 503],
+      // Sem o Zappy, sem o Pro ou sem o Estúdio por baixo do Pro, o construtor não abre.
+      [{ tools: pensaTools(['studio', 'pro']) }, 403],
+      [{ tools: pensaTools(['studio', 'ai']) }, 403],
+      [{ tools: pensaTools(['pro', 'ai']) }, 403],
+      // A chave dos pais desliga o Zappy mesmo com tudo liberado na faixa.
+      [{ aiChat: false }, 403],
     ] as const) {
       const f = await fixture(options)
       expect((await f.post()).status).toBe(status)

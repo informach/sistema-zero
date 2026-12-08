@@ -7,9 +7,9 @@ import type { CourseView } from './types'
 
 export type { CourseDistributionChoice }
 
-/** Jornada única (J6): os nomes da origem do curso no cadastro e na lista. */
+/** Os nomes da origem do curso no cadastro e na lista (o canônico vale no Kids, no Família e no Escola). */
 export const COURSE_DISTRIBUTION_LABELS: Record<CourseDistributionChoice, string> = {
-  shared_journey: 'Curso da Jornada compartilhada',
+  shared_journey: 'Curso canônico (Kids, Família e Escola)',
   kids: 'Curso específico do Kids',
   familia: 'Curso específico do Família',
   escola: 'Curso específico do Escola',
@@ -17,7 +17,7 @@ export const COURSE_DISTRIBUTION_LABELS: Record<CourseDistributionChoice, string
 /** O selo curto da lista de cursos. */
 export const COURSE_DISTRIBUTION_BADGES: Record<CourseDistributionChoice | 'journey_copy', string> =
   {
-    shared_journey: 'Jornada compartilhada',
+    shared_journey: 'Canônico',
     kids: 'Só no Kids',
     familia: 'Só no Família',
     escola: 'Só no Escola',

@@ -6,7 +6,6 @@ import type { AccessDecision } from '@sistemazero/core/access-rights'
 import { createLogger } from '@sistemazero/core/logging'
 import { DireitoAoJogo, type LeitorDoDireito } from '../../src/application/direito-ao-jogo'
 import { LeiturasDosMembros } from '../../src/application/leituras-dos-membros'
-import { ConferenciaDoMapa } from '../../src/application/mapa-das-ilhas'
 import { ServicoDaEquipe } from '../../src/application/servico-da-equipe'
 import { ServicoDasCartas } from '../../src/application/servico-das-cartas'
 import { ServicoDoJogo } from '../../src/application/servico-do-jogo'
@@ -63,7 +62,6 @@ function montar() {
       new DesafiosEmMemoria(),
       null,
       new LeiturasDosMembros(null),
-      new ConferenciaDoMapa(null, createLogger({ level: 'error' })),
       () => AGORA,
     ),
     desafios: desafiosDesligados(politica),

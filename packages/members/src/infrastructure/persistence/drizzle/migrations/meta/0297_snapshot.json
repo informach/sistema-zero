@@ -1,6 +1,6 @@
 {
-  "id": "9f975fa1-2904-4c6d-920b-b8f36aff9d4c",
-  "prevId": "88bf68a6-8320-44df-a3bc-00a87039308f",
+  "id": "c7b8a4b3-3064-464e-bfe4-9d9c1a65cd6b",
+  "prevId": "4d52aea0-03ab-4087-9780-657662ef3cf2",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -10431,176 +10431,6 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "members.creation_history_import_rows": {
-      "name": "creation_history_import_rows",
-      "schema": "members",
-      "columns": {
-        "commit_id": {
-          "name": "commit_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "commit_kind": {
-          "name": "commit_kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "admission_id": {
-          "name": "admission_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "admission_kind": {
-          "name": "admission_kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "cut_id": {
-          "name": "cut_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "target_table": {
-          "name": "target_table",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "row_key": {
-          "name": "row_key",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "source_digest": {
-          "name": "source_digest",
-          "type": "varchar(64)",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "target_digest": {
-          "name": "target_digest",
-          "type": "varchar(64)",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "disposition": {
-          "name": "disposition",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "in_flight": {
-          "name": "in_flight",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "rewrites": {
-          "name": "rewrites",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "converter_version": {
-          "name": "converter_version",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "digest_version": {
-          "name": "digest_version",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp(6) with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {
-        "creation_history_import_rows_admission_idx": {
-          "name": "creation_history_import_rows_admission_idx",
-          "columns": [
-            {
-              "expression": "admission_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "with": {},
-          "method": "btree",
-          "concurrently": false
-        }
-      },
-      "foreignKeys": {
-        "creation_history_import_rows_commit_fk": {
-          "name": "creation_history_import_rows_commit_fk",
-          "tableFrom": "creation_history_import_rows",
-          "columnsFrom": [
-            "commit_id",
-            "commit_kind",
-            "cut_id"
-          ],
-          "tableTo": "creation_source_cut_operations",
-          "schemaTo": "members",
-          "columnsTo": [
-            "id",
-            "kind",
-            "cut_id"
-          ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
-        },
-        "creation_history_import_rows_admission_fk": {
-          "name": "creation_history_import_rows_admission_fk",
-          "tableFrom": "creation_history_import_rows",
-          "columnsFrom": [
-            "admission_id",
-            "admission_kind",
-            "cut_id"
-          ],
-          "tableTo": "creation_source_cut_operations",
-          "schemaTo": "members",
-          "columnsTo": [
-            "id",
-            "kind",
-            "cut_id"
-          ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
-        }
-      },
-      "compositePrimaryKeys": {
-        "creation_history_import_rows_pk": {
-          "name": "creation_history_import_rows_pk",
-          "columns": [
-            "commit_id",
-            "target_table",
-            "row_key"
-          ]
-        }
-      },
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "creation_history_import_rows_check": {
-          "name": "creation_history_import_rows_check",
-          "value": "(\"members\".\"creation_history_import_rows\".\"commit_kind\"='import_commit' and \"members\".\"creation_history_import_rows\".\"admission_kind\"='import_admission' and \"members\".\"creation_history_import_rows\".\"target_table\" in ('learning_creations','learning_creation_inventory_floors','learning_studio_sealed_heads','learning_studio_sealed_objects','learning_pinta_causal_units','learning_pinta_causal_objects') and \"members\".\"creation_history_import_rows\".\"disposition\" in ('imported','adopted') and length(\"members\".\"creation_history_import_rows\".\"row_key\") between 1 and 300 and \"members\".\"creation_history_import_rows\".\"source_digest\" ~ '^[0-9a-f]{64}$' and \"members\".\"creation_history_import_rows\".\"target_digest\" ~ '^[0-9a-f]{64}$' and jsonb_typeof(\"members\".\"creation_history_import_rows\".\"rewrites\")='array' and (\"members\".\"creation_history_import_rows\".\"in_flight\" is null or jsonb_typeof(\"members\".\"creation_history_import_rows\".\"in_flight\")='object') and length(\"members\".\"creation_history_import_rows\".\"converter_version\") between 1 and 64 and \"members\".\"creation_history_import_rows\".\"digest_version\" >= 1) is true"
-        }
-      },
-      "isRLSEnabled": false
-    },
     "members.creation_history_items": {
       "name": "creation_history_items",
       "schema": "members",
@@ -10785,189 +10615,6 @@
         "creation_history_plans_hash_check": {
           "name": "creation_history_plans_hash_check",
           "value": "\"members\".\"creation_history_plans\".\"request_hash\" ~ '^[0-9a-f]{64}$' and \"members\".\"creation_history_plans\".\"record_hash\" ~ '^[0-9a-f]{64}$'"
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "members.creation_history_precopies": {
-      "name": "creation_history_precopies",
-      "schema": "members",
-      "columns": {
-        "source_key_hash": {
-          "name": "source_key_hash",
-          "type": "varchar(64)",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "target_key_hash": {
-          "name": "target_key_hash",
-          "type": "varchar(64)",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "source_storage_key": {
-          "name": "source_storage_key",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "target_storage_key": {
-          "name": "target_storage_key",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "subject_kind": {
-          "name": "subject_kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "subject_id": {
-          "name": "subject_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "creator_account_snapshot_id": {
-          "name": "creator_account_snapshot_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "tool": {
-          "name": "tool",
-          "type": "creation_tool",
-          "typeSchema": "members",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "role": {
-          "name": "role",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "codec": {
-          "name": "codec",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "plan_hash": {
-          "name": "plan_hash",
-          "type": "varchar(64)",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "closure_hash": {
-          "name": "closure_hash",
-          "type": "varchar(64)",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "operation_id": {
-          "name": "operation_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "planned_by": {
-          "name": "planned_by",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "planned_at": {
-          "name": "planned_at",
-          "type": "timestamp(6) with time zone",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "state": {
-          "name": "state",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "receipt": {
-          "name": "receipt",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "receipt_hash": {
-          "name": "receipt_hash",
-          "type": "varchar(64)",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "measured_at": {
-          "name": "measured_at",
-          "type": "timestamp(6) with time zone",
-          "primaryKey": false,
-          "notNull": false
-        }
-      },
-      "indexes": {
-        "creation_history_precopies_state_idx": {
-          "name": "creation_history_precopies_state_idx",
-          "columns": [
-            {
-              "expression": "state",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "subject_kind",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "subject_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "with": {},
-          "method": "btree",
-          "concurrently": false
-        }
-      },
-      "foreignKeys": {},
-      "compositePrimaryKeys": {
-        "creation_history_precopies_pk": {
-          "name": "creation_history_precopies_pk",
-          "columns": [
-            "source_key_hash",
-            "target_key_hash",
-            "plan_hash"
-          ]
-        }
-      },
-      "uniqueConstraints": {
-        "creation_history_precopies_target_plan_uq": {
-          "name": "creation_history_precopies_target_plan_uq",
-          "columns": [
-            "target_storage_key",
-            "plan_hash"
-          ],
-          "nullsNotDistinct": false
-        }
-      },
-      "policies": {},
-      "checkConstraints": {
-        "creation_history_precopies_state_check": {
-          "name": "creation_history_precopies_state_check",
-          "value": "(\"members\".\"creation_history_precopies\".\"role\" in ('main','part') and \"members\".\"creation_history_precopies\".\"subject_kind\" in ('adult_account','learner_profile') and ((\"members\".\"creation_history_precopies\".\"state\"='planned' and \"members\".\"creation_history_precopies\".\"receipt\" is null and \"members\".\"creation_history_precopies\".\"receipt_hash\" is null and \"members\".\"creation_history_precopies\".\"measured_at\" is null) or (\"members\".\"creation_history_precopies\".\"state\"='measured' and jsonb_typeof(\"members\".\"creation_history_precopies\".\"receipt\")='object' and \"members\".\"creation_history_precopies\".\"receipt_hash\" ~ '^[0-9a-f]{64}$' and \"members\".\"creation_history_precopies\".\"measured_at\" is not null))) is true"
-        },
-        "creation_history_precopies_keys_check": {
-          "name": "creation_history_precopies_keys_check",
-          "value": "(\"members\".\"creation_history_precopies\".\"source_storage_key\" like 'creations/%' and (\"members\".\"creation_history_precopies\".\"target_storage_key\" like 'subject-creations/v1/%' or \"members\".\"creation_history_precopies\".\"target_storage_key\" like 'subject-lesson-creations/v1/%') and length(\"members\".\"creation_history_precopies\".\"target_storage_key\")<=1024 and \"members\".\"creation_history_precopies\".\"source_key_hash\"=encode(sha256(convert_to(\"members\".\"creation_history_precopies\".\"source_storage_key\",'UTF8')),'hex') and \"members\".\"creation_history_precopies\".\"target_key_hash\"=encode(sha256(convert_to(\"members\".\"creation_history_precopies\".\"target_storage_key\",'UTF8')),'hex') and \"members\".\"creation_history_precopies\".\"plan_hash\" ~ '^[0-9a-f]{64}$' and \"members\".\"creation_history_precopies\".\"closure_hash\" ~ '^[0-9a-f]{64}$' and (\"members\".\"creation_history_precopies\".\"receipt\" is null or (\"members\".\"creation_history_precopies\".\"receipt\"->>'sourceKeyHash'=\"members\".\"creation_history_precopies\".\"source_key_hash\" and \"members\".\"creation_history_precopies\".\"receipt\"->>'targetKeyHash'=\"members\".\"creation_history_precopies\".\"target_key_hash\" and \"members\".\"creation_history_precopies\".\"receipt\"->>'conversionPlanHash'=\"members\".\"creation_history_precopies\".\"plan_hash\" and \"members\".\"creation_history_precopies\".\"receipt\"->>'closureHash'=\"members\".\"creation_history_precopies\".\"closure_hash\"))) is true"
         }
       },
       "isRLSEnabled": false
@@ -12254,10 +11901,9 @@
         }
       },
       "uniqueConstraints": {
-        "creation_import_objects_cut_target_uq": {
-          "name": "creation_import_objects_cut_target_uq",
+        "creation_import_objects_target_uq": {
+          "name": "creation_import_objects_target_uq",
           "columns": [
-            "cut_id",
             "target_storage_key"
           ],
           "nullsNotDistinct": false
@@ -12366,111 +12012,6 @@
         "creation_source_operations_hash_check": {
           "name": "creation_source_operations_hash_check",
           "value": "\"members\".\"creation_source_operations\".\"request_hash\" ~ '^[0-9a-f]{64}$' and \"members\".\"creation_source_operations\".\"record_hash\" ~ '^[0-9a-f]{64}$'"
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "members.creation_source_unfreezes": {
-      "name": "creation_source_unfreezes",
-      "schema": "members",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "freeze_operation_id": {
-          "name": "freeze_operation_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "freeze_mode": {
-          "name": "freeze_mode",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "freeze_version": {
-          "name": "freeze_version",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "actor_id": {
-          "name": "actor_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "actor_session_id": {
-          "name": "actor_session_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "request_hash": {
-          "name": "request_hash",
-          "type": "varchar(64)",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "record": {
-          "name": "record",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "record_hash": {
-          "name": "record_hash",
-          "type": "varchar(64)",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp(6) with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {
-        "creation_source_unfreezes_freeze_fk": {
-          "name": "creation_source_unfreezes_freeze_fk",
-          "tableFrom": "creation_source_unfreezes",
-          "columnsFrom": [
-            "freeze_operation_id",
-            "freeze_mode",
-            "freeze_version"
-          ],
-          "tableTo": "creation_source_operations",
-          "schemaTo": "members",
-          "columnsTo": [
-            "id",
-            "mode",
-            "version"
-          ],
-          "onUpdate": "no action",
-          "onDelete": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {
-        "creation_source_unfreezes_freeze_uq": {
-          "name": "creation_source_unfreezes_freeze_uq",
-          "columns": [
-            "freeze_operation_id"
-          ],
-          "nullsNotDistinct": false
-        }
-      },
-      "policies": {},
-      "checkConstraints": {
-        "creation_source_unfreezes_check": {
-          "name": "creation_source_unfreezes_check",
-          "value": "(\"members\".\"creation_source_unfreezes\".\"freeze_mode\"='frozen' and \"members\".\"creation_source_unfreezes\".\"freeze_version\"=1 and jsonb_typeof(\"members\".\"creation_source_unfreezes\".\"record\")='object' and \"members\".\"creation_source_unfreezes\".\"request_hash\" ~ '^[0-9a-f]{64}$' and \"members\".\"creation_source_unfreezes\".\"record_hash\" ~ '^[0-9a-f]{64}$') is true"
         }
       },
       "isRLSEnabled": false
@@ -17882,19 +17423,6 @@
             "type": "stored",
             "as": "coalesce(\"creator_account_snapshot_id\"::text,'institution')"
           }
-        },
-        "provenance": {
-          "name": "provenance",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "'native_intent'"
-        },
-        "import_admission_id": {
-          "name": "import_admission_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
         }
       },
       "indexes": {},
@@ -18216,19 +17744,6 @@
             "type": "stored",
             "as": "coalesce(\"creator_account_snapshot_id\"::text,'institution')"
           }
-        },
-        "provenance": {
-          "name": "provenance",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "'native_intent'"
-        },
-        "import_admission_id": {
-          "name": "import_admission_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
         }
       },
       "indexes": {
@@ -18914,7 +18429,7 @@
           "name": "ticket_hash",
           "type": "varchar(64)",
           "primaryKey": false,
-          "notNull": false
+          "notNull": true
         },
         "object_key": {
           "name": "object_key",
@@ -18968,19 +18483,6 @@
         "receipt_hash": {
           "name": "receipt_hash",
           "type": "varchar(64)",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "provenance": {
-          "name": "provenance",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "'native_intent'"
-        },
-        "import_admission_id": {
-          "name": "import_admission_id",
-          "type": "uuid",
           "primaryKey": false,
           "notNull": false
         }
@@ -19105,7 +18607,7 @@
         },
         "lesson_creation_objects_metadata_ck": {
           "name": "lesson_creation_objects_metadata_ck",
-          "value": "(\"members\".\"learning_lesson_creation_objects\".\"tool\" in ('lesson-pinta','lesson-studio','lesson-molda') and \"members\".\"learning_lesson_creation_objects\".\"role\" in ('staged','main','part') and (\"members\".\"learning_lesson_creation_objects\".\"role\"<>'staged' or \"members\".\"learning_lesson_creation_objects\".\"tool\"='lesson-pinta') and (\"members\".\"learning_lesson_creation_objects\".\"role\"<>'part' or \"members\".\"learning_lesson_creation_objects\".\"tool\"='lesson-studio') and \"members\".\"learning_lesson_creation_objects\".\"revision\">0 and \"members\".\"learning_lesson_creation_objects\".\"bytes\">0 and \"members\".\"learning_lesson_creation_objects\".\"bytes\"<=41943040 and \"members\".\"learning_lesson_creation_objects\".\"attempts\">=0 and \"members\".\"learning_lesson_creation_objects\".\"gzip_sha256\" ~ '^[0-9a-f]{64}$' and (\"members\".\"learning_lesson_creation_objects\".\"ticket_hash\" is null or \"members\".\"learning_lesson_creation_objects\".\"ticket_hash\" ~ '^[0-9a-f]{64}$')) is true"
+          "value": "(\"members\".\"learning_lesson_creation_objects\".\"tool\" in ('lesson-pinta','lesson-studio','lesson-molda') and \"members\".\"learning_lesson_creation_objects\".\"role\" in ('staged','main','part') and (\"members\".\"learning_lesson_creation_objects\".\"role\"<>'staged' or \"members\".\"learning_lesson_creation_objects\".\"tool\"='lesson-pinta') and (\"members\".\"learning_lesson_creation_objects\".\"role\"<>'part' or \"members\".\"learning_lesson_creation_objects\".\"tool\"='lesson-studio') and \"members\".\"learning_lesson_creation_objects\".\"revision\">0 and \"members\".\"learning_lesson_creation_objects\".\"bytes\">0 and \"members\".\"learning_lesson_creation_objects\".\"bytes\"<=41943040 and \"members\".\"learning_lesson_creation_objects\".\"attempts\">=0 and \"members\".\"learning_lesson_creation_objects\".\"gzip_sha256\" ~ '^[0-9a-f]{64}$' and \"members\".\"learning_lesson_creation_objects\".\"ticket_hash\" ~ '^[0-9a-f]{64}$') is true"
         },
         "lesson_creation_objects_key_ck": {
           "name": "lesson_creation_objects_key_ck",
@@ -19464,19 +18966,6 @@
             "type": "stored",
             "as": "coalesce(\"creator_account_snapshot_id\"::text,'institution')"
           }
-        },
-        "provenance": {
-          "name": "provenance",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "'native_intent'"
-        },
-        "import_admission_id": {
-          "name": "import_admission_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
         }
       },
       "indexes": {
@@ -19642,19 +19131,6 @@
             "type": "stored",
             "as": "coalesce(\"creator_account_snapshot_id\"::text,'institution')"
           }
-        },
-        "provenance": {
-          "name": "provenance",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "'native_intent'"
-        },
-        "import_admission_id": {
-          "name": "import_admission_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
         }
       },
       "indexes": {
@@ -19959,19 +19435,6 @@
             "type": "stored",
             "as": "coalesce(\"creator_account_snapshot_id\"::text,'institution')"
           }
-        },
-        "provenance": {
-          "name": "provenance",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "'native_intent'"
-        },
-        "import_admission_id": {
-          "name": "import_admission_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
         }
       },
       "indexes": {},
@@ -20101,19 +19564,6 @@
             "type": "stored",
             "as": "coalesce(\"creator_account_snapshot_id\"::text,'institution')"
           }
-        },
-        "provenance": {
-          "name": "provenance",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "'native_intent'"
-        },
-        "import_admission_id": {
-          "name": "import_admission_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
         }
       },
       "indexes": {

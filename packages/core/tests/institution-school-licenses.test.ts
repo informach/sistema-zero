@@ -86,10 +86,19 @@ describe('o contrato e as vagas no Members', () => {
 })
 
 describe('a regra do Zappy da escola', () => {
-  const status = (grade: string, zappy: string, zappyOn: boolean) => ({
+  const BAND: Record<string, string> = {
+    ef3: 'explorador',
+    ef5: 'construtor',
+    ef6: 'inventor',
+    ef8: 'arquiteto',
+    ef10: 'arquiteto',
+    em1: 'visionario',
+  }
+  const status = (grade: string, zappy: string, zappyOn: boolean, ageBand = BAND[grade]) => ({
     institutionId: ESCOLA.toLowerCase(),
     classId: CONTRATO,
     grade,
+    ageBand,
     zappy,
     open: zappyOn,
     sessionId: null,
@@ -103,8 +112,19 @@ describe('a regra do Zappy da escola', () => {
       parseSchoolClassSessionStatus({ status: status('ef6', 'em_aula', false) }),
     ).toMatchObject({
       grade: 'ef6',
+      ageBand: 'inventor',
       zappyOn: false,
     })
+    // A Realizador não é faixa de turma: a resposta é torta.
+    expect(
+      parseSchoolClassSessionStatus({ status: status('ef6', 'em_aula', false, 'realizador') }),
+    ).toBeNull()
+    // Na janela da publicação, o serviço das escolas anterior não manda a faixa: vale a sugerida.
+    expect(
+      parseSchoolClassSessionStatus({
+        status: { ...status('ef6', 'em_aula', false), ageBand: undefined },
+      })?.ageBand,
+    ).toBe('inventor')
     expect(parseSchoolClassSessionStatus({ status: status('ef10', 'em_aula', false) })).toBeNull()
     expect(parseSchoolClassSessionStatus({ status: status('ef6', 'sempre', false) })).toBeNull()
     expect(parseSchoolClassSessionStatus(null)).toBeNull()
@@ -112,7 +132,9 @@ describe('a regra do Zappy da escola', () => {
 
   test('a mais restrita vale, e a frase diz por quê', () => {
     expect(schoolAiChatControl([])).toEqual({ aiChat: true, rule: null, reason: null })
-    expect(schoolAiChatControl([status('ef3', 'desligado', false) as never]).reason).toBe('ano')
+    expect(schoolAiChatControl([status('ef3', 'desligado', false) as never]).reason).toBe('faixa')
+    // O 5º ano (Construtor) com a aula fechada: desligado pela aula, não pela faixa.
+    expect(schoolAiChatControl([status('ef5', 'em_aula', false) as never]).reason).toBe('aula')
     expect(schoolAiChatControl([status('ef8', 'em_aula', false) as never]).reason).toBe('aula')
     expect(schoolAiChatControl([status('em1', 'desligado', false) as never]).reason).toBe('turma')
     expect(schoolAiChatControl([status('em1', 'livre', true) as never]).aiChat).toBe(true)

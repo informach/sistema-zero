@@ -1,7 +1,7 @@
 import { EscolaIcon } from '../escola-icon'
 
 /**
- * O recado no lugar da aula (A4): aula travada pela anterior, curso que a Jornada ainda não abriu,
+ * O recado no lugar da aula (A4): aula travada pela anterior,
  * aula que a conta não abre agora ou leitura que falhou. Na página da aula vale o tema das aulas
  * (`sz-lesson-ui`), então o recado usa as utilitárias e o botão `sz-btn` desse tema, como o
  * `LockedNotice` do Família. Estado sempre em texto.

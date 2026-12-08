@@ -68,7 +68,8 @@ function harness(user: SessionUser) {
     },
     refresh: { refreshSession: async () => ({ state: 'expired' }) as never },
     gateway: {
-      gatewayFetchHmac: async <T>(path: string, opts: CallOpts) => {
+      // A mesma assinatura do módulo do gateway (`opts` opcional, `T` com padrão).
+      gatewayFetchHmac: async <T = unknown>(path: string, opts: CallOpts = {}) => {
         calls.push({ path, body: opts.body as Record<string, unknown> })
         return reply(path) as GatewayResponse<T>
       },

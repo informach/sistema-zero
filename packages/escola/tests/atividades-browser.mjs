@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { runEscolaScreenBrowser } from './fixtures/escola-component-browser.mjs'
 
 // P3 Atividades (A3): o catálogo da Biblioteca Escolar contratada, o guia da atividade escolhida e o
-// filtro do tempo; a turma sem a biblioteca vai para a Jornada.
+// filtro do tempo; a turma sem a biblioteca vai para as Trilhas.
 await runEscolaScreenBrowser(
   {
     entry: 'tests/fixtures/atividades-browser.tsx',
@@ -25,6 +25,10 @@ await runEscolaScreenBrowser(
     assert.equal(await page.getByText('Mercadinho do troco').count(), 0)
     await page.goto(`${origin}/?sem=1`)
     await page.getByText('A Biblioteca Escolar não foi contratada para as suas turmas').waitFor()
+    assert.equal(
+      await page.getByRole('link', { name: 'Ir para as Trilhas' }).getAttribute('href'),
+      '/trilhas',
+    )
     await capture('atividades-sem-biblioteca')
   },
 )

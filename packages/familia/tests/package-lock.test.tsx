@@ -147,7 +147,7 @@ describe('a tela do cadeado', () => {
       />,
     )
     expect(html).toContain('do seu curso “Curso Y”')
-    expect(html).toContain('href="/criar/mural"')
+    expect(html).toContain('href="/comunidade/mural"')
     expect(html).toContain('Mural do meu curso')
     expect(html).toContain('href="https://sistemazero.com.br/curso-x"')
     expect(html).toContain('(abre em outra aba)')

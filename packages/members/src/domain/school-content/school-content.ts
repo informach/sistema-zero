@@ -20,7 +20,7 @@ export class SchoolContentNotFoundError extends DomainError {
  */
 export class SchoolContentUnavailableError extends DomainError {
   readonly code = 'SCHOOL_CONTENT_UNAVAILABLE'
-  constructor(message = 'Esta aula não é da Jornada das crianças.') {
+  constructor(message = 'Esta aula não é de um curso das trilhas das crianças.') {
     super(message)
   }
 }

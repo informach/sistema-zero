@@ -15,7 +15,6 @@ test('course detail exposes publication milestone and a reachable lesson, isolat
     true,
     'primeiros-passos',
     '2d',
-    1,
   )
   const [lesson1, lesson2] = seeded.lessonIds
   const cadernoId = randomUUID()

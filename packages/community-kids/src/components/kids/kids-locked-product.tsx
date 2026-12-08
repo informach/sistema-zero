@@ -1,6 +1,6 @@
-import type { JourneyLevelSlug } from '@sistemazero/core/journey'
+import type { AgeBand } from '@sistemazero/core/age-bands'
+import { defaultBandName } from '@sistemazero/member-shell/lib/learner-tools'
 import { Lock, Sparkles } from 'lucide-react'
-import { levelInfo } from '@/lib/level-info'
 import { comLugar, comunidadeContinuarUrl } from '@/lib/links'
 import { KidsClosingCard } from './kids-closing-card'
 import { KidsRecado } from './kids-recado'
@@ -9,15 +9,15 @@ import { KidsMascot } from './mascot'
 type PreviewItem = { emoji: string; text: string }
 
 /**
- * Como cada produto abre DENTRO da Comunidade. As ferramentas abrem por posto da Jornada (a
- * política publicada decide qual; a tela recebe o posto em `opensAt`). O Clube e o Mural abrem
+ * Como cada produto abre DENTRO da Comunidade. As ferramentas chegam com a faixa etária (a
+ * política das faixas decide qual; a tela recebe a faixa em `opensAt`). O Clube e o Mural abrem
  * com a assinatura, e a frase diz o que a criança faz lá dentro. `slug` vai no `utm_content`.
  */
 export const LOCKED_PRODUCTS = {
-  estudio: { name: 'Estúdio', slug: 'estudio', opens: 'journey' },
-  pinta: { name: 'Pinta', slug: 'pinta', opens: 'journey' },
-  pensa: { name: 'Pensa', slug: 'pensa', opens: 'journey' },
-  molda: { name: 'Molda', slug: 'molda', opens: 'journey' },
+  estudio: { name: 'Estúdio', slug: 'estudio', opens: 'band' },
+  pinta: { name: 'Pinta', slug: 'pinta', opens: 'band' },
+  pensa: { name: 'Pensa', slug: 'pensa', opens: 'band' },
+  molda: { name: 'Molda', slug: 'molda', opens: 'band' },
   clube: {
     name: 'Clube',
     slug: 'clube',
@@ -33,26 +33,23 @@ export const LOCKED_PRODUCT_ASK =
   'Chame o seu responsável para ver com você como entrar na Comunidade.'
 
 /**
- * A frase do cartão da Comunidade, sem prometer o que a conta não abre. `earned`: a criança já
- * conquistou a ferramenta na Jornada (voltou depois do fim da assinatura), então a frase diz que
- * ela volta a abrir, em vez de prometer o posto.
+ * A frase do cartão da Comunidade, sem prometer o que a conta não abre. `earned`: a ferramenta já
+ * faz parte das ferramentas da criança (a assinatura acabou depois), então a frase diz que ela volta
+ * a abrir, em vez de prometer a faixa.
  */
 export function lockedProductText(
   product: LockedProductId,
-  opensAt: JourneyLevelSlug | null = null,
+  opensAt: AgeBand | null = null,
   earned = false,
 ): string {
   const info = LOCKED_PRODUCTS[product]
   if (info.opens === 'subscription')
     return `Com a assinatura, o ${info.name} abre para você ${info.doing}. ${LOCKED_PRODUCT_ASK}`
-  if (earned) {
-    const reached = opensAt ? `Você já chegou ao posto ${levelInfo(opensAt).label}. ` : ''
-    return `${reached}Com a assinatura, o ${info.name} volta a abrir para você. ${LOCKED_PRODUCT_ASK}`
-  }
-  // Sem posto conhecido (política pausada, sem horizonte, jornada indisponível), a frase do
-  // posto sai inteira: nenhum nome de posto é digitado à mão.
-  const post = opensAt ? ` O ${info.name} abre no posto ${levelInfo(opensAt).label}.` : ''
-  return `Na Comunidade, cada posto da Jornada abre ferramentas novas.${post} ${LOCKED_PRODUCT_ASK}`
+  if (earned)
+    return `O ${info.name} já faz parte das suas ferramentas. Com a assinatura, ele volta a abrir para você. ${LOCKED_PRODUCT_ASK}`
+  // Sem faixa à frente que traga a ferramenta, a frase da faixa sai inteira: nada é prometido.
+  const band = opensAt ? ` O ${info.name} chega na faixa ${defaultBandName(opensAt)}.` : ''
+  return `Na Comunidade, cada faixa traz ferramentas novas.${band} ${LOCKED_PRODUCT_ASK}`
 }
 
 /**
@@ -62,11 +59,9 @@ export function lockedProductText(
  * Criadores** na faixa lilás, com o botão para a página de continuidade (`/oferta/continuar`,
  * com `utm_content=ferramenta-<slug>`).
  *
- * ⚠️ A promessa é a da política: na Comunidade as FERRAMENTAS abrem por posto da Jornada
- * (Estúdio e Pinta no Construtor(a), Pensa no Inventor(a), Molda no Explorador(a) de Mundos,
- * no seed), e o posto vem de `toolOpensAtLevel` (`lib/tool-opens-at.ts`), nunca escrito aqui.
- * Quem já conquistou a ferramenta (`toolEarnedInJourney`, a assinatura acabou depois) lê que ela
- * volta a abrir com a assinatura.
+ * ⚠️ A promessa é a da política das faixas: na Comunidade as FERRAMENTAS chegam com a faixa, e a
+ * faixa vem de `toolOpensAtBand` (`lib/tool-opens-at.ts`), nunca escrita aqui. Quem já tem a
+ * ferramenta (`toolInBand`, a assinatura acabou depois) lê que ela volta a abrir com a assinatura.
  * Só o Clube e o Mural abrem direto com a assinatura. NÃO usar na tela genérica
  * `KidsLockedSpace` (coringa gateado por curso/cargo: o botão prometeria errado).
  */
@@ -83,9 +78,9 @@ export function KidsLockedProduct({
   title: string
   intro: string
   preview: readonly PreviewItem[]
-  /** Posto da política em que a ferramenta abre (só as ferramentas; o Clube e o Mural ignoram). */
-  opensAt?: JourneyLevelSlug | null
-  /** A criança já conquistou a ferramenta na Jornada (`toolEarnedInJourney`). */
+  /** A faixa em que a ferramenta chega (só as ferramentas; o Clube e o Mural ignoram). */
+  opensAt?: AgeBand | null
+  /** A ferramenta já faz parte das ferramentas da criança (`toolInBand`). */
   earned?: boolean
   /**
    * A prévia é uma sequência (o Pensa: contar, conferir, construir): no lugar do emoji, o número

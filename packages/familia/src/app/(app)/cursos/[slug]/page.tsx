@@ -1,18 +1,17 @@
 import { CourseContentPreview } from '@sistemazero/member-shell/components/course-content-preview'
-import { CourseCurriculumContext } from '@sistemazero/member-shell/components/course-curriculum-context'
 import {
   courseAccessPeriodText,
   movedCourseFromBody,
 } from '@sistemazero/member-shell/lib/course-view'
-import { creatorCourseLockFromBody } from '@sistemazero/member-shell/lib/creator-journey-presentation'
 import { Check, ChevronRight, Clock, FileText, Lock, Play } from 'lucide-react'
 import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
+import { CourseAccessNote } from '@/components/community/course-access-note'
 import { CourseRatingFlow } from '@/components/community/course-rating-flow'
 import { CourseCover, ProgressBar } from '@/components/community/courses/course-cover'
-import { BackLink, PageBand, PageBody } from '@/components/community/page'
+import { BackLink } from '@/components/community/page'
 import { cn } from '@/lib/cn'
-import { courseKicker, trackLabel, trackOf } from '@/lib/course-levels'
+import { courseKicker } from '@/lib/course-levels'
 import {
   lessonCountLabel,
   lessonNumbers,
@@ -42,23 +41,6 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
   // Jornada única (J7): a cópia antiga `-adulto` mudou para o curso da Jornada.
   const moved = result.status === 409 ? movedCourseFromBody(result.body) : null
   if (moved) redirect(`/cursos/${moved.courseSlug}`)
-  if (result.status === 423) {
-    const lock = creatorCourseLockFromBody(result.body, 'adult')
-    return (
-      <>
-        <PageBand
-          title={lock.title}
-          lead={lock.message}
-          back={{ href: lock.href, label: 'Voltar ao meu caminho' }}
-        />
-        <PageBody>
-          <Link href={lock.href} className="sz-btn self-start">
-            {lock.cta}
-          </Link>
-        </PageBody>
-      </>
-    )
-  }
   if (result.status !== 200 || !result.body) throw new Error('Falha ao carregar o curso')
   const course = result.body
   if (course.viewMode === 'content_preview') return <CourseContentPreview course={course} />
@@ -71,7 +53,6 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
   const materials = new Set(course.materialLessonIds ?? [])
   const lessons = course.modules.flatMap((module) => module.lessons)
   const materialLessons = lessons.filter((lesson) => materials.has(lesson.id))
-  const track = trackOf(course)
   const { progress } = course
   const lessonHref = (lesson: LessonOutlineView) =>
     `/cursos/${encodeURIComponent(course.slug)}/aulas/${encodeURIComponent(lesson.id)}`
@@ -84,22 +65,10 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
       <section className="sz-band">
         <div className="sz-page flex flex-col gap-5 pt-7 pb-9 md:pb-12">
           <BackLink
-            href={
-              parents
-                ? FAMILIA_ROUTES.aprender
-                : course.curriculum?.level
-                  ? `/criar/jornada/etapa/${course.curriculum.level}`
-                  : course.curriculum?.masteryId
-                    ? `/criar/jornada/maestrias/${course.curriculum.masteryId}`
-                    : `/aprender/trilhas/${track}`
-            }
-            label={
-              parents
-                ? 'Aprender'
-                : course.curriculum
-                  ? 'Voltar ao meu caminho'
-                  : `Trilha ${trackLabel(track)}`
-            }
+            // Trilhas por faixa (U2): a Jornada adulta e os eixos 2D/3D saíram; o curso volta para
+            // o Aprender.
+            href={FAMILIA_ROUTES.aprender}
+            label="Aprender"
           />
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-10">
             <div className="sz-card-sm sz-mira relative aspect-video w-full overflow-hidden bg-(--topo) shadow-[0_24px_48px_rgb(0_0_0/0.45)] lg:w-[30rem] lg:flex-none">
@@ -111,11 +80,7 @@ export default async function CoursePage({ params }: { params: Promise<{ slug: s
                 {lessonCountLabel(progress.totalLessons)}
               </span>
               <h1 className="sz-h1">{course.title}</h1>
-              <CourseCurriculumContext
-                placement={course.curriculum}
-                accessReason={course.accessReason}
-                skin="adult"
-              />
+              <CourseAccessNote reason={course.accessReason} />
               {course.subtitle ? <p className="sz-lead">{course.subtitle}</p> : null}
               {course.description ? (
                 <p className="text-muted-foreground">{course.description}</p>

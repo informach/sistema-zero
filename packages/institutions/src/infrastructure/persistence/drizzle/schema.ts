@@ -31,6 +31,7 @@ import {
   SCHOOL_ACTIVITY_TITLE_MAX,
   SCHOOL_CHARGE_KINDS,
   SCHOOL_CHARGE_STATUSES,
+  SCHOOL_CLASS_AGE_BANDS,
   SCHOOL_CLASS_MAX_STUDENTS,
   SCHOOL_CLASS_SHIFTS,
   SCHOOL_CLASS_STATUSES,
@@ -40,7 +41,6 @@ import {
   SCHOOL_ENROLLMENT_END_REASONS,
   SCHOOL_ENROLLMENT_OPEN_STATUSES,
   SCHOOL_ENROLLMENT_STATUSES,
-  SCHOOL_HIGH_SCHOOL_GRADES,
   SCHOOL_IMPLANTATION_STEP_KINDS,
   SCHOOL_IMPORT_BATCH_STATUSES,
   SCHOOL_IMPORT_FILE_NAME_MAX,
@@ -64,11 +64,13 @@ import {
   SCHOOL_WORKSHOP_OFFERING_TITLE_MAX,
   SCHOOL_WORKSHOP_SCHEDULE_STATUSES,
   SCHOOL_YEAR_STATUSES,
+  SCHOOL_ZAPPY_CHOSEN_BAND,
   SCHOOL_ZAPPY_RULES,
   type SchoolActivityAudience,
   type SchoolActivityContentKind,
   type SchoolChargeKind,
   type SchoolChargeStatus,
+  type SchoolClassAgeBand,
   type SchoolClassShift,
   type SchoolClassStatus,
   type SchoolContractStatus,
@@ -812,6 +814,10 @@ export const classes = institutionsSchema.table(
     shift: text().$type<SchoolClassShift>().notNull(),
     capacity: smallint().notNull().default(SCHOOL_CLASS_MAX_STUDENTS),
     zappyRule: text().$type<SchoolZappyRule>(),
+    /** Trilhas por faixa (T3): a faixa etária escolhida por quem criou a turma. */
+    ageBand: text().$type<SchoolClassAgeBand>().notNull(),
+    /** Trilhas por faixa (G1): o ranking da turma aparece nos tablets da escola. */
+    rankingEnabled: boolean().notNull().default(false),
     status: text().$type<SchoolClassStatus>().notNull().default('ativa'),
     endedAt: timestamp({ withTimezone: true }),
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
@@ -837,12 +843,14 @@ export const classes = institutionsSchema.table(
       'classes_capacity_check',
       sql`${t.capacity} between 1 and ${sql.raw(String(SCHOOL_CLASS_MAX_STUDENTS))}`,
     ),
-    // A regra do Zappy só no médio (no fundamental, o ano escolar decide).
+    // A regra do Zappy escolhida só na faixa Visionário (nas outras, a faixa decide; decisão de
+    // 07/12/2026, pelo Guia de Perfis Pedagógicos).
     check(
       'classes_zappy_rule_check',
-      sql`${t.zappyRule} is null or (${t.zappyRule} in (${sqlList(SCHOOL_ZAPPY_RULES)}) and ${t.grade} in (${sqlList(SCHOOL_HIGH_SCHOOL_GRADES)}))`,
+      sql`${t.zappyRule} is null or (${t.zappyRule} in (${sqlList(SCHOOL_ZAPPY_RULES)}) and ${t.ageBand} in (${sqlList([SCHOOL_ZAPPY_CHOSEN_BAND])}))`,
     ),
     check('classes_status_check', sql`${t.status} in (${sqlList(SCHOOL_CLASS_STATUSES)})`),
+    check('classes_age_band_check', sql`${t.ageBand} in (${sqlList(SCHOOL_CLASS_AGE_BANDS)})`),
     check('classes_ended_check', sql`(${t.status} = 'encerrada') = (${t.endedAt} is not null)`),
   ],
 )
@@ -1433,6 +1441,8 @@ export const classEnrollments = institutionsSchema.table(
       .where(sql`${t.status} in (${sqlList(SCHOOL_ENROLLMENT_OPEN_STATUSES)})`),
     index('class_enrollments_class_idx').on(t.institutionId, t.classId, t.status),
     index('class_enrollments_registration_idx').on(t.institutionId, t.registrationId, t.createdAt),
+    // Trilhas por faixa (T3): a turma vigente e o piso de cada perfil, em todas as escolas.
+    index('class_enrollments_profile_idx').on(t.profileId).where(sql`${t.profileId} is not null`),
     check(
       'class_enrollments_status_check',
       sql`${t.status} in (${sqlList(SCHOOL_ENROLLMENT_STATUSES)})`,

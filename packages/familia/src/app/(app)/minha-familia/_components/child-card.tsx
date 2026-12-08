@@ -3,7 +3,6 @@
 import type { ParentDashboard } from '@sistemazero/core/family-identity/parent-dashboard'
 import type { SchoolFamilyEnrollmentView } from '@sistemazero/core/institutions'
 import { UserAvatar } from '@sistemazero/member-shell/components/user-avatar'
-import { levelInfo } from '@sistemazero/member-shell/lib/level-info'
 import type { StudyGrantView } from '@sistemazero/member-shell/lib/study-access'
 import { Skeleton } from '@sistemazero/ui/skeleton'
 import { ChevronRight, Flame, Medal, Monitor, Pencil, Plus, Star } from 'lucide-react'
@@ -12,7 +11,7 @@ import { SchoolBadge } from '@/components/familia/school/school-badge'
 import type { ProfileView } from '@/lib/types'
 import { ChildAccessStatus } from '../child-access-status'
 import { childEditHref, childHref, NEW_CHILD_HREF } from '../parent-routes'
-import { LevelChip, OptionsMenu, PRIMARY_ACTION, SECONDARY_ACTION, StatTile } from './parent-ui'
+import { ChildBandChip, OptionsMenu, PRIMARY_ACTION, SECONDARY_ACTION, StatTile } from './parent-ui'
 import { type ChildrenStats, statsFor, weekWithPractice } from './use-children-stats'
 
 /** Os números do filho (dias seguidos, XP e medalhas), comuns aos dois formatos de cartão. */
@@ -75,7 +74,6 @@ export function ChildSummaryRow({
   studentDestination?: string
 }) {
   const child = statsFor(stats, profile.id)
-  const level = child ? levelInfo(child.journey.level) : null
   const week = weekWithPractice(child)
   return (
     <li className="border-(--border) border-t first:border-t-0">
@@ -87,9 +85,7 @@ export function ChildSummaryRow({
         <span className="flex min-w-0 flex-1 flex-col gap-1">
           <span className="flex flex-wrap items-center gap-2">
             <strong className="sz-display text-xl leading-tight">{profile.name}</strong>
-            {level ? (
-              <LevelChip label={level.label} color={level.colorVar} icon={level.icon} />
-            ) : null}
+            <ChildBandChip view={child?.band} />
           </span>
           {stats.state === 'ready' && child ? (
             <span className="text-muted-foreground text-sm">
@@ -122,7 +118,6 @@ export function ChildCard({
   studentDestination?: string
 }) {
   const child = statsFor(stats, profile.id)
-  const level = child ? levelInfo(child.journey.level) : null
   const week = weekWithPractice(child)
   return (
     <li className="sz-card flex flex-col gap-5 p-5 sm:p-6">
@@ -138,9 +133,9 @@ export function ChildCard({
               Confirme o nome completo e o apelido público para os próximos certificados.
             </Link>
           ) : null}
-          {level ? (
+          {child?.band.band ? (
             <div className="mt-1.5">
-              <LevelChip label={level.label} color={level.colorVar} icon={level.icon} />
+              <ChildBandChip view={child.band} />
             </div>
           ) : null}
           <SchoolBadge enrollment={school} className="mt-2" />

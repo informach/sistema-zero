@@ -7,7 +7,6 @@ import {
 import { defaultCourseDestination } from '@sistemazero/core/course/distribution'
 import type { CourseModality } from '@sistemazero/core/course/modality'
 import { ValidationError } from '@sistemazero/core/errors'
-import { journeySlotsForTier } from '@sistemazero/core/journey'
 import {
   artSlotCourseIssues,
   isInteractiveBlock,
@@ -32,6 +31,10 @@ import { isStudioProTemplateId, STUDIO_PROJECT_FORMAT_VERSION } from '@sistemaze
 import { StudioProjectDocumentSchema } from '@sistemazero/core/studio/project-document'
 import { STUDIO_PROJECT_SUPPORTED_FORMAT_VERSION } from '@sistemazero/core/studio/project-format'
 import {
+  STUDIO_RECORDED_VOICE_TEAM_REFUSAL,
+  studioProjectHasRecordedVoice,
+} from '@sistemazero/core/studio/recorded-voice'
+import {
   STUDIO_UNRELEASED_EXTENSION_REFUSAL,
   studioProjectUsesUnreleasedExtension,
 } from '@sistemazero/core/studio/unreleased-extensions'
@@ -48,17 +51,12 @@ import {
   InvalidContentCommandError,
   LessonNotFoundError,
   NoPublishedLessonError,
-  NoShowcaseBlockError,
   PintaChainTypeMismatchError,
 } from '../../domain/course/course.errors'
 import {
   distributionChoiceOf,
   distributionChoiceRefusal,
 } from '../../domain/course/course-distribution'
-import {
-  assertCreatorPlannedLessonsKept,
-  creatorSeedRequiredLessonIds,
-} from '../../domain/course/creator-seed-metadata'
 import {
   isCompletionGatingBlock,
   type LessonBlockContent,
@@ -127,7 +125,6 @@ export class CourseAdminService {
   constructor(
     private readonly content: ContentAdminRepository,
     private readonly courses: CourseRepository,
-    private readonly creatorCurriculumEnabled: () => Promise<boolean> = async () => false,
     /** Trava da Publicação: curso com item na esteira só publica qualificado. */
     private readonly editorial: EditorialPublicationGate = NO_EDITORIAL_GATE,
   ) {}
@@ -136,24 +133,8 @@ export class CourseAdminService {
     filter: ListCoursesAdminFilter,
   ): Promise<{ items: CourseView[]; total: number; limit: number; offset: number }> {
     const { items, total } = await this.content.listCoursesAdmin(filter)
-    // Toda posição obrigatória exige publicação para qualificar na jornada.
-    const mandatoryIds = items
-      .filter((course) => course.audience === 'kids' && course.careerSlot !== null)
-      .map((course) => course.id)
-    const withShowcase = new Set(
-      mandatoryIds.length > 0
-        ? await this.content.listCourseIdsWithShowcaseBlock(mandatoryIds)
-        : [],
-    )
     return {
-      items: items.map((course) =>
-        toCourseView(
-          course,
-          course.audience === 'kids' && course.careerSlot !== null
-            ? withShowcase.has(course.id)
-            : undefined,
-        ),
-      ),
+      items: items.map((course) => toCourseView(course)),
       total,
       limit: filter.limit,
       offset: filter.offset,
@@ -162,10 +143,9 @@ export class CourseAdminService {
 
   /**
    * CLONA o curso para a plataforma destino (o substituto da "audiência Ambas"):
-   * o clone é um curso INDEPENDENTE — entra na jornada/chave-mestra/XP da
-   * plataforma dele sem nenhuma regra nova — e edições NÃO sincronizam (fork,
-   * avisado na UI). Nasce `draft` e fora da jornada; `metadata.clonedFrom`
-   * guarda a proveniência.
+   * o clone é um curso INDEPENDENTE — entra na chave-mestra/XP da plataforma dele
+   * sem nenhuma regra nova — e edições NÃO sincronizam (fork, avisado na UI). Nasce
+   * `draft`; `metadata.clonedFrom` guarda a proveniência.
    */
   async clone(
     courseId: string,
@@ -216,14 +196,11 @@ export class CourseAdminService {
       workloadHours: fields.workloadHours ?? DEFAULT_WORKLOAD_HOURS,
       level: fields.level ?? 'iniciante',
       track: fields.track ?? '2d',
-      careerSlot: fields.careerSlot ?? null,
-      journeyRole: fields.journeyRole ?? (fields.careerSlot == null ? 'reward' : 'positioned'),
       modality: fields.modality ?? 'recorded',
       learner: fields.learner ?? 'child',
     }
-    assertLiveOffJourney(normalized)
-    assertParentsOffJourney(normalized)
-    assertJourneySlot(normalized)
+    assertParentsCourse(normalized)
+    assertPrimeirosPassosIn2d(normalized)
     assertWorkloadHours(normalized.workloadHours)
     const refusal = normalized.distribution
       ? distributionChoiceRefusal(normalized, normalized.distribution)
@@ -251,22 +228,6 @@ export class CourseAdminService {
     if (fields.status === 'published' && (await this.content.countPublishedLessons(id)) === 0) {
       throw new NoPublishedLessonError()
     }
-    if (fields.status === 'published') {
-      const required = creatorSeedRequiredLessonIds(existing.metadata)
-      if (required) {
-        const lessons = (await this.courses.findOutline(id)).flatMap((module) => module.lessons)
-        const missing = required.flatMap((lessonId, index) => {
-          const lesson = lessons.find((lesson) => lesson.id === lessonId)
-          return lesson?.isPublished
-            ? []
-            : [lesson?.title ?? `Aula planejada ${index + 1} (removida)`]
-        })
-        if (missing.length)
-          throw new InvalidContentCommandError(
-            `Publique todas as aulas planejadas antes de liberar este curso. Faltam: ${missing.join('; ')}.`,
-          )
-      }
-    }
     // `salesPageUrl` vive em `metadata` (jsonb): atualiza SÓ essa chave,
     // preservando as demais; objeto que ficou vazio volta a `null`.
     // `audience` AUSENTE preserva a atual (≠ do salesPageUrl, que limpa): um
@@ -285,8 +246,6 @@ export class CourseAdminService {
       workloadHours,
       level,
       track,
-      careerSlot,
-      journeyRole,
       modality,
       learner,
       distribution,
@@ -334,17 +293,12 @@ export class CourseAdminService {
         'Este curso já tem progresso de alunos, então o público e o "Para quem" não mudam mais. Para outro público, duplique o curso.',
       )
     // Trocar "Para quem" só com o curso em rascunho: num curso publicado, quem já começou (as
-    // crianças, ou o responsável) perderia o acesso na hora, e o curso sairia da Jornada.
+    // crianças, ou o responsável) perderia o acesso na hora.
     if (nextLearner !== existing.learner && existing.status !== 'draft')
       throw new InvalidContentCommandError(
         'Para trocar "Para quem", deixe o curso em rascunho primeiro: quem já começou o curso perderia o acesso.',
       )
     if (nextLearner === 'parents' && existing.learner !== 'parents') {
-      // Curso da Jornada do Criador (aulas planejadas do currículo) não sai dela.
-      if (creatorSeedRequiredLessonIds(existing.metadata))
-        throw new InvalidContentCommandError(
-          'Este curso faz parte do currículo da Jornada do Criador e não pode virar curso para pais.',
-        )
       // As aulas JÁ publicadas não passam de novo pela conferência da publicação: um Estúdio,
       // Pinta ou Molda nelas travaria o responsável na aula (essas ferramentas só abrem para a criança).
       const childOnly = await this.content.listPublishedLessonTitlesWithChildOnlyBlocks(id)
@@ -362,19 +316,6 @@ export class CourseAdminService {
       workloadHours: workloadHours ?? existing.workloadHours,
       level: level ?? existing.level,
       track: track ?? existing.track,
-      careerSlot: careerSlot === undefined ? existing.careerSlot : careerSlot,
-      // Curso AO VIVO chega do Admin sem papel na Jornada: o papel antigo guardado (de quando o
-      // curso era gravado) é LIMPO para o neutro, nunca motivo de recusa. Só o papel ENVIADO
-      // explicitamente é conferido (`assertLiveOffJourney`).
-      journeyRole:
-        journeyRole ??
-        (nextModality === 'live' || nextLearner === 'parents'
-          ? 'reward'
-          : careerSlot !== undefined && careerSlot !== existing.careerSlot
-            ? careerSlot === null
-              ? 'reward'
-              : 'positioned'
-            : existing.journeyRole),
       // `modality` AUSENTE preserva a atual (régua do audience). A troca só vale num curso sem
       // turma: quem confere é o `updateCourse`, sob a trava do curso (mandar o MESMO valor, como o
       // Admin faz em todo PATCH, nunca é troca).
@@ -387,9 +328,8 @@ export class CourseAdminService {
         studioUnlockBlocks,
       }),
     }
-    assertLiveOffJourney(merged)
-    assertParentsOffJourney(merged)
-    assertJourneySlot(merged)
+    assertParentsCourse(merged)
+    assertPrimeirosPassosIn2d(merged)
     assertWorkloadHours(merged.workloadHours)
     // A escolha nova, a Jornada compartilhada e o Escola continuam conferidos depois de trocar o
     // público ou o "Para quem". O específico do Kids e do Família acompanha o público sozinho (a
@@ -406,22 +346,6 @@ export class CourseAdminService {
         ? distributionChoiceRefusal(merged, finalChoice)
         : null
     if (refusal) throw new InvalidContentCommandError(refusal)
-    // Curso-base kids (slot 1) publicado exige uma aula PUBLICADA com bloco de Estúdio
-    // de vitrine — sem ela o aluno nunca qualifica o slot e a etapa trava (armadilha do
-    // fail-open). Guard SÓ NA TRANSIÇÃO para o estado-armadilha: um curso que JÁ está
-    // preso (rollout pré-career_slot) segue editável (título etc.) — a correção acontece
-    // no editor de AULA, e o aviso ⚠️ da listagem cobre a detecção. Caminho inverso
-    // (remover a vitrine de curso-base publicado) fica de fora — follow-up documentado.
-    const becomesTrapped =
-      merged.status === 'published' && merged.audience === 'kids' && merged.careerSlot !== null
-    const wasTrapped =
-      existing.status === 'published' &&
-      existing.audience === 'kids' &&
-      existing.careerSlot !== null
-    if (becomesTrapped && !wasTrapped && !(await this.creatorCurriculumEnabled())) {
-      const withShowcase = await this.content.listCourseIdsWithShowcaseBlock([id])
-      if (withShowcase.length === 0) throw new NoShowcaseBlockError()
-    }
     // Sem item na esteira, nada muda (cursos gravados seguem publicando como sempre).
     const publishing = merged.status === 'published' && existing.status !== 'published'
     if (publishing) await this.editorial.assertReady('course', id, { goingLive: true })
@@ -437,12 +361,6 @@ export class CourseAdminService {
   }
 }
 
-/**
- * Curso AO VIVO (14/10/2026) fica fora da Jornada do Criador: não ocupa posição (`careerSlot`)
- * nem é recompensa extra. O papel neutro `reward` com posição vazia é o que o banco guarda (o
- * CHECK `courses_journey_role_slot_check` exige papel), e as consultas da Jornada filtram o
- * curso ao vivo pela modalidade.
- */
 /** Carga horária do certificado: horas inteiras de 1 a 200 (padrão e mínimo 1). */
 function assertWorkloadHours(hours: number): void {
   if (!isWorkloadHours(hours))
@@ -451,32 +369,15 @@ function assertWorkloadHours(hours: number): void {
     )
 }
 
-function assertLiveOffJourney(course: {
-  modality: string
-  careerSlot: number | null
-  journeyRole: string
-}): void {
-  if (course.modality !== 'live') return
-  if (course.careerSlot !== null)
-    throw new InvalidContentCommandError(
-      'Curso ao vivo não ocupa posição na Jornada do Criador. Tire a posição para continuar.',
-    )
-  if (course.journeyRole !== 'reward')
-    throw new InvalidContentCommandError(
-      'Curso ao vivo fica fora da Jornada do Criador e não tem papel nela.',
-    )
-}
-
 /**
- * Curso para pais (14/11/2026) é só Kids, só gravado e fica fora da Jornada do Criador: sem
- * posição, papel neutro e sem liberar blocos do Estúdio (quem faz é o responsável, não a criança).
+ * Curso para pais (14/11/2026): só Kids e só gravado (quem faz é o responsável, na área dos pais),
+ * e não libera blocos no Estúdio das crianças. O CHECK `courses_parents_off_journey_check` do banco
+ * guarda o público e a modalidade.
  */
-function assertParentsOffJourney(course: {
+function assertParentsCourse(course: {
   learner: string
   audience: string
   modality: string
-  careerSlot: number | null
-  journeyRole: string
   studioUnlockBlocks?: readonly string[] | null
   metadata?: Record<string, unknown> | null
 }): void {
@@ -485,14 +386,6 @@ function assertParentsOffJourney(course: {
     throw new InvalidContentCommandError('Curso para pais existe só no Kids.')
   if (course.modality !== 'recorded')
     throw new InvalidContentCommandError('Curso para pais é sempre gravado.')
-  if (course.careerSlot !== null)
-    throw new InvalidContentCommandError(
-      'Curso para pais não ocupa posição na Jornada do Criador. Tire a posição para continuar.',
-    )
-  if (course.journeyRole !== 'reward')
-    throw new InvalidContentCommandError(
-      'Curso para pais fica fora da Jornada do Criador e não tem papel nela.',
-    )
   const unlocks =
     course.studioUnlockBlocks ??
     (Array.isArray(course.metadata?.studioUnlockBlocks)
@@ -504,61 +397,14 @@ function assertParentsOffJourney(course: {
     )
 }
 
-function assertJourneySlot(course: {
-  audience: string
-  level: string
-  track: string
-  careerSlot: number | null
-  journeyRole: string
-}): void {
-  if ((course.journeyRole === 'positioned') !== (course.careerSlot !== null)) {
-    throw new InvalidContentCommandError(
-      'Escolha uma posição apenas para curso da jornada; bônus e extras não têm posição',
-    )
-  }
-  if (course.journeyRole === 'extra' && (course.audience !== 'kids' || course.level === 'lenda')) {
-    throw new InvalidContentCommandError(
-      'Curso extra deve pertencer a uma etapa Kids, fora da Lenda',
-    )
-  }
-  // O degrau de ENTRADA só existe no eixo 2D. Vale ANTES do desvio do bônus: um curso
-  // `primeiros-passos` + `3d` não gera degrau nenhum (`courseTier` devolve `null`), então
-  // ficaria SEMPRE aberto e não apareceria em trilha alguma — invisível no mapa e fora da
-  // jornada, sem ninguém notar. O select do admin nunca oferece esse par; isto barra o
-  // PATCH feito à mão.
-  if (course.level === 'primeiros-passos' && course.track !== '2d') {
+/**
+ * O nível Primeiros Passos existe só no eixo 2D. O select do Admin nunca oferece o par com o 3D;
+ * isto barra o pedido feito à mão (o CHECK `courses_career_slot_check` do banco também o recusa,
+ * mas como erro do servidor).
+ */
+function assertPrimeirosPassosIn2d(course: { level: string; track: string }): void {
+  if (course.level === 'primeiros-passos' && course.track !== '2d')
     throw new InvalidContentCommandError('Primeiros Passos existe somente no eixo 2D')
-  }
-  if (course.careerSlot === null) return
-  if (course.level === 'lenda') {
-    throw new InvalidContentCommandError(
-      'Curso Lenda é bônus da formatura — não ocupa posição na jornada',
-    )
-  }
-  if (course.audience !== 'kids') {
-    throw new InvalidContentCommandError('Somente cursos Kids podem ocupar a jornada')
-  }
-  // O teto é POR DEGRAU e vem do catálogo CANÔNICO do core (1 em Primeiros Passos, 7 no
-  // Iniciante 2D, 8 nos demais); o CHECK da migration `0063` e o admin (via conformance)
-  // espelham a mesma fonte. O `JOURNEY_SLOT_MAX` continua como limite externo do DTO.
-  const tier = `${course.level}-${course.track}`
-  const maximum = journeySlotsForTier(tier)
-  if (maximum === 0) {
-    throw new InvalidContentCommandError(
-      'Esta combinação de nível e eixo não é um degrau da jornada',
-    )
-  }
-  if (
-    !Number.isInteger(course.careerSlot) ||
-    course.careerSlot < 1 ||
-    course.careerSlot > maximum
-  ) {
-    throw new InvalidContentCommandError(
-      maximum === 1
-        ? 'Esta etapa aceita somente a posição 1 na jornada'
-        : `Esta etapa aceita posições de 1 a ${maximum} na jornada`,
-    )
-  }
 }
 
 /**
@@ -637,8 +483,6 @@ export class ModuleAdminService {
     // Guard simétrico ao de publicar o curso: excluir o módulo que contém as
     // ÚLTIMAS aulas publicadas de um curso `published` o deixaria à venda vazio.
     const course = await this.courses.findCourseById(mod.courseId)
-    if (course)
-      assertCreatorPlannedLessonsKept(course.metadata, await this.content.listLessonIds(id))
     if (course?.status === 'published') {
       const remaining = await this.content.countPublishedLessons(mod.courseId, {
         excludeModuleId: id,
@@ -713,8 +557,6 @@ export class LessonAdminService {
   async remove(id: string): Promise<{ ok: true }> {
     const existing = await this.content.findLessonById(id)
     if (!existing) throw new LessonNotFoundError()
-    const course = await this.courses.findCourseById(existing.courseId)
-    if (course) assertCreatorPlannedLessonsKept(course.metadata, [id])
     if (existing.isPublished) {
       await this.assertNotLastPublished(existing.courseId, id)
     }
@@ -730,10 +572,6 @@ export class LessonAdminService {
   private async assertNotLastPublished(courseId: string, lessonId: string): Promise<void> {
     const course = await this.courses.findCourseById(courseId)
     if (course?.status !== 'published') return
-    if (creatorSeedRequiredLessonIds(course.metadata)?.includes(lessonId))
-      throw new InvalidContentCommandError(
-        'Esta aula faz parte do planejamento obrigatório. Despublique o curso antes de despublicar suas aulas planejadas.',
-      )
     const remaining = await this.content.countPublishedLessons(courseId, {
       excludeLessonId: lessonId,
     })
@@ -918,6 +756,11 @@ function assertStudioBlockProject(
   // no formato 2 e no 3, no inicial e em cada exemplo, e por tabela na publicação do rascunho.
   if (studioProjectUsesUnreleasedExtension(project))
     throw new InvalidContentCommandError(STUDIO_UNRELEASED_EXTENSION_REFUSAL)
+  // Proteção do menor (07/12/2026): uma fala gravada no microfone do Estúdio não vira modelo nem
+  // exemplo de aula (chegaria a todas as crianças). Vale no rascunho, na publicação da aula e no
+  // portão da galeria de exemplos (`studio-examples-publication-gate.ts`, por `assertBlockCoherent`).
+  if (studioProjectHasRecordedVoice(project))
+    throw new InvalidContentCommandError(STUDIO_RECORDED_VOICE_TEAM_REFUSAL)
   if (JSON.stringify(project).length > MAX_STUDIO_PROJECT_CHARS)
     throw new InvalidContentCommandError('Projeto inicial excede o tamanho máximo permitido')
   if (

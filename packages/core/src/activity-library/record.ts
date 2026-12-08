@@ -1,4 +1,7 @@
 import { z } from 'zod'
+import { AgeBandSchema } from '../age-bands'
+import { LearningAreaSlugSchema } from '../band-authoring/area-slug'
+import { SocioemotionalSkillSchema } from '../socioemotional'
 
 /**
  * Ficha da atividade (proposta Família, Etapa 3; estudo "Jogos que a criança constrói", seção 6).
@@ -116,6 +119,23 @@ export type ActivityAreaId = z.infer<typeof ActivityAreaIdSchema>
 export const ACTIVITY_SECONDARY_AREAS_MAX = 2
 
 /**
+ * Trilhas por faixa (T5): a faixa da atividade, a área da trilha (o slug permanente das áreas da
+ * autoria, diferente das áreas de conhecimento acima) e as competências socioemocionais. Opcionais:
+ * as revisões publicadas antes continuam válidas (sem faixa, a atividade só entra em trilha quando a
+ * equipe der uma).
+ */
+const ActivityBandFields = {
+  ageBand: AgeBandSchema.optional(),
+  learningArea: LearningAreaSlugSchema.optional(),
+  socioSkills: z
+    .array(SocioemotionalSkillSchema)
+    .max(6)
+    .refine((skills) => new Set(skills).size === skills.length, 'Cada competência aparece uma vez.')
+    .readonly()
+    .optional(),
+}
+
+/**
  * A ficha. Área principal e até duas secundárias, que podem ser de outra disciplina (um caminho
  * na malha com laço é Matemática e Computação ao mesmo tempo). Opcional no conteúdo: revisões
  * publicadas antes da ficha continuam válidas, sem nível.
@@ -126,6 +146,7 @@ export const ActivityRecordSchema = z
     suggestedAges: ActivitySuggestedAgesSchema.nullable(),
     primaryArea: ActivityAreaIdSchema,
     secondaryAreas: z.array(ActivityAreaIdSchema).max(ACTIVITY_SECONDARY_AREAS_MAX).readonly(),
+    ...ActivityBandFields,
   })
   .superRefine((record, ctx) => {
     const seen = new Set<string>([record.primaryArea])
@@ -152,6 +173,7 @@ export const ActivityDraftRecordSchema = z
     suggestedAges: ActivitySuggestedAgesSchema.nullable(),
     primaryArea: ActivityAreaIdSchema.nullable(),
     secondaryAreas: z.array(ActivityAreaIdSchema).max(ACTIVITY_SECONDARY_AREAS_MAX).readonly(),
+    ...ActivityBandFields,
   })
   .readonly()
 export type ActivityDraftRecord = z.infer<typeof ActivityDraftRecordSchema>

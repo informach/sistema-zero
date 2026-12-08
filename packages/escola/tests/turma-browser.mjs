@@ -13,7 +13,7 @@ await runEscolaScreenBrowser(
   },
   async ({ page, origin, capture }) => {
     await page.getByRole('heading', { name: '5º B · 22 alunos' }).waitFor()
-    await page.getByText('Jornada · A Chave do Farol · aula 3: A luz do farol').waitFor()
+    await page.getByText('Curso · A Chave do Farol · aula 3: A luz do farol').waitFor()
     await page.getByText('Mostrando 6 de 22.').waitFor()
     await page.getByText('Feita antes', { exact: true }).waitFor()
     assert.equal(

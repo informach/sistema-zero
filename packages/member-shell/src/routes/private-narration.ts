@@ -147,7 +147,7 @@ export function createPrivateNarrationRoutes({
           return fail(403, 'Abra seu perfil de novo para ouvir.')
         if (audience === 'adult') {
           if (!(await hasAdultCapability(members, user, 'ai')))
-            return fail(403, 'A narração será liberada na formação avançada.')
+            return fail(403, 'A narração não está liberada para a faixa Realizador agora.')
           const pref = await members.getAdultProfileReadonly?.().catch(() => null)
           if (pref?.status !== 200 || !pref.body?.voiceEnabled)
             return fail(403, 'Ative a voz nas suas preferências para ouvir.')

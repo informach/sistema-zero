@@ -48,7 +48,12 @@ describe('chaves dos pais: leitura e gravação', () => {
       new Request(controlsUrl(profileId), { headers: parentHeaders(accountId) }),
     )
     expect(first.status).toBe(200)
-    expect(await first.json()).toEqual({ controls: DEFAULT_PARENT_CONTROLS })
+    expect(await first.json()).toEqual({
+      controls: DEFAULT_PARENT_CONTROLS,
+      rankingDefault: true,
+      // Proteção do menor (07/12): o Zappy ainda não está nas ferramentas (a Faísca do teste).
+      zappyInTools: false,
+    })
 
     const saved = await ctx.app.handle(
       new Request(controlsUrl(profileId), {
@@ -60,13 +65,17 @@ describe('chaves dos pais: leitura e gravação', () => {
     expect(saved.status).toBe(200)
     expect(await saved.json()).toEqual({
       controls: { ...DEFAULT_PARENT_CONTROLS, aiChat: false, dailyLimitMinutes: 60 },
+      rankingDefault: true,
     })
     expect(ctx.parentControlsRepo.rows.get(profileId)?.updatedBy).toBe(accountId)
 
+    // Com o Zappy nas ferramentas da criança, a aba Limites recebe o booleano pronto.
+    ctx.kidsTools.push('ai', 'pensa')
     const again = await ctx.app.handle(
       new Request(controlsUrl(profileId), { headers: parentHeaders(accountId) }),
     )
-    expect((await again.json()).controls.aiChat).toBe(false)
+    const body = await again.json()
+    expect([body.controls.aiChat, body.zappyInTools]).toEqual([false, true])
   })
 
   test('o perfil-padrão das contas antigas (id igual ao da conta) também tem chaves', async () => {
@@ -141,7 +150,7 @@ describe('chaves dos pais: leitura e gravação', () => {
         control: async () => null,
         parentView: async (profileId: string) => {
           asked.push(profileId)
-          return { aiChat: false, reason: 'ano' as const }
+          return { aiChat: false, reason: 'faixa' as const }
         },
       },
     })
@@ -153,7 +162,9 @@ describe('chaves dos pais: leitura e gravação', () => {
     expect(res.status).toBe(200)
     expect(await res.json()).toEqual({
       controls: DEFAULT_PARENT_CONTROLS,
-      school: { aiChat: false, reason: 'ano' },
+      rankingDefault: true,
+      zappyInTools: false,
+      school: { aiChat: false, reason: 'faixa' },
     })
     expect(asked).toEqual([profileId])
 
@@ -178,7 +189,11 @@ describe('chaves dos pais: leitura e gravação', () => {
       new Request(controlsUrl(profileId), { headers: parentHeaders(accountId) }),
     )
     expect(res.status).toBe(200)
-    expect(await res.json()).toEqual({ controls: DEFAULT_PARENT_CONTROLS })
+    expect(await res.json()).toEqual({
+      controls: DEFAULT_PARENT_CONTROLS,
+      rankingDefault: true,
+      zappyInTools: false,
+    })
   })
 
   test('revisão do lote F: a leitura da vaga que falha vira o estado indisponível, nunca "sem escola"', async () => {
@@ -198,6 +213,8 @@ describe('chaves dos pais: leitura e gravação', () => {
     // As chaves continuam; a parte da escola diz que não deu para conferir (desligada, como a porta).
     expect(await res.json()).toEqual({
       controls: DEFAULT_PARENT_CONTROLS,
+      rankingDefault: true,
+      zappyInTools: false,
       school: { aiChat: false, reason: 'indisponivel', seatUnavailable: true },
     })
   })
@@ -221,14 +238,10 @@ describe('chaves dos pais: leitura e gravação', () => {
 })
 
 describe('chaves dos pais: a conversa com IA desligada', () => {
-  test('a gamificação traz a chave dos pais e não mexe nas conquistas da Jornada', async () => {
+  test('a gamificação traz a chave dos pais e não mexe nas ferramentas da faixa', async () => {
     const ctx = buildApp({ internalToken: TOKEN })
     const { accountId, profileId } = ids()
-    ctx.kidsJourneySnapshots.earned.set(profileId, {
-      level: 'coder',
-      capabilities: ['studio', 'ai', 'pensa'],
-      courseAccess: { entry: [], expanded: [], reward: [] },
-    })
+    ctx.kidsJourneySnapshots.owners.set(profileId, accountId)
     const read = async () =>
       (await (
         await ctx.app.handle(
@@ -237,12 +250,12 @@ describe('chaves dos pais: a conversa com IA desligada', () => {
           }),
         )
       ).json()) as {
-        kidsJourney: { earned: { capabilities: string[] } }
+        tools: { capabilities: string[] }
         parentControls?: { aiChat: boolean }
       }
 
-    const before = (await read()).kidsJourney.earned.capabilities
-    expect(before).toContain('ai')
+    const before = (await read()).tools.capabilities
+    expect(before.length).toBeGreaterThan(0)
     ctx.parentControlsRepo.admitKidsProfile(profileId, accountId)
     await ctx.app.handle(
       new Request(controlsUrl(profileId), {
@@ -251,21 +264,16 @@ describe('chaves dos pais: a conversa com IA desligada', () => {
         body: JSON.stringify({ aiChat: false }),
       }),
     )
-    // O Zappy conquistado continua conquistado: quem usa IA confere a chave.
-    expect((await read()).kidsJourney.earned.capabilities).toEqual(before)
-    expect(ctx.kidsJourneySnapshots.earned.get(profileId)?.capabilities).toContain('ai')
-    // A tela recebe o motivo: desligado pelos pais, não um posto que falta.
+    // O Zappy da faixa continua na faixa: quem usa IA confere a chave.
+    expect((await read()).tools.capabilities).toEqual(before)
+    // A tela recebe o motivo: desligado pelos pais, não uma faixa que falta.
     expect((await read()).parentControls?.aiChat).toBe(false)
   })
 
   test('falha ao ler as chaves derruba a leitura em vez de liberar a IA', async () => {
     const ctx = buildApp({ internalToken: TOKEN })
     const { accountId, profileId } = ids()
-    ctx.kidsJourneySnapshots.earned.set(profileId, {
-      level: 'coder',
-      capabilities: ['ai'],
-      courseAccess: { entry: [], expanded: [], reward: [] },
-    })
+    ctx.kidsJourneySnapshots.owners.set(profileId, accountId)
     ctx.parentControlsRepo.failReads = true
     const res = await ctx.app.handle(
       new Request('http://local/members/gamification/me?audience=kids', {
@@ -319,7 +327,7 @@ describe('chaves dos pais: a conversa com IA desligada', () => {
     const ctx = buildApp({
       internalToken: TOKEN,
       aiLimits: { daily: 5, monthly: 50 },
-      schoolZappy: { control: async () => ({ aiChat: false, rule: 'desligado', reason: 'ano' }) },
+      schoolZappy: { control: async () => ({ aiChat: false, rule: 'desligado', reason: 'faixa' }) },
     })
     const { accountId, profileId } = ids()
     ctx.parentControlsRepo.admitKidsProfile(profileId, accountId)
@@ -340,7 +348,7 @@ describe('chaves dos pais: a conversa com IA desligada', () => {
     expect(body).toMatchObject({
       allowed: false,
       scope: 'school',
-      message: SCHOOL_AI_CHAT_REASON_LABELS.ano,
+      message: SCHOOL_AI_CHAT_REASON_LABELS.faixa,
     })
     expect(body.credits.dayRemaining).toBe(5)
   })

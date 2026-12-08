@@ -1,7 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { DEFAULT_WORKLOAD_HOURS } from '@sistemazero/core/course/certificate'
 import { ValidationError } from '@sistemazero/core/errors'
-import { KidsJourneyPolicySchema } from '@sistemazero/core/journey'
 import {
   isPdfAttachment,
   lessonStudioProjectExampleIssues,
@@ -23,19 +22,12 @@ import {
   CourseModalityLockedError,
   DuplicateSlugError,
   InvalidContentCommandError,
-  JourneySlotConflictError,
-  NoShowcaseBlockError,
 } from '../../../domain/course/course.errors'
 import {
   appSpecificDistribution,
   type CourseDistributionChoice,
   distributionFromChoice,
 } from '../../../domain/course/course-distribution'
-import {
-  assertCreatorPlannedLessonsKept,
-  CreatorSeedMetadataSchema,
-  creatorSeedRequiredLessonIds,
-} from '../../../domain/course/creator-seed-metadata'
 import { curriculumParkingPositions } from '../../../domain/course/curriculum-order'
 import {
   type LessonBlockContent,
@@ -67,7 +59,6 @@ import { lockLessonStructure, syncLessonStructure } from './lesson-structure'
 import {
   courseEquivalences,
   courses,
-  kidsJourneyPolicy,
   lessonAttachments,
   lessonBlocks,
   lessonCompletions,
@@ -111,8 +102,6 @@ const toCourse = (r: CourseRow): Course => ({
   learner: r.learner,
   level: r.level,
   track: r.track,
-  careerSlot: r.careerSlot,
-  journeyRole: r.journeyRole,
   metadata: r.metadata ?? null,
   createdAt: r.createdAt,
   updatedAt: r.updatedAt,
@@ -168,7 +157,6 @@ const SORT_ORDER_UNIQUE_CONSTRAINTS = new Set([
 ])
 
 const SLUG_UNIQUE_CONSTRAINTS = new Set(['courses_slug_uq', 'lessons_course_slug_uq'])
-const CAREER_SLOT_UNIQUE_CONSTRAINT = 'courses_career_slot_uq'
 
 // Deslocamento p/ "estacionar" linhas num intervalo negativo disjunto durante a
 // reordenação (ver os métodos `reorder*`). Maior que qualquer nº realista de
@@ -211,10 +199,6 @@ function isSlugUniqueViolation(error: unknown): boolean {
   return constraint === '' || (constraint !== null && SLUG_UNIQUE_CONSTRAINTS.has(constraint))
 }
 
-function isJourneySlotUniqueViolation(error: unknown): boolean {
-  return uniqueViolationConstraint(error) === CAREER_SLOT_UNIQUE_CONSTRAINT
-}
-
 function isSortOrderUniqueViolation(error: unknown): boolean {
   const constraint = uniqueViolationConstraint(error)
   return constraint !== null && SORT_ORDER_UNIQUE_CONSTRAINTS.has(constraint)
@@ -252,16 +236,6 @@ export { quizGateFingerprint }
 type DatabaseTransaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 type DatabaseExecutor = Database | DatabaseTransaction
 
-async function hasCreatorCurriculum(tx: DatabaseExecutor): Promise<boolean> {
-  const [row] = await tx
-    .select({ phase: kidsJourneyPolicy.phase, policy: kidsJourneyPolicy.policy })
-    .from(kidsJourneyPolicy)
-    .where(eq(kidsJourneyPolicy.id, 'kids'))
-  if (row?.phase !== 'published') return false
-  const policy = KidsJourneyPolicySchema.safeParse(row.policy)
-  return policy.success && Boolean(policy.data.curriculum)
-}
-
 /**
  * Jornada única (J6): o curso está preso à Jornada pelo mesmo critério da regra única do banco
  * (`members.sync_course_distribution()`, 0250), que o devolveria à Jornada na publicação seguinte:
@@ -294,73 +268,6 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
     private readonly studioPolicy?: StudioAuthoringPolicy,
   ) {}
 
-  /** Every removal and course publication locks the course first, so concurrent
-   * editors cannot each remove the other's remaining publication activity. */
-  private async preserveShowcase(
-    tx: DatabaseExecutor,
-    courseId: string,
-    exclude: { blockId?: string; lessonId?: string; moduleId?: string; deleting?: boolean },
-  ): Promise<void> {
-    const [course] = await tx
-      .select({
-        status: courses.status,
-        audience: courses.audience,
-        slot: courses.careerSlot,
-        metadata: courses.metadata,
-      })
-      .from(courses)
-      .where(eq(courses.id, courseId))
-      .for('update')
-    if (!course) return
-    const required = creatorSeedRequiredLessonIds(course.metadata)
-    if (required && (exclude.lessonId || exclude.moduleId)) {
-      const removedIds = exclude.lessonId
-        ? [exclude.lessonId]
-        : (
-            await tx
-              .select({ id: lessons.id })
-              .from(lessons)
-              .where(eq(lessons.moduleId, exclude.moduleId!))
-          ).map((lesson) => lesson.id)
-      if (exclude.deleting) assertCreatorPlannedLessonsKept(course.metadata, removedIds)
-      if (course.status === 'published' && removedIds.some((id) => required.includes(id)))
-        throw new InvalidContentCommandError(
-          'Esta aula faz parte do planejamento obrigatório. Despublique o curso antes de despublicar suas aulas planejadas.',
-        )
-    }
-    if (course.status !== 'published') return
-    if (course.audience !== 'kids' || course.slot === null) return
-    if (await hasCreatorCurriculum(tx)) return
-    const candidates = await tx
-      .select({ blockId: lessonBlocks.id, lessonId: lessons.id, moduleId: lessons.moduleId })
-      .from(lessonBlocks)
-      .innerJoin(lessons, eq(lessonBlocks.lessonId, lessons.id))
-      .where(
-        and(
-          eq(lessons.courseId, courseId),
-          eq(lessons.isPublished, true),
-          isNull(lessonBlocks.archivedAt),
-          eq(lessonBlocks.kind, 'studio'),
-          sql`${lessonBlocks.content} -> 'showcase' ->> 'enabled' = 'true'`,
-          lessonContentAvailable(lessons.id),
-        ),
-      )
-    // Legacy incomplete courses remain repairable. A valid course must stay valid.
-    if (
-      candidates.length &&
-      !candidates.some(
-        (row) =>
-          row.blockId !== exclude.blockId &&
-          row.lessonId !== exclude.lessonId &&
-          row.moduleId !== exclude.moduleId,
-      )
-    ) {
-      throw new NoShowcaseBlockError(
-        'Esta é a última atividade de publicação deste curso da jornada. Adicione outra atividade publicada ou despublique o curso antes de removê-la.',
-      )
-    }
-  }
-
   // ── Cursos ──────────────────────────────────────────────────────────────
   async listCoursesAdmin(
     filter: ListCoursesAdminFilter,
@@ -391,26 +298,6 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
       this.db.select({ c: count() }).from(courses).where(where),
     ])
     return { items: rows.map(toCourse), total: counted?.c ?? 0 }
-  }
-
-  async listCourseIdsWithShowcaseBlock(courseIds: string[]): Promise<string[]> {
-    if (courseIds.length === 0) return []
-    const rows = await this.db
-      .selectDistinct({ courseId: lessons.courseId })
-      .from(lessonBlocks)
-      .innerJoin(lessons, eq(lessonBlocks.lessonId, lessons.id))
-      .where(
-        and(
-          inArray(lessons.courseId, courseIds),
-          eq(lessons.isPublished, true),
-          isNull(lessonBlocks.archivedAt),
-          eq(lessonBlocks.kind, 'studio'),
-          // `enabled` é boolean no jsonb → `->>` devolve o texto 'true'.
-          sql`${lessonBlocks.content} -> 'showcase' ->> 'enabled' = 'true'`,
-          lessonContentAvailable(lessons.id),
-        ),
-      )
-    return rows.map((row) => row.courseId)
   }
 
   async listPublishedLessonTitlesWithChildOnlyBlocks(courseId: string): Promise<string[]> {
@@ -452,8 +339,6 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
       level: fields.level ?? ('iniciante' as const),
       // Idem: `?? '2d'` cobre chamada direta.
       track: fields.track ?? ('2d' as const),
-      careerSlot: fields.careerSlot ?? null,
-      journeyRole: fields.journeyRole ?? (fields.careerSlot == null ? 'reward' : 'positioned'),
       // Idem: o service normaliza; `?? 'recorded'` cobre chamada direta.
       modality: fields.modality ?? ('recorded' as const),
       // Idem: o service normaliza; `?? 'child'` cobre chamada direta.
@@ -470,7 +355,6 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
     try {
       await this.db.insert(courses).values({ ...row, ...distribution })
     } catch (error) {
-      if (isJourneySlotUniqueViolation(error)) throw new JourneySlotConflictError()
       if (isSlugUniqueViolation(error))
         throw new DuplicateSlugError('Já existe um curso com esse slug')
       throw error
@@ -504,10 +388,11 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
       }
 
       const now = new Date()
-      const metadata: Record<string, unknown> = {
-        ...((src.metadata as Record<string, unknown> | null) ?? {}),
-        clonedFrom: src.slug,
-      }
+      // O clone não leva o planejamento do seed da Jornada (`creatorSeed`, lote FC1): as aulas
+      // planejadas não são mais conferidas e o clone, com `clonedFrom`, nunca foi da Jornada.
+      const { creatorSeed: _creatorSeed, ...sourceMetadata } =
+        (src.metadata as Record<string, unknown> | null) ?? {}
+      const metadata: Record<string, unknown> = { ...sourceMetadata, clonedFrom: src.slug }
 
       const row = {
         id: randomUUID(),
@@ -524,10 +409,6 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
         workloadHours: src.workloadHours,
         level: src.level,
         track: src.track,
-        // Fora da jornada até a operadora etiquetar (evita conflito de posição
-        // e a armadilha de um clone virar curso-base sem querer).
-        careerSlot: null,
-        journeyRole: 'reward' as const,
         // A modalidade pedida (o service usa a da origem quando o pedido não diz).
         modality: overrides.modality,
         learner: overrides.learner,
@@ -574,21 +455,6 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
       const blockIdMap = new Map(srcBlocks.map((block) => [block.id, randomUUID()]))
       const moduleIdMap = new Map(srcModules.map((m) => [m.id, randomUUID()]))
       const lessonIdMap = new Map(srcLessons.map((l) => [l.id, randomUUID()]))
-      if (Object.hasOwn(metadata, 'creatorSeed')) {
-        const planning = CreatorSeedMetadataSchema.parse(metadata.creatorSeed)
-        metadata.creatorSeed = {
-          ...planning,
-          requiredLessonIds: planning.requiredLessonIds.map((id) => {
-            const mapped = lessonIdMap.get(id)
-            if (!mapped)
-              throw new InvalidContentCommandError(
-                'Uma aula planejada foi removida da origem. Revise o planejamento antes de clonar.',
-              )
-            return mapped
-          }),
-        }
-        await tx.update(courses).set({ metadata }).where(eq(courses.id, row.id))
-      }
       const structures =
         lessonIds.length > 0
           ? await tx
@@ -759,8 +625,6 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
         const [previous] = await tx
           .select({
             status: courses.status,
-            audience: courses.audience,
-            slot: courses.careerSlot,
             modality: courses.modality,
             slug: courses.slug,
             origin: courses.origin,
@@ -788,25 +652,6 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
             .limit(1)
           if (cohort) throw new CourseModalityLockedError()
         }
-        if (course.status === 'published') {
-          const required = creatorSeedRequiredLessonIds(course.metadata)
-          if (required) {
-            const rows = await tx
-              .select({ id: lessons.id, title: lessons.title, published: lessons.isPublished })
-              .from(lessons)
-              .where(eq(lessons.courseId, course.id))
-            const missing = required.flatMap((id, index) => {
-              const lesson = rows.find((row) => row.id === id)
-              return lesson?.published
-                ? []
-                : [lesson?.title ?? `Aula planejada ${index + 1} (removida)`]
-            })
-            if (missing.length)
-              throw new InvalidContentCommandError(
-                `Publique todas as aulas planejadas antes de liberar este curso. Faltam: ${missing.join('; ')}.`,
-              )
-          }
-        }
         return withEditorialPublicationInTransaction(
           tx,
           { kind: 'course', id: course.id },
@@ -827,8 +672,13 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
                 workloadHours: course.workloadHours,
                 level: course.level,
                 track: course.track,
-                careerSlot: course.careerSlot,
-                journeyRole: course.journeyRole,
+                // Lote FC1: a posição antiga na Jornada sai ao salvar (o neutro que os CHECKs
+                // aceitam). Nada mais grava uma posição; assim a troca de nível, eixo, público,
+                // modalidade ou "Para quem" de um curso antigo nunca esbarra nos CHECKs da
+                // posição (`courses_career_slot_check`, `courses_live_off_journey_check`,
+                // `courses_parents_off_journey_check`) nem no índice único da posição.
+                careerSlot: null,
+                journeyRole: 'reward',
                 modality: course.modality,
                 learner: course.learner,
                 metadata: course.metadata,
@@ -838,20 +688,6 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
               })
               .where(and(eq(courses.id, course.id), eq(courses.version, expectedVersion)))
               .returning({ id: courses.id })
-            if (
-              updated.length &&
-              course.status === 'published' &&
-              course.audience === 'kids' &&
-              course.careerSlot !== null &&
-              (previous?.status !== 'published' ||
-                previous.audience !== 'kids' ||
-                previous.slot === null) &&
-              !(await hasCreatorCurriculum(tx))
-            ) {
-              const repository = new DrizzleContentAdminRepository(tx, this.studioPolicy)
-              if (!(await repository.listCourseIdsWithShowcaseBlock([course.id])).length)
-                throw new NoShowcaseBlockError()
-            }
             if (updated.length && previous?.slug !== course.slug) {
               const courseLessons = await tx
                 .select({ id: lessons.id })
@@ -870,7 +706,6 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
         )
       })
     } catch (error) {
-      if (isJourneySlotUniqueViolation(error)) throw new JourneySlotConflictError()
       if (isSlugUniqueViolation(error))
         throw new DuplicateSlugError('Já existe um curso com esse slug')
       throw error
@@ -978,7 +813,6 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
         .select({ courseId: modules.courseId })
         .from(modules)
         .where(eq(modules.id, id))
-      if (mod) await this.preserveShowcase(tx, mod.courseId, { moduleId: id, deleting: true })
       const lessonRows = await tx
         .select({ id: lessons.id })
         .from(lessons)
@@ -1075,8 +909,6 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
           .select({ courseId: lessons.courseId, isPublished: lessons.isPublished })
           .from(lessons)
           .where(eq(lessons.id, id))
-        if (existing && !fields.isPublished)
-          await this.preserveShowcase(tx, existing.courseId, { lessonId: id })
         await lockLessonStructure(tx, id)
         if (fields.isPublished) {
           const [structure] = await tx
@@ -1126,8 +958,6 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
         .select({ courseId: lessons.courseId })
         .from(lessons)
         .where(eq(lessons.id, id))
-      if (existing)
-        await this.preserveShowcase(tx, existing.courseId, { lessonId: id, deleting: true })
       if (existing) await preserveStudioChainsForLessons(tx, existing.courseId, [id])
       await tx.delete(lessonCompletions).where(eq(lessonCompletions.lessonId, id))
       const deleted = await tx
@@ -1179,13 +1009,6 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
         // O lock é por AULA, que é exatamente o agregado da ordenação. Ele cobre também
         // cadeias diferentes e criações sem cadeia, eliminando a corrida de `max+1` entre
         // todos os escritores que passam por este repositório.
-        if (kind === 'coming_soon') {
-          const [lesson] = await tx
-            .select({ courseId: lessons.courseId })
-            .from(lessons)
-            .where(eq(lessons.id, lessonId))
-          if (lesson) await this.preserveShowcase(tx, lesson.courseId, { lessonId })
-        }
         await tx.execute(
           sql`select pg_advisory_xact_lock(hashtextextended(${`lesson-block-order:${lessonId}`}, 0))`,
         )
@@ -1218,16 +1041,6 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
         .from(lessonBlocks)
         .innerJoin(lessons, eq(lessons.id, lessonBlocks.lessonId))
         .where(and(isNull(lessonBlocks.archivedAt), eq(lessonBlocks.id, id)))
-      if (
-        linkage &&
-        !(kind === 'studio' && content.kind === 'studio' && content.showcase?.enabled)
-      ) {
-        await this.preserveShowcase(
-          tx,
-          linkage.courseId,
-          kind === 'coming_soon' ? { lessonId: linkage.lessonId } : { blockId: id },
-        )
-      }
       if (linkage) await lockLessonStructure(tx, linkage.lessonId)
       const [current] = await tx
         .select()
@@ -1265,11 +1078,6 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
 
   async deleteBlock(id: string): Promise<boolean> {
     return this.db.transaction(async (tx) => {
-      const courseId = await new DrizzleContentAdminRepository(
-        tx,
-        this.studioPolicy,
-      ).findBlockCourseId(id)
-      if (courseId) await this.preserveShowcase(tx, courseId, { blockId: id })
       const [block] = await tx
         .select({ lessonId: lessonBlocks.lessonId })
         .from(lessonBlocks)

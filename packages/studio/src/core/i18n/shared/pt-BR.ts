@@ -619,8 +619,8 @@ export const ptBR: Record<string, string> = {
   'share.cover.tooBig': 'Essa imagem é muito grande. Tente uma menor.',
   'share.needAll': 'Preencha o título, o resumo e a capa para publicar.',
   // Desafio do mês (game jam) — checkbox opcional; só aparece com adapter.challenge.
-  'share.challenge.label': 'Participar do Desafio do mês: {title}',
-  'share.challenge.hint': 'Seu jogo entra na prateleira do desafio no Mural. Boa sorte!',
+  'share.challenge.label': 'Participar do Tema do mês: {title}',
+  'share.challenge.hint': 'Seu jogo entra na prateleira do tema no Mural. Boa sorte!',
   'share.ai.capped': 'Você já pediu algumas ideias. Agora é só deixar o texto do seu jeito. 😊',
   'share.ai.quota.day': 'As ideias de hoje acabaram! Escreva você mesmo a descrição. ✍️',
   'share.ai.quota.month': 'As ideias deste mês acabaram! Escreva você mesmo a descrição. ✍️',

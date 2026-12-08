@@ -10,7 +10,7 @@ import {
   familyCost,
   indicatorTab,
   monthLabel,
-  orderedJourneyLevels,
+  orderedBandCounts,
   percentLabel,
   periodQuery,
   queueHealth,
@@ -63,14 +63,14 @@ describe('as contas dos Indicadores', () => {
     expect(activationState({ newParents: 20, activated: 10, rate: 0.5 })).toBe('abaixo')
   })
 
-  test('níveis na ordem da Jornada', () => {
+  test('faixas na ordem das idades, com o nome e as idades', () => {
     expect(
-      orderedJourneyLevels([
-        { level: 'hacker', children: 10 },
-        { level: 'noob', children: null },
-        { level: 'coder', children: 30 },
+      orderedBandCounts([
+        { band: 'construtor', children: 10 },
+        { band: 'faisca', children: null },
+        { band: 'explorador', children: 30 },
       ]).map((row) => row.label),
-    ).toEqual(['Noob', 'Coder', 'Hacker'])
+    ).toEqual(['Faísca (5 e 6 anos)', 'Explorador (7 e 8 anos)', 'Construtor (9 e 10 anos)'])
   })
 
   test('filas: esperando e vencidos por fila', () => {

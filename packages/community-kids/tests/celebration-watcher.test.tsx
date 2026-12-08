@@ -1,11 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, spyOn } from 'bun:test'
-import { render, screen, waitFor } from '@testing-library/react'
+import type { TrackRewardView } from '@sistemazero/core/age-bands'
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { CelebrationWatcher } from '../src/components/kids/celebration-watcher'
 import type { DrawerSnapshot } from '../src/lib/tools-gain'
-import { kidsView } from './kids-journey-fixtures'
 
 const PERFIL = 'perfil-1'
-const levelKey = `sz:kids:level:${PERFIL}`
 const toolsKey = `sz:kids:tools:${PERFIL}`
 const REV_1 = 'revision-1'
 const REV_2 = 'revision-2'
@@ -49,125 +48,36 @@ afterEach(() => {
 describe('CelebrationWatcher', () => {
   it('primeira carga busca uma vez, registra e NÃO comemora retroativamente', async () => {
     const fetchSpy = respondWith(sprites)
-    render(
-      <CelebrationWatcher
-        journey={kidsView(['studio', 'pinta'], 'coder')}
-        toolsRevision={REV_1}
-        ownsStudio={true}
-        profileKey={PERFIL}
-      />,
-    )
+    render(<CelebrationWatcher toolsRevision={REV_1} ownsStudio={true} profileKey={PERFIL} />)
 
     await waitFor(() =>
       expect(localStorage.getItem(toolsKey)).toBe(stored(REV_1, sprites[0]!.blockIds)),
     )
     expect(screen.queryByRole('dialog')).toBeNull()
-    expect(localStorage.getItem(levelKey)).toBe('coder')
     expect(fetchSpy).toHaveBeenCalledTimes(1)
   })
 
   it('revisão igual não busca payload nem comemora', async () => {
-    localStorage.setItem(levelKey, 'coder')
     localStorage.setItem(toolsKey, stored(REV_1, sprites[0]!.blockIds))
     const fetchSpy = respondWith(sprites)
-    render(
-      <CelebrationWatcher
-        journey={kidsView(['studio', 'pinta'], 'coder')}
-        toolsRevision={REV_1}
-        ownsStudio={true}
-        profileKey={PERFIL}
-      />,
-    )
+    render(<CelebrationWatcher toolsRevision={REV_1} ownsStudio={true} profileKey={PERFIL} />)
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
     expect(fetchSpy).not.toHaveBeenCalled()
   })
 
   it('revisão nova + ids novos → festa da gaveta', async () => {
-    localStorage.setItem(levelKey, 'coder')
     localStorage.setItem(toolsKey, stored(REV_1, sprites[0]!.blockIds))
     respondWith(spritesMaisColisoes)
-    render(
-      <CelebrationWatcher
-        journey={kidsView(['studio', 'pinta'], 'coder')}
-        toolsRevision={REV_2}
-        ownsStudio={true}
-        profileKey={PERFIL}
-      />,
-    )
+    render(<CelebrationWatcher toolsRevision={REV_2} ownsStudio={true} profileKey={PERFIL} />)
     expect((await screen.findByRole('dialog')).getAttribute('aria-label')).toBe(
       'Você ganhou 💥 Colisões!',
     )
   })
 
-  it('subiu de nível E ganhou gaveta → um overlay do nível com o ganho dentro', async () => {
-    localStorage.setItem(levelKey, 'coder')
-    localStorage.setItem(toolsKey, stored(REV_1, sprites[0]!.blockIds))
-    respondWith(spritesMaisColisoes)
-    render(
-      <CelebrationWatcher
-        journey={kidsView(['studio', 'pinta'], 'hacker')}
-        toolsRevision={REV_2}
-        ownsStudio={true}
-        profileKey={PERFIL}
-      />,
-    )
-    const dialog = await screen.findByRole('dialog')
-    expect(screen.getAllByRole('dialog')).toHaveLength(1)
-    expect(dialog.getAttribute('aria-label')).toContain('Inventor')
-    expect(screen.getByText(/E tem mais/)).toBeDefined()
-    expect(screen.getByText(/💥 Colisões/)).toBeDefined()
-  })
-
-  it('falha de rede das ferramentas não engole a comemoração de nível', async () => {
-    localStorage.setItem(levelKey, 'coder')
-    localStorage.setItem(toolsKey, stored(REV_1, sprites[0]!.blockIds))
-    const fetchSpy = spyOn(globalThis, 'fetch').mockRejectedValue(new Error('offline'))
-    restores.push(() => fetchSpy.mockRestore())
-    render(
-      <CelebrationWatcher
-        journey={kidsView(['studio', 'pinta'], 'hacker')}
-        toolsRevision={REV_2}
-        ownsStudio={true}
-        profileKey={PERFIL}
-      />,
-    )
-    expect((await screen.findByRole('dialog')).getAttribute('aria-label')).toContain('Inventor')
-  })
-
-  it('falha ao salvar ferramentas não engole o nível já detectado', async () => {
-    localStorage.setItem(levelKey, 'coder')
-    localStorage.setItem(toolsKey, stored(REV_1, sprites[0]!.blockIds))
-    respondWith(spritesMaisColisoes)
-    const originalSetItem = localStorage.setItem.bind(localStorage)
-    const storageSpy = spyOn(localStorage, 'setItem').mockImplementation((key, value) => {
-      if (String(key).startsWith('sz:kids:tools:')) throw new Error('quota exceeded')
-      originalSetItem(key, value)
-    })
-    restores.push(() => storageSpy.mockRestore())
-
-    render(
-      <CelebrationWatcher
-        journey={kidsView(['studio', 'pinta'], 'hacker')}
-        toolsRevision={REV_2}
-        ownsStudio={true}
-        profileKey={PERFIL}
-      />,
-    )
-    expect((await screen.findByRole('dialog')).getAttribute('aria-label')).toContain('Inventor')
-  })
-
   it('acesso desconhecido não busca nem toca no snapshot anterior', async () => {
-    localStorage.setItem(levelKey, 'coder')
     localStorage.setItem(toolsKey, stored(REV_1, sprites[0]!.blockIds))
     const fetchSpy = respondWith([])
-    render(
-      <CelebrationWatcher
-        journey={kidsView(['studio', 'pinta'], 'coder')}
-        toolsRevision={REV_2}
-        ownsStudio={null}
-        profileKey={PERFIL}
-      />,
-    )
+    render(<CelebrationWatcher toolsRevision={REV_2} ownsStudio={null} profileKey={PERFIL} />)
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
     expect(fetchSpy).not.toHaveBeenCalled()
     expect(localStorage.getItem(toolsKey)).toBe(stored(REV_1, sprites[0]!.blockIds))
@@ -176,14 +86,7 @@ describe('CelebrationWatcher', () => {
   it('sem produto não busca nem apaga uma posse anterior', async () => {
     localStorage.setItem(toolsKey, stored(REV_1, sprites[0]!.blockIds))
     const fetchSpy = respondWith([])
-    render(
-      <CelebrationWatcher
-        journey={kidsView(['studio', 'pinta'], 'coder')}
-        toolsRevision={REV_2}
-        ownsStudio={false}
-        profileKey={PERFIL}
-      />,
-    )
+    render(<CelebrationWatcher toolsRevision={REV_2} ownsStudio={false} profileKey={PERFIL} />)
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
     expect(fetchSpy).not.toHaveBeenCalled()
     expect(localStorage.getItem(toolsKey)).toBe(stored(REV_1, sprites[0]!.blockIds))
@@ -192,14 +95,7 @@ describe('CelebrationWatcher', () => {
   it('revisão desconhecida não toca no snapshot', async () => {
     localStorage.setItem(toolsKey, stored(REV_1, sprites[0]!.blockIds))
     const fetchSpy = respondWith([])
-    render(
-      <CelebrationWatcher
-        journey={kidsView(['studio', 'pinta'], 'coder')}
-        toolsRevision={null}
-        ownsStudio={true}
-        profileKey={PERFIL}
-      />,
-    )
+    render(<CelebrationWatcher toolsRevision={null} ownsStudio={true} profileKey={PERFIL} />)
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
     expect(fetchSpy).not.toHaveBeenCalled()
     expect(localStorage.getItem(toolsKey)).toBe(stored(REV_1, sprites[0]!.blockIds))
@@ -208,14 +104,7 @@ describe('CelebrationWatcher', () => {
   it('irmãos no mesmo navegador têm snapshots independentes', async () => {
     localStorage.setItem(toolsKey, stored(REV_1, sprites[0]!.blockIds))
     respondWith(sprites)
-    render(
-      <CelebrationWatcher
-        journey={kidsView(['studio', 'pinta'], 'coder')}
-        toolsRevision={REV_1}
-        ownsStudio={true}
-        profileKey="perfil-2"
-      />,
-    )
+    render(<CelebrationWatcher toolsRevision={REV_1} ownsStudio={true} profileKey="perfil-2" />)
     await waitFor(() =>
       expect(localStorage.getItem('sz:kids:tools:perfil-2')).toBe(
         stored(REV_1, sprites[0]!.blockIds),
@@ -225,64 +114,106 @@ describe('CelebrationWatcher', () => {
   })
 })
 
-describe('CelebrationWatcher — a linha do Molda', () => {
-  // Actual observed capability delta is separate from confirmed product ownership.
-  const capabilitiesKey = `sz:kids:capabilities:${PERFIL}`
-  const rememberBasic = () =>
-    localStorage.setItem(
-      capabilitiesKey,
-      JSON.stringify({ version: 1, capabilities: ['studio', 'pinta', 'molda'] }),
-    )
+const NOW = Date.now()
+const reward = (over: Partial<TrackRewardView>): TrackRewardView => ({
+  kind: 'track_complete',
+  id: 'trilha-1',
+  xp: 100,
+  coins: 60,
+  at: new Date(NOW - 60_000).toISOString(),
+  ...over,
+})
 
-  it('subiu para o posto com faixa nova e produto confirmado: "No Molda"', async () => {
-    localStorage.setItem(levelKey, 'elite')
-    rememberBasic()
-    render(
-      <CelebrationWatcher
-        journey={kidsView(['studio', 'pinta', 'molda', 'molda-intermediate'], 'architect')}
-        toolsRevision={null}
-        ownsStudio={false}
-        ownsMolda={true}
-        profileKey={PERFIL}
-      />,
-    )
-    expect((await screen.findByRole('dialog')).getAttribute('aria-label')).toContain('Arquiteto')
-    expect(screen.getByText(/No Molda:/)).toBeDefined()
-    expect(screen.getByText(/chegaram a malha/)).toBeDefined()
-  })
+describe('CelebrationWatcher — as festas das trilhas', () => {
+  afterEach(cleanup)
 
-  it('sem produto confirmado (não adquirido ou consulta desconhecida), a comemoração não fala do Molda', async () => {
-    for (const ownsMolda of [false, null]) {
-      localStorage.setItem(levelKey, 'elite')
-      rememberBasic()
-      const view = render(
-        <CelebrationWatcher
-          journey={kidsView(['studio', 'pinta', 'molda', 'molda-intermediate'], 'architect')}
-          toolsRevision={null}
-          ownsStudio={false}
-          ownsMolda={ownsMolda}
-          profileKey={PERFIL}
-        />,
-      )
-      await screen.findByRole('dialog')
-      expect(screen.queryByText(/No Molda/)).toBeNull()
-      view.unmount()
+  it('faixa nova pelo aniversário: a festa com o presente, uma vez por aparelho', async () => {
+    const band = {
+      band: 'construtor' as const,
+      source: 'age' as const,
+      coins: 100,
+      at: new Date(NOW - 60_000).toISOString(),
     }
-  })
-
-  it('a frase não aparece sem subir de posto', async () => {
-    localStorage.setItem(levelKey, 'architect')
-    render(
+    const first = render(
       <CelebrationWatcher
-        journey={kidsView(['studio', 'pinta', 'molda', 'molda-intermediate'], 'architect')}
         toolsRevision={null}
         ownsStudio={false}
-        ownsMolda={true}
         profileKey={PERFIL}
+        name="Raio Azul"
+        bandCelebration={band}
       />,
     )
-    await new Promise((resolve) => setTimeout(resolve, 20))
-    expect(screen.queryByRole('dialog')).toBeNull()
-    expect(screen.queryByText(/No Molda/)).toBeNull()
+    expect((await screen.findByRole('dialog')).getAttribute('aria-label')).toBe(
+      'Sua faixa nova: Construtor',
+    )
+    expect(screen.getByText('Feliz aniversário, Raio Azul!')).toBeTruthy()
+    expect(screen.getByText('Presente: +100 moedas')).toBeTruthy()
+    fireEvent.click(screen.getByRole('link', { name: 'Gastar no quarto' }))
+    await waitFor(() => expect(screen.queryByRole('dialog') === null).toBe(true))
+    first.unmount()
+
+    render(
+      <CelebrationWatcher
+        toolsRevision={null}
+        ownsStudio={false}
+        profileKey={PERFIL}
+        bandCelebration={band}
+      />,
+    )
+    await waitFor(() => expect(screen.queryByRole('dialog') === null).toBe(true))
+  })
+
+  it('a faixa da turma é festejada sem presente', async () => {
+    render(
+      <CelebrationWatcher
+        toolsRevision={null}
+        ownsStudio={false}
+        profileKey={PERFIL}
+        name="Lia"
+        bandCelebration={{
+          band: 'inventor',
+          source: 'class',
+          coins: 0,
+          at: new Date(NOW - 60_000).toISOString(),
+        }}
+      />,
+    )
+    await screen.findByRole('dialog')
+    expect(screen.getByText('Faixa nova, Lia!')).toBeTruthy()
+    expect(screen.queryByText(/Presente/) === null).toBe(true)
+  })
+
+  it('uma festa por vez: a trilha completa e depois o desafio', async () => {
+    render(
+      <CelebrationWatcher
+        toolsRevision={null}
+        ownsStudio={false}
+        profileKey={PERFIL}
+        trackRewards={[reward({}), reward({ kind: 'challenge', id: 'curso-1', xp: 35, coins: 17 })]}
+      />,
+    )
+    expect((await screen.findByRole('dialog')).getAttribute('aria-label')).toBe(
+      'Você completou a trilha!',
+    )
+    expect(screen.getByText('+100 XP')).toBeTruthy()
+    expect(screen.getByText('+60 moedas')).toBeTruthy()
+    fireEvent.click(screen.getByRole('button', { name: 'Continuar' }))
+    await waitFor(() =>
+      expect(screen.getByRole('dialog').getAttribute('aria-label')).toBe('Você foi além!'),
+    )
+    expect(screen.getByText('+35 XP · em dobro')).toBeTruthy()
+    expect(screen.getByText('+17 moedas')).toBeTruthy()
+  })
+
+  it('prêmio antigo (fora da janela) não vira festa', async () => {
+    render(
+      <CelebrationWatcher
+        toolsRevision={null}
+        ownsStudio={false}
+        profileKey={PERFIL}
+        trackRewards={[reward({ at: new Date(NOW - 30 * 86_400_000).toISOString() })]}
+      />,
+    )
+    await waitFor(() => expect(screen.queryByRole('dialog') === null).toBe(true))
   })
 })

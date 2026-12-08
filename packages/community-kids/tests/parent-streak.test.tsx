@@ -124,10 +124,9 @@ describe('a sequência escondida pelos pais', () => {
         { slug: 'first-lesson', unlockedAt: '2026-11-20T12:00:00.000Z' },
       ],
     } as GamificationMeView
-    const { container } = render(<BadgeShowcase gamification={gam} />)
+    const { container } = render(<BadgeShowcase gamification={gam} completedTracks={[]} />)
     expect(container.textContent?.includes('Semana em chamas')).toBe(false)
-    expect(container.textContent?.includes('Recorde')).toBe(false)
-    expect(container.textContent).toContain('120 XP')
+    expect(container.textContent).toContain('Primeiro passo')
   })
 })
 

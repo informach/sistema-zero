@@ -3,14 +3,18 @@ import type {
   SchoolActivitiesPageView,
   SchoolActivityResultsView,
   SchoolActivityView,
+  SchoolBandTracksView,
   SchoolClassView,
+  SchoolLibraryView,
   SchoolUnitView,
 } from '@sistemazero/core/institutions'
 import type { LessonCurriculumRefView } from '@sistemazero/core/learning/curriculum-refs'
+import { SocioemotionalSkillSchema } from '@sistemazero/core/socioemotional'
 import type { CallOpts, GatewayResponse } from '@sistemazero/member-shell/server/gateway'
 import {
   aggregateReport,
   inPeriod,
+  type LessonMarks,
   type ReportActivityInput,
   type SchoolReport,
 } from '@/lib/school-report'
@@ -18,7 +22,8 @@ import { schoolPath } from './space-bff'
 
 /**
  * G12: lê o relatório da turma no período, pelo espaço da escola (as atividades e o resultado de
- * cada uma) e pelo Members (as referências da BNCC das aulas atribuídas). Serve à página (leitura
+ * cada uma) e pelo Members (a BNCC e as competências das aulas, a BNCC da Biblioteca Escolar e o
+ * que é desafio na faixa da turma). Serve à página (leitura
  * sem renovar o token) e à planilha e ao PDF (com renovação): quem chama passa a função de leitura.
  */
 export type ReportFetcher = <T>(path: string, opts?: CallOpts) => Promise<GatewayResponse<T>>
@@ -100,18 +105,59 @@ async function resultsOf(
 async function refsOf(
   fetcher: ReportFetcher,
   lessonIds: string[],
-): Promise<Map<string, LessonCurriculumRefView[]> | null> {
+): Promise<Map<string, LessonMarks> | null> {
   if (!lessonIds.length) return new Map()
-  const res = await fetcher<{ lessons?: { lessonId: string; refs: LessonCurriculumRefView[] }[] }>(
-    '/members/school/curriculum-refs',
-    { method: 'POST', body: { lessonIds: lessonIds.slice(0, 60) } },
-  )
+  const res = await fetcher<{
+    lessons?: { lessonId: string; refs: LessonCurriculumRefView[]; socioSkills?: unknown }[]
+  }>('/members/school/curriculum-refs', {
+    method: 'POST',
+    body: { lessonIds: lessonIds.slice(0, 60) },
+  })
   if (res.status !== 200 || !Array.isArray(res.body?.lessons)) return null
   return new Map(
-    res.body.lessons.map((lesson): [string, LessonCurriculumRefView[]] => [
+    res.body.lessons.map((lesson): [string, LessonMarks] => [
       lesson.lessonId,
-      lesson.refs ?? [],
+      {
+        refs: lesson.refs ?? [],
+        // U3: as competências do curso (a que o core não conhece fica de fora, nada inventado).
+        socioSkills: (Array.isArray(lesson.socioSkills) ? lesson.socioSkills : []).flatMap(
+          (skill) => {
+            const parsed = SocioemotionalSkillSchema.safeParse(skill)
+            return parsed.success ? [parsed.data] : []
+          },
+        ),
+      },
     ]),
+  )
+}
+
+/** As habilidades da BNCC de cada atividade da Biblioteca Escolar (`null`: não deu para ler). */
+async function libraryCodesOf(
+  fetcher: ReportFetcher,
+  needed: boolean,
+): Promise<Map<string, string[]> | null> {
+  if (!needed) return new Map()
+  const res = await fetcher<SchoolLibraryView>('/members/school/library')
+  if (res.status !== 200 || !Array.isArray(res.body?.activities)) return null
+  return new Map(res.body.activities.map((a) => [a.activityId, [...a.curricularCodes]]))
+}
+
+/**
+ * Trilhas por faixa (U3): o que é desafio na faixa da turma (as aulas dos cursos e as atividades
+ * marcadas como desafio nas trilhas da faixa à frente). `null`: não deu para ler.
+ */
+async function challengeContentOf(
+  fetcher: ReportFetcher,
+  band: SchoolClassView['ageBand'],
+): Promise<Set<string> | null> {
+  const res = await fetcher<SchoolBandTracksView>('/members/school/band-tracks', {
+    query: { band },
+  })
+  if (res.status !== 200 || res.body?.band !== band) return null
+  return new Set(
+    (res.body.challenges?.items ?? []).flatMap((item) =>
+      item.kind === 'course' ? (item.lessons ?? []).map((l) => l.lessonId) : [item.id],
+    ),
   )
 }
 
@@ -151,7 +197,14 @@ export async function loadSchoolReport(
   const lessonIds = [
     ...new Set(chosen.filter((a) => a.content.kind === 'jornada_aula').map((a) => a.content.id)),
   ]
-  const refs = await refsOf(fetcher, lessonIds)
+  const [refs, libraryCodes, challengeContent] = await Promise.all([
+    refsOf(fetcher, lessonIds),
+    libraryCodesOf(
+      fetcher,
+      chosen.some((a) => a.content.kind === 'biblioteca_atividade'),
+    ),
+    challengeContentOf(fetcher, klass.ageBand),
+  ])
   return {
     ok: true,
     report: aggregateReport({
@@ -162,6 +215,8 @@ export async function loadSchoolReport(
       to: filter.to,
       activities: results,
       refs,
+      libraryCodes,
+      challengeContent,
       truncated,
     }),
   }

@@ -2,7 +2,7 @@ import { describe, expect, test } from 'bun:test'
 
 /**
  * A3, as regras puras das telas do professor (`lib/teaching.ts` e as datas novas): os nomes das
- * atividades, as contas do andamento, as frases da turma, da Jornada e da biblioteca, a planilha e
+ * atividades, as contas do andamento, as frases da turma e da biblioteca, a planilha e
  * o gancho do "Chamar a professora".
  */
 const t = await import('../src/lib/teaching')
@@ -11,9 +11,9 @@ const data = await import('./fixtures/professor-data')
 
 describe('A3: a atividade e o andamento', () => {
   test('os nomes da atividade na lista, no detalhe e o prazo', () => {
-    expect(t.teacherActivityLabel(data.open5B.content)).toBe('Jornada · A Chave do Farol · aula 3')
+    expect(t.teacherActivityLabel(data.open5B.content)).toBe('Curso · A Chave do Farol · aula 3')
     expect(t.teacherActivityTitle(data.open5B.content)).toBe(
-      'Jornada · A Chave do Farol · aula 3: A luz do farol',
+      'Curso · A Chave do Farol · aula 3: A luz do farol',
     )
     expect(t.teacherActivityLabel(data.open5A.content)).toBe(
       'Biblioteca Escolar · Grupos que multiplicam',
@@ -53,7 +53,7 @@ describe('A3: a atividade e o andamento', () => {
     expect(t.rowDetail(yasmin as never)).toBe('O aluno ainda não entrou no Sistema Zero')
   })
 
-  test('os quatro números do resultado, da biblioteca e da Jornada', () => {
+  test('os quatro números do resultado', () => {
     expect(t.resultKpis(data.results5A)).toEqual([
       { value: 1, label: 'concluíram sozinhos' },
       { value: 1, label: 'concluíram com apoio' },
@@ -87,41 +87,18 @@ describe('A3: a atividade e o andamento', () => {
   })
 })
 
-describe('A3: a turma, a aula em sala, a Jornada e a biblioteca', () => {
+describe('A3: a turma, a aula em sala e a biblioteca', () => {
   test('a frase da turma e a regra do Zappy na aula em sala', () => {
     const quintoB = data.myClasses[1]
     if (!quintoB) throw new Error('fixture')
     expect(t.classSubtitle(quintoB, 'Escola Ipê Amarelo')).toBe(
-      'Escola Ipê Amarelo · tarde · Biblioteca Escolar contratada · conversa com o Zappy desligada',
+      'Escola Ipê Amarelo · tarde · faixa Construtor · Biblioteca Escolar contratada · conversa com o Zappy desligada',
     )
     expect(t.classChip(quintoB)).toBe('Tarde · 22 alunos')
     expect(t.sessionZappyText('em_aula', '15h50')).toContain(
       'desliga sozinha no fim da aula (15h50)',
     )
     expect(t.sessionZappyText('desligado', null)).toContain('fica desligada')
-  })
-
-  test('a Jornada: o progresso da conta, os títulos e o que as turmas fazem com a aula', () => {
-    const stage = data.journey.stage
-    if (!stage) throw new Error('fixture')
-    expect(t.stageProgress(stage)).toEqual({ done: 2, total: 4 })
-    expect(t.journeyCourseTitle({ role: 'base2d', title: 'A Chave do Farol' })).toBe(
-      'A Chave do Farol · 2D',
-    )
-    expect(t.journeyCourseTitle({ role: 'mission', title: 'O Jardim Secreto' })).toBe(
-      'Missão · O Jardim Secreto',
-    )
-    const use = t.lessonUse([data.open5B, data.ended5B, data.draft5B, data.open5A])
-    expect(use.get(data.AULA_3)).toEqual({ assigned: ['5º B'], running: ['5º B'] })
-    expect(use.get(data.AULA_2)).toEqual({ assigned: ['5º B'], running: [] })
-    expect(use.has(data.AULA_ILHA)).toBe(false)
-    expect(t.lessonLine({ completedAt: null }, use.get(data.AULA_3))).toBe(
-      'Você ainda não fez · em andamento no 5º B',
-    )
-    expect(t.lessonLine({ completedAt: 'x' }, use.get(data.AULA_2))).toBe(
-      'Você fez · atribuída ao 5º B',
-    )
-    expect(t.toClasses(['5º A', '5º B'])).toBe('ao 5º A e ao 5º B')
   })
 
   test('a biblioteca: o tempo e os aparelhos, o filtro do tempo, as turmas cobertas e o selo', () => {
@@ -133,6 +110,7 @@ describe('A3: a turma, a aula em sala, a Jornada e a biblioteca', () => {
     ])
     expect(t.libraryByTime(data.library.activities, 'xx')).toHaveLength(3)
     expect(t.coveredClasses(data.myClasses)).toEqual(['5º A', '5º B'])
+    expect(t.toClasses(['5º A', '5º B'])).toBe('ao 5º A e ao 5º B')
     expect(t.libraryUse(data.GRUPOS, [data.open5A])).toEqual({
       tone: 'ok',
       text: 'Atribuída ao 5º A',

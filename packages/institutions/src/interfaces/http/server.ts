@@ -6,7 +6,10 @@ import {
   readTextBodyWithLimit,
   UnauthorizedError,
 } from '@sistemazero/core/http'
-import { SCHOOL_PROFILE_NOT_IN_CLASS } from '@sistemazero/core/institutions'
+import {
+  SCHOOL_CLASS_AGE_BAND_TOO_HIGH,
+  SCHOOL_PROFILE_NOT_IN_CLASS,
+} from '@sistemazero/core/institutions'
 import type { Logger } from '@sistemazero/core/logging'
 import { serializeError } from '@sistemazero/core/logging'
 import { safeEqual } from '@sistemazero/core/security'
@@ -20,10 +23,12 @@ import type { InstitutionSchoolService } from '../../application/institution-sch
 import type { InstitutionSchoolAccessService } from '../../application/institution-school-access.service'
 import type { InstitutionSchoolActivitiesService } from '../../application/institution-school-activities.service'
 import type { InstitutionSchoolAdminService } from '../../application/institution-school-admin.service'
+import type { InstitutionSchoolClassRankingService } from '../../application/institution-school-class-ranking.service'
 import type { InstitutionSchoolPeopleService } from '../../application/institution-school-people.service'
 import type { InstitutionSchoolStudentsService } from '../../application/institution-school-students.service'
 import type { InstitutionSchoolWallService } from '../../application/institution-school-wall.service'
 import type { InstitutionSchoolWorkshopsService } from '../../application/institution-school-workshops.service'
+import type { ProfileClassBandsService } from '../../application/profile-class-bands.service'
 import {
   AssignmentGradingNotAllowedError,
   AssignmentInstitutionUnavailableError,
@@ -56,6 +61,7 @@ import {
 } from '../../domain/invitation'
 import { MuralConsentNotAllowedError, MuralNotClinicError } from '../../domain/mural'
 import {
+  SchoolClassAgeBandTooHighError,
   SchoolConflictError,
   SchoolInvalidError,
   SchoolNotFoundError,
@@ -66,15 +72,18 @@ import {
   SchoolContentUnavailableError,
   SchoolProfileNotInClassError,
 } from '../../domain/school-activities'
+import { SchoolClassRankingUnavailableError } from '../../domain/school-class-ranking'
 import { SchoolCapacityError } from '../../domain/school-students'
 import { SchoolWallError } from '../../domain/school-wall'
 import { InvalidInstitutionIdError } from '../../infrastructure/persistence/drizzle/tenant'
 import { activityRoutes } from './activities.routes'
 import { adminAssignmentRoutes, adminRoutes } from './admin.routes'
 import { assignmentRoutes } from './assignment.routes'
+import { classRankingSpaceRoutes, classRankingStudentRoutes } from './class-ranking.routes'
 import { enrollmentRoutes } from './enrollment.routes'
 import { invitationRoutes } from './invitation.routes'
 import { muralRoutes } from './mural.routes'
+import { profileClassBandsRoutes } from './profile-class-bands.routes'
 import { schoolRoutes } from './school.routes'
 import {
   schoolAccessRoutes,
@@ -139,6 +148,13 @@ export interface HttpDeps {
   schoolWorkshops?: InstitutionSchoolWorkshopsService
   /** C4: o mural da escola (o aluno no tablet e a equipe no app Escola, com `schoolAccess`). */
   schoolWall?: InstitutionSchoolWallService
+  /** Trilhas por faixa (T3): a turma vigente e o piso de cada perfil, para o members. */
+  profileClassBands?: ProfileClassBandsService
+  /**
+   * Trilhas por faixa (G1b): o ranking da turma no app Escola e no tablet (este, com
+   * `schoolAccess`). Sem ele (testes de antes), essas rotas não existem.
+   */
+  classRanking?: InstitutionSchoolClassRankingService
   requireAdminEnabled?: boolean
   internalToken?: string
   /** Token do `/metrics`. Sem ele, a rota não existe (nunca aberta). */
@@ -207,6 +223,9 @@ function assignmentEnvelope(error: unknown): { status: number; code: string } | 
  */
 function schoolEnvelope(error: unknown): { status: number; code: string } | null {
   if (error instanceof SchoolInvalidError) return { status: 400, code: 'SCHOOL_INVALID' }
+  // Proteção do menor (07/12/2026): a faixa da turma passa de uma acima da sugerida pelo ano.
+  if (error instanceof SchoolClassAgeBandTooHighError)
+    return { status: 400, code: SCHOOL_CLASS_AGE_BAND_TOO_HIGH }
   if (error instanceof SchoolNotFoundError) return { status: 404, code: 'SCHOOL_NOT_FOUND' }
   if (error instanceof SchoolConflictError) return { status: 409, code: 'SCHOOL_CONFLICT' }
   if (error instanceof TeacherLimitError) return { status: 409, code: 'TEACHER_LIMIT' }
@@ -298,6 +317,11 @@ export function createServer(deps: HttpDeps) {
       if (schoolError) {
         set.status = schoolError.status
         return envelope(schoolError.code, (error as Error).message)
+      }
+      // G1b: o Members não deu o ranking da turma (fora, lento ou torto): indisponível.
+      if (error instanceof SchoolClassRankingUnavailableError) {
+        set.status = 503
+        return envelope('CLASS_RANKING_UNAVAILABLE', error.message)
       }
       // C4: o mural da escola (o código e o status vêm do próprio erro).
       if (error instanceof SchoolWallError) {
@@ -415,6 +439,11 @@ export function createServer(deps: HttpDeps) {
   if (deps.schoolPeople) {
     app.use(schoolPeopleRoutes({ people: deps.schoolPeople, internalToken: deps.internalToken }))
   }
+  if (deps.profileClassBands) {
+    app.use(
+      profileClassBandsRoutes({ bands: deps.profileClassBands, internalToken: deps.internalToken }),
+    )
+  }
   if (deps.schoolWorkshops) {
     app.use(
       schoolWorkshopsRoutes({ workshops: deps.schoolWorkshops, internalToken: deps.internalToken }),
@@ -426,6 +455,19 @@ export function createServer(deps: HttpDeps) {
       app.use(
         schoolWallStudentRoutes({
           wall: deps.schoolWall,
+          access: deps.schoolAccess,
+          internalToken: deps.internalToken,
+        }),
+      )
+  }
+  if (deps.classRanking) {
+    app.use(
+      classRankingSpaceRoutes({ ranking: deps.classRanking, internalToken: deps.internalToken }),
+    )
+    if (deps.schoolAccess)
+      app.use(
+        classRankingStudentRoutes({
+          ranking: deps.classRanking,
           access: deps.schoolAccess,
           internalToken: deps.internalToken,
         }),

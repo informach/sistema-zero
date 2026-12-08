@@ -1,6 +1,7 @@
 import {
-  isHighSchoolGrade,
+  isAllowedSchoolClassAgeBand,
   isInstitutionGrade,
+  isSchoolClassAgeBand,
   isSchoolClassShift,
   isSchoolClassTeacherRole,
   isSchoolDay,
@@ -18,9 +19,11 @@ import {
   type SchoolUnitView,
   type SchoolYearView,
   type SchoolZappyRule,
+  schoolClassChoosesZappy,
   schoolRecordsDeleteAfter,
   schoolSeatsView,
   schoolYearTransitionAllowed,
+  suggestedSchoolClassAgeBand,
 } from '@sistemazero/core/institutions'
 import type { Logger } from '@sistemazero/core/logging'
 import { SCHOOL_MAX_TEACHERS, schoolMonthlyPrice } from '@sistemazero/core/school-pricing'
@@ -30,6 +33,7 @@ import {
   chargeSpaceView,
   moduleView,
   type SchoolActor,
+  SchoolClassAgeBandTooHighError,
   type SchoolClassPatch,
   type SchoolClassRecord,
   SchoolConflictError,
@@ -71,8 +75,13 @@ const MESSAGES = {
   shift: 'Escolha o turno da turma.',
   capacity: `Cabem de 1 a ${SCHOOL_CLASS_MAX_STUDENTS} alunos por turma.`,
   capacityStudents: 'A turma já tem mais alunos do que isso.',
-  zappy: 'Até o 9º ano, a conversa com o Zappy segue o ano escolar.',
+  zappy:
+    'Só a turma da faixa Visionário escolhe a conversa com o Zappy; nas outras, a faixa decide.',
   zappyRule: 'Escolha como fica a conversa com o Zappy.',
+  ageBand: 'Escolha a faixa etária da turma.',
+  ranking: 'Diga se o ranking da turma aparece nos tablets.',
+  rankingPast: 'O ano letivo desta turma já terminou: o ranking não muda mais.',
+  ageBandPast: 'A faixa de uma turma de um ano letivo que já terminou não muda.',
   classClosed: 'Esta turma já foi encerrada.',
   teacherRole: 'Só professores e a coordenação da escola dão aula numa turma.',
   classStudents:
@@ -102,6 +111,14 @@ export interface SchoolClassInput {
   shift?: string
   capacity?: number
   zappyRule?: string | null
+  /** Trilhas por faixa: sem dizer, vale a faixa sugerida pelo ano escolar. */
+  ageBand?: string
+  rankingEnabled?: boolean
+}
+
+function rankingOf(value: unknown): boolean {
+  if (typeof value !== 'boolean') throw new SchoolInvalidError(MESSAGES.ranking)
+  return value
 }
 
 function capacityOf(value: unknown): number {
@@ -391,9 +408,16 @@ export class InstitutionSchoolService {
     if (!isSchoolClassShift(shift)) throw new SchoolInvalidError(MESSAGES.shift)
     const capacity =
       input.capacity === undefined ? SCHOOL_CLASS_MAX_STUDENTS : capacityOf(input.capacity)
+    const ageBand = input.ageBand === undefined ? suggestedSchoolClassAgeBand(grade) : input.ageBand
+    if (!isSchoolClassAgeBand(ageBand)) throw new SchoolInvalidError(MESSAGES.ageBand)
+    // Até uma faixa acima da sugerida pelo ano escolar (decisão de 07/12/2026, proteção do menor).
+    if (!isAllowedSchoolClassAgeBand(grade, ageBand))
+      throw new SchoolClassAgeBandTooHighError(grade)
+    // A regra do Zappy pela faixa: só a turma Visionário escolhe (decisão de 07/12/2026).
     const zappyRule = zappyOf(input.zappyRule ?? null)
-    if (zappyRule !== null && !isHighSchoolGrade(grade))
+    if (zappyRule !== null && !schoolClassChoosesZappy(ageBand))
       throw new SchoolInvalidError(MESSAGES.zappy)
+    const rankingEnabled = rankingOf(input.rankingEnabled ?? false)
     const schoolYearId = input.schoolYearId?.toLowerCase() ?? ''
     const view = await this.access.write(institutionId, actor, async (tx) => {
       const year = await tx.findYear(schoolYearId, 'share')
@@ -406,6 +430,8 @@ export class InstitutionSchoolService {
         shift,
         capacity,
         zappyRule,
+        ageBand,
+        rankingEnabled,
       })
       return this.classView(tx, created)
     })
@@ -439,16 +465,49 @@ export class InstitutionSchoolService {
     }
     if (input.capacity !== undefined) patch.capacity = capacityOf(input.capacity)
     if (input.zappyRule !== undefined) patch.zappyRule = zappyOf(input.zappyRule)
+    if (input.ageBand !== undefined) {
+      if (!isSchoolClassAgeBand(input.ageBand)) throw new SchoolInvalidError(MESSAGES.ageBand)
+      patch.ageBand = input.ageBand
+    }
+    if (input.rankingEnabled !== undefined) patch.rankingEnabled = rankingOf(input.rankingEnabled)
     const view = await this.access.write(institutionId, actor, async (tx) => {
       if (patch.capacity !== undefined) await tx.lockSeats()
-      const current = await this.findClass(tx, classId)
+      // A faixa e a escolha do Zappy dependem uma da outra: a linha fica travada para duas mudanças
+      // ao mesmo tempo não caírem no check do banco (500) em vez da régua daqui (400).
+      const current = await this.findClass(
+        tx,
+        classId,
+        patch.ageBand !== undefined || patch.zappyRule !== undefined ? 'update' : undefined,
+      )
       if (current.status === 'encerrada') throw new SchoolConflictError(MESSAGES.classClosed)
+      // Até uma faixa acima da sugerida pelo ano escolar da turma (o ano não muda depois de criada).
+      // Só a faixa nova é conferida: a turma gravada antes fora do limite não quebra por mudar outra
+      // coisa ou por repetir a própria faixa.
+      if (
+        patch.ageBand !== undefined &&
+        patch.ageBand !== current.ageBand &&
+        !isAllowedSchoolClassAgeBand(current.grade, patch.ageBand)
+      )
+        throw new SchoolClassAgeBandTooHighError(current.grade)
+      // A faixa de quem já saiu da turma é o piso dele: depois do ano letivo, ela não muda mais.
+      if (patch.ageBand !== undefined && patch.ageBand !== current.ageBand) {
+        const year = await tx.findYear(current.schoolYearId, 'share')
+        if (
+          !year ||
+          year.status === 'encerrado' ||
+          (year.status === 'ativo' && year.endsOn < saoPauloDayKey(this.clock()))
+        )
+          throw new SchoolConflictError(MESSAGES.ageBandPast)
+      }
+      // A escolha do Zappy vale só na faixa Visionário: a turma que sai dela perde a escolha.
+      const band = patch.ageBand ?? current.ageBand
       if (
         patch.zappyRule !== undefined &&
         patch.zappyRule !== null &&
-        !isHighSchoolGrade(current.grade)
+        !schoolClassChoosesZappy(band)
       )
         throw new SchoolInvalidError(MESSAGES.zappy)
+      if (!schoolClassChoosesZappy(band) && current.zappyRule !== null) patch.zappyRule = null
       if (patch.capacity !== undefined) {
         const students = (await tx.studentsByClass([classId])).get(classId) ?? 0
         if (patch.capacity < students) throw new SchoolConflictError(MESSAGES.capacityStudents)
@@ -461,6 +520,47 @@ export class InstitutionSchoolService {
       institutionId,
       classId,
       fields: Object.keys(patch),
+      actorId: actor.userId,
+    })
+    return view
+  }
+
+  /**
+   * Trilhas por faixa (U3, prancha GE-Turma, aba Combinados): liga ou desliga o ranking da turma nos
+   * tablets. Quem dá aula na turma também decide (só nas turmas dela; a de outra é como não
+   * existir); a gestão e a coordenação, em todas. Nada mais da turma muda por aqui.
+   */
+  async setClassRanking(
+    institutionId: string,
+    classId: string,
+    input: unknown,
+    actor: SchoolActor,
+  ): Promise<SchoolClassView> {
+    const enabled = rankingOf(
+      typeof input === 'object' && input !== null ? (input as { enabled?: unknown }).enabled : null,
+    )
+    const view = await this.access.teach(institutionId, actor, async (tx, _institution, role) => {
+      const current = await this.findClass(tx, classId)
+      if (role === 'professor' && !current.teacherIds.includes(actor.userId))
+        throw new SchoolNotFoundError(MESSAGES.class)
+      if (current.status === 'encerrada') throw new SchoolConflictError(MESSAGES.classClosed)
+      // A turma de um ano que já terminou não lê mais o ranking (409 na leitura): não liga também.
+      const year = await tx.findYear(current.schoolYearId, 'share')
+      if (
+        !year ||
+        year.status === 'encerrado' ||
+        (year.status === 'ativo' && year.endsOn < saoPauloDayKey(this.clock()))
+      )
+        throw new SchoolConflictError(MESSAGES.rankingPast)
+      if (current.rankingEnabled === enabled) return this.classView(tx, current)
+      const updated = await tx.updateClass(classId, { rankingEnabled: enabled })
+      if (!updated) throw new SchoolConflictError(MESSAGES.classClosed)
+      return this.classView(tx, updated)
+    })
+    this.deps.logger.info('institutions.school.class_ranking_set', {
+      institutionId,
+      classId,
+      enabled,
       actorId: actor.userId,
     })
     return view

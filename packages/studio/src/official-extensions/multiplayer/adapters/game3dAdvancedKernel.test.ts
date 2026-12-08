@@ -425,6 +425,45 @@ describe('Jogo 3D Avançado · adaptador fino com o kernel qualificado', () => {
     }
   })
 
+  test('pausa de quem hospeda: nenhuma tecla anda; o contato com o herói 2 ainda se desfaz no kernel', async () => {
+    // O caso do e2e (CI 47880474423): o herói 1 chega encostado no herói 2 e a tecla solta.
+    const match = await open('competitive-action')
+    try {
+      await loadedAll(match)
+      await match.step(3)
+      const window1 = match.seat(1).window
+      const x = () => match.entity(1, 1)!.position[0]
+      window1.key('ArrowLeft', 'keydown')
+      while (x() > -5.2) await match.step()
+      window1.key('ArrowLeft', 'keyup')
+      window1.key('ArrowRight', 'keydown')
+      while (x() < -2.75) await match.step()
+      window1.key('ArrowRight', 'keyup')
+      // Logo depois de soltar, as duas cápsulas ainda se separam (a correção de contato do kernel,
+      // umas trinta voltas): é movimento do mundo compartilhado, não entrada do jogador.
+      await match.step()
+      window1.api.pause()
+      await settle()
+      const atPause = x()
+      // Pausado, a seta PARA o herói 2 não chega ao kernel: o herói só se afasta dele.
+      window1.key('ArrowRight', 'keydown')
+      for (let index = 0; index < 10; index++) await match.step()
+      expect(x()).toBeLessThan(atPause)
+      let previous = Number.NaN
+      for (let index = 0; index < 60 && x() !== previous; index++) {
+        previous = x()
+        await match.step()
+      }
+      // Em repouso, pausado e com a seta segurada, nada anda.
+      const resting = x()
+      for (let index = 0; index < 30; index++) await match.step()
+      expect(x()).toBe(resting)
+      window1.key('ArrowRight', 'keyup')
+    } finally {
+      await match.close()
+    }
+  })
+
   test('pausa, partida nova do jogo e recomeço da sala: telas iguais ao kernel', async () => {
     const match = await open('cooperative')
     try {

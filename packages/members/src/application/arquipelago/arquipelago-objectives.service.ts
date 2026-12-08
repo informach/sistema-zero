@@ -19,6 +19,11 @@ import { studioProjectContinuityIssue } from '@sistemazero/core/studio/project-c
 import { StudioProjectDocumentSchema } from '@sistemazero/core/studio/project-document'
 import { copyStudioProjectJson } from '@sistemazero/core/studio/project-json'
 import {
+  STUDIO_RECORDED_VOICE,
+  STUDIO_RECORDED_VOICE_TEAM_REFUSAL,
+  studioProjectHasRecordedVoice,
+} from '@sistemazero/core/studio/recorded-voice'
+import {
   STUDIO_UNRELEASED_EXTENSION_REFUSAL,
   studioProjectUsesUnreleasedExtension,
 } from '@sistemazero/core/studio/unreleased-extensions'
@@ -234,6 +239,10 @@ export class ArquipelagoObjectivesService {
       // Extensão ainda em construção (Multiplayer, 06/12/2026): o desafio não chega às crianças.
       if (studioProjectUsesUnreleasedExtension(projeto))
         impede('PROJETO_EXTENSAO_EM_CONSTRUCAO', `${nome}: ${STUDIO_UNRELEASED_EXTENSION_REFUSAL}`)
+      // Proteção do menor (07/12/2026): uma fala gravada no microfone do Estúdio não chega às
+      // crianças por um desafio.
+      if (studioProjectHasRecordedVoice(projeto))
+        impede(STUDIO_RECORDED_VOICE, `${nome}: ${STUDIO_RECORDED_VOICE_TEAM_REFUSAL}`)
       if (projeto.bridgeCodeAhead)
         impede(
           'PROJETO_SINCRONIZANDO',

@@ -12,6 +12,7 @@
       "!**/dist",
       "!**/migrations",
       "!bun.lock",
+      "!packages/core/src/bncc/catalog.generated.ts",
       "!packages/pinta/src/export/phaser/phaser.generated.ts",
       "!packages/molda-cenarios/src/exportar/runtime-three.generated.ts",
       "!packages/studio/src/three/scene3dRuntime.generated.ts",

@@ -275,10 +275,10 @@ export function attentionItems(input: {
   return input.role === 'gestao' ? out : out.filter((item) => !item.key.startsWith('cobranca-'))
 }
 
-/** O nome da atividade em andamento na tabela das turmas ("Jornada · A Chave do Farol · aula 1"). */
+/** O nome da atividade em andamento na tabela das turmas ("Curso · A Chave do Farol · aula 1"). */
 export function activityLabel(activity: Pick<SchoolActivityView, 'content'>): string {
   const { content } = activity
   if (content.kind === 'jornada_aula')
-    return `Jornada · ${content.parentTitle}${content.number ? ` · aula ${content.number}` : ` · ${content.title}`}`
+    return `Curso · ${content.parentTitle}${content.number ? ` · aula ${content.number}` : ` · ${content.title}`}`
   return content.title
 }

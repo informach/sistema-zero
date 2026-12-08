@@ -69,12 +69,13 @@ test('a rota dos bytes exige o token interno e o member-shell, sem identidade de
   expect(claim.status).toBe(200)
   expect(claim.headers.get('cache-control')).toBe('private, no-store')
   expect(await claim.json()).toEqual({ entries: [entry] })
-  for (const headers of [
+  const refused: Record<string, string>[] = [
     { 'x-internal-token': 'outro' },
     { 'x-consumer-id': 'community' },
     { 'x-auth-user-id': 'alguém' },
     { authorization: 'Bearer x' },
-  ])
+  ]
+  for (const headers of refused)
     expect(
       (await send('claim', { after: null, limit: 10 }, headers)).status,
     ).toBeGreaterThanOrEqual(400)
