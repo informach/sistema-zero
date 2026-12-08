@@ -67,6 +67,7 @@
     "./profile-admission/families": "./src/profile-admission/families.ts",
     "./profile-admission/materialization-v2": "./src/profile-admission/materialization-v2.ts",
     "./profile-admission/institutional-admission": "./src/profile-admission/institutional-admission.ts",
+    "./profile-merge": "./src/profile-merge/index.ts",
     "./assurance": "./src/assurance/index.ts",
     "./assurance/parent-age-declaration": "./src/assurance/parent-age-declaration.ts",
     "./guardianship": "./src/guardianship/index.ts",
