@@ -48,6 +48,24 @@ os recibos dos pares `members` e `hub` têm zero em todas as categorias `require
   O par members recusou com a fonte em `legacy`, o que levou à v7, e a V2 foi desligada de novo
   até ela publicar.
 
+  Com a v7 no ar (02c8d813c4), a V2 foi ligada de novo na staging (`ADULT_REMOVAL_V2_ENABLED=true`)
+  e a mesma operação finalizou sozinha: Members `members-adult-namespace-v7` e Hub
+  `hub-adult-namespace-v4`, os dois qualificados. O Members apagou a avaliação de curso, o XP e a
+  concessão da jornada de criador. Ficaram, como previsto, a intenção de apagar recados e a geração
+  de criações (a fila apaga o objeto). O Auth apagou a conta e as sessões. O outro adulto da família
+  de teste ficou intacto.
+
+  Famílias legadas na staging (08/12/2026): 18 dos 20 perfis já estavam no modelo de responsável.
+  Os 2 restantes eram contas de QA bloqueadas por uma exclusão antiga que travou no meio. Por decisão
+  dela, elas foram desbloqueadas pelo Admin e convertidas (runId
+  `6bb12a7a-2629-472c-b88b-72eef67fdecf`, 2 `preserved`). A exclusão das duas crianças foi pedida
+  no Família e espera o prazo de 7 dias (até 15/12/2026). Os adultos saem pela V2 depois disso,
+  porque o responsável único é recusado antes.
+
+  Esse teste achou um defeito no Família: a confirmação de login recente (`/api/familia/confirmar`)
+  respondia 503 sempre, porque a rota exigia um `refreshToken` que o Auth não devolve. Nenhuma ação
+  com login recente funcionava. Corrigido em 4ae84a8f0d.
+
   Ficaram de fora:
   - o Pensa do adulto, que só abre depois da formação avançada;
   - a criança com dois responsáveis, porque a staging não tem política de responsabilidade inicial
