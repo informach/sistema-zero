@@ -34,6 +34,12 @@ export interface CallOpts {
    * outro lado: o "Verificar esta parte" com objetivos que RODAM o jogo (até ~150 s).
    */
   timeoutMs?: number
+  /**
+   * Cabeçalhos a mais da chamada (hoje só a `idempotency-key` da criação de sala). Nunca
+   * substituem a identidade nem a prova: `authorization` e a assinatura entram depois. A chave de
+   * idempotência entra na assinatura HMAC, como a borda confere.
+   */
+  headers?: Readonly<Record<string, string>>
 }
 
 /** Módulo de chamadas ao gateway de um app (ver `createGatewayModule`). */
@@ -75,6 +81,7 @@ async function rawFetch(
     }
   }
   const reqHeaders: Record<string, string> = {
+    ...opts.headers,
     'content-type': 'application/json',
     ...(await clientForwardHeaders()),
   }
@@ -86,7 +93,12 @@ async function rawFetch(
     const timestamp = Math.floor(Date.now() / 1000)
     const signature = signHmac(
       env.MEMBER_SHELL_HMAC_SECRET,
-      canonicalHmacMessage({ method: opts.method ?? 'GET', path: url.pathname, body: rawBody }),
+      canonicalHmacMessage({
+        method: opts.method ?? 'GET',
+        path: url.pathname,
+        idempotencyKey: opts.headers?.['idempotency-key'] ?? null,
+        body: rawBody,
+      }),
       timestamp,
     )
     reqHeaders['x-consumer-id'] = 'member-shell'
