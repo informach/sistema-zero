@@ -17,6 +17,7 @@ import {
   MERGE_COPIED_TOOLS,
   type MergeRewardTotals,
   mergeCopiedRowId,
+  mergeCreationIdentity,
   mergeCreationObjectKeys,
   mergeNaturalKey,
   mergePintaUnitCopy,
@@ -431,6 +432,34 @@ describe('o Pinta livre e o Estúdio selado (a régua da V4)', () => {
       true,
     )
     expect(isMergePaletteRow({ tool: 'studio', item_id: 'sz-pinta-palettes' })).toBe(false)
+  })
+
+  test('a identidade da criação sai da linha crua do banco, e a linha sem ela recusa', () => {
+    const row: Record<string, unknown> = {
+      id: S,
+      tool: 'pinta',
+      item_id: 'sz-pinta-palettes',
+      kind: 'palette-library',
+      name: 'Minhas paletas',
+    }
+    expect(mergeCreationIdentity(row)).toEqual({
+      tool: 'pinta',
+      item_id: 'sz-pinta-palettes',
+      kind: 'palette-library',
+    })
+    expect(isMergePaletteRow(mergeCreationIdentity(row))).toBe(true)
+    expect(
+      isMergePaletteRow(
+        mergeCreationIdentity({ tool: 'pinta', item_id: 'x', kind: 'pixel-sprite' }),
+      ),
+    ).toBe(false)
+    // Uma consulta que esquece uma coluna nunca vira criação comum calada.
+    expect(() => mergeCreationIdentity({ tool: 'pinta', item_id: 'sz-pinta-palettes' })).toThrow(
+      TypeError,
+    )
+    expect(() =>
+      mergeCreationIdentity({ tool: 'pinta', item_id: 7, kind: 'palette-library' }),
+    ).toThrow(TypeError)
   })
 
   test('a unidade em voo entra vencida, sem intenção nem páginas; a concluída fica igual', () => {

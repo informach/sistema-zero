@@ -42,6 +42,7 @@ import {
   type MergeRewardTotals,
   type MergeSubjectAddress,
   mergeCopiedRowId,
+  mergeCreationIdentity,
   mergeCreationObjectKeys,
   mergeNaturalKey,
   mergePintaUnitCopy,
@@ -825,7 +826,10 @@ export class DrizzleProfileMergeRepository {
       }
       // A paleta do Pinta é uma por perfil, presa à geração do piso: vai só quando F ainda não tem
       // o Pinta (nem a paleta nem o piso); senão a de F fica e a de S fica guardada em S.
-      if (isMergePaletteRow(row) && (row.target_digest || targetFloors.has('pinta'))) {
+      if (
+        isMergePaletteRow(mergeCreationIdentity(row)) &&
+        (row.target_digest || targetFloors.has('pinta'))
+      ) {
         kept.learning_creations_palette = (kept.learning_creations_palette ?? 0) + 1
         continue
       }
@@ -1149,7 +1153,8 @@ export class DrizzleProfileMergeRepository {
     const plan: CreationPlanRow[] = []
     for (const { row, target } of found) {
       const tool = String(row.tool)
-      if (isMergePaletteRow(row) && (target || targetFloors.has('pinta'))) continue
+      if (isMergePaletteRow(mergeCreationIdentity(row)) && (target || targetFloors.has('pinta')))
+        continue
       if (
         target &&
         !(
@@ -1236,7 +1241,7 @@ export class DrizzleProfileMergeRepository {
     const targetFloors = await this.floorsOf(tx, addresses.target.profileId)
     const tools = new Set(plan.map((entry) => String(entry.row.tool)))
     const graphChanged = plan.some(
-      (entry) => entry.row.tool === 'pinta' && !isMergePaletteRow(entry.row),
+      (entry) => entry.row.tool === 'pinta' && !isMergePaletteRow(mergeCreationIdentity(entry.row)),
     )
     for (const tool of tools) {
       const source = sourceFloors.get(tool)

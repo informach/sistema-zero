@@ -497,6 +497,27 @@ export const MERGE_COPIED_TOOLS = new Set([
 ])
 export const MERGE_LESSON_TOOLS = new Set(['lesson-studio', 'lesson-pinta', 'lesson-molda'])
 
+/** A identidade de uma criação: a ferramenta, o item e o tipo (as três colunas são NOT NULL). */
+export interface MergeCreationIdentity {
+  tool: string
+  item_id: string
+  kind: string
+}
+
+/**
+ * A identidade lida de uma linha crua de `learning_creations` (`to_jsonb(s)` ou as colunas da
+ * consulta). Sem as três como texto, a consulta está errada: recusa alto, nunca trata a linha como
+ * criação comum (a paleta do Pinta de S copiada por cima da de F, por exemplo).
+ */
+export function mergeCreationIdentity(
+  row: Readonly<Record<string, unknown>>,
+): MergeCreationIdentity {
+  const { tool, item_id, kind } = row
+  if (typeof tool !== 'string' || typeof item_id !== 'string' || typeof kind !== 'string')
+    throw new TypeError('A linha da criação na junção veio sem tool, item_id ou kind.')
+  return { tool, item_id, kind }
+}
+
 /** A biblioteca "Minhas paletas" do Pinta: um item por perfil, com a geração da paleta no piso. */
 export function isMergePaletteRow(row: {
   tool: unknown
