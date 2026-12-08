@@ -18,7 +18,7 @@ validateManifest(cenaVivaManifest)
  */
 export const cenaVivaExtension: ExtensionDefinition = {
   manifest: cenaVivaManifest,
-  examples: defineExtensionExamples(4, async () => (await import('./examples')).cenaVivaExamples),
+  examples: defineExtensionExamples(8, async () => (await import('./examples')).cenaVivaExamples),
   conflictsWith: fullscreenConflictsFor('cena-viva'),
   // Quem decide quem usa é a faixa (ferramentas por faixa); o nível não esconde a extensão de
   // quem está começando.

@@ -13,18 +13,18 @@ import { CENA_COLUMNS, CENA_MAX_CAST, CENA_ROWS, type CenaStage } from './stage'
 /**
  * IR da Cena Viva em UM membro da união `JSStatement` (`CenaStatement`, dois tipos): a cena
  * inteira (`cv:scene`, o palco e os programas de cada chapéu) e um comando (`cv:command`, com o
- * corpo só no Repetir). ⚠️ A união está NO limite estrutural do TypeScript (TS2590): um membro a
- * mais em qualquer lugar reprova o typecheck. As visões estreitas (`CenaScene`, `CenaCommand`)
- * não são membros; o catálogo diz o que é válido.
+ * corpo nos comandos de controle). ⚠️ A união está NO limite estrutural do TypeScript (TS2590):
+ * um membro a mais em qualquer lugar reprova o typecheck. As visões estreitas (`CenaScene`,
+ * `CenaCommand`) não são membros; o catálogo diz o que é válido.
  */
 
 /** Um programa: o chapéu "Quando…", quem faz, os outros campos do chapéu e os comandos. */
 export interface CenaScript {
   __id?: string
-  /** O evento do chapéu (`comecar`, `tocar`, `encostar`, `juntar`, `acender`, `cena`). */
+  /** O evento do chapéu (`comecar`, `tocar`, `encostar`, `juntar`, `acender`, `cena`, `sinal`). */
   quando: string
   quem: string
-  /** Os outros campos do chapéu, na ordem do bloco (com quem encosta, quantas estrelas, a cena). */
+  /** Os outros campos do chapéu, na ordem do bloco (outro ator, estrelas, cena ou sinal). */
   com: string[]
   body: JSStatement[]
 }
@@ -39,7 +39,7 @@ export interface CenaStatement {
   /** Só no comando: o método do personagem e as escolhas. */
   method?: string
   args?: string[]
-  /** Só no Repetir: os comandos de dentro. */
+  /** Nos comandos de controle (Repetir, Se, Repetir até): os comandos de dentro. */
   body?: JSStatement[]
 }
 
@@ -56,9 +56,10 @@ export const isCenaScene = (node: JSStatement): node is CenaScene => node.type =
 export const isCenaCommand = (node: JSStatement): node is CenaCommand => node.type === 'cv:command'
 
 /**
- * Embaixo de um chapéu e dentro do Repetir só entram comandos da Cena Viva: é o que o encaixe do
- * editor permite (`CVCommand`), e o motor GRAVA o programa (código comum ali rodaria no começo,
- * não no acontecimento).
+ * Embaixo de um chapéu e dentro dos comandos de controle só entram comandos da Cena Viva: é o
+ * que o encaixe do editor permite (`CVCommand`), e o motor GRAVA o programa (código comum ali
+ * rodaria no começo, não no acontecimento). Condições e quantidades são escolhas fechadas do
+ * catálogo, validadas pelos mesmos argumentos dos demais comandos; não são expressões livres.
  */
 export function onlyCenaCommands(body: readonly { type?: unknown }[] | undefined): boolean {
   return !body || body.every((statement) => statement?.type === 'cv:command')

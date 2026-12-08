@@ -1,0 +1,287 @@
+import { execFileSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import { expect, type FrameLocator, type Page, test } from '@playwright/test'
+import { OrthographicCamera, Vector3 } from 'three'
+import type { Project } from '../src/core/project'
+import { buildClassicFileMap } from '../src/export/fileMap'
+import { defaultMinifiers } from '../src/export/minify'
+import { CENA_SIGNAL_ICONS, CENA_STAR_COUNTS } from '../src/official-extensions/cena-viva/icons'
+import { projectBlocksKey } from '../src/state/projectStorageKeys'
+import { pasteBlocklyBlocks } from './helpers/blockly'
+import { hasCompositedCanvasPixels } from './helpers/canvasPixels'
+import { readProjectStorageRecord } from './projectStorageInspection'
+
+type Palco = '2d' | '3d'
+type Surface = Page | FrameLocator
+interface CenaState {
+  palco: Palco
+  estrelas: number
+  estrelasIniciais: number
+  luz: boolean
+  rodando: number
+  fim: boolean
+  sinal: string
+  condicao: { id: string; resultado: boolean } | null
+  personagens: { quem: string; cara: string }[]
+}
+
+const repo = fileURLToPath(new URL('../../../', import.meta.url))
+const ORIGIN = 'https://cena-viva-exportada.test'
+let projects: Record<Palco, Project>
+
+// O PWA não tem servidor de verdade nesta origem; interceptamos todos os arquivos public/.
+test.use({ serviceWorkers: 'block' })
+test.beforeAll(() => {
+  projects = JSON.parse(
+    execFileSync(
+      'bun',
+      ['--no-env-file', 'packages/studio/e2e/fixtures/cena-viva-expansion/project.ts'],
+      { cwd: repo, encoding: 'utf8', windowsHide: true, maxBuffer: 4 * 1024 * 1024 },
+    ),
+  ) as Record<Palco, Project>
+})
+
+async function state(surface: Surface): Promise<CenaState> {
+  return surface
+    .locator('body')
+    .evaluate(() =>
+      (window as unknown as { SZCenaViva: { estado(): CenaState } }).SZCenaViva.estado(),
+    )
+}
+
+async function expectPicture(surface: Surface, kind: string, label: string) {
+  const chip = surface.locator(`[data-sz-cena-observation="${kind}"]`)
+  await expect(chip).toHaveAttribute('aria-label', label)
+  await expect(chip).toBeVisible()
+  await expect
+    .poll(() =>
+      chip.locator('img').evaluate((image) => {
+        const picture = image as HTMLImageElement
+        return picture.complete && picture.naturalWidth > 0
+      }),
+    )
+    .toBe(true)
+}
+
+async function expectStage(page: Page, surface: Surface, palco: Palco) {
+  await expect(surface.locator(`[data-sz-cena-viva="${palco}"]`)).toBeVisible({ timeout: 30_000 })
+  const canvas = surface.locator('canvas#tela')
+  await expect(canvas).toBeVisible()
+  await expect.poll(() => hasCompositedCanvasPixels(page, canvas)).toBe(true)
+  await expect(surface.getByRole('alert')).toHaveCount(0)
+  await expect
+    .poll(() => state(surface))
+    .toMatchObject({
+      palco,
+      estrelas: 1,
+      estrelasIniciais: 1,
+      luz: false,
+      fim: false,
+      condicao: { id: 'luz-acesa', resultado: false },
+    })
+  await expectPicture(surface, 'initial', 'Início da contagem: 1 estrelas')
+  await expectPicture(surface, 'condition', 'Último teste: luz acesa? Não.')
+}
+
+/** Clique de verdade na casa do personagem; a mesa usa a câmera fixa do contrato visual. */
+async function touchActor(surface: Surface, palco: Palco, coluna: number, linha: number) {
+  const canvas = surface.locator('canvas#tela')
+  const box = await canvas.boundingBox()
+  if (!box) throw new Error('O palco da Cena Viva não está visível')
+  let x = (60 + 176 * coluna + 88) / 1180
+  let y = (40 + 130 * linha + 65) / 600
+  if (palco === '3d') {
+    const viewHeight = 4.9
+    const viewWidth = (viewHeight * 1180) / 600
+    const camera = new OrthographicCamera(
+      -viewWidth / 2,
+      viewWidth / 2,
+      viewHeight / 2,
+      -viewHeight / 2,
+      0.1,
+      100,
+    )
+    const elevation = Math.PI / 6
+    const azimuth = Math.PI / 4
+    camera.position.set(
+      30 * Math.cos(elevation) * Math.sin(azimuth),
+      30 * Math.sin(elevation),
+      30 * Math.cos(elevation) * Math.cos(azimuth),
+    )
+    camera.lookAt(0, 0.35, 0)
+    camera.updateMatrixWorld(true)
+    const point = new Vector3(coluna - 2.5, 0.55, linha - 1.5).project(camera)
+    x = (point.x + 1) / 2
+    y = (1 - point.y) / 2
+  }
+  await canvas.click({ position: { x: x * box.width, y: y * box.height } })
+}
+
+async function expectStars(surface: Surface, count: number) {
+  await expect(
+    surface.getByRole('img', { name: `Placar: ${count} de 3 estrelas`, exact: true }),
+  ).toBeVisible()
+  await expect.poll(async () => (await state(surface)).estrelas).toBe(count)
+}
+
+async function exerciseStage(surface: Surface, palco: Palco) {
+  await touchActor(surface, palco, 1, 2)
+  await expectStars(surface, 2)
+  await touchActor(surface, palco, 3, 2)
+  await expectStars(surface, 1)
+  await touchActor(surface, palco, 3, 2)
+  await expectStars(surface, 0)
+  for (const count of [1, 2, 3]) {
+    await touchActor(surface, palco, 1, 2)
+    await expectStars(surface, count)
+  }
+  await touchActor(surface, palco, 5, 2)
+  await expectStars(surface, 1)
+  await touchActor(surface, palco, 1, 2)
+  await expectStars(surface, 2)
+  // O laço continua até a criança mudar a luz; só o destinatário de sol reage.
+  await expect.poll(async () => (await state(surface)).rodando).toBeGreaterThan(0)
+  await touchActor(surface, palco, 4, 0)
+  await expect
+    .poll(() => state(surface))
+    .toMatchObject({
+      luz: true,
+      estrelas: 2,
+      estrelasIniciais: 1,
+      sinal: 'sol',
+      rodando: 0,
+      condicao: { id: 'estrelas-2', resultado: true },
+    })
+  await expect
+    .poll(async () => (await state(surface)).personagens)
+    .toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ quem: 'pronta:peixe', cara: 'feliz' }),
+        expect.objectContaining({ quem: 'pronta:estrela', cara: '' }),
+      ]),
+    )
+  await expectPicture(surface, 'signal', 'Sinal enviado: sol')
+  await expectPicture(surface, 'condition', 'Último teste: 2 estrelas? Sim.')
+  // Rodar recomeça a contagem e a luz; Parar cancela inclusive um Repetir até pendente.
+  await surface.getByRole('button', { name: 'Rodar', exact: true }).click()
+  await expect
+    .poll(() => state(surface))
+    .toMatchObject({
+      estrelas: 1,
+      estrelasIniciais: 1,
+      luz: false,
+      fim: false,
+      condicao: { id: 'luz-acesa', resultado: false },
+    })
+  await expect(surface.locator('[data-sz-cena-observation="signal"]')).toHaveCount(0)
+  await surface.getByRole('button', { name: 'Parar', exact: true }).click()
+  await expect.poll(() => state(surface)).toMatchObject({ rodando: 0, fim: true })
+}
+
+async function importProject(page: Page, project: Project) {
+  await page.goto('/')
+  await page.locator('input[name="project-import-file"]').setInputFiles({
+    name: 'cena-viva.szproject.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(project)),
+  })
+  await expect(page).toHaveURL(/\/editor\//, { timeout: 30_000 })
+}
+
+async function showPreview(page: Page) {
+  const tab = page.getByRole('tab', { name: 'Jogo', exact: true })
+  if (await tab.isVisible()) await tab.click()
+  return page.frameLocator('iframe[title="Pré-visualização"]')
+}
+
+async function nativeDownload(page: Page): Promise<Project> {
+  await page.getByRole('button', { name: 'Mais opções', exact: true }).click()
+  const downloading = page.waitForEvent('download')
+  await page.getByRole('menuitem', { name: 'Baixar o projeto', exact: true }).click()
+  const download = await downloading
+  expect(download.suggestedFilename()).toMatch(/\.szproject\.json$/)
+  const path = await download.path()
+  if (!path) throw new Error('O download do projeto não produziu um arquivo')
+  return JSON.parse(readFileSync(path, 'utf8')) as Project
+}
+
+async function openExport(page: Page, project: Project) {
+  const { files } = await buildClassicFileMap(project, await defaultMinifiers())
+  const contentTypes: Record<string, string> = {
+    html: 'text/html',
+    js: 'text/javascript',
+    css: 'text/css',
+    json: 'application/json',
+    webmanifest: 'application/manifest+json',
+    svg: 'image/svg+xml',
+  }
+  await page.route(`${ORIGIN}/**`, (route) => {
+    const path = new URL(route.request().url()).pathname.replace(/^\//, '') || 'index.html'
+    const body = files[`public/${path}`]
+    if (body === undefined) return route.fulfill({ status: 404, body: 'não existe' })
+    return route.fulfill({
+      status: 200,
+      contentType:
+        contentTypes[path.slice(path.lastIndexOf('.') + 1)] ?? 'application/octet-stream',
+      body: typeof body === 'string' ? body : Buffer.from(body),
+    })
+  })
+  await page.goto(`${ORIGIN}/index.html`)
+}
+
+for (const palco of ['2d', '3d'] as const) {
+  test(`Cena Viva ${palco}: importar, editar, reabrir e jogar a exportação${palco === '3d' ? ' @webgl' : ''}`, async ({
+    page,
+  }) => {
+    test.setTimeout(120_000)
+    const errors: string[] = []
+    page.on('pageerror', (error) => errors.push(error.message))
+    await page.setViewportSize({ width: 1440, height: 1000 })
+    await importProject(page, projects[palco])
+    await expect(page.locator('.blocklyMainBackground').first()).toBeVisible()
+    // A colagem usa a interface real e precisa ser confirmada no armazenamento.
+    await pasteBlocklyBlocks(page, {
+      type: 'sz_frame_cv_sinal',
+      fields: { QUEM: 'pronta:estrela', SINAL: 'coracao' },
+      next: {
+        block: {
+          type: 'sz_cv_se',
+          fields: { COND: 'estrelas-0' },
+          inputs: { FAZER: { block: { type: 'sz_cv_reiniciar_estrelas' } } },
+        },
+      },
+    })
+    const id = decodeURIComponent(new URL(page.url()).pathname.split('/').at(-1)!)
+    const saved = await readProjectStorageRecord(page, projectBlocksKey(id))
+    expect(JSON.stringify(saved)).toContain('coracao')
+    await page.reload()
+    await expect(page.locator('.blocklyMainBackground').first()).toBeVisible()
+    expect(await readProjectStorageRecord(page, projectBlocksKey(id))).toEqual(saved)
+    // Os campos dos blocos continuam desenhados por figuras depois da reabertura.
+    const pictures = await page
+      .locator('.blocklyBlockCanvas image')
+      .evaluateAll((nodes) =>
+        nodes.map((node) => node.getAttribute('href') ?? node.getAttribute('xlink:href')),
+      )
+    expect(pictures).toEqual(
+      expect.arrayContaining([CENA_SIGNAL_ICONS.coracao, CENA_STAR_COUNTS[0]]),
+    )
+    const preview = await showPreview(page)
+    await expectStage(page, preview, palco)
+    await exerciseStage(preview, palco)
+    const downloaded = await nativeDownload(page)
+    expect(downloaded.files['script.js']).toContain('coracao')
+    expect(JSON.stringify(downloaded.blocksState)).toContain('sz_cv_repetir_ate')
+    // A importação do arquivo baixado recebe outra identidade e conserva o programa editado.
+    await importProject(page, downloaded)
+    expect(new URL(page.url()).pathname.split('/').at(-1)).not.toBe(id)
+    await expectStage(page, await showPreview(page), palco)
+    // Fora do editor: os mesmos arquivos minificados que entram no ZIP de publicação.
+    await openExport(page, downloaded)
+    await expect(page.locator('iframe')).toHaveCount(0)
+    await expectStage(page, page, palco)
+    await exerciseStage(page, palco)
+    expect(errors).toEqual([])
+  })
+}

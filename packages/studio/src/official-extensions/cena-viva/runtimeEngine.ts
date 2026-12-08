@@ -1,3 +1,13 @@
+import {
+  CENA_CONDITION_IDS,
+  CENA_MAX_PENDING_SIGNALS,
+  CENA_MAX_SIGNAL_DELIVERIES,
+  CENA_MAX_STARS,
+  CENA_MAX_UNTIL_ACTIVE_MS,
+  CENA_MAX_UNTIL_ITERATIONS,
+  CENA_SIGNAL_IDS,
+} from './stateVocabulary'
+
 /**
  * O motor da LINGUAGEM da Cena Viva (`window.SZCenaViva`): grava o programa de cada chapéu, roda
  * um passo de cada vez (andar leva tempo, a nota toca e só então vem a próxima), dispara os
@@ -15,12 +25,14 @@ export const cenaEngineSource = `
   var STEP_MS = 360, JUMP_MS = 520, NOTE_MS = 420, SOUND_MS = 360, TICK_MS = 16;
   var WAIT_MS = { '1': 500, '2': 1000, '3': 2000 };
   var DIR = { direita: [1, 0], esquerda: [-1, 0], cima: [0, -1], baixo: [0, 1] };
-  var EVENTS = ['comecar', 'tocar', 'encostar', 'juntar', 'acender', 'cena'];
+  var STATES = /*__SZ_CENA_STATES__*/ {};
+  var EVENTS = ['comecar', 'tocar', 'encostar', 'juntar', 'acender', 'cena', 'sinal'];
   var METHODS = ['andar', 'pular', 'irAte', 'voltar', 'cara', 'mostrar', 'tamanho', 'desenho', 'luz',
-    'falar', 'som', 'nota', 'esperar', 'estrela', 'mudarCena', 'fim'];
+    'falar', 'som', 'nota', 'esperar', 'estrela', 'iniciarEstrelas', 'acrescentarEstrelas',
+    'retirarEstrelas', 'reiniciarEstrelas', 'enviarSinal', 'mudarCena', 'fim'];
   var STAGE_METHODS = ['mount', 'render', 'move', 'jump', 'face', 'visible', 'size', 'frame', 'light',
-    'scene', 'stars', 'sound', 'note', 'recording', 'celebrate', 'stop', 'pause', 'resume', 'dispose'];
-  var MAX_STARS = 3;
+    'scene', 'stars', 'condition', 'notice', 'signal', 'sound', 'note', 'recording', 'celebrate', 'stop', 'pause', 'resume', 'dispose'];
+  var MAX_STARS = STATES.maxStars;
   var MIN_SIZE = 0.5, MAX_SIZE = 2, SIZE_STEP = 1.25;
 
   function warn(message, error) {
@@ -35,6 +47,8 @@ export const cenaEngineSource = `
     return {
       stage: stage || NULL_STAGE, project: null, def: null, scripts: [], actors: {}, order: [],
       light: true, stars: 0, scene: '', ended: false, paused: false, disposed: false, started: false,
+      initialStars: 0, counterControls: false, condition: null, notice: '', signal: '',
+      pausedAt: null, pausedMs: 0, signalGeneration: 0, pendingSignals: 0,
       threads: [], timers: [], touching: {}, generation: 0, waiting: false
     };
   }
@@ -49,6 +63,7 @@ export const cenaEngineSource = `
 
   // ---------------------------------------------------------------- tempo
   function clock() { return (window.performance && performance.now) ? performance.now() : Date.now(); }
+  function activeClock() { return (S.paused && S.pausedAt !== null ? S.pausedAt : clock()) - S.pausedMs; }
   /** Um tempo da partida: na pausa, guarda o que faltava; ao continuar, espera só isso. */
   function arm(timer) {
     var generation = S.generation;
@@ -96,6 +111,28 @@ export const cenaEngineSource = `
     if (!REC || typeof fn !== 'function') return;
     REC.push({ m: 'repetir', n: times === 'sempre' ? 'sempre' : Math.max(1, Math.min(4, Number(times) || 1)), steps: record(fn, SELF) });
   };
+  ['se', 'repetirAte'].forEach(function (method) {
+    SELF[method] = function (condition, fn) {
+      if (!REC || typeof fn !== 'function') return;
+      if (STATES.conditions.indexOf(condition) < 0) { warn('essa condição não faz parte da Cena Viva'); return; }
+      REC.push({ m: method, condition: condition, steps: record(fn, SELF) });
+    };
+  });
+
+  /** A pergunta lê o estado da partida, nunca o estado de quando os programas foram gravados. */
+  function testCondition(condition) {
+    var result = condition === 'luz-acesa' ? S.light : condition === 'luz-apagada' ? !S.light : S.stars === Number(condition.slice(9));
+    S.condition = { id: condition, resultado: result };
+    call('condition', condition, result);
+    return result;
+  }
+  function notice(message) {
+    if (S.notice === message) return;
+    S.notice = message;
+    warn(message);
+    call('notice', message);
+  }
+  function halt(thread, message) { thread.halted = true; finish(thread); notice(message); return -1; }
 
   // ---------------------------------------------------------------- personagens
   function actor(name) { return S.actors[name] || null; }
@@ -119,7 +156,7 @@ export const cenaEngineSource = `
 
   // ---------------------------------------------------------------- encostar
   function pairKey(a, b) { return a < b ? a + '|' + b : b + '|' + a; }
-  function checkContacts(moved) {
+  function checkContacts(moved, signal) {
     var a = actor(moved);
     if (!a) return;
     S.order.forEach(function (other) {
@@ -131,7 +168,7 @@ export const cenaEngineSource = `
       if (now && !before) {
         fire('encostar', function (script) {
           return (script.quem === moved && script.com[0] === other) || (script.quem === other && script.com[0] === moved);
-        });
+        }, signal);
       }
     });
   }
@@ -141,35 +178,60 @@ export const cenaEngineSource = `
   function stopAll() {
     S.threads.forEach(stopThread);
     S.threads = [];
+    S.signalGeneration += 1;
+    S.pendingSignals = 0;
   }
 
-  function startScript(script) {
+  function startScript(script, signal) {
+    if (signal) {
+      if (signal.trail.indexOf(script) >= 0) { halt(signal.from, 'Esse sinal voltou ao mesmo programa. A sequência parou; mude um dos sinais e rode de novo.'); return false; }
+      if (signal.budget.left <= 0) { halt(signal.from, 'Muitos sinais foram enviados juntos. A sequência parou; coloque uma espera e rode de novo.'); return false; }
+      signal.budget.left -= 1;
+    }
     S.threads.forEach(function (t) { if (t.script === script) stopThread(t); });
     S.threads = S.threads.filter(function (t) { return t.alive; });
     if (!actor(script.quem)) return;
-    var thread = { script: script, alive: true, frames: [{ steps: script.steps, i: 0, left: 1 }], path: [] };
+    var thread = { script: script, alive: true, frames: [{ steps: script.steps, i: 0, left: 1 }], path: [],
+      signal: signal ? { trail: signal.trail.concat([script]), budget: signal.budget } : null };
     S.threads.push(thread);
     later(function () { advance(thread); }, 0);
+    return true;
   }
 
-  function fire(event, match) {
+  function fire(event, match, signal) {
     if (S.ended || S.disposed || S.waiting) return;
-    S.scripts.forEach(function (script) {
-      if (script.quando === event && (!match || match(script))) startScript(script);
-    });
+    for (var i = 0; i < S.scripts.length; i++) {
+      var script = S.scripts[i];
+      if (script.quando === event && (!match || match(script)) && startScript(script, signal) === false) return;
+    }
+  }
+  function signalFrom(thread) {
+    return thread.signal ? { trail: thread.signal.trail, budget: thread.signal.budget, from: thread } : null;
+  }
+  function untilTimeLeft(thread) {
+    var left = Infinity, now = activeClock();
+    thread.frames.forEach(function (frame) { if (frame.until) left = Math.min(left, STATES.untilActiveMs - (now - frame.began)); });
+    return left;
   }
 
   function advance(thread) {
     var budget = 200;
     while (thread.alive) {
+      if (untilTimeLeft(thread) <= 0) { halt(thread, 'A repetição esperou demais. A sequência parou; confira a condição e rode de novo.'); return; }
       if (thread.path.length) {
         var cell = thread.path.shift();
-        schedule(thread, moveTo(thread.script.quem, cell[0], cell[1]));
+        schedule(thread, moveTo(thread.script.quem, cell[0], cell[1], thread));
         return;
       }
       var frame = thread.frames[thread.frames.length - 1];
       if (!frame) { finish(thread); return; }
+      if (frame.until && frame.i === 0) {
+        if (testCondition(frame.until)) { thread.frames.pop(); continue; }
+        if (frame.iterations >= STATES.untilIterations) { halt(thread, 'A repetição não chegou à condição. A sequência parou; mude o programa e rode de novo.'); return; }
+        frame.iterations += 1;
+      }
       if (frame.i >= frame.steps.length) {
+        if (frame.until) { frame.i = 0; schedule(thread, TICK_MS); return; }
         if (frame.left === 'sempre' && frame.steps.length) frame.i = 0;
         else if (typeof frame.left === 'number' && frame.left > 1) { frame.left -= 1; frame.i = 0; }
         else { thread.frames.pop(); continue; }
@@ -178,6 +240,12 @@ export const cenaEngineSource = `
         continue;
       }
       var step = frame.steps[frame.i++];
+      if (step.m === 'se' || step.m === 'repetirAte') {
+        if (step.m === 'repetirAte') thread.frames.push({ steps: step.steps, i: 0, left: 1, until: step.condition, iterations: 0, began: activeClock() });
+        else if (testCondition(step.condition) && step.steps.length) thread.frames.push({ steps: step.steps, i: 0, left: 1 });
+        if (--budget <= 0) { schedule(thread, TICK_MS); return; }
+        continue;
+      }
       if (step.m === 'repetir') {
         if (step.steps.length) thread.frames.push({ steps: step.steps, i: 0, left: step.n });
         continue;
@@ -190,19 +258,21 @@ export const cenaEngineSource = `
       if (--budget <= 0) { schedule(thread, TICK_MS); return; }
     }
   }
-  function schedule(thread, ms) { later(function () { if (thread.alive) advance(thread); }, ms); }
+  function schedule(thread, ms) { later(function () { if (thread.alive) advance(thread); }, Math.min(ms, Math.max(0, untilTimeLeft(thread)))); }
   function finish(thread) {
     thread.alive = false;
     S.threads = S.threads.filter(function (t) { return t !== thread; });
   }
 
-  function moveTo(name, col, row) {
+  function moveTo(name, col, row, thread) {
     var a = actor(name);
     if (!a || !inside(col, row)) return 0;
     a.col = col; a.row = row;
     call('move', name, col, row, STEP_MS);
-    // O encontro vale na chegada à casa (quando o desenho termina de andar).
-    later(function () { checkContacts(name); }, STEP_MS);
+    // A chegada atualiza o contato mesmo se o evento substituiu seu próprio roteiro.
+    // Uma guarda ou troca de cena, porém, não pode disparar encontros atrasados.
+    var generation = S.signalGeneration;
+    later(function () { if (!thread.halted && generation === S.signalGeneration) checkContacts(name, signalFrom(thread)); }, STEP_MS);
     return STEP_MS;
   }
 
@@ -224,7 +294,7 @@ export const cenaEngineSource = `
         var col = a.col + d[0], row = a.row + d[1];
         // Na borda do palco o personagem fica onde está (e o passo ainda leva o seu tempo).
         if (!inside(col, row)) { call('move', name, a.col, a.row, STEP_MS); return STEP_MS; }
-        return moveTo(name, col, row);
+        return moveTo(name, col, row, thread);
       }
       case 'pular': call('jump', name, JUMP_MS); return JUMP_MS;
       case 'irAte': {
@@ -243,7 +313,7 @@ export const cenaEngineSource = `
         if (!a.visible) Object.keys(S.touching).forEach(function (key) {
           if (key.split('|').indexOf(name) >= 0) delete S.touching[key];
         });
-        else checkContacts(name);
+        else checkContacts(name, signalFrom(thread));
         return 0;
       case 'tamanho':
         a.size = Math.max(MIN_SIZE, Math.min(MAX_SIZE, arg === 'diminuir' ? a.size / SIZE_STEP : a.size * SIZE_STEP));
@@ -252,7 +322,7 @@ export const cenaEngineSource = `
       case 'luz': {
         var on = arg !== 'apagar', was = S.light;
         S.light = on; call('light', on);
-        if (on && !was) fire('acender');
+        if (on && !was) fire('acender', null, signalFrom(thread));
         return 0;
       }
       case 'falar': return Math.max(0, Number(call('recording', name, arg)) || 0);
@@ -261,19 +331,53 @@ export const cenaEngineSource = `
       case 'esperar': return WAIT_MS[String(arg)] || WAIT_MS['1'];
       case 'estrela': {
         if (S.stars >= MAX_STARS) return 0;
-        S.stars += 1; call('stars', S.stars);
-        var reached = S.stars;
-        fire('juntar', function (script) { return Number(script.com[0]) === reached; });
+        changeStars(S.stars + 1, true, thread);
         return 0;
       }
-      case 'mudarCena': changeScene(arg); return -1;
+      case 'iniciarEstrelas':
+      case 'acrescentarEstrelas':
+      case 'retirarEstrelas': {
+        var amount = Number(arg), minimum = step.m === 'iniciarEstrelas' ? 0 : 1;
+        if (!isFinite(amount) || amount % 1 !== 0 || amount < minimum || amount > MAX_STARS) return 0;
+        S.counterControls = true;
+        if (step.m === 'iniciarEstrelas') { S.initialStars = amount; changeStars(amount, false, thread); }
+        else changeStars(S.stars + (step.m === 'retirarEstrelas' ? -amount : amount), step.m === 'acrescentarEstrelas', thread);
+        return 0;
+      }
+      case 'reiniciarEstrelas': S.counterControls = true; changeStars(S.initialStars, false, thread); return 0;
+      case 'enviarSinal': return sendSignal(thread, arg);
+      case 'mudarCena': changeScene(arg, signalFrom(thread)); return -1;
       case 'fim':
         S.ended = true; stopAll(); call('celebrate'); return -1;
     }
     return 0;
   }
 
-  function changeScene(scene) {
+  function changeStars(value, award, thread) {
+    var before = S.stars;
+    S.stars = Math.max(0, Math.min(MAX_STARS, value));
+    if (S.counterControls) call('stars', S.stars, S.initialStars); else call('stars', S.stars);
+    var reached = S.stars;
+    if (award && reached > before) fire('juntar', function (script) { return Number(script.com[0]) === reached; }, signalFrom(thread));
+  }
+
+  function sendSignal(thread, token) {
+    if (STATES.signals.indexOf(token) < 0) return 0;
+    if (S.pendingSignals >= STATES.pendingSignals) return halt(thread, 'Muitos sinais foram enviados juntos. A sequência parou; coloque uma espera e rode de novo.');
+    var signal = signalFrom(thread) || { trail: [thread.script], budget: { left: STATES.signalDeliveries }, from: thread };
+    var generation = S.signalGeneration;
+    S.pendingSignals += 1;
+    S.signal = token;
+    call('signal', token);
+    later(function () {
+      if (generation !== S.signalGeneration) return;
+      S.pendingSignals -= 1;
+      fire('sinal', function (script) { return script.com[0] === token; }, signal);
+    }, TICK_MS);
+    return TICK_MS;
+  }
+
+  function changeScene(scene, signal) {
     // Mudar para a cena em que já se está não recomeça nada (um "Quando cena X" que muda para X
     // viraria um laço sem fim).
     if (!isName(scene) || scene === S.scene) return;
@@ -281,7 +385,7 @@ export const cenaEngineSource = `
     stopAll();
     S.scene = scene;
     call('scene', scene);
-    fire('cena', function (script) { return script.com[0] === scene; });
+    fire('cena', function (script) { return script.com[0] === scene; }, signal);
   }
 
   // ---------------------------------------------------------------- partida
@@ -303,6 +407,7 @@ export const cenaEngineSource = `
     call('mount', {
       palco: S.def && S.def.palco === '3d' ? '3d' : '2d', cols: COLS, rows: ROWS,
       scene: S.scene, light: S.light, stars: S.stars, parado: S.waiting === true,
+      initialStars: S.initialStars, counterControls: S.counterControls, condition: S.condition, notice: S.notice, signal: S.signal,
       inicio: S.def && isName(S.def.inicio) ? S.def.inicio : S.scene,
       escolhido: S.def && isName(S.def.escolhido) ? S.def.escolhido : '',
       cenas: scenesUsed(),
@@ -395,6 +500,7 @@ export const cenaEngineSource = `
   };
   function api_pause () {
     if (S.paused) return;
+    S.pausedAt = clock();
     S.paused = true;
     var now = clock();
     S.timers.forEach(function (t) {
@@ -407,6 +513,8 @@ export const cenaEngineSource = `
   };
   function api_resume () {
     if (!S.paused) return;
+    if (S.pausedAt !== null) S.pausedMs += clock() - S.pausedAt;
+    S.pausedAt = null;
     S.paused = false;
     S.timers.forEach(arm);
     call('resume');
@@ -432,6 +540,8 @@ export const cenaEngineSource = `
   function api_estado () {
     return {
       palco: S.def && S.def.palco === '3d' ? '3d' : '2d', cena: S.scene, luz: S.light, estrelas: S.stars,
+      estrelasIniciais: S.initialStars, condicao: S.condition ? { id: S.condition.id, resultado: S.condition.resultado } : null,
+      aviso: S.notice, sinal: S.signal,
       fim: S.ended, rodando: S.threads.length,
       personagens: S.order.map(function (name) {
         var a = S.actors[name];
@@ -454,4 +564,14 @@ export const cenaEngineSource = `
     LINHAS: ROWS
   };
 })();
-`
+`.replace('/*__SZ_CENA_STATES__*/ {}', () =>
+  JSON.stringify({
+    conditions: CENA_CONDITION_IDS,
+    signals: CENA_SIGNAL_IDS,
+    maxStars: CENA_MAX_STARS,
+    untilIterations: CENA_MAX_UNTIL_ITERATIONS,
+    untilActiveMs: CENA_MAX_UNTIL_ACTIVE_MS,
+    signalDeliveries: CENA_MAX_SIGNAL_DELIVERIES,
+    pendingSignals: CENA_MAX_PENDING_SIGNALS,
+  }),
+)

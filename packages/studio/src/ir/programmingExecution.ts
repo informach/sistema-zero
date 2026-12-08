@@ -206,7 +206,7 @@ const CALLBACK_BODY_EXECUTION: ReadonlyMap<string, CallbackBodyExecution> = new 
     'mp:on',
   ]),
   ...callbackEntries('sync-callback', [
-    // Cena Viva: o Repetir (o único comando com corpo) grava o corpo na hora.
+    // Cena Viva: Repetir, Se e Repetir até gravam seus corpos na hora; o motor os executa depois.
     'cv:command',
     'mp:call',
     'g2d:withCooldown',

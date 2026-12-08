@@ -1,13 +1,26 @@
-import { CENA_BELLS, CENA_DOTS, CENA_ICONS, type CenaIcon } from './icons'
+import {
+  CENA_BELLS,
+  CENA_DOTS,
+  CENA_ICONS,
+  CENA_SIGNAL_ICONS,
+  CENA_STAR_COUNTS,
+  type CenaIcon,
+} from './icons'
+import {
+  CENA_CONDITION_IDS,
+  CENA_SIGNAL_IDS,
+  type CenaCondition,
+  type CenaSignal,
+} from './stateVocabulary'
 
 /**
  * Vocabulário da Cena Viva: a fonte única de onde saem os blocos, as gavetas, a IR, o código, a
- * leitura do código (a Ponte) e a voz de "segurar para ouvir". São os 23 blocos das 6 gavetas da
- * proposta aprovada (06/12/2026), cada um nascido de um conceito que o guia lista para a faixa
- * Faísca. Todos só com figura: quantidade em bolinhas, direção em seta da tela, personagem e cena
+ * leitura do código (a Ponte) e a voz de "segurar para ouvir". Os 23 blocos originais permanecem
+ * nas 6 gavetas; os incrementos de decisão, contagem e sinais são blocos novos, sem mudar os
+ * anteriores. Todos só com figura: quantidade em marcas, direção em seta da tela, personagem e cena
  * em miniatura, som em figura. Nada para digitar.
  *
- * Os seis "Quando" são CHAPÉUS (`sz_frame_cv_<evento>`): o começo de um programa, com quem faz
+ * Os "Quando" são CHAPÉUS (`sz_frame_cv_<evento>`): o começo de um programa, com quem faz
  * no começo e os comandos encaixados embaixo. Os comandos são `sz_cv_<bloco>`; cada um vira UMA
  * chamada `eu.<método>(…)` do personagem do chapéu.
  */
@@ -18,7 +31,7 @@ export const CENA_BLOCK_PREFIX = 'sz_cv_'
 export const CENA_HAT_PREFIX = 'sz_frame_cv_'
 /** A extensão do Blockly que põe a palavra ao lado da figura (faixa Explorador, `blocklyWords.ts`). */
 export const CENA_WORDS_EXTENSION = 'sz_cv_palavra'
-/** O tipo de conexão dos comandos: só eles se encaixam embaixo de um "Quando" e no Repetir. */
+/** O encaixe dos comandos: embaixo de um "Quando" e nos corpos de decisão/repetição. */
 export const CENA_COMMAND_CHECK = 'CVCommand'
 
 /** As gavetas, na ordem da paleta (cada uma com cor E ícone: o guia pede não depender da cor). */
@@ -65,17 +78,17 @@ export const CENA_DRAWERS: readonly CenaDrawerInfo[] = [
   },
   {
     id: 'repetir',
-    name: 'Repetir',
+    name: 'Repetir e decidir',
     colour: '#e0701a',
     icon: CENA_ICONS.repetir,
-    speech: 'Repetir e esperar.',
+    speech: 'Repetir, esperar e decidir se faz o que está dentro.',
   },
   {
     id: 'cena',
     name: 'Cena',
     colour: '#15935a',
     icon: CENA_ICONS.estrela,
-    speech: 'Cena: estrela, mudar de cena e fim.',
+    speech: 'Cena: contar estrelas, enviar um sinal, mudar de cena e fim.',
   },
 ]
 
@@ -123,7 +136,7 @@ export interface CenaBlockEntry {
   drawer: CenaDrawer
   /** "Quando…": o começo de um programa, com quem faz no primeiro campo (`QUEM`). */
   hat?: boolean
-  /** O Repetir: abraça outros comandos (`FAZER`). */
+  /** Uma decisão ou repetição: abraça outros comandos (`FAZER`). */
   body?: boolean
   /** O Fim: nada encaixa embaixo. */
   end?: boolean
@@ -150,6 +163,34 @@ export const CENA_DIRECTIONS: readonly CenaOption[] = [
 ]
 const STEPS = dotsOptions(['uma casa', 'duas casas', 'três casas', 'quatro casas'])
 const STARS = dotsOptions(['uma estrela', 'duas estrelas', 'três estrelas'])
+const STAR_LABELS = ['nenhuma estrela', 'uma estrela', 'duas estrelas', 'três estrelas'] as const
+const STAR_AMOUNTS: readonly CenaOption[] = STAR_LABELS.map((label, count) =>
+  option(String(count), label, CENA_STAR_COUNTS[count as 0 | 1 | 2 | 3]),
+)
+const STAR_CHANGES = STAR_AMOUNTS.slice(1)
+
+const CONDITION_OPTIONS: Readonly<Record<CenaCondition, readonly [string, string]>> = {
+  'luz-acesa': ['a luz está acesa', CENA_ICONS.luzAcesa],
+  'luz-apagada': ['a luz está apagada', CENA_ICONS.luzApagada],
+  'estrelas-0': ['o placar está sem estrelas', CENA_STAR_COUNTS[0]],
+  'estrelas-1': ['o placar tem exatamente uma estrela', CENA_STAR_COUNTS[1]],
+  'estrelas-2': ['o placar tem exatamente duas estrelas', CENA_STAR_COUNTS[2]],
+  'estrelas-3': ['o placar tem exatamente três estrelas', CENA_STAR_COUNTS[3]],
+}
+
+/** Perguntas sobre estados existentes: nenhuma expressão ou combinação livre. */
+export const CENA_CONDITIONS: readonly CenaOption[] = CENA_CONDITION_IDS.map((id) =>
+  option(id, ...CONDITION_OPTIONS[id]),
+)
+
+const SIGNAL_LABELS: Readonly<Record<CenaSignal, string>> = {
+  sol: 'sol',
+  lua: 'lua',
+  coracao: 'coração',
+}
+export const CENA_SIGNALS: readonly CenaOption[] = CENA_SIGNAL_IDS.map((id) =>
+  option(id, SIGNAL_LABELS[id], CENA_SIGNAL_ICONS[id]),
+)
 const FACES: readonly CenaOption[] = [
   option('feliz', 'feliz', CENA_ICONS.feliz),
   option('triste', 'triste', CENA_ICONS.triste),
@@ -235,7 +276,7 @@ export const CENA_BLOCKS: readonly CenaBlockEntry[] = [
     hat: true,
     parts: [who, icon('estrela'), select('N', STARS, true)],
     word: 'juntar',
-    tooltip: 'Quando o placar chega a uma, duas ou três estrelas.',
+    tooltip: 'Quando um acréscimo faz o placar chegar à quantidade escolhida de estrelas.',
   },
   {
     method: 'acender',
@@ -254,6 +295,15 @@ export const CENA_BLOCKS: readonly CenaBlockEntry[] = [
     parts: [who, icon('cena'), { kind: 'scene', name: 'CENA', size: 44 }],
     word: 'cena',
     tooltip: 'Quando aquela cena começa.',
+  },
+  {
+    method: 'sinal',
+    block: 'sinal',
+    drawer: 'quando',
+    hat: true,
+    parts: [who, icon('receberSinal', 48), select('SINAL', CENA_SIGNALS)],
+    word: 'receber sinal',
+    tooltip: 'Quando chega o sinal escolhido, o personagem faz os blocos de baixo.',
   },
   // ── Mover ─────────────────────────────────────────────────────────
   {
@@ -372,6 +422,25 @@ export const CENA_BLOCKS: readonly CenaBlockEntry[] = [
     word: 'esperar',
     tooltip: 'Espera um pouco antes do próximo bloco.',
   },
+  {
+    method: 'se',
+    block: 'se',
+    drawer: 'repetir',
+    body: true,
+    parts: [icon('se', 48), select('COND', CENA_CONDITIONS)],
+    word: 'se',
+    tooltip: 'Olha a luz ou o placar agora. Se estiver como a figura, faz os blocos de dentro.',
+  },
+  {
+    method: 'repetirAte',
+    block: 'repetir_ate',
+    drawer: 'repetir',
+    body: true,
+    parts: [icon('repetirAte', 48), select('COND', CENA_CONDITIONS)],
+    word: 'repetir até',
+    tooltip:
+      'Repete até a luz ou o placar ficar como a figura. Se já estiver assim, segue sem repetir.',
+  },
   // ── Cena ──────────────────────────────────────────────────────────
   {
     method: 'estrela',
@@ -380,6 +449,47 @@ export const CENA_BLOCKS: readonly CenaBlockEntry[] = [
     parts: [icon('estrela', 48)],
     word: 'estrela',
     tooltip: 'Acende uma estrela no placar.',
+  },
+  {
+    method: 'iniciarEstrelas',
+    block: 'iniciar_estrelas',
+    drawer: 'cena',
+    parts: [icon('iniciarEstrelas', 48), select('N', STAR_AMOUNTS, true)],
+    word: 'começar com',
+    tooltip: 'Escolhe com quantas estrelas o placar começa e guarda esse começo.',
+  },
+  {
+    method: 'acrescentarEstrelas',
+    block: 'acrescentar_estrelas',
+    drawer: 'cena',
+    parts: [icon('acrescentarEstrelas', 48), select('N', STAR_CHANGES, true)],
+    word: 'acrescentar',
+    tooltip: 'Acrescenta as estrelas escolhidas ao placar, até completar as três.',
+  },
+  {
+    method: 'retirarEstrelas',
+    block: 'retirar_estrelas',
+    drawer: 'cena',
+    parts: [icon('retirarEstrelas', 48), select('N', STAR_CHANGES, true)],
+    word: 'retirar',
+    tooltip: 'Retira as estrelas escolhidas do placar. O placar pode ficar vazio.',
+  },
+  {
+    method: 'reiniciarEstrelas',
+    block: 'reiniciar_estrelas',
+    drawer: 'cena',
+    parts: [icon('reiniciarEstrelas', 48)],
+    word: 'voltar ao começo',
+    tooltip:
+      'Volta à quantidade inicial de estrelas. Sem um começo escolhido, volta ao placar vazio.',
+  },
+  {
+    method: 'enviarSinal',
+    block: 'enviar_sinal',
+    drawer: 'cena',
+    parts: [icon('enviarSinal', 48), select('SINAL', CENA_SIGNALS)],
+    word: 'enviar sinal',
+    tooltip: 'Envia o sinal escolhido. Reagem os personagens com um Quando que recebe esse sinal.',
   },
   {
     method: 'mudarCena',
@@ -466,6 +576,18 @@ export function cenaSpeech(
     .filter((part) => part.kind === 'select')
     .map((part) => part.options?.find((o) => o.value === values[part.name])?.label)
     .filter((label): label is string => Boolean(label))
+  const choice = chosen[0]
+  if (entry.method === 'se' && choice)
+    return `Se ${choice.replace(' está ', ' estiver ').replace(' tem ', ' tiver ')}, faz os blocos de dentro.`
+  if (entry.method === 'repetirAte' && choice)
+    return `Repete os blocos de dentro até que ${choice.replace(' está ', ' esteja ').replace(' tem ', ' tenha ')}. Se já estiver assim, segue sem repetir.`
+  if (entry.method === 'iniciarEstrelas' && choice)
+    return `Começa o placar com ${choice} e guarda esse começo.`
+  if (entry.method === 'acrescentarEstrelas' && choice) return `Acrescenta ${choice} ao placar.`
+  if (entry.method === 'retirarEstrelas' && choice) return `Retira ${choice} do placar.`
+  if (entry.method === 'sinal' && choice)
+    return `Quando receber o sinal de ${choice}, faz os blocos de baixo.`
+  if (entry.method === 'enviarSinal' && choice) return `Envia o sinal de ${choice}.`
   const word = entry.word.charAt(0).toUpperCase() + entry.word.slice(1)
   return chosen.length > 0 ? `${word}, ${chosen.join(', ')}.` : entry.tooltip
 }

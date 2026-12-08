@@ -123,14 +123,17 @@ describe('motor da Cena Viva', () => {
   })
 
   test('o motor é o Jogo 2D inteiro mais uma camada pequena (catraca de tamanho)', () => {
-    // ⚠️ Catraca com piso: o teto é o tamanho medido em 07/12/2026 com folga pequena; o piso pega
+    // ⚠️ Catraca com piso: o teto é o tamanho medido em 08/12/2026 com folga pequena; o piso pega
     // um motor que sumiu. Subir o teto só com o motivo escrito aqui.
     // - 35.036: a primeira medida (a maior parte nas figuras SVG das artes prontas e das caras);
     // - 38.433: a revisão do C3 (o Parar volta ao começo, o som para) e a casca comum aos dois
     //   palcos (C6), com a vista 2D à parte.
+    // - 54.581: condições pictóricas, contagem inicial/restauração, repetir até com guardas e
+    //   sinais cooperativos; inclui o HUD comum e suas figuras de estado. Teto de 55.500:
+    //   919 caracteres de folga (1,7%), sem retirar a composição com o Jogo 2D inteiro.
     expect(cenaVivaRuntime.startsWith(gameTwoDRuntime)).toBe(true)
     const layer = cenaVivaRuntime.length - gameTwoDRuntime.length
-    expect(layer).toBeLessThanOrEqual(40_000)
+    expect(layer).toBeLessThanOrEqual(55_500)
     expect(layer).toBeGreaterThanOrEqual(19_000)
   })
 

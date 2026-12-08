@@ -52,20 +52,20 @@ function sceneOf(workspace: Blockly.Workspace): CenaScene {
 }
 
 describe('vocabulário e gavetas', () => {
-  test('23 blocos em 6 gavetas, os 6 "Quando" são chapéus', () => {
-    expect(CENA_BLOCKS).toHaveLength(23)
+  test('31 blocos em 6 gavetas, os 7 "Quando" são chapéus', () => {
+    expect(CENA_BLOCKS).toHaveLength(31)
     expect(CENA_DRAWERS.map((drawer) => drawer.name)).toEqual([
       'Quando',
       'Mover',
       'Jeito',
       'Som',
-      'Repetir',
+      'Repetir e decidir',
       'Cena',
     ])
-    expect(CENA_HAT_TYPES).toHaveLength(6)
+    expect(CENA_HAT_TYPES).toHaveLength(7)
     for (const type of CENA_HAT_TYPES) expect(type).toMatch(/^sz_frame_cv_[a-z0-9]+$/)
     const perDrawer = CENA_DRAWERS.map((d) => CENA_BLOCKS.filter((e) => e.drawer === d.id).length)
-    expect(perDrawer).toEqual([6, 4, 5, 3, 2, 3])
+    expect(perDrawer).toEqual([7, 4, 5, 3, 4, 8])
   })
 
   test('cada bloco aparece em uma gaveta só, a da cor dele (sem desvio entre catálogo e paleta)', () => {

@@ -11562,4 +11562,91 @@ export const SERVER_EXAMPLES_INDEX: readonly ServerExampleIndexEntry[] = [
     ],
     requires: ['cena-viva'],
   },
+  {
+    key: 'cena-viva:Pula com a luz',
+    extension: 'cena-viva',
+    name: 'Pula com a luz',
+    description:
+      'Toque no gato antes e depois de acender a lâmpada. Troque a figura do Se para escolher em qual situação ele pula.',
+    difficulty: 'beginner',
+    concepts: ['condição', 'estado', 'previsão'],
+    genre: 'história e jogo',
+    promise: 'Fazer o gato pular somente quando a luz corresponde à condição escolhida.',
+    scenario:
+      'Tocar no gato no escuro e com a luz acesa; trocar a condição para comparar as respostas.',
+    blockTypes: [
+      'sz_cv_luz',
+      'sz_cv_pular',
+      'sz_cv_se',
+      'sz_frame_cv_comecar',
+      'sz_frame_cv_tocar',
+    ],
+    requires: ['cena-viva'],
+  },
+  {
+    key: 'cena-viva:A luz manda parar',
+    extension: 'cena-viva',
+    name: 'A luz manda parar',
+    description:
+      'O gato pula até você acender a lâmpada. Escolha outra ação para repetir; depois experimente começar com a luz acesa.',
+    difficulty: 'beginner',
+    concepts: ['repetição até condição', 'estado', 'previsão'],
+    genre: 'história e jogo',
+    promise: 'Repetir uma ação até a luz acender e então continuar a sequência.',
+    scenario:
+      'Acender a lâmpada enquanto o gato pula; testar outra ação e começar com a condição satisfeita.',
+    blockTypes: [
+      'sz_cv_cara',
+      'sz_cv_esperar',
+      'sz_cv_luz',
+      'sz_cv_pular',
+      'sz_cv_repetir_ate',
+      'sz_frame_cv_comecar',
+      'sz_frame_cv_tocar',
+    ],
+    requires: ['cena-viva'],
+  },
+  {
+    key: 'cena-viva:Monte seu céu',
+    extension: 'cena-viva',
+    name: 'Monte seu céu',
+    description:
+      'Escolha com quantas estrelas começar. O gato acrescenta, o peixe retira e a estrela volta ao começo. Tente formar outra quantidade.',
+    difficulty: 'beginner',
+    concepts: ['contagem', 'valor inicial', 'acrescentar e retirar'],
+    genre: 'história e jogo',
+    promise: 'Escolher o começo do placar, acrescentar e retirar estrelas e voltar ao início.',
+    scenario:
+      'Tocar no gato para acrescentar, no peixe para retirar e na estrela para reiniciar o placar.',
+    blockTypes: [
+      'sz_cv_acrescentar_estrelas',
+      'sz_cv_iniciar_estrelas',
+      'sz_cv_reiniciar_estrelas',
+      'sz_cv_retirar_estrelas',
+      'sz_frame_cv_comecar',
+      'sz_frame_cv_tocar',
+    ],
+    requires: ['cena-viva'],
+  },
+  {
+    key: 'cena-viva:Chame o amigo',
+    extension: 'cena-viva',
+    name: 'Chame o amigo',
+    description:
+      'Na mesa 3D, toque no gato para chamar o peixe. Escolha o mesmo sinal nos dois blocos; depois troque só um deles e teste o que muda.',
+    difficulty: 'beginner',
+    concepts: ['sinal', 'comunicação entre personagens', 'correspondência'],
+    genre: 'história e jogo',
+    promise: 'Fazer um personagem reagir ao sinal enviado por outro na mesa 3D.',
+    scenario:
+      'Tocar no gato; combinar os sinais e depois trocar só um para descobrir qual personagem reage.',
+    blockTypes: [
+      'sz_cv_cara',
+      'sz_cv_enviar_sinal',
+      'sz_cv_pular',
+      'sz_frame_cv_sinal',
+      'sz_frame_cv_tocar',
+    ],
+    requires: ['cena-viva'],
+  },
 ]
