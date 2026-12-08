@@ -18,6 +18,42 @@ export const ROOM_PROTOCOL_VERSION = 1
 /** Nome da sala do Colyseus que roda a autoridade. Não existe matchmaking público para ela. */
 export const AUTHORITATIVE_ROOM_NAME = 'mp-authoritative'
 
+/**
+ * O caminho público do socket na borda (`/multiplayer/v1/socket/:nodeBinding/:roomId?ticket=…`).
+ * O gateway tem o mesmo prefixo (`MULTIPLAYER_SOCKET_PATH_PREFIX`), conferido por teste.
+ */
+export const MULTIPLAYER_SOCKET_PATH = '/multiplayer/v1/socket'
+
+/**
+ * Fechamentos da sala para o cliente. Faixa 41xx: o Colyseus usa 4000-4010 (`CloseCode`) e o SDK
+ * reage a eles (4001 é desligamento do servidor, 4002 é erro na entrada, 4010 é reconexão).
+ */
+export const ROOM_CLOSE_CODES = Object.freeze({
+  replaced: 4101,
+  protocol: 4102,
+  slow: 4103,
+  ended: 4104,
+  failed: 4105,
+  fenced: 4106,
+} as const)
+
+/**
+ * Fechamentos que a borda emite (o gateway tem a mesma tabela, `SOCKET_CLOSE_CODES`). `slow` é o
+ * mesmo da sala; 1009 é o quadro acima do teto, do próprio WebSocket.
+ */
+export const GATEWAY_CLOSE_CODES = Object.freeze({
+  tooLarge: 1009,
+  slow: 4103,
+  rateLimited: 4429,
+  unavailable: 4503,
+} as const)
+
+/**
+ * Código do erro de entrada no socket quando a sala recusa (bilhete, lugar, geração). A mensagem
+ * do erro é o código do contrato (`MultiplayerErrorCode`), nunca texto interno.
+ */
+export const ROOM_JOIN_REFUSED_CODE = 4900
+
 export const ROOM_CLIENT_MESSAGES = Object.freeze({
   input: 'mp.input',
   command: 'mp.command',

@@ -7,6 +7,7 @@ import { z } from 'zod'
 import type { RoomRuntimeStore } from '../../application/rooms/room-runtime.store'
 import type { MultiplayerActor } from '../../domain/actor'
 import { RoomRefusal } from '../../domain/room-refusal'
+import type { SocketAdmission } from '../socket/socket-admission'
 import { createAuthoritativeRoomClass } from './authoritative-room'
 import type { RoomRuntime, RoomRuntimeFactory } from './room-runtime-factory'
 
@@ -138,6 +139,8 @@ export async function createRoomsServer(deps: {
   store: RoomRuntimeStore
   factory: RoomRuntimeFactory
   http: (request: Request) => Promise<Response>
+  /** Bilhete de upgrade e prova da borda (MP-20). */
+  admission: SocketAdmission
   log?: (event: string, details?: Record<string, unknown>) => void
 }) {
   const gateway = new RoomGateway({ store: deps.store, factory: deps.factory })
@@ -147,7 +150,23 @@ export async function createRoomsServer(deps: {
   for (const name of Object.keys(matchMaker.controller.DEFAULT_CORS_HEADERS))
     Reflect.deleteProperty(matchMaker.controller.DEFAULT_CORS_HEADERS, name)
   matchMaker.controller.getCorsHeaders = () => ({})
-  const transport = new BunWebSockets({ maxPayloadLength: limits.maxControlEnvelopeBytes })
+  const transport = new BunWebSockets({
+    maxPayloadLength: limits.maxControlEnvelopeBytes,
+    // Sem a prova da borda para ESTE caminho e ESTE sessionId não há handshake (nem o "ping" do
+    // Colyseus). A sala ainda confere a geração, a reserva e consome o `jti` (onAuth).
+    beforeUpgrade: (request, context) => {
+      const claims = deps.admission.verify(context.headers)
+      const url = new URL(request.url)
+      if (
+        !claims ||
+        claims.node !== matchMaker.processId ||
+        url.pathname !== `/${claims.node}/${claims.room}` ||
+        url.searchParams.get('sessionId') !== claims.sid
+      )
+        return new Response(null, { status: 401 })
+      return undefined
+    },
+  })
   const server = new Server({ transport, greet: false, gracefullyShutdown: false })
   const forward = (path: string, method: 'GET' | 'POST') =>
     createEndpoint(path, { method, disableBody: true }, async (ctx) =>
@@ -165,6 +184,7 @@ export async function createRoomsServer(deps: {
     AUTHORITATIVE_ROOM_NAME,
     createAuthoritativeRoomClass({
       store: deps.store,
+      admission: deps.admission,
       takeRuntime: gateway.takeRuntime,
       onConsumed: (roomId, profileId) => gateway.consumed(roomId, profileId),
       log: deps.log,

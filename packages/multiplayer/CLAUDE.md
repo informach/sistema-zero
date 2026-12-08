@@ -44,6 +44,17 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   matchmaker do Colyseus é global por processo: um servidor por processo, inclusive nos testes.
 - **Posse.** A sala renova `lease_until` a cada `processLeaseRenewMs`; sem renovar além de
   `processLeaseMs`, ela se cerca sozinha. A sala cercada não fecha nem altera a linha no banco.
+- **Socket só pela borda (6.3, MP-20).** `POST /v1/rooms/:id/connect` devolve `{ seat, upgradeTicket }`
+  (`infrastructure/socket/socket-admission.ts`, chave derivada do `INTERNAL_API_TOKEN`; sem token,
+  não há bilhete). O upgrade exige a prova da borda (`x-mp-upgrade-*`): o `beforeUpgrade` do
+  transporte recusa sem ela (nem o "ping" do Colyseus abre), e o `onAuth` confere sala, geração,
+  `sessionId` e perfil e grava o `jti` em `upgrade_ticket_uses` NA MESMA transação do consumo da
+  reserva. Recusa no socket sai como `ServerError(ROOM_JOIN_REFUSED_CODE, código do contrato)`:
+  o erro do Colyseus só codifica número. O bilhete e a prova usam o relógio de parede (o da borda);
+  o lugar segue o relógio da sala. Os testes da sala falando direto com o serviço assinam a prova
+  como a borda (`gatewayProofHeaders` em `tests/helpers/rooms-app.ts`).
+- **Códigos de fechamento** moram em `@sistemazero/multiplayer-client/room-protocol` (41xx da sala,
+  4429/4503 da borda): 4000-4010 são do Colyseus e o SDK reage a eles.
 
 ## Testes
 
@@ -61,5 +72,8 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   transacionais de `infrastructure/persistence`, porque as invariantes são os locks e as restrições
   do Postgres. A 6.2 não precisou de outra implementação; as portas de unidade de trabalho ficam
   para quando precisar.
-- Publicação resolvida de verdade (6.4), borda/WSS (6.3), journal e checkpoint duráveis (6.5) e
-  várias réplicas com Redis (6.6). Até a 6.6, a sala roda no processo que criou a reserva.
+- Publicação resolvida de verdade (6.4), journal e checkpoint duráveis (6.5) e várias réplicas com
+  Redis (6.6). Até a 6.6, a sala roda no processo que criou a reserva, e a borda manda o socket
+  para o único upstream do serviço (o `nodeBinding` ainda não escolhe réplica).
+- O prazo do bilhete ainda não é limitado pelo fim conhecido do direito (`access_end`): entra com
+  os direitos pela `HostingPolicy`.

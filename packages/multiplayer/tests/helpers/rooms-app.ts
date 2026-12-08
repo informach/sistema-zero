@@ -14,6 +14,7 @@ import {
   type RoomRefusedMessage,
 } from '@sistemazero/multiplayer-client/room-protocol'
 import { createTransportClient } from '@sistemazero/multiplayer-client/transport'
+import { signUpgradeProof } from '../../../api-gateway/src/application/multiplayer/upgrade-ticket'
 import type { RoomRuntimeStore } from '../../src/application/rooms/room-runtime.store'
 import { createApplication, type MultiplayerApplication } from '../../src/composition-root'
 import type { MultiplayerActor } from '../../src/domain/actor'
@@ -23,10 +24,31 @@ import type {
 } from '../../src/domain/ports/publication-resolver.port'
 import type { RoomArtifactSource } from '../../src/domain/ports/room-artifact-source.port'
 import { loadCommittedKernel } from '../../src/infrastructure/simulation/committed-kernel'
+import { UPGRADE_PROOF_HEADERS } from '../../src/infrastructure/socket/socket-admission'
 import { createMultiplayerRig, type MultiplayerRig } from './rig'
 import { publicationBinding, teamActor } from './room-service'
 
 export const INTERNAL_TOKEN = 'token-interno-de-teste-sala-0001'
+export const TEST_ORIGIN = 'https://kids.staging.sistemazero.test'
+
+/**
+ * Os cabeçalhos que a borda põe no upgrade (MP-20), assinados com a função da própria borda. Os
+ * testes da sala falam direto com o serviço fazendo o papel da borda; a passagem pela borda de
+ * verdade está em `tests/integration/gateway-wss.test.ts`.
+ */
+export function gatewayProofHeaders(ticket: string, at = Date.now()): Record<string, string> {
+  const [payload = ''] = ticket.split('.')
+  const { jti } = JSON.parse(Buffer.from(payload, 'base64url').toString('utf8')) as { jti: string }
+  return {
+    [UPGRADE_PROOF_HEADERS.ticket]: ticket,
+    [UPGRADE_PROOF_HEADERS.origin]: TEST_ORIGIN,
+    [UPGRADE_PROOF_HEADERS.at]: String(at),
+    [UPGRADE_PROOF_HEADERS.proof]: signUpgradeProof(
+      { jti, origin: TEST_ORIGIN, at },
+      INTERNAL_TOKEN,
+    ),
+  }
+}
 
 type SdkRoom = Awaited<
   ReturnType<ReturnType<typeof createTransportClient>['consumeSeatReservation']>
@@ -240,14 +262,16 @@ export class Player {
   }
 
   async connect(roomId: string, generation: number, reservationId: string) {
-    const connected = await post<{ seat: unknown }>(
+    const connected = await post<{ seat: unknown; upgradeTicket: string }>(
       this.harness,
       `/v1/rooms/${roomId}/connect`,
       this.actor,
       { generation, reservationId },
     )
     if (connected.status !== 201) throw new Error(`conexão recusada: ${connected.body.error?.code}`)
-    const client = createTransportClient(this.harness.endpoint)
+    const client = createTransportClient(this.harness.endpoint, {
+      headers: gatewayProofHeaders(connected.body.upgradeTicket),
+    })
     const room = await client.consumeSeatReservation(
       connected.body.seat as Parameters<typeof client.consumeSeatReservation>[0],
     )
