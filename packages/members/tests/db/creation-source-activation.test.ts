@@ -39,6 +39,7 @@ import { eraseCanonicalSubjectCreationsOn } from '../../src/infrastructure/persi
 import { DrizzleCreationsRepository } from '../../src/infrastructure/persistence/drizzle/creations.repository'
 import { DrizzleJourneyHistoryReviewRepository } from '../../src/infrastructure/persistence/drizzle/journey-history-review.repository'
 import { DrizzleSupportPintaCausalReader } from '../../src/infrastructure/persistence/drizzle/support-pinta-causal.reader'
+import { sqlFailureMatches } from '../../src/infrastructure/persistence/drizzle/transient-sql-failure'
 import { creationAnchoringAuthFake } from '../support/creation-anchoring-auth-fake'
 import {
   drainCreationPrecopies,
@@ -738,6 +739,41 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         select revision from members.learning_creations
         where subject_id=${seeded.ids.adult} and item_id='a-molda'`
       expect(revision?.revision).toBe(2)
+
+      // Revisão, ponto 7 (a 0308): a linha de controle só sai de canonical com a desativação na
+      // mesma transação, para o legado ou para a pausa; e a renovação só sai na cascata do vínculo.
+      const refused = async (work: Promise<unknown>) =>
+        sqlFailureMatches(await failure(work), ['23514'])
+      const [state] = await q()<{ operation: string; freeze: string }[]>`
+        select s.id::text as operation, s.record#>>'{before,operationId}' as freeze
+        from members.creation_source_operations s
+        join members.creation_source_controls c on c.operation_id=s.id and c.id='creations'`
+      expect(
+        await refused(
+          q()`update members.creation_source_controls set mode='legacy',version=0,operation_id=null
+            where id='creations'`,
+        ),
+      ).toBe(true)
+      expect(
+        await refused(
+          q()`update members.creation_source_controls set mode='frozen',version=1,
+            operation_id=${state?.freeze ?? ''}::uuid where id='creations'`,
+        ),
+      ).toBe(true)
+      expect((await control())?.operationId).toBe(state?.operation)
+      expect(
+        await refused(
+          q()`delete from members.creation_subject_binding_renewals where user_id=${seeded.ids.adult}`,
+        ),
+      ).toBe(true)
+      const left = await q().begin(async (tx) => {
+        await tx`delete from members.creation_subject_bindings
+          where user_id=${seeded.ids.adult} and scope='item' and scope_ref='a-molda'`
+        const [rows] = await tx<{ n: number }[]>`select count(*)::int as n
+          from members.creation_subject_binding_renewals where user_id=${seeded.ids.adult}`
+        return rows?.n
+      })
+      expect(left).toBe(0)
     }, 180000)
   },
 )

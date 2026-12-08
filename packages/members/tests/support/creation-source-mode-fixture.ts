@@ -1,170 +1,190 @@
 import { randomUUID } from 'node:crypto'
-import { inspectCreationHistoryAuthority } from '../../src/application/creations/creation-history-authority'
-import type { CreationHistoryAuthorityInput } from '../../src/domain/ports/creation-history-repository.port'
+import { drizzle } from 'drizzle-orm/postgres-js'
+import { CreationSourceCutService } from '../../src/application/creations/creation-source-cut.service'
+import { CREATION_SOURCE_DRAIN_GRACE_MS } from '../../src/domain/creations/creation-source-cut'
+import { DrizzleCreationHistoryClassificationRepository } from '../../src/infrastructure/persistence/drizzle/creation-history-classification.repository'
+import { DrizzleCreationHistoryImportRepository } from '../../src/infrastructure/persistence/drizzle/creation-history-import.repository'
 import { DrizzleCreationSourceRepository } from '../../src/infrastructure/persistence/drizzle/creation-source.repository'
 import { DrizzleCreationSourceActivationRepository } from '../../src/infrastructure/persistence/drizzle/creation-source-activation.repository'
 import { DrizzleCreationSourceCutRepository } from '../../src/infrastructure/persistence/drizzle/creation-source-cut.repository'
-import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
+import type { Database, PgClient } from '../../src/infrastructure/persistence/drizzle/db'
+import { schema } from '../../src/infrastructure/persistence/drizzle/schema'
 import { creationAnchoringAuthFake } from './creation-anchoring-auth-fake'
 
-type Connection = Pick<DbConnection, 'sql' | 'db'>
+/** A conexão do banco descartável: o cliente cru basta (o Drizzle sai dele, como no Members). */
+type Connection = { sql: PgClient; db?: Database }
 
 /**
- * Virada, lote V7a: uma ativação DE VERDADE num banco descartável de teste, pelo código da virada
- * (freeze, abertura e captura do corte, selo com os pulados e ativação), com um Auth sintético
- * declarado. Antes do lote V7a a fixture simulava um registro vazio; o leitor do registro da
- * ativação (V2) agora recusa a simulação, então as provas em `canonical` usam esta.
+ * Virada, lote V7a (revisão): a fonte das criações num banco DESCARTÁVEL de teste muda só pelos
+ * caminhos de verdade, como em produção. Nenhum UPDATE cru na linha de controle: a 0308 recusa
+ * sair de `canonical` sem a desativação na mesma transação.
  *
- * Precisa da fonte em `legacy` e de um V1 sem chave de sujeito ativo (o caso comum: chamar logo
- * depois de abrir o banco, em `beforeAll`). Devolve a linha de controle ao que era antes; trocar
- * de modo depois (`useCreationSourceMode`) aponta a linha de controle para esta ativação (o
- * corte dela segue ativado, e o leitor V2 e a guarda da 0308 aceitam). Nunca use num banco
- * compartilhado.
+ * - Entrar em `canonical`: freeze (se a fonte estava em `legacy`), abertura e captura do corte (ou
+ *   o corte aberto do freeze de agora), selo e ativação. Os sujeitos pulados ativos com histórico
+ *   (sem âncora, só nativos, mesmo UUID) são aceitos pela raiz exata da prévia, como o operador
+ *   faria na staging. Recusa com uma mensagem clara se o V1 tiver chave de sujeito ativo sem
+ *   resolver (o selo recusa): a prova semeia esse V1 depois da virada ou o importa antes.
+ * - Sair de `canonical`: a desativação (só sem escrita nativa desde a ativação), o abort do corte
+ *   e a volta ao legado. Depois de uma escrita nativa a volta é recusada: a fonte fica em
+ *   `canonical` (só para frente), e a prova que precisa do V1 depois disso usa outro banco.
+ *
+ * A fixture tem um relógio próprio por banco, que só anda para frente: a drenagem (20 min desde o
+ * freeze) passa pulando o relógio, nunca desligando a régua.
  */
-export async function prepareCreationSourceActivation(connection: Connection) {
-  const existing = await existingActivation(connection)
-  if (existing) return existing
-  const sql = connection.sql
-  const [before] = await sql<{ mode: string; version: number; operationId: string | null }[]>`
-    select mode, version, operation_id::text as "operationId"
-    from members.creation_source_controls where id='creations'`
-  if (before?.mode !== 'legacy')
-    throw new Error(
-      'A ativação da fixture precisa da fonte em legacy: chame prepareCreationSourceActivation logo depois de abrir o banco.',
-    )
-  // O freeze fica 30 minutos no passado: a ativação exige a folga da drenagem (20 min).
-  let now = Date.now() - 30 * 60_000
-  const clock = () => new Date(now)
-  const actor = { userId: randomUUID(), sessionId: randomUUID() }
-  const auth = creationAnchoringAuthFake({ clock })
-  const authority = async (): Promise<CreationHistoryAuthorityInput> =>
-    (
-      await inspectCreationHistoryAuthority({ source: auth.identities, clock }, actor, [
-        actor.userId,
-      ])
-    ).authority
-  const controls = new DrizzleCreationSourceRepository(connection.db, clock)
-  const cuts = new DrizzleCreationSourceCutRepository(connection.db, clock)
-  const activation = new DrizzleCreationSourceActivationRepository(connection.db, clock)
-  const freeze = randomUUID()
-  await controls.freeze(await authority(), { id: freeze, action: 'freeze', expectedVersion: 0 })
-  now += 1000
-  const cutId = randomUUID()
-  let view = (
-    await cuts.execute(await authority(), {
-      purpose: 'creation_source_cut_v1',
-      action: 'begin',
-      id: cutId,
-      freeze: { operationId: freeze, version: 1 },
-    })
-  ).operation.result.view
-  while (view.state === 'capturing') {
-    now += 1000
-    const current = view
-    view = (
-      await cuts.execute(await authority(), {
-        purpose: 'creation_source_cut_v1',
-        action: 'capture',
-        id: randomUUID(),
-        cutId,
-        expectedRevision: current.revision,
-        after: current.lastCursor,
-        limit: 200,
-      })
-    ).operation.result.view
+const states = new WeakMap<object, { now: number; actor: { userId: string; sessionId: string } }>()
+const databases = new WeakMap<object, Database>()
+
+function services(connection: Connection) {
+  let state = states.get(connection.sql)
+  if (!state) {
+    state = { now: Date.now(), actor: { userId: randomUUID(), sessionId: randomUUID() } }
+    states.set(connection.sql, state)
   }
-  now += 1000
-  const seal = await cuts.previewSeal(await authority(), cutId)
-  if (seal.activeUnresolved > 0)
-    throw new Error(
-      'O V1 deste banco já tem chave de sujeito ativo sem importação: chame a fixture antes de semear o V1.',
-    )
-  await cuts.execute(await authority(), {
-    purpose: 'creation_source_cut_v1',
-    action: 'seal_manifest',
-    id: randomUUID(),
-    cutId,
-    expectedRevision: seal.manifest.revision,
-    expectedChainHash: seal.manifest.chainHash,
-    expectedSkips: seal.summary,
+  const current = state
+  const clock = () => {
+    current.now = Math.max(current.now + 1, Date.now())
+    return new Date(current.now)
+  }
+  let db = connection.db ?? databases.get(connection.sql)
+  if (!db) {
+    db = drizzle(connection.sql, { schema, casing: 'snake_case' })
+    databases.set(connection.sql, db)
+  }
+  const auth = creationAnchoringAuthFake({ clock })
+  const service = new CreationSourceCutService({
+    source: auth.identities,
+    controls: new DrizzleCreationSourceRepository(db, clock),
+    cuts: new DrizzleCreationSourceCutRepository(db, clock),
+    classifier: new DrizzleCreationHistoryClassificationRepository(db, clock),
+    imports: new DrizzleCreationHistoryImportRepository(db, clock),
+    activation: new DrizzleCreationSourceActivationRepository(db, clock),
+    clock,
   })
-  now = Date.now()
-  const preview = await activation.preview(await authority(), cutId)
-  const id = randomUUID()
-  // Banco descartável: os sujeitos pulados ativos com histórico (perfis sem âncora da semente)
-  // são aceitos pela raiz exata da prévia, como o operador faria na staging.
-  await activation.activate(await authority(), {
-    purpose: 'creation_source_cut_v1',
-    action: 'activate',
-    id,
-    ...preview.command,
-    ...(preview.activeSkipped.subjects > 0
-      ? { acceptedSkipsRoot: preview.activeSkipped.root }
-      : {}),
-  })
-  // A linha de controle volta ao que era (atalho só do banco descartável, sem gatilho: risco aceito).
-  await sql`update members.creation_source_controls
-    set mode=${before.mode}, version=${before.version}, operation_id=${before.operationId}
-    where id='creations'`
-  return id
+  return { service, state: current, actor: current.actor }
 }
 
-/** A ativação já feita neste banco (o corte dela segue ativado), ou nada. */
-async function existingActivation(connection: Connection) {
-  const [row] = await connection.sql<{ id: string }[]>`select s.id::text as id
-    from members.creation_source_operations s
-    join members.creation_source_cut_operations o on o.id=s.id and o.kind='activate'
-    join members.creation_source_cuts k on k.id=o.cut_id and k.state='activated'
-    where s.mode='canonical' and s.version=2 limit 1`
-  return row?.id ?? null
+async function control(connection: Connection) {
+  const [row] = await connection.sql<
+    { mode: 'legacy' | 'frozen' | 'canonical'; operationId: string | null }[]
+  >`select mode, operation_id::text as "operationId"
+    from members.creation_source_controls where id='creations'`
+  if (!row) throw new Error('A linha de controle da fonte das criações não existe.')
+  return row
 }
 
 /**
- * Põe a fonte global das criações em `canonical` num banco DESCARTÁVEL de teste, apontando a linha
- * de controle para a ativação de verdade deste banco (feita agora, se faltar). Devolve o id da
- * ativação.
+ * Põe a fonte em `canonical` pela ativação de verdade (ver acima). Em `canonical` não faz nada.
+ * Devolve o id da ativação.
  */
-export async function simulateCanonicalCreationSource(connection: Connection) {
-  const activation =
-    (await existingActivation(connection)) ?? (await prepareCreationSourceActivation(connection))
-  await connection.sql`update members.creation_source_controls
-    set mode='canonical', version=2, operation_id=${activation} where id='creations'`
-  return activation
+export async function enterCanonicalCreationSource(connection: Connection): Promise<string> {
+  const before = await control(connection)
+  if (before.mode === 'canonical' && before.operationId) return before.operationId
+  const { service, state, actor } = services(connection)
+  const run = randomUUID()
+  if (before.mode === 'legacy') await service.freeze(actor, { run })
+  const captured = await service.capture(actor, { run })
+  const cutId = captured.cut.id
+  if (captured.cut.state !== 'manifest_sealed') {
+    const seal = await service.seal(actor, { run, cutId, apply: false })
+    if (seal.activeUnresolved > 0)
+      throw new Error(
+        'O V1 deste banco tem chave de sujeito ativo sem resolver: o selo recusa. Semeie esse V1 depois da virada, ou importe-o antes.',
+      )
+    await service.seal(actor, { run, cutId, apply: true })
+  }
+  const [freeze] = await connection.sql<{ at: string }[]>`
+    select to_char(o.created_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as at
+    from members.creation_source_operations o
+    join members.creation_source_controls c on c.operation_id=o.id and c.id='creations'`
+  if (!freeze) throw new Error('A pausa da fonte das criações sumiu.')
+  state.now = Math.max(state.now, Date.parse(freeze.at) + CREATION_SOURCE_DRAIN_GRACE_MS + 60_000)
+  const preview = await service.activate(actor, { run, cutId, apply: false })
+  const skipped = preview.preview.activeSkipped
+  await service.activate(actor, {
+    run,
+    cutId,
+    apply: true,
+    ...(skipped.subjects > 0 ? { acceptedSkipsRoot: skipped.root } : {}),
+  })
+  const after = await control(connection)
+  if (after.mode !== 'canonical' || !after.operationId)
+    throw new Error('A ativação da fixture não virou a fonte.')
+  return after.operationId
 }
 
 /**
- * Troca a fonte entre `legacy` e `canonical` no banco descartável, para as provas que gravam a
- * semente no V1 (só em `legacy`, pelo gatilho 0219) e depois leem ou gravam no canônico.
+ * Tira a fonte de `canonical` pelo caminho legal: a desativação (de volta à pausa do mesmo
+ * freeze) e, para `legacy`, o abort do corte e a volta. Depois de uma escrita nativa, a
+ * desativação recusa e nada muda: devolve `native_writes` (a fonte segue em `canonical`).
+ */
+export async function leaveCanonicalCreationSource(
+  connection: Connection,
+  to: 'legacy' | 'frozen' = 'legacy',
+): Promise<'left' | 'native_writes'> {
+  const before = await control(connection)
+  if (before.mode !== 'canonical') throw new Error('A fonte das criações não está em canonical.')
+  const { service, actor } = services(connection)
+  const run = randomUUID()
+  const preview = await service.deactivate(actor, { run, apply: false })
+  if (!preview.preview.proof.zeroNativeWrites) return 'native_writes'
+  await service.deactivate(actor, { run, apply: true })
+  if (to === 'legacy') {
+    await service.abort(actor, { run, cutId: preview.preview.cut.id })
+    await service.unfreeze(actor, { run })
+  }
+  return 'left'
+}
+
+/**
+ * Troca a fonte entre `legacy` e `canonical` pelos caminhos de verdade. `legacy` a partir de
+ * `canonical` só sem escrita nativa desde a ativação (recusa com uma mensagem clara).
  */
 export async function useCreationSourceMode(connection: Connection, mode: 'legacy' | 'canonical') {
-  if (mode === 'legacy') {
-    await connection.sql`update members.creation_source_controls
-      set mode='legacy', version=0, operation_id=null where id='creations'`
+  const before = await control(connection)
+  if (before.mode === mode) return
+  if (mode === 'canonical') {
+    await enterCanonicalCreationSource(connection)
     return
   }
-  await simulateCanonicalCreationSource(connection)
+  if (before.mode !== 'canonical')
+    throw new Error('A fixture só volta ao legacy a partir de canonical.')
+  if ((await leaveCanonicalCreationSource(connection, 'legacy')) !== 'left')
+    throw new Error(
+      'Houve escrita nativa desde a ativação: a fonte não sai de canonical (só para frente). Semeie o V1 antes da virada, ou use outro banco.',
+    )
 }
 
 /**
- * Roda `work` com a fonte no modo pedido e devolve a linha de controle EXATA de antes (modo, versão e
- * operação: também uma pausa `frozen` de um corte em andamento), mesmo se `work` falhar.
+ * Roda `work` com a fonte no modo pedido e volta ao modo de antes pelo caminho legal, mesmo se
+ * `work` falhar. Depois de uma escrita nativa em `canonical`, a volta é recusada pela desativação e
+ * a fonte fica em `canonical` (só para frente, como em produção).
  */
 export async function withCreationSourceMode<T>(
   connection: Connection,
   mode: 'legacy' | 'canonical',
   work: () => Promise<T>,
 ): Promise<T> {
-  const sql = connection.sql
-  const [previous] = await sql<{ mode: string; version: number; operationId: string | null }[]>`
-    select mode, version, operation_id::text as "operationId"
-    from members.creation_source_controls where id='creations'`
-  if (!previous) throw new Error('A linha de controle da fonte das criações não existe.')
-  await useCreationSourceMode(connection, mode)
-  try {
-    return await work()
-  } finally {
-    await sql`update members.creation_source_controls
-      set mode=${previous.mode}, version=${previous.version}, operation_id=${previous.operationId}
-      where id='creations'`
+  const before = await control(connection)
+  if (before.mode === mode) return work()
+  let enter: () => Promise<unknown>, leave: () => Promise<unknown>
+  if (mode === 'canonical') {
+    enter = () => enterCanonicalCreationSource(connection)
+    leave = () =>
+      leaveCanonicalCreationSource(connection, before.mode === 'frozen' ? 'frozen' : 'legacy')
+  } else {
+    if (before.mode !== 'canonical')
+      throw new Error('A fixture só volta ao legacy a partir de canonical.')
+    enter = () => useCreationSourceMode(connection, 'legacy')
+    leave = () => enterCanonicalCreationSource(connection)
   }
+  await enter()
+  let result: T
+  try {
+    result = await work()
+  } catch (error) {
+    await leave().catch(() => undefined)
+    throw error
+  }
+  await leave()
+  return result
 }

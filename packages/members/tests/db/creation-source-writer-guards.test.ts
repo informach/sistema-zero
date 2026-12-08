@@ -42,10 +42,7 @@ import {
   lessons,
   modules,
 } from '../../src/infrastructure/persistence/drizzle/schema'
-import {
-  prepareCreationSourceActivation,
-  simulateCanonicalCreationSource,
-} from '../support/creation-source-mode-fixture'
+import { enterCanonicalCreationSource } from '../support/creation-source-mode-fixture'
 import { currentOwnedLessonFixture } from '../support/current-owned-lesson-fixture'
 import { insertFreeToolLicenseFixture } from '../support/free-tool-license-fixture'
 import { learningCreationContextFixture } from '../support/learning-creation-context-fixture'
@@ -407,15 +404,13 @@ describe.skipIf(!accessRightsDatabaseUrl)('gravadores V1 e a fonte das criaçõe
   test('canonical: a escrita V1 pede para reabrir (409) e nada é gravado', async () => {
     const database = await openAccessRightsDatabase()
     try {
-      // Lote V7a: uma ativação de verdade neste banco, antes da semente V1.
-      await prepareCreationSourceActivation(database.connection)
       const db = database.connection.db,
         kids = new DrizzleCreationsRepository(db, 'kids'),
         profile = randomUUID(),
         account = randomUUID()
       await freeze(db)
-      // A fonte virada: a linha de controle aponta para a ativação de verdade deste banco.
-      await simulateCanonicalCreationSource(database.connection)
+      // A fonte virada: o selo e a ativação de verdade desta pausa (lote V7a).
+      await enterCanonicalCreationSource(database.connection)
       const draft = await adultLessonDraft(db)
       const refusals = [
         await failure(() => kids.reserveUpload(upload(profile, account, 'nova'))),

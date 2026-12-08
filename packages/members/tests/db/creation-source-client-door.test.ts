@@ -3,7 +3,7 @@
  * servidor diz aos clientes, lida da linha de controle de verdade.
  *
  * - `lessonDraftSource`: nada em `legacy`; `canonical_subject` para a família e o adulto com a fonte
- *   em `canonical` (simulada neste banco, como a V7 faria); o perfil da escola segue o C3b.
+ *   em `canonical` (a ativação de verdade deste banco, ida e volta); o perfil da escola segue o C3b.
  * - A lista V1 e a leitura de acesso das ferramentas: `creationSource` só fora do `legacy`.
  * - O "envio em dia" do perfil da escola lê o canônico em qualquer modo (a decisão do lote V6).
  */
@@ -16,10 +16,7 @@ import {
   subjectCreationReadSelection,
 } from '../../src/infrastructure/persistence/drizzle/creation-source-gate'
 import { buildApp, grantCommunity } from '../helpers'
-import {
-  prepareCreationSourceActivation,
-  withCreationSourceMode,
-} from '../support/creation-source-mode-fixture'
+import { withCreationSourceMode } from '../support/creation-source-mode-fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
 const USER = '11111111-1111-1111-1111-111111111111'
@@ -31,8 +28,6 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     let database: Awaited<ReturnType<typeof openAccessRightsDatabase>>
     beforeAll(async () => {
       database = await openAccessRightsDatabase()
-      // Lote V7a: a ativação de verdade (o leitor V2) antes da semente V1.
-      await prepareCreationSourceActivation(database.connection)
     }, 60000)
     afterAll(async () => {
       await database?.close()

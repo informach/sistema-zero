@@ -137,7 +137,7 @@ describe('virada, lote V7a: migrations da ativação', () => {
     ).toBe(latestBefore('guard_creation_cut_header_row'))
   })
 
-  test('os livros só crescem; a renovação ainda sai em cascata (DELETE liberado)', () => {
+  test('os livros só crescem; a renovação só sai na cascata do vínculo; sair de canonical exige a desativação', () => {
     const parts = statements(GUARDS).map((part) => part.replace(/^(--[^\n]*\n)+/, ''))
     for (const ledger of [
       'creation_source_operations',
@@ -157,17 +157,40 @@ describe('virada, lote V7a: migrations da ativação', () => {
     )
     expect(renewal).toContain('BEFORE UPDATE OR TRUNCATE ON')
     expect(renewal).not.toContain('DELETE')
+    // O DELETE da renovação só passa com o vínculo já apagado (a cascata).
+    expect(
+      parts.some((part) =>
+        part.startsWith(
+          [
+            'CREATE TRIGGER creation_subject_binding_renewals_delete BEFORE DELETE ON members.creation_subject_binding_renewals',
+            '  FOR EACH ROW EXECUTE FUNCTION members.guard_creation_binding_renewal_delete();',
+          ].join('\n'),
+        ),
+      ),
+    ).toBe(true)
+    const renewalDelete = parts.find((part) =>
+      part.startsWith('CREATE FUNCTION members.guard_creation_binding_renewal_delete()'),
+    )
+    expect(renewalDelete).toContain('IF EXISTS(SELECT 1 FROM members.creation_subject_bindings b')
+    expect(renewalDelete).toContain('RETURN OLD;')
     for (const trigger of [
       'CREATE CONSTRAINT TRIGGER creation_source_operations_activation AFTER INSERT ON members.creation_source_operations',
       'CREATE CONSTRAINT TRIGGER creation_source_controls_canonical AFTER INSERT OR UPDATE ON members.creation_source_controls',
       'CREATE CONSTRAINT TRIGGER creation_source_deactivations_with_control AFTER INSERT ON members.creation_source_deactivations',
     ])
       expect(parts.some((part) => part.startsWith(trigger))).toBe(true)
-    // Voltar de canonical por UPDATE direto segue sem gatilho (risco aceito): a guarda do
-    // controle só confere a linha que fica em canonical.
+    // Revisão: sair de canonical (para qualquer estado) exige a desativação daquela ativação na
+    // mesma transação, ANTES do retorno de quem não fica em canonical; e o recibo da ativação é a
+    // transição mais recente do corte.
     const control = parts.find((part) =>
       part.startsWith('CREATE FUNCTION members.guard_creation_source_canonical_control()'),
     )
-    expect(control).toContain("IF NEW.mode<>'canonical' THEN RETURN NULL; END IF;")
+    const leaving = String(control).indexOf("IF TG_OP='UPDATE' AND OLD.mode='canonical'"),
+      staying = String(control).indexOf("IF NEW.mode<>'canonical' THEN RETURN NULL; END IF;")
+    expect(leaving).toBeGreaterThan(0)
+    expect(staying).toBeGreaterThan(leaving)
+    expect(control).toContain('FROM members.creation_source_deactivations d')
+    expect(control).toContain('WHERE d.activation_operation_id=OLD.operation_id')
+    expect(control).toContain('AND k.revision=o.result_revision')
   })
 })

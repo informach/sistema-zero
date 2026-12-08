@@ -3,7 +3,7 @@
  * e a custom `legacy_creation_erasure_guard` incluídas): apagar nos dois armazenamentos, em qualquer
  * modo da fonte.
  * - `legacy`: nada muda (o apagamento de um sujeito apaga como antes; a retirada do Pinta arrenda).
- * - `frozen` e `canonical` (simulado no banco descartável, como na bateria do lote V1): o
+ * - `frozen` (simulado no banco descartável, como na bateria do lote V1) e `canonical` (a ativação de verdade): o
  *   apagamento de um sujeito e a purga da conta (inclusive o perfil que o Auth não listou) apagam as
  *   linhas V1 e as canônicas deles e agendam os prefixos com o recibo; o irmão, o adulto e a outra
  *   família ficam; a remoção adulta (política v6, 07/12/2026) apaga as criações do adulto nos dois armazenamentos; as cercas da 0290 (Estúdio selado, paleta e grafo do Pinta) e a da 0291 (perfil removido)
@@ -25,8 +25,8 @@ import { DrizzleStudioSealedRetirementRepository } from '../../src/infrastructur
 import { DrizzleUserDataPurgeRepository } from '../../src/infrastructure/persistence/drizzle/user-data-purge.repository'
 import { activateEmptyConversationSourceFixture } from '../support/conversation-cutover-fixture'
 import {
-  prepareCreationSourceActivation,
-  simulateCanonicalCreationSource,
+  enterCanonicalCreationSource,
+  leaveCanonicalCreationSource,
 } from '../support/creation-source-mode-fixture'
 import { insertCreationSubjectGenerationFixture } from '../support/creation-subject-generation-fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
@@ -85,10 +85,10 @@ function sqlState(error: unknown): string | null {
  * como a bateria do lote V1 (a ampliação da CHECK é da V7).
  */
 async function setSourceMode(database: Database, mode: (typeof MODES)[number]) {
-  // Lote V7a: `canonical` aponta para a ativação de verdade deste banco (feita logo depois de
-  // abrir o banco); o leitor V2 e a guarda da 0308 recusam a operação simulada de antes.
+  // Lote V7a: `canonical` pela ativação de verdade deste banco (o leitor V2 e a guarda da 0308
+  // recusam uma operação simulada); os sujeitos semeados ficam no livro do selo, como pulados.
   if (mode === 'canonical') {
-    await simulateCanonicalCreationSource(database.connection)
+    await enterCanonicalCreationSource(database.connection)
     return
   }
   const q = database.connection.sql,
@@ -271,7 +271,6 @@ describe.skipIf(!accessRightsDatabaseUrl)(
   () => {
     test('legacy: o apagamento de um sujeito apaga como antes, sem intenção da purga', async () => {
       const database = await openAccessRightsDatabase()
-      await prepareCreationSourceActivation(database.connection)
       try {
         const account = randomUUID(),
           profile = randomUUID(),
@@ -307,7 +306,6 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     for (const mode of MODES)
       test(`${mode}: o apagamento de um sujeito apaga o V1 e o canônico dele; outro dono, sem intenção, INSERT, UPDATE e TRUNCATE seguem recusados`, async () => {
         const database = await openAccessRightsDatabase()
-        await prepareCreationSourceActivation(database.connection)
         try {
           const q = database.connection.sql,
             db = database.connection.db,
@@ -404,7 +402,6 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     for (const mode of MODES)
       test(`${mode}: a purga da conta apaga o V1 da conta e o canônico de cada sujeito e agenda os prefixos`, async () => {
         const database = await openAccessRightsDatabase()
-        await prepareCreationSourceActivation(database.connection)
         try {
           const q = database.connection.sql,
             account = randomUUID(),
@@ -515,7 +512,6 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     for (const mode of ['legacy', ...MODES] as const)
       test(`${mode}: a remoção adulta (política v6) apaga as criações do adulto nos dois armazenamentos; a criança fica`, async () => {
         const database = await openAccessRightsDatabase()
-        await prepareCreationSourceActivation(database.connection)
         try {
           const db = database.connection.db,
             account = randomUUID(),
@@ -555,7 +551,6 @@ describe.skipIf(!accessRightsDatabaseUrl)(
 
     test('os crons de retirada arrendam no legacy e param quietos fora dele, com um aviso por passada', async () => {
       const database = await openAccessRightsDatabase()
-      await prepareCreationSourceActivation(database.connection)
       try {
         const q = database.connection.sql,
           db = database.connection.db,
@@ -612,7 +607,12 @@ describe.skipIf(!accessRightsDatabaseUrl)(
             attempts: 0,
             locked_at: null,
           })
-          await q`update members.creation_source_controls set mode='legacy',version=0,operation_id=null where id='creations'`
+          // De volta ao legado: de canonical, pela desativação, o abort e a volta (a 0308 recusa sair
+          // de canonical sem a desativação); da pausa simulada, como antes.
+          if (mode === 'canonical')
+            expect(await leaveCanonicalCreationSource(database.connection)).toBe('left')
+          else
+            await q`update members.creation_source_controls set mode='legacy',version=0,operation_id=null where id='creations'`
         }
         expect(warnings).toHaveLength(2)
       } finally {
@@ -622,7 +622,6 @@ describe.skipIf(!accessRightsDatabaseUrl)(
 
     test('o gatilho por linha nas seis tabelas, antes das cercas; a 0219 com o bloco novo', async () => {
       const database = await openAccessRightsDatabase()
-      await prepareCreationSourceActivation(database.connection)
       try {
         // BEFORE (2) + ROW (1) + DELETE (8): a ordem dos gatilhos do mesmo tipo é a do nome.
         const rows = await database.connection.sql<{ table: string; name: string; fn: string }[]>`

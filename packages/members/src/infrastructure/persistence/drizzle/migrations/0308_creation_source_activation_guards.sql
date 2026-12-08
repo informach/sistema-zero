@@ -142,6 +142,23 @@ CREATE TRIGGER creation_source_deactivations_append_only BEFORE UPDATE OR DELETE
 CREATE TRIGGER creation_subject_binding_renewals_no_update BEFORE UPDATE OR TRUNCATE ON members.creation_subject_binding_renewals
   FOR EACH STATEMENT EXECUTE FUNCTION members.guard_creation_activation_ledger_statement();
 --> statement-breakpoint
+-- Só a cascata do vínculo apaga a renovação: com o vínculo ainda lá, o DELETE direto recusa.
+CREATE FUNCTION members.guard_creation_binding_renewal_delete() RETURNS trigger
+LANGUAGE plpgsql VOLATILE SET search_path=pg_catalog AS $$
+BEGIN
+  IF TG_RELID<>'members.creation_subject_binding_renewals'::regclass THEN
+    RAISE EXCEPTION 'Creation activation ledger relation is not registered' USING ERRCODE='23514';
+  END IF;
+  IF EXISTS(SELECT 1 FROM members.creation_subject_bindings b
+      WHERE (b.user_id,b.physical_audience,b.scope,b.tool,b.scope_ref)=(OLD.user_id,OLD.physical_audience,OLD.scope,OLD.tool,OLD.scope_ref)) THEN
+    RAISE EXCEPTION 'Creation binding renewal leaves only with its binding' USING ERRCODE='23514';
+  END IF;
+  RETURN OLD;
+END $$;
+--> statement-breakpoint
+CREATE TRIGGER creation_subject_binding_renewals_delete BEFORE DELETE ON members.creation_subject_binding_renewals
+  FOR EACH ROW EXECUTE FUNCTION members.guard_creation_binding_renewal_delete();
+--> statement-breakpoint
 -- A operação canonical/2 só existe com a ativação inteira na mesma transação.
 CREATE FUNCTION members.guard_creation_source_activation() RETURNS trigger
 LANGUAGE plpgsql VOLATILE SET search_path=pg_catalog AS $$
@@ -169,17 +186,27 @@ END $$;
 CREATE CONSTRAINT TRIGGER creation_source_operations_activation AFTER INSERT ON members.creation_source_operations
   DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION members.guard_creation_source_activation();
 --> statement-breakpoint
--- A linha de controle só fica em canonical apontando para uma ativação com o corte activated.
+-- A linha de controle só fica em canonical apontando para uma ativação com o corte activated, e o
+-- recibo da ativação é a transição mais recente do corte. Sair de canonical (para qualquer outro
+-- estado) só com a desativação dessa ativação na mesma transação.
 CREATE FUNCTION members.guard_creation_source_canonical_control() RETURNS trigger
 LANGUAGE plpgsql VOLATILE SET search_path=pg_catalog AS $$
 BEGIN
   IF TG_RELID<>'members.creation_source_controls'::regclass THEN
     RAISE EXCEPTION 'Creation activation ledger relation is not registered' USING ERRCODE='23514';
   END IF;
+  IF TG_OP='UPDATE' AND OLD.mode='canonical'
+    AND (NEW.mode,NEW.version,NEW.operation_id) IS DISTINCT FROM (OLD.mode,OLD.version,OLD.operation_id)
+    AND NOT EXISTS(SELECT 1 FROM members.creation_source_deactivations d
+      WHERE d.activation_operation_id=OLD.operation_id
+        AND d.xmin::text::bigint=mod(pg_current_xact_id()::text::numeric,4294967296)::bigint) THEN
+    RAISE EXCEPTION 'Creation source leaves canonical only with its deactivation in the same transaction' USING ERRCODE='23514';
+  END IF;
   IF NEW.mode<>'canonical' THEN RETURN NULL; END IF;
   IF NOT EXISTS(SELECT 1 FROM members.creation_source_operations s
       JOIN members.creation_source_cut_operations o ON o.id=s.id AND o.kind='activate'
       JOIN members.creation_source_cuts k ON k.id=o.cut_id AND k.state='activated'
+        AND k.revision=o.result_revision
       WHERE s.id=NEW.operation_id AND s.mode='canonical' AND s.version=2
         AND k.freeze_operation_id::text=(s.record#>>'{before,operationId}')) THEN
     RAISE EXCEPTION 'Creation source control needs an activation with its cut activated' USING ERRCODE='23514';

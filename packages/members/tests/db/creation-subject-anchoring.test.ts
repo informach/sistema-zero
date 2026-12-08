@@ -43,10 +43,7 @@ import {
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleUserDataPurgeRepository } from '../../src/infrastructure/persistence/drizzle/user-data-purge.repository'
 import { creationAnchoringAuthFake } from '../support/creation-anchoring-auth-fake'
-import {
-  prepareCreationSourceActivation,
-  simulateCanonicalCreationSource,
-} from '../support/creation-source-mode-fixture'
+import { enterCanonicalCreationSource } from '../support/creation-source-mode-fixture'
 import { currentOwnedLessonFixture } from '../support/current-owned-lesson-fixture'
 import { learnerMaterializationV2Fixture } from '../support/learner-materialization-v2-fixture'
 import { currentLearningActorFixture } from '../support/learning-creation-context-fixture'
@@ -92,8 +89,6 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       journey: Awaited<ReturnType<typeof publishKidsSeedForTest>>
     beforeAll(async () => {
       database = await openAccessRightsDatabase()
-      // Lote V7a: a ativação de verdade (o leitor V2) antes da semente V1.
-      await prepareCreationSourceActivation(database.connection)
       journey = await publishKidsSeedForTest(database.connection.db)
     }, 60000)
     afterAll(async () => {
@@ -972,59 +967,69 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect(latencies.length).toBeGreaterThan(0)
     }, 120000)
 
-    test('fonte virada (simulada no banco descartável): a prévia e a transação recusam', async () => {
-      const auth = creationAnchoringAuthFake({ clock })
-      const parent = randomUUID(),
-        kid = randomUUID()
-      await v1(kid, parent)
-      auth.add({ kind: 'profile', id: kid, creator: parent, createdAt: birth })
-      const subject = { kind: 'learner_profile' as const, profileId: kid }
-      const selection = { operationId: randomUUID(), subject, domains: ['creations' as const] }
-      const request = { actor, ids: [kid] }
-      const capture = async () =>
-        JourneyHistoryReviewContext.captureFromChunk({
-          inspection: await auth.identities.inspect(request),
-          lifecycle: await auth.lifecycle.read({
-            purpose: 'learning_event_delivery_lifecycle',
-            operationId: selection.operationId,
-            subjects: [subject],
-          }),
-          request,
-          selection,
-          clock,
-          policy: { archivedProfiles: 'convert' },
-        })
-      const repository = new DrizzleJourneyHistoryReviewRepository(db(), clock)
-      const expected = await repository.preview(await capture(), selection)
-      // A fonte virada (lote V7a: a ativação de verdade deste banco, feita no beforeAll). Fica por
-      // último neste arquivo.
-      await simulateCanonicalCreationSource(database.connection)
-      expect(
-        await failure(
-          service(auth).preview(actor, { operation: randomUUID(), environment: 'local' }),
-        ),
-      ).toBeInstanceOf(CreationAnchoringSourceClosedError)
-      // O tipo do porto: a revisão entrega a transação opaca, como no serviço.
-      const store: CreationSubjectAnchoringStore = new DrizzleCreationSubjectAnchoringStore(db())
-      const refused = await failure(
-        repository.apply(
-          await capture(),
-          JourneyReviewApplySchema.parse({
-            ...selection,
-            confirmPreservedHistory: true,
-            expectedSnapshots: expected.expectedSnapshots,
-          }),
-          {
-            learnerProfile: 'lock_if_present',
-            lockTimeoutMs: 300,
-            beforeTableLock: (tx, before) => store.assertSourceOn(tx, before),
-          },
-        ),
-      )
-      expect(refused).toBeInstanceOf(CreationAnchoringSourceClosedError)
-      expect((refused as CreationAnchoringSourceClosedError).refusal).toBe('source_canonical')
-      expect(await count('creation_subject_generations', 'subject_id', kid)).toBe(0)
-      expect(await count('subject_domain_review_receipts', 'subject_id', kid)).toBe(0)
-    }, 60000)
+    test('fonte virada (a ativação de verdade num banco próprio): a prévia e a transação recusam', async () => {
+      // Lote V7a (revisão): as provas de cima deixam V1 de sujeitos ancorados sem importação (o
+      // selo recusaria a virada), então esta prova roda num banco próprio, por último.
+      const shared = { database, journey }
+      database = await openAccessRightsDatabase()
+      journey = await publishKidsSeedForTest(database.connection.db)
+      try {
+        const auth = creationAnchoringAuthFake({ clock })
+        const parent = randomUUID(),
+          kid = randomUUID()
+        await v1(kid, parent)
+        auth.add({ kind: 'profile', id: kid, creator: parent, createdAt: birth })
+        const subject = { kind: 'learner_profile' as const, profileId: kid }
+        const selection = { operationId: randomUUID(), subject, domains: ['creations' as const] }
+        const request = { actor, ids: [kid] }
+        const capture = async () =>
+          JourneyHistoryReviewContext.captureFromChunk({
+            inspection: await auth.identities.inspect(request),
+            lifecycle: await auth.lifecycle.read({
+              purpose: 'learning_event_delivery_lifecycle',
+              operationId: selection.operationId,
+              subjects: [subject],
+            }),
+            request,
+            selection,
+            clock,
+            policy: { archivedProfiles: 'convert' },
+          })
+        const repository = new DrizzleJourneyHistoryReviewRepository(db(), clock)
+        const expected = await repository.preview(await capture(), selection)
+        // A fonte virada: o V1 do perfil sem âncora fica no livro do selo (pulado), aceito.
+        await enterCanonicalCreationSource(database.connection)
+        expect(
+          await failure(
+            service(auth).preview(actor, { operation: randomUUID(), environment: 'local' }),
+          ),
+        ).toBeInstanceOf(CreationAnchoringSourceClosedError)
+        // O tipo do porto: a revisão entrega a transação opaca, como no serviço.
+        const store: CreationSubjectAnchoringStore = new DrizzleCreationSubjectAnchoringStore(db())
+        const refused = await failure(
+          repository.apply(
+            await capture(),
+            JourneyReviewApplySchema.parse({
+              ...selection,
+              confirmPreservedHistory: true,
+              expectedSnapshots: expected.expectedSnapshots,
+            }),
+            {
+              learnerProfile: 'lock_if_present',
+              lockTimeoutMs: 300,
+              beforeTableLock: (tx, before) => store.assertSourceOn(tx, before),
+            },
+          ),
+        )
+        expect(refused).toBeInstanceOf(CreationAnchoringSourceClosedError)
+        expect((refused as CreationAnchoringSourceClosedError).refusal).toBe('source_canonical')
+        expect(await count('creation_subject_generations', 'subject_id', kid)).toBe(0)
+        expect(await count('subject_domain_review_receipts', 'subject_id', kid)).toBe(0)
+      } finally {
+        const own = database
+        ;({ database, journey } = shared)
+        await own.close()
+      }
+    }, 120000)
   },
 )

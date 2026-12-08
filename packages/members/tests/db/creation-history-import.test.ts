@@ -64,11 +64,7 @@ import {
   seedV1Floor,
   seedV1StudioHead,
 } from '../support/creation-history-import-fixture'
-import {
-  prepareCreationSourceActivation,
-  simulateCanonicalCreationSource,
-  withCreationSourceMode,
-} from '../support/creation-source-mode-fixture'
+import { enterCanonicalCreationSource } from '../support/creation-source-mode-fixture'
 import { insertCreationSubjectGenerationFixture } from '../support/creation-subject-generation-fixture'
 import { lessonCreationProtocolFixture } from '../support/lesson-creation-protocol-fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
@@ -96,8 +92,6 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     beforeEach(async () => {
       database = await openAccessRightsDatabase()
       opened.push(database)
-      // Lote V7a: a ativação de verdade (o leitor V2) antes da semente V1 e do freeze do teste.
-      await prepareCreationSourceActivation(database.connection)
       await publishKidsSeedForTest(database.connection.db)
     }, 60000)
     afterAll(async () => {
@@ -1245,8 +1239,9 @@ ${formatCreationCutStepSummary(forced, 'r.json')}`)
 
       // Linhas NATIVAS gravadas na pausa seguem vivas: a retirada pega. A casa ao vivo segue a régua
       // da V5: fora de `canonical`, só a linha canônica do perfil da escola aparece; a da família (que
-      // o gravador nativo só grava em `canonical`, o Bloqueio A) aparece com a fonte virada
-      // (simulada aqui, voltando depois à pausa do corte).
+      // o gravador nativo só grava em `canonical`, o Bloqueio A) fica na linha canônica, para quando a
+      // fonte virar. (Lote V7a, revisão: virar exige o selo e a ativação deste corte, e a prova segue
+      // com a volta; a leitura em canonical é da bateria da ativação.)
       const native = {
         kind: 'learner_profile' as const,
         profileId: ids.nativeKid,
@@ -1302,9 +1297,11 @@ ${formatCreationCutStepSummary(forced, 'r.json')}`)
           attempts: 0,
         })
       expect(await home.current(ids.nativeKid, 'n-jogo')).toBeNull()
-      await withCreationSourceMode(database.connection, 'canonical', async () => {
-        expect((await home.current(ids.nativeKid, 'n-jogo'))?.storageRef).toBe(nativeRef)
-      })
+      expect(
+        (await rows('learning_creations', 'subject_id', ids.nativeKid)).map(
+          (entry) => (entry.row as { storage_ref?: string }).storage_ref,
+        ),
+      ).toEqual([nativeRef])
       const later = clock()
       const job = await retirement.claim(later, new Date(later.getTime() - 600_000))
       expect(job?.subject).toEqual(native)
@@ -1411,9 +1408,9 @@ ${formatCreationCutStepSummary(forced, 'r.json')}`)
         ticket: null,
       })
 
-      // A fonte virada (lote V7a: a ativação de verdade deste banco, feita no beforeEach). O teste
-      // roda as mesmas funções SQL que o caminho canônico da aula chama dentro da transação dele.
-      await simulateCanonicalCreationSource(database.connection)
+      // A fonte virada (lote V7a: o selo e a ativação de verdade deste corte). O teste roda as
+      // mesmas funções SQL que o caminho canônico da aula chama dentro da transação dele.
+      await enterCanonicalCreationSource(database.connection)
 
       // Trocar: a revisão 2 reaproveita a parte importada (sem subir de novo) e retira o principal.
       const reserving = lessonCreationProtocolFixture('lesson-studio', 'reserve', {

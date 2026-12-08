@@ -51,10 +51,7 @@ import {
   createSchoolLessonCreations,
   createSchoolOriginLessonCreations,
 } from '../../src/school-lesson-creations.composition'
-import {
-  prepareCreationSourceActivation,
-  withCreationSourceMode,
-} from '../support/creation-source-mode-fixture'
+import { withCreationSourceMode } from '../support/creation-source-mode-fixture'
 import {
   currentLearningActorFixture,
   institutionalLearningActorFixture,
@@ -85,8 +82,6 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       blockId = randomUUID()
     beforeAll(async () => {
       database = await openAccessRightsDatabase(accessRightsDatabaseUrl)
-      // Lote V7a: a ativação de verdade (o leitor V2) antes da semente.
-      await prepareCreationSourceActivation(database.connection)
       const db = database.connection.db,
         at = new Date('2026-12-05T10:00:00Z')
       await publishKidsSeedForTest(db)

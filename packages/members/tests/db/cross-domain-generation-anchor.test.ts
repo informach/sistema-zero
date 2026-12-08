@@ -32,10 +32,7 @@ import {
   gamificationProfiles,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { creationAnchoringAuthFake } from '../support/creation-anchoring-auth-fake'
-import {
-  prepareCreationSourceActivation,
-  withCreationSourceMode,
-} from '../support/creation-source-mode-fixture'
+import { withCreationSourceMode } from '../support/creation-source-mode-fixture'
 import { learnerMaterializationV2Fixture } from '../support/learner-materialization-v2-fixture'
 import { currentLearningActorFixture } from '../support/learning-creation-context-fixture'
 import { numberedAcceptanceFixture } from '../support/numbered-creation-intent-fixture'
@@ -58,8 +55,6 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       journey: Awaited<ReturnType<typeof publishKidsSeedForTest>>
     beforeAll(async () => {
       database = await openAccessRightsDatabase()
-      // Lote V7a: a ativação de verdade (o leitor V2) antes da semente V1.
-      await prepareCreationSourceActivation(database.connection)
       journey = await publishKidsSeedForTest(database.connection.db)
     }, 60000)
     afterAll(async () => {
@@ -204,128 +199,6 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect({ gamification: gamificationResult, persona: personaResult }).toEqual({
         gamification: { refused: true },
         persona: { refused: true },
-      })
-    })
-    test('sujeitos limpos ganham somente sua própria âncora; perfil/adulto UUID igual não compartilham XP ou carteira', async () => {
-      // Virada, lote V5: o gravador canônico da família e do adulto só grava com a fonte virada; a
-      // fonte volta ao `legacy` no fim, mesmo se a prova falhar.
-      await withCreationSourceMode(database.connection, 'canonical', async () => {
-        const db = database.connection.db,
-          id = randomUUID(),
-          creator = randomUUID(),
-          authorizer = randomUUID(),
-          familyId = randomUUID()
-        expect(
-          await journey.initializeLearnerV2(
-            learnerMaterializationV2Fixture({
-              creatorAccountSnapshotId: creator,
-              learner: {
-                profileId: id,
-                admission: 'pending',
-                custody: { kind: 'family_account', familyId },
-              },
-              authProfileCreatedAtUTC6: newAuthBirth,
-              creation: {
-                requestId: randomUUID(),
-                requestHash: 'a'.repeat(64),
-                authorityRef: randomUUID(),
-                createdAtUTC6: newAuthBirth,
-              },
-            }),
-          ),
-        ).not.toBeNull()
-        const childContext = () =>
-          LearningCreationContext.capture(
-            currentLearningActorFixture({
-              kind: 'learner_profile',
-              profileId: id,
-              creatorAccountSnapshotId: creator,
-              authorizerAccountId: authorizer,
-              familyId,
-              financialOriginAccountId: null,
-              clock,
-              authCreatedAtUTC6: newAuthBirth,
-            }),
-            clock,
-          )
-        await new DrizzleGamificationRepository(db, clock).awardForSubject(childContext().storage, {
-          userId: id,
-          accountId: creator,
-          audience: 'kids',
-          events: [{ sourceType: 'lesson_complete', sourceId: randomUUID(), amount: 10 }],
-          now: clock(),
-          today: '2027-04-01',
-          privileged: false,
-        })
-        // Equipe regular própria é permitida no editor por decisão vigente; não usa claim como papel.
-        const actor: LearningDeliveryActor = {
-            kind: 'adult_account',
-            accountId: id,
-            sessionId: randomUUID(),
-            sessionExpiresAt: new Date(base + 3600000).toISOString(),
-          },
-          source = () =>
-            currentLearningActorFixture({
-              kind: 'adult_account',
-              accountId: id,
-              role: 'admin',
-              deliveryActor: actor,
-              clock,
-              authCreatedAtUTC6: newAuthBirth,
-            }),
-          reader = new DrizzleFreeToolAccessReader(db, clock),
-          access = new FreeToolAccessService({
-            actors: {
-              resolve: async (input) => {
-                if (canonicalJson(input) !== canonicalJson(actor))
-                  throw new Error('Ator de fixture divergente.')
-                return source()
-              },
-            },
-            reader,
-            subjects: reader,
-            shadow: { observeTools() {} },
-            clock,
-          }),
-          free = new NativeFreeCreationsService({
-            access,
-            creations: new DrizzleCanonicalLearningCreationsRepository(db, clock),
-          })
-        const reserve = await free.reserve(actor, {
-          tool: 'molda',
-          catalogAudience: 'kids',
-          itemId: randomUUID(),
-          name: 'Nova obra adulta',
-          kind: 'model',
-          itemUpdatedAt: clock(),
-          bytes: 20,
-          formatVersion: 1,
-          baseRevision: 0,
-          parts: [],
-          numberedIntent: numberedAcceptanceFixture(),
-        })
-        expect(reserve.result.storageKey).toContain('subject-creations/v1/adult_account/')
-        const anchors = await db
-          .select()
-          .from(creationSubjectGenerations)
-          .where(eq(creationSubjectGenerations.subjectId, id))
-        expect(anchors.map((row) => row.subjectKind).sort()).toEqual([
-          'adult_account',
-          'learner_profile',
-        ])
-        const gamification = new DrizzleNativeOwnGamificationRepository(db, clock, {
-          observeTools() {},
-          observeRecordedCourse() {},
-        })
-        expect(
-          await gamification.me(LearningCreationContext.capture(source(), clock)),
-        ).toMatchObject({ xp: 0, coins: { balance: 0 } })
-        expect(await gamification.me(childContext())).toMatchObject({ xp: 10 })
-        expect(
-          await new DrizzleNativeOwnPersonaRepository(db, clock).avatar(
-            LearningCreationContext.capture(source(), clock),
-          ),
-        ).toMatchObject({ balance: 0 })
       })
     })
     test('V2 recusa ledger de moedas órfão sem222; não cria registry/âncora nem apaga evidência', async () => {
@@ -478,5 +351,141 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         ),
       ).toBeInstanceOf(LearningSubjectClassificationRequiredError)
     })
+    test('sujeitos limpos ganham somente sua própria âncora; perfil/adulto UUID igual não compartilham XP ou carteira', async () => {
+      // Virada, lotes V5 e V7a: o gravador canônico da família e do adulto só grava com a fonte
+      // virada (a ativação de verdade). As provas de cima deixam V1 de sujeito revisado sem
+      // importação (o selo recusaria), e depois da escrita nativa a fonte não volta ao `legacy` (só
+      // para frente): esta prova roda num banco próprio, por último.
+      const shared = { database, journey }
+      database = await openAccessRightsDatabase()
+      journey = await publishKidsSeedForTest(database.connection.db)
+      try {
+        await withCreationSourceMode(database.connection, 'canonical', async () => {
+          const db = database.connection.db,
+            id = randomUUID(),
+            creator = randomUUID(),
+            authorizer = randomUUID(),
+            familyId = randomUUID()
+          expect(
+            await journey.initializeLearnerV2(
+              learnerMaterializationV2Fixture({
+                creatorAccountSnapshotId: creator,
+                learner: {
+                  profileId: id,
+                  admission: 'pending',
+                  custody: { kind: 'family_account', familyId },
+                },
+                authProfileCreatedAtUTC6: newAuthBirth,
+                creation: {
+                  requestId: randomUUID(),
+                  requestHash: 'a'.repeat(64),
+                  authorityRef: randomUUID(),
+                  createdAtUTC6: newAuthBirth,
+                },
+              }),
+            ),
+          ).not.toBeNull()
+          const childContext = () =>
+            LearningCreationContext.capture(
+              currentLearningActorFixture({
+                kind: 'learner_profile',
+                profileId: id,
+                creatorAccountSnapshotId: creator,
+                authorizerAccountId: authorizer,
+                familyId,
+                financialOriginAccountId: null,
+                clock,
+                authCreatedAtUTC6: newAuthBirth,
+              }),
+              clock,
+            )
+          await new DrizzleGamificationRepository(db, clock).awardForSubject(
+            childContext().storage,
+            {
+              userId: id,
+              accountId: creator,
+              audience: 'kids',
+              events: [{ sourceType: 'lesson_complete', sourceId: randomUUID(), amount: 10 }],
+              now: clock(),
+              today: '2027-04-01',
+              privileged: false,
+            },
+          )
+          // Equipe regular própria é permitida no editor por decisão vigente; não usa claim como papel.
+          const actor: LearningDeliveryActor = {
+              kind: 'adult_account',
+              accountId: id,
+              sessionId: randomUUID(),
+              sessionExpiresAt: new Date(base + 3600000).toISOString(),
+            },
+            source = () =>
+              currentLearningActorFixture({
+                kind: 'adult_account',
+                accountId: id,
+                role: 'admin',
+                deliveryActor: actor,
+                clock,
+                authCreatedAtUTC6: newAuthBirth,
+              }),
+            reader = new DrizzleFreeToolAccessReader(db, clock),
+            access = new FreeToolAccessService({
+              actors: {
+                resolve: async (input) => {
+                  if (canonicalJson(input) !== canonicalJson(actor))
+                    throw new Error('Ator de fixture divergente.')
+                  return source()
+                },
+              },
+              reader,
+              subjects: reader,
+              shadow: { observeTools() {} },
+              clock,
+            }),
+            free = new NativeFreeCreationsService({
+              access,
+              creations: new DrizzleCanonicalLearningCreationsRepository(db, clock),
+            })
+          const reserve = await free.reserve(actor, {
+            tool: 'molda',
+            catalogAudience: 'kids',
+            itemId: randomUUID(),
+            name: 'Nova obra adulta',
+            kind: 'model',
+            itemUpdatedAt: clock(),
+            bytes: 20,
+            formatVersion: 1,
+            baseRevision: 0,
+            parts: [],
+            numberedIntent: numberedAcceptanceFixture(),
+          })
+          expect(reserve.result.storageKey).toContain('subject-creations/v1/adult_account/')
+          const anchors = await db
+            .select()
+            .from(creationSubjectGenerations)
+            .where(eq(creationSubjectGenerations.subjectId, id))
+          expect(anchors.map((row) => row.subjectKind).sort()).toEqual([
+            'adult_account',
+            'learner_profile',
+          ])
+          const gamification = new DrizzleNativeOwnGamificationRepository(db, clock, {
+            observeTools() {},
+            observeRecordedCourse() {},
+          })
+          expect(
+            await gamification.me(LearningCreationContext.capture(source(), clock)),
+          ).toMatchObject({ xp: 0, coins: { balance: 0 } })
+          expect(await gamification.me(childContext())).toMatchObject({ xp: 10 })
+          expect(
+            await new DrizzleNativeOwnPersonaRepository(db, clock).avatar(
+              LearningCreationContext.capture(source(), clock),
+            ),
+          ).toMatchObject({ balance: 0 })
+        })
+      } finally {
+        const own = database
+        ;({ database, journey } = shared)
+        await own.close()
+      }
+    }, 120000)
   },
 )
