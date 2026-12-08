@@ -574,3 +574,25 @@ fast-forward, sem push.
   Visionário a escola escolhe por turma (padrão `em_aula`). Muda o 4º e o 5º ano. Inclui os textos
   ("desligado até o 5º ano") das licenças e das telas do Escola, do Kids e do Família, e os testes.
 
+
+### Faixa da turma e faixa da idade (decisões de 07/12)
+- A turma escolhe a faixa até **uma acima** da sugerida pelo ano escolar
+  (`allowedSchoolClassAgeBands`; acima disso, `SCHOOL_CLASS_AGE_BAND_TOO_HIGH`). O que a turma liberou
+  não fica retido depois que ela termina.
+- Em casa, a IA (Zappy antigo e Pensa: `AGE_GATED_CAPABILITIES`) e o padrão da chave do ranking
+  (`rankingDefault` no `/me`) seguem a faixa da **idade**, guardada no retrato (`age_band`, members
+  0304). O legado adulto fica fora dessa régua. Consequência: as crianças de 5 a 8 anos perdem o
+  Zappy antigo mesmo que já o tivessem ganhado.
+
+### Fechamento (07/12)
+- Na staging local até `ad0d0dd863`: lotes T, G, U, FA, FE, FK, FC1, FC2, faixa da idade, trava
+  das falas, C7b, revisão de segurança final e as correções que a bateria completa da Escola
+  apontou (rota da ficha em `/members/admin/learner-scorecards/:profileId`, testes de banco que
+  montam as tabelas de outras migrations, os 10 troféus, a frase do Explorador).
+- Pendentes, fora do código desta frente:
+  - `.railway/README.md` ainda descreve o bootstrap da Jornada Kids (ver o FC2);
+  - arte dos 2 troféus novos no R2, só com o OK da Helena;
+  - vídeos, narração e materiais dos 7 cursos da Faísca, com a equipe;
+  - teste no tablet e com crianças da Faísca antes de promover a Cena Viva;
+  - na promoção seguinte à produção: o DROP de `editorial_track_courses` com a trava e as sobras
+    das Maestrias (ver "Integração na staging").
