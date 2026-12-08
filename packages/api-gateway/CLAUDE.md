@@ -8,6 +8,10 @@ JWT de conta ativa: `auth-profile-merge-candidates`, `-start`, `-read`, `-consen
 `profileMergeInstitutionsRoutes` (`auth-internal-profile-merge-purpose`, só o HMAC do
 `institutions`) dentro das rotas do serviço das escolas, na lista do consumidor
 (`PROFILE_MERGE_CONSUMER_ROUTE_IDS`). O Kids não alcança nenhuma (o `kidsMayAccess` sem mudança).
+O começo e o consentimento têm 30 s; o resgate do bilhete (`auth-school-tickets-redeem`) também
+passou a 30 s (revisão do lote M), porque o resgate com trabalho da escola começa a junção e o Auth
+espera a prévia dos três pares por até 8 s antes de responder com `previewing`; a conferência fica
+no padrão de 15 s.
 Prova: `tests/unit/profile-merge-config.test.ts` e a lista do consumidor em `institutions-config`.
 
 ## Borda WSS do Multiplayer (lote 6.3, MP-20, 08/12/2026)
