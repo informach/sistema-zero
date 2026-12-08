@@ -754,13 +754,27 @@ export class CreationSourceCutService {
    */
   async activate(
     actor: CreationHistoryActor,
-    input: { run: string; cutId: string; apply: boolean; expected?: CreationActivationExpected },
+    input: {
+      run: string
+      cutId: string
+      apply: boolean
+      expected?: CreationActivationExpected
+      /**
+       * A raiz da lista de sujeitos pulados ativos com histórico, aceita expressamente pelo
+       * operador (a da prévia). Só na staging; em produção cada um é resolvido antes.
+       */
+      acceptedSkipsRoot?: string
+    },
   ) {
     const preview = await this.withAuthority(actor, [actor.userId], (authority) =>
       this.deps.activation.preview(authority, input.cutId),
     )
     if (!input.apply) return { preview, state: null }
-    const command = { ...preview.command, ...(input.expected ?? {}) }
+    const command = {
+      ...preview.command,
+      ...(input.expected ?? {}),
+      ...(input.acceptedSkipsRoot ? { acceptedSkipsRoot: input.acceptedSkipsRoot } : {}),
+    }
     const result = await this.withAuthority(actor, [actor.userId], (authority) =>
       this.deps.activation.activate(authority, {
         purpose: 'creation_source_cut_v1',

@@ -80,6 +80,8 @@ export async function runCreationCutStep(
     phase: 'preview' | 'apply'
     /** Só `unfreeze`: apaga também as linhas mudadas da prévia (o hash delas). */
     force?: boolean
+    /** Só `activate` (lote V7a): aceita a lista de sujeitos pulados ativos da prévia. */
+    acceptSkips?: boolean
     operation: string
     environment: 'staging' | 'local'
     actor: Actor
@@ -254,11 +256,23 @@ export async function runCreationCutStep(
           )
         expected = seen.data.command
       }
+      let acceptedSkipsRoot: string | undefined
+      if (apply && input.acceptSkips) {
+        const seen = z
+          .object({ activeSkipped: z.object({ root: z.string().regex(/^[0-9a-f]{64}$/) }) })
+          .safeParse(input.preview?.report)
+        if (!seen.success)
+          throw new CreationCutStepRefusedError(
+            'A prévia não tem a lista dos sujeitos pulados. Faça a prévia de novo. Nada foi feito.',
+          )
+        acceptedSkipsRoot = seen.data.activeSkipped.root
+      }
       const result = await deps.service.activate(input.actor, {
         run,
         cutId,
         apply,
         ...(expected ? { expected } : {}),
+        ...(acceptedSkipsRoot ? { acceptedSkipsRoot } : {}),
       })
       const preview = result.preview
       report = {
@@ -271,12 +285,17 @@ export async function runCreationCutStep(
         rows: preview.rows,
         nativeRows: preview.native.rows,
         skipped: preview.cut.skipped?.items ?? 0,
+        // Os sujeitos pulados ativos com histórico, por motivo (a lista com ids só no arquivo).
+        activeSkippedSubjects: preview.activeSkipped.subjects,
+        activeSkippedReasons: { ...preview.activeSkipped.reasons },
+        activeSkippedAccepted: acceptedSkipsRoot ? 1 : 0,
         drainPending: preview.blockers.drain_pending ?? 0,
         blockers: { ...preview.blockers },
         activated: result.state === 'recorded' ? 1 : 0,
         replayed: result.state === 'replayed' ? 1 : 0,
         drainReadyAt: preview.drainReadyAt,
         command: preview.command,
+        activeSkipped: preview.activeSkipped,
       }
       break
     }

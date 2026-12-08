@@ -256,16 +256,43 @@ describe.skipIf(!accessRightsDatabaseUrl)(
 
       // A drenagem: antes de 20 min desde o freeze, a ativação recusa e nada muda.
       const early2 = await s.cut.activate(actor, { run, cutId, apply: false })
-      expect(early2.preview.blockers).toEqual({ drain_pending: 1 })
+      expect(early2.preview.blockers).toEqual({ drain_pending: 1, active_skipped_subjects: 1 })
+      expect(early2.preview.activeSkipped).toMatchObject({
+        subjects: 1,
+        reasons: { not_anchored: 1 },
+        list: [{ subjectKind: 'learner_profile', subjectId: seeded.ids.loose }],
+      })
       expect(await failure(s.cut.activate(actor, { run, cutId, apply: true }))).toBeInstanceOf(
         CreationSourceActivationRefusedError,
       )
       expect(await control()).toEqual(frozen)
 
       shift = AFTER_DRAIN_MS
-      const activated = await s.cut.activate(actor, { run, cutId, apply: true })
+      // O perfil sem âncora tem histórico V1 e não está cercado: sem a aceitação expressa, recusa.
+      expect(await failure(s.cut.activate(actor, { run, cutId, apply: true }))).toBeInstanceOf(
+        CreationSourceActivationRefusedError,
+      )
+      // Uma raiz que não é a da prévia é conflito, nunca aceitação.
+      expect(
+        await failure(
+          s.cut.activate(actor, { run, cutId, apply: true, acceptedSkipsRoot: 'a'.repeat(64) }),
+        ),
+      ).not.toBeNull()
+      expect(await control()).toEqual(frozen)
+      const preview = await s.cut.activate(actor, { run, cutId, apply: false })
+      expect(preview.preview.blockers).toEqual({ active_skipped_subjects: 1 })
+      const activated = await s.cut.activate(actor, {
+        run,
+        cutId,
+        apply: true,
+        acceptedSkipsRoot: preview.preview.activeSkipped.root,
+      })
       expect(activated.state).toBe('recorded')
-      expect(activated.preview.blockers).toEqual({})
+      const [accepted] = await q()<{ subjects: number; root: string }[]>`
+        select (record#>>'{proof,acceptedSkips,subjects}')::int as subjects,
+          record#>>'{proof,acceptedSkips,root}' as root
+        from members.creation_source_operations where mode='canonical'`
+      expect(accepted).toEqual({ subjects: 1, root: preview.preview.activeSkipped.root })
       return { ...seeded, ...s, storage, run, cutId, frozen, v1Before }
     }
 
@@ -519,7 +546,13 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect(imported.failed).toEqual({})
       await s.cut.seal(actor, { run: second, cutId: secondCut, apply: true })
       shift = AFTER_DRAIN_MS
-      const activated = await s.cut.activate(actor, { run: second, cutId: secondCut, apply: true })
+      const previewed = await s.cut.activate(actor, { run: second, cutId: secondCut, apply: false })
+      const activated = await s.cut.activate(actor, {
+        run: second,
+        cutId: secondCut,
+        apply: true,
+        acceptedSkipsRoot: previewed.preview.activeSkipped.root,
+      })
       expect(activated.state).toBe('recorded')
       const [revision] = await q()<{ revision: number }[]>`
         select revision from members.learning_creations

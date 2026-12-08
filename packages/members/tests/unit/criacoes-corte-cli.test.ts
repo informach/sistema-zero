@@ -599,6 +599,7 @@ describe('criacoes-corte.ts lote V4: os passos do corte', () => {
         {
           command,
           force: false,
+          acceptSkips: false,
           step: 'preview',
           previewFile: 'p.json',
           operation,
@@ -679,6 +680,48 @@ describe('criacoes-corte.ts lote V4: os passos do corte', () => {
         ),
       ),
     ).toBe('--forcar só vale com --aplicar.')
+  })
+
+  test('lote V7a: aceitar os pulados só no activate --aplicar, com a palavra ACEITAR-PULADOS', () => {
+    const apply = (command: 'activate' | 'seal', extra: string[]) =>
+      stepArgs(command, [
+        '--aplicar',
+        'p.json',
+        '--resultado',
+        'r.json',
+        '--confirmar',
+        CRIACOES_CORTE_STEP_CONFIRMATIONS[command],
+        ...extra,
+      ])
+    expect(
+      parseCriacoesCorteArgs(
+        apply('activate', ['--aceitar-pulados', 'ACEITAR-PULADOS']),
+        qualifyEnv,
+      ),
+    ).toMatchObject({ command: 'activate', step: 'apply', acceptSkips: true })
+    expect(parseCriacoesCorteArgs(apply('activate', []), qualifyEnv)).toMatchObject({
+      acceptSkips: false,
+    })
+    expect(
+      usage(() =>
+        parseCriacoesCorteArgs(apply('activate', ['--aceitar-pulados', 'SIM']), qualifyEnv),
+      ),
+    ).toBe(
+      'Para aceitar os sujeitos pulados, confirme com --aceitar-pulados ACEITAR-PULADOS. Nada foi feito.',
+    )
+    expect(
+      usage(() =>
+        parseCriacoesCorteArgs(apply('seal', ['--aceitar-pulados', 'ACEITAR-PULADOS']), qualifyEnv),
+      ),
+    ).toBe('--aceitar-pulados só vale com activate. Nada foi feito.')
+    expect(
+      usage(() =>
+        parseCriacoesCorteArgs(
+          stepArgs('activate', ['--previa', 'p.json', '--aceitar-pulados', 'ACEITAR-PULADOS']),
+          qualifyEnv,
+        ),
+      ),
+    ).toBe('--aceitar-pulados só vale com --aplicar.')
   })
 
   test('recusas: sem passo, com resultado na prévia, sem sessão, fora do ambiente', () => {

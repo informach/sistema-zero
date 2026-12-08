@@ -67,7 +67,8 @@ export const CREATION_CUT_NOTICES = {
   erased_subjects: 'Sujeitos com apagamento registrado: a importação pula',
   same_uuid_profiles: 'Perfis com o mesmo UUID de uma conta adulta com criações V1',
   profiles_without_canonical_row: 'Perfis sem linha canônica (a importação exige os fatos do Auth)',
-  // Virada, lote V7a (portão b da V7b): resolver cada um (ancorar, juntar ou aceitar) antes.
+  // Virada, lote V7a (portão b da V7b): sem a origem creations, em conflito, com o mesmo UUID ou
+  // já nativo no canônico. Na staging, resolver ou aceitar; em produção, sempre resolver antes.
   active_skipped_with_history:
     'Sujeitos ativos com histórico V1 que a importação pula (o V1 some depois da ativação)',
 } as const

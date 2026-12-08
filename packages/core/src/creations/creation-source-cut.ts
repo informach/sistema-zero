@@ -185,6 +185,12 @@ export const CreationSourceActivateSchema = z.strictObject({
   objectsRoot: Sha256Schema,
   drainReceiptHash: Sha256Schema,
   retirementRoot: Sha256Schema,
+  /**
+   * Virada, lote V7a: os sujeitos pulados ativos, com histórico V1, que o operador aceitou
+   * expressamente (a raiz da lista da prévia). Sem ela, a ativação recusa enquanto houver algum.
+   * Só para a staging: em produção, cada um é resolvido antes.
+   */
+  acceptedSkipsRoot: Sha256Schema.optional(),
 })
 export type CreationSourceActivate = z.infer<typeof CreationSourceActivateSchema>
 /**

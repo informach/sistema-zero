@@ -91,6 +91,7 @@ export function activationRecordFixture(operationId: string = randomUUID()) {
       objects: { measured: 0, root: command.objectsRoot },
       retirementRoot: command.retirementRoot,
       skipped: sealed.skipped ?? null,
+      acceptedSkips: null,
       importedRows: 0,
       erasedDuringFreeze: 0,
       native: { rows: 0, hash: creationCutValueHash('native_rows', []) },

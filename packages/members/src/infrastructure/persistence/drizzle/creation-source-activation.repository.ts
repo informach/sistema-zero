@@ -25,6 +25,7 @@ import {
   CREATION_SOURCE_DRAIN_GRACE_MS,
   CreationCutConflictError,
   CreationCutOperationRecordSchema,
+  type CreationCutSkipReason,
   type CreationSourceActivationBlocker,
   type CreationSourceActivationPreview,
   type CreationSourceActivationRecord,
@@ -49,6 +50,7 @@ import {
   readNativeCreationRowsOn,
 } from './creation-history-import.repository'
 import { creationSourceDeactivations } from './creation-history-import.schema'
+import { CREATION_HISTORY_V1_TABLES } from './creation-history-import-conversion'
 import { subjectClosedSql } from './creation-history-import-skips'
 import { creationHistoryAllSummariesSql } from './creation-history-source-sql'
 import { lockCreationSource, readCreationSourceState } from './creation-source-control'
@@ -155,7 +157,16 @@ export class DrizzleCreationSourceActivationRepository
         )
           throw new CreationCutConflictError()
         const measured = await measureActivation(tx, current, cut, at)
-        const blockers = Object.entries(measured.blockers)
+        // Os sujeitos pulados ativos com histórico só passam com a raiz exata da prévia.
+        if (
+          command.acceptedSkipsRoot !== undefined &&
+          command.acceptedSkipsRoot !== measured.activeSkipped.root
+        )
+          throw new CreationCutConflictError()
+        const accepted = command.acceptedSkipsRoot === measured.activeSkipped.root
+        const blockers = Object.entries(measured.blockers).filter(
+          ([name]) => !(name === 'active_skipped_subjects' && accepted),
+        )
         if (blockers.length)
           throw new CreationSourceActivationRefusedError(
             `A ativação está bloqueada: ${blockers
@@ -192,6 +203,13 @@ export class DrizzleCreationSourceActivationRepository
             objects: { measured: measured.objects.measured, root: measured.objects.root },
             retirementRoot: measured.retirementRoot,
             skipped: cut.skipped ?? null,
+            acceptedSkips:
+              command.acceptedSkipsRoot === undefined
+                ? null
+                : {
+                    subjects: measured.activeSkipped.subjects,
+                    root: measured.activeSkipped.root,
+                  },
             importedRows: measured.rows.importedRows,
             erasedDuringFreeze: measured.rows.erased,
             native: measured.native,
@@ -478,6 +496,23 @@ async function measureActivation(
     guard: 'guard_legacy_creation_source',
   }
   const drainReadyAt = Date.parse(freeze.createdAt) + CREATION_SOURCE_DRAIN_GRACE_MS
+  // Um apagamento legítimo durante a pausa não trava a ativação: a chave do livro do selo e a do
+  // sujeito fechado (apagado ou cercado) ficam fora das contas de admissão, de commit e de objetos.
+  const skippedKey = (alias: string) =>
+    sql`exists(select 1 from ${skipLedger} s where s.cut_id=${cut.id}::uuid and s.key_hash=${sql.raw(alias)}.key_hash)`
+  const closedTarget = (alias: string) =>
+    subjectClosedSql(
+      sql.raw(`${alias}.target_kind`),
+      sql.raw(`${alias}.target_id`),
+      sql.raw(`${alias}.target_creator_account_snapshot_id`),
+    )
+  const itemKind = sql`(case when i.physical_audience='adult' then 'adult_account' else 'learner_profile' end)`
+  const closedItem = subjectClosedSql(
+    itemKind,
+    sql.raw('i.user_id'),
+    sql`(select g.creator_account_snapshot_id from members.creation_subject_generations g
+      where g.subject_kind=${itemKind} and g.subject_id=i.user_id)`,
+  )
   await beforeSql()
   const imports = await tx.execute<{
     key: string
@@ -486,32 +521,73 @@ async function measureActivation(
     target: string | null
     receipts: string | null
     retirement: string | null
+    excluded: boolean
   }>(sql`select a.key_hash as key, a.id::text as admission, c.id::text as commit,
       c.record#>>'{command,targetRecordHash}' as target,
       c.record#>>'{command,objectReceiptsRoot}' as receipts,
-      c.record#>>'{command,retirementPlanHash}' as retirement
+      c.record#>>'{command,retirementPlanHash}' as retirement,
+      (${skippedKey('a')} or ${closedTarget('a')}) as excluded
     from ${operations} a left join ${operations} c
       on c.cut_id=a.cut_id and c.kind='import_commit' and c.admission_id=a.id
     where a.cut_id=${cut.id}::uuid and a.kind='import_admission'
     order by a.key_hash collate "C", a.id`)
   const committed = Array.from(imports).filter((row) => row.commit !== null)
   await beforeSql()
+  // O commit vale pela revisão atual do item (o hash do item), não só pela chave.
   const [counts] = await tx.execute<{ keys: number; missing: number }>(sql`select
     (select count(*)::int from ${items} i where i.cut_id=${cut.id}::uuid and i.is_current) as keys,
     (select count(*)::int from ${items} i where i.cut_id=${cut.id}::uuid and i.is_current
-      and not exists(select 1 from ${skipLedger} s where s.cut_id=i.cut_id and s.key_hash=i.key_hash)
+      and not ${skippedKey('i')} and not ${closedItem}
       and not exists(select 1 from ${operations} a join ${operations} c
         on c.cut_id=a.cut_id and c.kind='import_commit' and c.admission_id=a.id
-        where a.cut_id=i.cut_id and a.kind='import_admission' and a.key_hash=i.key_hash)) as missing`)
+        where a.cut_id=i.cut_id and a.kind='import_admission' and a.key_hash=i.key_hash
+          and a.item_hash=i.item_hash)) as missing`)
   await beforeSql()
-  const measuredObjects = await tx.execute<{ state: string; hash: string | null; equal: boolean }>(
-    sql`select state, receipt_hash as hash, coalesce(
-        (receipt->>'sourceGzipSha256')=(receipt->>'targetGzipSha256')
-        and (receipt->>'sourceJsonSha256')=(receipt->>'targetJsonSha256')
-        and (receipt->>'sourceBytes')=(receipt->>'targetBytes'),false) as equal
-      from ${objects} where cut_id=${cut.id}::uuid`,
+  const measuredObjects = await tx.execute<{
+    state: string
+    hash: string | null
+    equal: boolean
+    excluded: boolean
+  }>(
+    sql`select o.state, o.receipt_hash as hash, coalesce(
+        (o.receipt->>'sourceGzipSha256')=(o.receipt->>'targetGzipSha256')
+        and (o.receipt->>'sourceJsonSha256')=(o.receipt->>'targetJsonSha256')
+        and (o.receipt->>'sourceBytes')=(o.receipt->>'targetBytes'),false) as equal,
+        (${skippedKey('o')} or ${closedTarget('o')}) as excluded
+      from ${objects} o where o.cut_id=${cut.id}::uuid`,
   )
-  const measuredRows = Array.from(measuredObjects).filter((row) => row.state === 'measured')
+  const kept = Array.from(measuredObjects).filter((row) => !row.excluded)
+  const measuredRows = kept.filter((row) => row.state === 'measured')
+  await beforeSql()
+  const v1Exists = sql.join(
+    Object.values(CREATION_HISTORY_V1_TABLES).map(
+      (table) => sql`exists(select 1 from members.${sql.identifier(table)} v
+        where v.user_id=s.subject_id and v.audience=(case when s.subject_kind='adult_account' then 'adult' else 'kids' end))`,
+    ),
+    sql` or `,
+  )
+  const skippedActive = await tx.execute<{
+    kind: string
+    id: string
+    reason: CreationCutSkipReason
+  }>(sql`select distinct s.subject_kind as kind, s.subject_id::text as id, s.reason
+    from ${skipLedger} s where s.cut_id=${cut.id}::uuid and s.reason not in ('fenced','erased')
+      and (${v1Exists})
+      and not ${subjectClosedSql(
+        sql.raw('s.subject_kind'),
+        sql.raw('s.subject_id'),
+        sql`(select g.creator_account_snapshot_id from members.creation_subject_generations g
+          where g.subject_kind=s.subject_kind and g.subject_id=s.subject_id)`,
+      )}
+    order by 1, 2`)
+  const activeList = Array.from(skippedActive).map((row) => ({
+    subjectKind: row.kind,
+    subjectId: row.id,
+    reason: row.reason,
+  }))
+  const activeReasons: Partial<Record<CreationCutSkipReason, number>> = {}
+  for (const entry of activeList)
+    activeReasons[entry.reason] = (activeReasons[entry.reason] ?? 0) + 1
   const rows = await readCreationImportProofOn(tx, beforeSql, cut.id)
   const native = await readNativeCreationRowsOn(tx, beforeSql)
   const preview: CreationSourceActivationPreview = {
@@ -533,10 +609,11 @@ async function measureActivation(
       ),
     },
     itemsWithoutCommit: Number(counts?.missing ?? 0),
-    admissionsWithoutCommit: imports.length - committed.length,
+    admissionsWithoutCommit: Array.from(imports).filter((row) => !row.commit && !row.excluded)
+      .length,
     objects: {
       measured: measuredRows.length,
-      planned: measuredObjects.length - measuredRows.length,
+      planned: kept.length - measuredRows.length,
       unequal: measuredRows.filter((row) => !row.equal).length,
       root: creationCutValueHash('objects_root', measuredRows.map((row) => row.hash ?? '').sort()),
     },
@@ -545,6 +622,12 @@ async function measureActivation(
       committed.map((row) => row.retirement),
     ),
     rows,
+    activeSkipped: {
+      subjects: activeList.length,
+      reasons: activeReasons,
+      root: creationCutValueHash('accepted_skips', activeList),
+      list: activeList,
+    },
     native,
     blockers: {},
     command: {
@@ -574,6 +657,7 @@ async function measureActivation(
   block('imported_rows_changed', rows.changed)
   block('imported_rows_missing', rows.missing)
   block('imported_rows_outside_cut', rows.outside)
+  block('active_skipped_subjects', activeList.length)
   preview.blockers = blockers
   return preview
 }

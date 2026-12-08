@@ -272,6 +272,7 @@ async function step(options: CriacoesCorteStepCommand): Promise<number> {
         command: options.command,
         phase: options.step,
         force: options.force,
+        acceptSkips: options.acceptSkips,
         operation: options.operation,
         environment: options.environment,
         actor: options.actor,

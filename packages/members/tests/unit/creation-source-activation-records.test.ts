@@ -231,6 +231,7 @@ describe('virada, lote V7a: os recibos do selo, da ativação e da desativação
         objects: { measured: 2, root: command.objectsRoot },
         retirementRoot: command.retirementRoot,
         skipped: sealed.skipped ?? null,
+        acceptedSkips: null,
         importedRows: 4,
         erasedDuringFreeze: 0,
         native: { rows: 0, hash: sha },
@@ -240,6 +241,12 @@ describe('virada, lote V7a: os recibos do selo, da ativação e da desativação
       createdAt: at(5),
     }
     expect(CreationSourceActivationRecordSchema.safeParse(activation).success).toBe(true)
+    const accepted = {
+      ...activation,
+      command: { ...command, acceptedSkipsRoot: 'f'.repeat(64) },
+      proof: { ...activation.proof, acceptedSkips: { subjects: 2, root: 'f'.repeat(64) } },
+    }
+    expect(CreationSourceActivationRecordSchema.safeParse(accepted).success).toBe(true)
     for (const broken of [
       { ...activation, proof: { ...activation.proof, drain: { ...drain, frozenAt: at(1) } } },
       {
@@ -248,6 +255,12 @@ describe('virada, lote V7a: os recibos do selo, da ativação e da desativação
       },
       { ...activation, proof: { ...activation.proof, skipped: null } },
       { ...activation, after: { ...activation.after, operationId: randomUUID() } },
+      // A aceitação dos pulados ativos fica na prova só com a raiz do comando.
+      {
+        ...activation,
+        proof: { ...activation.proof, acceptedSkips: { subjects: 1, root: sha } },
+      },
+      { ...activation, command: { ...command, acceptedSkipsRoot: sha } },
       { ...activation, manifest: { ...manifest, state: 'manifest_sealed' } },
     ])
       expect(CreationSourceActivationRecordSchema.safeParse(broken).success).toBe(false)

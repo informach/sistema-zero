@@ -38,7 +38,7 @@ export const CRIACOES_CORTE_USAGE = [
   '  ... <passo> --aplicar <prévia> --resultado <arquivo> --operacao <uuid> --actor <uuid> \\',
   '    --expect-environment <staging|local> \\',
   '    --confirmar <PRECOPIAR|CONGELAR|CAPTURAR|CLASSIFICAR|IMPORTAR|ABORTAR|VOLTAR|SELAR|ATIVAR|DESATIVAR> \\',
-  '    [--forcar FORCAR-VOLTA]',
+  '    [--forcar FORCAR-VOLTA] [--aceitar-pulados ACEITAR-PULADOS]',
   '',
   'Lote V4 (escuro): precopy planeja a cópia dos arquivos com o legado vivo; freeze pausa a fonte;',
   'capture abre o corte e captura as chaves; classify decide só pelos fatos exatos do Auth;',
@@ -51,6 +51,8 @@ export const CRIACOES_CORTE_USAGE = [
   'chave pendente de sujeito ativo recusa); activate vira a fonte para o canônico (CAS de frozen',
   'com o corte selado, com as provas de novo sob a trava); deactivate volta à pausa só com a',
   'prova de nenhuma escrita nativa desde a ativação. A prévia mostra os bloqueios e as provas.',
+  'Sujeitos pulados ativos com histórico V1 bloqueiam a ativação; só na staging, e depois de ler',
+  'a lista no arquivo da prévia, --aceitar-pulados ACEITAR-PULADOS aceita exatamente essa lista.',
 ].join('\n')
 
 /** Subcomandos ainda por vir (nenhum desde o lote V7a: seal, activate e deactivate chegaram). */
@@ -91,6 +93,11 @@ export const CRIACOES_CORTE_STEP_CONFIRMATIONS: Record<CriacoesCorteStep, string
  * depois da importação, as mesmas da prévia (o hash delas). Fica gravada no livro da volta.
  */
 export const CRIACOES_CORTE_UNFREEZE_FORCE_CONFIRMATION = 'FORCAR-VOLTA'
+/**
+ * Lote V7a: a segunda palavra da ativação com sujeitos pulados ativos com histórico (só no
+ * `activate --aplicar`). Aceita a lista da prévia (a raiz dela); só na staging.
+ */
+export const CRIACOES_CORTE_ACCEPT_SKIPS_CONFIRMATION = 'ACEITAR-PULADOS'
 
 export class CriacoesCorteUsageError extends Error {}
 
@@ -118,6 +125,11 @@ interface StepCommon {
   command: CriacoesCorteStep
   /** Só `unfreeze --aplicar --forcar FORCAR-VOLTA`. */
   force: boolean
+  /**
+   * Só `activate --aplicar --aceitar-pulados ACEITAR-PULADOS` (lote V7a): aceita a lista de sujeitos
+   * pulados ativos com histórico da prévia. Só na staging; em produção cada um é resolvido antes.
+   */
+  acceptSkips: boolean
   operation: string
   actor: { userId: string; sessionId: string }
   environment: 'staging' | 'local'
@@ -261,6 +273,7 @@ const STEP_FLAGS = [
   '--expect-environment',
   '--confirmar',
   '--forcar',
+  '--aceitar-pulados',
 ] as const
 type StepFlag = (typeof STEP_FLAGS)[number]
 
@@ -315,8 +328,17 @@ function parseStepArgs(
   if (Boolean(preview) === Boolean(apply))
     throw new CriacoesCorteUsageError('Use --previa <arquivo> ou --aplicar <arquivo da prévia>.')
   if (preview)
-    for (const only of ['--resultado', '--confirmar', '--forcar'] as const)
+    for (const only of ['--resultado', '--confirmar', '--forcar', '--aceitar-pulados'] as const)
       if (flags.has(only)) throw new CriacoesCorteUsageError(`${only} só vale com --aplicar.`)
+  const accept = flags.get('--aceitar-pulados')
+  if (accept !== undefined) {
+    if (command !== 'activate')
+      throw new CriacoesCorteUsageError('--aceitar-pulados só vale com activate. Nada foi feito.')
+    if (accept !== CRIACOES_CORTE_ACCEPT_SKIPS_CONFIRMATION)
+      throw new CriacoesCorteUsageError(
+        `Para aceitar os sujeitos pulados, confirme com --aceitar-pulados ${CRIACOES_CORTE_ACCEPT_SKIPS_CONFIRMATION}. Nada foi feito.`,
+      )
+  }
   const force = flags.get('--forcar')
   if (force !== undefined) {
     if (command !== 'unfreeze')
@@ -340,6 +362,7 @@ function parseStepArgs(
   const common: StepCommon = {
     command,
     force: force !== undefined,
+    acceptSkips: accept !== undefined,
     operation: operation.toLowerCase(),
     actor: { userId: userId.toLowerCase(), sessionId: sources.sessionId.toLowerCase() },
     environment,

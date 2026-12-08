@@ -15,6 +15,7 @@ import {
   type CreationCutV1Table,
 } from '../../../domain/creations/creation-cut-inventory'
 import { adultNamespaceClosed } from './adult-namespace-lifecycle'
+import { CREATION_HISTORY_CANONICAL_TABLES } from './creation-history-import-conversion'
 import { creationHistoryAllKeysSql } from './creation-history-source-sql'
 import type { Database } from './db'
 
@@ -96,7 +97,10 @@ export async function readCreationCutInventoryOn(
       (o) =>
         taken(o) &&
         o.v1Rows > 0 &&
-        (!o.creationsDomainOrigin || o.conflicts.length > 0 || o.sameUuidAsAdultOwner),
+        (!o.creationsDomainOrigin ||
+          o.conflicts.length > 0 ||
+          o.sameUuidAsAdultOwner ||
+          o.nativeCanonical),
     ).length,
   }
   const blockers = entries(CREATION_CUT_BLOCKERS).map(([code, label]) => ({
@@ -544,6 +548,8 @@ interface OwnerState {
   fenced: boolean
   erased: boolean
   sameUuidAsAdultOwner: boolean
+  /** Lote V7a: já grava no canônico (linha nativa de família ou adulto): a importação pula. */
+  nativeCanonical: boolean
   conflicts: CreationCutConflict[]
 }
 
@@ -589,7 +595,15 @@ async function readOwners(tx: Reader): Promise<OwnerState[]> {
       exists(select 1 from members.creation_subject_erasures e
         where e.subject_kind=o.subject_kind and e.subject_id=o.user_id) as erased,
       (o.subject_kind='learner_profile' and exists(select 1 from owners a
-        where a.audience='adult' and a.user_id=o.user_id)) as same_uuid
+        where a.audience='adult' and a.user_id=o.user_id)) as same_uuid,
+      (${sql.join(
+        Object.values(CREATION_HISTORY_CANONICAL_TABLES).map(
+          (table) => sql`exists(select 1 from members.${sql.identifier(table)} c
+            where c.subject_kind=o.subject_kind and c.subject_id=o.user_id
+              and c.provenance='native_intent' and c.creator_account_snapshot_id is not null)`,
+        ),
+        sql` or `,
+      )}) as native_canonical
     from owners o
     left join keys k on k.user_id=o.user_id and k.audience=o.audience
     left join flight f on f.user_id=o.user_id and f.audience=o.audience
@@ -636,6 +650,7 @@ async function readOwners(tx: Reader): Promise<OwnerState[]> {
       fenced: flag(row.fenced),
       erased: flag(row.erased),
       sameUuidAsAdultOwner: flag(row.same_uuid),
+      nativeCanonical: flag(row.native_canonical),
       conflicts,
     } satisfies OwnerState
   })

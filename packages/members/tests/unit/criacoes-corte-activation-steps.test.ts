@@ -48,8 +48,14 @@ function harness(mode: 'frozen' | 'canonical') {
     admissionsWithoutCommit: 0,
     objects: { measured: 4, planned: 0, unequal: 0, root: command.objectsRoot },
     rows: { importedRows: 5, changed: 0, outside: 0, missing: 0, erased: 0 },
+    activeSkipped: {
+      subjects: 1,
+      reasons: { not_anchored: 1 },
+      root: sha('7'),
+      list: [{ subjectKind: 'learner_profile', subjectId: subject, reason: 'not_anchored' }],
+    },
     native: { rows: 0, hash: sha('0') },
-    blockers: {},
+    blockers: { active_skipped_subjects: 1 },
     drainReadyAt: '2026-12-08T11:20:00.000Z',
     command,
   }
@@ -105,6 +111,7 @@ function harness(mode: 'frozen' | 'canonical') {
     step: 'seal' | 'activate' | 'deactivate',
     phase: 'preview' | 'apply',
     preview?: CreationCutStepFile,
+    acceptSkips = false,
   ) =>
     runCreationCutStep(
       {
@@ -113,6 +120,7 @@ function harness(mode: 'frozen' | 'canonical') {
         operation,
         environment: 'local',
         actor,
+        acceptSkips,
         ...(preview ? { preview } : {}),
       },
       { service, imports },
@@ -151,14 +159,33 @@ describe('criacoes-corte.ts lote V7a: seal, activate e deactivate', () => {
     const h = harness('frozen')
     const preview = await h.run('activate', 'preview')
     expect(preview.summary).toMatchObject({ keys: 3, commits: 2, activated: 0, drainPending: 0 })
-    const applied = await h.run('activate', 'apply', preview)
-    expect(applied.summary).toMatchObject({ activated: 1 })
-    expect(h.calls.at(-1)?.input).toMatchObject({ apply: true, expected: command })
+    expect(preview.summary).toMatchObject({
+      activeSkippedSubjects: 1,
+      activeSkippedReasons: { not_anchored: 1 },
+      activeSkippedAccepted: 0,
+    })
+    const plain = await h.run('activate', 'apply', preview)
+    expect(h.calls.at(-1)?.input).not.toHaveProperty('acceptedSkipsRoot')
+    expect(plain.summary).toMatchObject({ activeSkippedAccepted: 0 })
+    // A segunda palavra aceita exatamente a lista da prévia (a raiz dela).
+    const applied = await h.run('activate', 'apply', preview, true)
+    expect(applied.summary).toMatchObject({ activated: 1, activeSkippedAccepted: 1 })
+    expect(h.calls.at(-1)?.input).toMatchObject({
+      apply: true,
+      expected: command,
+      acceptedSkipsRoot: sha('7'),
+    })
     const text = formatCreationCutStepSummary(applied, 'resultado.json')
     expect(text.split('\n')[0]).toBe(
       'Ativação da fonte canônica (CAS da pausa com o corte selado) · lote V7a · aplicado',
     )
-    for (const secret of [cutId, command.importsRoot, command.freeze.operationId, subject])
+    for (const secret of [
+      cutId,
+      command.importsRoot,
+      command.freeze.operationId,
+      subject,
+      sha('7'),
+    ])
       expect(text).not.toContain(secret)
     // A prévia sem o comando (ou de outro passo) recusa.
     expect(

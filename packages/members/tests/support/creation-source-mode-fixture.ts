@@ -91,11 +91,16 @@ export async function prepareCreationSourceActivation(connection: Connection) {
   now = Date.now()
   const preview = await activation.preview(await authority(), cutId)
   const id = randomUUID()
+  // Banco descartável: os sujeitos pulados ativos com histórico (perfis sem âncora da semente)
+  // são aceitos pela raiz exata da prévia, como o operador faria na staging.
   await activation.activate(await authority(), {
     purpose: 'creation_source_cut_v1',
     action: 'activate',
     id,
     ...preview.command,
+    ...(preview.activeSkipped.subjects > 0
+      ? { acceptedSkipsRoot: preview.activeSkipped.root }
+      : {}),
   })
   // A linha de controle volta ao que era (atalho só do banco descartável, sem gatilho: risco aceito).
   await sql`update members.creation_source_controls

@@ -338,6 +338,8 @@ export const CreationSourceActivationProofSchema = z.strictObject({
   objects: z.strictObject({ measured: count, root: Sha256Schema }),
   retirementRoot: Sha256Schema,
   skipped: CreationCutSkipsSchema.nullable(),
+  /** Os sujeitos pulados ativos com histórico V1 aceitos expressamente (só na staging). */
+  acceptedSkips: z.strictObject({ subjects: count, root: Sha256Schema }).nullable(),
   importedRows: count,
   erasedDuringFreeze: count,
   /** A linha de base das linhas nativas de família e adulto, para a prova da desativação. */
@@ -386,7 +388,8 @@ export const CreationSourceActivationRecordSchema = z
       record.proof.objects.root !== command.objectsRoot ||
       record.proof.retirementRoot !== command.retirementRoot ||
       creationCutValueHash('skips', record.proof.skipped) !==
-        creationCutValueHash('skips', manifest.skipped ?? null)
+        creationCutValueHash('skips', manifest.skipped ?? null) ||
+      (command.acceptedSkipsRoot ?? null) !== (record.proof.acceptedSkips?.root ?? null)
     )
       ctx.addIssue({
         code: 'custom',
@@ -463,6 +466,7 @@ export const CREATION_SOURCE_ACTIVATION_BLOCKERS = {
   imported_rows_changed: 'linha importada diferente do livro',
   imported_rows_missing: 'linha importada sumida sem apagamento legítimo',
   imported_rows_outside_cut: 'linha importada fora deste corte',
+  active_skipped_subjects: 'sujeito pulado ativo com histórico V1 (resolver antes de ativar)',
 } as const
 export type CreationSourceActivationBlocker = keyof typeof CREATION_SOURCE_ACTIVATION_BLOCKERS
 
@@ -477,6 +481,17 @@ export interface CreationSourceActivationPreview {
   objects: { measured: number; planned: number; unequal: number; root: string }
   retirementRoot: string
   rows: { importedRows: number; changed: number; outside: number; missing: number; erased: number }
+  /**
+   * Os sujeitos do livro do selo, nem cercados nem apagados, que ainda têm linhas V1: depois da
+   * ativação o V1 deles some da tela e salvar falha (o qualify recusa sujeito com histórico).
+   * A lista tem ids e fica só no arquivo do operador.
+   */
+  activeSkipped: {
+    subjects: number
+    reasons: Partial<Record<CreationCutSkipReason, number>>
+    root: string
+    list: { subjectKind: string; subjectId: string; reason: CreationCutSkipReason }[]
+  }
   native: { rows: number; hash: string }
   blockers: Partial<Record<CreationSourceActivationBlocker, number>>
   command: Omit<CreationSourceActivate, 'purpose' | 'action' | 'id'>
