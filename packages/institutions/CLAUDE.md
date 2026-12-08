@@ -13,6 +13,24 @@ agenda das oficinas também. A atividade recebida pelos dois é item
 (`institutions:activity:<atividade>`; "Escola" troca os resultados por um destinatário de passagem).
 ⚠️ `profile_merge_receipts` é só da equipe: está em `TABLES` e em `STAFF_ONLY_TABLES` da bateria de
 isolamento, com as duas políticas (0039, custom) e o bloco no teste do journal.
+- **Repetição:** a aplicação e a volta pegam a trava da junção
+  (`institutions-profile-merge-run:<runId>`) dentro da transação e releem o recibo com `for update`:
+  o mesmo pedido (também em paralelo) devolve o recibo gravado; a volta da troca dos resultados
+  (`undoSwap`) roda uma vez só (a linha travada em `applied`). Um inventário diferente fora da
+  transação confere o recibo de novo antes de recusar com `PROFILE_MERGE_CHANGED`.
+- **As vagas do E6 na repetição:** o recibo repetido acerta as vagas de novo pelo livro
+  (`seatRegistrations` com as matrículas abertas do livro; S pode perder a vaga na aplicação, F na
+  volta). Repetir não muda nada no Members; a aplicação que gravou e caiu antes do acerto se cura na
+  repetição do Auth.
+- **Itens demais:** acima de `PROFILE_MERGE_ITEM_MAX`, 409 `PROFILE_MERGE_TOO_MANY_ITEMS`.
+- **Apagamento:** o serviço das escolas não tem par da exclusão da criança nem purga de conta (com
+  histórico escolar, o Auth manda a exclusão à revisão da equipe). Por isso a volta deixa o livro
+  enxuto (`profileMergeSlimLedger`: sai cada cópia de linha, fica só a escola, o cadastro e a
+  situação das matrículas abertas, para a repetição acertar as vagas). A junção pronta guarda o livro
+  inteiro (a volta da equipe precisa dele).
+- Provas: `tests/application/profile-merge-peer.service.test.ts`,
+  `tests/unit/profile-merge-ledger.test.ts`; Postgres real: os dois casos do lote M em
+  `tests/db/isolation.test.ts`.
 
 ## O ranking da turma (07/12/2026, trilhas por faixa, lote G1b)
 

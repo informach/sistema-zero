@@ -12,7 +12,7 @@ import {
 } from '@sistemazero/core/profile-merge'
 import { sha256Hex } from '@sistemazero/core/security'
 import { type SQL, sql } from 'drizzle-orm'
-import { profileMergeChanged } from '../../../domain/profile-merge'
+import { profileMergeChanged, profileMergeTooManyItems } from '../../../domain/profile-merge'
 import type { Database } from './db'
 import { type Transaction, withStaff } from './tenant'
 
@@ -32,7 +32,26 @@ export interface ProfileMergeSeats {
     registrationIds: readonly string[],
     work: () => Promise<T>,
   ): Promise<T>
+  /**
+   * As vagas de agora destes cadastros, e os perfis que podem ter perdido a vaga (repetir não muda
+   * nada no Members; nunca lança). A repetição da aplicação ou da volta acerta por aqui.
+   */
+  seatRegistrations(
+    institutionId: string,
+    registrationIds: readonly string[],
+    releases?: readonly string[],
+  ): Promise<void>
 }
+
+/** O recibo guardado da junção (a linha do livro). */
+type StoredRun = {
+  state: 'applied' | 'reverted'
+  consent_hash: string
+  rows: LedgerRow[]
+  apply_receipt: ProfileMergePeerReceipt | null
+  revert_receipt: ProfileMergePeerReceipt | null
+}
+type Outcome = { receipt: ProfileMergePeerReceipt; rows: readonly LedgerRow[]; replay: boolean }
 
 const OPEN_ENROLLMENT: readonly string[] = SCHOOL_ENROLLMENT_OPEN_STATUSES
 
@@ -46,6 +65,55 @@ function activityItemKey(assignmentId: string) {
 function parkingId(runId: string, assignmentId: string) {
   const hex = sha256Hex(`profile-merge-parking:${runId}:${assignmentId}`)
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-4${hex.slice(13, 16)}-8${hex.slice(17, 20)}-${hex.slice(20, 32)}`
+}
+
+/**
+ * As matrículas abertas do livro, por escola: os cadastros cujas vagas do E6 mudam com a junção (na
+ * aplicação e na volta). Lê só `original.institution_id`, `original.registration_id` e
+ * `original.status`, que ficam também no livro enxuto depois da volta.
+ */
+export function profileMergeOpenRegistrations(
+  rows: readonly Pick<LedgerRow, 'table' | 'original'>[],
+): { institutionId: string; registrationIds: string[] }[] {
+  const schools = new Map<string, Set<string>>()
+  for (const entry of rows)
+    if (
+      entry.table === 'class_enrollments' &&
+      OPEN_ENROLLMENT.includes(String(entry.original.status))
+    ) {
+      const institutionId = String(entry.original.institution_id)
+      schools.set(
+        institutionId,
+        (schools.get(institutionId) ?? new Set()).add(String(entry.original.registration_id)),
+      )
+    }
+  return [...schools].map(([institutionId, ids]) => ({ institutionId, registrationIds: [...ids] }))
+}
+
+/**
+ * O livro enxuto que fica depois da volta: as cópias das linhas saem (o serviço das escolas não tem
+ * par da exclusão da criança: com histórico escolar, o Auth manda à revisão da equipe), e só fica o
+ * que a repetição da volta precisa para acertar as vagas (a escola, o cadastro e a situação das
+ * matrículas abertas).
+ */
+export function profileMergeSlimLedger(rows: readonly LedgerRow[]): LedgerRow[] {
+  return rows
+    .filter(
+      (entry) =>
+        entry.table === 'class_enrollments' &&
+        OPEN_ENROLLMENT.includes(String(entry.original.status)),
+    )
+    .map((entry) => ({
+      table: entry.table,
+      op: entry.op,
+      key: { id: entry.key.id },
+      original: {
+        institution_id: entry.original.institution_id,
+        registration_id: entry.original.registration_id,
+        status: entry.original.status,
+      },
+      after: {},
+    }))
 }
 
 /** As atualizações simples de dono (tabela, coluna e o filtro do perfil de S). */
@@ -86,18 +154,25 @@ export class DrizzleProfileMergeInstitutionsRepository {
       pair,
       moves: inventory.moves,
       kept: inventory.kept,
-      items: inventory.items.slice(0, PROFILE_MERGE_ITEM_MAX),
+      items: inventory.items,
       inventoryHash: inventory.hash,
       previewedAt: this.clock().toISOString(),
     }
   }
 
   async apply(request: ProfileMergePeerApplyRequest): Promise<ProfileMergePeerReceipt> {
-    const replay = await this.replay(request.runId, 'apply', request.consentHash)
-    if (replay) return replay
     const { sourceProfileId: S, targetProfileId: F } = request.pair
+    // A repetição (o recibo já gravado) acerta as vagas de novo: a aplicação pode ter gravado e caído
+    // antes do acerto do E6.
+    const fast = await this.replayOutside(request.runId, 'apply', request.consentHash)
+    if (fast) return this.settled(fast, [S])
     const inventory = await withStaff(this.db, (tx) => this.inventory(tx, request.pair))
-    if (inventory.hash !== request.inventoryHash) throw profileMergeChanged()
+    if (inventory.hash !== request.inventoryHash) {
+      // H5: outro pedido igual pode ter aplicado entre a leitura do recibo e a do inventário.
+      const late = await this.replayOutside(request.runId, 'apply', request.consentHash)
+      if (late) return this.settled(late, [S])
+      throw profileMergeChanged()
+    }
     const ledger: LedgerRow[] = []
     const moved: ProfileMergeCounts = {}
     const swapped: ProfileMergeCounts = {}
@@ -108,8 +183,16 @@ export class DrizzleProfileMergeInstitutionsRepository {
     // Tudo numa transação só; as escolas com matrícula aberta embrulham a transação na régua das
     // vagas do E6 (a leitura de antes, a mudança e o acerto depois). Se a transação falha, nada mudou.
     const work = () =>
-      withStaff(this.db, async (tx) => {
+      withStaff(this.db, async (tx): Promise<Outcome> => {
         await tx.execute(sql`select set_config('lock_timeout', '5s', true)`)
+        await this.lockRun(tx, request.runId)
+        // H5: com a trava da junção, o recibo gravado por outro pedido igual volta como repetição.
+        const stored = await this.storedLocked(tx, request.runId)
+        if (stored) {
+          const replay = replayOf(stored, 'apply', request.consentHash)
+          if (!replay) throw profileMergeChanged()
+          return replay
+        }
         const again = await this.inventory(tx, request.pair)
         if (again.hash !== request.inventoryHash) throw profileMergeChanged()
         const enrollments = await this.update(
@@ -126,7 +209,7 @@ export class DrizzleProfileMergeInstitutionsRepository {
           count(moved, entry.table, changed.length)
         }
         // A atividade recebida (o modelo das famílias): a que F não tem vai; a dos dois segue a escolha.
-        for (const recipient of inventory.recipients) {
+        for (const recipient of again.recipients) {
           if (recipient.collides) {
             if (request.choices[activityItemKey(recipient.assignmentId)] !== 'school') continue
             ledger.push(await this.swapResults(tx, request.runId, recipient.assignmentId, S, F))
@@ -173,27 +256,26 @@ export class DrizzleProfileMergeInstitutionsRepository {
         )
         ledger.push(...schedules)
         count(moved, 'workshop_schedules', schedules.length)
-        const receipt = receiptOf(request, 'apply', moved, swapped, inventory.kept, {}, now)
+        const receipt = receiptOf(request, 'apply', moved, swapped, again.kept, {}, now)
         await tx.execute(sql`insert into institutions.profile_merge_receipts
         (run_id, institution_id, source_profile_id, target_profile_id, state, consent_hash, inventory_hash, rows, apply_receipt, applied_at)
-        values (${request.runId}::uuid, ${inventory.institutionId}::uuid, ${S}::uuid, ${F}::uuid, 'applied',
+        values (${request.runId}::uuid, ${again.institutionId}::uuid, ${S}::uuid, ${F}::uuid, 'applied',
           ${request.consentHash}, ${request.inventoryHash}, ${JSON.stringify(ledger)}::jsonb,
-          ${JSON.stringify(receipt)}::jsonb, ${now})`)
-        return receipt
+          ${JSON.stringify(receipt)}::jsonb, ${now.toISOString()}::timestamptz)`)
+        return { receipt, rows: ledger, replay: false }
       })
-    return this.withSeats(
-      [...inventory.enrollments].map(([institutionId, list]) => ({
-        institutionId,
-        registrationIds: [
-          ...new Set(
-            list
-              .filter((row) => OPEN_ENROLLMENT.includes(row.status))
-              .map((row) => row.registrationId),
-          ),
-        ],
-      })),
-      work,
-    )
+    const schools = [...inventory.enrollments].map(([institutionId, list]) => ({
+      institutionId,
+      registrationIds: [
+        ...new Set(
+          list
+            .filter((row) => OPEN_ENROLLMENT.includes(row.status))
+            .map((row) => row.registrationId),
+        ),
+      ],
+    }))
+    const outcome = await this.withSeats(schools, work)
+    return outcome.replay ? this.settled(outcome, [S]) : outcome.receipt
   }
 
   /** Embrulha `work` na régua das vagas de cada escola com matrícula aberta que muda (aninhadas). */
@@ -212,50 +294,53 @@ export class DrizzleProfileMergeInstitutionsRepository {
       )()
   }
 
+  /**
+   * A repetição: as vagas dos cadastros do livro de novo (o estado desejado; repetir não muda nada),
+   * com `releases` (S na aplicação, F na volta) podendo perder a vaga. Devolve o recibo gravado.
+   */
+  private async settled(outcome: Outcome, releases: readonly string[]) {
+    const seats = this.seats
+    if (seats)
+      for (const school of profileMergeOpenRegistrations(outcome.rows))
+        await seats.seatRegistrations(school.institutionId, school.registrationIds, releases)
+    return outcome.receipt
+  }
+
   async revert(request: ProfileMergePeerRevertRequest): Promise<ProfileMergePeerReceipt> {
-    const replay = await this.replay(request.runId, 'revert', request.consentHash)
-    if (replay) return replay
+    const { sourceProfileId: S, targetProfileId: F } = request.pair
+    const fast = await this.replayOutside(request.runId, 'revert', request.consentHash)
+    if (fast) return this.settled(fast, [F])
     const now = this.clock()
-    const [run] = await withStaff(this.db, async (tx) =>
-      rows<{ state: string; consent_hash: string; rows: LedgerRow[] }>(
-        await tx.execute(sql`select state, consent_hash, rows from institutions.profile_merge_receipts
-          where run_id = ${request.runId}::uuid`),
-      ),
-    )
-    if (!run) {
-      const empty = receiptOf(request, 'revert', {}, {}, {}, {}, now)
-      await withStaff(this.db, (tx) =>
-        tx.execute(sql`insert into institutions.profile_merge_receipts
-          (run_id, institution_id, source_profile_id, target_profile_id, state, consent_hash, inventory_hash, rows, revert_receipt, reverted_at)
-          values (${request.runId}::uuid, null, ${request.pair.sourceProfileId}::uuid, ${request.pair.targetProfileId}::uuid,
-            'reverted', ${request.consentHash}, null, '[]'::jsonb, ${JSON.stringify(empty)}::jsonb, ${now})`),
-      )
-      return empty
-    }
-    if (run.consent_hash !== request.consentHash || run.state !== 'applied')
-      throw profileMergeChanged()
-    const moved: ProfileMergeCounts = {}
-    const preserved: ProfileMergeCounts = {}
-    const bump = (bucket: ProfileMergeCounts, table: string) => {
-      bucket[table] = (bucket[table] ?? 0) + 1
-    }
-    const entries = [...run.rows].reverse()
-    // As matrículas abertas voltam pela régua das vagas, escola por escola; tudo numa transação.
-    const schools = new Map<string, Set<string>>()
-    for (const entry of entries)
-      if (
-        entry.table === 'class_enrollments' &&
-        OPEN_ENROLLMENT.includes(String(entry.original.status))
-      ) {
-        const institutionId = String(entry.original.institution_id)
-        schools.set(
-          institutionId,
-          (schools.get(institutionId) ?? new Set()).add(String(entry.original.registration_id)),
-        )
-      }
+    // A leitura de fora só escolhe as escolas da régua das vagas; o livro vale o que a transação
+    // relê com a trava (H5 e a volta da troca: uma volta só, nunca duas).
+    const outside = await this.storedOutside(request.runId)
+    const schools = profileMergeOpenRegistrations(outside?.rows ?? [])
     const work = () =>
-      withStaff(this.db, async (tx) => {
-        for (const entry of entries) {
+      withStaff(this.db, async (tx): Promise<Outcome> => {
+        await tx.execute(sql`select set_config('lock_timeout', '5s', true)`)
+        await this.lockRun(tx, request.runId)
+        const run = await this.storedLocked(tx, request.runId)
+        if (!run) {
+          // Nada aplicado (o passo incerto que entrou na volta): o recibo vazio fica gravado.
+          const empty = receiptOf(request, 'revert', {}, {}, {}, {}, now)
+          await tx.execute(sql`insert into institutions.profile_merge_receipts
+            (run_id, institution_id, source_profile_id, target_profile_id, state, consent_hash, inventory_hash, rows, revert_receipt, reverted_at)
+            values (${request.runId}::uuid, null, ${S}::uuid, ${F}::uuid,
+              'reverted', ${request.consentHash}, null, '[]'::jsonb, ${JSON.stringify(empty)}::jsonb, ${now.toISOString()}::timestamptz)`)
+          return { receipt: empty, rows: [], replay: false }
+        }
+        if (run.consent_hash !== request.consentHash) throw profileMergeChanged()
+        if (run.state === 'reverted') {
+          const replay = replayOf(run, 'revert', request.consentHash)
+          if (!replay) throw profileMergeChanged()
+          return replay
+        }
+        const moved: ProfileMergeCounts = {}
+        const preserved: ProfileMergeCounts = {}
+        const bump = (bucket: ProfileMergeCounts, table: string) => {
+          bucket[table] = (bucket[table] ?? 0) + 1
+        }
+        for (const entry of [...run.rows].reverse()) {
           const done =
             entry.op === 'recipient_move'
               ? await this.undoRecipient(tx, entry)
@@ -266,33 +351,57 @@ export class DrizzleProfileMergeInstitutionsRepository {
         }
         const receipt = receiptOf(request, 'revert', moved, {}, {}, preserved, now)
         await tx.execute(sql`update institutions.profile_merge_receipts set state = 'reverted',
-        revert_receipt = ${JSON.stringify(receipt)}::jsonb, reverted_at = ${now}
-        where run_id = ${request.runId}::uuid`)
-        return receipt
+          rows = ${JSON.stringify(profileMergeSlimLedger(run.rows))}::jsonb,
+          revert_receipt = ${JSON.stringify(receipt)}::jsonb, reverted_at = ${now.toISOString()}::timestamptz
+          where run_id = ${request.runId}::uuid and state = 'applied'`)
+        return { receipt, rows: run.rows, replay: false }
       })
-    return this.withSeats(
-      [...schools].map(([institutionId, ids]) => ({ institutionId, registrationIds: [...ids] })),
-      work,
-    )
+    const outcome = await this.withSeats(schools, work)
+    // A repetição, ou o livro que a leitura de fora não viu, acerta as vagas pelo livro relido.
+    if (outcome.replay || (!schools.length && outcome.rows.length))
+      return this.settled(outcome, [F])
+    return outcome.receipt
   }
 
   // ── Apoio ──────────────────────────────────────────────────────────────────────────────────
 
-  private async replay(runId: string, action: 'apply' | 'revert', consentHash: string) {
+  /** A trava da junção: a aplicação e a volta da mesma junção nunca andam juntas. */
+  private async lockRun(tx: Transaction, runId: string) {
+    await tx.execute(
+      sql`select pg_advisory_xact_lock(hashtextextended(${`institutions-profile-merge-run:${runId}`}, 0))`,
+    )
+  }
+
+  private async storedOutside(runId: string): Promise<StoredRun | null> {
     const [row] = await withStaff(this.db, async (tx) =>
-      rows<{ consent_hash: string; apply_receipt: unknown; revert_receipt: unknown }>(
-        await tx.execute(sql`select consent_hash, apply_receipt, revert_receipt
+      rows<StoredRun>(
+        await tx.execute(sql`select state, consent_hash, rows, apply_receipt, revert_receipt
           from institutions.profile_merge_receipts where run_id = ${runId}::uuid`),
       ),
     )
+    return row ?? null
+  }
+
+  private async storedLocked(tx: Transaction, runId: string): Promise<StoredRun | null> {
+    const [row] = rows<StoredRun>(
+      await tx.execute(sql`select state, consent_hash, rows, apply_receipt, revert_receipt
+        from institutions.profile_merge_receipts where run_id = ${runId}::uuid for update`),
+    )
+    return row ?? null
+  }
+
+  /** O atalho de fora da transação: o recibo já gravado desta ação, como repetição. */
+  private async replayOutside(
+    runId: string,
+    action: 'apply' | 'revert',
+    consentHash: string,
+  ): Promise<Outcome | null> {
+    const row = await this.storedOutside(runId)
     if (!row) return null
-    if (row.consent_hash !== consentHash) throw profileMergeChanged()
-    const stored = (
-      action === 'apply' ? row.apply_receipt : row.revert_receipt
-    ) as ProfileMergePeerReceipt | null
-    if (stored) return { ...stored, replay: true }
-    if (action === 'apply') throw profileMergeChanged()
-    return null
+    const replay = replayOf(row, action, consentHash)
+    // Uma volta sem nada aplicado já gravou a linha: aplicar depois dela é outra junção.
+    if (!replay && action === 'apply') throw profileMergeChanged()
+    return replay
   }
 
   /** Atualiza as linhas do `where` (alias `s`, com `id`), guardando a de antes e a de depois. */
@@ -389,6 +498,10 @@ export class DrizzleProfileMergeInstitutionsRepository {
     }
   }
 
+  /**
+   * A volta da troca dos resultados. Só roda dentro da volta, com a trava da junção e a linha do
+   * livro travada em `applied` (uma volta só: a segunda é repetição).
+   */
   private async undoSwap(tx: Transaction, runId: string, entry: LedgerRow): Promise<boolean> {
     const assignmentId = String(entry.key.assignment_id)
     await this.exchange(
@@ -493,6 +606,9 @@ export class DrizzleProfileMergeInstitutionsRepository {
       digests.push(`${entry.name}:${stat?.digest ?? ''}`)
       if (stat?.n) entry.bucket[entry.name] = stat.n
     }
+    // Itens demais: recusa (o Auth fecha a prévia com `too_many_items`), nunca um corte calado.
+    if (recipients.filter((row) => row.collides).length > PROFILE_MERGE_ITEM_MAX)
+      throw profileMergeTooManyItems()
     const items: ProfileMergeItem[] = recipients
       .filter((row) => row.collides)
       .map((row) => ({
@@ -514,6 +630,13 @@ export class DrizzleProfileMergeInstitutionsRepository {
       ),
     }
   }
+}
+
+/** O recibo gravado desta ação como repetição; outro consentimento é "mudou". */
+function replayOf(run: StoredRun, action: 'apply' | 'revert', consentHash: string): Outcome | null {
+  if (run.consent_hash !== consentHash) throw profileMergeChanged()
+  const stored = action === 'apply' ? run.apply_receipt : run.revert_receipt
+  return stored ? { receipt: { ...stored, replay: true }, rows: run.rows, replay: true } : null
 }
 
 function receiptOf(

@@ -29,6 +29,13 @@ export class ProfileMergeError extends Error {
 
 export const profileMergeChanged = () =>
   new ProfileMergeError(PROFILE_MERGE_ERROR_CODES.changed, 409, 'Algo mudou desde a prévia.')
+/** Itens para escolher demais (o Auth fecha a prévia com `too_many_items`), nunca um corte calado. */
+export const profileMergeTooManyItems = () =>
+  new ProfileMergeError(
+    PROFILE_MERGE_ERROR_CODES.tooManyItems,
+    409,
+    'Há itens demais para escolher.',
+  )
 export const profileMergePurposeMismatch = () =>
   new ProfileMergeError(
     PROFILE_MERGE_ERROR_CODES.purposeMismatch,

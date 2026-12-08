@@ -26,6 +26,7 @@ import { InstitutionSchoolWallService } from '../../src/application/institution-
 import type { AssignmentActor } from '../../src/domain/assignment'
 import { EnrollmentInvalidError } from '../../src/domain/enrollment'
 import { InvitationConflictError, StaffActorLeftError } from '../../src/domain/institution'
+import { ProfileMergeError } from '../../src/domain/profile-merge'
 import {
   SchoolConflictError,
   SchoolInvalidError,
@@ -5661,10 +5662,14 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     const matricula = semente.A.matricula ?? ''
     await connection.sql`update institutions.class_enrollments set profile_id = ${S} where id = ${matricula}`
     const changing: string[][] = []
+    const seated: string[][] = []
     const repo = new DrizzleProfileMergeInstitutionsRepository(connection.db, {
       registrationsChanging: async (institutionId, registrationIds, work) => {
         changing.push([institutionId, ...registrationIds])
         return work()
+      },
+      seatRegistrations: async (institutionId, registrationIds, releases = []) => {
+        seated.push([institutionId, ...registrationIds, ...releases])
       },
     })
     const pair = { sourceProfileId: S, targetProfileId: F }
@@ -5697,7 +5702,10 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
         ),
       ),
     ).toBe('42501')
+    expect(seated).toEqual([])
+    // A repetição devolve o recibo e acerta as vagas de novo (S pode perder a dele).
     expect((await repo.apply(request)).replay).toBe(true)
+    expect(seated).toEqual([[A, semente.A.cadastro ?? '', S]])
     const back = await repo.revert({
       purpose: 'profile_merge_peer_v1',
       action: 'revert',
@@ -5710,5 +5718,95 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     const [restored] = await connection.sql<{ profile_id: string }[]>`
       select profile_id from institutions.class_enrollments where id = ${matricula}`
     expect(restored?.profile_id).toBe(S)
+    // Depois da volta, o livro fica enxuto (sem as cópias), e a volta repetida acerta as vagas com F.
+    const [ledger] = await withStaff(connection.db, (tx) =>
+      tx.execute<{ rows: unknown[] }>(
+        sql`select rows from institutions.profile_merge_receipts where run_id = ${runId}`,
+      ),
+    )
+    expect(ledger?.rows.length).toBe(1)
+    seated.length = 0
+    const again = await repo.revert({
+      purpose: 'profile_merge_peer_v1',
+      action: 'revert',
+      peer: 'institutions',
+      runId,
+      pair,
+      consentHash: 'c'.repeat(64),
+    })
+    expect(again.replay).toBe(true)
+    expect(seated).toEqual([[A, semente.A.cadastro ?? '', F]])
+  })
+
+  test('lote M: a troca da atividade dos dois volta uma vez só, também em paralelo', async () => {
+    const S = '4d4d4d4d-4d4d-4d4d-8d4d-4d4d4d4d4d4d'
+    const F = '4e4e4e4e-4e4e-4e4e-8e4e-4e4e4e4e4e4e'
+    const lessons = JSON.stringify([{ id: AULA, number: 1, title: 'Aula da troca' }])
+    const [tarefa] = await withStaff(connection.db, (tx) =>
+      tx.execute<{ id: string }>(sql`
+        insert into institutions.assignments (institution_id, kind, status, created_by, created_by_role,
+          lesson_set_id, lesson_set_title, course_id, course_title, lesson_ids, lessons,
+          plan_profile_id, starts_at, passed_at, accept_late, objective)
+        values (${A}, 'tarefa', 'ativa', ${ACTOR.id}, 'gestao', ${CONJUNTO}, 'Troca', ${CURSO}, 'Curso',
+          array[${AULA}]::uuid[], ${lessons}::jsonb, null, now() - interval '1 day', now() - interval '1 day', true, null)
+        returning id`),
+    )
+    const assignmentId = tarefa?.id ?? ''
+    await withStaff(connection.db, async (tx) => {
+      await tx.execute(sql`
+        insert into institutions.assignment_recipients (assignment_id, institution_id, profile_id, enrollment_id)
+        values (${assignmentId}, ${A}, ${S}, ${inscricaoA}), (${assignmentId}, ${A}, ${F}, ${inscricaoA})`)
+      await tx.execute(sql`
+        insert into institutions.assignment_results (assignment_id, institution_id, profile_id, cutoff_at,
+          lessons_total, lessons_done, objectives_total, objectives_passed, quizzes_total, quizzes_passed,
+          verifications, lessons_done_at, did_lessons, done_before_start)
+        values (${assignmentId}, ${A}, ${S}, now(), 1, 1, 0, 0, 0, 0, 0, now(), true, false),
+               (${assignmentId}, ${A}, ${F}, now(), 1, 0, 0, 0, 0, 0, 0, null, false, false)`)
+    })
+    const doneOf = async (profileId: string) => {
+      const [row] = await withStaff(connection.db, (tx) =>
+        tx.execute<{
+          lessons_done: number
+        }>(sql`select lessons_done from institutions.assignment_results
+          where assignment_id = ${assignmentId} and profile_id = ${profileId}`),
+      )
+      return row?.lessons_done ?? null
+    }
+    const repo = new DrizzleProfileMergeInstitutionsRepository(connection.db, null)
+    const pair = { sourceProfileId: S, targetProfileId: F }
+    const runId = '5f5f5f5f-5f5f-4f5f-8f5f-5f5f5f5f5f5f'
+    const preview = await repo.preview(runId, pair)
+    const key = `institutions:activity:${assignmentId}`
+    expect(preview.items.map((item) => item.key)).toEqual([key])
+    const request = {
+      purpose: 'profile_merge_peer_v1' as const,
+      action: 'apply' as const,
+      peer: 'institutions' as const,
+      runId,
+      pair,
+      consentHash: 'c'.repeat(64),
+      inventoryHash: preview.inventoryHash,
+      choices: { [key]: 'school' as const },
+    }
+    // Dois pedidos iguais ao mesmo tempo: um aplica, o outro devolve o recibo (nunca "mudou").
+    const applied = await Promise.all([repo.apply(request), repo.apply(request)])
+    expect(applied.map((receipt) => receipt.replay).sort()).toEqual([false, true])
+    expect([await doneOf(S), await doneOf(F)]).toEqual([0, 1])
+    const revert = {
+      purpose: 'profile_merge_peer_v1' as const,
+      action: 'revert' as const,
+      peer: 'institutions' as const,
+      runId,
+      pair,
+      consentHash: 'c'.repeat(64),
+    }
+    const reverted = await Promise.all([repo.revert(revert), repo.revert(revert)])
+    expect(reverted.map((receipt) => receipt.replay).sort()).toEqual([false, true])
+    // A troca voltou uma vez só: cada resultado com o dono de antes.
+    expect([await doneOf(S), await doneOf(F)]).toEqual([1, 0])
+    const other = await repo
+      .revert({ ...revert, consentHash: 'd'.repeat(64) })
+      .catch((error: unknown) => error)
+    expect(other instanceof ProfileMergeError).toBe(true)
   })
 })
