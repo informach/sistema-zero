@@ -103,6 +103,61 @@ const ptBR = {
   'lab.problem.page':
     'Este projeto tem código na página (index.html), que ainda não abre a partida com quatro jogadores neste motor. Seu projeto foi preservado.',
   'lab.problem.failed': 'A partida de teste parou. Seu projeto foi preservado.',
+  'online.title': 'Sala online da equipe',
+  'online.intro':
+    'Abre uma sala de verdade, pela internet, com o projeto guardado na sua conta. As outras pessoas da equipe entram com o código da sala, cada uma no próprio computador. Salve e espere o projeto subir para a conta antes de abrir.',
+  'online.open': 'Abrir a sala online',
+  'online.joinLabel': 'Código de uma sala',
+  'online.join': 'Entrar na sala',
+  'online.code': 'Código da sala',
+  'online.codeHint': 'Passe este código para quem vai jogar.',
+  'online.opening': 'Abrindo a sala online…',
+  'online.reconnecting': 'A conexão caiu. Voltando para a sala…',
+  'online.playing': 'Jogando online',
+  'online.lobby': 'Na sala: {n} de 4. Prontos: {ready}. Quem abriu a sala começa a partida.',
+  'online.closed': 'Você saiu da sala online.',
+  'online.ready': 'Estou pronto',
+  'online.start': 'Começar a partida',
+  'online.leave': 'Sair da sala',
+  'online.screen': 'Sua tela na sala online',
+  'online.problem.changed':
+    'O projeto aberto mudou, então você saiu da sala. Entre de novo com o código.',
+  'online.problem.code': 'Esse código não é de uma sala. Confira e tente de novo.',
+  'online.problem.ended': 'A sala foi encerrada.',
+  'online.problem.access-ended': 'Você não pode mais jogar nesta sala.',
+  'online.problem.replaced': 'Você entrou nesta sala por outra janela, e esta saiu.',
+  'online.problem.transport': 'A conexão com a sala caiu e não voltou. Entre de novo com o código.',
+  'online.problem.protocol': 'A sala recusou uma mensagem desta tela. Entre de novo com o código.',
+  'online.problem.failed': 'A sala online parou. Seu projeto foi preservado.',
+  'online.problem.document': 'O jogo da sala não abriu neste editor. Seu projeto foi preservado.',
+  'online.problem.engine': 'Este motor ainda não abre a sala online.',
+  'online.problem.loading': 'O editor ainda está carregando. Tente de novo em alguns segundos.',
+  'online.problem.screen': 'A tela da sala não está aberta.',
+  'online.problem.OWNERSHIP_UNRESOLVED':
+    'Não foi possível conferir a cópia do projeto guardada na sua conta. Salve, espere subir e tente de novo.',
+  'online.problem.HOSTING_UNAVAILABLE': 'Só quem fez o projeto, e só a equipe, abre a sala dele.',
+  'online.problem.SPACE_FORBIDDEN': 'Só a equipe entra nesta sala.',
+  'online.problem.PLAYER_LIMIT': 'A sala já tem quatro jogadores.',
+  'online.problem.RULES_INVALID':
+    'As regras do Multiplayer do projeto não compilaram no servidor. Confira os blocos de regra.',
+  'online.problem.ADAPTER_UNSUPPORTED':
+    'Este projeto ainda não abre a sala online (o motor ou a extensão não são aceitos).',
+  'online.problem.SERVICE_UNAVAILABLE':
+    'A sala online está fora do ar agora. Tente de novo daqui a pouco.',
+  'online.problem.STALE_GENERATION': 'Esta sala já foi encerrada.',
+  'online.problem.INVITE_INVALID': 'Essa sala não existe mais.',
+  'online.problem.AUTHOR_ROOM_LIMIT':
+    'Você já tem três salas abertas dos seus projetos. Encerre uma antes.',
+  'online.problem.HOST_ROOM_LIMIT': 'Você já hospeda uma sala. Encerre a outra antes.',
+  'online.problem.SAVED_PROJECT_UNSEALED':
+    'Este projeto ainda está no formato antigo da nuvem. Salve de novo para abrir a sala.',
+  'online.problem.SAVED_PROJECT_SOURCE_PENDING':
+    'Este projeto está guardado na conta nova, e a sala online dele ainda não abre.',
+  'online.problem.SAVED_PROJECT_UNREADABLE':
+    'A cópia guardada deste projeto não pôde ser lida. Salve de novo e tente outra vez.',
+  'online.problem.NOT_FOUND':
+    'Este projeto ainda não está guardado na sua conta. Salve e espere subir.',
+  'online.problem.other': 'A sala online recusou ({code}). Seu projeto foi preservado.',
 } as const
 
 export type SimulatorCopyKey = keyof typeof ptBR
@@ -204,6 +259,64 @@ const en: Record<SimulatorCopyKey, string> = {
   'lab.problem.page':
     'This project has code in the page (index.html), which does not open the four-player match in this engine yet. Your project was kept.',
   'lab.problem.failed': 'The test match stopped. Your project was kept.',
+  'online.title': 'Team online room',
+  'online.intro':
+    'Opens a real room over the internet with the project saved in your account. Other team members join with the room code, each on their own computer. Save and wait for the project to reach your account before opening.',
+  'online.open': 'Open the online room',
+  'online.joinLabel': 'Room code',
+  'online.join': 'Join the room',
+  'online.code': 'Room code',
+  'online.codeHint': 'Give this code to the players.',
+  'online.opening': 'Opening the online room…',
+  'online.reconnecting': 'The connection dropped. Getting back to the room…',
+  'online.playing': 'Playing online',
+  'online.lobby':
+    'In the room: {n} of 4. Ready: {ready}. Whoever opened the room starts the match.',
+  'online.closed': 'You left the online room.',
+  'online.ready': 'I am ready',
+  'online.start': 'Start the match',
+  'online.leave': 'Leave the room',
+  'online.screen': 'Your screen in the online room',
+  'online.problem.changed':
+    'The open project changed, so you left the room. Join again with the code.',
+  'online.problem.code': 'That is not a room code. Check it and try again.',
+  'online.problem.ended': 'The room was closed.',
+  'online.problem.access-ended': 'You can no longer play in this room.',
+  'online.problem.replaced': 'You joined this room from another window, and this one left.',
+  'online.problem.transport':
+    'The connection to the room dropped and did not come back. Join again with the code.',
+  'online.problem.protocol':
+    'The room refused a message from this screen. Join again with the code.',
+  'online.problem.failed': 'The online room stopped. Your project was kept.',
+  'online.problem.document': 'The room game did not open in this editor. Your project was kept.',
+  'online.problem.engine': 'This engine does not open the online room yet.',
+  'online.problem.loading': 'The editor is still loading. Try again in a few seconds.',
+  'online.problem.screen': 'The room screen is not open.',
+  'online.problem.OWNERSHIP_UNRESOLVED':
+    'The copy of the project saved in your account could not be checked. Save, wait for it to upload and try again.',
+  'online.problem.HOSTING_UNAVAILABLE':
+    'Only the project author, and only the team, can open its room.',
+  'online.problem.SPACE_FORBIDDEN': 'Only the team can join this room.',
+  'online.problem.PLAYER_LIMIT': 'The room already has four players.',
+  'online.problem.RULES_INVALID':
+    'The project Multiplayer rules did not compile on the server. Check the rule blocks.',
+  'online.problem.ADAPTER_UNSUPPORTED':
+    'This project does not open the online room yet (the engine or extension is not accepted).',
+  'online.problem.SERVICE_UNAVAILABLE': 'The online room is down right now. Try again soon.',
+  'online.problem.STALE_GENERATION': 'This room was already closed.',
+  'online.problem.INVITE_INVALID': 'That room no longer exists.',
+  'online.problem.AUTHOR_ROOM_LIMIT':
+    'You already have three rooms open for your projects. Close one first.',
+  'online.problem.HOST_ROOM_LIMIT': 'You already host a room. Close the other one first.',
+  'online.problem.SAVED_PROJECT_UNSEALED':
+    'This project is still in the old cloud format. Save again to open the room.',
+  'online.problem.SAVED_PROJECT_SOURCE_PENDING':
+    'This project is saved in the new account storage, and its online room does not open yet.',
+  'online.problem.SAVED_PROJECT_UNREADABLE':
+    'The saved copy of this project could not be read. Save again and try once more.',
+  'online.problem.NOT_FOUND':
+    'This project is not saved in your account yet. Save and wait for it to upload.',
+  'online.problem.other': 'The online room refused ({code}). Your project was kept.',
 }
 
 const dictionaries: Record<SimulatorLocale, Record<SimulatorCopyKey, string>> = {

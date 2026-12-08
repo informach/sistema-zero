@@ -12,6 +12,7 @@ import { Button, Modal } from '#ui'
 import { isPythonProject } from '../../../core/editableProject'
 import { useProjectStore } from '../../../state/projectStore'
 import { StudioStoresContext } from '../../../state/storesContext'
+import { useStudioMultiplayerOnline } from '../../../studio/multiplayer-online'
 import { useStudioExecution } from '../../../studio/observation'
 import { useStudioRuntimeEnvironment } from '../../../studio/runtime-environment'
 import {
@@ -34,6 +35,7 @@ import {
   type LabState,
 } from './labSession'
 import { createHiddenWorldFrame } from './labWorldCapture'
+import { OnlineRoomSection } from './OnlineRoomSection'
 
 const t = simulatorCopy('pt-BR')
 
@@ -61,6 +63,8 @@ export function EditorMultiplayerPanel(): JSX.Element {
   const host = useRef({ environment, execution })
   host.current = { environment, execution }
   const pythonRuns = useRef(new Map<PlayerSlot, { dispose(): Promise<void> }>())
+  // A sala online (Etapa 6.4) só existe quando o host passou o adaptador (só a equipe).
+  const online = useStudioMultiplayerOnline()
 
   // A sessão vive enquanto o painel existe; sair do painel encerra a partida.
   useEffect(
@@ -292,6 +296,7 @@ export function EditorMultiplayerPanel(): JSX.Element {
           {t('lab.open')}
         </Button>
       </div>
+      {online ? <OnlineRoomSection online={online} supported={support === 'ok'} /> : null}
       <Modal
         open={open}
         onClose={() => void close()}

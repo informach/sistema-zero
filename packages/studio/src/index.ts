@@ -152,6 +152,10 @@ export type {
   StudioMoldaImportResult,
   StudioMoldaLibraryAdapter,
 } from './studio/molda-library'
+export {
+  OnlineRoomRefusal,
+  type StudioMultiplayerOnline,
+} from './studio/multiplayer-online'
 export type {
   StudioPintaDrawingSummary,
   StudioPintaImportResult,
