@@ -87,6 +87,7 @@ import {
   type CreationHistoryRowConversion,
   type CreationHistoryV1Row,
   type CreationHistoryV1Source,
+  creationHistoryImportSourceTool,
   creationRowImportObjects,
   lessonCreationImportObjects,
   planCreationHistoryKeyImport,
@@ -653,8 +654,8 @@ export class DrizzleCreationHistoryImportRepository implements CreationHistoryIm
               subjectKind: subject.kind,
               subjectId: id,
               creatorAccountSnapshotId: learningSubjectCoordinates(target.identity).accountId ?? id,
-              tool: String(
-                entry.sourceKey.split('/')[subject.kind === 'adult_account' ? 3 : 2],
+              tool: creationHistoryImportSourceTool(
+                entry.sourceKey,
               ) as typeof creationHistoryPrecopies.$inferInsert.tool,
               role: entry.role,
               codec: entry.codec,

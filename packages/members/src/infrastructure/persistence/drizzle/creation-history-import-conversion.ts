@@ -121,6 +121,17 @@ function text(value: unknown): string {
   return value
 }
 
+/**
+ * A ferramenta de uma chave V1 de origem, pela forma da própria chave: `creations/adult/<id>/<tool>/`
+ * ou `creations/<id>/<tool>/`. Lote V7a2: o jogo do Pensa do adulto fora do lugar tem a forma Kids
+ * (`creations/<conta>/studio/...`) com o sujeito adulto, então a ferramenta nunca sai do tipo do
+ * sujeito (antes, a pré-cópia lia o nome do jogo como ferramenta e o banco recusava o enum).
+ */
+export function creationHistoryImportSourceTool(sourceKey: string): string {
+  const parts = sourceKey.split('/')
+  return (parts[1] === 'adult' ? parts[3] : parts[2]) ?? ''
+}
+
 /** A chave V1 de UM sujeito vira a canônica pelas funções fixas do core; nunca outra pessoa. */
 export function canonicalImportObjectKey(target: CreationHistoryImportTarget, v1Key: string) {
   try {

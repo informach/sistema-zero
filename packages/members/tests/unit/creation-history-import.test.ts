@@ -19,6 +19,7 @@ import {
   CREATION_HISTORY_PENSA_ADULT_MISPLACED,
   CREATION_IN_FLIGHT_COLUMNS,
   canonicalImportObjectKey,
+  creationHistoryImportSourceTool,
   creationRowImportObjects,
   misplacedPensaAdultGame,
   planCreationHistoryKeyImport,
@@ -514,6 +515,24 @@ describe('virada, lote V7a2: o jogo do Pensa do adulto fora do lugar (portão 7)
     expect(plan(row({ parts: [], bytes: 40 })).objects.map((entry) => entry.sourceKey)).toEqual([
       misplacedMain,
     ])
+  })
+
+  test('a pré-cópia lê a ferramenta pela forma da chave (a fora do lugar é do Estúdio, não do jogo)', () => {
+    expect(creationHistoryImportSourceTool(misplacedMain)).toBe('studio')
+    expect(creationHistoryImportSourceTool(misplacedPart)).toBe('studio')
+    expect(
+      creationHistoryImportSourceTool(`creations/adult/${adult}/studio/${game}/3.json.gz`),
+    ).toBe('studio')
+    expect(creationHistoryImportSourceTool(`creations/${kid}/molda/m/2.json.gz`)).toBe('molda')
+    expect(
+      creationHistoryImportSourceTool(
+        `creations/adult/${adult}/lesson-pinta/${randomUUID()}/1.json.gz`,
+      ),
+    ).toBe('lesson-pinta')
+    // Cada objeto do plano tem a ferramenta da linha (a coluna da pré-cópia é um enum).
+    expect(
+      plan(row()).objects.map((entry) => creationHistoryImportSourceTool(entry.sourceKey)),
+    ).toEqual(['studio', 'studio'])
   })
 
   test('qualquer outra forma segue key_unmappable', () => {
