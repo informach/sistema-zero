@@ -112,7 +112,7 @@ describe('virada, lote V7a: os recibos do selo, da ativação e da desativação
   test('a ativação sai do selo com a mesma coorte; a desativação volta ao selo', () => {
     const sealed = CreationCutViewSchema.parse(sealRecord().view)
     const activate = {
-      purpose: 'creation_source_cut_v1',
+      purpose: 'creation_source_cut_v1' as const,
       action: 'activate' as const,
       id: randomUUID(),
       cutId,
@@ -152,7 +152,7 @@ describe('virada, lote V7a: os recibos do selo, da ativação e da desativação
 
     const before = CreationCutViewSchema.parse(activated)
     const deactivate = {
-      purpose: 'creation_source_cut_v1',
+      purpose: 'creation_source_cut_v1' as const,
       action: 'deactivate' as const,
       id: randomUUID(),
       cutId,

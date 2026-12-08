@@ -1,4 +1,5 @@
 import {
+  type CreationSourceActivate,
   creationCutRequestHash,
   creationCutValueHash,
 } from '@sistemazero/core/creations/creation-source-cut'
@@ -11,7 +12,6 @@ import {
   creationHistoryValueHash,
 } from '../../../domain/creations/creation-history'
 import {
-  type CreationSourceActivate,
   type CreationSourceActivationRecord,
   CreationSourceActivationRecordSchema,
 } from '../../../domain/creations/creation-source-cut'
