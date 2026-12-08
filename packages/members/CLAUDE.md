@@ -591,6 +591,20 @@ Frente em `docs/implantacao/trilhas-faixas/README.md`.
   criações seguem no inventário retido (o contrato exige todas) e contam zero. O perfil de UUID
   igual é outro sujeito e fica. Antes (v5), as criações eram só contadas como retidas, e qualquer
   adulto que usou o Estúdio ou o Pinta caía em `review_required` (Reviews046, 003).
+- **Recados com a fonte em `legacy` (política `members-adult-namespace-v7`, 08/12/2026).**
+  `conversation-adult-erasure.repository.ts` lê o modo da fonte de recados sob a trava
+  compartilhada.
+  - **`legacy`:** os V1 ainda são a fonte viva. As conversas do próprio adulto (`teacher_threads`
+    com `user_id` igual à conta e `audience='adult'`) saem direto, com mensagens e leituras em
+    cascata; o gatilho da 0213 deixa o DELETE nesse modo. As de público Kids com o mesmo UUID podem
+    ser do perfil-padrão legado da criança e ficam guardadas, contadas em
+    `ambiguous_legacy_teacher_threads` (`ambiguous_preserved`, não trava). Nesse modo,
+    `conversation_history_unqualified` fica em zero.
+  - **`canonical`:** segue o caminho qualificado, com raiz e redação.
+  - **`frozen` ou sem controle:** 503 `CONVERSATION_SOURCE_UNAVAILABLE`; o Auth tenta de novo.
+  - **Intenção:** é gravada nos dois modos, porque o apagamento dos contatos antigos a confere.
+  - **Por quê:** antes da v7, a staging (fonte em `legacy`) recusava toda remoção adulta com 503 e
+    deixava a conta bloqueada.
 - **A intenção.** Uma transação que apaga no V1 grava antes uma intenção com
   `transaction_id = pg_current_xact_id()::text`:
   - a purga da conta: uma linha em `legacy_creation_erasure_intents` (`scope = 'account_purge'`,

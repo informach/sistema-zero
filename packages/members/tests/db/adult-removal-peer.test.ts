@@ -6,6 +6,7 @@ import {
   AdultRemovalPeerRecordSchema,
   canonicalAdultRemovalPeerRecord,
   canonicalAdultRemovalPeerRequest,
+  qualifyAdultRemovalPeerDestination,
 } from '@sistemazero/core/account-removal/peer'
 import {
   AdultRemovalPurposeRequestSchema,
@@ -41,6 +42,9 @@ import {
   lessonSectionProgress,
   lessons,
   modules,
+  teacherMessages,
+  teacherThreadStaffReads,
+  teacherThreads,
   xpEvents,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { activateEmptyConversationSourceFixture } from '../support/conversation-cutover-fixture'
@@ -351,7 +355,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         },
         receipt = await peer.purge(command)
       expect(receipt.state).toBe('peer_purged')
-      expect(receipt.policy).toBe('members-adult-namespace-v6')
+      expect(receipt.policy).toBe('members-adult-namespace-v7')
       expect(receipt.privateCleanup).toMatchObject({
         state: 'confirmed',
         operationId: receipt.operationId,
@@ -1090,6 +1094,88 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           eq(adultRemovalPeerReceipts.operationId, command.operationId),
         ),
       ).toBe(0)
+    })
+  },
+)
+
+describe.skipIf(!accessRightsDatabaseUrl)(
+  'par Members da remoção adulta com a fonte de recados em legacy',
+  () => {
+    beforeAll(async () => {
+      database = await openAccessRightsDatabase()
+    }, 60_000)
+    afterAll(async () => {
+      await database?.close()
+    })
+
+    test('os recados do próprio adulto saem; o de público Kids com o mesmo UUID fica guardado sem travar', async () => {
+      const [source] = await db().execute<{ mode: string }>(
+        sql`select mode from members.conversation_source_controls where source='teacher-conversations-v1'`,
+      )
+      expect(source?.mode).toBe('legacy')
+      const accountId = randomUUID(),
+        teacherId = randomUUID(),
+        adultThread = randomUUID(),
+        kidsThread = randomUUID(),
+        now = new Date(at - 60_000)
+      for (const [id, audience] of [
+        [adultThread, 'adult'],
+        [kidsThread, 'kids'],
+      ] as const)
+        await db().insert(teacherThreads).values({
+          id,
+          userId: accountId,
+          accountId,
+          audience,
+          contextType: 'general',
+          title: 'Dúvida',
+          lastMessageAt: now,
+          createdAt: now,
+        })
+      for (const [threadId, authorRole, authorId] of [
+        [adultThread, 'student', accountId],
+        [adultThread, 'teacher', teacherId],
+        [kidsThread, 'student', accountId],
+      ] as const)
+        await db()
+          .insert(teacherMessages)
+          .values({
+            id: randomUUID(),
+            threadId,
+            authorRole,
+            authorId,
+            authorName: authorRole === 'teacher' ? 'Professora' : 'Aluno',
+            body: 'Recado de teste',
+            createdAt: now,
+          })
+      await db()
+        .insert(teacherThreadStaffReads)
+        .values({ threadId: adultThread, staffUserId: teacherId, readAt: now })
+      const receipt = await service(({ operationId: op }) =>
+        Response.json(purposeFor(op, accountId)),
+      ).purge({
+        purpose: 'adult_removal_peer_v2',
+        namespace: 'members',
+        operationId: randomUUID(),
+        target: { kind: 'adult_account', accountId },
+        expectedPurposeHash: '1'.repeat(64),
+      })
+      expect(receipt.policy).toBe('members-adult-namespace-v7')
+      expect(receipt.deleted).toMatchObject({
+        teacher_threads: 1,
+        teacher_messages: 2,
+        teacher_thread_staff_reads: 1,
+      })
+      expect(receipt.retained).toMatchObject({
+        teacher_threads: 0,
+        conversation_history_unqualified: 0,
+        ambiguous_legacy_teacher_threads: 1,
+      })
+      expect(qualifyAdultRemovalPeerDestination(receipt)).toEqual({ state: 'qualified' })
+      expect(
+        (await db().select({ id: teacherThreads.id }).from(teacherThreads)).map((row) => row.id),
+      ).toEqual([kidsThread])
+      expect(await count(teacherMessages, eq(teacherMessages.threadId, kidsThread))).toBe(1)
     })
   },
 )
