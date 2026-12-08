@@ -47,6 +47,18 @@ export const gameTwoDAudioRuntime = `  // ---- Áudio (Web Audio, sem assets) --
     } catch (e) {}
     return audioCtx;
   }
+  function _tryResumeAudioContext() {
+    var ctx = audioCtx;
+    if (_paused || !ctx) return false;
+    if (ctx.state !== 'suspended' || typeof ctx.resume !== 'function') return true;
+    try {
+      // O dispositivo pode recusar a retomada depois que o gesto terminou (WebKit).
+      // Observe a promessa sem desativar o contexto: outro gesto/efeito pode tentar de novo.
+      var pending = ctx.resume();
+      if (pending && typeof pending.catch === 'function') pending.catch(function () {});
+    } catch (error) { return false; }
+    return true;
+  }
   function unlockAudio() {
     audioGestureSeen = true;
     // Solta os sons de ARQUIVO que ficaram esperando o gesto (o guard de _paused
@@ -54,9 +66,7 @@ export const gameTwoDAudioRuntime = `  // ---- Áudio (Web Audio, sem assets) --
     _releaseClips();
     if (_paused) return;
     var ctx = ensureAudio();
-    try {
-      if (ctx && ctx.state === 'suspended' && ctx.resume) ctx.resume();
-    } catch (e) {}
+    _tryResumeAudioContext();
     if (ctx && !_musicStop && _musicState && !_paused && _musicTimer === null) _musicNext();
   }
   if (window.addEventListener) {
@@ -69,7 +79,7 @@ export const gameTwoDAudioRuntime = `  // ---- Áudio (Web Audio, sem assets) --
     var ctx = ensureAudio();
     if (!ctx) return;
     try {
-      if (ctx.state === 'suspended' && ctx.resume) ctx.resume();
+      if (!_tryResumeAudioContext()) return;
       var osc = ctx.createOscillator();
       var gain = ctx.createGain();
       osc.type = 'square';
@@ -91,7 +101,7 @@ export const gameTwoDAudioRuntime = `  // ---- Áudio (Web Audio, sem assets) --
     var ctx = ensureAudio();
     if (!ctx) return;
     try {
-      if (ctx.state === 'suspended' && ctx.resume) ctx.resume();
+      if (!_tryResumeAudioContext()) return;
       var osc = ctx.createOscillator(), gain = ctx.createGain();
       var t = ctx.currentTime;
       osc.type = type || 'square';
@@ -113,7 +123,7 @@ export const gameTwoDAudioRuntime = `  // ---- Áudio (Web Audio, sem assets) --
     var ctx = ensureAudio();
     if (!ctx) return;
     try {
-      if (ctx.state === 'suspended' && ctx.resume) ctx.resume();
+      if (!_tryResumeAudioContext()) return;
       var t0 = ctx.currentTime;
       var pk = _finiteNumber(peak, 0.1);
       for (var i = 0; i < notes.length; i++) {
