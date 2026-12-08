@@ -9,6 +9,7 @@ import {
   validateRules,
 } from '@sistemazero/core/multiplayer'
 import race2d from '../../../multiplayer-sim/tests/fixtures/2d-race.json'
+import hybrid3d from '../../../multiplayer-sim/tests/fixtures/3d-hybrid.json'
 import race3d from '../../../multiplayer-sim/tests/fixtures/3d-race.json'
 import cards from '../../../multiplayer-sim/tests/fixtures/rules/cards.json'
 // Prova de paridade: a sala local do Estúdio entra aqui SÓ no teste, para comparar. O serviço
@@ -50,7 +51,12 @@ interface Plan {
   command(
     slot: PlayerSlot,
     tick: number,
+    seen: ConfirmedSnapshot,
   ): { action: string; entityId: number | null; values: number[] } | null
+  /** Rajada de ações num tick só, além do teto da fila: as duas salas aceitam e recusam igual. */
+  burst?: { tick: number; slot: PlayerSlot; count: number; action: string }
+  /** O que o cenário precisa ter exercitado nos frames (para não comparar um jogo parado). */
+  covers?: (frames: KernelFrame[]) => void
 }
 
 const PLANS: Record<string, { rules: unknown; plan: Plan }> = {
@@ -70,11 +76,36 @@ const PLANS: Record<string, { rules: unknown; plan: Plan }> = {
           : tick % 50 === 0 && slot === 2
             ? { action: 'fire', entityId: null, values: [] }
             : null,
+      burst: { tick: 20, slot: 1, count: 40, action: 'fire' },
     },
   },
   'turnos com cartas ocultas': {
     rules: cards,
     plan: { input: () => null, command: () => null },
+  },
+  'híbrido: turnos com passar a vez e fim de vez pela sala, depois ação': {
+    rules: hybrid3d,
+    plan: {
+      input: () => null,
+      // Na fase de turnos, o jogador 1 passa a vez quando ela é dele; as vezes dos outros vencem
+      // pelo relógio da sala (evento de fim de vez). Na fase de ação, o jogador 1 atira.
+      command: (slot, tick, seen) =>
+        seen.publicState.phaseId === 'turns' &&
+        slot === 1 &&
+        seen.publicState.currentPlayer === 1 &&
+        tick % 5 === 0
+          ? { action: 'pass', entityId: null, values: [] }
+          : seen.publicState.phaseId === 'action' && slot === 1 && tick % 15 === 0
+            ? { action: 'shoot', entityId: null, values: [] }
+            : null,
+      covers: (frames) => {
+        const commands = frames.flatMap((frame) => frame.commands.map((item) => item.action))
+        expect(commands).toContain('pass')
+        expect(
+          frames.some((frame) => frame.events.some((event) => event.kind === 'turn-timeout')),
+        ).toBe(true)
+      },
+    },
   },
   'ação competitiva 3D (rebobinar)': {
     rules: race3d,
@@ -147,7 +178,22 @@ describe('a sala do servidor e a sala local chegam ao mesmo estado canônico por
         keep((await server.start()).deliveries)
         const frames: KernelFrame[] = []
         let operation = 0
+        let refusedLocal = 0
+        let refusedServer = 0
         for (let index = 0; index < TICKS; index++) {
+          // Pausa de dez passos nas duas salas: nada anda, e a retomada continua igual.
+          if (index === 90) {
+            local.pause()
+            server.pause()
+          }
+          if (index >= 90 && index < 100) {
+            expect(await server.step()).toBeNull()
+            continue
+          }
+          if (index === 100) {
+            local.resume()
+            server.resume()
+          }
           const tick = server.tick + 1
           if (index === 40) {
             await local.leave(3)
@@ -174,7 +220,28 @@ describe('a sala do servidor e a sala local chegam ao mesmo estado canônico por
               view.sendInput(input)
               server.receiveInput(slot, epoch, { seq: tick, tick, ...input })
             }
-            const command = plan.command(slot, tick)
+            if (plan.burst && plan.burst.tick === tick && plan.burst.slot === slot) {
+              for (let n = 0; n < plan.burst.count; n++) {
+                const operationId = uuid(++operation)
+                const action = { action: plan.burst.action, entityId: null, values: [] }
+                try {
+                  view.sendAction({ operationId, ...action })
+                } catch {
+                  refusedLocal++
+                }
+                try {
+                  server.receiveCommand(slot, epoch, {
+                    operationId,
+                    expectedRevision: seen.publicState.revision,
+                    viewTick: seen.publicState.tick,
+                    ...action,
+                  })
+                } catch {
+                  refusedServer++
+                }
+              }
+            }
+            const command = plan.command(slot, tick, seen)
             if (command) {
               const operationId = uuid(++operation)
               view.sendAction({ operationId, ...command })
@@ -199,6 +266,10 @@ describe('a sala do servidor e a sala local chegam ao mesmo estado canônico por
         }
         // Os frames entregues ao kernel são os mesmos, tick a tick (o primeiro é a abertura).
         expect(local.journal().slice(1)).toEqual(frames)
+        // A fila cheia recusa o mesmo número de ações nas duas salas.
+        expect(refusedServer).toBe(refusedLocal)
+        if (plan.burst) expect(refusedServer).toBe(plan.burst.count - 32)
+        plan.covers?.(frames)
         expect(
           frames.some((frame) => frame.events.some((event) => event.kind === 'player-left')),
         ).toBe(true)
