@@ -36,19 +36,21 @@ import {
 import { type P102Stack, p102DatabaseUrl, startP102Stack } from './support/p102-stack'
 
 const configured = p102DatabaseUrl(),
+  // As missões diárias que contam o próprio tipo no ledger (`xp_events.source_type`).
+  LedgerGoal = z.enum([
+    'lesson_complete',
+    'quiz_passed',
+    'studio_submitted',
+    'mural_comment',
+    'clube_thread',
+  ]),
   MissionShelf = z.object({
     daily: z.array(
       z.object({
         slug: z.string(),
-        goalType: z.enum([
-          'lesson_complete',
-          'quiz_passed',
-          'studio_submitted',
-          'mural_comment',
-          'clube_thread',
-          // Trilhas por faixa (G2): conta os itens concluídos (`course_complete`/`activity_complete`).
-          'track_item',
-        ]),
+        // Trilhas por faixa (G2): `track_item` conta os itens concluídos
+        // (`course_complete`/`activity_complete`), não o próprio tipo.
+        goalType: z.union([LedgerGoal, z.literal('track_item')]),
         target: z.number().int(),
       }),
     ),
@@ -249,6 +251,7 @@ describe.skipIf(!configured)('G3 próprio com Auth e Members reais', () => {
       (item) => item.goalType !== 'clube_thread' && item.goalType !== 'track_item',
     )
     if (!mission) throw new Error('Missão universal ausente.')
+    const sourceType = LedgerGoal.parse(mission.goalType)
     // Marco factual privado da fixture: não fabrica autoridade Auth nem licença. O claim lê o ledger real.
     await db.transaction(async (tx) => {
       await tx.insert(xpEvents).values(
@@ -256,7 +259,7 @@ describe.skipIf(!configured)('G3 próprio com Auth e Members reais', () => {
           id: randomUUID(),
           userId: profileId,
           audience: 'kids' as const,
-          sourceType: mission.goalType,
+          sourceType,
           sourceId: randomUUID(),
           amount: 0,
           createdAt: new Date(),
