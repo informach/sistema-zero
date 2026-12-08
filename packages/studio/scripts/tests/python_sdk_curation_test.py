@@ -210,6 +210,20 @@ class SdkCurationTests(unittest.TestCase):
             self.assertIn('count', data['mainUnknown'])
             self.assertFalse(any(row['name'] == 'count' for row in data['mainGlobals']))
 
+    def test_unrequested_large_dependency_is_an_opaque_shell_not_a_truncated_inventory(self):
+        for explicit in (False, True):
+            with SdkEnvironment() as env:
+                (env.sdk / 'sdk_large_dependency.py').write_text('globals().update({f"constant_{i}": i for i in range(17000)})\n', encoding='utf-8')
+                (env.sdk / 'sdk_reference_shell.py').write_text('import sdk_large_dependency as dependency\nvalue = 1\n', encoding='utf-8')
+                if explicit:
+                    with self.assertRaisesRegex(RuntimeError, 'inventário público'):
+                        env.collect(['sdk_large_dependency'])
+                else:
+                    _, _, data = env.collect(['sdk_reference_shell'])
+                    self.assertEqual(member(data, 'sdk_reference_shell', 'dependency')['module'], 'sdk_large_dependency')
+                    self.assertIsNone(module(data, 'sdk_large_dependency')['members'])
+                    self.assertIsNone(module(data, 'sdk_large_dependency')['starExports'])
+
     def test_invalid_public_identifiers_prevent_a_public_wildcard_claim(self):
         with SdkEnvironment() as env:
             # The snapshot has already been taken, so this is an SDK mutation,

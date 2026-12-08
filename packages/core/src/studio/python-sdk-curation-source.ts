@@ -218,8 +218,10 @@ def _sz_sdk_collect(roots):
     for value in initial_entries.values():
         if not _sz_sdk_scalar(value):
             wanted.update(pair[0] for pair in all_values.get(id(value), []))
-    # Include parents, actual module-valued members and the parents needed by
-    # baseline cache aliases. These relationships are object identities, not names guessed from __module__.
+    # Inspect requested namespaces and actual API providers, not the whole
+    # transitive SDK. Merely referenced dependency modules are explicit opaque
+    # shells unless also requested or needed as an API provider.
+    referenced = set(wanted)
     queue = list(wanted)
     while queue:
         name = queue.pop()
@@ -238,7 +240,7 @@ def _sz_sdk_collect(roots):
         if captured is not None:
             for member, value in captured[0].items():
                 if _sz_sdk_name(member) and id(value) in canonical:
-                    related.append(canonical[id(value)])
+                    referenced.add(canonical[id(value)])
                 elif _sz_sdk_name(member) and not member.startswith('__'):
                     origin = value_origin(value)
                     if origin is not None:
@@ -252,9 +254,21 @@ def _sz_sdk_collect(roots):
             if related_name not in wanted:
                 wanted.add(related_name)
                 queue.append(related_name)
+    referenced.update(wanted)
+    # Shells still carry their real identity/kind and a valid parent hierarchy.
+    queue = list(referenced)
+    while queue:
+        name = queue.pop()
+        if '.' in name:
+            parent = canonical.get(id(cache.get(name.rsplit('.', 1)[0])))
+            if parent is None:
+                raise RuntimeError('O pacote pai SDK não possui identidade.')
+            if parent not in referenced:
+                referenced.add(parent)
+                queue.append(parent)
     modules = []
     count = 0
-    for name in sorted(wanted):
+    for name in sorted(referenced):
         identity = by_name[name]
         module = objects[identity]
         captured = tables[identity]
@@ -266,7 +280,7 @@ def _sz_sdk_collect(roots):
             spec_fields = object.__getattribute__(spec, '__dict__') if spec is not None and type(spec) is _sz_sdk_spec_type else {}
             kind = 'namespace' if spec_fields.get('origin') is None else 'package'
         members, exports = None, None
-        if captured is not None and current is not None:
+        if name in wanted and captured is not None and current is not None:
             original, original_all = captured
             unchanged = all(key in current and _sz_sdk_same(value, current[key])
                             for key, value in original.items() if _sz_sdk_name(key) and key != '__all__')
@@ -284,7 +298,7 @@ def _sz_sdk_collect(roots):
                     if not _sz_sdk_name(member):
                         continue
                     target = canonical.get(id(value))
-                    row = {'name': member, 'module': target if target in wanted else None}
+                    row = {'name': member, 'module': target if target in referenced else None}
                     members.append(row)
                 complete_names = all(_sz_sdk_name(key) for key in original if not key.startswith('_'))
                 if original_all is not None and all(_sz_sdk_name(key) and key in original for key in original_all):
