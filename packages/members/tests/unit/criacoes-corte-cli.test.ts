@@ -472,6 +472,42 @@ describe('criacoes-corte.ts qualify: argumentos', () => {
       }),
     ).toMatchObject({ environment: 'staging' })
   })
+
+  test('a régua do ambiente é a mesma da página: local fora de produção, staging exato', () => {
+    // A variável do Railway vazia conta como ausente: o banco local continua local.
+    expect(
+      parseCriacoesCorteArgs(previewArgs, { ...qualifyEnv, RAILWAY_ENVIRONMENT_NAME: '  ' }),
+    ).toMatchObject({ environment: 'local' })
+    // Revisão de segurança (08/12/2026): NODE_ENV=production nunca é o banco local.
+    expect(
+      usage(() => parseCriacoesCorteArgs(previewArgs, { ...qualifyEnv, NODE_ENV: 'production' })),
+    ).toContain('fora de NODE_ENV=production')
+    const staging = previewArgs.map((arg) => (arg === 'local' ? 'staging' : arg))
+    expect(
+      usage(() =>
+        parseCriacoesCorteArgs(staging, { ...qualifyEnv, RAILWAY_ENVIRONMENT_NAME: 'Staging' }),
+      ),
+    ).toContain('O ambiente declarado é staging')
+    // Os passos do corte passam pela mesma régua.
+    expect(
+      usage(() =>
+        parseCriacoesCorteArgs(
+          [
+            'freeze',
+            '--previa',
+            'p.json',
+            '--operacao',
+            operation,
+            '--actor',
+            operator,
+            '--expect-environment',
+            'local',
+          ],
+          { ...qualifyEnv, NODE_ENV: 'production' },
+        ),
+      ),
+    ).toContain('O ambiente declarado é local')
+  })
 })
 
 describe('criacoes-corte.ts qualify: resumos sem ids', () => {

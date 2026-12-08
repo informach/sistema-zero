@@ -1,4 +1,5 @@
 import { CreationCutAdminService } from './application/creations/creation-cut-admin.service'
+import { resolveCreationCutEnvironment } from './application/creations/creation-cut-environment'
 import { CreationSourceCutService } from './application/creations/creation-source-cut.service'
 import { CreationSubjectAnchoringService } from './application/creations/creation-subject-anchoring.service'
 import { createHistoryIdentitySourceHttpGateway } from './infrastructure/gateways/history-identity-source-http.gateway'
@@ -20,8 +21,9 @@ import type { creationSourceCutAdminRoutes } from './interfaces/http/routes/crea
 /**
  * Virada das criações, lote V7b-admin: as rotas da página "Virada das criações". Só com o Auth
  * configurado (a sessão viva da administradora) e o token interno (a chave do selo da prévia). O
- * ambiente sai do Railway: staging é staging, sem Railway é o banco local, e o resto (produção)
- * recusa até um lote próprio.
+ * ambiente sai da régua única do CLI e da página (`resolveCreationCutEnvironment`): staging só com
+ * o Railway em staging; local só sem Railway, com o banco e o Auth em loopback e fora de produção;
+ * o resto (produção) recusa até um lote próprio.
  */
 export function createCreationCutAdmin(input: {
   db: Database
@@ -30,6 +32,8 @@ export function createCreationCutAdmin(input: {
     AUTH_INTERNAL_TOKEN?: string
     INTERNAL_API_TOKEN?: string
     REQUIRE_ADMIN: boolean
+    DATABASE_URL?: string
+    NODE_ENV?: string
   }>
   clock: () => Date
   railwayEnvironment: string | undefined
@@ -56,8 +60,12 @@ export function createCreationCutAdmin(input: {
     store: new DrizzleCreationSubjectAnchoringStore(db),
     clock,
   })
-  const environment =
-    input.railwayEnvironment === 'staging' ? 'staging' : input.railwayEnvironment ? null : 'local'
+  const environment = resolveCreationCutEnvironment({
+    RAILWAY_ENVIRONMENT_NAME: input.railwayEnvironment,
+    NODE_ENV: env.NODE_ENV,
+    DATABASE_URL: env.DATABASE_URL,
+    AUTH_BASE_URL: env.AUTH_BASE_URL,
+  })
   return {
     httpDeps: {
       creationCutAdmin: {

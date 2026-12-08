@@ -1,4 +1,5 @@
 import { resolve } from 'node:path'
+import { resolveCreationCutEnvironment } from '../../src/application/creations/creation-cut-environment'
 import {
   CREATION_CUT_ACCEPT_SKIPS_CONFIRMATION,
   CREATION_CUT_QUALIFY_CONFIRMATION,
@@ -216,32 +217,28 @@ function integerFlag(
 }
 
 /**
- * Onde o operador diz que roda, conferido com o ambiente de verdade: `local` exige o banco e o
- * Auth em localhost e nenhum ambiente Railway; `staging` exige `RAILWAY_ENVIRONMENT_NAME=staging`
- * (a variável que o Railway põe em todo serviço). Produção não roda no lote V3.
+ * Onde o operador diz que roda, conferido com o ambiente de verdade pela régua única da página e
+ * do CLI (`resolveCreationCutEnvironment`): `local` exige o banco e o Auth em localhost, nenhum
+ * ambiente Railway e `NODE_ENV` fora de produção; `staging` exige `RAILWAY_ENVIRONMENT_NAME`
+ * exatamente `staging` (a variável que o Railway põe em todo serviço). Produção não roda.
  */
 export function assertCriacoesCorteEnvironment(
   expected: 'staging' | 'local',
   env: Readonly<Record<string, string | undefined>>,
   urls: { databaseUrl: string; authBaseUrl: string },
 ) {
-  const railway = env.RAILWAY_ENVIRONMENT_NAME?.trim()
-  if (expected === 'staging') {
-    if (railway !== 'staging')
-      throw new CriacoesCorteUsageError(
-        'O ambiente declarado é staging, mas RAILWAY_ENVIRONMENT_NAME não é staging. Nada foi feito.',
-      )
-    return
-  }
-  const local = ['localhost', '127.0.0.1', '[::1]']
-  if (
-    railway ||
-    !local.includes(new URL(urls.databaseUrl).hostname) ||
-    !local.includes(new URL(urls.authBaseUrl).hostname)
+  const actual = resolveCreationCutEnvironment({
+    RAILWAY_ENVIRONMENT_NAME: env.RAILWAY_ENVIRONMENT_NAME,
+    NODE_ENV: env.NODE_ENV,
+    DATABASE_URL: urls.databaseUrl,
+    AUTH_BASE_URL: urls.authBaseUrl,
+  })
+  if (actual === expected) return
+  throw new CriacoesCorteUsageError(
+    expected === 'staging'
+      ? 'O ambiente declarado é staging, mas RAILWAY_ENVIRONMENT_NAME não é staging. Nada foi feito.'
+      : 'O ambiente declarado é local: o banco e o Auth precisam estar em localhost, fora do Railway e fora de NODE_ENV=production. Nada foi feito.',
   )
-    throw new CriacoesCorteUsageError(
-      'O ambiente declarado é local: o banco e o Auth precisam estar em localhost, fora do Railway. Nada foi feito.',
-    )
 }
 
 const STEP_FLAGS = [
