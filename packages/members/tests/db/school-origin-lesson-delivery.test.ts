@@ -600,13 +600,20 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         where = { blockId: upToDatePintaId, lessonId: upToDateLessonId },
         ticket = await drawOnTablet(f, where),
         family = home(f)
-      // A linha canônica do perfil da escola não tem conta (o que os leitores comparam).
+      // A linha canônica do perfil da escola não tem conta (o que os leitores comparam). No
+      // canônico, a conta é a coluna `creator_account_snapshot_id` (não há `account_id`).
       const [row] = await database.connection.sql<
-        { account_id: string | null; revision: number; content_fingerprint: string | null }[]
-      >`select account_id, revision, content_fingerprint from members.learning_creations
-        where subject_id=${f.profileId} and tool='lesson-pinta' and item_id=${upToDatePintaId}`
+        {
+          creator_account_snapshot_id: string | null
+          revision: number
+          content_fingerprint: string | null
+        }[]
+      >`select creator_account_snapshot_id, revision, content_fingerprint
+        from members.learning_creations
+        where subject_kind='learner_profile' and subject_id=${f.profileId}::uuid
+          and tool='lesson-pinta' and item_id=${upToDatePintaId}`
       expect(row).toEqual({
-        account_id: null,
+        creator_account_snapshot_id: null,
         revision: ticket.revision,
         content_fingerprint: FIRST,
       })
@@ -625,17 +632,20 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         { storageKey: plan.snapshot.source.storageKey, url: 'https://ugc.test/em-dia' },
         { copyGeneration: plan.copyGeneration },
       )
-      const request = await family.request(),
-        context = await request.storage.resolve(),
-        lesson = await new DrizzleCourseRepository(db).findLessonWithContent(upToDateLessonId)
+      const lesson = await new DrizzleCourseRepository(db).findLessonWithContent(upToDateLessonId)
       if (!lesson) throw new Error('Aula ausente.')
-      const outdated = async () =>
-        JSON.stringify(await sections(f.options.clock).read(context, lesson)).includes(
+      // Cada leitura resolve a sessão de agora (o relógio da prova anda abaixo).
+      const outdated = async () => {
+        const context = await (await family.request()).storage.resolve()
+        return JSON.stringify(await sections(f.options.clock).read(context, lesson)).includes(
           'submission-outdated',
         )
+      }
       // O rascunho é o enviado: nada pede o envio de novo.
       expect(await outdated()).toBe(false)
-      // O desenho muda no tablet depois do envio (o rascunho canônico mais novo que o envio).
+      // O desenho muda no tablet DEPOIS do envio: o relógio da prova é fixo, e o "envio em dia" só
+      // pede o envio de novo quando o rascunho é mais novo que o envio (`submissionFreshness`).
+      f.advance(1000)
       await drawOnTablet(f, where, {
         baseRevision: ticket.revision,
         fingerprint: `v1:${'e'.repeat(64)}`,

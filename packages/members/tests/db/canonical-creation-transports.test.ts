@@ -602,15 +602,17 @@ describe.skipIf(!accessRightsDatabaseUrl)(
             ],
           },
         }) as unknown as Parameters<typeof assertLearningSubmissionSource>[2]
+      // O Auth atesta a MESMA sessão do ator (a régua do esquema confere sessão, perfil e janela).
+      const familySessionId = randomUUID()
       const familyContext = AccountSessionLearningStorageContextSchema.parse({
         kind: 'learner_profile',
         scope: {
           state: 'resolved',
-          actor: { userId: ids.parent, profileId: ids.kid, sessionId: randomUUID() },
+          actor: { userId: ids.parent, profileId: ids.kid, sessionId: familySessionId },
           verifiedActor: {
             kind: 'learner',
             actorId: ids.parent,
-            sessionId: randomUUID(),
+            sessionId: familySessionId,
             effectiveProfileId: ids.kid,
             familyId: randomUUID(),
             supportCaseId: null,
