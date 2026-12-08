@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test'
 import { hasCompositedCanvasPixels } from './helpers/canvasPixels'
 
-test('reconhece o quadro WebGL composto depois de o back buffer ser descartado', async ({
+test('reconhece o quadro WebGL composto depois de o back buffer ser descartado @webgl', async ({
   page,
 }) => {
   await page.setContent(
@@ -43,3 +43,30 @@ test('reconhece o quadro WebGL composto depois de o back buffer ser descartado',
   })
   expect(await hasCompositedCanvasPixels(page, canvas)).toBe(false)
 })
+
+for (const color of ['black', 'white']) {
+  test(`reconhece um canvas inteiramente ${color} e restaura os fundos da página`, async ({
+    page,
+  }) => {
+    await page.setContent(
+      '<html style="background:rgb(100,110,120)"><body style="margin:0;background:green"><canvas width="64" height="48" style="background:orange"></canvas></body></html>',
+    )
+    const canvas = page.locator('canvas')
+    await canvas.evaluate((element, color) => {
+      const target = element as HTMLCanvasElement
+      const context = target.getContext('2d')
+      if (!context) throw new Error('Canvas 2D indisponível')
+      context.fillStyle = color
+      context.fillRect(0, 0, target.width, target.height)
+    }, color)
+
+    expect(await hasCompositedCanvasPixels(page, canvas)).toBe(true)
+    expect(
+      await canvas.evaluate((element) => [
+        getComputedStyle(document.documentElement).backgroundColor,
+        getComputedStyle(document.body).backgroundColor,
+        getComputedStyle(element).backgroundColor,
+      ]),
+    ).toEqual(['rgb(100, 110, 120)', 'rgb(0, 128, 0)', 'rgb(255, 165, 0)'])
+  })
+}

@@ -10,6 +10,8 @@ on:
       - 'packages/studio/src/official-extensions/cena-viva/**'
       - 'packages/studio/src/blockly/__tests__/cenaVivaExpansion.integration.test.ts'
       - 'packages/studio/e2e/cena-viva-expansion.spec.ts'
+      - 'packages/studio/e2e/canvas-pixels.spec.ts'
+      - 'packages/studio/e2e/helpers/canvasPixels.ts'
       - 'packages/studio/e2e/fixtures/cena-viva-expansion/**'
       - 'packages/studio/playwright.config.ts'
       - 'packages/studio/src/studio/extension-presentation*'
@@ -175,11 +177,11 @@ jobs:
       - name: Importar, editar, salvar, reabrir e executar o export
         if: matrix.browser != 'firefox'
         working-directory: packages/studio
-        run: bunx playwright test e2e/cena-viva-expansion.spec.ts --project=${{ matrix.browser }}
+        run: bunx playwright test e2e/canvas-pixels.spec.ts e2e/cena-viva-expansion.spec.ts --project=${{ matrix.browser }}
       - name: Mesma prova no Firefox com WebGL real
         if: matrix.browser == 'firefox'
         working-directory: packages/studio
-        run: xvfb-run -a -s "-screen 0 1440x1000x24" bunx playwright test e2e/cena-viva-expansion.spec.ts --project=firefox --headed
+        run: xvfb-run -a -s "-screen 0 1440x1000x24" bunx playwright test e2e/canvas-pixels.spec.ts e2e/cena-viva-expansion.spec.ts --project=firefox --headed
       - name: Guardar diagnósticos dos navegadores
         if: always()
         uses: actions/upload-artifact@v4
