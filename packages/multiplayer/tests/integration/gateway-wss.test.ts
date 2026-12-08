@@ -256,7 +256,8 @@ describe.skipIf(!enabled)('MP-20: o socket passa pela borda de verdade', () => {
       insert into multiplayer.upgrade_ticket_uses
         (jti_hash, room_id, generation, profile_id, process_id, consumed_at, expires_at)
       values (${jtiHash(jtiOf(admission.upgradeTicket))}, ${room.roomId}, ${room.generation},
-        ${host.actor.subjectId}, ${harness.app.processId}, ${new Date(now)}, ${new Date(now + 15_000)})`
+        ${host.actor.subjectId}, ${harness.app.processId}, ${new Date(now).toISOString()}::timestamptz,
+        ${new Date(now + 15_000).toISOString()}::timestamptz)`
     await expect(
       joinThroughGateway(gatewayA.url, admission, { headers: { origin: ORIGIN } }),
     ).rejects.toMatchObject({ code: 'TICKET_INVALID' })

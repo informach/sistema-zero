@@ -138,8 +138,8 @@ dbTest(
         insert into multiplayer.upgrade_ticket_uses
           (jti_hash, room_id, generation, profile_id, process_id, consumed_at, expires_at)
         values (${jtiHash(randomUUID())}, ${created.roomId}, ${overrides.generation ?? created.generation},
-          ${host.subjectId}, ${overrides.processId ?? processId}, ${new Date(now)},
-          ${new Date(now + 15_000)})`
+          ${host.subjectId}, ${overrides.processId ?? processId}, ${new Date(now).toISOString()}::timestamptz,
+          ${new Date(now + 15_000).toISOString()}::timestamptz)`
     }
     expect(await sqlRejection(insert({ processId: randomUUID() }))).toEqual({
       code: '23514',
