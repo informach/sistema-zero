@@ -22,7 +22,14 @@
   retenção e o mesmo lote, 24 h de folga depois da ativação
   (`CANONICAL_TOMBSTONE_ACTIVATION_GRACE_MS`), nenhum objeto apagado (a fila de retirada canônica
   confere as referências).
-- **Testes:** `tests/unit/virada-v8.test.ts` e, no banco real, `tests/db/virada-v8.test.ts`.
+- **Órfãos da pré-cópia (o que a V4 deixou):** `DrizzleCanonicalPrecopyOrphansRepository`, no mesmo
+  cron, depois da compactação canônica e da mesma folga: os destinos das ferramentas livres fora do
+  corte ativado e sem referência vão para a fila de retirada canônica (recibos da fila). Um sujeito
+  por transação (`lockCanonicalSubject`), nunca com corte capaz de admitir. `claimPrecopies` não
+  devolve nada em `canonical`. ⚠️ Não limpar no `abort` nem no selo: o recibo da pré-cópia é
+  imutável e um corte futuro o reaproveita. O rascunho da aula fica (a fila da aula sem trabalhador).
+- **Testes:** `tests/unit/virada-v8.test.ts`, `tests/unit/precopy-orphans.test.ts` e, no banco real,
+  `tests/db/virada-v8.test.ts` e `tests/db/precopy-orphans.test.ts`.
 
 ## Virada, lote V7a: ativação da fonte canônica (código) (08/12/2026, migrations 0307 e 0308)
 

@@ -5454,7 +5454,8 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
     mesmas funções SQL que esse caminho chama dentro da transação dele (a reserva, a conferência e
     a retirada).
   - Objetos pré-copiados de uma revisão que mudou antes do freeze ficam como cópia órfã no R2
-    canônico. A limpeza fica para a V8.
+    canônico. A limpeza fica para a V8 (feita: "Virada, lote V8", a limpeza dos órfãos da
+    pré-cópia).
   - Uma inspeção do Auth por sujeito e por janela: a vazão é limitada pelo Auth, como no V3.
   - O hash da prova do Estúdio selado (`studio_seal_proof_sha256`) é copiado como está; o leitor
     selado canônico precisa aceitar a proveniência da importação na V5.
@@ -6427,8 +6428,10 @@ Este lote prova os dois lados no banco real e corrige o comentário de `school-l
 - Depois da ativação de produção, conferir no primeiro dia: o cron responde `compacted: 0` (a folga)
   e a primeira passada depois de 24 h compacta as lápides canônicas antigas (as importadas do V1
   podem ser muitas: 500 por passada).
-- A volta (desativação) segue possível só antes de qualquer escrita nativa; a compactação não conta
-  nas primeiras 24 h.
+- A volta (desativação) segue possível só antes de qualquer escrita nativa; a compactação e a limpeza
+  dos órfãos da pré-cópia não contam nas primeiras 24 h.
+- Depois das 24 h, a limpeza dos órfãos da pré-cópia manda até 500 destinos por passada para a fila
+  de retirada; conferir `orphanedPrecopies` na resposta do cron e os recibos da fila.
 
 #### Riscos e limites
 
@@ -6440,5 +6443,56 @@ Este lote prova os dois lados no banco real e corrige o comentário de `school-l
   da conferência SQL. O player não oferece essa galeria (ver acima).
 - As ferramentas livres desse perfil no canônico dependem dos fatos de licença da sessão de casa (a
   alocação do perfil): é o mesmo caminho da família, não provado no banco para esse perfil.
-- Os objetos pré-copiados de uma revisão que mudou antes do freeze (o limite da V4) seguem como cópia
-  órfã no R2 canônico: não entraram neste lote.
+- Os órfãos da pré-cópia do rascunho da aula (`subject-lesson-creations/...`) ficam no R2 canônico:
+  a fila da aula ainda não tem trabalhador (limite do C1). Os das ferramentas livres saem (abaixo).
+
+#### A limpeza dos órfãos da pré-cópia (o que a V4 deixou para a V8)
+
+- **O que é.** A pré-cópia da V4 copia para o canônico, com o legado vivo, os objetos de cada criação
+  viva. Uma revisão que mudou antes do freeze, uma chave nunca admitida, um sujeito pulado ou um
+  corte abortado deixam cópias que nenhuma linha canônica usa. Agora elas vão para a fila de
+  retirada canônica, que confere as referências vivas antes de apagar no R2 e grava o recibo.
+- **Onde roda (decisão): no cron das lápides, em `canonical`, depois da folga da ativação.**
+  `DrizzleCanonicalPrecopyOrphansRepository` (`canonical-precopy-orphans.repository.ts`, porta
+  `CanonicalPrecopyOrphansRepository`), chamada por `CompactCreationTombstonesService` depois da
+  compactação canônica, uma vez por passada (até 500 destinos). A resposta ganha
+  `orphanedPrecopies` só em `canonical`; em `legacy` e `frozen` é a de sempre.
+  - Depois do `abort`, não: no mesmo freeze, um corte novo reaproveita as pré-cópias medidas e adota
+    a cópia do corte abortado; depois da volta ao legado, o próximo freeze também. O recibo da
+    pré-cópia é imutável (a tabela só cresce, sem um estado de "retirado"): apagar o objeto e deixar
+    o recibo faria um corte futuro importar uma linha que aponta para um objeto que não existe.
+    Marcar o recibo pediria uma migration.
+  - Depois do selo, não: um corte selado ainda pode ser abortado, e a chave pulada pode entrar num
+    corte novo (o sujeito ancorado depois).
+  - Depois da ativação, sim: a pré-cópia não planeja nem copia mais em `canonical`, nenhum corte pode
+    admitir, e a primeira escrita nativa (a própria limpeza é uma) fecha a desativação. O recibo de
+    uma pré-cópia nunca mais serve a um corte. A folga de 24 h é a da compactação: a limpeza sozinha
+    não fecha a volta no dia da virada.
+- **O órfão.** O destino de uma pré-cópia (planejada ou medida) das ferramentas livres
+  (`subject-creations/v1/...`, Estúdio, Pinta e Molda) que:
+  - não está entre os objetos da importação do corte ativado;
+  - nenhuma linha canônica aponta (`storage_ref`; as partes, a fila confere de novo);
+  - não está em fila nenhuma e não tem recibo de retirada;
+  - é de um sujeito aberto (o cercado ou apagado já tem as pastas retiradas pelo apagamento).
+- **As regras de segurança.**
+  - Nunca toca o V1: a pré-cópia só guarda destinos canônicos (o CHECK da tabela) e cada destino é
+    conferido de novo pela régua do endereço (`canonicalCreationObjectKey`) e pela da fila.
+  - Nunca roda com um corte capaz de admitir (`capturing`, `captured` ou `manifest_sealed`) nem fora
+    de `canonical` (a régua dos transportes, com o registro da ativação).
+  - Uma transação curta por sujeito, com as travas na ordem única (`lockCanonicalSubject`) antes da
+    trava compartilhada da fonte, e o sujeito conferido de novo sob elas.
+  - Idempotente: o que já está na fila ou tem recibo não entra de novo. Os recibos são os da fila
+    (`canonical_creation_retirement_receipts`), gravados quando o trabalhador do member-shell apaga.
+  - A escrita nativa que ainda reservar a mesma chave tem a cerca da promoção da fila, como sempre.
+- **A pré-cópia para em `canonical`.** `claimPrecopies` não devolve nada com a fonte virada (o
+  trabalhador dos bytes não copia mais), para um destino retirado nunca voltar ao R2. Em `legacy` e
+  `frozen`, a mesma lista.
+- **Testes.** Unidade: `precopy-orphans` (12: a régua do item, o cron por modo, o repositório por
+  modo, a folga, o corte aberto, as travas, só destinos canônicos das ferramentas livres, o sujeito
+  cercado e o claim parado em `canonical`). **No Postgres real (escrito, roda no CI):**
+  `tests/db/precopy-orphans.test.ts` (1 cenário com a sequência inteira: a revisão mudada antes do
+  freeze e a obra apagada com a cópia planejada; a recusa em `legacy` e na pausa; nada na folga e a
+  desativação possível; os dois órfãos na fila do Molda e as cópias importadas fora; repetir sem
+  mudança; a desativação fechada; o trabalhador da fila retira e grava o recibo; o órfão retirado não
+  volta; o V1 igual).
+- **Sem migration.**

@@ -33,6 +33,25 @@ import { learningCreations } from './schema'
  * - **Todo sujeito.** A família, o adulto e o perfil da escola: depois da virada há um armazenamento
  *   por sujeito. A linha importada só vale com a fonte virada (`canonicalRowIsLive`).
  */
+type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
+
+/**
+ * Virada, lote V8: a manutenção canônica (as lápides e os órfãos da pré-cópia) só com a fonte em
+ * `canonical`, pela régua dos transportes (`assertCanonicalCreationSource` em `share`: a trava
+ * compartilhada do 0219, a linha de controle `FOR SHARE` e o registro da ativação conferido; fora
+ * dela, a recusa tipada). Depois, `true` só se a ativação é anterior a `activatedBefore` (a folga:
+ * a manutenção sozinha não fecha a volta da V7b).
+ */
+export async function settledCanonicalCreationSource(tx: Tx, activatedBefore: Date) {
+  await assertCanonicalCreationSource(tx, async () => {}, 'share')
+  const [activation] = await tx.execute<{ settled: boolean }>(sql`select (o.created_at <=
+      ${activatedBefore.toISOString()}::timestamptz) as settled
+    from members.creation_source_controls c
+    join members.creation_source_operations o on o.id = c.operation_id
+    where c.id = 'creations' and c.mode = 'canonical'`)
+  return activation?.settled === true
+}
+
 export class DrizzleCanonicalCreationTombstonesRepository
   implements CanonicalCreationTombstonesRepository
 {
@@ -53,13 +72,7 @@ export class DrizzleCanonicalCreationTombstonesRepository
       await tx.execute(
         sql`select set_config('statement_timeout','5000ms',true),set_config('lock_timeout','5000ms',true)`,
       )
-      await assertCanonicalCreationSource(tx, async () => {}, 'share')
-      const [activation] = await tx.execute<{ settled: boolean }>(sql`select (o.created_at <=
-          ${activatedBefore.toISOString()}::timestamptz) as settled
-        from members.creation_source_controls c
-        join members.creation_source_operations o on o.id = c.operation_id
-        where c.id = 'creations' and c.mode = 'canonical'`)
-      if (activation?.settled !== true) return 0
+      if (!(await settledCanonicalCreationSource(tx, activatedBefore))) return 0
       const c = learningCreations
       const doomed = await tx
         .select({ id: c.id })

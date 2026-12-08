@@ -233,6 +233,7 @@ import { ArquipelagoCourseActivityRepository } from './infrastructure/persistenc
 import { ArquipelagoInventoryRepository } from './infrastructure/persistence/drizzle/arquipelago-inventory.repository'
 import { DrizzleAvatarRepository } from './infrastructure/persistence/drizzle/avatar.repository'
 import { DrizzleCanonicalCreationTombstonesRepository } from './infrastructure/persistence/drizzle/canonical-creation-tombstones.repository'
+import { DrizzleCanonicalPrecopyOrphansRepository } from './infrastructure/persistence/drizzle/canonical-precopy-orphans.repository'
 import { DrizzleCenariosRepository } from './infrastructure/persistence/drizzle/cenarios.repository'
 import { DrizzlePublicacoesDeCenariosRepository } from './infrastructure/persistence/drizzle/cenarios-publicacoes.repository'
 import { DrizzleCertificateRepository } from './infrastructure/persistence/drizzle/certificate.repository'
@@ -1478,6 +1479,8 @@ export async function createApplication(env: Env): Promise<Application> {
     creationsRepo,
     clock,
     new DrizzleCanonicalCreationTombstonesRepository(db),
+    // Virada, lote V8: no mesmo cron, os órfãos da pré-cópia vão para a fila de retirada canônica.
+    new DrizzleCanonicalPrecopyOrphansRepository(db),
   )
 
   // Motor de acesso (webhooks)

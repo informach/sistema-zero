@@ -42,6 +42,7 @@ import {
 import type { AdultToolGate } from '../../domain/creator-tools/tool-access'
 import { AccessDeniedError } from '../../domain/entitlement/entitlement.errors'
 import type { CanonicalCreationTombstonesRepository } from '../../domain/ports/canonical-creation-tombstones.port'
+import type { CanonicalPrecopyOrphansRepository } from '../../domain/ports/canonical-precopy-orphans.port'
 import type {
   CreationsRepository,
   CreationUploadInput,
@@ -142,6 +143,11 @@ export class CompactCreationTombstonesService {
      * em `canonical` para quieta como antes.
      */
     private readonly canonical?: CanonicalCreationTombstonesRepository,
+    /**
+     * Virada, lote V8: a limpeza dos órfãos da pré-cópia da V4, no mesmo cron, só em `canonical` e
+     * depois da mesma folga. Sem ela, a resposta é só `compacted`.
+     */
+    private readonly precopyOrphans?: CanonicalPrecopyOrphansRepository,
   ) {}
 
   /**
@@ -152,20 +158,43 @@ export class CompactCreationTombstonesService {
    * Virada, lote V8: em `legacy`, a compactação V1 como sempre, e só ela (a canônica nem é chamada).
    * Em `frozen`, as duas quietas. Em `canonical`, o V1 recusa antes de qualquer trabalho com o 409 de
    * reabrir, e a compactação canônica roda no lugar dele, com a mesma retenção e o mesmo lote; a
-   * resposta é a mesma (`compacted`, as lápides que saíram).
+   * resposta é a mesma (`compacted`, as lápides que saíram). Depois dela, os órfãos da pré-cópia
+   * vão para a fila de retirada canônica (`orphanedPrecopies`, só em `canonical`).
    */
-  execute(): Promise<{ compacted: number }> {
+  execute(): Promise<{ compacted: number; orphanedPrecopies?: number }> {
     const now = this.clock().getTime(),
       cutoff = new Date(now - CREATION_TOMBSTONE_RETENTION_MS)
     return this.creations.compactTombstones(cutoff, CREATION_TOMBSTONE_COMPACT_BATCH).then(
-      (compacted) => ({ compacted }),
+      (compacted): { compacted: number; orphanedPrecopies?: number } => ({ compacted }),
       async (error: unknown) => {
-        if (error instanceof CreationReopenRequiredError)
-          return { compacted: await this.compactCanonical(now, cutoff) }
+        if (error instanceof CreationReopenRequiredError) {
+          const compacted = await this.compactCanonical(now, cutoff)
+          if (!this.precopyOrphans) return { compacted }
+          return { compacted, orphanedPrecopies: await this.retirePrecopyOrphans(now) }
+        }
         if (error instanceof CreationSourceMigratingError) return { compacted: 0 }
         throw error
       },
     )
+  }
+
+  /** Lote V8: os órfãos da pré-cópia; a fonte que mudou no meio também para quieta. */
+  private async retirePrecopyOrphans(now: number): Promise<number> {
+    if (!this.precopyOrphans) return 0
+    try {
+      return await this.precopyOrphans.retire({
+        limit: CREATION_TOMBSTONE_COMPACT_BATCH,
+        activatedBefore: new Date(now - CANONICAL_TOMBSTONE_ACTIVATION_GRACE_MS),
+        at: new Date(now),
+      })
+    } catch (error) {
+      if (
+        error instanceof CreationSourceMigratingError ||
+        error instanceof CreationReopenRequiredError
+      )
+        return 0
+      throw error
+    }
   }
 
   /** Lote V8: a fonte que mudou no meio (a pausa ou a volta) também para quieta. */

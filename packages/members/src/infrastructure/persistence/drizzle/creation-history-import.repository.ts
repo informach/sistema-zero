@@ -689,6 +689,9 @@ export class DrizzleCreationHistoryImportRepository implements CreationHistoryIm
         : null
     const [sourceAfter, targetAfter, planAfter] = after ? after.split(':') : ['', '', '']
     // Sujeito cercado ou apagado não ganha cópia nova: o apagamento retira as pastas dele.
+    // Virada, lote V8: com a fonte em `canonical` nada é copiado (a pré-cópia já não planeja: a
+    // importação acabou), para a limpeza dos órfãos (`canonical-precopy-orphans.repository.ts`)
+    // nunca ver um destino retirado voltar ao R2. Em `legacy` e `frozen`, a mesma lista.
     const rows = await this.db.execute<{
       source_key_hash: string
       target_key_hash: string
@@ -703,6 +706,8 @@ export class DrizzleCreationHistoryImportRepository implements CreationHistoryIm
       from ${creationHistoryPrecopies} p where p.state='planned'
         and (p.source_key_hash,p.target_key_hash,p.plan_hash) > (${sourceAfter},${targetAfter},${planAfter})
         and not ${precopySubjectClosedSql()}
+        and not exists(select 1 from members.creation_source_controls s
+          where s.id='creations' and s.mode='canonical')
       order by p.source_key_hash,p.target_key_hash,p.plan_hash limit ${limit}`)
     return Array.from(rows).map((row) => ({
       sourceKeyHash: row.source_key_hash,
