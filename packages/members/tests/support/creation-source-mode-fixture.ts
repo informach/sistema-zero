@@ -9,7 +9,7 @@ import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/
  * transportes canônicos (`assertCanonicalCreationSource`) lê só a linha de controle. Nunca use num
  * banco compartilhado.
  */
-export async function simulateCanonicalCreationSource(connection: DbConnection) {
+export async function simulateCanonicalCreationSource(connection: Pick<DbConnection, 'sql'>) {
   const sql = connection.sql
   await sql.unsafe(
     'alter table members.creation_source_operations drop constraint if exists creation_source_operations_state_check',
@@ -28,7 +28,7 @@ export async function simulateCanonicalCreationSource(connection: DbConnection) 
  * semente no V1 (só em `legacy`, pelo gatilho 0219) e depois leem ou gravam no canônico.
  */
 export async function useCreationSourceMode(
-  connection: DbConnection,
+  connection: Pick<DbConnection, 'sql'>,
   mode: 'legacy' | 'canonical',
 ) {
   const sql = connection.sql
@@ -52,7 +52,7 @@ export async function useCreationSourceMode(
  * operação: também uma pausa `frozen` de um corte em andamento), mesmo se `work` falhar.
  */
 export async function withCreationSourceMode<T>(
-  connection: DbConnection,
+  connection: Pick<DbConnection, 'sql'>,
   mode: 'legacy' | 'canonical',
   work: () => Promise<T>,
 ): Promise<T> {
