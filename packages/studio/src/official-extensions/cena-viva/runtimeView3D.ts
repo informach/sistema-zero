@@ -50,6 +50,27 @@ export const cenaView3DSource = `
   };
   var FIELD = { sky: 0xbfe6ff, a: 0x8fd27a, b: 0x7bc566, edge: 0x5aa84a };
 
+  function createViewRenderer(canvas) {
+    // O Three registra a restauração antes de inicializar a GPU. Se o contexto se perder no
+    // construtor, não existe renderer para descartar: seus listeners parciais precisam sair.
+    // Só observamos este canvas durante a construção síncrona; no sucesso eles ficam intactos.
+    var listeners = [], add = canvas.addEventListener;
+    var ownAdd = Object.getOwnPropertyDescriptor(canvas, 'addEventListener');
+    canvas.addEventListener = function (type, listener, options) {
+      listeners.push([type, listener, options]);
+      return add.call(canvas, type, listener, options);
+    };
+    try {
+      return new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+    } catch (error) {
+      listeners.forEach(function (entry) { canvas.removeEventListener(entry[0], entry[1], entry[2]); });
+      throw error;
+    } finally {
+      if (ownAdd) Object.defineProperty(canvas, 'addEventListener', ownAdd);
+      else delete canvas.addEventListener;
+    }
+  }
+
   function viewBuild(box) {
     var canvas = el('canvas', 'display:block;max-width:100%;max-height:100%;aspect-ratio:1180/600;touch-action:none', box);
     canvas.id = 'tela';
@@ -63,7 +84,7 @@ export const cenaView3DSource = `
     V.octx = V.overlay.getContext('2d');
     V.octx.setTransform(0.5, 0, 0, 0.5, 0, 0);
     try {
-      V.renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+      V.renderer = createViewRenderer(canvas);
     } catch (e) {
       warn('este aparelho não desenha 3D: ' + e);
       // Sem WebGL: um aviso para o adulto, em vez de um palco escuro e calado.
