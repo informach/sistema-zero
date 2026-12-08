@@ -28,6 +28,7 @@ import { DrizzleCreationSourceModeReader } from '../../src/infrastructure/persis
 import { DrizzleCreationSourceCutRepository } from '../../src/infrastructure/persistence/drizzle/creation-source-cut.repository'
 import { subjectCreationReadSelection } from '../../src/infrastructure/persistence/drizzle/creation-source-gate'
 import { DrizzleCreationSubjectAnchoringStore } from '../../src/infrastructure/persistence/drizzle/creation-subject-anchoring'
+import { eraseCanonicalSubjectCreationsOn } from '../../src/infrastructure/persistence/drizzle/creation-subject-erasure'
 import { DrizzleCreationsRepository } from '../../src/infrastructure/persistence/drizzle/creations.repository'
 import { DrizzleJourneyHistoryReviewRepository } from '../../src/infrastructure/persistence/drizzle/journey-history-review.repository'
 import { learningCreations } from '../../src/infrastructure/persistence/drizzle/schema'
@@ -465,6 +466,119 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect(direct).toBeInstanceOf(CreationSourceDeactivationRefusedError)
       expect((await control())?.mode).toBe('canonical')
     }, 120000)
+
+    /** Um perfil da família com uma criação V1, conhecido pelo Auth sintético. */
+    async function seedKid(
+      storage: FakeUgcStorage,
+      auth: ReturnType<typeof creationAnchoringAuthFake>,
+      parent: string,
+    ) {
+      const id = randomUUID()
+      const ref = `creations/${id}/molda/obra/1.json.gz`
+      const file = storage.put(ref, { molda: id })
+      await seedV1Creation(database.connection, {
+        audience: 'kids',
+        user: id,
+        account: parent,
+        tool: 'molda',
+        item: 'obra',
+        kind: 'model',
+        storageRef: ref,
+        bytes: file.bytes,
+      })
+      auth.add({ kind: 'profile', id, creator: parent, createdAt: birth })
+      return id
+    }
+
+    /** A exclusão de verdade (a cerca e o apagamento nos dois armazenamentos), com a fonte pausada. */
+    async function erase(profileId: string, parent: string) {
+      await q()`insert into members.learner_profile_erasure_fences (profile_id,operation_id,fenced_at)
+        values (${profileId},${randomUUID()},${clock().toISOString()})`
+      await db().transaction((tx) =>
+        eraseCanonicalSubjectCreationsOn(
+          tx,
+          { kind: 'learner_profile', profileId, creatorAccountSnapshotId: parent },
+          async () => {},
+          { now: clock() },
+        ),
+      )
+    }
+
+    test('um apagamento durante a pausa (entre a captura e o selo, e entre a admissão e o commit) não trava o selo nem a ativação', async () => {
+      const storage = fakeUgcStorage()
+      const seeded = await seed(storage)
+      const early = await seedKid(storage, seeded.auth, seeded.ids.parent),
+        late = await seedKid(storage, seeded.auth, seeded.ids.parent)
+      const s = services(seeded.auth)
+      const anchored = await anchor(s.anchoring)
+      expect(anchored.outcomes.filter((o) => o.state === 'applied')).toHaveLength(4)
+      const run = randomUUID()
+      await s.cut.precopy(actor, { run, apply: true })
+      await drainCreationPrecopies(s.imports, storage)
+      await s.cut.freeze(actor, { run })
+      const cutId = (await s.cut.capture(actor, { run })).cut.id
+      await s.cut.classify(actor, { run, cutId, apply: true })
+
+      // Entre a captura e o selo: a primeira criança é excluída (o V1 dela sai).
+      await erase(early, seeded.ids.parent)
+
+      // Entre a admissão e o commit: a segunda criança é admitida e então excluída.
+      const { authority } = await inspectCreationHistoryAuthority(
+        { source: seeded.auth.identities, clock },
+        actor,
+        [late],
+      )
+      const [lateKey] = await q()<{ key: string }[]>`
+        select key_hash as key from members.creation_source_cut_items
+        where cut_id=${cutId} and user_id=${late} and is_current`
+      const state = await s.imports.keyState(authority, { cutId, keyHash: lateKey?.key ?? '' })
+      if (state.state !== 'ready')
+        throw new Error(`A chave da criança devia estar pronta: ${state.state}`)
+      const view = (
+        await new DrizzleCreationSourceCutRepository(db(), clock).status(authority, cutId)
+      ).manifest
+      await s.imports.admit(authority, {
+        purpose: 'creation_source_cut_v1',
+        action: 'import_admission',
+        id: randomUUID(),
+        expectedRevision: view.revision,
+        ...state.admission,
+      })
+      await erase(late, seeded.ids.parent)
+
+      const imported = await s.cut.import(actor, { run, cutId, apply: true })
+      expect(imported.blocked).toEqual({})
+      expect(imported.failed).toEqual({})
+      expect(imported.skipped).toMatchObject({ not_anchored: 1 })
+
+      // O selo: as duas crianças excluídas ficam no livro do selo com o motivo, não como conflito.
+      const sealed = await s.cut.seal(actor, { run, cutId, apply: true })
+      expect(sealed.sealed).toBe(1)
+      const skips = await q()<{ subject: string; reason: string }[]>`
+        select distinct subject_id::text as subject, reason from members.creation_source_cut_skips
+        where cut_id=${cutId} order by 1`
+      expect([...skips].filter((row) => row.subject === early || row.subject === late)).toEqual(
+        [
+          { subject: early, reason: 'fenced' },
+          { subject: late, reason: 'fenced' },
+        ].sort((a, b) => a.subject.localeCompare(b.subject)),
+      )
+
+      // A ativação: a admissão sem commit e os objetos da criança excluída ficam fora das contas.
+      shift = AFTER_DRAIN_MS
+      const preview = await s.cut.activate(actor, { run, cutId, apply: false })
+      expect(preview.preview.admissionsWithoutCommit).toBe(0)
+      expect(preview.preview.itemsWithoutCommit).toBe(0)
+      expect(preview.preview.objects.planned).toBe(0)
+      expect(preview.preview.blockers).toEqual({ active_skipped_subjects: 1 })
+      const activated = await s.cut.activate(actor, {
+        run,
+        cutId,
+        apply: true,
+        acceptedSkipsRoot: preview.preview.activeSkipped.root,
+      })
+      expect(activated.state).toBe('recorded')
+    }, 180000)
 
     test('a chave mudada depois de uma volta ao legado ganha a renovação do vínculo e entra', async () => {
       const storage = fakeUgcStorage()

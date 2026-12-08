@@ -355,6 +355,11 @@ export class DrizzleCreationSourceCutRepository implements CreationSourceCutRepo
               current,
               before,
               new Set(sealSkips.map((entry) => entry.keyHash)),
+              new Set(
+                sealSkips
+                  .filter((entry) => entry.reason === 'fenced' || entry.reason === 'erased')
+                  .map((entry) => entry.keyHash),
+              ),
             )
             const manifestHash = creationCutManifestHash({
               freeze: before.freeze,
@@ -519,6 +524,11 @@ export async function verifyCreationCutManifestInTransaction(
   view: CreationCutView,
   /** Lote V7a: os itens de sujeito pulado (o livro do selo): o V1 igual, sem exigir a âncora. */
   skipped: ReadonlySet<string> = new Set<string>(),
+  /**
+   * Lote V7a (revisão): os itens de sujeito fechado (apagado ou cercado). Um apagamento legítimo
+   * durante a pausa tira o V1 deles: a chave que sumiu ou mudou fica como pulada, não conflito.
+   */
+  closed: ReadonlySet<string> = new Set<string>(),
 ) {
   await current.beforeSql(tx)
   const [invalid] =
@@ -526,7 +536,8 @@ export async function verifyCreationCutManifestInTransaction(
     select * from ${items} where cut_id=${view.id}::uuid and is_current
     ) select 1 from actual a full join captured c on
       (a.user_id,a.physical_audience,a.scope,a.tool,a.scope_ref)=(c.user_id,c.physical_audience,c.scope,c.tool::text,c.scope_ref)
-    where a.user_id is null or c.user_id is null or a.source_hash is distinct from c.source_hash limit 1`)
+    where (a.user_id is null or c.user_id is null or a.source_hash is distinct from c.source_hash)
+      and not (c.key_hash is not null and ${JSON.stringify([...closed])}::jsonb ? c.key_hash) limit 1`)
   if (invalid) throw new CreationCutConflictError()
   // Validate every page under the same exclusive source lock and the original budget.
   let offset = 0,
@@ -562,21 +573,25 @@ export async function verifyCreationCutManifestInTransaction(
       tx,
       checked.map((item) => item.snapshot.key),
     )
-    if (summaries.length !== rows.length) throw new CreationCutConflictError()
+    const open = checked.filter((item) => !closed.has(item.snapshot.keyHash)),
+      present = new Set(summaries.map((summary) => creationHistoryKeyText(summary.key)))
+    if (open.some((item) => !present.has(creationHistoryKeyText(item.snapshot.key))))
+      throw new CreationCutConflictError()
     const refreshed = await readCreationCutSnapshots(tx, current, summaries),
       byKey = new Map(refreshed.map((item) => [creationHistoryKeyText(item.key), item]))
     for (const item of checked) {
       const snapshot = item.snapshot,
         now = byKey.get(creationHistoryKeyText(snapshot.key))
       if (
-        !now ||
-        now.summaryHash !== snapshot.summaryHash ||
-        now.sourceHash !== snapshot.sourceHash ||
-        (!skipped.has(snapshot.keyHash) &&
-          (snapshot.classification.state !== 'anchored' ||
-            now.classification.state !== 'anchored' ||
-            creationCutValueHash('classification', now.classification) !==
-              creationCutValueHash('classification', snapshot.classification)))
+        !closed.has(snapshot.keyHash) &&
+        (!now ||
+          now.summaryHash !== snapshot.summaryHash ||
+          now.sourceHash !== snapshot.sourceHash ||
+          (!skipped.has(snapshot.keyHash) &&
+            (snapshot.classification.state !== 'anchored' ||
+              now.classification.state !== 'anchored' ||
+              creationCutValueHash('classification', now.classification) !==
+                creationCutValueHash('classification', snapshot.classification))))
       )
         throw new CreationCutIncompleteError()
       root = creationCutValueHash('items_step', {
