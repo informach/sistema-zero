@@ -3,6 +3,7 @@ import { PINTA_LESSON_STORAGE_PROTOCOL } from '@sistemazero/core/creations/pinta
 import { awaitWithSignal } from '@sistemazero/core/http'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
+import { creationSourceRetryHeaders, upstreamRetryAfter } from '../server/creation-source-migrating'
 import type { CallOpts, GatewayModule, GatewayResponse } from '../server/gateway'
 import { readLearningDeliverySession } from '../server/learning-delivery-session'
 import { r2CreateObjectUgc, r2GetObjectUgc, r2PresignGetUgc, r2PresignPutUgc } from '../server/r2'
@@ -74,6 +75,8 @@ interface LessonDraftAuthority {
   principal(req: Request): Promise<LessonDraftPrincipal | Denied>
   path: string
   refusals: ReadonlySet<string>
+  /** Virada, lote V5: campos a mais do corpo privado (o `subjectId` do transporte de todo sujeito). */
+  body?: (subject: LessonDraftSubject) => Record<string, unknown>
 }
 /**
  * A recusa do Members volta só com o status e o código: o corpo privado nunca chega à página. Um
@@ -88,7 +91,18 @@ function upstream(response: GatewayResponse<unknown>, refusals: ReadonlySet<stri
     !(response.status === 403 && refusals.has(code))
   )
     return error(502, 'UPSTREAM_ERROR')
-  return error(response.status, code)
+  // Virada, lote V5: a pausa da fonte (503 `CREATION_SOURCE_MIGRATING`) leva o `retry-after` do
+  // Members, como no BFF das criações. Só essa resposta leva o cabeçalho.
+  const failed = error(response.status, code)
+  for (const [name, value] of Object.entries(
+    creationSourceRetryHeaders({
+      status: response.status,
+      body: response.body,
+      retryAfter: upstreamRetryAfter(response),
+    }),
+  ))
+    failed.headers.set(name, value)
+  return failed
 }
 /** O que a reserva recusou, na língua do cliente das criações (os mesmos códigos de sempre). */
 function refusedReservation(reservation: unknown) {
@@ -203,6 +217,61 @@ export function createSchoolOriginLessonCreationRoutes(
   }
 }
 
+/**
+ * Virada, lote V5: o BFF dos rascunhos da aula no armazenamento canônico para todo sujeito
+ * (`/api/criacoes/aulas/:lessonId/rascunhos/:tool/:blockId` no Kids, no Família e no Escola). O
+ * mesmo protocolo e as mesmas conferências de bytes do tablet (C1) e da casa da escola (C3b).
+ *
+ * - A sessão de agora: o perfil do Kids ou a conta adulta (nunca o suporte, o responsável no lugar
+ *   do perfil ou o crachá), com a prova da página (`x-sz-session` e `x-sz-viewer`) em toda chamada.
+ * - O Members recebe só as claims conferidas e o `subjectId` (o sujeito da sessão, para a borda
+ *   limitar por sujeito). Ele decide pela fonte: o perfil da escola segue a regra do C3b; a família e
+ *   o adulto só com a fonte virada (`canonical`). Antes disso, 409 `CREATION_REOPEN_REQUIRED` (o V1
+ *   serve) e, na pausa, 503 `CREATION_SOURCE_MIGRATING` com `retry-after`.
+ * - O tíquete e a fonte privada precisam repetir o sujeito da sessão (o perfil ou a conta).
+ */
+export function createCanonicalLessonCreationRoutes(
+  deps: LessonDraftDeps & {
+    session: Pick<SessionModule, 'getSession' | 'verifyAccessToken'>
+    refresh: Pick<GatewayModule, 'refreshSession'>
+  },
+) {
+  const routes = createLessonDraftFileRoutes(deps, {
+    path: '/members/internal/lesson-creations',
+    refusals: HOME_REFUSALS,
+    body: (subject) => ({
+      subjectId: 'accountId' in subject ? subject.accountId : subject.profileId,
+    }),
+    async principal(req) {
+      const current = await readLearningDeliverySession(deps.session, deps.refresh)
+      if (current.state === 'denied') return { denied: error(current.status, current.code) }
+      const actor = current.actor
+      const sessionId = actor.kind === 'learner_profile' ? actor.actor.sessionId : actor.sessionId,
+        subjectId = actor.kind === 'learner_profile' ? actor.actor.profileId : actor.accountId
+      if (req.headers.get('x-sz-session') !== sessionId)
+        return { denied: error(409, 'SESSION_CHANGED') }
+      // O sujeito que enfileirou a chamada (a aba de outro perfil ou conta não grava neste).
+      if (req.headers.get('x-sz-viewer') !== subjectId)
+        return { denied: error(409, 'VIEWER_CHANGED') }
+      return {
+        subject:
+          actor.kind === 'learner_profile' ? { profileId: subjectId } : { accountId: subjectId },
+        actor,
+      }
+    },
+  })
+  return {
+    /** O resumo da revisão confirmada (`{item: null}` quando nada foi guardado) e apagar. */
+    canonicalLessonDraft: routes.draft,
+    /** As URLs de leitura da revisão de agora, só nos endereços derivados da fonte. */
+    canonicalLessonDraftDownload: routes.download,
+    /** Reserva e os PUTs assinados do que falta subir. */
+    canonicalLessonDraftReserve: routes.reserve,
+    /** Confirma com a prova dos bytes e uma fonte atual nova no Members. */
+    canonicalLessonDraftConfirm: routes.confirm,
+  }
+}
+
 /** As quatro rotas de arquivo de um BFF dos rascunhos da aula, sobre uma autoridade. */
 function createLessonDraftFileRoutes(deps: LessonDraftDeps, authority: LessonDraftAuthority) {
   const storage: SchoolLessonStorage = deps.storage ?? {
@@ -249,7 +318,12 @@ function createLessonDraftFileRoutes(deps: LessonDraftDeps, authority: LessonDra
       {
         method: 'POST',
         signal,
-        body: { actor: target.actor, lessonId: target.lessonId, ...body },
+        body: {
+          actor: target.actor,
+          lessonId: target.lessonId,
+          ...authority.body?.(target.subject),
+          ...body,
+        },
       },
     )
   }

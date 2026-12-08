@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
 import { createLogger } from '@sistemazero/core/logging'
 import { drizzle } from 'drizzle-orm/pg-proxy'
 import { CompactCreationTombstonesService } from '../../src/application/creations/creations.service'
@@ -19,10 +20,14 @@ import {
   withLegacyCreationWrite,
 } from '../../src/infrastructure/persistence/drizzle/creation-source-control'
 import type { Database } from '../../src/infrastructure/persistence/drizzle/db'
-import { assertCanonicalCreationWrite } from '../../src/infrastructure/persistence/drizzle/lesson-creation-sql-context'
+import {
+  assertCanonicalCreationRead,
+  assertCanonicalCreationWrite,
+} from '../../src/infrastructure/persistence/drizzle/lesson-creation-sql-context'
 import { withPrivateLearningStorage } from '../../src/infrastructure/persistence/drizzle/private-learning-storage'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 import { freeToolActorFixture } from '../fakes/free-tool-actor-fixture'
+import { institutionalLearningActorFixture } from '../support/learning-creation-context-fixture'
 
 /**
  * Virada, lote V1: todo gravador V1 passa por um embrulho único que traduz a recusa dos gatilhos
@@ -134,7 +139,17 @@ describe('embrulho único dos gravadores V1', () => {
     expect(mapped.status).toBe(409)
     expect(mapped.headers).toBeUndefined()
     expect(mapped.body.error.code).toBe('CREATION_REOPEN_REQUIRED')
+    // Lote V6: a recusa diz ao cliente que a fonte já é a canônica (ele troca de transporte).
+    expect(mapped.body.details).toEqual({ creationSource: 'canonical_subject' })
     for (const leak of SQL_LEAKS) expect(JSON.stringify(mapped.body).includes(leak)).toBe(false)
+    // A mesma recusa sem a fonte (o Estúdio do plano restaurado) segue sem `details`.
+    const plain = buildErrorResponse({
+      code: 'UNKNOWN',
+      error: new CreationReopenRequiredError(),
+      logger,
+    })
+    expect(plain.status).toBe(409)
+    expect('details' in plain.body).toBe(false)
   })
 
   test('PZ003 com a fonte já de volta ao legacy ou a releitura falhando: tentar de novo (503)', async () => {
@@ -259,17 +274,22 @@ describe('compactação das lápides fora do legacy', () => {
   })
 })
 
-describe('gravador canônico da família e do adulto na pausa (Bloqueio A, parte de agora)', () => {
+describe('gravador e leitor canônicos da família e do adulto (Bloqueio A, fechado no lote V5)', () => {
   const now = Date.parse('2027-01-01T00:00:00.000Z')
   const clock = () => new Date(now)
+  const operation = '11111111-1111-4111-8111-111111111111'
+  const rows = {
+    legacy: ['legacy', 0, null],
+    frozen: ['frozen', 1, operation],
+    canonical: ['canonical', 2, operation],
+  } as const
 
-  function canonicalTx(mode: 'legacy') {
+  function canonicalTx(mode: keyof typeof rows) {
     const log: string[] = []
     const tx = drizzle(
       async (text) => {
         log.push(text)
-        if (text.includes('"creation_source_controls"'))
-          return { rows: [['creations', mode, 0, null]] }
+        if (text.includes('"creation_source_controls"')) return { rows: [[...rows[mode]]] }
         return { rows: [] }
       },
       { casing: 'snake_case' },
@@ -278,11 +298,13 @@ describe('gravador canônico da família e do adulto na pausa (Bloqueio A, parte
   }
 
   test.each([
-    ['learner_profile', 'perfil da família'],
-    ['adult_account', 'adulto'],
-  ] as const)('%s (%s): em legacy segue chamável (a recusa em legacy volta com a V5), sob a trava compartilhada da fonte', async (kind) => {
+    ['learner_profile', 'legacy', CreationReopenRequiredError],
+    ['adult_account', 'legacy', CreationReopenRequiredError],
+    ['learner_profile', 'frozen', CreationSourceMigratingError],
+    ['adult_account', 'frozen', CreationSourceMigratingError],
+  ] as const)('%s em %s: a escrita recusa com a semântica do V1, sob a trava compartilhada da fonte', async (kind, mode, expected) => {
     const context = LearningCreationContext.capture(freeToolActorFixture({ clock, kind }), clock)
-    const { tx, log } = canonicalTx('legacy')
+    const { tx, log } = canonicalTx(mode)
     let budget = 0
     const error = await refusal(() =>
       assertCanonicalCreationWrite(
@@ -293,8 +315,7 @@ describe('gravador canônico da família e do adulto na pausa (Bloqueio A, parte
         context,
       ),
     )
-    // A recusa em `frozen` (503) fica no banco real: o modo pausado exige o registro da operação.
-    expect(error).toBeNull()
+    expect(error).toBeInstanceOf(expected)
     expect(log).toHaveLength(2)
     expect(log[0]).toContain(
       "pg_advisory_xact_lock_shared(hashtextextended('creation-source:creations',0))",
@@ -302,5 +323,74 @@ describe('gravador canônico da família e do adulto na pausa (Bloqueio A, parte
     expect(log[1]).toContain('"creation_source_controls"')
     expect(log[1]).toContain('for share')
     expect(budget).toBeGreaterThanOrEqual(2)
+  })
+
+  test.each([
+    ['learner_profile', 'perfil da família'],
+    ['adult_account', 'adulto'],
+  ] as const)('%s (%s) em canonical: escreve e lê; a leitura usa a fotografia, sem a trava nem FOR SHARE', async (kind) => {
+    const context = LearningCreationContext.capture(freeToolActorFixture({ clock, kind }), clock)
+    const write = canonicalTx('canonical')
+    expect(
+      await refusal(() => assertCanonicalCreationWrite(write.tx, async () => {}, context)),
+    ).toBeNull()
+    const read = canonicalTx('canonical')
+    expect(
+      await refusal(() => assertCanonicalCreationRead(read.tx, async () => {}, context)),
+    ).toBeNull()
+    // A leitura só lê a linha de controle da fotografia: sem a trava e sem FOR SHARE.
+    expect(read.log).toHaveLength(1)
+    expect(read.log[0]).toContain('"creation_source_controls"')
+    expect(read.log[0]).not.toContain('pg_advisory')
+    expect(read.log[0]).not.toContain('for share')
+    for (const mode of ['legacy', 'frozen'] as const) {
+      const blocked = canonicalTx(mode)
+      expect(
+        await refusal(() => assertCanonicalCreationRead(blocked.tx, async () => {}, context)),
+      ).toBeInstanceOf(
+        mode === 'legacy' ? CreationReopenRequiredError : CreationSourceMigratingError,
+      )
+    }
+  })
+
+  test('o perfil institucional volta sem ler nada (o canário segue a regra dele)', async () => {
+    const profileId = randomUUID(),
+      authorizer = randomUUID()
+    const context = LearningCreationContext.capture(
+      institutionalLearningActorFixture({
+        clock,
+        authCreatedAtUTC6: '2026-12-05T12:00:00.123456Z',
+        profileId,
+        institutionId: randomUUID(),
+        registrationId: randomUUID(),
+        authorizerAccountId: authorizer,
+        familyId: randomUUID(),
+        deliveryActor: {
+          kind: 'learner_profile',
+          actor: { userId: authorizer, profileId, sessionId: randomUUID() },
+          sessionExpiresAt: new Date(now + 60_000).toISOString(),
+        },
+      }),
+      clock,
+    )
+    const { tx, log } = canonicalTx('legacy')
+    expect(
+      await refusal(() => assertCanonicalCreationWrite(tx, async () => {}, context)),
+    ).toBeNull()
+    expect(await refusal(() => assertCanonicalCreationRead(tx, async () => {}, context))).toBeNull()
+    expect(log).toHaveLength(0)
+  })
+
+  test('sem a linha de controle: indisponível (o PZ004 do gatilho)', async () => {
+    const context = LearningCreationContext.capture(
+      freeToolActorFixture({ clock, kind: 'adult_account' }),
+      clock,
+    )
+    const tx = drizzle(async () => ({ rows: [] }), {
+      casing: 'snake_case',
+    }) as unknown as Parameters<typeof assertCanonicalCreationWrite>[0]
+    expect(
+      await refusal(() => assertCanonicalCreationWrite(tx, async () => {}, context)),
+    ).toBeInstanceOf(CreationHistoryUnavailableError)
   })
 })

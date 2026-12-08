@@ -75,7 +75,10 @@ export async function pythonGalleryFixture(
     pythonProjectChecker: inspector,
     galleryStudioSource: unavailable ? undefined : source.service,
   })
-  const course = seedSampleCourse(env.courses, 'curso-demo', 'published', 'kids')
+  // Quem entrega é a conta adulta (`adult_account`), então o curso é adulto: desde o lote FC1 das
+  // trilhas, o curso Kids só abre para um perfil Kids admitido na conta (o dublê antigo da Jornada
+  // aceitava a conta, o serviço real já recusava).
+  const course = seedSampleCourse(env.courses, 'curso-demo', 'published', 'adult')
   const lessonId = course.lessonIds[0],
     blockId = randomUUID(),
     revision = 'a'.repeat(32)
@@ -105,7 +108,7 @@ export async function pythonGalleryFixture(
   grantLifetime(env.entitlements, { userId: GALLERY_TEST_USER, courseRef: course.slug })
   const limits = { maxItemBytes: 100_000_000, maxTotalBytes: 100_000_000, maxItemsPerTool: 100 }
   // A entrega lê o trabalho no espaço de QUEM entrega (1f0585101c): a conta adulta guarda no
-  // espaço adulto mesmo num curso infantil. O dublê grava ali, nas mesmas linhas do repositório.
+  // espaço adulto. O dublê grava ali, nas mesmas linhas do repositório.
   const ownerCreations = new InMemoryCreationsRepository('adult', env.creations.rows)
   const upload = await ownerCreations.reserveUpload({
     userId: GALLERY_TEST_USER,

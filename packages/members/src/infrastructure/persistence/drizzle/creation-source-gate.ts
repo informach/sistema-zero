@@ -1,0 +1,127 @@
+import type { LearningStorageIdentity } from '@sistemazero/core/learning-identity'
+import { eq, sql } from 'drizzle-orm'
+import { canonicalCreationSourceRefusal } from '../../../domain/creations/canonical-creation-source'
+import {
+  CreationHistoryConflictError,
+  CreationHistoryUnavailableError,
+  CreationSourceStateSchema,
+} from '../../../domain/creations/creation-history'
+import type {
+  CreationSourceMode,
+  CreationSourceModeReader,
+} from '../../../domain/ports/creation-source-mode.port'
+import type { CreationHistoryTransaction } from './creation-history-context'
+import {
+  type CreationSqlStoreSelection,
+  canonicalCreationSqlStore,
+  LEGACY_CREATION_STORE,
+} from './creation-sql-store'
+import type { Database } from './db'
+import { creationSourceControls } from './schema'
+
+/**
+ * Virada, lote V5: a regra dos transportes canônicos da família e do adulto
+ * (`canonicalCreationSourceRefusal`).
+ *
+ * - Escrita (`share`): a mesma trava compartilhada e a mesma leitura do gatilho 0219 dos gravadores
+ *   V1 (`creation-source:creations` e a linha de controle `FOR SHARE`); o freeze, a volta e a
+ *   desativação esperam esta transação.
+ * - Leitura (`snapshot`, transação só de leitura): só a linha de controle da fotografia, sem a
+ *   trava. A fotografia REPEATABLE READ já nasceu antes de qualquer trava, então a trava não daria
+ *   segurança, e leituras contínuas em `canonical` atrasariam o laço do freeze e da desativação.
+ *
+ * Confere a linha de controle (estado e a chave estrangeira da operação, que o banco garante), sem
+ * ler o registro da operação: o leitor do registro da ativação (V2) chega com a V7.
+ */
+export async function assertCanonicalCreationSource(
+  tx: CreationHistoryTransaction,
+  beforeSql: () => Promise<void>,
+  access: 'snapshot' | 'share',
+) {
+  if (access === 'share') {
+    await beforeSql()
+    await tx.execute(
+      sql`select pg_advisory_xact_lock_shared(hashtextextended('creation-source:creations',0))`,
+    )
+  }
+  await beforeSql()
+  const query = tx
+    .select({
+      mode: creationSourceControls.mode,
+      version: creationSourceControls.version,
+      operationId: creationSourceControls.operationId,
+    })
+    .from(creationSourceControls)
+    .where(eq(creationSourceControls.id, 'creations'))
+  const [row] = access === 'share' ? await query.for('share') : await query
+  if (!row) throw new CreationHistoryUnavailableError()
+  const state = CreationSourceStateSchema.safeParse(row)
+  if (!state.success) throw new CreationHistoryConflictError()
+  const refusal = canonicalCreationSourceRefusal(state.data.mode)
+  if (refusal) throw refusal
+}
+
+/**
+ * Virada, lote V5: só o modo, numa leitura curta e sem trava, para a recusa adiantada dos
+ * transportes canônicos e para `lessonDraftSource`. Quem grava confere de novo sob a trava
+ * (`assertCanonicalCreationSource`). Não lê o registro da operação (ver acima).
+ */
+export class DrizzleCreationSourceGateReader implements CreationSourceModeReader {
+  constructor(private readonly db: Database) {}
+  async mode(): Promise<CreationSourceMode> {
+    const [row] = await this.db
+      .select({
+        mode: creationSourceControls.mode,
+        version: creationSourceControls.version,
+        operationId: creationSourceControls.operationId,
+      })
+      .from(creationSourceControls)
+      .where(eq(creationSourceControls.id, 'creations'))
+      .limit(1)
+    if (!row) throw new CreationHistoryUnavailableError()
+    const state = CreationSourceStateSchema.safeParse(row)
+    if (!state.success) throw new CreationHistoryConflictError()
+    return state.data.mode
+  }
+}
+
+/**
+ * Virada, lote V5: o armazenamento que um leitor vivo lê para um sujeito, pela fonte global, na
+ * mesma fotografia das linhas (a transação de leitura do leitor).
+ *
+ * - `legacy` e `frozen`: o V1, como hoje (em `frozen` o V1 só lê).
+ * - `canonical`: o canônico, para a família (perfil com criador) e o adulto.
+ * - O perfil da escola (sem criador): o V1, como antes (vazio para ele), salvo quando o leitor pede
+ *   `schoolProfile: 'canonical'`. Lote V6 (decisão): o "envio em dia" (os fatos da seção) e a
+ *   verificação de projeto pedem o canônico, em qualquer modo, porque os rascunhos dele são
+ *   canônicos (o C1 e o C3b). A galeria e a entrega do desenho pela rota de sempre e a guarda do
+ *   envio antigo do Pinta seguem a régua antiga: o perfil da escola entrega só pela rota própria
+ *   dele, com a admissão.
+ *
+ * Sem a linha de controle, ou com ela inválida, fica o V1: o leitor de hoje não dependia dela.
+ */
+export async function subjectCreationReadSelection(
+  tx: Pick<Database, 'select'>,
+  identity: LearningStorageIdentity,
+  beforeSql: () => Promise<void> = async () => {},
+  options: { schoolProfile?: 'canonical' | 'legacy' } = {},
+): Promise<CreationSqlStoreSelection> {
+  if (identity.kind === 'learner_profile' && identity.creatorAccountSnapshotId === null)
+    return options.schoolProfile === 'canonical'
+      ? canonicalCreationSqlStore(identity)
+      : LEGACY_CREATION_STORE
+  await beforeSql()
+  const [row] = await tx
+    .select({
+      mode: creationSourceControls.mode,
+      version: creationSourceControls.version,
+      operationId: creationSourceControls.operationId,
+    })
+    .from(creationSourceControls)
+    .where(eq(creationSourceControls.id, 'creations'))
+    .limit(1)
+  const state = row ? CreationSourceStateSchema.safeParse(row) : null
+  return state?.success && state.data.mode === 'canonical'
+    ? canonicalCreationSqlStore(identity)
+    : LEGACY_CREATION_STORE
+}

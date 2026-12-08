@@ -865,7 +865,14 @@ export function createCreationsRoutes(deps: {
           sealedRead,
         )
         currentTicket?.assertCurrent()
-        const result = NextResponse.json(signed)
+        // Virada, lote V6: a fonte do sujeito que o Members disse (só fora do `legacy`) segue para o
+        // cliente, que troca para o transporte canônico antes de usar o que veio do V1.
+        const creationSource = (ticket.body as { creationSource?: unknown }).creationSource
+        const result = NextResponse.json(
+          creationSource === 'canonical_subject' || creationSource === 'migrating'
+            ? { ...signed, creationSource }
+            : signed,
+        )
         currentTicket?.assertCurrent()
         return result
       } catch (error) {

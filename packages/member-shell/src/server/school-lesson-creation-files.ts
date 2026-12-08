@@ -98,14 +98,20 @@ export function schoolLessonActor(claims: SchoolTabletClaims): SchoolLearningDel
 }
 
 /**
- * O perfil que a sessão conferida no BFF pede: o do crachá (C1) ou o da sessão do perfil em casa
- * (C3b). Em casa, `schoolOrigin` exige também a origem da escola (conta criadora nula).
+ * O sujeito que a sessão conferida no BFF pede: o perfil do crachá (C1), o da sessão do perfil em
+ * casa (C3b; `schoolOrigin` exige também a origem da escola, conta criadora nula) ou, desde a
+ * virada (lote V5), o perfil de qualquer origem e a conta adulta (`accountId`) no transporte
+ * canônico de todo sujeito.
  */
-export type LessonDraftSubject = { profileId: string; schoolOrigin?: true }
+export type LessonDraftSubject = { profileId: string; schoolOrigin?: true } | { accountId: string }
 
-/** O sujeito da fonte privada precisa ser o perfil da sessão (e, em casa, da origem da escola). */
+/** O sujeito da fonte privada precisa ser o da sessão (e, em casa da escola, da origem da escola). */
 function schoolSubject(input: unknown, claims: LessonDraftSubject): LearningStorageIdentity {
   const identity = LearningStorageIdentitySchema.parse(input)
+  if ('accountId' in claims) {
+    if (identity.kind !== 'adult_account' || identity.accountId !== claims.accountId) invalid()
+    return identity
+  }
   if (identity.kind !== 'learner_profile' || identity.profileId !== claims.profileId) invalid()
   if (claims.schoolOrigin && identity.creatorAccountSnapshotId !== null) invalid()
   return identity
@@ -120,23 +126,16 @@ export function schoolLessonObjectKey(input: {
   revision: number
   part?: string
 }) {
-  if (input.identity.kind !== 'learner_profile') invalid()
+  // Virada, lote V5: a conta adulta guarda no espaço adulto (`creations/adult/<conta>/`), o mesmo
+  // que a importação da V4 e o gravador canônico derivam.
+  const owner =
+      input.identity.kind === 'learner_profile'
+        ? input.identity.profileId
+        : input.identity.accountId,
+    audience = input.identity.kind === 'learner_profile' ? 'kids' : 'adult'
   const physical = input.part
-    ? creationPartStorageKey(
-        input.identity.profileId,
-        input.tool,
-        input.blockId,
-        input.part,
-        input.revision,
-        'kids',
-      )
-    : creationStorageKey(
-        input.identity.profileId,
-        input.tool,
-        input.blockId,
-        input.revision,
-        'kids',
-      )
+    ? creationPartStorageKey(owner, input.tool, input.blockId, input.part, input.revision, audience)
+    : creationStorageKey(owner, input.tool, input.blockId, input.revision, audience)
   return canonicalLessonCreationObjectKey(input.identity, input.generationCreatedAt, physical)
 }
 

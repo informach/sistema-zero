@@ -739,7 +739,9 @@ export async function createLocalRoom(
       },
       sendInput(input) {
         const seat = seatFor(slot, gen, binding)
-        if (status !== 'running' || !seat.prediction)
+        // Pausada, a sala só não avança: o movimento fica como o último pedido para o próximo tick
+        // (o mesmo "último vale" de sempre). Um controle a caminho quando a pausa entra não é erro.
+        if ((status !== 'running' && status !== 'paused') || !seat.prediction)
           throw new LocalRoomError('WRONG_STATUS', 'A partida ainda não começou para este jogador.')
         const values = [...(input.values ?? [])]
         if (
@@ -757,7 +759,10 @@ export async function createLocalRoom(
       },
       sendAction(request: LocalActionRequest) {
         const seat = seatFor(slot, gen, binding)
-        if (status !== 'running' || !seat.prediction)
+        // Pausada, a ação entra na mesma fila de sempre e espera o próximo tick. Fila, e não só a
+        // última: cada ação é um comando confirmável que conta (marcar, passar), e descartar uma
+        // perderia o aperto da criança. O limite é o da sala (`maxPendingCommandsPerRoom`).
+        if ((status !== 'running' && status !== 'paused') || !seat.prediction)
           throw new LocalRoomError('WRONG_STATUS', 'A partida ainda não começou para este jogador.')
         const operationId = request.operationId ?? crypto.randomUUID()
         const known = seat.actions.get(operationId)

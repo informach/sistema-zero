@@ -1,5 +1,11 @@
 # @sistemazero/studio
 
+## Virada, lote V6 (07/12/2026)
+
+A nuvem das criações desta ferramenta vem da fábrica `creationsCloudFor` do member-shell
+(`lib/canonical-creations-cloud.ts`): em `legacy`, a nuvem V1 de sempre; com a fonte canônica, o
+transporte canônico, com as mesmas marcas. Detalhes: `docs/implantacao/escola/README.md`.
+
 ## A marca da fala gravada (proteção do menor, 07/12/2026)
 
 - `ProjectAsset.capture?: 'microphone'`: o `SpeechRecorderDialog` grava a fala com a marca pelo

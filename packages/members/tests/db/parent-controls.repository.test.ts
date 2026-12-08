@@ -80,6 +80,29 @@ describe.skipIf(!serverUrl)('parent_controls: migração real e estado por perfi
       .filter((statement) => statement.includes('ALTER TABLE "members"."parent_controls"'))
     if (e6.length !== 1) throw new Error('A 0271 mudou: ajuste a expansão de parent_controls.')
     for (const statement of e6) await connection.sql.unsafe(statement)
+    // 0301 (trilhas por faixa, G1): só os comandos de `parent_controls` — o ranking aceita nulo
+    // (o padrão da faixa) e o `true` antigo vira nulo; o resto mexe no ranking e na liga.
+    const band = (
+      await Bun.file(
+        new URL(
+          '../../src/infrastructure/persistence/drizzle/migrations/0301_band_ranking.sql',
+          import.meta.url,
+        ),
+      ).text()
+    )
+      .split('--> statement-breakpoint')
+      .filter((statement) => statement.includes('"members"."parent_controls"'))
+    if (band.length !== 3) throw new Error('A 0301 mudou: ajuste o ranking de parent_controls.')
+    for (const statement of band) await connection.sql.unsafe(statement)
+    // 0303 (trilhas por faixa, U2): a chave "falas gravadas" dos pais (desligada por padrão).
+    const voices = await Bun.file(
+      new URL(
+        '../../src/infrastructure/persistence/drizzle/migrations/0303_parent_recorded_voices.sql',
+        import.meta.url,
+      ),
+    ).text()
+    for (const statement of voices.split('--> statement-breakpoint'))
+      if (statement.trim()) await connection.sql.unsafe(statement)
   })
   afterAll(async () => {
     if (connection) await connection.close()

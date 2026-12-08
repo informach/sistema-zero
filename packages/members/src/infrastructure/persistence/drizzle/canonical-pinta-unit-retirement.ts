@@ -1,4 +1,5 @@
 import { and, asc, eq, inArray, lt, lte, or, sql } from 'drizzle-orm'
+import { canonicalRowIsLive } from './canonical-provenance'
 import { lockRetirementOwner, readRetirementIdentity } from './canonical-retirement-owner'
 import { canonicalCreationSqlStore } from './creation-sql-store'
 import { creatorAccountMatches } from './creator-account-matches'
@@ -14,9 +15,11 @@ export async function reapCanonicalPintaUnits(db: Database, now: Date) {
     await tx.execute(
       sql`select set_config('statement_timeout','5000ms',true),set_config('lock_timeout','5000ms',true)`,
     )
+    // Virada, lote V4: a unidade importada no escuro não vence nem sai antes da ativação.
     const terminal = and(
       inArray(units.state, ['committed', 'expired', 'aborted']),
       lt(units.expiresAt, cutoff),
+      canonicalRowIsLive(units.provenance),
     )
     const [owner] = await tx
       .select({
@@ -28,7 +31,11 @@ export async function reapCanonicalPintaUnits(db: Database, now: Date) {
       .from(units)
       .where(
         or(
-          and(inArray(units.state, ['collecting', 'reserved']), lte(units.expiresAt, now)),
+          and(
+            inArray(units.state, ['collecting', 'reserved']),
+            lte(units.expiresAt, now),
+            canonicalRowIsLive(units.provenance),
+          ),
           terminal,
         ),
       )

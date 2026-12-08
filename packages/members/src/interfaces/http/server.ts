@@ -57,6 +57,14 @@ import { arquipelagoInternalRoutes } from './routes/arquipelago-internal.routes'
 import { bandAuthoringRoutes } from './routes/band-authoring.routes'
 import { canonicalConversationRoutes } from './routes/canonical-conversation.routes'
 import { canonicalCreationRetirementRoutes } from './routes/canonical-creation-retirement.routes'
+import {
+  type CanonicalLessonCreationsRoutesDeps,
+  canonicalLessonCreationsRoutes,
+} from './routes/canonical-lesson-creations.routes'
+import {
+  type CanonicalPintaCausalRoutesDeps,
+  canonicalPintaCausalRoutes,
+} from './routes/canonical-pinta-causal.routes'
 import { type CenariosRoutesDeps, cenariosRoutes } from './routes/cenarios.routes'
 import { cenariosPublicacoesRoutes } from './routes/cenarios-publicacoes.routes'
 import { classRankingRoutes } from './routes/class-ranking.routes'
@@ -105,6 +113,10 @@ import { liveMaterialsRoutes } from './routes/live-materials.routes'
 import { livePublicationRoutes } from './routes/live-publication.routes'
 import { liveWorkspaceRoutes } from './routes/live-workspaces.routes'
 import { type MembersRoutesDeps, membersRoutes } from './routes/members.routes'
+import {
+  type NativeFreeCreationsRoutesDeps,
+  nativeFreeCreationsRoutes,
+} from './routes/native-free-creations.routes'
 import { parentReportAcceptanceRoutes } from './routes/parent-report-acceptance.routes'
 import { type PensaRoutesDeps, pensaRoutes } from './routes/pensa.routes'
 import { pintaCausalRoutes } from './routes/pinta-causal.routes'
@@ -252,6 +264,14 @@ export interface HttpDeps {
   schoolLessonDeliveries?: SchoolLessonDeliveriesRoutesDeps
   /** C3b: os rascunhos da aula em casa do perfil assumido da escola (transporte privado). */
   schoolOriginLessonCreations?: SchoolOriginLessonCreationsRoutesDeps
+  /**
+   * Virada, lote V5: os transportes canônicos de todo sujeito (os rascunhos da aula, as ferramentas
+   * livres e o grafo causal do Pinta), escuros antes da V7. Sem eles, as rotas da aula respondem 424
+   * e as livres não existem.
+   */
+  canonicalLessonCreations?: CanonicalLessonCreationsRoutesDeps
+  nativeFreeCreations?: NativeFreeCreationsRoutesDeps
+  canonicalPintaCausal?: CanonicalPintaCausalRoutesDeps
   /** Revisão do C3b: a entrega do desenho do Pinta em casa desse perfil (transporte privado). */
   schoolOriginLessonDeliveries?: SchoolOriginLessonDeliveriesRoutesDeps
   /** C4: a fonte do jogo do mural da escola (só o serviço das escolas). */
@@ -584,6 +604,19 @@ export function createServer(deps: HttpDeps) {
     schoolOriginLessonCreationsRoutes(
       deps.schoolOriginLessonCreations ?? { internalToken: deps.admin.internalToken },
     ),
+  )
+  app.use(
+    canonicalLessonCreationsRoutes(
+      deps.canonicalLessonCreations ?? { internalToken: deps.admin.internalToken },
+    ),
+  )
+  app.use(
+    deps.nativeFreeCreations ? nativeFreeCreationsRoutes(deps.nativeFreeCreations) : new Elysia(),
+  )
+  app.use(
+    deps.canonicalPintaCausal
+      ? canonicalPintaCausalRoutes(deps.canonicalPintaCausal)
+      : new Elysia(),
   )
   app.use(
     schoolOriginLessonDeliveriesRoutes(

@@ -171,6 +171,7 @@ import {
 } from './application/validate-certificate/validate-certificate.service'
 import { ZappyHistoryService } from './application/zappy/zappy-history.service'
 import { ZappyKnowledgeService } from './application/zappy/zappy-knowledge.service'
+import { createCanonicalLessonCreations } from './canonical-lesson-creations.composition'
 import { readPublicationSource } from './domain/course-publication/jobs'
 import { NativeOwnGamificationUnavailableError } from './domain/gamification/native-own-gamification.errors'
 import type { LiveRewardsPort } from './domain/ports/live-rewards.port'
@@ -248,6 +249,7 @@ import {
 } from './infrastructure/persistence/drizzle/course-reminders.repository'
 import { DrizzleCreationCleanupRepository } from './infrastructure/persistence/drizzle/creation-cleanup.repository'
 import { DrizzleCreationSourceModeReader } from './infrastructure/persistence/drizzle/creation-source-control'
+import { DrizzleCreationSourceGateReader } from './infrastructure/persistence/drizzle/creation-source-gate'
 import { DrizzleCreationsRepository } from './infrastructure/persistence/drizzle/creations.repository'
 import { createDbConnection, type DbConnection } from './infrastructure/persistence/drizzle/db'
 import { DrizzleEntitlementRepository } from './infrastructure/persistence/drizzle/entitlement.repository'
@@ -322,6 +324,7 @@ import { parsePublishedLessonBlock } from './interfaces/http/lesson-draft.dtos'
 import { createSchoolLearningExecutionRequest } from './interfaces/http/school-learning-execution-request'
 import { createServer } from './interfaces/http/server'
 import { createLiveAuthorities } from './live-authorities.composition'
+import { createNativeFreeCreations } from './native-free-creations.composition'
 import { createNativeOwnGamification } from './native-own-gamification.composition'
 import { createNativeOwnPersona } from './native-own-persona.composition'
 import {
@@ -1692,6 +1695,29 @@ export async function createApplication(env: Env): Promise<Application> {
     lessons: learningExecution,
     sections: learnerSections,
   })
+  // Virada, lote V5: os rascunhos da aula no armazenamento canônico para todo sujeito de uma
+  // sessão de conta. O perfil da escola segue a regra do C3b; a família e o adulto só com a fonte
+  // em `canonical` (escuros antes da V7).
+  const canonicalLessonDrafts = createCanonicalLessonCreations({
+    db,
+    clock,
+    actors: createCurrentLearningActorHttpGateway({
+      baseUrl: env.AUTH_BASE_URL,
+      internalToken: env.AUTH_INTERNAL_TOKEN,
+      clock,
+    }),
+    courses,
+    lessons: learningExecution,
+    sections: learnerSections,
+  })
+  // Virada, lote V5: as ferramentas livres e o grafo causal do Pinta no armazenamento canônico,
+  // escuros antes da V7 (as rotas recusam fora de `canonical`).
+  const nativeFreeCreations = createNativeFreeCreations({
+    db,
+    clock,
+    shadow: accessRights.shadow,
+    env,
+  }).httpDeps
   const learningDeliveryActors = new ResolveLearningDeliveryActorService({
     learner,
     regular: createOwnRegularSessionHttpGateway({
@@ -2056,6 +2082,8 @@ export async function createApplication(env: Env): Promise<Application> {
     accountDeletionFence: userDataPurgeRepository,
     readiness,
     members: {
+      // Virada, lote V6: a leitura de acesso das páginas de ferramenta diz a fonte fora do `legacy`.
+      creationSource: new DrizzleCreationSourceGateReader(db),
       // Jornada única (J7): a cópia `-adulto` leva ao canônico depois da conversão do histórico.
       journeyCopies: new DrizzleCourseEquivalenceRepository(db),
       schoolLearningRequest,
@@ -2214,6 +2242,8 @@ export async function createApplication(env: Env): Promise<Application> {
       remove: deleteCreation,
       compactTombstones: compactCreationTombstones,
       internalToken: env.INTERNAL_API_TOKEN,
+      // Virada, lote V6: a lista e a baixa V1 dizem a fonte fora do `legacy`.
+      source: new DrizzleCreationSourceGateReader(db),
     },
     webhooks: {
       showcasePublication: new ApplyShowcasePublicationService({
@@ -2310,6 +2340,13 @@ export async function createApplication(env: Env): Promise<Application> {
       internalToken: env.INTERNAL_API_TOKEN,
       service: schoolOriginLessonDrafts,
     },
+    // Virada, lote V5: os transportes canônicos de todo sujeito (escuros antes da V7).
+    canonicalLessonCreations: {
+      internalToken: env.INTERNAL_API_TOKEN,
+      service: canonicalLessonDrafts,
+    },
+    nativeFreeCreations: nativeFreeCreations.nativeFreeCreations,
+    canonicalPintaCausal: nativeFreeCreations.canonicalPintaCausal,
     // Revisão do C3b: a entrega do desenho do Pinta em casa desse perfil, do objeto canônico dos
     // rascunhos do C3b, pelo gravador canônico. Nunca admite; a galeria segue fechada a ele.
     schoolOriginLessonDeliveries: {

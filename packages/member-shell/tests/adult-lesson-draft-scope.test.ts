@@ -177,3 +177,49 @@ test('flush final usa somente viewer e SID capturados, sem enviar headers privad
   f.flushing.resolve()
   await closing
 })
+
+test('virada, lote V6: canonical vai ao transporte de todo sujeito, com a origem da montagem', async () => {
+  const seen: Array<{ url: string; session: string | null; viewer: string | null }> = []
+  const fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
+    const headers = new Headers(init?.headers)
+    seen.push({
+      url: String(input),
+      session: headers.get('x-sz-session'),
+      viewer: headers.get('x-sz-viewer'),
+    })
+    return Response.json({ item: null })
+  }
+  const lessonId = '88888888-8888-4888-8888-888888888888',
+    blockId = '99999999-9999-4999-8999-999999999999'
+  const marks = {
+    studio: createMemorySyncedMarks(),
+    pinta: createMemorySyncedMarks(),
+    molda: createMemorySyncedMarks(),
+  }
+  const scope = createAdultLessonDraftScope({
+    viewerId: 'viewer-a',
+    sessionId: 'sid-a',
+    lessonId,
+    fetch,
+    marks,
+    source: 'canonical',
+  })
+  expect(await scope.cloud.studio.peek(blockId)).toBeNull()
+  expect(seen).toEqual([
+    {
+      url: `/api/criacoes/aulas/${lessonId}/rascunhos/lesson-studio/${blockId}`,
+      session: 'sid-a',
+      viewer: 'viewer-a',
+    },
+  ])
+  // Fechar é terminal também no canônico.
+  await scope.close()
+  let refused: unknown = null
+  try {
+    await scope.cloud.studio.peek(blockId)
+  } catch (error) {
+    refused = error
+  }
+  expect((refused as { code?: string } | null)?.code).toBe('VIEWER_MISMATCH')
+  expect(seen).toHaveLength(1)
+})

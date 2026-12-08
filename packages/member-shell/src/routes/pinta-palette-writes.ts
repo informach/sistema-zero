@@ -108,7 +108,7 @@ export function isPaletteDownloadKey(
   )
 }
 
-function parsePalette(text: string, updatedAt: string): void {
+export function parsePalette(text: string, updatedAt: string): void {
   try {
     const raw = JSON.parse(text) as Record<string, unknown>
     const palette = sanitizePaletteLibrary(raw)

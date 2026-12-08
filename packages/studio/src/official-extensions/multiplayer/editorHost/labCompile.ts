@@ -1,12 +1,26 @@
 /**
  * Compilação das regras no navegador do editor (decisão de 06/12/2026: motores JavaScript
- * compilam aqui; o Python fica para depois). O compilador é o mesmo do servidor e não alcança
- * módulos do Node (`compiler/browser-graph.test.ts`).
+ * compilam aqui). O compilador é o mesmo do servidor e não alcança módulos do Node
+ * (`compiler/browser-graph.test.ts`).
+ *
+ * No Turtle (Etapa 4.1), o Python passa pelo mesmo analisador do parser de servidor, no quadro de
+ * análise da distribuição Python aprovada do projeto (`python/language/analysisParser.ts`).
  */
+import {
+  type ServerPythonParser,
+  ServerPythonSyntaxError,
+} from '../../../python/language/serverSyntaxError'
 import type { World3dCollisionMapExport } from '../../world-3d/runtimeContract'
-import { compileMultiplayerProject } from '../compiler'
-import { LabProblem, labEngineDescriptor, labSupport } from './labInputs'
+import { compileMultiplayerProject, MultiplayerPythonParserFailure } from '../compiler'
+import { isLabPythonEngine, LabProblem, labEngineDescriptor, labSupport } from './labInputs'
+import { labTurtleDescriptor } from './labPython'
 import type { LabCompiled } from './labSession'
+
+const NO_PYTHON: ServerPythonParser = {
+  parse: async () => {
+    throw new LabProblem('python')
+  },
+}
 
 export async function compileForLab(
   project: unknown,
@@ -14,29 +28,63 @@ export async function compileForLab(
   signal: AbortSignal,
   /** A foto do mundo gravado, tirada pelo laboratório num quadro escondido (só no Mundo 3D). */
   worldPhoto?: World3dCollisionMapExport,
+  /** O parser do quadro de análise do projeto (só no Turtle). */
+  pythonParser?: ServerPythonParser,
 ): Promise<LabCompiled> {
   const declared = (project && typeof project === 'object' ? project : {}) as {
     readonly kind?: string
     readonly programmingLanguage?: string
+    readonly runtime?: { readonly manifestSha256?: string }
     readonly installedExtensions?: readonly { readonly id: string; readonly version?: string }[]
   }
   const support = labSupport(declared)
   if (!support.ok) throw new LabProblem(support.code)
   const installed = declared.installedExtensions?.find((item) => item.id === support.engineId)
   if (!installed?.version) throw new LabProblem('engine', 'Motor sem versão instalada.')
-  const descriptor = await labEngineDescriptor(support.engineId, installed.version)
-  const result = await compileMultiplayerProject(
-    { project, descriptor, kernelHash, minimumPlayers: 2 },
-    {
-      signal,
-      pythonParser: {
-        parse: async () => {
-          throw new LabProblem('python')
-        },
-      },
-      ...(worldPhoto ? { captureWorld3dCollisionMap: async () => worldPhoto } : {}),
+  let descriptor: Awaited<ReturnType<typeof labEngineDescriptor>>
+  if (isLabPythonEngine(support.engineId)) {
+    if (!pythonParser) throw new LabProblem('failed', 'O laboratório não tem o analisador Python.')
+    descriptor = labTurtleDescriptor(installed.version, declared.runtime?.manifestSha256 ?? '')
+  } else descriptor = await labEngineDescriptor(support.engineId, installed.version)
+  // O erro de sintaxe vira diagnóstico do compilador; aqui ele guarda o arquivo e a linha.
+  let syntax: ServerPythonSyntaxError | null = null
+  const watched: ServerPythonParser | undefined = pythonParser && {
+    async parse(source, path, parseSignal) {
+      try {
+        return await pythonParser.parse(source, path, parseSignal)
+      } catch (error) {
+        if (error instanceof ServerPythonSyntaxError) syntax = error
+        throw error
+      }
     },
-  )
+  }
+  let result: Awaited<ReturnType<typeof compileMultiplayerProject>>
+  try {
+    result = await compileMultiplayerProject(
+      { project, descriptor, kernelHash, minimumPlayers: 2 },
+      {
+        signal,
+        pythonParser: watched ?? NO_PYTHON,
+        ...(worldPhoto ? { captureWorld3dCollisionMap: async () => worldPhoto } : {}),
+      },
+    )
+  } catch (error) {
+    if (error instanceof MultiplayerPythonParserFailure)
+      throw error.reason instanceof LabProblem
+        ? error.reason
+        : new LabProblem('python-analyzer', error.message)
+    throw error
+  }
+  const found = syntax as ServerPythonSyntaxError | null
+  if (!result.ok && found) {
+    const files = (project as { files?: Record<string, string> }).files ?? {}
+    const text = files[found.location.path] ?? ''
+    // A linha pela posição inicial (UTF-16) do trecho que o analisador apontou.
+    let line = 1
+    for (let index = 0; index < found.location.start && index < text.length; index++)
+      if (text.charCodeAt(index) === 10) line++
+    throw new LabProblem('python-syntax', found.message, { file: found.location.path, line })
+  }
   if (!result.ok)
     throw new LabProblem('rules', result.diagnostics.map((item) => item.message).join(' '))
   return {

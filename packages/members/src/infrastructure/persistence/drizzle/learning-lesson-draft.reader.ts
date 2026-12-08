@@ -8,6 +8,7 @@ import type {
   LessonDraftTool,
 } from '../../../domain/ports/learning-lesson-draft-reader.port'
 import { readCreationDraftStateRows } from './creation-draft-state-store'
+import { subjectCreationReadSelection } from './creation-source-gate'
 import type { Database } from './db'
 import { withLearningLessonRead } from './learning-lesson-context'
 import { learningAudience } from './learning-subject-coordinates'
@@ -30,36 +31,50 @@ export class DrizzleLearningLessonDraftReader implements LearningLessonDraftRead
     lessonId: string,
     tool: LessonDraftTool,
     blockIds: readonly string[],
+    options: { schoolProfile?: 'canonical' | 'legacy' } = {},
   ) {
     const requested = [...new Set(blockIds.map((id) => IdentityUuidSchema.parse(id)))],
       audience = learningAudience(context.kind)
-    return withLearningLessonRead(this.db, context, lessonId, this.clock, async (tx, owner) => {
-      if (!requested.length) return []
-      const blocks = await tx
-        .select({ id: lessonBlocks.id })
-        .from(lessonBlocks)
-        .where(
-          and(
-            eq(lessonBlocks.lessonId, lessonId),
-            eq(lessonBlocks.kind, blockKind[tool]),
-            inArray(lessonBlocks.id, requested),
-          ),
+    return withLearningLessonRead(
+      this.db,
+      context,
+      lessonId,
+      this.clock,
+      async (tx, owner, metadata) => {
+        if (!requested.length) return []
+        const blocks = await tx
+          .select({ id: lessonBlocks.id })
+          .from(lessonBlocks)
+          .where(
+            and(
+              eq(lessonBlocks.lessonId, lessonId),
+              eq(lessonBlocks.kind, blockKind[tool]),
+              inArray(lessonBlocks.id, requested),
+            ),
+          )
+        if (blocks.length !== requested.length) throw new LearningConflictError()
+        // Virada, lote V5: o V1 em `legacy` e `frozen` (como hoje); em `canonical`, o canônico da
+        // família e do adulto.
+        const rows = await readCreationDraftStateRows(
+          tx,
+          owner.userId,
+          tool,
+          blocks.map((block) => block.id),
+          audience,
+          // Lote V6: a verificação de projeto lê o canônico do perfil da escola; a guarda do envio
+          // antigo do Pinta pede a régua antiga (`schoolProfile: 'legacy'`).
+          await subjectCreationReadSelection(tx, metadata.identity, undefined, {
+            schoolProfile: options.schoolProfile ?? 'canonical',
+          }),
         )
-      if (blocks.length !== requested.length) throw new LearningConflictError()
-      const rows = await readCreationDraftStateRows(
-        tx,
-        owner.userId,
-        tool,
-        blocks.map((block) => block.id),
-        audience,
-      )
-      if (rows.some((row) => row.accountId !== owner.accountId)) throw new LearningConflictError()
-      return rows.map((row) => ({
-        itemId: row.itemId,
-        fingerprint: row.fingerprint,
-        formatVersion: row.formatVersion,
-        syncedAt: row.syncedAt,
-      }))
-    })
+        if (rows.some((row) => row.accountId !== owner.accountId)) throw new LearningConflictError()
+        return rows.map((row) => ({
+          itemId: row.itemId,
+          fingerprint: row.fingerprint,
+          formatVersion: row.formatVersion,
+          syncedAt: row.syncedAt,
+        }))
+      },
+    )
   }
 }

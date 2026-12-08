@@ -2,6 +2,8 @@ import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import {
   CRIACOES_CORTE_LATER_COMMANDS,
+  CRIACOES_CORTE_STEP_COMMANDS,
+  CRIACOES_CORTE_STEP_CONFIRMATIONS,
   CriacoesCorteUsageError,
   formatBytes,
   formatCreationAnchoringPreviewSummary,
@@ -9,6 +11,11 @@ import {
   formatCreationCutInventorySummary,
   parseCriacoesCorteArgs,
 } from '../../scripts/lib/criacoes-corte-cli'
+import {
+  CREATION_CUT_STEP_FILE_VERSION,
+  type CreationCutStepFile,
+  formatCreationCutStepSummary,
+} from '../../scripts/lib/criacoes-corte-steps'
 import {
   CREATION_CUT_BLOCKERS,
   CREATION_CUT_CANONICAL_TABLES,
@@ -231,19 +238,21 @@ describe('criacoes-corte.ts: argumentos', () => {
     ).toBe('--json e --lista precisam de arquivos diferentes.')
   })
 
-  test('os subcomandos da V4 e da V7 ainda não existem e apontam o serviço administrativo', () => {
-    for (const command of CRIACOES_CORTE_LATER_COMMANDS)
-      expect(usage(() => parseCriacoesCorteArgs([command], env))).toContain(
-        'serviço administrativo do Members',
-      )
-    expect(CRIACOES_CORTE_LATER_COMMANDS).toEqual([
+  test('seal e activate são subcomandos futuros (lote V7) e apontam o serviço administrativo', () => {
+    for (const command of CRIACOES_CORTE_LATER_COMMANDS) {
+      const message = usage(() => parseCriacoesCorteArgs([command], env))
+      expect(message).toContain('subcomando futuro')
+      expect(message).toContain('serviço administrativo do Members')
+    }
+    expect(CRIACOES_CORTE_LATER_COMMANDS).toEqual(['seal', 'activate'])
+    expect(CRIACOES_CORTE_STEP_COMMANDS).toEqual([
       'precopy',
       'freeze',
       'capture',
       'classify',
       'import',
-      'seal',
-      'activate',
+      'abort',
+      'unfreeze',
     ])
   })
 })
@@ -567,5 +576,177 @@ describe('criacoes-corte.ts qualify: resumos sem ids', () => {
     expect(text).not.toContain('Só creations:')
     expect(text).toContain('Resultado em resultado.json')
     expect(text).not.toMatch(/[0-9a-f]{8}-[0-9a-f]{4}-/)
+  })
+})
+
+describe('criacoes-corte.ts lote V4: os passos do corte', () => {
+  const stepArgs = (command: string, extra: string[] = []) => [
+    command,
+    ...extra,
+    '--operacao',
+    operation,
+    '--actor',
+    operator,
+    '--expect-environment',
+    'local',
+  ]
+  test('prévia e aplicação de cada passo, com a palavra própria', () => {
+    for (const command of CRIACOES_CORTE_STEP_COMMANDS) {
+      expect(parseCriacoesCorteArgs(stepArgs(command, ['--previa', 'p.json']), qualifyEnv)).toEqual(
+        {
+          command,
+          force: false,
+          step: 'preview',
+          previewFile: 'p.json',
+          operation,
+          actor: { userId: operator, sessionId: session },
+          environment: 'local',
+          databaseUrl: qualifyEnv.DATABASE_URL,
+          authBaseUrl: qualifyEnv.AUTH_BASE_URL,
+          authInternalToken: qualifyEnv.AUTH_INTERNAL_TOKEN,
+        },
+      )
+      const word = CRIACOES_CORTE_STEP_CONFIRMATIONS[command]
+      expect(
+        parseCriacoesCorteArgs(
+          stepArgs(command, ['--aplicar', 'p.json', '--resultado', 'r.json', '--confirmar', word]),
+          qualifyEnv,
+        ),
+      ).toMatchObject({ command, step: 'apply', previewFile: 'p.json', resultFile: 'r.json' })
+      expect(
+        usage(() =>
+          parseCriacoesCorteArgs(
+            stepArgs(command, [
+              '--aplicar',
+              'p.json',
+              '--resultado',
+              'r.json',
+              '--confirmar',
+              'SIM',
+            ]),
+            qualifyEnv,
+          ),
+        ),
+      ).toBe(`Para gravar, confirme com --confirmar ${word}. Nada foi feito.`)
+    }
+    expect(CRIACOES_CORTE_STEP_CONFIRMATIONS).toEqual({
+      precopy: 'PRECOPIAR',
+      freeze: 'CONGELAR',
+      capture: 'CAPTURAR',
+      classify: 'CLASSIFICAR',
+      import: 'IMPORTAR',
+      abort: 'ABORTAR',
+      unfreeze: 'VOLTAR',
+    })
+  })
+
+  test('a volta forçada: só no unfreeze --aplicar, com a palavra FORCAR-VOLTA', () => {
+    const apply = (command: 'unfreeze' | 'import', extra: string[]) =>
+      stepArgs(command, [
+        '--aplicar',
+        'p.json',
+        '--resultado',
+        'r.json',
+        '--confirmar',
+        CRIACOES_CORTE_STEP_CONFIRMATIONS[command],
+        ...extra,
+      ])
+    expect(
+      parseCriacoesCorteArgs(apply('unfreeze', ['--forcar', 'FORCAR-VOLTA']), qualifyEnv),
+    ).toMatchObject({ command: 'unfreeze', step: 'apply', force: true })
+    expect(parseCriacoesCorteArgs(apply('unfreeze', []), qualifyEnv)).toMatchObject({
+      force: false,
+    })
+    expect(
+      usage(() => parseCriacoesCorteArgs(apply('unfreeze', ['--forcar', 'SIM']), qualifyEnv)),
+    ).toBe('Para forçar a volta, confirme com --forcar FORCAR-VOLTA. Nada foi feito.')
+    expect(
+      usage(() =>
+        parseCriacoesCorteArgs(apply('import', ['--forcar', 'FORCAR-VOLTA']), qualifyEnv),
+      ),
+    ).toBe('--forcar só vale com unfreeze. Nada foi feito.')
+    expect(
+      usage(() =>
+        parseCriacoesCorteArgs(
+          stepArgs('unfreeze', ['--previa', 'p.json', '--forcar', 'FORCAR-VOLTA']),
+          qualifyEnv,
+        ),
+      ),
+    ).toBe('--forcar só vale com --aplicar.')
+  })
+
+  test('recusas: sem passo, com resultado na prévia, sem sessão, fora do ambiente', () => {
+    expect(usage(() => parseCriacoesCorteArgs(stepArgs('import'), qualifyEnv))).toBe(
+      'Use --previa <arquivo> ou --aplicar <arquivo da prévia>.',
+    )
+    expect(
+      usage(() =>
+        parseCriacoesCorteArgs(
+          stepArgs('import', ['--previa', 'p.json', '--resultado', 'r.json']),
+          qualifyEnv,
+        ),
+      ),
+    ).toBe('--resultado só vale com --aplicar.')
+    expect(
+      usage(() =>
+        parseCriacoesCorteArgs(stepArgs('freeze', ['--previa', 'p.json']), {
+          ...qualifyEnv,
+          CRIACOES_CORTE_SESSAO: '',
+        }),
+      ),
+    ).toBe('Defina CRIACOES_CORTE_SESSAO com a sessão atual do operador. Nada foi feito.')
+    expect(
+      usage(() =>
+        parseCriacoesCorteArgs(stepArgs('freeze', ['--previa', 'p.json']), {
+          ...qualifyEnv,
+          RAILWAY_ENVIRONMENT_NAME: 'production',
+        }),
+      ),
+    ).toContain('O ambiente declarado é local')
+    expect(
+      usage(() =>
+        parseCriacoesCorteArgs(
+          stepArgs('import', [
+            '--aplicar',
+            'p.json',
+            '--resultado',
+            'p.json',
+            '--confirmar',
+            'IMPORTAR',
+          ]),
+          qualifyEnv,
+        ),
+      ),
+    ).toBe('A prévia e o resultado precisam de arquivos diferentes.')
+  })
+
+  test('o resumo do passo só tem contagens, nunca ids', () => {
+    const id = randomUUID()
+    const file: CreationCutStepFile = {
+      version: CREATION_CUT_STEP_FILE_VERSION,
+      command: 'import',
+      phase: 'apply',
+      operation,
+      environment: 'local',
+      database: 'descartavel',
+      databaseFingerprint: 'a'.repeat(64),
+      takenAt: '2026-12-07T12:00:00.000000Z',
+      sourceMode: 'frozen',
+      cutId: id,
+      summary: { items: 4, committed: 3, skipped: { fenced: 1 }, blocked: {} },
+      report: { outcomes: [{ keyHash: 'b'.repeat(64), userId: id, state: 'skipped' }] },
+    }
+    const text = formatCreationCutStepSummary(file, 'resultado.json')
+    expect(text.split('\n')).toEqual([
+      'Importação no escuro (admissão e commit por chave) · lote V4 · aplicado',
+      'Banco: descartavel · fonte frozen · corte aberto',
+      '  items: 4',
+      '  committed: 3',
+      '  skipped: fenced 1',
+      '  blocked: nenhum',
+      'Resultado em resultado.json',
+    ])
+    expect(text).not.toContain(id)
+    expect(text).not.toContain('b'.repeat(64))
   })
 })

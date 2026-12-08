@@ -17,6 +17,7 @@ import { createHelpdeskRoutes } from './routes/helpdesk'
 import { createHubRoutes } from './routes/hub'
 import { createLearnerProfileRoutes } from './routes/learner-profile'
 import { createLiveRoutes } from './routes/live'
+import { createNativeCreationRoutes } from './routes/native-creations'
 import { createPensaRoutes } from './routes/pensa'
 import { createPintaCausalRoutes } from './routes/pinta-causal'
 import { createPintaPaletteWrites } from './routes/pinta-palette-writes'
@@ -44,6 +45,7 @@ import { createStudioSealedWrites } from './routes/studio-sealed-writes'
 import { createStudioZappyRoutes } from './routes/studio-zappy'
 import { createStudyAccessRoutes } from './routes/study-access'
 import { createVoiceRoutes } from './routes/voice'
+import { createCanonicalPintaCausalDoor } from './server/canonical-pinta-causal-door'
 import {
   createAuthClient,
   createHubClient,
@@ -56,9 +58,27 @@ import { createFamilyLearnerList } from './server/family-learner-list'
 import { createFamilyPlanAccountReads } from './server/family-plan-reads'
 import { createGatewayModule } from './server/gateway'
 import { createMediaModule } from './server/media'
+import { r2CreateObjectUgc, r2GetObjectUgc, r2PresignGetUgc, r2PresignPutUgc } from './server/r2'
 import { createSchoolTabletModule } from './server/school-tablet'
 import { createSessionModule } from './server/session'
 import { createStudyAccessClient } from './server/study-access'
+
+/** Virada, lote V6: as rotas causais da porta canônica, com nomes próprios no shell. */
+function canonicalPintaCausalRoutes(routes: ReturnType<typeof createPintaCausalRoutes>) {
+  return {
+    canonicalPintaCausalGraph: routes.pintaCausalGraph,
+    canonicalPintaCausalGraphItem: routes.pintaCausalGraphItem,
+    canonicalPintaCausalArchive: routes.pintaCausalArchive,
+    canonicalPintaCausalGallery: routes.pintaCausalGallery,
+    canonicalPintaCausalArchiveItem: routes.pintaCausalArchiveItem,
+    canonicalPintaCausalReserve: routes.pintaCausalReserve,
+    canonicalPintaCausalStatus: routes.pintaCausalStatus,
+    canonicalPintaCausalVerify: routes.pintaCausalVerify,
+    canonicalPintaCausalCommit: routes.pintaCausalCommit,
+    canonicalPintaCausalAbort: routes.pintaCausalAbort,
+    canonicalPintaCausalBackfill: routes.pintaCausalBackfill,
+  }
+}
 
 export interface ShellConfig {
   /**
@@ -152,6 +172,10 @@ export function createShell(cfg: ShellConfig) {
     ...createSchoolLessonCreationRoutes({ tablet: schoolTablet, gateway }),
     // C3b: os rascunhos da aula em casa do perfil assumido da escola (o mesmo escritor canônico).
     ...createSchoolOriginLessonCreationRoutes({ session, refresh: gateway, gateway }),
+    // Virada, lote V5: os transportes canônicos de todo sujeito (os rascunhos da aula e as
+    // ferramentas livres), escuros antes da V7: o Members recusa fora de `canonical` (o perfil da
+    // escola segue a regra dele nos rascunhos da aula).
+    ...createNativeCreationRoutes({ session, refresh: gateway, gateway }),
     // Revisão do C3b: a entrega do desenho do Pinta em casa desse perfil, do objeto canônico.
     ...createSchoolOriginPintaDeliveryRoutes({ session, refresh: gateway, gateway }),
     // D3: a galeria da aula em casa desse perfil, com os trabalhos da própria aula.
@@ -208,6 +232,25 @@ export function createShell(cfg: ShellConfig) {
       }),
     }),
     ...createPintaCausalRoutes({ gateway, session }),
+    // Virada, lote V6: as mesmas rotas causais sobre o grafo canônico do sujeito
+    // (`/api/criacoes/livres/pinta/causal/*`), escuras antes da V7.
+    ...canonicalPintaCausalRoutes(
+      createPintaCausalRoutes({
+        gateway,
+        session,
+        door: createCanonicalPintaCausalDoor({
+          session,
+          refresh: gateway,
+          gateway,
+          storage: {
+            open: r2GetObjectUgc,
+            create: r2CreateObjectUgc,
+            presignPut: r2PresignPutUgc,
+            presignGet: r2PresignGetUgc,
+          },
+        }),
+      }),
+    ),
     ...createStudioSealedWrites({ gateway, session }),
     ...createPintaRecoveryHelpRoutes({ gateway, session }),
     ...createCenariosRoutes({ gateway, session }),

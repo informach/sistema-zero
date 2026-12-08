@@ -32,6 +32,7 @@ export const productionCiJobs = Object.freeze([
   'studio-e2e-chromium-2',
   'studio-e2e-chromium-3',
   'studio-e2e-firefox',
+  'studio-e2e-firefox-webgl',
   'studio-e2e-webkit',
 ])
 

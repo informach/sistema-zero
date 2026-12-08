@@ -1,5 +1,109 @@
 # CLAUDE.md — @sistemazero/members
 
+## Virada, lote V6: a fonte para os clientes (07/12/2026)
+
+- `lessonDraftSource: 'canonical_subject'` para a família e o adulto só com a fonte em `canonical`.
+- `creationSource` na lista e na baixa V1 e em `/members/access`, só fora do `legacy`
+  (`withCreationSource`, em `creations.routes.ts`).
+- `CreationReopenRequiredError(creationSource)`: `details.creationSource` diz de onde veio a recusa.
+- A galeria e a entrega do desenho da aula leem o canônico em `canonical`
+  (`DrizzleLearningCreationReader`, o gêmeo de `assertLearningSubmissionSource`,
+  `pintaLessonSourceKey` em `domain/creations/pinta-lesson-seal.ts`).
+- Decisão: o envio em dia e a verificação de projeto do perfil da escola leem o canônico em
+  qualquer modo (`subjectCreationReadSelection(..., { schoolProfile: 'canonical' })`); a galeria, a
+  entrega pela rota de sempre e a guarda do envio antigo do Pinta seguem a régua antiga.
+- Detalhes: `docs/implantacao/escola/README.md`, "Virada, lote V6".
+
+## Transportes canônicos de todo sujeito, no escuro (virada, lote V5, 07/12/2026, sem migration)
+
+- **O que é.** O caminho canônico das criações para a criança da família, o adulto e o perfil da
+  escola, montado e escuro: a família e o adulto só passam com a fonte global em `canonical`; o
+  perfil da escola (o canário) segue igual. Detalhes, o que ficou de fora e os limites:
+  `docs/implantacao/escola/README.md`, "Virada, lote V5: transportes canônicos (escuro)".
+- **A regra.** `canonicalCreationSourceRefusal` (`domain/creations/canonical-creation-source.ts`):
+  `legacy` 409 `CREATION_REOPEN_REQUIRED`, `frozen` 503 `CREATION_SOURCE_MIGRATING`, `canonical`
+  passa. `assertCanonicalCreationSource` (`creation-source-gate.ts`): na escrita, a trava e a linha
+  de controle do 0219 (`FOR SHARE`); na leitura, só a linha da fotografia, sem a trava. ⚠️ Não lê o
+  registro da operação: trocar pelo leitor V2 aqui, em `readCreationSourceState` e no
+  `DrizzleCreationSourceModeReader` é bloqueante para a V7. Sem trava, para a recusa adiantada e
+  `lessonDraftSource`: `DrizzleCreationSourceGateReader`. Leitores vivos:
+  `subjectCreationReadSelection` (V1 em `legacy`/`frozen`; o perfil da escola fica no V1).
+- ⚠️ **Store canônico livre:** os três pontos de entrada de `CreationSqlStore` (`read`, `inspect`,
+  `write`) e o `withPintaSqlStore` canônico chamam `assertCanonicalCreationRead`/`Write` para a
+  família e o adulto. Ponto de entrada novo do store canônico tem de chamar a régua.
+- ⚠️ **`lessonDraftSource` da família e do adulto:** só `migrating` (a pausa). Em `legacy` e em
+  `canonical`, nada: o player de hoje leva `canonical` ao transporte da casa da escola. O valor da
+  V6 é outro (`canonical_subject`).
+- **Lista da casa da oficina** (`live-home-projects.ts`): em `canonical`, só o canônico, sem o V1.
+- **Aula:** `CanonicalLessonCreationAccess` + `CanonicalLessonCreationsService`
+  (`canonical-lesson-creations.composition.ts`), rotas
+  `/members/internal/lesson-creations/:tool/:blockId/*` com `subjectId`. A marca
+  `LearningCreationContext.requireCanonicalSource()` só vem deste caminho; o crachá e a casa da
+  escola não a têm.
+- **Livres e Pinta causal:** NativeFree e `CanonicalPintaCausalService`
+  (`native-free-creations.composition.ts`), rotas `/members/internal/free-creations/{learner,adult}/*`
+  e `.../pinta/*`, com a régua em `onBeforeHandle` para todo sujeito.
+- ⚠️ **Testes de banco em `canonical`:** a CHECK das operações só aceita `frozen/1`. As provas usam
+  `tests/support/creation-source-mode-fixture.ts` (`useCreationSourceMode`), só no banco descartável.
+  A semente V1 grava com `legacy` (o gatilho 0219).
+- **Rascunho da aula importado:** resolvido pela segunda revisão do V4. A importação registra os
+  objetos em `learning_lesson_creation_objects` (`history_import`), e apagar ou substituir pelo
+  caminho canônico passa a retirar o objeto anterior.
+- **Testes:** `tests/unit/canonical-creation-transports.test.ts`,
+  `tests/unit/creation-source-writer-guards.test.ts` e, no banco real,
+  `tests/db/canonical-creation-transports.test.ts`.
+
+## Importação do histórico das criações, no escuro (virada, lote V4, 07/12/2026, migrations 0305 e 0306)
+
+- **O que é.** O motor que copia o histórico V1 para o canônico, com recibos, para a V7 ensaiar.
+  Nada vivo o monta; nada é ativado; o V1 nunca muda. Detalhes, ordem de operação e limites:
+  `docs/implantacao/escola/README.md`, "Virada, lote V4: motor de importação (escuro)".
+- **Onde está.** Serviço `application/creations/creation-source-cut.service.ts` (freeze, captura,
+  classificação automática, pré-cópia, importação, abort, volta ao legado, desativação recusada).
+  Repositório `creation-history-import.repository.ts`, conversão pura
+  `creation-history-import-conversion.ts`, domínio `domain/creations/creation-history-import.ts`.
+  Rota privada (não montada) `interfaces/http/routes/creation-source-cut-objects.routes.ts`. CLI
+  `scripts/criacoes-corte.ts` (precopy, freeze, capture, classify, import; `scripts/lib/criacoes-corte-steps.ts`).
+- **Proveniência.** `provenance` (`native_intent` padrão, `history_import`) e `import_admission_id`
+  nas seis tabelas canônicas espelho (`canonicalCreationProvenanceFields` em `schema.ts`). As
+  constraints entram NOT VALID na 0306; o VALIDATE fica para um lote posterior, numa custom
+  própria (o SQL está no README). O livro das linhas importadas é `creation_history_import_rows`;
+  a pré-cópia, `creation_history_precopies` (a chave inclui o plano, que leva a linha V1); a volta
+  da pausa, `creation_source_unfreezes`.
+- ⚠️ **A linha `history_import` não age antes da ativação.** Leitor ou trabalhador vivo que lê as
+  tabelas canônicas filtra com `canonicalRowIsLive` (`canonical-provenance.ts`): a casa ao vivo, a
+  retirada canônica, a limpeza das unidades do Pinta e o uso administrativo já filtram. Leitor novo
+  também filtra. As contagens da exclusão contam a cópia (ela sai junto).
+- ⚠️ **A volta ao legado apaga o importado** dos cortes abortados do freeze, na mesma transação,
+  e recusa se uma linha mudou (a saída é `unfreeze --forcar FORCAR-VOLTA` depois da prévia, que
+  lista só contagens e hashes). As cercas da cabeça selada e da paleta liberam esse DELETE pela
+  função `creation_history_unfreeze_purge_open` (0306).
+- ⚠️ **O hash das linhas é uma projeção fixa** (`creation-history-import-digest.ts`, versão no
+  livro). Migration nas seis tabelas canônicas durante um freeze: só aditiva. Coluna removida,
+  renomeada ou com outro tipo trava a volta (só forçada) e a adoção.
+- ⚠️ **O rascunho da aula importado entra na fila da aula** (`learning_lesson_creation_objects`,
+  `history_import`, sem `ticket_hash`, com a admissão). `assertLessonCreationObjectsPromotable`
+  aceita a parte reaproveitada `history_import` sem intenção. Trabalhador novo dessa fila pula a
+  linha `history_import` antes da ativação (`canonicalRowIsLive`).
+- **Quem pula a criança:** a própria cerca, o apagamento e só a purga legada da conta criadora
+  (`account_deletion_fences`). A remoção adulta (V2) do criador não pula a criança.
+- ⚠️ **As cercas da 0220** reconhecem o gravador verificado por marcadores locais
+  (`members.pinta_graph_writer`, `pinta_palette_writer`, `studio_sealed_writer`). A importação liga
+  cada um só no comando que precisa dele: o marcador da paleta numa linha que não é a paleta recusa
+  o INSERT.
+- ⚠️ **A janela do histórico e o COMMIT.** Os gatilhos adiados dos recibos (0233) rodavam no
+  COMMIT, onde o Postgres já desligou o `statement_timeout`. `withCreationHistoryAuthority` agora os
+  roda antes (`set constraints all immediate`) com o que sobra da janela e confere a janela
+  depois. Teste: `tests/db/creation-history-window.test.ts`.
+- **Classificação.** `qualifySelection` aceita o perfil arquivado só com
+  `{ archivedProfiles: 'allow' }` (o classificador automático). `bindReviewedLearningCreation` e
+  o manifesto aceitam o vínculo de reserva nativa do mesmo sujeito.
+- **Testes:** `tests/unit/creation-history-import.test.ts`,
+  `tests/unit/creation-history-import-migrations.test.ts`,
+  `tests/unit/creation-source-cut-objects-routes.test.ts`, `tests/unit/criacoes-corte-cli.test.ts` e,
+  no banco real, `tests/db/creation-history-import.test.ts` e
+  `tests/db/creation-history-window.test.ts`.
+
 ## Conteúdo da equipe sem a voz gravada de uma criança (proteção do menor, 07/12/2026)
 
 - `assertStudioBlockProject` (`content-admin.service.ts`, projeto inicial e cada exemplo da aula)
@@ -470,6 +574,7 @@ Frente em `docs/implantacao/trilhas-faixas/README.md`.
 - Testes: `tests/unit/learner-band.test.ts`, `tests/unit/profile-band-gateways.test.ts` e
   `tests/db/learner-band-snapshots.test.ts` (banco novo com as migrations reais, opt-in por
   `ACCESS_RIGHTS_TEST_DATABASE_URL`).
+
 ## Apagar nos dois armazenamentos, em qualquer modo (virada, lote V2, 07/12/2026, migrations 0292 e 0293)
 
 > Migrations: a gerada `0292_legacy_creation_erasure_intents` (a tabela da intenção, esquema em
@@ -612,9 +717,9 @@ vira e acrescenta a cerca do perfil removido.
     canônicos) e o ramo canônico de `withPintaSqlStore` (`DrizzleLearningPintaCausalRepository`).
     A importação do histórico da V4 grava pelo próprio repositório e NÃO passa por aqui: a pausa
     não a bloqueia. O perfil institucional e os fluxos da aula seguem as regras deles.
-  - ⚠️ **Pendente:** a recusa em `legacy` volta com a V5, quando o NativeFree for montado. Para as
-    provas desses gravadores rodarem com a fonte em `canonical`, a CHECK `frozen/1` das operações e o
-    leitor do registro V2 sobem para antes da V5 (hoje `canonical` não se grava).
+  - **Feito no lote V5:** a recusa em `legacy` (409 `CREATION_REOPEN_REQUIRED`) e a leitura também
+    recusam (ver a seção do lote V5, no topo). As provas rodam com a fonte em `canonical` pela
+    fixture do banco descartável; a CHECK das operações e o leitor do registro V2 seguem com a V7.
 - **Cerca do perfil removido (custom 0291):** `legacy_creation_profile_fence` (0285) ganha um bloco
   logo depois da conferência da tabela. INSERT ou UPDATE de linha V1 kids cujo dono tem
   `learner_profile_erasure_fences` ou `canonical_learner_profiles.deleted_at`

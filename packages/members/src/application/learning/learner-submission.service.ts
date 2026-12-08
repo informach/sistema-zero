@@ -227,7 +227,10 @@ export class LearnerSubmissionService {
       if (captured.kind === 'pinta' && !options.gallery && !document) {
         const [saved, drafts] = await Promise.all([
           this.deps.submissions.find(scope.context, lessonId, blockId),
-          this.deps.drafts.read(scope.context, lessonId, 'lesson-pinta', [blockId]),
+          // Lote V6 (decisão): a guarda do envio antigo segue a régua antiga no perfil da escola.
+          this.deps.drafts.read(scope.context, lessonId, 'lesson-pinta', [blockId], {
+            schoolProfile: 'legacy',
+          }),
         ])
         if (
           isPintaLessonDelivery(saved?.project) ||

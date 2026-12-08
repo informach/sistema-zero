@@ -116,10 +116,24 @@ const SOURCE_REASONS: Readonly<Record<string, { status: number; reason: string }
   LEARNER_PROFILE_REMOVED: { status: 410, reason: 'profile-removed' },
 }
 function sourceRefusal(response: GatewayResponse): NextResponse | null {
-  const parsed = z.object({ error: z.object({ code: z.string() }) }).safeParse(response.body)
+  const parsed = z
+    .object({
+      error: z.object({ code: z.string() }),
+      details: z.object({ creationSource: z.string().optional() }).optional(),
+    })
+    .safeParse(response.body)
   const known = parsed.success ? SOURCE_REASONS[parsed.data.error.code] : undefined
   if (!known || known.status !== response.status) return null
-  return reply({ reason: known.reason }, response.status, creationSourceRetryHeaders(response))
+  // Virada, lote V6: a recusa de reabrir que diz a fonte vira um motivo próprio; a fila causal do
+  // navegador passa ao endereço indicado (V1 ou canônico).
+  const source = parsed.success ? parsed.data.details?.creationSource : undefined
+  const reason =
+    known.reason === 'reopen-required' && source === 'canonical_subject'
+      ? 'source-canonical'
+      : known.reason === 'reopen-required' && source === 'legacy'
+        ? 'source-legacy'
+        : known.reason
+  return reply({ reason }, response.status, creationSourceRetryHeaders(response))
 }
 
 /** A Members refusal without a causal reason keeps its meaning, never its internal message. */
@@ -184,11 +198,43 @@ const liveStorage: Storage = {
   presignGet: r2PresignGetUgc,
 }
 
+export type PintaCausalStorageAccess = Storage
+
+/**
+ * Virada, lote V6: por onde as rotas causais falam. A porta V1 (a padrão) confere a sessão do Pinta
+ * e chama `/members/internal/creations/pinta/*`; a porta canônica
+ * (`server/canonical-pinta-causal-door.ts`) chama o grafo canônico do sujeito e projeta os
+ * endereços. As regras do protocolo (as conferências, a prova dos arquivos, as respostas) são as
+ * mesmas nas duas.
+ */
+export interface PintaCausalDoor {
+  authorize(
+    req: Request,
+    write: boolean,
+  ): Promise<
+    | { status: number; reason: string }
+    | {
+        actor: PintaCausalActor
+        readOnly: boolean
+        call(path: string, payload: unknown): Promise<GatewayResponse>
+        storage: Storage
+      }
+  >
+}
+
+type CausalIo = {
+  actor: PintaCausalActor
+  readOnly: boolean
+  internal(actor: PintaCausalActor, path: string, payload: unknown): Promise<unknown>
+  storage: Storage
+}
+
 export function createPintaCausalRoutes({
   gateway,
   session,
   storage = liveStorage,
   enabled = pintaAccountStorageReady,
+  door,
 }: {
   gateway: Pick<GatewayModule, 'gatewayFetchHmac' | 'refreshSession'>
   session: Pick<
@@ -198,17 +244,41 @@ export function createPintaCausalRoutes({
   storage?: Storage
   /** Infraestrutura (HMAC + R2 privado), não flag: sem ela as rotas respondem 404. */
   enabled?: () => boolean
+  /** Virada, lote V6: a porta canônica; ausente, a V1 de sempre. */
+  door?: PintaCausalDoor
 }) {
+  const legacyDoor: PintaCausalDoor = {
+    async authorize(req, write) {
+      const auth = await authorizePintaActor(req, write, { gateway, session })
+      if ('status' in auth) return auth
+      return {
+        actor: auth.actor,
+        readOnly: auth.readOnly,
+        call: (path, payload) =>
+          gateway.gatewayFetchHmac(base + path, {
+            method: 'POST',
+            body: { ...auth.actor, payload },
+          }),
+        storage,
+      }
+    },
+  }
+  const route = door ?? legacyDoor
   async function authorized(
     req: Request,
     write: boolean,
-    operation: (actor: PintaCausalActor, readOnly: boolean) => Promise<NextResponse>,
+    operation: (io: CausalIo) => Promise<NextResponse>,
   ): Promise<NextResponse> {
     if (!enabled()) return error(404, 'not-found')
     try {
-      const auth = await authorizePintaActor(req, write, { gateway, session })
+      const auth = await route.authorize(req, write)
       if ('status' in auth) return error(auth.status, auth.reason)
-      return await operation(auth.actor, auth.readOnly)
+      return await operation({
+        actor: auth.actor,
+        readOnly: auth.readOnly,
+        internal: (_actor, path, payload) => internal(auth.call, path, payload),
+        storage: auth.storage,
+      })
     } catch (failure) {
       if (failure instanceof UpstreamFailure) return failure.response
       if (failure instanceof PintaCausalUnverifiedContent) return error(409, 'unverified-content')
@@ -217,14 +287,11 @@ export function createPintaCausalRoutes({
   }
 
   async function internal(
-    actor: PintaCausalActor,
+    call: (path: string, payload: unknown) => Promise<GatewayResponse>,
     path: string,
     payload: unknown,
   ): Promise<unknown> {
-    const response = await gateway.gatewayFetchHmac(base + path, {
-      method: 'POST',
-      body: { ...actor, payload },
-    })
+    const response = await call(path, payload)
     if (response.status < 200 || response.status >= 300) {
       const body = UpstreamErrorBody.safeParse(response.body)
       throw new UpstreamFailure(
@@ -241,7 +308,12 @@ export function createPintaCausalRoutes({
     return result.success ? result.data : wrongReply()
   }
 
-  async function statusReply(actor: PintaCausalActor, opId: string, received: unknown) {
+  async function statusReply(
+    storage: Storage,
+    actor: PintaCausalActor,
+    opId: string,
+    received: unknown,
+  ) {
     const { status, uploadBytes } = checked(PintaCausalStatusReply, received)
     if ((status.state === 'committed' ? status.result.opId : status.opId) !== opId)
       return wrongReply()
@@ -292,7 +364,7 @@ export function createPintaCausalRoutes({
   return {
     pintaCausalGraph: {
       GET: (req: Request) =>
-        authorized(req, false, async (actor) => {
+        authorized(req, false, async ({ actor, internal }) => {
           const params = query(req, GraphQuery)
           if (!params) return invalid()
           const { reader, epoch, cursor, verifyEpoch } = params
@@ -312,7 +384,7 @@ export function createPintaCausalRoutes({
     },
     pintaCausalGraphItem: {
       GET: (req: Request, ctx: ItemContext) =>
-        authorized(req, false, async (actor) => {
+        authorized(req, false, async ({ actor, internal, storage }) => {
           const params = query(req, EntryQuery)
           const item = ActorItem.safeParse(await ctx.params)
           if (!params || !item.success) return invalid()
@@ -337,7 +409,7 @@ export function createPintaCausalRoutes({
     },
     pintaCausalArchive: {
       GET: (req: Request) =>
-        authorized(req, false, async (actor) => {
+        authorized(req, false, async ({ actor, internal }) => {
           const scope = query(req, ArchiveQuery)
           if (!scope) return invalid()
           const page = checked(
@@ -354,7 +426,7 @@ export function createPintaCausalRoutes({
      */
     pintaCausalGallery: {
       GET: (req: Request) =>
-        authorized(req, false, async (actor) => {
+        authorized(req, false, async ({ actor, internal }) => {
           const scope = query(req, ArchiveQuery)
           if (!scope) return invalid()
           const page = checked(
@@ -367,7 +439,7 @@ export function createPintaCausalRoutes({
     },
     pintaCausalArchiveItem: {
       GET: (req: Request, ctx: ItemContext) =>
-        authorized(req, false, async (actor) => {
+        authorized(req, false, async ({ actor, internal, storage }) => {
           const scope = query(req, ArchiveItemQuery)
           const item = ActorItem.safeParse(await ctx.params)
           if (!scope || !item.success) return invalid()
@@ -397,15 +469,20 @@ export function createPintaCausalRoutes({
     },
     pintaCausalReserve: {
       POST: (req: Request) =>
-        authorized(req, true, async (actor) => {
+        authorized(req, true, async ({ actor, internal, storage }) => {
           const params = await body(req, ReserveBody)
           if (!params) return invalid()
-          return statusReply(actor, params.opId, await internal(actor, 'units/reserve', params))
+          return statusReply(
+            storage,
+            actor,
+            params.opId,
+            await internal(actor, 'units/reserve', params),
+          )
         }),
     },
     pintaCausalStatus: {
       GET: (req: Request, ctx: UnitContext) =>
-        authorized(req, false, async (actor, readOnly) => {
+        authorized(req, false, async ({ actor, readOnly, internal, storage }) => {
           const params = query(req, StatusQuery)
           const unit = ActorUnit.safeParse(await ctx.params)
           if (!params || !unit.success) return invalid()
@@ -415,12 +492,12 @@ export function createPintaCausalRoutes({
             const { status } = checked(PintaCausalStatusReply, reply)
             if (status.state === 'reserved') return error(403, 'impersonation-readonly')
           }
-          return statusReply(actor, opId, reply)
+          return statusReply(storage, actor, opId, reply)
         }),
     },
     pintaCausalVerify: {
       POST: (req: Request, ctx: UnitContext) =>
-        authorized(req, true, async (actor) => {
+        authorized(req, true, async ({ actor, internal, storage }) => {
           const params = await body(req, VerifyBody)
           const unit = ActorUnit.safeParse(await ctx.params)
           if (!params || !unit.success) return invalid()
@@ -446,10 +523,11 @@ export function createPintaCausalRoutes({
     },
     pintaCausalCommit: {
       POST: (req: Request, ctx: UnitContext) =>
-        authorized(req, true, async (actor) => {
+        authorized(req, true, async ({ actor, internal, storage }) => {
           const unit = ActorUnit.safeParse(await ctx.params)
           if (!unit.success || !(await hasEmptyBody(req))) return invalid()
           return statusReply(
+            storage,
             actor,
             unit.data.opId,
             await internal(actor, 'units/commit', unit.data),
@@ -458,15 +536,20 @@ export function createPintaCausalRoutes({
     },
     pintaCausalAbort: {
       POST: (req: Request, ctx: UnitContext) =>
-        authorized(req, true, async (actor) => {
+        authorized(req, true, async ({ actor, internal, storage }) => {
           const unit = ActorUnit.safeParse(await ctx.params)
           if (!unit.success || !(await hasEmptyBody(req))) return invalid()
-          return statusReply(actor, unit.data.opId, await internal(actor, 'units/abort', unit.data))
+          return statusReply(
+            storage,
+            actor,
+            unit.data.opId,
+            await internal(actor, 'units/abort', unit.data),
+          )
         }),
     },
     pintaCausalBackfill: {
       POST: (req: Request) =>
-        authorized(req, true, async (actor) => {
+        authorized(req, true, async ({ actor, internal, storage }) => {
           const params = await body(req, BackfillBody)
           if (!params) return invalid()
           const plan = checked(PintaBackfillPlan, await internal(actor, 'backfill/ticket', params))

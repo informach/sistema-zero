@@ -246,6 +246,61 @@ describe('sala local: pausa, reset e descarte', () => {
     }
   }, 30_000)
 
+  test('um movimento que chega com a sala pausada fica para o próximo tick, sem derrubar ninguém', async () => {
+    const room = await opened(SCENARIOS.cooperation2d.rules, [1, 2])
+    try {
+      await room.step(2)
+      const view = room.view(1)
+      const x = () =>
+        view.current().confirmed!.publicState.entities.find((entity) => entity.entityId === 1)!
+          .position[0]
+      room.pause()
+      const before = x()
+      // O "soltar a tecla" ou o último movimento ainda a caminho quando a pausa entra.
+      expect(() => view.sendInput({ action: 'move', values: [1, 0] })).not.toThrow()
+      await expectCode(() => room.step(), 'PAUSED')
+      expect(x()).toBe(before)
+      room.resume()
+      await room.step(3)
+      expect(x()).toBeGreaterThan(before)
+    } finally {
+      await room.dispose()
+    }
+  }, 30_000)
+
+  test('uma ação que chega com a sala pausada espera na fila e o kernel decide depois de continuar', async () => {
+    const room = await opened(SCENARIOS.cooperation2d.rules, [1, 2])
+    try {
+      await room.step(2)
+      const view = room.view(1)
+      room.pause()
+      // Espaço ou E no último tick antes da pausa: a ação sai depois de pause().
+      let first = ''
+      let second = ''
+      expect(() => {
+        first = view.sendAction({ action: 'fire' })
+        second = view.sendAction({ action: 'fire' })
+      }).not.toThrow()
+      await expectCode(() => room.step(), 'PAUSED')
+      // Pausada, nada é confirmado: as duas esperam na fila limitada da sala.
+      expect(room.stats().queues.pendingActions).toBe(2)
+      room.resume()
+      await settle(room)
+      const actions = view.current().actions
+      const decided = [first, second].map((id) => {
+        const item = actions.find((action) => action.operationId === id)
+        return `${item?.state}:${item?.code}`
+      })
+      // As duas chegam ao kernel e têm resposta, como se a sala estivesse rodando: a primeira
+      // vale; a segunda, enviada com a mesma revisão esperada, é recusada pelo kernel como velha
+      // (a mesma regra de duas ações no mesmo tick). Nenhuma derruba a participação.
+      expect(decided).toEqual(['accepted:null', 'refused:STALE_GENERATION'])
+      expect(room.stats().queues.pendingActions).toBe(0)
+    } finally {
+      await room.dispose()
+    }
+  }, 30_000)
+
   test('reset com mensagens a caminho: nada da rodada anterior chega na nova', async () => {
     const room = await opened(SCENARIOS.cooperation2d.rules, [1, 2], slow(800))
     try {

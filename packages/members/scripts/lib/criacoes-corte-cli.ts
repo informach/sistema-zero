@@ -31,18 +31,53 @@ export const CRIACOES_CORTE_USAGE = [
   'qualify (lote V3) ancora os sujeitos V1 das criações pela revisão da Jornada: a prévia só lê',
   'e grava a seleção e os hashes esperados; a aplicação grava âncora, recibo e origem por sujeito.',
   'CRIACOES_CORTE_SESSAO é a sessão atual do operador (--actor), conferida pelo Auth.',
+  '',
+  '  ... <precopy|freeze|capture|classify|import|abort|unfreeze> --previa <arquivo> --operacao <uuid> \\',
+  '    --actor <uuid> --expect-environment <staging|local>',
+  '  ... <passo> --aplicar <prévia> --resultado <arquivo> --operacao <uuid> --actor <uuid> \\',
+  '    --expect-environment <staging|local> \\',
+  '    --confirmar <PRECOPIAR|CONGELAR|CAPTURAR|CLASSIFICAR|IMPORTAR|ABORTAR|VOLTAR> [--forcar FORCAR-VOLTA]',
+  '',
+  'Lote V4 (escuro): precopy planeja a cópia dos arquivos com o legado vivo; freeze pausa a fonte;',
+  'capture abre o corte e captura as chaves; classify decide só pelos fatos exatos do Auth;',
+  'import admite e confirma cada chave com os recibos dos bytes; abort aborta o corte aberto;',
+  'unfreeze volta ao legado e apaga a cópia importada. Se uma linha importada mudou, a prévia do',
+  'unfreeze lista as contagens e os hashes, e só --forcar FORCAR-VOLTA (com essa prévia) apaga',
+  'também essas linhas. O V1 nunca é tocado. seal e activate chegam com a V7.',
 ].join('\n')
 
-/** Chegam com os lotes V4 e V7, pelo serviço administrativo do Members. */
-export const CRIACOES_CORTE_LATER_COMMANDS = [
+/** Subcomandos futuros: selar o manifesto e ativar a fonte chegam com o lote V7. */
+export const CRIACOES_CORTE_LATER_COMMANDS = ['seal', 'activate'] as const
+
+/**
+ * Lote V4 (escuro): os passos da importação, cada um com prévia e aplicação, pelo serviço do
+ * corte do Members (`CreationSourceCutService`), nunca pelo banco direto.
+ */
+export const CRIACOES_CORTE_STEP_COMMANDS = [
   'precopy',
   'freeze',
   'capture',
   'classify',
   'import',
-  'seal',
-  'activate',
+  'abort',
+  'unfreeze',
 ] as const
+export type CriacoesCorteStep = (typeof CRIACOES_CORTE_STEP_COMMANDS)[number]
+/** A palavra que o operador digita para gravar cada passo. */
+export const CRIACOES_CORTE_STEP_CONFIRMATIONS: Record<CriacoesCorteStep, string> = {
+  precopy: 'PRECOPIAR',
+  freeze: 'CONGELAR',
+  capture: 'CAPTURAR',
+  classify: 'CLASSIFICAR',
+  import: 'IMPORTAR',
+  abort: 'ABORTAR',
+  unfreeze: 'VOLTAR',
+}
+/**
+ * A volta forçada (só no `unfreeze --aplicar`): apaga também as linhas importadas que mudaram
+ * depois da importação, as mesmas da prévia (o hash delas). Fica gravada no livro da volta.
+ */
+export const CRIACOES_CORTE_UNFREEZE_FORCE_CONFIRMATION = 'FORCAR-VOLTA'
 
 export class CriacoesCorteUsageError extends Error {}
 
@@ -66,7 +101,22 @@ interface QualifyCommon {
   authBaseUrl: string
   authInternalToken: string
 }
+interface StepCommon {
+  command: CriacoesCorteStep
+  /** Só `unfreeze --aplicar --forcar FORCAR-VOLTA`. */
+  force: boolean
+  operation: string
+  actor: { userId: string; sessionId: string }
+  environment: 'staging' | 'local'
+  databaseUrl: string
+  authBaseUrl: string
+  authInternalToken: string
+}
+export type CriacoesCorteStepCommand =
+  | (StepCommon & { step: 'preview'; previewFile: string })
+  | (StepCommon & { step: 'apply'; previewFile: string; resultFile: string })
 export type CriacoesCorteCommand =
+  | CriacoesCorteStepCommand
   | { command: 'help' }
   | {
       command: 'inventory'
@@ -93,9 +143,11 @@ export function parseCriacoesCorteArgs(
   if (command === '--help' || command === '-h' || command === 'ajuda') return { command: 'help' }
   if ((CRIACOES_CORTE_LATER_COMMANDS as readonly string[]).includes(command))
     throw new CriacoesCorteUsageError(
-      `"${command}" chega com os lotes V4 e V7 e vai passar pelo serviço administrativo do Members, nunca pelo banco direto. Hoje existem "inventory" e "qualify".`,
+      `"${command}" é um subcomando futuro: chega com o lote V7 e vai passar pelo serviço administrativo do Members, nunca pelo banco direto. Hoje existem inventory, qualify, ${CRIACOES_CORTE_STEP_COMMANDS.join(', ')}.`,
     )
   if (command === 'qualify') return parseQualifyArgs(args, env)
+  const step = CRIACOES_CORTE_STEP_COMMANDS.find((name) => name === command)
+  if (step) return parseStepArgs(step, args, env)
   if (command !== 'inventory')
     throw new CriacoesCorteUsageError(
       `Subcomando desconhecido: ${command}\n\n${CRIACOES_CORTE_USAGE}`,
@@ -185,6 +237,115 @@ export function assertCriacoesCorteEnvironment(
     throw new CriacoesCorteUsageError(
       'O ambiente declarado é local: o banco e o Auth precisam estar em localhost, fora do Railway. Nada foi feito.',
     )
+}
+
+const STEP_FLAGS = [
+  '--previa',
+  '--aplicar',
+  '--resultado',
+  '--operacao',
+  '--actor',
+  '--expect-environment',
+  '--confirmar',
+  '--forcar',
+] as const
+type StepFlag = (typeof STEP_FLAGS)[number]
+
+/** As fontes explícitas e o ambiente conferido, iguais às do qualify (lote V3). */
+function explicitSources(env: Readonly<Record<string, string | undefined>>) {
+  const sessionId = env.CRIACOES_CORTE_SESSAO?.trim() ?? ''
+  if (!UUID.test(sessionId))
+    throw new CriacoesCorteUsageError(
+      'Defina CRIACOES_CORTE_SESSAO com a sessão atual do operador. Nada foi feito.',
+    )
+  const databaseUrl = env.DATABASE_URL?.trim(),
+    authBaseUrl = env.AUTH_BASE_URL?.trim(),
+    authInternalToken = env.AUTH_INTERNAL_TOKEN?.trim()
+  if (!databaseUrl || !authBaseUrl || !authInternalToken)
+    throw new CriacoesCorteUsageError(
+      'Defina DATABASE_URL, AUTH_BASE_URL e AUTH_INTERNAL_TOKEN explicitamente. Nada foi feito.',
+    )
+  let databaseProtocol: string, authProtocol: string
+  try {
+    databaseProtocol = new URL(databaseUrl).protocol
+    authProtocol = new URL(authBaseUrl).protocol
+  } catch {
+    throw new CriacoesCorteUsageError('DATABASE_URL ou AUTH_BASE_URL não é uma URL.')
+  }
+  if (databaseProtocol !== 'postgres:' && databaseProtocol !== 'postgresql:')
+    throw new CriacoesCorteUsageError('A URL do banco deve ser PostgreSQL.')
+  if (authProtocol !== 'http:' && authProtocol !== 'https:')
+    throw new CriacoesCorteUsageError('AUTH_BASE_URL deve ser http ou https.')
+  return { sessionId, databaseUrl, authBaseUrl, authInternalToken }
+}
+
+/** Lote V4: `<passo> --previa <arquivo>` ou `<passo> --aplicar <prévia> --resultado <arquivo> --confirmar <PALAVRA>`. */
+function parseStepArgs(
+  command: CriacoesCorteStep,
+  args: string[],
+  env: Readonly<Record<string, string | undefined>>,
+): CriacoesCorteStepCommand {
+  const flags = new Map<StepFlag, string>()
+  while (args.length) {
+    const name = args.shift() ?? ''
+    if (!(STEP_FLAGS as readonly string[]).includes(name))
+      throw new CriacoesCorteUsageError(`Argumento inválido: ${name}`)
+    const flag = name as StepFlag
+    if (flags.has(flag)) throw new CriacoesCorteUsageError(`${flag} repetido.`)
+    const value = args.shift()
+    if (!value?.trim() || value.startsWith('--'))
+      throw new CriacoesCorteUsageError(`Falta o valor de ${flag}.`)
+    flags.set(flag, value)
+  }
+  const preview = flags.get('--previa'),
+    apply = flags.get('--aplicar')
+  if (Boolean(preview) === Boolean(apply))
+    throw new CriacoesCorteUsageError('Use --previa <arquivo> ou --aplicar <arquivo da prévia>.')
+  if (preview)
+    for (const only of ['--resultado', '--confirmar', '--forcar'] as const)
+      if (flags.has(only)) throw new CriacoesCorteUsageError(`${only} só vale com --aplicar.`)
+  const force = flags.get('--forcar')
+  if (force !== undefined) {
+    if (command !== 'unfreeze')
+      throw new CriacoesCorteUsageError('--forcar só vale com unfreeze. Nada foi feito.')
+    if (force !== CRIACOES_CORTE_UNFREEZE_FORCE_CONFIRMATION)
+      throw new CriacoesCorteUsageError(
+        `Para forçar a volta, confirme com --forcar ${CRIACOES_CORTE_UNFREEZE_FORCE_CONFIRMATION}. Nada foi feito.`,
+      )
+  }
+  const operation = flags.get('--operacao') ?? ''
+  if (!UUID.test(operation))
+    throw new CriacoesCorteUsageError('--operacao precisa de um UUID (o número da rodada).')
+  const userId = flags.get('--actor') ?? ''
+  if (!UUID.test(userId))
+    throw new CriacoesCorteUsageError('--actor precisa do UUID da conta do operador.')
+  const environment = flags.get('--expect-environment')
+  if (environment !== 'staging' && environment !== 'local')
+    throw new CriacoesCorteUsageError('--expect-environment deve ser staging ou local.')
+  const sources = explicitSources(env)
+  assertCriacoesCorteEnvironment(environment, env, sources)
+  const common: StepCommon = {
+    command,
+    force: force !== undefined,
+    operation: operation.toLowerCase(),
+    actor: { userId: userId.toLowerCase(), sessionId: sources.sessionId.toLowerCase() },
+    environment,
+    databaseUrl: sources.databaseUrl,
+    authBaseUrl: sources.authBaseUrl,
+    authInternalToken: sources.authInternalToken,
+  }
+  if (preview) return { ...common, step: 'preview', previewFile: preview }
+  const resultFile = flags.get('--resultado')
+  if (!resultFile)
+    throw new CriacoesCorteUsageError('--aplicar precisa de --resultado <arquivo novo>.')
+  if (resolve(resultFile) === resolve(apply ?? ''))
+    throw new CriacoesCorteUsageError('A prévia e o resultado precisam de arquivos diferentes.')
+  const word = CRIACOES_CORTE_STEP_CONFIRMATIONS[command]
+  if (flags.get('--confirmar') !== word)
+    throw new CriacoesCorteUsageError(
+      `Para gravar, confirme com --confirmar ${word}. Nada foi feito.`,
+    )
+  return { ...common, step: 'apply', previewFile: apply ?? '', resultFile }
 }
 
 function parseQualifyArgs(

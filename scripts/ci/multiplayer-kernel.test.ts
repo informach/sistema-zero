@@ -39,6 +39,7 @@ test('um produtor confere o kernel antes de publicar os dois arquivos de teste',
 test.each([
   'studio-e2e-chromium',
   'studio-e2e-firefox',
+  'studio-e2e-firefox-webgl',
   'studio-e2e-webkit',
 ])('%s recebe o artefato da mesma revisão e o confere antes do navegador', (name) => {
   const consumer = jobs[name]!
@@ -69,8 +70,12 @@ test('o deploy depende também da produção do artefato qualificado', () => {
 })
 
 test('a suíte principal recebe a mesma revisão e não prepara serviços após produtor reprovado', () => {
-  const consumer = jobs.ci!
-  expect(consumer.needs).toContain('multiplayer-kernel')
+  // A parte do Multiplayer só começa com o produtor verde (sem `if`, o GitHub a pula); o `ci`
+  // obrigatório também precisa dele e reprova explicitamente em qualquer outro resultado.
+  const consumer = jobs['ci-multiplayer']!
+  expect(consumer.needs).toEqual(['multiplayer-kernel'])
+  expect(consumer.if).toBeUndefined()
+  expect(jobs.ci!.needs).toContain('multiplayer-kernel')
   const download = consumer.steps.findIndex(
     (step) =>
       step.uses === 'actions/download-artifact@v4' &&
@@ -87,7 +92,7 @@ test('a suíte principal recebe a mesma revisão e não prepara serviços após 
     path: '.cache/multiplayer-sim',
   })
   expect(consumer.steps[run]!.env?.MULTIPLAYER_REQUIRE_QUALIFIED_KERNEL).toBe('1')
-  const gate = consumer.steps.find((step) => step.env?.KERNEL_RESULT !== undefined)
+  const gate = jobs.ci!.steps.find((step) => step.env?.KERNEL_RESULT !== undefined)
   if (!gate?.run) throw new Error('Barreira do produtor ausente.')
   const shell = process.platform === 'win32' ? 'C:/Program Files/Git/bin/bash.exe' : 'bash'
   for (const result of ['success', 'failure', 'cancelled', 'skipped', '']) {
@@ -99,6 +104,28 @@ test('a suíte principal recebe a mesma revisão e não prepara serviços após 
     expect(child.error).toBeUndefined()
     expect(child.status === 0).toBe(result === 'success')
   }
+})
+
+test('a suíte do Estúdio recebe a mesma revisão antes dos testes que leem o kernel', () => {
+  // O simulador, os adaptadores e as fixtures de autoria do Estúdio leem `.cache/multiplayer-sim`.
+  const consumer = jobs['ci-estudio']!
+  expect(consumer.needs).toEqual(['multiplayer-kernel'])
+  expect(consumer.if).toBeUndefined()
+  const download = consumer.steps.findIndex(
+    (step) =>
+      step.uses === 'actions/download-artifact@v4' &&
+      String(step.with?.name).startsWith('multiplayer-kernel-'),
+  )
+  const run = consumer.steps.findIndex((step) =>
+    step.run?.includes("bun run --filter '@sistemazero/studio' test"),
+  )
+  expect(download).toBeGreaterThanOrEqual(0)
+  expect(run).toBeGreaterThan(download)
+  expect(consumer.steps[download]!.with).toMatchObject({
+    // biome-ignore lint/suspicious/noTemplateCurlyInString: Exact artifact name for the current revision.
+    name: 'multiplayer-kernel-${{ github.sha }}',
+    path: '.cache/multiplayer-sim',
+  })
 })
 
 test('o produtor confere o kernel versionado contra o build reproduzível antes de publicar', () => {

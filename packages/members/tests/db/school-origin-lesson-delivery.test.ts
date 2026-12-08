@@ -232,6 +232,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     async function drawOnTablet(
       f: Badge,
       at: { blockId: string; lessonId: string } = { blockId: pintaId, lessonId: pintaLessonId },
+      draft: { baseRevision?: number; fingerprint?: string } = {},
     ) {
       const db = database.connection.db,
         clock = f.options.clock,
@@ -269,7 +270,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         operationId: randomUUID(),
         tool: 'lesson-pinta',
         blockId: at.blockId,
-        baseRevision: 0,
+        baseRevision: draft.baseRevision ?? 0,
         name: 'Meu farol',
         kind: 'pixel-sprite',
         itemUpdatedAt: '2026-12-05T12:30:00.000Z',
@@ -277,7 +278,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         formatVersion: 8,
         maxReadFormatVersion: 8,
         thumb: null,
-        contentFingerprint: FIRST,
+        contentFingerprint: draft.fingerprint ?? FIRST,
         gzipSha256: 'c'.repeat(64),
         encoding: {
           kind: 'pinta_lesson_document',
@@ -550,6 +551,107 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         [plan.copyGeneration, null],
       ])
       expect(JSON.stringify(facts).includes(family.authorizerAccountId)).toBe(false)
+    }, 60_000)
+
+    test('virada, lote V6: o "envio em dia" do perfil da escola lê o rascunho canônico dele (o "Enviar de novo"); a linha canônica não tem conta', async () => {
+      const db = database.connection.db,
+        upToDateLessonId = randomUUID(),
+        upToDatePintaId = randomUUID(),
+        at = new Date('2026-12-05T10:00:00Z')
+      await db.insert(lessons).values({
+        id: upToDateLessonId,
+        moduleId,
+        courseId,
+        slug: upToDateLessonId,
+        title: 'O farol em dia',
+        sortOrder: 9,
+        isPublished: true,
+        createdAt: at,
+        updatedAt: at,
+      })
+      await db.insert(lessonBlocks).values({
+        id: upToDatePintaId,
+        lessonId: upToDateLessonId,
+        kind: 'pinta',
+        sortOrder: 0,
+        contentRevision: pintaRevision,
+        content: { kind: 'pinta', initialAsset: null },
+      })
+      // A parte de entrega e a parte seguinte com o "envio em dia" do mesmo desenho.
+      await db.insert(lessonStructures).values({
+        lessonId: upToDateLessonId,
+        revision: randomUUID(),
+        sections: [
+          {
+            ...defaultLessonSection(randomUUID(), 'Desenhe e entregue', [upToDatePintaId]),
+            intent: 'delivery',
+            workspaceBlockId: upToDatePintaId,
+            completion: { version: 1, blockIds: [upToDatePintaId] },
+          },
+          {
+            ...defaultLessonSection(randomUUID(), 'Deixe com a sua cara', []),
+            intent: 'closing',
+            workspaceBlockId: upToDatePintaId,
+            completion: { version: 1, blockIds: [], submissionUpToDate: true },
+          },
+        ],
+      })
+      const f = schoolExecutionRequestFixture(),
+        where = { blockId: upToDatePintaId, lessonId: upToDateLessonId },
+        ticket = await drawOnTablet(f, where),
+        family = home(f)
+      // A linha canônica do perfil da escola não tem conta (o que os leitores comparam). No
+      // canônico, a conta é a coluna `creator_account_snapshot_id` (não há `account_id`).
+      const [row] = await database.connection.sql<
+        {
+          creator_account_snapshot_id: string | null
+          revision: number
+          content_fingerprint: string | null
+        }[]
+      >`select creator_account_snapshot_id, revision, content_fingerprint
+        from members.learning_creations
+        where subject_kind='learner_profile' and subject_id=${f.profileId}::uuid
+          and tool='lesson-pinta' and item_id=${upToDatePintaId}`
+      expect(row).toEqual({
+        creator_account_snapshot_id: null,
+        revision: ticket.revision,
+        content_fingerprint: FIRST,
+      })
+      // Entrega em casa o desenho guardado (FIRST).
+      const target = { actor: family.actor, lessonId: upToDateLessonId, blockId: upToDatePintaId }
+      const input = {
+        requestId: randomUUID(),
+        revision: pintaRevision,
+        sourceRevision: ticket.revision,
+      }
+      const plan = await family.deliveries.preparePinta(target, input)
+      if (plan.completed) throw new Error('Plano de cópia esperado.')
+      await family.deliveries.commitPinta(
+        target,
+        input,
+        { storageKey: plan.snapshot.source.storageKey, url: 'https://ugc.test/em-dia' },
+        { copyGeneration: plan.copyGeneration },
+      )
+      const lesson = await new DrizzleCourseRepository(db).findLessonWithContent(upToDateLessonId)
+      if (!lesson) throw new Error('Aula ausente.')
+      // Cada leitura resolve a sessão de agora (o relógio da prova anda abaixo).
+      const outdated = async () => {
+        const context = await (await family.request()).storage.resolve()
+        return JSON.stringify(await sections(f.options.clock).read(context, lesson)).includes(
+          'submission-outdated',
+        )
+      }
+      // O rascunho é o enviado: nada pede o envio de novo.
+      expect(await outdated()).toBe(false)
+      // O desenho muda no tablet DEPOIS do envio: o relógio da prova é fixo, e o "envio em dia" só
+      // pede o envio de novo quando o rascunho é mais novo que o envio (`submissionFreshness`).
+      f.advance(1000)
+      await drawOnTablet(f, where, {
+        baseRevision: ticket.revision,
+        fingerprint: `v1:${'e'.repeat(64)}`,
+      })
+      // O "envio em dia" lê o canônico e pede o "Enviar de novo" (antes lia o V1, vazio).
+      expect(await outdated()).toBe(true)
     }, 60_000)
 
     test('a entrega do objeto de outro perfil, sem desenho guardado ou sem admissão recusa antes da cópia', async () => {
