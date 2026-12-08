@@ -617,7 +617,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       await forge(
         'creation_source_import_objects',
         (tx) => tx`update members.creation_source_import_objects
-        set state='measured', receipt=${tx.json(object.receipt as postgres.JSONValue)}, receipt_hash=${object.hash}
+        set state='measured', receipt=${JSON.stringify(object.receipt)}::jsonb, receipt_hash=${object.hash}
         where ${where(tx)}`,
       )
       expect((await preview()).blockers).toEqual({ active_skipped_subjects: 1 })
