@@ -252,6 +252,9 @@ export function profilesRoutes(deps: ProfilesRoutesDeps) {
       // da sessão da criança, 403.
       .get('/profile-session/siblings', ({ headers }) => {
         const actor = ensureOrigin(headers)
+        // O suporte na área da criança vê só a criança autorizada, nunca os irmãos.
+        if (resolveGatewayKidsContext(headers)?.kind === 'support')
+          throw new ForbiddenError('Os irmãos só aparecem na sessão da criança')
         const accountUserId = headers['x-auth-account-id']?.trim()
         if (accountUserId) return deps.listSiblings.execute(accountUserId, actor.id)
         // A sessão de estudo da criança (o código do Família): os irmãos da mesma família.

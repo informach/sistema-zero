@@ -41,6 +41,10 @@ export class ChangeImpersonationModeService {
 
     const record = await this.refreshTokens.findByHash(sha256Hex(presented))
     if (!record?.impersonatorUserId) throw new InvalidRefreshTokenError()
+    // Suporte na área da criança (`kids.support`): sempre em leitura, com prazo e autorização
+    // próprios. Trocar o modo emitiria uma sessão de perfil sem o contexto Kids, fora dessas
+    // conferências; nenhuma sessão Kids troca de modo.
+    if (record.kidsContext) throw new InvalidRefreshTokenError()
     if (
       record.rotatedAt ||
       record.revokedAt ||

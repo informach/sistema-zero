@@ -393,6 +393,12 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
   const authImpersonationMode = {
     POST: async (req: Request) => {
       const user = await session.getSession()
+      // A área da criança vista pelo suporte (`kids.support`) é sempre só leitura.
+      if (user?.kids)
+        return NextResponse.json(
+          { error: { code: 'IMPERSONATION_READONLY', message: 'Esta sessão de suporte só olha.' } },
+          { status: 403 },
+        )
       if (!user?.act) {
         return NextResponse.json(
           { error: { code: 'IMPERSONATION_REQUIRED', message: 'Sessão de suporte necessária.' } },
