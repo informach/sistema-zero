@@ -475,11 +475,13 @@ export function liveRoutes(deps: LiveRoutesDeps) {
           accessDays: integer(1, 366),
           teacherIds,
           teacherNames: t.Optional(teacherNames),
-          // One interval per PUBLISHED lesson of the course, in the course order.
+          // Live course: one interval per PUBLISHED lesson, in the course order. Recorded course
+          // marked for cohorts: each interval names its lesson (`lessonId`), a subset in order.
           schedule: t.Array(
             t.Object({
               startsAt: t.String({ format: 'date-time' }),
               endsAt: t.String({ format: 'date-time' }),
+              lessonId: t.Optional(uuid()),
               // O recorte do encontro (plano de conteúdo); ausente = todas as partes obrigatórias.
               parts: t.Optional(t.Union([t.Null(), contentPlanParts])),
             }),

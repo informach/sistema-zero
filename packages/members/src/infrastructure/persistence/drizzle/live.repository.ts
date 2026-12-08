@@ -1,3 +1,4 @@
+import { cohortCourseSource } from '@sistemazero/core/course/modality'
 import type {
   LiveCohort,
   LiveEnrollment,
@@ -223,8 +224,9 @@ export class DrizzleLiveRepository implements LiveRepository {
     return row?.positionSeconds ?? 0
   }
   /**
-   * The course row is locked in the same transaction and its modality re-checked: changing a
-   * course's modality checks "no cohort" under that same lock, so the two never cross.
+   * The course row is locked in the same transaction and its cohort source re-checked (live, or
+   * recorded marked "pode ser usado em turma ao vivo"): changing the modality or dropping the mark
+   * checks "no cohort" under that same lock, so the two never cross.
    */
   async createCohort(aggregate: LiveCohortAggregate) {
     await this.db.transaction(async (tx) => {
@@ -236,8 +238,19 @@ export class DrizzleLiveRepository implements LiveRepository {
           .where(eq(courses.id, courseId))
           .for('update')
         if (!course) throw new LiveNotFoundError()
-        if (courseModality(course) !== 'live')
-          throw new LiveConflictError('Este curso não é mais ao vivo. Atualize a página.')
+        const source = cohortCourseSource({
+          modality: courseModality(course),
+          metadata: course.metadata,
+        })
+        const expected = aggregate.cohort.courseSource ?? 'live'
+        if (source !== expected)
+          throw new LiveConflictError(
+            expected === 'live'
+              ? 'Este curso não é mais ao vivo. Atualize a página.'
+              : source === null
+                ? 'Este curso não pode mais ter turma. Atualize a página.'
+                : 'Este curso mudou de modalidade. Atualize a página.',
+          )
       }
       await tx.insert(liveCohorts).values({
         id: aggregate.cohort.id,

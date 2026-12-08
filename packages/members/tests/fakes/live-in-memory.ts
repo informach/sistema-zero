@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import type { CourseModality } from '@sistemazero/core/course/modality'
+import { type CourseModality, cohortCourseSource } from '@sistemazero/core/course/modality'
 import type { LiveStudioConfig } from '@sistemazero/core/live'
 import { LiveAccessError, LiveNotFoundError } from '../../src/domain/live/live.errors'
 import type { LiveOperationWindow } from '../../src/domain/live/live-operation-window'
@@ -347,6 +347,8 @@ export class InMemoryLiveCourses implements LiveCoursePort {
       sections?: number
       audience?: 'adult' | 'kids'
       modality?: CourseModality
+      /** Curso gravado marcado "pode ser usado em turma ao vivo". */
+      liveCohortEligible?: boolean
       status?: LiveCourseRecord['status']
       title?: string
     } = {},
@@ -366,6 +368,10 @@ export class InMemoryLiveCourses implements LiveCoursePort {
       coverImageUrl: null,
       status: input.status ?? 'published',
       modality: input.modality ?? 'live',
+      cohortSource: cohortCourseSource({
+        modality: input.modality ?? 'live',
+        metadata: { liveCohortEligible: input.liveCohortEligible === true },
+      }),
       lessons: lessons.map(({ id: lessonId, title }) => ({ id: lessonId, title })),
     }
     this.courses.set(id, course)

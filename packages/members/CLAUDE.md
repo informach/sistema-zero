@@ -1772,8 +1772,17 @@ Decisão preservada 4.
     virar ao vivo apaga, e desmarcar com turma do curso dá 409 `COURSE_COHORT_SOURCE_LOCKED` sob a
     mesma trava da troca de modalidade (`updateCourse`). `CourseView.liveCohortEligible`; caixa
     "Pode ser usado em turma ao vivo" no formulário do curso do Admin.
-  - Faltam: criar a turma com o curso gravado (subconjunto de aulas), a vaga abrindo só as aulas dos
-    encontros, a instrução mediada nessas aulas, a montagem no Admin e o Família/Kids.
+  - Parte 2 (feita): `createCohort` aceita o gravado marcado (`LiveCourseRecord.cohortSource`).
+    Cada intervalo do `schedule` diz a aula (`lessonId`): subconjunto das publicadas, em ordem
+    crescente do curso, sem repetir, até 24 (`cohortEncounterLessons`). No ao vivo segue uma data por
+    aula publicada (`lessonId` ausente ou igual à da posição). A turma guarda `courseSource:
+    'recorded'` (ausente = ao vivo) e o repositório confere a origem de novo sob a trava do curso
+    (`createCohort` em `live.repository.ts`; recados "não é mais ao vivo" / "não pode mais ter
+    turma"). ⚠️ Bun: `expect(promessa).rejects` com esse `LiveConflictError` travou o teste de banco;
+    use `.catch((e) => e)`.
+  - Faltam: a vaga abrindo só as aulas dos encontros, a instrução mediada nessas aulas, a montagem
+    no Admin e o Família/Kids. ⚠️ Aula de curso gravado pode ter Estúdio com entrega; a sala ao vivo
+    guarda o projeto sem entrega (conferir na parte da sala).
 - **Testes:**
   - Core `lesson-requirements.test.ts`;
   - `tests/db/live-mediation.test.ts` (Postgres real, encontro de verdade).

@@ -23,6 +23,7 @@ function curso(n: number, over: Partial<LiveCourseRecord> = {}): LiveCourseRecor
     ],
     status: 'published',
     modality: 'live',
+    cohortSource: 'live',
     ...over,
   }
 }
