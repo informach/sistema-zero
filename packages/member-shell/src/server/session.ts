@@ -130,8 +130,11 @@ function claimsToUser(payload: Record<string, unknown>): SessionUser | null {
     const kids = parseKidsSessionClaim(payload.kids)
     // E5: a sessão do crachá da escola ainda não tem casa nos apps (a entrada do tablet chega com o
     // Kids da escola); até lá ela não vira sessão aqui. A borda já a prende às rotas do aluno.
-    if (!kids || kids.kind === 'school' || act || (kids.kind === 'student') !== Boolean(pfl))
-      return null
+    if (!kids || kids.kind === 'school') return null
+    // Suporte na área da criança (08/12/2026): sempre com o perfil e o ator do suporte em leitura.
+    if (kids.kind === 'support') {
+      if (!pfl || !act || act.mode === 'write') return null
+    } else if (act || (kids.kind === 'student') !== Boolean(pfl)) return null
     user.kids = kids
   }
   return user
