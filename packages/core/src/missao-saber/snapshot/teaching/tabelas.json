@@ -1,0 +1,1408 @@
+[
+  {
+    "id": "tabelas-1",
+    "version": 1,
+    "title": "Linhas e colunas",
+    "skillId": "tabelas",
+    "objective": "Localizar um valor numa tabela cruzando linha e coluna.",
+    "introduction": "Uma tabela organiza informações em linhas (deitadas) e colunas (em pé). Para achar um valor, encontre a linha certa e a coluna certa e veja onde elas se cruzam.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": [],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "tabelas-1-1",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:localizar",
+        "prompt": "Tabela de frutas vendidas: segunda 12 maçãs e 8 peras; terça 15 maçãs e 10 peras; quarta 9 maçãs e 14 peras. Quantas peras foram vendidas na terça?",
+        "explanation": "Linha da terça, coluna das peras: 10.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Uma tabela organiza informações em linhas (deitadas) e colunas (em pé).",
+          "Veja como se resolve. Linha da terça, coluna das peras: 10."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 10,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 15,
+            "feedback": "15 são as maçãs da terça; a coluna pedida é a das peras."
+          }
+        ]
+      },
+      {
+        "id": "tabelas-1-2",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:localizar",
+        "prompt": "Na mesma tabela (segunda 12 maçãs e 8 peras; terça 15 e 10; quarta 9 e 14), em que dia foram vendidas mais peras que maçãs?",
+        "explanation": "Na quarta: 14 peras contra 9 maçãs.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Uma tabela organiza informações em linhas (deitadas) e colunas (em pé).",
+          "Veja como se resolve. Na quarta: 14 peras contra 9 maçãs."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["Quarta", "Segunda", "Terça"],
+        "answer": "Quarta",
+        "misconceptions": {
+          "Segunda": "Na segunda, 8 peras e 12 maçãs: mais maçãs. Na quarta: 14 peras contra 9 maçãs.",
+          "Terça": "Na terça, 10 peras e 15 maçãs: mais maçãs. Na quarta: 14 peras contra 9 maçãs."
+        }
+      },
+      {
+        "id": "tabelas-1-3",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:localizar",
+        "prompt": "Tabela de horários: o ônibus 1 sai às 7 h e chega às 8 h; o ônibus 2 sai às 9 h e chega às 10 h 30; o ônibus 3 sai às 13 h e chega às 14 h. Quantos minutos dura a viagem mais longa?",
+        "explanation": "O ônibus 2 leva 1 hora e 30 minutos: 90 minutos.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Uma tabela organiza informações em linhas (deitadas) e colunas (em pé).",
+          "Veja como se resolve. O ônibus 2 leva 1 hora e 30 minutos: 90 minutos."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 90,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 60,
+            "feedback": "60 minutos são as viagens dos ônibus 1 e 3; a mais longa é a do ônibus 2."
+          }
+        ]
+      },
+      {
+        "id": "tabelas-1-4",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:localizar",
+        "prompt": "Uma tabela mostra pontos de 3 times em 2 jogos: Azul 3 e 1; Verde 0 e 3; Amarelo 1 e 1. Qual time fez 3 pontos no segundo jogo?",
+        "explanation": "Coluna do segundo jogo: Azul 1, Verde 3, Amarelo 1.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Uma tabela organiza informações em linhas (deitadas) e colunas (em pé).",
+          "Veja como se resolve. Coluna do segundo jogo: Azul 1, Verde 3, Amarelo 1."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["Amarelo", "Verde", "Azul"],
+        "answer": "Verde",
+        "misconceptions": {
+          "Azul": "O Azul fez 3 no primeiro jogo. Coluna do segundo jogo: Azul 1, Verde 3, Amarelo 1.",
+          "Amarelo": "O Amarelo fez 1 nos dois. Coluna do segundo jogo: Azul 1, Verde 3, Amarelo 1."
+        }
+      },
+      {
+        "id": "tabelas-1-5",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:localizar",
+        "prompt": "Tabela de temperaturas: manhã 18, tarde 27, noite 21 graus. Qual é a diferença entre a temperatura mais alta e a mais baixa?",
+        "explanation": "27 − 18 = 9 graus.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Uma tabela organiza informações em linhas (deitadas) e colunas (em pé).",
+          "Veja como se resolve. 27 − 18 = 9 graus."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 9,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 6,
+            "feedback": "6 é a diferença entre tarde e noite; a mais baixa é a da manhã."
+          }
+        ]
+      },
+      {
+        "id": "tabelas-1-6",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:localizar",
+        "prompt": "Uma tabela tem 4 linhas (turmas A, B, C, D) e 3 colunas (meninas, meninos, total). Onde fica o número de meninos da turma C?",
+        "explanation": "Turma C é a 3ª linha; meninos é a 2ª coluna.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Uma tabela organiza informações em linhas (deitadas) e colunas (em pé).",
+          "Veja como se resolve. Turma C é a 3ª linha; meninos é a 2ª coluna."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": [
+          "Na terceira linha, segunda coluna",
+          "Na terceira linha, terceira coluna",
+          "Na segunda linha, terceira coluna"
+        ],
+        "answer": "Na terceira linha, segunda coluna",
+        "misconceptions": {
+          "Na segunda linha, terceira coluna": "Segunda linha é a turma B, e terceira coluna é o total. Turma C é a 3ª linha; meninos é a 2ª coluna.",
+          "Na terceira linha, terceira coluna": "A terceira coluna é o total, não os meninos. Turma C é a 3ª linha; meninos é a 2ª coluna."
+        }
+      },
+      {
+        "id": "tabelas-1-7",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:localizar",
+        "prompt": "Cardápio: suco 4 reais, sanduíche 7 reais, bolo 5 reais. Quanto custa um sanduíche com um suco?",
+        "explanation": "7 + 4 = 11 reais.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Uma tabela organiza informações em linhas (deitadas) e colunas (em pé).",
+          "Veja como se resolve. 7 + 4 = 11 reais."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 11,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 12,
+            "feedback": "12 seria sanduíche com bolo."
+          }
+        ]
+      },
+      {
+        "id": "tabelas-1-8",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:localizar",
+        "prompt": "Para achar um valor numa tabela, o que se faz primeiro?",
+        "explanation": "Os títulos dizem o que cada linha e cada coluna mostra. Sem entender os títulos, o número achado pode ser de outra coisa.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Uma tabela organiza informações em linhas (deitadas) e colunas (em pé).",
+          "Veja como se resolve. Os títulos dizem o que cada linha e cada coluna mostra. Sem entender os títulos, o número achado pode ser de outra coisa."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": [
+          "Procurar o maior número da tabela",
+          "Ler os títulos das linhas e das colunas",
+          "Somar todos os números da tabela"
+        ],
+        "answer": "Ler os títulos das linhas e das colunas",
+        "misconceptions": {
+          "Somar todos os números da tabela": "Somar tudo só serve quando a pergunta pede o total. Os títulos dizem o que cada linha e cada coluna mostra. Sem entender os títulos, o número achado pode ser de outra coisa.",
+          "Procurar o maior número da tabela": "O maior número pode não ser o que a pergunta quer. Os títulos dizem o que cada linha e cada coluna mostra. Sem entender os títulos, o número achado pode ser de outra coisa."
+        }
+      }
+    ]
+  },
+  {
+    "id": "tabelas-2",
+    "version": 1,
+    "title": "Totais e diferenças",
+    "skillId": "tabelas",
+    "objective": "Somar uma linha ou coluna, comparar totais e achar diferenças na tabela.",
+    "introduction": "Somar uma linha diz o total daquele item; somar uma coluna diz o total daquela categoria. Comparar totais responde 'quem teve mais' e a diferença diz 'quanto a mais'.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["tabelas-1"],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "tabelas-2-1",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:totais",
+        "prompt": "Vendas de uma barraca: sexta 20 pipocas e 15 sucos; sábado 35 pipocas e 25 sucos; domingo 30 pipocas e 20 sucos. Quantas pipocas foram vendidas nos três dias?",
+        "explanation": "20 + 35 + 30 = 85.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Somar uma linha diz o total daquele item; somar uma coluna diz o total daquela categoria.",
+          "Veja como se resolve. 20 + 35 + 30 = 85."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 85,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 60,
+            "feedback": "60 é o total de sucos."
+          }
+        ]
+      },
+      {
+        "id": "tabelas-2-2",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:totais",
+        "prompt": "Na mesma barraca (sexta 20 e 15; sábado 35 e 25; domingo 30 e 20), em que dia a soma de pipocas e sucos foi maior?",
+        "explanation": "Sexta 35, sábado 60, domingo 50.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Somar uma linha diz o total daquele item; somar uma coluna diz o total daquela categoria.",
+          "Veja como se resolve. Sexta 35, sábado 60, domingo 50."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["Sexta, com 35", "Domingo, com 50", "Sábado, com 60"],
+        "answer": "Sábado, com 60",
+        "misconceptions": {
+          "Domingo, com 50": "Domingo somou 50, menos que 60. Sexta 35, sábado 60, domingo 50.",
+          "Sexta, com 35": "Sexta somou 35, o menor total. Sexta 35, sábado 60, domingo 50."
+        }
+      },
+      {
+        "id": "tabelas-2-3",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:totais",
+        "prompt": "Pontos de um jogo em 3 rodadas: Ana 8, 6 e 9; Bia 7, 10 e 5. Quantos pontos Ana fez a mais que Bia no total?",
+        "explanation": "Ana: 23. Bia: 22. Diferença: 1.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Somar uma linha diz o total daquele item; somar uma coluna diz o total daquela categoria.",
+          "Veja como se resolve. Ana: 23. Bia: 22. Diferença: 1."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 1,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 23,
+            "feedback": "23 é o total de Ana; a pergunta pede a diferença para Bia."
+          }
+        ]
+      },
+      {
+        "id": "tabelas-2-4",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:totais",
+        "prompt": "Uma tabela de livros lidos: Caio 4 em março e 6 em abril; Duda 7 em março e 2 em abril. Quem leu mais nos dois meses?",
+        "explanation": "Caio: 4 + 6 = 10. Duda: 7 + 2 = 9.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Somar uma linha diz o total daquele item; somar uma coluna diz o total daquela categoria.",
+          "Veja como se resolve. Caio: 4 + 6 = 10. Duda: 7 + 2 = 9."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["Empataram", "Duda, porque leu 7 em março", "Caio, com 10 contra 9"],
+        "answer": "Caio, com 10 contra 9",
+        "misconceptions": {
+          "Duda, porque leu 7 em março": "Um mês bom não decide o total. Caio: 4 + 6 = 10. Duda: 7 + 2 = 9.",
+          "Empataram": "10 e 9 são diferentes. Caio: 4 + 6 = 10. Duda: 7 + 2 = 9."
+        }
+      },
+      {
+        "id": "tabelas-2-5",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:totais",
+        "prompt": "Animais de uma fazenda por cercado: cercado 1 tem 12 galinhas e 3 patos; cercado 2 tem 8 galinhas e 9 patos. Quantos animais há ao todo?",
+        "explanation": "12 + 3 + 8 + 9 = 32.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Somar uma linha diz o total daquele item; somar uma coluna diz o total daquela categoria.",
+          "Veja como se resolve. 12 + 3 + 8 + 9 = 32."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 32,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 20,
+            "feedback": "20 é só o total de galinhas."
+          }
+        ]
+      },
+      {
+        "id": "tabelas-2-6",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:totais",
+        "prompt": "Na fazenda (cercado 1: 12 galinhas e 3 patos; cercado 2: 8 galinhas e 9 patos), a diferença entre o total de galinhas e o total de patos é:",
+        "explanation": "Galinhas: 20. Patos: 12. Diferença: 8.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Somar uma linha diz o total daquele item; somar uma coluna diz o total daquela categoria.",
+          "Veja como se resolve. Galinhas: 20. Patos: 12. Diferença: 8."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["12", "9", "8"],
+        "answer": "8",
+        "misconceptions": {
+          "9": "9 é o número de patos do cercado 2. Galinhas: 20. Patos: 12. Diferença: 8.",
+          "12": "12 é o total de patos, não a diferença. Galinhas: 20. Patos: 12. Diferença: 8."
+        }
+      },
+      {
+        "id": "tabelas-2-7",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:totais",
+        "prompt": "Uma tabela de chuva em milímetros: janeiro 120, fevereiro 90, março 60. Quantos milímetros a mais choveu em janeiro do que em março?",
+        "explanation": "120 − 60 = 60.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Somar uma linha diz o total daquele item; somar uma coluna diz o total daquela categoria.",
+          "Veja como se resolve. 120 − 60 = 60."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 60,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 180,
+            "feedback": "180 soma janeiro com março; a pergunta pede a diferença."
+          }
+        ]
+      },
+      {
+        "id": "tabelas-2-8",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:totais",
+        "prompt": "Uma coluna de 'total' numa tabela deve mostrar:",
+        "explanation": "Total é soma.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Somar uma linha diz o total daquele item; somar uma coluna diz o total daquela categoria.",
+          "Veja como se resolve. Total é soma."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": [
+          "A soma dos valores daquela linha",
+          "O maior valor da linha",
+          "A soma dos valores de cada coluna"
+        ],
+        "answer": "A soma dos valores daquela linha",
+        "misconceptions": {
+          "O maior valor da linha": "O maior valor é outra informação, chamada máximo. Total é soma.",
+          "A soma dos valores de cada coluna": "Somar cada coluna é o trabalho de uma linha de total; a coluna de total soma cada linha. Total é soma."
+        }
+      }
+    ]
+  },
+  {
+    "id": "tabelas-3",
+    "version": 1,
+    "title": "Barras que contam",
+    "skillId": "tabelas",
+    "objective": "Ler gráficos de barras descritos em palavras e relacionar com a tabela.",
+    "introduction": "Um gráfico de barras mostra a tabela em desenho: cada barra é uma linha da tabela e a altura é o valor. Barras mais altas significam mais; a diferença de altura é a diferença de valor.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["tabelas-2"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "tabelas-3-1",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:barras",
+        "prompt": "Num gráfico de animais de estimação da turma, a barra dos cachorros chega a 9, a dos gatos a 6 e a dos peixes a 3. Quantos animais aparecem no gráfico ao todo?",
+        "explanation": "9 + 6 + 3 = 18.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um gráfico de barras mostra a tabela em desenho: cada barra é uma linha da tabela e a altura é o valor.",
+          "Veja como se resolve. 9 + 6 + 3 = 18."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 18,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 9,
+            "feedback": "9 é só a barra mais alta."
+          }
+        ]
+      },
+      {
+        "id": "tabelas-3-2",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:barras",
+        "prompt": "No mesmo gráfico (cachorros 9, gatos 6, peixes 3), a barra dos cachorros é:",
+        "explanation": "9 = 3 × 3.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um gráfico de barras mostra a tabela em desenho: cada barra é uma linha da tabela e a altura é o valor.",
+          "Veja como se resolve. 9 = 3 × 3."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "choice",
+        "options": [
+          "3 vezes a altura da barra dos peixes",
+          "Igual à barra dos gatos",
+          "2 vezes a altura da barra dos peixes"
+        ],
+        "answer": "3 vezes a altura da barra dos peixes",
+        "misconceptions": {
+          "2 vezes a altura da barra dos peixes": "2 vezes 3 seria 6, a barra dos gatos. 9 = 3 × 3.",
+          "Igual à barra dos gatos": "Gatos têm 6; cachorros, 9. 9 = 3 × 3."
+        }
+      },
+      {
+        "id": "tabelas-3-3",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:barras",
+        "prompt": "Um gráfico de barras mostra livros lidos por mês: março 4, abril 7, maio 5. Em quantos livros a barra de abril passa a de março?",
+        "explanation": "7 − 4 = 3.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um gráfico de barras mostra a tabela em desenho: cada barra é uma linha da tabela e a altura é o valor.",
+          "Veja como se resolve. 7 − 4 = 3."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 11,
+            "feedback": "11 soma as duas barras; a pergunta é a diferença."
+          }
+        ]
+      },
+      {
+        "id": "tabelas-3-4",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:barras",
+        "prompt": "Num gráfico, cada quadradinho de altura vale 2 votos. A barra do sorvete de chocolate tem 5 quadradinhos. Quantos votos são?",
+        "explanation": "5 × 2 = 10 votos.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um gráfico de barras mostra a tabela em desenho: cada barra é uma linha da tabela e a altura é o valor.",
+          "Veja como se resolve. 5 × 2 = 10 votos."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["10", "5", "7"],
+        "answer": "10",
+        "misconceptions": {
+          "5": "5 são os quadradinhos; cada um vale 2 votos. 5 × 2 = 10 votos.",
+          "7": "7 soma 5 com 2 em vez de multiplicar. 5 × 2 = 10 votos."
+        }
+      },
+      {
+        "id": "tabelas-3-5",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:barras",
+        "prompt": "Num gráfico em que cada quadradinho vale 5 alunos, a barra do 4º ano tem 6 quadradinhos e a do 5º ano tem 4. Quantos alunos a mais tem o 4º ano?",
+        "explanation": "6 × 5 = 30; 4 × 5 = 20; 30 − 20 = 10.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um gráfico de barras mostra a tabela em desenho: cada barra é uma linha da tabela e a altura é o valor.",
+          "Veja como se resolve. 6 × 5 = 30; 4 × 5 = 20; 30 − 20 = 10."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 10,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 2,
+            "feedback": "2 é a diferença em quadradinhos; cada um vale 5 alunos."
+          }
+        ]
+      },
+      {
+        "id": "tabelas-3-6",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:barras",
+        "prompt": "Duas barras têm a mesma altura. Isso significa que:",
+        "explanation": "Altura igual, valor igual.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um gráfico de barras mostra a tabela em desenho: cada barra é uma linha da tabela e a altura é o valor.",
+          "Veja como se resolve. Altura igual, valor igual."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": [
+          "Uma é o dobro da outra",
+          "Os dois valores são iguais",
+          "Os dois valores são zero"
+        ],
+        "answer": "Os dois valores são iguais",
+        "misconceptions": {
+          "Uma é o dobro da outra": "O dobro teria o dobro da altura. Altura igual, valor igual.",
+          "Os dois valores são zero": "Zero seria uma barra sem altura. Altura igual, valor igual."
+        }
+      },
+      {
+        "id": "tabelas-3-7",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:barras",
+        "prompt": "Um gráfico de barras mostra as cores preferidas: azul 12, verde 8, vermelho 8, amarelo 4. Quantas crianças foram entrevistadas, se cada uma escolheu uma cor?",
+        "explanation": "12 + 8 + 8 + 4 = 32.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um gráfico de barras mostra a tabela em desenho: cada barra é uma linha da tabela e a altura é o valor.",
+          "Veja como se resolve. 12 + 8 + 8 + 4 = 32."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 32,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 12,
+            "feedback": "12 é só a barra do azul."
+          }
+        ]
+      },
+      {
+        "id": "tabelas-3-8",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:barras",
+        "prompt": "Para transformar um gráfico de barras em tabela, o que fica em cada linha da tabela?",
+        "explanation": "Cada barra vira uma linha com nome e valor.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um gráfico de barras mostra a tabela em desenho: cada barra é uma linha da tabela e a altura é o valor.",
+          "Veja como se resolve. Cada barra vira uma linha com nome e valor."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": [
+          "O nome da barra e o valor da sua altura",
+          "Só o nome de cada barra do gráfico",
+          "O nome da barra e a posição dela no gráfico"
+        ],
+        "answer": "O nome da barra e o valor da sua altura",
+        "misconceptions": {
+          "Só o nome de cada barra do gráfico": "Sem o valor, a tabela não diz quanto. Cada barra vira uma linha com nome e valor.",
+          "O nome da barra e a posição dela no gráfico": "A posição da barra no gráfico não diz quanto ela vale; o que importa é a altura. Cada barra vira uma linha com nome e valor."
+        }
+      },
+      {
+        "id": "tabelas-3-9",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:metodo-organizado",
+        "prompt": "Coloque em ordem os passos para responder uma pergunta usando uma tabela.",
+        "explanation": "Sem entender a tabela e a pergunta, os números escolhidos podem ser os errados; a conta vem por último.",
+        "hints": [
+          "O que você faz primeiro?",
+          "O primeiro passo é ler a pergunta e os títulos das linhas e das colunas.",
+          "A ordem completa é: ler a pergunta e os títulos das linhas e das colunas, depois achar a linha e a coluna de cada número pedido, depois anotar os números que a pergunta usa, depois fazer a conta e conferir se a resposta faz sentido."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "represent",
+            "label": "Achar a linha e a coluna de cada número pedido"
+          },
+          {
+            "id": "solve",
+            "label": "Anotar os números que a pergunta usa"
+          },
+          {
+            "id": "verify",
+            "label": "Fazer a conta e conferir se a resposta faz sentido"
+          },
+          {
+            "id": "understand",
+            "label": "Ler a pergunta e os títulos das linhas e das colunas"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "tabelas-3-10",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:argumentacao-1",
+        "prompt": "Numa tabela, a turma B tem total 20 e 11 meninos; a linha das meninas tem total 15 e 6 na turma A. Explique dois jeitos de achar as meninas da turma B.",
+        "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta.",
+        "hints": [
+          "Comece dizendo qual ideia você usou.",
+          "Mostre um exemplo ou uma conta que ajude a entender.",
+          "Termine respondendo à pergunta."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua explicação. Se quiser, fale e um adulto escreve para você.",
+          "minLength": 12,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa bem a ideia da missão: escolher os números certos da tabela.",
+          "Mostra um exemplo ou uma conta.",
+          "Termina respondendo à pergunta."
+        ],
+        "sampleResponse": "Pela coluna da turma B: o total é 20 e há 11 meninos, então 20 − 11 = 9 meninas. Pela linha das meninas: o total é 15 e a turma A tem 6, então 15 − 6 = 9. Os dois jeitos dão 9, e isso mostra que a conta está certa."
+      }
+    ]
+  },
+  {
+    "id": "tabelas-4",
+    "version": 1,
+    "title": "Completar a tabela",
+    "skillId": "tabelas",
+    "objective": "Descobrir valores que faltam numa tabela usando totais e regras.",
+    "introduction": "Quando falta um número na tabela, os totais ajudam: o que falta é o total menos o que já está lá. Uma tabela com regra (como preço por quantidade) se completa seguindo a regra.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["tabelas-3"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "tabelas-4-1",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:completar",
+        "prompt": "Tabela de uma turma: 14 meninas, meninos desconhecidos, total 27. Quantos meninos há?",
+        "explanation": "27 − 14 = 13.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando falta um número na tabela, os totais ajudam: o que falta é o total menos o que já está lá.",
+          "Veja como se resolve. 27 − 14 = 13."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 13,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 41,
+            "feedback": "Somou; o total já inclui as meninas."
+          }
+        ]
+      },
+      {
+        "id": "tabelas-4-2",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:completar",
+        "prompt": "Tabela de preços de figurinhas: 1 pacote custa 3 reais, 2 pacotes custam 6, 3 pacotes custam 9. Quanto custam 5 pacotes?",
+        "explanation": "Cada pacote custa 3: 5 × 3 = 15.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando falta um número na tabela, os totais ajudam: o que falta é o total menos o que já está lá.",
+          "Veja como se resolve. Cada pacote custa 3: 5 × 3 = 15."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["13 reais", "12 reais", "15 reais"],
+        "answer": "15 reais",
+        "misconceptions": {
+          "12 reais": "12 reais são 4 pacotes. Cada pacote custa 3: 5 × 3 = 15.",
+          "13 reais": "13 não é múltiplo de 3. Cada pacote custa 3: 5 × 3 = 15."
+        }
+      },
+      {
+        "id": "tabelas-4-3",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:completar",
+        "prompt": "Numa tabela de gols: 1º tempo 2 gols, 2º tempo desconhecido, total 5. Quantos gols houve no 2º tempo?",
+        "explanation": "5 − 2 = 3.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando falta um número na tabela, os totais ajudam: o que falta é o total menos o que já está lá.",
+          "Veja como se resolve. 5 − 2 = 3."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 7,
+            "feedback": "Somou; o total 5 já inclui os 2 do 1º tempo."
+          }
+        ]
+      },
+      {
+        "id": "tabelas-4-4",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:completar",
+        "prompt": "Uma tabela de lanches: dia 1 vendeu 10, dia 2 vendeu 12, dia 3 falta, total dos três dias 35. Quanto vendeu no dia 3?",
+        "explanation": "35 − 10 − 12 = 13.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando falta um número na tabela, os totais ajudam: o que falta é o total menos o que já está lá.",
+          "Veja como se resolve. 35 − 10 − 12 = 13."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["22", "13", "35"],
+        "answer": "13",
+        "misconceptions": {
+          "22": "22 é a soma dos dias 1 e 2. 35 − 10 − 12 = 13.",
+          "35": "35 é o total. 35 − 10 − 12 = 13."
+        }
+      },
+      {
+        "id": "tabelas-4-5",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:completar",
+        "prompt": "Tabela de bicicletas e rodas: 1 bicicleta 2 rodas, 2 bicicletas 4 rodas, 3 bicicletas 6 rodas. Quantas rodas têm 8 bicicletas?",
+        "explanation": "8 × 2 = 16.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando falta um número na tabela, os totais ajudam: o que falta é o total menos o que já está lá.",
+          "Veja como se resolve. 8 × 2 = 16."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 16,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 10,
+            "feedback": "Somou 8 com 2; cada bicicleta tem 2 rodas."
+          }
+        ]
+      },
+      {
+        "id": "tabelas-4-6",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:completar",
+        "prompt": "Numa tabela, a linha 'meninas' tem 6 na turma A e falta na turma B; o total de meninas é 15. A coluna da turma B tem total 20 e 11 meninos. Quantas meninas há na turma B?",
+        "explanation": "Pela linha: 15 − 6 = 9. Pela coluna: 20 − 11 = 9. As duas contas batem.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando falta um número na tabela, os totais ajudam: o que falta é o total menos o que já está lá.",
+          "Veja como se resolve. Pela linha: 15 − 6 = 9. Pela coluna: 20 − 11 = 9. As duas contas batem."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["4", "9", "14"],
+        "answer": "9",
+        "misconceptions": {
+          "4": "4 seria 15 − 11, misturando meninas e meninos. Pela linha: 15 − 6 = 9. Pela coluna: 20 − 11 = 9. As duas contas batem.",
+          "14": "14 seria 20 − 6, misturando linha e coluna. Pela linha: 15 − 6 = 9. Pela coluna: 20 − 11 = 9. As duas contas batem."
+        }
+      },
+      {
+        "id": "tabelas-4-7",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:completar",
+        "prompt": "Tabela de tempo de leitura: segunda 20 minutos, terça 25, quarta 15, quinta falta, total da semana de 4 dias 80. Quantos minutos na quinta?",
+        "explanation": "80 − 20 − 25 − 15 = 20.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando falta um número na tabela, os totais ajudam: o que falta é o total menos o que já está lá.",
+          "Veja como se resolve. 80 − 20 − 25 − 15 = 20."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 20,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 60,
+            "feedback": "60 é a soma dos três dias conhecidos."
+          }
+        ]
+      },
+      {
+        "id": "tabelas-4-8",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:completar",
+        "prompt": "Ao completar uma tabela que tem totais de linha e de coluna, como conferir o valor descoberto?",
+        "explanation": "Dois caminhos independentes que batem dão confiança.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando falta um número na tabela, os totais ajudam: o que falta é o total menos o que já está lá.",
+          "Veja como se resolve. Dois caminhos independentes que batem dão confiança."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": [
+          "Não precisa, se a conta foi bem feita",
+          "Escolher o maior dos dois resultados",
+          "Calcular pela linha e pela coluna e ver se dá igual"
+        ],
+        "answer": "Calcular pela linha e pela coluna e ver se dá igual",
+        "misconceptions": {
+          "Escolher o maior dos dois resultados": "Se derem diferentes, algo está errado; escolher não resolve. Dois caminhos independentes que batem dão confiança.",
+          "Não precisa, se a conta foi bem feita": "Mesmo com cuidado, erros de conta acontecem; conferir é o que pega esses erros. Dois caminhos independentes que batem dão confiança."
+        }
+      },
+      {
+        "id": "tabelas-4-9",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:verificacao-de-solucao",
+        "prompt": "Na missão “Completar a tabela”, você resolveu uma atividade. Coloque em ordem os passos para conferir a resposta.",
+        "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A conferência termina olhando a resposta de novo.",
+          "A ordem completa é: ler de novo a pergunta, depois olhar o desenho ou a conta que fiz, depois fazer a conta de novo, com calma, depois ver se a resposta combina com a história."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "solve",
+            "label": "Fazer a conta de novo, com calma"
+          },
+          {
+            "id": "verify",
+            "label": "Ver se a resposta combina com a história"
+          },
+          {
+            "id": "understand",
+            "label": "Ler de novo a pergunta"
+          },
+          {
+            "id": "represent",
+            "label": "Olhar o desenho ou a conta que fiz"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "tabelas-4-10",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:argumentacao-2",
+        "prompt": "Ana cresceu de 128 para 135 e Beto de 131 para 136. Explique por que Ana cresceu mais mesmo sendo mais baixa.",
+        "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta.",
+        "hints": [
+          "Comece dizendo qual ideia você usou.",
+          "Mostre um exemplo ou uma conta que ajude a entender.",
+          "Termine respondendo à pergunta."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua explicação. Se quiser, fale e um adulto escreve para você.",
+          "minLength": 12,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa bem a ideia da missão: escolher os números certos da tabela.",
+          "Mostra um exemplo ou uma conta.",
+          "Termina respondendo à pergunta."
+        ],
+        "sampleResponse": "Crescer é a diferença entre a altura de agora e a de antes. Ana: 135 − 128 = 7 centímetros. Beto: 136 − 131 = 5. Beto continua mais alto, mas Ana aumentou mais. Altura e crescimento são coisas diferentes."
+      }
+    ]
+  },
+  {
+    "id": "tabelas-5",
+    "version": 1,
+    "title": "Perguntas para a tabela",
+    "skillId": "tabelas",
+    "objective": "Responder perguntas que juntam mais de uma informação da tabela e julgar afirmações.",
+    "introduction": "Algumas perguntas precisam de mais de um número da tabela: comparar dois totais, achar quem cresceu mais, decidir se uma frase está certa. Ler a pergunta com calma diz quais números buscar.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "challenge",
+    "prerequisites": ["tabelas-4"],
+    "estimatedMinutes": 18,
+    "items": [
+      {
+        "id": "tabelas-5-1",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:responder",
+        "prompt": "Tabela de altura em centímetros: Ana 128 no ano passado e 135 este ano; Beto 131 e 136. Quem cresceu mais?",
+        "explanation": "Ana: 135 − 128 = 7. Beto: 136 − 131 = 5.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Algumas perguntas precisam de mais de um número da tabela: comparar dois totais, achar quem cresceu mais, decidir se uma frase está certa.",
+          "Veja como se resolve. Ana: 135 − 128 = 7. Beto: 136 − 131 = 5."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["Ana, 7 centímetros contra 5", "Empataram", "Beto, porque é o mais alto"],
+        "answer": "Ana, 7 centímetros contra 5",
+        "misconceptions": {
+          "Beto, porque é o mais alto": "Ser o mais alto não é ter crescido mais. Ana: 135 − 128 = 7. Beto: 136 − 131 = 5.",
+          "Empataram": "7 e 5 são diferentes. Ana: 135 − 128 = 7. Beto: 136 − 131 = 5."
+        }
+      },
+      {
+        "id": "tabelas-5-2",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:responder",
+        "prompt": "Tabela de vendas de uma sorveteria: manhã 40 sorvetes, tarde 95, noite 65. Quantos sorvetes foram vendidos depois do meio-dia?",
+        "explanation": "Tarde e noite: 95 + 65 = 160.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Algumas perguntas precisam de mais de um número da tabela: comparar dois totais, achar quem cresceu mais, decidir se uma frase está certa.",
+          "Veja como se resolve. Tarde e noite: 95 + 65 = 160."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 160,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 200,
+            "feedback": "200 inclui a manhã, que é antes do meio-dia."
+          }
+        ]
+      },
+      {
+        "id": "tabelas-5-3",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:responder",
+        "prompt": "Tabela de faltas: turma A teve 3 faltas em março e 9 em abril; turma B teve 6 e 6. A frase 'a turma B teve mais faltas que a A' está:",
+        "explanation": "A: 3 + 9 = 12. B: 6 + 6 = 12.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Algumas perguntas precisam de mais de um número da tabela: comparar dois totais, achar quem cresceu mais, decidir se uma frase está certa.",
+          "Veja como se resolve. A: 3 + 9 = 12. B: 6 + 6 = 12."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": [
+          "Certa, porque em março a B teve mais",
+          "Errada: as duas tiveram 12",
+          "Certa, porque a B teve 13 e a A teve 12"
+        ],
+        "answer": "Errada: as duas tiveram 12",
+        "misconceptions": {
+          "Certa, porque em março a B teve mais": "Um mês não decide o total. A: 3 + 9 = 12. B: 6 + 6 = 12.",
+          "Certa, porque a B teve 13 e a A teve 12": "6 + 6 é 12, não 13; some com cuidado. A: 3 + 9 = 12. B: 6 + 6 = 12."
+        }
+      },
+      {
+        "id": "tabelas-5-4",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:responder",
+        "prompt": "Tabela de uma gincana: equipe Sol fez 15, 20 e 10 pontos; equipe Lua fez 12, 18 e 21. Quantos pontos faltaram para a equipe Sol empatar com a Lua?",
+        "explanation": "Sol: 45. Lua: 51. Faltam 6.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Algumas perguntas precisam de mais de um número da tabela: comparar dois totais, achar quem cresceu mais, decidir se uma frase está certa.",
+          "Veja como se resolve. Sol: 45. Lua: 51. Faltam 6."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 51,
+            "feedback": "51 é o total da Lua; a pergunta é a diferença."
+          }
+        ]
+      },
+      {
+        "id": "tabelas-5-5",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:responder",
+        "prompt": "Tabela de preços: caderno 8 reais, lápis 2 reais, borracha 1 real. Com 20 reais, o que dá para comprar?",
+        "explanation": "2 × 8 + 2 × 2 = 20.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Algumas perguntas precisam de mais de um número da tabela: comparar dois totais, achar quem cresceu mais, decidir se uma frase está certa.",
+          "Veja como se resolve. 2 × 8 + 2 × 2 = 20."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": [
+          "2 cadernos, 3 lápis e 1 borracha",
+          "3 cadernos",
+          "2 cadernos e 2 lápis, gastando exatamente 20"
+        ],
+        "answer": "2 cadernos e 2 lápis, gastando exatamente 20",
+        "misconceptions": {
+          "3 cadernos": "3 cadernos custam 24, mais que 20. 2 × 8 + 2 × 2 = 20.",
+          "2 cadernos, 3 lápis e 1 borracha": "16 + 6 + 1 = 23, mais que 20. 2 × 8 + 2 × 2 = 20."
+        }
+      },
+      {
+        "id": "tabelas-5-6",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:responder",
+        "prompt": "Tabela de idades: Ana 9, Bia 11, Caio 8, Duda 12. Daqui a 3 anos, qual será a soma das idades dos dois mais novos de hoje?",
+        "explanation": "Os mais novos são Caio (8) e Ana (9): daqui a 3 anos, 11 + 12 = 23.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Algumas perguntas precisam de mais de um número da tabela: comparar dois totais, achar quem cresceu mais, decidir se uma frase está certa.",
+          "Veja como se resolve. Os mais novos são Caio (8) e Ana (9): daqui a 3 anos, 11 + 12 = 23."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 23,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 17,
+            "feedback": "17 é a soma de hoje; faltou somar 3 anos para cada um."
+          }
+        ]
+      },
+      {
+        "id": "tabelas-5-7",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:responder",
+        "prompt": "Uma tabela mostra quantos alunos almoçam na escola: 2ª feira 80, 3ª 75, 4ª 90, 5ª 85, 6ª 60. Qual afirmação está certa?",
+        "explanation": "Sexta teve 60, o menor valor, e 85 − 60 = 25. As outras frases falham: a sexta teve menos de 70, e o dobro de 60 é 120, não 90.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Algumas perguntas precisam de mais de um número da tabela: comparar dois totais, achar quem cresceu mais, decidir se uma frase está certa.",
+          "Veja como se resolve. Sexta teve 60, o menor valor, e 85 − 60 = 25. As outras frases falham: a sexta teve menos de 70, e o dobro de 60 é 120, não 90."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": [
+          "O dia com menos alunos foi a sexta, 25 a menos que a quinta",
+          "A quarta teve o dobro dos alunos da sexta",
+          "Todos os dias da semana tiveram mais de 70 alunos"
+        ],
+        "answer": "O dia com menos alunos foi a sexta, 25 a menos que a quinta",
+        "misconceptions": {
+          "Todos os dias da semana tiveram mais de 70 alunos": "A sexta teve 60, menos de 70. Sexta teve 60, o menor valor, e 85 − 60 = 25. As outras frases falham: a sexta teve menos de 70, e o dobro de 60 é 120, não 90.",
+          "A quarta teve o dobro dos alunos da sexta": "O dobro de 60 é 120, não 90. Sexta teve 60, o menor valor, e 85 − 60 = 25. As outras frases falham: a sexta teve menos de 70, e o dobro de 60 é 120, não 90."
+        }
+      },
+      {
+        "id": "tabelas-5-8",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:responder",
+        "prompt": "Antes de responder uma pergunta sobre uma tabela, o que ajuda a não errar?",
+        "explanation": "Selecionar os dados certos vem antes de calcular: primeiro marcar na tabela os números que a pergunta pede, depois fazer a conta.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Algumas perguntas precisam de mais de um número da tabela: comparar dois totais, achar quem cresceu mais, decidir se uma frase está certa.",
+          "Veja como se resolve. Selecionar os dados certos vem antes de calcular: primeiro marcar na tabela os números que a pergunta pede, depois fazer a conta."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": [
+          "Responder com o primeiro número que aparecer",
+          "Somar todos os números da tabela",
+          "Marcar os números que a pergunta pede antes da conta"
+        ],
+        "answer": "Marcar os números que a pergunta pede antes da conta",
+        "misconceptions": {
+          "Somar todos os números da tabela": "Somar tudo responde outra pergunta. Selecionar os dados certos vem antes de calcular: primeiro marcar na tabela os números que a pergunta pede, depois fazer a conta.",
+          "Responder com o primeiro número que aparecer": "O primeiro número raramente é o que a pergunta quer. Selecionar os dados certos vem antes de calcular: primeiro marcar na tabela os números que a pergunta pede, depois fazer a conta."
+        }
+      },
+      {
+        "id": "tabelas-5-9",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:comparacao-de-metodos",
+        "prompt": "Na missão “Perguntas para a tabela”, coloque em ordem os passos para resolver uma atividade de dois jeitos e comparar.",
+        "explanation": "Resolver de dois jeitos e comparar ajuda a ter certeza da resposta.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A escolha vem só depois de comparar.",
+          "A ordem completa é: pensar em dois jeitos de resolver, depois resolver dos dois jeitos, depois comparar as duas respostas, depois escolher a resposta e explicar por quê."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "verify",
+            "label": "Escolher a resposta e explicar por quê"
+          },
+          {
+            "id": "understand",
+            "label": "Pensar em dois jeitos de resolver"
+          },
+          {
+            "id": "represent",
+            "label": "Resolver dos dois jeitos"
+          },
+          {
+            "id": "solve",
+            "label": "Comparar as duas respostas"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "tabelas-5-10",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:argumentacao-3",
+        "prompt": "Explique por que somar todos os números de uma tabela nem sempre responde à pergunta.",
+        "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta.",
+        "hints": [
+          "Comece dizendo qual ideia você usou.",
+          "Mostre um exemplo ou uma conta que ajude a entender.",
+          "Termine respondendo à pergunta."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua explicação. Se quiser, fale e um adulto escreve para você.",
+          "minLength": 12,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa bem a ideia da missão: escolher os números certos da tabela.",
+          "Mostra um exemplo ou uma conta.",
+          "Termina respondendo à pergunta."
+        ],
+        "sampleResponse": "A tabela guarda várias informações separadas: por dia, por tipo, por pessoa. A pergunta costuma pedir só uma parte, como um dia ou uma comparação. Se eu somo tudo, misturo o que devia ficar separado e respondo outra coisa."
+      }
+    ]
+  },
+  {
+    "id": "tabelas-recuperacao-1",
+    "version": 1,
+    "title": "Ler tabelas: novo encontro 1",
+    "skillId": "tabelas",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "tabelas-recuperacao-1-1",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:localizar",
+        "prompt": "Registro de empréstimos: segunda 13, terça 21, quarta 16. Quantos foram feitos na terça?",
+        "explanation": "O valor associado à terça é 21.",
+        "hints": [
+          "Encontre a categoria pedida antes de fazer contas.",
+          "Use o valor associado à categoria, sem misturar linhas.",
+          "O valor associado à terça é 21."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 21,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "tabelas-recuperacao-1-2",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:totais",
+        "prompt": "Em uma votação, gato recebeu 12 votos, cão 17 e peixe 5. Cada pessoa votou uma vez. Quantas pessoas votaram?",
+        "explanation": "12 + 17 + 5 = 34.",
+        "hints": [
+          "O total reúne todas as categorias pedidas.",
+          "Some os valores sem contar uma categoria duas vezes.",
+          "12 + 17 + 5 = 34."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 34,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "tabelas-recuperacao-1-3",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:completar",
+        "prompt": "Uma tabela de frutas registra 15 maçãs, algumas peras e 37 frutas ao todo. Quantas peras há?",
+        "explanation": "37 − 15 = 22.",
+        "hints": [
+          "Um valor desconhecido pode ser obtido pelo total.",
+          "Retire do total os valores conhecidos.",
+          "37 − 15 = 22."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 22,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  },
+  {
+    "id": "tabelas-recuperacao-2",
+    "version": 1,
+    "title": "Ler tabelas: novo encontro 2",
+    "skillId": "tabelas",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "tabelas-recuperacao-2-1",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:localizar",
+        "prompt": "Uma lista mostra: suco 8 copos, água 14 copos, leite 6 copos. Quantos copos de água foram servidos?",
+        "explanation": "Na categoria água aparecem 14 copos.",
+        "hints": [
+          "Encontre a categoria pedida antes de fazer contas.",
+          "Use o valor associado à categoria, sem misturar linhas.",
+          "Na categoria água aparecem 14 copos."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 14,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "tabelas-recuperacao-2-2",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:totais",
+        "prompt": "A oficina usou 23 folhas na manhã e 18 na tarde. Quantas folhas usou no dia?",
+        "explanation": "23 + 18 = 41.",
+        "hints": [
+          "O total reúne todas as categorias pedidas.",
+          "Some os valores sem contar uma categoria duas vezes.",
+          "23 + 18 = 41."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 41,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "tabelas-recuperacao-2-3",
+        "skillId": "tabelas",
+        "familyId": "tabelas:learn:completar",
+        "prompt": "No sábado venderam-se 26 ingressos. No fim de semana inteiro foram 60. Quantos foram vendidos no domingo?",
+        "explanation": "60 − 26 = 34.",
+        "hints": [
+          "Um valor desconhecido pode ser obtido pelo total.",
+          "Retire do total os valores conhecidos.",
+          "60 − 26 = 34."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 34,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  }
+]

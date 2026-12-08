@@ -1,0 +1,1371 @@
+[
+  {
+    "id": "equacoes-1",
+    "version": 1,
+    "title": "Da frase à igualdade",
+    "skillId": "equacoes",
+    "objective": "Traduzir enunciados em expressões e equações com uma incógnita.",
+    "introduction": "Uma equação é uma balança: os dois lados valem o mesmo. O primeiro passo é nomear o que não se sabe e escrever a igualdade que a história descreve.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": [],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "equacoes-1-1",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:traduzir-enunciado",
+        "prompt": "Um número somado ao seu dobro dá 27. Qual equação descreve essa frase, chamando o número de x?",
+        "explanation": "O dobro de x é 2x; a soma do número com o dobro é x + 2x, e isso vale 27.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma equação é uma balança: os dois lados valem o mesmo.",
+          "Confira cada etapa. O dobro de x é 2x; a soma do número com o dobro é x + 2x, e isso vale 27."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["x + 2 = 27", "x + 2x = 27", "2x = 27"],
+        "answer": "x + 2x = 27",
+        "misconceptions": {
+          "x + 2 = 27": "Somou 2 em vez de somar o dobro do número. O dobro de x é 2x; a soma do número com o dobro é x + 2x, e isso vale 27.",
+          "2x = 27": "Deixou de fora o próprio número na soma. O dobro de x é 2x; a soma do número com o dobro é x + 2x, e isso vale 27."
+        }
+      },
+      {
+        "id": "equacoes-1-2",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:resolver-um-passo",
+        "prompt": "Se x + 15 = 42, qual é o valor de x?",
+        "explanation": "Tirando 15 dos dois lados: x = 42 − 15 = 27.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma equação é uma balança: os dois lados valem o mesmo.",
+          "Confira cada etapa. Tirando 15 dos dois lados: x = 42 − 15 = 27."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 27,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 57,
+            "feedback": "Somou 15 em vez de subtrair dos dois lados."
+          }
+        ]
+      },
+      {
+        "id": "equacoes-1-3",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:traduzir-enunciado",
+        "prompt": "Ana tem o triplo da idade de seu irmão. Se o irmão tem i anos, a idade de Ana é:",
+        "explanation": "Triplo significa três vezes: 3 × i = 3i.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma equação é uma balança: os dois lados valem o mesmo.",
+          "Confira cada etapa. Triplo significa três vezes: 3 × i = 3i."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["3i", "i + 3", "i ÷ 3"],
+        "answer": "3i",
+        "misconceptions": {
+          "i + 3": "Somar 3 daria três anos a mais, não o triplo. Triplo significa três vezes: 3 × i = 3i.",
+          "i ÷ 3": "Dividir por 3 daria a terça parte, o contrário do triplo. Triplo significa três vezes: 3 × i = 3i."
+        }
+      },
+      {
+        "id": "equacoes-1-4",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:resolver-um-passo",
+        "prompt": "Se 6y = 84, qual é o valor de y?",
+        "explanation": "Dividindo os dois lados por 6: y = 84 ÷ 6 = 14.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma equação é uma balança: os dois lados valem o mesmo.",
+          "Confira cada etapa. Dividindo os dois lados por 6: y = 84 ÷ 6 = 14."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 14,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 78,
+            "feedback": "Subtraiu 6 em vez de dividir por 6."
+          }
+        ]
+      },
+      {
+        "id": "equacoes-1-5",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:conferir-solucao",
+        "prompt": "Qual valor de x torna verdadeira a igualdade 4x − 7 = 21?",
+        "explanation": "4x = 21 + 7 = 28, então x = 7. Conferindo: 4 × 7 − 7 = 21.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma equação é uma balança: os dois lados valem o mesmo.",
+          "Confira cada etapa. 4x = 21 + 7 = 28, então x = 7. Conferindo: 4 × 7 − 7 = 21."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["3,5", "7", "5"],
+        "answer": "7",
+        "misconceptions": {
+          "5": "5 não confere: 4 × 5 − 7 = 13, e não 21. 4x = 21 + 7 = 28, então x = 7. Conferindo: 4 × 7 − 7 = 21.",
+          "3,5": "3,5 vem de 4x = 21 − 7; ao passar o −7 para o outro lado, ele vira +7. 4x = 21 + 7 = 28, então x = 7. Conferindo: 4 × 7 − 7 = 21."
+        }
+      },
+      {
+        "id": "equacoes-1-6",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:traduzir-enunciado",
+        "prompt": "O perímetro de um quadrado de lado L é 52 cm. Qual é o valor de L, em cm?",
+        "explanation": "4L = 52, então L = 13 cm.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma equação é uma balança: os dois lados valem o mesmo.",
+          "Confira cada etapa. 4L = 52, então L = 13 cm."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 13,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 26,
+            "feedback": "Dividiu por 2, como se o quadrado tivesse dois lados."
+          }
+        ]
+      },
+      {
+        "id": "equacoes-1-7",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:expressao-com-variavel",
+        "prompt": "Um táxi cobra R$ 5 fixos mais R$ 2 por quilômetro. Qual expressão dá o preço de uma corrida de k quilômetros?",
+        "explanation": "A parte fixa não depende de k; a parte variável é 2 por quilômetro: 5 + 2k.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma equação é uma balança: os dois lados valem o mesmo.",
+          "Confira cada etapa. A parte fixa não depende de k; a parte variável é 2 por quilômetro: 5 + 2k."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["5 + 2k", "7k", "2 + 5k"],
+        "answer": "5 + 2k",
+        "misconceptions": {
+          "7k": "7k multiplica também a parte fixa pelos quilômetros. A parte fixa não depende de k; a parte variável é 2 por quilômetro: 5 + 2k.",
+          "2 + 5k": "Trocou os papéis: 5 é o valor fixo e 2 é o valor por quilômetro. A parte fixa não depende de k; a parte variável é 2 por quilômetro: 5 + 2k."
+        }
+      },
+      {
+        "id": "equacoes-1-8",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:conferir-solucao",
+        "prompt": "Para a equação 3(x + 2) = 24, qual é o valor de x?",
+        "explanation": "Dividindo por 3: x + 2 = 8, então x = 6.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma equação é uma balança: os dois lados valem o mesmo.",
+          "Confira cada etapa. Dividindo por 3: x + 2 = 8, então x = 6."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["6", "8", "22"],
+        "answer": "6",
+        "misconceptions": {
+          "8": "8 é o valor de x + 2, falta tirar o 2. Dividindo por 3: x + 2 = 8, então x = 6.",
+          "22": "22 subtrai 2 de 24 sem dividir por 3 antes. Dividindo por 3: x + 2 = 8, então x = 6."
+        }
+      }
+    ]
+  },
+  {
+    "id": "equacoes-2",
+    "version": 1,
+    "title": "Mantendo o equilíbrio",
+    "skillId": "equacoes",
+    "objective": "Resolver equações com a incógnita nos dois lados e com parênteses.",
+    "introduction": "O que se faz de um lado, faz-se do outro. Reúna os termos com incógnita de um lado e os números do outro, um passo por vez.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["equacoes-1"],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "equacoes-2-1",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:incognita-nos-dois-lados",
+        "prompt": "Resolva: 5x − 4 = 3x + 10. Qual é o valor de x?",
+        "explanation": "5x − 3x = 10 + 4, ou seja, 2x = 14, então x = 7.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. O que se faz de um lado, faz-se do outro.",
+          "Confira cada etapa. 5x − 3x = 10 + 4, ou seja, 2x = 14, então x = 7."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 7,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 3,
+            "feedback": "Subtraiu 4 de 10 em vez de somar ao passar para o outro lado."
+          }
+        ]
+      },
+      {
+        "id": "equacoes-2-2",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:incognita-nos-dois-lados",
+        "prompt": "Na equação 2(x − 3) = x + 5, o valor de x é:",
+        "explanation": "2x − 6 = x + 5, então 2x − x = 5 + 6 e x = 11.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. O que se faz de um lado, faz-se do outro.",
+          "Confira cada etapa. 2x − 6 = x + 5, então 2x − x = 5 + 6 e x = 11."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["−1", "11", "8"],
+        "answer": "11",
+        "misconceptions": {
+          "8": "8 esquece de multiplicar o 3 por 2 ao abrir os parênteses. 2x − 6 = x + 5, então 2x − x = 5 + 6 e x = 11.",
+          "−1": "−1 troca o sinal do 6 ao passar para o outro lado: fez 5 − 6 em vez de 5 + 6. 2x − 6 = x + 5, então 2x − x = 5 + 6 e x = 11."
+        }
+      },
+      {
+        "id": "equacoes-2-3",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:incognita-nos-dois-lados",
+        "prompt": "Resolva: 7 − 2x = 3x − 8. Qual é o valor de x?",
+        "explanation": "7 + 8 = 3x + 2x, ou seja, 15 = 5x, então x = 3.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. O que se faz de um lado, faz-se do outro.",
+          "Confira cada etapa. 7 + 8 = 3x + 2x, ou seja, 15 = 5x, então x = 3."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": -1,
+            "feedback": "Errou os sinais ao passar os termos: fez 7 − 8 = 3x − 2x. O certo é 7 + 8 = 3x + 2x."
+          }
+        ]
+      },
+      {
+        "id": "equacoes-2-4",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:equacao-com-fracao",
+        "prompt": "Qual é a solução de x/3 + 4 = 9?",
+        "explanation": "x/3 = 9 − 4 = 5, então x = 5 × 3 = 15.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. O que se faz de um lado, faz-se do outro.",
+          "Confira cada etapa. x/3 = 9 − 4 = 5, então x = 5 × 3 = 15."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["39", "5", "15"],
+        "answer": "15",
+        "misconceptions": {
+          "5": "5 é o valor de x/3; falta multiplicar por 3. x/3 = 9 − 4 = 5, então x = 5 × 3 = 15.",
+          "39": "39 multiplica o 13 por 3 depois de somar 4 e 9, invertendo a ordem das operações. x/3 = 9 − 4 = 5, então x = 5 × 3 = 15."
+        }
+      },
+      {
+        "id": "equacoes-2-5",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:equacao-com-fracao",
+        "prompt": "Resolva: (2x + 1)/5 = 3. Qual é o valor de x?",
+        "explanation": "2x + 1 = 15, então 2x = 14 e x = 7.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. O que se faz de um lado, faz-se do outro.",
+          "Confira cada etapa. 2x + 1 = 15, então 2x = 14 e x = 7."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 7,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 8,
+            "feedback": "Somou 1 aos dois lados em vez de subtrair depois de multiplicar por 5."
+          }
+        ]
+      },
+      {
+        "id": "equacoes-2-6",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:conferir-solucao",
+        "prompt": "Qual afirmação sobre a equação 4x + 6 = 4x − 2 está correta?",
+        "explanation": "Tirando 4x dos dois lados sobra 6 = −2, que é falso para qualquer x: 6 nunca é igual a −2.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. O que se faz de um lado, faz-se do outro.",
+          "Confira cada etapa. Tirando 4x dos dois lados sobra 6 = −2, que é falso para qualquer x: 6 nunca é igual a −2."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Não tem solução", "A solução é x = −2", "A solução é x = 0"],
+        "answer": "Não tem solução",
+        "misconceptions": {
+          "A solução é x = −2": "Com x = −2: 4(−2) + 6 = −2 e 4(−2) − 2 = −10, lados diferentes. Tirando 4x dos dois lados sobra 6 = −2, que é falso para qualquer x: 6 nunca é igual a −2.",
+          "A solução é x = 0": "Com x = 0: 6 e −2, lados diferentes. Tirando 4x dos dois lados sobra 6 = −2, que é falso para qualquer x: 6 nunca é igual a −2."
+        }
+      },
+      {
+        "id": "equacoes-2-7",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:incognita-nos-dois-lados",
+        "prompt": "Resolva: 3(x + 4) − 2 = 2(x + 9). Qual é o valor de x?",
+        "explanation": "3x + 12 − 2 = 2x + 18; 3x + 10 = 2x + 18; x = 8.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. O que se faz de um lado, faz-se do outro.",
+          "Confira cada etapa. 3x + 12 − 2 = 2x + 18; 3x + 10 = 2x + 18; x = 8."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 8,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 6,
+            "feedback": "Esqueceu o −2 do lado esquerdo."
+          }
+        ]
+      },
+      {
+        "id": "equacoes-2-8",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:conferir-solucao",
+        "prompt": "Um estudante encontrou x = 4 para 5x − 3 = 2x + 9. A conferência mostra que:",
+        "explanation": "5 × 4 − 3 = 17 e 2 × 4 + 9 = 17; os dois lados coincidem.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. O que se faz de um lado, faz-se do outro.",
+          "Confira cada etapa. 5 × 4 − 3 = 17 e 2 × 4 + 9 = 17; os dois lados coincidem."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Está errado: a solução é x = 2",
+          "Está errado: o lado esquerdo vale 17 e o direito, 13",
+          "Está certo: os dois lados valem 17"
+        ],
+        "answer": "Está certo: os dois lados valem 17",
+        "misconceptions": {
+          "Está errado: o lado esquerdo vale 17 e o direito, 13": "2 × 4 + 9 é 17, não 13. 5 × 4 − 3 = 17 e 2 × 4 + 9 = 17; os dois lados coincidem.",
+          "Está errado: a solução é x = 2": "Com x = 2: 7 e 13, lados diferentes. 5 × 4 − 3 = 17 e 2 × 4 + 9 = 17; os dois lados coincidem."
+        }
+      }
+    ]
+  },
+  {
+    "id": "equacoes-3",
+    "version": 1,
+    "title": "Problemas que viram equações",
+    "skillId": "equacoes",
+    "objective": "Modelar situações com uma incógnita e interpretar a solução.",
+    "introduction": "Escolha a incógnita com cuidado, escreva as outras quantidades em função dela e só então monte a igualdade. No fim, volte ao problema para ver se a resposta faz sentido.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["equacoes-2"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "equacoes-3-1",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:modelar-com-uma-incognita",
+        "prompt": "A soma de três números consecutivos é 72. Qual é o menor deles?",
+        "explanation": "n + (n + 1) + (n + 2) = 72, então 3n + 3 = 72 e n = 23.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Escolha a incógnita com cuidado, escreva as outras quantidades em função dela e só então monte a igualdade.",
+          "Confira cada etapa. n + (n + 1) + (n + 2) = 72, então 3n + 3 = 72 e n = 23."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 23,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 24,
+            "feedback": "24 é o número do meio, a média dos três."
+          }
+        ]
+      },
+      {
+        "id": "equacoes-3-2",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:modelar-com-uma-incognita",
+        "prompt": "Um retângulo tem o comprimento 5 cm maior que a largura e perímetro 50 cm. Qual é a largura?",
+        "explanation": "2L + 2(L + 5) = 50, então 4L + 10 = 50 e L = 10 cm.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Escolha a incógnita com cuidado, escreva as outras quantidades em função dela e só então monte a igualdade.",
+          "Confira cada etapa. 2L + 2(L + 5) = 50, então 4L + 10 = 50 e L = 10 cm."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["15 cm", "10 cm", "20 cm"],
+        "answer": "10 cm",
+        "misconceptions": {
+          "15 cm": "15 cm é o comprimento, não a largura. 2L + 2(L + 5) = 50, então 4L + 10 = 50 e L = 10 cm.",
+          "20 cm": "20 cm ignora o dobro dos lados no perímetro. 2L + 2(L + 5) = 50, então 4L + 10 = 50 e L = 10 cm."
+        }
+      },
+      {
+        "id": "equacoes-3-3",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:modelar-com-uma-incognita",
+        "prompt": "Pedro tem o dobro do dinheiro de Lia. Juntos têm R$ 96. Quanto tem Lia, em reais?",
+        "explanation": "L + 2L = 96, então 3L = 96 e L = 32.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Escolha a incógnita com cuidado, escreva as outras quantidades em função dela e só então monte a igualdade.",
+          "Confira cada etapa. L + 2L = 96, então 3L = 96 e L = 32."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 32,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 48,
+            "feedback": "Dividiu ao meio, como se os dois tivessem o mesmo."
+          }
+        ]
+      },
+      {
+        "id": "equacoes-3-4",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:modelar-com-uma-incognita",
+        "prompt": "Daqui a 6 anos, a idade de Bia será o triplo da idade que ela tinha há 4 anos. Qual é a idade atual de Bia?",
+        "explanation": "x + 6 = 3(x − 4), então x + 6 = 3x − 12 e x = 9.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Escolha a incógnita com cuidado, escreva as outras quantidades em função dela e só então monte a igualdade.",
+          "Confira cada etapa. x + 6 = 3(x − 4), então x + 6 = 3x − 12 e x = 9."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["5", "12", "9"],
+        "answer": "9",
+        "misconceptions": {
+          "5": "Com 5 anos: daqui a 6 terá 11, e há 4 anos tinha 1; o triplo de 1 é 3, não 11. x + 6 = 3(x − 4), então x + 6 = 3x − 12 e x = 9.",
+          "12": "Com 12 anos: 18 e 8; o triplo de 8 é 24, não 18. x + 6 = 3(x − 4), então x + 6 = 3x − 12 e x = 9."
+        }
+      },
+      {
+        "id": "equacoes-3-5",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:modelar-com-uma-incognita",
+        "prompt": "Em uma prova de 20 questões, cada acerto vale 5 pontos e cada erro tira 2. Quem acertou a questões e errou o resto fez 65 pontos. Quantas acertou?",
+        "explanation": "5a − 2(20 − a) = 65, então 7a − 40 = 65 e a = 15.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Escolha a incógnita com cuidado, escreva as outras quantidades em função dela e só então monte a igualdade.",
+          "Confira cada etapa. 5a − 2(20 − a) = 65, então 7a − 40 = 65 e a = 15."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 15,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 13,
+            "feedback": "Dividiu 65 por 5, ignorando os pontos perdidos nos erros."
+          }
+        ]
+      },
+      {
+        "id": "equacoes-3-6",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:modelar-com-uma-incognita",
+        "prompt": "Um número aumentado de 20% resulta em 90. Que número é esse?",
+        "explanation": "1,2x = 90, então x = 75.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Escolha a incógnita com cuidado, escreva as outras quantidades em função dela e só então monte a igualdade.",
+          "Confira cada etapa. 1,2x = 90, então x = 75."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["108", "75", "72"],
+        "answer": "75",
+        "misconceptions": {
+          "72": "72 tira 20% de 90, mas o aumento foi sobre o número original, não sobre 90. 1,2x = 90, então x = 75.",
+          "108": "108 aumenta 90 em 20% em vez de desfazer o aumento. 1,2x = 90, então x = 75."
+        }
+      },
+      {
+        "id": "equacoes-3-7",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:modelar-com-uma-incognita",
+        "prompt": "Uma caixa de canetas custa o mesmo que 4 lápis, e 3 caixas mais 2 lápis custam R$ 42. Quanto custa um lápis, em reais?",
+        "explanation": "Se o lápis custa p, a caixa custa 4p: 3 × 4p + 2p = 14p = 42, então p = 3.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Escolha a incógnita com cuidado, escreva as outras quantidades em função dela e só então monte a igualdade.",
+          "Confira cada etapa. Se o lápis custa p, a caixa custa 4p: 3 × 4p + 2p = 14p = 42, então p = 3."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 14,
+            "feedback": "Dividiu 42 por 3, ignorando que cada caixa vale 4 lápis."
+          }
+        ]
+      },
+      {
+        "id": "equacoes-3-8",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:interpretar-solucao",
+        "prompt": "Ao resolver um problema sobre quantidade de ingressos, um estudante encontrou x = 12,5. O que isso indica?",
+        "explanation": "Ingressos são contados em unidades inteiras. Um número que não faz sentido no contexto pede revisão da equação, não arredondamento.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Escolha a incógnita com cuidado, escreva as outras quantidades em função dela e só então monte a igualdade.",
+          "Confira cada etapa. Ingressos são contados em unidades inteiras. Um número que não faz sentido no contexto pede revisão da equação, não arredondamento."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Que há um erro no modelo ou nas contas",
+          "Que a resposta é 13 ingressos",
+          "Que a resposta é 12 ingressos"
+        ],
+        "answer": "Que há um erro no modelo ou nas contas",
+        "misconceptions": {
+          "Que a resposta é 12 ingressos": "Arredondar para baixo não corrige um modelo errado. Ingressos são contados em unidades inteiras. Um número que não faz sentido no contexto pede revisão da equação, não arredondamento.",
+          "Que a resposta é 13 ingressos": "Arredondar para cima também não: a equação deveria dar um inteiro. Ingressos são contados em unidades inteiras. Um número que não faz sentido no contexto pede revisão da equação, não arredondamento."
+        }
+      },
+      {
+        "id": "equacoes-3-9",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:metodo-organizado",
+        "prompt": "Organize um método para resolver um problema com uma equação do 1º grau.",
+        "explanation": "Primeiro nomeamos o desconhecido, depois montamos a igualdade; resolvemos mantendo o equilíbrio e voltamos ao contexto para conferir.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Escolher a incógnita e escrever as outras quantidades em função dela → Montar a igualdade que o problema descreve → Isolar a incógnita fazendo a mesma operação nos dois lados → Substituir a solução no problema e conferir se faz sentido."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "represent",
+            "label": "Montar a igualdade que o problema descreve"
+          },
+          {
+            "id": "solve",
+            "label": "Isolar a incógnita fazendo a mesma operação nos dois lados"
+          },
+          {
+            "id": "verify",
+            "label": "Substituir a solução no problema e conferir se faz sentido"
+          },
+          {
+            "id": "understand",
+            "label": "Escolher a incógnita e escrever as outras quantidades em função dela"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "equacoes-3-10",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:argumentacao-1",
+        "prompt": "Explique por que podemos subtrair o mesmo número dos dois lados de uma equação sem mudar a solução, usando a imagem da balança.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: a igualdade preservada pela mesma operação nos dois lados.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Se dois pratos de uma balança estão equilibrados e tiro o mesmo peso dos dois, eles continuam equilibrados. Na equação x + 7 = 12, tirar 7 dos dois lados mantém a igualdade e deixa x sozinho: x = 5. A solução não mudou porque os dois lados continuam valendo o mesmo."
+      }
+    ]
+  },
+  {
+    "id": "equacoes-4",
+    "version": 1,
+    "title": "Duas incógnitas, duas condições",
+    "skillId": "equacoes",
+    "objective": "Resolver sistemas simples por substituição ou soma.",
+    "introduction": "Com duas incógnitas são necessárias duas condições. Escolha o método que elimina uma delas com menos conta: substituir quando uma já está isolada, somar quando os coeficientes se cancelam.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["equacoes-3"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "equacoes-4-1",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:sistema-por-substituicao",
+        "prompt": "No sistema y = x + 3 e x + y = 11, o valor de x é:",
+        "explanation": "Substituindo: x + (x + 3) = 11, então 2x = 8 e x = 4.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Com duas incógnitas são necessárias duas condições.",
+          "Confira cada etapa. Substituindo: x + (x + 3) = 11, então 2x = 8 e x = 4."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["4", "3", "7"],
+        "answer": "4",
+        "misconceptions": {
+          "3": "3 é a diferença entre eles, não o valor de x. Substituindo: x + (x + 3) = 11, então 2x = 8 e x = 4.",
+          "7": "7 é o valor de y, não de x. Substituindo: x + (x + 3) = 11, então 2x = 8 e x = 4."
+        }
+      },
+      {
+        "id": "equacoes-4-2",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:sistema-por-soma",
+        "prompt": "No sistema x + y = 14 e x − y = 4, qual é o valor de x?",
+        "explanation": "Somando as equações: 2x = 18, então x = 9.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Com duas incógnitas são necessárias duas condições.",
+          "Confira cada etapa. Somando as equações: 2x = 18, então x = 9."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 9,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 5,
+            "feedback": "5 é o valor de y."
+          }
+        ]
+      },
+      {
+        "id": "equacoes-4-3",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:sistema-em-contexto",
+        "prompt": "Em um estacionamento há carros e motos, 20 veículos e 64 rodas ao todo. Quantos carros há?",
+        "explanation": "c + m = 20 e 4c + 2m = 64; substituindo m = 20 − c: 4c + 40 − 2c = 64, então c = 12.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Com duas incógnitas são necessárias duas condições.",
+          "Confira cada etapa. c + m = 20 e 4c + 2m = 64; substituindo m = 20 − c: 4c + 40 − 2c = 64, então c = 12."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["8", "16", "12"],
+        "answer": "12",
+        "misconceptions": {
+          "8": "8 é o número de motos. c + m = 20 e 4c + 2m = 64; substituindo m = 20 − c: 4c + 40 − 2c = 64, então c = 12.",
+          "16": "16 divide 64 por 4, esquecendo as rodas das motos. c + m = 20 e 4c + 2m = 64; substituindo m = 20 − c: 4c + 40 − 2c = 64, então c = 12."
+        }
+      },
+      {
+        "id": "equacoes-4-4",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:sistema-em-contexto",
+        "prompt": "Dois números somam 30 e um é o quádruplo do outro. Qual é o maior deles?",
+        "explanation": "n + 4n = 30, então n = 6 e o maior é 4 × 6 = 24.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Com duas incógnitas são necessárias duas condições.",
+          "Confira cada etapa. n + 4n = 30, então n = 6 e o maior é 4 × 6 = 24."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 24,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 6,
+            "feedback": "6 é o menor dos dois números."
+          }
+        ]
+      },
+      {
+        "id": "equacoes-4-5",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:sistema-por-soma",
+        "prompt": "No sistema 2x + y = 13 e x + y = 8, os valores são:",
+        "explanation": "Subtraindo a segunda da primeira: x = 5; então y = 8 − 5 = 3.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Com duas incógnitas são necessárias duas condições.",
+          "Confira cada etapa. Subtraindo a segunda da primeira: x = 5; então y = 8 − 5 = 3."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["x = 5 e y = 3", "x = 4 e y = 5", "x = 3 e y = 5"],
+        "answer": "x = 5 e y = 3",
+        "misconceptions": {
+          "x = 3 e y = 5": "Trocou x e y: 2 × 3 + 5 = 11, não 13. Subtraindo a segunda da primeira: x = 5; então y = 8 − 5 = 3.",
+          "x = 4 e y = 5": "4 e 5 somam 9, e não 8. Subtraindo a segunda da primeira: x = 5; então y = 8 − 5 = 3."
+        }
+      },
+      {
+        "id": "equacoes-4-6",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:sistema-em-contexto",
+        "prompt": "Uma caneta e um caderno custam R$ 12 juntos; duas canetas e um caderno custam R$ 15. Quanto custa o caderno, em reais?",
+        "explanation": "A caneta a mais custa 15 − 12 = 3; então o caderno custa 12 − 3 = 9.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Com duas incógnitas são necessárias duas condições.",
+          "Confira cada etapa. A caneta a mais custa 15 − 12 = 3; então o caderno custa 12 − 3 = 9."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 9,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 3,
+            "feedback": "3 é o preço da caneta."
+          }
+        ]
+      },
+      {
+        "id": "equacoes-4-7",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:sistema-em-contexto",
+        "prompt": "A soma das idades de mãe e filha é 48 anos, e a mãe tem 24 anos a mais. A idade da filha é:",
+        "explanation": "f + (f + 24) = 48, então 2f = 24 e f = 12.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Com duas incógnitas são necessárias duas condições.",
+          "Confira cada etapa. f + (f + 24) = 48, então 2f = 24 e f = 12."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["12", "24", "36"],
+        "answer": "12",
+        "misconceptions": {
+          "24": "24 é a diferença de idades, não a idade da filha. f + (f + 24) = 48, então 2f = 24 e f = 12.",
+          "36": "36 é a idade da mãe. f + (f + 24) = 48, então 2f = 24 e f = 12."
+        }
+      },
+      {
+        "id": "equacoes-4-8",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:sistema-por-substituicao",
+        "prompt": "Se 3a + b = 20 e b = a + 4, então a vale:",
+        "explanation": "3a + a + 4 = 20, então 4a = 16 e a = 4.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Com duas incógnitas são necessárias duas condições.",
+          "Confira cada etapa. 3a + a + 4 = 20, então 4a = 16 e a = 4."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["4", "6", "5"],
+        "answer": "4",
+        "misconceptions": {
+          "5": "Com a = 5: b = 9 e 15 + 9 = 24, não 20. 3a + a + 4 = 20, então 4a = 16 e a = 4.",
+          "6": "Com a = 6: b = 10 e 3 × 6 + 10 = 28, não 20. 3a + a + 4 = 20, então 4a = 16 e a = 4."
+        }
+      },
+      {
+        "id": "equacoes-4-9",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:verificacao-de-solucao",
+        "prompt": "Depois de resolver uma atividade da missão “Duas incógnitas, duas condições”, coloque em ordem os passos para conferir a resposta.",
+        "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A conferência termina olhando a resposta de novo.",
+          "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "solve",
+            "label": "Recalcular e testar um caso simples"
+          },
+          {
+            "id": "verify",
+            "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
+          },
+          {
+            "id": "understand",
+            "label": "Retomar a pergunta e a unidade esperada"
+          },
+          {
+            "id": "represent",
+            "label": "Refazer a relação usada na solução"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "equacoes-4-10",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:argumentacao-2",
+        "prompt": "Um colega resolveu 2(x + 5) = 30 fazendo 2x + 5 = 30 e encontrou x = 12,5. Explique o erro e mostre a solução correta.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: a igualdade preservada pela mesma operação nos dois lados.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Ao abrir os parênteses, o 2 multiplica os dois termos: 2(x + 5) = 2x + 10, e não 2x + 5. Então 2x + 10 = 30, 2x = 20 e x = 10. Conferindo: 2 × (10 + 5) = 30."
+      }
+    ]
+  },
+  {
+    "id": "equacoes-5",
+    "version": 1,
+    "title": "Equações que argumentam",
+    "skillId": "equacoes",
+    "objective": "Usar equações para provar afirmações numéricas e resolver problemas de várias etapas.",
+    "introduction": "Uma equação bem montada também prova: se a igualdade só vale para um valor, esse valor é a única resposta. Escreva a condição geral e depois decida.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "challenge",
+    "prerequisites": ["equacoes-4"],
+    "estimatedMinutes": 18,
+    "items": [
+      {
+        "id": "equacoes-5-1",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:modelar-com-uma-incognita",
+        "prompt": "Um número de dois algarismos tem soma dos algarismos 11 e, trocando os algarismos de lugar, aumenta 27. Qual é o número?",
+        "explanation": "Se o número é 10d + u com d + u = 11: 10u + d − (10d + u) = 27 dá u − d = 3; então u = 7, d = 4: 47.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma equação bem montada também prova: se a igualdade só vale para um valor, esse valor é a única resposta.",
+          "Confira cada etapa. Se o número é 10d + u com d + u = 11: 10u + d − (10d + u) = 27 dá u − d = 3; então u = 7, d = 4: 47."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 47,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 74,
+            "feedback": "74 é o número trocado; o pedido é o número que aumenta 27 ao ser trocado."
+          }
+        ]
+      },
+      {
+        "id": "equacoes-5-2",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:modelar-com-uma-incognita",
+        "prompt": "Um tanque tem 3/5 da capacidade ocupados. Colocando mais 120 litros, fica com 4/5. Qual é a capacidade do tanque?",
+        "explanation": "(4/5 − 3/5) × C = 120, ou seja, C/5 = 120 e C = 600.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma equação bem montada também prova: se a igualdade só vale para um valor, esse valor é a única resposta.",
+          "Confira cada etapa. (4/5 − 3/5) × C = 120, ou seja, C/5 = 120 e C = 600."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["480 litros", "600 litros", "360 litros"],
+        "answer": "600 litros",
+        "misconceptions": {
+          "480 litros": "480 é o volume de 4/5 do tanque, não a capacidade. (4/5 − 3/5) × C = 120, ou seja, C/5 = 120 e C = 600.",
+          "360 litros": "360 é o volume de 3/5 do tanque. (4/5 − 3/5) × C = 120, ou seja, C/5 = 120 e C = 600."
+        }
+      },
+      {
+        "id": "equacoes-5-3",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:sistema-em-contexto",
+        "prompt": "Uma torneira enche um tanque em 6 horas e outra em 3 horas. Juntas, em quantas horas enchem o tanque?",
+        "explanation": "Por hora enchem 1/6 + 1/3 = 1/2 do tanque; então levam 2 horas.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma equação bem montada também prova: se a igualdade só vale para um valor, esse valor é a única resposta.",
+          "Confira cada etapa. Por hora enchem 1/6 + 1/3 = 1/2 do tanque; então levam 2 horas."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 2,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 4.5,
+            "feedback": "Fez a média dos tempos; as vazões é que se somam."
+          }
+        ]
+      },
+      {
+        "id": "equacoes-5-4",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:modelar-com-uma-incognita",
+        "prompt": "Em um clube, 2/3 dos sócios são mulheres. Se saíssem 10 mulheres, elas passariam a ser metade dos sócios restantes. Quantos sócios há hoje?",
+        "explanation": "Com S sócios há 2S/3 mulheres: 2S/3 − 10 = (S − 10)/2, então 4S − 60 = 3S − 30 e S = 30. Conferindo: 20 mulheres, saem 10, ficam 10 em 20.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma equação bem montada também prova: se a igualdade só vale para um valor, esse valor é a única resposta.",
+          "Confira cada etapa. Com S sócios há 2S/3 mulheres: 2S/3 − 10 = (S − 10)/2, então 4S − 60 = 3S − 30 e S = 30. Conferindo: 20 mulheres, saem 10, ficam 10 em 20."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["30", "60", "45"],
+        "answer": "30",
+        "misconceptions": {
+          "45": "Com 45 sócios há 30 mulheres; saindo 10, ficam 20 em 35, mais que a metade. Com S sócios há 2S/3 mulheres: 2S/3 − 10 = (S − 10)/2, então 4S − 60 = 3S − 30 e S = 30. Conferindo: 20 mulheres, saem 10, ficam 10 em 20.",
+          "60": "Com 60 sócios há 40 mulheres; saindo 10, ficam 30 em 50, mais que a metade. Com S sócios há 2S/3 mulheres: 2S/3 − 10 = (S − 10)/2, então 4S − 60 = 3S − 30 e S = 30. Conferindo: 20 mulheres, saem 10, ficam 10 em 20."
+        }
+      },
+      {
+        "id": "equacoes-5-5",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:modelar-com-uma-incognita",
+        "prompt": "A diferença entre um número e sua terça parte é 18. Qual é o número?",
+        "explanation": "x − x/3 = 18, ou seja, 2x/3 = 18 e x = 27.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma equação bem montada também prova: se a igualdade só vale para um valor, esse valor é a única resposta.",
+          "Confira cada etapa. x − x/3 = 18, ou seja, 2x/3 = 18 e x = 27."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 27,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 54,
+            "feedback": "Tomou 18 como a terça parte do número; mas 18 é a diferença: 54 − 18 = 36, e não 18."
+          }
+        ]
+      },
+      {
+        "id": "equacoes-5-6",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:interpretar-solucao",
+        "prompt": "Para quais valores de k a equação 2x + k = 2x + 6 tem solução?",
+        "explanation": "Tirando 2x dos dois lados sobra k = 6: se k = 6, todo x funciona; se não, nenhum.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma equação bem montada também prova: se a igualdade só vale para um valor, esse valor é a única resposta.",
+          "Confira cada etapa. Tirando 2x dos dois lados sobra k = 6: se k = 6, todo x funciona; se não, nenhum."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Só para k = 6, e então qualquer x serve",
+          "Para nenhum valor de k",
+          "Para qualquer k, com x = 3"
+        ],
+        "answer": "Só para k = 6, e então qualquer x serve",
+        "misconceptions": {
+          "Para qualquer k, com x = 3": "Com k diferente de 6 a igualdade é falsa para todo x, inclusive x = 3. Tirando 2x dos dois lados sobra k = 6: se k = 6, todo x funciona; se não, nenhum.",
+          "Para nenhum valor de k": "Com k = 6 a igualdade é sempre verdadeira. Tirando 2x dos dois lados sobra k = 6: se k = 6, todo x funciona; se não, nenhum."
+        }
+      },
+      {
+        "id": "equacoes-5-7",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:sistema-em-contexto",
+        "prompt": "Em uma balança, 3 maçãs iguais equilibram 1 pera e 60 g; 1 maçã e 1 pera equilibram 180 g. Quanto pesa uma maçã, em gramas?",
+        "explanation": "3m = p + 60 e m + p = 180; então p = 180 − m e 3m = 240 − m, logo 4m = 240 e m = 60.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma equação bem montada também prova: se a igualdade só vale para um valor, esse valor é a única resposta.",
+          "Confira cada etapa. 3m = p + 60 e m + p = 180; então p = 180 − m e 3m = 240 − m, logo 4m = 240 e m = 60."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 60,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 120,
+            "feedback": "120 g é o peso da pera."
+          }
+        ]
+      },
+      {
+        "id": "equacoes-5-8",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:modelar-com-uma-incognita",
+        "prompt": "Um trem de 200 m atravessa um túnel de 1.000 m em 60 segundos, da entrada da frente à saída do fim. Qual é a velocidade do trem, em m/s?",
+        "explanation": "O trem percorre 1.000 + 200 = 1.200 m em 60 s: 20 m/s.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma equação bem montada também prova: se a igualdade só vale para um valor, esse valor é a única resposta.",
+          "Confira cada etapa. O trem percorre 1.000 + 200 = 1.200 m em 60 s: 20 m/s."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["20", "16,7", "60"],
+        "answer": "20",
+        "misconceptions": {
+          "60": "60 é o tempo, não a velocidade. O trem percorre 1.000 + 200 = 1.200 m em 60 s: 20 m/s.",
+          "16,7": "16,7 divide só o túnel pelo tempo, esquecendo o comprimento do trem. O trem percorre 1.000 + 200 = 1.200 m em 60 s: 20 m/s."
+        }
+      },
+      {
+        "id": "equacoes-5-9",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:comparacao-de-metodos",
+        "prompt": "Na missão “Equações que argumentam”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.",
+        "explanation": "Comparar dois caminhos com os mesmos dados mostra se a conclusão é firme.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A escolha vem só depois de comparar.",
+          "A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "verify",
+            "label": "Escolher uma conclusão e justificar a escolha"
+          },
+          {
+            "id": "understand",
+            "label": "Descrever duas estratégias possíveis"
+          },
+          {
+            "id": "represent",
+            "label": "Executar as duas com os mesmos dados"
+          },
+          {
+            "id": "solve",
+            "label": "Comparar etapas e resultados"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "equacoes-5-10",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:argumentacao-3",
+        "prompt": "Mostre como decidir se um sistema de duas equações tem uma solução, nenhuma ou infinitas, com um exemplo de cada caso.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: a igualdade preservada pela mesma operação nos dois lados.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Uma solução: x + y = 5 e x − y = 1 dão x = 3, y = 2. Nenhuma: x + y = 5 e x + y = 7 pedem que a mesma soma valha dois números diferentes. Infinitas: x + y = 5 e 2x + 2y = 10 são a mesma condição escrita duas vezes, então todo par que soma 5 serve."
+      }
+    ]
+  },
+  {
+    "id": "equacoes-recuperacao-1",
+    "version": 1,
+    "title": "Equações e incógnitas: novo encontro 1",
+    "skillId": "equacoes",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "equacoes-recuperacao-1-1",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:incognita-nos-dois-lados",
+        "prompt": "Um número x satisfaz 7x − 9 = 4x + 18. Qual é x?",
+        "explanation": "3x = 27, então x = 9.",
+        "hints": [
+          "Reúna as parcelas com incógnita de um lado.",
+          "Faça a mesma operação nos dois membros para preservar a igualdade.",
+          "3x = 27, então x = 9."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 9,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "equacoes-recuperacao-1-2",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:sistema-em-contexto",
+        "prompt": "Uma caixa tem 18 peças, entre triângulos e quadrados separados. Ao todo há 62 lados. Quantos quadrados há?",
+        "explanation": "Se todas fossem triângulos, seriam 54 lados; cada quadrado acrescenta 1. Há 8 quadrados.",
+        "hints": [
+          "Escreva uma igualdade para cada informação independente.",
+          "Substitua uma incógnita ou elimine-a por soma e subtração.",
+          "Se todas fossem triângulos, seriam 54 lados; cada quadrado acrescenta 1. Há 8 quadrados."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 8,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "equacoes-recuperacao-1-3",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:equacao-com-fracao",
+        "prompt": "Uma medida x satisfaz (x + 5)/4 = 8. Qual é x?",
+        "explanation": "x + 5 = 32; x = 27.",
+        "hints": [
+          "A divisão pode ser desfeita por multiplicação.",
+          "Multiplique a igualdade pelo denominador e só depois isole x.",
+          "x + 5 = 32; x = 27."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 27,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  },
+  {
+    "id": "equacoes-recuperacao-2",
+    "version": 1,
+    "title": "Equações e incógnitas: novo encontro 2",
+    "skillId": "equacoes",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "equacoes-recuperacao-2-1",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:incognita-nos-dois-lados",
+        "prompt": "Duas máquinas devolvem 5x + 8 e 2x + 35. Para qual entrada x as saídas coincidem?",
+        "explanation": "5x + 8 = 2x + 35 leva a 3x = 27.",
+        "hints": [
+          "Reúna as parcelas com incógnita de um lado.",
+          "Faça a mesma operação nos dois membros para preservar a igualdade.",
+          "5x + 8 = 2x + 35 leva a 3x = 27."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 9,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "equacoes-recuperacao-2-2",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:sistema-em-contexto",
+        "prompt": "Foram vendidos 13 ingressos, de R$ 8 ou R$ 5, arrecadando R$ 86. Quantos eram de R$ 8?",
+        "explanation": "13 ingressos de 5 dariam 65; faltam 21, equivalentes a 7 diferenças de 3.",
+        "hints": [
+          "Escreva uma igualdade para cada informação independente.",
+          "Substitua uma incógnita ou elimine-a por soma e subtração.",
+          "13 ingressos de 5 dariam 65; faltam 21, equivalentes a 7 diferenças de 3."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 7,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "equacoes-recuperacao-2-3",
+        "skillId": "equacoes",
+        "familyId": "equacoes:learn:equacao-com-fracao",
+        "prompt": "Depois de usar um terço de uma fita, sobraram 22 m. Qual era o comprimento inicial, em m?",
+        "explanation": "Dois terços de x valem 22; x = 22 × 3/2 = 33.",
+        "hints": [
+          "A divisão pode ser desfeita por multiplicação.",
+          "Multiplique a igualdade pelo denominador e só depois isole x.",
+          "Dois terços de x valem 22; x = 22 × 3/2 = 33."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 33,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  }
+]

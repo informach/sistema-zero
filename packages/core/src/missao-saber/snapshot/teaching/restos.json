@@ -1,0 +1,1367 @@
+[
+  {
+    "id": "restos-1",
+    "version": 1,
+    "title": "O que o resto conta",
+    "skillId": "restos",
+    "objective": "Interpretar quociente e resto em situações de agrupamento.",
+    "introduction": "Dividir é agrupar: o quociente diz quantos grupos completos cabem e o resto diz o que sobra. O resto é sempre menor que o divisor.",
+    "lab": "groups",
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": [],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "restos-1-1",
+        "skillId": "restos",
+        "familyId": "restos:learn:quociente-e-resto",
+        "prompt": "Uma escola vai levar 250 estudantes em ônibus de 42 lugares. Quantos ônibus são necessários para que todos viajem sentados?",
+        "explanation": "250 ÷ 42 dá quociente 5 e resto 40; os 40 que sobram precisam de mais um ônibus: 6.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Dividir é agrupar: o quociente diz quantos grupos completos cabem e o resto diz o que sobra.",
+          "Confira cada etapa. 250 ÷ 42 dá quociente 5 e resto 40; os 40 que sobram precisam de mais um ônibus: 6."
+        ],
+        "purpose": "discovery",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 5,
+            "feedback": "Considerou só os ônibus completos e deixou 40 estudantes de fora."
+          }
+        ]
+      },
+      {
+        "id": "restos-1-2",
+        "skillId": "restos",
+        "familyId": "restos:learn:quociente-e-resto",
+        "prompt": "Ao dividir 100 por 7, o quociente é 14 e o resto é 2. Isso significa que:",
+        "explanation": "Dividendo = divisor × quociente + resto, com resto menor que o divisor.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Dividir é agrupar: o quociente diz quantos grupos completos cabem e o resto diz o que sobra.",
+          "Confira cada etapa. Dividendo = divisor × quociente + resto, com resto menor que o divisor."
+        ],
+        "purpose": "discovery",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["100 = 7 × 14 + 2", "100 = 14 × 2 + 7", "100 ÷ 14 = 7 exatamente"],
+        "answer": "100 = 7 × 14 + 2",
+        "misconceptions": {
+          "100 = 14 × 2 + 7": "Trocou os papéis de divisor e resto: 14 × 2 + 7 = 35. Dividendo = divisor × quociente + resto, com resto menor que o divisor.",
+          "100 ÷ 14 = 7 exatamente": "100 ÷ 14 não é exato: sobra 2. Dividendo = divisor × quociente + resto, com resto menor que o divisor."
+        }
+      },
+      {
+        "id": "restos-1-3",
+        "skillId": "restos",
+        "familyId": "restos:learn:quociente-e-resto",
+        "prompt": "Em uma fábrica, 1.000 parafusos são embalados em caixas de 24. Quantos parafusos sobram fora das caixas completas?",
+        "explanation": "1.000 = 24 × 41 + 16; sobram 16.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Dividir é agrupar: o quociente diz quantos grupos completos cabem e o resto diz o que sobra.",
+          "Confira cada etapa. 1.000 = 24 × 41 + 16; sobram 16."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 16,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 41,
+            "feedback": "41 é o número de caixas completas, não a sobra."
+          }
+        ]
+      },
+      {
+        "id": "restos-1-4",
+        "skillId": "restos",
+        "familyId": "restos:learn:resto-menor-que-divisor",
+        "prompt": "Um número dividido por 9 deixa resto r. Qual valor de r é impossível?",
+        "explanation": "O resto vai de 0 a 8; se sobrassem 9, caberia mais um grupo de 9.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Dividir é agrupar: o quociente diz quantos grupos completos cabem e o resto diz o que sobra.",
+          "Confira cada etapa. O resto vai de 0 a 8; se sobrassem 9, caberia mais um grupo de 9."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["9", "8", "0"],
+        "answer": "9",
+        "misconceptions": {
+          "0": "Resto 0 acontece quando a divisão é exata. O resto vai de 0 a 8; se sobrassem 9, caberia mais um grupo de 9.",
+          "8": "Resto 8 é o maior possível na divisão por 9. O resto vai de 0 a 8; se sobrassem 9, caberia mais um grupo de 9."
+        }
+      },
+      {
+        "id": "restos-1-5",
+        "skillId": "restos",
+        "familyId": "restos:learn:quociente-e-resto",
+        "prompt": "Hoje é quarta-feira e queremos saber o dia da semana daqui a 30 dias. Quantos dias sobram depois de retirar as semanas completas?",
+        "explanation": "30 = 7 × 4 + 2: passam 4 semanas e sobram 2 dias, então será sexta-feira.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Dividir é agrupar: o quociente diz quantos grupos completos cabem e o resto diz o que sobra.",
+          "Confira cada etapa. 30 = 7 × 4 + 2: passam 4 semanas e sobram 2 dias, então será sexta-feira."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 2,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 4,
+            "feedback": "4 é o número de semanas completas; o dia da semana depende do resto."
+          }
+        ]
+      },
+      {
+        "id": "restos-1-6",
+        "skillId": "restos",
+        "familyId": "restos:learn:ciclos",
+        "prompt": "As luzes de uma árvore repetem o ciclo vermelho, verde, azul, amarelo. Qual é a cor da 50ª luz?",
+        "explanation": "50 = 4 × 12 + 2: a 50ª luz é a 2ª do ciclo, verde.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Dividir é agrupar: o quociente diz quantos grupos completos cabem e o resto diz o que sobra.",
+          "Confira cada etapa. 50 = 4 × 12 + 2: a 50ª luz é a 2ª do ciclo, verde."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["Verde", "Amarelo", "Vermelho"],
+        "answer": "Verde",
+        "misconceptions": {
+          "Vermelho": "Vermelho seria a 49ª, a primeira do ciclo seguinte. 50 = 4 × 12 + 2: a 50ª luz é a 2ª do ciclo, verde.",
+          "Amarelo": "Amarelo é a 4ª de cada ciclo, ou seja, as posições múltiplas de 4, como a 48ª e a 52ª. 50 = 4 × 12 + 2: a 50ª luz é a 2ª do ciclo, verde."
+        }
+      },
+      {
+        "id": "restos-1-7",
+        "skillId": "restos",
+        "familyId": "restos:learn:quociente-e-resto",
+        "prompt": "Um número dividido por 8 dá quociente 15 e resto 7. Que número é esse?",
+        "explanation": "8 × 15 + 7 = 127.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Dividir é agrupar: o quociente diz quantos grupos completos cabem e o resto diz o que sobra.",
+          "Confira cada etapa. 8 × 15 + 7 = 127."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 127,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 120,
+            "feedback": "Esqueceu de somar o resto."
+          }
+        ]
+      },
+      {
+        "id": "restos-1-8",
+        "skillId": "restos",
+        "familyId": "restos:learn:quociente-e-resto",
+        "prompt": "Distribuindo 85 balas igualmente entre 6 crianças, cada uma recebe:",
+        "explanation": "85 = 6 × 14 + 1.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Dividir é agrupar: o quociente diz quantos grupos completos cabem e o resto diz o que sobra.",
+          "Confira cada etapa. 85 = 6 × 14 + 1."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["14 balas, e sobram 6", "14 balas, e sobra 1", "15 balas, e não sobra nada"],
+        "answer": "14 balas, e sobra 1",
+        "misconceptions": {
+          "14 balas, e sobram 6": "Se sobrassem 6, daria para dar mais uma bala a cada criança. 85 = 6 × 14 + 1.",
+          "15 balas, e não sobra nada": "6 × 15 = 90, mais do que as 85 balas. 85 = 6 × 14 + 1."
+        }
+      }
+    ]
+  },
+  {
+    "id": "restos-2",
+    "version": 1,
+    "title": "Critérios que economizam contas",
+    "skillId": "restos",
+    "objective": "Aplicar critérios de divisibilidade por 2, 3, 4, 5, 6, 8, 9 e 10.",
+    "introduction": "Os critérios olham para algarismos finais ou para a soma dos algarismos. Saber por que funcionam evita decorar: 10 é múltiplo de 2 e de 5, e 9 divide 10 − 1.",
+    "lab": "groups",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["restos-1"],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "restos-2-1",
+        "skillId": "restos",
+        "familyId": "restos:learn:criterio-por-soma",
+        "prompt": "Qual número é divisível por 3?",
+        "explanation": "A soma dos algarismos de 4.512 é 12, múltiplo de 3.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Os critérios olham para algarismos finais ou para a soma dos algarismos.",
+          "Confira cada etapa. A soma dos algarismos de 4.512 é 12, múltiplo de 3."
+        ],
+        "purpose": "discovery",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["4.512", "2.023", "4.513"],
+        "answer": "4.512",
+        "misconceptions": {
+          "4.513": "4 + 5 + 1 + 3 = 13, que não é múltiplo de 3. A soma dos algarismos de 4.512 é 12, múltiplo de 3.",
+          "2.023": "2 + 0 + 2 + 3 = 7, que não é múltiplo de 3. A soma dos algarismos de 4.512 é 12, múltiplo de 3."
+        }
+      },
+      {
+        "id": "restos-2-2",
+        "skillId": "restos",
+        "familyId": "restos:learn:criterio-por-soma",
+        "prompt": "Qual é o menor algarismo que colocado no lugar de ? torna 7?4 divisível por 9?",
+        "explanation": "7 + ? + 4 precisa ser múltiplo de 9; 11 + 7 = 18.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Os critérios olham para algarismos finais ou para a soma dos algarismos.",
+          "Confira cada etapa. 7 + ? + 4 precisa ser múltiplo de 9; 11 + 7 = 18."
+        ],
+        "purpose": "discovery",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 7,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 2,
+            "feedback": "Com 2 a soma é 13, que não é múltiplo de 9."
+          }
+        ]
+      },
+      {
+        "id": "restos-2-3",
+        "skillId": "restos",
+        "familyId": "restos:learn:criterio-por-final",
+        "prompt": "Um número termina em 0. Podemos garantir que ele é divisível por:",
+        "explanation": "Terminar em 0 garante divisão por 10 e, portanto, por 2 e por 5.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Os critérios olham para algarismos finais ou para a soma dos algarismos.",
+          "Confira cada etapa. Terminar em 0 garante divisão por 10 e, portanto, por 2 e por 5."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["2, 5 e 10", "2, 4 e 8", "3, 5 e 10"],
+        "answer": "2, 5 e 10",
+        "misconceptions": {
+          "2, 4 e 8": "Divisibilidade por 4 e por 8 depende dos dois e três últimos algarismos, não só do zero final. Terminar em 0 garante divisão por 10 e, portanto, por 2 e por 5.",
+          "3, 5 e 10": "Divisibilidade por 3 depende da soma dos algarismos. Terminar em 0 garante divisão por 10 e, portanto, por 2 e por 5."
+        }
+      },
+      {
+        "id": "restos-2-4",
+        "skillId": "restos",
+        "familyId": "restos:learn:criterio-por-final",
+        "prompt": "Quantos números de 1 a 100 são divisíveis por 4?",
+        "explanation": "Os múltiplos de 4 até 100 são 4, 8, ..., 100: são 100 ÷ 4 = 25.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Os critérios olham para algarismos finais ou para a soma dos algarismos.",
+          "Confira cada etapa. Os múltiplos de 4 até 100 são 4, 8, ..., 100: são 100 ÷ 4 = 25."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 25,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 24,
+            "feedback": "Esqueceu que 100 também é múltiplo de 4."
+          }
+        ]
+      },
+      {
+        "id": "restos-2-5",
+        "skillId": "restos",
+        "familyId": "restos:learn:criterio-combinado",
+        "prompt": "Um número é divisível por 6 quando:",
+        "explanation": "6 = 2 × 3, e 2 e 3 não têm fator comum, então precisa dos dois critérios.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Os critérios olham para algarismos finais ou para a soma dos algarismos.",
+          "Confira cada etapa. 6 = 2 × 3, e 2 e 3 não têm fator comum, então precisa dos dois critérios."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": [
+          "A soma dos algarismos é múltiplo de 6",
+          "Termina em 6",
+          "É par e a soma dos algarismos é múltiplo de 3"
+        ],
+        "answer": "É par e a soma dos algarismos é múltiplo de 3",
+        "misconceptions": {
+          "Termina em 6": "16 termina em 6 e não é divisível por 6. 6 = 2 × 3, e 2 e 3 não têm fator comum, então precisa dos dois critérios.",
+          "A soma dos algarismos é múltiplo de 6": "A soma dos algarismos decide a divisão por 3 e por 9, não por 6: 33 tem soma 6 e é ímpar. 6 = 2 × 3, e 2 e 3 não têm fator comum, então precisa dos dois critérios."
+        }
+      },
+      {
+        "id": "restos-2-6",
+        "skillId": "restos",
+        "familyId": "restos:learn:criterio-por-final",
+        "prompt": "Qual é o maior número de três algarismos divisível por 8?",
+        "explanation": "1.000 = 8 × 125, então 1.000 − 8 = 992 é o maior abaixo de mil.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Os critérios olham para algarismos finais ou para a soma dos algarismos.",
+          "Confira cada etapa. 1.000 = 8 × 125, então 1.000 − 8 = 992 é o maior abaixo de mil."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 992,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 998,
+            "feedback": "998 ÷ 8 dá 124 com resto 6."
+          }
+        ]
+      },
+      {
+        "id": "restos-2-7",
+        "skillId": "restos",
+        "familyId": "restos:learn:criterio-por-soma",
+        "prompt": "O número 2.3?5 é divisível por 9 para exatamente um algarismo no lugar de ?. Qual?",
+        "explanation": "2 + 3 + ? + 5 = 10 + ?; para dar 18, ? = 8.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Os critérios olham para algarismos finais ou para a soma dos algarismos.",
+          "Confira cada etapa. 2 + 3 + ? + 5 = 10 + ?; para dar 18, ? = 8."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["8", "1", "4"],
+        "answer": "8",
+        "misconceptions": {
+          "1": "Com 1 a soma é 11. 2 + 3 + ? + 5 = 10 + ?; para dar 18, ? = 8.",
+          "4": "Com 4 a soma é 14. 2 + 3 + ? + 5 = 10 + ?; para dar 18, ? = 8."
+        }
+      },
+      {
+        "id": "restos-2-8",
+        "skillId": "restos",
+        "familyId": "restos:learn:criterio-combinado",
+        "prompt": "Um número é divisível por 4 e por 6. Ele é necessariamente divisível por:",
+        "explanation": "O menor múltiplo comum de 4 e 6 é 12; 12 é divisível por 4 e por 6 e não por 24.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Os critérios olham para algarismos finais ou para a soma dos algarismos.",
+          "Confira cada etapa. O menor múltiplo comum de 4 e 6 é 12; 12 é divisível por 4 e por 6 e não por 24."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["12", "24", "10"],
+        "answer": "12",
+        "misconceptions": {
+          "10": "12 não é divisível por 10. O menor múltiplo comum de 4 e 6 é 12; 12 é divisível por 4 e por 6 e não por 24.",
+          "24": "12 é divisível por 4 e por 6, mas não por 24. O menor múltiplo comum de 4 e 6 é 12; 12 é divisível por 4 e por 6 e não por 24."
+        }
+      }
+    ]
+  },
+  {
+    "id": "restos-3",
+    "version": 1,
+    "title": "Restos que se somam e se multiplicam",
+    "skillId": "restos",
+    "objective": "Operar com restos: soma, produto e potências módulo um divisor.",
+    "introduction": "O resto de uma soma é o resto da soma dos restos; o mesmo vale para o produto. Isso permite achar o resto de números enormes sem calculá-los.",
+    "lab": "groups",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["restos-2"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "restos-3-1",
+        "skillId": "restos",
+        "familyId": "restos:learn:resto-da-soma",
+        "prompt": "Um número deixa resto 5 na divisão por 7 e outro deixa resto 4. Qual é o resto da soma dos dois na divisão por 7?",
+        "explanation": "5 + 4 = 9, e 9 deixa resto 2 na divisão por 7.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. O resto de uma soma é o resto da soma dos restos; o mesmo vale para o produto.",
+          "Confira cada etapa. 5 + 4 = 9, e 9 deixa resto 2 na divisão por 7."
+        ],
+        "purpose": "discovery",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 2,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 9,
+            "feedback": "9 é maior que 7; ainda dá para tirar mais um grupo de 7."
+          }
+        ]
+      },
+      {
+        "id": "restos-3-2",
+        "skillId": "restos",
+        "familyId": "restos:learn:resto-do-produto",
+        "prompt": "Qual é o resto de 25 × 31 na divisão por 6?",
+        "explanation": "25 deixa resto 1 e 31 deixa resto 1; 1 × 1 = 1.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. O resto de uma soma é o resto da soma dos restos; o mesmo vale para o produto.",
+          "Confira cada etapa. 25 deixa resto 1 e 31 deixa resto 1; 1 × 1 = 1."
+        ],
+        "purpose": "discovery",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["2", "1", "0"],
+        "answer": "1",
+        "misconceptions": {
+          "0": "O produto de dois números que não são múltiplos de 6 pode ser múltiplo de 6, mas aqui 775 = 6 × 129 + 1. 25 deixa resto 1 e 31 deixa resto 1; 1 × 1 = 1.",
+          "2": "2 é o resto da soma 25 + 31 = 56 na divisão por 6, não do produto. 25 deixa resto 1 e 31 deixa resto 1; 1 × 1 = 1."
+        }
+      },
+      {
+        "id": "restos-3-3",
+        "skillId": "restos",
+        "familyId": "restos:learn:resto-de-potencia",
+        "prompt": "Qual é o resto de 2¹⁰ na divisão por 3?",
+        "explanation": "2 deixa resto 2, 2² = 4 deixa resto 1; potências pares de 2 deixam resto 1.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. O resto de uma soma é o resto da soma dos restos; o mesmo vale para o produto.",
+          "Confira cada etapa. 2 deixa resto 2, 2² = 4 deixa resto 1; potências pares de 2 deixam resto 1."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 1,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 2,
+            "feedback": "Resto 2 aparece nas potências ímpares de 2."
+          }
+        ]
+      },
+      {
+        "id": "restos-3-4",
+        "skillId": "restos",
+        "familyId": "restos:learn:algarismo-final",
+        "prompt": "Qual é o algarismo das unidades de 7²⁰²⁶?",
+        "explanation": "As unidades de 7ⁿ repetem 7, 9, 3, 1; 2026 = 4 × 506 + 2, então é o 2º do ciclo: 9.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. O resto de uma soma é o resto da soma dos restos; o mesmo vale para o produto.",
+          "Confira cada etapa. As unidades de 7ⁿ repetem 7, 9, 3, 1; 2026 = 4 × 506 + 2, então é o 2º do ciclo: 9."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["9", "7", "1"],
+        "answer": "9",
+        "misconceptions": {
+          "1": "1 aparece quando o expoente é múltiplo de 4. As unidades de 7ⁿ repetem 7, 9, 3, 1; 2026 = 4 × 506 + 2, então é o 2º do ciclo: 9.",
+          "7": "7 é o 1º do ciclo, expoentes que deixam resto 1 na divisão por 4. As unidades de 7ⁿ repetem 7, 9, 3, 1; 2026 = 4 × 506 + 2, então é o 2º do ciclo: 9."
+        }
+      },
+      {
+        "id": "restos-3-5",
+        "skillId": "restos",
+        "familyId": "restos:learn:resto-da-soma",
+        "prompt": "Qual é o resto da soma 1 + 2 + 3 + ... + 100 na divisão por 9?",
+        "explanation": "A soma é 5.050 = 9 × 561 + 1.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. O resto de uma soma é o resto da soma dos restos; o mesmo vale para o produto.",
+          "Confira cada etapa. A soma é 5.050 = 9 × 561 + 1."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 1,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 0,
+            "feedback": "5.050 não é múltiplo de 9: a soma dos algarismos é 10."
+          }
+        ]
+      },
+      {
+        "id": "restos-3-6",
+        "skillId": "restos",
+        "familyId": "restos:learn:resto-do-produto",
+        "prompt": "O produto de três números consecutivos é sempre divisível por:",
+        "explanation": "Entre três consecutivos há um múltiplo de 2 e um múltiplo de 3.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. O resto de uma soma é o resto da soma dos restos; o mesmo vale para o produto.",
+          "Confira cada etapa. Entre três consecutivos há um múltiplo de 2 e um múltiplo de 3."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["6", "9", "4"],
+        "answer": "6",
+        "misconceptions": {
+          "4": "1 × 2 × 3 = 6 não é divisível por 4. Entre três consecutivos há um múltiplo de 2 e um múltiplo de 3.",
+          "9": "1 × 2 × 3 = 6 não é divisível por 9. Entre três consecutivos há um múltiplo de 2 e um múltiplo de 3."
+        }
+      },
+      {
+        "id": "restos-3-7",
+        "skillId": "restos",
+        "familyId": "restos:learn:resto-de-potencia",
+        "prompt": "Qual é o resto de 10¹⁰⁰ na divisão por 9?",
+        "explanation": "10 deixa resto 1 na divisão por 9, então toda potência de 10 também deixa resto 1.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. O resto de uma soma é o resto da soma dos restos; o mesmo vale para o produto.",
+          "Confira cada etapa. 10 deixa resto 1 na divisão por 9, então toda potência de 10 também deixa resto 1."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 1,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 0,
+            "feedback": "10 não é múltiplo de 9, e nem suas potências."
+          }
+        ]
+      },
+      {
+        "id": "restos-3-8",
+        "skillId": "restos",
+        "familyId": "restos:learn:resto-da-soma",
+        "prompt": "Se n deixa resto 3 na divisão por 5, então 2n + 1 deixa resto:",
+        "explanation": "2 × 3 + 1 = 7, e 7 deixa resto 2 na divisão por 5.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. O resto de uma soma é o resto da soma dos restos; o mesmo vale para o produto.",
+          "Confira cada etapa. 2 × 3 + 1 = 7, e 7 deixa resto 2 na divisão por 5."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["7", "2", "1"],
+        "answer": "2",
+        "misconceptions": {
+          "1": "Esqueceu o +1 ou dobrou errado: 2 × 3 = 6 deixa resto 1, e com o +1 fica 2. 2 × 3 + 1 = 7, e 7 deixa resto 2 na divisão por 5.",
+          "7": "7 é maior que 5: ainda cabe um grupo de 5. 2 × 3 + 1 = 7, e 7 deixa resto 2 na divisão por 5."
+        }
+      },
+      {
+        "id": "restos-3-9",
+        "skillId": "restos",
+        "familyId": "restos:learn:metodo-organizado",
+        "prompt": "Organize um método para descobrir o resto de um número grande em uma divisão.",
+        "explanation": "Decompomos o número, trabalhamos com os restos das partes e reduzimos no final, conferindo que o resto ficou menor que o divisor.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Escrever o número como soma ou produto de partes mais simples → Achar o resto de cada parte na divisão pedida → Combinar os restos com a mesma operação e reduzir o resultado → Conferir que o resto final é menor que o divisor."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "represent",
+            "label": "Achar o resto de cada parte na divisão pedida"
+          },
+          {
+            "id": "solve",
+            "label": "Combinar os restos com a mesma operação e reduzir o resultado"
+          },
+          {
+            "id": "verify",
+            "label": "Conferir que o resto final é menor que o divisor"
+          },
+          {
+            "id": "understand",
+            "label": "Escrever o número como soma ou produto de partes mais simples"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "restos-3-10",
+        "skillId": "restos",
+        "familyId": "restos:learn:argumentacao-1",
+        "prompt": "Explique por que o resto de uma divisão nunca pode ser maior ou igual ao divisor, com um exemplo.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: a relação dividendo = divisor × quociente + resto.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Se sobrasse uma quantidade maior ou igual ao divisor, ainda caberia pelo menos mais um grupo do tamanho do divisor, e o quociente aumentaria. Por exemplo, dizer que 20 dividido por 6 dá 2 com resto 8 está errado: dos 8 que sobram ainda sai um grupo de 6, e a resposta certa é 3 com resto 2."
+      }
+    ]
+  },
+  {
+    "id": "restos-4",
+    "version": 1,
+    "title": "Problemas que só o resto resolve",
+    "skillId": "restos",
+    "objective": "Modelar situações com múltiplos e restos e encontrar todos os valores possíveis.",
+    "introduction": "Muitos problemas dizem 'sobra' ou 'de tantos em tantos'. Escreva o número como divisor × quociente + resto e procure o que satisfaz todas as condições.",
+    "lab": "groups",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["restos-3"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "restos-4-1",
+        "skillId": "restos",
+        "familyId": "restos:learn:condicoes-de-resto",
+        "prompt": "Um número entre 40 e 60 deixa resto 2 na divisão por 7 e resto 1 na divisão por 5. Que número é esse?",
+        "explanation": "Resto 2 por 7: 44, 51, 58; resto 1 por 5: só 51.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Muitos problemas dizem 'sobra' ou 'de tantos em tantos'.",
+          "Confira cada etapa. Resto 2 por 7: 44, 51, 58; resto 1 por 5: só 51."
+        ],
+        "purpose": "discovery",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 51,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 44,
+            "feedback": "44 deixa resto 4 na divisão por 5."
+          }
+        ]
+      },
+      {
+        "id": "restos-4-2",
+        "skillId": "restos",
+        "familyId": "restos:learn:condicoes-de-resto",
+        "prompt": "Quantos números de 1 a 60 deixam resto 3 na divisão por 8?",
+        "explanation": "São 3, 11, 19, 27, 35, 43, 51 e 59: oito números.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Muitos problemas dizem 'sobra' ou 'de tantos em tantos'.",
+          "Confira cada etapa. São 3, 11, 19, 27, 35, 43, 51 e 59: oito números."
+        ],
+        "purpose": "discovery",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["8", "6", "7"],
+        "answer": "8",
+        "misconceptions": {
+          "6": "Contou só os que ficam entre dois múltiplos de 8, esquecendo as pontas. São 3, 11, 19, 27, 35, 43, 51 e 59: oito números.",
+          "7": "Esqueceu o 3, que é 8 × 0 + 3. São 3, 11, 19, 27, 35, 43, 51 e 59: oito números."
+        }
+      },
+      {
+        "id": "restos-4-3",
+        "skillId": "restos",
+        "familyId": "restos:learn:condicoes-de-resto",
+        "prompt": "Uma coleção de figurinhas pode ser arrumada em pilhas de 4, de 6 ou de 9 sem sobrar nenhuma. Qual é o menor número possível de figurinhas?",
+        "explanation": "O menor múltiplo comum de 4, 6 e 9 é 36.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Muitos problemas dizem 'sobra' ou 'de tantos em tantos'.",
+          "Confira cada etapa. O menor múltiplo comum de 4, 6 e 9 é 36."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 36,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 216,
+            "feedback": "216 é o produto dos três; o menor múltiplo comum é bem menor."
+          }
+        ]
+      },
+      {
+        "id": "restos-4-4",
+        "skillId": "restos",
+        "familyId": "restos:learn:condicoes-de-resto",
+        "prompt": "Ana conta suas moedas de 3 em 3 e sobra 1; de 4 em 4 também sobra 1. Ela tem entre 20 e 30 moedas. Quantas?",
+        "explanation": "Número que deixa resto 1 por 3 e por 4: um a mais que um múltiplo de 12; entre 20 e 30, é 25.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Muitos problemas dizem 'sobra' ou 'de tantos em tantos'.",
+          "Confira cada etapa. Número que deixa resto 1 por 3 e por 4: um a mais que um múltiplo de 12; entre 20 e 30, é 25."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["28", "25", "21"],
+        "answer": "25",
+        "misconceptions": {
+          "21": "21 é múltiplo de 3: sobraria 0, não 1. Número que deixa resto 1 por 3 e por 4: um a mais que um múltiplo de 12; entre 20 e 30, é 25.",
+          "28": "28 é múltiplo de 4: sobraria 0. Número que deixa resto 1 por 3 e por 4: um a mais que um múltiplo de 12; entre 20 e 30, é 25."
+        }
+      },
+      {
+        "id": "restos-4-5",
+        "skillId": "restos",
+        "familyId": "restos:learn:condicoes-de-resto",
+        "prompt": "Um relógio marca 9 horas. Que horas marcará daqui a 100 horas? Responda só o número no mostrador de 12 horas.",
+        "explanation": "100 = 12 × 8 + 4; 9 + 4 = 13, e 13 no mostrador é 1 hora.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Muitos problemas dizem 'sobra' ou 'de tantos em tantos'.",
+          "Confira cada etapa. 100 = 12 × 8 + 4; 9 + 4 = 13, e 13 no mostrador é 1 hora."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 1,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 13,
+            "feedback": "O mostrador volta ao 1 depois do 12."
+          }
+        ]
+      },
+      {
+        "id": "restos-4-6",
+        "skillId": "restos",
+        "familyId": "restos:learn:condicoes-de-resto",
+        "prompt": "Em uma fila, as pessoas são numeradas de 1 em diante e recebem um brinde as de número múltiplo de 6 e as de número múltiplo de 10. Entre 1 e 60, quantas recebem brinde?",
+        "explanation": "Múltiplos de 6: 10; de 10: 6; múltiplos de 30 contados duas vezes: 2. Total 10 + 6 − 2 = 14.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Muitos problemas dizem 'sobra' ou 'de tantos em tantos'.",
+          "Confira cada etapa. Múltiplos de 6: 10; de 10: 6; múltiplos de 30 contados duas vezes: 2. Total 10 + 6 − 2 = 14."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["12", "14", "16"],
+        "answer": "14",
+        "misconceptions": {
+          "12": "12 desconta demais: só 30 e 60 são múltiplos de 6 e de 10. Múltiplos de 6: 10; de 10: 6; múltiplos de 30 contados duas vezes: 2. Total 10 + 6 − 2 = 14.",
+          "16": "16 soma sem descontar 30 e 60, que são múltiplos dos dois. Múltiplos de 6: 10; de 10: 6; múltiplos de 30 contados duas vezes: 2. Total 10 + 6 − 2 = 14."
+        }
+      },
+      {
+        "id": "restos-4-7",
+        "skillId": "restos",
+        "familyId": "restos:learn:condicoes-de-resto",
+        "prompt": "Um número de dois algarismos deixa resto 5 quando dividido por 6 e por 7 ao mesmo tempo. Qual é o maior número assim?",
+        "explanation": "Múltiplo comum de 6 e 7 mais 5: 42 + 5 = 47 ou 84 + 5 = 89.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Muitos problemas dizem 'sobra' ou 'de tantos em tantos'.",
+          "Confira cada etapa. Múltiplo comum de 6 e 7 mais 5: 42 + 5 = 47 ou 84 + 5 = 89."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 89,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 47,
+            "feedback": "47 também serve, mas o pedido é o maior de dois algarismos."
+          }
+        ]
+      },
+      {
+        "id": "restos-4-8",
+        "skillId": "restos",
+        "familyId": "restos:learn:condicoes-de-resto",
+        "prompt": "Qual é o menor número que, dividido por 5, deixa resto 4 e, dividido por 4, deixa resto 3?",
+        "explanation": "Um a menos que um múltiplo comum de 5 e 4: 20 − 1 = 19.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Muitos problemas dizem 'sobra' ou 'de tantos em tantos'.",
+          "Confira cada etapa. Um a menos que um múltiplo comum de 5 e 4: 20 − 1 = 19."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["19", "24", "9"],
+        "answer": "19",
+        "misconceptions": {
+          "9": "9 deixa resto 1 na divisão por 4. Um a menos que um múltiplo comum de 5 e 4: 20 − 1 = 19.",
+          "24": "24 é múltiplo de 4: resto 0. Um a menos que um múltiplo comum de 5 e 4: 20 − 1 = 19."
+        }
+      },
+      {
+        "id": "restos-4-9",
+        "skillId": "restos",
+        "familyId": "restos:learn:verificacao-de-solucao",
+        "prompt": "Depois de resolver uma atividade da missão “Problemas que só o resto resolve”, coloque em ordem os passos para conferir a resposta.",
+        "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A conferência termina olhando a resposta de novo.",
+          "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "solve",
+            "label": "Recalcular e testar um caso simples"
+          },
+          {
+            "id": "verify",
+            "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
+          },
+          {
+            "id": "understand",
+            "label": "Retomar a pergunta e a unidade esperada"
+          },
+          {
+            "id": "represent",
+            "label": "Refazer a relação usada na solução"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "restos-4-10",
+        "skillId": "restos",
+        "familyId": "restos:learn:argumentacao-2",
+        "prompt": "Um colega afirma que 4.752 não é divisível por 3 porque termina em 2. Explique o erro e mostre como decidir.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: a relação dividendo = divisor × quociente + resto.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "O algarismo final decide a divisibilidade por 2, 5 e 10, não por 3. Para o 3, somamos os algarismos: 4 + 7 + 5 + 2 = 18, múltiplo de 3, então 4.752 é divisível por 3 (4.752 = 3 × 1.584)."
+      }
+    ]
+  },
+  {
+    "id": "restos-5",
+    "version": 1,
+    "title": "Restos para provar",
+    "skillId": "restos",
+    "objective": "Usar paridade e restos para justificar que algo é impossível ou sempre verdadeiro.",
+    "introduction": "Um resto que nunca muda é uma prova: se um processo preserva o resto e o alvo tem outro resto, o alvo é inatingível. Escreva a condição antes de concluir.",
+    "lab": "groups",
+    "free": false,
+    "kind": "mission",
+    "stage": "challenge",
+    "prerequisites": ["restos-4"],
+    "estimatedMinutes": 18,
+    "items": [
+      {
+        "id": "restos-5-1",
+        "skillId": "restos",
+        "familyId": "restos:learn:argumento-por-resto",
+        "prompt": "É possível escrever 2.026 como soma de três números ímpares?",
+        "explanation": "Ímpar + ímpar é par, e par + ímpar é ímpar; três ímpares somam um ímpar, e 2.026 é par.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um resto que nunca muda é uma prova: se um processo preserva o resto e o alvo tem outro resto, o alvo é inatingível.",
+          "Confira cada etapa. Ímpar + ímpar é par, e par + ímpar é ímpar; três ímpares somam um ímpar, e 2.026 é par."
+        ],
+        "purpose": "discovery",
+        "domain": "obmep",
+        "type": "choice",
+        "options": [
+          "Sim, desde que os três sejam diferentes",
+          "Sim: 1.000 + 1.000 + 26",
+          "Não, porque a soma de três ímpares é ímpar"
+        ],
+        "answer": "Não, porque a soma de três ímpares é ímpar",
+        "misconceptions": {
+          "Sim: 1.000 + 1.000 + 26": "1.000 e 26 são pares. Ímpar + ímpar é par, e par + ímpar é ímpar; três ímpares somam um ímpar, e 2.026 é par.",
+          "Sim, desde que os três sejam diferentes": "Serem diferentes não muda a paridade da soma. Ímpar + ímpar é par, e par + ímpar é ímpar; três ímpares somam um ímpar, e 2.026 é par."
+        }
+      },
+      {
+        "id": "restos-5-2",
+        "skillId": "restos",
+        "familyId": "restos:learn:argumento-por-resto",
+        "prompt": "Qual é o resto de 123.456.789 na divisão por 9?",
+        "explanation": "A soma dos algarismos é 45, múltiplo de 9; então o número é múltiplo de 9.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um resto que nunca muda é uma prova: se um processo preserva o resto e o alvo tem outro resto, o alvo é inatingível.",
+          "Confira cada etapa. A soma dos algarismos é 45, múltiplo de 9; então o número é múltiplo de 9."
+        ],
+        "purpose": "discovery",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 0,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 9,
+            "feedback": "O resto nunca é igual ao divisor: múltiplo de 9 deixa resto 0."
+          }
+        ]
+      },
+      {
+        "id": "restos-5-3",
+        "skillId": "restos",
+        "familyId": "restos:learn:argumento-por-resto",
+        "prompt": "Um quadrado perfeito, dividido por 4, pode deixar resto:",
+        "explanation": "(2k)² = 4k² deixa resto 0; (2k + 1)² = 4k² + 4k + 1 deixa resto 1.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um resto que nunca muda é uma prova: se um processo preserva o resto e o alvo tem outro resto, o alvo é inatingível.",
+          "Confira cada etapa. (2k)² = 4k² deixa resto 0; (2k + 1)² = 4k² + 4k + 1 deixa resto 1."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["Só 0", "0 ou 1", "0, 1, 2 ou 3"],
+        "answer": "0 ou 1",
+        "misconceptions": {
+          "0, 1, 2 ou 3": "Nenhum quadrado deixa resto 2 ou 3 na divisão por 4. (2k)² = 4k² deixa resto 0; (2k + 1)² = 4k² + 4k + 1 deixa resto 1.",
+          "Só 0": "9 é quadrado e deixa resto 1. (2k)² = 4k² deixa resto 0; (2k + 1)² = 4k² + 4k + 1 deixa resto 1."
+        }
+      },
+      {
+        "id": "restos-5-4",
+        "skillId": "restos",
+        "familyId": "restos:learn:argumento-por-resto",
+        "prompt": "Um tabuleiro tem 25 casas, e cada movimento troca a cor de exatamente duas casas. Começando com todas brancas, qual é o menor número de casas brancas que pode restar? Responda o número.",
+        "explanation": "Cada movimento muda a paridade de duas casas ao mesmo tempo, então o número de casas pretas é sempre par; 25 casas pretas é impossível, e 24 é possível.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um resto que nunca muda é uma prova: se um processo preserva o resto e o alvo tem outro resto, o alvo é inatingível.",
+          "Confira cada etapa. Cada movimento muda a paridade de duas casas ao mesmo tempo, então o número de casas pretas é sempre par; 25 casas pretas é impossível, e 24 é possível."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 1,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 0,
+            "feedback": "Zero brancas seria 25 pretas, um número ímpar, impossível com trocas de duas em duas."
+          }
+        ]
+      },
+      {
+        "id": "restos-5-5",
+        "skillId": "restos",
+        "familyId": "restos:learn:argumento-por-resto",
+        "prompt": "A soma de 10 números inteiros consecutivos é sempre:",
+        "explanation": "Entre 10 consecutivos há 5 ímpares; a soma de 5 ímpares é ímpar e a de 5 pares é par: total ímpar.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um resto que nunca muda é uma prova: se um processo preserva o resto e o alvo tem outro resto, o alvo é inatingível.",
+          "Confira cada etapa. Entre 10 consecutivos há 5 ímpares; a soma de 5 ímpares é ímpar e a de 5 pares é par: total ímpar."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["Par", "Múltiplo de 10", "Ímpar"],
+        "answer": "Ímpar",
+        "misconceptions": {
+          "Par": "1 + 2 + ... + 10 = 55, ímpar. Entre 10 consecutivos há 5 ímpares; a soma de 5 ímpares é ímpar e a de 5 pares é par: total ímpar.",
+          "Múltiplo de 10": "55 não é múltiplo de 10. Entre 10 consecutivos há 5 ímpares; a soma de 5 ímpares é ímpar e a de 5 pares é par: total ímpar."
+        }
+      },
+      {
+        "id": "restos-5-6",
+        "skillId": "restos",
+        "familyId": "restos:learn:argumento-por-resto",
+        "prompt": "Qual é o menor número positivo que deve ser somado a 1.234 para obter um múltiplo de 7?",
+        "explanation": "1.234 = 7 × 176 + 2; faltam 7 − 2 = 5, e 1.239 = 7 × 177.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um resto que nunca muda é uma prova: se um processo preserva o resto e o alvo tem outro resto, o alvo é inatingível.",
+          "Confira cada etapa. 1.234 = 7 × 176 + 2; faltam 7 − 2 = 5, e 1.239 = 7 × 177."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 5,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 2,
+            "feedback": "2 é o resto; para completar o múltiplo seguinte, some 7 − 2."
+          }
+        ]
+      },
+      {
+        "id": "restos-5-7",
+        "skillId": "restos",
+        "familyId": "restos:learn:argumento-por-resto",
+        "prompt": "Se n é um inteiro qualquer, n² + n é sempre:",
+        "explanation": "n² + n = n(n + 1), produto de dois consecutivos: um deles é par.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um resto que nunca muda é uma prova: se um processo preserva o resto e o alvo tem outro resto, o alvo é inatingível.",
+          "Confira cada etapa. n² + n = n(n + 1), produto de dois consecutivos: um deles é par."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["Múltiplo de 4", "Par", "Ímpar"],
+        "answer": "Par",
+        "misconceptions": {
+          "Ímpar": "Com n = 1: 1 + 1 = 2, par. n² + n = n(n + 1), produto de dois consecutivos: um deles é par.",
+          "Múltiplo de 4": "Com n = 1: 2 não é múltiplo de 4. n² + n = n(n + 1), produto de dois consecutivos: um deles é par."
+        }
+      },
+      {
+        "id": "restos-5-8",
+        "skillId": "restos",
+        "familyId": "restos:learn:argumento-por-resto",
+        "prompt": "A diferença entre um número de dois algarismos e o número obtido trocando seus algarismos de lugar é sempre divisível por:",
+        "explanation": "(10a + b) − (10b + a) = 9a − 9b = 9(a − b).",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um resto que nunca muda é uma prova: se um processo preserva o resto e o alvo tem outro resto, o alvo é inatingível.",
+          "Confira cada etapa. (10a + b) − (10b + a) = 9a − 9b = 9(a − b)."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["11", "9", "10"],
+        "answer": "9",
+        "misconceptions": {
+          "10": "10 não: 21 − 12 = 9, que não é múltiplo de 10. (10a + b) − (10b + a) = 9a − 9b = 9(a − b).",
+          "11": "11 divide a soma dos dois números, 11(a + b), não a diferença. (10a + b) − (10b + a) = 9a − 9b = 9(a − b)."
+        }
+      },
+      {
+        "id": "restos-5-9",
+        "skillId": "restos",
+        "familyId": "restos:learn:comparacao-de-metodos",
+        "prompt": "Na missão “Restos para provar”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.",
+        "explanation": "Comparar dois caminhos com os mesmos dados mostra se a conclusão é firme.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A escolha vem só depois de comparar.",
+          "A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "verify",
+            "label": "Escolher uma conclusão e justificar a escolha"
+          },
+          {
+            "id": "understand",
+            "label": "Descrever duas estratégias possíveis"
+          },
+          {
+            "id": "represent",
+            "label": "Executar as duas com os mesmos dados"
+          },
+          {
+            "id": "solve",
+            "label": "Comparar etapas e resultados"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "restos-5-10",
+        "skillId": "restos",
+        "familyId": "restos:learn:argumentacao-3",
+        "prompt": "Mostre por que a soma de dois números ímpares é sempre par, sem testar exemplos, e conclua algo sobre a soma de quatro ímpares.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: a relação dividendo = divisor × quociente + resto.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Um ímpar é 2a + 1 e outro é 2b + 1. A soma é 2a + 2b + 2 = 2(a + b + 1), que é o dobro de um inteiro, portanto par. Somando dois pares desses, quatro ímpares também dão par."
+      }
+    ]
+  },
+  {
+    "id": "restos-recuperacao-1",
+    "version": 1,
+    "title": "Restos e divisibilidade: novo encontro 1",
+    "skillId": "restos",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "restos-recuperacao-1-1",
+        "skillId": "restos",
+        "familyId": "restos:learn:quociente-e-resto",
+        "prompt": "Qual é o resto da divisão de 173 por 12?",
+        "explanation": "173 = 12 × 14 + 5.",
+        "hints": [
+          "Escreva o número como divisor vezes quociente mais resto.",
+          "Confira que o resto é menor que o divisor.",
+          "173 = 12 × 14 + 5."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 5,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "restos-recuperacao-1-2",
+        "skillId": "restos",
+        "familyId": "restos:learn:resto-do-produto",
+        "prompt": "a deixa resto 4 e b deixa resto 5 ao dividir por 7. Qual é o resto de ab por 7?",
+        "explanation": "4 × 5 = 20, que deixa resto 6 por 7.",
+        "hints": [
+          "Para achar um resto, pode-se substituir cada fator por seu resto.",
+          "Multiplique os restos e reduza novamente pelo divisor.",
+          "4 × 5 = 20, que deixa resto 6 por 7."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "restos-recuperacao-1-3",
+        "skillId": "restos",
+        "familyId": "restos:learn:ciclos",
+        "prompt": "Qual é o algarismo das unidades de 7¹¹?",
+        "explanation": "As unidades repetem 7, 9, 3, 1. Onze deixa resto 3 por 4: unidade 3.",
+        "hints": [
+          "Liste alguns termos até o padrão recomeçar.",
+          "Use o resto do expoente pelo tamanho do ciclo.",
+          "As unidades repetem 7, 9, 3, 1. Onze deixa resto 3 por 4: unidade 3."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  },
+  {
+    "id": "restos-recuperacao-2",
+    "version": 1,
+    "title": "Restos e divisibilidade: novo encontro 2",
+    "skillId": "restos",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "restos-recuperacao-2-1",
+        "skillId": "restos",
+        "familyId": "restos:learn:quociente-e-resto",
+        "prompt": "Na divisão por 13, o quociente é 8 e o resto é 9. Qual é o dividendo?",
+        "explanation": "13 × 8 + 9 = 113.",
+        "hints": [
+          "Escreva o número como divisor vezes quociente mais resto.",
+          "Confira que o resto é menor que o divisor.",
+          "13 × 8 + 9 = 113."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 113,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "restos-recuperacao-2-2",
+        "skillId": "restos",
+        "familyId": "restos:learn:resto-do-produto",
+        "prompt": "Qual é o resto de 38 × 47 na divisão por 9?",
+        "explanation": "38 e 47 deixam resto 2 por 9; o produto deixa resto 4.",
+        "hints": [
+          "Para achar um resto, pode-se substituir cada fator por seu resto.",
+          "Multiplique os restos e reduza novamente pelo divisor.",
+          "38 e 47 deixam resto 2 por 9; o produto deixa resto 4."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 4,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "restos-recuperacao-2-3",
+        "skillId": "restos",
+        "familyId": "restos:learn:ciclos",
+        "prompt": "Qual é o resto de 2¹⁰ na divisão por 7?",
+        "explanation": "2, 4, 1 repetem-se; 10 deixa resto 1 por 3, então o resto é 2.",
+        "hints": [
+          "Liste alguns termos até o padrão recomeçar.",
+          "Use o resto do expoente pelo tamanho do ciclo.",
+          "2, 4, 1 repetem-se; 10 deixa resto 1 por 3, então o resto é 2."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 2,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  }
+]

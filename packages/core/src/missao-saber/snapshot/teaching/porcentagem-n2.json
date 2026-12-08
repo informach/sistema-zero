@@ -1,0 +1,1403 @@
+[
+  {
+    "id": "porcentagem-n2-1",
+    "version": 1,
+    "title": "Sobre qual valor?",
+    "skillId": "porcentagem-n2",
+    "objective": "Identificar a base de uma porcentagem e calcular percentuais acima de 100%.",
+    "introduction": "Toda porcentagem é uma fração de alguma coisa. Antes de calcular, pergunte: por cento de quê? A base muda a resposta.",
+    "lab": "bars",
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": [],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "porcentagem-n2-1-1",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:base-da-porcentagem",
+        "prompt": "Uma escola tem 480 estudantes e 35% deles usam transporte escolar. Quantos usam transporte escolar?",
+        "explanation": "35% de 480 = 0,35 × 480 = 168.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Toda porcentagem é uma fração de alguma coisa.",
+          "Confira cada etapa. 35% de 480 = 0,35 × 480 = 168."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 168,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 35,
+            "feedback": "35 é a taxa, não a quantidade; a base é 480."
+          }
+        ]
+      },
+      {
+        "id": "porcentagem-n2-1-2",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:base-da-porcentagem",
+        "prompt": "Em uma turma de 40 alunos, 10 usam óculos. Em outra, de 25 alunos, 8 usam óculos. Em qual turma a porcentagem de alunos com óculos é maior?",
+        "explanation": "10 ÷ 40 = 25% e 8 ÷ 25 = 32%.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Toda porcentagem é uma fração de alguma coisa.",
+          "Confira cada etapa. 10 ÷ 40 = 25% e 8 ÷ 25 = 32%."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Na primeira: 10 é mais que 8",
+          "As porcentagens são iguais",
+          "Na segunda: 32% contra 25%"
+        ],
+        "answer": "Na segunda: 32% contra 25%",
+        "misconceptions": {
+          "Na primeira: 10 é mais que 8": "Comparar as quantidades ignora que as turmas têm tamanhos diferentes. 10 ÷ 40 = 25% e 8 ÷ 25 = 32%.",
+          "As porcentagens são iguais": "25% e 32% são diferentes. 10 ÷ 40 = 25% e 8 ÷ 25 = 32%."
+        }
+      },
+      {
+        "id": "porcentagem-n2-1-3",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:mais-de-cem-por-cento",
+        "prompt": "Uma cidade tinha 20.000 habitantes e hoje tem 150% desse valor. Quantos habitantes tem hoje?",
+        "explanation": "150% de 20.000 = 1,5 × 20.000 = 30.000.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Toda porcentagem é uma fração de alguma coisa.",
+          "Confira cada etapa. 150% de 20.000 = 1,5 × 20.000 = 30.000."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 30000,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 10000,
+            "feedback": "10.000 é o aumento de 50%, não o total."
+          }
+        ]
+      },
+      {
+        "id": "porcentagem-n2-1-4",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:pontos-percentuais",
+        "prompt": "A taxa de aprovação de uma escola passou de 80% para 90%. Isso corresponde a:",
+        "explanation": "A diferença entre 80% e 90% é de 10 pontos percentuais; em relação à taxa anterior, o aumento é 10 ÷ 80 = 12,5%.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Toda porcentagem é uma fração de alguma coisa.",
+          "Confira cada etapa. A diferença entre 80% e 90% é de 10 pontos percentuais; em relação à taxa anterior, o aumento é 10 ÷ 80 = 12,5%."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Um aumento de 10 pontos percentuais, ou de 11,1%",
+          "Um aumento de 10 pontos percentuais, ou de 10%",
+          "Um aumento de 10 pontos percentuais, ou de 12,5%"
+        ],
+        "answer": "Um aumento de 10 pontos percentuais, ou de 12,5%",
+        "misconceptions": {
+          "Um aumento de 10 pontos percentuais, ou de 10%": "10% de 80% seriam 8 pontos; a taxa subiu 10 pontos, que são 12,5% de 80. A diferença entre 80% e 90% é de 10 pontos percentuais; em relação à taxa anterior, o aumento é 10 ÷ 80 = 12,5%.",
+          "Um aumento de 10 pontos percentuais, ou de 11,1%": "11,1% divide os 10 pontos pela taxa nova, 90; a base do aumento é a taxa anterior, 80. A diferença entre 80% e 90% é de 10 pontos percentuais; em relação à taxa anterior, o aumento é 10 ÷ 80 = 12,5%."
+        }
+      },
+      {
+        "id": "porcentagem-n2-1-5",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:base-da-porcentagem",
+        "prompt": "Um produto custa R$ 250 e o imposto embutido é 18% do preço. Quanto do preço, em reais, é imposto?",
+        "explanation": "18% de 250 = 45.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Toda porcentagem é uma fração de alguma coisa.",
+          "Confira cada etapa. 18% de 250 = 45."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 45,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 18,
+            "feedback": "18 é a taxa; o valor depende do preço de R$ 250."
+          }
+        ]
+      },
+      {
+        "id": "porcentagem-n2-1-6",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:base-da-porcentagem",
+        "prompt": "Um salário de R$ 2.000 teve aumento de 5%. Um salário de R$ 5.000 teve aumento de 3%. Qual aumento foi maior em reais?",
+        "explanation": "5% de 2.000 = 100 e 3% de 5.000 = 150.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Toda porcentagem é uma fração de alguma coisa.",
+          "Confira cada etapa. 5% de 2.000 = 100 e 3% de 5.000 = 150."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "O do salário de R$ 2.000, porque 5% é maior que 3%",
+          "O do salário de R$ 5.000: R$ 150 contra R$ 100",
+          "Os dois foram iguais"
+        ],
+        "answer": "O do salário de R$ 5.000: R$ 150 contra R$ 100",
+        "misconceptions": {
+          "O do salário de R$ 2.000, porque 5% é maior que 3%": "A taxa maior incidiu sobre uma base menor. 5% de 2.000 = 100 e 3% de 5.000 = 150.",
+          "Os dois foram iguais": "100 e 150 são diferentes. 5% de 2.000 = 100 e 3% de 5.000 = 150."
+        }
+      },
+      {
+        "id": "porcentagem-n2-1-7",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:mais-de-cem-por-cento",
+        "prompt": "O preço de um ingresso passou de R$ 40 para R$ 100. De quantos por cento foi o aumento?",
+        "explanation": "O aumento foi de 60 sobre 40: 60 ÷ 40 = 1,5 = 150%.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Toda porcentagem é uma fração de alguma coisa.",
+          "Confira cada etapa. O aumento foi de 60 sobre 40: 60 ÷ 40 = 1,5 = 150%."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 150,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 60,
+            "feedback": "60 é o aumento em reais; em porcentagem, compare com a base 40."
+          }
+        ]
+      },
+      {
+        "id": "porcentagem-n2-1-8",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:porcentagem-de-porcentagem",
+        "prompt": "Em uma escola, 60% dos estudantes praticam esporte e, desses, 25% jogam vôlei. Que porcentagem dos estudantes da escola joga vôlei?",
+        "explanation": "25% de 60% = 0,25 × 0,6 = 0,15 = 15%.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Toda porcentagem é uma fração de alguma coisa.",
+          "Confira cada etapa. 25% de 60% = 0,25 × 0,6 = 0,15 = 15%."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["85%", "15%", "25%"],
+        "answer": "15%",
+        "misconceptions": {
+          "25%": "25% é a fração dos esportistas, não de toda a escola. 25% de 60% = 0,25 × 0,6 = 0,15 = 15%.",
+          "85%": "85% soma as taxas, o que não faz sentido aqui. 25% de 60% = 0,25 × 0,6 = 0,15 = 15%."
+        }
+      }
+    ]
+  },
+  {
+    "id": "porcentagem-n2-2",
+    "version": 1,
+    "title": "Aumentos e descontos em sequência",
+    "skillId": "porcentagem-n2",
+    "objective": "Calcular o efeito de variações percentuais sucessivas.",
+    "introduction": "Duas mudanças de porcentagem não se somam: a segunda incide sobre o valor já alterado. Multiplique os fatores: um aumento de 20% é × 1,2 e um desconto de 20% é × 0,8.",
+    "lab": "bars",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["porcentagem-n2-1"],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "porcentagem-n2-2-1",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:variacoes-sucessivas",
+        "prompt": "Um produto de R$ 200 teve aumento de 10% e depois desconto de 10%. Qual é o preço final, em reais?",
+        "explanation": "200 × 1,1 = 220; 220 × 0,9 = 198.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Duas mudanças de porcentagem não se somam: a segunda incide sobre o valor já alterado.",
+          "Confira cada etapa. 200 × 1,1 = 220; 220 × 0,9 = 198."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 198,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 200,
+            "feedback": "Somou +10% e −10% como se se cancelassem; o desconto incidiu sobre 220."
+          }
+        ]
+      },
+      {
+        "id": "porcentagem-n2-2-2",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:variacoes-sucessivas",
+        "prompt": "Dois descontos sucessivos de 20% equivalem a um único desconto de:",
+        "explanation": "0,8 × 0,8 = 0,64: paga-se 64%, ou seja, desconto de 36%.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Duas mudanças de porcentagem não se somam: a segunda incide sobre o valor já alterado.",
+          "Confira cada etapa. 0,8 × 0,8 = 0,64: paga-se 64%, ou seja, desconto de 36%."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["36%", "40%", "20%"],
+        "answer": "36%",
+        "misconceptions": {
+          "40%": "40% soma os descontos, mas o segundo incide sobre o preço já reduzido. 0,8 × 0,8 = 0,64: paga-se 64%, ou seja, desconto de 36%.",
+          "20%": "20% seria um único desconto. 0,8 × 0,8 = 0,64: paga-se 64%, ou seja, desconto de 36%."
+        }
+      },
+      {
+        "id": "porcentagem-n2-2-3",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:variacoes-sucessivas",
+        "prompt": "Uma quantia de R$ 1.000 aumentou 20% e depois mais 25%. Qual é o valor final, em reais?",
+        "explanation": "1.000 × 1,2 = 1.200; 1.200 × 1,25 = 1.500.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Duas mudanças de porcentagem não se somam: a segunda incide sobre o valor já alterado.",
+          "Confira cada etapa. 1.000 × 1,2 = 1.200; 1.200 × 1,25 = 1.500."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 1500,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 1450,
+            "feedback": "Somou as taxas (45%); a segunda incide sobre 1.200."
+          }
+        ]
+      },
+      {
+        "id": "porcentagem-n2-2-4",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:variacoes-sucessivas",
+        "prompt": "Um aumento de 50% seguido de um desconto de 50% resulta em:",
+        "explanation": "1,5 × 0,5 = 0,75.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Duas mudanças de porcentagem não se somam: a segunda incide sobre o valor já alterado.",
+          "Confira cada etapa. 1,5 × 0,5 = 0,75."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "O valor inicial",
+          "Um valor 25% maior que o inicial",
+          "Um valor 25% menor que o inicial"
+        ],
+        "answer": "Um valor 25% menor que o inicial",
+        "misconceptions": {
+          "O valor inicial": "As porcentagens têm bases diferentes: o desconto incide sobre o valor aumentado. 1,5 × 0,5 = 0,75.",
+          "Um valor 25% maior que o inicial": "0,75 é menor que 1. 1,5 × 0,5 = 0,75."
+        }
+      },
+      {
+        "id": "porcentagem-n2-2-5",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:variacoes-sucessivas",
+        "prompt": "Um aluguel de R$ 800 sofreu dois reajustes anuais de 5%. Quanto ficou, em reais?",
+        "explanation": "800 × 1,05 = 840; 840 × 1,05 = 882.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Duas mudanças de porcentagem não se somam: a segunda incide sobre o valor já alterado.",
+          "Confira cada etapa. 800 × 1,05 = 840; 840 × 1,05 = 882."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 882,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 880,
+            "feedback": "Somou 10% de uma vez; o segundo reajuste incide sobre 840."
+          }
+        ]
+      },
+      {
+        "id": "porcentagem-n2-2-6",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:fator-multiplicativo",
+        "prompt": "Multiplicar um valor por 0,85 corresponde a:",
+        "explanation": "0,85 = 1 − 0,15.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Duas mudanças de porcentagem não se somam: a segunda incide sobre o valor já alterado.",
+          "Confira cada etapa. 0,85 = 1 − 0,15."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["Um desconto de 15%", "Um desconto de 85%", "Um aumento de 85%"],
+        "answer": "Um desconto de 15%",
+        "misconceptions": {
+          "Um aumento de 85%": "Aumento de 85% seria multiplicar por 1,85. 0,85 = 1 − 0,15.",
+          "Um desconto de 85%": "Desconto de 85% seria multiplicar por 0,15. 0,85 = 1 − 0,15."
+        }
+      },
+      {
+        "id": "porcentagem-n2-2-7",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:variacoes-sucessivas",
+        "prompt": "Um valor caiu 30% e depois subiu 30%. O resultado é quantos por cento menor que o inicial?",
+        "explanation": "0,7 × 1,3 = 0,91: 9% menor.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Duas mudanças de porcentagem não se somam: a segunda incide sobre o valor já alterado.",
+          "Confira cada etapa. 0,7 × 1,3 = 0,91: 9% menor."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 9,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 0,
+            "feedback": "As variações não se cancelam: a subida incide sobre o valor reduzido."
+          }
+        ]
+      },
+      {
+        "id": "porcentagem-n2-2-8",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:variacoes-sucessivas",
+        "prompt": "Uma loja anuncia 'desconto de 30% mais 10% para pagamento à vista'. O desconto total sobre o preço original é:",
+        "explanation": "0,7 × 0,9 = 0,63: desconto de 37%.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Duas mudanças de porcentagem não se somam: a segunda incide sobre o valor já alterado.",
+          "Confira cada etapa. 0,7 × 0,9 = 0,63: desconto de 37%."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["40%", "37%", "33%"],
+        "answer": "37%",
+        "misconceptions": {
+          "40%": "40% soma os descontos, mas o de 10% incide sobre o preço já com 30% de desconto. 0,7 × 0,9 = 0,63: desconto de 37%.",
+          "33%": "33% não corresponde a nenhuma combinação dos dois descontos. 0,7 × 0,9 = 0,63: desconto de 37%."
+        }
+      }
+    ]
+  },
+  {
+    "id": "porcentagem-n2-3",
+    "version": 1,
+    "title": "De trás para frente",
+    "skillId": "porcentagem-n2",
+    "objective": "Recuperar o valor original a partir do valor alterado e da taxa.",
+    "introduction": "Se o valor final é 120% do original, o original é o final dividido por 1,2. Nunca tire a porcentagem do valor final: a taxa foi aplicada sobre o original.",
+    "lab": "bars",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["porcentagem-n2-2"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "porcentagem-n2-3-1",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:valor-original",
+        "prompt": "Depois de um aumento de 25%, um produto passou a custar R$ 150. Quanto custava antes, em reais?",
+        "explanation": "150 ÷ 1,25 = 120.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Se o valor final é 120% do original, o original é o final dividido por 1,2.",
+          "Confira cada etapa. 150 ÷ 1,25 = 120."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 120,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 112.5,
+            "feedback": "Tirou 25% de 150, mas o aumento foi sobre o preço antigo."
+          }
+        ]
+      },
+      {
+        "id": "porcentagem-n2-3-2",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:valor-original",
+        "prompt": "Com 20% de desconto, uma camisa saiu por R$ 64. O preço sem desconto era:",
+        "explanation": "64 ÷ 0,8 = 80.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Se o valor final é 120% do original, o original é o final dividido por 1,2.",
+          "Confira cada etapa. 64 ÷ 0,8 = 80."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["R$ 84", "R$ 80", "R$ 76,80"],
+        "answer": "R$ 80",
+        "misconceptions": {
+          "R$ 76,80": "R$ 76,80 soma 20% de 64, mas o desconto foi sobre o preço cheio. 64 ÷ 0,8 = 80.",
+          "R$ 84": "R$ 84 soma 20 reais, e a taxa é percentual. 64 ÷ 0,8 = 80."
+        }
+      },
+      {
+        "id": "porcentagem-n2-3-3",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:valor-original",
+        "prompt": "Após perder 12% do valor, um carro vale R$ 44.000. Quanto valia antes, em reais?",
+        "explanation": "44.000 ÷ 0,88 = 50.000.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Se o valor final é 120% do original, o original é o final dividido por 1,2.",
+          "Confira cada etapa. 44.000 ÷ 0,88 = 50.000."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 50000,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 49280,
+            "feedback": "Somou 12% de 44.000; a perda foi calculada sobre o valor antigo."
+          }
+        ]
+      },
+      {
+        "id": "porcentagem-n2-3-4",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:taxa-desconhecida",
+        "prompt": "Um produto passou de R$ 80 para R$ 68. A variação percentual foi:",
+        "explanation": "68 ÷ 80 = 0,85: queda de 15%.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Se o valor final é 120% do original, o original é o final dividido por 1,2.",
+          "Confira cada etapa. 68 ÷ 80 = 0,85: queda de 15%."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["Queda de 15%", "Queda de 17,6%", "Queda de 12%"],
+        "answer": "Queda de 15%",
+        "misconceptions": {
+          "Queda de 12%": "12 é a diferença em reais, não a porcentagem. 68 ÷ 80 = 0,85: queda de 15%.",
+          "Queda de 17,6%": "17,6% compara a diferença com o valor final, e a base é o valor inicial. 68 ÷ 80 = 0,85: queda de 15%."
+        }
+      },
+      {
+        "id": "porcentagem-n2-3-5",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:valor-original",
+        "prompt": "Um salário líquido de R$ 2.700 corresponde ao bruto menos 10% de desconto. Qual é o salário bruto, em reais?",
+        "explanation": "2.700 ÷ 0,9 = 3.000.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Se o valor final é 120% do original, o original é o final dividido por 1,2.",
+          "Confira cada etapa. 2.700 ÷ 0,9 = 3.000."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 3000,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 2970,
+            "feedback": "Somou 10% de 2.700; o desconto foi sobre o bruto."
+          }
+        ]
+      },
+      {
+        "id": "porcentagem-n2-3-6",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:valor-original",
+        "prompt": "Um número aumentado em 60% resulta em 96. Esse número é:",
+        "explanation": "96 ÷ 1,6 = 60.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Se o valor final é 120% do original, o original é o final dividido por 1,2.",
+          "Confira cada etapa. 96 ÷ 1,6 = 60."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["57.6", "60", "36"],
+        "answer": "60",
+        "misconceptions": {
+          "36": "36 é 60% de 60, o valor do aumento. 96 ÷ 1,6 = 60.",
+          "57.6": "57,6 é 60% de 96: aplicou a taxa ao valor final em vez de dividir 96 por 1,6. 96 ÷ 1,6 = 60."
+        }
+      },
+      {
+        "id": "porcentagem-n2-3-7",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:valor-original",
+        "prompt": "Uma mercadoria sofreu dois aumentos de 10% e passou a custar R$ 242. Qual era o preço inicial, em reais?",
+        "explanation": "242 ÷ 1,1 ÷ 1,1 = 200.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Se o valor final é 120% do original, o original é o final dividido por 1,2.",
+          "Confira cada etapa. 242 ÷ 1,1 ÷ 1,1 = 200."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 200,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 220,
+            "feedback": "Dividiu por 1,1 uma vez só; foram dois aumentos de 10%."
+          }
+        ]
+      },
+      {
+        "id": "porcentagem-n2-3-8",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:taxa-desconhecida",
+        "prompt": "Uma população passou de 50.000 para 60.000 habitantes. Para voltar a 50.000, ela precisaria cair:",
+        "explanation": "10.000 ÷ 60.000 = 1/6, cerca de 16,7%: a base agora é 60.000.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Se o valor final é 120% do original, o original é o final dividido por 1,2.",
+          "Confira cada etapa. 10.000 ÷ 60.000 = 1/6, cerca de 16,7%: a base agora é 60.000."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["Cerca de 16,7%", "10%", "20%"],
+        "answer": "Cerca de 16,7%",
+        "misconceptions": {
+          "20%": "20% foi a subida sobre 50.000; a descida tem base 60.000. 10.000 ÷ 60.000 = 1/6, cerca de 16,7%: a base agora é 60.000.",
+          "10%": "10% de 60.000 são 6.000, e a queda precisa ser de 10.000. 10.000 ÷ 60.000 = 1/6, cerca de 16,7%: a base agora é 60.000."
+        }
+      },
+      {
+        "id": "porcentagem-n2-3-9",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:metodo-organizado",
+        "prompt": "Organize um método para calcular o efeito de duas variações percentuais seguidas.",
+        "explanation": "Cada variação vira um fator; o produto dos fatores é o efeito total, e comparar com 1 diz o sentido e o tamanho da variação.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Transformar cada variação em um fator multiplicativo → Multiplicar os fatores na ordem em que as variações acontecem → Comparar o fator final com 1 para ver se houve aumento ou redução → Converter o fator final em porcentagem e conferir com um valor de exemplo."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "represent",
+            "label": "Multiplicar os fatores na ordem em que as variações acontecem"
+          },
+          {
+            "id": "solve",
+            "label": "Comparar o fator final com 1 para ver se houve aumento ou redução"
+          },
+          {
+            "id": "verify",
+            "label": "Converter o fator final em porcentagem e conferir com um valor de exemplo"
+          },
+          {
+            "id": "understand",
+            "label": "Transformar cada variação em um fator multiplicativo"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "porcentagem-n2-3-10",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:argumentacao-1",
+        "prompt": "Explique por que um aumento de 20% seguido de um desconto de 20% não devolve o valor original, com um exemplo numérico.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: a base sobre a qual cada porcentagem é calculada.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Com R$ 100, o aumento de 20% leva a R$ 120. O desconto de 20% incide sobre 120, e 20% de 120 são 24, então o preço vai a R$ 96. As duas porcentagens têm bases diferentes: o desconto retira mais reais do que o aumento acrescentou."
+      }
+    ]
+  },
+  {
+    "id": "porcentagem-n2-4",
+    "version": 1,
+    "title": "Comparar percentuais com bases diferentes",
+    "skillId": "porcentagem-n2",
+    "objective": "Decidir entre ofertas e ler dados percentuais em tabelas e gráficos.",
+    "introduction": "Um percentual maior pode valer menos dinheiro se a base for menor. Converta tudo para a mesma unidade, reais ou pessoas, antes de comparar.",
+    "lab": "bars",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["porcentagem-n2-3"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "porcentagem-n2-4-1",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:comparar-ofertas",
+        "prompt": "Uma loja dá 25% de desconto em um tênis de R$ 200; outra dá R$ 40 de desconto no mesmo tênis. Qual oferta é melhor?",
+        "explanation": "25% de 200 = 50, mais que 40.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um percentual maior pode valer menos dinheiro se a base for menor.",
+          "Confira cada etapa. 25% de 200 = 50, mais que 40."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "A segunda: R$ 40 é um valor certo",
+          "As duas são iguais",
+          "A primeira: R$ 50 de desconto"
+        ],
+        "answer": "A primeira: R$ 50 de desconto",
+        "misconceptions": {
+          "A segunda: R$ 40 é um valor certo": "R$ 40 é menos que os R$ 50 de desconto da primeira. 25% de 200 = 50, mais que 40.",
+          "As duas são iguais": "50 e 40 são diferentes. 25% de 200 = 50, mais que 40."
+        }
+      },
+      {
+        "id": "porcentagem-n2-4-2",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:comparar-ofertas",
+        "prompt": "Um pacote de 500 g custa R$ 12,50 e um de 750 g custa R$ 18. Compare o preço por quilo dos dois. Quanto custa o quilo no pacote mais vantajoso, em reais?",
+        "explanation": "500 g: 25 reais por kg; 750 g: 18 ÷ 0,75 = 24 reais por kg. O mais barato por quilo custa 24.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um percentual maior pode valer menos dinheiro se a base for menor.",
+          "Confira cada etapa. 500 g: 25 reais por kg; 750 g: 18 ÷ 0,75 = 24 reais por kg. O mais barato por quilo custa 24."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 24,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 25,
+            "feedback": "25 é o preço por quilo do pacote de 500 g, o mais caro."
+          }
+        ]
+      },
+      {
+        "id": "porcentagem-n2-4-3",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:ler-percentual-em-tabela",
+        "prompt": "Em uma pesquisa, 40% de 300 jovens e 60% de 100 adultos preferem cinema. Quem prefere cinema em maior número?",
+        "explanation": "40% de 300 = 120 e 60% de 100 = 60.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um percentual maior pode valer menos dinheiro se a base for menor.",
+          "Confira cada etapa. 40% de 300 = 120 e 60% de 100 = 60."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Os dois grupos empatam",
+          "Os jovens: 120 contra 60",
+          "Os adultos: 60% é maior que 40%"
+        ],
+        "answer": "Os jovens: 120 contra 60",
+        "misconceptions": {
+          "Os adultos: 60% é maior que 40%": "A porcentagem maior está sobre um grupo menor. 40% de 300 = 120 e 60% de 100 = 60.",
+          "Os dois grupos empatam": "120 e 60 são diferentes. 40% de 300 = 120 e 60% de 100 = 60."
+        }
+      },
+      {
+        "id": "porcentagem-n2-4-4",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:ler-percentual-em-tabela",
+        "prompt": "Uma eleição numa cidade teve 40.000 votos. Um gráfico mostra 45% para a candidata A, 35% para o candidato B e o restante em branco ou nulo. Quantos votos em branco ou nulo houve?",
+        "explanation": "100% − 45% − 35% = 20%; 20% de 40.000 = 8.000.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um percentual maior pode valer menos dinheiro se a base for menor.",
+          "Confira cada etapa. 100% − 45% − 35% = 20%; 20% de 40.000 = 8.000."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 8000,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 20,
+            "feedback": "20 é a porcentagem; a pergunta pede a quantidade de votos."
+          }
+        ]
+      },
+      {
+        "id": "porcentagem-n2-4-5",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:comparar-ofertas",
+        "prompt": "Um plano de celular custa R$ 50 com 10 GB; outro custa R$ 80 com 20 GB. Em preço por gigabyte:",
+        "explanation": "50 ÷ 10 = 5 e 80 ÷ 20 = 4.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um percentual maior pode valer menos dinheiro se a base for menor.",
+          "Confira cada etapa. 50 ÷ 10 = 5 e 80 ÷ 20 = 4."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Os dois custam o mesmo por GB",
+          "O primeiro é mais barato, porque custa menos",
+          "O segundo é mais barato: R$ 4 contra R$ 5 por GB"
+        ],
+        "answer": "O segundo é mais barato: R$ 4 contra R$ 5 por GB",
+        "misconceptions": {
+          "O primeiro é mais barato, porque custa menos": "Custar menos no total não significa ser mais barato por unidade. 50 ÷ 10 = 5 e 80 ÷ 20 = 4.",
+          "Os dois custam o mesmo por GB": "5 e 4 são diferentes. 50 ÷ 10 = 5 e 80 ÷ 20 = 4."
+        }
+      },
+      {
+        "id": "porcentagem-n2-4-6",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:ler-percentual-em-tabela",
+        "prompt": "Em 2024, 30% dos 200 alunos de uma escola participaram de olimpíadas; em 2025, 25% de 320 alunos. Quantos alunos a mais participaram em 2025?",
+        "explanation": "2024: 60 alunos; 2025: 80 alunos; diferença 20.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um percentual maior pode valer menos dinheiro se a base for menor.",
+          "Confira cada etapa. 2024: 60 alunos; 2025: 80 alunos; diferença 20."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 20,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 5,
+            "feedback": "5 é a diferença em pontos percentuais, não em alunos."
+          }
+        ]
+      },
+      {
+        "id": "porcentagem-n2-4-7",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:comparar-ofertas",
+        "prompt": "Um investimento rendeu 8% sobre R$ 500 e outro rendeu 4% sobre R$ 1.500. Qual rendeu mais em reais?",
+        "explanation": "8% de 500 = 40 e 4% de 1.500 = 60.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um percentual maior pode valer menos dinheiro se a base for menor.",
+          "Confira cada etapa. 8% de 500 = 40 e 4% de 1.500 = 60."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Renderam o mesmo",
+          "O primeiro: 8% é o dobro de 4%",
+          "O segundo: R$ 60 contra R$ 40"
+        ],
+        "answer": "O segundo: R$ 60 contra R$ 40",
+        "misconceptions": {
+          "O primeiro: 8% é o dobro de 4%": "A taxa maior incidiu sobre um valor três vezes menor. 8% de 500 = 40 e 4% de 1.500 = 60.",
+          "Renderam o mesmo": "40 e 60 são diferentes. 8% de 500 = 40 e 4% de 1.500 = 60."
+        }
+      },
+      {
+        "id": "porcentagem-n2-4-8",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:ler-percentual-em-tabela",
+        "prompt": "Uma manchete diz: 'crimes aumentaram 100% no bairro'. Sabendo que foram de 1 para 2 casos, a leitura mais correta é:",
+        "explanation": "De 1 para 2 é mesmo 100%, mas um caso a mais em uma base de 1 diz pouco.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um percentual maior pode valer menos dinheiro se a base for menor.",
+          "Confira cada etapa. De 1 para 2 é mesmo 100%, mas um caso a mais em uma base de 1 diz pouco."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "A manchete está errada",
+          "O bairro ficou duas vezes mais perigoso que a cidade",
+          "O aumento percentual é real, mas a base pequena exagera a impressão"
+        ],
+        "answer": "O aumento percentual é real, mas a base pequena exagera a impressão",
+        "misconceptions": {
+          "O bairro ficou duas vezes mais perigoso que a cidade": "A comparação com a cidade não aparece nos dados. De 1 para 2 é mesmo 100%, mas um caso a mais em uma base de 1 diz pouco.",
+          "A manchete está errada": "A conta está certa; o problema é a interpretação sem a base. De 1 para 2 é mesmo 100%, mas um caso a mais em uma base de 1 diz pouco."
+        }
+      },
+      {
+        "id": "porcentagem-n2-4-9",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:verificacao-de-solucao",
+        "prompt": "Depois de resolver uma atividade da missão “Comparar percentuais com bases diferentes”, coloque em ordem os passos para conferir a resposta.",
+        "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A conferência termina olhando a resposta de novo.",
+          "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "solve",
+            "label": "Recalcular e testar um caso simples"
+          },
+          {
+            "id": "verify",
+            "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
+          },
+          {
+            "id": "understand",
+            "label": "Retomar a pergunta e a unidade esperada"
+          },
+          {
+            "id": "represent",
+            "label": "Refazer a relação usada na solução"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "porcentagem-n2-4-10",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:argumentacao-2",
+        "prompt": "Um colega diz que 'a taxa passou de 5% para 10%, então subiu 5%'. Explique a diferença entre pontos percentuais e variação percentual usando esse caso.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: a base sobre a qual cada porcentagem é calculada.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "De 5% para 10% a taxa subiu 5 pontos percentuais. Mas, em relação ao valor inicial, 5 sobre 5 é um aumento de 100%: a taxa dobrou. 'Subiu 5%' sugere um aumento pequeno, quando na verdade a taxa é o dobro."
+      }
+    ]
+  },
+  {
+    "id": "porcentagem-n2-5",
+    "version": 1,
+    "title": "Porcentagem para decidir",
+    "skillId": "porcentagem-n2",
+    "objective": "Analisar promoções, impostos e afirmações com porcentagem em situações reais.",
+    "introduction": "Promoções e manchetes escondem a base. Traduza cada afirmação em uma conta explícita antes de concluir.",
+    "lab": "bars",
+    "free": false,
+    "kind": "mission",
+    "stage": "challenge",
+    "prerequisites": ["porcentagem-n2-4"],
+    "estimatedMinutes": 18,
+    "items": [
+      {
+        "id": "porcentagem-n2-5-1",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:promocao",
+        "prompt": "Uma promoção 'leve 3, pague 2' equivale a um desconto de:",
+        "explanation": "Paga-se 2 de 3: economiza-se 1/3 do preço dos três produtos, cerca de 33%.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Promoções e manchetes escondem a base.",
+          "Confira cada etapa. Paga-se 2 de 3: economiza-se 1/3 do preço dos três produtos, cerca de 33%."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["Cerca de 67%", "50%", "Cerca de 33%"],
+        "answer": "Cerca de 33%",
+        "misconceptions": {
+          "50%": "50% seria 'leve 2, pague 1'. Paga-se 2 de 3: economiza-se 1/3 do preço dos três produtos, cerca de 33%.",
+          "Cerca de 67%": "Cerca de 67% é o que se paga, não o desconto. Paga-se 2 de 3: economiza-se 1/3 do preço dos três produtos, cerca de 33%."
+        }
+      },
+      {
+        "id": "porcentagem-n2-5-2",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:imposto",
+        "prompt": "O preço de um produto sem imposto é R$ 400 e o imposto é 15%. Quanto se paga ao todo, em reais?",
+        "explanation": "400 × 1,15 = 460.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Promoções e manchetes escondem a base.",
+          "Confira cada etapa. 400 × 1,15 = 460."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 460,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 60,
+            "feedback": "60 é só o imposto; a pergunta pede o total."
+          }
+        ]
+      },
+      {
+        "id": "porcentagem-n2-5-3",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:promocao",
+        "prompt": "Duas lojas vendem o mesmo produto por R$ 300. A loja A dá 10% de desconto à vista; a loja B parcela em 2 vezes de R$ 150 sem juros. Quem paga à vista na loja A economiza, em relação à B:",
+        "explanation": "10% de 300 = 30; na loja B paga-se 300.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Promoções e manchetes escondem a base.",
+          "Confira cada etapa. 10% de 300 = 30; na loja B paga-se 300."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["R$ 30", "R$ 60", "R$ 15"],
+        "answer": "R$ 30",
+        "misconceptions": {
+          "R$ 15": "R$ 15 seria 10% de uma parcela só. 10% de 300 = 30; na loja B paga-se 300.",
+          "R$ 60": "R$ 60 seria 20% de 300. 10% de 300 = 30; na loja B paga-se 300."
+        }
+      },
+      {
+        "id": "porcentagem-n2-5-4",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:imposto",
+        "prompt": "Um trabalhador recebe R$ 3.200 brutos. Do salário sai um desconto de 8% e, sobre o que sobra, outro de 7,5%. Qual é o valor líquido, em reais?",
+        "explanation": "3.200 × 0,92 = 2.944; 2.944 × 0,925 = 2.723,20.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Promoções e manchetes escondem a base.",
+          "Confira cada etapa. 3.200 × 0,92 = 2.944; 2.944 × 0,925 = 2.723,20."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 2723.2,
+          "tolerance": 0,
+          "acceptedForms": ["decimal", "fraction"]
+        },
+        "misreads": [
+          {
+            "value": 2704,
+            "feedback": "Somou as taxas (15,5%) sobre o bruto; a segunda incide sobre o restante."
+          }
+        ]
+      },
+      {
+        "id": "porcentagem-n2-5-5",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:afirmacao-critica",
+        "prompt": "Um anúncio diz que um curso 'aumenta em 40% a chance de aprovação'. Sem saber a chance inicial, o que se pode afirmar?",
+        "explanation": "Um aumento percentual depende da base: 40% a mais de 5% dá 7%, e 40% a mais de 50% dá 70%. Sem a chance inicial não há como saber o resultado.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Promoções e manchetes escondem a base.",
+          "Confira cada etapa. Um aumento percentual depende da base: 40% a mais de 5% dá 7%, e 40% a mais de 50% dá 70%. Sem a chance inicial não há como saber o resultado."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Nada sobre o valor da chance final",
+          "Que a chance final é ao menos 40%",
+          "Que a chance final é 40%"
+        ],
+        "answer": "Nada sobre o valor da chance final",
+        "misconceptions": {
+          "Que a chance final é 40%": "40% é o aumento relativo, não a chance. Um aumento percentual depende da base: 40% a mais de 5% dá 7%, e 40% a mais de 50% dá 70%. Sem a chance inicial não há como saber o resultado.",
+          "Que a chance final é ao menos 40%": "Com chance inicial de 5%, 40% a mais dá só 7%; não há garantia sem a base. Um aumento percentual depende da base: 40% a mais de 5% dá 7%, e 40% a mais de 50% dá 70%. Sem a chance inicial não há como saber o resultado."
+        }
+      },
+      {
+        "id": "porcentagem-n2-5-6",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:promocao",
+        "prompt": "Uma loja aumentou o preço de um produto em 25% e depois anunciou 'desconto de 20%'. Em relação ao preço original, a variação final foi de quantos por cento? Responda 0 se não houve variação.",
+        "explanation": "1,25 × 0,8 = 1: o preço voltou ao original; o desconto anunciado devolveu o aumento.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Promoções e manchetes escondem a base.",
+          "Confira cada etapa. 1,25 × 0,8 = 1: o preço voltou ao original; o desconto anunciado devolveu o aumento."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 0,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 5,
+            "feedback": "Somou +25% e −20%; multiplicando os fatores o resultado é 1."
+          }
+        ]
+      },
+      {
+        "id": "porcentagem-n2-5-7",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:afirmacao-critica",
+        "prompt": "Em uma cidade, 2% dos 500.000 moradores usam bicicleta; em outra, 20% dos 30.000. Qual afirmação é correta?",
+        "explanation": "2% de 500.000 = 10.000 e 20% de 30.000 = 6.000: a primeira tem mais ciclistas, mas na segunda a parte dos moradores que pedala é maior.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Promoções e manchetes escondem a base.",
+          "Confira cada etapa. 2% de 500.000 = 10.000 e 20% de 30.000 = 6.000: a primeira tem mais ciclistas, mas na segunda a parte dos moradores que pedala é maior."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "A segunda tem mais ciclistas em número e em proporção",
+          "A primeira tem mais ciclistas em número e em proporção",
+          "A primeira tem mais ciclistas em número; a segunda, em proporção"
+        ],
+        "answer": "A primeira tem mais ciclistas em número; a segunda, em proporção",
+        "misconceptions": {
+          "A segunda tem mais ciclistas em número e em proporção": "Em número, 20% de 30.000 são 6.000, menos que os 10.000 da primeira cidade. 2% de 500.000 = 10.000 e 20% de 30.000 = 6.000: a primeira tem mais ciclistas, mas na segunda a parte dos moradores que pedala é maior.",
+          "A primeira tem mais ciclistas em número e em proporção": "Em proporção, 2% é bem menos que 20%; a primeira só ganha no número de ciclistas. 2% de 500.000 = 10.000 e 20% de 30.000 = 6.000: a primeira tem mais ciclistas, mas na segunda a parte dos moradores que pedala é maior."
+        }
+      },
+      {
+        "id": "porcentagem-n2-5-8",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:promocao",
+        "prompt": "Um cartão devolve 5% do valor gasto. Quem gastou R$ 1.240 recebe de volta:",
+        "explanation": "5% de 1.240 = 62.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Promoções e manchetes escondem a base.",
+          "Confira cada etapa. 5% de 1.240 = 62."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["R$ 62", "R$ 124", "R$ 6,20"],
+        "answer": "R$ 62",
+        "misconceptions": {
+          "R$ 6,20": "R$ 6,20 seria 0,5%. 5% de 1.240 = 62.",
+          "R$ 124": "R$ 124 seria 10%. 5% de 1.240 = 62."
+        }
+      },
+      {
+        "id": "porcentagem-n2-5-9",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:comparacao-de-metodos",
+        "prompt": "Na missão “Porcentagem para decidir”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.",
+        "explanation": "Comparar dois caminhos com os mesmos dados mostra se a conclusão é firme.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A escolha vem só depois de comparar.",
+          "A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "verify",
+            "label": "Escolher uma conclusão e justificar a escolha"
+          },
+          {
+            "id": "understand",
+            "label": "Descrever duas estratégias possíveis"
+          },
+          {
+            "id": "represent",
+            "label": "Executar as duas com os mesmos dados"
+          },
+          {
+            "id": "solve",
+            "label": "Comparar etapas e resultados"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "porcentagem-n2-5-10",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:argumentacao-3",
+        "prompt": "Mostre como recuperar o preço original de um produto que custa R$ 90 depois de um desconto de 25%, e explique por que somar 25% a 90 está errado.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: a base sobre a qual cada porcentagem é calculada.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "O preço com desconto é 75% do original, então original = 90 ÷ 0,75 = 120. Conferindo: 25% de 120 são 30, e 120 − 30 = 90. Somar 25% a 90 daria 112,50, porque 25% de 90 é menos que 25% de 120: a base do desconto foi o preço cheio."
+      }
+    ]
+  },
+  {
+    "id": "porcentagem-n2-recuperacao-1",
+    "version": 1,
+    "title": "Porcentagem com base certa: novo encontro 1",
+    "skillId": "porcentagem-n2",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "porcentagem-n2-recuperacao-1-1",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:variacoes-sucessivas",
+        "prompt": "Um preço de R$ 250 sobe 12% e depois cai 20%. Qual é o preço final em reais?",
+        "explanation": "250 × 1,12 × 0,8 = 224.",
+        "hints": [
+          "Variações seguidas incidem sobre bases diferentes.",
+          "Multiplique os fatores de cada etapa, sem somar as taxas.",
+          "250 × 1,12 × 0,8 = 224."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 224,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "porcentagem-n2-recuperacao-1-2",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:valor-original",
+        "prompt": "Depois de um desconto de 15%, um curso custa R$ 238. Qual era o preço em reais?",
+        "explanation": "238 ÷ 0,85 = 280.",
+        "hints": [
+          "O preço final corresponde a uma fração do original.",
+          "Divida pelo fator que transformou o original no final.",
+          "238 ÷ 0,85 = 280."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 280,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "porcentagem-n2-recuperacao-1-3",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:pontos-percentuais",
+        "prompt": "Uma taxa passou de 12% a 18%. Quantos pontos percentuais aumentou?",
+        "explanation": "18 − 12 = 6 pontos percentuais.",
+        "hints": [
+          "Diferença em pontos percentuais e variação relativa são medidas distintas.",
+          "Pontos percentuais subtraem as taxas; a variação relativa divide pela taxa inicial.",
+          "18 − 12 = 6 pontos percentuais."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  },
+  {
+    "id": "porcentagem-n2-recuperacao-2",
+    "version": 1,
+    "title": "Porcentagem com base certa: novo encontro 2",
+    "skillId": "porcentagem-n2",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "porcentagem-n2-recuperacao-2-1",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:variacoes-sucessivas",
+        "prompt": "Uma quantidade dobra e depois diminui 30%. Ela termina com quantos por cento do valor inicial?",
+        "explanation": "2 × 0,7 = 1,4, ou 140% do início.",
+        "hints": [
+          "Variações seguidas incidem sobre bases diferentes.",
+          "Multiplique os fatores de cada etapa, sem somar as taxas.",
+          "2 × 0,7 = 1,4, ou 140% do início."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 140,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "porcentagem-n2-recuperacao-2-2",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:valor-original",
+        "prompt": "Uma bolsa aumentou 18% e passou a R$ 354. Quanto custava antes, em reais?",
+        "explanation": "354 ÷ 1,18 = 300.",
+        "hints": [
+          "O preço final corresponde a uma fração do original.",
+          "Divida pelo fator que transformou o original no final.",
+          "354 ÷ 1,18 = 300."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 300,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "porcentagem-n2-recuperacao-2-3",
+        "skillId": "porcentagem-n2",
+        "familyId": "porcentagem-n2:learn:pontos-percentuais",
+        "prompt": "Uma taxa de participação passou de 40% a 50%. Qual foi seu aumento relativo, em %?",
+        "explanation": "O aumento de 10 pontos corresponde a 10/40 = 25% da taxa inicial.",
+        "hints": [
+          "Diferença em pontos percentuais e variação relativa são medidas distintas.",
+          "Pontos percentuais subtraem as taxas; a variação relativa divide pela taxa inicial.",
+          "O aumento de 10 pontos corresponde a 10/40 = 25% da taxa inicial."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 25,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  }
+]

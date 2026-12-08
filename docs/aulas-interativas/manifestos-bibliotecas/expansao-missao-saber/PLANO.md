@@ -19,9 +19,9 @@ Implementação autorizada em 8 de dezembro de 2026. Cada lote deve ser registra
 | Lote | Entrega | Verificação necessária | Estado |
 | --- | --- | --- | --- |
 | 0 | Plano, fonte fixada e checkpoint remoto | Identidade da base e inventário | Publicado no PR #337 |
-| 1 | Escolhas, respostas numéricas, justificativas e figuras; editor e player nativos | Parsing, correção, projeção sem gabarito, legado e UI | Em andamento |
-| 2 | Missões em etapas e políticas de prática/avaliação | Conclusão no servidor, persistência, feedback e retomada | Em andamento |
-| 3 | Snapshot e conversor completo; manifestos por faixa/tema; importação incremental | 3.308 identidades, limites, separação dos bancos, exportação e reimportação | Em andamento |
+| 1 | Escolhas, respostas numéricas, justificativas e figuras; editor e player nativos | Parsing, correção, projeção sem gabarito, legado e UI | Publicado: `8e0fca9c` |
+| 2 | Missões em etapas e políticas de prática/avaliação | Conclusão no servidor, persistência, feedback e retomada | Publicado: `8e0fca9c` |
+| 3 | Snapshot e conversor completo; manifestos por faixa/tema; importação incremental | 3.308 identidades, limites, separação dos bancos, exportação e reimportação | Concluído; publicado no checkpoint do lote 3 |
 | 4 | Laboratórios básicos e apoio em casa | Estados, avaliadores, acessibilidade e edição | Pendente |
 | 5 | Diagnósticos, simulados, trilhas e acompanhamento por habilidade | Reserva dos itens, resultado postergado, novidade e evidências | Pendente |
 | 6 | Laboratórios avançados e 15 desafios de peças, incluindo espaço | Geometria, persistência, controles e conclusão | Pendente |
@@ -56,6 +56,15 @@ Cada entrada abaixo informa implementação, verificações executadas e pendên
 - Metadados editoriais e níveis do Ensino Médio sobrevivem à edição e ao manifesto sem mudar o JSON legado.
 - Verificações: testes de contratos, projeção, parsing numérico e regressões; testes DOM Admin/Kids; oito testes de integração com PostgreSQL descartável e migrations oficiais passaram.
 - Typecheck focal de Core passou. A compilação ampla puxada por Members/Admin excedeu a memória disponível (exit 137); permanece pendente no CI completo, sem qualificação global de tipos.
+
+### Lote 3: conversor completo e manifestos
+
+- Snapshot editorial reproduzível em 59 partes, fonte fixada e hashes conferidos; não entra no bundle do aluno.
+- 493 atividades: 435 unidades originais e 58 investigações; preservados os 3.308 itens e os 174 passos abertos das investigações.
+- 18 manifestos, 10 bibliotecas (cinco de prática e cinco reservadas), nas faixas Explorador a Visionário. Cada parte cabe em 50 atividades e 2 MiB e mantém a identidade da biblioteca.
+- As 116 propostas familiares estão nos guias. O índice mantém as 432 referências das 14 trilhas; sua importação nativa pertence ao lote 5.
+- Onze testes do conversor passaram com 50.624 asserções; Biome e diff sem erros. A geração e a recaptura da fonte foram conferidas byte a byte. O particionamento por bytes foi corrigido para abrir uma nova parte antes de aplicar o teto de 2 MiB. Os 58 nomes de habilidades têm projeção pública independente do acervo editorial.
+- Seleção de múltiplas partes em um fluxo no Admin está sendo acrescentada no próximo checkpoint.
 
 ## Validação e integração
 

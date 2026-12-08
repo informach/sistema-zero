@@ -1,0 +1,1370 @@
+[
+  {
+    "id": "coordenadas-1",
+    "version": 1,
+    "title": "Endereço de um ponto",
+    "skillId": "coordenadas",
+    "objective": "Localizar pontos por coordenadas e reconhecer os quadrantes.",
+    "introduction": "Um ponto tem dois números: primeiro quanto anda na horizontal (x), depois quanto sobe ou desce (y). A ordem importa: (2, 5) e (5, 2) são lugares diferentes.",
+    "lab": "grid",
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": [],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "coordenadas-1-1",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:ler-coordenadas",
+        "prompt": "Partindo da origem, andamos 3 unidades para a direita e 4 para baixo. As coordenadas do ponto de chegada são:",
+        "explanation": "Direita aumenta x; para baixo, y fica negativo: (3, −4).",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um ponto tem dois números: primeiro quanto anda na horizontal (x), depois quanto sobe ou desce (y).",
+          "Confira cada etapa. Direita aumenta x; para baixo, y fica negativo: (3, −4)."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["(3, −4)", "(−4, 3)", "(3, 4)"],
+        "answer": "(3, −4)",
+        "misconceptions": {
+          "(−4, 3)": "Trocou a ordem: x vem primeiro. Direita aumenta x; para baixo, y fica negativo: (3, −4).",
+          "(3, 4)": "Para baixo o y é negativo. Direita aumenta x; para baixo, y fica negativo: (3, −4)."
+        }
+      },
+      {
+        "id": "coordenadas-1-2",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:ler-coordenadas",
+        "prompt": "O ponto (−5, 2) está a quantas unidades do eixo y?",
+        "explanation": "A distância até o eixo y é o valor absoluto de x: 5.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um ponto tem dois números: primeiro quanto anda na horizontal (x), depois quanto sobe ou desce (y).",
+          "Confira cada etapa. A distância até o eixo y é o valor absoluto de x: 5."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 5,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 2,
+            "feedback": "2 é a distância até o eixo x."
+          }
+        ]
+      },
+      {
+        "id": "coordenadas-1-3",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:quadrantes",
+        "prompt": "Em que quadrante está o ponto (−3, −7)?",
+        "explanation": "x negativo e y negativo: terceiro quadrante.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um ponto tem dois números: primeiro quanto anda na horizontal (x), depois quanto sobe ou desce (y).",
+          "Confira cada etapa. x negativo e y negativo: terceiro quadrante."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["Segundo", "Terceiro", "Quarto"],
+        "answer": "Terceiro",
+        "misconceptions": {
+          "Segundo": "No segundo quadrante, y é positivo. x negativo e y negativo: terceiro quadrante.",
+          "Quarto": "No quarto quadrante, x é positivo. x negativo e y negativo: terceiro quadrante."
+        }
+      },
+      {
+        "id": "coordenadas-1-4",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:ler-coordenadas",
+        "prompt": "Um ponto está no eixo x, a 6 unidades à esquerda da origem. Qual é a sua coordenada y?",
+        "explanation": "Todo ponto do eixo x tem y = 0; o ponto é (−6, 0).",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um ponto tem dois números: primeiro quanto anda na horizontal (x), depois quanto sobe ou desce (y).",
+          "Confira cada etapa. Todo ponto do eixo x tem y = 0; o ponto é (−6, 0)."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 0,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": -6,
+            "feedback": "−6 é a coordenada x, não a y."
+          }
+        ]
+      },
+      {
+        "id": "coordenadas-1-5",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:quadrantes",
+        "prompt": "Um ponto tem x positivo e y negativo. Ele está:",
+        "explanation": "Direita e abaixo da origem: quarto quadrante.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um ponto tem dois números: primeiro quanto anda na horizontal (x), depois quanto sobe ou desce (y).",
+          "Confira cada etapa. Direita e abaixo da origem: quarto quadrante."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["No segundo quadrante", "No quarto quadrante", "No primeiro quadrante"],
+        "answer": "No quarto quadrante",
+        "misconceptions": {
+          "No primeiro quadrante": "No primeiro quadrante os dois são positivos. Direita e abaixo da origem: quarto quadrante.",
+          "No segundo quadrante": "No segundo quadrante, x é negativo e y positivo. Direita e abaixo da origem: quarto quadrante."
+        }
+      },
+      {
+        "id": "coordenadas-1-6",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:deslocamento",
+        "prompt": "Saindo de (2, 3) e chegando em (2, 11), quantas unidades o ponto subiu?",
+        "explanation": "O x não mudou; y foi de 3 a 11: 11 − 3 = 8.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um ponto tem dois números: primeiro quanto anda na horizontal (x), depois quanto sobe ou desce (y).",
+          "Confira cada etapa. O x não mudou; y foi de 3 a 11: 11 − 3 = 8."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 8,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 14,
+            "feedback": "Somou as coordenadas y em vez de subtrair."
+          }
+        ]
+      },
+      {
+        "id": "coordenadas-1-7",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:ler-coordenadas",
+        "prompt": "Os pontos (4, 1), (4, 5) e (4, 9) estão:",
+        "explanation": "Os três têm x = 4: alinhados na vertical.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um ponto tem dois números: primeiro quanto anda na horizontal (x), depois quanto sobe ou desce (y).",
+          "Confira cada etapa. Os três têm x = 4: alinhados na vertical."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Em uma mesma reta vertical",
+          "Em uma mesma reta horizontal",
+          "Em uma diagonal"
+        ],
+        "answer": "Em uma mesma reta vertical",
+        "misconceptions": {
+          "Em uma mesma reta horizontal": "Reta horizontal exigiria o mesmo y. Os três têm x = 4: alinhados na vertical.",
+          "Em uma diagonal": "Na diagonal, x e y mudariam juntos. Os três têm x = 4: alinhados na vertical."
+        }
+      },
+      {
+        "id": "coordenadas-1-8",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:ponto-medio",
+        "prompt": "O ponto médio do segmento que liga (2, 4) a (8, 10) é:",
+        "explanation": "Média das coordenadas: ((2 + 8) ÷ 2, (4 + 10) ÷ 2) = (5, 7).",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um ponto tem dois números: primeiro quanto anda na horizontal (x), depois quanto sobe ou desce (y).",
+          "Confira cada etapa. Média das coordenadas: ((2 + 8) ÷ 2, (4 + 10) ÷ 2) = (5, 7)."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["(10, 14)", "(6, 6)", "(5, 7)"],
+        "answer": "(5, 7)",
+        "misconceptions": {
+          "(6, 6)": "(6, 6) usa as diferenças, não as médias. Média das coordenadas: ((2 + 8) ÷ 2, (4 + 10) ÷ 2) = (5, 7).",
+          "(10, 14)": "(10, 14) soma sem dividir por 2. Média das coordenadas: ((2 + 8) ÷ 2, (4 + 10) ÷ 2) = (5, 7)."
+        }
+      }
+    ]
+  },
+  {
+    "id": "coordenadas-2",
+    "version": 1,
+    "title": "Andar pela malha",
+    "skillId": "coordenadas",
+    "objective": "Calcular deslocamentos, distâncias horizontais e verticais e caminhos na malha.",
+    "introduction": "Entre dois pontos, a diferença dos x diz quanto andar na horizontal e a diferença dos y, na vertical. Caminhos pela malha somam essas duas distâncias.",
+    "lab": "grid",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["coordenadas-1"],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "coordenadas-2-1",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:deslocamento",
+        "prompt": "Para ir de (−3, 2) a (5, 2) andando pela malha, quantas unidades são percorridas?",
+        "explanation": "Mesmo y; em x, de −3 a 5 são 8 unidades.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Entre dois pontos, a diferença dos x diz quanto andar na horizontal e a diferença dos y, na vertical.",
+          "Confira cada etapa. Mesmo y; em x, de −3 a 5 são 8 unidades."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 8,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 2,
+            "feedback": "Subtraiu 5 − 3 esquecendo o sinal do −3."
+          }
+        ]
+      },
+      {
+        "id": "coordenadas-2-2",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:deslocamento",
+        "prompt": "Um robô sai de (1, 1), anda 4 para a direita, 3 para cima e 6 para a esquerda. Onde ele para?",
+        "explanation": "x: 1 + 4 − 6 = −1; y: 1 + 3 = 4.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Entre dois pontos, a diferença dos x diz quanto andar na horizontal e a diferença dos y, na vertical.",
+          "Confira cada etapa. x: 1 + 4 − 6 = −1; y: 1 + 3 = 4."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["(11, 4)", "(−1, 4)", "(−1, −2)"],
+        "answer": "(−1, 4)",
+        "misconceptions": {
+          "(11, 4)": "(11, 4) somou os 6 em vez de subtrair (esquerda diminui x). x: 1 + 4 − 6 = −1; y: 1 + 3 = 4.",
+          "(−1, −2)": "(−1, −2) desceu 3 em vez de subir. x: 1 + 4 − 6 = −1; y: 1 + 3 = 4."
+        }
+      },
+      {
+        "id": "coordenadas-2-3",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:caminho-na-malha",
+        "prompt": "Andando só pelas linhas da malha, qual é o menor comprimento de um caminho de (0, 0) a (4, 3)?",
+        "explanation": "4 na horizontal e 3 na vertical, em qualquer ordem: 7.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Entre dois pontos, a diferença dos x diz quanto andar na horizontal e a diferença dos y, na vertical.",
+          "Confira cada etapa. 4 na horizontal e 3 na vertical, em qualquer ordem: 7."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 7,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 5,
+            "feedback": "5 é a distância em linha reta, mas o caminho segue a malha."
+          }
+        ]
+      },
+      {
+        "id": "coordenadas-2-4",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:deslocamento",
+        "prompt": "A translação que leva (2, 5) para (7, 3) leva (0, 0) para:",
+        "explanation": "O deslocamento é (+5, −2), aplicado a qualquer ponto.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Entre dois pontos, a diferença dos x diz quanto andar na horizontal e a diferença dos y, na vertical.",
+          "Confira cada etapa. O deslocamento é (+5, −2), aplicado a qualquer ponto."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["(−5, 2)", "(9, 8)", "(5, −2)"],
+        "answer": "(5, −2)",
+        "misconceptions": {
+          "(−5, 2)": "(−5, 2) é o deslocamento contrário. O deslocamento é (+5, −2), aplicado a qualquer ponto.",
+          "(9, 8)": "(9, 8) soma os dois pontos, o que não é uma translação. O deslocamento é (+5, −2), aplicado a qualquer ponto."
+        }
+      },
+      {
+        "id": "coordenadas-2-5",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:deslocamento",
+        "prompt": "Um quadrado tem vértices (1, 1), (5, 1), (5, 5) e (1, 5). Qual é o seu perímetro?",
+        "explanation": "Cada lado mede 4: 4 × 4 = 16.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Entre dois pontos, a diferença dos x diz quanto andar na horizontal e a diferença dos y, na vertical.",
+          "Confira cada etapa. Cada lado mede 4: 4 × 4 = 16."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 16,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 20,
+            "feedback": "Usou lado 5, mas de 1 a 5 são 4 unidades."
+          }
+        ]
+      },
+      {
+        "id": "coordenadas-2-6",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:caminho-na-malha",
+        "prompt": "Quantos caminhos de comprimento mínimo pela malha existem de (0, 0) a (2, 2)?",
+        "explanation": "São 4 passos, 2 para a direita e 2 para cima; escolher quais 2 são para cima: 6 caminhos.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Entre dois pontos, a diferença dos x diz quanto andar na horizontal e a diferença dos y, na vertical.",
+          "Confira cada etapa. São 4 passos, 2 para a direita e 2 para cima; escolher quais 2 são para cima: 6 caminhos."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["8", "6", "4"],
+        "answer": "6",
+        "misconceptions": {
+          "4": "4 é o comprimento do caminho, não o número de caminhos. São 4 passos, 2 para a direita e 2 para cima; escolher quais 2 são para cima: 6 caminhos.",
+          "8": "8 conta caminhos que não têm comprimento mínimo. São 4 passos, 2 para a direita e 2 para cima; escolher quais 2 são para cima: 6 caminhos."
+        }
+      },
+      {
+        "id": "coordenadas-2-7",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:deslocamento",
+        "prompt": "O ponto (a, 7) está a 10 unidades do ponto (3, 7), à direita dele. Qual é o valor de a?",
+        "explanation": "Mesmo y; a = 3 + 10 = 13.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Entre dois pontos, a diferença dos x diz quanto andar na horizontal e a diferença dos y, na vertical.",
+          "Confira cada etapa. Mesmo y; a = 3 + 10 = 13."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 13,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": -7,
+            "feedback": "−7 está a 10 unidades, mas à esquerda."
+          }
+        ]
+      },
+      {
+        "id": "coordenadas-2-8",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:deslocamento",
+        "prompt": "Um retângulo tem vértices (−2, 1), (4, 1) e (4, 4). O quarto vértice é:",
+        "explanation": "O lado oposto ao que vai de (−2, 1) a (4, 1) fica em y = 4, começando em x = −2.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Entre dois pontos, a diferença dos x diz quanto andar na horizontal e a diferença dos y, na vertical.",
+          "Confira cada etapa. O lado oposto ao que vai de (−2, 1) a (4, 1) fica em y = 4, começando em x = −2."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["(−2, 4)", "(−2, −4)", "(4, −2)"],
+        "answer": "(−2, 4)",
+        "misconceptions": {
+          "(−2, −4)": "(−2, −4) desce em vez de subir até y = 4. O lado oposto ao que vai de (−2, 1) a (4, 1) fica em y = 4, começando em x = −2.",
+          "(4, −2)": "(4, −2) repete x = 4 e não fecha o retângulo. O lado oposto ao que vai de (−2, 1) a (4, 1) fica em y = 4, começando em x = −2."
+        }
+      }
+    ]
+  },
+  {
+    "id": "coordenadas-3",
+    "version": 2,
+    "title": "Distâncias e áreas na malha",
+    "skillId": "coordenadas",
+    "objective": "Calcular distâncias entre pontos e áreas de figuras com vértices na malha.",
+    "introduction": "A distância em linha reta entre dois pontos vem de um triângulo retângulo com catetos nas diferenças de x e de y. Para áreas, recorte a figura em retângulos e triângulos ou complete um retângulo em volta dela.",
+    "lab": "grid",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["coordenadas-2"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "coordenadas-3-1",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:distancia",
+        "prompt": "Qual é a distância entre os pontos (1, 1) e (4, 5)?",
+        "explanation": "Diferenças 3 e 4: raiz de 9 + 16 = 5.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A distância em linha reta entre dois pontos vem de um triângulo retângulo com catetos nas diferenças de x e de y.",
+          "Confira cada etapa. Diferenças 3 e 4: raiz de 9 + 16 = 5."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 5,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 7,
+            "feedback": "Somou as diferenças; a distância em linha reta usa Pitágoras."
+          }
+        ]
+      },
+      {
+        "id": "coordenadas-3-2",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:area-na-malha",
+        "prompt": "Um triângulo tem vértices (0, 0), (6, 0) e (0, 4). Sua área é:",
+        "explanation": "Base 6 sobre o eixo x e altura 4: 6 × 4 ÷ 2 = 12.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A distância em linha reta entre dois pontos vem de um triângulo retângulo com catetos nas diferenças de x e de y.",
+          "Confira cada etapa. Base 6 sobre o eixo x e altura 4: 6 × 4 ÷ 2 = 12."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["10", "12", "24"],
+        "answer": "12",
+        "misconceptions": {
+          "10": "10 soma base e altura. Base 6 sobre o eixo x e altura 4: 6 × 4 ÷ 2 = 12.",
+          "24": "24 esquece de dividir por 2. Base 6 sobre o eixo x e altura 4: 6 × 4 ÷ 2 = 12."
+        }
+      },
+      {
+        "id": "coordenadas-3-3",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:distancia",
+        "prompt": "A distância entre (−2, 3) e (4, 11) é:",
+        "explanation": "Diferenças 6 e 8: raiz de 36 + 64 = 10.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A distância em linha reta entre dois pontos vem de um triângulo retângulo com catetos nas diferenças de x e de y.",
+          "Confira cada etapa. Diferenças 6 e 8: raiz de 36 + 64 = 10."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 10,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 14,
+            "feedback": "Somou as diferenças 6 e 8."
+          }
+        ]
+      },
+      {
+        "id": "coordenadas-3-4",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:area-na-malha",
+        "prompt": "O retângulo de vértices (1, 2), (7, 2), (7, 6) e (1, 6) tem área:",
+        "explanation": "Lados 6 e 4: 6 × 4 = 24.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A distância em linha reta entre dois pontos vem de um triângulo retângulo com catetos nas diferenças de x e de y.",
+          "Confira cada etapa. Lados 6 e 4: 6 × 4 = 24."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["42", "20", "24"],
+        "answer": "24",
+        "misconceptions": {
+          "20": "20 é o perímetro. Lados 6 e 4: 6 × 4 = 24.",
+          "42": "42 multiplicou as coordenadas 7 e 6 do vértice. Lados 6 e 4: 6 × 4 = 24."
+        }
+      },
+      {
+        "id": "coordenadas-3-5",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:area-na-malha",
+        "prompt": "Um triângulo tem vértices (0, 0), (4, 0) e (2, 5). Qual é a sua área?",
+        "explanation": "Base 4 sobre o eixo x e altura 5 (o y do terceiro vértice): 4 × 5 ÷ 2 = 10.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A distância em linha reta entre dois pontos vem de um triângulo retângulo com catetos nas diferenças de x e de y.",
+          "Confira cada etapa. Base 4 sobre o eixo x e altura 5 (o y do terceiro vértice): 4 × 5 ÷ 2 = 10."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 10,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 20,
+            "feedback": "Esqueceu de dividir base × altura por 2."
+          }
+        ]
+      },
+      {
+        "id": "coordenadas-3-6",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:area-na-malha",
+        "prompt": "Para calcular a área do triângulo de vértices (0, 0), (5, 1) e (2, 4), uma estratégia correta é:",
+        "explanation": "Desenhe o retângulo 5 × 4 em volta: ele tem área 20; os três triângulos retângulos de fora têm áreas 2,5, 4,5 e 4; sobra 20 − 11 = 9.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A distância em linha reta entre dois pontos vem de um triângulo retângulo com catetos nas diferenças de x e de y.",
+          "Confira cada etapa. Desenhe o retângulo 5 × 4 em volta: ele tem área 20; os três triângulos retângulos de fora têm áreas 2,5, 4,5 e 4; sobra 20 − 11 = 9."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Somar as áreas dos três triângulos em volta dele",
+          "Tirar do retângulo 5 × 4 os três triângulos em volta",
+          "Multiplicar 5 por 4 e dividir por 2"
+        ],
+        "answer": "Tirar do retângulo 5 × 4 os três triângulos em volta",
+        "misconceptions": {
+          "Multiplicar 5 por 4 e dividir por 2": "5 × 4 ÷ 2 = 10 seria a área se a base e a altura fossem 5 e 4, mas o triângulo é inclinado. Desenhe o retângulo 5 × 4 em volta: ele tem área 20; os três triângulos retângulos de fora têm áreas 2,5, 4,5 e 4; sobra 20 − 11 = 9.",
+          "Somar as áreas dos três triângulos em volta dele": "Os três triângulos ficam fora do triângulo pedido: somados dão 11, a parte do retângulo que sobra. É preciso tirá-los dos 20 do retângulo. Desenhe o retângulo 5 × 4 em volta: ele tem área 20; os três triângulos retângulos de fora têm áreas 2,5, 4,5 e 4; sobra 20 − 11 = 9."
+        }
+      },
+      {
+        "id": "coordenadas-3-7",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:distancia",
+        "prompt": "Um círculo tem centro (2, 3) e passa pelo ponto (5, 7). Qual é o seu raio?",
+        "explanation": "O raio é a distância do centro ao ponto: diferenças 3 e 4, raiz de 25 = 5.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A distância em linha reta entre dois pontos vem de um triângulo retângulo com catetos nas diferenças de x e de y.",
+          "Confira cada etapa. O raio é a distância do centro ao ponto: diferenças 3 e 4, raiz de 25 = 5."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 5,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 12,
+            "feedback": "Multiplicou as diferenças 3 e 4 em vez de usar Pitágoras."
+          }
+        ]
+      },
+      {
+        "id": "coordenadas-3-8",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:area-na-malha",
+        "prompt": "Um paralelogramo tem vértices (0, 0), (5, 0), (7, 3) e (2, 3). Sua área é:",
+        "explanation": "Base 5 (de 0 a 5 no eixo x) e altura 3 (o y do lado de cima): 5 × 3 = 15.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A distância em linha reta entre dois pontos vem de um triângulo retângulo com catetos nas diferenças de x e de y.",
+          "Confira cada etapa. Base 5 (de 0 a 5 no eixo x) e altura 3 (o y do lado de cima): 5 × 3 = 15."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["15", "21", "7,5"],
+        "answer": "15",
+        "misconceptions": {
+          "21": "21 usa 7 como base, mas a base é 5. Base 5 (de 0 a 5 no eixo x) e altura 3 (o y do lado de cima): 5 × 3 = 15.",
+          "7,5": "7,5 divide por 2 como se fosse um triângulo. Base 5 (de 0 a 5 no eixo x) e altura 3 (o y do lado de cima): 5 × 3 = 15."
+        }
+      },
+      {
+        "id": "coordenadas-3-9",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:metodo-organizado",
+        "prompt": "Organize um método para calcular a distância entre dois pontos do plano.",
+        "explanation": "Coordenadas primeiro, diferenças depois; Pitágoras dá a distância, e o esboço confirma o resultado.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Anotar as coordenadas dos dois pontos na ordem (x, y) → Calcular as diferenças em x e em y → Somar os quadrados das diferenças e extrair a raiz → Conferir se a distância é maior ou igual ao valor absoluto de cada diferença."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "represent",
+            "label": "Calcular as diferenças em x e em y"
+          },
+          {
+            "id": "solve",
+            "label": "Somar os quadrados das diferenças e extrair a raiz"
+          },
+          {
+            "id": "verify",
+            "label": "Conferir se a distância é maior ou igual ao valor absoluto de cada diferença"
+          },
+          {
+            "id": "understand",
+            "label": "Anotar as coordenadas dos dois pontos na ordem (x, y)"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "coordenadas-3-10",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:argumentacao-1",
+        "prompt": "Explique por que a reflexão de um ponto no eixo x troca o sinal de y e mantém x, usando um desenho descrito em palavras.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: a leitura das coordenadas como deslocamentos horizontal e vertical.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "O eixo x é como um espelho horizontal. Um ponto a 3 unidades acima dele tem seu reflexo a 3 unidades abaixo, na mesma posição horizontal. Por isso x não muda e y troca de sinal: (2, 3) vai para (2, −3)."
+      }
+    ]
+  },
+  {
+    "id": "coordenadas-4",
+    "version": 1,
+    "title": "Simetria e reflexão por coordenadas",
+    "skillId": "coordenadas",
+    "objective": "Refletir pontos nos eixos e na origem e reconhecer figuras simétricas.",
+    "introduction": "Refletir no eixo x troca o sinal de y; refletir no eixo y troca o sinal de x; refletir na origem troca os dois. Girar 90° em torno da origem troca as coordenadas e um sinal.",
+    "lab": "grid",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["coordenadas-3"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "coordenadas-4-1",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:reflexao",
+        "prompt": "O simétrico do ponto (3, −2) em relação ao eixo x é:",
+        "explanation": "A reflexão no eixo x mantém x e troca o sinal de y.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Refletir no eixo x troca o sinal de y; refletir no eixo y troca o sinal de x; refletir na origem troca os dois.",
+          "Confira cada etapa. A reflexão no eixo x mantém x e troca o sinal de y."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["(−3, −2)", "(−3, 2)", "(3, 2)"],
+        "answer": "(3, 2)",
+        "misconceptions": {
+          "(−3, −2)": "(−3, −2) é a reflexão no eixo y. A reflexão no eixo x mantém x e troca o sinal de y.",
+          "(−3, 2)": "(−3, 2) é a reflexão na origem. A reflexão no eixo x mantém x e troca o sinal de y."
+        }
+      },
+      {
+        "id": "coordenadas-4-2",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:reflexao",
+        "prompt": "O simétrico de (−4, 6) em relação ao eixo y tem que coordenada x?",
+        "explanation": "A reflexão no eixo y troca o sinal de x: (4, 6).",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Refletir no eixo x troca o sinal de y; refletir no eixo y troca o sinal de x; refletir na origem troca os dois.",
+          "Confira cada etapa. A reflexão no eixo y troca o sinal de x: (4, 6)."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 4,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": -6,
+            "feedback": "−6 seria trocar o sinal de y, a reflexão no eixo x."
+          }
+        ]
+      },
+      {
+        "id": "coordenadas-4-3",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:reflexao",
+        "prompt": "Refletindo o ponto (5, 1) na origem, obtemos:",
+        "explanation": "A reflexão na origem troca os dois sinais.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Refletir no eixo x troca o sinal de y; refletir no eixo y troca o sinal de x; refletir na origem troca os dois.",
+          "Confira cada etapa. A reflexão na origem troca os dois sinais."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["(−5, −1)", "(−1, −5)", "(1, 5)"],
+        "answer": "(−5, −1)",
+        "misconceptions": {
+          "(1, 5)": "(1, 5) troca as coordenadas, o que é uma reflexão na reta y = x. A reflexão na origem troca os dois sinais.",
+          "(−1, −5)": "(−1, −5) troca coordenadas e sinais ao mesmo tempo. A reflexão na origem troca os dois sinais."
+        }
+      },
+      {
+        "id": "coordenadas-4-4",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:reflexao",
+        "prompt": "Um triângulo tem vértices (1, 2), (4, 2) e (4, 6). Refletido no eixo y, a soma das coordenadas x dos novos vértices é:",
+        "explanation": "Os x viram −1, −4 e −4: soma −9.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Refletir no eixo x troca o sinal de y; refletir no eixo y troca o sinal de x; refletir na origem troca os dois.",
+          "Confira cada etapa. Os x viram −1, −4 e −4: soma −9."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": -9,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 9,
+            "feedback": "Esqueceu de trocar o sinal dos x na reflexão no eixo y."
+          }
+        ]
+      },
+      {
+        "id": "coordenadas-4-5",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:rotacao",
+        "prompt": "Girando o ponto (2, 0) em 90° no sentido anti-horário em torno da origem, ele vai para:",
+        "explanation": "Um quarto de volta anti-horário leva o eixo x positivo ao eixo y positivo.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Refletir no eixo x troca o sinal de y; refletir no eixo y troca o sinal de x; refletir na origem troca os dois.",
+          "Confira cada etapa. Um quarto de volta anti-horário leva o eixo x positivo ao eixo y positivo."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["(−2, 0)", "(0, −2)", "(0, 2)"],
+        "answer": "(0, 2)",
+        "misconceptions": {
+          "(0, −2)": "(0, −2) é o giro de 90° no sentido horário. Um quarto de volta anti-horário leva o eixo x positivo ao eixo y positivo.",
+          "(−2, 0)": "(−2, 0) é o giro de 180°. Um quarto de volta anti-horário leva o eixo x positivo ao eixo y positivo."
+        }
+      },
+      {
+        "id": "coordenadas-4-6",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:reflexao",
+        "prompt": "O ponto (a, 3) é o simétrico de (7, 3) em relação à reta vertical x = 2. Qual é o valor de a?",
+        "explanation": "7 está 5 unidades à direita de x = 2; o simétrico fica 5 à esquerda: 2 − 5 = −3.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Refletir no eixo x troca o sinal de y; refletir no eixo y troca o sinal de x; refletir na origem troca os dois.",
+          "Confira cada etapa. 7 está 5 unidades à direita de x = 2; o simétrico fica 5 à esquerda: 2 − 5 = −3."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": -3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": -7,
+            "feedback": "−7 seria a reflexão no eixo y, não na reta x = 2."
+          }
+        ]
+      },
+      {
+        "id": "coordenadas-4-7",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:reflexao",
+        "prompt": "Qual figura tem o eixo y como eixo de simetria?",
+        "explanation": "Trocando o sinal de x, (−3, 0) e (3, 0) trocam de lugar e (0, 4) fica parado: a figura coincide consigo mesma.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Refletir no eixo x troca o sinal de y; refletir no eixo y troca o sinal de x; refletir na origem troca os dois.",
+          "Confira cada etapa. Trocando o sinal de x, (−3, 0) e (3, 0) trocam de lugar e (0, 4) fica parado: a figura coincide consigo mesma."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "O triângulo de vértices (0, 0), (4, 0) e (0, 3)",
+          "O quadrado de vértices (1, 1), (5, 1), (5, 5) e (1, 5)",
+          "O triângulo de vértices (−3, 0), (3, 0) e (0, 4)"
+        ],
+        "answer": "O triângulo de vértices (−3, 0), (3, 0) e (0, 4)",
+        "misconceptions": {
+          "O triângulo de vértices (0, 0), (4, 0) e (0, 3)": "Refletindo no eixo y, (4, 0) iria para (−4, 0), que não é vértice. Trocando o sinal de x, (−3, 0) e (3, 0) trocam de lugar e (0, 4) fica parado: a figura coincide consigo mesma.",
+          "O quadrado de vértices (1, 1), (5, 1), (5, 5) e (1, 5)": "O quadrado está todo à direita do eixo y; seu reflexo fica à esquerda. Trocando o sinal de x, (−3, 0) e (3, 0) trocam de lugar e (0, 4) fica parado: a figura coincide consigo mesma."
+        }
+      },
+      {
+        "id": "coordenadas-4-8",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:rotacao",
+        "prompt": "Girando (3, 4) em 180° em torno da origem, obtemos:",
+        "explanation": "Meia-volta troca os dois sinais.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Refletir no eixo x troca o sinal de y; refletir no eixo y troca o sinal de x; refletir na origem troca os dois.",
+          "Confira cada etapa. Meia-volta troca os dois sinais."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["(4, 3)", "(−4, 3)", "(−3, −4)"],
+        "answer": "(−3, −4)",
+        "misconceptions": {
+          "(4, 3)": "(4, 3) troca as coordenadas, o que não é um giro de 180°. Meia-volta troca os dois sinais.",
+          "(−4, 3)": "(−4, 3) é o giro de 90° anti-horário. Meia-volta troca os dois sinais."
+        }
+      },
+      {
+        "id": "coordenadas-4-9",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:verificacao-de-solucao",
+        "prompt": "Depois de resolver uma atividade da missão “Simetria e reflexão por coordenadas”, coloque em ordem os passos para conferir a resposta.",
+        "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A conferência termina olhando a resposta de novo.",
+          "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "solve",
+            "label": "Recalcular e testar um caso simples"
+          },
+          {
+            "id": "verify",
+            "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
+          },
+          {
+            "id": "understand",
+            "label": "Retomar a pergunta e a unidade esperada"
+          },
+          {
+            "id": "represent",
+            "label": "Refazer a relação usada na solução"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "coordenadas-4-10",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:argumentacao-2",
+        "prompt": "Um colega diz que a distância entre (1, 1) e (4, 5) é 7 porque 3 + 4 = 7. Explique o erro e dê a distância correta.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: a leitura das coordenadas como deslocamentos horizontal e vertical.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "3 e 4 são os catetos de um triângulo retângulo cuja hipotenusa é o segmento entre os pontos. A distância é a hipotenusa, raiz de 9 + 16 = 5, e não a soma dos catetos, que seria o caminho pela malha."
+      }
+    ]
+  },
+  {
+    "id": "coordenadas-5",
+    "version": 2,
+    "title": "Coordenadas para argumentar",
+    "skillId": "coordenadas",
+    "objective": "Resolver problemas de várias etapas combinando distâncias, áreas e transformações.",
+    "introduction": "Coordenadas transformam geometria em conta: alinhamento vira diferença constante, distância vira Pitágoras e área vira recorte. Faça um esboço antes de calcular.",
+    "lab": "grid",
+    "free": false,
+    "kind": "mission",
+    "stage": "challenge",
+    "prerequisites": ["coordenadas-4"],
+    "estimatedMinutes": 18,
+    "items": [
+      {
+        "id": "coordenadas-5-1",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:alinhamento",
+        "prompt": "Os pontos (1, 2), (3, 6) e (5, 10) estão alinhados?",
+        "explanation": "De um ponto para o outro, x aumenta 2 e y aumenta 4, sempre na mesma proporção: a inclinação entre pares consecutivos é 4 ÷ 2 = 2 nos dois trechos; a reta é y = 2x.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Coordenadas transformam geometria em conta: alinhamento vira diferença constante, distância vira Pitágoras e área vira recorte.",
+          "Confira cada etapa. De um ponto para o outro, x aumenta 2 e y aumenta 4, sempre na mesma proporção: a inclinação entre pares consecutivos é 4 ÷ 2 = 2 nos dois trechos; a reta é y = 2x."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Sim, porque todos têm y maior que x",
+          "Não, porque as coordenadas são todas diferentes",
+          "Sim: x sobe 2 e y sobe 4 a cada passo"
+        ],
+        "answer": "Sim: x sobe 2 e y sobe 4 a cada passo",
+        "misconceptions": {
+          "Não, porque as coordenadas são todas diferentes": "Coordenadas diferentes não impedem alinhamento. De um ponto para o outro, x aumenta 2 e y aumenta 4, sempre na mesma proporção: a inclinação entre pares consecutivos é 4 ÷ 2 = 2 nos dois trechos; a reta é y = 2x.",
+          "Sim, porque todos têm y maior que x": "Ter y maior que x não garante estar na mesma reta. De um ponto para o outro, x aumenta 2 e y aumenta 4, sempre na mesma proporção: a inclinação entre pares consecutivos é 4 ÷ 2 = 2 nos dois trechos; a reta é y = 2x."
+        }
+      },
+      {
+        "id": "coordenadas-5-2",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:distancia",
+        "prompt": "Um triângulo tem vértices (0, 0), (6, 0) e (6, 8). Qual é o seu perímetro?",
+        "explanation": "Lados 6, 8 e a hipotenusa 10: 6 + 8 + 10 = 24.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Coordenadas transformam geometria em conta: alinhamento vira diferença constante, distância vira Pitágoras e área vira recorte.",
+          "Confira cada etapa. Lados 6, 8 e a hipotenusa 10: 6 + 8 + 10 = 24."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 24,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 14,
+            "feedback": "Somou só os catetos e esqueceu a hipotenusa."
+          }
+        ]
+      },
+      {
+        "id": "coordenadas-5-3",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:area-na-malha",
+        "prompt": "Um quadrado tem dois vértices consecutivos em (1, 1) e (4, 5). Sua área é:",
+        "explanation": "O lado é a distância entre os vértices: raiz de 9 + 16 = 5; área 25.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Coordenadas transformam geometria em conta: alinhamento vira diferença constante, distância vira Pitágoras e área vira recorte.",
+          "Confira cada etapa. O lado é a distância entre os vértices: raiz de 9 + 16 = 5; área 25."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["12", "16", "25"],
+        "answer": "25",
+        "misconceptions": {
+          "12": "12 multiplica as diferenças 3 e 4. O lado é a distância entre os vértices: raiz de 9 + 16 = 5; área 25.",
+          "16": "16 usa a diferença 4 como lado. O lado é a distância entre os vértices: raiz de 9 + 16 = 5; área 25."
+        }
+      },
+      {
+        "id": "coordenadas-5-4",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:ponto-medio",
+        "prompt": "O ponto (5, 8) é o ponto médio do segmento que começa em (2, 3). Qual é a soma das coordenadas da outra extremidade?",
+        "explanation": "A outra extremidade é (8, 13), pois 5 = (2 + x) ÷ 2 e 8 = (3 + y) ÷ 2; soma 21.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Coordenadas transformam geometria em conta: alinhamento vira diferença constante, distância vira Pitágoras e área vira recorte.",
+          "Confira cada etapa. A outra extremidade é (8, 13), pois 5 = (2 + x) ÷ 2 e 8 = (3 + y) ÷ 2; soma 21."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 21,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 13,
+            "feedback": "13 é só a coordenada y da extremidade."
+          }
+        ]
+      },
+      {
+        "id": "coordenadas-5-5",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:reflexao",
+        "prompt": "Refletindo o triângulo de vértices (1, 1), (4, 1) e (1, 5) no eixo x e depois no eixo y, o vértice (4, 1) termina em:",
+        "explanation": "Primeira reflexão: (4, −1); segunda: (−4, −1). Duas reflexões nos eixos equivalem a um giro de 180°.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Coordenadas transformam geometria em conta: alinhamento vira diferença constante, distância vira Pitágoras e área vira recorte.",
+          "Confira cada etapa. Primeira reflexão: (4, −1); segunda: (−4, −1). Duas reflexões nos eixos equivalem a um giro de 180°."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["(−4, −1)", "(4, −1)", "(−4, 1)"],
+        "answer": "(−4, −1)",
+        "misconceptions": {
+          "(4, −1)": "(4, −1) é só a primeira reflexão. Primeira reflexão: (4, −1); segunda: (−4, −1). Duas reflexões nos eixos equivalem a um giro de 180°.",
+          "(−4, 1)": "(−4, 1) seria só a reflexão no eixo y. Primeira reflexão: (4, −1); segunda: (−4, −1). Duas reflexões nos eixos equivalem a um giro de 180°."
+        }
+      },
+      {
+        "id": "coordenadas-5-6",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:area-na-malha",
+        "prompt": "Um losango tem vértices (0, 3), (4, 0), (0, −3) e (−4, 0). Qual é a sua área?",
+        "explanation": "As diagonais medem 8 (no eixo x) e 6 (no eixo y): 8 × 6 ÷ 2 = 24.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Coordenadas transformam geometria em conta: alinhamento vira diferença constante, distância vira Pitágoras e área vira recorte.",
+          "Confira cada etapa. As diagonais medem 8 (no eixo x) e 6 (no eixo y): 8 × 6 ÷ 2 = 24."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 24,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 48,
+            "feedback": "Esqueceu de dividir o produto das diagonais por 2."
+          }
+        ]
+      },
+      {
+        "id": "coordenadas-5-7",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:distancia",
+        "prompt": "Qual ponto está mais perto da origem?",
+        "explanation": "Distâncias: 5, 6 e raiz de 50 (cerca de 7,1).",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Coordenadas transformam geometria em conta: alinhamento vira diferença constante, distância vira Pitágoras e área vira recorte.",
+          "Confira cada etapa. Distâncias: 5, 6 e raiz de 50 (cerca de 7,1)."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["(0, 6)", "(5, 5)", "(3, 4)"],
+        "answer": "(3, 4)",
+        "misconceptions": {
+          "(0, 6)": "(0, 6) está a 6 unidades, mais longe que 5. Distâncias: 5, 6 e raiz de 50 (cerca de 7,1).",
+          "(5, 5)": "(5, 5) está a raiz de 50, cerca de 7,1. Distâncias: 5, 6 e raiz de 50 (cerca de 7,1)."
+        }
+      },
+      {
+        "id": "coordenadas-5-8",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:alinhamento",
+        "prompt": "Para que os pontos (0, 1), (2, 5) e (k, 9) estejam alinhados, k deve ser:",
+        "explanation": "De (0, 1) a (2, 5), x sobe 2 quando y sobe 4; para y subir mais 4, x sobe mais 2: k = 4.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Coordenadas transformam geometria em conta: alinhamento vira diferença constante, distância vira Pitágoras e área vira recorte.",
+          "Confira cada etapa. De (0, 1) a (2, 5), x sobe 2 quando y sobe 4; para y subir mais 4, x sobe mais 2: k = 4."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["6", "4", "3"],
+        "answer": "4",
+        "misconceptions": {
+          "3": "Com k = 3, o segundo trecho teria inclinação 4, diferente de 2. De (0, 1) a (2, 5), x sobe 2 quando y sobe 4; para y subir mais 4, x sobe mais 2: k = 4.",
+          "6": "Com k = 6, a inclinação do segundo trecho seria 1. De (0, 1) a (2, 5), x sobe 2 quando y sobe 4; para y subir mais 4, x sobe mais 2: k = 4."
+        }
+      },
+      {
+        "id": "coordenadas-5-9",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:comparacao-de-metodos",
+        "prompt": "Na missão “Coordenadas para argumentar”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.",
+        "explanation": "Comparar dois caminhos com os mesmos dados mostra se a conclusão é firme.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A escolha vem só depois de comparar.",
+          "A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "verify",
+            "label": "Escolher uma conclusão e justificar a escolha"
+          },
+          {
+            "id": "understand",
+            "label": "Descrever duas estratégias possíveis"
+          },
+          {
+            "id": "represent",
+            "label": "Executar as duas com os mesmos dados"
+          },
+          {
+            "id": "solve",
+            "label": "Comparar etapas e resultados"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "coordenadas-5-10",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:argumentacao-3",
+        "prompt": "Mostre como decidir se três pontos estão alinhados usando só as coordenadas, com um exemplo em que estão e um em que não estão.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: a leitura das coordenadas como deslocamentos horizontal e vertical.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Para três pontos distintos, primeiro verifico os valores de x. Se os três forem iguais, os pontos estão alinhados numa reta vertical; se só dois forem iguais, não estão. Se os três x forem diferentes, comparo as inclinações. (1, 2), (3, 6) e (5, 10): 4 ÷ 2 = 2 nos dois trechos, alinhados. (1, 2), (3, 6) e (5, 9): 4 ÷ 2 = 2 e 3 ÷ 2 = 1,5, não alinhados. Já (2, 1), (2, 3) e (2, 5) estão na vertical x = 2, sem dividir por zero."
+      }
+    ]
+  },
+  {
+    "id": "coordenadas-recuperacao-1",
+    "version": 1,
+    "title": "Plano cartesiano: novo encontro 1",
+    "skillId": "coordenadas",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "coordenadas-recuperacao-1-1",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:deslocamento",
+        "prompt": "Um ponto começa em (−3, 4) e anda 11 unidades à direita. Qual é sua nova coordenada x?",
+        "explanation": "−3 + 11 = 8; y continua 4.",
+        "hints": [
+          "Trate as coordenadas horizontal e vertical separadamente.",
+          "Direita aumenta x; esquerda diminui x.",
+          "−3 + 11 = 8; y continua 4."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 8,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "coordenadas-recuperacao-1-2",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:ponto-medio",
+        "prompt": "A e B têm coordenadas (−7, 2) e (5, 8). Qual é a coordenada x do ponto médio?",
+        "explanation": "(−7 + 5)/2 = −1.",
+        "hints": [
+          "O ponto médio fica à mesma distância das extremidades.",
+          "Calcule a média das coordenadas correspondentes.",
+          "(−7 + 5)/2 = −1."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": -1,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "coordenadas-recuperacao-1-3",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:area-na-malha",
+        "prompt": "Um retângulo tem vértices (−2, 1), (5, 1), (5, 6) e (−2, 6). Qual é sua área?",
+        "explanation": "Base 7 e altura 5 dão área 35.",
+        "hints": [
+          "Identifique base e altura na malha.",
+          "Subtraia coordenadas para obter comprimentos.",
+          "Base 7 e altura 5 dão área 35."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 35,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  },
+  {
+    "id": "coordenadas-recuperacao-2",
+    "version": 1,
+    "title": "Plano cartesiano: novo encontro 2",
+    "skillId": "coordenadas",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "coordenadas-recuperacao-2-1",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:deslocamento",
+        "prompt": "Um ponto sai de (6, −2) e anda 7 unidades para baixo. Qual é sua nova coordenada y?",
+        "explanation": "−2 − 7 = −9.",
+        "hints": [
+          "Trate as coordenadas horizontal e vertical separadamente.",
+          "Para baixo diminui y; mantenha a coordenada x.",
+          "−2 − 7 = −9."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": -9,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "coordenadas-recuperacao-2-2",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:ponto-medio",
+        "prompt": "O ponto médio entre (2, −4) e (8, y) tem coordenada vertical 3. Qual é y?",
+        "explanation": "(−4 + y)/2 = 3 leva a y = 10.",
+        "hints": [
+          "O ponto médio fica à mesma distância das extremidades.",
+          "Calcule a média das coordenadas correspondentes.",
+          "(−4 + y)/2 = 3 leva a y = 10."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 10,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "coordenadas-recuperacao-2-3",
+        "skillId": "coordenadas",
+        "familyId": "coordenadas:learn:area-na-malha",
+        "prompt": "Um triângulo tem vértices (1, 2), (9, 2) e (1, 7). Qual é sua área?",
+        "explanation": "Base 8, altura 5; área 8 × 5/2 = 20.",
+        "hints": [
+          "Identifique base e altura na malha.",
+          "Subtraia coordenadas para obter comprimentos.",
+          "Base 8, altura 5; área 8 × 5/2 = 20."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 20,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  }
+]

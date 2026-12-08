@@ -1,0 +1,1377 @@
+[
+  {
+    "id": "combinacoes-1",
+    "version": 1,
+    "title": "Multiplicar escolhas",
+    "skillId": "combinacoes",
+    "objective": "Usar o princípio multiplicativo e o aditivo com clareza sobre quando cada um vale.",
+    "introduction": "Escolhas em sequência se multiplicam; alternativas que se excluem se somam. A pergunta certa em cada etapa é: quantas opções sobram agora, dado o que já foi escolhido?",
+    "lab": "groups",
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": [],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "combinacoes-1-1",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:multiplicativo",
+        "prompt": "Quantas senhas de 4 algarismos existem, permitindo repetição?",
+        "explanation": "10 × 10 × 10 × 10 = 10.000.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Escolhas em sequência se multiplicam; alternativas que se excluem se somam.",
+          "Confira cada etapa. 10 × 10 × 10 × 10 = 10.000."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 10000,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 5040,
+            "feedback": "5.040 seria sem repetição (10 × 9 × 8 × 7)."
+          }
+        ]
+      },
+      {
+        "id": "combinacoes-1-2",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:multiplicativo",
+        "prompt": "Quantos números de 3 algarismos distintos podem ser formados com 1, 2, 3, 4 e 5?",
+        "explanation": "5 × 4 × 3 = 60.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Escolhas em sequência se multiplicam; alternativas que se excluem se somam.",
+          "Confira cada etapa. 5 × 4 × 3 = 60."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["60", "15", "125"],
+        "answer": "60",
+        "misconceptions": {
+          "15": "15 é 5 × 3, sem contar as escolhas em sequência. 5 × 4 × 3 = 60.",
+          "125": "125 permite repetição. 5 × 4 × 3 = 60."
+        }
+      },
+      {
+        "id": "combinacoes-1-3",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:multiplicativo",
+        "prompt": "Um restaurante oferece 3 entradas, 4 pratos e 2 sobremesas. Quantas refeições completas diferentes existem?",
+        "explanation": "3 × 4 × 2 = 24.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Escolhas em sequência se multiplicam; alternativas que se excluem se somam.",
+          "Confira cada etapa. 3 × 4 × 2 = 24."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 24,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 9,
+            "feedback": "Somou; cada entrada combina com cada prato e cada sobremesa."
+          }
+        ]
+      },
+      {
+        "id": "combinacoes-1-4",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:multiplicativo",
+        "prompt": "Quantos números pares de 3 algarismos distintos podem ser formados com 1, 2, 3, 4, 5?",
+        "explanation": "Último algarismo par: 2 opções; depois 4 × 3 para os outros: 2 × 12 = 24.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Escolhas em sequência se multiplicam; alternativas que se excluem se somam.",
+          "Confira cada etapa. Último algarismo par: 2 opções; depois 4 × 3 para os outros: 2 × 12 = 24."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["60", "30", "24"],
+        "answer": "24",
+        "misconceptions": {
+          "30": "30 seria metade do total, mas só 2 dos 5 algarismos são pares. Último algarismo par: 2 opções; depois 4 × 3 para os outros: 2 × 12 = 24.",
+          "60": "60 é o total sem a restrição de par. Último algarismo par: 2 opções; depois 4 × 3 para os outros: 2 × 12 = 24."
+        }
+      },
+      {
+        "id": "combinacoes-1-5",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:multiplicativo",
+        "prompt": "Quantas placas com 3 letras (26 possíveis) seguidas de 2 algarismos existem, com repetição?",
+        "explanation": "26³ × 10² = 17.576 × 100 = 1.757.600.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Escolhas em sequência se multiplicam; alternativas que se excluem se somam.",
+          "Confira cada etapa. 26³ × 10² = 17.576 × 100 = 1.757.600."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 1757600,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 175760,
+            "feedback": "175.760 usa um algarismo só."
+          }
+        ]
+      },
+      {
+        "id": "combinacoes-1-6",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:multiplicativo",
+        "prompt": "De quantas maneiras 4 pessoas podem sentar em 4 cadeiras em fila?",
+        "explanation": "4 × 3 × 2 × 1 = 24.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Escolhas em sequência se multiplicam; alternativas que se excluem se somam.",
+          "Confira cada etapa. 4 × 3 × 2 × 1 = 24."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["16", "24", "4"],
+        "answer": "24",
+        "misconceptions": {
+          "4": "4 é só a escolha da primeira cadeira. 4 × 3 × 2 × 1 = 24.",
+          "16": "16 = 4 × 4 multiplica pessoas por cadeiras em vez de contar as opções que sobram. 4 × 3 × 2 × 1 = 24."
+        }
+      },
+      {
+        "id": "combinacoes-1-7",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:multiplicativo",
+        "prompt": "Quantos números de 3 algarismos (de 100 a 999) não têm nenhum algarismo igual a 0?",
+        "explanation": "9 × 9 × 9 = 729.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Escolhas em sequência se multiplicam; alternativas que se excluem se somam.",
+          "Confira cada etapa. 9 × 9 × 9 = 729."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 729,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 900,
+            "feedback": "900 é o total de números de 3 algarismos; os com zero devem ser excluídos."
+          }
+        ]
+      },
+      {
+        "id": "combinacoes-1-8",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:multiplicativo",
+        "prompt": "Para ir da cidade A à C passando por B há 3 estradas de A a B e 2 de B a C. Quantos caminhos de ida e volta existem sem repetir estrada?",
+        "explanation": "Ida: 3 × 2 = 6; volta sem repetir: 1 × 2 = 2; total 6 × 2 = 12.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Escolhas em sequência se multiplicam; alternativas que se excluem se somam.",
+          "Confira cada etapa. Ida: 3 × 2 = 6; volta sem repetir: 1 × 2 = 2; total 6 × 2 = 12."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["6", "36", "12"],
+        "answer": "12",
+        "misconceptions": {
+          "6": "6 é só a ida. Ida: 3 × 2 = 6; volta sem repetir: 1 × 2 = 2; total 6 × 2 = 12.",
+          "36": "36 permite repetir as estradas na volta. Ida: 3 × 2 = 6; volta sem repetir: 1 × 2 = 2; total 6 × 2 = 12."
+        }
+      }
+    ]
+  },
+  {
+    "id": "combinacoes-2",
+    "version": 1,
+    "title": "Ordem importa ou não?",
+    "skillId": "combinacoes",
+    "objective": "Distinguir arranjos de combinações e calcular C(n, k).",
+    "introduction": "Quando a ordem importa, contam-se arranjos: n(n − 1)...(n − k + 1). Quando não importa, cada grupo foi contado k! vezes, então divide-se: C(n, k) = n!/(k!(n − k)!).",
+    "lab": "groups",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["combinacoes-1"],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "combinacoes-2-1",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:combinacao",
+        "prompt": "De quantas maneiras podemos escolher 3 alunos de uma turma de 10 para uma comissão?",
+        "explanation": "C(10, 3) = 10 × 9 × 8 ÷ 6 = 120.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando a ordem importa, contam-se arranjos: n(n − 1)...(n − k + 1).",
+          "Confira cada etapa. C(10, 3) = 10 × 9 × 8 ÷ 6 = 120."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 120,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 720,
+            "feedback": "720 conta a ordem; numa comissão a ordem não importa."
+          }
+        ]
+      },
+      {
+        "id": "combinacoes-2-2",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:combinacao",
+        "prompt": "Numa corrida com 8 competidores, de quantas maneiras podem ser distribuídos ouro, prata e bronze?",
+        "explanation": "8 × 7 × 6 = 336; a ordem importa.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando a ordem importa, contam-se arranjos: n(n − 1)...(n − k + 1).",
+          "Confira cada etapa. 8 × 7 × 6 = 336; a ordem importa."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["24", "56", "336"],
+        "answer": "336",
+        "misconceptions": {
+          "24": "24 = 8 × 3 multiplica competidores por medalhas. 8 × 7 × 6 = 336; a ordem importa.",
+          "56": "56 é C(8, 3), que ignora a ordem das medalhas. 8 × 7 × 6 = 336; a ordem importa."
+        }
+      },
+      {
+        "id": "combinacoes-2-3",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:combinacao",
+        "prompt": "Quantas diagonais tem um polígono convexo de 12 lados?",
+        "explanation": "C(12, 2) − 12 = 66 − 12 = 54.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando a ordem importa, contam-se arranjos: n(n − 1)...(n − k + 1).",
+          "Confira cada etapa. C(12, 2) − 12 = 66 − 12 = 54."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 54,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 66,
+            "feedback": "66 inclui os 12 lados."
+          }
+        ]
+      },
+      {
+        "id": "combinacoes-2-4",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:combinacao",
+        "prompt": "C(7, 2) e C(7, 5) são:",
+        "explanation": "Escolher 2 para entrar é o mesmo que escolher 5 para ficar de fora.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando a ordem importa, contam-se arranjos: n(n − 1)...(n − k + 1).",
+          "Confira cada etapa. Escolher 2 para entrar é o mesmo que escolher 5 para ficar de fora."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Diferentes: 21 e 42", "Iguais, ambos 21", "Diferentes: 42 e 21"],
+        "answer": "Iguais, ambos 21",
+        "misconceptions": {
+          "Diferentes: 21 e 42": "C(7, 5) = C(7, 2) = 21. Escolher 2 para entrar é o mesmo que escolher 5 para ficar de fora.",
+          "Diferentes: 42 e 21": "C(7, 2) = 21, não 42. Escolher 2 para entrar é o mesmo que escolher 5 para ficar de fora."
+        }
+      },
+      {
+        "id": "combinacoes-2-5",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:combinacao",
+        "prompt": "Quantos apertos de mão acontecem numa reunião de 15 pessoas se cada par se cumprimenta uma vez?",
+        "explanation": "C(15, 2) = 15 × 14 ÷ 2 = 105.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando a ordem importa, contam-se arranjos: n(n − 1)...(n − k + 1).",
+          "Confira cada etapa. C(15, 2) = 15 × 14 ÷ 2 = 105."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 105,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 210,
+            "feedback": "210 conta cada aperto duas vezes."
+          }
+        ]
+      },
+      {
+        "id": "combinacoes-2-6",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:combinacao",
+        "prompt": "Uma pizza pode ter até 3 sabores escolhidos entre 6, sem repetir, e pelo menos 1. Quantas pizzas diferentes existem?",
+        "explanation": "C(6, 1) + C(6, 2) + C(6, 3) = 6 + 15 + 20 = 41.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando a ordem importa, contam-se arranjos: n(n − 1)...(n − k + 1).",
+          "Confira cada etapa. C(6, 1) + C(6, 2) + C(6, 3) = 6 + 15 + 20 = 41."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["41", "20", "56"],
+        "answer": "41",
+        "misconceptions": {
+          "20": "20 é só com exatamente 3 sabores. C(6, 1) + C(6, 2) + C(6, 3) = 6 + 15 + 20 = 41.",
+          "56": "56 = C(8, 3) contaria 3 sabores podendo repetir; aqui não se repete e pode haver 1 ou 2 sabores. C(6, 1) + C(6, 2) + C(6, 3) = 6 + 15 + 20 = 41."
+        }
+      },
+      {
+        "id": "combinacoes-2-7",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:combinacao",
+        "prompt": "De quantas maneiras podemos formar uma dupla e um trio a partir de 5 pessoas?",
+        "explanation": "Escolher a dupla determina o trio: C(5, 2) = 10.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando a ordem importa, contam-se arranjos: n(n − 1)...(n − k + 1).",
+          "Confira cada etapa. Escolher a dupla determina o trio: C(5, 2) = 10."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 10,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 100,
+            "feedback": "100 multiplica C(5, 2) por C(5, 3), mas a escolha da dupla já fixa o trio."
+          }
+        ]
+      },
+      {
+        "id": "combinacoes-2-8",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:combinacao",
+        "prompt": "Numa estante, de quantas maneiras podemos dispor 5 livros diferentes se dois deles precisam ficar juntos?",
+        "explanation": "Junte os dois num bloco: 4! arranjos do bloco com os outros, vezes 2 ordens internas: 48.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando a ordem importa, contam-se arranjos: n(n − 1)...(n − k + 1).",
+          "Confira cada etapa. Junte os dois num bloco: 4! arranjos do bloco com os outros, vezes 2 ordens internas: 48."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["120", "24", "48"],
+        "answer": "48",
+        "misconceptions": {
+          "24": "24 esquece as 2 ordens dentro do bloco. Junte os dois num bloco: 4! arranjos do bloco com os outros, vezes 2 ordens internas: 48.",
+          "120": "120 é sem a restrição. Junte os dois num bloco: 4! arranjos do bloco com os outros, vezes 2 ordens internas: 48."
+        }
+      }
+    ]
+  },
+  {
+    "id": "combinacoes-3",
+    "version": 1,
+    "title": "Contar pelo complementar",
+    "skillId": "combinacoes",
+    "objective": "Contar 'pelo menos um' e 'nenhum' pelo complementar, e usar inclusão e exclusão.",
+    "introduction": "Muitas vezes é mais fácil contar o que não queremos e subtrair do total. 'Pelo menos um' é o total menos 'nenhum'. Quando duas condições se sobrepõem, soma-se cada uma e subtrai-se a interseção.",
+    "lab": "groups",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["combinacoes-2"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "combinacoes-3-1",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:complementar",
+        "prompt": "Quantas senhas de 3 algarismos têm pelo menos um algarismo 7?",
+        "explanation": "1.000 − 9³ = 1.000 − 729 = 271.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Muitas vezes é mais fácil contar o que não queremos e subtrair do total.",
+          "Confira cada etapa. 1.000 − 9³ = 1.000 − 729 = 271."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 271,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 300,
+            "feedback": "300 conta senhas com 7 em cada posição, mas repete as que têm mais de um 7."
+          }
+        ]
+      },
+      {
+        "id": "combinacoes-3-2",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:complementar",
+        "prompt": "Numa turma de 30 alunos, 18 gostam de futebol, 15 de vôlei e 8 gostam dos dois. Quantos não gostam de nenhum?",
+        "explanation": "Gostam de pelo menos um: 18 + 15 − 8 = 25; não gostam: 30 − 25 = 5.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Muitas vezes é mais fácil contar o que não queremos e subtrair do total.",
+          "Confira cada etapa. Gostam de pelo menos um: 18 + 15 − 8 = 25; não gostam: 30 − 25 = 5."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["17", "5", "22"],
+        "answer": "5",
+        "misconceptions": {
+          "17": "17 é quantos gostam de só um dos dois esportes (10 + 7). Gostam de pelo menos um: 18 + 15 − 8 = 25; não gostam: 30 − 25 = 5.",
+          "22": "22 tira só os 8 que gostam dos dois; o que se tira é quem gosta de pelo menos um, 25. Gostam de pelo menos um: 18 + 15 − 8 = 25; não gostam: 30 − 25 = 5."
+        }
+      },
+      {
+        "id": "combinacoes-3-3",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:complementar",
+        "prompt": "Quantos inteiros de 1 a 1.000 não são divisíveis nem por 2 nem por 5?",
+        "explanation": "Por 2: 500; por 5: 200; por 10: 100. Por 2 ou 5: 600. Nenhum: 400.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Muitas vezes é mais fácil contar o que não queremos e subtrair do total.",
+          "Confira cada etapa. Por 2: 500; por 5: 200; por 10: 100. Por 2 ou 5: 600. Nenhum: 400."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 400,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 300,
+            "feedback": "300 subtrai 700 sem descontar os múltiplos de 10 contados duas vezes."
+          }
+        ]
+      },
+      {
+        "id": "combinacoes-3-4",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:complementar",
+        "prompt": "De quantas maneiras 5 pessoas podem sentar em fila se Ana e Bia NÃO podem ficar juntas?",
+        "explanation": "Total 120 menos as 48 em que ficam juntas: 72.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Muitas vezes é mais fácil contar o que não queremos e subtrair do total.",
+          "Confira cada etapa. Total 120 menos as 48 em que ficam juntas: 72."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["96", "48", "72"],
+        "answer": "72",
+        "misconceptions": {
+          "48": "48 é o número em que ficam juntas. Total 120 menos as 48 em que ficam juntas: 72.",
+          "96": "96 subtrai 24, mas esquece as 2 ordens de Ana e Bia dentro do bloco. Total 120 menos as 48 em que ficam juntas: 72."
+        }
+      },
+      {
+        "id": "combinacoes-3-5",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:complementar",
+        "prompt": "Lançando 3 moedas, em quantos dos 8 resultados aparece pelo menos uma cara?",
+        "explanation": "Só 1 resultado não tem cara (três coroas): 8 − 1 = 7.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Muitas vezes é mais fácil contar o que não queremos e subtrair do total.",
+          "Confira cada etapa. Só 1 resultado não tem cara (três coroas): 8 − 1 = 7."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 7,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 3,
+            "feedback": "3 conta só os resultados com exatamente uma cara."
+          }
+        ]
+      },
+      {
+        "id": "combinacoes-3-6",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:complementar",
+        "prompt": "Quantos números de 1 a 100 são múltiplos de 3 ou de 5?",
+        "explanation": "33 + 20 − 6 = 47.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Muitas vezes é mais fácil contar o que não queremos e subtrair do total.",
+          "Confira cada etapa. 33 + 20 − 6 = 47."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["47", "53", "40"],
+        "answer": "47",
+        "misconceptions": {
+          "40": "40 é 33 + 20 − 13, com a interseção errada. 33 + 20 − 6 = 47.",
+          "53": "53 soma sem descontar os múltiplos de 15. 33 + 20 − 6 = 47."
+        }
+      },
+      {
+        "id": "combinacoes-3-7",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:complementar",
+        "prompt": "Quantos subconjuntos de {1, 2, 3, 4, 5} têm pelo menos 2 elementos?",
+        "explanation": "Total 32, menos 1 vazio e 5 unitários: 26.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Muitas vezes é mais fácil contar o que não queremos e subtrair do total.",
+          "Confira cada etapa. Total 32, menos 1 vazio e 5 unitários: 26."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 26,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 31,
+            "feedback": "31 tira só o conjunto vazio; os 5 unitários também têm menos de 2 elementos."
+          }
+        ]
+      },
+      {
+        "id": "combinacoes-3-8",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:complementar",
+        "prompt": "Contar 'pelo menos um' diretamente, somando 'exatamente um', 'exatamente dois' e assim por diante:",
+        "explanation": "Os dois caminhos dão o mesmo número; o complementar (total menos nenhum) costuma ser muito mais rápido.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Muitas vezes é mais fácil contar o que não queremos e subtrair do total.",
+          "Confira cada etapa. Os dois caminhos dão o mesmo número; o complementar (total menos nenhum) costuma ser muito mais rápido."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Está errado, pois conta alguns casos duas vezes",
+          "É a única maneira correta; o complementar falha",
+          "Funciona, mas o complementar costuma ser mais curto"
+        ],
+        "answer": "Funciona, mas o complementar costuma ser mais curto",
+        "misconceptions": {
+          "Está errado, pois conta alguns casos duas vezes": "Os casos 'exatamente um', 'exatamente dois' e assim por diante são disjuntos: nenhum é contado duas vezes, então somar é correto. Os dois caminhos dão o mesmo número; o complementar (total menos nenhum) costuma ser muito mais rápido.",
+          "É a única maneira correta; o complementar falha": "O complementar (total menos nenhum) também é correto e mais direto. Os dois caminhos dão o mesmo número; o complementar (total menos nenhum) costuma ser muito mais rápido."
+        }
+      },
+      {
+        "id": "combinacoes-3-9",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:metodo-organizado",
+        "prompt": "Organize os passos para contar arrumações com uma restrição forte, como 'terminar em algarismo par'.",
+        "explanation": "Começar pela restrição evita casos; descontar o já usado evita repetir; o caso pequeno pega a dupla contagem.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Identificar a restrição mais forte → Contar as opções para a posição restrita primeiro → Contar as opções das demais posições descontando o que já foi usado → Multiplicar e conferir com um caso pequeno."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "represent",
+            "label": "Contar as opções para a posição restrita primeiro"
+          },
+          {
+            "id": "solve",
+            "label": "Contar as opções das demais posições descontando o que já foi usado"
+          },
+          {
+            "id": "verify",
+            "label": "Multiplicar e conferir com um caso pequeno"
+          },
+          {
+            "id": "understand",
+            "label": "Identificar a restrição mais forte"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "combinacoes-3-10",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:argumentacao-1",
+        "prompt": "Explique por que C(10, 3) = 120 divide 10 × 9 × 8 por 6.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: reconhecer o que foi contado mais de uma vez.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Escolhendo 3 alunos em ordem há 10 × 9 × 8 = 720 sequências. Mas uma comissão não tem ordem: o grupo {A, B, C} aparece 6 vezes nessa conta, uma para cada ordem (3! = 6). Cada grupo foi contado 6 vezes, então divido: 720 ÷ 6 = 120."
+      }
+    ]
+  },
+  {
+    "id": "combinacoes-4",
+    "version": 1,
+    "title": "Repetições e arrumações",
+    "skillId": "combinacoes",
+    "objective": "Contar anagramas com letras repetidas, distribuições e caminhos em malha.",
+    "introduction": "Quando há objetos iguais, permutações que só trocam iguais entre si não são novas: divide-se pelo fatorial de cada repetição. Caminhos numa malha e distribuições de bolas em caixas são o mesmo tipo de conta.",
+    "lab": "groups",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["combinacoes-3"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "combinacoes-4-1",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:repeticao",
+        "prompt": "Quantos anagramas tem a palavra BANANA?",
+        "explanation": "6! ÷ (3! × 2!) = 720 ÷ 12 = 60.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando há objetos iguais, permutações que só trocam iguais entre si não são novas: divide-se pelo fatorial de cada repetição.",
+          "Confira cada etapa. 6! ÷ (3! × 2!) = 720 ÷ 12 = 60."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 60,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 720,
+            "feedback": "720 trata as letras repetidas como diferentes."
+          }
+        ]
+      },
+      {
+        "id": "combinacoes-4-2",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:repeticao",
+        "prompt": "Numa malha, quantos caminhos mais curtos há de um canto ao canto oposto de um retângulo de 3 por 4 casas, andando pelas linhas da malha só para a direita e para cima?",
+        "explanation": "7 passos, 3 para cima: C(7, 3) = 35.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando há objetos iguais, permutações que só trocam iguais entre si não são novas: divide-se pelo fatorial de cada repetição.",
+          "Confira cada etapa. 7 passos, 3 para cima: C(7, 3) = 35."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["7", "12", "35"],
+        "answer": "35",
+        "misconceptions": {
+          "7": "7 é o número de passos. 7 passos, 3 para cima: C(7, 3) = 35.",
+          "12": "12 é 3 × 4, a área. 7 passos, 3 para cima: C(7, 3) = 35."
+        }
+      },
+      {
+        "id": "combinacoes-4-3",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:repeticao",
+        "prompt": "Quantos anagramas da palavra ARARA começam com R?",
+        "explanation": "Fixando R, sobram A, A, A, R: 4! ÷ 3! = 4.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando há objetos iguais, permutações que só trocam iguais entre si não são novas: divide-se pelo fatorial de cada repetição.",
+          "Confira cada etapa. Fixando R, sobram A, A, A, R: 4! ÷ 3! = 4."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 4,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 10,
+            "feedback": "10 é o total de anagramas de ARARA; os que começam com R são 4."
+          }
+        ]
+      },
+      {
+        "id": "combinacoes-4-4",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:repeticao",
+        "prompt": "De quantas maneiras podemos distribuir 7 balas iguais entre 3 crianças, podendo alguma ficar sem?",
+        "explanation": "Barras e bolas: C(7 + 2, 2) = C(9, 2) = 36.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando há objetos iguais, permutações que só trocam iguais entre si não são novas: divide-se pelo fatorial de cada repetição.",
+          "Confira cada etapa. Barras e bolas: C(7 + 2, 2) = C(9, 2) = 36."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["2.187", "15", "36"],
+        "answer": "36",
+        "misconceptions": {
+          "15": "15 = C(6, 2) seria com pelo menos uma bala para cada criança. Barras e bolas: C(7 + 2, 2) = C(9, 2) = 36.",
+          "2.187": "2.187 = 3⁷ trata as balas como diferentes, cada uma escolhendo uma criança. Barras e bolas: C(7 + 2, 2) = C(9, 2) = 36."
+        }
+      },
+      {
+        "id": "combinacoes-4-5",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:repeticao",
+        "prompt": "Quantas sequências de 5 letras usando só A e B têm exatamente 2 letras A?",
+        "explanation": "Escolher as 2 posições do A: C(5, 2) = 10.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando há objetos iguais, permutações que só trocam iguais entre si não são novas: divide-se pelo fatorial de cada repetição.",
+          "Confira cada etapa. Escolher as 2 posições do A: C(5, 2) = 10."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 10,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 32,
+            "feedback": "32 é o total de sequências, com qualquer número de A."
+          }
+        ]
+      },
+      {
+        "id": "combinacoes-4-6",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:repeticao",
+        "prompt": "Quantos números de 4 algarismos podem ser formados usando os algarismos 1, 1, 2, 2?",
+        "explanation": "4! ÷ (2! × 2!) = 6: 1122, 1212, 1221, 2112, 2121, 2211.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando há objetos iguais, permutações que só trocam iguais entre si não são novas: divide-se pelo fatorial de cada repetição.",
+          "Confira cada etapa. 4! ÷ (2! × 2!) = 6: 1122, 1212, 1221, 2112, 2121, 2211."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["4", "24", "6"],
+        "answer": "6",
+        "misconceptions": {
+          "4": "4 esquece arrumações como 1212. 4! ÷ (2! × 2!) = 6: 1122, 1212, 1221, 2112, 2121, 2211.",
+          "24": "24 trata os algarismos repetidos como diferentes. 4! ÷ (2! × 2!) = 6: 1122, 1212, 1221, 2112, 2121, 2211."
+        }
+      },
+      {
+        "id": "combinacoes-4-7",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:repeticao",
+        "prompt": "De quantas maneiras 6 pessoas podem sentar em torno de uma mesa redonda, considerando iguais as disposições que só giram?",
+        "explanation": "(6 − 1)! = 120.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando há objetos iguais, permutações que só trocam iguais entre si não são novas: divide-se pelo fatorial de cada repetição.",
+          "Confira cada etapa. (6 − 1)! = 120."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 120,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 720,
+            "feedback": "720 conta cada disposição 6 vezes, uma para cada giro."
+          }
+        ]
+      },
+      {
+        "id": "combinacoes-4-8",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:repeticao",
+        "prompt": "Quantas soluções inteiras não negativas tem x + y + z = 5?",
+        "explanation": "C(5 + 2, 2) = C(7, 2) = 21.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando há objetos iguais, permutações que só trocam iguais entre si não são novas: divide-se pelo fatorial de cada repetição.",
+          "Confira cada etapa. C(5 + 2, 2) = C(7, 2) = 21."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["21", "15", "125"],
+        "answer": "21",
+        "misconceptions": {
+          "15": "15 seria para soma 4. C(5 + 2, 2) = C(7, 2) = 21.",
+          "125": "125 = 5³ não é uma contagem de soluções. C(5 + 2, 2) = C(7, 2) = 21."
+        }
+      },
+      {
+        "id": "combinacoes-4-9",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:verificacao-de-solucao",
+        "prompt": "Depois de resolver uma atividade da missão “Repetições e arrumações”, coloque em ordem os passos para conferir a resposta.",
+        "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A conferência termina olhando a resposta de novo.",
+          "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "solve",
+            "label": "Recalcular e testar um caso simples"
+          },
+          {
+            "id": "verify",
+            "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
+          },
+          {
+            "id": "understand",
+            "label": "Retomar a pergunta e a unidade esperada"
+          },
+          {
+            "id": "represent",
+            "label": "Refazer a relação usada na solução"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "combinacoes-4-10",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:argumentacao-2",
+        "prompt": "Explique por que contar 'pelo menos um 7' entre 000 e 999 por 1.000 − 9³ é correto e por que 3 × 100 não é.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: reconhecer o que foi contado mais de uma vez.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "O total é 1.000 senhas. As que não têm nenhum 7 usam 9 algarismos em cada posição: 9 × 9 × 9 = 729. O resto, 271, tem pelo menos um 7. Já 3 × 100 conta as senhas com 7 na primeira posição, com 7 na segunda e com 7 na terceira, mas uma senha como 777 é contada três vezes."
+      }
+    ]
+  },
+  {
+    "id": "combinacoes-5",
+    "version": 1,
+    "title": "Contar com estratégia",
+    "skillId": "combinacoes",
+    "objective": "Escolher a estratégia de contagem e organizar casos em problemas com várias restrições.",
+    "introduction": "Problemas de contagem se resolvem escolhendo bem a ordem das decisões: primeiro a restrição mais forte. Quando as restrições se misturam, divide-se em casos disjuntos e soma-se. Conferir com um caso pequeno evita erros de dupla contagem.",
+    "lab": "groups",
+    "free": false,
+    "kind": "mission",
+    "stage": "challenge",
+    "prerequisites": ["combinacoes-4"],
+    "estimatedMinutes": 18,
+    "items": [
+      {
+        "id": "combinacoes-5-1",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:estrategia",
+        "prompt": "Quantos números de 3 algarismos distintos, formados com 0 a 9, começam com algarismo ímpar e terminam com algarismo par?",
+        "explanation": "Primeiro: 5 ímpares; último: 5 pares; meio: 8 restantes. 5 × 5 × 8 = 200.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Problemas de contagem se resolvem escolhendo bem a ordem das decisões: primeiro a restrição mais forte.",
+          "Confira cada etapa. Primeiro: 5 ímpares; último: 5 pares; meio: 8 restantes. 5 × 5 × 8 = 200."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 200,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 225,
+            "feedback": "225 desconta só um dos dois algarismos já usados; no meio sobram 8."
+          }
+        ]
+      },
+      {
+        "id": "combinacoes-5-2",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:estrategia",
+        "prompt": "Uma comissão de 4 pessoas será escolhida entre 5 mulheres e 4 homens, com pelo menos 2 mulheres. Quantas comissões existem?",
+        "explanation": "Total C(9, 4) = 126, menos 0 mulheres (1) e 1 mulher (5 × 4 = 20): 105.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Problemas de contagem se resolvem escolhendo bem a ordem das decisões: primeiro a restrição mais forte.",
+          "Confira cada etapa. Total C(9, 4) = 126, menos 0 mulheres (1) e 1 mulher (5 × 4 = 20): 105."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["60", "126", "105"],
+        "answer": "105",
+        "misconceptions": {
+          "60": "60 é só o caso com exatamente 2 mulheres: C(5, 2) × C(4, 2) = 60. Total C(9, 4) = 126, menos 0 mulheres (1) e 1 mulher (5 × 4 = 20): 105.",
+          "126": "126 é o total sem a restrição. Total C(9, 4) = 126, menos 0 mulheres (1) e 1 mulher (5 × 4 = 20): 105."
+        }
+      },
+      {
+        "id": "combinacoes-5-3",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:estrategia",
+        "prompt": "Quantos números de 4 algarismos distintos existem?",
+        "explanation": "Primeiro algarismo: 9 (não pode ser 0); depois 9 × 8 × 7. 9 × 9 × 8 × 7 = 4.536.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Problemas de contagem se resolvem escolhendo bem a ordem das decisões: primeiro a restrição mais forte.",
+          "Confira cada etapa. Primeiro algarismo: 9 (não pode ser 0); depois 9 × 8 × 7. 9 × 9 × 8 × 7 = 4.536."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 4536,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 5040,
+            "feedback": "5.040 permite o 0 na primeira posição."
+          }
+        ]
+      },
+      {
+        "id": "combinacoes-5-4",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:estrategia",
+        "prompt": "De quantas maneiras 3 meninos e 3 meninas podem sentar em fila alternando meninos e meninas?",
+        "explanation": "Duas ordens (M-F-M-F-M-F ou F-M-F-M-F-M), cada uma com 3! × 3! = 36: 72.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Problemas de contagem se resolvem escolhendo bem a ordem das decisões: primeiro a restrição mais forte.",
+          "Confira cada etapa. Duas ordens (M-F-M-F-M-F ou F-M-F-M-F-M), cada uma com 3! × 3! = 36: 72."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["72", "720", "36"],
+        "answer": "72",
+        "misconceptions": {
+          "36": "36 esquece que a fila pode começar por menino ou por menina. Duas ordens (M-F-M-F-M-F ou F-M-F-M-F-M), cada uma com 3! × 3! = 36: 72.",
+          "720": "720 é sem a restrição de alternar. Duas ordens (M-F-M-F-M-F ou F-M-F-M-F-M), cada uma com 3! × 3! = 36: 72."
+        }
+      },
+      {
+        "id": "combinacoes-5-5",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:estrategia",
+        "prompt": "Numa prova com 10 questões de verdadeiro ou falso, de quantas maneiras se pode responder acertando exatamente 8?",
+        "explanation": "Escolher as 2 erradas: C(10, 2) = 45.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Problemas de contagem se resolvem escolhendo bem a ordem das decisões: primeiro a restrição mais forte.",
+          "Confira cada etapa. Escolher as 2 erradas: C(10, 2) = 45."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 45,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 1024,
+            "feedback": "1.024 é o total de gabaritos possíveis."
+          }
+        ]
+      },
+      {
+        "id": "combinacoes-5-6",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:estrategia",
+        "prompt": "Quantos retângulos existem numa malha de 3 por 3 quadradinhos, contando todos os tamanhos?",
+        "explanation": "Escolher 2 linhas entre 4 e 2 colunas entre 4: C(4, 2)² = 36.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Problemas de contagem se resolvem escolhendo bem a ordem das decisões: primeiro a restrição mais forte.",
+          "Confira cada etapa. Escolher 2 linhas entre 4 e 2 colunas entre 4: C(4, 2)² = 36."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["14", "9", "36"],
+        "answer": "36",
+        "misconceptions": {
+          "9": "9 conta só os quadradinhos. Escolher 2 linhas entre 4 e 2 colunas entre 4: C(4, 2)² = 36.",
+          "14": "14 conta só os quadrados (9 + 4 + 1). Escolher 2 linhas entre 4 e 2 colunas entre 4: C(4, 2)² = 36."
+        }
+      },
+      {
+        "id": "combinacoes-5-7",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:estrategia",
+        "prompt": "Numa reunião com 6 casais, cada pessoa cumprimenta todas as outras exceto o próprio par. Quantos cumprimentos acontecem?",
+        "explanation": "C(12, 2) − 6 = 66 − 6 = 60.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Problemas de contagem se resolvem escolhendo bem a ordem das decisões: primeiro a restrição mais forte.",
+          "Confira cada etapa. C(12, 2) − 6 = 66 − 6 = 60."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 60,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 66,
+            "feedback": "66 inclui os 6 cumprimentos entre pares."
+          }
+        ]
+      },
+      {
+        "id": "combinacoes-5-8",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:estrategia",
+        "prompt": "Ao contar 'números de 4 algarismos com pelo menos dois algarismos iguais', o melhor caminho é:",
+        "explanation": "O complementar é uma única conta simples.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Problemas de contagem se resolvem escolhendo bem a ordem das decisões: primeiro a restrição mais forte.",
+          "Confira cada etapa. O complementar é uma única conta simples."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Total menos os que têm todos os algarismos distintos",
+          "Somar os casos com exatamente 2, 3 e 4 iguais, sem organizar",
+          "Listar todos"
+        ],
+        "answer": "Total menos os que têm todos os algarismos distintos",
+        "misconceptions": {
+          "Somar os casos com exatamente 2, 3 e 4 iguais, sem organizar": "Somar casos funciona, mas exige cuidado com posições e valores repetidos. O complementar é uma única conta simples.",
+          "Listar todos": "Listar não é viável para milhares de números. O complementar é uma única conta simples."
+        }
+      },
+      {
+        "id": "combinacoes-5-9",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:comparacao-de-metodos",
+        "prompt": "Na missão “Contar com estratégia”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.",
+        "explanation": "Comparar dois caminhos com os mesmos dados mostra se a conclusão é firme.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A escolha vem só depois de comparar.",
+          "A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "verify",
+            "label": "Escolher uma conclusão e justificar a escolha"
+          },
+          {
+            "id": "understand",
+            "label": "Descrever duas estratégias possíveis"
+          },
+          {
+            "id": "represent",
+            "label": "Executar as duas com os mesmos dados"
+          },
+          {
+            "id": "solve",
+            "label": "Comparar etapas e resultados"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "combinacoes-5-10",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:argumentacao-3",
+        "prompt": "Explique por que BANANA tem 60 anagramas e não 720.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: reconhecer o que foi contado mais de uma vez.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Se as 6 letras fossem diferentes haveria 720 arrumações. Mas trocar os três A entre si não muda a palavra, e há 3! = 6 jeitos de fazer isso; trocar os dois N entre si também não muda, em 2! = 2 jeitos. Cada anagrama de verdade foi contado 6 × 2 = 12 vezes: 720 ÷ 12 = 60."
+      }
+    ]
+  },
+  {
+    "id": "combinacoes-recuperacao-1",
+    "version": 1,
+    "title": "Contagem e combinações: novo encontro 1",
+    "skillId": "combinacoes",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "combinacoes-recuperacao-1-1",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:combinacao",
+        "prompt": "Doze pontos no plano não têm três alinhados. Quantos triângulos diferentes têm seus vértices entre esses pontos?",
+        "explanation": "Cada trio de pontos forma um triângulo: 12 × 11 × 10/3! = 220.",
+        "hints": [
+          "Escolher um grupo não atribui uma ordem a seus integrantes.",
+          "Divida a contagem ordenada pelas permutações internas do grupo.",
+          "Cada trio de pontos forma um triângulo: 12 × 11 × 10/3! = 220."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 220,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "combinacoes-recuperacao-1-2",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:complementar",
+        "prompt": "Entre 6 pessoas há 2 médicas. Quantas duplas sem cargos incluem pelo menos uma médica?",
+        "explanation": "Há 15 duplas; as 4 não médicas formam 6 duplas. Restam 9.",
+        "hints": [
+          "Conte o universo e retire os casos que não atendem à condição.",
+          "O evento contrário a 'pelo menos um' é 'nenhum'.",
+          "Há 15 duplas; as 4 não médicas formam 6 duplas. Restam 9."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 9,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "combinacoes-recuperacao-1-3",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:repeticao",
+        "prompt": "Quantos anagramas distintos tem BANANA?",
+        "explanation": "São 6 letras com três A e dois N: 6!/(3!2!) = 60.",
+        "hints": [
+          "Repetições indistinguíveis reduzem a quantidade de ordens diferentes.",
+          "Divida as permutações pelo fatorial de cada quantidade repetida.",
+          "São 6 letras com três A e dois N: 6!/(3!2!) = 60."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 60,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  },
+  {
+    "id": "combinacoes-recuperacao-2",
+    "version": 1,
+    "title": "Contagem e combinações: novo encontro 2",
+    "skillId": "combinacoes",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "combinacoes-recuperacao-2-1",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:combinacao",
+        "prompt": "Um bilhete tem 14 números distintos. Escolhem-se exatamente 4 para marcar, sem importar a ordem das marcas. Quantos bilhetes diferentes podem ser preenchidos?",
+        "explanation": "Escolhem-se quatro posições entre catorze: 14 × 13 × 12 × 11/4! = 1.001.",
+        "hints": [
+          "Escolher um grupo não atribui uma ordem a seus integrantes.",
+          "Divida a contagem ordenada pelas permutações internas do grupo.",
+          "Escolhem-se quatro posições entre catorze: 14 × 13 × 12 × 11/4! = 1.001."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 1001,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "combinacoes-recuperacao-2-2",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:complementar",
+        "prompt": "Quantas sequências de quatro lançamentos de moeda contêm ao menos uma cara?",
+        "explanation": "Há 2⁴ = 16 sequências; retire a única com quatro coroas.",
+        "hints": [
+          "Conte o universo e retire os casos que não atendem à condição.",
+          "O evento contrário a 'pelo menos um' é 'nenhum'.",
+          "Há 2⁴ = 16 sequências; retire a única com quatro coroas."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 15,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "combinacoes-recuperacao-2-3",
+        "skillId": "combinacoes",
+        "familyId": "combinacoes:learn:repeticao",
+        "prompt": "Quantas sequências usam exatamente 4 fichas pretas idênticas e 2 brancas idênticas?",
+        "explanation": "Escolha as duas posições brancas entre seis: 6 × 5/2 = 15.",
+        "hints": [
+          "Repetições indistinguíveis reduzem a quantidade de ordens diferentes.",
+          "Divida as permutações pelo fatorial de cada quantidade repetida.",
+          "Escolha as duas posições brancas entre seis: 6 × 5/2 = 15."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 15,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  }
+]

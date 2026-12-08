@@ -1,5 +1,22 @@
 # CLAUDE.md — @sistemazero/core
 
+## Catálogo autoral completo em manifestos (08/12/2026, lote 3)
+
+- `src/missao-saber/` é conteúdo editorial privado, sem export no entrypoint público.
+  Snapshot de 59 partes com hashes, origem e ledger fixos. O conversor não tem I/O e recebe a captura.
+- `scripts/missao-saber/generate.ts` gera 18 manifestos, índice e referências das trilhas em
+  `docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/`.
+  `--check` confere bytes; `--activity=<id-fonte>` gera uma atividade avulsa.
+- 493 atividades (435 unidades do catálogo, 58 investigações), 3.308 itens preservados e
+  174 passos abertos; cinco bibliotecas de prática e cinco de avaliação reservada. Partes da mesma
+  biblioteca mantêm origem/chave; o importador acrescenta sem apagar o restante. Cada parte respeita
+  50 atividades e 2 MiB. Variantes doméstica/profissional conservam todos os dados da fonte.
+- `capture.ts --source=<checkout> --check` recaptura somente módulos puros da revisão fixada.
+  Conteúdo original alterado, identidade duplicada ou família reservada em treino impedem gerar.
+- A classificação inicial por faixa/área é explícita e editável; não inventa BNCC nem aprovação.
+  Testes percorrem todos os itens e soluções em `tests/missao-saber-converter.test.ts`.
+
+
 ## Ampliação do acervo Missão Saber (08/12/2026, lotes 1–2)
 
 - Interações também aceitam `choice`, `numeric` e `justification`, com figuras declarativas

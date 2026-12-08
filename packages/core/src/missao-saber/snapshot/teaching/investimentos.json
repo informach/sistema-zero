@@ -1,0 +1,1427 @@
+[
+  {
+    "id": "investimentos-1",
+    "version": 2,
+    "title": "Guardar com objetivo",
+    "skillId": "investimentos",
+    "objective": "Entender por que investir é diferente de só guardar e calcular rendimentos simples.",
+    "introduction": "Guardar dinheiro é separar; investir é colocar esse dinheiro para render. O rendimento é uma porcentagem do que foi aplicado em um período.",
+    "lab": "bars",
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": [],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "investimentos-1-1",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:rendimento",
+        "prompt": "Uma aplicação de R$ 500 rendeu 4% em um ano. Quanto ela rendeu, em reais?",
+        "explanation": "4% de 500 = 20.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Guardar dinheiro é separar; investir é colocar esse dinheiro para render.",
+          "Confira cada etapa. 4% de 500 = 20."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 20,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 520,
+            "feedback": "520 é o total ao final; a pergunta pede só o rendimento."
+          }
+        ]
+      },
+      {
+        "id": "investimentos-1-2",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:conceito",
+        "prompt": "A diferença entre guardar dinheiro no cofre e investir é que:",
+        "explanation": "No cofre não há rendimento, e qualquer inflação reduz o que aquele dinheiro compra. Investido, ele rende e pode acompanhar ou vencer a inflação.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Guardar dinheiro é separar; investir é colocar esse dinheiro para render.",
+          "Confira cada etapa. No cofre não há rendimento, e qualquer inflação reduz o que aquele dinheiro compra. Investido, ele rende e pode acompanhar ou vencer a inflação."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Investido, o dinheiro rende; no cofre, perde poder de compra",
+          "Investido, o lucro é garantido; no cofre, nada muda",
+          "No cofre, o dinheiro fica protegido da inflação"
+        ],
+        "answer": "Investido, o dinheiro rende; no cofre, perde poder de compra",
+        "misconceptions": {
+          "No cofre, o dinheiro fica protegido da inflação": "O cofre protege de roubo, não da inflação: as notas continuam as mesmas, mas os preços sobem e elas compram menos. No cofre não há rendimento, e qualquer inflação reduz o que aquele dinheiro compra. Investido, ele rende e pode acompanhar ou vencer a inflação.",
+          "Investido, o lucro é garantido; no cofre, nada muda": "Nenhum investimento garante lucro, e alguns podem perder. E no cofre algo muda, sim: a inflação reduz o que o dinheiro compra. No cofre não há rendimento, e qualquer inflação reduz o que aquele dinheiro compra. Investido, ele rende e pode acompanhar ou vencer a inflação."
+        }
+      },
+      {
+        "id": "investimentos-1-3",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:rendimento",
+        "prompt": "Uma aplicação de R$ 1.200 rende 0,5% ao mês. Quanto ela rende no primeiro mês, em reais?",
+        "explanation": "0,5% de 1.200 = 6.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Guardar dinheiro é separar; investir é colocar esse dinheiro para render.",
+          "Confira cada etapa. 0,5% de 1.200 = 6."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 60,
+            "feedback": "60 seria 5%; a taxa é 0,5%."
+          }
+        ]
+      },
+      {
+        "id": "investimentos-1-4",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:conceito",
+        "prompt": "Uma família guarda R$ 200 por mês para uma viagem daqui a um ano. Investir esse dinheiro em vez de deixá-lo parado serve principalmente para:",
+        "explanation": "O objetivo tem prazo; investir até a data da viagem mantém o poder de compra e acrescenta rendimento.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Guardar dinheiro é separar; investir é colocar esse dinheiro para render.",
+          "Confira cada etapa. O objetivo tem prazo; investir até a data da viagem mantém o poder de compra e acrescenta rendimento."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Fazer o valor render e não perder poder de compra",
+          "Poder sacar e gastar o dinheiro antes da viagem",
+          "Garantir que a viagem fique mais barata"
+        ],
+        "answer": "Fazer o valor render e não perder poder de compra",
+        "misconceptions": {
+          "Poder sacar e gastar o dinheiro antes da viagem": "Investir é justamente para não gastar antes: o dinheiro fica aplicado até a data da viagem. O objetivo tem prazo; investir até a data da viagem mantém o poder de compra e acrescenta rendimento.",
+          "Garantir que a viagem fique mais barata": "O preço da viagem não depende de onde o dinheiro está; investir faz o dinheiro crescer, não o preço cair. O objetivo tem prazo; investir até a data da viagem mantém o poder de compra e acrescenta rendimento."
+        }
+      },
+      {
+        "id": "investimentos-1-5",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:rendimento",
+        "prompt": "Uma aplicação de R$ 2.000 rendeu R$ 130 em um ano. Qual foi a taxa de rendimento, em porcentagem?",
+        "explanation": "130 ÷ 2.000 = 0,065: 6,5%.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Guardar dinheiro é separar; investir é colocar esse dinheiro para render.",
+          "Confira cada etapa. 130 ÷ 2.000 = 0,065: 6,5%."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 6.5,
+          "tolerance": 0,
+          "acceptedForms": ["decimal", "fraction"]
+        },
+        "misreads": [
+          {
+            "value": 13,
+            "feedback": "13% seria 130 sobre 1.000; a base é 2.000."
+          }
+        ]
+      },
+      {
+        "id": "investimentos-1-6",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:conceito",
+        "prompt": "Uma pessoa investe R$ 1.000 a 6% ao ano. Depois de um ano, saca tudo. Com quanto ela sai?",
+        "explanation": "1.000 + 6% de 1.000 = 1.060.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Guardar dinheiro é separar; investir é colocar esse dinheiro para render.",
+          "Confira cada etapa. 1.000 + 6% de 1.000 = 1.060."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["R$ 1.060", "R$ 1.006", "R$ 1.600"],
+        "answer": "R$ 1.060",
+        "misconceptions": {
+          "R$ 1.006": "R$ 1.006 soma 6 reais; 6% de 1.000 são 60. 1.000 + 6% de 1.000 = 1.060.",
+          "R$ 1.600": "R$ 1.600 seria um rendimento de 60%. 1.000 + 6% de 1.000 = 1.060."
+        }
+      },
+      {
+        "id": "investimentos-1-7",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:rendimento",
+        "prompt": "Quanto é preciso aplicar a 5% ao ano para receber R$ 75 de rendimento em um ano, em reais?",
+        "explanation": "75 ÷ 0,05 = 1.500.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Guardar dinheiro é separar; investir é colocar esse dinheiro para render.",
+          "Confira cada etapa. 75 ÷ 0,05 = 1.500."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 1500,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 375,
+            "feedback": "Multiplicou 75 por 5; para achar a base, divida por 0,05."
+          }
+        ]
+      },
+      {
+        "id": "investimentos-1-8",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:conceito",
+        "prompt": "Duas aplicações por 1 ano: A rende 7% e desconta ao final uma taxa de 2% do valor inicialmente aplicado; B rende 5,5% sem taxa. Sem impostos, com o mesmo valor inicial, qual rende mais líquido?",
+        "explanation": "O que importa é o rendimento líquido, depois das taxas: A fica com 7% − 2% = 5%, e B, sem taxa, rende 5,5%.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Guardar dinheiro é separar; investir é colocar esse dinheiro para render.",
+          "Confira cada etapa. O que importa é o rendimento líquido, depois das taxas: A fica com 7% − 2% = 5%, e B, sem taxa, rende 5,5%."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "A, porque 7% é maior que 5,5%",
+          "B, que rende 5,5% contra 5% de A",
+          "As duas empatam depois de descontar a taxa"
+        ],
+        "answer": "B, que rende 5,5% contra 5% de A",
+        "misconceptions": {
+          "A, porque 7% é maior que 5,5%": "Comparou só o rendimento bruto; a taxa de 2% reduz o ganho de A para 5%. O que importa é o rendimento líquido, depois das taxas: A fica com 7% − 2% = 5%, e B, sem taxa, rende 5,5%.",
+          "As duas empatam depois de descontar a taxa": "Descontada a taxa, A fica com 5%, meio ponto abaixo dos 5,5% de B: não há empate. O que importa é o rendimento líquido, depois das taxas: A fica com 7% − 2% = 5%, e B, sem taxa, rende 5,5%."
+        }
+      }
+    ]
+  },
+  {
+    "id": "investimentos-2",
+    "version": 1,
+    "title": "Tempo e rendimento",
+    "skillId": "investimentos",
+    "objective": "Calcular o crescimento de um investimento ao longo de alguns períodos e o efeito de aportes.",
+    "introduction": "Investimento cresce com o tempo: a cada período o rendimento incide sobre o total já acumulado. Aportes regulares somam ao montante e também passam a render.",
+    "lab": "bars",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["investimentos-1"],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "investimentos-2-1",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:crescimento",
+        "prompt": "R$ 1.000 aplicados a 10% ao ano viram quanto depois de 2 anos, com o rendimento reinvestido, em reais?",
+        "explanation": "1.000 × 1,1 × 1,1 = 1.210.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Investimento cresce com o tempo: a cada período o rendimento incide sobre o total já acumulado.",
+          "Confira cada etapa. 1.000 × 1,1 × 1,1 = 1.210."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 1210,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 1200,
+            "feedback": "1.200 soma 10% duas vezes sobre 1.000; no segundo ano a base é 1.100."
+          }
+        ]
+      },
+      {
+        "id": "investimentos-2-2",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:crescimento",
+        "prompt": "R$ 800 rendem 5% ao ano com reinvestimento. Depois de 3 anos, o valor fica:",
+        "explanation": "800 × 1,05³ = 800 × 1,157625 = 926,10.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Investimento cresce com o tempo: a cada período o rendimento incide sobre o total já acumulado.",
+          "Confira cada etapa. 800 × 1,05³ = 800 × 1,157625 = 926,10."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["R$ 840", "R$ 920", "R$ 926,10"],
+        "answer": "R$ 926,10",
+        "misconceptions": {
+          "R$ 920": "R$ 920 soma 5% três vezes sobre 800, ignorando o rendimento sobre rendimento. 800 × 1,05³ = 800 × 1,157625 = 926,10.",
+          "R$ 840": "R$ 840 é o valor depois de um ano só. 800 × 1,05³ = 800 × 1,157625 = 926,10."
+        }
+      },
+      {
+        "id": "investimentos-2-3",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:aportes",
+        "prompt": "Uma pessoa aplica R$ 100 hoje e mais R$ 100 daqui a um ano, a 10% ao ano. Quanto terá logo após o segundo aporte, em reais?",
+        "explanation": "100 × 1,1 = 110; mais 100 = 210.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Investimento cresce com o tempo: a cada período o rendimento incide sobre o total já acumulado.",
+          "Confira cada etapa. 100 × 1,1 = 110; mais 100 = 210."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 210,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 220,
+            "feedback": "220 faria os dois aportes renderem um ano, mas o segundo acabou de entrar."
+          }
+        ]
+      },
+      {
+        "id": "investimentos-2-4",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:crescimento",
+        "prompt": "Qual investimento acumula mais em 2 anos: R$ 1.000 a 12% ao ano ou R$ 1.000 a 1% ao mês, ambos com reinvestimento?",
+        "explanation": "1,01¹² é cerca de 1,127, mais que 1,12; em dois anos a diferença cresce.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Investimento cresce com o tempo: a cada período o rendimento incide sobre o total já acumulado.",
+          "Confira cada etapa. 1,01¹² é cerca de 1,127, mais que 1,12; em dois anos a diferença cresce."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "O de 1% ao mês, porque 1,01²⁴ é maior que 1,12²",
+          "O de 12% ao ano, porque 12% é uma taxa maior",
+          "Os dois empatam, porque 12 × 1% = 12%"
+        ],
+        "answer": "O de 1% ao mês, porque 1,01²⁴ é maior que 1,12²",
+        "misconceptions": {
+          "O de 12% ao ano, porque 12% é uma taxa maior": "12% ao ano é menos que 1% ao mês capitalizado. 1,01¹² é cerca de 1,127, mais que 1,12; em dois anos a diferença cresce.",
+          "Os dois empatam, porque 12 × 1% = 12%": "Multiplicar a taxa mensal por 12 ignora o rendimento sobre rendimento. 1,01¹² é cerca de 1,127, mais que 1,12; em dois anos a diferença cresce."
+        }
+      },
+      {
+        "id": "investimentos-2-5",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:aportes",
+        "prompt": "Uma pessoa aplica R$ 200 por mês durante 3 meses em uma aplicação que não rende nada nesse período. Quanto tem ao final, em reais?",
+        "explanation": "3 × 200 = 600: sem rendimento, o total é a soma dos aportes.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Investimento cresce com o tempo: a cada período o rendimento incide sobre o total já acumulado.",
+          "Confira cada etapa. 3 × 200 = 600: sem rendimento, o total é a soma dos aportes."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 600,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 200,
+            "feedback": "200 é um só aporte; foram três."
+          }
+        ]
+      },
+      {
+        "id": "investimentos-2-6",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:crescimento",
+        "prompt": "Dobrar o dinheiro a 10% ao ano leva cerca de:",
+        "explanation": "1,1⁷ é cerca de 1,95; 1,1⁸ passa de 2,1.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Investimento cresce com o tempo: a cada período o rendimento incide sobre o total já acumulado.",
+          "Confira cada etapa. 1,1⁷ é cerca de 1,95; 1,1⁸ passa de 2,1."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["5 anos", "10 anos", "7 anos"],
+        "answer": "7 anos",
+        "misconceptions": {
+          "10 anos": "10 anos daria 1,1¹⁰, cerca de 2,59: muito mais que o dobro. 1,1⁷ é cerca de 1,95; 1,1⁸ passa de 2,1.",
+          "5 anos": "1,1⁵ é cerca de 1,61, ainda longe do dobro. 1,1⁷ é cerca de 1,95; 1,1⁸ passa de 2,1."
+        }
+      },
+      {
+        "id": "investimentos-2-7",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:crescimento",
+        "prompt": "R$ 5.000 aplicados a 8% ao ano rendem quanto no segundo ano, em reais, com reinvestimento?",
+        "explanation": "Ao final do 1º ano: 5.400; 8% de 5.400 = 432.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Investimento cresce com o tempo: a cada período o rendimento incide sobre o total já acumulado.",
+          "Confira cada etapa. Ao final do 1º ano: 5.400; 8% de 5.400 = 432."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 432,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 400,
+            "feedback": "400 é o rendimento do primeiro ano; no segundo a base é 5.400."
+          }
+        ]
+      },
+      {
+        "id": "investimentos-2-8",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:aportes",
+        "prompt": "Duas pessoas guardam R$ 100 por mês a uma mesma taxa. Ana começou 5 anos antes de Bia, e as duas param no mesmo mês. Ao parar, Ana terá:",
+        "explanation": "5 anos × 12 × 100 = 6.000 de aportes a mais, e esse dinheiro rendeu durante todo o período; por isso a diferença passa de R$ 6.000.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Investimento cresce com o tempo: a cada período o rendimento incide sobre o total já acumulado.",
+          "Confira cada etapa. 5 anos × 12 × 100 = 6.000 de aportes a mais, e esse dinheiro rendeu durante todo o período; por isso a diferença passa de R$ 6.000."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Mais de R$ 6.000 a mais que Bia",
+          "O mesmo que Bia, porque a taxa é igual",
+          "Exatamente R$ 6.000 a mais que Bia"
+        ],
+        "answer": "Mais de R$ 6.000 a mais que Bia",
+        "misconceptions": {
+          "Exatamente R$ 6.000 a mais que Bia": "Os 6.000 são só os aportes a mais; eles também renderam, então a diferença é maior. 5 anos × 12 × 100 = 6.000 de aportes a mais, e esse dinheiro rendeu durante todo o período; por isso a diferença passa de R$ 6.000.",
+          "O mesmo que Bia, porque a taxa é igual": "A taxa é a mesma, mas Ana aportou por mais tempo; mesma taxa por mais tempo acumula mais. 5 anos × 12 × 100 = 6.000 de aportes a mais, e esse dinheiro rendeu durante todo o período; por isso a diferença passa de R$ 6.000."
+        }
+      }
+    ]
+  },
+  {
+    "id": "investimentos-3",
+    "version": 2,
+    "title": "Risco, retorno e liquidez",
+    "skillId": "investimentos",
+    "objective": "Relacionar risco e retorno esperado e entender liquidez e prazo.",
+    "introduction": "Todo investimento equilibra três coisas: quanto pode render, quanto pode variar e quando o dinheiro pode ser retirado. Quem promete mais retorno costuma cobrar mais risco ou mais prazo.",
+    "lab": "bars",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["investimentos-2"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "investimentos-3-1",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:risco-retorno",
+        "prompt": "Um investimento A rende sempre 6% ao ano. Um investimento B rendeu 20% em um ano e perdeu 10% no seguinte. Sobre risco, podemos dizer que:",
+        "explanation": "Risco é a variação do resultado, não o tamanho do ganho: o resultado de B varia muito de um ano para outro, e A é previsível.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Todo investimento equilibra três coisas: quanto pode render, quanto pode variar e quando o dinheiro pode ser retirado.",
+          "Confira cada etapa. Risco é a variação do resultado, não o tamanho do ganho: o resultado de B varia muito de um ano para outro, e A é previsível."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "A tem mais risco, porque rende menos",
+          "B tem mais risco, porque oscila muito",
+          "Os dois têm o mesmo risco, pois ambos lucraram"
+        ],
+        "answer": "B tem mais risco, porque oscila muito",
+        "misconceptions": {
+          "A tem mais risco, porque rende menos": "Render menos não é risco; risco é incerteza, e A rende sempre o mesmo. Risco é a variação do resultado, não o tamanho do ganho: o resultado de B varia muito de um ano para outro, e A é previsível.",
+          "Os dois têm o mesmo risco, pois ambos lucraram": "Ter lucrado no fim não mede o risco: A é previsível, e B subiu 20% e depois caiu 10%. Risco é a variação do resultado, não o tamanho do ganho: o resultado de B varia muito de um ano para outro, e A é previsível."
+        }
+      },
+      {
+        "id": "investimentos-3-2",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:risco-retorno",
+        "prompt": "Um investimento de R$ 1.000 rendeu 20% no primeiro ano e perdeu 10% no segundo. Quanto vale ao final, em reais?",
+        "explanation": "1.000 × 1,2 × 0,9 = 1.080.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Todo investimento equilibra três coisas: quanto pode render, quanto pode variar e quando o dinheiro pode ser retirado.",
+          "Confira cada etapa. 1.000 × 1,2 × 0,9 = 1.080."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 1080,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 1100,
+            "feedback": "1.100 soma 20% e tira 10% sobre 1.000; a perda incide sobre 1.200."
+          }
+        ]
+      },
+      {
+        "id": "investimentos-3-3",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:liquidez",
+        "prompt": "Liquidez de um investimento é:",
+        "explanation": "Liquidez é a facilidade de transformar o investimento em dinheiro sem perder valor. Alta liquidez: resgate rápido; baixa liquidez: prazo de carência ou perda ao sair antes.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Todo investimento equilibra três coisas: quanto pode render, quanto pode variar e quando o dinheiro pode ser retirado.",
+          "Confira cada etapa. Liquidez é a facilidade de transformar o investimento em dinheiro sem perder valor. Alta liquidez: resgate rápido; baixa liquidez: prazo de carência ou perda ao sair antes."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "O valor mínimo necessário para aplicar",
+          "A rapidez com que o investimento rende",
+          "A facilidade de resgatar sem perder valor"
+        ],
+        "answer": "A facilidade de resgatar sem perder valor",
+        "misconceptions": {
+          "A rapidez com que o investimento rende": "A rapidez do rendimento fala de retorno, não de liquidez; liquidez trata da saída do dinheiro. Liquidez é a facilidade de transformar o investimento em dinheiro sem perder valor. Alta liquidez: resgate rápido; baixa liquidez: prazo de carência ou perda ao sair antes.",
+          "O valor mínimo necessário para aplicar": "Valor mínimo é uma condição de entrada, não de saída. Liquidez é a facilidade de transformar o investimento em dinheiro sem perder valor. Alta liquidez: resgate rápido; baixa liquidez: prazo de carência ou perda ao sair antes."
+        }
+      },
+      {
+        "id": "investimentos-3-4",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:liquidez",
+        "prompt": "Uma família guarda dinheiro para emergências, que podem acontecer a qualquer momento. O investimento mais adequado para essa reserva tem:",
+        "explanation": "Emergência exige acesso imediato e valor preservado.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Todo investimento equilibra três coisas: quanto pode render, quanto pode variar e quando o dinheiro pode ser retirado.",
+          "Confira cada etapa. Emergência exige acesso imediato e valor preservado."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Alta liquidez e baixo risco, mesmo rendendo menos",
+          "Alto risco, para render mais rápido",
+          "Retorno alto, mesmo com prazo de 5 anos"
+        ],
+        "answer": "Alta liquidez e baixo risco, mesmo rendendo menos",
+        "misconceptions": {
+          "Retorno alto, mesmo com prazo de 5 anos": "Prazo longo trava o dinheiro justamente quando ele pode ser necessário. Emergência exige acesso imediato e valor preservado.",
+          "Alto risco, para render mais rápido": "Risco alto pode fazer faltar dinheiro na hora da emergência. Emergência exige acesso imediato e valor preservado."
+        }
+      },
+      {
+        "id": "investimentos-3-5",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:risco-retorno",
+        "prompt": "Um investimento perdeu 25% em um ano. Quantos por cento ele precisa render no ano seguinte para voltar ao valor inicial? Arredonde para o inteiro mais próximo.",
+        "explanation": "Depois da perda sobra 75%; para voltar a 100% é preciso multiplicar por 4/3, ou seja, render cerca de 33%.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Todo investimento equilibra três coisas: quanto pode render, quanto pode variar e quando o dinheiro pode ser retirado.",
+          "Confira cada etapa. Depois da perda sobra 75%; para voltar a 100% é preciso multiplicar por 4/3, ou seja, render cerca de 33%."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 33,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 25,
+            "feedback": "25% sobre 75 dá 93,75, ainda abaixo de 100."
+          }
+        ]
+      },
+      {
+        "id": "investimentos-3-6",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:risco-retorno",
+        "prompt": "Um anúncio promete 'rendimento garantido de 5% ao mês, sem risco'. A leitura mais sensata é:",
+        "explanation": "5% ao mês é cerca de 80% ao ano, muito acima dos investimentos comuns; ninguém garante isso sem risco, e promessas assim costumam ser golpe.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Todo investimento equilibra três coisas: quanto pode render, quanto pode variar e quando o dinheiro pode ser retirado.",
+          "Confira cada etapa. 5% ao mês é cerca de 80% ao ano, muito acima dos investimentos comuns; ninguém garante isso sem risco, e promessas assim costumam ser golpe."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Desconfiar: 5% ao mês sem risco costuma ser golpe",
+          "Aceitar, porque está escrito que é garantido",
+          "Aceitar, porque 5% parece uma taxa pequena"
+        ],
+        "answer": "Desconfiar: 5% ao mês sem risco costuma ser golpe",
+        "misconceptions": {
+          "Aceitar, porque está escrito que é garantido": "A palavra 'garantido' não garante nada; a taxa é que denuncia. 5% ao mês é cerca de 80% ao ano, muito acima dos investimentos comuns; ninguém garante isso sem risco, e promessas assim costumam ser golpe.",
+          "Aceitar, porque 5% parece uma taxa pequena": "5% ao mês não é pouco: 1,05¹² é cerca de 1,8, quase 80% ao ano. 5% ao mês é cerca de 80% ao ano, muito acima dos investimentos comuns; ninguém garante isso sem risco, e promessas assim costumam ser golpe."
+        }
+      },
+      {
+        "id": "investimentos-3-7",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:risco-retorno",
+        "prompt": "Um investimento rendeu 30% em um ano e perdeu 30% no seguinte. Ao final, quantos por cento abaixo do valor inicial ele ficou?",
+        "explanation": "1,3 × 0,7 = 0,91: 9% abaixo.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Todo investimento equilibra três coisas: quanto pode render, quanto pode variar e quando o dinheiro pode ser retirado.",
+          "Confira cada etapa. 1,3 × 0,7 = 0,91: 9% abaixo."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 9,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 0,
+            "feedback": "Ganhar 30% e perder 30% não se anulam: a perda incide sobre um valor maior."
+          }
+        ]
+      },
+      {
+        "id": "investimentos-3-8",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:liquidez",
+        "prompt": "Um investimento tem taxa de 9% ao ano se o dinheiro ficar 2 anos e de 3% ao ano se for retirado antes. Para comparar seu rendimento com outras opções numa meta de 6 meses, qual taxa anual deve ser usada?",
+        "explanation": "A retirada em 6 meses acontece antes de 2 anos, então vale a taxa de 3% ao ano, que ainda deve ser convertida para o período de 6 meses. Isso não basta, sozinho, para decidir se a aplicação é adequada: é preciso comparar as demais condições.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Todo investimento equilibra três coisas: quanto pode render, quanto pode variar e quando o dinheiro pode ser retirado.",
+          "Confira cada etapa. A retirada em 6 meses acontece antes de 2 anos, então vale a taxa de 3% ao ano, que ainda deve ser convertida para o período de 6 meses. Isso não basta, sozinho, para decidir se a aplicação é adequada: é preciso comparar as demais condições."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "3% ao ano, a taxa prevista para retirada antecipada",
+          "6% ao ano, a média entre as duas taxas anunciadas",
+          "9% ao ano, a taxa anunciada para o prazo completo"
+        ],
+        "answer": "3% ao ano, a taxa prevista para retirada antecipada",
+        "misconceptions": {
+          "9% ao ano, a taxa anunciada para o prazo completo": "Os 9% ao ano exigem 2 anos; com retirada em 6 meses, vale a taxa de 3% ao ano. A retirada em 6 meses acontece antes de 2 anos, então vale a taxa de 3% ao ano, que ainda deve ser convertida para o período de 6 meses. Isso não basta, sozinho, para decidir se a aplicação é adequada: é preciso comparar as demais condições.",
+          "6% ao ano, a média entre as duas taxas anunciadas": "As taxas dependem do prazo: aplica-se a de retirada antecipada, não a média das duas. A retirada em 6 meses acontece antes de 2 anos, então vale a taxa de 3% ao ano, que ainda deve ser convertida para o período de 6 meses. Isso não basta, sozinho, para decidir se a aplicação é adequada: é preciso comparar as demais condições."
+        }
+      },
+      {
+        "id": "investimentos-3-9",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:metodo-organizado",
+        "prompt": "Organize os passos para escolher onde colocar um dinheiro guardado com objetivo.",
+        "explanation": "Objetivo e prazo vêm primeiro porque definem o risco aceitável; a reserva protege a decisão; só então se comparam as opções.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Definir o objetivo e em quanto tempo o dinheiro será usado → Separar antes uma reserva para emergências → Comparar rendimento líquido, risco e liquidez das opções → Escolher a opção adequada ao prazo e dividir se fizer sentido."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "represent",
+            "label": "Separar antes uma reserva para emergências"
+          },
+          {
+            "id": "solve",
+            "label": "Comparar rendimento líquido, risco e liquidez das opções"
+          },
+          {
+            "id": "verify",
+            "label": "Escolher a opção adequada ao prazo e dividir se fizer sentido"
+          },
+          {
+            "id": "understand",
+            "label": "Definir o objetivo e em quanto tempo o dinheiro será usado"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "investimentos-3-10",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:argumentacao-1",
+        "prompt": "Explique por que ganhar 30% e depois perder 30% não deixa o investimento no mesmo lugar.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: a relação entre retorno, risco e prazo.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Com R$ 100, ganhar 30% leva a R$ 130. Perder 30% de R$ 130 tira R$ 39, não R$ 30, e sobram R$ 91. A perda incide sobre um valor maior que o inicial; por isso as porcentagens não se cancelam."
+      }
+    ]
+  },
+  {
+    "id": "investimentos-4",
+    "version": 2,
+    "title": "Não colocar tudo na mesma cesta",
+    "skillId": "investimentos",
+    "objective": "Entender diversificação e comparar carteiras simples.",
+    "introduction": "Dividir o dinheiro entre investimentos diferentes reduz o estrago quando um deles vai mal. O rendimento de uma carteira é a média dos rendimentos, ponderada pelo quanto foi para cada um.",
+    "lab": "bars",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["investimentos-3"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "investimentos-4-1",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:carteira",
+        "prompt": "Uma pessoa aplica R$ 600 em A, que rendeu 10%, e R$ 400 em B, que rendeu 5%. Quanto a carteira rendeu, em reais?",
+        "explanation": "60 + 20 = 80.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Dividir o dinheiro entre investimentos diferentes reduz o estrago quando um deles vai mal.",
+          "Confira cada etapa. 60 + 20 = 80."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 80,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 75,
+            "feedback": "75 aplica a média simples de 7,5% aos 1.000; as partes têm pesos diferentes."
+          }
+        ]
+      },
+      {
+        "id": "investimentos-4-2",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:carteira",
+        "prompt": "Na carteira anterior (R$ 600 a 10% e R$ 400 a 5%), o rendimento percentual do total foi:",
+        "explanation": "80 ÷ 1.000 = 8%.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Dividir o dinheiro entre investimentos diferentes reduz o estrago quando um deles vai mal.",
+          "Confira cada etapa. 80 ÷ 1.000 = 8%."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["7,5%", "8%", "15%"],
+        "answer": "8%",
+        "misconceptions": {
+          "7,5%": "7,5% é a média simples; A pesa mais na carteira. 80 ÷ 1.000 = 8%.",
+          "15%": "15% soma as taxas. 80 ÷ 1.000 = 8%."
+        }
+      },
+      {
+        "id": "investimentos-4-3",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:diversificacao",
+        "prompt": "Uma pessoa colocou todo o dinheiro em um único investimento que perdeu 40%. Se tivesse dividido em quatro investimentos iguais, só esse perdesse 40% e os outros três não variassem, a perda da carteira seria de:",
+        "explanation": "40% de um quarto = 10% do total.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Dividir o dinheiro entre investimentos diferentes reduz o estrago quando um deles vai mal.",
+          "Confira cada etapa. 40% de um quarto = 10% do total."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["40%", "10%", "4%"],
+        "answer": "10%",
+        "misconceptions": {
+          "40%": "40% foi só da parte afetada, que era um quarto. 40% de um quarto = 10% do total.",
+          "4%": "Um quarto de 40% é 10%, não 4%. 40% de um quarto = 10% do total."
+        }
+      },
+      {
+        "id": "investimentos-4-4",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:carteira",
+        "prompt": "Uma carteira tem R$ 2.000 em renda fixa a 8% ao ano e R$ 500 em ações que caíram 12% no ano. Quanto a carteira rendeu no ano, em reais?",
+        "explanation": "160 − 60 = 100.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Dividir o dinheiro entre investimentos diferentes reduz o estrago quando um deles vai mal.",
+          "Confira cada etapa. 160 − 60 = 100."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 100,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 220,
+            "feedback": "Somou a perda das ações como se fosse ganho."
+          }
+        ]
+      },
+      {
+        "id": "investimentos-4-5",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:diversificacao",
+        "prompt": "Diversificar significa:",
+        "explanation": "O que protege é a diferença de comportamento entre as partes: investimentos que não sobem e descem juntos amortecem as quedas.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Dividir o dinheiro entre investimentos diferentes reduz o estrago quando um deles vai mal.",
+          "Confira cada etapa. O que protege é a diferença de comportamento entre as partes: investimentos que não sobem e descem juntos amortecem as quedas."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Distribuir o dinheiro entre aplicações que não caem juntas",
+          "Aplicar em vários investimentos iguais",
+          "Trocar de investimento sempre que um cair"
+        ],
+        "answer": "Distribuir o dinheiro entre aplicações que não caem juntas",
+        "misconceptions": {
+          "Aplicar em vários investimentos iguais": "Vários iguais caem juntos: não há proteção. O que protege é a diferença de comportamento entre as partes: investimentos que não sobem e descem juntos amortecem as quedas.",
+          "Trocar de investimento sempre que um cair": "Trocar a cada queda gera custo e costuma vender na baixa; isso não é diversificar. O que protege é a diferença de comportamento entre as partes: investimentos que não sobem e descem juntos amortecem as quedas."
+        }
+      },
+      {
+        "id": "investimentos-4-6",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:carteira",
+        "prompt": "Uma pessoa tem R$ 4.000 e quer 25% em um investimento de mais risco. Quantos reais vão para ele?",
+        "explanation": "25% de 4.000 = 1.000.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Dividir o dinheiro entre investimentos diferentes reduz o estrago quando um deles vai mal.",
+          "Confira cada etapa. 25% de 4.000 = 1.000."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 1000,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 3000,
+            "feedback": "3.000 é a parte de menor risco, os outros 75%."
+          }
+        ]
+      },
+      {
+        "id": "investimentos-4-7",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:carteira",
+        "prompt": "Carteira 1: 100% em um investimento que rendeu 12%. Carteira 2: metade a 12% e metade a 6%. Sobre o ano, é correto dizer:",
+        "explanation": "A carteira 2 rendeu (12% + 6%) ÷ 2 = 9%, menos que a 1. A carteira 1 está toda em um único investimento, por isso é mais concentrada. Só esses rendimentos não permitem medir o risco total de cada carteira.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Dividir o dinheiro entre investimentos diferentes reduz o estrago quando um deles vai mal.",
+          "Confira cada etapa. A carteira 2 rendeu (12% + 6%) ÷ 2 = 9%, menos que a 1. A carteira 1 está toda em um único investimento, por isso é mais concentrada. Só esses rendimentos não permitem medir o risco total de cada carteira."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "A carteira 1 rendeu mais, com a mesma concentração da 2",
+          "A carteira 1 rendeu 12% contra 9%, com maior concentração",
+          "A carteira 2 rendeu mais, porque é diversificada"
+        ],
+        "answer": "A carteira 1 rendeu 12% contra 9%, com maior concentração",
+        "misconceptions": {
+          "A carteira 2 rendeu mais, porque é diversificada": "Nesse ano a carteira 2 rendeu 9%; dividir entre investimentos não garante rendimento maior. A carteira 2 rendeu (12% + 6%) ÷ 2 = 9%, menos que a 1. A carteira 1 está toda em um único investimento, por isso é mais concentrada. Só esses rendimentos não permitem medir o risco total de cada carteira.",
+          "A carteira 1 rendeu mais, com a mesma concentração da 2": "O rendimento está certo, mas a concentração é diferente: a carteira 1 depende de um investimento só. A carteira 2 rendeu (12% + 6%) ÷ 2 = 9%, menos que a 1. A carteira 1 está toda em um único investimento, por isso é mais concentrada. Só esses rendimentos não permitem medir o risco total de cada carteira."
+        }
+      },
+      {
+        "id": "investimentos-4-8",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:carteira",
+        "prompt": "Uma carteira de R$ 3.000 tem três partes iguais que renderam 9%, 3% e −3%. Qual foi o rendimento da carteira, em porcentagem?",
+        "explanation": "(9 + 3 − 3) ÷ 3 = 3%, porque as partes são iguais.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Dividir o dinheiro entre investimentos diferentes reduz o estrago quando um deles vai mal.",
+          "Confira cada etapa. (9 + 3 − 3) ÷ 3 = 3%, porque as partes são iguais."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 9,
+            "feedback": "9% foi só uma das três partes."
+          }
+        ]
+      },
+      {
+        "id": "investimentos-4-9",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:verificacao-de-solucao",
+        "prompt": "Depois de resolver uma atividade da missão “Não colocar tudo na mesma cesta”, coloque em ordem os passos para conferir a resposta.",
+        "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A conferência termina olhando a resposta de novo.",
+          "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "solve",
+            "label": "Recalcular e testar um caso simples"
+          },
+          {
+            "id": "verify",
+            "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
+          },
+          {
+            "id": "understand",
+            "label": "Retomar a pergunta e a unidade esperada"
+          },
+          {
+            "id": "represent",
+            "label": "Refazer a relação usada na solução"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "investimentos-4-10",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:argumentacao-2",
+        "prompt": "Um anúncio promete 5% ao mês garantido. Mostre com uma conta por que isso é suspeito.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: a relação entre retorno, risco e prazo.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "5% ao mês, com reinvestimento, dá 1,05 elevado a 12, cerca de 1,80: quase 80% ao ano. Aplicações de baixo risco rendem algo perto da taxa básica de juros, muito longe de 80% ao ano. Algo que promete tanto sem risco não fecha a conta; é sinal de golpe."
+      }
+    ]
+  },
+  {
+    "id": "investimentos-5",
+    "version": 2,
+    "title": "Investir para decidir",
+    "skillId": "investimentos",
+    "objective": "Comparar alternativas de investimento considerando objetivo, prazo, risco e custos.",
+    "introduction": "Não existe o melhor investimento; existe o mais adequado para um objetivo, um prazo e uma tolerância a perdas. A decisão compara rendimento líquido, risco e liquidez com o que se quer.",
+    "lab": "bars",
+    "free": false,
+    "kind": "mission",
+    "stage": "challenge",
+    "prerequisites": ["investimentos-4"],
+    "estimatedMinutes": 18,
+    "items": [
+      {
+        "id": "investimentos-5-1",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:decisao",
+        "prompt": "Uma família quer trocar de geladeira daqui a 8 meses e tem R$ 2.000 guardados. A melhor escolha é:",
+        "explanation": "Prazo curto e objetivo definido pedem segurança e liquidez.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Não existe o melhor investimento; existe o mais adequado para um objetivo, um prazo e uma tolerância a perdas.",
+          "Confira cada etapa. Prazo curto e objetivo definido pedem segurança e liquidez."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Ações, porque podem render muito",
+          "Um investimento com prazo de 3 anos e taxa alta",
+          "Um investimento de baixo risco e resgate livre, mesmo rendendo menos"
+        ],
+        "answer": "Um investimento de baixo risco e resgate livre, mesmo rendendo menos",
+        "misconceptions": {
+          "Ações, porque podem render muito": "Em 8 meses as ações podem estar em baixa justo na hora da compra. Prazo curto e objetivo definido pedem segurança e liquidez.",
+          "Um investimento com prazo de 3 anos e taxa alta": "O dinheiro ficaria preso além da data da compra. Prazo curto e objetivo definido pedem segurança e liquidez."
+        }
+      },
+      {
+        "id": "investimentos-5-2",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:decisao",
+        "prompt": "Em 1 ano, A rende 8% e desconta ao final uma taxa de 1,5% do valor inicialmente aplicado; B rende 6% sem taxa. Sem impostos, qual é a diferença, em pontos percentuais, entre os rendimentos líquidos?",
+        "explanation": "A líquida: 6,5%; B: 6%; diferença 0,5 ponto.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Não existe o melhor investimento; existe o mais adequado para um objetivo, um prazo e uma tolerância a perdas.",
+          "Confira cada etapa. A líquida: 6,5%; B: 6%; diferença 0,5 ponto."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 0.5,
+          "tolerance": 0,
+          "acceptedForms": ["decimal", "fraction"]
+        },
+        "misreads": [
+          {
+            "value": 2,
+            "feedback": "2 compara 8% com 6% sem tirar a taxa de A."
+          }
+        ]
+      },
+      {
+        "id": "investimentos-5-3",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:decisao",
+        "prompt": "Um investimento rende 12% ao ano e paga 20% de imposto sobre o rendimento. Outro rende 7% e é isento de imposto. O rendimento líquido de imposto do primeiro é:",
+        "explanation": "20% de 12% = 2,4 pontos de imposto; sobra 9,6%.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Não existe o melhor investimento; existe o mais adequado para um objetivo, um prazo e uma tolerância a perdas.",
+          "Confira cada etapa. 20% de 12% = 2,4 pontos de imposto; sobra 9,6%."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "2,4%",
+          "12%, porque imposto não muda o rendimento",
+          "9,6% ao ano, ainda maior que os 7% do segundo"
+        ],
+        "answer": "9,6% ao ano, ainda maior que os 7% do segundo",
+        "misconceptions": {
+          "12%, porque imposto não muda o rendimento": "O imposto reduz o que fica com o investidor. 20% de 12% = 2,4 pontos de imposto; sobra 9,6%.",
+          "2,4%": "2,4% é o imposto, não o que sobra. 20% de 12% = 2,4 pontos de imposto; sobra 9,6%."
+        }
+      },
+      {
+        "id": "investimentos-5-4",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:decisao",
+        "prompt": "Uma pessoa investe R$ 10.000 a 9% ao ano. O imposto é 15% sobre o rendimento. Quanto ela recebe de rendimento líquido no ano, em reais?",
+        "explanation": "Rendimento 900; imposto 135; líquido 765.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Não existe o melhor investimento; existe o mais adequado para um objetivo, um prazo e uma tolerância a perdas.",
+          "Confira cada etapa. Rendimento 900; imposto 135; líquido 765."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 765,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 900,
+            "feedback": "900 é o bruto; falta descontar 15% de imposto."
+          }
+        ]
+      },
+      {
+        "id": "investimentos-5-5",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:decisao",
+        "prompt": "Uma pessoa jovem guarda para a aposentadoria, daqui a 40 anos. Sobre risco, faz sentido que ela:",
+        "explanation": "Prazo longo dilui oscilações; concentrar tudo no que subiu antes ignora o risco.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Não existe o melhor investimento; existe o mais adequado para um objetivo, um prazo e uma tolerância a perdas.",
+          "Confira cada etapa. Prazo longo dilui oscilações; concentrar tudo no que subiu antes ignora o risco."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Evite qualquer risco, porque é muito dinheiro",
+          "Coloque tudo no investimento de maior retorno passado",
+          "Aceite mais oscilação em parte da carteira, porque tem tempo para atravessar quedas"
+        ],
+        "answer": "Aceite mais oscilação em parte da carteira, porque tem tempo para atravessar quedas",
+        "misconceptions": {
+          "Evite qualquer risco, porque é muito dinheiro": "Zero risco por 40 anos costuma render pouco acima da inflação. Prazo longo dilui oscilações; concentrar tudo no que subiu antes ignora o risco.",
+          "Coloque tudo no investimento de maior retorno passado": "Retorno passado não garante o futuro; concentração aumenta o risco. Prazo longo dilui oscilações; concentrar tudo no que subiu antes ignora o risco."
+        }
+      },
+      {
+        "id": "investimentos-5-6",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:decisao",
+        "prompt": "Uma família guarda R$ 300 por mês. Ela decide colocar 80% em baixo risco e 20% em maior risco. Quantos reais por mês vão para a parte de maior risco?",
+        "explanation": "20% de 300 = 60.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Não existe o melhor investimento; existe o mais adequado para um objetivo, um prazo e uma tolerância a perdas.",
+          "Confira cada etapa. 20% de 300 = 60."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 60,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 240,
+            "feedback": "240 é a parte de baixo risco."
+          }
+        ]
+      },
+      {
+        "id": "investimentos-5-7",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:decisao",
+        "prompt": "Um amigo diz que 'investiu em algo que rendeu 50% no mês passado' e sugere colocar todas as economias lá. A resposta mais prudente é:",
+        "explanation": "Retorno passado extremo indica risco extremo: quem rende 50% em um mês pode perder 50%, e as economias não devem ficar num lugar só.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Não existe o melhor investimento; existe o mais adequado para um objetivo, um prazo e uma tolerância a perdas.",
+          "Confira cada etapa. Retorno passado extremo indica risco extremo: quem rende 50% em um mês pode perder 50%, e as economias não devem ficar num lugar só."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Aceitar, mas só com metade das economias",
+          "Recusar: um mês bom não garante o próximo",
+          "Aceitar, porque 50% em um mês é muito"
+        ],
+        "answer": "Recusar: um mês bom não garante o próximo",
+        "misconceptions": {
+          "Aceitar, porque 50% em um mês é muito": "Ganho alto no passado não é garantia; é sinal de oscilação. Retorno passado extremo indica risco extremo: quem rende 50% em um mês pode perder 50%, e as economias não devem ficar num lugar só.",
+          "Aceitar, mas só com metade das economias": "Metade das economias em algo tão volátil ainda é muito. Retorno passado extremo indica risco extremo: quem rende 50% em um mês pode perder 50%, e as economias não devem ficar num lugar só."
+        }
+      },
+      {
+        "id": "investimentos-5-8",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:decisao",
+        "prompt": "Por que uma reserva de emergência deve existir antes de investir em coisas de mais risco?",
+        "explanation": "Sem reserva, uma emergência obriga a vender o investimento arriscado num momento ruim ou a pegar empréstimo caro. A reserva evita transformar um imprevisto em prejuízo ou dívida.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Não existe o melhor investimento; existe o mais adequado para um objetivo, um prazo e uma tolerância a perdas.",
+          "Confira cada etapa. Sem reserva, uma emergência obriga a vender o investimento arriscado num momento ruim ou a pegar empréstimo caro. A reserva evita transformar um imprevisto em prejuízo ou dívida."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Porque evita vender o investimento na baixa ou se endividar",
+          "Porque investimentos de risco exigem reserva por lei",
+          "Porque a reserva rende mais que os investimentos de risco"
+        ],
+        "answer": "Porque evita vender o investimento na baixa ou se endividar",
+        "misconceptions": {
+          "Porque investimentos de risco exigem reserva por lei": "Não é exigência legal; é prudência. Sem reserva, uma emergência obriga a vender o investimento arriscado num momento ruim ou a pegar empréstimo caro. A reserva evita transformar um imprevisto em prejuízo ou dívida.",
+          "Porque a reserva rende mais que os investimentos de risco": "A reserva costuma render menos; a função dela é estar disponível na hora do imprevisto. Sem reserva, uma emergência obriga a vender o investimento arriscado num momento ruim ou a pegar empréstimo caro. A reserva evita transformar um imprevisto em prejuízo ou dívida."
+        }
+      },
+      {
+        "id": "investimentos-5-9",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:comparacao-de-metodos",
+        "prompt": "Na missão “Investir para decidir”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.",
+        "explanation": "Comparar dois caminhos com os mesmos dados mostra se a conclusão é firme.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A escolha vem só depois de comparar.",
+          "A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "verify",
+            "label": "Escolher uma conclusão e justificar a escolha"
+          },
+          {
+            "id": "understand",
+            "label": "Descrever duas estratégias possíveis"
+          },
+          {
+            "id": "represent",
+            "label": "Executar as duas com os mesmos dados"
+          },
+          {
+            "id": "solve",
+            "label": "Comparar etapas e resultados"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "investimentos-5-10",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:argumentacao-3",
+        "prompt": "Explique por que dividir R$ 1.000 em quatro investimentos diferentes reduz o risco, com um exemplo em que um deles perde 40%.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: a relação entre retorno, risco e prazo.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Se tudo estivesse em um só investimento e ele perdesse 40%, a perda seria R$ 400. Dividindo em quatro partes de R$ 250 e só uma perdendo 40%, a perda é R$ 100, ou 10% do total. As outras três partes podem até ter rendido e compensado."
+      }
+    ]
+  },
+  {
+    "id": "investimentos-recuperacao-1",
+    "version": 1,
+    "title": "Investimentos e risco: novo encontro 1",
+    "skillId": "investimentos",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "investimentos-recuperacao-1-1",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:rendimento",
+        "prompt": "Num exemplo sem aportes, retiradas nem custos, R$ 1.250 tornam-se R$ 1.350. Qual é o rendimento em %?",
+        "explanation": "Ganho 100 sobre 1.250: 8%.",
+        "hints": [
+          "Separe o capital aplicado do ganho.",
+          "O rendimento percentual é ganho dividido pelo capital inicial.",
+          "Ganho 100 sobre 1.250: 8%."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 8,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "investimentos-recuperacao-1-2",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:aportes",
+        "prompt": "Deposita-se R$ 200 no início de um mês, com rendimento hipotético de 10% nesse mês. Logo após o rendimento, depositam-se mais R$ 80. Qual é o saldo em reais?",
+        "explanation": "O primeiro depósito vira 220; o segundo ainda não rendeu: 220 + 80 = 300.",
+        "hints": [
+          "A data de cada aporte determina por quanto tempo ele rende.",
+          "Calcule cada aporte até a mesma data antes de somar.",
+          "O primeiro depósito vira 220; o segundo ainda não rendeu: 220 + 80 = 300."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 300,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "investimentos-recuperacao-1-3",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:diversificacao",
+        "prompt": "Uma carteira hipotética tem R$ 300 em A e R$ 700 em B. A perde 20% e B não muda. Qual é a perda total em reais?",
+        "explanation": "Só A varia: 300 × 0,20 = 60.",
+        "hints": [
+          "Diversificar distribui exposições, mas não elimina todos os riscos.",
+          "Observe a parcela alocada em cada grupo e o efeito de cada variação.",
+          "Só A varia: 300 × 0,20 = 60."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 60,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  },
+  {
+    "id": "investimentos-recuperacao-2",
+    "version": 1,
+    "title": "Investimentos e risco: novo encontro 2",
+    "skillId": "investimentos",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "investimentos-recuperacao-2-1",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:rendimento",
+        "prompt": "Uma aplicação hipotética de R$ 840 rende 5% em um período, sem custos. Qual é o ganho em reais?",
+        "explanation": "840 × 0,05 = 42.",
+        "hints": [
+          "Separe o capital aplicado do ganho.",
+          "Multiplique o capital pela taxa em forma decimal para encontrar o ganho em reais.",
+          "840 × 0,05 = 42."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 42,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "investimentos-recuperacao-2-2",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:aportes",
+        "prompt": "Uma conta começa zerada e recebe R$ 75 ao fim de cada mês. Sem rendimentos nem custos, qual é o saldo após 8 depósitos, em reais?",
+        "explanation": "8 × 75 = 600.",
+        "hints": [
+          "A data de cada aporte determina por quanto tempo ele rende.",
+          "Calcule cada aporte até a mesma data antes de somar.",
+          "8 × 75 = 600."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 600,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "investimentos-recuperacao-2-3",
+        "skillId": "investimentos",
+        "familyId": "investimentos:learn:diversificacao",
+        "prompt": "Uma carteira aplica 40% em um ativo que sobe 15% e 60% em outro que sobe 5%. Qual é seu retorno no período, em %, sem custos ou movimentações?",
+        "explanation": "0,4 × 15% + 0,6 × 5% = 9%.",
+        "hints": [
+          "Diversificar distribui exposições, mas não elimina todos os riscos.",
+          "Observe a parcela alocada em cada grupo e o efeito de cada variação.",
+          "0,4 × 15% + 0,6 × 5% = 9%."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 9,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  }
+]
