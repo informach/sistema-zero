@@ -195,7 +195,7 @@ test('a prova da confirmação nunca passa pelo refresh-on-401 do gatewayFetch',
 })
 
 test('o 401 da confirmação sai explícito: a prova recusada com o código dela, o resto como sessão que caiu', async () => {
-  const body = async (response: Response) => ({
+  const body = async (response: Response): Promise<Record<string, unknown>> => ({
     status: response.status,
     ...((await response.json()) as Record<string, unknown>),
   })
