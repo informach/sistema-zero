@@ -1,5 +1,5 @@
 import { afterEach, beforeAll, describe, expect, it } from 'bun:test'
-import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import * as Blockly from 'blockly/core'
 import { assemblerEntries } from '../../blockly/assembler'
 import { notifyBlockMetadataChange } from '../../blockly/authoring'
@@ -141,9 +141,11 @@ describe('montador por cartões', () => {
         workspace.getBlockById('conta')?.setFieldValue('-', 'OP')
         await tick()
       })
-      expect(screen.getByRole('button', { name: 'OP: −' }).getAttribute('aria-pressed')).toBe(
-        'true',
-      )
+      await waitFor(() => {
+        expect(screen.getByRole('button', { name: 'OP: −' }).getAttribute('aria-pressed')).toBe(
+          'true',
+        )
+      })
     } finally {
       workspace.dispose()
     }
