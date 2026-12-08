@@ -16,33 +16,37 @@ const failing = {
     throw new Error('controle da fonte fora do ar')
   },
 }
+/** A baixa lida como um objeto qualquer: a fonte é um campo a mais, que o teste confere. */
+const read = (reader: { mode(): Promise<CreationSourceMode> }, options?: { explicit?: boolean }) =>
+  withCreationSource<Record<string, unknown>>(reader, Promise.resolve(ticket), options)
 
 describe('a fonte na baixa V1 com o leitor selado do Estúdio', () => {
   test('com `explicit`, cada modo diz a fonte, inclusive `legacy`', async () => {
     const explicit = { explicit: true }
-    expect(await withCreationSource(source('legacy'), Promise.resolve(ticket), explicit)).toEqual({
+    expect(await read(source('legacy'), explicit)).toEqual({
       ...ticket,
       creationSource: 'legacy',
     })
-    expect(await withCreationSource(source('frozen'), Promise.resolve(ticket), explicit)).toEqual({
+    expect(await read(source('frozen'), explicit)).toEqual({
       ...ticket,
       creationSource: 'migrating',
     })
-    expect(
-      await withCreationSource(source('canonical'), Promise.resolve(ticket), explicit),
-    ).toEqual({ ...ticket, creationSource: 'canonical_subject' })
+    expect(await read(source('canonical'), explicit)).toEqual({
+      ...ticket,
+      creationSource: 'canonical_subject',
+    })
   })
 
   test('com `explicit`, a leitura do modo que falha deixa a resposta SEM fonte (quem lê decide fechado)', async () => {
-    const answer = await withCreationSource(failing, Promise.resolve(ticket), { explicit: true })
+    const answer = await read(failing, { explicit: true })
     expect(answer).toEqual(ticket)
     expect('creationSource' in answer).toBe(false)
   })
 
   test('sem `explicit`, nada muda: `legacy` e a falha seguem sem fonte', async () => {
-    expect(await withCreationSource(source('legacy'), Promise.resolve(ticket))).toEqual(ticket)
-    expect(await withCreationSource(failing, Promise.resolve(ticket))).toEqual(ticket)
-    expect(await withCreationSource(source('canonical'), Promise.resolve(ticket))).toEqual({
+    expect(await read(source('legacy'))).toEqual(ticket)
+    expect(await read(failing)).toEqual(ticket)
+    expect(await read(source('canonical'))).toEqual({
       ...ticket,
       creationSource: 'canonical_subject',
     })

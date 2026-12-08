@@ -79,6 +79,8 @@ function ticketOf(sealed: SealedProject, revision: number) {
     },
     parts: sealed.parts.map((part) => ({ storageKey: part.storageKey, ...part.ref })),
     studioSealReceipt: sealed.receipt,
+    // A baixa com o leitor selado diz a fonte sempre (Members, revisão da 6.4): sem ela, o BFF fecha.
+    creationSource: 'legacy',
   }
 }
 
