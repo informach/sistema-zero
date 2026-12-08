@@ -10,14 +10,41 @@ const ROOM_ROUTE = /^\/v1\/rooms\/([0-9a-f-]{36})\/(seats|close|connect)$/i
 const json = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), { status, headers: PRIVATE })
 
+/**
+ * Lê o corpo em pedaços e para no teto: o servidor do Colyseus aceita corpos grandes, então o
+ * limite mora aqui. Corpo maior que o teto (ou sem fim) é recusado sem ser lido inteiro.
+ */
 async function readBody(request: Request): Promise<Record<string, unknown> | null> {
   const declared = Number(request.headers.get('content-length') ?? '0')
   if (declared > MAX_BODY_BYTES) return null
-  const text = await request.text()
-  if (text.length > MAX_BODY_BYTES) return null
-  if (!text) return {}
+  const reader = request.body?.getReader()
+  const parts: Uint8Array[] = []
+  let size = 0
+  if (reader) {
+    try {
+      while (true) {
+        const { done, value } = await reader.read()
+        if (done) break
+        size += value.byteLength
+        if (size > MAX_BODY_BYTES) {
+          await reader.cancel().catch(() => undefined)
+          return null
+        }
+        parts.push(value)
+      }
+    } finally {
+      reader.releaseLock()
+    }
+  }
+  if (!size) return {}
+  const bytes = new Uint8Array(size)
+  let offset = 0
+  for (const part of parts) {
+    bytes.set(part, offset)
+    offset += part.byteLength
+  }
   try {
-    const value: unknown = JSON.parse(text)
+    const value: unknown = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes))
     return value && typeof value === 'object' && !Array.isArray(value)
       ? (value as Record<string, unknown>)
       : null
