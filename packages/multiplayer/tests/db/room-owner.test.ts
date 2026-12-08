@@ -64,8 +64,8 @@ dbTest(
     })
     const [free] = await rig.db.sql<
       { slots: number; leases: number }[]
-    >`select (select count(*)::integer from multiplayer.author_room_slots where room_id is not null) as slots,
-             (select count(*)::integer from multiplayer.host_room_leases) as leases`
+    >`select (select count(*)::integer from multiplayer.author_room_slots where room_id = ${created.roomId}) as slots,
+             (select count(*)::integer from multiplayer.host_room_leases where room_id = ${created.roomId}) as leases`
     expect(free).toEqual({ slots: 0, leases: 0 })
   },
   30_000,

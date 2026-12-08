@@ -131,6 +131,7 @@ export async function startRooms(
   options: {
     artifacts?: RoomArtifactSource | null
     wrapRuntimeStore?: (store: RoomRuntimeStore) => RoomRuntimeStore
+    kernel?: { maxProcesses?: number; maxRoomsPerProcess?: number }
   } = {},
 ): Promise<RoomsHarness> {
   const rig = await createMultiplayerRig({ isolatedDatabase: true })
@@ -152,6 +153,7 @@ export async function startRooms(
       artifacts: options.artifacts === null ? undefined : (options.artifacts ?? artifacts),
       clock: rig.clock.now,
       wrapRuntimeStore: options.wrapRuntimeStore,
+      kernel: options.kernel,
     },
   )
   try {
