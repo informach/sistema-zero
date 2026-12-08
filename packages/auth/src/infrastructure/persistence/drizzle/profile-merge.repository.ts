@@ -762,8 +762,18 @@ export class DrizzleProfileMergeRepository {
     const request = ProfileMergePurposeRequestSchema.parse(input)
     const checkedAt = this.clock()
     const [row] = await this.db.select().from(runs).where(eq(runs.id, request.runId)).limit(1)
+    // O nascimento de F com os microssegundos do banco (os pares gravam o retrato do sujeito em
+    // UTC6, e o Date do JavaScript perderia os microssegundos).
     const [target] = row
-      ? await this.db.select().from(profiles).where(eq(profiles.id, row.targetProfileId)).limit(1)
+      ? await this.db
+          .select({
+            accountUserId: profiles.accountUserId,
+            familyId: profiles.familyId,
+            createdAt: sql<string>`to_char(${profiles.createdAt} at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`,
+          })
+          .from(profiles)
+          .where(eq(profiles.id, row.targetProfileId))
+          .limit(1)
       : []
     const frame = (run: ProfileMergePurpose['run']) =>
       ProfileMergePurposeSchema.parse({
@@ -797,7 +807,7 @@ export class DrizzleProfileMergeRepository {
       target: {
         creatorAccountId: target.accountUserId,
         familyId: target.familyId,
-        createdAt: target.createdAt.toISOString(),
+        createdAt: target.createdAt,
       },
     })
   }
