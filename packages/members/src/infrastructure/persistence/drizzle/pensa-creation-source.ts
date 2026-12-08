@@ -1,0 +1,158 @@
+import type { LearningStorageIdentity } from '@sistemazero/core/learning-identity'
+import type * as P from '@sistemazero/core/pensa'
+import { and, eq, isNull, sql } from 'drizzle-orm'
+import type { CourseAudience } from '../../../domain/course/course'
+import type { CreationTool } from '../../../domain/creations/creation'
+import { CreationSourceMigratingError } from '../../../domain/creations/creation.errors'
+import {
+  CreationHistoryConflictError,
+  CreationHistoryUnavailableError,
+  CreationSourceStateSchema,
+} from '../../../domain/creations/creation-history'
+import type { CreationSourceMode } from '../../../domain/ports/creation-source-mode.port'
+import type { Database } from './db'
+import { creationSourceControls, creations, learningCreations } from './schema'
+
+type Reader = Pick<Database, 'select' | 'execute'>
+
+/**
+ * Virada, lote V6b: o ÚNICO leitor do modo da fonte das criações no Pensa.
+ *
+ * - `snapshot` (leituras: carregar o projeto, o contexto da equipe): só a linha de controle da
+ *   fotografia, sem trava. Sem a linha, ou com ela inválida, fica o V1, como em
+ *   `subjectCreationReadSelection` (o leitor de hoje não dependia dela).
+ * - `share` (a cópia, a restauração, as missões e as artes): a mesma trava compartilhada e a mesma
+ *   linha de controle `FOR SHARE` do gatilho 0219 e dos gravadores canônicos
+ *   (`assertCanonicalCreationSource`). O freeze, a ativação e a volta esperam esta transação.
+ *
+ * Lê só a linha de controle, como a régua da V5 e da V6. Quando a V7a trouxer o leitor versionado
+ * da ativação (`readVersionedCreationSourceOperation`, dentro de `readCreationSourceState`), a troca
+ * é aqui, num lugar só.
+ */
+export async function readPensaCreationSourceMode(
+  tx: Reader,
+  access: 'snapshot' | 'share',
+): Promise<CreationSourceMode> {
+  if (access === 'share')
+    await tx.execute(
+      sql`select pg_advisory_xact_lock_shared(hashtextextended('creation-source:creations',0))`,
+    )
+  const query = tx
+    .select({
+      mode: creationSourceControls.mode,
+      version: creationSourceControls.version,
+      operationId: creationSourceControls.operationId,
+    })
+    .from(creationSourceControls)
+    .where(eq(creationSourceControls.id, 'creations'))
+    .limit(1)
+  const [row] = access === 'share' ? await query.for('share') : await query
+  const state = row ? CreationSourceStateSchema.safeParse(row) : null
+  if (access === 'snapshot') return state?.success ? state.data.mode : 'legacy'
+  if (!row) throw new CreationHistoryUnavailableError()
+  if (!state?.success) throw new CreationHistoryConflictError()
+  return state.data.mode
+}
+
+/**
+ * Lote V6b: quem grava confere o modo de novo sob a trava. Se a fotografia (a carga do projeto, no
+ * começo da transação) leu outro modo, a fonte mudou no meio do pedido: o 503 da pausa, com o
+ * `retry-after`; o cliente repete o mesmo pedido.
+ */
+export async function lockPensaCreationSource(
+  tx: Reader,
+  snapshot: CreationSourceMode,
+): Promise<CreationSourceMode> {
+  const mode = await readPensaCreationSourceMode(tx, 'share')
+  if (mode !== snapshot) throw new CreationSourceMigratingError()
+  return mode
+}
+
+/**
+ * O armazenamento que o Pensa lê e grava para o jogo e as artes: a mesma regra de
+ * `subjectCreationReadSelection` para a família e o adulto (o V1 em `legacy` e `frozen`; o canônico
+ * em `canonical`). O Pensa não tem perfil da escola.
+ */
+export type PensaCreationStore =
+  | { readonly kind: 'legacy'; readonly table: typeof creations }
+  | { readonly kind: 'canonical'; readonly table: typeof learningCreations }
+
+const LEGACY_STORE: PensaCreationStore = { kind: 'legacy', table: creations }
+const CANONICAL_STORE: PensaCreationStore = { kind: 'canonical', table: learningCreations }
+
+export function pensaCreationStore(mode: CreationSourceMode): PensaCreationStore {
+  return mode === 'canonical' ? CANONICAL_STORE : LEGACY_STORE
+}
+
+/** O sujeito canônico de quem grava: o perfil (com a conta dele no Pensa) ou a conta adulta. */
+export function pensaCreationIdentity(actor: {
+  profileId: string
+  accountId: string
+  audience?: P.PensaActor['audience']
+}): LearningStorageIdentity {
+  return actor.audience === 'adult'
+    ? { kind: 'adult_account', accountId: actor.accountId }
+    : {
+        kind: 'learner_profile',
+        profileId: actor.profileId,
+        creatorAccountSnapshotId: actor.accountId,
+      }
+}
+
+export interface PensaCreationOwner {
+  userId: string
+  audience: CourseAudience
+  /** V1: `account_id`; canônico: `creator_account_snapshot_id` (no adulto, a própria conta). */
+  accountId?: string
+  /**
+   * A conferência das artes da restauração nunca filtrou o público no V1. No canônico o tipo do
+   * sujeito sempre filtra (a CHECK amarra o tipo ao público).
+   */
+  anyLegacyAudience?: true
+}
+
+/** Uma criação viva do dono, na mesma ordem das condições de antes no V1. */
+export function pensaCreationWhere(
+  store: PensaCreationStore,
+  owner: PensaCreationOwner,
+  item: { tool: CreationTool; itemId: string },
+) {
+  const table = store.table
+  return and(
+    store.kind === 'canonical'
+      ? eq(
+          store.table.subjectKind,
+          owner.audience === 'adult' ? 'adult_account' : 'learner_profile',
+        )
+      : undefined,
+    eq(table.userId, owner.userId),
+    store.kind === 'legacy' && owner.anyLegacyAudience
+      ? undefined
+      : eq(table.audience, owner.audience),
+    owner.accountId === undefined ? undefined : eq(table.accountId, owner.accountId),
+    eq(table.tool, item.tool),
+    eq(table.itemId, item.itemId),
+    isNull(table.deletedAt),
+  )
+}
+
+/** A linha inteira, com a conta da origem anulável (o canônico guarda o criador). */
+export type PensaCreationRow = Omit<typeof creations.$inferSelect, 'accountId'> & {
+  accountId: string | null
+}
+
+export async function selectPensaCreation(
+  tx: Pick<Database, 'select'>,
+  store: PensaCreationStore,
+  owner: PensaCreationOwner,
+  item: { tool: CreationTool; itemId: string },
+  lock: 'update' | null,
+): Promise<PensaCreationRow | undefined> {
+  const query = tx
+    .select()
+    .from(store.table)
+    .where(pensaCreationWhere(store, owner, item))
+    .limit(1)
+  const [row] = lock ? await query.for('update') : await query
+  return row
+}
