@@ -421,7 +421,7 @@ export class InMemoryLiveCourses implements LiveCoursePort {
     return structuredClone(
       [...this.courses.values()].filter(
         (course) =>
-          course.modality === 'live' &&
+          course.cohortSource !== null &&
           course.status !== 'archived' &&
           (!filter.ids || filter.ids.includes(course.id)) &&
           (!filter.audience || course.audience === filter.audience),

@@ -309,9 +309,10 @@ const sessionSummaries = (
 const courseSummary = ({
   status: _status,
   modality: _modality,
-  cohortSource: _cohortSource,
+  cohortSource,
   ...course
-}: LiveCourseRecord): LiveCourseSummary => course
+}: LiveCourseRecord): LiveCourseSummary =>
+  cohortSource === 'recorded' ? { ...course, cohortSource } : course
 const recordingSummary = (item: LiveOccurrence): LiveRecordingSummary => {
   const { storageKey: _key, ...recording } = item.recording
   return { occurrenceId: item.id, startsAt: item.startsAt, recording }

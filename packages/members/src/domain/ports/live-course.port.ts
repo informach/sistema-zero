@@ -44,8 +44,9 @@ export interface LiveCoursePort {
   /** O curso, de qualquer modalidade (quem chama confere), com as aulas PUBLICADAS em ordem. */
   findCourse(courseId: string): Promise<LiveCourseRecord | null>
   /**
-   * Cursos AO VIVO não arquivados: por ids (os das turmas listadas) e/ou pela plataforma.
-   * Sem filtro nenhum, todos os cursos ao vivo.
+   * Cursos DE TURMA não arquivados (ao vivo, e gravados marcados "pode ser usado em turma ao
+   * vivo", 08/12/2026): por ids (os das turmas listadas) e/ou pela plataforma. Sem filtro nenhum,
+   * todos. Quem só aceita ao vivo filtra pela `modality` (oficina da escola).
    */
   listLiveCourses(filter: {
     ids?: string[]

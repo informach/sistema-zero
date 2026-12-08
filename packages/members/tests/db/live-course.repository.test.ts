@@ -55,6 +55,7 @@ describe.skipIf(!databaseUrl)('cursos ao vivo no PostgreSQL real', () => {
     audience?: 'adult' | 'kids'
     status?: 'draft' | 'published' | 'archived'
     title?: string
+    liveCohortEligible?: boolean
   }) {
     const id = randomUUID()
     created.courses.push(id)
@@ -65,7 +66,10 @@ describe.skipIf(!databaseUrl)('cursos ao vivo no PostgreSQL real', () => {
       values
         (${id}, 0, ${`curso-${id}`}, ${input.title ?? 'Oficina SQL'}, ${input.status ?? 'published'},
          ${input.audience ?? 'kids'}, 'iniciante', '2d', 'reward', false, false,
-         ${JSON.stringify({ modality: input.modality })}::jsonb, now(), now())`
+         ${JSON.stringify({
+           modality: input.modality,
+           ...(input.liveCohortEligible ? { liveCohortEligible: true } : {}),
+         })}::jsonb, now(), now())`
     // When the `modality` column exists (course side, migration 0113) it is the authority.
     const [column] = await connection.sql`
       select 1 from information_schema.columns
@@ -138,15 +142,20 @@ describe.skipIf(!databaseUrl)('cursos ao vivo no PostgreSQL real', () => {
     const recorded = await course({ modality: 'recorded' })
     const adult = await course({ modality: 'live', audience: 'adult' })
     const archived = await course({ modality: 'live', status: 'archived' })
+    const marked = await course({ modality: 'recorded', liveCohortEligible: true })
     const found = (await repository.findCourse(live.id))!
     expect(found).toMatchObject({ modality: 'live', status: 'published', audience: 'kids' })
     expect(found.lessons.map((lesson) => lesson.id)).toEqual(live.lessons)
     expect((await repository.findCourse(recorded.id))?.modality).toBe('recorded')
     expect(await repository.findCourse(randomUUID())).toBeNull()
-    const ids = [live.id, recorded.id, adult.id, archived.id]
+    const ids = [live.id, recorded.id, adult.id, archived.id, marked.id]
+    // Cursos de turma: os ao vivo e o gravado marcado "pode ser usado em turma ao vivo".
     expect((await repository.listLiveCourses({ ids })).map((item) => item.id).sort()).toEqual(
-      [live.id, adult.id].sort(),
+      [live.id, adult.id, marked.id].sort(),
     )
+    expect((await repository.findCourse(marked.id))?.cohortSource).toBe('recorded')
+    expect((await repository.findCourse(recorded.id))?.cohortSource).toBeNull()
+    expect(found.cohortSource).toBe('live')
     expect(
       (await repository.listLiveCourses({ ids, audience: 'adult' })).map((item) => item.id),
     ).toEqual([adult.id])

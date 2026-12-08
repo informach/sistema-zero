@@ -1793,8 +1793,13 @@ Decisão preservada 4.
     ordem das partes cai no gravado marcado só quando a aula foi dada num encontro
     (`cohortSectionsFreeOrder`). A sala (start, admit, open-section) roda igual com a turma do
     gravado (`tests/db/live-mediation.test.ts`).
-  - Faltam: a montagem no Admin e o Família/Kids. ⚠️ Aula de curso gravado pode ter Estúdio com
-    entrega; a sala ao vivo guarda o projeto sem entrega (conferir na parte da sala).
+  - Parte 5 (feita): `listLiveCourses` passou a devolver os cursos DE TURMA (ao vivo e gravados
+    marcados; a oficina da escola segue filtrando `modality === 'live'`). O resumo
+    `LiveCourseSummary.cohortSource: 'recorded'` leva a origem ao Admin, que mostra "Curso gravado"
+    e, no diálogo da turma, a lista "Aulas dos encontros" (os encontros saem na ordem do curso,
+    cada um com o `lessonId`). O catálogo das famílias mostra a turma aberta dele como as outras.
+  - Falta: conferir no Família/Kids de verdade (staging). ⚠️ Aula de curso gravado pode ter Estúdio
+    com entrega; a sala ao vivo guarda o projeto sem entrega.
 - **Testes:**
   - Core `lesson-requirements.test.ts`;
   - `tests/db/live-mediation.test.ts` (Postgres real, encontro de verdade).
