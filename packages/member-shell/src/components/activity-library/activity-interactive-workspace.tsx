@@ -30,6 +30,7 @@ export function ActivityInteractiveWorkspace({
   onView,
   onBusy,
   onDirty,
+  feedbackMode = 'immediate',
 }: Readonly<{
   attemptId: string
   stepId: string
@@ -42,6 +43,7 @@ export function ActivityInteractiveWorkspace({
   onView: (view: ActivityPlayerView) => void
   onBusy: (busy: boolean) => void
   onDirty: (dirty: boolean) => void
+  feedbackMode?: 'immediate' | 'after_finish'
 }>) {
   const [state, setState] = useState<ActivityInteractionState>(
     () => response?.state ?? createActivityInteractionState(interaction),
@@ -55,8 +57,23 @@ export function ActivityInteractiveWorkspace({
   const pending = useRef<{ key: string; operationId: string } | null>(null)
   const inFlight = useRef(false)
   const disabled = readOnly || busy || conflict
+  const delayedFeedback = feedbackMode === 'after_finish'
+  const recordingExplanation = interaction.kind === 'justification'
+  const hasResponse =
+    state.kind === 'choice'
+      ? state.choiceId !== null
+      : state.kind === 'numeric' || state.kind === 'justification'
+        ? state.answer.trim().length > 0
+        : true
   const instructionsToRead = [
     interaction.prompt,
+    ...(interaction.figure ? [interaction.figure.title, interaction.figure.description] : []),
+    ...(interaction.kind === 'choice'
+      ? interaction.config.choices.map((choice) => choice.label)
+      : []),
+    ...(interaction.kind === 'numeric' || interaction.kind === 'justification'
+      ? [interaction.config.answerLabel]
+      : []),
     ...(interaction.kind === 'ordering' ? interaction.config.steps.map((step) => step.label) : []),
     ...(interaction.kind === 'pattern'
       ? [
@@ -66,7 +83,17 @@ export function ActivityInteractiveWorkspace({
       : []),
   ]
   const feedback =
-    result?.result === 'saved' ? 'Resposta guardada. Você pode continuar depois.' : result?.feedback
+    result?.result === 'saved'
+      ? 'Resposta guardada. Você pode continuar depois.'
+      : delayedFeedback || result?.result === 'pending'
+        ? result
+          ? 'Resposta registrada. Você poderá rever os resultados ao concluir a atividade.'
+          : undefined
+        : result?.feedback
+
+  useEffect(() => {
+    if (!dirty) setResult(response)
+  }, [response, dirty])
 
   useEffect(() => {
     if (!dirty) return
@@ -174,7 +201,7 @@ export function ActivityInteractiveWorkspace({
           markDirty()
         }}
       />
-      {interaction.hints.length ? (
+      {!delayedFeedback && interaction.hints.length ? (
         <div className="flex flex-col items-start gap-2">
           {interaction.hints.slice(0, hintCount).map((hint, index) => (
             <div
@@ -204,6 +231,12 @@ export function ActivityInteractiveWorkspace({
       ) : null}
       {!readOnly ? (
         <>
+          {delayedFeedback ? (
+            <p className="rounded-2xl bg-muted/40 p-4 text-sm leading-relaxed">
+              Registre suas respostas no seu ritmo. As explicações aparecem quando você concluir a
+              atividade.
+            </p>
+          ) : null}
           <label className="flex min-h-11 items-center gap-3 text-sm font-semibold">
             <input
               type="checkbox"
@@ -233,10 +266,11 @@ export function ActivityInteractiveWorkspace({
             <Button
               type="button"
               className="min-h-12 rounded-full px-5"
-              disabled={disabled}
+              disabled={disabled || !hasResponse}
               onClick={() => record('submit')}
             >
-              <CheckCircle2 className="size-4" aria-hidden="true" /> Conferir resposta
+              <CheckCircle2 className="size-4" aria-hidden="true" />{' '}
+              {delayedFeedback || recordingExplanation ? 'Registrar resposta' : 'Conferir resposta'}
             </Button>
           </div>
         </>
@@ -264,16 +298,51 @@ export function ActivityInteractiveWorkspace({
       ) : null}
       {dirty ? (
         <p role="status" className="text-sm">
-          Você mudou a resposta. Salve ou confira antes de trocar de etapa.
+          Você mudou a resposta. Salve ou registre antes de trocar de etapa.
         </p>
       ) : result && feedback ? (
         <div
           role="status"
-          className={`flex flex-wrap items-center gap-3 rounded-2xl border p-4 font-medium ${result.result === 'passed' ? 'border-success/30 bg-success/10' : 'border-border bg-muted/40'}`}
+          className={`flex flex-wrap items-center gap-3 rounded-2xl border p-4 font-medium ${!delayedFeedback && result.result === 'passed' ? 'border-success/30 bg-success/10' : 'border-border bg-muted/40'}`}
         >
           <p className="min-w-0 flex-1">{feedback}</p>
           <ZappyOuvirButton textos={[feedback]} rotulo="Ouvir o resultado" />
         </div>
+      ) : null}
+      {!dirty && !delayedFeedback && result?.review ? (
+        <section
+          className="space-y-4 rounded-2xl border border-border bg-card p-4 sm:p-5"
+          aria-label="Rever sua explicação"
+        >
+          <h3 className="sz-display text-xl font-semibold">Vamos olhar para o seu raciocínio?</h3>
+          <p className="text-sm leading-relaxed text-muted-foreground">
+            Sua explicação foi registrada. Use estas referências para comparar caminhos e pensar no
+            que você acrescentaria.
+          </p>
+          <div className="space-y-2">
+            <h4 className="font-semibold">Pontos para observar</h4>
+            <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed">
+              {result.review.rubric.map((criterion) => (
+                <li key={criterion}>{criterion}</li>
+              ))}
+            </ul>
+          </div>
+          {result.review.sampleResponse ? (
+            <div className="space-y-2 rounded-xl bg-muted/40 p-4">
+              <h4 className="font-semibold">Um jeito de explicar</h4>
+              <p className="whitespace-pre-line text-sm leading-relaxed">
+                {result.review.sampleResponse}
+              </p>
+            </div>
+          ) : null}
+          <ZappyOuvirButton
+            textos={[
+              ...result.review.rubric,
+              ...(result.review.sampleResponse ? [result.review.sampleResponse] : []),
+            ]}
+            rotulo="Ouvir as referências"
+          />
+        </section>
       ) : null}
     </div>
   )

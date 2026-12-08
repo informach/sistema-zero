@@ -4,6 +4,11 @@ import { ContentRefSchema } from '../contracts'
 import { IdentityUuidSchema } from '../identity'
 import { ActivityCriterionSchema, INTERACTIVE_CRITERION_RULE_REF } from './criteria'
 import {
+  ActivityInteractionPolicySchema,
+  ActivityLearningSchema,
+  ActivityStepLearningSchema,
+} from './learning'
+import {
   ActivityAssetRefSchema,
   ActivityDeviceSchema,
   ActivityFormatSchema,
@@ -81,6 +86,7 @@ export const ActivityStepSchema = z
     title,
     learnerDocument: LearnerDocumentRefSchema.nullable(),
     workspace,
+    learning: ActivityStepLearningSchema.optional(),
     criterionIds: z
       .array(IdentityUuidSchema)
       .max(40)
@@ -96,6 +102,7 @@ export const ActivityVariantSchema = z
     id: IdentityUuidSchema,
     title,
     modality: ActivityModalitySchema.optional(),
+    interactionPolicy: ActivityInteractionPolicySchema.optional(),
     audience: z.enum(['home', 'professional']),
     devices: z
       .array(ActivityDeviceSchema)
@@ -150,6 +157,8 @@ export const ActivityVariantSchema = z
       }
       return
     }
+    if (variant.interactionPolicy)
+      issue(['interactionPolicy'], 'A política de respostas exige modalidade interativa.')
     if (variant.format === 'solve')
       issue(['format'], 'O formato Resolver exige modalidade interativa.')
     if (!variant.requiredChanges.length)
@@ -325,6 +334,7 @@ export const ActivityPublicationContentSchema = z
     variants: z.array(ActivityVariantSchema).min(1).max(24).readonly(),
     /** Ficha: nível, idade sugerida e áreas. Opcional (revisões anteriores não têm). */
     record: ActivityRecordSchema.optional(),
+    learning: ActivityLearningSchema.optional(),
   })
   .superRefine((content, ctx) => {
     const authorialCriteria = content.criteria.filter(

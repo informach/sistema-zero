@@ -1,5 +1,21 @@
 # CLAUDE.md — @sistemazero/members
 
+## Prática, justificativas e avaliações de biblioteca (08/12/2026, migration 0313)
+
+- Respostas interativas guardam `submitted?` e `review?` no payload versionado existente.
+  A migration gerada admite resultado `recorded` com fonte `system` e amplia o teto do payload
+  para 128 KiB, suficiente para texto e rubrica limitados. Nenhuma tabela de perfil foi criada.
+- Política v3 recusa envio vazio/inválido; salvar continua aceitando trabalho parcial. Resultado,
+  completude e rubrica vêm do avaliador da revisão fixada. Justificativa não recebe acerto automático.
+- Na avaliação, o banco conserva o resultado real, mas o DTO antes da conclusão expõe `pending`,
+  feedback/resumo vazios e nenhuma rubrica; as dicas também são retiradas no servidor. Concluir
+  exige todos os envios válidos e fixa a tentativa; após isso o resultado aparece e editar é recusado.
+- Prática pode ser concluída com resposta válida incorreta. O histórico conserva `not_yet`;
+  conclusão e recompensa não são afirmação de domínio. V1/v2 mantêm seus requisitos de acerto.
+- `tests/db/activity-interactions.test.ts` prova a persistência e as projeções com PostgreSQL real,
+  migrations oficiais, replay, CAS, autorização, retomada e imutabilidade após encerramento.
+
+
 ## Respostas interativas da Biblioteca (08/12/2026, migration 0311)
 
 - `POST /members/activity-attempts/:attemptId/interactions` recebe o comando estrito do Core:

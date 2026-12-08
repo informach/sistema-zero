@@ -18,7 +18,7 @@ Implementação autorizada em 8 de dezembro de 2026. Cada lote deve ser registra
 
 | Lote | Entrega | Verificação necessária | Estado |
 | --- | --- | --- | --- |
-| 0 | Plano, fonte fixada e checkpoint remoto | Identidade da base e inventário | Em andamento |
+| 0 | Plano, fonte fixada e checkpoint remoto | Identidade da base e inventário | Publicado no PR #337 |
 | 1 | Escolhas, respostas numéricas, justificativas e figuras; editor e player nativos | Parsing, correção, projeção sem gabarito, legado e UI | Em andamento |
 | 2 | Missões em etapas e políticas de prática/avaliação | Conclusão no servidor, persistência, feedback e retomada | Em andamento |
 | 3 | Snapshot e conversor completo; manifestos por faixa/tema; importação incremental | 3.308 identidades, limites, separação dos bancos, exportação e reimportação | Em andamento |
@@ -47,6 +47,15 @@ Cada entrada abaixo informa implementação, verificações executadas e pendên
 - Base: `faf58b93f8b267009e24d5ea17e06b8042be96d8`.
 - Inventário de origem conferido em leitura, sem alteração do Missão Saber.
 - Core, conversor e interfaces sendo implementados em paralelo; commits e publicação são coordenados pela sessão principal.
+
+### Lotes 1–2: formatos e políticas
+
+- Implementados escolhas, números, justificativas e figuras de grafos/planificações no Core, editor e player nativos.
+- Políticas versionadas distinguem acerto obrigatório, prática e avaliação. Justificativa é registrada com rubrica; não é marcada automaticamente como correta.
+- Avaliação retém dicas e devolutivas no servidor até o encerramento. Tentativas continuam fixadas na revisão, com CAS, ledger idempotente e histórico.
+- Metadados editoriais e níveis do Ensino Médio sobrevivem à edição e ao manifesto sem mudar o JSON legado.
+- Verificações: testes de contratos, projeção, parsing numérico e regressões; testes DOM Admin/Kids; oito testes de integração com PostgreSQL descartável e migrations oficiais passaram.
+- Typecheck focal de Core passou. A compilação ampla puxada por Members/Admin excedeu a memória disponível (exit 137); permanece pendente no CI completo, sem qualificação global de tipos.
 
 ## Validação e integração
 

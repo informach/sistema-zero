@@ -6,7 +6,10 @@ import {
   LearnerLibraryPageSchema,
   type RecordActivityInteractionCommand,
 } from '@sistemazero/core/activity-attempts'
-import { ActivityDraftContentSchema } from '@sistemazero/core/activity-library'
+import {
+  ActivityDraftContentSchema,
+  ActivityPublicationContentSchema,
+} from '@sistemazero/core/activity-library'
 import { eq } from 'drizzle-orm'
 import { interactiveFixture } from '../../../core/tests/support/activity-interactive-fixture'
 import {
@@ -36,9 +39,8 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       await h?.close()
     }, 30_000)
 
-    async function startNew() {
+    async function startNew(publication = interactiveFixture()) {
       const library = await h.authoring.library(null)
-      const publication = interactiveFixture()
       const approved = await h.authoring.approvedPreview(library, publication)
       const revision = await h.libraryRepo.publish(h.author, {
         requestId: randomUUID(),
@@ -126,6 +128,106 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         .from(participationEvidence)
         .where(eq(participationEvidence.attemptId, view.attempt.id))
         .orderBy(participationEvidence.sequence)
+
+    const modeContent = (mode: 'practice' | 'assessment') => {
+      const base = interactiveFixture()
+      return ActivityPublicationContentSchema.parse({
+        ...base,
+        variants: base.variants.map((variant) => ({ ...variant, interactionPolicy: { mode } })),
+      })
+    }
+
+    test('prática aceita tentativa válida incorreta e não aceita envio vazio nem só salvamento', async () => {
+      const f = await startNew(modeContent('practice'))
+      const empty = await action(
+        f.kid,
+        f.view,
+        command(f.view, { state: { kind: 'ordering', order: [] } }),
+      )
+      expect(empty.status).toBe(400)
+      expect((await complete(f.kid, f.view)).body.error?.code).toBe('ATTEMPT_INCOMPLETE')
+      const saved = await action(
+        f.kid,
+        f.view,
+        command(f.view, { action: 'save', state: incorrect }),
+      )
+      const savedView = ActivityPlayerViewSchema.parse(saved.body)
+      expect((await complete(f.kid, savedView)).body.error?.code).toBe('ATTEMPT_INCOMPLETE')
+      const submitted = await action(f.kid, savedView, command(savedView, { state: incorrect }))
+      const view = ActivityPlayerViewSchema.parse(submitted.body)
+      expect(view.interactions?.[0]).toMatchObject({ result: 'not_yet', submitted: true })
+      const done = await complete(f.kid, view)
+      expect(done.status).toBe(200)
+      expect(done.body.attempt.state).toBe('completed')
+      expect(done.body.interactions[0].result).toBe('not_yet')
+    })
+
+    test('avaliação esconde dicas e resultado no servidor até encerrar; depois fica imutável', async () => {
+      const f = await startNew(modeContent('assessment'))
+      const initial = f.view.content.steps[0]?.workspace
+      if (initial?.kind !== 'interactive') throw new Error('Etapa inválida')
+      expect(initial.interaction.hints).toEqual([])
+      const submitted = await action(f.kid, f.view, command(f.view, { state: incorrect }))
+      const view = ActivityPlayerViewSchema.parse(submitted.body)
+      expect(view.interactions?.[0]).toMatchObject({ result: 'pending', feedback: '', summary: '' })
+      expect(view.interactions?.[0]).not.toHaveProperty('review')
+      const resumed = await get(f.kid, view)
+      expect(resumed.interactions?.[0]?.result).toBe('pending')
+      const evidence = await rows(view)
+      expect(evidence[0]?.result).toBe('not_yet')
+      const done = await complete(f.kid, view)
+      expect(done.status).toBe(200)
+      const completed = ActivityPlayerViewSchema.parse(done.body)
+      expect(completed.interactions?.[0]?.result).toBe('not_yet')
+      expect(completed.interactions?.[0]?.feedback.length).toBeGreaterThan(0)
+      expect((await action(f.kid, completed, command(completed))).body.error?.code).toBe(
+        'ATTEMPT_CLOSED',
+      )
+    })
+
+    test('justificativa grava referência e rubrica, sem atribuir acerto automático', async () => {
+      const base = modeContent('practice')
+      const publication = ActivityPublicationContentSchema.parse({
+        ...base,
+        variants: base.variants.map((variant) => ({
+          ...variant,
+          steps: variant.steps.map((step) => ({
+            ...step,
+            workspace: {
+              kind: 'interactive',
+              interaction: {
+                kind: 'justification',
+                version: 1,
+                prompt: 'Conte a sua estratégia.',
+                hints: [],
+                config: { answerLabel: 'Minha estratégia', maxLength: 4000 },
+                solution: {
+                  rubric: ['Explica o caminho seguido.'],
+                  sampleResponse: 'Uma estratégia possível.',
+                  explanation: 'Compare os caminhos e explique o seu.',
+                },
+              },
+            },
+          })),
+        })),
+      })
+      const f = await startNew(publication)
+      const answer = 'Comecei separando o problema em partes e comparei os resultados.'
+      const submitted = await action(
+        f.kid,
+        f.view,
+        command(f.view, { state: { kind: 'justification', answer } }),
+      )
+      expect(submitted.status).toBe(200)
+      const view = ActivityPlayerViewSchema.parse(submitted.body)
+      expect(view.interactions?.[0]).toMatchObject({
+        result: 'recorded',
+        submitted: true,
+        review: { rubric: ['Explica o caminho seguido.'] },
+      })
+      expect((await rows(view))[0]?.result).toBe('recorded')
+      expect((await complete(f.kid, view)).body.attempt.state).toBe('completed')
+    })
 
     test('salva e retoma, confere no servidor, conclui com apoio e premia apenas uma vez', async () => {
       const f = await startNew()

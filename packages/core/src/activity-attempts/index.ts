@@ -1,5 +1,8 @@
 import { z } from 'zod'
-import { ActivityInteractionStateSchema } from '../activity-interactions'
+import {
+  ActivityInteractionReviewSchema,
+  ActivityInteractionStateSchema,
+} from '../activity-interactions'
 import {
   type ActivityPublicationContent,
   ActivityToolSchema,
@@ -24,6 +27,7 @@ import { ACTIVITY_CATALOGUE_PAGE_LIMIT, ActivityCatalogueQuerySchema } from './c
  */
 export const ACTIVITY_ATTEMPT_POLICY_VERSION = 'sz-activity-attempt-v1'
 export const INTERACTIVE_ACTIVITY_ATTEMPT_POLICY_VERSION = 'sz-activity-attempt-v2'
+export const FLEXIBLE_ACTIVITY_ATTEMPT_POLICY_VERSION = 'sz-activity-attempt-v3'
 
 export const ACTIVITY_ATTEMPT_STATES = [
   'created',
@@ -202,7 +206,9 @@ export const ActivityInteractionViewSchema = z
   .strictObject({
     stepId: IdentityUuidSchema,
     state: ActivityInteractionStateSchema,
-    result: z.enum(['saved', 'passed', 'not_yet']),
+    result: z.enum(['saved', 'passed', 'not_yet', 'recorded', 'pending']),
+    submitted: z.boolean().optional(),
+    review: ActivityInteractionReviewSchema.optional(),
     feedback: z.string().max(4_000),
     summary: z.string().max(4_000),
     withSupport: z.boolean(),
@@ -218,7 +224,11 @@ export const CompletionRequirementSchema = z
     /** A criança salvou uma revisão diferente do ponto de partida (contribuição autoral). */
     z.strictObject({ kind: z.literal('authored_revision'), stepId: IdentityUuidSchema }),
     /** A resposta mais recente da própria tentativa passou pelo avaliador da etapa. */
-    z.strictObject({ kind: z.literal('interactive_response'), stepId: IdentityUuidSchema }),
+    z.strictObject({
+      kind: z.literal('interactive_response'),
+      stepId: IdentityUuidSchema,
+      acceptance: z.enum(['correct', 'submitted', 'recorded']).optional(),
+    }),
     /** Critério `native_check`: avaliador real sobre a revisão mais recente do projeto. */
     z.strictObject({
       kind: z.literal('system_check'),
@@ -283,9 +293,11 @@ export const ActivityCompletionPolicySchema = z
     policyVersion: z.enum([
       ACTIVITY_ATTEMPT_POLICY_VERSION,
       INTERACTIVE_ACTIVITY_ATTEMPT_POLICY_VERSION,
+      FLEXIBLE_ACTIVITY_ATTEMPT_POLICY_VERSION,
     ]),
     variantId: IdentityUuidSchema,
     audience: z.enum(['home', 'professional']),
+    interactionMode: z.enum(['mastery', 'practice', 'assessment']).optional(),
     steps: z.array(AttemptPolicyStepSchema).min(1).max(64).readonly(),
     requirements: z.array(CompletionRequirementSchema).min(1).max(400).readonly(),
   })
@@ -302,7 +314,7 @@ export const ActivityCompletionPolicySchema = z
         message: 'A política de projeto mantém suas etapas e requisitos originais.',
       })
     if (
-      policy.policyVersion === INTERACTIVE_ACTIVITY_ATTEMPT_POLICY_VERSION &&
+      policy.policyVersion !== ACTIVITY_ATTEMPT_POLICY_VERSION &&
       (!policy.steps.some((step) => step.workspace === 'interactive') ||
         policy.steps.some((step) => step.workspace === 'project' || step.workspace === 'playtest'))
     )
@@ -311,7 +323,19 @@ export const ActivityCompletionPolicySchema = z
         path: ['steps'],
         message: 'A política interativa usa desafios e reflexão.',
       })
-    if (policy.policyVersion === INTERACTIVE_ACTIVITY_ATTEMPT_POLICY_VERSION) {
+    if (
+      policy.policyVersion !== FLEXIBLE_ACTIVITY_ATTEMPT_POLICY_VERSION &&
+      (policy.interactionMode !== undefined ||
+        policy.requirements.some(
+          (item) => item.kind === 'interactive_response' && item.acceptance !== undefined,
+        ))
+    )
+      ctx.addIssue({
+        code: 'custom',
+        path: ['policyVersion'],
+        message: 'Políticas anteriores conservam os requisitos de acerto.',
+      })
+    if (policy.policyVersion !== ACTIVITY_ATTEMPT_POLICY_VERSION) {
       const interactiveSteps = policy.steps.filter((step) => step.workspace === 'interactive')
       const responseRequirements = policy.requirements.filter(
         (item) => item.kind === 'interactive_response',
@@ -352,6 +376,15 @@ export function deriveCompletionPolicy(
 ): ActivityCompletionPolicy | null {
   const variant = content.variants.find((item) => item.id === variantId)
   if (!variant) return null
+  const flexible =
+    variant.modality === 'interactive' &&
+    (variant.interactionPolicy !== undefined ||
+      variant.steps.some(
+        (step) =>
+          step.workspace.kind === 'interactive' &&
+          step.workspace.interaction.kind === 'justification',
+      ))
+  const mode = variant.interactionPolicy?.mode ?? 'mastery'
   const criteria = new Map(content.criteria.map((criterion) => [criterion.id, criterion]))
   const steps: AttemptPolicyStep[] = []
   const requirements: CompletionRequirement[] = []
@@ -390,7 +423,20 @@ export function deriveCompletionPolicy(
     if (workspace.kind === 'project')
       requirements.push({ kind: 'authored_revision', stepId: step.id })
     if (workspace.kind === 'interactive')
-      requirements.push({ kind: 'interactive_response', stepId: step.id })
+      requirements.push({
+        kind: 'interactive_response',
+        stepId: step.id,
+        ...(flexible
+          ? {
+              acceptance:
+                workspace.interaction.kind === 'justification'
+                  ? ('recorded' as const)
+                  : mode === 'mastery'
+                    ? ('correct' as const)
+                    : ('submitted' as const),
+            }
+          : {}),
+      })
     if (workspace.kind === 'playtest')
       requirements.push({
         kind: 'playtest',
@@ -444,12 +490,14 @@ export function deriveCompletionPolicy(
     }
   }
   return ActivityCompletionPolicySchema.parse({
-    policyVersion:
-      variant.modality === 'interactive'
+    policyVersion: flexible
+      ? FLEXIBLE_ACTIVITY_ATTEMPT_POLICY_VERSION
+      : variant.modality === 'interactive'
         ? INTERACTIVE_ACTIVITY_ATTEMPT_POLICY_VERSION
         : ACTIVITY_ATTEMPT_POLICY_VERSION,
     variantId: variant.id,
     audience: variant.audience,
+    ...(flexible ? { interactionMode: mode } : {}),
     steps,
     requirements,
   })
@@ -484,7 +532,8 @@ export type AttemptConfirmationFact = Readonly<{
 }>
 export type AttemptInteractionFact = Readonly<{
   stepId: string
-  result: 'saved' | 'passed' | 'not_yet'
+  result: 'saved' | 'passed' | 'not_yet' | 'recorded' | 'pending'
+  submitted?: boolean
   withSupport: boolean
 }>
 export type AttemptCompletionFacts = Readonly<{
@@ -539,8 +588,15 @@ export function decideAttemptCompletion(
       let latest: AttemptInteractionFact | undefined
       for (const response of facts.interactions ?? [])
         if (response.stepId === requirement.stepId) latest = response
-      if (latest?.result !== 'passed') miss()
-      else if (latest.withSupport) withSupport = true
+      const accepted =
+        latest &&
+        (requirement.acceptance === 'submitted'
+          ? latest.submitted === true && latest.result !== 'saved'
+          : requirement.acceptance === 'recorded'
+            ? latest.submitted === true && latest.result === 'recorded'
+            : latest.result === 'passed')
+      if (!accepted) miss()
+      else if (latest?.withSupport) withSupport = true
       continue
     }
     if (requirement.kind === 'authored_revision') {

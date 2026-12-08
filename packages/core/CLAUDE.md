@@ -1,5 +1,26 @@
 # CLAUDE.md — @sistemazero/core
 
+## Ampliação do acervo Missão Saber (08/12/2026, lotes 1–2)
+
+- Interações também aceitam `choice`, `numeric` e `justification`, com figuras declarativas
+  `graph`/`nets`. Soluções, aliases numéricos privados e rubricas não entram na projeção inicial.
+  O parser aceita notação brasileira, frações e unidades explícitas, sem executar expressões.
+- Justificativa enviada é `recorded`, nunca `passed`. `review` contém rubrica e, quando existe,
+  uma resposta de referência. Comprimento do texto é limite de entrada, não nota.
+- `variant.interactionPolicy?: {mode: mastery|practice|assessment}` aciona a política v3.
+  Ausência conserva as políticas antigas; justificativas também derivam v3. Prática e avaliação
+  exigem envio sintaticamente válido (`isActivityInteractionAnswered`), sem exigir acerto.
+  `saved` nunca conclui. A política v3 fixa aceitação por etapa; justificativas exigem `recorded`.
+- Avaliações têm dicas ocultas por padrão em `toLearnerActivityContent`; o serviço só solicita
+  `revealAssessmentHints` após concluir. Ocultar visualmente não substitui a projeção no servidor.
+- `learning?` conserva identidade editorial, habilidade, família de problema, propósito,
+  referência escolar, etapa e trilhas no conteúdo/manifesto. Não é identidade de família de usuários
+  e não vai no DTO infantil. Níveis 10–12 correspondem aos três anos do Ensino Médio; idade segue
+  sugestiva. Sem defaults novos nos documentos já publicados.
+- Provas: `activity-question-interactions.test.ts`, `activity-response-modes.test.ts` e regressões
+  de interações, biblioteca e manifestos. O snapshot editorial fica separado do entrypoint público.
+
+
 ## Manifestos portáteis de bibliotecas e atividades (08/12/2026)
 
 - Subpath `@sistemazero/core/activity-manifests`, sem framework ou I/O. V1 admite biblioteca

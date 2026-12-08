@@ -34,7 +34,10 @@ import {
   VerifyAttemptCommandSchema,
 } from '@sistemazero/core/activity-attempts'
 import { parseActivityInteractionState } from '@sistemazero/core/activity-interactions'
-import { evaluateActivityInteraction } from '@sistemazero/core/activity-interactions/evaluate'
+import {
+  evaluateActivityInteraction,
+  isActivityInteractionAnswered,
+} from '@sistemazero/core/activity-interactions/evaluate'
 import { toLearnerActivityContent } from '@sistemazero/core/activity-library'
 import { ValidationError } from '@sistemazero/core/errors'
 import type { SectionObjectiveRule } from '@sistemazero/core/learning'
@@ -1113,6 +1116,13 @@ export class ActivityAttemptService {
     } catch {
       throw new ValidationError('Resposta inválida para esta atividade.')
     }
+    const answered = isActivityInteractionAnswered(step.workspace.interaction, state)
+    if (
+      command.action === 'submit' &&
+      attempt.policy.policyVersion === 'sz-activity-attempt-v3' &&
+      !answered
+    )
+      throw new ValidationError('Preencha uma resposta válida antes de registrar esta etapa.')
     const evaluation =
       command.action === 'submit'
         ? evaluateActivityInteraction(step.workspace.interaction, state)
@@ -1122,6 +1132,8 @@ export class ActivityAttemptService {
       state,
       feedback: evaluation?.feedback ?? '',
       summary: evaluation?.summary ?? '',
+      submitted: command.action === 'submit' && answered,
+      ...(evaluation?.review ? { review: evaluation.review } : {}),
     })
     const now = this.deps.clock()
     await this.deps.repository.inLearnerOperation(
@@ -1277,6 +1289,8 @@ export class ActivityAttemptService {
           result: item.result,
           feedback: payload.data.feedback,
           summary: payload.data.summary,
+          ...(payload.data.submitted !== undefined ? { submitted: payload.data.submitted } : {}),
+          ...(payload.data.review ? { review: payload.data.review } : {}),
           withSupport: item.withSupport,
           recordedAt: item.recordedAt.toISOString(),
         })
@@ -1331,10 +1345,11 @@ export class ActivityAttemptService {
             role: item.source as 'guardian' | 'teacher' | 'professional',
             result: item.result as 'confirmed' | 'not_yet',
           })),
-        interactions: interactions.map(({ stepId, result, withSupport }) => ({
+        interactions: interactions.map(({ stepId, result, withSupport, submitted }) => ({
           stepId,
           result,
           withSupport,
+          ...(submitted !== undefined ? { submitted } : {}),
         })),
         confirmerAvailable,
       },
@@ -1346,7 +1361,11 @@ export class ActivityAttemptService {
     if (attempt.profileId !== learner.profileId) throw attemptErrors.notFound()
     const pinned = await this.pinned(attempt.revisionId)
     if (pinned.revision.withdrawal?.blocksExecution) throw new ActivityRevisionWithdrawnError()
-    const content = toLearnerActivityContent(pinned.content, attempt.variantId)
+    const deferFeedback =
+      attempt.policy.interactionMode === 'assessment' && attempt.state !== 'completed'
+    const content = toLearnerActivityContent(pinned.content, attempt.variantId, {
+      revealAssessmentHints: !deferFeedback,
+    })
     if (!content) throw new ActivityAccessDeniedError()
     const { facts, revisions, evidence, interactions } = await this.facts(attempt, true)
     const decision = decideAttemptCompletion(attempt.policy, facts)
@@ -1376,7 +1395,18 @@ export class ActivityAttemptService {
         revision: item.projectRevision,
         result: item.result,
       })),
-      ...(interactions.length ? { interactions } : {}),
+      ...(interactions.length
+        ? {
+            interactions: deferFeedback
+              ? interactions.map(({ review: _review, ...response }) => ({
+                  ...response,
+                  result: response.result === 'saved' ? 'saved' : 'pending',
+                  feedback: '',
+                  summary: '',
+                }))
+              : interactions,
+          }
+        : {}),
       missing,
       context: {
         kind: 'activity',

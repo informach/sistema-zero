@@ -1,4 +1,7 @@
-import { ActivityInteractionStateSchema } from '@sistemazero/core/activity-interactions'
+import {
+  ActivityInteractionReviewSchema,
+  ActivityInteractionStateSchema,
+} from '@sistemazero/core/activity-interactions'
 import { z } from 'zod'
 
 /**
@@ -9,11 +12,13 @@ export const ActivityInteractionPayloadSchema = z
   .strictObject({
     version: z.literal(1),
     state: ActivityInteractionStateSchema,
-    feedback: z.string().max(2000),
-    summary: z.string().max(2000),
+    feedback: z.string().max(4000),
+    summary: z.string().max(4000),
+    submitted: z.boolean().optional(),
+    review: ActivityInteractionReviewSchema.optional(),
   })
   .readonly()
 
 export type ActivityInteractionPayload = z.infer<typeof ActivityInteractionPayloadSchema>
 
-export const ACTIVITY_INTERACTION_EVALUATOR_RELEASE = 'activity-interactions-v1'
+export const ACTIVITY_INTERACTION_EVALUATOR_RELEASE = 'activity-interactions-v2'

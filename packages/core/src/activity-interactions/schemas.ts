@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { ActivityInteractionFigureSchema } from './figures'
 import {
   ACTIVITY_GRID_COMMANDS,
   activityGridPointInside,
@@ -6,6 +7,21 @@ import {
   shortestActivityGridPath,
 } from './grid'
 import { activityPatternTerm } from './pattern'
+import {
+  ACTIVITY_INTERACTION_FEEDBACK_MAX,
+  ACTIVITY_JUSTIFICATION_ANSWER_MAX,
+  ACTIVITY_NUMERIC_ANSWER_MAX,
+  ActivityChoiceConfigSchema,
+  ActivityChoiceSolutionSchema,
+  ActivityJustificationConfigSchema,
+  ActivityJustificationReviewSchema,
+  ActivityJustificationSolutionSchema,
+  ActivityNumericConfigSchema,
+  ActivityNumericSolutionSchema,
+} from './question-schemas'
+
+export * from './figures'
+export * from './question-schemas'
 
 export const ACTIVITY_INTERACTION_VERSION = 1
 export const ACTIVITY_INTERACTION_ORDER_MAX = 8
@@ -33,6 +49,8 @@ const common = {
   version: z.literal(ACTIVITY_INTERACTION_VERSION),
   prompt: z.string().trim().min(1).max(1_600),
   hints: z.array(z.string().trim().min(1).max(500)).max(4).readonly(),
+  // Sem default: as revisões publicadas antes deste campo mantêm seus bytes.
+  figure: ActivityInteractionFigureSchema.optional(),
 }
 
 export const ActivityOrderingConfigSchema = z
@@ -267,6 +285,19 @@ export const LearnerActivityInteractionSchema = z
     z
       .strictObject({ ...common, kind: z.literal('pattern'), config: ActivityPatternConfigSchema })
       .readonly(),
+    z
+      .strictObject({ ...common, kind: z.literal('choice'), config: ActivityChoiceConfigSchema })
+      .readonly(),
+    z
+      .strictObject({ ...common, kind: z.literal('numeric'), config: ActivityNumericConfigSchema })
+      .readonly(),
+    z
+      .strictObject({
+        ...common,
+        kind: z.literal('justification'),
+        config: ActivityJustificationConfigSchema,
+      })
+      .readonly(),
   ])
   .readonly()
 export type LearnerActivityInteraction = z.infer<typeof LearnerActivityInteractionSchema>
@@ -302,8 +333,79 @@ export const ActivityInteractionDefinitionSchema = z
         provenance: ActivityInteractionProvenanceSchema.optional(),
       })
       .readonly(),
+    z
+      .strictObject({
+        ...common,
+        kind: z.literal('choice'),
+        config: ActivityChoiceConfigSchema,
+        solution: ActivityChoiceSolutionSchema,
+        provenance: ActivityInteractionProvenanceSchema.optional(),
+      })
+      .readonly(),
+    z
+      .strictObject({
+        ...common,
+        kind: z.literal('numeric'),
+        config: ActivityNumericConfigSchema,
+        solution: ActivityNumericSolutionSchema,
+        provenance: ActivityInteractionProvenanceSchema.optional(),
+      })
+      .readonly(),
+    z
+      .strictObject({
+        ...common,
+        kind: z.literal('justification'),
+        config: ActivityJustificationConfigSchema,
+        solution: ActivityJustificationSolutionSchema,
+        provenance: ActivityInteractionProvenanceSchema.optional(),
+      })
+      .readonly(),
   ])
   .superRefine((definition, ctx) => {
+    if (definition.kind === 'choice') {
+      const ids = new Set(definition.config.choices.map((choice) => choice.id))
+      if (!ids.has(definition.solution.answerId))
+        ctx.addIssue({
+          code: 'custom',
+          path: ['solution', 'answerId'],
+          message: 'A resposta correta precisa pertencer às alternativas.',
+        })
+      if (Object.keys(definition.solution.feedbackByChoiceId).some((id) => !ids.has(id)))
+        ctx.addIssue({
+          code: 'custom',
+          path: ['solution', 'feedbackByChoiceId'],
+          message: 'A devolutiva precisa pertencer a uma alternativa existente.',
+        })
+      for (const id of ids)
+        if (
+          id !== definition.solution.answerId &&
+          !Object.hasOwn(definition.solution.feedbackByChoiceId, id)
+        )
+          ctx.addIssue({
+            code: 'custom',
+            path: ['solution', 'feedbackByChoiceId', id],
+            message: 'Escreva uma devolutiva para cada alternativa incorreta.',
+          })
+    }
+    if (definition.kind === 'numeric') {
+      if (!definition.config.unit && definition.solution.unitAliases?.length)
+        ctx.addIssue({
+          code: 'custom',
+          path: ['solution', 'unitAliases'],
+          message: 'Informe a unidade antes de cadastrar outros nomes para ela.',
+        })
+      if (
+        definition.config.acceptedForms.length === 1 &&
+        definition.config.acceptedForms[0] === 'integer' &&
+        Math.abs(Math.round(definition.solution.value) - definition.solution.value) >
+          definition.solution.tolerance
+      )
+        ctx.addIssue({
+          code: 'custom',
+          path: ['config', 'acceptedForms'],
+          message: 'A solução precisa poder ser escrita no formato inteiro solicitado.',
+        })
+    }
     if (definition.kind === 'ordering') {
       const ids = new Set(definition.config.steps.map((step) => step.id))
       if (definition.solution.mode === 'exact') {
@@ -417,15 +519,33 @@ export const ActivityInteractionStateSchema = z
         answer: z.string().max(ACTIVITY_INTERACTION_ANSWER_MAX),
       })
       .readonly(),
+    z.strictObject({ kind: z.literal('choice'), choiceId: key.nullable() }).readonly(),
+    z
+      .strictObject({
+        kind: z.literal('numeric'),
+        answer: z.string().max(ACTIVITY_NUMERIC_ANSWER_MAX),
+      })
+      .readonly(),
+    z
+      .strictObject({
+        kind: z.literal('justification'),
+        answer: z.string().max(ACTIVITY_JUSTIFICATION_ANSWER_MAX),
+      })
+      .readonly(),
   ])
   .readonly()
 export type ActivityInteractionState = z.infer<typeof ActivityInteractionStateSchema>
 
 export const ActivityInteractionEvaluationSchema = z
   .strictObject({
-    result: z.enum(['passed', 'not_yet']),
-    feedback: sentence,
+    result: z.enum(['passed', 'not_yet', 'recorded']),
+    feedback: z.string().trim().min(1).max(ACTIVITY_INTERACTION_FEEDBACK_MAX),
     summary: z.string().min(1).max(1_200),
+    review: ActivityJustificationReviewSchema.optional(),
+  })
+  .refine((evaluation) => !evaluation.review || evaluation.result === 'recorded', {
+    path: ['review'],
+    message: 'A referência da justificativa só acompanha uma resposta registrada.',
   })
   .readonly()
 export type ActivityInteractionEvaluation = z.infer<typeof ActivityInteractionEvaluationSchema>
@@ -441,6 +561,7 @@ export function toLearnerActivityInteraction(
     prompt: parsed.prompt,
     hints: parsed.hints,
     config: parsed.config,
+    ...(parsed.figure ? { figure: parsed.figure } : {}),
   })
 }
 
@@ -454,6 +575,12 @@ export function createActivityInteractionState(
       return { kind: 'grid_path', commands: [] }
     case 'pattern':
       return { kind: 'pattern', answer: '' }
+    case 'choice':
+      return { kind: 'choice', choiceId: null }
+    case 'numeric':
+      return { kind: 'numeric', answer: '' }
+    case 'justification':
+      return { kind: 'justification', answer: '' }
   }
 }
 
@@ -486,5 +613,18 @@ export function parseActivityInteractionState(
     !definition.config.choices.some((choice) => choice.id === state.answer)
   )
     throw new Error('A resposta precisa ser uma das figuras desta atividade.')
+  if (
+    definition.kind === 'choice' &&
+    state.kind === 'choice' &&
+    state.choiceId !== null &&
+    !definition.config.choices.some((choice) => choice.id === state.choiceId)
+  )
+    throw new Error('A resposta precisa ser uma das alternativas desta atividade.')
+  if (
+    definition.kind === 'justification' &&
+    state.kind === 'justification' &&
+    state.answer.length > definition.config.maxLength
+  )
+    throw new Error('A justificativa ultrapassa o limite desta atividade.')
   return state
 }
