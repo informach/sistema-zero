@@ -48,7 +48,14 @@ export function createApplication(
   const client = postgres(env.MP_DATABASE_URL, {
     max: env.DATABASE_POOL_MAX,
     onnotice() {},
-    connection: { application_name: 'multiplayer' },
+    // Prazos do lado do banco; o banco que nem responde é coberto pela posse da sala (LeaseGuard),
+    // que para de confirmar sem esperar a resposta.
+    connect_timeout: 5,
+    connection: {
+      application_name: 'multiplayer',
+      statement_timeout: 5_000,
+      idle_in_transaction_session_timeout: 10_000,
+    },
   })
   const db: MultiplayerDatabase = drizzle(client)
   const processId = randomUUID()
