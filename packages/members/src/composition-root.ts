@@ -1891,11 +1891,13 @@ export async function createApplication(env: Env): Promise<Application> {
         )
       : undefined
   // Lote M do Sistema Zero Escola: o par Members da junção do perfil da escola no da família. Sem
-  // o Auth, a rota não existe; sem o R2 das criações, a prévia com criações a copiar recusa.
+  // o Auth, a rota não existe; sem o R2 das criações, a prévia com criações a copiar recusa. O
+  // mesmo repositório é a cerca do perfil juntado (a borda recusa as gravações dele).
+  const profileMerges = new DrizzleProfileMergeRepository(db, clock)
   const profileMergePeer =
     env.AUTH_BASE_URL && env.AUTH_INTERNAL_TOKEN
       ? new ProfileMergePeerService({
-          repository: new DrizzleProfileMergeRepository(db, clock),
+          repository: profileMerges,
           purpose: createProfileMergePurposeHttpGateway({
             baseUrl: env.AUTH_BASE_URL,
             internalToken: env.AUTH_INTERNAL_TOKEN,
@@ -2113,6 +2115,7 @@ export async function createApplication(env: Env): Promise<Application> {
     env,
     logger,
     accountDeletionFence: userDataPurgeRepository,
+    mergedProfileFence: profileMerges,
     readiness,
     members: {
       // Virada, lote V6: a leitura de acesso das páginas de ferramenta diz a fonte fora do `legacy`.

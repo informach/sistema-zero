@@ -30,6 +30,7 @@ import { liveMediaRoutes } from '../../infrastructure/live/live-media.routes'
 import { liveRecordingRoutes } from '../../infrastructure/live/live-recording.routes'
 import type { OwnRecordingProvider } from '../../infrastructure/live/own-recording.provider'
 import { buildErrorResponse } from './error-handler'
+import { assertMergedProfileMutationAllowed, type MergedProfileFence } from './merged-profile-fence'
 import { nativeFreeCreationsBodyLimit } from './native-free-creations-body-limit'
 import { isOversizeBody, markOversizeBody, setRawBody } from './raw-body'
 import { accessRightsAdminRoutes } from './routes/access-rights-admin.routes'
@@ -234,6 +235,8 @@ export interface HttpDeps {
   env: Env
   logger: Logger
   accountDeletionFence: AccountDeletionFence
+  /** Lote M: o perfil da escola juntado no da família não grava mais (`merged-profile-fence.ts`). */
+  mergedProfileFence?: MergedProfileFence
   /** Probe de readiness (`/readyz`): banco alcançável. */
   readiness: ReadinessProbe
   members: MembersRoutesDeps
@@ -476,13 +479,18 @@ export function createServer(deps: HttpDeps) {
       if (headers) Object.assign(set.headers, headers)
       return body
     })
-    .onBeforeHandle({ as: 'global' }, ({ request, headers }) =>
-      assertAccountMutationAllowed({
+    .onBeforeHandle({ as: 'global' }, async ({ request, headers }) => {
+      await assertAccountMutationAllowed({
         method: request.method,
         headers,
         fence: deps.accountDeletionFence,
-      }),
-    )
+      })
+      await assertMergedProfileMutationAllowed({
+        method: request.method,
+        headers,
+        fence: deps.mergedProfileFence,
+      })
+    })
 
   if (deps.env.NODE_ENV !== 'production') {
     app.use(
