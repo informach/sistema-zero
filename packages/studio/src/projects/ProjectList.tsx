@@ -560,22 +560,6 @@ export function ProjectList({
         opts?.kind === 'cena-viva'
           ? (await import('../official-extensions/cena-viva/starter')).cenaVivaStarterIR(opts.palco)
           : null
-      if (starter && creationPresentation.current.grantedBlockIds !== undefined) {
-        const [{ buildWorkspaceStateFromIR }, { unavailableJavaScriptStarterBlocks }] =
-          await Promise.all([
-            import('../blockly/workspaceState'),
-            import('../studio/starter-blocks'),
-          ])
-        if (
-          unavailableJavaScriptStarterBlocks(
-            buildWorkspaceStateFromIR(starter),
-            creationPresentation.current.grantedBlockIds,
-          ).length > 0
-        )
-          throw new StudioCreationRefusedError(
-            'Este ponto de partida usa blocos que você ainda não conquistou.',
-          )
-      }
       if (!current()) return
       const created =
         python && environment
@@ -584,7 +568,10 @@ export function ProjectList({
             ? await createProProject(name, opts.templateId, { isCurrent: current })
             : starter
               ? // A Cena Viva já nasce com o palco escolhido nos dados do projeto.
-                await createProjectFromIR(name, starter, { isCurrent: current })
+                await createProjectFromIR(name, starter, {
+                  isCurrent: current,
+                  getGrantedBlockIds: () => creationPresentation.current.grantedBlockIds,
+                })
               : // O ponto de partida manda (D5: "Em branco" = nenhuma extensão); sem ele, o padrão
                 // do host de antes.
                 await createProject(

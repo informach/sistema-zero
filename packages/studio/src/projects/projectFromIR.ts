@@ -1,3 +1,4 @@
+import { StudioCreationRefusedError } from '@sistemazero/core/studio/creation-refusal'
 import { ulid } from 'ulid'
 import { type BuildWorkspaceStateOptions, buildWorkspaceStateFromIR } from '#blockly'
 import { generateProjectFiles } from '#generators'
@@ -5,6 +6,7 @@ import { assignStableIdsToIR, type SZIRV2 } from '#ir'
 import { findExtension, OFFICIAL_CATALOG } from '#official-extensions'
 import { registerBlockContracts } from '../blockly/blockContracts'
 import { createEmptyProject, type Project, type ProjectAsset } from '../core/project'
+import { unavailableJavaScriptStarterBlocks } from '../studio/starter-blocks'
 
 /**
  * Um projeto de blocos novo a partir de uma IR pronta: o caminho único da galeria de exemplos
@@ -14,7 +16,11 @@ import { createEmptyProject, type Project, type ProjectAsset } from '../core/pro
 export function buildProjectFromIR(
   name: string,
   templateIR: SZIRV2,
-  options: { assets?: readonly ProjectAsset[]; workspaceOptions?: BuildWorkspaceStateOptions } = {},
+  options: {
+    assets?: readonly ProjectAsset[]
+    workspaceOptions?: BuildWorkspaceStateOptions
+    grantedBlockIds?: readonly string[]
+  } = {},
 ): Project {
   // The initial executable and saved blocks must use the same identities.
   // Otherwise first hydration replaces fallback event/cooldown keys and
@@ -28,10 +34,15 @@ export function buildProjectFromIR(
     const definition = findExtension(extension.extensionId)
     if (definition) registerBlockContracts(definition.blockly.blocks)
   }
+  const blocksState = buildWorkspaceStateFromIR(ir, options.workspaceOptions)
+  if (unavailableJavaScriptStarterBlocks(blocksState, options.grantedBlockIds).length > 0)
+    throw new StudioCreationRefusedError(
+      'Este ponto de partida usa blocos que você ainda não conquistou.',
+    )
   return {
     ...createEmptyProject(ulid(), name),
     ir,
-    blocksState: buildWorkspaceStateFromIR(ir, options.workspaceOptions),
+    blocksState,
     files: generateProjectFiles({ ir, projectName: name }),
     // Assets embutidos do exemplo (ex.: fundo por CSS) já nascem no projeto.
     ...(options.assets && options.assets.length > 0 ? { assets: [...options.assets] } : {}),

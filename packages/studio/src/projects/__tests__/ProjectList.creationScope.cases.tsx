@@ -58,6 +58,7 @@ const { captureProjectStorageScope, getProjectStorageScope } = await import(
 )
 const { listAllProjects, loadProjectById, setStorageNamespace, setStudioCloudMirror } =
   await import('../../state/persistence')
+const { cenaVivaStarterIR } = await import('../../official-extensions/cena-viva/starter')
 const { ProjectList } = await import('../ProjectList')
 
 function deferred<T>() {
@@ -118,6 +119,91 @@ afterEach(() => {
   setStorageNamespace('')
   databases.clear()
   resetFakeIdb()
+})
+
+function cenaStarterWithProgram() {
+  const ir = cenaVivaStarterIR('2d')
+  const scene = ir.behavior.start[0]
+  if (scene?.type !== 'cv:scene') throw new Error('O ponto de partida não contém a cena.')
+  scene.scripts = [
+    {
+      quando: 'comecar',
+      quem: 'pronta:gato',
+      com: [],
+      body: [{ type: 'cv:command', method: 'pular', args: [] }],
+    },
+  ]
+  return ir
+}
+
+describe('criação pela IR — repertório vigente na factory', () => {
+  const requiredBlocks = ['sz_frame_cv_comecar', 'sz_cv_pular']
+
+  it('recusa antes de gravar quando um comando foi retirado durante o carregamento', async () => {
+    let grantedBlockIds: readonly string[] = requiredBlocks
+    const getGrantedBlockIds = mock(() => grantedBlockIds)
+    const pending = createProjectStore()
+      .getState()
+      .createProjectFromIR('Meu programa', cenaStarterWithProgram(), {
+        isCurrent: () => true,
+        getGrantedBlockIds,
+      })
+    expect(getGrantedBlockIds).not.toHaveBeenCalled()
+    grantedBlockIds = ['sz_frame_cv_comecar']
+    await expect(pending).rejects.toThrow(
+      'Este ponto de partida usa blocos que você ainda não conquistou.',
+    )
+    expect(getGrantedBlockIds).toHaveBeenCalledTimes(1)
+    expect(fakeIdbWrites()).toHaveLength(0)
+    expect(await listAllProjects()).toEqual([])
+  })
+
+  it('usa uma conquista atualizada e grava o mesmo programa conferido', async () => {
+    let grantedBlockIds: readonly string[] = []
+    const pending = createProjectStore()
+      .getState()
+      .createProjectFromIR('Meu programa', cenaStarterWithProgram(), {
+        isCurrent: () => true,
+        getGrantedBlockIds: () => grantedBlockIds,
+      })
+    grantedBlockIds = requiredBlocks
+    const project = await pending
+    expect(project.files['script.js']).toContain('eu.pular();')
+    const saved = await loadProjectById(project.id)
+    expect(saved?.blocksState).toEqual(project.blocksState)
+    expect(saved?.files).toEqual(project.files)
+    expect(fakeIdbWrites()).toHaveLength(1)
+  })
+
+  it('confere o cancelamento antes de consultar o repertório e de gravar', async () => {
+    const getGrantedBlockIds = mock(() => requiredBlocks)
+    await expect(
+      createProjectStore()
+        .getState()
+        .createProjectFromIR('Meu programa', cenaStarterWithProgram(), {
+          isCurrent: () => false,
+          getGrantedBlockIds,
+        }),
+    ).rejects.toThrow('A criação foi cancelada.')
+    expect(getGrantedBlockIds).not.toHaveBeenCalled()
+    expect(fakeIdbWrites()).toHaveLength(0)
+  })
+
+  for (const palco of ['2d', '3d'] as const)
+    it(`permite o palco ${palco} sem exigir blocos para seus dados iniciais`, async () => {
+      const project = await createProjectStore()
+        .getState()
+        .createProjectFromIR('Meu palco', cenaVivaStarterIR(palco), {
+          isCurrent: () => true,
+          getGrantedBlockIds: () => [],
+        })
+      expect(project.blocksState).toMatchObject({
+        szCenaViva: { palco, escolhido: 'pronta:gato' },
+        blocks: { languageVersion: 0, blocks: [] },
+      })
+      expect((await loadProjectById(project.id))?.blocksState).toEqual(project.blocksState)
+      expect(fakeIdbWrites()).toHaveLength(1)
+    })
 })
 
 describe('criação — escopo capturado antes da factory assíncrona', () => {

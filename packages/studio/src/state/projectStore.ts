@@ -218,7 +218,7 @@ interface ProjectStore {
   createProjectFromIR: (
     name: string,
     ir: SZIRV2,
-    options?: { isCurrent(): boolean },
+    options?: { isCurrent(): boolean; getGrantedBlockIds?(): readonly string[] | undefined },
   ) => Promise<Project>
   createPythonProject: (
     name: string,
@@ -796,7 +796,10 @@ export function createProjectStore(
         const scope = captureProjectStorageScope()
         const { buildProjectFromIR } = await import('../projects/projectFromIR')
         if (options && !options.isCurrent()) throw new Error('A criação foi cancelada.')
-        const p = buildProjectFromIR(sanitizeProjectName(name), ir)
+        const p = buildProjectFromIR(sanitizeProjectName(name), ir, {
+          // Read after loading the factory: the host can change grants while it is in flight.
+          grantedBlockIds: options?.getGrantedBlockIds?.(),
+        })
         await persistProject(p, {}, scope)
         assertProjectCreationScope(scope)
         return p
