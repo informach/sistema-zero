@@ -2,12 +2,15 @@ import { createHash } from 'node:crypto'
 import { readFile, stat } from 'node:fs/promises'
 import { isAbsolute, resolve } from 'node:path'
 import { canonicalJson } from '../../packages/core/src/creations/content-fingerprint'
+import { studioPythonExecutionRevision } from '../../packages/core/src/studio/python-execution-content'
+import { StudioPythonPlaytestRecipeSchema } from '../../packages/core/src/studio/python-playtest'
 import {
   StudioPythonDistributionSchema,
   studioPythonRuntimePrefix,
   studioPythonRuntimeRoute,
   verifyStudioPythonDeployment,
 } from '../../packages/core/src/studio/python-runtime-distribution'
+import { StudioPythonValidationReportSchema } from '../../packages/core/src/studio/python-validation'
 import { createStudioRuntimeRelease } from '../../packages/core/src/studio/runtime-catalog'
 import { buildPythonRuntimeDistribution } from '../../packages/studio/scripts/build-python-runtime'
 import { pythonFrameContentSecurityPolicy } from '../../packages/studio/src/runtime/python/framePolicy'
@@ -19,10 +22,15 @@ import {
 } from '../../packages/studio/src/runtime/python/raylib/contract'
 import { preparePythonExecutionSnapshot } from '../../packages/studio/src/runtime/python/snapshot'
 import {
-  createPythonDistributionServer,
+  createPythonDistributionRegistry,
   type RuntimeDistributionBucket,
   storePythonRuntimeDistribution,
 } from '../../packages/studio-runtime/src/python-distributions'
+import type { PythonInputBucket } from '../../packages/studio-runtime/src/python-inputs'
+import {
+  servePythonPreview,
+  storePythonPreview,
+} from '../../packages/studio-runtime/src/python-previews'
 import { runtimeFixtureProject } from './fixtures'
 import { createPythonInspectionProbe } from './inspectionFixtures'
 import { createRuntimeNetworkProfile } from './network'
@@ -184,7 +192,7 @@ await storePythonRuntimeDistribution({
   read: async (path) =>
     new Uint8Array(await Bun.file(resolve(distribution.directory, path)).arrayBuffer()),
 })
-const serveDistribution = await createPythonDistributionServer({
+const registry = await createPythonDistributionRegistry({
   approvedDeployments: [deployment],
   parentOrigins: [
     `http://127.0.0.1:${hostPort}`,
@@ -193,6 +201,129 @@ const serveDistribution = await createPythonDistributionServer({
   ],
   status: () => 'active',
 })
+const serveDistribution = registry.serve
+// The Pro candidate preview ("Proposta Python"): the studio-runtime launcher, stored in memory and
+// served from the runtime origin like STUDIO_PYTHON_PREVIEW_ORIGIN. The report is synthetic service
+// evidence (as in python-previews.test.ts); the browser still runs the real distribution.
+const previewObjects = new Map<string, { bytes: Uint8Array<ArrayBuffer>; hash: ArrayBuffer }>()
+const previewBucket: PythonInputBucket = {
+  async get(key) {
+    const object = previewObjects.get(key)
+    return object
+      ? {
+          body: new Blob([object.bytes]).stream(),
+          size: object.bytes.byteLength,
+          checksums: { sha256: object.hash },
+        }
+      : null
+  },
+  async put(key, value, options) {
+    if (options.onlyIf && previewObjects.has(key)) return null
+    const bytes =
+      value instanceof Uint8Array
+        ? new Uint8Array(value)
+        : new Uint8Array(await new Response(value).arrayBuffer())
+    if (createHash('sha256').update(bytes).digest('hex') !== options.sha256)
+      throw new Error('Preview checksum mismatch')
+    previewObjects.set(key, { bytes, hash: await crypto.subtle.digest('SHA-256', bytes) })
+    return { etag: options.sha256 }
+  },
+  async delete(keys) {
+    for (const key of keys) previewObjects.delete(key)
+  },
+}
+async function createCandidatePreview(serviceOrigin: string) {
+  const project = await qualifiedProject('turtleDrawing')
+  const prepared = await preparePythonExecutionSnapshot(project)
+  const content = {
+    version: 1 as const,
+    configuration: prepared.configuration,
+    directories: prepared.directories,
+    files: prepared.files.map(({ path, kind, sha256, bytes }) => ({
+      path,
+      kind,
+      sha256,
+      byteLength: bytes.byteLength,
+    })),
+  }
+  const snapshot = {
+    ...content,
+    projectId: prepared.projectId,
+    revision: await studioPythonExecutionRevision(content),
+  }
+  const recipe = StudioPythonPlaytestRecipeSchema.parse({ version: 1 })
+  const python = {
+    revision: snapshot.revision,
+    runtimeManifestSha256: release.manifestSha256,
+    pythonVersion: distribution.manifest.pythonVersion,
+  }
+  const report = StudioPythonValidationReportSchema.parse({
+    version: 1,
+    projectId: snapshot.projectId,
+    recipe,
+    status: 'passed',
+    inspection: {
+      version: 1,
+      ...python,
+      status: 'passed',
+      files: snapshot.files
+        .filter((file) => file.path.endsWith('.py'))
+        .map((file) => ({
+          path: file.path,
+          sha256: file.sha256,
+          status: 'passed',
+          diagnostics: [],
+        })),
+    },
+    execution: {
+      version: 1,
+      projectId: snapshot.projectId,
+      ...python,
+      instanceId: crypto.randomUUID(),
+      runId: crypto.randomUUID(),
+      recipe,
+      status: 'passed',
+      started: true,
+      stopped: true,
+      stateBeforeStop: 'completed',
+      observedDurationMs: 1000,
+      stdout: 'drawing-ready\n',
+      stderr: '',
+      omittedChars: 0,
+      errors: [],
+      input: { stdinRequests: 0, stdinSubmitted: 0, keysDispatched: 0, clicksDispatched: 0 },
+    },
+  })
+  const reference = await storePythonPreview({
+    bucket: previewBucket,
+    registry,
+    runtimeBucket: bucket,
+    serviceOrigin,
+    preview: { parentOrigin: `http://127.0.0.1:${hostPort}` },
+    snapshot,
+    input: {
+      version: 1,
+      inputId: crypto.randomUUID().replaceAll('-', ''),
+      requestId: crypto.randomUUID(),
+      generation: crypto.randomUUID(),
+      projectId: snapshot.projectId,
+      owner: 'd'.repeat(64),
+      executionId: 'python-candidate-probe',
+      revision: snapshot.revision,
+      expiresAt: Date.now() + 3_600_000,
+    },
+    report,
+    validation: { profileVersion: 1, runtimeFingerprint: 'e'.repeat(64) },
+    signal: AbortSignal.timeout(60_000),
+    assertCurrent() {},
+    async readProject(path) {
+      const file = prepared.files.find((item) => item.path === path)
+      if (!file) throw new Error('Arquivo da prévia ausente.')
+      return new Blob([file.bytes]).stream()
+    },
+  })
+  return { project, reference }
+}
 const frame = await Bun.build({
   entrypoints: [resolve(import.meta.dirname, 'frame.ts')],
   target: 'browser',
@@ -243,6 +374,16 @@ const lessonBuild = await Bun.build({
 if (!lessonBuild.success || lessonBuild.outputs.length !== 1)
   throw new AggregateError(lessonBuild.logs, 'Lesson host build failed')
 const lessonHostSource = await lessonBuild.outputs[0]!.text()
+const candidateBuild = await Bun.build({
+  entrypoints: [
+    resolve(import.meta.dirname, '../../packages/studio/e2e-runtime/fixtures/candidateHost.tsx'),
+  ],
+  target: 'browser',
+  format: 'esm',
+})
+if (!candidateBuild.success || candidateBuild.outputs.length !== 1)
+  throw new AggregateError(candidateBuild.logs, 'Candidate host build failed')
+const candidateHostSource = await candidateBuild.outputs[0]!.text()
 const artifactPaths = new Set(distribution.manifest.files.map((file) => file.path))
 const bootRequests = new Map(
   ['pyodide.asm.wasm', 'python_stdlib.zip', 'pyodide-lock.json'].map((name) => [name, 0]),
@@ -260,6 +401,17 @@ const runtime = Bun.serve({
     if (runtimePrivacy.length < 4096)
       runtimePrivacy.push({ path: url.pathname, hasCookie: request.headers.has('cookie') })
     else runtimePrivacyOverflow = true
+    if (url.pathname.startsWith('/v1/python-previews/'))
+      return servePythonPreview(request, {
+        bucket: previewBucket,
+        runtimeBucket: bucket,
+        registry,
+        serviceOrigin: runtime.url.origin,
+        assertCurrent() {},
+        async authorize() {
+          return true
+        },
+      })
     if (
       url.pathname.startsWith('/v1/runtimes/') ||
       url.pathname.startsWith('/v1/runtime-deployments/')
@@ -477,6 +629,12 @@ const host = Bun.serve({
       return new Response(analysisHostSource, { headers: { 'Content-Type': 'text/javascript' } })
     if (path === '/analysis')
       return probePage(request, 'Python analysis probe', '/analysis-host.mjs')
+    if (path === '/candidate-host.mjs')
+      return new Response(candidateHostSource, { headers: { 'Content-Type': 'text/javascript' } })
+    if (path === '/candidate')
+      return probePage(request, 'Python candidate preview probe', '/candidate-host.mjs')
+    if (path === '/candidate-preview' && request.method === 'POST')
+      return Response.json(await createCandidatePreview(runtime.url.origin))
     if (path.startsWith('/project/')) {
       try {
         return Response.json(await qualifiedProject(path.slice('/project/'.length)))

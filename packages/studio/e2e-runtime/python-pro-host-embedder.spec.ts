@@ -1,6 +1,7 @@
 import { expect, type Page, test } from '@playwright/test'
 import type {} from '../../../experiments/studio-python-runtime/analysisHost'
 import type {} from '../../../experiments/studio-python-runtime/providerHost'
+import type {} from './fixtures/candidateHost'
 
 /**
  * O Python do Estúdio nas páginas que o abrem, nos três navegadores, com a distribuição real
@@ -11,11 +12,17 @@ import type {} from '../../../experiments/studio-python-runtime/providerHost'
  *
  * O Chromium aceita o quadro da distribuição, de outra origem, pelo atributo `credentialless` do
  * iframe. O Firefox não tem esse atributo e só aceita o quadro se o próprio documento mandar COEP;
- * sem isso ele troca o quadro por `about:neterror?e=blockedByCOEP` e o Python não sobe.
+ * sem isso ele troca o quadro por `about:neterror?e=blockedByCOEP` e o Python não sobe. Vale para
+ * os quadros da distribuição (`frame.html`, `analysis.html`) e para o lançador da proposta Python
+ * do Pro (`/v1/python-previews/…/index.html`), todos servidos pelo studio-runtime.
  */
 const pages = ['estudio', 'pro'] as const
 
-async function open(page: Page, host: (typeof pages)[number], path: '/analysis' | '/provider') {
+async function open(
+  page: Page,
+  host: (typeof pages)[number],
+  path: '/analysis' | '/provider' | '/candidate',
+) {
   const runtimeFailures: string[] = []
   const configuration = await (await page.request.get('/configuration')).json()
   const runtime = new URL(configuration.providerFrameURL).origin
@@ -77,5 +84,28 @@ for (const host of pages) {
       await page.evaluate(() => providerProbe.dispose('pagina'))
     }
     await expect(page.locator('iframe')).toHaveCount(0)
+  })
+
+  test(`${host}: a proposta Python do Pro abre o lançador e roda o programa`, async ({ page }) => {
+    const failures = await open(page, host, '/candidate')
+    // Abre como o "Experimentar proposta" do tutor, assim que o componente do produto monta.
+    await page.waitForFunction(() => {
+      try {
+        return globalThis.candidateProbe.show()
+      } catch {
+        return false
+      }
+    })
+    const frame = page.locator('iframe[title="Proposta Python"]')
+    await expect(frame).toHaveAttribute('credentialless', '')
+    // O lançador do studio-runtime (outra origem) monta o quadro da distribuição e roda o Turtle.
+    const launcher = page.frameLocator('iframe[title="Proposta Python"]')
+    await expect(launcher.locator('#output')).toContainText('drawing-ready')
+    // O componente do produto recebeu `ready` do lançador e tirou o aviso de carregamento.
+    await expect(page.getByText('Abrindo proposta Python…')).toHaveCount(0)
+    await expect(
+      page.getByText('Não foi possível abrir esta prévia.', { exact: false }),
+    ).toHaveCount(0)
+    expect(failures).toEqual([])
   })
 }
