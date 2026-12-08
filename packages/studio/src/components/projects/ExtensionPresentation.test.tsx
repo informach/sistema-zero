@@ -193,9 +193,9 @@ describe('existing projects and imports', () => {
       </StudioConfigProvider>,
     )
     expect(screen.getByText('Jogo 3D')).toBeTruthy()
-    expect(screen.getByRole('button', { name: 'Tirar do jogo', exact: true })).toBeTruthy()
+    expect(screen.getByRole('button', { name: /^Tirar do jogo$/ })).toBeTruthy()
     expect(screen.queryByText('Jogo 2D')).toBeNull()
-    expect(screen.queryByRole('button', { name: 'Pôr no meu jogo', exact: true })).toBeNull()
+    expect(screen.queryByRole('button', { name: /^Pôr no meu jogo$/ })).toBeNull()
     expect(JSON.stringify(useProjectStore.getState().project)).toBe(before)
   })
 

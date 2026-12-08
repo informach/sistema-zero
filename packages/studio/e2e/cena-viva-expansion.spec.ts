@@ -242,31 +242,46 @@ for (const palco of ['2d', '3d'] as const) {
     const id = decodeURIComponent(new URL(page.url()).pathname.split('/').at(-1)!)
     // Editar pela Ponte atravessa Monaco, parser, codec e as duas partições duráveis.
     // O destinatário de lua passa a esperar coração; sol continua sendo outro sinal.
-    const editedSource = projects[palco].files['script.js'].replace('"lua"', '"coracao"')
-    expect(editedSource).not.toBe(projects[palco].files['script.js'])
+    const originalSource = projects[palco].files['script.js'].replace(/\r\n/g, '\n')
+    const editedSource = originalSource.replace('"lua"', '"coracao"')
+    expect(editedSource).not.toBe(originalSource)
+    const sourceLines = originalSource.split('\n')
+    const signalLines = sourceLines.flatMap((line, index) =>
+      line.includes('"lua"') ? [index] : [],
+    )
+    expect(signalLines).toHaveLength(1)
+    const signalLineIndex = signalLines[0]!
+    const signalLine = sourceLines[signalLineIndex]!
+    const signalEnd = signalLine.indexOf('"lua"') + 1 + 'lua'.length
     await page.getByRole('button', { name: 'Ponte', exact: true }).click()
     await page.getByRole('button', { name: 'Programa · script.js', exact: true }).first().click()
     const editor = page.locator('.monaco-editor').first()
     await expect(editor).toBeVisible()
     const input = editor.locator('textarea.inputarea')
     await input.focus()
-    // A busca nativa seleciona apenas o sinal. Inserir o arquivo inteiro por evento de teclado
-    // aciona autoindent/fechamento de chaves do Monaco e não representa esta pequena edição.
+    // A Ponte carrega o editor básico, sem a busca do Pro. Vamos do fim à linha curta do sinal
+    // com teclas reais; não há paste multilinha, salto pela indentação nem API do model.
     const modifier = await page.evaluate(() =>
       navigator.userAgent.includes('Macintosh') ? 'Meta' : 'Control',
     )
-    await input.press(`${modifier}+f`)
-    const find = editor.locator('.find-widget')
-    await expect(find).toBeVisible()
-    await expect
-      .poll(() => find.evaluate((node) => node.contains(document.activeElement)))
-      .toBe(true)
-    await page.keyboard.press(`${modifier}+A`)
-    await page.keyboard.insertText('"lua"')
-    await page.keyboard.press('Enter')
-    await page.keyboard.press('Escape')
+    await input.press(`${modifier}+A`)
+    await input.press('ArrowRight')
+    for (let line = sourceLines.length - 1; line > signalLineIndex; line--)
+      await input.press('ArrowUp')
+    await input.press(modifier === 'Meta' ? 'Meta+ArrowRight' : 'End')
+    for (let char = signalLine.length; char > signalEnd; char--) await input.press('ArrowLeft')
+    for (const _ of 'lua') await input.press('Shift+ArrowLeft')
     await expect(input).toBeFocused()
-    await page.keyboard.insertText('"coracao"')
+    // O textarea é observação DOM do trecho selecionado, nunca uma escrita no Monaco/store.
+    await expect
+      .poll(() =>
+        input.evaluate((node) => {
+          const field = node as HTMLTextAreaElement
+          return field.value.slice(field.selectionStart, field.selectionEnd)
+        }),
+      )
+      .toBe('lua')
+    await page.keyboard.insertText('coracao')
     // Conferir o arquivo completo impede que um texto inválido com a palavra certa seja aceito.
     await expect
       .poll(async () => {
