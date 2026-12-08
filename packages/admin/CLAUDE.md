@@ -15,8 +15,12 @@
   - ⚠️ A prova vai por `gatewayFetchWithoutRetry`, nunca pelo `gatewayFetch`: o refresh-on-401
     mandaria a mesma senha ou código de novo e contaria o erro duas vezes. O access vencido é
     renovado antes, sem a prova.
+  - ⚠️ A senha ou o código errado é 401 do Auth com a sessão viva. O BFF devolve 401 com o código
+    da recusa (`STEP_UP_PROOF_REFUSAL_CODES`, `lib/session-step-up.ts`), e qualquer outro 401 como
+    `UNAUTHENTICATED`. O painel chama `apiSend(..., { refusalCodesOn401 })` e mostra o recado; sem a
+    lista, todo 401 vai ao login. Outra tela de confirmação declara os mesmos códigos.
 - Testes: `tests/creation-cut-bff.test.ts`, `tests/creation-cut-ui.test.tsx`, `tests/nav.test.ts`,
-  `tests/session-step-up-no-retry.test.ts`.
+  `tests/session-step-up-no-retry.test.ts`, `tests/api-step-up-refusal.test.ts`.
   Detalhes: `docs/implantacao/escola/README.md`, "Virada, lote V7b-admin".
 
 ## O padrão do ranking pela idade no placar e na ficha (07/12/2026)

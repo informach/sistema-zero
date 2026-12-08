@@ -18,7 +18,10 @@
     desativação, a ativação que a prévia viu). A aplicação recusa quando ele não é o de agora, e a
     prévia v1 pede uma nova. Passo novo grava e confere o vínculo no executor.
 - Os passos longos aceitam `budgetMs` (o serviço do corte e a ancoragem): `partial` e repetir.
-- ⚠️ As falhas trocadas por "indisponível" levam a original em `cause` (nunca na resposta HTTP).
+- ⚠️ As falhas trocadas por "indisponível" (`LearningStorageUnavailableError`,
+  `CreationHistoryUnavailableError`) NÃO levam a original em `cause`, nem texto, SQL ou parâmetros.
+  O commit e65f80bded desfez de propósito a tentativa de guardar a `cause`, e
+  `tests/unit/private-learning-storage.test.ts` exige isso. Não reintroduzir.
 - Detalhes: `docs/implantacao/escola/README.md`, "Virada, lote V7b-admin".
 
 ## Virada, lote V7a2: portões da V7b (08/12/2026, sem migration)
