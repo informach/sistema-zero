@@ -778,7 +778,7 @@ export async function createApplication(env: Env): Promise<Application> {
       () => new Date(),
     ),
     readAccessIdentity: new ReadAccessIdentityService(
-      new DrizzleAccessIdentityRepository(db, studyAccessRepository),
+      new DrizzleAccessIdentityRepository(db, studyAccessRepository, supportChildView),
       () => new Date(),
     ),
     staffOperations: new StaffOperationsService(
@@ -803,7 +803,7 @@ export async function createApplication(env: Env): Promise<Application> {
       new DrizzleLearnerProfileRepository(db, () => crypto.randomUUID()),
     ),
     learnerStorage: new ReadLearnerStorageService(
-      new DrizzleLearnerStorageRepository(db, () => new Date()),
+      new DrizzleLearnerStorageRepository(db, () => new Date(), supportChildView),
     ),
     schoolLearningScope: new ReadSchoolLearningScopeService(
       new DrizzleSchoolLearningScopeRepository(db, () => new Date()),
