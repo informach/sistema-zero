@@ -1,0 +1,530 @@
+/**
+ * Virada, lote V7a: a ativação de verdade num banco descartável, com as migrations reais (0307 e
+ * 0308 incluídas) e o código da virada inteiro: qualify (V3), pré-cópia, freeze, captura,
+ * classificação, importação (V4), selo com os pulados e ativação. Depois, em `canonical`, os
+ * leitores servem com os ids da importação e o V1 pede para reabrir; a desativação volta à pausa
+ * sem escrita nativa (e a volta ao legado apaga o importado) e recusa depois de uma escrita
+ * nativa; a chave mudada depois de uma volta ao legado ganha a renovação do vínculo.
+ */
+import { afterAll, beforeEach, describe, expect, test } from 'bun:test'
+import { randomUUID } from 'node:crypto'
+import { PINTA_INVENTORY_READER_VERSION } from '@sistemazero/core/creations'
+import { canonicalCreationObjectKey } from '@sistemazero/core/creations/canonical-object-retirement'
+import { inspectCreationHistoryAuthority } from '../../src/application/creations/creation-history-authority'
+import { CreationSourceCutService } from '../../src/application/creations/creation-source-cut.service'
+import { CreationSubjectAnchoringService } from '../../src/application/creations/creation-subject-anchoring.service'
+import { CreationReopenRequiredError } from '../../src/domain/creations/creation.errors'
+import { CreationSourceDeactivationRefusedError } from '../../src/domain/creations/creation-history-import'
+import {
+  CreationCutActiveUnresolvedError,
+  CreationSourceActivationRefusedError,
+} from '../../src/domain/creations/creation-source-cut'
+import { DrizzleWorkOwnership } from '../../src/infrastructure/persistence/drizzle/access-work-ownership.repository'
+import { DrizzleCreationHistoryClassificationRepository } from '../../src/infrastructure/persistence/drizzle/creation-history-classification.repository'
+import { DrizzleCreationHistoryImportRepository } from '../../src/infrastructure/persistence/drizzle/creation-history-import.repository'
+import { DrizzleCreationSourceRepository } from '../../src/infrastructure/persistence/drizzle/creation-source.repository'
+import { DrizzleCreationSourceActivationRepository } from '../../src/infrastructure/persistence/drizzle/creation-source-activation.repository'
+import { DrizzleCreationSourceModeReader } from '../../src/infrastructure/persistence/drizzle/creation-source-control'
+import { DrizzleCreationSourceCutRepository } from '../../src/infrastructure/persistence/drizzle/creation-source-cut.repository'
+import { subjectCreationReadSelection } from '../../src/infrastructure/persistence/drizzle/creation-source-gate'
+import { DrizzleCreationSubjectAnchoringStore } from '../../src/infrastructure/persistence/drizzle/creation-subject-anchoring'
+import { DrizzleCreationsRepository } from '../../src/infrastructure/persistence/drizzle/creations.repository'
+import { DrizzleJourneyHistoryReviewRepository } from '../../src/infrastructure/persistence/drizzle/journey-history-review.repository'
+import { learningCreations } from '../../src/infrastructure/persistence/drizzle/schema'
+import { DrizzleSupportPintaCausalReader } from '../../src/infrastructure/persistence/drizzle/support-pinta-causal.reader'
+import { creationAnchoringAuthFake } from '../support/creation-anchoring-auth-fake'
+import {
+  drainCreationPrecopies,
+  dumpV1,
+  type FakeUgcStorage,
+  fakeUgcStorage,
+  seedV1Creation,
+  seedV1Floor,
+} from '../support/creation-history-import-fixture'
+import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
+import { publishKidsSeedForTest } from './kids-journey-seed-fixture'
+
+const birth = '2026-11-01T12:00:00.123456Z'
+const adultBirth = '2025-02-01T10:00:00.654321Z'
+const limits = { maxItemBytes: 100000, maxTotalBytes: 1000000, maxItemsPerTool: 50 }
+/** A folga da drenagem é de 20 min desde o freeze; o relógio da prova pula por cima dela. */
+const AFTER_DRAIN_MS = 21 * 60_000
+
+async function failure(work: Promise<unknown>) {
+  return work.then(
+    () => null,
+    (error: unknown) => error,
+  )
+}
+
+describe.skipIf(!accessRightsDatabaseUrl)(
+  'virada, lote V7a: a ativação de verdade (PostgreSQL real)',
+  () => {
+    let database: Awaited<ReturnType<typeof openAccessRightsDatabase>>
+    const opened: Awaited<ReturnType<typeof openAccessRightsDatabase>>[] = []
+    // Um relógio só para o Auth sintético, o serviço e os repositórios: a drenagem se prova
+    // pulando o relógio inteiro, nunca desligando a régua.
+    let shift = 0
+    const clock = () => new Date(Date.now() + shift)
+    beforeEach(async () => {
+      shift = 0
+      database = await openAccessRightsDatabase()
+      opened.push(database)
+      await publishKidsSeedForTest(database.connection.db)
+    }, 60000)
+    afterAll(async () => {
+      for (const entry of opened) await entry.close()
+    }, 30000)
+    const db = () => database.connection.db
+    const q = () => database.connection.sql
+    const actor = { userId: randomUUID(), sessionId: randomUUID() }
+
+    function services(auth: ReturnType<typeof creationAnchoringAuthFake>) {
+      const imports = new DrizzleCreationHistoryImportRepository(db(), clock)
+      const activation = new DrizzleCreationSourceActivationRepository(db(), clock)
+      const cut = new CreationSourceCutService({
+        source: auth.identities,
+        controls: new DrizzleCreationSourceRepository(db(), clock),
+        cuts: new DrizzleCreationSourceCutRepository(db(), clock),
+        classifier: new DrizzleCreationHistoryClassificationRepository(db(), clock),
+        imports,
+        activation,
+        clock,
+      })
+      const anchoring = new CreationSubjectAnchoringService({
+        identities: auth.identities,
+        lifecycle: auth.lifecycle,
+        reviews: new DrizzleJourneyHistoryReviewRepository(db(), clock),
+        store: new DrizzleCreationSubjectAnchoringStore(db()),
+        clock,
+      })
+      return { imports, activation, cut, anchoring }
+    }
+
+    async function anchor(anchoring: CreationSubjectAnchoringService) {
+      const operation = randomUUID()
+      const preview = await anchoring.preview(actor, { operation, environment: 'local' })
+      const result = CreationSubjectAnchoringService.emptyResult({
+        operation,
+        database: preview.database,
+        previewSha256: CreationSubjectAnchoringService.previewSha256(preview),
+        pauseMs: 0,
+        lockTimeoutMs: 300,
+        startedAt: clock().toISOString(),
+      })
+      await anchoring.apply(
+        actor,
+        preview,
+        { operation, environment: 'local', pauseMs: 0, lockTimeoutMs: 300 },
+        result,
+      )
+      return result
+    }
+
+    async function control() {
+      const [row] = await q()<{ mode: string; version: number; operationId: string | null }[]>`
+        select mode, version, operation_id::text as "operationId"
+        from members.creation_source_controls where id='creations'`
+      return row
+    }
+
+    /** Uma família (a criança K com o grafo do Pinta e um Molda), um adulto A e um perfil sem âncora L. */
+    async function seed(storage: FakeUgcStorage) {
+      const connection = database.connection
+      const ids = {
+        adult: randomUUID(),
+        parent: randomUUID(),
+        kid: randomUUID(),
+        loose: randomUUID(),
+        unitNonce: randomUUID(),
+      }
+      const kidKey = (tail: string) => `creations/${ids.kid}/${tail}`
+      const adultKey = (tail: string) => `creations/adult/${ids.adult}/${tail}`
+      await seedV1Floor(connection, {
+        user: ids.kid,
+        account: ids.parent,
+        audience: 'kids',
+        tool: 'pinta',
+        requiredVersion: 1,
+        graphEpoch: 3,
+        requiresCausalRead: true,
+        paletteGeneration: null,
+      })
+      const causalRef = kidKey(`pinta/k-desenho/units/${ids.unitNonce}/1.sealed.gz`)
+      const causal = storage.put(causalRef, { causal: 'documento' })
+      await seedV1Creation(connection, {
+        audience: 'kids',
+        user: ids.kid,
+        account: ids.parent,
+        tool: 'pinta',
+        item: 'k-desenho',
+        kind: 'tilemap',
+        storageRef: causalRef,
+        bytes: causal.bytes,
+        causalManifest: { version: 1, itemId: 'k-desenho', refs: [] },
+      })
+      const moldaRef = kidKey('molda/k-molda/1.json.gz')
+      const molda = storage.put(moldaRef, { molda: 'cena' })
+      const kidMolda = await seedV1Creation(connection, {
+        audience: 'kids',
+        user: ids.kid,
+        account: ids.parent,
+        tool: 'molda',
+        item: 'k-molda',
+        kind: 'model',
+        storageRef: moldaRef,
+        bytes: molda.bytes,
+      })
+      const adultRef = adultKey('molda/a-molda/1.json.gz')
+      const adultFile = storage.put(adultRef, { molda: 'adulto' })
+      const adultMolda = await seedV1Creation(connection, {
+        audience: 'adult',
+        user: ids.adult,
+        account: ids.adult,
+        tool: 'molda',
+        item: 'a-molda',
+        kind: 'model',
+        storageRef: adultRef,
+        bytes: adultFile.bytes,
+      })
+      const looseRef = `creations/${ids.loose}/molda/m/1.json.gz`
+      const looseFile = storage.put(looseRef, { molda: 'sem âncora' })
+      const looseMolda = await seedV1Creation(connection, {
+        audience: 'kids',
+        user: ids.loose,
+        account: ids.parent,
+        tool: 'molda',
+        item: 'm',
+        kind: 'model',
+        storageRef: looseRef,
+        bytes: looseFile.bytes,
+      })
+      const auth = creationAnchoringAuthFake({ clock })
+      // O perfil sem âncora (L) não é conhecido pelo Auth sintético: o lote V3 não o ancora.
+      auth.add(
+        { kind: 'adult', id: actor.userId, createdAt: adultBirth },
+        { kind: 'adult', id: ids.adult, createdAt: adultBirth },
+        { kind: 'profile', id: ids.kid, creator: ids.parent, createdAt: birth },
+      )
+      return { ids, auth, kidMolda, adultMolda, looseMolda }
+    }
+
+    /** qualify, pré-cópia, freeze, captura, classificação, importação, selo e ativação. */
+    async function activatedSequence() {
+      const storage = fakeUgcStorage()
+      const seeded = await seed(storage)
+      const s = services(seeded.auth)
+      const anchored = await anchor(s.anchoring)
+      expect(anchored.outcomes.filter((o) => o.state === 'applied')).toHaveLength(2)
+      const v1Before = await dumpV1(database.connection)
+      const run = randomUUID()
+      await s.cut.precopy(actor, { run, apply: true })
+      expect((await drainCreationPrecopies(s.imports, storage)).measured).toBeGreaterThan(0)
+      await s.cut.freeze(actor, { run })
+      const frozen = await control()
+      const captured = await s.cut.capture(actor, { run })
+      const cutId = captured.cut.id
+
+      // Antes da classificação, as chaves da família e do adulto estão pendentes: o selo recusa.
+      const early = await s.cut.seal(actor, { run, cutId, apply: false })
+      expect(early.activeUnresolved).toBeGreaterThan(0)
+      expect(await failure(s.cut.seal(actor, { run, cutId, apply: true }))).toBeInstanceOf(
+        CreationCutActiveUnresolvedError,
+      )
+
+      await s.cut.classify(actor, { run, cutId, apply: true })
+      const imported = await s.cut.import(actor, { run, cutId, apply: true })
+      expect(imported.blocked).toEqual({})
+      expect(imported.failed).toEqual({})
+      expect(imported.skipped).toEqual({ not_anchored: 1 })
+
+      // O selo: o perfil sem âncora fica no livro do selo, com o motivo; nada some calado.
+      const sealed = await s.cut.seal(actor, { run, cutId, apply: true })
+      expect(sealed).toMatchObject({
+        sealed: 1,
+        activeUnresolved: 0,
+        skippedItems: 1,
+        skippedUnresolved: 1,
+        reasons: { not_anchored: 1 },
+      })
+      const skipRows = await q()<{ subject: string; reason: string; classification: string }[]>`
+        select subject_id::text as subject, reason, classification from members.creation_source_cut_skips
+        where cut_id=${cutId}`
+      expect([...skipRows]).toEqual([
+        { subject: seeded.ids.loose, reason: 'not_anchored', classification: 'needs_resolution' },
+      ])
+
+      // A drenagem: antes de 20 min desde o freeze, a ativação recusa e nada muda.
+      const early2 = await s.cut.activate(actor, { run, cutId, apply: false })
+      expect(early2.preview.blockers).toEqual({ drain_pending: 1 })
+      expect(await failure(s.cut.activate(actor, { run, cutId, apply: true }))).toBeInstanceOf(
+        CreationSourceActivationRefusedError,
+      )
+      expect(await control()).toEqual(frozen)
+
+      shift = AFTER_DRAIN_MS
+      const activated = await s.cut.activate(actor, { run, cutId, apply: true })
+      expect(activated.state).toBe('recorded')
+      expect(activated.preview.blockers).toEqual({})
+      return { ...seeded, ...s, storage, run, cutId, frozen, v1Before }
+    }
+
+    test('a sequência inteira ativa; em canonical os leitores servem com os ids da importação; a desativação sem escrita nativa volta, e a volta ao legado apaga o importado', async () => {
+      const ctx = await activatedSequence()
+      const state = await control()
+      expect(state?.mode).toBe('canonical')
+      expect(state?.version).toBe(2)
+      // O leitor versionado (V2) lê a ativação: o modo, a régua e o estado da fonte.
+      expect(await new DrizzleCreationSourceModeReader(db()).mode()).toBe('canonical')
+      const [operation] = await q()<{ mode: string; native: number; imported: number }[]>`
+        select mode, (record#>>'{proof,native,rows}')::int as native,
+          (record#>>'{proof,importedRows}')::int as imported
+        from members.creation_source_operations where id=${state?.operationId ?? ''}::uuid`
+      expect(operation).toMatchObject({ mode: 'canonical', native: 0 })
+      expect(operation?.imported).toBeGreaterThan(0)
+
+      // O V1 pede para reabrir pelo canônico (409), sem gravar.
+      const legacy = new DrizzleCreationsRepository(db(), 'kids')
+      expect(
+        await failure(
+          legacy.reserveUpload({
+            userId: ctx.ids.kid,
+            accountId: ctx.ids.parent,
+            tool: 'molda',
+            itemId: 'k-nova',
+            name: 'Nova',
+            kind: 'model',
+            itemUpdatedAt: clock(),
+            now: clock(),
+            bytes: 10,
+            baseRevision: 0,
+            thumb: null,
+            limits,
+          }),
+        ),
+      ).toBeInstanceOf(CreationReopenRequiredError)
+
+      // Os leitores da V5 servem do canônico, com os mesmos ids da importação.
+      const kidIdentity = {
+        kind: 'learner_profile' as const,
+        profileId: ctx.ids.kid,
+        creatorAccountSnapshotId: ctx.ids.parent,
+      }
+      expect((await subjectCreationReadSelection(db(), kidIdentity)).kind).toBe('canonical')
+      const ownership = new DrizzleWorkOwnership(db())
+      expect(
+        await ownership.owns(ctx.ids.kid, {
+          kind: 'created_work',
+          tool: 'molda',
+          workId: ctx.kidMolda,
+        }),
+      ).toBe(true)
+      expect(
+        await ownership.owns(ctx.ids.adult, {
+          kind: 'created_work',
+          tool: 'molda',
+          workId: ctx.adultMolda,
+        }),
+      ).toBe(true)
+      // O sujeito pulado (sem âncora) não foi importado: em canonical o V1 dele não aparece (o
+      // portão (b) da V7b: resolver cada sujeito pulado ativo com histórico antes da virada).
+      expect(
+        await ownership.owns(ctx.ids.loose, {
+          kind: 'created_work',
+          tool: 'molda',
+          workId: ctx.looseMolda,
+        }),
+      ).toBe(false)
+      // A leitura de suporte do grafo canônico do Pinta (o leitor V2 na régua) lê o desenho importado.
+      const support = new DrizzleSupportPintaCausalReader(db(), clock)
+      const page = await support.page(
+        {
+          kind: 'learner_profile',
+          actor: { userId: ctx.ids.parent, profileId: ctx.ids.kid, sessionId: randomUUID() },
+          sessionExpiresAt: new Date(clock().getTime() + 3_600_000).toISOString(),
+        },
+        { catalogAudience: 'kids', reader: PINTA_INVENTORY_READER_VERSION },
+      )
+      expect(page.result.entries.map((entry) => entry.itemId)).toContain('k-desenho')
+      expect(page.readReceipt.identity).toMatchObject(kidIdentity)
+
+      // A desativação sem escrita nativa: volta à pausa do mesmo freeze, o corte volta ao selo.
+      const preview = await ctx.cut.deactivate(actor, { run: ctx.run, apply: false })
+      expect(preview.preview.proof).toMatchObject({
+        zeroNativeWrites: true,
+        nativeRows: 0,
+        intentsSinceActivation: 0,
+        importedRowsChanged: 0,
+        importedRowsMissing: 0,
+      })
+      const back = await ctx.cut.deactivate(actor, { run: ctx.run, apply: true })
+      expect(back.state).toBe('recorded')
+      expect(await control()).toEqual(ctx.frozen)
+      const [cut] = await q()<{ state: string }[]>`
+        select state from members.creation_source_cuts where id=${ctx.cutId}`
+      expect(cut?.state).toBe('manifest_sealed')
+      const [ledger] = await q()<{ n: number }[]>`
+        select count(*)::int as n from members.creation_source_deactivations`
+      expect(ledger?.n).toBe(1)
+      // A linha de controle não volta a canonical por um UPDATE para a ativação desfeita.
+      expect(
+        await failure(q()`update members.creation_source_controls
+          set mode='canonical', version=2, operation_id=${state?.operationId ?? ''} where id='creations'`),
+      ).not.toBeNull()
+
+      // abort e volta ao legado: o importado sai, o V1 fica igual byte a byte.
+      await ctx.cut.abort(actor, { run: ctx.run, cutId: ctx.cutId })
+      const unfrozen = await ctx.cut.unfreeze(actor, { run: ctx.run })
+      expect(unfrozen.state).toBe('recorded')
+      expect(await control()).toEqual({ mode: 'legacy', version: 0, operationId: null })
+      const [left] = await q()<{ n: number }[]>`
+        select count(*)::int as n from members.learning_creations where provenance='history_import'`
+      expect(left?.n).toBe(0)
+      expect(await dumpV1(database.connection)).toBe(ctx.v1Before)
+    }, 120000)
+
+    test('depois de uma escrita nativa, a desativação recusa: só para frente', async () => {
+      const ctx = await activatedSequence()
+      // Uma escrita nativa do adulto no canônico depois da ativação.
+      await db()
+        .insert(learningCreations)
+        .values({
+          id: randomUUID(),
+          subjectKind: 'adult_account',
+          userId: ctx.ids.adult,
+          accountId: ctx.ids.adult,
+          audience: 'adult',
+          tool: 'molda',
+          itemId: 'a-nativo',
+          name: 'Nativo depois da virada',
+          kind: 'model',
+          revision: 1,
+          formatVersion: 1,
+          bytes: 1,
+          storageRef: canonicalCreationObjectKey(
+            { kind: 'adult_account', accountId: ctx.ids.adult },
+            `creations/adult/${ctx.ids.adult}/molda/a-nativo/1.json.gz`,
+          ),
+          itemUpdatedAt: clock(),
+          createdAt: clock(),
+          syncedAt: clock(),
+        })
+      const preview = await ctx.cut.deactivate(actor, { run: ctx.run, apply: false })
+      expect(preview.preview.proof).toMatchObject({
+        zeroNativeWrites: false,
+        nativeRows: 1,
+        baselineRows: 0,
+      })
+      const refused = await failure(ctx.cut.deactivate(actor, { run: ctx.run, apply: true }))
+      expect(refused).toBeInstanceOf(CreationSourceDeactivationRefusedError)
+      expect(String((refused as Error).message)).toContain('só para frente')
+      // O repositório recusa igual, mesmo sem a conferência do serviço.
+      const { authority } = await inspectCreationHistoryAuthority(
+        { source: ctx.auth.identities, clock },
+        actor,
+        [actor.userId],
+      )
+      const direct = await failure(
+        ctx.activation.deactivate(authority, {
+          purpose: 'creation_source_cut_v1',
+          action: 'deactivate',
+          id: randomUUID(),
+          cutId: preview.preview.cut.id,
+          expectedRevision: preview.preview.cut.revision,
+          activationOperationId: preview.preview.activation.command.id,
+          expectedChainHash: preview.preview.cut.chainHash,
+        }),
+      )
+      expect(direct).toBeInstanceOf(CreationSourceDeactivationRefusedError)
+      expect((await control())?.mode).toBe('canonical')
+    }, 120000)
+
+    test('a chave mudada depois de uma volta ao legado ganha a renovação do vínculo e entra', async () => {
+      const storage = fakeUgcStorage()
+      const seeded = await seed(storage)
+      const s = services(seeded.auth)
+      await anchor(s.anchoring)
+      // O primeiro freeze: classifica (o vínculo revisado com o hash de agora) e desiste.
+      const first = randomUUID()
+      await s.cut.precopy(actor, { run: first, apply: true })
+      await drainCreationPrecopies(s.imports, storage)
+      await s.cut.freeze(actor, { run: first })
+      const firstCut = (await s.cut.capture(actor, { run: first })).cut.id
+      await s.cut.classify(actor, { run: first, cutId: firstCut, apply: true })
+      const [binding] = await q()<{ decision: string; source: string; hash: string }[]>`
+        select decision_id::text as decision, source_hash as source, binding_hash as hash
+        from members.creation_subject_bindings
+        where user_id=${seeded.ids.adult} and scope='item' and scope_ref='a-molda'`
+      expect(binding?.source).toMatch(/^[0-9a-f]{64}$/)
+      await s.cut.abort(actor, { run: first, cutId: firstCut })
+      await s.cut.unfreeze(actor, { run: first })
+
+      // Com o legado vivo, o adulto grava uma revisão nova da mesma obra (o V1 da chave muda).
+      const adultRepository = new DrizzleCreationsRepository(db(), 'adult')
+      const ref = `creations/adult/${seeded.ids.adult}/molda/a-molda/2.json.gz`
+      const file = storage.put(ref, { molda: 'adulto 2' })
+      expect(
+        await adultRepository.reserveUpload({
+          userId: seeded.ids.adult,
+          accountId: seeded.ids.adult,
+          tool: 'molda',
+          itemId: 'a-molda',
+          name: 'Obra',
+          kind: 'model',
+          itemUpdatedAt: clock(),
+          now: clock(),
+          bytes: file.bytes,
+          baseRevision: 1,
+          thumb: null,
+          limits,
+        }),
+      ).toMatchObject({ ok: true })
+      expect(
+        await adultRepository.commit({
+          userId: seeded.ids.adult,
+          tool: 'molda',
+          itemId: 'a-molda',
+          revision: 2,
+          storageRef: ref,
+          now: clock(),
+          limits,
+        }),
+      ).toMatchObject({ ok: true })
+
+      // O freeze novo: a chave mudada decide de novo e o vínculo ganha a renovação.
+      const second = randomUUID()
+      await s.cut.precopy(actor, { run: second, apply: true })
+      await drainCreationPrecopies(s.imports, storage)
+      await s.cut.freeze(actor, { run: second })
+      const secondCut = (await s.cut.capture(actor, { run: second })).cut.id
+      const classified = await s.cut.classify(actor, { run: second, cutId: secondCut, apply: true })
+      expect(classified.renewed).toBe(1)
+      const renewals = await q()<{ source: string; previous: string; seq: number }[]>`
+        select source_hash as source, previous_binding_hash as previous, renewal_seq as seq
+        from members.creation_subject_binding_renewals
+        where user_id=${seeded.ids.adult} and scope='item' and scope_ref='a-molda'`
+      expect(renewals).toHaveLength(1)
+      expect(renewals[0]?.seq).toBe(1)
+      expect(renewals[0]?.previous).toBe(binding?.hash)
+      expect(renewals[0]?.source).not.toBe(binding?.source)
+      // O vínculo antigo nunca muda.
+      const [unchanged] = await q()<{ decision: string; source: string; hash: string }[]>`
+        select decision_id::text as decision, source_hash as source, binding_hash as hash
+        from members.creation_subject_bindings
+        where user_id=${seeded.ids.adult} and scope='item' and scope_ref='a-molda'`
+      expect({ ...unchanged }).toEqual({ ...binding })
+      // A chave renovada entra, o selo fecha e a ativação passa.
+      const imported = await s.cut.import(actor, { run: second, cutId: secondCut, apply: true })
+      expect(imported.blocked).toEqual({})
+      expect(imported.failed).toEqual({})
+      await s.cut.seal(actor, { run: second, cutId: secondCut, apply: true })
+      shift = AFTER_DRAIN_MS
+      const activated = await s.cut.activate(actor, { run: second, cutId: secondCut, apply: true })
+      expect(activated.state).toBe('recorded')
+      const [revision] = await q()<{ revision: number }[]>`
+        select revision from members.learning_creations
+        where subject_id=${seeded.ids.adult} and item_id='a-molda'`
+      expect(revision?.revision).toBe(2)
+    }, 180000)
+  },
+)

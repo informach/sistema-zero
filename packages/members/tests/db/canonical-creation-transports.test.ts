@@ -41,6 +41,7 @@ import { DrizzleWorkOwnership } from '../../src/infrastructure/persistence/drizz
 import { DrizzleCreationHistoryClassificationRepository } from '../../src/infrastructure/persistence/drizzle/creation-history-classification.repository'
 import { DrizzleCreationHistoryImportRepository } from '../../src/infrastructure/persistence/drizzle/creation-history-import.repository'
 import { DrizzleCreationSourceRepository } from '../../src/infrastructure/persistence/drizzle/creation-source.repository'
+import { DrizzleCreationSourceActivationRepository } from '../../src/infrastructure/persistence/drizzle/creation-source-activation.repository'
 import { DrizzleCreationSourceCutRepository } from '../../src/infrastructure/persistence/drizzle/creation-source-cut.repository'
 import {
   DrizzleCreationSourceGateReader,
@@ -67,7 +68,10 @@ import {
   fakeUgcStorage,
   seedV1Creation,
 } from '../support/creation-history-import-fixture'
-import { useCreationSourceMode } from '../support/creation-source-mode-fixture'
+import {
+  prepareCreationSourceActivation,
+  useCreationSourceMode,
+} from '../support/creation-source-mode-fixture'
 import {
   numberedAcceptanceFixture,
   numberedProofFixture,
@@ -99,6 +103,8 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     let database: Awaited<ReturnType<typeof openAccessRightsDatabase>>
     beforeAll(async () => {
       database = await openAccessRightsDatabase()
+      // Lote V7a: a ativação de verdade (o leitor V2) antes da semente V1 e da importação.
+      await prepareCreationSourceActivation(database.connection)
       await publishKidsSeedForTest(database.connection.db)
     }, 60000)
     afterAll(async () => {
@@ -453,6 +459,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         cuts: new DrizzleCreationSourceCutRepository(db(), real),
         classifier: new DrizzleCreationHistoryClassificationRepository(db(), real),
         imports,
+        activation: new DrizzleCreationSourceActivationRepository(db(), real),
         clock: real,
       })
       const anchoring = new CreationSubjectAnchoringService({

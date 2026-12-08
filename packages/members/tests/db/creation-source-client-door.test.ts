@@ -16,7 +16,10 @@ import {
   subjectCreationReadSelection,
 } from '../../src/infrastructure/persistence/drizzle/creation-source-gate'
 import { buildApp, grantCommunity } from '../helpers'
-import { withCreationSourceMode } from '../support/creation-source-mode-fixture'
+import {
+  prepareCreationSourceActivation,
+  withCreationSourceMode,
+} from '../support/creation-source-mode-fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
 const USER = '11111111-1111-1111-1111-111111111111'
@@ -28,6 +31,8 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     let database: Awaited<ReturnType<typeof openAccessRightsDatabase>>
     beforeAll(async () => {
       database = await openAccessRightsDatabase()
+      // Lote V7a: a ativação de verdade (o leitor V2) antes da semente V1.
+      await prepareCreationSourceActivation(database.connection)
     }, 60000)
     afterAll(async () => {
       await database?.close()

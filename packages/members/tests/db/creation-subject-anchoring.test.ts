@@ -43,6 +43,10 @@ import {
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleUserDataPurgeRepository } from '../../src/infrastructure/persistence/drizzle/user-data-purge.repository'
 import { creationAnchoringAuthFake } from '../support/creation-anchoring-auth-fake'
+import {
+  prepareCreationSourceActivation,
+  simulateCanonicalCreationSource,
+} from '../support/creation-source-mode-fixture'
 import { currentOwnedLessonFixture } from '../support/current-owned-lesson-fixture'
 import { learnerMaterializationV2Fixture } from '../support/learner-materialization-v2-fixture'
 import { currentLearningActorFixture } from '../support/learning-creation-context-fixture'
@@ -88,6 +92,8 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       journey: Awaited<ReturnType<typeof publishKidsSeedForTest>>
     beforeAll(async () => {
       database = await openAccessRightsDatabase()
+      // Lote V7a: a ativação de verdade (o leitor V2) antes da semente V1.
+      await prepareCreationSourceActivation(database.connection)
       journey = await publishKidsSeedForTest(database.connection.db)
     }, 60000)
     afterAll(async () => {
@@ -990,17 +996,9 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         })
       const repository = new DrizzleJourneyHistoryReviewRepository(db(), clock)
       const expected = await repository.preview(await capture(), selection)
-      // Simula a ativação da V7, como `creation-source-writer-guards`: a CHECK de hoje só aceita
-      // `frozen/1`. Fica por último neste arquivo.
-      const activation = randomUUID()
-      await q().unsafe(
-        'alter table members.creation_source_operations drop constraint creation_source_operations_state_check',
-      )
-      await q()`insert into members.creation_source_operations
-      (id,actor_id,actor_session_id,request_hash,mode,version,record,record_hash,created_at)
-      values (${activation},${randomUUID()},${randomUUID()},${'a'.repeat(64)},'canonical',2,'{}'::jsonb,${'b'.repeat(64)},now())`
-      await q()`update members.creation_source_controls
-      set mode='canonical', version=2, operation_id=${activation} where id='creations'`
+      // A fonte virada (lote V7a: a ativação de verdade deste banco, feita no beforeAll). Fica por
+      // último neste arquivo.
+      await simulateCanonicalCreationSource(database.connection)
       expect(
         await failure(
           service(auth).preview(actor, { operation: randomUUID(), environment: 'local' }),

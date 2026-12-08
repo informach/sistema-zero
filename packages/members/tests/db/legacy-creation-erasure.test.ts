@@ -24,6 +24,10 @@ import { DrizzlePintaRetirementRepository } from '../../src/infrastructure/persi
 import { DrizzleStudioSealedRetirementRepository } from '../../src/infrastructure/persistence/drizzle/studio-sealed-retirement'
 import { DrizzleUserDataPurgeRepository } from '../../src/infrastructure/persistence/drizzle/user-data-purge.repository'
 import { activateEmptyConversationSourceFixture } from '../support/conversation-cutover-fixture'
+import {
+  prepareCreationSourceActivation,
+  simulateCanonicalCreationSource,
+} from '../support/creation-source-mode-fixture'
 import { insertCreationSubjectGenerationFixture } from '../support/creation-subject-generation-fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
@@ -81,16 +85,17 @@ function sqlState(error: unknown): string | null {
  * como a bateria do lote V1 (a ampliação da CHECK é da V7).
  */
 async function setSourceMode(database: Database, mode: (typeof MODES)[number]) {
+  // Lote V7a: `canonical` aponta para a ativação de verdade deste banco (feita logo depois de
+  // abrir o banco); o leitor V2 e a guarda da 0308 recusam a operação simulada de antes.
+  if (mode === 'canonical') {
+    await simulateCanonicalCreationSource(database.connection)
+    return
+  }
   const q = database.connection.sql,
-    operation = randomUUID(),
-    version = mode === 'frozen' ? 1 : 2
-  if (mode === 'canonical')
-    await q.unsafe(
-      'alter table members.creation_source_operations drop constraint creation_source_operations_state_check',
-    )
+    operation = randomUUID()
   await q`insert into members.creation_source_operations (id,actor_id,actor_session_id,request_hash,mode,version,record,record_hash,created_at)
-    values (${operation},${randomUUID()},${randomUUID()},${'a'.repeat(64)},${mode},${version},'{}'::jsonb,${'b'.repeat(64)},${iso})`
-  await q`update members.creation_source_controls set mode=${mode},version=${version},operation_id=${operation} where id='creations'`
+    values (${operation},${randomUUID()},${randomUUID()},${'a'.repeat(64)},${mode},1,'{}'::jsonb,${'b'.repeat(64)},${iso})`
+  await q`update members.creation_source_controls set mode=${mode},version=1,operation_id=${operation} where id='creations'`
 }
 
 /**
@@ -266,6 +271,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
   () => {
     test('legacy: o apagamento de um sujeito apaga como antes, sem intenção da purga', async () => {
       const database = await openAccessRightsDatabase()
+      await prepareCreationSourceActivation(database.connection)
       try {
         const account = randomUUID(),
           profile = randomUUID(),
@@ -301,6 +307,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     for (const mode of MODES)
       test(`${mode}: o apagamento de um sujeito apaga o V1 e o canônico dele; outro dono, sem intenção, INSERT, UPDATE e TRUNCATE seguem recusados`, async () => {
         const database = await openAccessRightsDatabase()
+        await prepareCreationSourceActivation(database.connection)
         try {
           const q = database.connection.sql,
             db = database.connection.db,
@@ -397,6 +404,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     for (const mode of MODES)
       test(`${mode}: a purga da conta apaga o V1 da conta e o canônico de cada sujeito e agenda os prefixos`, async () => {
         const database = await openAccessRightsDatabase()
+        await prepareCreationSourceActivation(database.connection)
         try {
           const q = database.connection.sql,
             account = randomUUID(),
@@ -507,6 +515,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     for (const mode of ['legacy', ...MODES] as const)
       test(`${mode}: a remoção adulta (política v6) apaga as criações do adulto nos dois armazenamentos; a criança fica`, async () => {
         const database = await openAccessRightsDatabase()
+        await prepareCreationSourceActivation(database.connection)
         try {
           const db = database.connection.db,
             account = randomUUID(),
@@ -546,6 +555,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
 
     test('os crons de retirada arrendam no legacy e param quietos fora dele, com um aviso por passada', async () => {
       const database = await openAccessRightsDatabase()
+      await prepareCreationSourceActivation(database.connection)
       try {
         const q = database.connection.sql,
           db = database.connection.db,
@@ -612,6 +622,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
 
     test('o gatilho por linha nas seis tabelas, antes das cercas; a 0219 com o bloco novo', async () => {
       const database = await openAccessRightsDatabase()
+      await prepareCreationSourceActivation(database.connection)
       try {
         // BEFORE (2) + ROW (1) + DELETE (8): a ordem dos gatilhos do mesmo tipo é a do nome.
         const rows = await database.connection.sql<{ table: string; name: string; fn: string }[]>`

@@ -32,7 +32,10 @@ import {
   gamificationProfiles,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { creationAnchoringAuthFake } from '../support/creation-anchoring-auth-fake'
-import { withCreationSourceMode } from '../support/creation-source-mode-fixture'
+import {
+  prepareCreationSourceActivation,
+  withCreationSourceMode,
+} from '../support/creation-source-mode-fixture'
 import { learnerMaterializationV2Fixture } from '../support/learner-materialization-v2-fixture'
 import { currentLearningActorFixture } from '../support/learning-creation-context-fixture'
 import { numberedAcceptanceFixture } from '../support/numbered-creation-intent-fixture'
@@ -55,6 +58,8 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       journey: Awaited<ReturnType<typeof publishKidsSeedForTest>>
     beforeAll(async () => {
       database = await openAccessRightsDatabase()
+      // Lote V7a: a ativação de verdade (o leitor V2) antes da semente V1.
+      await prepareCreationSourceActivation(database.connection)
       journey = await publishKidsSeedForTest(database.connection.db)
     }, 60000)
     afterAll(async () => {

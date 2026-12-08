@@ -25,7 +25,6 @@ import {
   SchoolOriginCreationSourceRequiredError,
   SchoolOriginProfileNotAdmittedError,
 } from '../../src/domain/creations/creation.errors'
-import { CreationHistoryConflictError } from '../../src/domain/creations/creation-history'
 import { LearningCreationContext } from '../../src/domain/creations/learning-creation-context'
 import { LearnerProfileConflictError } from '../../src/domain/learning/learner-profile.errors'
 import { DrizzleCourseRepository } from '../../src/infrastructure/persistence/drizzle/course.repository'
@@ -52,7 +51,10 @@ import {
   createSchoolLessonCreations,
   createSchoolOriginLessonCreations,
 } from '../../src/school-lesson-creations.composition'
-import { withCreationSourceMode } from '../support/creation-source-mode-fixture'
+import {
+  prepareCreationSourceActivation,
+  withCreationSourceMode,
+} from '../support/creation-source-mode-fixture'
 import {
   currentLearningActorFixture,
   institutionalLearningActorFixture,
@@ -83,6 +85,8 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       blockId = randomUUID()
     beforeAll(async () => {
       database = await openAccessRightsDatabase(accessRightsDatabaseUrl)
+      // Lote V7a: a ativação de verdade (o leitor V2) antes da semente.
+      await prepareCreationSourceActivation(database.connection)
       const db = database.connection.db,
         at = new Date('2026-12-05T10:00:00Z')
       await publishKidsSeedForTest(db)
@@ -495,7 +499,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       return { service, target: c3b.target }
     }
 
-    test('virada, lote V5: o perfil da escola pelo transporte de todo sujeito é o C3b; em canonical recusa igual até a V7', async () => {
+    test('virada, lotes V5 e V7a: o perfil da escola pelo transporte de todo sujeito é o C3b; em canonical o canário serve', async () => {
       const f = schoolExecutionRequestFixture(),
         school = tablet(f),
         subject = subjectHome(f),
@@ -525,14 +529,15 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect((await c3b.service.read(c3b.target)).item?.revision).toBe(nextTicket.revision)
       expect((await school.service.read(school.target)).item?.revision).toBe(nextTicket.revision)
 
-      // canonical (simulado neste banco): o gravador da aula da escola lê o registro da operação da
-      // fonte, e o leitor do registro da ativação (V2) é da V7. O transporte novo e a casa do C3b
-      // recusam igual, sem mudar nada (bloqueante para a V7, ver o README da escola, lote V5).
+      // canonical (lote V7a: uma ativação de verdade neste banco): o gravador da aula da escola lê
+      // o registro da ativação (V2) pelo leitor versionado e serve. O transporte novo, a casa do
+      // C3b e o tablet leem o mesmo item (o canário serve em canonical).
       await withCreationSourceMode(database.connection, 'canonical', async () => {
-        const viaSubject = await failure(subject.service.read(subject.target)),
-          viaC3b = await failure(c3b.service.read(c3b.target))
-        expect(viaSubject).toBeInstanceOf(CreationHistoryConflictError)
-        expect(viaC3b).toBeInstanceOf(CreationHistoryConflictError)
+        expect((await subject.service.read(subject.target)).item?.revision).toBe(
+          nextTicket.revision,
+        )
+        expect((await c3b.service.read(c3b.target)).item?.revision).toBe(nextTicket.revision)
+        expect((await school.service.read(school.target)).item?.revision).toBe(nextTicket.revision)
       })
       expect((await subject.service.read(subject.target)).item?.revision).toBe(nextTicket.revision)
 

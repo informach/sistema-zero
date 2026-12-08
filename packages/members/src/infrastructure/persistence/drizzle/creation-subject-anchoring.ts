@@ -174,6 +174,15 @@ export async function readCreationAnchoringSelection(
   )
 }
 
+/**
+ * Os cortes não abortados do freeze ATUAL (lote V7a: só os da pausa de agora contam). Numa virada
+ * de verdade, a volta ao legado exige todo corte do freeze abortado, então nada muda; um corte de
+ * outro freeze (ativado e desfeito por um atalho de banco descartável) não fecha a ancoragem.
+ */
+const CURRENT_FREEZE_CUTS = sql`select count(*)::int from members.creation_source_cuts c
+  join members.creation_source_controls s on s.id='creations' and s.operation_id=c.freeze_operation_id
+  where c.state<>'aborted'`
+
 export class DrizzleCreationSubjectAnchoringStore implements CreationSubjectAnchoringStore {
   constructor(private readonly db: Database) {}
   select() {
@@ -183,7 +192,7 @@ export class DrizzleCreationSubjectAnchoringStore implements CreationSubjectAnch
     const [row] = await this.db.execute<Row>(sql`select current_database() as database,
       ${FINGERPRINT} as fingerprint,
       (select mode from members.creation_source_controls where id='creations') as mode,
-      (select count(*)::int from members.creation_source_cuts where state<>'aborted') as started,
+      (${CURRENT_FREEZE_CUTS}) as started,
       (extract(epoch from current_setting('deadlock_timeout')::interval)*1000)::int as deadlock_ms`)
     return {
       database: text(row?.database),
@@ -204,9 +213,7 @@ export class DrizzleCreationSubjectAnchoringStore implements CreationSubjectAnch
       sql`select mode from members.creation_source_controls where id='creations' for share`,
     )
     await before()
-    const [cuts] = await tx.execute<Row>(
-      sql`select count(*)::int as started from members.creation_source_cuts where state<>'aborted'`,
-    )
+    const [cuts] = await tx.execute<Row>(sql`select (${CURRENT_FREEZE_CUTS}) as started`)
     const refusal = creationAnchoringModeRefusal(
       typeof control?.mode === 'string' ? control.mode : null,
       Number(cuts?.started ?? 0),

@@ -34,6 +34,7 @@ import { reapCanonicalPintaUnits } from '../../src/infrastructure/persistence/dr
 import { DrizzleCreationHistoryClassificationRepository } from '../../src/infrastructure/persistence/drizzle/creation-history-classification.repository'
 import { DrizzleCreationHistoryImportRepository } from '../../src/infrastructure/persistence/drizzle/creation-history-import.repository'
 import { DrizzleCreationSourceRepository } from '../../src/infrastructure/persistence/drizzle/creation-source.repository'
+import { DrizzleCreationSourceActivationRepository } from '../../src/infrastructure/persistence/drizzle/creation-source-activation.repository'
 import { DrizzleCreationSourceCutRepository } from '../../src/infrastructure/persistence/drizzle/creation-source-cut.repository'
 import { canonicalCreationSqlStore } from '../../src/infrastructure/persistence/drizzle/creation-sql-store'
 import { DrizzleCreationSubjectAnchoringStore } from '../../src/infrastructure/persistence/drizzle/creation-subject-anchoring'
@@ -63,7 +64,11 @@ import {
   seedV1Floor,
   seedV1StudioHead,
 } from '../support/creation-history-import-fixture'
-import { withCreationSourceMode } from '../support/creation-source-mode-fixture'
+import {
+  prepareCreationSourceActivation,
+  simulateCanonicalCreationSource,
+  withCreationSourceMode,
+} from '../support/creation-source-mode-fixture'
 import { insertCreationSubjectGenerationFixture } from '../support/creation-subject-generation-fixture'
 import { lessonCreationProtocolFixture } from '../support/lesson-creation-protocol-fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
@@ -91,6 +96,8 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     beforeEach(async () => {
       database = await openAccessRightsDatabase()
       opened.push(database)
+      // Lote V7a: a ativação de verdade (o leitor V2) antes da semente V1 e do freeze do teste.
+      await prepareCreationSourceActivation(database.connection)
       await publishKidsSeedForTest(database.connection.db)
     }, 60000)
     afterAll(async () => {
@@ -109,6 +116,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         cuts: new DrizzleCreationSourceCutRepository(db(), clock),
         classifier: new DrizzleCreationHistoryClassificationRepository(db(), clock),
         imports,
+        activation: new DrizzleCreationSourceActivationRepository(db(), clock),
         clock,
       })
       const anchoring = new CreationSubjectAnchoringService({
@@ -724,6 +732,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         cuts: new DrizzleCreationSourceCutRepository(db(), clock),
         classifier: new DrizzleCreationHistoryClassificationRepository(db(), clock),
         imports: flaky,
+        activation: new DrizzleCreationSourceActivationRepository(db(), clock),
         clock,
       })
       const partial = await crashing.import(actor, { run, cutId, apply: true })
@@ -1397,19 +1406,9 @@ ${formatCreationCutStepSummary(forced, 'r.json')}`)
         ticket: null,
       })
 
-      // Simula a ativação da V7 neste banco descartável (como em creation-source-writer-guards).
-      // O repositório da aula ainda não lê esta ativação simulada (o registro da operação da fonte
-      // só aceita o freeze até a V7): o teste roda as mesmas funções SQL que o caminho canônico da
-      // aula chama dentro da transação dele, depois de ler a fonte.
-      const activation = randomUUID()
-      await q().unsafe(
-        'alter table members.creation_source_operations drop constraint creation_source_operations_state_check',
-      )
-      await q()`insert into members.creation_source_operations
-        (id,actor_id,actor_session_id,request_hash,mode,version,record,record_hash,created_at)
-        values (${activation},${randomUUID()},${randomUUID()},${'a'.repeat(64)},'canonical',2,'{}'::jsonb,${'b'.repeat(64)},now())`
-      await q()`update members.creation_source_controls
-        set mode='canonical', version=2, operation_id=${activation} where id='creations'`
+      // A fonte virada (lote V7a: a ativação de verdade deste banco, feita no beforeEach). O teste
+      // roda as mesmas funções SQL que o caminho canônico da aula chama dentro da transação dele.
+      await simulateCanonicalCreationSource(database.connection)
 
       // Trocar: a revisão 2 reaproveita a parte importada (sem subir de novo) e retira o principal.
       const reserving = lessonCreationProtocolFixture('lesson-studio', 'reserve', {

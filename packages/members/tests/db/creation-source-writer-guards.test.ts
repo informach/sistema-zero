@@ -42,6 +42,10 @@ import {
   lessons,
   modules,
 } from '../../src/infrastructure/persistence/drizzle/schema'
+import {
+  prepareCreationSourceActivation,
+  simulateCanonicalCreationSource,
+} from '../support/creation-source-mode-fixture'
 import { currentOwnedLessonFixture } from '../support/current-owned-lesson-fixture'
 import { insertFreeToolLicenseFixture } from '../support/free-tool-license-fixture'
 import { learningCreationContextFixture } from '../support/learning-creation-context-fixture'
@@ -403,21 +407,15 @@ describe.skipIf(!accessRightsDatabaseUrl)('gravadores V1 e a fonte das criaçõe
   test('canonical: a escrita V1 pede para reabrir (409) e nada é gravado', async () => {
     const database = await openAccessRightsDatabase()
     try {
+      // Lote V7a: uma ativação de verdade neste banco, antes da semente V1.
+      await prepareCreationSourceActivation(database.connection)
       const db = database.connection.db,
         kids = new DrizzleCreationsRepository(db, 'kids'),
         profile = randomUUID(),
         account = randomUUID()
       await freeze(db)
-      // Simula a ativação da V7 neste banco descartável: a CHECK de hoje só aceita `frozen/1`.
-      const activation = randomUUID()
-      await database.connection.sql.unsafe(
-        'alter table members.creation_source_operations drop constraint creation_source_operations_state_check',
-      )
-      await database.connection.sql`insert into members.creation_source_operations
-        (id,actor_id,actor_session_id,request_hash,mode,version,record,record_hash,created_at)
-        values (${activation},${randomUUID()},${randomUUID()},${'a'.repeat(64)},'canonical',2,'{}'::jsonb,${'b'.repeat(64)},now())`
-      await database.connection.sql`update members.creation_source_controls
-        set mode='canonical', version=2, operation_id=${activation} where id='creations'`
+      // A fonte virada: a linha de controle aponta para a ativação de verdade deste banco.
+      await simulateCanonicalCreationSource(database.connection)
       const draft = await adultLessonDraft(db)
       const refusals = [
         await failure(() => kids.reserveUpload(upload(profile, account, 'nova'))),
