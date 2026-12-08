@@ -51,3 +51,30 @@ Sem texto publicado, nenhum responsável consegue ligar a autorização e o supo
 4. **Família**: o cartão da autorização aparece na página da criança como os outros.
 5. **Testes**: Auth SQL (com e sem autorização, desligar no meio, negativa de outro responsável,
    prazo de 30 minutos), Members (só leitura) e Família (cartão).
+
+## Desenho técnico (08/12, depois do levantamento)
+
+A criança convertida não usa a sessão de perfil antiga (`pfl`), que é a porta do suporte hoje: ela
+estuda pela sessão de estudo (contexto Kids `student`), e o leitor dessa sessão
+(`learner-storage.repository.ts`) exclui de propósito suporte e desktop. Por isso a entrada do
+suporte é uma sessão nova, não uma exceção na antiga.
+
+1. **Grade do suporte** (Kids, sessão de suporte da conta do responsável, modo leitura): lista as
+   crianças convertidas de que a conta é responsável atual, cada uma com "autorização ligada" ou
+   "sem autorização" (estado efetivo de `support_access`, contexto `platform`).
+2. **Entrada** (Auth, rota nova da sessão de suporte): confere a família de impersonação viva e o
+   operador `admin`/`superadmin` ativo, a guarda atual da conta sobre a criança e o estado efetivo
+   `allowed` de `support_access` (negativa de qualquer responsável vence; texto publicado). Emite
+   uma sessão de estudo de SUPORTE da criança: `act` em modo leitura, prazo de até 30 minutos (o
+   menor entre isso e o da família de suporte), registro de auditoria com operador, criança e as
+   decisões de autorização usadas. Provavelmente precisa de migration no Auth (a entrada de
+   suporte), depois da junção da Escola.
+3. **Renovação**: não passa dos 30 minutos; cada renovação confere de novo operador, guarda e
+   autorização. Desligada a autorização, a sessão cai.
+4. **Escopo de aprendizagem**: o leitor da sessão devolve o `verifiedActor` de adulto com
+   `supportCaseId` = a entrada de suporte (o contrato já prevê o campo e hoje recusa qualquer
+   valor). O `access-identity` do Auth passa a aceitar esse `supportCaseId` só com a entrada viva,
+   e só para ler.
+5. **Members**: a trilha nativa aceita a sessão de suporte de estudo só em leitura (o Gateway já
+   barra escrita em modo leitura com `IMPERSONATION_READONLY`; o Members recusa de novo).
+6. **Kids**: o seletor de suporte mostra as crianças convertidas e abre a sessão nova.
