@@ -227,11 +227,6 @@ import type {
 } from '../../../domain/course-publication/jobs'
 import type { EntitlementSnapshot } from '../../../domain/entitlement/entitlement-snapshot'
 import type { LiveRecordingSegmentTime } from '../../../domain/live/recording-chapters'
-import type {
-  KidsJourneyAuthCapture,
-  KidsJourneyCatalogCourse,
-  KidsJourneyPreparationStatus,
-} from '../../../domain/ports/kids-journey-repository.port'
 import type { CourseFeedbackAnswers } from '../../../domain/rating/course-rating'
 import type { RoomState } from '../../../domain/room/room-catalog'
 
@@ -409,9 +404,8 @@ export const courseStatusEnum = members.enum('course_status', ['draft', 'publish
 // a chave-mestra `all_courses` cobre só cursos `adult` (ver CheckAccessService).
 export const courseAudienceEnum = members.enum('course_audience', ['adult', 'kids'])
 // Nível pedagógico do curso (dificuldade). Default `iniciante` (backfill dos cursos
-// já existentes). Definido pelo professor no admin; alimenta o nível do ALUNO
-// (domain/gamification/levels.ts): um curso "qualificado" (concluído + publicado no
-// Mural) conta para o nível conforme a sua dificuldade.
+// já existentes). Definido pelo professor no admin. O nível do ALUNO que ele alimentava
+// (o posto da Jornada) saiu nos lotes FK e FC2.
 export const courseLevelEnum = members.enum('course_level', [
   // Degrau de ENTRADA da jornada (14/08, migration `0063`): 1 posição só, o curso que a
   // Faísca faz. Antes o curso-base morava no `iniciante` e a divisão Faísca × Construtor(a)
@@ -710,9 +704,9 @@ export const learnerRetainedCapabilities = members.table(
 
 /**
  * Trilhas por faixa (T8): o que a Jornada do Criador tinha dado a cada criança, congelado na migração
- * 0295 a partir de `kids_journey_earned`. É a fonte do "nada ganho é retirado" para a Jornada: o
- * `kids_journey_earned` ainda é reprojetado por caminhos antigos (Maestrias, admissão do perfil,
- * publicação da política) até eles saírem, e não pode mais liberar ferramenta. Só leitura depois da
+ * `0300_legacy_journey_tools` a partir de `kids_journey_earned`. É a fonte do "nada ganho é
+ * retirado" para a Jornada: o `kids_journey_earned` é histórico (lote FC2: nada o reprojeta mais) e
+ * não pode liberar ferramenta. Só leitura depois da
  * migração; a remoção da criança apaga as linhas.
  */
 export const learnerLegacyJourneyCapabilities = members.table(
@@ -1889,7 +1883,7 @@ export const xpEvents = members.table(
     // (`course_complete`/`course_showcased`; null nos demais e nas linhas legadas).
     // Congela o nível no momento do award p/ o RANK DO ALUNO NUNCA REGREDIR se o
     // professor re-nivelar ou apagar o curso depois (XP/badges já são snapshot —
-    // a dificuldade passa a ser também). Ver domain/gamification/levels.ts.
+    // a dificuldade passa a ser também). O posto que lia isto saiu (lotes FK e FC2): histórico.
     sourceLevel: courseLevelEnum('source_level'),
     // SNAPSHOT do eixo 2D/3D (par do `source_level`, mesma régua). NULL nas linhas
     // anteriores à migration 0044 DE PROPÓSITO (sem backfill): a contagem usa
@@ -5022,12 +5016,18 @@ export const kidsJourneyPreparations = members.table(
     origin: text('origin').$type<'seed' | 'configuration'>().notNull(),
     captureStage: text('capture_stage').$type<'auth' | 'members' | 'hashing' | 'done'>().notNull(),
     captureCursor: uuid('capture_cursor'),
-    authCapture: jsonb('auth_capture').$type<KidsJourneyAuthCapture>(),
-    catalog: jsonb('catalog').$type<readonly KidsJourneyCatalogCourse[]>().notNull(),
+    authCapture: jsonb('auth_capture').$type<{
+      upperBound: string | null
+      cursor: string | null
+    }>(),
+    // Histórico do bootstrap da Jornada Kids (saiu no lote FC2): ninguém lê mais o catálogo.
+    catalog: jsonb('catalog').$type<readonly unknown[]>().notNull(),
     cursor: uuid('cursor'),
     upperBound: uuid('upper_bound'),
     processed: integer('processed').notNull().default(0),
-    status: text('status').$type<KidsJourneyPreparationStatus>().notNull(),
+    status: text('status')
+      .$type<'capturing' | 'preparing' | 'ready' | 'stale' | 'published'>()
+      .notNull(),
     actorKind: text('actor_kind').$type<'system' | 'user'>().notNull(),
     actorId: uuid('actor_id'),
     reason: varchar('reason', { length: 500 }).notNull(),

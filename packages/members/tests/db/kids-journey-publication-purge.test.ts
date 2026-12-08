@@ -51,34 +51,6 @@ describe.skipIf(!target)('merged Kids course award / earned / purge in PostgreSQ
         await conn.sql`insert into members.lesson_blocks(id,lesson_id,kind,sort_order,content)
           values (${randomUUID()},${lessonId},'studio',0,
             '{"kind":"studio","showcase":{"enabled":true}}'::jsonb)`
-
-        // Real repository bootstrap, including capture and audit; never fabricate a published V1.
-        await journey.initializeSeed()
-        const initial = await journey.createSeedPreparation()
-        if (!initial) throw new Error('Seed preparation missing')
-        await journey.startSeedOwnerCapture(initial.id, null)
-        let ready = await journey.sealSeedOwners(initial.id, null)
-        if (!ready) throw new Error('Seed owner capture missing')
-        for (let step = 0; ready.status === 'capturing' && step < 20; step++) {
-          const next = await journey.advanceCapture(
-            ready.id,
-            ready.captureStage,
-            ready.captureCursor,
-          )
-          if (!next) throw new Error('Seed capture conflicted')
-          ready = next
-        }
-        if (ready.status !== 'ready' || !ready.cohortHash)
-          throw new Error('Empty-cohort seed did not become ready')
-        const published = await journey.publishPrepared({
-          preparationId: ready.id,
-          expectedVersion: ready.expectedVersion,
-          draftHash: ready.draftHash,
-          catalogHash: ready.catalogHash,
-          cohortHash: ready.cohortHash,
-          actor: { kind: 'system' },
-        })
-        if (published?.version !== 1) throw new Error('Seed publication failed')
       }),
     60_000,
   )
@@ -185,9 +157,12 @@ describe.skipIf(!target)('merged Kids course award / earned / purge in PostgreSQ
           expect(await observed()).toMatchObject({ ledger: 0, grants: 0, earned: 1, profiles: 1 })
           // Trilhas por faixa (T7b): a premiação não mexe mais no registro da Jornada; o que foi
           // ganho antes fica como estava (histórico, nunca retirado).
-          const earnedBefore = (await journey.readSnapshot([owner])).profiles.get(
-            owner.userId,
-          )?.earned
+          const registeredRow = async () =>
+            (
+              await conn.sql`select level, capabilities, entry_tiers, policy_version
+              from members.kids_journey_earned where user_id=${owner.userId}`
+            )[0]
+          const earnedBefore = await registeredRow()
           expect(earnedBefore?.level).toBe('noob')
           const purge = new DrizzleUserDataPurgeRepository(conn.db).purgeForUser({
             userIds: [owner.userId],
@@ -207,8 +182,7 @@ describe.skipIf(!target)('merged Kids course award / earned / purge in PostgreSQ
             omitted_earned: 1,
             foreign_account: 1,
           })
-          const frozen = (await journey.readSnapshot([owner])).profiles.get(owner.userId)!.earned
-          expect(frozen).toEqual(earnedBefore!)
+          expect(await registeredRow()).toEqual(earnedBefore)
           const grants = await conn.sql`select blocks from members.studio_block_grants
           where user_id=${owner.userId} and course_id=${courseId}`
           expect(grants[0]?.blocks).toEqual([blockType])

@@ -53,6 +53,7 @@ import {
 import dynamic from 'next/dynamic'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { type ApiError, apiGet, apiSend } from '../../lib/api'
+import { cenaVivaEditorSetup } from '../../lib/cena-viva-band'
 import { cn } from '../../lib/cn'
 import { dataUrlBase64ToBlob } from '../../lib/data-url'
 import { useLearningRequestInstance } from '../../lib/learning-request-instance'
@@ -1305,6 +1306,9 @@ function LessonStudioBlockView({
   ])
 
   const ready = StudioLesson !== null && seed?.id === projectId && !seedLoadFailed
+  // A Cena Viva da faixa (C7b-a): numa aula da Cena Viva, a Faísca abre o editor no jeito dela (só
+  // Blocos) e o Explorador vê as palavras ao lado das figuras. Fixado na montagem do editor.
+  const cena = cenaVivaEditorSetup(player?.cenaViva, seed)
   const savingDrafts = useLessonDraftEditor(
     channel ? player?.lessonDrafts : undefined,
     lessonId,
@@ -1490,11 +1494,17 @@ function LessonStudioBlockView({
             level={content.level}
             allowBlocks={content.allowBlocks}
             allowCategories={content.allowCategories}
-            allowedModes={content.allowedModes}
+            allowedModes={cena.blocksOnly ? ['blocks'] : content.allowedModes}
             allowLevelReveal={content.allowLevelReveal}
             onChange={notifyProjectChange}
             pythonLevel={content.pythonLevel}
-            features={{ extensions: false, professional: isProLesson, terminal: false }}
+            features={{
+              extensions: false,
+              professional: isProLesson,
+              terminal: false,
+              faisca: cena.faisca,
+              blockWords: cena.blockWords,
+            }}
             proRuntime={proRuntime}
             runtimeEnvironment={lessonRuntime.environment}
             share={share}

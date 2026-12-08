@@ -20,7 +20,6 @@ import {
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { activateEmptyConversationSourceFixture } from '../support/conversation-cutover-fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
-import { publishKidsSeedForTest } from './kids-journey-seed-fixture'
 
 /** Auth facts are a labeled fixture; the real SQL proves subject fences and atomic reward effects. */
 describe.skipIf(!accessRightsDatabaseUrl)(
@@ -32,7 +31,6 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     beforeAll(async () => {
       database = await openAccessRightsDatabase()
       await activateEmptyConversationSourceFixture(database.connection.db, clock)
-      await publishKidsSeedForTest(database.connection.db)
     }, 60_000)
     afterAll(async () => {
       await database?.close()

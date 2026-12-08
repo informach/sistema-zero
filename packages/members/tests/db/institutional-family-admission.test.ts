@@ -23,7 +23,6 @@ import { DrizzleSchoolLearningAdmissionRepository } from '../../src/infrastructu
 import { createSchoolLearningExecutionRequest } from '../../src/interfaces/http/school-learning-execution-request'
 import { schoolExecutionRequestFixture } from '../support/school-execution-request-fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
-import { publishKidsSeedForTest } from './kids-journey-seed-fixture'
 
 /** O erro de uma promessa, ou `null` (nunca `expect(promise).rejects` com o postgres.js). */
 /** A Jornada reconciliada de novo muda só a ordem das listas e o `updatedAt`: o conteúdo fica. */
@@ -53,7 +52,6 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     let database: Awaited<ReturnType<typeof openAccessRightsDatabase>>
     beforeAll(async () => {
       database = await openAccessRightsDatabase(accessRightsDatabaseUrl)
-      await publishKidsSeedForTest(database.connection.db)
     }, 60000)
     afterAll(async () => {
       await database?.close()

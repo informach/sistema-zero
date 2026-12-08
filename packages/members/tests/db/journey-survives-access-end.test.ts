@@ -1,7 +1,6 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { AccessCheckService } from '../../src/application/access-check/access-check.service'
-import { DrizzleAdultJourneyRepository } from '../../src/infrastructure/persistence/drizzle/adult-journey.repository'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleEntitlementRepository } from '../../src/infrastructure/persistence/drizzle/entitlement.repository'
 import { DrizzleStudioUnlockRepository } from '../../src/infrastructure/persistence/drizzle/studio-unlock.repository'
@@ -70,18 +69,14 @@ describe.skipIf(!url)('jornada sobrevive ao fim do acesso (Postgres real)', () =
     await seed(account, 'estudio-completo', `${marca}sub-kids`, '1985-07-01T00:00:00Z', 'k1')
     await seed(account, 'pinta', `${marca}sub-kids-2`, '1985-07-01T00:00:00Z', 'k2')
 
-    // Estado conquistado: capacidades e piso adultos pelo repositório real, posto Kids e paleta.
-    await conn.sql`insert into members.adult_journey_policy
-      (id, version, policy, updated_at)
-      values ('adult', 1, '{"schemaVersion":1,"stages":[]}'::jsonb, ${now.toISOString()})
-      on conflict (id) do nothing`
-    const [policy] = await conn.sql<{ version: number }[]>`
-      select version from members.adult_journey_policy where id = 'adult'`
-    const adultJourney = new DrizzleAdultJourneyRepository(conn.db)
-    if (!policy) throw new Error('Política de ensaio ausente.')
-    expect(
-      await adultJourney.freezeGranted(adult, policy.version, ['studio', 'pinta'], now, 2),
-    ).toBe(true)
+    // Estado conquistado (histórico: nada de produção grava mais na Jornada, lote FC2):
+    // capacidades e piso adultos, posto Kids e paleta.
+    await conn.sql`insert into members.adult_journey_grants
+      (user_id, capability, policy_version, granted_at)
+      values (${adult}, 'pinta', 1, ${now.toISOString()}), (${adult}, 'studio', 1, ${now.toISOString()})`
+    await conn.sql`insert into members.adult_journey_reached
+      (user_id, position, policy_version, reached_at, updated_at)
+      values (${adult}, 2, 1, ${now.toISOString()}, ${now.toISOString()})`
     await conn.sql`insert into members.kids_journey_earned
       (user_id, account_id, level, capabilities, entry_tiers, policy_version, updated_at)
       values (${child}, ${account}, 'hacker', '["studio","pinta","molda"]'::jsonb,
@@ -116,10 +111,6 @@ describe.skipIf(!url)('jornada sobrevive ao fim do acesso (Postgres real)', () =
     expect((await access(account, 'estudio-completo', now)).communities).toEqual([])
     // ...e nada do que foi conquistado mudou.
     expect(await journeyRows()).toEqual(before)
-    expect(await adultJourney.listGranted(adult)).toEqual(
-      expect.arrayContaining(['studio', 'pinta']),
-    )
-    expect(await adultJourney.getReached(adult)).toBe(2)
     expect((await unlocks.listGrants(adult, 'adult'))[0]?.blocks).toEqual(['sz_a'])
   })
 })

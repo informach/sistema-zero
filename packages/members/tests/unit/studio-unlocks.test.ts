@@ -228,9 +228,6 @@ describe('GetStudioUnlocksService', () => {
     })
     await expect(access.execute(actor, 'existing-pro', 'python')).rejects.toThrow('Pro')
     await expect(access.execute({ ...actor, readOnly: true })).rejects.toThrow('suporte')
-    expect(await gamification.listQualifyingJourneySlots(userId, 'kids')).toEqual(
-      expect.objectContaining({ 'iniciante-2d': [] }),
-    )
   })
 
   test('LIVE unpublished course or mismatched event audience cannot enter the current or frozen curriculum', async () => {

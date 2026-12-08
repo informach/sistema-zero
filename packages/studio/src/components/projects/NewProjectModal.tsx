@@ -44,6 +44,14 @@ export type NewProjectCreateOptions =
       /** Turtle ou Pygame Zero: o editor do Python instala ao abrir o projeto novo. */
       startingExtensionId?: string
     }
+  | {
+      /**
+       * A nova criação da Cena Viva (faixas Faísca e Explorador, `CenaVivaStartDialog`): JavaScript
+       * com blocos, a extensão instalada e o palco escolhido nos dados do projeto.
+       */
+      kind: 'cena-viva'
+      palco: '2d' | '3d'
+    }
 
 export interface NewProjectModalProps {
   open: boolean

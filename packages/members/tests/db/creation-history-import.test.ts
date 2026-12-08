@@ -67,7 +67,6 @@ import { withCreationSourceMode } from '../support/creation-source-mode-fixture'
 import { insertCreationSubjectGenerationFixture } from '../support/creation-subject-generation-fixture'
 import { lessonCreationProtocolFixture } from '../support/lesson-creation-protocol-fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
-import { publishKidsSeedForTest } from './kids-journey-seed-fixture'
 
 const clock = () => new Date()
 const birth = '2026-11-01T12:00:00.123456Z'
@@ -91,7 +90,6 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     beforeEach(async () => {
       database = await openAccessRightsDatabase()
       opened.push(database)
-      await publishKidsSeedForTest(database.connection.db)
     }, 60000)
     afterAll(async () => {
       for (const entry of opened) await entry.close()

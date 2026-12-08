@@ -73,7 +73,6 @@ import {
   numberedProofFixture,
 } from '../support/numbered-creation-intent-fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
-import { publishKidsSeedForTest } from './kids-journey-seed-fixture'
 
 /** A geração que a fonte sintética do NativeFree atesta (`freeToolActorFixture`). */
 const birth = '2020-01-01T00:00:00.123456Z'
@@ -99,7 +98,6 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     let database: Awaited<ReturnType<typeof openAccessRightsDatabase>>
     beforeAll(async () => {
       database = await openAccessRightsDatabase()
-      await publishKidsSeedForTest(database.connection.db)
     }, 60000)
     afterAll(async () => {
       await database?.close()

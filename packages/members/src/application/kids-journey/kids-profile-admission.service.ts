@@ -19,7 +19,10 @@ import type {
   KidsJourneyRepository,
 } from '../../domain/ports/kids-journey-repository.port'
 
-/** Auth-only materialization. Input contains ownership, never milestones, ranks or capabilities. */
+/**
+ * Auth-only materialization. Input contains ownership, never milestones, ranks or capabilities.
+ * Lote FC2: grava só o registro do perfil, sem depender da política da Jornada Kids.
+ */
 export class KidsProfileAdmissionService {
   constructor(
     private readonly journey: Pick<
@@ -57,9 +60,9 @@ export class KidsProfileAdmissionService {
       userId: IdentityUuidSchema.parse(input.userId),
       accountId: IdentityUuidSchema.parse(input.accountId),
     }
-    const policy = await this.journey.initializeProfile(owner)
-    if (!policy) return null
-    return { ...owner, policyVersion: policy.version }
+    const registered = await this.journey.initializeProfile(owner)
+    if (!registered) return null
+    return { ...owner, policyVersion: registered.version }
   }
 
   async initializeLearner(input: unknown) {

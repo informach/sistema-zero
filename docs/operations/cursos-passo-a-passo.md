@@ -272,6 +272,82 @@ O que o script faz por baixo e o que já se descobriu:
   curso inteiro. O módulo é gravado sem o campo da animação, então a animação já cadastrada fica
   como está.
 
+### Faixa, marcações e trilha por faixa (em cada ambiente)
+
+O curso só aparece numa trilha por faixa com a faixa marcada. A faixa, a área, a BNCC e as
+competências socioemocionais ficam no painel **Faixa e marcações** do curso, e a trilha fica em
+**Faixas e trilhas**, no Admin.
+
+- **O manifesto não leva as marcações.** Ele é de UMA aula (`isLearningManifest`, versão 5) e o
+  importador do Admin não tem campo de curso nem de trilha.
+- **A cópia para o adulto e a promoção também não levam.** Marcações e trilhas são dados de cada
+  ambiente: faça em staging e de novo em produção, depois da promoção.
+- A fonte fica no repositório. O `README.md` e o `modulos.md` de cada curso dizem a faixa, a área,
+  a BNCC e as competências. Quando a faixa tem um arquivo de trilha (por exemplo
+  `docs/aulas-interativas/faixa-faisca/trilha.json`), ele lista também a ordem dos cursos.
+
+Primeiro curso de uma trilha nova: os 7 cursos da Cena Viva na trilha **Criação de Jogos · Faísca**
+(`faixa-faisca/`: oi-gato, toca-que-eu-pulo, o-caminho-da-estrela, de-novo-de-novo, acende-e-apaga,
+pega-tres-estrelas e meu-jogo-na-mesa-3d, nessa ordem).
+
+1. **Importar.** Cadastrar cada curso no Kids do ambiente (Etapa 1, passos 1 a 3, ou o
+   `cadastrar-curso.ts`), importando o `aula-1.manifesto.json`. O slug do curso é o `courseSlug`
+   do manifesto.
+2. **Marcar.** Pelo script (abaixo, passo `marcar`) ou, em cada curso, Editor do curso → **Faixa e
+   marcações**:
+   - Faixa: **Faísca**; Área principal: **Criação de Jogos**.
+   - "Para todas as idades" desmarcado; "Para retomar antes, se precisar": **Nenhum** (a Faísca não
+     tem faixa anterior).
+   - Habilidades da BNCC: em "Acrescentar código", os códigos da linha "BNCC (marcações do curso)"
+     do `README.md` do curso.
+   - Competências socioemocionais: as da linha "Competências socioemocionais".
+   - **Salvar faixa e marcações**.
+3. **Publicar** as aulas e os cursos (Etapa 1, passo 7). Na Cena Viva, só depois que a extensão
+   sair de `STUDIO_UNRELEASED_EXTENSION_IDS` no ambiente (C7b-a); antes disso a aula fica em
+   rascunho.
+4. **Pôr na trilha, na ordem.** Pelo script (passo `trilha`) ou em Faixas e trilhas → **Matriz de
+   trilhas**:
+   - Abrir a trilha Criação de Jogos · Faísca. Se ela não existir: **Nova trilha**, com Aplicativo
+     Kids, Área Criação de Jogos e Faixa Faísca, e o nome, a frase e o "Nesta trilha você vai" do
+     `trilha.json`.
+   - **Acrescentar curso** na ordem do arquivo; **Subir** e **Descer** acertam a ordem.
+   - O item 1 da proposta, "Meu primeiro desenho no Pinta" (`jornada-faisca-extra-2`), entra antes
+     dos 7, à mão, depois de receber a faixa Faísca no painel dele.
+   - **Salvar rascunho** e, com os cursos publicados, **Publicar**. Um curso já no ar e ainda sem
+     trilha aparece em "Itens ainda sem trilha", na Matriz, com **Pôr numa trilha**.
+5. **Produção:** depois da promoção (Etapa 4), repetir os passos 2 e 4 em produção.
+
+**Por script** (`scripts/cursos/trilha-por-faixa.ts`, sem navegador): ele fala com o `members` do
+ambiente pelo `railway ssh`, como os outros scripts, e lê o arquivo da trilha.
+
+```bash
+T=docs/aulas-interativas/faixa-faisca/trilha.json
+EU=<o seu id no Auth>   # obrigatório: quem roda fica como autor das marcações e da trilha
+bun scripts/cursos/trilha-por-faixa.ts inspecionar --trilha $T --ambiente staging --ator $EU   # só leitura: cursos, marcações, trilha e o que mudaria
+bun scripts/cursos/trilha-por-faixa.ts marcar --trilha $T --ambiente staging --ator $EU        # faixa, área, BNCC e competências de cada curso
+bun scripts/cursos/trilha-por-faixa.ts trilha --trilha $T --ambiente staging --ator $EU        # cria a trilha em rascunho ou põe os cursos na ordem
+```
+
+- `--ator <uuid>` é obrigatório em todos os passos, sem padrão: o id (no Auth) da pessoa da equipe
+  que roda o script. O script recusa id torto e o id fictício que os scripts antigos usavam.
+
+- Recusa enquanto faltar algum curso no ambiente, e o passo `trilha` recusa enquanto algum curso não
+  tiver a faixa (rode `marcar` antes).
+- O repositório manda nas marcações: um código da BNCC acrescentado à mão no painel sai no próximo
+  `marcar`. O curso de apoio que o curso já tem continua.
+- Trilha já publicada: o passo `trilha` recusa, porque o PATCH só de itens a mantém no ar e as
+  crianças veriam a mudança na hora. Volte a trilha para rascunho no Admin, ou passe
+  `--trilha-publicada`: o script mostra os itens de antes e de depois e muda no ar.
+- Na trilha, só os itens mudam. O nome, a frase, as metas e o publicar ficam com a equipe no
+  Admin. Os cursos do arquivo ficam juntos, na ordem, no lugar do primeiro deles que já estava na
+  trilha (ou no fim); o resto, como o curso do Pinta, fica onde está.
+- Com mais de uma trilha da mesma área e faixa, escolha com `--id-da-trilha <uuid>`.
+- Produção: `--ambiente production --confirmo-producao`. Rodar de novo com tudo igual não muda nada.
+- O arquivo de trilha da faixa Faísca sai do gerador dos cursos
+  (`docs/aulas-interativas-tecnico/qa/gerar-faixa-faisca-cena-viva.ts`). O teste
+  `faixa-faisca-cena-viva.test.ts` reprova arquivo desatualizado, código fora do catálogo da BNCC
+  e competência fora do core.
+
 ## Etapa 2: trocar os vídeos provisórios pelos finais
 
 A troca mantém o mesmo vídeo do Vimeo (uma **versão nova** do arquivo), então o endereço, a
@@ -422,7 +498,10 @@ bun scripts/cursos/publicar-curso.ts blocos --operacao adulto --ambiente staging
      nenhum id de vídeo pode ser o mesmo do staging;
    - um vídeo de cada aula tocando em `kids.sistemazero.com.br`;
    - a página do curso adulto;
-   - a base do Zappy (`base-do-zappy.ts conferir --ambiente production --confirmo-producao`).
+   - a base do Zappy (`base-do-zappy.ts conferir --ambiente production --confirmo-producao`);
+   - a faixa, as marcações e a trilha por faixa, que a promoção não leva: refazer em produção
+     (Etapa 1, "Faixa, marcações e trilha por faixa", ou `trilha-por-faixa.ts` com
+     `--ambiente production --confirmo-producao --ator <o seu id>`).
 4. **Registrar** em `publicacao-production.json` (ou numa seção `promocao` do registro de staging).
 
 Os blocos liberados ("Ferramentas que este curso libera no Estúdio") viajam no `metadata` do curso,
@@ -480,6 +559,7 @@ Promoção, retomada, concorrência e as variáveis dos serviços: `docs/operati
 | Cadastrar um curso no Kids de staging a partir da pasta (aulas, vídeos provisórios com capa, caderno, voz do Zappy, publicar) | `scripts/cursos/cadastrar-curso.ts` |
 | Vimeo, R2 e voz do Zappy com o código do Admin, para o cadastro | `scripts/cursos/lib/midia-no-admin.ts` |
 | Criar aulas, importar, ligar, gravar vozes e publicar, dentro do `members` | `scripts/cursos/remoto/cadastro.mjs` |
+| Faixa e marcações dos cursos e a trilha por faixa na ordem, a partir do `trilha.json` da faixa (inspecionar, marcar, trilha) | `scripts/cursos/trilha-por-faixa.ts` (planejamento em `lib/trilha-por-faixa.ts`, chamadas em `remoto/trilha-por-faixa.mjs`) |
 | Capas das partes (molde do Moedas, azul) | `docs/aulas-interativas-tecnico/recursos/moedas-no-caminho/capas-das-aulas/` |
 | Conferir o curso publicado contra a pasta (aulas, manifestos, PDF, blocos, vídeos, animações, modulos.md); `--provisorio` logo depois do cadastro | `scripts/cursos/conferir-curso.ts` |
 | Animação de cada módulo: montar com as artes do curso, exportar no ediSVG, cadastrar e conferir | `scripts/cursos/animacao-do-modulo.ts` (receitas em `docs/aulas-interativas-tecnico/recursos/<curso>/animacao-dos-modulos.ts`) |

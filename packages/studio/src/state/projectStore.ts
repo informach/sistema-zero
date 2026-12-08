@@ -42,7 +42,7 @@ import {
   studioProBuildFileLimitError,
   type Translator,
 } from '#core'
-import type { SZIRInput } from '#ir'
+import type { SZIRInput, SZIRV2 } from '#ir'
 import { findExtension } from '#official-extensions'
 import { reconcileDrawingsFromRestoredProject } from '../asset-library/personalSync'
 import { createProProject as createProProjectFromTemplate } from '../components/code/pro-templates'
@@ -211,6 +211,15 @@ interface ProjectStore {
   hydrateProjectState: (patch: ProjectStatePatch) => void
   unloadProject: () => void
   createProject: (name: string, initialExtensionIds?: readonly string[]) => Promise<Project>
+  /**
+   * Cria e persiste um projeto de blocos a partir de uma IR pronta (o mesmo caminho da galeria de
+   * exemplos): a nova criação da Cena Viva, que já nasce com o palco escolhido nos dados.
+   */
+  createProjectFromIR: (
+    name: string,
+    ir: SZIRV2,
+    options?: { isCurrent(): boolean },
+  ) => Promise<Project>
   createPythonProject: (
     name: string,
     kind: 'classic' | 'pro',
@@ -779,6 +788,15 @@ export function createProjectStore(
             : []
         })
         const p: Project = { ...base, installedExtensions }
+        await persistProject(p, {}, scope)
+        assertProjectCreationScope(scope)
+        return p
+      },
+      createProjectFromIR: async (name, ir, options) => {
+        const scope = captureProjectStorageScope()
+        const { buildProjectFromIR } = await import('../projects/projectFromIR')
+        if (options && !options.isCurrent()) throw new Error('A criação foi cancelada.')
+        const p = buildProjectFromIR(sanitizeProjectName(name), ir)
         await persistProject(p, {}, scope)
         assertProjectCreationScope(scope)
         return p

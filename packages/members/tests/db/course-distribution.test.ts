@@ -163,7 +163,9 @@ describe.skipIf(!accessRightsDatabaseUrl)('Distribuição dos cursos (Jornada ú
       () => null,
       (error: unknown) => error,
     )
-    expect(refused instanceof Error && refused.message.includes('faz parte da Jornada')).toBe(true)
+    expect(refused instanceof Error && refused.message.includes('a origem dele não muda')).toBe(
+      true,
+    )
     expect(await distribution(anchored)).toEqual({ origin: 'shared_journey', destination: null })
     expect(await content.updateCourse(await current(loose), 'kids')).toBe(true)
     expect(await distribution(loose)).toEqual({ origin: 'app_specific', destination: 'kids' })

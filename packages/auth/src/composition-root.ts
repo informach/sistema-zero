@@ -60,7 +60,6 @@ import { ReadOwnRegularSessionService } from './application/internal/read-own-re
 import { ReadPensaParticipantFactsService } from './application/internal/read-pensa-participant-facts.service'
 import { ReadProfileAffiliationsService } from './application/internal/read-profile-affiliations.service'
 import { ReadProfileAgeBandsService } from './application/internal/read-profile-age-bands.service'
-import { ReadProfileCohortService } from './application/internal/read-profile-cohort.service'
 import { ReadRankingCohortFactsService } from './application/internal/read-ranking-cohort-facts.service'
 import { ReadSchoolLearningScopeService } from './application/internal/read-school-learning-scope.service'
 import { ReadStaffAccessRightsAuthorityService } from './application/internal/read-staff-access-rights-authority.service'
@@ -179,7 +178,6 @@ import { DrizzleProfileAdministrationRepository } from './infrastructure/persist
 import { DrizzleProfileAdmissionRepository } from './infrastructure/persistence/drizzle/profile-admission.repository'
 import { DrizzleProfileAdultNoticeRepository } from './infrastructure/persistence/drizzle/profile-adult-notice.repository'
 import { DrizzleProfileAffiliationsRepository } from './infrastructure/persistence/drizzle/profile-affiliations.repository'
-import { DrizzleProfileCohortRepository } from './infrastructure/persistence/drizzle/profile-cohort.repository'
 import { DrizzleProfileCreationTermsRepository } from './infrastructure/persistence/drizzle/profile-creation-terms.repository'
 import { DrizzleRankingCohortFactsRepository } from './infrastructure/persistence/drizzle/ranking-cohort-facts.repository'
 import { DrizzleRefreshTokenRepository } from './infrastructure/persistence/drizzle/refresh-token.repository'
@@ -906,7 +904,6 @@ export async function createApplication(env: Env): Promise<Application> {
     // Report dos pais (S2S members): identidade mínima em lote.
     users,
     profilesRepo,
-    readProfileCohort: new ReadProfileCohortService(new DrizzleProfileCohortRepository(db)),
     readProfileAgeBands: new ReadProfileAgeBandsService(profilesRepo),
     profiles: {
       listProfiles,

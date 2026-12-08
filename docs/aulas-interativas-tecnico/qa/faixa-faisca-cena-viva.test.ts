@@ -11,9 +11,16 @@ import {
   evaluateStudioProjectStructure,
   projectCheckAuthoring,
 } from '../../../packages/studio/src/blockly/projectCheckAuthoring'
+import { lerTrilha } from '../../../scripts/cursos/lib/trilha-por-faixa'
 import { PASTA_CURSOS } from './caminhos'
-import { APP_DA_FAIXA, CURSOS, manifestoDoCurso } from './faixa-faisca-cena-viva'
-import { arquivosDoCurso } from './gerar-faixa-faisca-cena-viva'
+import {
+  APP_DA_FAIXA,
+  ARQUIVO_DA_TRILHA,
+  CURSOS,
+  manifestoDoCurso,
+  trilhaDaFaixa,
+} from './faixa-faisca-cena-viva'
+import { arquivoDaTrilha, arquivosDoCurso } from './gerar-faixa-faisca-cena-viva'
 
 /**
  * Os 7 cursos da Cena Viva na trilha Criação de Jogos · Faísca (C7): cada aula importa como
@@ -72,5 +79,40 @@ describe.each(CURSOS.map((curso) => [curso.slug, curso] as const))('%s', (_slug,
         nome,
         igual: true,
       })
+  })
+})
+
+/**
+ * A trilha da faixa (`trilha.json`): os 7 cursos na ordem dos itens da proposta, com as marcações
+ * que o script `scripts/cursos/trilha-por-faixa.ts` grava (faixa, área, BNCC do catálogo e
+ * competências do core). O manifesto da aula não leva marcações: o importador do Admin só aceita
+ * a aula (`isLearningManifest`), e as marcações e a trilha são dados de cada ambiente.
+ */
+describe('a trilha Criação de Jogos · Faísca', () => {
+  test('o arquivo é válido para o script e lista os 7 cursos na ordem da proposta', () => {
+    const trilha = lerTrilha(trilhaDaFaixa())
+    expect(trilha).toMatchObject({ publico: 'kids', faixa: 'faisca', area: 'criacao-de-jogos' })
+    expect(trilha.cursos.map((curso) => curso.slug)).toEqual([
+      'oi-gato',
+      'toca-que-eu-pulo',
+      'o-caminho-da-estrela',
+      'de-novo-de-novo',
+      'acende-e-apaga',
+      'pega-tres-estrelas',
+      'meu-jogo-na-mesa-3d',
+    ])
+    // Cada código da referência da proposta que é um código de habilidade está nas marcações.
+    for (const curso of CURSOS)
+      for (const codigo of curso.referencia.match(/\b(?:EI|EF)\d{2}[A-Z]{2}\d{2}\b/g) ?? [])
+        expect({ curso: curso.slug, codigo, marcado: curso.bncc.includes(codigo) }).toEqual({
+          curso: curso.slug,
+          codigo,
+          marcado: true,
+        })
+  })
+
+  test('o arquivo da pasta é o do gerador', () => {
+    const caminho = resolve(PASTA_CURSOS, APP_DA_FAIXA, ARQUIVO_DA_TRILHA)
+    expect(readFileSync(caminho, 'utf8') === arquivoDaTrilha()).toBe(true)
   })
 })

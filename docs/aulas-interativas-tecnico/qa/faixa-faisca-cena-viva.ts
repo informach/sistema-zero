@@ -14,6 +14,11 @@
  * Os projetos saem do código da Cena Viva pelo mesmo caminho da Ponte (`parseJS` → IR → blocos),
  * então os blocos de cada aula são exatamente os do catálogo da extensão.
  */
+
+import {
+  SOCIOEMOTIONAL_SKILL_DEFINITIONS,
+  type SocioemotionalSkill,
+} from '../../../packages/core/src/socioemotional'
 import { markLifecycleBlocksState } from '../../../packages/studio/src/blockly/blocksStateVersion'
 import { buildWorkspaceStateFromIR } from '../../../packages/studio/src/blockly/workspaceState'
 import { createBlankProjectSnapshot } from '../../../packages/studio/src/core/blankProject'
@@ -48,7 +53,21 @@ export interface CursoCenaViva {
   /** O que a criança faz (da tabela da proposta). */
   oQueFaz: string
   blocosNovos: string
+  /** A referência da tabela da proposta (texto livre; os códigos de verdade estão em `bncc`). */
   referencia: string
+  /**
+   * As habilidades da BNCC do curso todo (painel "Faixa e marcações"): só códigos do catálogo
+   * (`@sistemazero/core/bncc`), tirados das "Referências relacionadas" do perfil Faísca no Guia de
+   * Perfis Pedagógicos (06/12/2026). Os EF01 são a "aproximação com o 1º ano" que o guia cita para
+   * a faixa: ficam no curso, mas não contam na cobertura da faixa (só o EI03 conta).
+   */
+  bncc: readonly string[]
+  /**
+   * As competências socioemocionais praticadas (`@sistemazero/core/socioemotional`), pelo que o
+   * Guia descreve no perfil Faísca (prática registrada, nunca nota). Proposta para a equipe
+   * conferir no painel do curso.
+   */
+  competencias: readonly SocioemotionalSkill[]
   comoObservar: string
   palco: '2d' | '3d'
   /** O começo dos ids dos exemplos (8 dígitos hexadecimais, fixo para sempre). */
@@ -114,6 +133,10 @@ export const CURSOS: readonly CursoCenaViva[] = [
     oQueFaz: 'Faz o personagem andar e pular quando toca a bandeira',
     blocosNovos: 'começar, andar, pular',
     referencia: 'EI03CO02, EF01CO02',
+    // Guia, Computação: "Ordenar ações" (EI03CO02, EF01CO02). Decisões: "Escolhe uma alternativa e
+    // aponta ou mostra um efeito que percebeu".
+    bncc: ['EI03CO02', 'EF01CO02'],
+    competencias: ['rever-uma-decisao'],
     comoObservar: 'Aponta o que fará primeiro',
     palco: '2d',
     idBase: 'cea00002',
@@ -158,6 +181,10 @@ export const CURSOS: readonly CursoCenaViva[] = [
     oQueFaz: 'Toca no personagem e ele faz um som e muda de cara',
     blocosNovos: 'tocar, som, cara',
     referencia: 'EI03CO08, EI03CO09',
+    // Guia, Mundo digital: "Diferenciar aparelho, ação e resultado" (EI03CO08, EI03CO09).
+    // Autoconhecimento: "Conhecer palavras ou sinais para sentimentos" (a cara feliz, triste...).
+    bncc: ['EI03CO08', 'EI03CO09'],
+    competencias: ['reconhecer-o-que-sente'],
     comoObservar: 'Relaciona o toque ao efeito',
     palco: '2d',
     idBase: 'cea00003',
@@ -208,6 +235,11 @@ export const CURSOS: readonly CursoCenaViva[] = [
     oQueFaz: 'Leva o personagem até a estrela pelas casas e compara dois caminhos',
     blocosNovos: 'setas, voltar ao começo',
     referencia: 'EI03CO04, EI03CO05, EF01CO03',
+    // Guia: "Dar instruções ao personagem" (EI03CO04, EF01CO03) e "Experimentar outra solução"
+    // (EI03CO05). Emoções e desafios: "Perceber que uma tentativa pode ser modificada"; decisões:
+    // "Pede apoio ou revê uma ação depois de uma orientação concreta".
+    bncc: ['EI03CO04', 'EI03CO05', 'EF01CO03'],
+    competencias: ['persistir-diante-do-erro', 'rever-uma-decisao'],
     comoObservar: 'Mostra onde um caminho falha',
     palco: '2d',
     idBase: 'cea00004',
@@ -277,6 +309,10 @@ export const CURSOS: readonly CursoCenaViva[] = [
     oQueFaz: 'Faz uma dança que se repete e uma música de sinos',
     blocosNovos: 'repetir, nota, esperar',
     referencia: 'EI03CO01',
+    // Guia: "Perceber padrões" (EI03CO01). Emoções e desafios: "Perceber que uma tentativa pode ser
+    // modificada" (continuar ou inventar o padrão).
+    bncc: ['EI03CO01'],
+    competencias: ['persistir-diante-do-erro'],
     comoObservar: 'Continua ou inventa o padrão',
     palco: '2d',
     idBase: 'cea00005',
@@ -369,6 +405,11 @@ export const CURSOS: readonly CursoCenaViva[] = [
     oQueFaz: 'Uma lâmpada que acende e faz o gato aparecer',
     blocosNovos: 'acender, Quando acender, aparecer',
     referencia: 'EI03CO06, EI03CO07',
+    // Guia: "Fazer uma escolha entre duas possibilidades" (EI03CO06) e "Diferenciar aparelho, ação
+    // e resultado" (EI03CO07, ligado e desligado). Decisões: "Relacionar uma ação a uma
+    // consequência visível".
+    bncc: ['EI03CO06', 'EI03CO07'],
+    competencias: ['rever-uma-decisao'],
     comoObservar: 'Escolhe a ação certa para cada estado',
     palco: '2d',
     idBase: 'cea00006',
@@ -439,6 +480,11 @@ export const CURSOS: readonly CursoCenaViva[] = [
     oQueFaz: 'O primeiro jogo: pegar três estrelas e comemorar',
     blocosNovos: 'encostar, estrela, juntar, fim',
     referencia: 'EI03CO04; Matemática: contagem',
+    // Guia: "Dar instruções ao personagem" (EI03CO04); Matemática, contagem: EI03ET07 (relacionar
+    // números às quantidades). Relações: "Participar de uma combinação simples antes de começar"
+    // (a regra das três estrelas); emoções e desafios: retomar até juntar as três.
+    bncc: ['EI03CO04', 'EI03ET07'],
+    competencias: ['esperar-a-vez', 'persistir-diante-do-erro'],
     comoObservar: 'Troca o personagem e mantém a regra',
     palco: '2d',
     idBase: 'cea00007',
@@ -495,6 +541,11 @@ export const CURSOS: readonly CursoCenaViva[] = [
     oQueFaz: 'O mesmo jogo com uma peça do Molda, no palco 3D',
     blocosNovos: '(os mesmos, no 3D)',
     referencia: 'Construção 3D com câmera preparada',
+    // Guia: "Dar instruções ao personagem" (EI03CO04) e, na Matemática da faixa, a posição com
+    // ponto de referência (EF01MA12: perto, longe, em cima). Decisões: rever o mesmo jogo num palco
+    // novo ("Pede apoio ou revê uma ação depois de uma orientação concreta").
+    bncc: ['EI03CO04', 'EF01MA12'],
+    competencias: ['rever-uma-decisao'],
     comoObservar: 'Indica uma relação espacial: perto, longe, em cima',
     palco: '3d',
     idBase: 'cea00008',
@@ -536,6 +587,47 @@ export const CURSOS: readonly CursoCenaViva[] = [
     ],
   },
 ]
+
+/**
+ * A trilha "Criação de Jogos · Faísca" com os 7 cursos na ordem dos itens (2 a 8) e as marcações
+ * de cada curso. Vai para `docs/aulas-interativas/faixa-faisca/trilha.json`, que o script
+ * `scripts/cursos/trilha-por-faixa.ts` lê para marcar os cursos e montar a trilha no ambiente
+ * (as marcações e a trilha são dados de cada ambiente; o manifesto da aula não as leva). O item 1
+ * ("Meu primeiro desenho no Pinta", `jornada-faisca-extra-2`) é outro curso e entra à mão.
+ */
+export const ARQUIVO_DA_TRILHA = 'trilha.json'
+
+export function trilhaDaFaixa() {
+  return {
+    versao: 1,
+    publico: 'kids',
+    faixa: 'faisca',
+    area: 'criacao-de-jogos',
+    nome: 'Criação de Jogos · Faísca',
+    objetivo:
+      'Criar os primeiros jogos com blocos de figura, sem precisar ler: o personagem anda, reage ao toque, repete, acende a luz e junta estrelas, no palco e na mesa 3D.',
+    metas: [
+      'Fazer o personagem andar e pular',
+      'Fazer o personagem reagir ao toque',
+      'Levar o personagem até a estrela',
+      'Repetir passos e criar um padrão',
+      'Acender e apagar a luz da cena',
+      'Juntar três estrelas e terminar o jogo',
+      'Montar o mesmo jogo na mesa 3D',
+    ],
+    cursos: [...CURSOS]
+      .sort((a, b) => a.item - b.item)
+      .map((curso) => ({
+        slug: curso.slug,
+        titulo: curso.titulo,
+        bncc: [...curso.bncc],
+        competencias: [...curso.competencias],
+      })),
+  }
+}
+
+const competenciasDoCurso = (curso: CursoCenaViva) =>
+  curso.competencias.map((c) => SOCIOEMOTIONAL_SKILL_DEFINITIONS[c].label).join(', ')
 
 /** O projeto do Estúdio a partir do código da Cena Viva (o caminho da Ponte). */
 export function projetoCenaViva(id: string, nome: string, source: string) {
@@ -709,6 +801,7 @@ export function modulosDoCurso(curso: CursoCenaViva): string {
 ## Notas de produção
 
 - Trilha Criação de Jogos · Faísca, item ${curso.item} (proposta Cena Viva de 06/12/2026). Referência: ${curso.referencia}. Como observar (do guia): ${curso.comoObservar}.
+- Faixa e marcações (painel do curso no Admin, ou \`bun scripts/cursos/trilha-por-faixa.ts marcar --ator <seu id>\`): faixa Faísca, área Criação de Jogos, BNCC ${curso.bncc.join(', ')}, competências: ${competenciasDoCurso(curso)}.
 - Extensão inicial: Cena Viva, palco ${curso.palco.toUpperCase()}. A aula usa o editor no jeito da faixa Faísca (a plataforma liga, C7b).
 - Gerado por \`docs/aulas-interativas-tecnico/qa/gerar-faixa-faisca-cena-viva.ts\`; não editar os arquivos gerados à mão.
 `
@@ -725,6 +818,8 @@ Trilha **Criação de Jogos · Faísca**, item ${curso.item} (proposta Cena Viva
 | Blocos novos | ${curso.blocosNovos} |
 | Referência | ${curso.referencia} |
 | Como observar (do guia) | ${curso.comoObservar} |
+| BNCC (marcações do curso) | ${curso.bncc.join(', ')} |
+| Competências socioemocionais | ${competenciasDoCurso(curso)} |
 | Palco | ${curso.palco.toUpperCase()} |
 
 ## O que está pronto (rascunho importável no admin)
@@ -743,6 +838,9 @@ Trilha **Criação de Jogos · Faísca**, item ${curso.item} (proposta Cena Viva
 - Decisão da equipe sobre a experiência antes do conceito novo e sobre um quiz que não dependa de
   leitura (as Diretrizes pedem os dois; a faixa Faísca ainda não lê).
 - A ligação com a plataforma (C7b): a Cena Viva liberada na faixa e o editor no jeito da Faísca.
+- As marcações do curso e o lugar na trilha, em cada ambiente: \`bun scripts/cursos/trilha-por-faixa.ts\`
+  com \`--trilha docs/aulas-interativas/faixa-faisca/trilha.json\` (passos \`marcar\` e \`trilha\`; ver
+  \`docs/operations/cursos-passo-a-passo.md\`, "Trilha por faixa").
 - O ensaio com crianças da faixa num tablet de verdade (passo 6 da proposta).
 `
 }

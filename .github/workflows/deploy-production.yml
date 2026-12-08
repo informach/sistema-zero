@@ -40,6 +40,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           ref: main
+          fetch-depth: 0 # onda só de apps: o commit do Members precisa ser ancestral do SHA (git merge-base)
       - name: Qualificar main, tentativa CI e plano do PR antes de provedores
         id: source
         env:

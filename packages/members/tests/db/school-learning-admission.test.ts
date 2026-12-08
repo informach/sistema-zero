@@ -22,7 +22,6 @@ import { DrizzleSchoolLearningAdmissionRepository } from '../../src/infrastructu
 import { createSchoolLearningExecutionRequest } from '../../src/interfaces/http/school-learning-execution-request'
 import { schoolExecutionRequestFixture } from '../support/school-execution-request-fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
-import { publishKidsSeedForTest } from './kids-journey-seed-fixture'
 
 /**
  * The error a promise rejects with, or `null`. Never `expect(promise).rejects` here: against
@@ -43,7 +42,6 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     let database: Awaited<ReturnType<typeof openAccessRightsDatabase>>
     beforeAll(async () => {
       database = await openAccessRightsDatabase(accessRightsDatabaseUrl)
-      await publishKidsSeedForTest(database.connection.db)
     }, 60000)
     afterAll(async () => {
       await database?.close()

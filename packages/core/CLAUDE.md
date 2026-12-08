@@ -1,5 +1,18 @@
 # CLAUDE.md — @sistemazero/core
 
+## A Cena Viva saiu das extensões em construção (C7b-a, 07/12/2026)
+
+- `studio/unreleased-extensions.ts`: só o Multiplayer na lista. Com a trava da voz gravada
+  (`studio/recorded-voice.ts`) no lugar, o projeto da Cena Viva vai ao Mural e ao mural da escola,
+  é remixado e vira modelo de aula. A paridade com o `catalogVisibility: 'unlisted'` do Estúdio
+  (`unreleasedParity.test.ts`) tirou o `unlisted` dela junto.
+- `studio/creation-refusal.ts`: `StudioCreationRefusedError` (código `STUDIO_CREATION_REFUSED`) e
+  `isStudioCreationRefusal` (pela classe ou pelo código, porque host e Estúdio podem ter cópias do
+  módulo): a recusa de criar um projeto, separada da falha de rede. O member-shell lança ao
+  autorizar a criação JavaScript; a escolha do palco da Cena Viva diz a frase certa.
+- Mexer em `studio/` muda o `validation-profile.json` do studio-runtime (regenerado com o Bun 1.3.11).
+
+
 ## A voz gravada da criança nunca fica pública (proteção do menor, 07/12/2026)
 
 - `studio/recorded-voice.ts` (função pura, molde de `unreleased-extensions`):
@@ -71,6 +84,10 @@ Frente em `docs/implantacao/trilhas-faixas/README.md`. Quatro módulos puros:
   e tira o que `AGE_GATED_CAPABILITIES` (`ai`) a faixa da idade não libera, com o que depende dele
   (`ageBlockedCapabilities`: o `pensa`); sem idade, sem Zappy pela faixa. A política da faixa da
   idade vale sempre (a criança de 9 anos numa turma Explorador tem o Zappy já na primeira leitura).
+  O `legacyJourney` (a Jornada antiga congelada) passa pela mesma régua nessas capacidades
+  (revisão de segurança de 07/12, consequência da decisão "em casa, a IA segue a faixa da idade"):
+  `ai`/`pensa` do legado só valem se a faixa da idade os libera; o resto do legado continua. Quem é
+  Realizador pela idade (o adulto, com a Jornada adulta) fica fora dessa régua (nunca retirado).
   Em `upcoming`, o que a idade segura só é prometido quando a faixa que vale é a própria faixa da
   idade (aí a próxima faixa só vem com a idade); com a turma ou o piso acima, nunca. `rankingVisibleByDefault`/`parentRankingShown` recebem a faixa pela
   IDADE, nunca a efetiva.

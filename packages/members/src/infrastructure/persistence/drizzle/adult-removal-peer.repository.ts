@@ -80,7 +80,7 @@ import {
   xpEvents,
 } from './schema'
 
-export const MEMBERS_ADULT_NAMESPACE_POLICY = 'members-adult-namespace-v6'
+export const MEMBERS_ADULT_NAMESPACE_POLICY = 'members-adult-namespace-v7'
 
 type Step = { key: string; table: PgTable; where: (accountId: string) => SQL | undefined }
 

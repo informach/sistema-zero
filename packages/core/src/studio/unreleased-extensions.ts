@@ -12,8 +12,8 @@
  */
 export const STUDIO_UNRELEASED_EXTENSION_IDS: readonly string[] = Object.freeze([
   'multiplayer',
-  // Cena Viva: até o teste com crianças da faixa Faísca que a proposta pede antes de abrir.
-  'cena-viva',
+  // A Cena Viva saiu da lista no C7b-a (07/12/2026), com a trava das falas gravadas no lugar
+  // (`recorded-voice.ts`): o projeto dela vai ao Mural sem a voz da criança.
 ])
 
 /** A frase da recusa, a mesma em todos os caminhos. */

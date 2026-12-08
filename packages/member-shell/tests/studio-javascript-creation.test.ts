@@ -55,3 +55,37 @@ test('each creation reads uncached server options and honors revocation and canc
     globalThis.fetch = original
   }
 })
+
+test('a recusa do servidor sai como recusa de criar; a falha de rede, não (C7b-a)', async () => {
+  const { isStudioCreationRefusal } = await import('@sistemazero/core/studio/creation-refusal')
+  const original = globalThis.fetch
+  let reply: () => Response | Promise<Response> = () =>
+    Response.json({ ...options, canCreateJavaScript: false })
+  globalThis.fetch = (async () => reply()) as unknown as typeof fetch
+  const failure = () =>
+    authorizeJavaScriptCreation('classic').then(
+      () => null,
+      (error: unknown) => error,
+    )
+  try {
+    // As opções sem o direito e o 403 do servidor: recusa.
+    expect(isStudioCreationRefusal(await failure())).toBe(true)
+    reply = () =>
+      Response.json(
+        { error: { code: 'FORBIDDEN', message: 'Conclua um curso para liberar a criação.' } },
+        { status: 403 },
+      )
+    const forbidden = await failure()
+    expect(isStudioCreationRefusal(forbidden)).toBe(true)
+    expect((forbidden as Error).message).toBe('Conclua um curso para liberar a criação.')
+    // O servidor fora do ar e a rede caída não são recusa.
+    reply = () => Response.json({ error: { code: 'UPSTREAM_ERROR' } }, { status: 502 })
+    expect(isStudioCreationRefusal(await failure())).toBe(false)
+    reply = () => {
+      throw new TypeError('Failed to fetch')
+    }
+    expect(isStudioCreationRefusal(await failure())).toBe(false)
+  } finally {
+    globalThis.fetch = original
+  }
+})

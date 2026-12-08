@@ -496,7 +496,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         tombstoneSha256: sha256Hex(demoPrivateTombstone(job)),
       })
       const receipt = await purge.purge(command, purpose)
-      expect(receipt.policy).toBe('members-adult-namespace-v6')
+      expect(receipt.policy).toBe('members-adult-namespace-v7')
       expect(receipt.privateCleanup?.operationId).toBe(operationId)
       expect(receipt.privateCleanup?.objectCount).toBe(1)
       expect(receipt.deleted.activity_guardian_demos).toBe(1)

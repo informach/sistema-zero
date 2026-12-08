@@ -4,6 +4,7 @@ import {
   type SchoolWallSourceKey,
   type SchoolWallSourcesView,
 } from '@sistemazero/core/institutions'
+import { STUDIO_RECORDED_VOICE_VIEWER_REFUSAL } from '@sistemazero/core/studio/recorded-voice'
 import { STUDIO_UNRELEASED_EXTENSION_REFUSAL } from '@sistemazero/core/studio/unreleased-extensions'
 import { z } from 'zod'
 import {
@@ -28,6 +29,18 @@ export class SchoolWallUnreleasedExtensionError extends DomainError {
   readonly code = 'SCHOOL_WALL_UNRELEASED_EXTENSION'
   constructor() {
     super(STUDIO_UNRELEASED_EXTENSION_REFUSAL)
+  }
+}
+
+/**
+ * Proteção do menor (07/12/2026): 409 `SCHOOL_WALL_RECORDED_VOICE`, o jogo tem a voz gravada da
+ * criança (as falas da Cena Viva) e não ganha ambiente no mural. O BFF já recusa antes (defesa em
+ * profundidade); quem pede o ambiente só vê o jogo, então a frase é a neutra (a de quem só vê).
+ */
+export class SchoolWallRecordedVoiceError extends DomainError {
+  readonly code = 'SCHOOL_WALL_RECORDED_VOICE'
+  constructor() {
+    super(STUDIO_RECORDED_VOICE_VIEWER_REFUSAL)
   }
 }
 

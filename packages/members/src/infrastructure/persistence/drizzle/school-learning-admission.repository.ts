@@ -5,7 +5,7 @@ import type { SchoolLearningAdmissionStore } from '../../../domain/ports/school-
 import { readCreationSourceState } from './creation-source-control'
 import { qualifyCreationSubjectGeneration } from './creation-subject-generation'
 import type { Database } from './db'
-import { initializeQualifiedKidsProfileOn } from './kids-journey.repository'
+import { registerKidsProfileOn } from './kids-journey.repository'
 import { withLearningStorageWrite } from './learning-storage-context'
 import { assertLessonCreationSource } from './lesson-creation-sql-context'
 import { withPrivateLearningStorage } from './private-learning-storage'
@@ -44,7 +44,7 @@ export class DrizzleSchoolLearningAdmissionRepository implements SchoolLearningA
             'persona',
           ] as const)
             await initializeEmptySubjectDomainOn(tx, context, domain, budget)
-          await initializeQualifiedKidsProfileOn(
+          await registerKidsProfileOn(
             tx,
             {
               userId: identity.profileId,

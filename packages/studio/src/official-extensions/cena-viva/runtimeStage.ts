@@ -19,6 +19,10 @@
  * `__szCenaVivaReport` da prévia; fora do Estúdio (player, site exportado) ele não existe e o
  * palco só joga.
  *
+ * `SZCenaViva.__palco` (o `VIEW.kind` do palco que se apresentou) é contrato: além de impedir uma
+ * segunda casca, a conferência por execução do studio-runtime (`runtime/check-models-ready.mjs`)
+ * o lê para esperar as peças do Molda da mesa 3D (`'3d'`) antes dos passos de um objetivo.
+ *
  * Regras do texto: JS ES5, SEM crase nem interpolação; o DOM nasce em `mount`.
  */
 export const CENA_VIEW_MARKER = '/*__SZ_CENA_VIEW__*/'

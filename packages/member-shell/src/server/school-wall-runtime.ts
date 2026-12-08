@@ -16,7 +16,11 @@ import {
   SCHOOL_WALL_TIMEOUT_CODE,
 } from '../lib/school-wall-runtime-limits'
 import type { CallOpts, GatewayResponse } from './gateway'
-import { type SchoolWallProject, SchoolWallUnreleasedExtensionError } from './school-wall-files'
+import {
+  type SchoolWallProject,
+  SchoolWallRecordedVoiceError,
+  SchoolWallUnreleasedExtensionError,
+} from './school-wall-files'
 import type { SchoolTabletClaims } from './session'
 import {
   buildStudioProProject,
@@ -344,6 +348,9 @@ export async function schoolWallPythonDecisionFor(input: {
       throw new SchoolWallRuntimeError(409, code)
     if (response.status === 409 && code === 'SCHOOL_WALL_UNRELEASED_EXTENSION')
       throw new SchoolWallUnreleasedExtensionError()
+    // Proteção do menor: o Members também recusa o jogo com a voz gravada (defesa em profundidade).
+    if (response.status === 409 && code === 'SCHOOL_WALL_RECORDED_VOICE')
+      throw new SchoolWallRecordedVoiceError()
     throw new SchoolWallRuntimeError(
       response.status >= 500 ? 503 : 502,
       'SCHOOL_WALL_RUNTIME_UNAVAILABLE',

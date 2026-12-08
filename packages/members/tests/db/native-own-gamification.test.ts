@@ -24,7 +24,7 @@ import { LearningStorageUnavailableError } from '../../src/domain/learning/learn
 import { LearningSubjectClassificationRequiredError } from '../../src/domain/learning/learning-subject.errors'
 import { DrizzleCourseRepository } from '../../src/infrastructure/persistence/drizzle/course.repository'
 import { DrizzleGamificationRepository } from '../../src/infrastructure/persistence/drizzle/gamification.repository'
-import type { DrizzleKidsJourneyRepository } from '../../src/infrastructure/persistence/drizzle/kids-journey.repository'
+import { DrizzleKidsJourneyRepository } from '../../src/infrastructure/persistence/drizzle/kids-journey.repository'
 import {
   withLearningStorageRead,
   withLearningStorageWrite,
@@ -47,7 +47,6 @@ import {
 import { learnerMaterializationV2Fixture } from '../support/learner-materialization-v2-fixture'
 import { learningCreationContextFixture } from '../support/learning-creation-context-fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
-import { publishKidsSeedForTest } from './kids-journey-seed-fixture'
 
 const base = Date.parse('2027-01-10T15:00:00.000Z'),
   clock = () => new Date(base),
@@ -74,7 +73,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         })
     beforeAll(async () => {
       database = await openAccessRightsDatabase()
-      journey = await publishKidsSeedForTest(db())
+      journey = new DrizzleKidsJourneyRepository(db())
       await db().insert(courses).values({
         id: courseId,
         slug: courseSlug,

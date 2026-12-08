@@ -87,11 +87,6 @@ import {
   wentBeyondBadgeSlugs,
 } from '../../src/domain/gamification/gamification'
 import {
-  courseTier,
-  emptyQualifyingByTier,
-  type QualifyingByTier,
-} from '../../src/domain/gamification/levels'
-import {
   type MissionGoalType,
   monthBoundsUtc,
   monthlyPeriodKey,
@@ -141,7 +136,6 @@ import {
   type GamificationRankingEntry,
   type GamificationRankingPage,
   type GamificationRepository,
-  type JourneyCourseState,
   type LeagueMembershipRecord,
   type ListGamificationRankingInput,
   MAX_STREAK_FREEZES,
@@ -2556,8 +2550,6 @@ export class InMemoryGamificationRepository implements GamificationRepository {
   readonly privilegedUsers = new Set<string>()
   /** Simula indisponibilidade (testa o fail-open dos services). */
   failAlways = false
-  journeyCourseStateReads = 0
-  qualifyingJourneySlotReads = 0
 
   /** Fontes p/ a coorte do ranking (mirror do join entitlements×courses). */
   constructor(
@@ -3110,63 +3102,6 @@ export class InMemoryGamificationRepository implements GamificationRepository {
       milestones.set(event.sourceId, value)
     }
     return milestones
-  }
-
-  /** Mirror do SQL: cursos com AMBOS os marcos (complete ∩ showcased) por DEGRAU (nível×eixo). */
-  async listQualifyingJourneySlots(
-    userId: string,
-    audience: CourseAudience,
-  ): Promise<QualifyingByTier> {
-    this.qualifyingJourneySlotReads += 1
-    return this.computeJourneyCourseState(userId, audience).qualified
-  }
-
-  async listJourneyCourseState(
-    userId: string,
-    audience: CourseAudience,
-  ): Promise<JourneyCourseState> {
-    this.journeyCourseStateReads += 1
-    return this.computeJourneyCourseState(userId, audience)
-  }
-
-  private computeJourneyCourseState(userId: string, audience: CourseAudience): JourneyCourseState {
-    const mine = this.events.filter(
-      (event) => event.userId === userId && event.audience === audience,
-    )
-    const completedByCourse = new Map(
-      mine
-        .filter((event) => event.sourceType === 'course_complete')
-        .map((event) => [event.sourceId, event]),
-    )
-    const showcasedByCourse = new Map(
-      mine
-        .filter((event) => event.sourceType === 'course_showcased')
-        .map((event) => [event.sourceId, event]),
-    )
-    const qualified = emptyQualifyingByTier()
-    const byCourse = new Map<string, CourseMilestones>()
-    for (const event of mine) {
-      if (event.sourceType !== 'course_complete' && event.sourceType !== 'course_showcased')
-        continue
-      const current = byCourse.get(event.sourceId) ?? { completed: false, showcased: false }
-      if (event.sourceType === 'course_complete') current.completed = true
-      else current.showcased = true
-      byCourse.set(event.sourceId, current)
-    }
-    for (const [courseId, complete] of completedByCourse) {
-      const showcased = showcasedByCourse.get(courseId)
-      if (!showcased) continue
-      const course = this.sources?.courses.courses.find((candidate) => candidate.id === courseId)
-      const level = showcased.sourceLevel ?? complete.sourceLevel ?? course?.level
-      const track = showcased.sourceTrack ?? complete.sourceTrack ?? course?.track ?? '2d'
-      // Lote FC1: o domínio do curso não tem mais a posição; só os marcos antigos a carregam.
-      const careerSlot = showcased.sourceCareerSlot ?? complete.sourceCareerSlot
-      const tier = level && level !== 'lenda' ? courseTier(level, track) : null
-      if (tier && careerSlot != null && !qualified[tier].includes(careerSlot)) {
-        qualified[tier].push(careerSlot)
-      }
-    }
-    return { qualified, milestones: byCourse }
   }
 
   /**
