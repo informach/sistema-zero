@@ -126,7 +126,14 @@ export class RoomAuthority {
    */
   #epochs = new Map<PlayerSlot, number>(PLAYER_SLOTS.map((slot) => [slot, 1]))
   #staleInputs = 0
-  #busy = false
+  /** Uma operação por vez, em fila: começo, passo e recomeço esperam a anterior terminar. */
+  #queue: Promise<unknown> = Promise.resolve()
+  /** Começo ou recomeço em curso: quem entra ou sai nessa janela é tratado sem perder ninguém. */
+  #transition: 'starting' | 'restarting' | null = null
+  /** Quem ocupa cada lugar (perfil e época do banco, decididos pela sala). */
+  readonly #occupants = new Map<PlayerSlot, string>()
+  /** Lugares com troca de ocupante: o novo entra só depois de a saída do antigo valer no kernel. */
+  readonly #rejoin = new Set<PlayerSlot>()
   readonly #validRules: ReturnType<typeof validateRules>
 
   constructor(private readonly config: AuthorityConfig) {
@@ -194,21 +201,57 @@ export class RoomAuthority {
     return definition !== undefined && decodeActionValues(definition.arguments, values).ok
   }
 
+  /** Quem ocupa o lugar, como a sala o identificou. */
+  occupant(slot: PlayerSlot): string | null {
+    return this.#occupants.get(slot) ?? null
+  }
+
+  #lobbyLike(): boolean {
+    return (
+      (this.#status === 'lobby' && this.#transition !== 'starting') ||
+      this.#transition === 'restarting'
+    )
+  }
+
+  /** Entrada sem identidade própria: o mesmo ocupante de antes, ou um novo pelo número do lugar. */
   join(slot: PlayerSlot): void {
+    this.occupy(slot, this.#occupants.get(slot) ?? `slot:${slot}`)
+  }
+
+  /**
+   * O lugar passa a ser deste ocupante. O mesmo ocupante (reconexão) não muda nada. Um ocupante
+   * novo num lugar que o antigo ainda tem no kernel nunca herda a vaga: o antigo sai (evento de
+   * saída) e o novo entra depois, com a época nova, pela janela segura do kernel.
+   */
+  occupy(slot: PlayerSlot, occupantId: string): void {
     this.#alive()
     if (!PLAYER_SLOTS.includes(slot)) throw new AuthorityError('RULES_INVALID')
-    if (this.#roster.has(slot) || this.#pendingJoins.has(slot)) return
-    if (this.#roster.size + this.#pendingJoins.size >= limits.playersPerRoom)
+    const current = this.#occupants.get(slot)
+    const held = this.#roster.has(slot) || this.#pendingJoins.has(slot)
+    if (current === occupantId && held) return
+    if (!held && this.#roster.size + this.#pendingJoins.size >= limits.playersPerRoom)
       throw new AuthorityError('PLAYER_LIMIT')
-    if (this.#status === 'lobby') this.#roster.add(slot)
-    else this.#pendingJoins.add(slot)
+    this.#occupants.set(slot, occupantId)
+    if (this.#lobbyLike()) {
+      this.#roster.add(slot)
+      return
+    }
+    if (this.#roster.has(slot) || this.#seats.has(slot)) {
+      // O antigo ainda está no kernel (ou entra com o começo em curso): sai primeiro.
+      this.#pendingLeaves.add(slot)
+      this.#rejoin.add(slot)
+      return
+    }
+    this.#pendingJoins.add(slot)
   }
 
   leave(slot: PlayerSlot): void {
     if (this.#status === 'disposed') return
+    this.#occupants.delete(slot)
+    this.#rejoin.delete(slot)
     if (this.#pendingJoins.delete(slot)) return
     if (!this.#roster.has(slot)) return
-    if (this.#status === 'lobby' || this.#status === 'failed') this.#roster.delete(slot)
+    if (this.#lobbyLike() || this.#status === 'failed') this.#roster.delete(slot)
     else this.#pendingLeaves.add(slot)
   }
 
@@ -287,14 +330,11 @@ export class RoomAuthority {
     this.#status = 'running'
   }
 
-  async #serialized<T>(task: () => Promise<T>): Promise<T> {
-    if (this.#busy) throw new AuthorityError('WRONG_STATUS')
-    this.#busy = true
-    try {
-      return await task()
-    } finally {
-      this.#busy = false
-    }
+  /** Em fila: a operação espera a anterior (nunca recusa por estar ocupada). */
+  #serialized<T>(task: () => Promise<T>): Promise<T> {
+    const run = this.#queue.then(task, task)
+    this.#queue = run.catch(() => undefined)
+    return run
   }
 
   #fail(error: unknown): never {
@@ -330,18 +370,34 @@ export class RoomAuthority {
       if (this.#roster.size < this.config.minimumPlayers)
         throw new AuthorityError('NOT_ENOUGH_PLAYERS')
       const players = [...this.#roster].sort()
+      this.#transition = 'starting'
+      let kernel: RoomKernel
       try {
-        const kernel = await this.config.kernels.open({
+        kernel = await this.config.kernels.open({
           rules: this.config.rules,
           seed: this.config.seed(),
           simulationId: this.config.simulationId,
           players,
           hostSlot: players[0]!,
         })
-        if (this.#status !== 'lobby') {
-          await kernel.dispose()
-          throw new AuthorityError('WRONG_STATUS')
-        }
+      } catch (error) {
+        // A rodada nem abriu (sem capacidade, processo fora): a sala segue no lobby e quem entrou
+        // ou saiu na janela fica como pediu.
+        this.#transition = null
+        for (const slot of this.#pendingJoins) this.#roster.add(slot)
+        for (const slot of this.#pendingLeaves) this.#roster.delete(slot)
+        this.#pendingJoins.clear()
+        this.#pendingLeaves.clear()
+        this.#rejoin.clear()
+        if (error instanceof RoomKernelError) throw error
+        throw new RoomKernelError('SERVICE_UNAVAILABLE')
+      }
+      if (this.#status !== 'lobby') {
+        this.#transition = null
+        await kernel.dispose()
+        throw new AuthorityError('WRONG_STATUS')
+      }
+      try {
         this.#kernel = kernel
         this.#state = kernel.state
         this.#round++
@@ -367,10 +423,13 @@ export class RoomAuthority {
             urgent: true,
           })
         }
+        // Quem entrou na janela do começo entra pela janela segura; quem saiu sai por evento.
+        for (const slot of this.#pendingJoins) this.#roster.delete(slot)
         this.#status = 'running'
+        this.#transition = null
         return { tick: this.#state.tick, deliveries, joined: [], left: [], joinRefused: [] }
       } catch (error) {
-        if (error instanceof AuthorityError) throw error
+        this.#transition = null
         return this.#fail(error)
       }
     })
@@ -481,6 +540,8 @@ export class RoomAuthority {
         this.#epochs.set(outcome.playerSlot, outcome.seatEpoch + 1)
         this.#pendingLeaves.delete(outcome.playerSlot)
         this.#roster.delete(outcome.playerSlot)
+        // Troca de ocupante: o novo entra no próximo frame, com a época que acabou de subir.
+        if (this.#rejoin.delete(outcome.playerSlot)) this.#pendingJoins.add(outcome.playerSlot)
         if (this.#seats.delete(outcome.playerSlot))
           report.left.push({ slot: outcome.playerSlot, seatEpoch: outcome.seatEpoch })
         this.#lastServerSeq.delete(outcome.playerSlot)
@@ -555,13 +616,21 @@ export class RoomAuthority {
     return this.#serialized(async () => {
       if (this.#status !== 'running' && this.#status !== 'paused')
         throw new AuthorityError('WRONG_STATUS')
-      for (const slot of this.#seats.keys()) this.#roster.add(slot)
-      for (const slot of this.#pendingJoins) this.#roster.add(slot)
-      for (const slot of this.#pendingLeaves) this.#roster.delete(slot)
-      this.#pendingJoins.clear()
-      this.#pendingLeaves.clear()
-      await this.#clearRound()
-      this.#status = 'lobby'
+      this.#transition = 'restarting'
+      try {
+        for (const slot of this.#seats.keys()) this.#roster.add(slot)
+        for (const slot of this.#pendingJoins) this.#roster.add(slot)
+        // Quem pediu para sair (sem troca de ocupante) não volta na rodada seguinte.
+        for (const slot of this.#pendingLeaves)
+          if (!this.#rejoin.has(slot)) this.#roster.delete(slot)
+        this.#pendingJoins.clear()
+        this.#pendingLeaves.clear()
+        this.#rejoin.clear()
+        await this.#clearRound()
+        this.#status = 'lobby'
+      } finally {
+        this.#transition = null
+      }
     })
   }
 
@@ -582,6 +651,8 @@ export class RoomAuthority {
   async dispose(): Promise<void> {
     if (this.#status === 'disposed') return
     this.#status = 'disposed'
+    this.#occupants.clear()
+    this.#rejoin.clear()
     this.#roster.clear()
     this.#pendingJoins.clear()
     this.#pendingLeaves.clear()
