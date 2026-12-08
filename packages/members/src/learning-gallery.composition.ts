@@ -14,6 +14,7 @@ import { ResolveLearningDeliveryActorService } from './application/learning/reso
 import type { StudioGallerySourceService } from './application/learning/studio-gallery-source.service'
 import type { CourseRepository } from './domain/ports/course-repository.port'
 import type { OwnRegularSessionAuthority } from './domain/ports/own-regular-session-authority.port'
+import { DrizzleCreationSourceModeReader } from './infrastructure/persistence/drizzle/creation-source-control'
 import type { Database } from './infrastructure/persistence/drizzle/db'
 import { DrizzleLearningCourseProgressReader } from './infrastructure/persistence/drizzle/learning-course-progress.reader'
 import { DrizzleLearningCreationReader } from './infrastructure/persistence/drizzle/learning-creation.reader'
@@ -60,6 +61,9 @@ export function createLearningGalleryExecution(input: {
       }),
       studioSource: input.studioSource,
       pintaSource: input.pintaSource,
+      // Virada, lote V8: a galeria de sempre do perfil de origem da escola em casa abre em
+      // `canonical` (o leitor com o registro da ativação).
+      creationSource: new DrizzleCreationSourceModeReader(db),
     }),
     captureIds = (lessonId: string, blockId: string) => ({
       lessonId: IdentityUuidSchema.parse(lessonId),

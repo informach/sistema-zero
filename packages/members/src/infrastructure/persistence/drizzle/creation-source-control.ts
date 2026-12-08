@@ -134,6 +134,31 @@ export async function readCreationSourceMode(db: Database): Promise<string | nul
 }
 
 /**
+ * Virada, lote V8 (o V1 selado): com a fonte em `canonical`, o gravador do armazenamento antigo
+ * recusa ANTES de qualquer trabalho, com o 409 de reabrir que diz a fonte (`canonical_subject`).
+ * Antes, só a escrita de verdade batia no gatilho 0219; os caminhos que respondem sem gravar (base
+ * vencida, cota medida no V1, partes sem bytes, formato, conta encerrada) saíam do V1 congelado e o
+ * cliente resolvia um conflito que não existe. Agora toda escrita V1 em `canonical` dá a mesma
+ * resposta, e a porta da V6 passa ao transporte canônico.
+ *
+ * Só a linha de controle, sem trava: é a dica adiantada (a mesma régua do gatilho, que só lê essa
+ * linha). O gatilho 0219 segue a cerca de toda escrita. Em `legacy` e em `frozen` nada muda (a
+ * leitura não muda a resposta; na pausa o gatilho segue dando o 503). Sem a linha, nada muda.
+ */
+export async function refuseLegacyCreationWriteWhenCanonical(
+  tx: Pick<Database, 'select'>,
+  beforeSql: () => Promise<void> = async () => {},
+) {
+  await beforeSql()
+  const [row] = await tx
+    .select({ mode: creationSourceControls.mode })
+    .from(creationSourceControls)
+    .where(eq(creationSourceControls.id, 'creations'))
+    .limit(1)
+  if (row?.mode === 'canonical') throw new CreationReopenRequiredError('canonical_subject')
+}
+
+/**
  * Virada, lote V1: a recusa dos gatilhos do V1 vira um erro tipado, sem causa nem SQL. Chamar só
  * DEPOIS do rollback (a transação já rejeitou). O 0219 recusa com PZ003 em `frozen` e em
  * `canonical`; o modo relido separa os dois: `canonical` pede para reabrir (409), o resto é a

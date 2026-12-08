@@ -536,8 +536,9 @@ describe.skipIf(!accessRightsDatabaseUrl)(
             },
           })
         ).kind,
-        // A régua antiga para o perfil da escola (a galeria e a entrega pela rota de sempre).
-      ).toBe('legacy')
+        // A régua antiga para o perfil da escola (a galeria e a entrega pela rota de sempre). Lote
+        // V8: é a de todo perfil, e em `canonical` ela lê o canônico.
+      ).toBe('canonical')
       // Lote V6 (decisão): o "envio em dia" do perfil da escola lê os rascunhos canônicos dele.
       expect(
         (
