@@ -4,6 +4,7 @@ import { canonicalCreationSourceRefusal } from '../../../domain/creations/canoni
 import {
   CreationHistoryConflictError,
   CreationHistoryUnavailableError,
+  type CreationSourceState,
   CreationSourceStateSchema,
 } from '../../../domain/creations/creation-history'
 import type {
@@ -35,6 +36,11 @@ import { creationSourceControls } from './schema'
  * `legacy` e `frozen` a recusa vem antes de ler o registro. Em `canonical` (lote V7a), o registro
  * da ativação pelo leitor versionado (`readVersionedCreationSourceOperation`): o V2 íntegro, com o
  * corte ativado, e o estado prometido igual ao da linha de controle.
+ *
+ * Revisão do lote V7a: em `snapshot` numa transação READ COMMITTED, cada comando vê uma foto nova;
+ * uma desativação que comete entre a linha de controle e o registro faz o elo do corte faltar. Então,
+ * só nesse caso, a linha de controle é relida uma vez: se mudou, vale o estado novo (a pausa recusa
+ * como pausa, não como conflito). Em REPEATABLE READ a releitura vê a mesma foto e o conflito fica.
  */
 export async function assertCanonicalCreationSource(
   tx: CreationHistoryTransaction,
@@ -47,6 +53,27 @@ export async function assertCanonicalCreationSource(
       sql`select pg_advisory_xact_lock_shared(hashtextextended('creation-source:creations',0))`,
     )
   }
+  const state = await readCreationSourceControl(tx, beforeSql, access)
+  try {
+    await assertActivationOf(tx, beforeSql, state)
+  } catch (error) {
+    if (access !== 'snapshot' || !(error instanceof CreationHistoryConflictError)) throw error
+    const again = await readCreationSourceControl(tx, beforeSql, 'snapshot')
+    if (
+      again.mode === state.mode &&
+      again.version === state.version &&
+      again.operationId === state.operationId
+    )
+      throw error
+    await assertActivationOf(tx, beforeSql, again)
+  }
+}
+
+async function readCreationSourceControl(
+  tx: CreationHistoryTransaction,
+  beforeSql: () => Promise<void>,
+  access: 'snapshot' | 'share',
+) {
   await beforeSql()
   const query = tx
     .select({
@@ -60,9 +87,17 @@ export async function assertCanonicalCreationSource(
   if (!row) throw new CreationHistoryUnavailableError()
   const state = CreationSourceStateSchema.safeParse(row)
   if (!state.success) throw new CreationHistoryConflictError()
-  const refusal = canonicalCreationSourceRefusal(state.data.mode)
+  return state.data
+}
+
+async function assertActivationOf(
+  tx: CreationHistoryTransaction,
+  beforeSql: () => Promise<void>,
+  state: CreationSourceState,
+) {
+  const refusal = canonicalCreationSourceRefusal(state.mode)
   if (refusal) throw refusal
-  const operationId = state.data.operationId
+  const operationId = state.operationId
   if (!operationId) throw new CreationHistoryConflictError()
   const operation = await readVersionedCreationSourceOperation(
     tx,
@@ -71,8 +106,8 @@ export async function assertCanonicalCreationSource(
   )
   if (
     !operation ||
-    operation.after.mode !== state.data.mode ||
-    operation.after.version !== state.data.version ||
+    operation.after.mode !== state.mode ||
+    operation.after.version !== state.version ||
     operation.after.operationId !== operationId
   )
     throw new CreationHistoryConflictError()

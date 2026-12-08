@@ -87,9 +87,11 @@ export async function readCreationSourceState(
 export class DrizzleCreationSourceModeReader implements CreationSourceModeReader {
   constructor(private readonly db: Database) {}
   async mode() {
+    // Revisão do lote V7a: a linha de controle, o registro e o elo do corte na MESMA foto: uma
+    // desativação que comete no meio não vira um conflito falso.
     const state = await this.db.transaction(
       (tx) => readCreationSourceState(tx, { beforeSql: async () => {} }, 'snapshot'),
-      { accessMode: 'read only' },
+      { isolationLevel: 'repeatable read', accessMode: 'read only' },
     )
     return state.mode
   }
