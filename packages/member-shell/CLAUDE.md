@@ -716,8 +716,11 @@ A área dos pais mudou para o Família (CLAUDE.md de lá); o que os DOIS apps us
   régua `readParentSession` 403 `PARENT_SESSION_REQUIRED`).
 - `routes/session-step-up.ts` (`createSessionStepUpRoutes`, export `./routes/session-step-up`): o
   "confirmar a identidade" da sessão regular do Família (senha OU código, `strict`) →
-  `POST /auth/session/step-up[/request]`, que grava os tokens novos da mesma família de sessão.
-  Recusa suporte, perfil, Kids e sessão sem `regularSessionId`.
+  `POST /auth/session/step-up[/request]`. O Auth devolve só o access novo da mesma família
+  (`AuthSessionAccessToken`, sem `refreshToken`) e a rota regrava só ele (`setAccessCookie`).
+  ⚠️ Até 08/12/2026 ela exigia `refreshToken` e toda confirmação certa virava 503: nenhuma ação
+  com login recente funcionava no Família (excluir criança, código de aparelho...). Teste
+  `tests/session-step-up-routes.test.ts`. Recusa suporte, perfil, Kids e sessão sem `regularSessionId`.
 - `lib/study-request.ts` (cliente de `/api/study/*`, `/api/familia/*` e `/api/parents/*` com
   `sessionFetch` e frase própria por código; `CONNECTION_MESSAGE`), `lib/study-access.ts`
   (`requestedStudyDestination`, o `?aluno=` das duas áreas), `lib/profile-allowance.ts`
