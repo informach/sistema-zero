@@ -140,3 +140,21 @@ export class AuthorizedFreeToolContext {
     return context
   }
 }
+
+/**
+ * Virada, lote V8: o contexto das ferramentas livres no armazenamento canônico (NativeFree e o grafo
+ * canônico do Pinta, que só respondem com a fonte em `canonical`). O perfil de origem da escola
+ * (conta criadora nula) guarda ali como qualquer perfil, mas este caminho nunca o admite, como a casa
+ * do C3b: sem a âncora da admissão, `qualifyCreationSubjectGeneration` recusa
+ * (`CREATION_PROFILE_NOT_ADMITTED`) em vez de criá-la. A família e o adulto seguem iguais.
+ */
+export function nativeFreeToolCreationContext(
+  qualified: AuthorizedFreeToolContext,
+  operation: Exclude<FreeToolAccessRequest['selection']['operation'], 'inspect'>,
+) {
+  const context = qualified.creationContext(operation)
+  const identity = context.identity
+  if (identity.kind === 'learner_profile' && identity.creatorAccountSnapshotId === null)
+    context.requirePriorAdmission()
+  return context
+}

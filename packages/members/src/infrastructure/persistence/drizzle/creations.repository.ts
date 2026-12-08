@@ -96,7 +96,10 @@ import {
   trackCanonicalNumberedReservation,
 } from './canonical-numbered-objects'
 import { aliveCommittedCreations, readCreationDraftStateRows } from './creation-draft-state-store'
-import { withLegacyCreationWrite } from './creation-source-control'
+import {
+  refuseLegacyCreationWriteWhenCanonical,
+  withLegacyCreationWrite,
+} from './creation-source-control'
 import {
   type CreationSqlStoreSelection,
   canonicalCreationSqlStore,
@@ -804,8 +807,15 @@ class CreationSqlStore implements CreationsRepository {
     ) => Promise<void>,
   ): Promise<T> {
     const scope = this.scope
+    // Virada, lote V8: com a fonte em `canonical`, toda escrita V1 recusa antes do trabalho
+    // (`refuseLegacyCreationWriteWhenCanonical`); o gatilho 0219 segue a cerca.
     if (scope.kind === 'legacy')
-      return this.guarded(() => this.db.transaction((tx) => work(tx, async () => {})))
+      return this.guarded(() =>
+        this.db.transaction(async (tx) => {
+          await refuseLegacyCreationWriteWhenCanonical(tx)
+          return work(tx, async () => {})
+        }),
+      )
     if (!scope.canonical && scope.qualified && !scope.ownedLesson) throw new LearningConflictError()
     // Revisão do lote V1: o embrulho fica DENTRO do privado (ver `inspectSubject`).
     return withPrivateLearningStorage(() =>
@@ -828,6 +838,10 @@ class CreationSqlStore implements CreationsRepository {
       scope.clock,
       async (tx, identity, _at, originalBudget) => {
         const budget = this.currentBudget(originalBudget)
+        // Virada, lote V8: o rascunho da aula do adulto no V1 (e todo escopo de sujeito no store
+        // antigo) recusa em `canonical` antes de qualquer trabalho, como o escopo legado.
+        if (this.selection.kind === 'legacy')
+          await refuseLegacyCreationWriteWhenCanonical(tx, () => budget())
         if (scope.qualified)
           await qualifyCreationSubjectGeneration(tx, scope.qualified, true, budget)
         if (!scope.canonical && scope.ownedLesson)
@@ -1441,7 +1455,8 @@ class CreationSqlStore implements CreationsRepository {
         await tx.execute(
           sql`select pg_advisory_xact_lock(hashtextextended(${`creation-quota:${input.userId}`}, 0))`,
         )
-        // Revisão do C3: o perfil de origem da escola nunca grava pelo V1 (recusa tipada, sem 500).
+        // Revisão do C3: o perfil de origem da escola nunca grava pelo V1 (recusa tipada, sem 500;
+        // desde o lote V8, só fora de `canonical`).
         if (this.selection.kind === 'legacy')
           await assertLegacyCreationProfileOrigin(tx, input.userId, this.audience, budget)
         await budget()
@@ -1930,7 +1945,8 @@ class CreationSqlStore implements CreationsRepository {
       await tx.execute(
         sql`select pg_advisory_xact_lock(hashtextextended(${`creation-quota:${input.userId}`}, 0))`,
       )
-      // Revisão do C3: o perfil de origem da escola nunca grava pelo V1 (recusa tipada, sem 500).
+      // Revisão do C3: o perfil de origem da escola nunca grava pelo V1 (recusa tipada, sem 500;
+      // desde o lote V8, só fora de `canonical`).
       if (this.selection.kind === 'legacy')
         await assertLegacyCreationProfileOrigin(tx, input.userId, this.audience, budget)
       await budget()
