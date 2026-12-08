@@ -1,4 +1,4 @@
-import { CREATION_LIMITS } from '@sistemazero/core/creations/limits'
+import { CREATION_LIMITS } from '@sistemazero/core/creations'
 import {
   PROFILE_MERGE_ITEM_MAX,
   type ProfileMergeChoices,
@@ -23,6 +23,7 @@ import {
 } from '../../../domain/profile-merge/errors'
 import {
   creationItemKey,
+  isMergePaletteRow,
   lessonItemKey,
   MEMBERS_MERGE_FACT_TABLES,
   MEMBERS_MERGE_KEPT_TABLES,
@@ -33,8 +34,10 @@ import {
   type MergeSubjectAddress,
   mergeCopiedRowId,
   mergeCreationObjectKeys,
+  mergePintaUnitCopy,
   mergeTargetObjectKey,
   mergeTargetObjectKeyAtRevision,
+  mergeWriterMarkers,
   ownerColumns,
 } from '../../../domain/profile-merge/members-merge-plan'
 import { readCreationSourceState } from './creation-source-control'
@@ -46,6 +49,14 @@ type Executor = Pick<Tx, 'execute'>
 type Json = Record<string, unknown>
 
 const ACCOUNT_COLUMNS = ['account_id', 'creator_account_snapshot_id', 'creator_account_id'] as const
+/** As tabelas que andam com as criações canônicas (a régua da importação da V4). */
+const CREATION_COMPANIONS = [
+  'learning_creation_inventory_floors',
+  'learning_studio_sealed_heads',
+  'learning_studio_sealed_objects',
+  'learning_pinta_causal_units',
+  'learning_pinta_causal_objects',
+] as const
 const INST_COLUMN = 'institution_origin_sha256'
 /** O teto da transação do par (o pré-deploy e os gravadores esperam menos que isso). */
 const LOCK_TIMEOUT = '5s'
@@ -345,14 +356,20 @@ export class DrizzleProfileMergeRepository {
       )
       const tables = [...new Set(ledgerRows.map((row) => row.table_name))]
       const columns = await this.columns(tx, tables)
+      const effects = { graphChanged: false }
       for (const entry of ledgerRows) {
         assertCurrent()
         const meta = columns.get(entry.table_name)
         if (!meta) throw new ProfileMergeChangedError()
-        const outcome = await this.undo(tx, entry, meta, addresses, now)
+        const outcome = await this.undo(tx, entry, meta, addresses, now, effects)
         const bucket = outcome === 'undone' ? moved : preserved
         bucket[entry.table_name] = (bucket[entry.table_name] ?? 0) + 1
       }
+      // O grafo do Pinta de F mudou (as cópias viraram lápide): uma época nova, como o gravador.
+      if (effects.graphChanged)
+        await tx.execute(sql`update members.learning_creation_inventory_floors
+          set graph_epoch = graph_epoch + 1
+          where subject_kind = 'learner_profile' and subject_id = ${addresses.target.profileId}::uuid and tool = 'pinta'`)
       const receipt = receiptOf(request, 'revert', moved, {}, {}, preserved, now)
       await tx.execute(sql`update members.profile_merge_runs
         set state = 'reverted', revert_receipt = ${JSON.stringify(receipt)}::jsonb, reverted_at = ${now}
@@ -569,8 +586,7 @@ export class DrizzleProfileMergeRepository {
     }
     // As criações canônicas de S: o que é copiado, o que fica e os rascunhos da aula nos dois.
     const creations = rows<Json>(
-      await tx.execute(sql`select s.id::text, s.tool::text as tool, s.item_id, s.name, s.revision, s.storage_ref, s.bytes,
-          s.studio_seal_receipt is not null as sealed,
+      await tx.execute(sql`select s.id::text, s.tool::text as tool, s.item_id, s.kind, s.name, s.revision, s.storage_ref, s.bytes,
           to_char(s.item_updated_at at time zone 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"') as updated_at,
           md5(to_jsonb(s)::text) as digest,
           (select md5(to_jsonb(f)::text) from members.learning_creations f where f.subject_kind = 'learner_profile' and f.subject_id = ${pair.targetProfileId}::uuid and f.tool = s.tool and f.item_id = s.item_id) as target_digest,
@@ -579,14 +595,31 @@ export class DrizzleProfileMergeRepository {
         where s.subject_kind = 'learner_profile' and s.subject_id = ${pair.sourceProfileId}::uuid and s.deleted_at is null and s.storage_ref is not null
         order by s.id`),
     )
+    // As linhas de S que andam com as criações (a cabeça e os objetos selados do Estúdio, as
+    // unidades e os objetos do Pinta e os pisos): o inventário muda se qualquer uma mudar. As de F
+    // não entram (F segue em uso em casa; o piso de F é somado na hora, sob as travas).
+    for (const companion of CREATION_COMPANIONS) {
+      const [stat] = rows<{ digest: string | null }>(
+        await tx.execute(sql`select md5(string_agg(md5(to_jsonb(s)::text), ',' order by md5(to_jsonb(s)::text))) as digest
+          from ${table(companion)} s where s.subject_kind = 'learner_profile'
+          and s.subject_id = ${pair.sourceProfileId}::uuid`),
+      )
+      digests.push(`${companion}:${stat?.digest ?? ''}`)
+    }
+    const targetFloors = await this.floorsOf(tx, pair.targetProfileId)
     let bytes = 0
     const perTool = new Map<string, number>()
     for (const row of creations) {
       digests.push(`creation:${row.digest}:${row.target_digest ?? ''}`)
       const tool = String(row.tool)
-      if (!MERGE_COPIED_TOOLS.has(tool) || row.sealed) {
-        const name = tool === 'pinta' ? 'learning_creations_pinta' : 'learning_creations_sealed'
-        kept[name] = (kept[name] ?? 0) + 1
+      if (!MERGE_COPIED_TOOLS.has(tool)) {
+        kept.learning_creations_other = (kept.learning_creations_other ?? 0) + 1
+        continue
+      }
+      // A paleta do Pinta é uma por perfil, presa à geração do piso: vai só quando F ainda não tem
+      // o Pinta (nem a paleta nem o piso); senão a de F fica e a de S fica guardada em S.
+      if (isMergePaletteRow(row) && (row.target_digest || targetFloors.has('pinta'))) {
+        kept.learning_creations_palette = (kept.learning_creations_palette ?? 0) + 1
         continue
       }
       if (row.target_digest) {
@@ -806,9 +839,19 @@ export class DrizzleProfileMergeRepository {
     ledger.applied = { xp: rewards.xp, coins: rewards.coins, lifetime: rewards.lifetime }
   }
 
+  /** Os pisos de um sujeito, por ferramenta (a linha inteira). */
+  private async floorsOf(tx: Executor, profileId: string): Promise<Map<string, Json>> {
+    const found = rows<{ tool: string; row: Json }>(
+      await tx.execute(sql`select s.tool::text as tool, to_jsonb(s) as row from members.learning_creation_inventory_floors s
+        where s.subject_kind = 'learner_profile' and s.subject_id = ${profileId}::uuid`),
+    )
+    return new Map(found.map((entry) => [entry.tool, entry.row]))
+  }
+
   /**
-   * As criações que a aplicação copia: as vivas de S nas ferramentas copiadas que F não tem, e os
-   * rascunhos da aula que existem nos dois com a escolha "Escola" (uma revisão nova em F).
+   * As criações que a aplicação copia: as vivas de S que F não tem (todas as ferramentas, a paleta
+   * do Pinta só quando F ainda não tem o Pinta) e os rascunhos da aula que existem nos dois com a
+   * escolha "Escola" (uma revisão nova em F).
    */
   private async creationPlan(
     tx: Executor,
@@ -821,12 +864,14 @@ export class DrizzleProfileMergeRepository {
           (select to_jsonb(f) from members.learning_creations f where f.subject_kind = 'learner_profile' and f.subject_id = ${pair.targetProfileId}::uuid and f.tool = s.tool and f.item_id = s.item_id) as target
         from members.learning_creations s
         where s.subject_kind = 'learner_profile' and s.subject_id = ${pair.sourceProfileId}::uuid and s.deleted_at is null
-          and s.storage_ref is not null and s.studio_seal_receipt is null and s.tool::text = any(${textArray([...MERGE_COPIED_TOOLS])})
+          and s.storage_ref is not null and s.tool::text = any(${textArray([...MERGE_COPIED_TOOLS])})
         order by s.id`),
     )
+    const targetFloors = await this.floorsOf(tx, pair.targetProfileId)
     const plan: CreationPlanRow[] = []
     for (const { row, target } of found) {
       const tool = String(row.tool)
+      if (isMergePaletteRow(row) && (target || targetFloors.has('pinta'))) continue
       if (
         target &&
         !(
@@ -860,7 +905,22 @@ export class DrizzleProfileMergeRepository {
     return plan
   }
 
-  /** Grava as criações copiadas (linhas novas com a proveniência da junção) e as filas dos objetos. */
+  /** Os marcadores do gravador verificado só para o comando seguinte (a régua da V4). */
+  private async markers(
+    tx: Executor,
+    marks: { studio: boolean; palette: boolean; graph: boolean },
+  ) {
+    await tx.execute(sql`select set_config('members.studio_sealed_writer',${marks.studio ? 'studio-sealed-v1' : ''},true),
+      set_config('members.pinta_palette_writer',${marks.palette ? 'palette-cas-v1' : ''},true),
+      set_config('members.pinta_graph_writer',${marks.graph ? 'unit-v1' : ''},true)`)
+  }
+
+  /**
+   * Grava as criações copiadas como a importação da V4 grava as do histórico, na mesma ordem (os
+   * pisos, as cabeças seladas, as linhas, os objetos, as unidades): a linha inteira de S, com o dono
+   * F, as chaves de F, a proveniência da junção e um id derivado. O piso que F já tem recebe o de S
+   * (a versão exigida e a leitura causal), e o do Pinta ganha uma época nova do grafo.
+   */
   private async copyCreations(
     tx: Tx,
     request: ProfileMergePeerApplyRequest,
@@ -869,40 +929,129 @@ export class DrizzleProfileMergeRepository {
     ledger: Ledger,
     counts: { moved: ProfileMergeCounts; swapped: ProfileMergeCounts },
   ) {
-    await tx.execute(sql`select set_config('members.studio_sealed_writer','studio-sealed-v1',true),
-      set_config('members.pinta_palette_writer','palette-cas-v1',true),
-      set_config('members.pinta_graph_writer','unit-v1',true)`)
     const columns = await this.columns(tx, [
       'learning_creations',
       'learning_lesson_creation_objects',
       'learning_molda_objects',
-      'learning_creation_inventory_floors',
+      ...CREATION_COMPANIONS,
     ])
-    const creations = columns.get('learning_creations')
-    const lessonObjects = columns.get('learning_lesson_creation_objects')
-    const moldaObjects = columns.get('learning_molda_objects')
-    const floors = columns.get('learning_creation_inventory_floors')
-    if (!creations || !lessonObjects || !moldaObjects || !floors)
-      throw new ProfileMergeChangedError()
+    const meta = (name: string) => {
+      const found = columns.get(name)
+      if (!found) throw new ProfileMergeChangedError()
+      return found
+    }
+    const creations = meta('learning_creations')
+    const ownedByF = {
+      subject_id: addresses.target.profileId,
+      creator_account_snapshot_id: addresses.target.creatorAccountId,
+      provenance: 'profile_merge',
+      import_admission_id: null,
+      profile_merge_run_id: request.runId,
+    }
     const pending = Object.fromEntries(
       [...creations.all]
         .filter((column) => column.startsWith('pending_') || column === 'backfill_ticket')
         .map((column) => [column, null]),
     )
+    // 1. Os pisos das ferramentas que recebem criações.
+    const sourceFloors = await this.floorsOf(tx, addresses.source.profileId)
+    const targetFloors = await this.floorsOf(tx, addresses.target.profileId)
+    const tools = new Set(plan.map((entry) => String(entry.row.tool)))
+    const graphChanged = plan.some(
+      (entry) => entry.row.tool === 'pinta' && !isMergePaletteRow(entry.row),
+    )
+    for (const tool of tools) {
+      const source = sourceFloors.get(tool)
+      const target = targetFloors.get(tool)
+      if (!target) {
+        if (!source) continue
+        await this.markers(
+          tx,
+          mergeWriterMarkers({
+            table: 'learning_creation_inventory_floors',
+            paletteGeneration: source.palette_generation,
+          }),
+        )
+        const after = await this.insertJson(
+          tx,
+          'learning_creation_inventory_floors',
+          meta('learning_creation_inventory_floors'),
+          {
+            ...source,
+            ...ownedByF,
+          },
+        )
+        ledger.push({
+          table: 'learning_creation_inventory_floors',
+          op: 'object_copy',
+          original: source,
+          after,
+        })
+        continue
+      }
+      const bump = tool === 'pinta' && graphChanged ? 1 : 0
+      const [after] = rows<{ after: Json }>(
+        await tx.execute(sql`update members.learning_creation_inventory_floors f
+          set required_version = greatest(f.required_version, ${Number(source?.required_version ?? 1)}),
+            requires_causal_read = f.requires_causal_read or ${source?.requires_causal_read === true},
+            graph_epoch = f.graph_epoch + ${bump}
+          where f.subject_kind = 'learner_profile' and f.subject_id = ${addresses.target.profileId}::uuid and f.tool::text = ${tool}
+          returning to_jsonb(f) as after`),
+      )
+      if (!after) throw new ProfileMergeChangedError()
+      ledger.push({
+        table: 'learning_creation_inventory_floors',
+        op: 'creation_replace',
+        original: target,
+        after: after.after,
+      })
+    }
     for (const entry of plan) {
       const tool = String(entry.row.tool)
+      const itemId = String(entry.row.item_id)
       const main = entry.objects[0]?.targetKey ?? null
+      const sourceKeys = entry.objects.map((object) => object.sourceKey)
+      const targetOf = new Map(entry.objects.map((object) => [object.sourceKey, object.targetKey]))
+      // 2. A cabeça do Estúdio selado (a geração que o gravador confere), antes da linha.
+      if (tool === 'studio' && entry.mode === 'copy') {
+        const heads = rows<{ row: Json; taken: boolean }>(
+          await tx.execute(sql`select to_jsonb(s) as row, exists (select 1 from members.learning_studio_sealed_heads f
+              where f.subject_kind = 'learner_profile' and f.subject_id = ${addresses.target.profileId}::uuid and f.item_id = s.item_id) as taken
+            from members.learning_studio_sealed_heads s
+            where s.subject_kind = 'learner_profile' and s.subject_id = ${addresses.source.profileId}::uuid and s.item_id = ${itemId}`),
+        )
+        for (const head of heads) {
+          if (head.taken) throw new ProfileMergeChangedError()
+          await this.markers(tx, mergeWriterMarkers({ table: 'learning_studio_sealed_heads' }))
+          const after = await this.insertJson(
+            tx,
+            'learning_studio_sealed_heads',
+            meta('learning_studio_sealed_heads'),
+            {
+              ...head.row,
+              ...ownedByF,
+            },
+          )
+          ledger.push({
+            table: 'learning_studio_sealed_heads',
+            op: 'object_copy',
+            original: head.row,
+            after,
+          })
+        }
+      }
+      // 3. A linha da criação.
+      await this.markers(
+        tx,
+        mergeWriterMarkers({ table: 'learning_creations', tool, itemId, kind: entry.row.kind }),
+      )
       if (entry.mode === 'copy') {
         const copy: Json = {
           ...entry.row,
           ...pending,
+          ...ownedByF,
           id: mergeCopiedRowId(request.runId, String(entry.row.id)),
-          subject_id: addresses.target.profileId,
-          creator_account_snapshot_id: addresses.target.creatorAccountId,
           storage_ref: main,
-          provenance: 'profile_merge',
-          import_admission_id: null,
-          profile_merge_run_id: request.runId,
         }
         const after = await this.insertJson(tx, 'learning_creations', creations, copy)
         ledger.push({
@@ -957,16 +1106,19 @@ export class DrizzleProfileMergeRepository {
         })
         counts.swapped.learning_creations = (counts.swapped.learning_creations ?? 0) + 1
       }
-      // As filas dos objetos: a da aula (rascunhos) e a do Molda, pelas chaves vivas de S.
-      const sourceKeys = entry.objects.map((object) => object.sourceKey)
-      const targetOf = new Map(entry.objects.map((object) => [object.sourceKey, object.targetKey]))
+      await this.markers(tx, { studio: false, palette: false, graph: false })
+      // 4. As filas dos objetos pelas chaves vivas de S: a da aula, a do Molda, a do Estúdio selado e
+      // a do Pinta causal (cada linha com a chave de F).
       const queue = MERGE_LESSON_TOOLS.has(tool)
         ? 'learning_lesson_creation_objects'
         : tool === 'molda'
           ? 'learning_molda_objects'
-          : null
+          : tool === 'studio'
+            ? 'learning_studio_sealed_objects'
+            : tool === 'pinta'
+              ? 'learning_pinta_causal_objects'
+              : null
       if (!queue) continue
-      const queueMeta = queue === 'learning_lesson_creation_objects' ? lessonObjects : moldaObjects
       const queued = rows<{ row: Json }>(
         await tx.execute(sql`select to_jsonb(q) as row from ${table(queue)} q
           where q.subject_kind = 'learner_profile' and q.subject_id = ${addresses.source.profileId}::uuid and q.object_key = any(${textArray(sourceKeys)})
@@ -984,36 +1136,43 @@ export class DrizzleProfileMergeRepository {
           locked_at: null,
           attempts: 0,
         }
-        if (queue === 'learning_lesson_creation_objects') {
-          copy.auth_created_at = addresses.target.generation
-          copy.ticket_hash = null
+        if (queue !== 'learning_molda_objects') {
           copy.provenance = 'profile_merge'
           copy.import_admission_id = null
           copy.profile_merge_run_id = request.runId
+        }
+        if (queue === 'learning_lesson_creation_objects') {
+          copy.auth_created_at = addresses.target.generation
+          copy.ticket_hash = null
           if (row.role === 'main') copy.revision = entry.revision
         }
-        const after = await this.insertJson(tx, queue, queueMeta, copy)
+        const after = await this.insertJson(tx, queue, meta(queue), copy)
         ledger.push({ table: queue, op: 'object_copy', original: row, after })
       }
-      // O piso da ferramenta: o de S vai só quando F não tem.
-      const [floor] = rows<{ row: Json }>(
-        await tx.execute(sql`select to_jsonb(s) as row from members.learning_creation_inventory_floors s
-          where s.subject_kind = 'learner_profile' and s.subject_id = ${addresses.source.profileId}::uuid and s.tool::text = ${tool}
-            and not exists (select 1 from members.learning_creation_inventory_floors f where f.subject_kind = 'learner_profile' and f.subject_id = ${addresses.target.profileId}::uuid and f.tool = s.tool)`),
+    }
+    // 5. As unidades do grafo do Pinta (a idempotência das operações): a em voo entra vencida.
+    if (graphChanged) {
+      const units = rows<{ row: Json }>(
+        await tx.execute(sql`select to_jsonb(s) as row from members.learning_pinta_causal_units s
+          where s.subject_kind = 'learner_profile' and s.subject_id = ${addresses.source.profileId}::uuid
+            and not exists (select 1 from members.learning_pinta_causal_units f
+              where f.subject_kind = 'learner_profile' and f.subject_id = ${addresses.target.profileId}::uuid and f.op_id = s.op_id)
+          order by s.op_id`),
       )
-      if (floor) {
-        const after = await this.insertJson(tx, 'learning_creation_inventory_floors', floors, {
-          ...floor.row,
-          subject_id: addresses.target.profileId,
-          creator_account_snapshot_id: addresses.target.creatorAccountId,
-          provenance: 'profile_merge',
-          import_admission_id: null,
-          profile_merge_run_id: request.runId,
-        })
+      for (const { row } of units) {
+        const after = await this.insertJson(
+          tx,
+          'learning_pinta_causal_units',
+          meta('learning_pinta_causal_units'),
+          {
+            ...mergePintaUnitCopy(row),
+            ...ownedByF,
+          },
+        )
         ledger.push({
-          table: 'learning_creation_inventory_floors',
+          table: 'learning_pinta_causal_units',
           op: 'object_copy',
-          original: floor.row,
+          original: row,
           after,
         })
       }
@@ -1027,6 +1186,7 @@ export class DrizzleProfileMergeRepository {
     meta: TableColumns,
     addresses: Addresses,
     now: Date,
+    effects: { graphChanged: boolean },
   ): Promise<'undone' | 'preserved'> {
     const name = entry.table_name
     // A linha pela chave (o id, ou o dono e a chave natural), nunca por varredura do conteúdo.
@@ -1088,16 +1248,35 @@ export class DrizzleProfileMergeRepository {
       }
       case 'swap_out':
         return 'undone'
-      case 'creation_copy':
-        if (!(await unchanged())) return 'preserved'
-        await tx.execute(sql`select set_config('members.studio_sealed_writer','studio-sealed-v1',true),
-          set_config('members.pinta_palette_writer','palette-cas-v1',true),
-          set_config('members.pinta_graph_writer','unit-v1',true)`)
+      case 'creation_copy': {
+        if (!entry.after || !(await unchanged())) return 'preserved'
+        // A cópia vira lápide pelo gravador verificado da ferramenta dela (a régua da V4).
+        const marks = mergeWriterMarkers({
+          table: 'learning_creations',
+          tool: entry.after.tool,
+          itemId: entry.after.item_id,
+          kind: entry.after.kind,
+        })
+        await this.markers(tx, marks)
         await tx.execute(sql`update members.learning_creations set deleted_at = ${now}
-          where id = ${String(entry.after?.id)}::uuid and deleted_at is null`)
+          where id = ${String(entry.after.id)}::uuid and deleted_at is null`)
+        await this.markers(tx, { studio: false, palette: false, graph: false })
+        if (marks.graph) effects.graphChanged = true
         return 'undone'
+      }
       case 'creation_replace':
         if (!entry.original || !(await unchanged())) return 'preserved'
+        if (name === 'learning_creation_inventory_floors') {
+          // O piso de F volta à versão exigida e à leitura causal de antes; a época do grafo do
+          // Pinta só anda para a frente (a volta muda o grafo de novo).
+          await tx.execute(sql`update members.learning_creation_inventory_floors f
+            set required_version = ${Number(entry.original.required_version ?? 1)},
+              requires_causal_read = ${entry.original.requires_causal_read === true}
+            where f.subject_kind = 'learner_profile' and f.subject_id = ${addresses.target.profileId}::uuid
+              and f.tool::text = ${String(entry.original.tool)}`)
+          if (entry.original.tool === 'pinta') effects.graphChanged = true
+          return 'undone'
+        }
         await restore(entry.original)
         return 'undone'
       case 'reward_adjust': {

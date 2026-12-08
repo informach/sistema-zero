@@ -6430,8 +6430,22 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
 - Na escolha "Escola" do rascunho, a versão de F não vai para S (S continua com a dele, que foi
   copiada): ela fica no livro (a linha inteira) e no R2, nas chaves imutáveis da revisão dela, e a
   volta a restaura. Nos fatos de aula, no mural e nas atividades, a versão que não fica vai para S.
-- O Pinta livre (o grafo causal) e o Estúdio selado de S não são copiados neste lote: ficam em S e
-  aparecem na prévia como "fica guardado no perfil da escola".
+- O Pinta livre (o grafo causal) e o Estúdio selado de S também vão para F (decisão da Helena,
+  08/12/2026), na régua da importação da V4: o piso (o de S quando F não tem; senão o de F recebe a
+  versão exigida e a leitura causal de S e o Pinta ganha uma época nova do grafo), a cabeça selada
+  (a mesma geração), a linha inteira com a chave de F, os objetos da fila do Estúdio selado e do
+  Pinta causal pelas chaves vivas (com a chave de F) e as unidades do grafo (a em voo entra vencida,
+  sem intenção nem páginas), cada comando com o marcador do gravador verificado da 0220 (Estúdio,
+  paleta, grafo). Os bytes vão antes da transação, como os das outras criações. A paleta de cores
+  do Pinta é uma por perfil, presa à geração do piso: vai só quando F ainda não tem o Pinta; senão
+  fica a de F e a de S fica guardada em S (contada na prévia). Uma criação livre com o mesmo id nos
+  dois perfis (os ids são sorteados; na prática não acontece) fica em S, contada.
+- A volta põe lápide nas cópias pelo gravador da ferramenta; o piso de F volta à versão exigida e à
+  leitura causal de antes, e a época do grafo do Pinta anda mais uma (nunca volta).
+- A cópia da junção conta como escrita nativa de F: a impressão nativa da desativação (V7a), a prova
+  SQL de nenhuma escrita nativa, o inventário do corte, a régua dos pulados e o uso administrativo
+  passam a ler `provenance in ('native_intent','profile_merge')`. O apagamento de F (a exclusão e a
+  purga) já pega as linhas pelo sujeito, qualquer que seja a proveniência.
 - As intenções de identidade (`identity_intents`) não têm id e ficam fora do serviço das escolas.
 
 #### Migrations
@@ -6448,6 +6462,12 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
 
 #### Testes
 
+- M-11 (um arquivo por vez): members `profile-merge-plan` (59), `profile-merge-peer.service` (5),
+  `creation-source-activation-records` (4), `creation-history-import` (14), `creation-cut-inventory`
+  (3), `creation-source-activation-migrations` (5) e `subject-tool-usage` (5); Família
+  `profile-merge-screens` (7). Os arquivos de banco carregam e se pulam sem a URL (members, hub,
+  auth e o isolamento do serviço das escolas); o caso novo do Pinta livre e do Estúdio selado está em
+  members `tests/db/profile-merge.test.ts`, para o CI.
 - Rodados aqui (um arquivo por vez; Biome nos arquivos mexidos): core `profile-merge` (10); auth `profile-merge.service` (10),
   `profile-merge-peer-gateway` (6), `school-access` (16), `migration-safety` (3), `env` (15); members
   `profile-merge-plan` (53), `profile-merge-peer.service` (5), `migrations-journal` (3),
@@ -6487,19 +6507,19 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
 - O hash do inventário dos domínios (`subject-domain-inventory.ts`) muda com a coluna nova nas
   tabelas canônicas, como na V4: uma prévia da revisão da Jornada feita antes do deploy da 0309 é
   recusada; basta outra depois.
-- A desativação da fonte (V7a) conta a cópia da junção como escrita nativa? A impressão nativa usa
-  colunas fixas por sujeito de família; a prova SQL dela não foi rodada com uma linha
-  `profile_merge`. Conferir antes de ligar a chave em produção.
+- A desativação da fonte (V7a) conta a cópia da junção como escrita nativa (a impressão e a prova
+  leem `profile_merge`), mas a prova no Postgres real com uma linha `profile_merge` fica com o CI e
+  com a staging antes de ligar a chave em produção.
+- A cópia do Pinta livre e do Estúdio selado foi feita na régua da V4 (a mesma linha, as chaves de
+  F, os marcadores); o leitor e o gravador de F com essas linhas precisam da conferência no
+  navegador (abrir, desenhar e salvar de novo) antes de ligar a chave.
 
-#### Perguntas em aberto
+#### Decisões depois da entrega (Helena, 08/12/2026)
 
-- A versão de F que perde na escolha "Escola" do rascunho fica no livro e no R2, não em S (S segue
-  com a dele). Serve assim, ou a Helena quer a cópia em S também?
-- O Pinta livre e o Estúdio selado de S ficam em S neste lote. Levar num lote seguinte?
-- O nascimento diferente recusa a junção (a família corrige a data no perfil da família). Serve, ou
-  a tela deve deixar seguir com um aviso?
-- Quem pode desfazer uma junção pronta: só a equipe (como está) ou também o responsável por um
-  prazo?
+- A versão de F que perde na escolha "Escola" do rascunho fica só no livro e no R2.
+- O nascimento diferente recusa a junção.
+- Só a equipe desfaz uma junção pronta.
+- O Pinta livre e o Estúdio selado de S vão para F (feito no sublote M-11, abaixo).
 
 #### Registro dos sublotes
 
@@ -6515,4 +6535,5 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
 | M-7 | Borda e BFF do Família | `481991c89f` |
 | M-8 | Família: a tela da junção e o cartão na página do filho | `583f586b94` |
 | M-9 | O bilhete: "Ligar o perfil que já temos" com trabalho abre a junção | `db0ec189d9` |
-| M-10 | Esta documentação (o README e os `CLAUDE.md` dos pacotes) | (este commit) |
+| M-10 | Esta documentação (o README e os `CLAUDE.md` dos pacotes) | `da254dd9cf` |
+| M-11 | Members: o Pinta livre e o Estúdio selado de S vão para F; a cópia conta como escrita nativa; a importação certa do `CREATION_LIMITS` | (este commit) |

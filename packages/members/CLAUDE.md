@@ -17,17 +17,24 @@ O motor da junção (o molde da J5). Desenho e limites: `docs/implantacao/escola
   tem fica em S; a aula feita nos dois é item (`members:lesson:<aula>`; "Escola" troca as linhas de
   chave natural por guardar, apagar e devolver na mesma transação). XP e moedas: o total de F soma o
   que foi (`reward_adjust` no livro); o saldo nunca fica negativo.
-- **Criações:** as vivas de S nas ferramentas copiadas (`lesson-*`, `studio` sem selo e `molda`)
-  que F não tem são copiadas para as chaves de F (`provenance = 'profile_merge'`,
-  `profile_merge_run_id`, id derivado), com a fila da aula e a do Molda; o piso só quando F não tem.
-  Os bytes vão antes da transação pelo `R2ProfileMergeObjectCopier` (o R2 das criações do item 10;
-  sem ele, a prévia com criações recusa com `PROFILE_MERGE_STORAGE_UNAVAILABLE`). O rascunho da aula
-  nos dois é item (`members:creation:<ferramenta>.<bloco>`; "Escola" grava em F uma revisão nova).
-  O Pinta livre e o Estúdio selado ficam em S, contados. `assertLessonCreationObjectsPromotable`
-  aceita a parte `profile_merge` sem intenção, como a importada.
+- **Criações:** as vivas de S que F não tem, em todas as ferramentas, são copiadas para as chaves
+  de F (`provenance = 'profile_merge'`, `profile_merge_run_id`, id derivado) na régua da importação
+  da V4: o piso (o de S quando F não tem; senão o de F soma a versão exigida e a leitura causal, e o
+  Pinta ganha uma época nova do grafo), a cabeça do Estúdio selado (a mesma geração), a linha
+  inteira, as filas dos objetos (aula, Molda, Estúdio selado e Pinta causal, pelas chaves vivas) e
+  as unidades do grafo do Pinta (a em voo vencida). ⚠️ Cada comando leva o marcador do gravador
+  verificado da 0220 (`mergeWriterMarkers`: Estúdio, paleta, grafo) e o desliga depois. A paleta do
+  Pinta vai só quando F ainda não tem o Pinta. Os bytes vão antes da transação pelo
+  `R2ProfileMergeObjectCopier` (sem o R2, a prévia com criações recusa com
+  `PROFILE_MERGE_STORAGE_UNAVAILABLE`). O rascunho da aula nos dois é item
+  (`members:creation:<ferramenta>.<bloco>`; "Escola" grava em F uma revisão nova).
+  `assertLessonCreationObjectsPromotable` aceita a parte `profile_merge` sem intenção. ⚠️ A cópia é
+  escrita nativa de F: a impressão nativa e a prova da desativação (V7a), o inventário do corte, a
+  régua dos pulados e o uso administrativo leem `provenance in ('native_intent','profile_merge')`.
 - **Livro:** `profile_merge_runs` e `profile_merge_rows` (0309, gerada), com a linha de antes e a de
   depois. A volta desfaz da última para a primeira só o que segue como a junção deixou; a cópia de
-  criação que F não mudou vira lápide. 0310 (custom): as sete CHECKs da proveniência aceitam
+  criação que F não mudou vira lápide (pelo gravador da ferramenta; o grafo do Pinta de F ganha uma
+  época nova). 0310 (custom): as sete CHECKs da proveniência aceitam
   `profile_merge`, NOT VALID (o VALIDATE planejado na V4 segue com os mesmos nomes).
 - Provas: `tests/unit/profile-merge-plan.test.ts`, `profile-merge-peer.service`; Postgres real:
   `tests/db/profile-merge.test.ts` (`ACCESS_RIGHTS_TEST_DATABASE_URL`).

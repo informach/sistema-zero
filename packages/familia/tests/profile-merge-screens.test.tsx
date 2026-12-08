@@ -101,6 +101,13 @@ describe('as frases da junção', () => {
       expect(line.includes('—')).toBe(false)
       expect(/\bIA\b/.test(line)).toBe(false)
     }
+    // O Pinta livre e o Estúdio selado vão para F: só a paleta de cores fica, quando F já tem a dele.
+    expect(mergeKeptLines([{ kept: { learning_creations_palette: 1 } }])).toEqual([
+      'a paleta de cores do Pinta da escola (fica a de casa)',
+    ])
+    expect(mergeMoveLines([{ moves: { learning_creations: 2 } }])).toEqual([
+      '2 criações (jogos, desenhos, cenários e modelos)',
+    ])
     expect(mergeReasonText('creation_source_not_canonical', preview())).toContain(
       'ainda não está disponível',
     )

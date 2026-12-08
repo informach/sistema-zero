@@ -18,7 +18,11 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
 const MOVE_LABELS: Record<string, (n: number) => string> = {
   lesson_completions: (n) => plural(n, 'aula concluída', 'aulas concluídas'),
   learning_creations: (n) =>
-    plural(n, 'criação (jogo, desenho ou modelo)', 'criações (jogos, desenhos e modelos)'),
+    plural(
+      n,
+      'criação (jogo, desenho, cenário ou modelo)',
+      'criações (jogos, desenhos, cenários e modelos)',
+    ),
   school_wall_posts: (n) => plural(n, 'jogo no mural da escola', 'jogos no mural da escola'),
   activity_attempts: (n) => plural(n, 'atividade da biblioteca', 'atividades da biblioteca'),
   certificates_issued: (n) => plural(n, 'certificado', 'certificados'),
@@ -32,8 +36,14 @@ const MOVE_LABELS: Record<string, (n: number) => string> = {
 
 /** O que fica guardado no perfil da escola, sem escolha. */
 const KEPT_LABELS: Record<string, (n: number) => string> = {
-  learning_creations_pinta: (n) => plural(n, 'desenho do Pinta', 'desenhos do Pinta'),
-  learning_creations_sealed: (n) => plural(n, 'cenário do Estúdio', 'cenários do Estúdio'),
+  // A paleta de cores do Pinta é uma por perfil: a de casa fica, a da escola fica guardada.
+  learning_creations_palette: () => 'a paleta de cores do Pinta da escola (fica a de casa)',
+  learning_creations_collision: (n) =>
+    plural(
+      n,
+      'criação com o mesmo nome de arquivo nos dois perfis',
+      'criações com o mesmo nome de arquivo nos dois perfis',
+    ),
   xp_events: (n) =>
     `${plural(n, 'conquista', 'conquistas')} que o perfil da família já tinha (sem contar duas vezes)`,
   teacher_threads: (n) => plural(n, 'conversa com a equipe', 'conversas com a equipe'),

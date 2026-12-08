@@ -1,4 +1,7 @@
-import type { CreationStorageTool } from '@sistemazero/core/creations/storage-keys'
+import {
+  type CreationStorageTool,
+  PINTA_PALETTE_LIBRARY_ITEM_ID,
+} from '@sistemazero/core/creations'
 import { resolveCreationPartKey } from '@sistemazero/core/creations/studio-sealed-storage'
 
 /**
@@ -190,15 +193,65 @@ export function ownerColumns(shape: MergeOwnerShape): {
 
 // ── As criações canônicas ─────────────────────────────────────────────────────────────────────
 
-/** As ferramentas cujas criações a junção copia (o Pinta livre e o Estúdio selado ficam em S). */
+/**
+ * As ferramentas cujas criações a junção copia: todas. O Pinta livre (o grafo causal, com as unidades
+ * e os objetos) e o Estúdio selado (a cabeça e os objetos selados) vão como a importação da V4 os
+ * leva: a linha inteira, com as chaves trocadas para as de F.
+ */
 export const MERGE_COPIED_TOOLS = new Set([
   'lesson-studio',
   'lesson-pinta',
   'lesson-molda',
   'studio',
   'molda',
+  'pinta',
 ])
 export const MERGE_LESSON_TOOLS = new Set(['lesson-studio', 'lesson-pinta', 'lesson-molda'])
+
+/** A biblioteca "Minhas paletas" do Pinta: um item por perfil, com a geração da paleta no piso. */
+export function isMergePaletteRow(row: {
+  tool: unknown
+  item_id: unknown
+  kind?: unknown
+}): boolean {
+  return (
+    row.tool === 'pinta' &&
+    (row.item_id === PINTA_PALETTE_LIBRARY_ITEM_ID || row.kind === 'palette-library')
+  )
+}
+
+/**
+ * Os marcadores do gravador verificado (0220) que o comando precisa, como a importação da V4: o
+ * Estúdio (linha e cabeça), a paleta (a linha da biblioteca e o piso com a geração) e o grafo do
+ * Pinta (as linhas do Pinta que não são a paleta).
+ */
+export function mergeWriterMarkers(input: {
+  table: string
+  tool?: unknown
+  itemId?: unknown
+  kind?: unknown
+  paletteGeneration?: unknown
+}): { studio: boolean; palette: boolean; graph: boolean } {
+  const creation = input.table === 'learning_creations'
+  const palette =
+    (creation &&
+      isMergePaletteRow({ tool: input.tool, item_id: input.itemId, kind: input.kind })) ||
+    (input.table === 'learning_creation_inventory_floors' &&
+      input.paletteGeneration !== null &&
+      input.paletteGeneration !== undefined)
+  return {
+    studio: (creation && input.tool === 'studio') || input.table === 'learning_studio_sealed_heads',
+    palette,
+    graph: creation && input.tool === 'pinta' && !palette,
+  }
+}
+
+/** A unidade do Pinta em voo não entra viva em F: vira vencida, sem intenção nem páginas (a V4). */
+export function mergePintaUnitCopy(row: Record<string, unknown>): Record<string, unknown> {
+  return row.state === 'collecting' || row.state === 'reserved'
+    ? { ...row, state: 'expired', intent: null, pages: null }
+    : { ...row }
+}
 
 export interface MergeSubjectAddress {
   profileId: string

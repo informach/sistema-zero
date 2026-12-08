@@ -3,13 +3,17 @@ import { ProfileMergeItemKeySchema } from '@sistemazero/core/profile-merge'
 import { getTableConfig, type PgTable } from 'drizzle-orm/pg-core'
 import {
   creationItemKey,
+  isMergePaletteRow,
   lessonItemKey,
   MEMBERS_MERGE_FACT_TABLES,
   MEMBERS_MERGE_KEPT_TABLES,
+  MERGE_COPIED_TOOLS,
   mergeCopiedRowId,
   mergeCreationObjectKeys,
+  mergePintaUnitCopy,
   mergeTargetObjectKey,
   mergeTargetObjectKeyAtRevision,
+  mergeWriterMarkers,
   ownerColumns,
 } from '../../src/domain/profile-merge/members-merge-plan'
 import * as schema from '../../src/infrastructure/persistence/drizzle/schema'
@@ -147,5 +151,114 @@ describe('as chaves das criações', () => {
     expect(ProfileMergeItemKeySchema.safeParse(creationItemKey('lesson-pinta', S)).success).toBe(
       true,
     )
+  })
+})
+
+describe('o Pinta livre e o Estúdio selado (a régua da V4)', () => {
+  test('todas as ferramentas são copiadas', () => {
+    expect([...MERGE_COPIED_TOOLS].sort()).toEqual(
+      ['lesson-molda', 'lesson-pinta', 'lesson-studio', 'molda', 'pinta', 'studio'].sort(),
+    )
+  })
+
+  test('a chave selada do Estúdio e a da unidade do Pinta vão para F com o mesmo endereço', () => {
+    const nonce = '6f1c2d3e-4b5a-4c6d-8e7f-001122334455'
+    const op = '7a1b2c3d-4e5f-4a6b-8c7d-112233445566'
+    expect(
+      mergeTargetObjectKey(
+        `subject-creations/v1/learner_profile/creations/${S}/studio/item-9/seals/${nonce}/sealed/project.gz`,
+        from,
+        to,
+      ),
+    ).toBe(
+      `subject-creations/v1/learner_profile/creations/${F}/studio/item-9/seals/${nonce}/sealed/project.gz`,
+    )
+    expect(
+      mergeTargetObjectKey(
+        `subject-creations/v1/learner_profile/creations/${S}/pinta/desenho/units/${op}/3.sealed.gz`,
+        from,
+        to,
+      ),
+    ).toBe(
+      `subject-creations/v1/learner_profile/creations/${F}/pinta/desenho/units/${op}/3.sealed.gz`,
+    )
+  })
+
+  test('os objetos vivos do selado: o manifesto e as partes seladas', () => {
+    const nonce = '6f1c2d3e-4b5a-4c6d-8e7f-001122334455'
+    const prefix = 'subject-creations/v1/learner_profile/'
+    const keys = mergeCreationObjectKeys(
+      {
+        tool: 'studio',
+        item_id: 'item-9',
+        storage_ref: `${prefix}creations/${S}/studio/item-9/seals/${nonce}/sealed/project.gz`,
+        parts: [
+          {
+            protocol: 'studio-sealed-v1',
+            hash: 'b'.repeat(64),
+            bytes: 20,
+            nonce,
+            gzipSha256: 'c'.repeat(64),
+          },
+        ],
+      },
+      S,
+    )
+    expect(keys[1]).toBe(
+      `${prefix}creations/${S}/studio/item-9/seals/${nonce}/sealed/parts/${'b'.repeat(64)}.gz`,
+    )
+  })
+
+  test('os marcadores do gravador verificado, por tabela e ferramenta', () => {
+    expect(
+      mergeWriterMarkers({ table: 'learning_creations', tool: 'studio', itemId: 'x' }),
+    ).toEqual({
+      studio: true,
+      palette: false,
+      graph: false,
+    })
+    expect(mergeWriterMarkers({ table: 'learning_creations', tool: 'pinta', itemId: 'x' })).toEqual(
+      {
+        studio: false,
+        palette: false,
+        graph: true,
+      },
+    )
+    expect(
+      mergeWriterMarkers({
+        table: 'learning_creations',
+        tool: 'pinta',
+        itemId: 'sz-pinta-palettes',
+      }),
+    ).toEqual({ studio: false, palette: true, graph: false })
+    expect(mergeWriterMarkers({ table: 'learning_studio_sealed_heads' }).studio).toBe(true)
+    expect(
+      mergeWriterMarkers({ table: 'learning_creation_inventory_floors', paletteGeneration: S })
+        .palette,
+    ).toBe(true)
+    expect(
+      mergeWriterMarkers({ table: 'learning_creation_inventory_floors', paletteGeneration: null }),
+    ).toEqual({ studio: false, palette: false, graph: false })
+  })
+
+  test('a paleta é reconhecida pelo item ou pelo tipo', () => {
+    expect(isMergePaletteRow({ tool: 'pinta', item_id: 'sz-pinta-palettes' })).toBe(true)
+    expect(isMergePaletteRow({ tool: 'pinta', item_id: 'outro', kind: 'palette-library' })).toBe(
+      true,
+    )
+    expect(isMergePaletteRow({ tool: 'studio', item_id: 'sz-pinta-palettes' })).toBe(false)
+  })
+
+  test('a unidade em voo entra vencida, sem intenção nem páginas; a concluída fica igual', () => {
+    expect(
+      mergePintaUnitCopy({ op_id: 'a', state: 'reserved', intent: { x: 1 }, pages: [1] }),
+    ).toEqual({
+      op_id: 'a',
+      state: 'expired',
+      intent: null,
+      pages: null,
+    })
+    const done = { op_id: 'b', state: 'committed', intent: { x: 1 }, pages: [1] }
+    expect(mergePintaUnitCopy(done)).toEqual(done)
   })
 })

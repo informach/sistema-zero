@@ -201,5 +201,129 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       )
       expect(receipt.moved).toEqual({})
     }, 60_000)
+
+    test('o Pinta livre e o Estúdio selado de S vão para F com as chaves de F; a volta põe lápide', async () => {
+      await enterCanonicalCreationSource(database.connection)
+      const school = await schoolProfile()
+      const family = await familyProfile()
+      const pair = { sourceProfileId: school.profileId, targetProfileId: family.profileId }
+      const S = school.profileId
+      const F = family.profileId
+      const drawing = randomUUID(),
+        game = randomUUID(),
+        op = randomUUID(),
+        nonce = randomUUID(),
+        generation = randomUUID()
+      const unitKey = `subject-creations/v1/learner_profile/creations/${S}/pinta/${drawing}/units/${op}/1.sealed.gz`
+      const sealKey = `subject-creations/v1/learner_profile/creations/${S}/studio/${game}/seals/${nonce}/sealed/project.gz`
+      // O grafo do Pinta e o Estúdio selado de S, gravados com os marcadores do gravador verificado.
+      await sql().begin(async (tx) => {
+        await tx`select set_config('members.pinta_graph_writer','unit-v1',true),
+          set_config('members.studio_sealed_writer','studio-sealed-v1',true)`
+        await tx`insert into members.learning_creation_inventory_floors
+          (subject_kind, subject_id, creator_account_snapshot_id, audience, tool, required_version, graph_epoch, requires_causal_read)
+          values ('learner_profile', ${S}, null, 'kids', 'pinta', 1, 4, true)`
+        await tx`insert into members.learning_creations
+          (id, subject_kind, subject_id, creator_account_snapshot_id, audience, tool, item_id, name, kind, item_updated_at,
+           revision, last_reserved_revision, bytes, storage_ref, created_at, synced_at)
+          values (${randomUUID()}, 'learner_profile', ${S}, null, 'kids', 'pinta', ${drawing}, 'O farol', 'drawing', now(),
+           1, 1, 120, ${unitKey}, now(), now())`
+        await tx`insert into members.learning_pinta_causal_units
+          (subject_kind, subject_id, creator_account_snapshot_id, audience, op_id, intent_hash, state, expires_at)
+          values ('learner_profile', ${S}, null, 'kids', ${op}, ${'d'.repeat(64)}, 'reserved', now() + interval '1 hour')`
+        await tx`insert into members.learning_pinta_causal_objects
+          (id, subject_kind, subject_id, creator_account_snapshot_id, audience, item_id, object_key, requires_fence, not_before)
+          values (${randomUUID()}, 'learner_profile', ${S}, null, 'kids', ${drawing}, ${unitKey}, false, now())`
+        await tx`insert into members.learning_studio_sealed_heads
+          (subject_kind, subject_id, creator_account_snapshot_id, audience, item_id, generation)
+          values ('learner_profile', ${S}, null, 'kids', ${game}, ${generation})`
+        await tx`insert into members.learning_creations
+          (id, subject_kind, subject_id, creator_account_snapshot_id, audience, tool, item_id, name, kind, item_updated_at,
+           revision, last_reserved_revision, bytes, storage_ref, created_at, synced_at)
+          values (${randomUUID()}, 'learner_profile', ${S}, null, 'kids', 'studio', ${game}, 'A corrida', 'game', now(),
+           1, 1, 200, ${sealKey}, now(), now())`
+        await tx`insert into members.learning_studio_sealed_objects
+          (id, subject_kind, subject_id, creator_account_snapshot_id, audience, item_id, object_key, part_nonce, not_before)
+          values (${randomUUID()}, 'learner_profile', ${S}, null, 'kids', ${game}, ${sealKey}, ${nonce}, now())`
+      })
+      const runId = randomUUID()
+      const preview = await repository().preview(runId, pair, family.target)
+      // Nada disso fica mais "guardado no perfil da escola".
+      expect(preview.moves.learning_creations).toBe(2)
+      expect(preview.kept.learning_creations_pinta === undefined).toBe(true)
+      const plan = await repository().objectPlan(pair, family.target, {})
+      const toF = (key: string) => key.replace(`/creations/${S}/`, `/creations/${F}/`)
+      expect(plan.map((object) => object.targetKey).sort()).toEqual(
+        [toF(unitKey), toF(sealKey)].sort(),
+      )
+      const receipt = await repository().apply(
+        {
+          purpose: 'profile_merge_peer_v1',
+          action: 'apply',
+          peer: 'members',
+          runId,
+          pair,
+          consentHash: 'c'.repeat(64),
+          inventoryHash: preview.inventoryHash,
+          choices: {},
+        },
+        family.target,
+        new Set(plan.map((object) => object.targetKey)),
+        () => {},
+      )
+      expect(receipt.moved.learning_creations).toBe(2)
+      const copied = await sql()<
+        { tool: string; storage_ref: string; provenance: string; run: string }[]
+      >`select tool::text as tool, storage_ref, provenance, profile_merge_run_id::text as run
+        from members.learning_creations where subject_id = ${F} order by tool`
+      expect(copied.map((row) => [row.tool, row.provenance, row.run])).toEqual([
+        ['pinta', 'profile_merge', runId],
+        ['studio', 'profile_merge', runId],
+      ])
+      expect(copied.every((row) => row.storage_ref.includes(`/creations/${F}/`))).toBe(true)
+      const [head] = await sql()<{ generation: string }[]>`select generation::text as generation
+        from members.learning_studio_sealed_heads where subject_id = ${F} and item_id = ${game}`
+      expect(head?.generation).toBe(generation)
+      const [unit] = await sql()<
+        { state: string }[]
+      >`select state from members.learning_pinta_causal_units
+        where subject_id = ${F} and op_id = ${op}`
+      expect(unit?.state).toBe('expired')
+      // F não tinha o Pinta: o piso de S vai inteiro (a época e a leitura causal).
+      const [floor] = await sql()<
+        { epoch: string; causal: boolean }[]
+      >`select graph_epoch::text as epoch,
+        requires_causal_read as causal from members.learning_creation_inventory_floors where subject_id = ${F} and tool = 'pinta'`
+      expect(floor?.epoch).toBe('4')
+      expect(floor?.causal).toBe(true)
+      const queued = await sql()<
+        { object_key: string }[]
+      >`select object_key from members.learning_pinta_causal_objects
+        where subject_id = ${F} union all select object_key from members.learning_studio_sealed_objects where subject_id = ${F}`
+      expect(queued.length).toBe(2)
+      expect(queued.every((row) => row.object_key.includes(`/creations/${F}/`))).toBe(true)
+
+      await repository().revert(
+        {
+          purpose: 'profile_merge_peer_v1',
+          action: 'revert',
+          peer: 'members',
+          runId,
+          pair,
+          consentHash: 'c'.repeat(64),
+        },
+        family.target,
+        () => {},
+      )
+      const [tombs] = await sql()<
+        { n: number }[]
+      >`select count(*)::int as n from members.learning_creations
+        where subject_id = ${F} and deleted_at is not null`
+      expect(tombs?.n).toBe(2)
+      // A volta muda o grafo de F de novo: uma época nova.
+      const [after] = await sql()<{ epoch: string }[]>`select graph_epoch::text as epoch
+        from members.learning_creation_inventory_floors where subject_id = ${F} and tool = 'pinta'`
+      expect(after?.epoch).toBe('5')
+    }, 120_000)
   },
 )
