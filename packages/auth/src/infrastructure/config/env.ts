@@ -137,6 +137,15 @@ const EnvSchema = z
       .string()
       .min(16, 'HELPDESK_INTERNAL_TOKEN deve ter ao menos 16 caracteres')
       .optional(),
+    // Lote M do Sistema Zero Escola: a junção do perfil da escola no da família. Desligada por
+    // padrão; ligada, o Auth exige os três pares (Members, Hub e o serviço das escolas) e não sobe
+    // sem eles. O par do serviço das escolas é S2S direto (o INTERNAL_API_TOKEN dele).
+    PROFILE_MERGE_ENABLED: optionalBool(false),
+    INSTITUTIONS_BASE_URL: z.string().url().optional(),
+    INSTITUTIONS_INTERNAL_TOKEN: z
+      .string()
+      .min(16, 'INSTITUTIONS_INTERNAL_TOKEN deve ter ao menos 16 caracteres')
+      .optional(),
     // Par do jogo (arquipelago-api) da exclusão da criança: o INTERNAL_API_TOKEN do jogo.
     ARQUIPELAGO_BASE_URL: z.string().url().optional(),
     ARQUIPELAGO_INTERNAL_TOKEN: z
@@ -224,6 +233,22 @@ const EnvSchema = z
   )
   // Produção exige o token interno do members: sem ele a rota S2S de allowance
   // responde 401 e NENHUM perfil pode ser criado (o create falha fechado).
+  .refine(
+    (e) =>
+      !e.PROFILE_MERGE_ENABLED ||
+      Boolean(
+        e.MEMBERS_INTERNAL_TOKEN &&
+          e.HUB_BASE_URL &&
+          e.HUB_INTERNAL_TOKEN &&
+          e.INSTITUTIONS_BASE_URL &&
+          e.INSTITUTIONS_INTERNAL_TOKEN,
+      ),
+    {
+      message:
+        'PROFILE_MERGE_ENABLED exige a URL e o token dos três pares (members, hub e institutions)',
+      path: ['PROFILE_MERGE_ENABLED'],
+    },
+  )
   .refine(
     (e) =>
       !e.ADULT_REMOVAL_V2_ENABLED ||

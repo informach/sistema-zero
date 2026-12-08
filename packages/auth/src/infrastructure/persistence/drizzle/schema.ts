@@ -40,6 +40,11 @@ import {
   SCHOOL_TICKET_REDEMPTION_MODES,
   SCHOOL_TICKET_VALID_DAYS,
 } from '@sistemazero/core/institutions'
+import {
+  PROFILE_MERGE_ORIGINS,
+  PROFILE_MERGE_REASONS,
+  PROFILE_MERGE_STATES,
+} from '@sistemazero/core/profile-merge'
 import type {
   DesktopSessionClaim,
   KidsSessionClaim,
@@ -2659,6 +2664,95 @@ export const institutionSchoolSessions = auth.table(
   ],
 )
 
+/**
+ * Lote M do Sistema Zero Escola: a junção do perfil da escola (S) no perfil da família (F). O Auth
+ * coordena: a prévia de cada par, o consentimento do responsável (quem, quando, o hash da prévia e
+ * a escolha de cada item), os passos na ordem de `PROFILE_MERGE_STEPS` com o recibo e o "antes" de
+ * cada um, e a volta. Uma junção viva por perfil (os dois índices únicos parciais). Nada aqui é
+ * apagado: a junção é o registro.
+ */
+export const profileMergeRuns = auth.table(
+  'profile_merge_runs',
+  {
+    id: uuid('id').primaryKey(),
+    origin: text('origin', { enum: PROFILE_MERGE_ORIGINS }).notNull(),
+    sourceProfileId: uuid('source_profile_id')
+      .notNull()
+      .references(() => profiles.id, { onDelete: 'restrict' }),
+    targetProfileId: uuid('target_profile_id')
+      .notNull()
+      .references(() => profiles.id, { onDelete: 'restrict' }),
+    /** A matrícula do vínculo (`institution_learner_profiles`) que liga S à escola. */
+    institutionId: uuid('institution_id').notNull(),
+    registrationId: uuid('registration_id').notNull(),
+    /** Só na origem do bilhete: o bilhete aberto que o responsável conferiu. */
+    ticketId: uuid('ticket_id').references(() => institutionAccessTickets.id, {
+      onDelete: 'restrict',
+    }),
+    startedBy: uuid('started_by').notNull(),
+    startedSessionId: uuid('started_session_id').notNull(),
+    state: text('state', { enum: PROFILE_MERGE_STATES }).notNull(),
+    reason: text('reason', { enum: PROFILE_MERGE_REASONS }),
+    /** As prévias dos pares (`ProfileMergePeerPreview[]`), o hash e o prazo. */
+    preview: jsonb('preview').$type<unknown[]>(),
+    previewHash: text('preview_hash'),
+    previewExpiresAt: timestamp('preview_expires_at', { withTimezone: true }),
+    consentRecord: jsonb('consent_record').$type<Record<string, unknown>>(),
+    consentHash: text('consent_hash'),
+    consentedAt: timestamp('consented_at', { withTimezone: true }),
+    /**
+     * Por passo: `{ state: 'done' | 'reverted', at, receipt?, before? }`. O `before` dos passos do
+     * Auth é o que a volta restaura (o estado de S, o vínculo, o crachá e o bilhete).
+     */
+    steps: jsonb('steps')
+      .$type<Record<string, Record<string, unknown>>>()
+      .notNull()
+      .default(sql`'{}'::jsonb`),
+    attempts: integer('attempts').notNull().default(0),
+    nextAttemptAt: timestamp('next_attempt_at', { withTimezone: true }),
+    leaseUntil: timestamp('lease_until', { withTimezone: true }),
+    lastError: text('last_error'),
+    /** A equipe que pediu a volta de uma junção pronta (só o superadmin). */
+    revertRequestedBy: uuid('revert_requested_by'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+    finishedAt: timestamp('finished_at', { withTimezone: true }),
+  },
+  (t) => [
+    uniqueIndex('profile_merge_runs_source_live_uq')
+      .on(t.sourceProfileId)
+      .where(sql`${t.state} in ('previewing','preview','consented','running','reverting')`),
+    uniqueIndex('profile_merge_runs_target_live_uq')
+      .on(t.targetProfileId)
+      .where(sql`${t.state} in ('previewing','preview','consented','running','reverting')`),
+    index('profile_merge_runs_due_idx')
+      .on(t.nextAttemptAt, t.id)
+      .where(sql`${t.state} in ('running','reverting')`),
+    index('profile_merge_runs_learner_idx').on(t.institutionId, t.registrationId),
+    check(
+      'profile_merge_runs_state_ck',
+      sql`${t.state} in ('previewing','preview','unavailable','expired','consented','running','done','reverting','reverted','failed')`,
+    ),
+    check(
+      'profile_merge_runs_origin_ck',
+      sql`${t.origin} in ('school_ticket','linked_archived','taken_provisional') and (${t.origin} = 'school_ticket') = (${t.ticketId} is not null)`,
+    ),
+    check('profile_merge_runs_pair_ck', sql`${t.sourceProfileId} <> ${t.targetProfileId}`),
+    check(
+      'profile_merge_runs_hashes_ck',
+      sql`(${t.previewHash} is null or ${t.previewHash} ~ '^[0-9a-f]{64}$') and (${t.consentHash} is null or ${t.consentHash} ~ '^[0-9a-f]{64}$') and (${t.consentHash} is null) = (${t.consentedAt} is null) and (${t.consentHash} is null) = (${t.consentRecord} is null) and (${t.consentHash} is null or ${t.previewHash} is not null) and ${t.attempts} >= 0`,
+    ),
+    check(
+      'profile_merge_runs_consent_ck',
+      sql`${t.state} in ('previewing','preview','unavailable','expired') or ${t.consentHash} is not null`,
+    ),
+    check(
+      'profile_merge_runs_finished_ck',
+      sql`(${t.state} in ('unavailable','expired','done','reverted','failed')) = (${t.finishedAt} is not null) and ${t.updatedAt} >= ${t.createdAt}`,
+    ),
+  ],
+)
+
 export const schema = {
   closedProfileRequests,
   profileAdmissionAttempts,
@@ -2720,4 +2814,5 @@ export const schema = {
   institutionDeviceCodes,
   institutionBadges,
   institutionSchoolSessions,
+  profileMergeRuns,
 }
