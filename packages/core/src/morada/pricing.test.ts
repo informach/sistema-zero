@@ -21,9 +21,10 @@ describe('preço das peças Morada (a régua do avatar)', () => {
       expect(moradaPrice(p.id), p.id).toEqual({ tier: 'free', price: 0 })
   })
 
-  test('os oito troféus e a estante de troféus são por conquista, nunca à venda', () => {
+  // Os oito troféus antigos e os dois das trilhas por faixa (G2).
+  test('os dez troféus e a estante de troféus são por conquista, nunca à venda', () => {
     const trofeus = pieces.filter((p) => p.tags.includes('trophy'))
-    expect(trofeus).toHaveLength(8)
+    expect(trofeus).toHaveLength(10)
     expect(MORADA_CATALOG.pieces[MORADA_TROPHY_SHELF]?.slots.length).toBeGreaterThan(0)
     for (const id of [...trofeus.map((p) => p.id), MORADA_TROPHY_SHELF]) {
       expect(isMoradaTrophyTier(id), id).toBe(true)

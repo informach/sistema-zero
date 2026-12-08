@@ -63,7 +63,8 @@ describe('configurações das faixas', () => {
       minAge: 7,
       maxAge: 8,
       color: '#0b6b74',
-      phrase: 'Seguir, mudar e explicar pequenas sequências, com apoio de imagem e fala.',
+      phrase:
+        'Ajudar a criança a seguir, alterar e explicar pequenas sequências, mantendo apoio visual e oral.',
       suggestedGrades: ['ef2', 'ef3'],
       guideCourseId: null,
     })

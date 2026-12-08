@@ -24,7 +24,11 @@ test.skipIf(!url)(
       await conn.sql`create table if not exists members.xp_events(user_id uuid not null)`
       // Trilhas por faixa (G2): as missões das trilhas leem a faixa do retrato e as trilhas
       // publicadas (aqui nenhuma: o caso é o das missões de conteúdo).
-      await conn.sql`create table if not exists members.learner_band_snapshots(profile_id uuid primary key, band text)`
+      // O banco é compartilhado com outras baterias (o ranking cria a mesma tabela com mais colunas):
+      // a mesma forma nos dois lugares, e cada um acrescenta o que usa.
+      await conn.sql`create table if not exists members.learner_band_snapshots(
+        profile_id uuid primary key, band text, source text not null default 'age',
+        computed_on date not null default current_date, updated_at timestamptz not null default now())`
       await conn.sql`create table if not exists members.editorial_tracks(id uuid primary key)`
       for (const column of [
         "name text not null default ''",
