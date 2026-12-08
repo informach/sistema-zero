@@ -152,7 +152,7 @@ export const cenaStageShellSource = `
   }
 
   function build() {
-    P = { actors: {}, order: [], drag: null, parado: false, celebrate: 0, pausedAt: null };
+    P = { actors: {}, order: [], drag: null, parado: false, celebrate: 0, pausedAt: null, drawReset: null };
     document.body.style.cssText = 'margin:0;background:#121a30;font-family:' + FONT + ';height:100vh;overflow:hidden';
     var root = el('div', 'display:flex;flex-direction:column;height:100vh;background:#121a30', document.body);
     root.setAttribute('data-sz-cena-viva', VIEW.kind);
@@ -182,7 +182,20 @@ export const cenaStageShellSource = `
     window.addEventListener('pointermove', onPointerMove);
     window.addEventListener('pointerup', onPointerUp);
     window.addEventListener('pointercancel', onPointerUp);
-    P.stopLoop = G.gameLoop(function () { if (P) viewDraw(now()); }, '__sz-cena-viva-palco');
+    P.stopLoop = G.gameLoop(function () {
+      if (!P || P.drawReset !== null) return;
+      // O motor pode recuperar vários passos em um único quadro do navegador. A vista
+      // interpola pelo relógio e só precisa pintar uma vez; o desenho permanece no
+      // callback protegido do motor. Esta liberação é agendada antes do próximo tick.
+      P.drawReset = requestAnimationFrame(function () { if (P) P.drawReset = null; });
+      viewDraw(now());
+    }, '__sz-cena-viva-palco');
+  }
+
+  function cancelDrawReset() {
+    if (!P || P.drawReset === null) return;
+    cancelAnimationFrame(P.drawReset);
+    P.drawReset = null;
   }
 
   /**
@@ -434,6 +447,7 @@ export const cenaStageShellSource = `
     stop: function () { stopSounds(); return 0; },
     pause: function () {
       if (P && P.pausedAt === null) P.pausedAt = clock();
+      cancelDrawReset();
       // A pausa de quem hospeda congela também o laço de quadros e o som do Jogo 2D.
       if (typeof G.pauseGame === 'function') G.pauseGame();
       Object.keys(recordings).forEach(function (name) { try { recordings[name].audio.pause(); } catch (e) { /* sem áudio */ } });
@@ -450,6 +464,7 @@ export const cenaStageShellSource = `
     },
     dispose: function () {
       if (!P) return 0;
+      cancelDrawReset();
       if (typeof P.stopLoop === 'function') P.stopLoop();
       viewDispose();
       return 0;

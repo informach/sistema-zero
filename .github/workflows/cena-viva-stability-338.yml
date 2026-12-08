@@ -1,0 +1,139 @@
+name: PR 338 — apresentação e robustez da Cena Viva
+
+# Qualificação dirigida das falhas reproduzidas; o CI canônico continua obrigatório.
+on:
+  push:
+    branches: [qa/cena-viva-render-338]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cena-viva-render-338
+  cancel-in-progress: true
+
+jobs:
+  generated-and-contracts:
+    name: Fontes oficiais, regressões e orçamento
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+      - name: Gerar inventário sem retirar motores anteriores
+        run: bun --no-env-file run --cwd packages/studio gen:pro-engine-copies
+      - name: Gerar perfil pelo CLI oficial
+        run: bun --no-env-file run --cwd packages/studio-runtime gen:validation-profile
+      - name: Conferir derivados e limitar a alteração gerada
+        run: |
+          bun --no-env-file run --cwd packages/studio check:pro-engine-copies
+          bun --no-env-file run --cwd packages/studio-runtime check:validation-profile
+          git diff --exit-code -- . ':!packages/core/src/studio/pro-engine-copies.generated.ts' ':!packages/studio-runtime/runtime/validation-profile.json'
+          git diff --stat
+      - name: Preservar artefatos gerados para o commit e os navegadores
+        run: |
+          mkdir -p .cache/pr338-generated/packages/core/src/studio .cache/pr338-generated/packages/studio-runtime/runtime
+          cp packages/core/src/studio/pro-engine-copies.generated.ts .cache/pr338-generated/packages/core/src/studio/
+          cp packages/studio-runtime/runtime/validation-profile.json .cache/pr338-generated/packages/studio-runtime/runtime/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pr338-generated-sources
+          path: .cache/pr338-generated/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+      - name: Falhas de áudio e de construção da mesa, pausa e retomada
+        working-directory: packages/studio
+        run: bun --no-env-file test src/official-extensions/cena-viva src/official-extensions/game-2d/__tests__/engine.test.ts src/official-extensions/game-2d/__tests__/runtime.test.ts src/official-extensions/game-2d/__tests__/runtimeArchitecture.test.ts src/official-extensions/game-2d/__tests__/runtimeTypecheck.test.ts
+      - name: Manter o orçamento de carregamento
+        working-directory: packages/studio
+        env:
+          STUDIO_BUNDLE_BENCH_OUTPUT: ${{ github.workspace }}/.cache/pr338-bundle.json
+        run: bun --no-env-file test src/projects/__tests__/initialBundleBudget.test.ts
+      - name: Registrar medidas finais
+        if: always()
+        run: |
+          node --input-type=module <<'JS'
+          import { existsSync, readFileSync } from 'node:fs'
+          const path = '.cache/pr338-bundle.json'
+          if (!existsSync(path)) process.exit(0)
+          const { initial, route, modes } = JSON.parse(readFileSync(path, 'utf8'))
+          for (const [name, value] of [['initial', initial], ['route', route], ...modes.map((mode) => [mode.modeName, mode])]) {
+            console.log(JSON.stringify({ name, files: value.files.length, raw: value.raw, gzip: value.gzip }))
+          }
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pr338-final-bundle
+          path: .cache/pr338-bundle.json
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 7
+
+  browsers:
+    name: Inicialização repetida — ${{ matrix.browser }}
+    needs: generated-and-contracts
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - browser: chromium
+            os: ubuntu-24.04
+          - browser: firefox
+            os: ubuntu-24.04
+          - browser: webkit
+            os: macos-latest
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
+      - uses: actions/download-artifact@v4
+        with:
+          name: pr338-generated-sources
+          path: .
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Preparar fontes Ubuntu assinadas
+        if: runner.os == 'Linux'
+        run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - run: bun install --frozen-lockfile
+      - name: Instalar navegador
+        working-directory: packages/studio
+        run: bunx playwright install --with-deps ${{ matrix.browser }}
+      - name: GL por software e tela virtual para Firefox
+        if: matrix.browser == 'firefox'
+        run: sudo apt-get install -y --no-install-recommends libgl1 libegl1 libegl-mesa0 libglx-mesa0 libgl1-mesa-dri libgbm1 xvfb
+      - name: Repetir os palcos e a galeria que acusou desenho atrasado
+        if: matrix.browser == 'chromium'
+        working-directory: packages/studio
+        run: bunx playwright test e2e/cena-viva-expansion.spec.ts e2e/examples-gallery.spec.ts --project=chromium --grep="Cena Viva|cena-viva:Chame o amigo: cria" --repeat-each=10
+      - name: Repetir importação, edição, reabertura e exportação dez vezes
+        if: matrix.browser == 'webkit'
+        working-directory: packages/studio
+        run: bunx playwright test e2e/cena-viva-expansion.spec.ts --project=webkit --repeat-each=10
+      - name: Repetir a mesma prova no Firefox com WebGL real
+        if: matrix.browser == 'firefox'
+        working-directory: packages/studio
+        run: xvfb-run -a -s "-screen 0 1440x1000x24" bunx playwright test e2e/cena-viva-expansion.spec.ts --project=firefox --headed --repeat-each=10
+      - name: Guardar diagnóstico das primeiras tentativas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cena-viva-stability-${{ matrix.browser }}
+          path: packages/studio/.cache/playwright-results
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 7
