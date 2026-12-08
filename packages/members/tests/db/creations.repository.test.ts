@@ -164,12 +164,12 @@ describe.skipIf(!testDatabaseUrl)('índice das criações (Postgres real)', () =
     await conn.sql.unsafe('drop table if exists members.creation_source_controls cascade')
     await conn.sql.unsafe(`create table members.creation_source_controls (
       id text primary key not null,
-      mode text default legacy not null,
+      mode text default 'legacy' not null,
       version integer default 0 not null,
       operation_id uuid
     )`)
     await conn.sql.unsafe(
-      'insert into members.creation_source_controls (id, mode, version, operation_id) values (creations, legacy, 0, null)',
+      "insert into members.creation_source_controls (id, mode, version, operation_id) values ('creations', 'legacy', 0, null)",
     )
     repo = new DrizzleCreationsRepository(conn.db)
   })
