@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import type { GatewayModule } from '../server/gateway'
-import type { AuthTokens, SessionModule } from '../server/session'
+import type { AuthSessionAccessToken, SessionModule } from '../server/session'
 
 const NO_STORE = { 'cache-control': 'private, no-store' }
 
@@ -18,12 +18,18 @@ const StepUpBody = z.union([
     .strict(),
 ])
 
-function isTokens(value: unknown): value is AuthTokens {
+/**
+ * O Auth devolve só o access novo da MESMA família (`AuthSessionAccessToken`): o refresh não é
+ * consumido nem trocado. Exigir um `refreshToken` aqui fazia toda confirmação bem-sucedida virar
+ * 503 (08/12/2026).
+ */
+function isAccessToken(value: unknown): value is AuthSessionAccessToken {
   if (!value || typeof value !== 'object') return false
   const tokens = value as Record<string, unknown>
   return (
     typeof tokens.accessToken === 'string' &&
-    typeof tokens.refreshToken === 'string' &&
+    tokens.tokenType === 'Bearer' &&
+    typeof tokens.expiresIn === 'number' &&
     typeof tokens.refreshExpiresIn === 'number'
   )
 }
@@ -36,11 +42,11 @@ function json(body: unknown, status: number) {
  * Confirmar a identidade na sessão regular do Família (proposta Família 1.6). As ações sensíveis da
  * área dos pais (remover perfil, consentir, gerar código de aparelho...) recebem do Auth
  * `PARENT_REAUTH_REQUIRED` quando o login não é recente; esta rota renova o `auth_time` da MESMA
- * família de sessão (`POST /auth/session/step-up`) e grava os tokens novos. Só a própria conta
+ * família de sessão (`POST /auth/session/step-up`) e regrava só o access. Só a própria conta
  * adulta: perfil, Kids e sessão de suporte são recusados aqui e de novo no Auth.
  */
 export function createSessionStepUpRoutes(deps: {
-  session: Pick<SessionModule, 'getSession' | 'setSessionCookies'>
+  session: Pick<SessionModule, 'getSession' | 'setAccessCookie'>
   gateway: Pick<GatewayModule, 'gatewayFetch'>
 }) {
   async function guard(): Promise<NextResponse | null> {
@@ -93,8 +99,9 @@ export function createSessionStepUpRoutes(deps: {
       }
       if (res.status !== 200 && res.status !== 201) return upstreamFailure(res.status, res.body)
       const tokens = (res.body as { tokens?: unknown } | null)?.tokens
-      if (!isTokens(tokens)) return json({ error: { code: 'SERVICE_UNAVAILABLE' } }, 503)
-      await deps.session.setSessionCookies(tokens)
+      if (!isAccessToken(tokens)) return json({ error: { code: 'SERVICE_UNAVAILABLE' } }, 503)
+      // Regrava só o access: o refresh vigente continua sendo a credencial da família.
+      await deps.session.setAccessCookie(tokens)
       return json({ ok: true }, 200)
     },
   }
