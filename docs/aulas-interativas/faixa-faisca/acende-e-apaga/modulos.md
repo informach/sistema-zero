@@ -19,5 +19,5 @@
 
 - Trilha Criação de Jogos · Faísca, item 6 (proposta Cena Viva de 06/12/2026). Referência: EI03CO06, EI03CO07. Como observar (do guia): Escolhe a ação certa para cada estado.
 - Faixa e marcações (painel do curso no Admin, ou `bun scripts/cursos/trilha-por-faixa.ts marcar --ator <seu id>`): faixa Faísca, área Criação de Jogos, BNCC EI03CO06, EI03CO07, competências: Rever uma decisão.
-- Extensão inicial: Cena Viva, palco 2D. A aula usa o editor no jeito da faixa Faísca (a plataforma liga, C7b).
+- Extensão inicial: Cena Viva, palco 2D. A aula usa o editor no jeito da faixa Faísca, que a plataforma liga para a faixa (C7b, na staging desde 08/12/2026).
 - Gerado por `docs/aulas-interativas-tecnico/qa/gerar-faixa-faisca-cena-viva.ts`; não editar os arquivos gerados à mão.

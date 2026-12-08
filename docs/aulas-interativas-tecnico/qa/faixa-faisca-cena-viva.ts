@@ -802,7 +802,7 @@ export function modulosDoCurso(curso: CursoCenaViva): string {
 
 - Trilha Criação de Jogos · Faísca, item ${curso.item} (proposta Cena Viva de 06/12/2026). Referência: ${curso.referencia}. Como observar (do guia): ${curso.comoObservar}.
 - Faixa e marcações (painel do curso no Admin, ou \`bun scripts/cursos/trilha-por-faixa.ts marcar --ator <seu id>\`): faixa Faísca, área Criação de Jogos, BNCC ${curso.bncc.join(', ')}, competências: ${competenciasDoCurso(curso)}.
-- Extensão inicial: Cena Viva, palco ${curso.palco.toUpperCase()}. A aula usa o editor no jeito da faixa Faísca (a plataforma liga, C7b).
+- Extensão inicial: Cena Viva, palco ${curso.palco.toUpperCase()}. A aula usa o editor no jeito da faixa Faísca, que a plataforma liga para a faixa (C7b, na staging desde 08/12/2026).
 - Gerado por \`docs/aulas-interativas-tecnico/qa/gerar-faixa-faisca-cena-viva.ts\`; não editar os arquivos gerados à mão.
 `
 }
@@ -810,7 +810,8 @@ export function modulosDoCurso(curso: CursoCenaViva): string {
 export function readmeDoCurso(curso: CursoCenaViva, paleta: string[]): string {
   return `# ${curso.titulo}
 
-Trilha **Criação de Jogos · Faísca**, item ${curso.item} (proposta Cena Viva de 06/12/2026).
+Trilha **Criação de Jogos · Faísca**, item ${curso.item} (proposta Cena Viva de 06/12/2026). O item 1 é o
+curso do Pinta "Meu primeiro desenho no Pinta", que já existe e entra na trilha à mão, antes dos 7.
 
 | | |
 | --- | --- |
@@ -830,6 +831,8 @@ Trilha **Criação de Jogos · Faísca**, item ${curso.item} (proposta Cena Viva
   com partes", no modo "Atualizar pelo manifesto".
 - \`blocos.json\`: os blocos que o curso libera (${paleta.join(', ')}).
 - \`${curso.slug}-inicio.szproject.json\` e \`${curso.slug}.szproject.json\`: o projeto inicial e o pronto.
+- Na plataforma (C7b, na staging desde 08/12/2026): a Cena Viva liberada na faixa, o editor no jeito
+  da Faísca e a nova criação com a escolha do palco.
 
 ## O que falta antes de publicar
 
@@ -837,7 +840,6 @@ Trilha **Criação de Jogos · Faísca**, item ${curso.item} (proposta Cena Viva
 - O Passo a passo do projeto em PDF, no padrão visual da plataforma (figuras, sem texto para ler).
 - Decisão da equipe sobre a experiência antes do conceito novo e sobre um quiz que não dependa de
   leitura (as Diretrizes pedem os dois; a faixa Faísca ainda não lê).
-- A ligação com a plataforma (C7b): a Cena Viva liberada na faixa e o editor no jeito da Faísca.
 - As marcações do curso e o lugar na trilha, em cada ambiente: \`bun scripts/cursos/trilha-por-faixa.ts\`
   com \`--trilha docs/aulas-interativas/faixa-faisca/trilha.json\` (passos \`marcar\` e \`trilha\`; ver
   \`docs/operations/cursos-passo-a-passo.md\`, "Trilha por faixa").

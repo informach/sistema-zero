@@ -1,6 +1,7 @@
 # Meu jogo na mesa 3D
 
-Trilha **Criação de Jogos · Faísca**, item 8 (proposta Cena Viva de 06/12/2026).
+Trilha **Criação de Jogos · Faísca**, item 8 (proposta Cena Viva de 06/12/2026). O item 1 é o
+curso do Pinta "Meu primeiro desenho no Pinta", que já existe e entra na trilha à mão, antes dos 7.
 
 | | |
 | --- | --- |
@@ -20,6 +21,8 @@ Trilha **Criação de Jogos · Faísca**, item 8 (proposta Cena Viva de 06/12/20
   com partes", no modo "Atualizar pelo manifesto".
 - `blocos.json`: os blocos que o curso libera (sz_cv_andar, sz_cv_cara, sz_cv_estrela, sz_cv_fim, sz_frame_cv_comecar, sz_frame_cv_encostar, sz_frame_cv_juntar).
 - `meu-jogo-na-mesa-3d-inicio.szproject.json` e `meu-jogo-na-mesa-3d.szproject.json`: o projeto inicial e o pronto.
+- Na plataforma (C7b, na staging desde 08/12/2026): a Cena Viva liberada na faixa, o editor no jeito
+  da Faísca e a nova criação com a escolha do palco.
 
 ## O que falta antes de publicar
 
@@ -27,7 +30,6 @@ Trilha **Criação de Jogos · Faísca**, item 8 (proposta Cena Viva de 06/12/20
 - O Passo a passo do projeto em PDF, no padrão visual da plataforma (figuras, sem texto para ler).
 - Decisão da equipe sobre a experiência antes do conceito novo e sobre um quiz que não dependa de
   leitura (as Diretrizes pedem os dois; a faixa Faísca ainda não lê).
-- A ligação com a plataforma (C7b): a Cena Viva liberada na faixa e o editor no jeito da Faísca.
 - As marcações do curso e o lugar na trilha, em cada ambiente: `bun scripts/cursos/trilha-por-faixa.ts`
   com `--trilha docs/aulas-interativas/faixa-faisca/trilha.json` (passos `marcar` e `trilha`; ver
   `docs/operations/cursos-passo-a-passo.md`, "Trilha por faixa").
