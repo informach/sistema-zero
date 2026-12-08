@@ -6,9 +6,9 @@ export async function hasCompositedCanvasPixels(page: Page, canvas: Locator): Pr
   // programa que desenhe somente preto ou somente branco, sem aceitar o fundo como desenho.
   for (const background of [0, 255]) {
     const png = await canvas.screenshot({
-      // Fundo CSS, borda e sombra não provam que o programa desenhou. O estilo temporário
-      // alcança os ancestrais e iframes, usando o mesmo fundo conhecido em cada documento.
-      style: `* { background: transparent !important; background-image: none !important; box-shadow: none !important; } html { background: rgb(${background}, ${background}, ${background}) !important; } canvas { border: none !important; outline: none !important; }`,
+      // Fundo CSS, borda, sombra e barras de rolagem sobrepostas não são desenho do canvas.
+      // O estilo temporário alcança ancestrais e iframes sem desativar sua rolagem.
+      style: `* { background: transparent !important; background-image: none !important; box-shadow: none !important; scrollbar-width: none !important; } *::-webkit-scrollbar { display: none !important; } html { background: rgb(${background}, ${background}, ${background}) !important; } canvas { border: none !important; outline: none !important; }`,
     })
     const drawn = await page.evaluate(
       async ({ src, background }) => {

@@ -10,9 +10,10 @@ test('reconhece o quadro WebGL composto depois de o back buffer ser descartado @
   const frame = page.locator('iframe')
   await frame.evaluate((element) => {
     ;(element as HTMLIFrameElement).srcdoc =
-      '<body style="margin:0;background:green"><canvas width="320" height="200" style="background:orange"></canvas>'
+      '<body style="margin:0;background:green"><canvas data-case="drawn" width="320" height="200" style="background:orange"></canvas>'
   })
   const canvas = page.frameLocator('iframe').locator('canvas')
+  await expect(canvas).toHaveAttribute('data-case', 'drawn')
   await canvas.evaluate((element) => {
     const gl = (element as HTMLCanvasElement).getContext('webgl', { preserveDrawingBuffer: false })
     if (!gl) throw new Error('WebGL indisponível')
@@ -36,8 +37,9 @@ test('reconhece o quadro WebGL composto depois de o back buffer ser descartado @
   // O canvas vazio, mesmo com fundos coloridos e sombra, precisa continuar sendo rejeitado.
   await frame.evaluate((element) => {
     ;(element as HTMLIFrameElement).srcdoc =
-      '<body style="margin:0;background:green"><div style="background:purple"><canvas width="320" height="200" style="background:orange;border:2px solid red;box-shadow:0 0 10px blue"></canvas></div>'
+      '<body style="margin:0;background:green"><div style="background:purple"><canvas data-case="empty" width="320" height="200" style="background:orange;border:2px solid red;box-shadow:0 0 10px blue"></canvas></div>'
   })
+  await expect(canvas).toHaveAttribute('data-case', 'empty')
   await canvas.evaluate((element) => {
     if (!(element as HTMLCanvasElement).getContext('webgl')) throw new Error('WebGL indisponível')
   })
