@@ -55,6 +55,8 @@ interface Plan {
   ): { action: string; entityId: number | null; values: number[] } | null
   /** Rajada de ações num tick só, além do teto da fila: as duas salas aceitam e recusam igual. */
   burst?: { tick: number; slot: PlayerSlot; count: number; action: string }
+  /** Ação mandada no meio da pausa (espera o próximo tick nas duas salas). */
+  pausedAction?: string
   /** O que o cenário precisa ter exercitado nos frames (para não comparar um jogo parado). */
   covers?: (frames: KernelFrame[]) => void
 }
@@ -77,6 +79,7 @@ const PLANS: Record<string, { rules: unknown; plan: Plan }> = {
             ? { action: 'fire', entityId: null, values: [] }
             : null,
       burst: { tick: 20, slot: 1, count: 40, action: 'fire' },
+      pausedAction: 'fire',
     },
   },
   'turnos com cartas ocultas': {
@@ -180,6 +183,10 @@ describe('a sala do servidor e a sala local chegam ao mesmo estado canônico por
         let operation = 0
         let refusedLocal = 0
         let refusedServer = 0
+        let pausedInputs = 0
+        const lastPaused = new Map<PlayerSlot, { tick: number; values: number[] }>()
+        const pausedHistory = new Map<PlayerSlot, string[]>()
+        const pausedActions: string[] = []
         for (let index = 0; index < TICKS; index++) {
           // Pausa de dez passos nas duas salas: nada anda, e a retomada continua igual.
           if (index === 90) {
@@ -187,10 +194,49 @@ describe('a sala do servidor e a sala local chegam ao mesmo estado canônico por
             server.pause()
           }
           if (index >= 90 && index < 100) {
+            // Pausada, cada jogador manda um controle diferente a cada passo (e uma ação no meio):
+            // nas duas salas vale o último pedido, e a ação espera o próximo tick.
+            const resumeTick = server.tick + 1
+            for (const slot of server.players as PlayerSlot[]) {
+              const epoch = server.seatEpoch(slot)
+              const view = (() => {
+                try {
+                  return local.view(slot)
+                } catch {
+                  return null
+                }
+              })()
+              const seen = latest.get(slot)
+              if (epoch === null || !view || !seen || !view.current().connected) continue
+              const input = plan.input(slot, resumeTick + (index - 90) * 31)
+              if (input) {
+                pausedInputs++
+                pausedHistory.set(slot, [
+                  ...(pausedHistory.get(slot) ?? []),
+                  JSON.stringify(input.values),
+                ])
+                lastPaused.set(slot, { tick: resumeTick, values: [...input.values] })
+                view.sendInput(input)
+                server.receiveInput(slot, epoch, { seq: resumeTick, tick: resumeTick, ...input })
+              }
+              if (index === 95 && slot === 2 && plan.pausedAction) {
+                const operationId = uuid(++operation)
+                const action = { action: plan.pausedAction, entityId: null, values: [] }
+                pausedActions.push(operationId)
+                view.sendAction({ operationId, ...action })
+                server.receiveCommand(slot, epoch, {
+                  operationId,
+                  expectedRevision: seen.publicState.revision,
+                  viewTick: seen.publicState.tick,
+                  ...action,
+                })
+              }
+            }
             expect(await server.step()).toBeNull()
             continue
           }
-          if (index === 100) {
+          const resuming = index === 100
+          if (resuming) {
             local.resume()
             server.resume()
           }
@@ -215,7 +261,8 @@ describe('a sala do servidor e a sala local chegam ao mesmo estado canônico por
             const seen = latest.get(slot)
             // Quem acabou de entrar espera o primeiro estado confirmado nos dois lados.
             if (epoch === null || !view || !seen || !view.current().connected) continue
-            const input = plan.input(slot, tick)
+            // No tick da retomada vale o último controle da pausa: ninguém manda outro.
+            const input = resuming ? null : plan.input(slot, tick)
             if (input) {
               view.sendInput(input)
               server.receiveInput(slot, epoch, { seq: tick, tick, ...input })
@@ -270,6 +317,28 @@ describe('a sala do servidor e a sala local chegam ao mesmo estado canônico por
         expect(refusedServer).toBe(refusedLocal)
         if (plan.burst) expect(refusedServer).toBe(plan.burst.count - 32)
         plan.covers?.(frames)
+        // A pausa teve controle e ação de verdade nas duas salas, e a ação entrou depois dela.
+        if (plan.input(1, 1)) expect(pausedInputs).toBeGreaterThan(0)
+        // Algum jogador mudou de controle durante a pausa: "o último" se distingue dos anteriores.
+        if (lastPaused.size)
+          expect(
+            [...lastPaused].some(([slot, paused]) =>
+              (pausedHistory.get(slot) ?? []).some(
+                (values) => values !== JSON.stringify(paused.values),
+              ),
+            ),
+          ).toBe(true)
+        // O frame da retomada leva o ÚLTIMO controle mandado na pausa por cada jogador.
+        for (const [slot, paused] of lastPaused) {
+          const resumed = frames.find((frame) => frame.tick === paused.tick)
+          expect(resumed?.inputs.find((item) => item.playerSlot === slot)?.values).toEqual(
+            paused.values,
+          )
+        }
+        for (const operationId of pausedActions)
+          expect(
+            frames.some((frame) => frame.commands.some((item) => item.operationId === operationId)),
+          ).toBe(true)
         expect(
           frames.some((frame) => frame.events.some((event) => event.kind === 'player-left')),
         ).toBe(true)

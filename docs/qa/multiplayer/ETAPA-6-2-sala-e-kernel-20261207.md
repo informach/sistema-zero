@@ -185,7 +185,11 @@ Dez achados e quatro dúvidas. Cada um foi conferido no código e todos se confi
 - O cenário híbrido joga a fase de turnos ("passar a vez" e fim de vez pelo relógio da sala) e depois a ação.
 - A cooperação 2D ganhou uma rajada de 40 ações num tick: as duas salas aceitam 32 e recusam 8.
 - Os quatro cenários pausam dez passos e retomam.
-- Ficou fora: o controle enviado durante a pausa. A sala local desta base ainda recusa controle pausado; a regra nova está no lote 4.1, que não entrou na base. Quando entrar, esse caso entra na comparação.
+- **Controle e ação durante a pausa** (depois do merge `45c80391c1`, que trouxe a regra da 4.1 para a sala local):
+  - A cada passo pausado, cada jogador manda um controle diferente às duas salas, e o jogador 2 manda uma ação no meio.
+  - Nas duas salas vale o último pedido: o frame da retomada leva o último controle de cada jogador, e algum controle anterior da pausa era diferente dele.
+  - A ação entra no primeiro frame depois da pausa.
+  - Frames e estados continuam iguais tick a tick nos quatro cenários. A sala do servidor já seguia a regra, sem divergência a corrigir.
 
 **Provas da revisão:**
 - Locais, sem banco: autoridade 8/8, revisão da autoridade 5/5, guarda da posse 4/4, protocolo e orçamentos 8/8, HTTP 10/10, pool 11/11, paridade 5/5.
