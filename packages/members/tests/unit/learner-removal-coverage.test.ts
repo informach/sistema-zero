@@ -27,8 +27,12 @@ const PERSON = new Set([
   'created_by',
   'assignee_profile_id',
 ])
-/** Apagadas em cascata pela tabela-mãe (o recado e a conversa da criança). */
-const CASCADED = new Set(['teacher_messages', 'learning_conversation_messages'])
+/** Apagadas em cascata pela tabela-mãe (a renovação do vínculo revisado sai com o vínculo, lote V7a). */
+const CASCADED = new Set([
+  'teacher_messages',
+  'learning_conversation_messages',
+  'creation_subject_binding_renewals',
+])
 
 /** As tabelas do `schema.ts`: as que o Drizzle migra (arquivos soltos de esquema não existem no banco). */
 function membersTables() {

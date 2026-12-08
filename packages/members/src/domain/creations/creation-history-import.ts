@@ -319,3 +319,33 @@ export interface CreationSourceUnfreezeRecord {
 }
 export const creationSourceUnfreezeRecordHash = (record: CreationSourceUnfreezeRecord) =>
   creationCutValueHash('source_unfreeze_record', record)
+
+/**
+ * Virada, lote V7a: a prova SQL da desativação, na transação dela, sob a trava exclusiva da fonte.
+ * Nenhuma escrita nativa desde a ativação: as linhas nativas de família e adulto iguais à linha de
+ * base da ativação, nenhuma intenção nativa nova, toda linha importada igual ao livro e nenhuma
+ * sumida (a apagada por um apagamento legítimo conta à parte).
+ */
+export interface CreationSourceDeactivationProof {
+  nativeRows: number
+  nativeHash: string
+  baselineRows: number
+  baselineHash: string
+  intentsSinceActivation: number
+  importedRows: number
+  importedRowsChanged: number
+  importedRowsMissing: number
+  erasedDuringFreeze: number
+  zeroNativeWrites: boolean
+}
+export interface CreationSourceDeactivationRecord {
+  version: 'creation-source-deactivation-v1'
+  command: { id: string; activationOperationId: string; cutId: string }
+  actorId: string
+  actorSessionId: string
+  freezeOperationId: string
+  proof: CreationSourceDeactivationProof
+  createdAt: string
+}
+export const creationSourceDeactivationRecordHash = (record: CreationSourceDeactivationRecord) =>
+  creationCutValueHash('source_deactivation_record', record)

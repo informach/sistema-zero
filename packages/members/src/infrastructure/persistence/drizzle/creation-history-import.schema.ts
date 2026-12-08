@@ -19,10 +19,11 @@ import type {
   CreationHistoryImportCodec,
   CreationHistoryImportRowDisposition,
   CreationHistoryImportTable,
+  CreationSourceDeactivationRecord,
   CreationSourceUnfreezeRecord,
 } from '../../../domain/creations/creation-history-import'
 import { creationSourceOperations } from './creation-history.schema'
-import { creationSourceCutOperations } from './creation-source-cut.schema'
+import { creationSourceCutOperations, creationSourceCuts } from './creation-source-cut.schema'
 import { creationToolEnum } from './creation-tool.schema'
 
 const members = pgSchema('members')
@@ -171,6 +172,60 @@ export const creationSourceUnfreezes = members.table(
     check(
       'creation_source_unfreezes_check',
       sql`(${t.freezeMode}='frozen' and ${t.freezeVersion}=1 and jsonb_typeof(${t.record})='object' and ${t.requestHash} ~ '^[0-9a-f]{64}$' and ${t.recordHash} ~ '^[0-9a-f]{64}$') is true`,
+    ),
+  ],
+)
+
+/**
+ * Virada, lote V7a: a desativação (canonical de volta para frozen), uma por ativação. Só nasce
+ * com a prova SQL de nenhuma escrita nativa desde a ativação; o livro só cresce.
+ */
+export const creationSourceDeactivations = members.table(
+  'creation_source_deactivations',
+  {
+    id: uuid('id').primaryKey(),
+    activationOperationId: uuid('activation_operation_id').notNull(),
+    activationMode: text('activation_mode').$type<'canonical'>().notNull(),
+    activationVersion: integer('activation_version').notNull(),
+    freezeOperationId: uuid('freeze_operation_id').notNull(),
+    freezeMode: text('freeze_mode').$type<'frozen'>().notNull(),
+    freezeVersion: integer('freeze_version').notNull(),
+    cutId: uuid('cut_id').notNull(),
+    actorId: uuid('actor_id').notNull(),
+    actorSessionId: uuid('actor_session_id').notNull(),
+    requestHash: hash('request_hash').notNull(),
+    record: jsonb('record').$type<CreationSourceDeactivationRecord>().notNull(),
+    recordHash: hash('record_hash').notNull(),
+    createdAt: instant('created_at').notNull(),
+  },
+  (t) => [
+    unique('creation_source_deactivations_activation_uq').on(t.activationOperationId),
+    foreignKey({
+      name: 'creation_source_deactivations_activation_fk',
+      columns: [t.activationOperationId, t.activationMode, t.activationVersion],
+      foreignColumns: [
+        creationSourceOperations.id,
+        creationSourceOperations.mode,
+        creationSourceOperations.version,
+      ],
+    }),
+    foreignKey({
+      name: 'creation_source_deactivations_freeze_fk',
+      columns: [t.freezeOperationId, t.freezeMode, t.freezeVersion],
+      foreignColumns: [
+        creationSourceOperations.id,
+        creationSourceOperations.mode,
+        creationSourceOperations.version,
+      ],
+    }),
+    foreignKey({
+      name: 'creation_source_deactivations_cut_fk',
+      columns: [t.cutId],
+      foreignColumns: [creationSourceCuts.id],
+    }),
+    check(
+      'creation_source_deactivations_check',
+      sql`(${t.activationMode}='canonical' and ${t.activationVersion}=2 and ${t.freezeMode}='frozen' and ${t.freezeVersion}=1 and jsonb_typeof(${t.record})='object' and ${t.requestHash} ~ '^[0-9a-f]{64}$' and ${t.recordHash} ~ '^[0-9a-f]{64}$') is true`,
     ),
   ],
 )

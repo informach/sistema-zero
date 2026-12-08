@@ -2150,6 +2150,20 @@
       "when": 1796684052197,
       "tag": "0306_creation_history_import_guards",
       "breakpoints": true
+    },
+    {
+      "idx": 307,
+      "version": "7",
+      "when": 1796701463024,
+      "tag": "0307_creation_source_activation",
+      "breakpoints": true
+    },
+    {
+      "idx": 308,
+      "version": "7",
+      "when": 1796701508282,
+      "tag": "0308_creation_source_activation_guards",
+      "breakpoints": true
     }
   ]
 }

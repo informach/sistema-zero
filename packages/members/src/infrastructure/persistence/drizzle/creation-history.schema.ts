@@ -190,17 +190,24 @@ export const creationSourceOperations = members.table(
     actorId: uuid('actor_id').notNull(),
     actorSessionId: uuid('actor_session_id').notNull(),
     requestHash: varchar('request_hash', { length: 64 }).notNull(),
-    mode: text('mode').$type<'frozen'>().notNull(),
+    // Virada, lote V7a: o freeze (frozen/1, registro V1) e a ativação (canonical/2, registro V2).
+    mode: text('mode').$type<'frozen' | 'canonical'>().notNull(),
     version: integer('version').notNull(),
     record: jsonb('record')
-      .$type<import('../../../domain/creations/creation-history').CreationSourceOperationRecord>()
+      .$type<
+        | import('../../../domain/creations/creation-history').CreationSourceOperationRecord
+        | import('../../../domain/creations/creation-source-cut').CreationSourceActivationRecord
+      >()
       .notNull(),
     recordHash: varchar('record_hash', { length: 64 }).notNull(),
     createdAt: timestamp('created_at', { withTimezone: true, precision: 6 }).notNull(),
   },
   (t) => [
     unique('creation_source_operations_state_uq').on(t.id, t.mode, t.version),
-    check('creation_source_operations_state_check', sql`${t.mode}='frozen' and ${t.version}=1`),
+    check(
+      'creation_source_operations_state_check',
+      sql`((${t.mode}='frozen' and ${t.version}=1) or (${t.mode}='canonical' and ${t.version}=2)) is true`,
+    ),
     check(
       'creation_source_operations_record_check',
       sql`(jsonb_typeof(${t.record})='object') is true`,
