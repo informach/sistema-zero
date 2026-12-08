@@ -636,3 +636,125 @@ Continua pendente o curador real do SDK ORIGINAL, matching/fluxos JS/Python,
 coordenação de compilação e execução, consumidores/destinos, migração de critérios,
 desempenho integral e integração/deploy. Estas provas não autorizam declarar o motor
 completo nem prometem tempo de abertura/verificação à criança.
+
+
+### Curadoria privada do SDK original — 08/12/2026
+
+Implementados o programa SDK-only controlado, a preparação privada do bootstrap e a
+verificação de cabeçalho/páginas/execução. Só metadados do alvo entram na preparação;
+nenhum byte de aluno, projeto inicial, solução ou esperado é materializado no bootstrap.
+O SDK, o lock e as extensões originais são preservados; a revisão original e a revisão
+do projeto técnico são distintas e conferidas nas respectivas fronteiras. O relatório
+de execução precisa estar concluído e parado. Evidência recebida do browser do aluno
+não é admissível por este helper: o host ainda precisa de admissão, lease e origem S2S.
+
+O produtor congela os dicionários iniciais e o cache de módulos antes do seu trabalho.
+Adaptadores temporários dos loaders registram imports SDK e restauram os finders e
+metadados dos loaders. Não acessa atributos dinâmicos de módulos. Metadados de funções
+/classes só sugerem um provedor: o mesmo objeto precisa existir no dicionário capturado
+e atual do SDK. A origem canônica só é emitida depois de validar o inventário do
+provedor; módulo inconclusivo não pode receber um alias pendurado. Escalares nunca
+se tornam aliases por coincidência ou interning. Objetos opacos não provam estado.
+
+A expansão inclui namespaces solicitados, provedores reais de APIs, nomes injetados,
+builtins e pais necessários. Referências a outros módulos conservam identidade/tipo,
+mas têm inventário/exports null até serem solicitados ou necessários como provedores.
+Isso é desconhecimento explícito, não lista vazia nem wildcard. O consumidor deve
+solicitar os imports SDK necessários à análise; olhar um shell não autoriza reprovar
+o aluno por suposta ausência. Um módulo solicitado acima do orçamento falha tecnicamente,
+sem truncar a lista ou aumentar os limites para fazê-lo passar. Limites:32 raízes,
+512 módulos,100mil nomes brutos,16mil nomes públicos,2MiB de relatório e4096 páginas de
+até768 unidades UTF-16;8 páginas por sonda functionReturns. O protocolo legado e suas
+cotas ordinárias permanecem intactos. SDK sem esse transporte e pacotes externos no
+lock ainda são técnicos. Colisão potencial de fonte autoral com módulos do bootstrap
+é técnica: não executamos o original para adivinhar a precedência.
+
+Focal [48027197138](https://github.com/informach/sistema-zero/actions/runs/48027197138)
+APROVADO em131a31bfc2:18 testes nativos internos e7 testes de preparação/projeção/contrato.
+Inclui aliases reais/metadados enganosos, instâncias pré-carregadas, exports, paginação
+Unicode acima de64KiB, restauração em erro/sucesso, provedor opaco, escalares internados,
+colisão autoral e namespace compartilhado. Dependência de17mil membros não solicitada
+é shell; quando solicitada, exceder o orçamento continua sendo erro técnico explícito.
+
+SDK preservado real [48027340291](https://github.com/informach/sistema-zero/actions/runs/48027340291)
+APROVADO em7b898a87fa. Modo curation_only: qualifica estes5 casos no SDK anterior, NÃO
+qualifica uma imagem nova. A imagem e a distribuição são as do artefato47901576939,
+sem reconstrução/alteração do SDK; conferidos o arquivo comprimido, ID Docker e perfil.
+Cada caso usa Chromium/Pyodide real sem rede externa, o player/observador originais,
+o bootstrap técnico e a compilação nativa apenas declarativa da fonte original. O
+original contém um raise sentinela e nunca é executado/materializado no navegador.
+
+| Caso | Módulos (incluindo shells) | Páginas | Bytes | API canônica observada |
+|---|---:|---:|---:|---|
+| stdlib math/json |74|204|156018|math.sqrt|
+| Turtle |89|241|184333|turtle.Turtle|
+| Pygame Zero |90|218|166790|pgzero.actor.Actor|
+| Raylib2D |99|537|412204|_szraylib._structs.Vector3|
+| Raylib3D |101|554|425118|_szraylib._structs.Vector3|
+
+O caso Pygame Zero confirma que Actor injetado e importado possui a mesma identidade.
+A prova cobre estas APIs declarativas, não objetos de tela/sprites nem injeções SDK
+posteriores ao programa (por exemplo, screen no ciclo do Pygame Zero). O inventário
+inicial não é prova de ausência em fases posteriores; o resolvedor de fluxo/objetos
+precisa manter essa distinção. A prova não admite todos os SDKs históricos no catálogo
+nem garante equivalência de APIs entre pins distintos. O coordenador final deverá usar o conjunto necessário de
+imports/configuração e manter os contextos de cada snapshot; não comparar grafias de
+origem de distribuições diferentes como se fossem a mesma prova.
+
+Fonte final de código: bff73ff10b3e993edae58a2aebbf24ec4f58ddf2. Imagem
+[48027977576](https://github.com/informach/sistema-zero/actions/runs/48027977576) e matriz
+[48027429595](https://github.com/informach/sistema-zero/actions/runs/48027429595) APROVADAS.
+Matriz:1060 funcionais/25 grupos,5 PostgreSQL,3 inventário,10 observador/navegador/lifecycle
+e tipos dos cinco pacotes (incluindo testes do executor). Os7 internos CDP não são
+somados outra vez. Inventário:150 manifestos/1974 objetivos, zero falhas; não é migração.
+A matriz intermediária48026163660 passou, mas o aceite final é48027429595.
+
+Imagem: preservados TODOS os smokes anteriores, inclusive as10 observações por instância,
+2 veredictos canônicos (certo aceito/errado recusado), módulo não carregado técnico,
+análise privada Python e contratos de Three/Pro/regiões/isolamento. A curadoria da
+candidata passou nos mesmos5 ambientes, nas mesmas contagens de módulos/páginas/bytes
+da tabela. Estes números são escopo/volume de evidência, não latência ao aluno nem
+aceite da meta de15s. Não há ganho geral de desempenho declarado.
+
+SDK candidato oficial único com Pinta,131 arquivos:
+2685ec7d638cf4ae39137abd5872ab0a64f141ca5f11a86d596273bbab64a6d2.
+SDK preservado da prova:3a4cf63302e45ef39fe1dbdf0cf22c5a12c316b1562fb546e1d681467e1926c6.
+Perfil gerado remotamente em48027195924 e reconferido em48027429722:
+9e5d5a718059bdccc72fd9253563cbaf85bb30b837179f6eae0ca13e8ffbacd2.
+Artefato studio-runtime-image-bff73ff10b3e993edae58a2aebbf24ec4f58ddf2,
+510858727 bytes. Digest do artefato GitHub, não ID Docker:
+sha256:4391337ac8bed9f9d8326852e17b91d5e1aa80c2055abef24271bbb29c366974.
+Somente arquivos pequenos de contratos/recibos foram baixados no D:. Nenhum teste,
+compilação, geração, contêiner ou download da imagem grande foi executado localmente.
+
+Continuação obrigatória: execução privada hospedada com admissão/lease/limpeza,
+coordenação com a análise sem compilação fria repetida, matching JS/Python e tradução
+de candidatos/objetos/sprites em sondas, julgamento/consumidores, migração com backup/CAS,
+medidas integrais e integração às stagings. O bootstrap controlado e sua prova isolada
+não fecham esses itens. Sem mudança de critérios, catálogo, dados de alunos ou deploy.
+
+
+**SDK anterior sem as capacidades novas:**
+[48029891989](https://github.com/informach/sistema-zero/actions/runs/48029891989) APROVADO
+na fonte final bff73ff10b. Carregou no GitHub o artefato47705265852 da fonte0fefa3133e,
+com seus hashes/imagem/perfil originais conferidos. A distribuição
+`a3f50e1f867d4bc90f9f57509950a3089dd4073f19d3e2d1f8975536e4ff1e9f` não contém as
+capacidades novas de namespace, compilação privada ou sondas por instância (catálogo
+de features daquela fonte). O bootstrap usou apenas project-missions-v1; os fatos de
+código vieram separadamente do compilador nativo de QA. Não há troca de pin nem
+relatório do compilador rotulado como execução do SDK antigo.
+
+| Caso no SDK anterior | Módulos | Páginas | Bytes |
+|---|---:|---:|---:|
+| stdlib |74|203|155828|
+| Turtle |89|240|184143|
+| Pygame Zero |90|218|166790|
+| Raylib2D |99|537|412204|
+| Raylib3D |101|554|424928|
+
+As APIs e os candidatos de projeção foram os mesmos da tabela anterior, incluindo a
+igualdade de Actor injetado/importado. As3 distribuições reais passaram nos5 ambientes;
+isso não é qualificação de todos os pins históricos nem de objetos/injeções tardias,
+julgamento ou desempenho integral. Não houve integração/deploy deste motor, mudança de
+catálogo, critérios ou dados de alunos. A continuação é o serviço privado hospedado,
+seguido dos consumidores/fluxos/caminhos e demais gates já listados no plano.

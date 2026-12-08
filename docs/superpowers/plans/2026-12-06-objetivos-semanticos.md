@@ -15,7 +15,7 @@ com limites explícitos de análise e indisponibilidade distinguível de erro do
 **Tecnologias:** Core TypeScript puro, IR/Blockly e AST JavaScript/Python, Members, Admin,
 studio-runtime e execução isolada; QA e medições no GitHub/serviços remotos.
 
-## Estado atual — 07/12, projeção e sondas de módulos próprios qualificadas; julgamento pendente
+## Estado atual — 08/12, curadoria inicial do SDK qualificada; julgamento e integração pendentes
 
 **Ainda não integrar nem promover o motor completo.** A branch de implementação continua
 `feat/objectives-complete-20261206`, no worktree `D:/sz-jornada-hotfix-20261206`. A correção de
@@ -28,9 +28,10 @@ acesso da Jornada já está nas stagings; estes lotes semânticos continuam isol
 | Conceitos JS | Declaração/chamada ligados ao vínculo léxico, com controles de sombra, propriedades e ausência | Integração do contrato em todos os destinos e migração dos critérios |
 | Referências de aula | Leitura privada JS/Python por parte/revisão; lease de conta/perfil, consulta escalar e preparação no Members qualificados em47786668510/47786667892;5 testes PostgreSQL reais | Ligar o serviço ao julgamento e aos leitores concretos dos demais destinos |
 | Evidência Python | Grafo v2 e produtor do namespace: 24 testes novos/44 relatórios, focal47797702909 e SDK real na imagem47798035615 aprovados | Resolvedor entre módulos/APIs do SDK original e aceites no fluxo integrado |
-| Resolvedor Python | File-local: 26 cenários, 13 execuções/4 veredictos; projeção multi-arquivo: 53 projetos/109 relatórios, 50 candidatos/13 técnicos e 46 veredictos; matriz final com 1060 testes e cinco pacotes tipados aprovada | Curador SDK, matching entre módulos, fluxo/conceitos locais e julgamento pendentes |
-| Sondas Python por instância | 28 testes nativos, 10 observações no SDK real e controles de resultado errado/módulo não carregado; aliases, cópias e cache nativo preservados; imagem47901576939 aprovada | Curadoria SDK, caminhos de objetos/sprites, tradução dos candidatos e ligação ao avaliador/destinos |
-| Análise privada Python | Kernel/SDK/CLI, 3 projetos/18 fontes, uma sessão, cache e cinco cenários reais; projeção de imports aprovada e smokes preservados na imagem47901576939 | Curadoria do SDK original, matching, consumidores/destinos, coordenação da execução e julgamento pendentes |
+| Resolvedor Python | File-local:26 cenários,13 execuções/4 veredictos; projeção multi-arquivo:53 projetos/109 relatórios,50 candidatos/13 técnicos e46 veredictos; matriz48027429595 com1060 testes e cinco pacotes tipados aprovada | Consumir o curador, matching entre módulos, fluxo/conceitos locais e julgamento |
+| Sondas Python por instância |28 testes nativos,10 observações no SDK real e controles de resultado errado/módulo não carregado; preservados na imagem48027977576 | Consumir a curadoria, caminhos de objetos/sprites, tradução dos candidatos e avaliador/destinos |
+| Curadoria inicial do SDK Python |18 casos nativos,7 contratos/projeção;5 ambientes reais em cada uma de3 distribuições (2 preservadas/1 candidata), com APIs/aliases, origens opacas e inventário limitado | Serviço hospedado com admissão/lease, conjunto de imports dos snapshots, injeções tardias/objetos e consumo no julgamento |
+| Análise privada Python | Kernel/SDK/CLI, 3 projetos/18 fontes, uma sessão, cache e cinco cenários reais; projeção de imports aprovada e smokes preservados na imagem47901576939 | Consumo da curadoria, matching, consumidores/destinos, coordenação da execução e julgamento |
 | Serviço privado Python | Cliente/ingresso S2S, SQL próprio e ciclo de limpeza qualificados; preparação privada Members e admissão do compilador qualificadas em47786668510 | Julgamento e consumidores concretos ainda pendentes; aceite hospedado após integração |
 | Autoria, fonte e observador | Completo47705262430 e imagem47705265852 aprovados na fonte `0fefa3133e`:894 testes funcionais,4 PostgreSQL,3 inventário, cinco pacotes tipados, Chromium e imagem Linux | Python semântico, fluxo/aliases gerais, demais destinos e migração ainda impedem promoção |
 | Desempenho | Baseline e etapas medidas remotamente; nenhum ganho geral declarado | Primeira verificação3D ainda acima da meta de15s |
@@ -1391,7 +1392,7 @@ ativação de catálogo, mudança de projetos/progresso/recompensas ou implanta�
 lote. A meta de 15s e o aceite hospedado completo continuam abertos.
 
 
-#### Lote em andamento — curadoria do SDK original (08/12/2026)
+#### Lote qualificado isoladamente — curadoria inicial do SDK original (08/12/2026)
 
 Usar um projeto técnico de código controlado, com o mesmo SDK/configuração, para
 capturar o ambiente antes do script e importar apenas os módulos SDK solicitados.
@@ -1400,12 +1401,75 @@ Os arquivos privados do aluno/inicial/solução NÃO vão a essa execução. O t
 relaxar a cota das sondas ordinárias. SDK antigo sem esse protocolo é indisponível;
 nenhum relatório de compilador novo é relabelado como SDK original.
 
-- [ ] Produtor limitado de módulos, membros, exports, aliases de cache e nomes
+- [x] Produtor limitado de módulos, membros, exports, aliases de cache e nomes
   iniciais/builtins; leitura por dicionário sem getters dinâmicos.
-- [ ] Contrato de aliases reais de APIs por identidade do objeto; não unificar
+- [x] Contrato de aliases reais de APIs por identidade do objeto; não unificar
   escalares só porque o Python os internou ou os valores coincidem.
-- [ ] Preparação privada do bootstrap e leitura/verificação de páginas, SDK e
+- [x] Preparação privada do bootstrap e leitura/verificação de páginas, SDK e
   revisões distintos (alvo original e projeto técnico). Guardar colisões potenciais
   de módulos autorais com dependências do bootstrap como técnicas.
-- [ ] Provas CPython e SDK real, projeção no Core e regressões remotas. O serviço
+- [x] Provas CPython e SDK real, projeção no Core e regressões remotas. O serviço
   hospedado, os objetos/sprites e o julgamento continuam sendo integração seguinte.
+
+
+A prova inicial no SDK WebAssembly real confirmou stdlib e Turtle, e encontrou no
+Pygame Zero uma origem de alias cujo módulo tinha inventário inconclusivo após a
+inicialização da tela. A correção faz duas etapas: valida os inventários primeiro e
+só depois escolhe o provedor canônico entre os membros efetivamente verificáveis.
+Uma referência de metadados não torna completo um módulo opaco. Aliases da mesma
+API usam um único provedor válido; nomes injetados sem provedor ficam desconhecidos.
+Constantes escalares não viram aliases por identidade de valores internados.
+
+A correção seguinte limita a expansão aos namespaces solicitados e provedores de
+APIs; dependências meramente referenciadas conservam identidade/tipo com inventário
+null, sem fingir lista vazia. Inventário solicitado acima do orçamento continua sendo
+técnico. SDKs de execução e compilador de fontes mantêm pins/relatórios distintos.
+
+Fonte final de código: `bff73ff10b3e993edae58a2aebbf24ec4f58ddf2`.
+Focal48027197138 aprovado em131a31bfc2 (mesmo código):18 testes nativos internos e7
+contratos/projeção. O7b898a87fa acrescenta só o modo focal de CI, e bff73ff10b incorpora
+o perfil gerado remotamente em48027195924, reconferido em48027429722. Os problemas de
+tipagem de QA foram corrigidos por validação nas respectivas fronteiras, sem casts.
+
+Matriz [48027429595](https://github.com/informach/sistema-zero/actions/runs/48027429595)
+APROVADA:1060 funcionais/25 grupos,5 PostgreSQL,3 inventário,10 observador/navegador/
+lifecycle e tipos Core/Studio/Members/Admin/studio-runtime, incluindo testes do executor.
+Os7 internos CDP não são contados novamente. Inventário:150 manifestos/1974 objetivos,
+zero falhas; isso não é migração nem aceite semântico individual de todos os objetivos.
+
+SDK preservado [48027340291](https://github.com/informach/sistema-zero/actions/runs/48027340291)
+APROVADO em7b898a87fa:5 casos Chromium/Pyodide reais usando imagem/distribuição do
+artefato47901576939 inalterados. Imagem candidata
+[48027977576](https://github.com/informach/sistema-zero/actions/runs/48027977576)
+APROVADA na fonte final, com5 casos de curadoria,10 observações por instância/cálculo
+certo e errado, análise privada e TODOS os smokes anteriores de Python/Three/regiões/
+isolamento. Casos novos:stdlib, Turtle, Actor do Pygame Zero, Vector3 do Raylib2D/3D.
+Eles provam APIs/aliases iniciais; não fecham caminhos de tela/sprites ou injeções SDK
+posteriores ao programa (screen do Pygame Zero), nem admitem todos os SDKs históricos.
+
+SDK candidato oficial único com Pinta,131 arquivos:
+`2685ec7d638cf4ae39137abd5872ab0a64f141ca5f11a86d596273bbab64a6d2`.
+SDK preservado da prova: `3a4cf63302e45ef39fe1dbdf0cf22c5a12c316b1562fb546e1d681467e1926c6`.
+Perfil: `9e5d5a718059bdccc72fd9253563cbaf85bb30b837179f6eae0ca13e8ffbacd2`.
+Artefato `studio-runtime-image-bff73ff10b3e993edae58a2aebbf24ec4f58ddf2`,510858727 bytes.
+Digest do artefato GitHub (não ID Docker):
+`sha256:4391337ac8bed9f9d8326852e17b91d5e1aa80c2055abef24271bbb29c366974`.
+Só contratos/recibos pequenos baixados no D:, sem imagem grande/compilação/testes/
+contêineres/geração locais. Relatório detalhado no documento de QA.
+
+**Próxima etapa:** implementar o produtor hospedado privado da curadoria (sem usar
+o driver de QA como endpoint de produção), com admissão do SDK original, lease,
+revogação/limpeza e união dos imports necessários aos snapshots. Depois ligar os
+caminhos de objetos/sprites e injeções tardias, matching/fluxos JS/Python, tradução
+para sondas e julgamento dos destinos. Permanecem migração com backup/CAS,
+desempenho integral/meta15s, integração às stagings e qualificação da fonte integrada.
+Não houve ativação de catálogo, alteração de critérios/projetos/progresso/recompensas
+ou implantação.
+
+Prova adicional [48029891989](https://github.com/informach/sistema-zero/actions/runs/48029891989)
+APROVADA na fonte final: os mesmos5 ambientes no SDK original do artefato47705265852
+(fonte0fefa3133e), anterior às capacidades novas de namespace/análise privada/sondas
+por instância. Distribuição a3f50e1f867d4bc90f9f57509950a3089dd4073f19d3e2d1f8975536e4ff1e9f.
+A curadoria usou project-missions-v1, sem reconstruir o SDK nem executar o modelo;
+a compilação declarativa foi feita separadamente pelo compilador nativo de QA.
+Total desta prova:5 ambientes em3 distribuições, sem admissão automática de outros pins.
