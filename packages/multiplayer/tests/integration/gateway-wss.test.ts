@@ -239,7 +239,7 @@ describe.skipIf(!enabled)('MP-20: o socket passa pela borda de verdade', () => {
     const admission = await host.admission(room.roomId, room.generation)
     // O SDK direto no serviço, com a reserva certa: sem prova, sem socket.
     const direct = createTransportClient(harness.endpoint)
-    expect(await rejection(direct.consumeSeatReservation(admission.seat as never))).not.toBeNull()
+    expect(await rejection(direct.consumeSeatReservation(admission.seat))).not.toBeNull()
     // Nem com o token interno cru nem com o bilhete sem a prova assinada.
     const withToken = createTransportClient(harness.endpoint, {
       headers: {
@@ -247,9 +247,7 @@ describe.skipIf(!enabled)('MP-20: o socket passa pela borda de verdade', () => {
         'x-mp-upgrade-ticket': admission.upgradeTicket,
       },
     })
-    expect(
-      await rejection(withToken.consumeSeatReservation(admission.seat as never)),
-    ).not.toBeNull()
+    expect(await rejection(withToken.consumeSeatReservation(admission.seat))).not.toBeNull()
     expect(await ticketUses(room.roomId)).toBe(0)
     // A reserva continua valendo pela borda.
     const joined = await joinThroughGateway(gatewayA.url, admission, {

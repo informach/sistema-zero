@@ -174,10 +174,10 @@ describe('códigos de fechamento: um contrato só', () => {
   })
 
   test('os códigos da sala não colidem com os do Colyseus (4000-4010) nem com os da borda', () => {
-    const room = Object.values(ROOM_CLOSE_CODES)
+    const room: number[] = Object.values(ROOM_CLOSE_CODES)
     for (const code of room) expect(code < 4000 || code > 4010).toBe(true)
-    const gatewayOwn = [GATEWAY_CLOSE_CODES.rateLimited, GATEWAY_CLOSE_CODES.unavailable]
-    for (const code of gatewayOwn) expect(room.includes(code as never)).toBe(false)
+    for (const code of [GATEWAY_CLOSE_CODES.rateLimited, GATEWAY_CLOSE_CODES.unavailable])
+      expect(room.includes(code)).toBe(false)
     expect(new Set(room).size).toBe(room.length)
     expect(ROOM_JOIN_REFUSED_CODE).toBe(4900)
   })
