@@ -294,7 +294,7 @@ test.skipIf(!enabled)(
       expect(loaded.gameCreation?.saveRevision).toBe('2')
       await f.complete(f.featureId, ref)
       const copy = await checkpoint(f, '2')
-      expect(copy.files[0]?.source).toBe((await v1Game(f))?.storageRef)
+      expect(copy.files[0]?.source ?? null).toBe((await v1Game(f))?.storageRef ?? null)
       // Uma restauração nova: a pausa, nada gravado.
       const refusedId = randomUUID()
       expect(
