@@ -184,6 +184,37 @@ export function VariantEditor({
             />
           </Field>
         </div>
+        {interactive ? (
+          <Field
+            label="Como concluir esta atividade"
+            htmlFor={`${id}-interaction-policy`}
+            hint="A conclusão e o acerto são registros diferentes. Explicações abertas são guardadas para revisão."
+          >
+            <Select
+              id={`${id}-interaction-policy`}
+              value={variant.interactionPolicy?.mode ?? 'mastery'}
+              disabled={disabled}
+              onChange={(event) => {
+                const mode = event.target.value
+                if (mode !== 'mastery' && mode !== 'practice' && mode !== 'assessment') return
+                onChange((next) => {
+                  next.interactionPolicy = { mode }
+                })
+              }}
+            >
+              <option value="mastery">Resolver os desafios objetivos</option>
+              <option value="practice">Praticar e registrar todas as respostas</option>
+              <option value="assessment">Avaliar e mostrar resultados ao concluir</option>
+            </Select>
+            <p className="mt-2 text-sm text-muted-foreground">
+              {variant.interactionPolicy?.mode === 'assessment'
+                ? 'As pistas e as devolutivas ficam ocultas até a conclusão. Use este modo para diagnósticos e simulados.'
+                : variant.interactionPolicy?.mode === 'practice'
+                  ? 'A criança pode concluir depois de enviar as respostas, incluindo tentativas que ainda precisam de revisão.'
+                  : 'A criança pode tentar novamente até resolver os desafios objetivos. As explicações abertas são registradas, sem correção automática.'}
+            </p>
+          </Field>
+        ) : null}
         <CheckboxList
           legend="Aparelhos"
           options={Object.entries(DEVICE_LABELS).map(([value, label]) => ({ value, label }))}

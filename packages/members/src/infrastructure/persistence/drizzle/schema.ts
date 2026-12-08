@@ -7359,11 +7359,11 @@ export const participationEvidence = members.table(
     ),
     check(
       'participation_evidence_result_check',
-      sql`(${t.kind} = 'project_check' and ${t.result} in ('passed', 'not_yet', 'technical_unavailable') and ${t.source} = 'system' and ${t.criterionId} is not null and ${t.projectSha256} is not null) or (${t.kind} = 'participation' and ${t.result} = 'declared' and ${t.source} = 'learner') or (${t.kind} = 'confirmation' and ${t.result} in ('confirmed', 'not_yet') and ${t.source} in ('guardian', 'teacher', 'professional') and ${t.criterionId} is not null) or (${t.kind} = 'interactive_response' and ${t.criterionId} is null and ${t.projectRevision} is null and ${t.projectSha256} is null and ${t.statement} is null and ((${t.result} = 'saved' and ${t.source} = 'learner' and ${t.evaluatorRelease} is null) or (${t.result} in ('passed', 'not_yet') and ${t.source} = 'system' and ${t.evaluatorRelease} is not null)))`,
+      sql`(${t.kind} = 'project_check' and ${t.result} in ('passed', 'not_yet', 'technical_unavailable') and ${t.source} = 'system' and ${t.criterionId} is not null and ${t.projectSha256} is not null) or (${t.kind} = 'participation' and ${t.result} = 'declared' and ${t.source} = 'learner') or (${t.kind} = 'confirmation' and ${t.result} in ('confirmed', 'not_yet') and ${t.source} in ('guardian', 'teacher', 'professional') and ${t.criterionId} is not null) or (${t.kind} = 'interactive_response' and ${t.criterionId} is null and ${t.projectRevision} is null and ${t.projectSha256} is null and ${t.statement} is null and ((${t.result} = 'saved' and ${t.source} = 'learner' and ${t.evaluatorRelease} is null) or (${t.result} in ('passed', 'not_yet', 'recorded') and ${t.source} = 'system' and ${t.evaluatorRelease} is not null)))`,
     ),
     check(
       'participation_evidence_interaction_check',
-      sql`(${t.kind} = 'interactive_response' and ${t.interactionPayload} is not null and jsonb_typeof(${t.interactionPayload}) = 'object' and ${t.interactionPayload} @> '{"version":1}'::jsonb and coalesce(jsonb_typeof(${t.interactionPayload}->'state') = 'object', false) and octet_length(${t.interactionPayload}::text) <= 16384) or (${t.kind} <> 'interactive_response' and ${t.interactionPayload} is null)`,
+      sql`(${t.kind} = 'interactive_response' and ${t.interactionPayload} is not null and jsonb_typeof(${t.interactionPayload}) = 'object' and ${t.interactionPayload} @> '{"version":1}'::jsonb and coalesce(jsonb_typeof(${t.interactionPayload}->'state') = 'object', false) and octet_length(${t.interactionPayload}::text) <= 131072) or (${t.kind} <> 'interactive_response' and ${t.interactionPayload} is null)`,
     ),
     check(
       'participation_evidence_statement_check',

@@ -1,0 +1,1454 @@
+[
+  {
+    "id": "renda-fixa-1",
+    "version": 2,
+    "title": "Como a renda fixa remunera",
+    "skillId": "renda-fixa",
+    "objective": "Distinguir remuneração prefixada, pós-fixada e atrelada à inflação.",
+    "introduction": "Na renda fixa, as regras da remuneração são conhecidas na aplicação. Prefixada: a taxa é definida no início (por exemplo, 11% ao ano). Pós-fixada: acompanha um indicador de juros ao longo do tempo. Atrelada à inflação: paga a inflação do período mais uma taxa. Renda fixa não quer dizer rendimento garantido nem risco zero.",
+    "lab": "bars",
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": [],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "renda-fixa-1-1",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:remuneracao",
+        "prompt": "Uma aplicação prefixada rende 10% ao ano. Quanto valem R$ 3.000 depois de 1 ano, antes de impostos, em reais?",
+        "explanation": "3.000 × 1,1 = 3.300.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Na renda fixa, as regras da remuneração são conhecidas na aplicação.",
+          "Confira cada etapa. 3.000 × 1,1 = 3.300."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 3300,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 300,
+            "feedback": "300 é o rendimento; o valor final soma o capital."
+          }
+        ]
+      },
+      {
+        "id": "renda-fixa-1-2",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:remuneracao",
+        "prompt": "Numa aplicação pós-fixada, o rendimento:",
+        "explanation": "A regra é conhecida; o valor depende do indicador.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Na renda fixa, as regras da remuneração são conhecidas na aplicação.",
+          "Confira cada etapa. A regra é conhecida; o valor depende do indicador."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Acompanha um indicador de juros ao longo do período",
+          "Depende só do valor aplicado",
+          "É definido no início e não muda até o vencimento"
+        ],
+        "answer": "Acompanha um indicador de juros ao longo do período",
+        "misconceptions": {
+          "É definido no início e não muda até o vencimento": "Isso descreve a prefixada. A regra é conhecida; o valor depende do indicador.",
+          "Depende só do valor aplicado": "O valor aplicado não define a taxa; o indicador, sim. A regra é conhecida; o valor depende do indicador."
+        }
+      },
+      {
+        "id": "renda-fixa-1-3",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:remuneracao",
+        "prompt": "Um título paga a inflação mais 5% ao ano. Num ano com inflação de 4%, qual é o rendimento total exato, multiplicando os fatores das duas partes, em porcentagem?",
+        "explanation": "1,04 × 1,05 = 1,092: o rendimento total é 9,2%. Somar 4% + 5% = 9% dá só uma aproximação.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Na renda fixa, as regras da remuneração são conhecidas na aplicação.",
+          "Confira cada etapa. 1,04 × 1,05 = 1,092: o rendimento total é 9,2%. Somar 4% + 5% = 9% dá só uma aproximação."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 9.2,
+          "tolerance": 0,
+          "acceptedForms": ["decimal", "fraction"]
+        },
+        "misreads": [
+          {
+            "value": 5,
+            "feedback": "5% é só a parte além da inflação."
+          },
+          {
+            "value": 9,
+            "feedback": "9% soma as duas taxas e é uma boa aproximação; o exato multiplica os fatores: 1,04 × 1,05 = 1,092."
+          },
+          {
+            "value": 109.2,
+            "feedback": "109,2 é o fator acumulado em porcentagem; a taxa é só o que passa de 100."
+          }
+        ]
+      },
+      {
+        "id": "renda-fixa-1-4",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:remuneracao",
+        "prompt": "Um título paga inflação mais 5% ao ano. Com inflação de 4%, o fator é 1,04 × 1,05 e o rendimento é 9,2%. Somar 4% + 5% dá só 9%. De onde vem a diferença?",
+        "explanation": "No cálculo exato, os 5% incidem sobre o valor já corrigido pela inflação: 5% de 4% são 0,2 ponto percentual, e 9% + 0,2 = 9,2%.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Na renda fixa, as regras da remuneração são conhecidas na aplicação.",
+          "Confira cada etapa. No cálculo exato, os 5% incidem sobre o valor já corrigido pela inflação: 5% de 4% são 0,2 ponto percentual, e 9% + 0,2 = 9,2%."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Os 5% também rendem sobre a correção de 4% da inflação",
+          "O cálculo exato já desconta o imposto",
+          "A inflação é cobrada duas vezes no cálculo exato"
+        ],
+        "answer": "Os 5% também rendem sobre a correção de 4% da inflação",
+        "misconceptions": {
+          "A inflação é cobrada duas vezes no cálculo exato": "A inflação entra uma vez só, no fator 1,04; a diferença vem de os 5% incidirem sobre o valor corrigido. No cálculo exato, os 5% incidem sobre o valor já corrigido pela inflação: 5% de 4% são 0,2 ponto percentual, e 9% + 0,2 = 9,2%.",
+          "O cálculo exato já desconta o imposto": "Nenhum dos dois cálculos considera imposto; os 0,2 ponto a mais vêm de multiplicar os fatores. No cálculo exato, os 5% incidem sobre o valor já corrigido pela inflação: 5% de 4% são 0,2 ponto percentual, e 9% + 0,2 = 9,2%."
+        }
+      },
+      {
+        "id": "renda-fixa-1-5",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:remuneracao",
+        "prompt": "Uma aplicação pós-fixada rende 100% de um indicador que ficou em 12% no ano. Quanto rendem R$ 5.000 no ano, antes de impostos, em reais?",
+        "explanation": "12% de 5.000 = 600.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Na renda fixa, as regras da remuneração são conhecidas na aplicação.",
+          "Confira cada etapa. 12% de 5.000 = 600."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 600,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 5600,
+            "feedback": "5.600 é o valor final, não o rendimento."
+          }
+        ]
+      },
+      {
+        "id": "renda-fixa-1-6",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:remuneracao",
+        "prompt": "Uma aplicação paga 90% de um indicador. Se o indicador for 10% no ano, ela rende:",
+        "explanation": "90% de 10% = 9%.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Na renda fixa, as regras da remuneração são conhecidas na aplicação.",
+          "Confira cada etapa. 90% de 10% = 9%."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["90% no ano", "9% no ano", "10% no ano"],
+        "answer": "9% no ano",
+        "misconceptions": {
+          "10% no ano": "Ela paga só 90% do indicador. 90% de 10% = 9%.",
+          "90% no ano": "90% é a fração do indicador, não o rendimento. 90% de 10% = 9%."
+        }
+      },
+      {
+        "id": "renda-fixa-1-7",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:remuneracao",
+        "prompt": "Um título prefixado, com juros compostos, promete pagar R$ 1.210 daqui a 2 anos a quem aplicar R$ 1.000 hoje. Qual é a taxa anual, em porcentagem?",
+        "explanation": "1.210/1.000 = 1,21 = 1,1².",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Na renda fixa, as regras da remuneração são conhecidas na aplicação.",
+          "Confira cada etapa. 1.210/1.000 = 1,21 = 1,1²."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 10,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 10.5,
+            "feedback": "10,5% divide o rendimento de 21% por 2; com juros compostos a taxa é 10%."
+          }
+        ]
+      },
+      {
+        "id": "renda-fixa-1-8",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:remuneracao",
+        "prompt": "Por que 'renda fixa' não significa 'rendimento garantido'?",
+        "explanation": "O nome se refere à regra de remuneração, não à ausência de risco.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Na renda fixa, as regras da remuneração são conhecidas na aplicação.",
+          "Confira cada etapa. O nome se refere à regra de remuneração, não à ausência de risco."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Porque o banco pode mudar a taxa combinada a qualquer momento",
+          "Porque o emissor pode não pagar e vender antes do prazo pode dar prejuízo",
+          "Porque o imposto pode consumir todo o rendimento"
+        ],
+        "answer": "Porque o emissor pode não pagar e vender antes do prazo pode dar prejuízo",
+        "misconceptions": {
+          "Porque o banco pode mudar a taxa combinada a qualquer momento": "A regra de remuneração é definida na aplicação; o banco não muda a taxa combinada. O nome se refere à regra de remuneração, não à ausência de risco.",
+          "Porque o imposto pode consumir todo o rendimento": "O imposto reduz o rendimento, mas incide só sobre o ganho e não o elimina. O nome se refere à regra de remuneração, não à ausência de risco."
+        }
+      }
+    ]
+  },
+  {
+    "id": "renda-fixa-2",
+    "version": 2,
+    "title": "Prazo e liquidez",
+    "skillId": "renda-fixa",
+    "objective": "Relacionar prazo, carência e liquidez com a escolha de uma aplicação para um objetivo.",
+    "introduction": "Liquidez é a facilidade de transformar a aplicação em dinheiro sem perda. Algumas aplicações têm carência (não podem ser resgatadas antes de certo prazo) ou pagam menos se resgatadas antes. O prazo da aplicação deve combinar com o prazo do objetivo.",
+    "lab": "bars",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["renda-fixa-1"],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "renda-fixa-2-1",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:liquidez",
+        "prompt": "Para uma reserva de emergência, a característica mais importante é:",
+        "explanation": "A emergência pode acontecer a qualquer momento, então o dinheiro precisa estar disponível e sem risco de queda.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Liquidez é a facilidade de transformar a aplicação em dinheiro sem perda.",
+          "Confira cada etapa. A emergência pode acontecer a qualquer momento, então o dinheiro precisa estar disponível e sem risco de queda."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Rendimento acima da inflação, mesmo com carência",
+          "Liquidez alta e baixo risco, mesmo rendendo menos",
+          "O maior rendimento possível, para crescer rápido"
+        ],
+        "answer": "Liquidez alta e baixo risco, mesmo rendendo menos",
+        "misconceptions": {
+          "O maior rendimento possível, para crescer rápido": "Rendimento alto costuma vir com prazo ou risco maior, e a emergência não espera. A emergência pode acontecer a qualquer momento, então o dinheiro precisa estar disponível e sem risco de queda.",
+          "Rendimento acima da inflação, mesmo com carência": "Carência impede o resgate na hora da emergência, mesmo que o rendimento supere a inflação. A emergência pode acontecer a qualquer momento, então o dinheiro precisa estar disponível e sem risco de queda."
+        }
+      },
+      {
+        "id": "renda-fixa-2-2",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:liquidez",
+        "prompt": "Uma aplicação rende 12% ao ano se mantida por 2 anos, mas só 4% ao ano se resgatada antes. Quem aplica R$ 10.000 e resgata depois de 1 ano recebe quanto, antes de impostos, em reais?",
+        "explanation": "10.000 × 1,04 = 10.400.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Liquidez é a facilidade de transformar a aplicação em dinheiro sem perda.",
+          "Confira cada etapa. 10.000 × 1,04 = 10.400."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 10400,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 11200,
+            "feedback": "11.200 usa a taxa de quem cumpre o prazo."
+          }
+        ]
+      },
+      {
+        "id": "renda-fixa-2-3",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:liquidez",
+        "prompt": "Uma estudante vai pagar a matrícula da faculdade daqui a 8 meses. Uma aplicação com carência de 2 anos (sem resgate antes) e taxa alta:",
+        "explanation": "Prazo da aplicação maior que o do objetivo.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Liquidez é a facilidade de transformar a aplicação em dinheiro sem perda.",
+          "Confira cada etapa. Prazo da aplicação maior que o do objetivo."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Combina, porque a taxa alta compensa a espera",
+          "Combina, desde que ela resgate na data da matrícula",
+          "Não combina, porque o dinheiro ficaria preso até depois da matrícula"
+        ],
+        "answer": "Não combina, porque o dinheiro ficaria preso até depois da matrícula",
+        "misconceptions": {
+          "Combina, porque a taxa alta compensa a espera": "A taxa não adianta se o dinheiro não estiver disponível na data. Prazo da aplicação maior que o do objetivo.",
+          "Combina, desde que ela resgate na data da matrícula": "Com carência de 2 anos, não há resgate antes. Prazo da aplicação maior que o do objetivo."
+        }
+      },
+      {
+        "id": "renda-fixa-2-4",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:liquidez",
+        "prompt": "Uma pessoa gasta R$ 2.500 por mês com o essencial e quer uma reserva de 6 meses. Quanto precisa guardar, em reais?",
+        "explanation": "2.500 × 6 = 15.000.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Liquidez é a facilidade de transformar a aplicação em dinheiro sem perda.",
+          "Confira cada etapa. 2.500 × 6 = 15.000."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 15000,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 2500,
+            "feedback": "2.500 é um mês de gastos."
+          }
+        ]
+      },
+      {
+        "id": "renda-fixa-2-5",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:liquidez",
+        "prompt": "Entre duas aplicações de mesmo risco, uma com resgate diário e outra com carência de 1 ano, é esperado que:",
+        "explanation": "Abrir mão da liquidez costuma ser remunerado com uma taxa maior.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Liquidez é a facilidade de transformar a aplicação em dinheiro sem perda.",
+          "Confira cada etapa. Abrir mão da liquidez costuma ser remunerado com uma taxa maior."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "As duas paguem o mesmo, já que o risco é igual",
+          "A de resgate diário pague mais, por ser mais procurada",
+          "A de carência pague mais, pela falta de liquidez"
+        ],
+        "answer": "A de carência pague mais, pela falta de liquidez",
+        "misconceptions": {
+          "A de resgate diário pague mais, por ser mais procurada": "Liquidez tem valor: quem oferece resgate diário costuma pagar menos, não mais. Abrir mão da liquidez costuma ser remunerado com uma taxa maior.",
+          "As duas paguem o mesmo, já que o risco é igual": "Risco igual não basta: abrir mão da liquidez também costuma aparecer na taxa. Abrir mão da liquidez costuma ser remunerado com uma taxa maior."
+        }
+      },
+      {
+        "id": "renda-fixa-2-6",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:liquidez",
+        "prompt": "Um título prefixado de R$ 1.000 vence em 1 ano e paga 10%. Se as taxas do mercado subirem para 15% logo depois da compra, por quanto, aproximadamente, alguém aceitaria comprá-lo hoje, em reais? Arredonde para o inteiro.",
+        "explanation": "O título pagará 1.100 daqui a 1 ano; a 15%, isso vale hoje 1.100/1,15 ≈ 956,52.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Liquidez é a facilidade de transformar a aplicação em dinheiro sem perda.",
+          "Confira cada etapa. O título pagará 1.100 daqui a 1 ano; a 15%, isso vale hoje 1.100/1,15 ≈ 956,52."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 957,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 1000,
+            "feedback": "Com taxas mais altas no mercado, o título antigo vale menos que o valor aplicado."
+          }
+        ]
+      },
+      {
+        "id": "renda-fixa-2-7",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:liquidez",
+        "prompt": "Um título prefixado vendido antes do vencimento, enquanto as taxas de mercado variam:",
+        "explanation": "O preço de venda depende das taxas do momento.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Liquidez é a facilidade de transformar a aplicação em dinheiro sem perda.",
+          "Confira cada etapa. O preço de venda depende das taxas do momento."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Pode dar prejuízo se as taxas do mercado subirem",
+          "Sempre devolve o valor aplicado",
+          "Sempre dá lucro, pois a taxa já está travada"
+        ],
+        "answer": "Pode dar prejuízo se as taxas do mercado subirem",
+        "misconceptions": {
+          "Sempre devolve o valor aplicado": "Só no vencimento o valor combinado é pago. O preço de venda depende das taxas do momento.",
+          "Sempre dá lucro, pois a taxa já está travada": "A taxa contratada vale ao manter o título até o vencimento, se o emissor pagar; antes dele, uma alta das taxas de mercado pode causar prejuízo na venda. O preço de venda depende das taxas do momento."
+        }
+      },
+      {
+        "id": "renda-fixa-2-8",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:liquidez",
+        "prompt": "Para um objetivo de longo prazo, como a aposentadoria, uma aplicação com carência longa:",
+        "explanation": "Separar objetivos por prazo organiza as escolhas.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Liquidez é a facilidade de transformar a aplicação em dinheiro sem perda.",
+          "Confira cada etapa. Separar objetivos por prazo organiza as escolhas."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Deve concentrar todo o dinheiro, inclusive a reserva",
+          "Nunca é adequada",
+          "Pode ser adequada, desde que exista uma reserva separada para imprevistos"
+        ],
+        "answer": "Pode ser adequada, desde que exista uma reserva separada para imprevistos",
+        "misconceptions": {
+          "Nunca é adequada": "Para prazos longos, a carência pode não atrapalhar. Separar objetivos por prazo organiza as escolhas.",
+          "Deve concentrar todo o dinheiro, inclusive a reserva": "A reserva de emergência precisa de liquidez. Separar objetivos por prazo organiza as escolhas."
+        }
+      }
+    ]
+  },
+  {
+    "id": "renda-fixa-3",
+    "version": 1,
+    "title": "Impostos e taxas",
+    "skillId": "renda-fixa",
+    "objective": "Calcular o rendimento líquido depois de imposto e taxa de administração.",
+    "introduction": "O que importa é o rendimento líquido: o que sobra depois dos custos. Um imposto sobre o rendimento (em alguns casos decrescente com o prazo) e taxas de administração podem mudar qual aplicação rende mais.",
+    "lab": "bars",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["renda-fixa-2"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "renda-fixa-3-1",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:liquido",
+        "prompt": "Uma aplicação rende R$ 800 no ano e paga 15% de imposto sobre o rendimento. Qual é o rendimento líquido, em reais?",
+        "explanation": "800 − 120 = 680.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. O que importa é o rendimento líquido: o que sobra depois dos custos.",
+          "Confira cada etapa. 800 − 120 = 680."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 680,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 120,
+            "feedback": "120 é o imposto."
+          }
+        ]
+      },
+      {
+        "id": "renda-fixa-3-2",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:liquido",
+        "prompt": "A aplicação A rende 10% ao ano com 20% de imposto sobre o rendimento; B rende 8,5% isenta. Qual rende mais líquido?",
+        "explanation": "A líquida: 10% × 0,8 = 8%.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. O que importa é o rendimento líquido: o que sobra depois dos custos.",
+          "Confira cada etapa. A líquida: 10% × 0,8 = 8%."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["B, com 8,5% contra 8% de A", "A, porque 10% é maior", "Empatam"],
+        "answer": "B, com 8,5% contra 8% de A",
+        "misconceptions": {
+          "A, porque 10% é maior": "O imposto reduz o rendimento de A para 8%. A líquida: 10% × 0,8 = 8%.",
+          "Empatam": "8% e 8,5% são diferentes. A líquida: 10% × 0,8 = 8%."
+        }
+      },
+      {
+        "id": "renda-fixa-3-3",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:liquido",
+        "prompt": "Um fundo rende 11% ao ano bruto, antes da taxa de administração de 2% ao ano. Qual é o rendimento aproximado antes de impostos, em porcentagem?",
+        "explanation": "11% − 2% = 9%.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. O que importa é o rendimento líquido: o que sobra depois dos custos.",
+          "Confira cada etapa. 11% − 2% = 9%."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 9,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 13,
+            "feedback": "A taxa se desconta, não se soma."
+          }
+        ]
+      },
+      {
+        "id": "renda-fixa-3-4",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:liquido",
+        "prompt": "Um imposto regressivo cobra 22,5% até 6 meses e 15% acima de 2 anos, sobre o rendimento. Para quem pode esperar, manter mais tempo:",
+        "explanation": "Regressivo: quanto mais tempo, menor a alíquota.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. O que importa é o rendimento líquido: o que sobra depois dos custos.",
+          "Confira cada etapa. Regressivo: quanto mais tempo, menor a alíquota."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Aumenta a alíquota, porque o rendimento é maior",
+          "Reduz a alíquota sobre o rendimento",
+          "Mantém a alíquota do início da aplicação"
+        ],
+        "answer": "Reduz a alíquota sobre o rendimento",
+        "misconceptions": {
+          "Aumenta a alíquota, porque o rendimento é maior": "Um rendimento maior pode gerar mais imposto em reais, mas a alíquota regressiva cai com o prazo. Regressivo: quanto mais tempo, menor a alíquota.",
+          "Mantém a alíquota do início da aplicação": "A alíquota depende do tempo que o dinheiro ficou aplicado: com mais prazo, ela cai. Regressivo: quanto mais tempo, menor a alíquota."
+        }
+      },
+      {
+        "id": "renda-fixa-3-5",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:liquido",
+        "prompt": "R$ 10.000 rendem 10% no ano e pagam 20% de imposto sobre o rendimento. Qual é o valor líquido final, em reais?",
+        "explanation": "Rendimento 1.000; imposto 200; líquido 800; final 10.800.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. O que importa é o rendimento líquido: o que sobra depois dos custos.",
+          "Confira cada etapa. Rendimento 1.000; imposto 200; líquido 800; final 10.800."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 10800,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 11000,
+            "feedback": "11.000 esquece o imposto de 200."
+          },
+          {
+            "value": 8800,
+            "feedback": "Aplicou o imposto sobre o total; ele incide só sobre o rendimento."
+          },
+          {
+            "value": 800,
+            "feedback": "800 é só o rendimento líquido; falta somar o capital."
+          }
+        ]
+      },
+      {
+        "id": "renda-fixa-3-6",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:liquido",
+        "prompt": "O imposto de renda sobre uma aplicação incide sobre:",
+        "explanation": "Só o ganho é tributado, não o valor aplicado.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. O que importa é o rendimento líquido: o que sobra depois dos custos.",
+          "Confira cada etapa. Só o ganho é tributado, não o valor aplicado."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "O valor total resgatado",
+          "Apenas o rendimento obtido",
+          "O valor aplicado no início"
+        ],
+        "answer": "Apenas o rendimento obtido",
+        "misconceptions": {
+          "O valor total resgatado": "O capital devolvido não é ganho; só a parte que rendeu é tributada. Só o ganho é tributado, não o valor aplicado.",
+          "O valor aplicado no início": "O valor aplicado não é renda: é o próprio dinheiro de quem aplicou. Só o ganho é tributado, não o valor aplicado."
+        }
+      },
+      {
+        "id": "renda-fixa-3-7",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:liquido",
+        "prompt": "Um fundo com taxa de administração de 1,5% ao ano sobre R$ 20.000 cobra quantos reais por ano?",
+        "explanation": "1,5% de 20.000 = 300.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. O que importa é o rendimento líquido: o que sobra depois dos custos.",
+          "Confira cada etapa. 1,5% de 20.000 = 300."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 300,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 30,
+            "feedback": "30 seria 0,15%."
+          }
+        ]
+      },
+      {
+        "id": "renda-fixa-3-8",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:liquido",
+        "prompt": "Duas aplicações têm o mesmo rendimento bruto. Uma cobra taxa de administração e outra não. Com o mesmo risco e prazo:",
+        "explanation": "A taxa reduz o rendimento de quem aplica.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. O que importa é o rendimento líquido: o que sobra depois dos custos.",
+          "Confira cada etapa. A taxa reduz o rendimento de quem aplica."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "A sem taxa rende mais líquido",
+          "Rendem igual",
+          "A com taxa rende mais, porque é mais profissional"
+        ],
+        "answer": "A sem taxa rende mais líquido",
+        "misconceptions": {
+          "A com taxa rende mais, porque é mais profissional": "A taxa sai do rendimento de quem aplica. A taxa reduz o rendimento de quem aplica.",
+          "Rendem igual": "A taxa faz diferença. A taxa reduz o rendimento de quem aplica."
+        }
+      },
+      {
+        "id": "renda-fixa-3-9",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:metodo-organizado",
+        "prompt": "Organize os passos para comparar duas aplicações de renda fixa para um objetivo.",
+        "explanation": "Prazo e risco filtram as opções; só entre as compatíveis vale comparar rendimento líquido.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Definir o objetivo e em quanto tempo o dinheiro será usado → Separar as opções compatíveis com esse prazo e com o risco aceitável → Calcular o rendimento líquido de cada opção → Escolher e declarar as premissas usadas."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "represent",
+            "label": "Separar as opções compatíveis com esse prazo e com o risco aceitável"
+          },
+          {
+            "id": "solve",
+            "label": "Calcular o rendimento líquido de cada opção"
+          },
+          {
+            "id": "verify",
+            "label": "Escolher e declarar as premissas usadas"
+          },
+          {
+            "id": "understand",
+            "label": "Definir o objetivo e em quanto tempo o dinheiro será usado"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "renda-fixa-3-10",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:argumentacao-1",
+        "prompt": "Explique por que 'renda fixa' não significa rendimento garantido, citando dois riscos.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: rendimento líquido e risco.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Renda fixa quer dizer que a regra de remuneração é conhecida na aplicação, não que o resultado é garantido. O emissor pode não pagar (risco de crédito), e vender antes do vencimento pode render menos que o combinado se as taxas do mercado tiverem subido. Por isso é preciso avaliar quem deve e em que prazo."
+      }
+    ]
+  },
+  {
+    "id": "renda-fixa-4",
+    "version": 2,
+    "title": "Quem deve e quem garante",
+    "skillId": "renda-fixa",
+    "objective": "Entender risco de crédito, garantias e a relação entre risco e taxa.",
+    "introduction": "Quem aplica em renda fixa empresta dinheiro a alguém: o governo, um banco, uma empresa. Se o devedor não pagar, há perda. Emissores mais arriscados costumam pagar taxas maiores. Alguns produtos têm garantia de um fundo até certo limite.",
+    "lab": "bars",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["renda-fixa-3"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "renda-fixa-4-1",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:credito",
+        "prompt": "Um título de uma empresa pequena paga 18% ao ano; um título do governo, 11%. A diferença existe principalmente porque:",
+        "explanation": "Maior risco de crédito, maior taxa exigida.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quem aplica em renda fixa empresta dinheiro a alguém: o governo, um banco, uma empresa.",
+          "Confira cada etapa. Maior risco de crédito, maior taxa exigida."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "O título do governo paga mais imposto",
+          "O risco de a empresa não pagar é maior",
+          "A empresa precisa do dinheiro com mais urgência, só isso"
+        ],
+        "answer": "O risco de a empresa não pagar é maior",
+        "misconceptions": {
+          "A empresa precisa do dinheiro com mais urgência, só isso": "Urgência pode existir, mas a taxa reflete sobretudo o risco de não pagar. Maior risco de crédito, maior taxa exigida.",
+          "O título do governo paga mais imposto": "O imposto costuma ser o mesmo para os dois; a diferença vem do risco. Maior risco de crédito, maior taxa exigida."
+        }
+      },
+      {
+        "id": "renda-fixa-4-2",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:credito",
+        "prompt": "Um fundo garante até R$ 250.000 por CPF em cada instituição ou grupo financeiro. Alguém com R$ 400.000 num único banco que quebrou tem quanto garantido, em reais?",
+        "explanation": "A garantia vai até o limite.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quem aplica em renda fixa empresta dinheiro a alguém: o governo, um banco, uma empresa.",
+          "Confira cada etapa. A garantia vai até o limite."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 250000,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 400000,
+            "feedback": "A garantia tem limite de 250.000."
+          }
+        ]
+      },
+      {
+        "id": "renda-fixa-4-3",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:credito",
+        "prompt": "Suponha uma garantia de até R$ 250.000 por CPF em cada instituição ou grupo financeiro, sem outros limites neste exercício. Como distribuir R$ 400.000 para que todo o valor fique dentro da garantia?",
+        "explanation": "O limite vale por CPF em cada instituição ou grupo financeiro; bancos de grupos diferentes contam separado. A regra real tem ainda um teto global, somando todas as instituições.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quem aplica em renda fixa empresta dinheiro a alguém: o governo, um banco, uma empresa.",
+          "Confira cada etapa. O limite vale por CPF em cada instituição ou grupo financeiro; bancos de grupos diferentes contam separado. A regra real tem ainda um teto global, somando todas as instituições."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Aplicar R$ 200.000 em cada uma de duas contas no mesmo banco, pois cada conta tem seu limite",
+          "Aplicar os R$ 400.000 num único banco maior, pois o porte elimina o limite por CPF",
+          "Aplicar R$ 200.000 em cada um de dois bancos de grupos financeiros diferentes"
+        ],
+        "answer": "Aplicar R$ 200.000 em cada um de dois bancos de grupos financeiros diferentes",
+        "misconceptions": {
+          "Aplicar os R$ 400.000 num único banco maior, pois o porte elimina o limite por CPF": "O limite vale em qualquer banco, grande ou pequeno. O limite vale por CPF em cada instituição ou grupo financeiro; bancos de grupos diferentes contam separado. A regra real tem ainda um teto global, somando todas as instituições.",
+          "Aplicar R$ 200.000 em cada uma de duas contas no mesmo banco, pois cada conta tem seu limite": "O limite é por CPF na instituição; duas contas no mesmo banco somam. O limite vale por CPF em cada instituição ou grupo financeiro; bancos de grupos diferentes contam separado. A regra real tem ainda um teto global, somando todas as instituições."
+        }
+      },
+      {
+        "id": "renda-fixa-4-4",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:credito",
+        "prompt": "Uma carteira tem R$ 8.000 num título que rendeu 10% e R$ 2.000 num título de uma empresa que não pagou (perda total). Qual foi o prejuízo total da carteira, em reais? Responda o valor positivo.",
+        "explanation": "Ganho 800; perda 2.000; prejuízo 1.200.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quem aplica em renda fixa empresta dinheiro a alguém: o governo, um banco, uma empresa.",
+          "Confira cada etapa. Ganho 800; perda 2.000; prejuízo 1.200."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 1200,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 800,
+            "feedback": "800 é só o ganho do primeiro título; faltou a perda de 2.000."
+          },
+          {
+            "value": 2000,
+            "feedback": "2.000 é a perda do segundo título; o primeiro rendeu 800."
+          }
+        ]
+      },
+      {
+        "id": "renda-fixa-4-5",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:credito",
+        "prompt": "O que é 'calote' no contexto de renda fixa?",
+        "explanation": "É o risco de crédito se materializando.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quem aplica em renda fixa empresta dinheiro a alguém: o governo, um banco, uma empresa.",
+          "Confira cada etapa. É o risco de crédito se materializando."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Quando o investidor resgata antes do prazo",
+          "Quando o emissor não paga o que prometeu, total ou parcialmente",
+          "Quando a taxa cai"
+        ],
+        "answer": "Quando o emissor não paga o que prometeu, total ou parcialmente",
+        "misconceptions": {
+          "Quando o investidor resgata antes do prazo": "Resgate antecipado é decisão do investidor. É o risco de crédito se materializando.",
+          "Quando a taxa cai": "Queda de taxa é risco de mercado, não calote. É o risco de crédito se materializando."
+        }
+      },
+      {
+        "id": "renda-fixa-4-6",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:credito",
+        "prompt": "Um título promete 20% ao ano e tem 10% de chance de não pagar nada. Com 90% de chance paga R$ 1.200 por R$ 1.000 aplicados. Qual é o valor esperado a receber, em reais?",
+        "explanation": "0,9 × 1.200 + 0,1 × 0 = 1.080.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quem aplica em renda fixa empresta dinheiro a alguém: o governo, um banco, uma empresa.",
+          "Confira cada etapa. 0,9 × 1.200 + 0,1 × 0 = 1.080."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 1080,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 1200,
+            "feedback": "1.200 ignora a chance de não receber."
+          }
+        ]
+      },
+      {
+        "id": "renda-fixa-4-7",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:credito",
+        "prompt": "Aplicar R$ 1.000 num título arriscado dá 90% de chance de receber R$ 1.200 e 10% de receber zero. Comparado com receber R$ 1.100 com certeza, o título arriscado:",
+        "explanation": "Promessa alta com risco pode render menos em média: o valor esperado é 1.080, menor que 1.100, e ainda há a chance de perder tudo.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quem aplica em renda fixa empresta dinheiro a alguém: o governo, um banco, uma empresa.",
+          "Confira cada etapa. Promessa alta com risco pode render menos em média: o valor esperado é 1.080, menor que 1.100, e ainda há a chance de perder tudo."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "É equivalente, pois a taxa maior paga o risco",
+          "É pior: vale 1.080 em média e pode perder tudo",
+          "É melhor, porque promete R$ 1.200 ao final"
+        ],
+        "answer": "É pior: vale 1.080 em média e pode perder tudo",
+        "misconceptions": {
+          "É melhor, porque promete R$ 1.200 ao final": "R$ 1.200 é a promessa; com a chance de calote, o valor esperado é 1.080, menor que 1.100. Promessa alta com risco pode render menos em média: o valor esperado é 1.080, menor que 1.100, e ainda há a chance de perder tudo.",
+          "É equivalente, pois a taxa maior paga o risco": "Aqui a taxa maior não compensa o risco: 1.080 fica abaixo de 1.100. Promessa alta com risco pode render menos em média: o valor esperado é 1.080, menor que 1.100, e ainda há a chance de perder tudo."
+        }
+      },
+      {
+        "id": "renda-fixa-4-8",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:credito",
+        "prompt": "Uma propaganda oferece 'renda fixa de 5% ao mês, sem risco'. A leitura mais sensata é:",
+        "explanation": "5% ao mês passa de 79% ao ano. Taxas muito acima das comuns não vêm sem risco e podem indicar golpe.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quem aplica em renda fixa empresta dinheiro a alguém: o governo, um banco, uma empresa.",
+          "Confira cada etapa. 5% ao mês passa de 79% ao ano. Taxas muito acima das comuns não vêm sem risco e podem indicar golpe."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Aceitar, porque renda fixa não tem risco",
+          "Aceitar, se a empresa tiver um site profissional",
+          "Desconfiar, pois taxa tão alta sem risco não existe"
+        ],
+        "answer": "Desconfiar, pois taxa tão alta sem risco não existe",
+        "misconceptions": {
+          "Aceitar, porque renda fixa não tem risco": "Renda fixa tem riscos, como o calote; o nome não os elimina. 5% ao mês passa de 79% ao ano. Taxas muito acima das comuns não vêm sem risco e podem indicar golpe.",
+          "Aceitar, se a empresa tiver um site profissional": "Golpes costumam ter aparência profissional; o sinal de alerta é a taxa alta prometida sem risco. 5% ao mês passa de 79% ao ano. Taxas muito acima das comuns não vêm sem risco e podem indicar golpe."
+        }
+      },
+      {
+        "id": "renda-fixa-4-9",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:verificacao-de-solucao",
+        "prompt": "Depois de resolver uma atividade da missão “Quem deve e quem garante”, coloque em ordem os passos para conferir a resposta.",
+        "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A conferência termina olhando a resposta de novo.",
+          "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "solve",
+            "label": "Recalcular e testar um caso simples"
+          },
+          {
+            "id": "verify",
+            "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
+          },
+          {
+            "id": "understand",
+            "label": "Retomar a pergunta e a unidade esperada"
+          },
+          {
+            "id": "represent",
+            "label": "Refazer a relação usada na solução"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "renda-fixa-4-10",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:argumentacao-2",
+        "prompt": "Explique por que uma aplicação que rende 10% com 20% de imposto pode render menos que outra de 8,5% isenta.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: rendimento líquido e risco.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "O imposto incide sobre o rendimento: 20% de 10% são 2 pontos, e sobram 8%. A outra aplicação, isenta, rende 8,5% inteiros. O que chega ao bolso é o rendimento líquido, então a de 8,5% isenta rende mais, mesmo com número bruto menor."
+      }
+    ]
+  },
+  {
+    "id": "renda-fixa-5",
+    "version": 2,
+    "title": "Escolher renda fixa",
+    "skillId": "renda-fixa",
+    "objective": "Comparar alternativas de renda fixa considerando objetivo, prazo, liquidez, custos e risco.",
+    "introduction": "Escolher bem é combinar a aplicação com o objetivo: quando o dinheiro será usado, quanto risco se aceita, qual o rendimento líquido. Uma boa análise compara números e declara o que se supôs sobre taxas e prazos.",
+    "lab": "bars",
+    "free": false,
+    "kind": "mission",
+    "stage": "challenge",
+    "prerequisites": ["renda-fixa-4"],
+    "estimatedMinutes": 18,
+    "items": [
+      {
+        "id": "renda-fixa-5-1",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:escolher",
+        "prompt": "Para guardar a entrada de um apartamento que será comprado em 3 anos, uma escolha coerente é:",
+        "explanation": "O prazo é conhecido; a liquidez diária não é necessária e o risco alto não combina.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Escolher bem é combinar a aplicação com o objetivo: quando o dinheiro será usado, quanto risco se aceita, qual o rendimento líquido.",
+          "Confira cada etapa. O prazo é conhecido; a liquidez diária não é necessária e o risco alto não combina."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Um título de empresa arriscada pela taxa alta",
+          "Uma aplicação de resgate diário que rende muito pouco, só por liquidez",
+          "Uma aplicação de baixo risco com prazo próximo de 3 anos e bom rendimento líquido"
+        ],
+        "answer": "Uma aplicação de baixo risco com prazo próximo de 3 anos e bom rendimento líquido",
+        "misconceptions": {
+          "Uma aplicação de resgate diário que rende muito pouco, só por liquidez": "Com data conhecida, abrir mão de rendimento só pela liquidez diária não compensa. O prazo é conhecido; a liquidez diária não é necessária e o risco alto não combina.",
+          "Um título de empresa arriscada pela taxa alta": "Perder parte da entrada seria grave. O prazo é conhecido; a liquidez diária não é necessária e o risco alto não combina."
+        }
+      },
+      {
+        "id": "renda-fixa-5-2",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:escolher",
+        "prompt": "A aplicação A rende 11% ao ano com 15% de imposto sobre o rendimento; B rende 9,5% isenta. Qual é o rendimento líquido de A, em porcentagem, com duas casas decimais?",
+        "explanation": "11% × 0,85 = 9,35%.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Escolher bem é combinar a aplicação com o objetivo: quando o dinheiro será usado, quanto risco se aceita, qual o rendimento líquido.",
+          "Confira cada etapa. 11% × 0,85 = 9,35%."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 9.35,
+          "tolerance": 0,
+          "acceptedForms": ["decimal", "fraction"]
+        },
+        "misreads": [
+          {
+            "value": 9.5,
+            "feedback": "9,5% é o rendimento de B."
+          }
+        ]
+      },
+      {
+        "id": "renda-fixa-5-3",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:escolher",
+        "prompt": "A aplicação A rende 11% ao ano e paga 15% de imposto sobre o rendimento. A aplicação B rende 9,5% ao ano, isenta. Sem outros custos, qual rende mais líquido?",
+        "explanation": "A diferença é pequena, mas B vence.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Escolher bem é combinar a aplicação com o objetivo: quando o dinheiro será usado, quanto risco se aceita, qual o rendimento líquido.",
+          "Confira cada etapa. A diferença é pequena, mas B vence."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["A, porque 11% é maior", "B, com 9,5% contra 9,35%", "Empatam"],
+        "answer": "B, com 9,5% contra 9,35%",
+        "misconceptions": {
+          "A, porque 11% é maior": "Depois do imposto, A rende 9,35%. A diferença é pequena, mas B vence.",
+          "Empatam": "9,35% e 9,5% são diferentes. A diferença é pequena, mas B vence."
+        }
+      },
+      {
+        "id": "renda-fixa-5-4",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:escolher",
+        "prompt": "Uma pessoa tem R$ 20.000: separa 6 meses de gastos de R$ 2.000 para emergência e aplica o resto por prazo mais longo. Quanto vai para o prazo mais longo, em reais?",
+        "explanation": "Reserva 12.000; resto 8.000.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Escolher bem é combinar a aplicação com o objetivo: quando o dinheiro será usado, quanto risco se aceita, qual o rendimento líquido.",
+          "Confira cada etapa. Reserva 12.000; resto 8.000."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 8000,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 12000,
+            "feedback": "12.000 é a reserva, que fica com liquidez."
+          }
+        ]
+      },
+      {
+        "id": "renda-fixa-5-5",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:escolher",
+        "prompt": "Uma pessoa acredita que os juros vão cair no próximo ano. Entre uma prefixada e uma pós-fixada de mesmo risco, ela tende a preferir:",
+        "explanation": "Se os juros caírem, a pós-fixada renderá menos.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Escolher bem é combinar a aplicação com o objetivo: quando o dinheiro será usado, quanto risco se aceita, qual o rendimento líquido.",
+          "Confira cada etapa. Se os juros caírem, a pós-fixada renderá menos."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "A pós-fixada, que acompanharia a queda",
+          "A prefixada, que trava a taxa atual",
+          "Tanto faz"
+        ],
+        "answer": "A prefixada, que trava a taxa atual",
+        "misconceptions": {
+          "A pós-fixada, que acompanharia a queda": "Acompanhar a queda é justamente o que ela quer evitar. Se os juros caírem, a pós-fixada renderá menos.",
+          "Tanto faz": "A expectativa muda a preferência. Se os juros caírem, a pós-fixada renderá menos."
+        }
+      },
+      {
+        "id": "renda-fixa-5-6",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:escolher",
+        "prompt": "Um título atrelado à inflação paga inflação + 6% ao ano. Com inflação de 5%, quanto valem R$ 10.000 depois de 1 ano, antes de impostos, em reais?",
+        "explanation": "10.000 × 1,05 × 1,06 = 11.130.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Escolher bem é combinar a aplicação com o objetivo: quando o dinheiro será usado, quanto risco se aceita, qual o rendimento líquido.",
+          "Confira cada etapa. 10.000 × 1,05 × 1,06 = 11.130."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 11130,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 11100,
+            "feedback": "11.100 soma as taxas; o cálculo multiplica os fatores."
+          }
+        ]
+      },
+      {
+        "id": "renda-fixa-5-7",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:escolher",
+        "prompt": "Qual é a vantagem principal de um título atrelado à inflação para objetivos de longo prazo?",
+        "explanation": "Ele paga a inflação do período mais uma taxa. O ganho real é conhecido antes de impostos, se o título for mantido até o vencimento e o emissor pagar.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Escolher bem é combinar a aplicação com o objetivo: quando o dinheiro será usado, quanto risco se aceita, qual o rendimento líquido.",
+          "Confira cada etapa. Ele paga a inflação do período mais uma taxa. O ganho real é conhecido antes de impostos, se o título for mantido até o vencimento e o emissor pagar."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Proteger o poder de compra ao longo do tempo",
+          "Não ter risco algum, mesmo vendido antes",
+          "Render sempre mais que qualquer prefixado"
+        ],
+        "answer": "Proteger o poder de compra ao longo do tempo",
+        "misconceptions": {
+          "Render sempre mais que qualquer prefixado": "Em alguns períodos um prefixado pode render mais, por exemplo se a inflação ficar baixa. Ele paga a inflação do período mais uma taxa. O ganho real é conhecido antes de impostos, se o título for mantido até o vencimento e o emissor pagar.",
+          "Não ter risco algum, mesmo vendido antes": "Também tem riscos: vendido antes do prazo pode render menos, e o emissor pode não pagar. Ele paga a inflação do período mais uma taxa. O ganho real é conhecido antes de impostos, se o título for mantido até o vencimento e o emissor pagar."
+        }
+      },
+      {
+        "id": "renda-fixa-5-8",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:escolher",
+        "prompt": "Uma análise responsável de aplicações de renda fixa deve terminar com:",
+        "explanation": "Cada pessoa tem objetivo, prazo e tolerância diferentes.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Escolher bem é combinar a aplicação com o objetivo: quando o dinheiro será usado, quanto risco se aceita, qual o rendimento líquido.",
+          "Confira cada etapa. Cada pessoa tem objetivo, prazo e tolerância diferentes."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "A indicação de um produto específico como o melhor para todos",
+          "Uma comparação dos rendimentos líquidos, com as premissas de taxa e prazo",
+          "A promessa de um valor final garantido"
+        ],
+        "answer": "Uma comparação dos rendimentos líquidos, com as premissas de taxa e prazo",
+        "misconceptions": {
+          "A indicação de um produto específico como o melhor para todos": "O melhor depende de cada pessoa e objetivo. Cada pessoa tem objetivo, prazo e tolerância diferentes.",
+          "A promessa de um valor final garantido": "Taxas pós-fixadas e riscos impedem garantir o valor. Cada pessoa tem objetivo, prazo e tolerância diferentes."
+        }
+      },
+      {
+        "id": "renda-fixa-5-9",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:comparacao-de-metodos",
+        "prompt": "Na missão “Escolher renda fixa”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.",
+        "explanation": "Comparar dois caminhos com os mesmos dados mostra se a conclusão é firme.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A escolha vem só depois de comparar.",
+          "A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "verify",
+            "label": "Escolher uma conclusão e justificar a escolha"
+          },
+          {
+            "id": "understand",
+            "label": "Descrever duas estratégias possíveis"
+          },
+          {
+            "id": "represent",
+            "label": "Executar as duas com os mesmos dados"
+          },
+          {
+            "id": "solve",
+            "label": "Comparar etapas e resultados"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "renda-fixa-5-10",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:argumentacao-3",
+        "prompt": "Explique por que um título prefixado vendido antes do vencimento pode dar prejuízo quando as taxas sobem.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: rendimento líquido e risco.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "O título promete pagar um valor fixo no vencimento, como R$ 1.100 daqui a um ano. Se as taxas do mercado sobem para 15%, quem compra esse título hoje pode aplicar em outro lugar a 15%. Para aceitar o título antigo, só paga o valor presente de R$ 1.100 a 15%, cerca de R$ 957. Quem comprou por R$ 1.000 a 10% e vende logo depois da alta recebe menos do que aplicou."
+      }
+    ]
+  },
+  {
+    "id": "renda-fixa-recuperacao-1",
+    "version": 1,
+    "title": "Renda fixa: novo encontro 1",
+    "skillId": "renda-fixa",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "renda-fixa-recuperacao-1-1",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:remuneracao",
+        "prompt": "Um título hipotético paga 6% sobre R$ 1.400 em um período, sem custos. Qual é o rendimento bruto em reais?",
+        "explanation": "1.400 × 0,06 = 84.",
+        "hints": [
+          "A taxa do exemplo se aplica ao capital e ao período indicados.",
+          "Calcule o rendimento bruto antes de deduzir custos.",
+          "1.400 × 0,06 = 84."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 84,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "renda-fixa-recuperacao-1-2",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:liquido",
+        "prompt": "Um exemplo rende R$ 160 brutos. Cobra imposto hipotético de 15% somente sobre o ganho e taxa fixa de R$ 6. Qual é o ganho líquido em reais?",
+        "explanation": "Imposto 24; ganho líquido 160 − 24 − 6 = 130.",
+        "hints": [
+          "Impostos do exemplo incidem apenas sobre a base declarada.",
+          "Subtraia do ganho bruto o imposto sobre o ganho e os custos informados.",
+          "Imposto 24; ganho líquido 160 − 24 − 6 = 130."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 130,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "renda-fixa-recuperacao-1-3",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:liquidez",
+        "prompt": "O dinheiro é necessário amanhã. A permite resgate hoje com crédito hoje; B só permite resgate em 30 dias. Qual atende ao prazo informado?",
+        "explanation": "A disponibiliza o dinheiro antes da necessidade; B não.",
+        "hints": [
+          "Liquidez trata da possibilidade e do prazo de transformar o investimento em dinheiro disponível.",
+          "Compare o dia em que o dinheiro é necessário com o prazo de resgate.",
+          "A disponibiliza o dinheiro antes da necessidade; B não."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["B", "Ambos atendem", "A"],
+        "answer": "A",
+        "misconceptions": {
+          "B": "Esta alternativa não corresponde às condições da pergunta. A disponibiliza o dinheiro antes da necessidade; B não.",
+          "Ambos atendem": "Confira esta alternativa usando a relação pedida. A disponibiliza o dinheiro antes da necessidade; B não."
+        }
+      }
+    ]
+  },
+  {
+    "id": "renda-fixa-recuperacao-2",
+    "version": 1,
+    "title": "Renda fixa: novo encontro 2",
+    "skillId": "renda-fixa",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "renda-fixa-recuperacao-2-1",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:remuneracao",
+        "prompt": "Um título hipotético remunera 80% de um índice que rendeu 10% no período. Pelo modelo proporcional deste exercício, qual é a taxa do título em %?",
+        "explanation": "80% de 10% = 8%.",
+        "hints": [
+          "A taxa do exemplo se aplica ao capital e ao período indicados.",
+          "Multiplique a taxa do índice pela fração contratada.",
+          "80% de 10% = 8%."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 8,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "renda-fixa-recuperacao-2-2",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:liquido",
+        "prompt": "Um investimento hipotético de R$ 900 rende R$ 120 brutos. Há imposto de 20% só sobre o ganho, sem outras taxas. Qual é o saldo líquido final em reais?",
+        "explanation": "Imposto 24; ganho líquido 96; saldo 900 + 96 = 996.",
+        "hints": [
+          "Impostos do exemplo incidem apenas sobre a base declarada.",
+          "Desconte o imposto do ganho bruto e acrescente o ganho líquido ao capital inicial.",
+          "Imposto 24; ganho líquido 96; saldo 900 + 96 = 996."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 996,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "renda-fixa-recuperacao-2-3",
+        "skillId": "renda-fixa",
+        "familyId": "renda-fixa:learn:liquidez",
+        "prompt": "Um resgate é solicitado na segunda-feira e leva 2 dias úteis. Sem feriados, em qual dia ocorre o crédito?",
+        "explanation": "Terça é o primeiro dia útil seguinte; quarta é o segundo.",
+        "hints": [
+          "Liquidez trata da possibilidade e do prazo de transformar o investimento em dinheiro disponível.",
+          "Conte os dias úteis seguintes à solicitação, sem incluir a segunda-feira.",
+          "Terça é o primeiro dia útil seguinte; quarta é o segundo."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["Quinta-feira", "Quarta-feira", "Terça-feira"],
+        "answer": "Quarta-feira",
+        "misconceptions": {
+          "Terça-feira": "Esta alternativa não corresponde às condições da pergunta. Terça é o primeiro dia útil seguinte; quarta é o segundo.",
+          "Quinta-feira": "Confira esta alternativa usando a relação pedida. Terça é o primeiro dia útil seguinte; quarta é o segundo."
+        }
+      }
+    ]
+  }
+]

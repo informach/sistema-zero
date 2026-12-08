@@ -7,7 +7,7 @@ import { SocioemotionalSkillSchema } from '../socioemotional'
  * Ficha da atividade (proposta Família, Etapa 3; estudo "Jogos que a criança constrói", seção 6).
  *
  * A autoria permite níveis, faixa etária sugerida e áreas. O nível é preso ao conceito da BNCC,
- * não à idade: 0 é a Educação Infantil e 1 a 9 são os anos do Ensino Fundamental. A criança vê o
+ * não à idade: 0 é a Educação Infantil, 1 a 9 são os anos do Ensino Fundamental e 10 a 12 os anos do Ensino Médio. A criança vê o
  * número; responsáveis e professores também veem a referência ("2º ano") e os códigos.
  * Nenhum nível trava e a idade é só sugestão: nada aqui decide acesso, licença ou começo.
  *
@@ -16,7 +16,7 @@ import { SocioemotionalSkillSchema } from '../socioemotional'
  */
 
 export const ACTIVITY_LEVEL_MIN = 0
-export const ACTIVITY_LEVEL_MAX = 9
+export const ACTIVITY_LEVEL_MAX = 12
 export const ACTIVITY_LEVELS = [
   { level: 0, bnccReference: 'Educação Infantil' },
   { level: 1, bnccReference: '1º ano' },
@@ -28,6 +28,9 @@ export const ACTIVITY_LEVELS = [
   { level: 7, bnccReference: '7º ano' },
   { level: 8, bnccReference: '8º ano' },
   { level: 9, bnccReference: '9º ano' },
+  { level: 10, bnccReference: '1º ano do Ensino Médio' },
+  { level: 11, bnccReference: '2º ano do Ensino Médio' },
+  { level: 12, bnccReference: '3º ano do Ensino Médio' },
 ] as const
 export const ActivityLevelSchema = z.number().int().min(ACTIVITY_LEVEL_MIN).max(ACTIVITY_LEVEL_MAX)
 export type ActivityLevel = z.infer<typeof ActivityLevelSchema>

@@ -1,0 +1,1376 @@
+[
+  {
+    "id": "orientacao-espacial-1",
+    "version": 1,
+    "title": "Onde está?",
+    "skillId": "orientacao-espacial",
+    "objective": "Descrever posições com esquerda, direita, em cima, embaixo, entre e ao lado.",
+    "introduction": "Para dizer onde algo está, usamos palavras de posição: à esquerda, à direita, em cima, embaixo, entre. A posição depende de quem olha e de onde está o objeto.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": [],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "orientacao-espacial-1-1",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:posicao",
+        "prompt": "Em uma prateleira, da esquerda para a direita, estão: urso, boneca, carrinho, bola. O que está entre a boneca e a bola?",
+        "explanation": "A ordem é urso, boneca, carrinho, bola; entre boneca e bola está o carrinho.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para dizer onde algo está, usamos palavras de posição: à esquerda, à direita, em cima, embaixo, entre.",
+          "Veja como se resolve. A ordem é urso, boneca, carrinho, bola; entre boneca e bola está o carrinho."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["A boneca", "O urso", "O carrinho"],
+        "answer": "O carrinho",
+        "misconceptions": {
+          "O urso": "O urso está na ponta esquerda. A ordem é urso, boneca, carrinho, bola; entre boneca e bola está o carrinho.",
+          "A boneca": "A boneca é um dos limites, não o que está entre. A ordem é urso, boneca, carrinho, bola; entre boneca e bola está o carrinho."
+        }
+      },
+      {
+        "id": "orientacao-espacial-1-2",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:posicao",
+        "prompt": "Numa fila de 9 crianças, Tomás é o 4º da esquerda para a direita. Qual é a posição dele contando da direita para a esquerda?",
+        "explanation": "À direita de Tomás há 5 crianças; ele é o 6º pela direita. Conferindo: 4 + 6 = 9 + 1.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para dizer onde algo está, usamos palavras de posição: à esquerda, à direita, em cima, embaixo, entre.",
+          "Veja como se resolve. À direita de Tomás há 5 crianças; ele é o 6º pela direita. Conferindo: 4 + 6 = 9 + 1."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 5,
+            "feedback": "5 é quantas crianças estão à direita dele; ele mesmo é o 6º."
+          }
+        ]
+      },
+      {
+        "id": "orientacao-espacial-1-3",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:posicao",
+        "prompt": "Ana está de frente para Bruno. Ana levanta a mão direita. Do ponto de vista de Bruno, a mão levantada está:",
+        "explanation": "Quando duas pessoas estão de frente, a direita de uma fica do lado da esquerda da outra.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para dizer onde algo está, usamos palavras de posição: à esquerda, à direita, em cima, embaixo, entre.",
+          "Veja como se resolve. Quando duas pessoas estão de frente, a direita de uma fica do lado da esquerda da outra."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["À esquerda dele", "Não dá para saber", "À direita dele"],
+        "answer": "À esquerda dele",
+        "misconceptions": {
+          "À direita dele": "Se estivessem lado a lado, seria a direita; de frente, os lados trocam. Quando duas pessoas estão de frente, a direita de uma fica do lado da esquerda da outra.",
+          "Não dá para saber": "Dá para saber: de frente, os lados se invertem. Quando duas pessoas estão de frente, a direita de uma fica do lado da esquerda da outra."
+        }
+      },
+      {
+        "id": "orientacao-espacial-1-4",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:posicao",
+        "prompt": "Em um armário com 3 prateleiras, os pratos estão em cima dos copos e as panelas estão embaixo dos copos. Em que prateleira estão os copos?",
+        "explanation": "Pratos em cima, copos no meio, panelas embaixo.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para dizer onde algo está, usamos palavras de posição: à esquerda, à direita, em cima, embaixo, entre.",
+          "Veja como se resolve. Pratos em cima, copos no meio, panelas embaixo."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Na de baixo", "Na do meio", "Na de cima"],
+        "answer": "Na do meio",
+        "misconceptions": {
+          "Na de cima": "Em cima estão os pratos. Pratos em cima, copos no meio, panelas embaixo.",
+          "Na de baixo": "Embaixo estão as panelas. Pratos em cima, copos no meio, panelas embaixo."
+        }
+      },
+      {
+        "id": "orientacao-espacial-1-5",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:posicao",
+        "prompt": "Em uma estante com 5 andares, contados de baixo para cima, os jogos estão no 2º andar. Quantos andares há acima dos jogos?",
+        "explanation": "Acima do 2º andar estão o 3º, o 4º e o 5º: 3 andares.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para dizer onde algo está, usamos palavras de posição: à esquerda, à direita, em cima, embaixo, entre.",
+          "Veja como se resolve. Acima do 2º andar estão o 3º, o 4º e o 5º: 3 andares."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 2,
+            "feedback": "2 é o andar dos jogos; acima dele há 3."
+          }
+        ]
+      },
+      {
+        "id": "orientacao-espacial-1-6",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:posicao",
+        "prompt": "Luca olha para uma casa: a porta fica no meio, a janela azul à esquerda da porta e a janela verde à direita. Quem está dentro da casa, olhando para fora pela porta, vê a janela azul:",
+        "explanation": "De dentro, olhando para fora, a pessoa está virada ao contrário de Luca, então os lados trocam.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para dizer onde algo está, usamos palavras de posição: à esquerda, à direita, em cima, embaixo, entre.",
+          "Veja como se resolve. De dentro, olhando para fora, a pessoa está virada ao contrário de Luca, então os lados trocam."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["À sua esquerda", "À sua direita", "Atrás de si"],
+        "answer": "À sua direita",
+        "misconceptions": {
+          "À sua esquerda": "À esquerda é como Luca vê, de fora. De dentro, olhando para fora, a pessoa está virada ao contrário de Luca, então os lados trocam.",
+          "Atrás de si": "As janelas ficam na mesma parede da porta, não atrás. De dentro, olhando para fora, a pessoa está virada ao contrário de Luca, então os lados trocam."
+        }
+      },
+      {
+        "id": "orientacao-espacial-1-7",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:posicao",
+        "prompt": "Em uma fila de 12 pessoas, Sara é a 5ª e Davi é o 9º, contando do mesmo lado. Quantas pessoas há entre os dois?",
+        "explanation": "Entre a 5ª e a 9ª estão a 6ª, a 7ª e a 8ª: 3 pessoas.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para dizer onde algo está, usamos palavras de posição: à esquerda, à direita, em cima, embaixo, entre.",
+          "Veja como se resolve. Entre a 5ª e a 9ª estão a 6ª, a 7ª e a 8ª: 3 pessoas."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 4,
+            "feedback": "9 − 5 = 4 conta o Davi; entre os dois há 3."
+          }
+        ]
+      },
+      {
+        "id": "orientacao-espacial-1-8",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:posicao",
+        "prompt": "Numa mesa redonda com 6 lugares, seis amigos ocupam todos os lugares. Bia está de frente para Caio. Quantas pessoas há entre eles, de cada lado?",
+        "explanation": "Tirando Bia e Caio, sobram 4 amigos, 2 de cada lado.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para dizer onde algo está, usamos palavras de posição: à esquerda, à direita, em cima, embaixo, entre.",
+          "Veja como se resolve. Tirando Bia e Caio, sobram 4 amigos, 2 de cada lado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["1 de cada lado", "2 de cada lado", "3 de cada lado"],
+        "answer": "2 de cada lado",
+        "misconceptions": {
+          "3 de cada lado": "3 de cada lado daria 8 lugares. Tirando Bia e Caio, sobram 4 amigos, 2 de cada lado.",
+          "1 de cada lado": "1 de cada lado daria 4 lugares. Tirando Bia e Caio, sobram 4 amigos, 2 de cada lado."
+        }
+      }
+    ]
+  },
+  {
+    "id": "orientacao-espacial-2",
+    "version": 1,
+    "title": "Passos na malha",
+    "skillId": "orientacao-espacial",
+    "objective": "Seguir e escrever caminhos em uma malha quadriculada usando passos para os lados, para cima e para baixo.",
+    "introduction": "Numa malha, cada casa tem uma coluna (letra) e uma linha (número). Um caminho é uma lista de passos: 2 para a direita, 1 para cima. Contar os passos com cuidado leva à casa certa.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["orientacao-espacial-1"],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "orientacao-espacial-2-1",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:malha",
+        "prompt": "Um robô está na casa B2 de uma malha. Ele anda 3 casas para a direita e 1 para cima. Onde ele para? As colunas vão de A a F e as linhas de 1 a 5, de baixo para cima.",
+        "explanation": "B, C, D, E: três à direita chega em E; 2 + 1 = 3.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Numa malha, cada casa tem uma coluna (letra) e uma linha (número).",
+          "Veja como se resolve. B, C, D, E: três à direita chega em E; 2 + 1 = 3."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["C5", "E3", "E1"],
+        "answer": "E3",
+        "misconceptions": {
+          "E1": "Para cima o número da linha aumenta: de 2 vai para 3. B, C, D, E: três à direita chega em E; 2 + 1 = 3.",
+          "C5": "3 à direita muda a letra em 3, de B para E. B, C, D, E: três à direita chega em E; 2 + 1 = 3."
+        }
+      },
+      {
+        "id": "orientacao-espacial-2-2",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:malha",
+        "prompt": "Numa malha, para ir da casa A1 até a casa D4 andando só para a direita e para cima, quantos passos são dados no total?",
+        "explanation": "De A a D são 3 passos para a direita; de 1 a 4 são 3 para cima: 6 passos.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Numa malha, cada casa tem uma coluna (letra) e uma linha (número).",
+          "Veja como se resolve. De A a D são 3 passos para a direita; de 1 a 4 são 3 para cima: 6 passos."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 3,
+            "feedback": "3 é só uma das direções; a outra também tem 3 passos."
+          }
+        ]
+      },
+      {
+        "id": "orientacao-espacial-2-3",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:malha",
+        "prompt": "Um caminho é: 2 para cima, 3 para a direita, 2 para baixo. Ao final, em relação ao ponto de partida, o robô está:",
+        "explanation": "Os 2 para cima e os 2 para baixo se cancelam; sobram 3 para a direita.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Numa malha, cada casa tem uma coluna (letra) e uma linha (número).",
+          "Veja como se resolve. Os 2 para cima e os 2 para baixo se cancelam; sobram 3 para a direita."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "3 casas à direita e 2 acima",
+          "3 casas à direita, na mesma linha",
+          "Na mesma casa"
+        ],
+        "answer": "3 casas à direita, na mesma linha",
+        "misconceptions": {
+          "3 casas à direita e 2 acima": "Os 2 para baixo desfazem os 2 para cima. Os 2 para cima e os 2 para baixo se cancelam; sobram 3 para a direita.",
+          "Na mesma casa": "Os 3 para a direita não foram desfeitos. Os 2 para cima e os 2 para baixo se cancelam; sobram 3 para a direita."
+        }
+      },
+      {
+        "id": "orientacao-espacial-2-4",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:malha",
+        "prompt": "Um jogador anda 4 casas para a direita, depois 6 para a esquerda. Quantas casas ele está do ponto de partida?",
+        "explanation": "4 para a direita e 6 para a esquerda: termina 2 casas à esquerda de onde começou.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Numa malha, cada casa tem uma coluna (letra) e uma linha (número).",
+          "Veja como se resolve. 4 para a direita e 6 para a esquerda: termina 2 casas à esquerda de onde começou."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 2,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 10,
+            "feedback": "10 é o total andado; a pergunta é a distância até o ponto de partida."
+          }
+        ]
+      },
+      {
+        "id": "orientacao-espacial-2-5",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:malha",
+        "prompt": "Duas formigas saem da mesma casa. Uma anda 2 para cima e 2 para a direita. A outra anda 2 para a direita e 2 para cima. Onde elas param?",
+        "explanation": "A ordem dos passos não muda a casa final quando os passos são os mesmos.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Numa malha, cada casa tem uma coluna (letra) e uma linha (número).",
+          "Veja como se resolve. A ordem dos passos não muda a casa final quando os passos são os mesmos."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Em casas vizinhas", "Na mesma casa", "A 4 casas uma da outra"],
+        "answer": "Na mesma casa",
+        "misconceptions": {
+          "Em casas vizinhas": "Os passos são iguais, só trocaram de ordem. A ordem dos passos não muda a casa final quando os passos são os mesmos.",
+          "A 4 casas uma da outra": "Nenhuma andou mais que a outra em nenhuma direção. A ordem dos passos não muda a casa final quando os passos são os mesmos."
+        }
+      },
+      {
+        "id": "orientacao-espacial-2-6",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:malha",
+        "prompt": "Uma malha tem 5 colunas e 4 linhas. Quantas casas ela tem ao todo?",
+        "explanation": "5 × 4 = 20 casas.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Numa malha, cada casa tem uma coluna (letra) e uma linha (número).",
+          "Veja como se resolve. 5 × 4 = 20 casas."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 20,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 9,
+            "feedback": "Somou colunas e linhas; cada uma das 4 linhas tem 5 casas."
+          }
+        ]
+      },
+      {
+        "id": "orientacao-espacial-2-7",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:malha",
+        "prompt": "Para ir da casa C1 até a casa C5 sem sair da coluna C, o robô deve andar:",
+        "explanation": "De 1 até 5 são 4 passos, todos na mesma coluna.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Numa malha, cada casa tem uma coluna (letra) e uma linha (número).",
+          "Veja como se resolve. De 1 até 5 são 4 passos, todos na mesma coluna."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["4 casas para cima", "4 casas para a direita", "5 casas para cima"],
+        "answer": "4 casas para cima",
+        "misconceptions": {
+          "5 casas para cima": "De 1 a 5 são 4 passos, não 5. De 1 até 5 são 4 passos, todos na mesma coluna.",
+          "4 casas para a direita": "Para a direita mudaria a coluna, e ele deve ficar em C. De 1 até 5 são 4 passos, todos na mesma coluna."
+        }
+      },
+      {
+        "id": "orientacao-espacial-2-8",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:malha",
+        "prompt": "Qual sequência de passos leva da casa A1 à casa B3?",
+        "explanation": "De A para B é 1 coluna; de 1 para 3 são 2 linhas.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Numa malha, cada casa tem uma coluna (letra) e uma linha (número).",
+          "Veja como se resolve. De A para B é 1 coluna; de 1 para 3 são 2 linhas."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "1 para a direita e 2 para cima",
+          "2 para a direita e 1 para cima",
+          "1 para a direita e 3 para cima"
+        ],
+        "answer": "1 para a direita e 2 para cima",
+        "misconceptions": {
+          "2 para a direita e 1 para cima": "2 para a direita chegaria na coluna C. De A para B é 1 coluna; de 1 para 3 são 2 linhas.",
+          "1 para a direita e 3 para cima": "3 para cima chegaria na linha 4. De A para B é 1 coluna; de 1 para 3 são 2 linhas."
+        }
+      }
+    ]
+  },
+  {
+    "id": "orientacao-espacial-3",
+    "version": 1,
+    "title": "Giros e voltas",
+    "skillId": "orientacao-espacial",
+    "objective": "Reconhecer giros de um quarto, meia volta e volta inteira e o que muda na direção.",
+    "introduction": "Um giro muda para onde se olha. Um quarto de volta para a direita, olhando para o norte, faz olhar para o leste. Meia volta faz olhar para trás. Uma volta inteira volta ao começo.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["orientacao-espacial-2"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "orientacao-espacial-3-1",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:giro",
+        "prompt": "Uma menina olha para o norte e dá meia volta. Para onde ela olha agora?",
+        "explanation": "Meia volta é olhar para o lado contrário: do norte para o sul.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um giro muda para onde se olha.",
+          "Veja como se resolve. Meia volta é olhar para o lado contrário: do norte para o sul."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Leste", "Sul", "Norte"],
+        "answer": "Sul",
+        "misconceptions": {
+          "Leste": "Leste seria um quarto de volta para a direita. Meia volta é olhar para o lado contrário: do norte para o sul.",
+          "Norte": "Norte seria uma volta inteira. Meia volta é olhar para o lado contrário: do norte para o sul."
+        }
+      },
+      {
+        "id": "orientacao-espacial-3-2",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:giro",
+        "prompt": "Um ponteiro faz 3 quartos de volta. Quantos quartos de volta faltam para completar uma volta inteira?",
+        "explanation": "Uma volta tem 4 quartos; 4 − 3 = 1.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um giro muda para onde se olha.",
+          "Veja como se resolve. Uma volta tem 4 quartos; 4 − 3 = 1."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 1,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 3,
+            "feedback": "3 é o que já foi girado; falta 1 quarto."
+          }
+        ]
+      },
+      {
+        "id": "orientacao-espacial-3-3",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:giro",
+        "prompt": "Um robô olha para o leste e gira um quarto de volta para a esquerda. Para onde ele olha?",
+        "explanation": "Olhando para o leste, a esquerda é o norte.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um giro muda para onde se olha.",
+          "Veja como se resolve. Olhando para o leste, a esquerda é o norte."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Norte", "Oeste", "Sul"],
+        "answer": "Norte",
+        "misconceptions": {
+          "Sul": "Sul é um quarto de volta para a direita. Olhando para o leste, a esquerda é o norte.",
+          "Oeste": "Oeste seria meia volta. Olhando para o leste, a esquerda é o norte."
+        }
+      },
+      {
+        "id": "orientacao-espacial-3-4",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:giro",
+        "prompt": "Uma seta aponta para cima. Depois de dar 2 quartos de volta para a direita, ela aponta para:",
+        "explanation": "2 quartos de volta é meia volta: de cima para baixo.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um giro muda para onde se olha.",
+          "Veja como se resolve. 2 quartos de volta é meia volta: de cima para baixo."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Direita", "Baixo", "Cima"],
+        "answer": "Baixo",
+        "misconceptions": {
+          "Direita": "Direita é depois de 1 quarto de volta. 2 quartos de volta é meia volta: de cima para baixo.",
+          "Cima": "Cima seria depois de 4 quartos. 2 quartos de volta é meia volta: de cima para baixo."
+        }
+      },
+      {
+        "id": "orientacao-espacial-3-5",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:giro",
+        "prompt": "Uma dançarina gira 6 quartos de volta para a direita. Depois de tirar as voltas inteiras, quantos quartos de volta sobram?",
+        "explanation": "4 quartos fazem 1 volta; sobram 2 quartos, ou seja, meia volta.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um giro muda para onde se olha.",
+          "Veja como se resolve. 4 quartos fazem 1 volta; sobram 2 quartos, ou seja, meia volta."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 2,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 6,
+            "feedback": "6 quartos são mais que uma volta; tire os 4 da volta inteira."
+          }
+        ]
+      },
+      {
+        "id": "orientacao-espacial-3-6",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:giro",
+        "prompt": "Um carrinho olha para o norte, gira um quarto para a direita, depois mais um quarto para a direita e por fim um quarto para a esquerda. Para onde ele olha?",
+        "explanation": "Norte, leste, sul, e o quarto para a esquerda volta para o leste.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um giro muda para onde se olha.",
+          "Veja como se resolve. Norte, leste, sul, e o quarto para a esquerda volta para o leste."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Oeste", "Sul", "Leste"],
+        "answer": "Leste",
+        "misconceptions": {
+          "Sul": "Sul é antes do último giro. Norte, leste, sul, e o quarto para a esquerda volta para o leste.",
+          "Oeste": "Oeste seria mais um quarto para a direita, não para a esquerda. Norte, leste, sul, e o quarto para a esquerda volta para o leste."
+        }
+      },
+      {
+        "id": "orientacao-espacial-3-7",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:giro",
+        "prompt": "A letra L é girada meia volta. Como ela fica?",
+        "explanation": "Meia volta vira a figura de cabeça para baixo e troca os lados: o pé fica em cima, apontando para a esquerda, e a perna desce dele.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um giro muda para onde se olha.",
+          "Veja como se resolve. Meia volta vira a figura de cabeça para baixo e troca os lados: o pé fica em cima, apontando para a esquerda, e a perna desce dele."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Com o pé em cima, apontando para a esquerda",
+          "Com o pé em cima, apontando para a direita",
+          "Igual, com o pé embaixo, para a direita"
+        ],
+        "answer": "Com o pé em cima, apontando para a esquerda",
+        "misconceptions": {
+          "Com o pé em cima, apontando para a direita": "Pé em cima apontando para a direita é o L virado como num espelho; na meia volta o pé também troca de lado. Meia volta vira a figura de cabeça para baixo e troca os lados: o pé fica em cima, apontando para a esquerda, e a perna desce dele.",
+          "Igual, com o pé embaixo, para a direita": "Só figuras que não mudam com meia volta, como o S ou o N, ficam iguais; o L fica de cabeça para baixo. Meia volta vira a figura de cabeça para baixo e troca os lados: o pé fica em cima, apontando para a esquerda, e a perna desce dele."
+        }
+      },
+      {
+        "id": "orientacao-espacial-3-8",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:giro",
+        "prompt": "Um ponteiro de relógio vai do 12 até o 3. Quantos quartos de volta ele deu?",
+        "explanation": "Do 12 ao 3 é um quarto do mostrador: 1 quarto de volta.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um giro muda para onde se olha.",
+          "Veja como se resolve. Do 12 ao 3 é um quarto do mostrador: 1 quarto de volta."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 1,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 3,
+            "feedback": "3 é o número no mostrador; do 12 ao 3 é um quarto do caminho."
+          }
+        ]
+      },
+      {
+        "id": "orientacao-espacial-3-9",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:metodo-organizado",
+        "prompt": "Coloque em ordem os passos para explicar a alguém como chegar a um lugar.",
+        "explanation": "Sem o começo e a direção inicial, as viradas ficam sem sentido; a chegada fecha a instrução.",
+        "hints": [
+          "O que você faz primeiro?",
+          "O primeiro passo é dizer onde a pessoa começa e para onde está olhando.",
+          "A ordem completa é: dizer onde a pessoa começa e para onde está olhando, depois dizer quanto andar no primeiro trecho, depois dizer para que lado virar em cada esquina e quanto andar depois, depois dizer como reconhecer que chegou."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "represent",
+            "label": "Dizer quanto andar no primeiro trecho"
+          },
+          {
+            "id": "solve",
+            "label": "Dizer para que lado virar em cada esquina e quanto andar depois"
+          },
+          {
+            "id": "verify",
+            "label": "Dizer como reconhecer que chegou"
+          },
+          {
+            "id": "understand",
+            "label": "Dizer onde a pessoa começa e para onde está olhando"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "orientacao-espacial-3-10",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:argumentacao-1",
+        "prompt": "Explique por que a mão direita de quem está de frente para você fica do seu lado esquerdo.",
+        "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta.",
+        "hints": [
+          "Comece dizendo qual ideia você usou.",
+          "Mostre um exemplo ou uma conta que ajude a entender.",
+          "Termine respondendo à pergunta."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua explicação. Se quiser, fale e um adulto escreve para você.",
+          "minLength": 12,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa bem a ideia da missão: a posição de quem olha.",
+          "Mostra um exemplo ou uma conta.",
+          "Termina respondendo à pergunta."
+        ],
+        "sampleResponse": "Quando eu fico de frente para alguém, é como se a pessoa estivesse virada ao contrário de mim. O lado direito dela aponta para o meu lado esquerdo, como num espelho. Se ficássemos lado a lado, olhando para o mesmo lugar, as direitas coincidiriam."
+      }
+    ]
+  },
+  {
+    "id": "orientacao-espacial-4",
+    "version": 1,
+    "title": "De que lado se vê",
+    "skillId": "orientacao-espacial",
+    "objective": "Imaginar como um objeto ou uma cena aparece vista de outro lugar: de cima, de frente, de lado, no espelho.",
+    "introduction": "A mesma coisa parece diferente de lugares diferentes. Vista de cima, uma pilha mostra só o topo; no espelho, esquerda e direita trocam de lugar.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["orientacao-espacial-3"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "orientacao-espacial-4-1",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:vista",
+        "prompt": "Uma torre tem 3 cubos empilhados. Vista de cima, quantos quadrados aparecem?",
+        "explanation": "De cima só se vê o cubo do topo: um quadrado.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. A mesma coisa parece diferente de lugares diferentes.",
+          "Veja como se resolve. De cima só se vê o cubo do topo: um quadrado."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["3", "1", "0"],
+        "answer": "1",
+        "misconceptions": {
+          "0": "O cubo de cima sempre aparece. De cima só se vê o cubo do topo: um quadrado.",
+          "3": "3 quadrados aparecem de frente, não de cima. De cima só se vê o cubo do topo: um quadrado."
+        }
+      },
+      {
+        "id": "orientacao-espacial-4-2",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:vista",
+        "prompt": "Sobre uma mesa há uma fileira de 4 cubos, lado a lado, da esquerda para a direita. Em cima do primeiro há mais 1 cubo. Vista de frente, quantos quadrados aparecem?",
+        "explanation": "4 na fileira de baixo e 1 em cima do primeiro: 5.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. A mesma coisa parece diferente de lugares diferentes.",
+          "Veja como se resolve. 4 na fileira de baixo e 1 em cima do primeiro: 5."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 5,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 4,
+            "feedback": "Faltou o cubo de cima, que também aparece de frente."
+          }
+        ]
+      },
+      {
+        "id": "orientacao-espacial-4-3",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:vista",
+        "prompt": "A palavra 'PATO' escrita num papel é vista num espelho. O que acontece?",
+        "explanation": "O espelho troca esquerda e direita: a ordem parece de trás para frente, e letras como o P aparecem viradas para o outro lado. A, T e O parecem iguais porque os dois lados delas são iguais.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. A mesma coisa parece diferente de lugares diferentes.",
+          "Veja como se resolve. O espelho troca esquerda e direita: a ordem parece de trás para frente, e letras como o P aparecem viradas para o outro lado. A, T e O parecem iguais porque os dois lados delas são iguais."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Só a ordem fica ao contrário: OTAP",
+          "As letras e a ordem ficam ao contrário",
+          "As letras ficam de cabeça para baixo"
+        ],
+        "answer": "As letras e a ordem ficam ao contrário",
+        "misconceptions": {
+          "Só a ordem fica ao contrário: OTAP": "O espelho também vira cada letra: o P, por exemplo, aparece com a barriga do outro lado. O espelho troca esquerda e direita: a ordem parece de trás para frente, e letras como o P aparecem viradas para o outro lado. A, T e O parecem iguais porque os dois lados delas são iguais.",
+          "As letras ficam de cabeça para baixo": "De cabeça para baixo seria um giro, não um espelho. O espelho troca esquerda e direita: a ordem parece de trás para frente, e letras como o P aparecem viradas para o outro lado. A, T e O parecem iguais porque os dois lados delas são iguais."
+        }
+      },
+      {
+        "id": "orientacao-espacial-4-4",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:vista",
+        "prompt": "Um copo está à direita de um prato quando olhamos de frente para a mesa. Quem olha a mesa do lado oposto vê o copo:",
+        "explanation": "Do lado oposto, esquerda e direita trocam.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. A mesma coisa parece diferente de lugares diferentes.",
+          "Veja como se resolve. Do lado oposto, esquerda e direita trocam."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["À direita do prato", "Atrás do prato", "À esquerda do prato"],
+        "answer": "À esquerda do prato",
+        "misconceptions": {
+          "À direita do prato": "À direita é a visão de quem está de frente. Do lado oposto, esquerda e direita trocam.",
+          "Atrás do prato": "O copo continua ao lado do prato, só o lado troca. Do lado oposto, esquerda e direita trocam."
+        }
+      },
+      {
+        "id": "orientacao-espacial-4-5",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:vista",
+        "prompt": "Uma construção de cubos, vista de cima, mostra 2 quadrados. Vista de frente, mostra 3 quadrados empilhados numa coluna e 1 ao lado. Qual é o menor número de cubos dessa construção?",
+        "explanation": "Uma coluna de 3 cubos e um cubo ao lado: 4 cubos, e de cima aparecem só 2 quadrados.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. A mesma coisa parece diferente de lugares diferentes.",
+          "Veja como se resolve. Uma coluna de 3 cubos e um cubo ao lado: 4 cubos, e de cima aparecem só 2 quadrados."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 4,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 6,
+            "feedback": "6 seria duas colunas de 3; a vista de frente mostra só 1 cubo na segunda coluna."
+          }
+        ]
+      },
+      {
+        "id": "orientacao-espacial-4-6",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:vista",
+        "prompt": "Um dado está sobre a mesa com o 1 virado para cima. Sabendo que as faces opostas somam 7, qual número está virado para a mesa?",
+        "explanation": "1 + 6 = 7: a face de baixo é o 6.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. A mesma coisa parece diferente de lugares diferentes.",
+          "Veja como se resolve. 1 + 6 = 7: a face de baixo é o 6."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["6", "5", "1"],
+        "answer": "6",
+        "misconceptions": {
+          "1": "O 1 está em cima; a face de baixo é a oposta. 1 + 6 = 7: a face de baixo é o 6.",
+          "5": "5 é oposta ao 2. 1 + 6 = 7: a face de baixo é o 6."
+        }
+      },
+      {
+        "id": "orientacao-espacial-4-7",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:vista",
+        "prompt": "Uma seta desenhada numa folha aponta para a direita. Se virarmos a folha de cabeça para baixo (meia volta), a seta aponta para:",
+        "explanation": "Meia volta inverte a direção da seta.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. A mesma coisa parece diferente de lugares diferentes.",
+          "Veja como se resolve. Meia volta inverte a direção da seta."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["A esquerda", "Cima", "A direita"],
+        "answer": "A esquerda",
+        "misconceptions": {
+          "A direita": "Virar a folha muda a direção. Meia volta inverte a direção da seta.",
+          "Cima": "Para cima seria um quarto de volta. Meia volta inverte a direção da seta."
+        }
+      },
+      {
+        "id": "orientacao-espacial-4-8",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:vista",
+        "prompt": "Um cubo grande é feito de 8 cubinhos, 2 em cada direção. Quantos cubinhos aparecem quando se olha o cubo grande de cima?",
+        "explanation": "De cima aparece a camada de cima: 2 × 2 = 4 cubinhos.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. A mesma coisa parece diferente de lugares diferentes.",
+          "Veja como se resolve. De cima aparece a camada de cima: 2 × 2 = 4 cubinhos."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 4,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 8,
+            "feedback": "A camada de baixo fica escondida sob a de cima."
+          }
+        ]
+      },
+      {
+        "id": "orientacao-espacial-4-9",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:verificacao-de-solucao",
+        "prompt": "Na missão “De que lado se vê”, você resolveu uma atividade. Coloque em ordem os passos para conferir a resposta.",
+        "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A conferência termina olhando a resposta de novo.",
+          "A ordem completa é: ler de novo a pergunta, depois olhar o desenho ou a conta que fiz, depois fazer a conta de novo, com calma, depois ver se a resposta combina com a história."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "solve",
+            "label": "Fazer a conta de novo, com calma"
+          },
+          {
+            "id": "verify",
+            "label": "Ver se a resposta combina com a história"
+          },
+          {
+            "id": "understand",
+            "label": "Ler de novo a pergunta"
+          },
+          {
+            "id": "represent",
+            "label": "Olhar o desenho ou a conta que fiz"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "orientacao-espacial-4-10",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:argumentacao-2",
+        "prompt": "Um robô anda 2 para cima, 3 para a direita e 2 para baixo. Explique onde ele termina em relação ao começo.",
+        "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta.",
+        "hints": [
+          "Comece dizendo qual ideia você usou.",
+          "Mostre um exemplo ou uma conta que ajude a entender.",
+          "Termine respondendo à pergunta."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua explicação. Se quiser, fale e um adulto escreve para você.",
+          "minLength": 12,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa bem a ideia da missão: a posição de quem olha.",
+          "Mostra um exemplo ou uma conta.",
+          "Termina respondendo à pergunta."
+        ],
+        "sampleResponse": "Os 2 para cima e os 2 para baixo se desfazem: ele sobe e depois desce a mesma quantidade. Sobram só os 3 para a direita. Então ele termina 3 casas à direita do começo, na mesma linha."
+      }
+    ]
+  },
+  {
+    "id": "orientacao-espacial-5",
+    "version": 1,
+    "title": "Mapas e instruções",
+    "skillId": "orientacao-espacial",
+    "objective": "Ler um mapa simples, seguir e criar instruções para chegar a um lugar.",
+    "introduction": "Um mapa é a cena vista de cima. Para dar um caminho, dizemos quantos quarteirões andar e para que lado virar. Quem segue as instruções precisa saber para onde está olhando.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "challenge",
+    "prerequisites": ["orientacao-espacial-4"],
+    "estimatedMinutes": 18,
+    "items": [
+      {
+        "id": "orientacao-espacial-5-1",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:mapa",
+        "prompt": "Num bairro de ruas retas, a escola fica 2 quarteirões ao norte e 3 a leste da casa de Iris. Se ela anda primeiro os 3 quarteirões a leste, para onde deve virar depois?",
+        "explanation": "Olhando para o leste, o norte fica à esquerda.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um mapa é a cena vista de cima.",
+          "Veja como se resolve. Olhando para o leste, o norte fica à esquerda."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Para a esquerda, rumo ao norte",
+          "Para a direita, rumo ao norte",
+          "Seguir em frente mais 2 quarteirões"
+        ],
+        "answer": "Para a esquerda, rumo ao norte",
+        "misconceptions": {
+          "Para a direita, rumo ao norte": "À direita de quem olha o leste está o sul, não o norte. Olhando para o leste, o norte fica à esquerda.",
+          "Seguir em frente mais 2 quarteirões": "Em frente ela continuaria indo para o leste, mas os 3 quarteirões a leste já acabaram. Olhando para o leste, o norte fica à esquerda."
+        }
+      },
+      {
+        "id": "orientacao-espacial-5-2",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:mapa",
+        "prompt": "Da casa de Iris até a escola são 2 quarteirões ao norte e 3 a leste. Quantos quarteirões ela anda no mínimo, sem atalhos, seguindo as ruas?",
+        "explanation": "2 + 3 = 5 quarteirões, em qualquer ordem.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um mapa é a cena vista de cima.",
+          "Veja como se resolve. 2 + 3 = 5 quarteirões, em qualquer ordem."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 5,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 6,
+            "feedback": "6 seria multiplicar; ela soma os quarteirões de cada direção."
+          }
+        ]
+      },
+      {
+        "id": "orientacao-espacial-5-3",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:mapa",
+        "prompt": "Numa rua reta que vai do norte ao sul ficam o parque, a praça e a padaria. O parque fica ao norte da praça, e a padaria, ao sul da praça. Quem vai do parque até a padaria por essa rua passa:",
+        "explanation": "Parque ao norte, praça no meio, padaria ao sul.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um mapa é a cena vista de cima.",
+          "Veja como se resolve. Parque ao norte, praça no meio, padaria ao sul."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Pela praça, andando para o sul",
+          "Sem passar pela praça",
+          "Pela praça, andando para o norte"
+        ],
+        "answer": "Pela praça, andando para o sul",
+        "misconceptions": {
+          "Pela praça, andando para o norte": "Norte seria o sentido contrário. Parque ao norte, praça no meio, padaria ao sul.",
+          "Sem passar pela praça": "A praça fica exatamente no caminho. Parque ao norte, praça no meio, padaria ao sul."
+        }
+      },
+      {
+        "id": "orientacao-espacial-5-4",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:mapa",
+        "prompt": "Instruções: ande 4 quarteirões ao norte, 2 a leste, 1 ao sul e 2 a oeste. Ao final, quantos quarteirões ao norte do início você está?",
+        "explanation": "4 ao norte e 1 ao sul deixam 3 ao norte; os 2 a leste e 2 a oeste se cancelam.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um mapa é a cena vista de cima.",
+          "Veja como se resolve. 4 ao norte e 1 ao sul deixam 3 ao norte; os 2 a leste e 2 a oeste se cancelam."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 9,
+            "feedback": "9 é o total andado; a pergunta é a posição final em relação ao início."
+          }
+        ]
+      },
+      {
+        "id": "orientacao-espacial-5-5",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:mapa",
+        "prompt": "Um tesouro fica 3 passos ao sul de uma árvore. Um menino está 3 passos ao norte da árvore. Quantos passos ele anda até o tesouro, em linha reta?",
+        "explanation": "3 passos até a árvore e mais 3 até o tesouro: 6 para o sul.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um mapa é a cena vista de cima.",
+          "Veja como se resolve. 3 passos até a árvore e mais 3 até o tesouro: 6 para o sul."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["6 passos para o sul", "3 passos para o sul", "6 passos para o norte"],
+        "answer": "6 passos para o sul",
+        "misconceptions": {
+          "3 passos para o sul": "3 passos só chegam à árvore. 3 passos até a árvore e mais 3 até o tesouro: 6 para o sul.",
+          "6 passos para o norte": "O tesouro está ao sul, não ao norte. 3 passos até a árvore e mais 3 até o tesouro: 6 para o sul."
+        }
+      },
+      {
+        "id": "orientacao-espacial-5-6",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:mapa",
+        "prompt": "Rui dá estas instruções: 'saia da porta, vire à direita e ande até a segunda rua'. Se a pessoa estiver de costas para a casa, vira para o lado errado. O que falta nas instruções?",
+        "explanation": "Esquerda e direita dependem de para onde se olha.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um mapa é a cena vista de cima.",
+          "Veja como se resolve. Esquerda e direita dependem de para onde se olha."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Dizer para que lado olhar ao sair da porta",
+          "Nada; a instrução está completa",
+          "Dizer o nome da segunda rua"
+        ],
+        "answer": "Dizer para que lado olhar ao sair da porta",
+        "misconceptions": {
+          "Dizer o nome da segunda rua": "O nome da rua ajuda a saber onde parar, mas não diz para que lado virar. Esquerda e direita dependem de para onde se olha.",
+          "Nada; a instrução está completa": "Sem a direção inicial, 'direita' pode ser qualquer lado. Esquerda e direita dependem de para onde se olha."
+        }
+      },
+      {
+        "id": "orientacao-espacial-5-7",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:mapa",
+        "prompt": "Num mapa quadriculado, cada quadrado representa 100 metros. A biblioteca está a 4 quadrados da escola, em linha reta pelas ruas. Quantos metros são?",
+        "explanation": "4 × 100 = 400 metros.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um mapa é a cena vista de cima.",
+          "Veja como se resolve. 4 × 100 = 400 metros."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 400,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 4,
+            "feedback": "4 são quadrados; cada quadrado vale 100 metros."
+          }
+        ]
+      },
+      {
+        "id": "orientacao-espacial-5-8",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:mapa",
+        "prompt": "Duas pessoas descrevem o mesmo caminho: uma diz 'vire à esquerda na padaria' e a outra 'vire para o norte na padaria'. Qual instrução funciona para qualquer pessoa, venha de onde vier?",
+        "explanation": "Os pontos cardeais não mudam com a direção de quem anda: a instrução com o norte não depende de para onde a pessoa está olhando.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um mapa é a cena vista de cima.",
+          "Veja como se resolve. Os pontos cardeais não mudam com a direção de quem anda: a instrução com o norte não depende de para onde a pessoa está olhando."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "A que usa o norte, que é sempre o mesmo",
+          "As duas, porque descrevem o mesmo caminho",
+          "A que usa esquerda, porque é mais fácil"
+        ],
+        "answer": "A que usa o norte, que é sempre o mesmo",
+        "misconceptions": {
+          "A que usa esquerda, porque é mais fácil": "Esquerda muda de lado conforme a direção de quem chega. Os pontos cardeais não mudam com a direção de quem anda: a instrução com o norte não depende de para onde a pessoa está olhando.",
+          "As duas, porque descrevem o mesmo caminho": "A da esquerda só funciona para quem chega pelo mesmo lado. Os pontos cardeais não mudam com a direção de quem anda: a instrução com o norte não depende de para onde a pessoa está olhando."
+        }
+      },
+      {
+        "id": "orientacao-espacial-5-9",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:comparacao-de-metodos",
+        "prompt": "Na missão “Mapas e instruções”, coloque em ordem os passos para resolver uma atividade de dois jeitos e comparar.",
+        "explanation": "Resolver de dois jeitos e comparar ajuda a ter certeza da resposta.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A escolha vem só depois de comparar.",
+          "A ordem completa é: pensar em dois jeitos de resolver, depois resolver dos dois jeitos, depois comparar as duas respostas, depois escolher a resposta e explicar por quê."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "verify",
+            "label": "Escolher a resposta e explicar por quê"
+          },
+          {
+            "id": "understand",
+            "label": "Pensar em dois jeitos de resolver"
+          },
+          {
+            "id": "represent",
+            "label": "Resolver dos dois jeitos"
+          },
+          {
+            "id": "solve",
+            "label": "Comparar as duas respostas"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "orientacao-espacial-5-10",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:argumentacao-3",
+        "prompt": "Explique por que 'vire à direita' pode dar errado e 'vire para o norte' não.",
+        "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta.",
+        "hints": [
+          "Comece dizendo qual ideia você usou.",
+          "Mostre um exemplo ou uma conta que ajude a entender.",
+          "Termine respondendo à pergunta."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua explicação. Se quiser, fale e um adulto escreve para você.",
+          "minLength": 12,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa bem a ideia da missão: a posição de quem olha.",
+          "Mostra um exemplo ou uma conta.",
+          "Termina respondendo à pergunta."
+        ],
+        "sampleResponse": "Direita depende de para onde a pessoa está olhando. Quem chega pela outra rua vira para o lado contrário. O norte é sempre o mesmo lugar, não importa de onde a pessoa vem, então a instrução com norte funciona para todo mundo."
+      }
+    ]
+  },
+  {
+    "id": "orientacao-espacial-recuperacao-1",
+    "version": 1,
+    "title": "Localizar e mover: novo encontro 1",
+    "skillId": "orientacao-espacial",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "orientacao-espacial-recuperacao-1-1",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:malha",
+        "prompt": "Um robô anda 8 casas à direita e 3 à esquerda. A quantas casas à direita do início ele fica?",
+        "explanation": "8 − 3 = 5.",
+        "hints": [
+          "Separe movimentos horizontais e verticais.",
+          "Movimentos opostos se cancelam.",
+          "8 − 3 = 5."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 5,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "orientacao-espacial-recuperacao-1-2",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:giro",
+        "prompt": "Um robô olha para o sul e dá um quarto de volta para a esquerda. Para onde passa a olhar?",
+        "explanation": "Olhando para o sul, sua esquerda aponta para o leste.",
+        "hints": [
+          "Imagine as direções norte, leste, sul e oeste ao redor de você.",
+          "Um quarto de volta muda para a direção vizinha.",
+          "Olhando para o sul, sua esquerda aponta para o leste."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Norte", "Leste", "Oeste"],
+        "answer": "Leste",
+        "misconceptions": {
+          "Oeste": "Esta alternativa não corresponde às condições da pergunta. Olhando para o sul, sua esquerda aponta para o leste.",
+          "Norte": "Confira esta alternativa usando a relação pedida. Olhando para o sul, sua esquerda aponta para o leste."
+        }
+      },
+      {
+        "id": "orientacao-espacial-recuperacao-1-3",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:vista",
+        "prompt": "Há três pilhas de cubos lado a lado, com alturas 1, 4 e 2. Vistas exatamente de cima, sem sobreposição, quantos quadrados aparecem?",
+        "explanation": "Cada pilha mostra um quadrado superior: 3.",
+        "hints": [
+          "Conte apenas o que pode ser visto daquela direção.",
+          "Uma vista de cima mostra as posições ocupadas, não a altura de cada pilha.",
+          "Cada pilha mostra um quadrado superior: 3."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  },
+  {
+    "id": "orientacao-espacial-recuperacao-2",
+    "version": 1,
+    "title": "Localizar e mover: novo encontro 2",
+    "skillId": "orientacao-espacial",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "orientacao-espacial-recuperacao-2-1",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:malha",
+        "prompt": "De uma marca no chão, Lia anda 6 passos para a frente, 2 para trás e 3 para a frente. Quantos passos à frente da marca ela termina?",
+        "explanation": "6 − 2 + 3 = 7.",
+        "hints": [
+          "Separe movimentos horizontais e verticais.",
+          "Movimentos opostos se cancelam.",
+          "6 − 2 + 3 = 7."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 7,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "orientacao-espacial-recuperacao-2-2",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:giro",
+        "prompt": "Você olha para o oeste e dá meia-volta. Para onde passa a olhar?",
+        "explanation": "Meia-volta leva à direção oposta ao oeste.",
+        "hints": [
+          "Imagine as direções norte, leste, sul e oeste ao redor de você.",
+          "Meia-volta leva à direção oposta.",
+          "Meia-volta leva à direção oposta ao oeste."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Leste", "Sul", "Norte"],
+        "answer": "Leste",
+        "misconceptions": {
+          "Sul": "Esta alternativa não corresponde às condições da pergunta. Meia-volta leva à direção oposta ao oeste.",
+          "Norte": "Confira esta alternativa usando a relação pedida. Meia-volta leva à direção oposta ao oeste."
+        }
+      },
+      {
+        "id": "orientacao-espacial-recuperacao-2-3",
+        "skillId": "orientacao-espacial",
+        "familyId": "orientacao-espacial:learn:vista",
+        "prompt": "Quatro pilhas lado a lado têm 2 cubos cada. Quantos cubos existem ao todo, contando também os de baixo?",
+        "explanation": "4 pilhas × 2 cubos = 8.",
+        "hints": [
+          "Conte todos os cubos, inclusive os que ficam debaixo dos outros.",
+          "Multiplique a quantidade de pilhas pelo número de cubos de cada pilha.",
+          "4 pilhas × 2 cubos = 8."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 8,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  }
+]

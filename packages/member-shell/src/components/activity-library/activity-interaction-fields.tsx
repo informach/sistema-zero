@@ -1,6 +1,8 @@
 'use client'
 
 import {
+  ACTIVITY_JUSTIFICATION_ANSWER_MAX,
+  ACTIVITY_NUMERIC_ANSWER_MAX,
   type ActivityGridCommand,
   type ActivityInteractionState,
   type LearnerActivityInteraction,
@@ -8,6 +10,9 @@ import {
 } from '@sistemazero/core/activity-interactions'
 import { Button } from '@sistemazero/ui/button'
 import { ArrowDown, ArrowUp, CornerUpLeft, Eraser, Flag, MapPin, X } from 'lucide-react'
+import { ActivityInteractionFigureView } from './activity-interaction-figure'
+import { ActivityLabFields } from './labs/activity-lab-fields'
+import { ActivityPiecesFields } from './pieces/activity-pieces-fields'
 
 const DIRECTIONS: Record<ActivityGridCommand, { label: string; symbol: string }> = {
   N: { label: 'Para cima', symbol: '↑' },
@@ -17,19 +22,152 @@ const DIRECTIONS: Record<ActivityGridCommand, { label: string; symbol: string }>
 }
 
 /** Controles acessíveis da atividade. Não recebem a solução nem decidem a conclusão. */
-export function ActivityInteractionFields({
-  id,
-  interaction,
-  state,
-  disabled,
-  onChange,
-}: Readonly<{
+type InteractionFieldsProps = Readonly<{
   id: string
   interaction: LearnerActivityInteraction
   state: ActivityInteractionState
   disabled: boolean
+  hideResults?: boolean
   onChange: (state: ActivityInteractionState) => void
-}>) {
+}>
+
+export function ActivityInteractionFields(props: InteractionFieldsProps) {
+  return (
+    <div className="flex min-w-0 flex-col gap-4">
+      {props.interaction.figure ? (
+        <ActivityInteractionFigureView figure={props.interaction.figure} />
+      ) : null}
+      <InteractionResponseFields {...props} />
+    </div>
+  )
+}
+
+function InteractionResponseFields({
+  id,
+  interaction,
+  state,
+  disabled,
+  hideResults = false,
+  onChange,
+}: InteractionFieldsProps) {
+  if (interaction.kind === 'pieces' && state.kind === 'pieces') {
+    return (
+      <ActivityPiecesFields
+        id={id}
+        config={interaction.config}
+        state={state}
+        disabled={disabled}
+        onChange={onChange}
+      />
+    )
+  }
+  if (interaction.kind === 'lab' && state.kind === 'lab') {
+    return (
+      <ActivityLabFields
+        id={id}
+        config={interaction.config}
+        state={state}
+        disabled={disabled}
+        hideResults={hideResults}
+        onChange={onChange}
+      />
+    )
+  }
+  if (interaction.kind === 'choice' && state.kind === 'choice') {
+    return (
+      <fieldset className="flex min-w-0 flex-col gap-3" disabled={disabled}>
+        <legend className="mb-3 sz-display text-xl font-semibold">Escolha uma resposta</legend>
+        {interaction.config.choices.map((choice, index) => (
+          <label
+            key={choice.id}
+            className={`flex min-h-16 cursor-pointer items-center gap-3 rounded-2xl border-2 p-4 transition-colors has-focus-visible:ring-2 has-focus-visible:ring-ring ${state.choiceId === choice.id ? 'border-primary bg-primary/10' : 'border-border bg-card'} ${disabled ? 'cursor-default opacity-70' : 'hover:border-primary/60'}`}
+          >
+            <input
+              type="radio"
+              name={`${id}-choice`}
+              className="size-5 shrink-0 accent-primary"
+              value={choice.id}
+              checked={state.choiceId === choice.id}
+              onChange={() => onChange({ kind: 'choice', choiceId: choice.id })}
+            />
+            <span
+              aria-hidden="true"
+              className="grid size-9 shrink-0 place-items-center rounded-xl bg-muted sz-display text-xl font-bold"
+            >
+              {String.fromCharCode(65 + index)}
+            </span>
+            <span className="min-w-0 whitespace-pre-line text-base font-semibold leading-relaxed">
+              {choice.label}
+            </span>
+          </label>
+        ))}
+      </fieldset>
+    )
+  }
+  if (interaction.kind === 'numeric' && state.kind === 'numeric') {
+    const forms = interaction.config.acceptedForms
+    const guidance = [
+      forms.includes('integer') ? 'número inteiro, como 12' : null,
+      forms.includes('decimal') ? 'decimal, como 1,5' : null,
+      forms.includes('fraction') ? 'fração, como 3/2' : null,
+    ]
+      .filter(Boolean)
+      .join('; ')
+    return (
+      <div className="flex flex-col gap-2">
+        <label htmlFor={`${id}-answer`} className="sz-display text-xl font-semibold">
+          {interaction.config.answerLabel}
+        </label>
+        <div className="flex max-w-lg items-center gap-3">
+          <input
+            id={`${id}-answer`}
+            className="min-h-14 min-w-0 flex-1 rounded-2xl border-2 border-border bg-card p-3 text-lg font-semibold outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring"
+            type="text"
+            inputMode="text"
+            autoComplete="off"
+            spellCheck={false}
+            aria-describedby={`${id}-answer-help`}
+            maxLength={ACTIVITY_NUMERIC_ANSWER_MAX}
+            value={state.answer}
+            disabled={disabled}
+            onChange={(event) => onChange({ kind: 'numeric', answer: event.target.value })}
+          />
+          {interaction.config.unit ? (
+            <span className="text-lg font-semibold">{interaction.config.unit.symbol}</span>
+          ) : null}
+        </div>
+        <p id={`${id}-answer-help`} className="text-sm leading-relaxed text-muted-foreground">
+          Você pode escrever {guidance}.
+        </p>
+      </div>
+    )
+  }
+  if (interaction.kind === 'justification' && state.kind === 'justification') {
+    const maxLength = Math.min(interaction.config.maxLength, ACTIVITY_JUSTIFICATION_ANSWER_MAX)
+    return (
+      <div className="flex flex-col gap-2">
+        <label htmlFor={`${id}-answer`} className="sz-display text-xl font-semibold">
+          {interaction.config.answerLabel}
+        </label>
+        <textarea
+          id={`${id}-answer`}
+          className="min-h-40 resize-y rounded-2xl border-2 border-border bg-card p-4 text-base leading-relaxed outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring"
+          rows={6}
+          maxLength={maxLength}
+          aria-describedby={`${id}-answer-help ${id}-answer-count`}
+          value={state.answer}
+          disabled={disabled}
+          onChange={(event) => onChange({ kind: 'justification', answer: event.target.value })}
+        />
+        <p id={`${id}-answer-help`} className="text-sm text-muted-foreground">
+          Conte como você pensou. A sua explicação será guardada para você rever.
+        </p>
+        <p id={`${id}-answer-count`} className="text-right text-xs text-muted-foreground">
+          {state.answer.length} de {maxLength} caracteres
+        </p>
+      </div>
+    )
+  }
   if (interaction.kind === 'ordering' && state.kind === 'ordering') {
     const move = (index: number, delta: -1 | 1) => {
       const order = [...state.order]

@@ -1,5 +1,43 @@
 # CLAUDE.md — @sistemazero/core
 
+## Catálogo autoral completo em manifestos (08/12/2026, lote 3)
+
+- `src/missao-saber/` é conteúdo editorial privado, sem export no entrypoint público.
+  Snapshot de 59 partes com hashes, origem e ledger fixos. O conversor não tem I/O e recebe a captura.
+- `scripts/missao-saber/generate.ts` gera 18 manifestos, índice e referências das trilhas em
+  `docs/aulas-interativas/manifestos-bibliotecas/expansao-missao-saber/acervo/`.
+  `--check` confere bytes; `--activity=<id-fonte>` gera uma atividade avulsa.
+- 493 atividades (435 unidades do catálogo, 58 investigações), 3.308 itens preservados e
+  174 passos abertos; cinco bibliotecas de prática e cinco de avaliação reservada. Partes da mesma
+  biblioteca mantêm origem/chave; o importador acrescenta sem apagar o restante. Cada parte respeita
+  50 atividades e 2 MiB. Variantes doméstica/profissional conservam todos os dados da fonte.
+- `capture.ts --source=<checkout> --check` recaptura somente módulos puros da revisão fixada.
+  Conteúdo original alterado, identidade duplicada ou família reservada em treino impedem gerar.
+- A classificação inicial por faixa/área é explícita e editável; não inventa BNCC nem aprovação.
+  Testes percorrem todos os itens e soluções em `tests/missao-saber-converter.test.ts`.
+
+
+## Ampliação do acervo Missão Saber (08/12/2026, lotes 1–2)
+
+- Interações também aceitam `choice`, `numeric` e `justification`, com figuras declarativas
+  `graph`/`nets`. Soluções, aliases numéricos privados e rubricas não entram na projeção inicial.
+  O parser aceita notação brasileira, frações e unidades explícitas, sem executar expressões.
+- Justificativa enviada é `recorded`, nunca `passed`. `review` contém rubrica e, quando existe,
+  uma resposta de referência. Comprimento do texto é limite de entrada, não nota.
+- `variant.interactionPolicy?: {mode: mastery|practice|assessment}` aciona a política v3.
+  Ausência conserva as políticas antigas; justificativas também derivam v3. Prática e avaliação
+  exigem envio sintaticamente válido (`isActivityInteractionAnswered`), sem exigir acerto.
+  `saved` nunca conclui. A política v3 fixa aceitação por etapa; justificativas exigem `recorded`.
+- Avaliações têm dicas ocultas por padrão em `toLearnerActivityContent`; o serviço só solicita
+  `revealAssessmentHints` após concluir. Ocultar visualmente não substitui a projeção no servidor.
+- `learning?` conserva identidade editorial, habilidade, família de problema, propósito,
+  referência escolar, etapa e trilhas no conteúdo/manifesto. Não é identidade de família de usuários
+  e não vai no DTO infantil. Níveis 10–12 correspondem aos três anos do Ensino Médio; idade segue
+  sugestiva. Sem defaults novos nos documentos já publicados.
+- Provas: `activity-question-interactions.test.ts`, `activity-response-modes.test.ts` e regressões
+  de interações, biblioteca e manifestos. O snapshot editorial fica separado do entrypoint público.
+
+
 ## Manifestos portáteis de bibliotecas e atividades (08/12/2026)
 
 - Subpath `@sistemazero/core/activity-manifests`, sem framework ou I/O. V1 admite biblioteca

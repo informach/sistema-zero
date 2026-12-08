@@ -3,15 +3,14 @@ import {
   LearnerStorageScopeRequestSchema,
   LearnerStorageScopeSchema,
 } from '@sistemazero/core/learning-identity'
-import type { KidsSessionClaim } from '@sistemazero/core/security'
-import { and, eq, gt, isNotNull, isNull, sql } from 'drizzle-orm'
+import { eq, sql } from 'drizzle-orm'
 import type { LearnerStorageRepository } from '../../../domain/ports/learner-storage-repository.port'
 import { StudyAuthorityUnavailableError } from '../../../domain/study-access/errors'
 import type { Database } from './db'
-import { readGuardianAuthority } from './family.repository'
 import { readLearnerStorageProvenance } from './learner-storage-provenance'
-import { profileCreationIntents, profiles, refreshTokenFamilies } from './schema'
+import { profileCreationIntents } from './schema'
 import { readCurrentStudentSession, readCurrentStudyAuthorization } from './study-session-state'
+import { readSupportStudyScope, type SupportSessionValidator } from './support-study-scope'
 
 /** Reuses the owning current study predicates; no second authority or legacy owner fallback. */
 export class DrizzleLearnerStorageRepository implements LearnerStorageRepository {
@@ -22,73 +21,8 @@ export class DrizzleLearnerStorageRepository implements LearnerStorageRepository
      * Suporte na área da criança (08/12/2026): a sessão `kids.support` conferida pela régua dela
      * (operador, guarda e autorização `support_access`). Sem isso, a sessão de suporte é recusada.
      */
-    private readonly support?: {
-      validateSession(
-        claim: KidsSessionClaim,
-        accountUserId: string,
-        profileId: string,
-        actorUserId: string | undefined,
-        now: Date,
-      ): Promise<boolean>
-    },
+    private readonly support?: SupportSessionValidator,
   ) {}
-
-  /** O escopo da criança vista pela sessão de suporte, ou `null`. */
-  private async supportScope(
-    tx: Parameters<Parameters<Database['transaction']>[0]>[0],
-    actor: LearnerStorageScopeRequest,
-    at: Date,
-  ) {
-    if (!this.support) return null
-    const [family] = await tx
-      .select({
-        kidsContext: refreshTokenFamilies.kidsContext,
-        actorId: refreshTokenFamilies.impersonatorUserId,
-        expiresAt: refreshTokenFamilies.expiresAt,
-      })
-      .from(refreshTokenFamilies)
-      .where(
-        and(
-          eq(refreshTokenFamilies.id, actor.sessionId),
-          eq(refreshTokenFamilies.userId, actor.userId),
-          isNull(refreshTokenFamilies.revokedAt),
-          isNull(refreshTokenFamilies.desktopContext),
-          isNotNull(refreshTokenFamilies.impersonatorUserId),
-          eq(refreshTokenFamilies.impersonationWritable, false),
-          gt(refreshTokenFamilies.expiresAt, at),
-        ),
-      )
-      .limit(1)
-    if (family?.kidsContext?.kind !== 'support' || family.kidsContext.sessionId !== actor.sessionId)
-      return null
-    if (
-      !(await this.support.validateSession(
-        family.kidsContext,
-        actor.userId,
-        actor.profileId,
-        family.actorId ?? undefined,
-        at,
-      ))
-    )
-      return null
-    const [profile] = await tx.select().from(profiles).where(eq(profiles.id, actor.profileId))
-    const guardian = await readGuardianAuthority(
-      tx,
-      actor.userId,
-      actor.profileId,
-      'read_progress',
-      at,
-      true,
-    )
-    if (!profile?.accountUserId || !guardian) return null
-    return {
-      profile: { ...profile, accountUserId: profile.accountUserId },
-      authorizationVersion: guardian.guardian.authorizationVersion,
-      validUntil: new Date(
-        Math.min(family.expiresAt.getTime(), guardian.validUntil?.getTime() ?? Infinity),
-      ),
-    }
-  }
 
   async read(input: LearnerStorageScopeRequest) {
     const actor = LearnerStorageScopeRequestSchema.parse(input),
@@ -115,7 +49,7 @@ export class DrizzleLearnerStorageRepository implements LearnerStorageRepository
           await budget()
           const session = await readCurrentStudentSession(tx, actor.userId, actor.sessionId, at)
           // Sem a sessão de estudo da criança, a sessão de suporte (só leitura) pela régua dela.
-          const support = session ? null : await this.supportScope(tx, actor, at)
+          const support = session ? null : await readSupportStudyScope(tx, this.support, actor, at)
           const scope = support
             ? support
             : session

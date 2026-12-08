@@ -1,0 +1,221 @@
+import {
+  ACTIVITY_LEARNING_NOTICE,
+  type ActivityAssessmentCandidatesQuery,
+  ActivityAssessmentCandidatesSchema,
+  type ActivityLearningQuery,
+  ActivityLearningReportSchema,
+  ActivitySkillObservationSchema,
+} from '@sistemazero/core/activity-learning'
+import { sql } from 'drizzle-orm'
+import type { Database } from './db'
+
+type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
+type Budget = () => Promise<void>
+const instant = (column: ReturnType<typeof sql>) =>
+  sql`to_char(${column} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`
+
+/** Only pinned, own attempts. A saved answer and an adult demo are not an observation. */
+function scoped(profileId: string) {
+  return sql`scoped as materialized (
+    select a.*, r.title, r.number as revision_number, r.content->'learning' as learning, v as variant,
+      coalesce(v->'interactionPolicy'->>'mode','mastery') as mode
+    from members.activity_attempts a
+    join members.activity_revisions r on r.id=a.revision_id
+    cross join lateral jsonb_array_elements(r.content->'variants') v
+    where a.profile_id=${profileId}::uuid and v->>'id'=a.variant_id::text
+      and r.content->'learning'->>'sourceNamespace' is not null
+  )`
+}
+
+/** Family identities include the editorial namespace, never a household identity. */
+const familyKey = (namespace: ReturnType<typeof sql>, family: ReturnType<typeof sql>) =>
+  sql`jsonb_build_array(${namespace},${family})::text`
+
+/** Read through the caller's existing learner/guardian transaction and authority deadline. */
+export class DrizzleActivityLearningRepository {
+  constructor(
+    private readonly label: (namespace: string, skill: string) => string = (_n, s) => s,
+  ) {}
+
+  async report(tx: Tx, budget: Budget, profileId: string, query: ActivityLearningQuery, now: Date) {
+    await budget()
+    const rows = await tx.execute<Record<string, unknown>>(sql`
+      with ${scoped(profileId)}, events as (
+        select a.learning->>'sourceNamespace' as namespace,
+          s->'learning'->>'skillKey' as skill,
+          s->'learning'->>'sourceItemId' as item,
+          s->'learning'->>'problemFamilyKey' as family,
+          s->'learning'->>'purpose' as purpose,
+          a.mode,a.id as attempt_id,a.started_at as attempt_started_at,e.result,e.with_support,e.recorded_at,e.sequence,
+          coalesce(e.interaction_payload#>>'{support,access}','false')='true' as access_support,
+          coalesce((e.interaction_payload#>>'{support,openedHints}')::int,0) as hints,
+          row_number() over(partition by e.attempt_id,e.step_id order by e.sequence desc) as latest_in_step
+        from scoped a
+        cross join lateral jsonb_array_elements(a.variant->'steps') s
+        join members.participation_evidence e on e.attempt_id=a.id and e.step_id::text=s->>'id'
+          and e.actor_id=${profileId}::uuid and e.kind='interactive_response' and e.source='system'
+          and e.interaction_payload->>'submitted'='true'
+        where s->'learning'->>'sourceItemId' is not null
+          and (a.mode<>'assessment' or a.state='completed')
+      ), responses as (
+        select *,
+          row_number() over(partition by namespace,skill,item order by recorded_at,attempt_started_at,attempt_id,sequence) as ordinal,
+          count(*) over(partition by namespace,skill,item)::int as responses,
+          count(*) filter(where with_support) over(partition by namespace,skill,item)::int as supported,
+          count(*) filter(where access_support) over(partition by namespace,skill,item)::int as access_supported,
+          sum(case when latest_in_step=1 then hints else 0 end) over(partition by namespace,skill,item)::int as opened_hints,
+          count(*) filter(where result='recorded') over(partition by namespace,skill,item)::int as explanations,
+          max(recorded_at) over(partition by namespace,skill,item) as last_at
+        from events
+      ), observed as (
+        select *, (mode<>'assessment' and purpose='independent-practice' and not with_support
+          and result='passed') as independent from responses where ordinal=1
+      ), totals as (
+        select namespace,skill,count(*)::int as answered,sum(responses)::int as submitted,
+          sum(supported)::int as supported,sum(explanations)::int as explanations,
+          sum(access_supported)::int as access_supported,sum(opened_hints)::int as opened_hints,
+          count(*) filter(where independent)::int as independent,
+          count(distinct family) filter(where independent)::int as families,
+          count(distinct (recorded_at at time zone 'America/Sao_Paulo')::date)
+            filter(where independent)::int as days,
+          count(*) filter(where mode='assessment')::int as assessments,
+          count(*) filter(where mode='assessment' and result='passed')::int as correct_assessments,
+          max(last_at) as last_at
+        from observed group by namespace,skill
+      ), attempts as (
+        select a.learning->>'sourceNamespace' as namespace,k as skill,count(distinct a.id)::int as started,
+          count(distinct a.id) filter(where a.state='completed')::int as completed
+        from scoped a cross join lateral jsonb_array_elements_text(a.learning->'skillKeys') k
+        group by a.learning->>'sourceNamespace',k
+      )
+      select coalesce(t.namespace,a.namespace) as "sourceNamespace",coalesce(t.skill,a.skill) as "skillKey",
+        coalesce(a.started,0) as "startedAttempts",coalesce(a.completed,0) as "completedAttempts",
+        coalesce(t.answered,0) as "answeredItems",coalesce(t.submitted,0) as "submittedResponses",
+        coalesce(t.supported,0) as "supportedResponses",coalesce(t.explanations,0) as "recordedExplanations",
+        coalesce(t.access_supported,0) as "accessSupportedResponses",coalesce(t.opened_hints,0) as "openedHints",
+        coalesce(t.independent,0) as "independentItems",coalesce(t.families,0) as "independentFamilies",
+        coalesce(t.days,0) as "independentDays",coalesce(t.assessments,0) as "assessmentItems",
+        coalesce(t.correct_assessments,0) as "correctAssessmentItems",${instant(sql`t.last_at`)} as "lastActivityAt"
+      from totals t full join attempts a using(namespace,skill)
+      order by coalesce(t.namespace,a.namespace),coalesce(t.skill,a.skill) limit 1001`)
+    // Do not silently present an incomplete report as the whole history.
+    if (rows.length > 1000)
+      throw new Error('O histórico excedeu o limite de habilidades desta visão.')
+    const skills = rows
+      .map((row) =>
+        ActivitySkillObservationSchema.parse({
+          ...row,
+          label: this.label(String(row.sourceNamespace), String(row.skillKey)),
+          mastery: 'not_inferred',
+          observation:
+            Number(row.independentFamilies) >= 3 && Number(row.independentDays) >= 2
+              ? 'varied_practice'
+              : Number(row.independentItems) > 0
+                ? 'first_independent_answers'
+                : 'participation',
+        }),
+      )
+      .sort((a, b) => a.label.localeCompare(b.label, 'pt-BR'))
+    await budget()
+    const history = await tx.execute<Record<string, unknown>>(sql`
+      with ${scoped(profileId)}, page as (
+        select * from scoped a where a.mode='assessment'
+        and ${query.before ? sql`(a.started_at,a.id)<(${query.before}::timestamptz,${query.beforeId}::uuid)` : sql`true`}
+        order by a.started_at desc,a.id desc limit 21
+      )
+      select a.id as "attemptId",a.activity_id as "activityId",a.library_id as "libraryId",a.revision_id as "revisionId",a.revision_number as "revisionNumber",a.title,a.state,
+        case when a.learning->>'sourceKey' like 'bank:diagnostic:%' then 'diagnostic'
+          when a.learning->>'sourceKey' like 'bank:exam:%' then 'exam' else 'assessment' end as mode,
+        ${instant(sql`a.started_at`)} as "startedAt",${instant(sql`a.completed_at`)} as "completedAt",
+        case when families.total=0 or families.familiar=families.total then 'practice'
+          when families.familiar=0 then 'fresh' else 'mixed' end as novelty,
+        answers.items,answers.submitted as "submittedItems",
+        case when a.state='completed' then answers.correct else null end as "correctItems",
+        case when a.state='completed' then answers.explanations else null end as "recordedExplanations",
+        answers.supported as "withSupport",answers.access_supported as "withAccessSupport",answers.opened_hints as "openedHints"
+      from page a
+      cross join lateral (
+        select count(*)::int as items,
+          count(*) filter(where e.interaction_payload->>'submitted'='true')::int as submitted,
+          count(*) filter(where e.result='passed')::int as correct,
+          count(*) filter(where e.result='recorded')::int as explanations,
+          coalesce(bool_or(e.with_support),false) as supported,
+          coalesce(bool_or(e.interaction_payload#>>'{support,access}'='true'),false) as access_supported,
+          coalesce(sum((e.interaction_payload#>>'{support,openedHints}')::int),0)::int as opened_hints
+        from jsonb_array_elements(a.variant->'steps') s
+        left join lateral (select e.* from members.participation_evidence e
+          where e.attempt_id=a.id and e.actor_id=${profileId}::uuid and e.step_id::text=s->>'id'
+            and e.kind='interactive_response' order by e.sequence desc limit 1) e on true
+        where s->'workspace'->>'kind'='interactive'
+      ) answers
+      cross join lateral (
+        select count(*)::int as total,count(*) filter(where exists(
+          select 1 from scoped prior cross join lateral jsonb_array_elements(prior.variant->'steps') ps
+          where prior.id<>a.id and prior.started_at<=a.started_at
+            and prior.learning->>'sourceNamespace'=a.learning->>'sourceNamespace'
+            and ps->'learning'->>'problemFamilyKey'=f.key))::int as familiar
+        from (select distinct s->'learning'->>'problemFamilyKey' as key
+          from jsonb_array_elements(a.variant->'steps') s
+          where s->'learning'->>'problemFamilyKey' is not null) f
+      ) families order by a.started_at desc,a.id desc`)
+    const items = Array.from(history).slice(0, 20),
+      last = items.at(-1)
+    return ActivityLearningReportSchema.parse({
+      generatedAt: now.toISOString(),
+      notice: ACTIVITY_LEARNING_NOTICE,
+      skills,
+      assessments: {
+        items,
+        next:
+          history.length > 20 && last ? { before: last.startedAt, beforeId: last.attemptId } : null,
+      },
+    })
+  }
+
+  async candidates(
+    tx: Tx,
+    budget: Budget,
+    profileId: string,
+    query: ActivityAssessmentCandidatesQuery,
+  ) {
+    await budget()
+    const rows = await tx.execute<Record<string, unknown>>(sql`
+      with ${scoped(profileId)}, exposed as (
+        select distinct ${familyKey(sql`a.learning->>'sourceNamespace'`, sql`s->'learning'->>'problemFamilyKey'`)} as key
+        from scoped a cross join lateral jsonb_array_elements(a.variant->'steps') s
+        where s->'learning'->>'problemFamilyKey' is not null
+      ), page as (
+        select a.id,r.id as revision_id,r.title,r.content,v as variant
+        from members.activities a join members.activity_libraries l on l.id=a.library_id
+        join members.activity_revisions r on r.id=a.current_revision_id
+        cross join lateral (select v from jsonb_array_elements(r.content->'variants') v
+          where v->>'audience'='home' and v->'interactionPolicy'->>'mode'='assessment'
+          order by v->>'id' limit 1) chosen
+        left join members.activity_revision_withdrawals w on w.revision_id=r.id
+        where l.id=${query.libraryId}::uuid and l.state='published' and w.revision_id is null
+          and ${query.after ? sql`a.id>${query.after}::uuid` : sql`true`}
+        order by a.id limit 21
+      )
+      select a.id as "activityId",a.revision_id as "revisionId",a.variant->>'id' as "variantId",
+        ${query.libraryId}::text as "libraryId",a.title,
+        case when a.content->'learning'->>'sourceKey' like 'bank:diagnostic:%' then 'diagnostic'
+          when a.content->'learning'->>'sourceKey' like 'bank:exam:%' then 'exam' else 'assessment' end as mode,
+        (select count(*)::int from jsonb_array_elements(a.variant->'steps') s
+          where s->'workspace'->>'kind'='interactive') as items,
+        coalesce(jsonb_array_length(a.content->'learning'->'skillKeys'),0) as "skillCount",
+        coalesce((a.variant->>'estimatedMinutes')::int,0) as "estimatedMinutes",
+        case when f.total=0 or f.familiar=f.total then 'practice'
+          when f.familiar=0 then 'fresh' else 'mixed' end as novelty
+      from page a cross join lateral (
+        select count(*)::int as total,count(*) filter(where exists(select 1 from exposed e where e.key=s.key))::int as familiar
+        from (select distinct ${familyKey(sql`a.content->'learning'->>'sourceNamespace'`, sql`s->'learning'->>'problemFamilyKey'`)} as key
+          from jsonb_array_elements(a.variant->'steps') s
+          where s->'learning'->>'problemFamilyKey' is not null) s
+      ) f order by a.id`)
+    const items = Array.from(rows).slice(0, 20)
+    return ActivityAssessmentCandidatesSchema.parse({
+      items,
+      next: rows.length > 20 ? items.at(-1)?.activityId : null,
+    })
+  }
+}

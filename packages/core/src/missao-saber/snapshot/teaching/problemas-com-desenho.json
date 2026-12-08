@@ -1,0 +1,1405 @@
+[
+  {
+    "id": "problemas-com-desenho-1",
+    "version": 1,
+    "title": "Desenhar para entender",
+    "skillId": "problemas-com-desenho",
+    "objective": "Representar um problema com bolinhas ou tracinhos antes de fazer a conta.",
+    "introduction": "Quando um problema parece difícil, desenhe: uma bolinha para cada coisa, um tracinho para cada pessoa. O desenho mostra o que está acontecendo, e a resposta fica mais fácil de ver.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": [],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "problemas-com-desenho-1-1",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:desenhar",
+        "prompt": "Numa mesa há 3 pratos e em cada prato há 4 pães de queijo. Quantos pães de queijo há na mesa?",
+        "explanation": "Desenhe 3 pratos com 4 bolinhas em cada: 4 + 4 + 4 = 12.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando um problema parece difícil, desenhe: uma bolinha para cada coisa, um tracinho para cada pessoa.",
+          "Veja como se resolve. Desenhe 3 pratos com 4 bolinhas em cada: 4 + 4 + 4 = 12."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 12,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 7,
+            "feedback": "Somou 3 com 4; são 3 pratos com 4 pães em cada."
+          }
+        ]
+      },
+      {
+        "id": "problemas-com-desenho-1-2",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:desenhar",
+        "prompt": "Para resolver 'Ana deu 2 balas para cada um de seus 5 amigos', o melhor desenho é:",
+        "explanation": "Um tracinho para cada amigo, 2 balas para cada.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando um problema parece difícil, desenhe: uma bolinha para cada coisa, um tracinho para cada pessoa.",
+          "Veja como se resolve. Um tracinho para cada amigo, 2 balas para cada."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "choice",
+        "options": [
+          "Uma bolinha só",
+          "5 tracinhos, com 2 bolinhas embaixo de cada um",
+          "2 tracinhos com 5 bolinhas no total"
+        ],
+        "answer": "5 tracinhos, com 2 bolinhas embaixo de cada um",
+        "misconceptions": {
+          "2 tracinhos com 5 bolinhas no total": "Assim os amigos viram 2, mas são 5. Um tracinho para cada amigo, 2 balas para cada.",
+          "Uma bolinha só": "Uma bolinha não mostra os 5 amigos nem as balas. Um tracinho para cada amigo, 2 balas para cada."
+        }
+      },
+      {
+        "id": "problemas-com-desenho-1-3",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:desenhar",
+        "prompt": "Numa fila de carros, há 2 carros vermelhos, depois 3 azuis e depois 1 verde. Quantos carros há na fila?",
+        "explanation": "2 + 3 + 1 = 6.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando um problema parece difícil, desenhe: uma bolinha para cada coisa, um tracinho para cada pessoa.",
+          "Veja como se resolve. 2 + 3 + 1 = 6."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 3,
+            "feedback": "3 é o número de cores; a pergunta é quantos carros."
+          }
+        ]
+      },
+      {
+        "id": "problemas-com-desenho-1-4",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:desenhar",
+        "prompt": "Numa cerca há 5 postes em linha, com um fio entre cada dois postes vizinhos. Quantos fios há?",
+        "explanation": "Desenhe 5 tracinhos e ligue os vizinhos: aparecem 4 fios.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando um problema parece difícil, desenhe: uma bolinha para cada coisa, um tracinho para cada pessoa.",
+          "Veja como se resolve. Desenhe 5 tracinhos e ligue os vizinhos: aparecem 4 fios."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["5", "6", "4"],
+        "answer": "4",
+        "misconceptions": {
+          "5": "Os fios ficam entre os postes: sempre um a menos. Desenhe 5 tracinhos e ligue os vizinhos: aparecem 4 fios.",
+          "6": "6 teria mais fios que postes. Desenhe 5 tracinhos e ligue os vizinhos: aparecem 4 fios."
+        }
+      },
+      {
+        "id": "problemas-com-desenho-1-5",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:desenhar",
+        "prompt": "Um aquário tem 2 peixes grandes e cada um tem 3 filhotes nadando junto. Quantos peixes há no aquário?",
+        "explanation": "2 grandes + 3 + 3 filhotes = 8.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando um problema parece difícil, desenhe: uma bolinha para cada coisa, um tracinho para cada pessoa.",
+          "Veja como se resolve. 2 grandes + 3 + 3 filhotes = 8."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 8,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 6,
+            "feedback": "6 são só os filhotes; faltam os 2 grandes."
+          }
+        ]
+      },
+      {
+        "id": "problemas-com-desenho-1-6",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:desenhar",
+        "prompt": "Para saber quantas rodas têm 4 carrinhos de brinquedo, o desenho mais útil é:",
+        "explanation": "4 grupos de 4: 16 rodas.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando um problema parece difícil, desenhe: uma bolinha para cada coisa, um tracinho para cada pessoa.",
+          "Veja como se resolve. 4 grupos de 4: 16 rodas."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": [
+          "4 carrinhos com 4 rodinhas em cada",
+          "1 carrinho com 4 rodinhas",
+          "4 rodinhas soltas"
+        ],
+        "answer": "4 carrinhos com 4 rodinhas em cada",
+        "misconceptions": {
+          "1 carrinho com 4 rodinhas": "Assim aparece só um carrinho. 4 grupos de 4: 16 rodas.",
+          "4 rodinhas soltas": "Faltam os carrinhos para saber quantos grupos há. 4 grupos de 4: 16 rodas."
+        }
+      },
+      {
+        "id": "problemas-com-desenho-1-7",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:desenhar",
+        "prompt": "Uma lagarta sobe 2 degraus e desce 1, depois sobe 2 e desce 1 de novo. Em que degrau ela está, se começou no chão (degrau 0)?",
+        "explanation": "0 → 2 → 1 → 3 → 2.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando um problema parece difícil, desenhe: uma bolinha para cada coisa, um tracinho para cada pessoa.",
+          "Veja como se resolve. 0 → 2 → 1 → 3 → 2."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 2,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 4,
+            "feedback": "4 conta só as subidas; ela também desceu 2 vezes."
+          }
+        ]
+      },
+      {
+        "id": "problemas-com-desenho-1-8",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:desenhar",
+        "prompt": "Por que desenhar ajuda a resolver um problema?",
+        "explanation": "O desenho organiza as informações.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando um problema parece difícil, desenhe: uma bolinha para cada coisa, um tracinho para cada pessoa.",
+          "Veja como se resolve. O desenho organiza as informações."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": [
+          "Porque mostra a história e evita esquecer partes",
+          "Porque o desenho faz a conta sozinho",
+          "Porque todo problema precisa de desenho"
+        ],
+        "answer": "Porque mostra a história e evita esquecer partes",
+        "misconceptions": {
+          "Porque o desenho faz a conta sozinho": "O desenho ajuda a ver, mas a conta ainda é feita por você. O desenho organiza as informações.",
+          "Porque todo problema precisa de desenho": "Alguns problemas se resolvem sem desenho; ele é uma ajuda. O desenho organiza as informações."
+        }
+      }
+    ]
+  },
+  {
+    "id": "problemas-com-desenho-2",
+    "version": 1,
+    "title": "Repartir igualmente",
+    "skillId": "problemas-com-desenho",
+    "objective": "Repartir coisas em grupos iguais desenhando e ver se sobra.",
+    "introduction": "Para repartir igualmente, distribua uma coisa para cada um, depois outra para cada um, até acabar. Se sobrar alguma que não dá para dar a todos, ela é a sobra.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["problemas-com-desenho-1"],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "problemas-com-desenho-2-1",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:repartir",
+        "prompt": "12 figurinhas vão ser repartidas igualmente entre 3 crianças. Quantas figurinhas cada uma recebe?",
+        "explanation": "Dando uma para cada até acabar: 4 para cada.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para repartir igualmente, distribua uma coisa para cada um, depois outra para cada um, até acabar.",
+          "Veja como se resolve. Dando uma para cada até acabar: 4 para cada."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 4,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 9,
+            "feedback": "Tirou 3 de 12; repartir é dividir em 3 partes iguais."
+          }
+        ]
+      },
+      {
+        "id": "problemas-com-desenho-2-2",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:repartir",
+        "prompt": "Vou repartir 10 balas igualmente entre 3 crianças. Quantas balas cada uma recebe, e quantas sobram?",
+        "explanation": "3 + 3 + 3 = 9; sobra 1.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para repartir igualmente, distribua uma coisa para cada um, depois outra para cada um, até acabar.",
+          "Veja como se resolve. 3 + 3 + 3 = 9; sobra 1."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "choice",
+        "options": [
+          "3 para cada, e sobra 1",
+          "4 para cada, e não sobra nenhuma",
+          "3 para cada, e sobram 3"
+        ],
+        "answer": "3 para cada, e sobra 1",
+        "misconceptions": {
+          "4 para cada, e não sobra nenhuma": "4 para cada seriam 12 balas. 3 + 3 + 3 = 9; sobra 1.",
+          "3 para cada, e sobram 3": "Se sobrassem 3, daria mais uma para cada. 3 + 3 + 3 = 9; sobra 1."
+        }
+      },
+      {
+        "id": "problemas-com-desenho-2-3",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:repartir",
+        "prompt": "Vou colocar 15 ovos em caixas de 5. Quantas caixas eu uso?",
+        "explanation": "5, 10, 15: 3 caixas.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para repartir igualmente, distribua uma coisa para cada um, depois outra para cada um, até acabar.",
+          "Veja como se resolve. 5, 10, 15: 3 caixas."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 10,
+            "feedback": "10 é quanto sobra tirando uma caixa; a pergunta é quantas caixas."
+          }
+        ]
+      },
+      {
+        "id": "problemas-com-desenho-2-4",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:repartir",
+        "prompt": "Vou guardar 8 lápis em 2 estojos, com a mesma quantidade em cada um. Quantos lápis ficam em cada estojo?",
+        "explanation": "Metade de 8 é 4.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para repartir igualmente, distribua uma coisa para cada um, depois outra para cada um, até acabar.",
+          "Veja como se resolve. Metade de 8 é 4."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["4 em cada estojo", "2 em cada estojo", "6 em cada estojo"],
+        "answer": "4 em cada estojo",
+        "misconceptions": {
+          "6 em cada estojo": "6 e 6 seriam 12 lápis. Metade de 8 é 4.",
+          "2 em cada estojo": "2 e 2 seriam só 4 lápis. Metade de 8 é 4."
+        }
+      },
+      {
+        "id": "problemas-com-desenho-2-5",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:repartir",
+        "prompt": "Uma professora tem 20 lápis e quer dar 4 para cada aluno. Para quantos alunos ela consegue dar?",
+        "explanation": "4, 8, 12, 16, 20: 5 alunos.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para repartir igualmente, distribua uma coisa para cada um, depois outra para cada um, até acabar.",
+          "Veja como se resolve. 4, 8, 12, 16, 20: 5 alunos."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 5,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 16,
+            "feedback": "16 é o que sobra depois de dar para um aluno."
+          }
+        ]
+      },
+      {
+        "id": "problemas-com-desenho-2-6",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:repartir",
+        "prompt": "Se 9 bolinhas forem repartidas igualmente entre 4 crianças, quantas sobram?",
+        "explanation": "2 para cada usam 8; sobra 1.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para repartir igualmente, distribua uma coisa para cada um, depois outra para cada um, até acabar.",
+          "Veja como se resolve. 2 para cada usam 8; sobra 1."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["1", "0", "5"],
+        "answer": "1",
+        "misconceptions": {
+          "0": "9 não dá para repartir igualmente entre 4. 2 para cada usam 8; sobra 1.",
+          "5": "Se sobrassem 5, daria mais uma para cada. 2 para cada usam 8; sobra 1."
+        }
+      },
+      {
+        "id": "problemas-com-desenho-2-7",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:repartir",
+        "prompt": "Uma pizza foi cortada em 8 pedaços iguais para 4 pessoas. Quantos pedaços cada uma come, se todas comem igual?",
+        "explanation": "8 repartidos em 4: 2 para cada.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para repartir igualmente, distribua uma coisa para cada um, depois outra para cada um, até acabar.",
+          "Veja como se resolve. 8 repartidos em 4: 2 para cada."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 2,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 4,
+            "feedback": "4 é o número de pessoas."
+          }
+        ]
+      },
+      {
+        "id": "problemas-com-desenho-2-8",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:repartir",
+        "prompt": "Ao repartir igualmente, a sobra:",
+        "explanation": "Se a sobra desse para todos, ainda dava para repartir mais.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para repartir igualmente, distribua uma coisa para cada um, depois outra para cada um, até acabar.",
+          "Veja como se resolve. Se a sobra desse para todos, ainda dava para repartir mais."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": [
+          "É sempre menor que o número de grupos",
+          "É sempre zero",
+          "Pode ser qualquer número"
+        ],
+        "answer": "É sempre menor que o número de grupos",
+        "misconceptions": {
+          "Pode ser qualquer número": "Se a sobra fosse grande, daria para dar mais a cada um. Se a sobra desse para todos, ainda dava para repartir mais.",
+          "É sempre zero": "Às vezes sobra alguma coisa. Se a sobra desse para todos, ainda dava para repartir mais."
+        }
+      }
+    ]
+  },
+  {
+    "id": "problemas-com-desenho-3",
+    "version": 1,
+    "title": "Quem é maior? Quem vem antes?",
+    "skillId": "problemas-com-desenho",
+    "objective": "Comparar e ordenar pessoas e coisas com pistas, desenhando uma fila ou uma escada.",
+    "introduction": "Quando o problema compara pessoas (mais alto, mais velho, chegou antes), desenhe uma fila e coloque cada um no lugar certo, uma pista de cada vez.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["problemas-com-desenho-2"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "problemas-com-desenho-3-1",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:ordenar",
+        "prompt": "Rui é mais alto que Bia. Bia é mais alta que Téo. Quem é o mais baixo?",
+        "explanation": "Rui, depois Bia, depois Téo.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando o problema compara pessoas (mais alto, mais velho, chegou antes), desenhe uma fila e coloque cada um no lugar certo, uma pista de cada vez.",
+          "Veja como se resolve. Rui, depois Bia, depois Téo."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["Téo", "Bia", "Rui"],
+        "answer": "Téo",
+        "misconceptions": {
+          "Rui": "Rui é o mais alto. Rui, depois Bia, depois Téo.",
+          "Bia": "Bia está no meio. Rui, depois Bia, depois Téo."
+        }
+      },
+      {
+        "id": "problemas-com-desenho-3-2",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:ordenar",
+        "prompt": "Numa corrida, Lia chegou em 2º lugar e Duda chegou logo depois dela. Em que lugar chegou Duda?",
+        "explanation": "Logo depois do 2º é o 3º.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando o problema compara pessoas (mais alto, mais velho, chegou antes), desenhe uma fila e coloque cada um no lugar certo, uma pista de cada vez.",
+          "Veja como se resolve. Logo depois do 2º é o 3º."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 1,
+            "feedback": "1º é antes de Lia; Duda chegou depois."
+          }
+        ]
+      },
+      {
+        "id": "problemas-com-desenho-3-3",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:ordenar",
+        "prompt": "Ana é mais velha que Caio. Caio é mais velho que Nina. Qual frase é verdadeira?",
+        "explanation": "Ana, depois Caio, depois Nina.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando o problema compara pessoas (mais alto, mais velho, chegou antes), desenhe uma fila e coloque cada um no lugar certo, uma pista de cada vez.",
+          "Veja como se resolve. Ana, depois Caio, depois Nina."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": [
+          "Ana é mais velha que Nina",
+          "Nina é mais velha que Ana",
+          "Caio é o mais velho"
+        ],
+        "answer": "Ana é mais velha que Nina",
+        "misconceptions": {
+          "Nina é mais velha que Ana": "Nina é a mais nova. Ana, depois Caio, depois Nina.",
+          "Caio é o mais velho": "Ana é mais velha que Caio. Ana, depois Caio, depois Nina."
+        }
+      },
+      {
+        "id": "problemas-com-desenho-3-4",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:ordenar",
+        "prompt": "Numa fila, há 3 crianças na frente do Beto e 2 atrás dele. Quantas crianças há na fila?",
+        "explanation": "3 + Beto + 2 = 6.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando o problema compara pessoas (mais alto, mais velho, chegou antes), desenhe uma fila e coloque cada um no lugar certo, uma pista de cada vez.",
+          "Veja como se resolve. 3 + Beto + 2 = 6."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 5,
+            "feedback": "Esqueceu de contar o Beto."
+          }
+        ]
+      },
+      {
+        "id": "problemas-com-desenho-3-5",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:ordenar",
+        "prompt": "Três caixas: a azul é mais pesada que a verde, e a amarela é mais leve que a verde. Qual é a mais pesada?",
+        "explanation": "Azul, verde, amarela.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando o problema compara pessoas (mais alto, mais velho, chegou antes), desenhe uma fila e coloque cada um no lugar certo, uma pista de cada vez.",
+          "Veja como se resolve. Azul, verde, amarela."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["A verde", "A azul", "A amarela"],
+        "answer": "A azul",
+        "misconceptions": {
+          "A verde": "A verde está no meio. Azul, verde, amarela.",
+          "A amarela": "A amarela é a mais leve. Azul, verde, amarela."
+        }
+      },
+      {
+        "id": "problemas-com-desenho-3-6",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:ordenar",
+        "prompt": "Pedro tem 7 anos. A irmã dele tem 3 anos a mais. Quantos anos tem a irmã?",
+        "explanation": "7 + 3 = 10.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando o problema compara pessoas (mais alto, mais velho, chegou antes), desenhe uma fila e coloque cada um no lugar certo, uma pista de cada vez.",
+          "Veja como se resolve. 7 + 3 = 10."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 10,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 4,
+            "feedback": "3 anos a mais é somar, não tirar."
+          }
+        ]
+      },
+      {
+        "id": "problemas-com-desenho-3-7",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:ordenar",
+        "prompt": "Numa estante, o livro de contos está à esquerda do de ciências, e o de ciências está à esquerda do de artes. Qual está no meio?",
+        "explanation": "Contos, ciências, artes.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando o problema compara pessoas (mais alto, mais velho, chegou antes), desenhe uma fila e coloque cada um no lugar certo, uma pista de cada vez.",
+          "Veja como se resolve. Contos, ciências, artes."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["O de contos", "O de artes", "O de ciências"],
+        "answer": "O de ciências",
+        "misconceptions": {
+          "O de contos": "O de contos está na ponta esquerda. Contos, ciências, artes.",
+          "O de artes": "O de artes está na ponta direita. Contos, ciências, artes."
+        }
+      },
+      {
+        "id": "problemas-com-desenho-3-8",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:ordenar",
+        "prompt": "Num prédio, Beto mora no 3º andar. Ana mora 2 andares acima dele. Em que andar mora Ana?",
+        "explanation": "3 + 2 = 5.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando o problema compara pessoas (mais alto, mais velho, chegou antes), desenhe uma fila e coloque cada um no lugar certo, uma pista de cada vez.",
+          "Veja como se resolve. 3 + 2 = 5."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 5,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 1,
+            "feedback": "Acima é subir; é conta de mais."
+          }
+        ]
+      },
+      {
+        "id": "problemas-com-desenho-3-9",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:metodo-organizado",
+        "prompt": "Coloque em ordem os passos para resolver um problema com desenho.",
+        "explanation": "Entender vem antes de desenhar; o desenho guia a conta; a frase fecha.",
+        "hints": [
+          "O que você faz primeiro?",
+          "O primeiro passo é ler o problema e entender a história.",
+          "A ordem completa é: ler o problema e entender a história, depois desenhar as coisas e as pessoas do problema, depois contar ou fazer a conta olhando o desenho, depois explicar a resposta com uma frase."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "represent",
+            "label": "Desenhar as coisas e as pessoas do problema"
+          },
+          {
+            "id": "solve",
+            "label": "Contar ou fazer a conta olhando o desenho"
+          },
+          {
+            "id": "verify",
+            "label": "Explicar a resposta com uma frase"
+          },
+          {
+            "id": "understand",
+            "label": "Ler o problema e entender a história"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "problemas-com-desenho-3-10",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:argumentacao-1",
+        "prompt": "Explique como descobrir quantas crianças há numa fila com 3 na frente do Beto e 2 atrás.",
+        "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta.",
+        "hints": [
+          "Comece dizendo qual ideia você usou.",
+          "Mostre um exemplo ou uma conta que ajude a entender.",
+          "Termine respondendo à pergunta."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua explicação. Se quiser, fale e um adulto escreve para você.",
+          "minLength": 12,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa bem a ideia da missão: o desenho e a explicação.",
+          "Mostra um exemplo ou uma conta.",
+          "Termina respondendo à pergunta."
+        ],
+        "sampleResponse": "Desenho 3 bolinhas, depois o Beto, depois 2 bolinhas. Conto tudo: 3 + 1 + 2 = 6. Não posso esquecer do Beto, porque ele também está na fila."
+      }
+    ]
+  },
+  {
+    "id": "problemas-com-desenho-4",
+    "version": 1,
+    "title": "Tentar e conferir",
+    "skillId": "problemas-com-desenho",
+    "objective": "Resolver problemas testando possibilidades e conferindo cada tentativa.",
+    "introduction": "Alguns problemas se resolvem tentando: escolha um número, veja se funciona e, se não funcionar, tente outro. Anote as tentativas para não repetir.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["problemas-com-desenho-3"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "problemas-com-desenho-4-1",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:tentar",
+        "prompt": "Pensei num número. Somei 5 e deu 12. Em que número pensei?",
+        "explanation": "Tentando: 7 + 5 = 12.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Alguns problemas se resolvem tentando: escolha um número, veja se funciona e, se não funcionar, tente outro.",
+          "Veja como se resolve. Tentando: 7 + 5 = 12."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 7,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 17,
+            "feedback": "Somou em vez de voltar: 12 − 5 = 7."
+          }
+        ]
+      },
+      {
+        "id": "problemas-com-desenho-4-2",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:tentar",
+        "prompt": "Dois irmãos têm juntos 10 anos. Um tem 2 anos a mais que o outro. Quantos anos tem o mais novo?",
+        "explanation": "Tentando: 4 e 6 somam 10, e 6 é 2 a mais que 4.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Alguns problemas se resolvem tentando: escolha um número, veja se funciona e, se não funcionar, tente outro.",
+          "Veja como se resolve. Tentando: 4 e 6 somam 10, e 6 é 2 a mais que 4."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["4", "5", "6"],
+        "answer": "4",
+        "misconceptions": {
+          "5": "5 e 5 somam 10, mas um não tem 2 anos a mais que o outro. Tentando: 4 e 6 somam 10, e 6 é 2 a mais que 4.",
+          "6": "6 é o mais velho. Tentando: 4 e 6 somam 10, e 6 é 2 a mais que 4."
+        }
+      },
+      {
+        "id": "problemas-com-desenho-4-3",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:tentar",
+        "prompt": "Num quintal há galinhas e cachorros: 5 animais ao todo e 14 patas. Quantos cachorros há?",
+        "explanation": "Tentando: 2 cachorros (8 patas) e 3 galinhas (6 patas) dão 14.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Alguns problemas se resolvem tentando: escolha um número, veja se funciona e, se não funcionar, tente outro.",
+          "Veja como se resolve. Tentando: 2 cachorros (8 patas) e 3 galinhas (6 patas) dão 14."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 2,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 3,
+            "feedback": "3 são as galinhas; com 3 cachorros seriam 16 patas."
+          }
+        ]
+      },
+      {
+        "id": "problemas-com-desenho-4-4",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:tentar",
+        "prompt": "Dois números somados dão 9. O primeiro é o dobro do segundo. Quais são os números?",
+        "explanation": "6 + 3 = 9 e 6 é o dobro de 3.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Alguns problemas se resolvem tentando: escolha um número, veja se funciona e, se não funcionar, tente outro.",
+          "Veja como se resolve. 6 + 3 = 9 e 6 é o dobro de 3."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["6 e 3", "8 e 1", "5 e 4"],
+        "answer": "6 e 3",
+        "misconceptions": {
+          "5 e 4": "5 não é o dobro de 4. 6 + 3 = 9 e 6 é o dobro de 3.",
+          "8 e 1": "8 não é o dobro de 1. 6 + 3 = 9 e 6 é o dobro de 3."
+        }
+      },
+      {
+        "id": "problemas-com-desenho-4-5",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:tentar",
+        "prompt": "Uma bala custa 2 reais e um pirulito custa 3 reais. Com 12 reais, comprando só pirulitos, quantos dá para levar?",
+        "explanation": "3, 6, 9, 12: 4 pirulitos.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Alguns problemas se resolvem tentando: escolha um número, veja se funciona e, se não funcionar, tente outro.",
+          "Veja como se resolve. 3, 6, 9, 12: 4 pirulitos."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 4,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 6,
+            "feedback": "6 seria comprando balas de 2 reais."
+          }
+        ]
+      },
+      {
+        "id": "problemas-com-desenho-4-6",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:tentar",
+        "prompt": "Com notas de 2 e de 5 reais, qual destes valores NÃO dá para pagar certinho?",
+        "explanation": "4 = 2 + 2 e 7 = 5 + 2; 3 não dá.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Alguns problemas se resolvem tentando: escolha um número, veja se funciona e, se não funcionar, tente outro.",
+          "Veja como se resolve. 4 = 2 + 2 e 7 = 5 + 2; 3 não dá."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["7 reais", "3 reais", "4 reais"],
+        "answer": "3 reais",
+        "misconceptions": {
+          "4 reais": "4 é 2 + 2. 4 = 2 + 2 e 7 = 5 + 2; 3 não dá.",
+          "7 reais": "7 é 5 + 2. 4 = 2 + 2 e 7 = 5 + 2; 3 não dá."
+        }
+      },
+      {
+        "id": "problemas-com-desenho-4-7",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:tentar",
+        "prompt": "Pensei num número. Tirei 4 e deu 9. Em que número pensei?",
+        "explanation": "Tentando: 13 − 4 = 9.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Alguns problemas se resolvem tentando: escolha um número, veja se funciona e, se não funcionar, tente outro.",
+          "Veja como se resolve. Tentando: 13 − 4 = 9."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 13,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 5,
+            "feedback": "Tirou de novo; para voltar é somar: 9 + 4 = 13."
+          }
+        ]
+      },
+      {
+        "id": "problemas-com-desenho-4-8",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:tentar",
+        "prompt": "Ao resolver tentando, por que é bom anotar cada tentativa?",
+        "explanation": "As anotações mostram o caminho.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Alguns problemas se resolvem tentando: escolha um número, veja se funciona e, se não funcionar, tente outro.",
+          "Veja como se resolve. As anotações mostram o caminho."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": [
+          "Para não repetir e ver se está chegando perto",
+          "Para a primeira tentativa já dar certo",
+          "Para achar a resposta sem pensar"
+        ],
+        "answer": "Para não repetir e ver se está chegando perto",
+        "misconceptions": {
+          "Para achar a resposta sem pensar": "Anotar organiza as tentativas; o raciocínio continua sendo seu. As anotações mostram o caminho.",
+          "Para a primeira tentativa já dar certo": "Anotar não muda a primeira tentativa; ajuda nas seguintes. As anotações mostram o caminho."
+        }
+      },
+      {
+        "id": "problemas-com-desenho-4-9",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:verificacao-de-solucao",
+        "prompt": "Na missão “Tentar e conferir”, você resolveu uma atividade. Coloque em ordem os passos para conferir a resposta.",
+        "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A conferência termina olhando a resposta de novo.",
+          "A ordem completa é: ler de novo a pergunta, depois olhar o desenho ou a conta que fiz, depois fazer a conta de novo, com calma, depois ver se a resposta combina com a história."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "solve",
+            "label": "Fazer a conta de novo, com calma"
+          },
+          {
+            "id": "verify",
+            "label": "Ver se a resposta combina com a história"
+          },
+          {
+            "id": "understand",
+            "label": "Ler de novo a pergunta"
+          },
+          {
+            "id": "represent",
+            "label": "Olhar o desenho ou a conta que fiz"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "problemas-com-desenho-4-10",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:argumentacao-2",
+        "prompt": "Dois irmãos têm juntos 12 anos, e um tem 4 anos a mais que o outro. Explique como descobrir as idades tentando.",
+        "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta.",
+        "hints": [
+          "Comece dizendo qual ideia você usou.",
+          "Mostre um exemplo ou uma conta que ajude a entender.",
+          "Termine respondendo à pergunta."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua explicação. Se quiser, fale e um adulto escreve para você.",
+          "minLength": 12,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa bem a ideia da missão: o desenho e a explicação.",
+          "Mostra um exemplo ou uma conta.",
+          "Termina respondendo à pergunta."
+        ],
+        "sampleResponse": "Tentei 6 e 6: somam 12, mas um não é mais velho. Tentei 5 e 7: a diferença é só 2. Tentei 4 e 8: somam 12 e a diferença é 4. As idades são 4 e 8 anos."
+      }
+    ]
+  },
+  {
+    "id": "problemas-com-desenho-5",
+    "version": 1,
+    "title": "Explicar a resposta",
+    "skillId": "problemas-com-desenho",
+    "objective": "Resolver problemas de mais de um passo e explicar com desenho ou frase como chegou à resposta.",
+    "introduction": "Alguns problemas têm dois passos: primeiro descobrir uma coisa, depois outra. Desenhe cada passo e, no final, explique com uma frase o que você fez.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "challenge",
+    "prerequisites": ["problemas-com-desenho-4"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "problemas-com-desenho-5-1",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:explicar",
+        "prompt": "Lia tinha 10 reais. Ganhou 5 da avó e gastou 8 num lanche. Com quanto ficou?",
+        "explanation": "10 + 5 = 15; 15 − 8 = 7.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Alguns problemas têm dois passos: primeiro descobrir uma coisa, depois outra.",
+          "Veja como se resolve. 10 + 5 = 15; 15 − 8 = 7."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 7,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 15,
+            "feedback": "15 é antes do lanche; ela gastou 8."
+          }
+        ]
+      },
+      {
+        "id": "problemas-com-desenho-5-2",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:explicar",
+        "prompt": "Num ônibus havia 12 pessoas. No ponto, desceram 4 e subiram 6. Quantas pessoas há agora?",
+        "explanation": "12 − 4 = 8; 8 + 6 = 14.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Alguns problemas têm dois passos: primeiro descobrir uma coisa, depois outra.",
+          "Veja como se resolve. 12 − 4 = 8; 8 + 6 = 14."
+        ],
+        "purpose": "discovery",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["22", "14", "10"],
+        "answer": "14",
+        "misconceptions": {
+          "10": "10 trocou quem desceu com quem subiu: 12 + 4 − 6. 12 − 4 = 8; 8 + 6 = 14.",
+          "22": "22 soma tudo, mas 4 pessoas desceram. 12 − 4 = 8; 8 + 6 = 14."
+        }
+      },
+      {
+        "id": "problemas-com-desenho-5-3",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:explicar",
+        "prompt": "Um pacote tem 6 biscoitos. Comprei 2 pacotes e comi 5 biscoitos. Quantos sobraram?",
+        "explanation": "6 + 6 = 12; 12 − 5 = 7.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Alguns problemas têm dois passos: primeiro descobrir uma coisa, depois outra.",
+          "Veja como se resolve. 6 + 6 = 12; 12 − 5 = 7."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 7,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 1,
+            "feedback": "1 é o que sobra de um pacote só; comprei 2 pacotes."
+          }
+        ]
+      },
+      {
+        "id": "problemas-com-desenho-5-4",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:explicar",
+        "prompt": "Qual frase explica bem a conta 3 × 4 = 12 num problema de mesas e cadeiras?",
+        "explanation": "3 grupos de 4.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Alguns problemas têm dois passos: primeiro descobrir uma coisa, depois outra.",
+          "Veja como se resolve. 3 grupos de 4."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": [
+          "São 12 mesas",
+          "São 3 mesas com 4 cadeiras em cada, então há 12 cadeiras",
+          "São 3 cadeiras e 4 mesas, então há 7"
+        ],
+        "answer": "São 3 mesas com 4 cadeiras em cada, então há 12 cadeiras",
+        "misconceptions": {
+          "São 3 cadeiras e 4 mesas, então há 7": "Somar dá 7 e troca mesas com cadeiras. 3 grupos de 4.",
+          "São 12 mesas": "12 é o número de cadeiras, não de mesas. 3 grupos de 4."
+        }
+      },
+      {
+        "id": "problemas-com-desenho-5-5",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:explicar",
+        "prompt": "Numa sala há 4 fileiras com 5 carteiras, uma para cada aluno da turma. Hoje 3 carteiras ficaram vazias. Quantos alunos vieram?",
+        "explanation": "4 × 5 = 20 carteiras; 20 − 3 = 17.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Alguns problemas têm dois passos: primeiro descobrir uma coisa, depois outra.",
+          "Veja como se resolve. 4 × 5 = 20 carteiras; 20 − 3 = 17."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 17,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 20,
+            "feedback": "20 é o total de carteiras; 3 ficaram vazias."
+          }
+        ]
+      },
+      {
+        "id": "problemas-com-desenho-5-6",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:explicar",
+        "prompt": "Duda tem 8 anos e o irmão tem o dobro da idade dela. Daqui a 2 anos, quantos anos terá o irmão?",
+        "explanation": "O irmão tem 16; daqui a 2 anos, 18.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Alguns problemas têm dois passos: primeiro descobrir uma coisa, depois outra.",
+          "Veja como se resolve. O irmão tem 16; daqui a 2 anos, 18."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": ["10", "16", "18"],
+        "answer": "18",
+        "misconceptions": {
+          "10": "10 é a idade da Duda daqui a 2 anos. O irmão tem 16; daqui a 2 anos, 18.",
+          "16": "16 é a idade de hoje. O irmão tem 16; daqui a 2 anos, 18."
+        }
+      },
+      {
+        "id": "problemas-com-desenho-5-7",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:explicar",
+        "prompt": "Uma caixa tem 3 fileiras de 4 bombons. Joana comeu uma fileira inteira. Quantos bombons sobraram?",
+        "explanation": "12 bombons; uma fileira tem 4; 12 − 4 = 8.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Alguns problemas têm dois passos: primeiro descobrir uma coisa, depois outra.",
+          "Veja como se resolve. 12 bombons; uma fileira tem 4; 12 − 4 = 8."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 8,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 9,
+            "feedback": "Uma fileira tem 4 bombons, não 3."
+          }
+        ]
+      },
+      {
+        "id": "problemas-com-desenho-5-8",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:explicar",
+        "prompt": "Depois de resolver um problema de dois passos, o que ajuda a conferir?",
+        "explanation": "Conferir cada passo pega erros no caminho.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Alguns problemas têm dois passos: primeiro descobrir uma coisa, depois outra.",
+          "Veja como se resolve. Conferir cada passo pega erros no caminho."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "choice",
+        "options": [
+          "Ver se a resposta é um número redondo",
+          "Refazer só o último passo",
+          "Refazer cada passo e ver se combina com a história"
+        ],
+        "answer": "Refazer cada passo e ver se combina com a história",
+        "misconceptions": {
+          "Refazer só o último passo": "O erro pode estar no primeiro passo. Conferir cada passo pega erros no caminho.",
+          "Ver se a resposta é um número redondo": "A resposta certa nem sempre é um número redondo. Conferir cada passo pega erros no caminho."
+        }
+      },
+      {
+        "id": "problemas-com-desenho-5-9",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:comparacao-de-metodos",
+        "prompt": "Na missão “Explicar a resposta”, coloque em ordem os passos para resolver uma atividade de dois jeitos e comparar.",
+        "explanation": "Resolver de dois jeitos e comparar ajuda a ter certeza da resposta.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A escolha vem só depois de comparar.",
+          "A ordem completa é: pensar em dois jeitos de resolver, depois resolver dos dois jeitos, depois comparar as duas respostas, depois escolher a resposta e explicar por quê."
+        ],
+        "purpose": "guided-practice",
+        "domain": "mirim",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "verify",
+            "label": "Escolher a resposta e explicar por quê"
+          },
+          {
+            "id": "understand",
+            "label": "Pensar em dois jeitos de resolver"
+          },
+          {
+            "id": "represent",
+            "label": "Resolver dos dois jeitos"
+          },
+          {
+            "id": "solve",
+            "label": "Comparar as duas respostas"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "problemas-com-desenho-5-10",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:argumentacao-3",
+        "prompt": "Explique como você resolveu: 'Lia tinha 10 reais, ganhou 5 e gastou 8'.",
+        "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta.",
+        "hints": [
+          "Comece dizendo qual ideia você usou.",
+          "Mostre um exemplo ou uma conta que ajude a entender.",
+          "Termine respondendo à pergunta."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua explicação. Se quiser, fale e um adulto escreve para você.",
+          "minLength": 12,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa bem a ideia da missão: o desenho e a explicação.",
+          "Mostra um exemplo ou uma conta.",
+          "Termina respondendo à pergunta."
+        ],
+        "sampleResponse": "Primeiro ela ganhou 5, então ficou com 10 + 5 = 15. Depois gastou 8, então ficou com 15 − 8 = 7. A resposta é 7 reais."
+      }
+    ]
+  },
+  {
+    "id": "problemas-com-desenho-recuperacao-1",
+    "version": 1,
+    "title": "Resolver com desenho: novo encontro 1",
+    "skillId": "problemas-com-desenho",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "problemas-com-desenho-recuperacao-1-1",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:desenhar",
+        "prompt": "Há 3 ninhos com 4 ovos em cada. Faça um desenho para contar: quantos ovos há?",
+        "explanation": "Três grupos de quatro dão 12.",
+        "hints": [
+          "Represente cada grupo com marcas ou bolinhas.",
+          "Junte os grupos para responder ao total.",
+          "Três grupos de quatro dão 12."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 12,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "problemas-com-desenho-recuperacao-1-2",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:repartir",
+        "prompt": "Quinze biscoitos são divididos igualmente entre 5 pratos. Quantos vão em cada prato?",
+        "explanation": "15 ÷ 5 = 3.",
+        "hints": [
+          "Desenhe os grupos e distribua uma peça de cada vez.",
+          "Todos os grupos precisam ficar com a mesma quantidade.",
+          "15 ÷ 5 = 3."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "problemas-com-desenho-recuperacao-1-3",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:ordenar",
+        "prompt": "Uma fila tem 9 crianças. Ana é a quarta a partir da frente. Quantas estão depois dela?",
+        "explanation": "As posições 5 a 9 ficam depois de Ana: 5 crianças.",
+        "hints": [
+          "Desenhe uma fila na direção pedida.",
+          "A posição conta a própria pessoa; quem está depois não inclui essa pessoa.",
+          "As posições 5 a 9 ficam depois de Ana: 5 crianças."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 5,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  },
+  {
+    "id": "problemas-com-desenho-recuperacao-2",
+    "version": 1,
+    "title": "Resolver com desenho: novo encontro 2",
+    "skillId": "problemas-com-desenho",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "problemas-com-desenho-recuperacao-2-1",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:desenhar",
+        "prompt": "Numa fileira há 5 duplas de cadeiras. Quantas cadeiras você desenharia?",
+        "explanation": "Cada dupla tem 2 cadeiras: 5 × 2 = 10.",
+        "hints": [
+          "Represente cada grupo com marcas ou bolinhas.",
+          "Junte os grupos para responder ao total.",
+          "Cada dupla tem 2 cadeiras: 5 × 2 = 10."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 10,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "problemas-com-desenho-recuperacao-2-2",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:repartir",
+        "prompt": "Dezoito flores devem formar 3 buquês iguais. Quantas flores haverá em cada um?",
+        "explanation": "18 ÷ 3 = 6.",
+        "hints": [
+          "Desenhe os grupos e distribua uma peça de cada vez.",
+          "Todos os grupos precisam ficar com a mesma quantidade.",
+          "18 ÷ 3 = 6."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "problemas-com-desenho-recuperacao-2-3",
+        "skillId": "problemas-com-desenho",
+        "familyId": "problemas-com-desenho:learn:ordenar",
+        "prompt": "Numa fila, Rui tem 3 pessoas à frente e 4 atrás. Quantas pessoas há na fila, incluindo Rui?",
+        "explanation": "3 + 1 + 4 = 8.",
+        "hints": [
+          "Desenhe uma fila na direção pedida.",
+          "A posição conta a própria pessoa; quem está depois não inclui essa pessoa.",
+          "3 + 1 + 4 = 8."
+        ],
+        "purpose": "independent-practice",
+        "domain": "mirim",
+        "type": "numeric",
+        "grading": {
+          "value": 8,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  }
+]

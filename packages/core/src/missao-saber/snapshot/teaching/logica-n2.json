@@ -1,0 +1,1393 @@
+[
+  {
+    "id": "logica-n2-1",
+    "version": 1,
+    "title": "Verdade, mentira e contradição",
+    "skillId": "logica-n2",
+    "objective": "Testar hipóteses em frases de verdade e mentira até sobrar uma consistente.",
+    "introduction": "Quando alguém pode mentir, suponha uma hipótese e siga as consequências: se aparecer uma contradição, a hipótese cai. A resposta é a hipótese que sobrevive.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": [],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "logica-n2-1-1",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:verdade-e-mentira",
+        "prompt": "Em uma ilha, cavaleiros sempre falam a verdade e escudeiros sempre mentem. Alguém diz: 'Eu sou escudeiro'. O que podemos concluir?",
+        "explanation": "Se fosse cavaleiro, a frase seria falsa, e ele mentiria; se fosse escudeiro, seria verdadeira, e ele diria a verdade. As duas hipóteses caem, então ninguém da ilha pode dizer isso.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando alguém pode mentir, suponha uma hipótese e siga as consequências: se aparecer uma contradição, a hipótese cai.",
+          "Confira cada etapa. Se fosse cavaleiro, a frase seria falsa, e ele mentiria; se fosse escudeiro, seria verdadeira, e ele diria a verdade. As duas hipóteses caem, então ninguém da ilha pode dizer isso."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Ele é escudeiro, já que confessou",
+          "Ele é cavaleiro, já que foi sincero",
+          "Ninguém da ilha diria essa frase"
+        ],
+        "answer": "Ninguém da ilha diria essa frase",
+        "misconceptions": {
+          "Ele é escudeiro, já que confessou": "Um escudeiro que diz 'sou escudeiro' estaria falando a verdade, o que ele nunca faz. Se fosse cavaleiro, a frase seria falsa, e ele mentiria; se fosse escudeiro, seria verdadeira, e ele diria a verdade. As duas hipóteses caem, então ninguém da ilha pode dizer isso.",
+          "Ele é cavaleiro, já que foi sincero": "Um cavaleiro que diz 'sou escudeiro' estaria mentindo, o que ele nunca faz. Se fosse cavaleiro, a frase seria falsa, e ele mentiria; se fosse escudeiro, seria verdadeira, e ele diria a verdade. As duas hipóteses caem, então ninguém da ilha pode dizer isso."
+        }
+      },
+      {
+        "id": "logica-n2-1-2",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:verdade-e-mentira",
+        "prompt": "Ana diz: 'Bia mente'. Bia diz: 'Ana e eu dizemos a verdade'. Quem diz a verdade?",
+        "explanation": "Se Bia dissesse a verdade, Ana também diria, mas Ana afirma que Bia mente: contradição. Então Bia mente e Ana acerta.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando alguém pode mentir, suponha uma hipótese e siga as consequências: se aparecer uma contradição, a hipótese cai.",
+          "Confira cada etapa. Se Bia dissesse a verdade, Ana também diria, mas Ana afirma que Bia mente: contradição. Então Bia mente e Ana acerta."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["Só Bia", "Só Ana", "As duas"],
+        "answer": "Só Ana",
+        "misconceptions": {
+          "Só Bia": "Se só Bia dissesse a verdade, a frase dela exigiria que Ana também dissesse. Se Bia dissesse a verdade, Ana também diria, mas Ana afirma que Bia mente: contradição. Então Bia mente e Ana acerta.",
+          "As duas": "Se as duas dissessem a verdade, a frase de Ana seria falsa. Se Bia dissesse a verdade, Ana também diria, mas Ana afirma que Bia mente: contradição. Então Bia mente e Ana acerta."
+        }
+      },
+      {
+        "id": "logica-n2-1-3",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:verdade-e-mentira",
+        "prompt": "Três caixas têm etiquetas: A: 'o prêmio está aqui'; B: 'o prêmio não está aqui'; C: 'o prêmio não está em A'. Exatamente uma etiqueta é verdadeira. Onde está o prêmio?",
+        "explanation": "Prêmio em B: A falsa, B falsa, C verdadeira: uma só. Em A: A e B verdadeiras. Em C: B e C verdadeiras.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando alguém pode mentir, suponha uma hipótese e siga as consequências: se aparecer uma contradição, a hipótese cai.",
+          "Confira cada etapa. Prêmio em B: A falsa, B falsa, C verdadeira: uma só. Em A: A e B verdadeiras. Em C: B e C verdadeiras."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["Em A", "Em B", "Em C"],
+        "answer": "Em B",
+        "misconceptions": {
+          "Em A": "Com o prêmio em A, as etiquetas A e B seriam verdadeiras. Prêmio em B: A falsa, B falsa, C verdadeira: uma só. Em A: A e B verdadeiras. Em C: B e C verdadeiras.",
+          "Em C": "Com o prêmio em C, as etiquetas B e C seriam verdadeiras. Prêmio em B: A falsa, B falsa, C verdadeira: uma só. Em A: A e B verdadeiras. Em C: B e C verdadeiras."
+        }
+      },
+      {
+        "id": "logica-n2-1-4",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:verdade-e-mentira",
+        "prompt": "Cinco pessoas estão em fila e cada uma, exceto a última, diz: 'a pessoa atrás de mim mente'. A primeira diz a verdade. Quantas das cinco pessoas mentem?",
+        "explanation": "A 1ª diz a verdade, então a 2ª mente; a frase da 2ª é falsa, então a 3ª diz a verdade; logo a 4ª mente e a 5ª diz a verdade. Mentem a 2ª e a 4ª.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando alguém pode mentir, suponha uma hipótese e siga as consequências: se aparecer uma contradição, a hipótese cai.",
+          "Confira cada etapa. A 1ª diz a verdade, então a 2ª mente; a frase da 2ª é falsa, então a 3ª diz a verdade; logo a 4ª mente e a 5ª diz a verdade. Mentem a 2ª e a 4ª."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 2,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 3,
+            "feedback": "A 4ª mente, então a frase dela é falsa e a 5ª diz a verdade."
+          }
+        ]
+      },
+      {
+        "id": "logica-n2-1-5",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:verdade-e-mentira",
+        "prompt": "Um detetive tem três suspeitos e sabe que exatamente um deles mente. Léo diz: 'Foi Max'. Max diz: 'Não fui eu'. Nina diz: 'Foi Léo'. Quem é o culpado?",
+        "explanation": "Léo e Max se contradizem, então o único mentiroso está entre eles e Nina fala a verdade: o culpado é Léo. Confere: Léo mente, Max e Nina falam a verdade.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando alguém pode mentir, suponha uma hipótese e siga as consequências: se aparecer uma contradição, a hipótese cai.",
+          "Confira cada etapa. Léo e Max se contradizem, então o único mentiroso está entre eles e Nina fala a verdade: o culpado é Léo. Confere: Léo mente, Max e Nina falam a verdade."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["Max", "Léo", "Nina"],
+        "answer": "Léo",
+        "misconceptions": {
+          "Max": "Se fosse Max, Max e Nina estariam mentindo: dois mentirosos. Léo e Max se contradizem, então o único mentiroso está entre eles e Nina fala a verdade: o culpado é Léo. Confere: Léo mente, Max e Nina falam a verdade.",
+          "Nina": "Se fosse Nina, Léo e Nina estariam mentindo: dois mentirosos. Léo e Max se contradizem, então o único mentiroso está entre eles e Nina fala a verdade: o culpado é Léo. Confere: Léo mente, Max e Nina falam a verdade."
+        }
+      },
+      {
+        "id": "logica-n2-1-6",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:negacao",
+        "prompt": "A negação de 'todos os alunos entregaram o trabalho' é:",
+        "explanation": "Para 'todos' ser falso, basta um caso contrário.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando alguém pode mentir, suponha uma hipótese e siga as consequências: se aparecer uma contradição, a hipótese cai.",
+          "Confira cada etapa. Para 'todos' ser falso, basta um caso contrário."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Todos os alunos não entregaram o trabalho",
+          "Pelo menos um aluno não entregou o trabalho",
+          "Nenhum aluno entregou o trabalho"
+        ],
+        "answer": "Pelo menos um aluno não entregou o trabalho",
+        "misconceptions": {
+          "Nenhum aluno entregou o trabalho": "'Nenhum' é mais forte que a negação; basta um que não entregou. Para 'todos' ser falso, basta um caso contrário.",
+          "Todos os alunos não entregaram o trabalho": "Essa frase diz o mesmo que 'nenhum entregou'. Para 'todos' ser falso, basta um caso contrário."
+        }
+      },
+      {
+        "id": "logica-n2-1-7",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:negacao",
+        "prompt": "A negação de 'algum número da lista é par' é:",
+        "explanation": "Negar 'existe um par' é dizer que nenhum é par, ou seja, todos são ímpares.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando alguém pode mentir, suponha uma hipótese e siga as consequências: se aparecer uma contradição, a hipótese cai.",
+          "Confira cada etapa. Negar 'existe um par' é dizer que nenhum é par, ou seja, todos são ímpares."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Algum número da lista é ímpar",
+          "Todos os números da lista são ímpares",
+          "Nenhum número da lista é ímpar"
+        ],
+        "answer": "Todos os números da lista são ímpares",
+        "misconceptions": {
+          "Algum número da lista é ímpar": "As duas frases podem ser verdadeiras ao mesmo tempo. Negar 'existe um par' é dizer que nenhum é par, ou seja, todos são ímpares.",
+          "Nenhum número da lista é ímpar": "'Nenhum é ímpar' significa 'todos são pares', o oposto do pedido. Negar 'existe um par' é dizer que nenhum é par, ou seja, todos são ímpares."
+        }
+      },
+      {
+        "id": "logica-n2-1-8",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:negacao",
+        "prompt": "Se a frase 'se chove, então a rua molha' é verdadeira, o que podemos garantir?",
+        "explanation": "A contrapositiva 'rua seca, logo não choveu' é equivalente à frase original.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando alguém pode mentir, suponha uma hipótese e siga as consequências: se aparecer uma contradição, a hipótese cai.",
+          "Confira cada etapa. A contrapositiva 'rua seca, logo não choveu' é equivalente à frase original."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Se não chove, então a rua fica seca",
+          "Se a rua está seca, então não choveu",
+          "Se a rua está molhada, então choveu"
+        ],
+        "answer": "Se a rua está seca, então não choveu",
+        "misconceptions": {
+          "Se a rua está molhada, então choveu": "A rua pode molhar por outro motivo, como um caminhão-pipa. A contrapositiva 'rua seca, logo não choveu' é equivalente à frase original.",
+          "Se não chove, então a rua fica seca": "Sem chuva a rua ainda pode molhar; a frase não fala do caso sem chuva. A contrapositiva 'rua seca, logo não choveu' é equivalente à frase original."
+        }
+      }
+    ]
+  },
+  {
+    "id": "logica-n2-2",
+    "version": 1,
+    "title": "Tabelas de possibilidades",
+    "skillId": "logica-n2",
+    "objective": "Organizar pistas em uma tabela e eliminar até restar uma configuração.",
+    "introduction": "Quando há várias pessoas e várias características, uma tabela com X e V evita esquecer pistas. Cada pista elimina casas; a última casa livre de cada linha é a resposta.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["logica-n2-1"],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "logica-n2-2-1",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:tabela-logica",
+        "prompt": "Três amigos, Caio, Duda e Eli, têm um cachorro, um gato e um peixe, um animal cada. Caio não tem o gato, Duda tem o peixe. Quem tem o gato?",
+        "explanation": "Duda tem o peixe; Caio não tem o gato, então tem o cachorro; sobra o gato para Eli.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando há várias pessoas e várias características, uma tabela com X e V evita esquecer pistas.",
+          "Confira cada etapa. Duda tem o peixe; Caio não tem o gato, então tem o cachorro; sobra o gato para Eli."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["Duda", "Caio", "Eli"],
+        "answer": "Eli",
+        "misconceptions": {
+          "Caio": "A pista diz que Caio não tem o gato. Duda tem o peixe; Caio não tem o gato, então tem o cachorro; sobra o gato para Eli.",
+          "Duda": "Duda tem o peixe. Duda tem o peixe; Caio não tem o gato, então tem o cachorro; sobra o gato para Eli."
+        }
+      },
+      {
+        "id": "logica-n2-2-2",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:tabela-logica",
+        "prompt": "Quatro cartas têm uma letra de um lado e um número do outro. Sobre a mesa, elas mostram A, 7, B e 4. A regra é: 'se uma carta tem vogal de um lado, tem número par do outro'. Quais cartas precisam ser viradas para testar a regra?",
+        "explanation": "A pode quebrar a regra se tiver ímpar atrás; 7 pode quebrar se tiver vogal atrás. O 4 e o B não quebram a regra de jeito nenhum.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando há várias pessoas e várias características, uma tabela com X e V evita esquecer pistas.",
+          "Confira cada etapa. A pode quebrar a regra se tiver ímpar atrás; 7 pode quebrar se tiver vogal atrás. O 4 e o B não quebram a regra de jeito nenhum."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["A, 4 e 7", "A e 7", "A e 4"],
+        "answer": "A e 7",
+        "misconceptions": {
+          "A e 4": "O 4 pode ter consoante atrás sem violar a regra, que só fala de vogais. A pode quebrar a regra se tiver ímpar atrás; 7 pode quebrar se tiver vogal atrás. O 4 e o B não quebram a regra de jeito nenhum.",
+          "A, 4 e 7": "O 4 não precisa ser virado. A pode quebrar a regra se tiver ímpar atrás; 7 pode quebrar se tiver vogal atrás. O 4 e o B não quebram a regra de jeito nenhum."
+        }
+      },
+      {
+        "id": "logica-n2-2-3",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:tabela-logica",
+        "prompt": "Em uma corrida, Ana chegou antes de Bia, Bia não foi a última, e Caio chegou depois de Dani. Se são quatro corredores, quem chegou por último?",
+        "explanation": "Bia não é a última e Ana está antes dela; Caio está depois de Dani. Só Caio pode ser o último.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando há várias pessoas e várias características, uma tabela com X e V evita esquecer pistas.",
+          "Confira cada etapa. Bia não é a última e Ana está antes dela; Caio está depois de Dani. Só Caio pode ser o último."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["Bia", "Caio", "Dani"],
+        "answer": "Caio",
+        "misconceptions": {
+          "Bia": "A pista diz que Bia não foi a última. Bia não é a última e Ana está antes dela; Caio está depois de Dani. Só Caio pode ser o último.",
+          "Dani": "Dani chegou antes de Caio, então não é a última. Bia não é a última e Ana está antes dela; Caio está depois de Dani. Só Caio pode ser o último."
+        }
+      },
+      {
+        "id": "logica-n2-2-4",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:tabela-logica",
+        "prompt": "Em uma estante, quatro livros de cores diferentes estão lado a lado. O azul está entre o verde e o amarelo; o vermelho está na ponta direita; o verde não está ao lado do vermelho. Em que posição, contando da esquerda, está o verde?",
+        "explanation": "Vermelho na 4ª; o verde não pode ser o 3º (ao lado do vermelho); o azul está entre verde e amarelo, então a ordem é verde, azul, amarelo, vermelho: verde na 1ª.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando há várias pessoas e várias características, uma tabela com X e V evita esquecer pistas.",
+          "Confira cada etapa. Vermelho na 4ª; o verde não pode ser o 3º (ao lado do vermelho); o azul está entre verde e amarelo, então a ordem é verde, azul, amarelo, vermelho: verde na 1ª."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 1,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 3,
+            "feedback": "Na 3ª posição o verde ficaria ao lado do vermelho."
+          }
+        ]
+      },
+      {
+        "id": "logica-n2-2-5",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:tabela-logica",
+        "prompt": "Três moedas parecem iguais, mas uma é mais leve. Com uma balança de dois pratos, o menor número de pesagens para achá-la com certeza é:",
+        "explanation": "Pese duas moedas: se equilibrar, a leve é a terceira; se não, é a que subiu.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando há várias pessoas e várias características, uma tabela com X e V evita esquecer pistas.",
+          "Confira cada etapa. Pese duas moedas: se equilibrar, a leve é a terceira; se não, é a que subiu."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["3", "2", "1"],
+        "answer": "1",
+        "misconceptions": {
+          "2": "Uma pesagem bem escolhida já resolve os três casos. Pese duas moedas: se equilibrar, a leve é a terceira; se não, é a que subiu.",
+          "3": "Três pesagens seriam desnecessárias. Pese duas moedas: se equilibrar, a leve é a terceira; se não, é a que subiu."
+        }
+      },
+      {
+        "id": "logica-n2-2-6",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:tabela-logica",
+        "prompt": "Entre 9 moedas de aparência igual, uma é mais leve. Com uma balança de dois pratos, qual é o menor número de pesagens que garante achá-la?",
+        "explanation": "Divida em três grupos de 3: uma pesagem indica o grupo da leve; dentro dele, outra pesagem indica a moeda.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando há várias pessoas e várias características, uma tabela com X e V evita esquecer pistas.",
+          "Confira cada etapa. Divida em três grupos de 3: uma pesagem indica o grupo da leve; dentro dele, outra pesagem indica a moeda."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["2", "3", "4"],
+        "answer": "2",
+        "misconceptions": {
+          "3": "Três pesagens também acham a moeda, mas não é o menor número: cada pesagem separa em três casos, e duas já cobrem 9 possibilidades. Divida em três grupos de 3: uma pesagem indica o grupo da leve; dentro dele, outra pesagem indica a moeda.",
+          "4": "Quatro pesagens também acham a moeda, mas duas já bastam. Divida em três grupos de 3: uma pesagem indica o grupo da leve; dentro dele, outra pesagem indica a moeda."
+        }
+      },
+      {
+        "id": "logica-n2-2-7",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:tabela-logica",
+        "prompt": "Cinco pessoas sentam em uma mesa redonda. Ana está imediatamente à esquerda de Bia e imediatamente à direita de Caio. Quem está imediatamente à direita de Ana?",
+        "explanation": "'Ana à esquerda de Bia' significa que Bia está à direita de Ana; 'à direita de Caio' põe Caio à esquerda de Ana.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando há várias pessoas e várias características, uma tabela com X e V evita esquecer pistas.",
+          "Confira cada etapa. 'Ana à esquerda de Bia' significa que Bia está à direita de Ana; 'à direita de Caio' põe Caio à esquerda de Ana."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["Não dá para saber", "Bia", "Caio"],
+        "answer": "Bia",
+        "misconceptions": {
+          "Caio": "Caio está à esquerda de Ana. 'Ana à esquerda de Bia' significa que Bia está à direita de Ana; 'à direita de Caio' põe Caio à esquerda de Ana.",
+          "Não dá para saber": "As duas pistas determinam os vizinhos de Ana. 'Ana à esquerda de Bia' significa que Bia está à direita de Ana; 'à direita de Caio' põe Caio à esquerda de Ana."
+        }
+      },
+      {
+        "id": "logica-n2-2-8",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:tabela-logica",
+        "prompt": "Em um torneio de 4 jogadores, cada um jogou contra os outros uma vez, sem empates. Ana venceu 3 partidas e Bia venceu 2. Quantas partidas Caio e Dani venceram juntos?",
+        "explanation": "São 6 partidas; 3 + 2 = 5 vitórias já contadas; sobra 1 para Caio e Dani juntos.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando há várias pessoas e várias características, uma tabela com X e V evita esquecer pistas.",
+          "Confira cada etapa. São 6 partidas; 3 + 2 = 5 vitórias já contadas; sobra 1 para Caio e Dani juntos."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 1,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 2,
+            "feedback": "O total de vitórias é 6, uma por partida."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "logica-n2-3",
+    "version": 1,
+    "title": "Dedução em cadeia",
+    "skillId": "logica-n2",
+    "objective": "Encadear implicações e usar o que é impossível para achar o que é certo.",
+    "introduction": "Uma pista leva a outra. Escreva o que cada afirmação obriga, ligue as consequências e observe quando duas conclusões não podem valer juntas.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["logica-n2-2"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "logica-n2-3-1",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:encadear-implicacoes",
+        "prompt": "Se todo triângulo equilátero é isósceles e todo isósceles tem dois ângulos iguais, então:",
+        "explanation": "Encadeando: equilátero implica isósceles, que implica dois ângulos iguais.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma pista leva a outra.",
+          "Confira cada etapa. Encadeando: equilátero implica isósceles, que implica dois ângulos iguais."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Todo triângulo isósceles é equilátero",
+          "Todo triângulo equilátero tem dois ângulos iguais",
+          "Todo triângulo com dois ângulos iguais é equilátero"
+        ],
+        "answer": "Todo triângulo equilátero tem dois ângulos iguais",
+        "misconceptions": {
+          "Todo triângulo isósceles é equilátero": "A implicação não vale ao contrário: há isósceles que não são equiláteros. Encadeando: equilátero implica isósceles, que implica dois ângulos iguais.",
+          "Todo triângulo com dois ângulos iguais é equilátero": "Dois ângulos iguais só garantem isósceles. Encadeando: equilátero implica isósceles, que implica dois ângulos iguais."
+        }
+      },
+      {
+        "id": "logica-n2-3-2",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:encadear-implicacoes",
+        "prompt": "Sabe-se que: se Pedro estuda, passa; Pedro não passou. Então:",
+        "explanation": "Se tivesse estudado, teria passado; como não passou, não estudou.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma pista leva a outra.",
+          "Confira cada etapa. Se tivesse estudado, teria passado; como não passou, não estudou."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Pedro não estudou",
+          "Não dá para concluir nada",
+          "Pedro estudou, mas a prova era difícil"
+        ],
+        "answer": "Pedro não estudou",
+        "misconceptions": {
+          "Pedro estudou, mas a prova era difícil": "A frase garante que estudar leva a passar; não passar exclui ter estudado. Se tivesse estudado, teria passado; como não passou, não estudou.",
+          "Não dá para concluir nada": "A contrapositiva permite concluir. Se tivesse estudado, teria passado; como não passou, não estudou."
+        }
+      },
+      {
+        "id": "logica-n2-3-3",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:encadear-implicacoes",
+        "prompt": "Em uma gaveta há meias pretas e brancas misturadas, 10 de cada cor. No escuro, quantas meias, no mínimo, é preciso pegar para garantir um par da mesma cor?",
+        "explanation": "Duas meias podem ser de cores diferentes; a terceira repete alguma cor.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma pista leva a outra.",
+          "Confira cada etapa. Duas meias podem ser de cores diferentes; a terceira repete alguma cor."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 11,
+            "feedback": "11 garantiria uma meia de cada cor, não um par igual."
+          }
+        ]
+      },
+      {
+        "id": "logica-n2-3-4",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:encadear-implicacoes",
+        "prompt": "Todos os alunos de uma turma que jogam xadrez também jogam damas. João joga damas. Podemos concluir que:",
+        "explanation": "A regra só diz que xadrez implica damas; damas não implica xadrez.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma pista leva a outra.",
+          "Confira cada etapa. A regra só diz que xadrez implica damas; damas não implica xadrez."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["João não joga xadrez", "João joga xadrez", "Nada sobre João jogar xadrez"],
+        "answer": "Nada sobre João jogar xadrez",
+        "misconceptions": {
+          "João joga xadrez": "Jogar damas é consequência, não causa, de jogar xadrez. A regra só diz que xadrez implica damas; damas não implica xadrez.",
+          "João não joga xadrez": "Nada impede João de jogar os dois. A regra só diz que xadrez implica damas; damas não implica xadrez."
+        }
+      },
+      {
+        "id": "logica-n2-3-5",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:encadear-implicacoes",
+        "prompt": "Em um grupo, quem gosta de rock gosta de música ao vivo, e quem gosta de música ao vivo vai a shows. 12 pessoas gostam de rock e 20 vão a shows. Quantas pessoas, no mínimo, gostam de música ao vivo?",
+        "explanation": "Todas que gostam de rock gostam de música ao vivo, então são pelo menos 12; podem ser mais, até 20.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma pista leva a outra.",
+          "Confira cada etapa. Todas que gostam de rock gostam de música ao vivo, então são pelo menos 12; podem ser mais, até 20."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 12,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 20,
+            "feedback": "20 é o máximo possível, não o mínimo."
+          }
+        ]
+      },
+      {
+        "id": "logica-n2-3-6",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:encadear-implicacoes",
+        "prompt": "Se a afirmação 'todo múltiplo de 4 é par' é verdadeira, qual das frases também é verdadeira?",
+        "explanation": "É a contrapositiva: não par implica não múltiplo de 4.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma pista leva a outra.",
+          "Confira cada etapa. É a contrapositiva: não par implica não múltiplo de 4."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Se um número é ímpar, então não é múltiplo de 4",
+          "Todo número par é múltiplo de 4",
+          "Se um número é par, então é múltiplo de 4"
+        ],
+        "answer": "Se um número é ímpar, então não é múltiplo de 4",
+        "misconceptions": {
+          "Se um número é par, então é múltiplo de 4": "6 é par e não é múltiplo de 4. É a contrapositiva: não par implica não múltiplo de 4.",
+          "Todo número par é múltiplo de 4": "Mesma frase, mesma falha: 6. É a contrapositiva: não par implica não múltiplo de 4."
+        }
+      },
+      {
+        "id": "logica-n2-3-7",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:encadear-implicacoes",
+        "prompt": "Cinco amigos têm idades diferentes, entre 10 e 14 anos. Bia é mais velha que Caio e mais nova que Ana. Dani é a mais nova. Se Eli tem 12 anos, quantos anos tem Bia?",
+        "explanation": "Dani tem 10. Ana > Bia > Caio, com Eli em 12; as idades 11, 13 e 14 vão para Caio, Bia e Ana nessa ordem: Bia tem 13.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma pista leva a outra.",
+          "Confira cada etapa. Dani tem 10. Ana > Bia > Caio, com Eli em 12; as idades 11, 13 e 14 vão para Caio, Bia e Ana nessa ordem: Bia tem 13."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 13,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 12,
+            "feedback": "12 é a idade de Eli; as idades são todas diferentes."
+          }
+        ]
+      },
+      {
+        "id": "logica-n2-3-8",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:encadear-implicacoes",
+        "prompt": "Uma afirmação verdadeira sobre inteiros é 'se n é múltiplo de 6, então n é múltiplo de 3'. Um contraexemplo para a afirmação inversa 'se n é múltiplo de 3, então n é múltiplo de 6' é:",
+        "explanation": "9 é múltiplo de 3 e não é múltiplo de 6.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma pista leva a outra.",
+          "Confira cada etapa. 9 é múltiplo de 3 e não é múltiplo de 6."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["12", "9", "5"],
+        "answer": "9",
+        "misconceptions": {
+          "5": "5 não é múltiplo de 3; um contraexemplo precisa satisfazer a hipótese. 9 é múltiplo de 3 e não é múltiplo de 6.",
+          "12": "12 é múltiplo de 3 e de 6, então não contradiz a inversa. 9 é múltiplo de 3 e não é múltiplo de 6."
+        }
+      },
+      {
+        "id": "logica-n2-3-9",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:metodo-organizado",
+        "prompt": "Organize um método para resolver um problema de verdade e mentira.",
+        "explanation": "Anotamos as falas, testamos uma hipótese, seguimos as consequências e ficamos com a única hipótese sem contradição.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Listar quem fala e o que cada um afirma → Supor uma hipótese sobre quem diz a verdade → Seguir as consequências da hipótese em cada frase → Descartar a hipótese que gera contradição e conferir a que sobra."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "represent",
+            "label": "Supor uma hipótese sobre quem diz a verdade"
+          },
+          {
+            "id": "solve",
+            "label": "Seguir as consequências da hipótese em cada frase"
+          },
+          {
+            "id": "verify",
+            "label": "Descartar a hipótese que gera contradição e conferir a que sobra"
+          },
+          {
+            "id": "understand",
+            "label": "Listar quem fala e o que cada um afirma"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "logica-n2-3-10",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:argumentacao-1",
+        "prompt": "Explique por que um único contraexemplo derruba uma afirmação com 'todo', mas um único exemplo não prova essa afirmação.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: a distinção entre uma implicação e a sua inversa.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "'Todo' promete algo para todos os casos; um caso que falha já quebra a promessa. Já um exemplo que funciona não garante os demais: 'todo número ímpar é primo' tem o exemplo 3, mas o 9 mostra que a afirmação é falsa. Para provar 'todo' é preciso um argumento que valha para qualquer caso."
+      }
+    ]
+  },
+  {
+    "id": "logica-n2-4",
+    "version": 1,
+    "title": "Interpretar procedimentos",
+    "skillId": "logica-n2",
+    "objective": "Seguir e prever regras, sequências de instruções e máquinas de números.",
+    "introduction": "Um procedimento é uma lista de passos. Execute-o em um caso pequeno, registre cada estado e procure o que se repete; depois generalize.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["logica-n2-3"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "logica-n2-4-1",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:maquina-de-numeros",
+        "prompt": "Uma máquina dobra o número que entra e depois subtrai 3. Se sai 21, que número entrou?",
+        "explanation": "Desfazendo ao contrário: 21 + 3 = 24; 24 ÷ 2 = 12.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um procedimento é uma lista de passos.",
+          "Confira cada etapa. Desfazendo ao contrário: 21 + 3 = 24; 24 ÷ 2 = 12."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 12,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 9,
+            "feedback": "Subtraiu 3 em vez de somar: desfazer 'subtrair 3' é somar 3, e (21 + 3) ÷ 2 = 12."
+          }
+        ]
+      },
+      {
+        "id": "logica-n2-4-2",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:maquina-de-numeros",
+        "prompt": "A regra é: se o número é par, divida por 2; se é ímpar, multiplique por 3 e some 1. Partindo de 6, depois de 4 passos chegamos a:",
+        "explanation": "6 é par: 3; 3 é ímpar: 10; 10 é par: 5; 5 é ímpar: 16.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um procedimento é uma lista de passos.",
+          "Confira cada etapa. 6 é par: 3; 3 é ímpar: 10; 10 é par: 5; 5 é ímpar: 16."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["8", "16", "5"],
+        "answer": "16",
+        "misconceptions": {
+          "5": "5 é o resultado depois de 3 passos. 6 é par: 3; 3 é ímpar: 10; 10 é par: 5; 5 é ímpar: 16.",
+          "8": "8 é o resultado depois de 5 passos (16 ÷ 2), não de 4. 6 é par: 3; 3 é ímpar: 10; 10 é par: 5; 5 é ímpar: 16."
+        }
+      },
+      {
+        "id": "logica-n2-4-3",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:maquina-de-numeros",
+        "prompt": "Comece com 1. A cada passo, multiplique por 2 e some 1. Qual é o número depois de 5 passos?",
+        "explanation": "1 → 3 → 7 → 15 → 31 → 63.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um procedimento é uma lista de passos.",
+          "Confira cada etapa. 1 → 3 → 7 → 15 → 31 → 63."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 63,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 31,
+            "feedback": "31 é o resultado depois de 4 passos."
+          }
+        ]
+      },
+      {
+        "id": "logica-n2-4-4",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:maquina-de-numeros",
+        "prompt": "Um procedimento diz: 'escreva o número; some seus algarismos; repita até sobrar um algarismo'. Começando em 9.876, o resultado final é:",
+        "explanation": "9 + 8 + 7 + 6 = 30; 3 + 0 = 3.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um procedimento é uma lista de passos.",
+          "Confira cada etapa. 9 + 8 + 7 + 6 = 30; 3 + 0 = 3."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["3", "12", "30"],
+        "answer": "3",
+        "misconceptions": {
+          "12": "12 não aparece nesse caminho. 9 + 8 + 7 + 6 = 30; 3 + 0 = 3.",
+          "30": "30 tem dois algarismos; o procedimento continua. 9 + 8 + 7 + 6 = 30; 3 + 0 = 3."
+        }
+      },
+      {
+        "id": "logica-n2-4-5",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:maquina-de-numeros",
+        "prompt": "Uma sequência começa com 5 e cada termo é o anterior menos 4. Qual é o primeiro termo negativo?",
+        "explanation": "5, 1, −3: o terceiro termo é o primeiro negativo.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um procedimento é uma lista de passos.",
+          "Confira cada etapa. 5, 1, −3: o terceiro termo é o primeiro negativo."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": -3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": -4,
+            "feedback": "−4 não aparece: 1 − 4 = −3."
+          }
+        ]
+      },
+      {
+        "id": "logica-n2-4-6",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:maquina-de-numeros",
+        "prompt": "Um robô repete: 'ande 3 passos, vire à direita'. Depois de quantas repetições ele volta ao ponto de partida pela primeira vez?",
+        "explanation": "Quatro viradas à direita completam uma volta; o caminho é um quadrado de lado 3.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um procedimento é uma lista de passos.",
+          "Confira cada etapa. Quatro viradas à direita completam uma volta; o caminho é um quadrado de lado 3."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["3", "4", "6"],
+        "answer": "4",
+        "misconceptions": {
+          "3": "Com 3 repetições ele ainda está em um vértice do quadrado. Quatro viradas à direita completam uma volta; o caminho é um quadrado de lado 3.",
+          "6": "Com 4 já fechou o quadrado. Quatro viradas à direita completam uma volta; o caminho é um quadrado de lado 3."
+        }
+      },
+      {
+        "id": "logica-n2-4-7",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:maquina-de-numeros",
+        "prompt": "A regra 'troque o número pela soma do dobro dele com 1' é aplicada três vezes a um número x, e o resultado é 39. Qual é x?",
+        "explanation": "Desfazendo três vezes: (39 − 1) ÷ 2 = 19; (19 − 1) ÷ 2 = 9; (9 − 1) ÷ 2 = 4.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um procedimento é uma lista de passos.",
+          "Confira cada etapa. Desfazendo três vezes: (39 − 1) ÷ 2 = 19; (19 − 1) ÷ 2 = 9; (9 − 1) ÷ 2 = 4."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 4,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 19,
+            "feedback": "19 é o valor depois de desfazer só um passo."
+          }
+        ]
+      },
+      {
+        "id": "logica-n2-4-8",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:maquina-de-numeros",
+        "prompt": "Um relógio quebrado adianta 2 minutos a cada hora. Acertado ao meio-dia, que horas ele marca quando o correto são 18 h?",
+        "explanation": "Em 6 horas adianta 6 × 2 = 12 minutos.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um procedimento é uma lista de passos.",
+          "Confira cada etapa. Em 6 horas adianta 6 × 2 = 12 minutos."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["17 h 48 min", "18 h 02 min", "18 h 12 min"],
+        "answer": "18 h 12 min",
+        "misconceptions": {
+          "18 h 02 min": "2 minutos é o adiantamento de uma hora só. Em 6 horas adianta 6 × 2 = 12 minutos.",
+          "17 h 48 min": "Um relógio adiantado marca mais, não menos. Em 6 horas adianta 6 × 2 = 12 minutos."
+        }
+      },
+      {
+        "id": "logica-n2-4-9",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:verificacao-de-solucao",
+        "prompt": "Depois de resolver uma atividade da missão “Interpretar procedimentos”, coloque em ordem os passos para conferir a resposta.",
+        "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A conferência termina olhando a resposta de novo.",
+          "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "solve",
+            "label": "Recalcular e testar um caso simples"
+          },
+          {
+            "id": "verify",
+            "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
+          },
+          {
+            "id": "understand",
+            "label": "Retomar a pergunta e a unidade esperada"
+          },
+          {
+            "id": "represent",
+            "label": "Refazer a relação usada na solução"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "logica-n2-4-10",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:argumentacao-2",
+        "prompt": "Um colega conclui que 'se está molhado, então choveu' a partir de 'se chove, então molha'. Explique o erro com um exemplo do dia a dia.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: a distinção entre uma implicação e a sua inversa.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "A frase original só diz que a chuva molha; não diz que só a chuva molha. Uma calçada lavada com mangueira fica molhada sem chuva. O que se pode concluir é a contrapositiva: se não está molhado, então não choveu."
+      }
+    ]
+  },
+  {
+    "id": "logica-n2-5",
+    "version": 1,
+    "title": "Lógica para argumentar",
+    "skillId": "logica-n2",
+    "objective": "Construir e avaliar argumentos com afirmações quantificadas e contraexemplos.",
+    "introduction": "Para provar que 'todo' é verdadeiro é preciso um argumento geral; para provar que é falso basta um contraexemplo. Não confunda 'não vale sempre' com 'nunca vale'.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "challenge",
+    "prerequisites": ["logica-n2-4"],
+    "estimatedMinutes": 18,
+    "items": [
+      {
+        "id": "logica-n2-5-1",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:contraexemplo",
+        "prompt": "Qual valor mostra que a afirmação 'todo número primo é ímpar' é falsa?",
+        "explanation": "2 é primo e é par.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Para provar que 'todo' é verdadeiro é preciso um argumento geral; para provar que é falso basta um contraexemplo.",
+          "Confira cada etapa. 2 é primo e é par."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["1", "2", "9"],
+        "answer": "2",
+        "misconceptions": {
+          "1": "1 não é primo. 2 é primo e é par.",
+          "9": "9 não é primo, então não testa a afirmação. 2 é primo e é par."
+        }
+      },
+      {
+        "id": "logica-n2-5-2",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:contraexemplo",
+        "prompt": "Para mostrar que 'se um quadrilátero tem os quatro lados iguais, então é um quadrado' é falsa, basta apresentar:",
+        "explanation": "O losango tem lados iguais e não é quadrado: satisfaz a hipótese e falha na conclusão.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Para provar que 'todo' é verdadeiro é preciso um argumento geral; para provar que é falso basta um contraexemplo.",
+          "Confira cada etapa. O losango tem lados iguais e não é quadrado: satisfaz a hipótese e falha na conclusão."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Um quadrado de lado 5",
+          "Um retângulo que não é quadrado",
+          "Um losango com ângulos de 60° e 120°"
+        ],
+        "answer": "Um losango com ângulos de 60° e 120°",
+        "misconceptions": {
+          "Um retângulo que não é quadrado": "O retângulo não tem os quatro lados iguais; não satisfaz a hipótese. O losango tem lados iguais e não é quadrado: satisfaz a hipótese e falha na conclusão.",
+          "Um quadrado de lado 5": "O quadrado confirma a afirmação, não a refuta. O losango tem lados iguais e não é quadrado: satisfaz a hipótese e falha na conclusão."
+        }
+      },
+      {
+        "id": "logica-n2-5-3",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:quantificadores",
+        "prompt": "Em uma turma, 'nenhum aluno tirou nota abaixo de 6'. Isso é o mesmo que:",
+        "explanation": "'Nenhum abaixo de 6' equivale a 'todos com pelo menos 6'.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Para provar que 'todo' é verdadeiro é preciso um argumento geral; para provar que é falso basta um contraexemplo.",
+          "Confira cada etapa. 'Nenhum abaixo de 6' equivale a 'todos com pelo menos 6'."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Todos os alunos tiraram nota acima de 6",
+          "Algum aluno tirou nota 6",
+          "Todos os alunos tiraram nota maior ou igual a 6"
+        ],
+        "answer": "Todos os alunos tiraram nota maior ou igual a 6",
+        "misconceptions": {
+          "Algum aluno tirou nota 6": "Ninguém precisa ter tirado exatamente 6. 'Nenhum abaixo de 6' equivale a 'todos com pelo menos 6'.",
+          "Todos os alunos tiraram nota acima de 6": "'Acima de 6' exclui o próprio 6, que a frase original permite. 'Nenhum abaixo de 6' equivale a 'todos com pelo menos 6'."
+        }
+      },
+      {
+        "id": "logica-n2-5-4",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:contraexemplo",
+        "prompt": "Um estudante afirma que n² + n + 41 é primo para todo inteiro positivo n. Qual é o menor valor de n que mostra que ele está errado?",
+        "explanation": "Para n = 40: 40² + 40 + 41 = 1.681 = 41²; para n de 1 a 39 o valor é primo.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Para provar que 'todo' é verdadeiro é preciso um argumento geral; para provar que é falso basta um contraexemplo.",
+          "Confira cada etapa. Para n = 40: 40² + 40 + 41 = 1.681 = 41²; para n de 1 a 39 o valor é primo."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 40,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 41,
+            "feedback": "41 também dá composto (41 × 43), mas 40 falha antes."
+          }
+        ]
+      },
+      {
+        "id": "logica-n2-5-5",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:quantificadores",
+        "prompt": "A frase 'existe um número que é maior que todos os outros' é:",
+        "explanation": "Dado qualquer número, ele mais 1 é maior; não há maior de todos.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Para provar que 'todo' é verdadeiro é preciso um argumento geral; para provar que é falso basta um contraexemplo.",
+          "Confira cada etapa. Dado qualquer número, ele mais 1 é maior; não há maior de todos."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Falsa, porque para qualquer número existe um maior",
+          "Verdadeira para os números de 1 a 100",
+          "Verdadeira, e esse número é infinito"
+        ],
+        "answer": "Falsa, porque para qualquer número existe um maior",
+        "misconceptions": {
+          "Verdadeira, e esse número é infinito": "Infinito não é um número da lista. Dado qualquer número, ele mais 1 é maior; não há maior de todos.",
+          "Verdadeira para os números de 1 a 100": "A frase fala de todos os números, não de uma lista limitada. Dado qualquer número, ele mais 1 é maior; não há maior de todos."
+        }
+      },
+      {
+        "id": "logica-n2-5-6",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:encadear-implicacoes",
+        "prompt": "Dizem que 'todo número divisível por 9 é divisível por 3'. Qual afirmação NÃO decorre dela?",
+        "explanation": "A inversa não decorre: 6 é divisível por 3 e não por 9.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Para provar que 'todo' é verdadeiro é preciso um argumento geral; para provar que é falso basta um contraexemplo.",
+          "Confira cada etapa. A inversa não decorre: 6 é divisível por 3 e não por 9."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Nenhum número que não é divisível por 3 é divisível por 9",
+          "Se 27 é divisível por 9, então é divisível por 3",
+          "Todo número divisível por 3 é divisível por 9"
+        ],
+        "answer": "Todo número divisível por 3 é divisível por 9",
+        "misconceptions": {
+          "Nenhum número que não é divisível por 3 é divisível por 9": "Essa é a contrapositiva, que decorre da afirmação. A inversa não decorre: 6 é divisível por 3 e não por 9.",
+          "Se 27 é divisível por 9, então é divisível por 3": "Esse é um caso particular da afirmação. A inversa não decorre: 6 é divisível por 3 e não por 9."
+        }
+      },
+      {
+        "id": "logica-n2-5-7",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:contraexemplo",
+        "prompt": "Alguém afirma que a soma de dois números primos é sempre par. Qual é o menor primo que serve como uma das parcelas de um contraexemplo?",
+        "explanation": "2 + 3 = 5 é ímpar; o 2 é o único primo par, e todo contraexemplo usa o 2.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Para provar que 'todo' é verdadeiro é preciso um argumento geral; para provar que é falso basta um contraexemplo.",
+          "Confira cada etapa. 2 + 3 = 5 é ímpar; o 2 é o único primo par, e todo contraexemplo usa o 2."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 2,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 3,
+            "feedback": "3 + qualquer primo ímpar dá par; o contraexemplo precisa do 2."
+          }
+        ]
+      },
+      {
+        "id": "logica-n2-5-8",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:quantificadores",
+        "prompt": "'Todo retângulo é um paralelogramo' e 'alguns paralelogramos não são retângulos'. Juntas, essas frases dizem que:",
+        "explanation": "A primeira frase inclui os retângulos nos paralelogramos; a segunda mostra que a inclusão não é total.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Para provar que 'todo' é verdadeiro é preciso um argumento geral; para provar que é falso basta um contraexemplo.",
+          "Confira cada etapa. A primeira frase inclui os retângulos nos paralelogramos; a segunda mostra que a inclusão não é total."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Os retângulos são uma parte dos paralelogramos, mas não todos",
+          "Retângulos e paralelogramos são a mesma coisa",
+          "Nenhum paralelogramo é retângulo"
+        ],
+        "answer": "Os retângulos são uma parte dos paralelogramos, mas não todos",
+        "misconceptions": {
+          "Retângulos e paralelogramos são a mesma coisa": "A segunda frase impede a igualdade. A primeira frase inclui os retângulos nos paralelogramos; a segunda mostra que a inclusão não é total.",
+          "Nenhum paralelogramo é retângulo": "A primeira frase garante que retângulos são paralelogramos. A primeira frase inclui os retângulos nos paralelogramos; a segunda mostra que a inclusão não é total."
+        }
+      },
+      {
+        "id": "logica-n2-5-9",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:comparacao-de-metodos",
+        "prompt": "Na missão “Lógica para argumentar”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.",
+        "explanation": "Comparar dois caminhos com os mesmos dados mostra se a conclusão é firme.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A escolha vem só depois de comparar.",
+          "A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "verify",
+            "label": "Escolher uma conclusão e justificar a escolha"
+          },
+          {
+            "id": "understand",
+            "label": "Descrever duas estratégias possíveis"
+          },
+          {
+            "id": "represent",
+            "label": "Executar as duas com os mesmos dados"
+          },
+          {
+            "id": "solve",
+            "label": "Comparar etapas e resultados"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "logica-n2-5-10",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:argumentacao-3",
+        "prompt": "Mostre como resolver 'Ana diz que Bia mente; Bia diz que Caio mente; Caio diz que Ana e Bia mentem' testando hipóteses.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: a distinção entre uma implicação e a sua inversa.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Suponha que Ana diz a verdade: então Bia mente, logo Caio diz a verdade; mas Caio diz que Ana mente, contradição. Então Ana mente, ou seja, Bia diz a verdade; logo Caio mente, e de fato sua frase 'Ana e Bia mentem' é falsa porque Bia não mente. Resposta: só Bia diz a verdade."
+      }
+    ]
+  },
+  {
+    "id": "logica-n2-recuperacao-1",
+    "version": 1,
+    "title": "Lógica e dedução: novo encontro 1",
+    "skillId": "logica-n2",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "logica-n2-recuperacao-1-1",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:encadear-implicacoes",
+        "prompt": "Todo medalhista treinou. Todo participante que treinou registrou um diário. Nilo é medalhista e participante. O que segue?",
+        "explanation": "Medalhista implica treinamento; sendo participante que treinou, Nilo registrou o diário.",
+        "hints": [
+          "Use cada conclusão como possível condição da próxima regra.",
+          "Não troque uma implicação pela sua inversa.",
+          "Medalhista implica treinamento; sendo participante que treinou, Nilo registrou o diário."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Todo diário é de medalhista",
+          "Nilo não registrou diário",
+          "Nilo registrou um diário"
+        ],
+        "answer": "Nilo registrou um diário",
+        "misconceptions": {
+          "Todo diário é de medalhista": "Esta alternativa não corresponde às condições da pergunta. Medalhista implica treinamento; sendo participante que treinou, Nilo registrou o diário.",
+          "Nilo não registrou diário": "Confira esta alternativa usando a relação pedida. Medalhista implica treinamento; sendo participante que treinou, Nilo registrou o diário."
+        }
+      },
+      {
+        "id": "logica-n2-recuperacao-1-2",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:quantificadores",
+        "prompt": "Qual frase nega 'Algum aluno resolveu os dois problemas'?",
+        "explanation": "Cada aluno deve ter deixado pelo menos um dos dois problemas sem resolver.",
+        "hints": [
+          "Distinga 'todos' de 'existe'.",
+          "Para negar uma existência, é preciso excluir todos os casos.",
+          "Cada aluno deve ter deixado pelo menos um dos dois problemas sem resolver."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Todos resolveram os dois",
+          "Nenhum aluno resolveu os dois",
+          "Algum aluno não resolveu os dois"
+        ],
+        "answer": "Nenhum aluno resolveu os dois",
+        "misconceptions": {
+          "Todos resolveram os dois": "Esta alternativa não corresponde às condições da pergunta. Cada aluno deve ter deixado pelo menos um dos dois problemas sem resolver.",
+          "Algum aluno não resolveu os dois": "Confira esta alternativa usando a relação pedida. Cada aluno deve ter deixado pelo menos um dos dois problemas sem resolver."
+        }
+      },
+      {
+        "id": "logica-n2-recuperacao-1-3",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:contraexemplo",
+        "prompt": "Qual número refuta 'Se n é ímpar, então n é primo'?",
+        "explanation": "21 é ímpar, mas 21 = 3 × 7 não é primo.",
+        "hints": [
+          "Teste um caso que satisfaz a condição e falha na conclusão.",
+          "Um caso que não satisfaz a condição não refuta a regra.",
+          "21 é ímpar, mas 21 = 3 × 7 não é primo."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["13", "21", "2"],
+        "answer": "21",
+        "misconceptions": {
+          "2": "Confira esta alternativa usando a relação pedida. 21 é ímpar, mas 21 = 3 × 7 não é primo.",
+          "13": "Esta alternativa não corresponde às condições da pergunta. 21 é ímpar, mas 21 = 3 × 7 não é primo."
+        }
+      }
+    ]
+  },
+  {
+    "id": "logica-n2-recuperacao-2",
+    "version": 1,
+    "title": "Lógica e dedução: novo encontro 2",
+    "skillId": "logica-n2",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "logica-n2-recuperacao-2-1",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:encadear-implicacoes",
+        "prompt": "Se a chave está ativa, a porta abre. Se a porta abre, a luz acende. A luz não acendeu. O que se conclui?",
+        "explanation": "Uma chave ativa levaria à luz acesa, contrário ao observado.",
+        "hints": [
+          "Use cada conclusão como possível condição da próxima regra.",
+          "Não troque uma implicação pela sua inversa.",
+          "Uma chave ativa levaria à luz acesa, contrário ao observado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "A porta abriu mesmo assim",
+          "A chave não estava ativa",
+          "A chave estava ativa"
+        ],
+        "answer": "A chave não estava ativa",
+        "misconceptions": {
+          "A chave estava ativa": "Esta alternativa não corresponde às condições da pergunta. Uma chave ativa levaria à luz acesa, contrário ao observado.",
+          "A porta abriu mesmo assim": "Confira esta alternativa usando a relação pedida. Uma chave ativa levaria à luz acesa, contrário ao observado."
+        }
+      },
+      {
+        "id": "logica-n2-recuperacao-2-2",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:quantificadores",
+        "prompt": "Qual frase nega 'Todo livro da estante tem capa azul'?",
+        "explanation": "Uma única exceção já nega a afirmação sobre todos.",
+        "hints": [
+          "Distinga 'todos' de 'existe'.",
+          "Para negar 'todo', basta existir um livro que não tenha a propriedade.",
+          "Uma única exceção já nega a afirmação sobre todos."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Nenhum livro tem capa azul",
+          "Existe livro da estante sem capa azul",
+          "Existe livro com capa azul"
+        ],
+        "answer": "Existe livro da estante sem capa azul",
+        "misconceptions": {
+          "Nenhum livro tem capa azul": "Esta alternativa não corresponde às condições da pergunta. Uma única exceção já nega a afirmação sobre todos.",
+          "Existe livro com capa azul": "Confira esta alternativa usando a relação pedida. Uma única exceção já nega a afirmação sobre todos."
+        }
+      },
+      {
+        "id": "logica-n2-recuperacao-2-3",
+        "skillId": "logica-n2",
+        "familyId": "logica-n2:learn:contraexemplo",
+        "prompt": "Qual inteiro refuta 'Se n² é maior que 16, então n é maior que 4'?",
+        "explanation": "(−5)² = 25 > 16, mas −5 não é maior que 4.",
+        "hints": [
+          "Teste um caso que satisfaz a condição e falha na conclusão.",
+          "Um caso que não satisfaz a condição não refuta a regra.",
+          "(−5)² = 25 > 16, mas −5 não é maior que 4."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["5", "3", "−5"],
+        "answer": "−5",
+        "misconceptions": {
+          "3": "Confira esta alternativa usando a relação pedida. (−5)² = 25 > 16, mas −5 não é maior que 4.",
+          "5": "Esta alternativa não corresponde às condições da pergunta. (−5)² = 25 > 16, mas −5 não é maior que 4."
+        }
+      }
+    ]
+  }
+]

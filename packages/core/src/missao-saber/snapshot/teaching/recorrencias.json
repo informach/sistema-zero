@@ -1,0 +1,1380 @@
+[
+  {
+    "id": "recorrencias-1",
+    "version": 1,
+    "title": "Progressões aritméticas",
+    "skillId": "recorrencias",
+    "objective": "Reconhecer PA, achar o termo geral e um termo distante.",
+    "introduction": "Numa progressão aritmética cada termo é o anterior mais uma razão fixa r. O termo geral é aₙ = a₁ + (n − 1)r: para chegar ao n-ésimo termo dão-se n − 1 saltos.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": [],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "recorrencias-1-1",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:pa",
+        "prompt": "Na PA 7, 11, 15, 19, ..., qual é o 20º termo?",
+        "explanation": "a₂₀ = 7 + 19 × 4 = 83.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Numa progressão aritmética cada termo é o anterior mais uma razão fixa r.",
+          "Confira cada etapa. a₂₀ = 7 + 19 × 4 = 83."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 83,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 87,
+            "feedback": "87 usa 20 saltos; do 1º ao 20º termo há 19 saltos."
+          }
+        ]
+      },
+      {
+        "id": "recorrencias-1-2",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:pa",
+        "prompt": "Uma PA tem a₃ = 10 e a₇ = 22. A razão é:",
+        "explanation": "De a₃ a a₇ são 4 saltos: (22 − 10) ÷ 4 = 3.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Numa progressão aritmética cada termo é o anterior mais uma razão fixa r.",
+          "Confira cada etapa. De a₃ a a₇ são 4 saltos: (22 − 10) ÷ 4 = 3."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["3", "4", "12"],
+        "answer": "3",
+        "misconceptions": {
+          "4": "4 é o número de saltos, não a razão. De a₃ a a₇ são 4 saltos: (22 − 10) ÷ 4 = 3.",
+          "12": "12 é a diferença total entre a₇ e a₃. De a₃ a a₇ são 4 saltos: (22 − 10) ÷ 4 = 3."
+        }
+      },
+      {
+        "id": "recorrencias-1-3",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:pa",
+        "prompt": "Na PA 100, 94, 88, ..., qual é a posição do termo igual a 40?",
+        "explanation": "40 = 100 − 6(n − 1) dá n − 1 = 10, n = 11.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Numa progressão aritmética cada termo é o anterior mais uma razão fixa r.",
+          "Confira cada etapa. 40 = 100 − 6(n − 1) dá n − 1 = 10, n = 11."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 11,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 10,
+            "feedback": "10 é o número de saltos; a posição é 11."
+          }
+        ]
+      },
+      {
+        "id": "recorrencias-1-4",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:pa",
+        "prompt": "Se x, 2x + 1 e 4x − 3 estão em PA, então x vale:",
+        "explanation": "2(2x + 1) = x + 4x − 3 dá 4x + 2 = 5x − 3, x = 5. Conferindo: 5, 11, 17.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Numa progressão aritmética cada termo é o anterior mais uma razão fixa r.",
+          "Confira cada etapa. 2(2x + 1) = x + 4x − 3 dá 4x + 2 = 5x − 3, x = 5. Conferindo: 5, 11, 17."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["2", "4", "5"],
+        "answer": "5",
+        "misconceptions": {
+          "2": "Com x = 2: 2, 5, 5, não é PA. 2(2x + 1) = x + 4x − 3 dá 4x + 2 = 5x − 3, x = 5. Conferindo: 5, 11, 17.",
+          "4": "Com x = 4: 4, 9, 13, e as diferenças 5 e 4 são diferentes. 2(2x + 1) = x + 4x − 3 dá 4x + 2 = 5x − 3, x = 5. Conferindo: 5, 11, 17."
+        }
+      },
+      {
+        "id": "recorrencias-1-5",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:pa",
+        "prompt": "Quantos múltiplos de 7 existem entre 100 e 500?",
+        "explanation": "Primeiro 105, último 497: (497 − 105) ÷ 7 + 1 = 57.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Numa progressão aritmética cada termo é o anterior mais uma razão fixa r.",
+          "Confira cada etapa. Primeiro 105, último 497: (497 − 105) ÷ 7 + 1 = 57."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 57,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 56,
+            "feedback": "Esqueceu de somar 1 depois de dividir a diferença pela razão."
+          }
+        ]
+      },
+      {
+        "id": "recorrencias-1-6",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:pa",
+        "prompt": "O termo médio de uma PA de 3 termos com soma 45 é:",
+        "explanation": "Numa PA de 3 termos, a soma é 3 vezes o termo do meio.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Numa progressão aritmética cada termo é o anterior mais uma razão fixa r.",
+          "Confira cada etapa. Numa PA de 3 termos, a soma é 3 vezes o termo do meio."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["45", "22,5", "15"],
+        "answer": "15",
+        "misconceptions": {
+          "45": "45 é a soma. Numa PA de 3 termos, a soma é 3 vezes o termo do meio.",
+          "22,5": "22,5 seria a metade da soma, não um terço. Numa PA de 3 termos, a soma é 3 vezes o termo do meio."
+        }
+      },
+      {
+        "id": "recorrencias-1-7",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:pa",
+        "prompt": "Uma escada tem degraus de alturas em PA: o 1º está a 18 cm do chão e o 10º a 180 cm. A que altura está o 4º degrau, em centímetros?",
+        "explanation": "Razão (180 − 18) ÷ 9 = 18; a₄ = 18 + 3 × 18 = 72.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Numa progressão aritmética cada termo é o anterior mais uma razão fixa r.",
+          "Confira cada etapa. Razão (180 − 18) ÷ 9 = 18; a₄ = 18 + 3 × 18 = 72."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 72,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 90,
+            "feedback": "90 seria o 5º degrau."
+          }
+        ]
+      },
+      {
+        "id": "recorrencias-1-8",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:pa",
+        "prompt": "Numa PA com a₁ = 2 e r = 5, o primeiro termo maior que 100 é:",
+        "explanation": "2 + 5(n − 1) > 100 dá n − 1 > 19,6, n = 21: a₂₁ = 102.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Numa progressão aritmética cada termo é o anterior mais uma razão fixa r.",
+          "Confira cada etapa. 2 + 5(n − 1) > 100 dá n − 1 > 19,6, n = 21: a₂₁ = 102."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["100", "102", "107"],
+        "answer": "102",
+        "misconceptions": {
+          "100": "100 não é termo: (100 − 2) não é múltiplo de 5. 2 + 5(n − 1) > 100 dá n − 1 > 19,6, n = 21: a₂₁ = 102.",
+          "107": "107 é o segundo termo acima de 100. 2 + 5(n − 1) > 100 dá n − 1 > 19,6, n = 21: a₂₁ = 102."
+        }
+      }
+    ]
+  },
+  {
+    "id": "recorrencias-2",
+    "version": 1,
+    "title": "Somas de progressões",
+    "skillId": "recorrencias",
+    "objective": "Somar termos de uma PA e reconhecer somas por emparelhamento.",
+    "introduction": "A soma de uma PA é o número de termos vezes a média do primeiro com o último: Sₙ = n(a₁ + aₙ)/2. É o truque de emparelhar o primeiro com o último, o segundo com o penúltimo, e assim por diante.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["recorrencias-1"],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "recorrencias-2-1",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:soma-pa",
+        "prompt": "Qual é a soma 1 + 2 + 3 + ... + 100?",
+        "explanation": "100 × (1 + 100) ÷ 2 = 5.050.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A soma de uma PA é o número de termos vezes a média do primeiro com o último: Sₙ = n(a₁ + aₙ)/2.",
+          "Confira cada etapa. 100 × (1 + 100) ÷ 2 = 5.050."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 5050,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 10100,
+            "feedback": "Esqueceu de dividir por 2 depois de emparelhar."
+          }
+        ]
+      },
+      {
+        "id": "recorrencias-2-2",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:soma-pa",
+        "prompt": "A soma dos 20 primeiros termos da PA 3, 7, 11, ... é:",
+        "explanation": "a₂₀ = 3 + 19 × 4 = 79; S = 20 × (3 + 79) ÷ 2 = 820.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A soma de uma PA é o número de termos vezes a média do primeiro com o último: Sₙ = n(a₁ + aₙ)/2.",
+          "Confira cada etapa. a₂₀ = 3 + 19 × 4 = 79; S = 20 × (3 + 79) ÷ 2 = 820."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["820", "800", "1.640"],
+        "answer": "820",
+        "misconceptions": {
+          "800": "800 usa a₂₀ = 77, mas 3 + 19 × 4 = 79. a₂₀ = 3 + 19 × 4 = 79; S = 20 × (3 + 79) ÷ 2 = 820.",
+          "1.640": "1.640 não dividiu por 2. a₂₀ = 3 + 19 × 4 = 79; S = 20 × (3 + 79) ÷ 2 = 820."
+        }
+      },
+      {
+        "id": "recorrencias-2-3",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:soma-pa",
+        "prompt": "Qual é a soma dos números ímpares de 1 a 99?",
+        "explanation": "São 50 termos com média 50: 50 × 50 = 2.500.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A soma de uma PA é o número de termos vezes a média do primeiro com o último: Sₙ = n(a₁ + aₙ)/2.",
+          "Confira cada etapa. São 50 termos com média 50: 50 × 50 = 2.500."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 2500,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 4950,
+            "feedback": "4.950 seria a soma de todos os inteiros de 1 a 99."
+          }
+        ]
+      },
+      {
+        "id": "recorrencias-2-4",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:soma-pa",
+        "prompt": "Um teatro tem 15 fileiras: a primeira tem 12 cadeiras e cada fileira seguinte tem 2 a mais. Quantas cadeiras há?",
+        "explanation": "Última fileira: 12 + 14 × 2 = 40; soma 15 × (12 + 40) ÷ 2 = 390.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A soma de uma PA é o número de termos vezes a média do primeiro com o último: Sₙ = n(a₁ + aₙ)/2.",
+          "Confira cada etapa. Última fileira: 12 + 14 × 2 = 40; soma 15 × (12 + 40) ÷ 2 = 390."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["360", "420", "390"],
+        "answer": "390",
+        "misconceptions": {
+          "360": "360 usa última fileira 36, mas são 14 saltos de 2 a partir de 12. Última fileira: 12 + 14 × 2 = 40; soma 15 × (12 + 40) ÷ 2 = 390.",
+          "420": "420 usa última fileira 44. Última fileira: 12 + 14 × 2 = 40; soma 15 × (12 + 40) ÷ 2 = 390."
+        }
+      },
+      {
+        "id": "recorrencias-2-5",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:soma-pa",
+        "prompt": "A soma dos n primeiros termos da PA 5, 8, 11, ... é 258. Quanto vale n?",
+        "explanation": "a₁₂ = 5 + 11 × 3 = 38 e 12 × (5 + 38) ÷ 2 = 258.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A soma de uma PA é o número de termos vezes a média do primeiro com o último: Sₙ = n(a₁ + aₙ)/2.",
+          "Confira cada etapa. a₁₂ = 5 + 11 × 3 = 38 e 12 × (5 + 38) ÷ 2 = 258."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 12,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 13,
+            "feedback": "Com 13 termos a soma é 13 × (5 + 41) ÷ 2 = 299."
+          }
+        ]
+      },
+      {
+        "id": "recorrencias-2-6",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:soma-pa",
+        "prompt": "Se a soma dos 10 primeiros termos de uma PA é 155 e a₁ = 2, então a₁₀ vale:",
+        "explanation": "155 = 10 × (2 + a₁₀) ÷ 2 dá 2 + a₁₀ = 31, a₁₀ = 29.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A soma de uma PA é o número de termos vezes a média do primeiro com o último: Sₙ = n(a₁ + aₙ)/2.",
+          "Confira cada etapa. 155 = 10 × (2 + a₁₀) ÷ 2 dá 2 + a₁₀ = 31, a₁₀ = 29."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["29", "15,5", "31"],
+        "answer": "29",
+        "misconceptions": {
+          "31": "31 é a soma a₁ + a₁₀; subtraia a₁ = 2. 155 = 10 × (2 + a₁₀) ÷ 2 dá 2 + a₁₀ = 31, a₁₀ = 29.",
+          "15,5": "15,5 é a média dos termos. 155 = 10 × (2 + a₁₀) ÷ 2 dá 2 + a₁₀ = 31, a₁₀ = 29."
+        }
+      },
+      {
+        "id": "recorrencias-2-7",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:soma-pa",
+        "prompt": "Quantos termos da PA 1, 4, 7, ... são necessários para a soma passar de 100 pela primeira vez?",
+        "explanation": "S₈ = 8 × (1 + 22) ÷ 2 = 92; S₉ = 9 × (1 + 25) ÷ 2 = 117.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A soma de uma PA é o número de termos vezes a média do primeiro com o último: Sₙ = n(a₁ + aₙ)/2.",
+          "Confira cada etapa. S₈ = 8 × (1 + 22) ÷ 2 = 92; S₉ = 9 × (1 + 25) ÷ 2 = 117."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 9,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 8,
+            "feedback": "Com 8 termos a soma é 92, ainda abaixo de 100."
+          }
+        ]
+      },
+      {
+        "id": "recorrencias-2-8",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:soma-pa",
+        "prompt": "A soma de uma PA de 7 termos é 84. O termo do meio (a₄) é:",
+        "explanation": "Soma = número de termos × termo médio: 84 ÷ 7 = 12.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A soma de uma PA é o número de termos vezes a média do primeiro com o último: Sₙ = n(a₁ + aₙ)/2.",
+          "Confira cada etapa. Soma = número de termos × termo médio: 84 ÷ 7 = 12."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["12", "84", "21"],
+        "answer": "12",
+        "misconceptions": {
+          "21": "21 = 84 ÷ 4 não usa o número de termos. Soma = número de termos × termo médio: 84 ÷ 7 = 12.",
+          "84": "84 é a soma. Soma = número de termos × termo médio: 84 ÷ 7 = 12."
+        }
+      }
+    ]
+  },
+  {
+    "id": "recorrencias-3",
+    "version": 1,
+    "title": "Progressões geométricas",
+    "skillId": "recorrencias",
+    "objective": "Reconhecer PG, achar o termo geral, somar termos e comparar crescimentos.",
+    "introduction": "Numa progressão geométrica cada termo é o anterior vezes uma razão q. O termo geral é aₙ = a₁·qⁿ⁻¹ e a soma dos n primeiros termos é a₁(qⁿ − 1)/(q − 1), para q ≠ 1. Com termos positivos e razão q > 1, PGs acabam crescendo muito mais rápido que qualquer PA.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["recorrencias-2"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "recorrencias-3-1",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:pg",
+        "prompt": "Na PG 3, 6, 12, 24, ..., qual é o 8º termo?",
+        "explanation": "3 × 2⁷ = 384.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Numa progressão geométrica cada termo é o anterior vezes uma razão q.",
+          "Confira cada etapa. 3 × 2⁷ = 384."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 384,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 768,
+            "feedback": "768 usa 2⁸; do 1º ao 8º termo há 7 multiplicações."
+          }
+        ]
+      },
+      {
+        "id": "recorrencias-3-2",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:pg",
+        "prompt": "Uma PG tem a₁ = 2 e a₄ = 54. A razão é:",
+        "explanation": "2q³ = 54 dá q³ = 27, q = 3.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Numa progressão geométrica cada termo é o anterior vezes uma razão q.",
+          "Confira cada etapa. 2q³ = 54 dá q³ = 27, q = 3."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["18", "27", "3"],
+        "answer": "3",
+        "misconceptions": {
+          "18": "18 é a₄ ÷ 3, não a razão. 2q³ = 54 dá q³ = 27, q = 3.",
+          "27": "27 é q³. 2q³ = 54 dá q³ = 27, q = 3."
+        }
+      },
+      {
+        "id": "recorrencias-3-3",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:pg",
+        "prompt": "Qual é a soma 1 + 2 + 4 + 8 + ... + 512?",
+        "explanation": "10 termos: (2¹⁰ − 1) ÷ (2 − 1) = 1.023.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Numa progressão geométrica cada termo é o anterior vezes uma razão q.",
+          "Confira cada etapa. 10 termos: (2¹⁰ − 1) ÷ (2 − 1) = 1.023."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 1023,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 1024,
+            "feedback": "1.024 é 2¹⁰; a soma de 1 até 2⁹ é 2¹⁰ − 1."
+          }
+        ]
+      },
+      {
+        "id": "recorrencias-3-4",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:pg",
+        "prompt": "Uma cultura de bactérias dobra a cada hora. Se começa com 100, quando passa de 10.000?",
+        "explanation": "100 × 2⁷ = 12.800 > 10.000, e 100 × 2⁶ = 6.400 não passa.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Numa progressão geométrica cada termo é o anterior vezes uma razão q.",
+          "Confira cada etapa. 100 × 2⁷ = 12.800 > 10.000, e 100 × 2⁶ = 6.400 não passa."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Depois de 100 horas", "Depois de 7 horas", "Depois de 5 horas"],
+        "answer": "Depois de 7 horas",
+        "misconceptions": {
+          "Depois de 100 horas": "Crescimento geométrico é muito mais rápido que isso. 100 × 2⁷ = 12.800 > 10.000, e 100 × 2⁶ = 6.400 não passa.",
+          "Depois de 5 horas": "Em 5 horas são 3.200. 100 × 2⁷ = 12.800 > 10.000, e 100 × 2⁶ = 6.400 não passa."
+        }
+      },
+      {
+        "id": "recorrencias-3-5",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:pg",
+        "prompt": "Uma bola cai de 81 metros e a cada quique sobe 1/3 da altura anterior. Qual é a altura do 3º quique, em metros?",
+        "explanation": "81 × (1/3)³ = 3.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Numa progressão geométrica cada termo é o anterior vezes uma razão q.",
+          "Confira cada etapa. 81 × (1/3)³ = 3."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 9,
+            "feedback": "9 é a altura do 2º quique."
+          }
+        ]
+      },
+      {
+        "id": "recorrencias-3-6",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:pg",
+        "prompt": "Se x, 6, 18 estão em PG, então x vale:",
+        "explanation": "A razão é 3, então x = 6 ÷ 3 = 2.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Numa progressão geométrica cada termo é o anterior vezes uma razão q.",
+          "Confira cada etapa. A razão é 3, então x = 6 ÷ 3 = 2."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["−6", "3", "2"],
+        "answer": "2",
+        "misconceptions": {
+          "3": "3 é a razão, não o termo anterior. A razão é 3, então x = 6 ÷ 3 = 2.",
+          "−6": "−6 daria razão −1 de −6 para 6, mas de 6 para 18 é 3. A razão é 3, então x = 6 ÷ 3 = 2."
+        }
+      },
+      {
+        "id": "recorrencias-3-7",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:pg",
+        "prompt": "Um investimento rende 10% ao ano. Depois de quantos anos completos o valor inicial pelo menos dobra?",
+        "explanation": "1,1⁷ ≈ 1,95 e 1,1⁸ ≈ 2,14: 8 anos.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Numa progressão geométrica cada termo é o anterior vezes uma razão q.",
+          "Confira cada etapa. 1,1⁷ ≈ 1,95 e 1,1⁸ ≈ 2,14: 8 anos."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 8,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 10,
+            "feedback": "10 anos seria se o rendimento fosse simples; com juros compostos dobra antes."
+          }
+        ]
+      },
+      {
+        "id": "recorrencias-3-8",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:pg",
+        "prompt": "Em uma PG de termos positivos, o termo do meio de três consecutivos é sempre:",
+        "explanation": "b² = a·c em qualquer PG.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Numa progressão geométrica cada termo é o anterior vezes uma razão q.",
+          "Confira cada etapa. b² = a·c em qualquer PG."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "A média aritmética dos vizinhos",
+          "A raiz quadrada do produto dos vizinhos",
+          "A soma dos vizinhos dividida por q"
+        ],
+        "answer": "A raiz quadrada do produto dos vizinhos",
+        "misconceptions": {
+          "A média aritmética dos vizinhos": "Média aritmética é para PA. b² = a·c em qualquer PG.",
+          "A soma dos vizinhos dividida por q": "Isso não é uma relação válida em PG. b² = a·c em qualquer PG."
+        }
+      },
+      {
+        "id": "recorrencias-3-9",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:metodo-organizado",
+        "prompt": "Organize os passos para somar os n primeiros termos de uma PA.",
+        "explanation": "Escrevendo a soma duas vezes, uma de trás para frente, obtêm-se n pares de soma a₁ + aₙ; como cada termo entrou duas vezes, divide-se por 2.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Identificar o primeiro termo e a razão → Calcular o último termo com aₙ = a₁ + (n − 1)r → Somar o primeiro com o último e multiplicar por n → Dividir por 2."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "represent",
+            "label": "Calcular o último termo com aₙ = a₁ + (n − 1)r"
+          },
+          {
+            "id": "solve",
+            "label": "Somar o primeiro com o último e multiplicar por n"
+          },
+          {
+            "id": "verify",
+            "label": "Dividir por 2"
+          },
+          {
+            "id": "understand",
+            "label": "Identificar o primeiro termo e a razão"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "recorrencias-3-10",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:argumentacao-1",
+        "prompt": "Explique por que o 20º termo de uma PA usa 19 saltos e não 20.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: a escolha entre acréscimo fixo e fator fixo.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "O primeiro termo já está na posição 1 sem nenhum salto. Para ir da posição 1 até a posição 20 dou 19 passos, um entre cada par de termos vizinhos. Por isso a₂₀ = a₁ + 19r. Usar 20 saltos me levaria ao 21º termo."
+      }
+    ]
+  },
+  {
+    "id": "recorrencias-4",
+    "version": 1,
+    "title": "Relações de recorrência",
+    "skillId": "recorrencias",
+    "objective": "Ler uma regra que depende dos termos anteriores, calcular termos e reconhecer padrões.",
+    "introduction": "Uma recorrência define cada termo a partir dos anteriores, como aₙ = aₙ₋₁ + aₙ₋₂. Para termos próximos, calcula-se passo a passo; para termos distantes, procura-se um padrão ou uma fórmula fechada.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["recorrencias-3"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "recorrencias-4-1",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:recorrencia",
+        "prompt": "A sequência tem a₁ = 1, a₂ = 1 e aₙ = aₙ₋₁ + aₙ₋₂. Qual é a₁₀?",
+        "explanation": "1, 1, 2, 3, 5, 8, 13, 21, 34, 55.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma recorrência define cada termo a partir dos anteriores, como aₙ = aₙ₋₁ + aₙ₋₂.",
+          "Confira cada etapa. 1, 1, 2, 3, 5, 8, 13, 21, 34, 55."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 55,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 89,
+            "feedback": "89 é a₁₁."
+          }
+        ]
+      },
+      {
+        "id": "recorrencias-4-2",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:recorrencia",
+        "prompt": "Se a₁ = 3 e aₙ = 2aₙ₋₁ − 1, então a₄ vale:",
+        "explanation": "3, 5, 9, 17.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma recorrência define cada termo a partir dos anteriores, como aₙ = aₙ₋₁ + aₙ₋₂.",
+          "Confira cada etapa. 3, 5, 9, 17."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["17", "15", "33"],
+        "answer": "17",
+        "misconceptions": {
+          "15": "15 não segue a regra: 2 × 9 − 1 = 17. 3, 5, 9, 17.",
+          "33": "33 é a₅. 3, 5, 9, 17."
+        }
+      },
+      {
+        "id": "recorrencias-4-3",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:recorrencia",
+        "prompt": "A sequência tem a₁ = 5 e aₙ = aₙ₋₁ + n. Qual é a₆?",
+        "explanation": "5, 7, 10, 14, 19, 25.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma recorrência define cada termo a partir dos anteriores, como aₙ = aₙ₋₁ + aₙ₋₂.",
+          "Confira cada etapa. 5, 7, 10, 14, 19, 25."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 25,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 30,
+            "feedback": "30 somaria 5 a cada passo; o acréscimo cresce com n."
+          }
+        ]
+      },
+      {
+        "id": "recorrencias-4-4",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:recorrencia",
+        "prompt": "Uma sequência satisfaz aₙ = aₙ₋₁ + 4 com a₁ = 3. Sua fórmula fechada é:",
+        "explanation": "É uma PA com a₁ = 3 e r = 4: aₙ = 3 + 4(n − 1) = 4n − 1.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma recorrência define cada termo a partir dos anteriores, como aₙ = aₙ₋₁ + aₙ₋₂.",
+          "Confira cada etapa. É uma PA com a₁ = 3 e r = 4: aₙ = 3 + 4(n − 1) = 4n − 1."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["aₙ = 4n + 3", "aₙ = 3n + 4", "aₙ = 4n − 1"],
+        "answer": "aₙ = 4n − 1",
+        "misconceptions": {
+          "aₙ = 4n + 3": "4n + 3 daria a₁ = 7. É uma PA com a₁ = 3 e r = 4: aₙ = 3 + 4(n − 1) = 4n − 1.",
+          "aₙ = 3n + 4": "3n + 4 daria razão 3. É uma PA com a₁ = 3 e r = 4: aₙ = 3 + 4(n − 1) = 4n − 1."
+        }
+      },
+      {
+        "id": "recorrencias-4-5",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:recorrencia",
+        "prompt": "A sequência tem a₁ = 2 e aₙ = aₙ₋₁², para n ≥ 2. Qual é a₄?",
+        "explanation": "2, 4, 16, 256.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma recorrência define cada termo a partir dos anteriores, como aₙ = aₙ₋₁ + aₙ₋₂.",
+          "Confira cada etapa. 2, 4, 16, 256."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 256,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 16,
+            "feedback": "16 é a₃."
+          }
+        ]
+      },
+      {
+        "id": "recorrencias-4-6",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:recorrencia",
+        "prompt": "Numa sequência com aₙ = aₙ₋₁ × (−1), começando em a₁ = 7, o termo a₁₀₀ é:",
+        "explanation": "Os termos alternam 7, −7, 7, −7; os de posição par são −7.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma recorrência define cada termo a partir dos anteriores, como aₙ = aₙ₋₁ + aₙ₋₂.",
+          "Confira cada etapa. Os termos alternam 7, −7, 7, −7; os de posição par são −7."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["−7", "7", "0"],
+        "answer": "−7",
+        "misconceptions": {
+          "0": "A sequência nunca zera. Os termos alternam 7, −7, 7, −7; os de posição par são −7.",
+          "7": "7 aparece nas posições ímpares. Os termos alternam 7, −7, 7, −7; os de posição par são −7."
+        }
+      },
+      {
+        "id": "recorrencias-4-7",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:recorrencia",
+        "prompt": "Uma sequência tem a₁ = 1 e aₙ = aₙ₋₁ + (2n − 1). Qual é a₁₀?",
+        "explanation": "Somar os ímpares dá quadrados: aₙ = n², a₁₀ = 100.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma recorrência define cada termo a partir dos anteriores, como aₙ = aₙ₋₁ + aₙ₋₂.",
+          "Confira cada etapa. Somar os ímpares dá quadrados: aₙ = n², a₁₀ = 100."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 100,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 19,
+            "feedback": "19 é só o último acréscimo (2 × 10 − 1)."
+          }
+        ]
+      },
+      {
+        "id": "recorrencias-4-8",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:recorrencia",
+        "prompt": "O número de maneiras de subir n degraus dando passos de 1 ou 2 degraus satisfaz:",
+        "explanation": "O último passo foi de 1 (vindo de n − 1) ou de 2 (vindo de n − 2).",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma recorrência define cada termo a partir dos anteriores, como aₙ = aₙ₋₁ + aₙ₋₂.",
+          "Confira cada etapa. O último passo foi de 1 (vindo de n − 1) ou de 2 (vindo de n − 2)."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Mₙ = Mₙ₋₁ + Mₙ₋₂", "Mₙ = Mₙ₋₁ + 1", "Mₙ = 2Mₙ₋₁"],
+        "answer": "Mₙ = Mₙ₋₁ + Mₙ₋₂",
+        "misconceptions": {
+          "Mₙ = 2Mₙ₋₁": "Dobrar contaria sequências de passos que não terminam certo. O último passo foi de 1 (vindo de n − 1) ou de 2 (vindo de n − 2).",
+          "Mₙ = Mₙ₋₁ + 1": "Somar 1 não dá o crescimento real: 1, 2, 3, 5, 8. O último passo foi de 1 (vindo de n − 1) ou de 2 (vindo de n − 2)."
+        }
+      },
+      {
+        "id": "recorrencias-4-9",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:verificacao-de-solucao",
+        "prompt": "Depois de resolver uma atividade da missão “Relações de recorrência”, coloque em ordem os passos para conferir a resposta.",
+        "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A conferência termina olhando a resposta de novo.",
+          "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "solve",
+            "label": "Recalcular e testar um caso simples"
+          },
+          {
+            "id": "verify",
+            "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
+          },
+          {
+            "id": "understand",
+            "label": "Retomar a pergunta e a unidade esperada"
+          },
+          {
+            "id": "represent",
+            "label": "Refazer a relação usada na solução"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "recorrencias-4-10",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:argumentacao-2",
+        "prompt": "Explique por que uma quantia que sobe 5% ao ano acaba superando uma que sobe um valor fixo, mesmo que comecem iguais.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: a escolha entre acréscimo fixo e fator fixo.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "O aumento de 5% incide sobre o valor do ano anterior, que cresce a cada ano. Então o acréscimo em reais aumenta: 100, 105, 110,25... O outro salário soma sempre os mesmos 100. Em algum momento o acréscimo percentual passa de 100 e, daí em diante, a diferença só aumenta."
+      }
+    ]
+  },
+  {
+    "id": "recorrencias-5",
+    "version": 1,
+    "title": "Sequências para decidir",
+    "skillId": "recorrencias",
+    "objective": "Modelar situações com sequências, comparar crescimentos e prever com cuidado.",
+    "introduction": "Muitas situações são PA (acréscimo fixo) ou PG (fator fixo). Reconhecer qual é decide a previsão: uma PG de termos positivos e razão maior que 1 sempre acaba ultrapassando uma PA. E toda previsão vale enquanto a regra valer.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "challenge",
+    "prerequisites": ["recorrencias-4"],
+    "estimatedMinutes": 18,
+    "items": [
+      {
+        "id": "recorrencias-5-1",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:modelar",
+        "prompt": "Um salário sobe R$ 100 por ano; outro sobe 5% ao ano. Os dois começam em R$ 2.000. Depois de muitos anos:",
+        "explanation": "5% de 2.000 é 100 no primeiro ano; depois o percentual incide sobre valores maiores.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Muitas situações são PA (acréscimo fixo) ou PG (fator fixo).",
+          "Confira cada etapa. 5% de 2.000 é 100 no primeiro ano; depois o percentual incide sobre valores maiores."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Os dois ficam sempre iguais",
+          "O que sobe 5% será maior, porque cresce como PG",
+          "O que sobe R$ 100 será sempre maior, porque 100 é mais que 5% de 2.000"
+        ],
+        "answer": "O que sobe 5% será maior, porque cresce como PG",
+        "misconceptions": {
+          "O que sobe R$ 100 será sempre maior, porque 100 é mais que 5% de 2.000": "No começo empatam, mas o percentual cresce sobre uma base maior. 5% de 2.000 é 100 no primeiro ano; depois o percentual incide sobre valores maiores.",
+          "Os dois ficam sempre iguais": "As regras são diferentes; os valores se separam. 5% de 2.000 é 100 no primeiro ano; depois o percentual incide sobre valores maiores."
+        }
+      },
+      {
+        "id": "recorrencias-5-2",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:modelar",
+        "prompt": "Uma pessoa guarda R$ 50 no 1º mês, R$ 60 no 2º, R$ 70 no 3º, e assim por diante. Quanto terá guardado depois de 12 meses, em reais?",
+        "explanation": "PA com a₁ = 50, a₁₂ = 160: 12 × (50 + 160) ÷ 2 = 1.260.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Muitas situações são PA (acréscimo fixo) ou PG (fator fixo).",
+          "Confira cada etapa. PA com a₁ = 50, a₁₂ = 160: 12 × (50 + 160) ÷ 2 = 1.260."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 1260,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 600,
+            "feedback": "600 seria 50 por mês, sem o aumento."
+          }
+        ]
+      },
+      {
+        "id": "recorrencias-5-3",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:modelar",
+        "prompt": "Uma folha de papel de 0,1 mm é dobrada ao meio 20 vezes. A espessura fica em torno de:",
+        "explanation": "0,1 mm × 2²⁰ ≈ 0,1 × 1.000.000 mm = 100 m.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Muitas situações são PA (acréscimo fixo) ou PG (fator fixo).",
+          "Confira cada etapa. 0,1 mm × 2²⁰ ≈ 0,1 × 1.000.000 mm = 100 m."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["2 milímetros", "100 metros", "1 metro"],
+        "answer": "100 metros",
+        "misconceptions": {
+          "2 milímetros": "2 mm seria 20 folhas; dobrar multiplica, não soma. 0,1 mm × 2²⁰ ≈ 0,1 × 1.000.000 mm = 100 m.",
+          "1 metro": "1 metro seria cerca de 13 dobras. 0,1 mm × 2²⁰ ≈ 0,1 × 1.000.000 mm = 100 m."
+        }
+      },
+      {
+        "id": "recorrencias-5-4",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:modelar",
+        "prompt": "Um lago tem uma planta que dobra de área a cada dia e cobre o lago inteiro no dia 30. Em que dia ela cobria metade do lago?",
+        "explanation": "Se dobra por dia, um dia antes de cobrir tudo cobria metade.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Muitas situações são PA (acréscimo fixo) ou PG (fator fixo).",
+          "Confira cada etapa. Se dobra por dia, um dia antes de cobrir tudo cobria metade."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 29,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 15,
+            "feedback": "15 seria se o crescimento fosse linear; dobrar significa metade no dia anterior."
+          }
+        ]
+      },
+      {
+        "id": "recorrencias-5-5",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:modelar",
+        "prompt": "A PA 1, 4, 7, ... e a PG 1, 2, 4, ... têm o mesmo primeiro termo. Qual é o primeiro n em que a PG ultrapassa a PA?",
+        "explanation": "PA: 1, 4, 7, 10, 13. PG: 1, 2, 4, 8, 16. Em n = 5, 16 > 13.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Muitas situações são PA (acréscimo fixo) ou PG (fator fixo).",
+          "Confira cada etapa. PA: 1, 4, 7, 10, 13. PG: 1, 2, 4, 8, 16. Em n = 5, 16 > 13."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["n = 5", "n = 10", "n = 3"],
+        "answer": "n = 5",
+        "misconceptions": {
+          "n = 3": "Em n = 3, 4 < 7. PA: 1, 4, 7, 10, 13. PG: 1, 2, 4, 8, 16. Em n = 5, 16 > 13.",
+          "n = 10": "Em n = 5 já ultrapassa. PA: 1, 4, 7, 10, 13. PG: 1, 2, 4, 8, 16. Em n = 5, 16 > 13."
+        }
+      },
+      {
+        "id": "recorrencias-5-6",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:modelar",
+        "prompt": "Um carro perde 20% do valor por ano. Comprado por R$ 50.000, quanto vale depois de 3 anos, em reais?",
+        "explanation": "50.000 × 0,8³ = 25.600.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Muitas situações são PA (acréscimo fixo) ou PG (fator fixo).",
+          "Confira cada etapa. 50.000 × 0,8³ = 25.600."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 25600,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 20000,
+            "feedback": "20.000 tira 20% do valor inicial três vezes; a perda incide sobre o valor atual."
+          }
+        ]
+      },
+      {
+        "id": "recorrencias-5-7",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:modelar",
+        "prompt": "Uma sequência começa 2, 4, 8. Sem mais informação, o próximo termo:",
+        "explanation": "Regras diferentes coincidem nos primeiros termos: 16 (PG de razão 2), 14 (diferenças 2, 4, 6) ou outro valor. Três termos não determinam a regra.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Muitas situações são PA (acréscimo fixo) ou PG (fator fixo).",
+          "Confira cada etapa. Regras diferentes coincidem nos primeiros termos: 16 (PG de razão 2), 14 (diferenças 2, 4, 6) ou outro valor. Três termos não determinam a regra."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Não está determinado: pode ser 16, 14 ou outro",
+          "É com certeza 14, pois as diferenças crescem de 2",
+          "É com certeza 16, pois a razão é 2"
+        ],
+        "answer": "Não está determinado: pode ser 16, 14 ou outro",
+        "misconceptions": {
+          "É com certeza 16, pois a razão é 2": "16 é a leitura mais comum, como PG de razão 2, mas não a única. Regras diferentes coincidem nos primeiros termos: 16 (PG de razão 2), 14 (diferenças 2, 4, 6) ou outro valor. Três termos não determinam a regra.",
+          "É com certeza 14, pois as diferenças crescem de 2": "14, com diferenças 2, 4, 6, também é possível, mas não é a única. Regras diferentes coincidem nos primeiros termos: 16 (PG de razão 2), 14 (diferenças 2, 4, 6) ou outro valor. Três termos não determinam a regra."
+        }
+      },
+      {
+        "id": "recorrencias-5-8",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:modelar",
+        "prompt": "Por que uma previsão baseada em PG deve ser usada com cautela para prazos longos?",
+        "explanation": "Na vida real o crescimento encontra limites, e a regra de multiplicar deixa de valer: populações, dinheiro e epidemias saturam ou mudam de regime.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Muitas situações são PA (acréscimo fixo) ou PG (fator fixo).",
+          "Confira cada etapa. Na vida real o crescimento encontra limites, e a regra de multiplicar deixa de valer: populações, dinheiro e epidemias saturam ou mudam de regime."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "Porque, na prática, o crescimento encontra limites",
+          "Porque toda PG acaba diminuindo com o tempo",
+          "Porque a fórmula do termo geral acumula erro com n"
+        ],
+        "answer": "Porque, na prática, o crescimento encontra limites",
+        "misconceptions": {
+          "Porque toda PG acaba diminuindo com o tempo": "PGs com q > 1 crescem; o problema é o modelo, não a fórmula. Na vida real o crescimento encontra limites, e a regra de multiplicar deixa de valer: populações, dinheiro e epidemias saturam ou mudam de regime.",
+          "Porque a fórmula do termo geral acumula erro com n": "A fórmula é exata para todo n; quem muda é a realidade. Na vida real o crescimento encontra limites, e a regra de multiplicar deixa de valer: populações, dinheiro e epidemias saturam ou mudam de regime."
+        }
+      },
+      {
+        "id": "recorrencias-5-9",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:comparacao-de-metodos",
+        "prompt": "Na missão “Sequências para decidir”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.",
+        "explanation": "Comparar dois caminhos com os mesmos dados mostra se a conclusão é firme.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A escolha vem só depois de comparar.",
+          "A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "verify",
+            "label": "Escolher uma conclusão e justificar a escolha"
+          },
+          {
+            "id": "understand",
+            "label": "Descrever duas estratégias possíveis"
+          },
+          {
+            "id": "represent",
+            "label": "Executar as duas com os mesmos dados"
+          },
+          {
+            "id": "solve",
+            "label": "Comparar etapas e resultados"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "recorrencias-5-10",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:argumentacao-3",
+        "prompt": "Explique por que 2, 4, 8 não determina sozinho o próximo termo.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: a escolha entre acréscimo fixo e fator fixo.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Existem regras diferentes que começam com 2, 4, 8. Dobrar dá 16. Somar diferenças crescentes 2, 4, 6 dá 14. Com três termos não dá para separar essas regras; precisaríamos de mais termos ou de a regra ser dada."
+      }
+    ]
+  },
+  {
+    "id": "recorrencias-recuperacao-1",
+    "version": 1,
+    "title": "Sequências e recorrências: novo encontro 1",
+    "skillId": "recorrencias",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "recorrencias-recuperacao-1-1",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:soma-pa",
+        "prompt": "Uma escada decorativa tem 10 degraus com 4, 7, 10, ... peças, aumentando sempre 3. Quantas peças há nos dez degraus?",
+        "explanation": "O último tem 31; a soma é 10 × (4 + 31)/2 = 175.",
+        "hints": [
+          "Em uma progressão aritmética, os pares das extremidades têm a mesma soma.",
+          "Multiplique a média entre primeiro e último pela quantidade de termos.",
+          "O último tem 31; a soma é 10 × (4 + 31)/2 = 175."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 175,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "recorrencias-recuperacao-1-2",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:pg",
+        "prompt": "Um cultivo idealizado começa com 5 unidades e triplica a cada etapa. Quantas unidades há após 4 etapas?",
+        "explanation": "5 × 3⁴ = 405.",
+        "hints": [
+          "Uma razão constante multiplica cada termo para obter o seguinte.",
+          "Depois de quatro etapas, o valor inicial foi multiplicado pela razão quatro vezes.",
+          "5 × 3⁴ = 405."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 405,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "recorrencias-recuperacao-1-3",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:recorrencia",
+        "prompt": "a₁ = 2 e aₙ₊₁ = 3aₙ − 1. Quanto vale a₄?",
+        "explanation": "a₂ = 5, a₃ = 14, a₄ = 41.",
+        "hints": [
+          "Use os valores já encontrados para calcular o próximo.",
+          "Aplique exatamente a regra da recorrência, sem supor diferença constante.",
+          "a₂ = 5, a₃ = 14, a₄ = 41."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 41,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  },
+  {
+    "id": "recorrencias-recuperacao-2",
+    "version": 1,
+    "title": "Sequências e recorrências: novo encontro 2",
+    "skillId": "recorrencias",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "recorrencias-recuperacao-2-1",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:soma-pa",
+        "prompt": "Um atleta corre 2 km no primeiro dia e aumenta 0,5 km por dia, durante 9 dias. Quantos km corre ao todo?",
+        "explanation": "No nono dia corre 6; soma 9 × (2 + 6)/2 = 36.",
+        "hints": [
+          "Em uma progressão aritmética, os pares das extremidades têm a mesma soma.",
+          "Multiplique a média entre primeiro e último pela quantidade de termos.",
+          "No nono dia corre 6; soma 9 × (2 + 6)/2 = 36."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 36,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "recorrencias-recuperacao-2-2",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:pg",
+        "prompt": "Uma sequência geométrica começa em 96 e cada termo é metade do anterior. Qual é o quinto termo?",
+        "explanation": "96, 48, 24, 12, 6.",
+        "hints": [
+          "Uma razão constante multiplica cada termo para obter o seguinte.",
+          "Do primeiro ao enésimo termo há n − 1 multiplicações.",
+          "96, 48, 24, 12, 6."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "recorrencias-recuperacao-2-3",
+        "skillId": "recorrencias",
+        "familyId": "recorrencias:learn:recorrencia",
+        "prompt": "b₁ = 1, b₂ = 4 e cada termo seguinte é a soma dos dois anteriores. Quanto vale b₆?",
+        "explanation": "A sequência começa 1, 4, 5, 9, 14, 23.",
+        "hints": [
+          "Use os valores já encontrados para calcular o próximo.",
+          "Aplique exatamente a regra da recorrência, sem supor diferença constante.",
+          "A sequência começa 1, 4, 5, 9, 14, 23."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 23,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  }
+]

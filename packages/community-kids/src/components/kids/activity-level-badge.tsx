@@ -17,6 +17,9 @@ export const ACTIVITY_LEVEL_COLORS = [
   'var(--sz-kids-rosa-funda)',
   'var(--sz-kids-tinta)',
   'color-mix(in oklab, var(--level-god) 62%, black)',
+  'var(--sz-kids-azul-profundo)',
+  'color-mix(in oklab, var(--sz-kids-verde-profundo) 70%, black)',
+  'color-mix(in oklab, var(--level-elite) 70%, black)',
 ] as const
 
 export function ActivityLevelBadge({ levels }: { levels: ActivityLevelRange }) {
