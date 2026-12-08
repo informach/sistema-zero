@@ -78,3 +78,29 @@ suporte é uma sessão nova, não uma exceção na antiga.
 5. **Members**: a trilha nativa aceita a sessão de suporte de estudo só em leitura (o Gateway já
    barra escrita em modo leitura com `IMPERSONATION_READONLY`; o Members recusa de novo).
 6. **Kids**: o seletor de suporte mostra as crianças convertidas e abre a sessão nova.
+
+## Feito (08/12, worktree, sem push)
+
+| Commit | O quê |
+|---|---|
+| 36ac3e845e | Finalidade `support_access` no Core; rótulos no Admin e no cartão da Família |
+| 2d703a31ae | Core: contexto Kids `support` (`{ kind, sessionId }`), cabeçalho `x-auth-kids-context: support` |
+| fe089d7560 | Gateway: `kids.support` exige `pfl` + `act` em leitura; só GET nas rotas da criança |
+| 8374d0a3fe | Gateway: rotas `/auth/support/children` e `/auth/support/children/:id/view` (a entrada é controle permitido em leitura) |
+| c03d8bb66d | Auth: entrada, emissão, conferência a cada pedido e na renovação; log `auth.support.child_view.entered` |
+| 9beafd6787 | Auth: escopo de aprendizagem e controle de acesso (só `read`) pela sessão de suporte |
+| c9425113d9 | Members: a requisição de aprendizagem aceita `kids.support` em leitura |
+| 0ec46a5393 | member-shell e Kids: sessão, portão das páginas, mídia só leitura, BFF e seletor |
+
+Sair da área da criança é o logout de sempre (revoga a família); para voltar, o suporte entra de
+novo pelo Admin.
+
+## Falta
+
+- Migration do Auth para a finalidade nova (CHECK de `consent_policies` e `assurance_policies`),
+  gerada só depois da junção da Escola (auth 0058) publicada.
+- Teste SQL do repositório (`validateSession`, `allowed`, `guardedChildren`) com guarda e
+  autorização reais.
+- Publicar o texto aprovado na staging (Admin → Autorizações), depois do deploy da migration.
+- Conferir na staging com uma família de teste: ligar a autorização, entrar pelo Admin, ver a área,
+  desligar e ver a sessão cair.
