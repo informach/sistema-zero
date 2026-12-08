@@ -1,0 +1,384 @@
+import type { ConfirmedSnapshot } from '@sistemazero/core/multiplayer'
+import type { BridgeIntent } from './bridge/protocol'
+import {
+  ROOM_CLIENT_MESSAGES,
+  ROOM_CLOSE_CODES,
+  ROOM_SERVER_MESSAGES,
+  type RoomInfoMessage,
+  type RoomRefusedMessage,
+} from './room-protocol'
+import { type GatewayAdmission, joinThroughGateway, RoomJoinError } from './transport'
+
+/**
+ * O host do navegador da sala online (MP-21, parte online). Ele guarda a capacidade de admissão
+ * (bilhete curto, sempre novo) e a conexão com a sala pela borda; o jogo da criança nunca vê nada
+ * disso: só recebe, pela ponte da execução, o número do jogador e o estado confirmado.
+ *
+ * - Cada entrada e cada volta pedem uma admissão NOVA a quem hospeda (o BFF: lugar + bilhete).
+ * - A queda que não é o fim da sala tenta voltar com espera crescente; a volta conserva lugar e
+ *   época no servidor. Fechamento terminal (sala encerrada, conexão trocada, protocolo, sem
+ *   direito) acaba a sessão sem insistir.
+ * - Nada daqui vai para o documento do projeto.
+ */
+
+/** A conexão com a sala que o host usa (a `Room` do SDK pinado, por `hostConnectionOf`). */
+export interface HostRoomConnection {
+  send(type: string, payload: unknown): void
+  onMessage(type: string, callback: (payload: unknown) => void): void
+  onLeave(callback: (code: number) => void): void
+  leave(consented?: boolean): Promise<unknown>
+}
+
+/** A admissão que o BFF devolve: a reserva de socket, o bilhete e o endereço público da borda. */
+export type HostAdmission = GatewayAdmission & { socketUrl?: string }
+
+/** Recusa de admissão pelo BFF ou pela sala, no código que veio (o do contrato quando há). */
+export class HostAdmissionError extends Error {
+  constructor(readonly code: string) {
+    super(code)
+    this.name = 'HostAdmissionError'
+  }
+}
+
+export type HostCloseReason =
+  | 'left'
+  | 'ended'
+  | 'replaced'
+  | 'access-ended'
+  | 'protocol'
+  | 'transport'
+  | 'failed'
+
+export type HostSessionStatus = 'connected' | 'reconnecting' | 'closed'
+
+/** A capacidade que a execução usa: só controle, ação, estado e saída. */
+export interface HostSessionBridge {
+  sendInput(intent: BridgeIntent): boolean
+  sendAction(intent: BridgeIntent): Promise<boolean>
+  subscribeState(listener: (snapshot: ConfirmedSnapshot) => void): () => void
+  leave(): Promise<void>
+}
+
+export interface HostSession {
+  readonly bridge: HostSessionBridge
+  readonly info: RoomInfoMessage | null
+  readonly latest: ConfirmedSnapshot | null
+  readonly status: HostSessionStatus
+  readonly lastRefusal: RoomRefusedMessage | null
+  /** Avisa a cada mudança (sala, estado, recusa, situação da conexão). */
+  subscribe(listener: () => void): () => void
+  /** Prontidão e os controles de quem hospeda (a sala recusa os de quem não hospeda). */
+  control(type: 'ready' | 'start' | 'pause' | 'resume' | 'restart'): boolean
+  readonly closed: Promise<HostCloseReason>
+  close(): Promise<void>
+}
+
+export interface HostSessionConfig {
+  /** Uma admissão nova a cada chamada (entrada e cada volta). */
+  admit(signal: AbortSignal): Promise<HostAdmission>
+  join(admission: HostAdmission, signal: AbortSignal): Promise<HostRoomConnection>
+  signal?: AbortSignal
+  /** As esperas antes de cada tentativa de volta; esgotadas, a sessão acaba como transporte. */
+  reconnectDelaysMs?: readonly number[]
+  /** Só testes: a espera entre tentativas. */
+  sleep?: (ms: number, signal: AbortSignal) => Promise<void>
+}
+
+const DEFAULT_RECONNECT_DELAYS_MS = [250, 500, 1_000, 2_000, 4_000] as const
+/** A saída consentida do Colyseus (`CloseCode.CONSENTED`). */
+const CONSENTED = 4000
+const RETRYABLE = new Set(['TICKET_INVALID', 'SERVICE_UNAVAILABLE', 'RATE_LIMITED'])
+const ACCESS_ENDED = new Set([
+  'SPACE_FORBIDDEN',
+  'HOSTING_UNAVAILABLE',
+  'PARENT_PERMISSION_REQUIRED',
+  'ACCESS_ENDED',
+])
+
+const record = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null && !Array.isArray(value)
+const count = (value: unknown): value is number =>
+  typeof value === 'number' && Number.isSafeInteger(value) && value >= 0
+
+/** Forma mínima do estado confirmado; o codec da ponte confere o resto contra as regras. */
+function isConfirmedSnapshot(value: unknown): value is ConfirmedSnapshot {
+  if (!record(value) || value.version !== 1 || typeof value.simulationId !== 'string') return false
+  const { publicState, privateState } = value
+  return (
+    record(publicState) &&
+    count(publicState.tick) &&
+    count(publicState.revision) &&
+    record(privateState) &&
+    count(privateState.seatEpoch) &&
+    (privateState.lastInputSeq === null || count(privateState.lastInputSeq))
+  )
+}
+
+function isRoomInfo(value: unknown): value is RoomInfoMessage {
+  return (
+    record(value) &&
+    value.version === 1 &&
+    typeof value.status === 'string' &&
+    Array.isArray(value.players) &&
+    Array.isArray(value.ready) &&
+    record(value.you)
+  )
+}
+
+function isRefusal(value: unknown): value is RoomRefusedMessage {
+  return (
+    record(value) &&
+    typeof value.code === 'string' &&
+    (value.operationId === null || typeof value.operationId === 'string')
+  )
+}
+
+function codeOf(error: unknown): string {
+  if (error instanceof RoomJoinError || error instanceof HostAdmissionError) return error.code
+  return 'SERVICE_UNAVAILABLE'
+}
+
+/** O fechamento da sala que acaba a sessão; `null` quando vale tentar voltar. */
+function terminalClose(code: number): HostCloseReason | null {
+  if (code === CONSENTED) return 'left'
+  if (code === ROOM_CLOSE_CODES.replaced) return 'replaced'
+  if (code === ROOM_CLOSE_CODES.protocol) return 'protocol'
+  if (code === ROOM_CLOSE_CODES.ended || code === ROOM_CLOSE_CODES.fenced) return 'ended'
+  if (code === ROOM_CLOSE_CODES.failed) return 'failed'
+  return null
+}
+
+function defaultSleep(ms: number, signal: AbortSignal): Promise<void> {
+  return new Promise((resolve) => {
+    if (signal.aborted) return resolve()
+    const timer = setTimeout(done, ms)
+    function done() {
+      clearTimeout(timer)
+      signal.removeEventListener('abort', done)
+      resolve()
+    }
+    signal.addEventListener('abort', done, { once: true })
+  })
+}
+
+/** A `Room` do SDK pinado como conexão do host. */
+export function hostConnectionOf(
+  room: Awaited<ReturnType<typeof joinThroughGateway>>,
+): HostRoomConnection {
+  return {
+    send: (type, payload) => room.send(type, payload),
+    onMessage: (type, callback) => {
+      room.onMessage(type, (payload: unknown) => callback(payload))
+    },
+    onLeave: (callback) => {
+      room.onLeave((code: number) => callback(code))
+    },
+    leave: (consented) => room.leave(consented),
+  }
+}
+
+/**
+ * A entrada pela borda com o endereço que veio na admissão. `headers` só vale fora do navegador
+ * (o navegador manda a própria origem).
+ */
+export function createGatewayJoin(options: { headers?: Record<string, string> } = {}) {
+  return async (admission: HostAdmission): Promise<HostRoomConnection> => {
+    if (!admission.socketUrl) throw new RoomJoinError('SERVICE_UNAVAILABLE')
+    return hostConnectionOf(await joinThroughGateway(admission.socketUrl, admission, options))
+  }
+}
+
+export async function createHostSession(config: HostSessionConfig): Promise<HostSession> {
+  const delays = config.reconnectDelaysMs ?? DEFAULT_RECONNECT_DELAYS_MS
+  const sleep = config.sleep ?? defaultSleep
+  const lifetime = new AbortController()
+  const signal = lifetime.signal
+  let status: HostSessionStatus = 'connected'
+  let connection: HostRoomConnection | null = null
+  let latest: ConfirmedSnapshot | null = null
+  let info: RoomInfoMessage | null = null
+  let lastRefusal: RoomRefusedMessage | null = null
+  let seq = 0
+  let closing = false
+  let done = false
+  const listeners = new Set<() => void>()
+  const stateListeners = new Set<(snapshot: ConfirmedSnapshot) => void>()
+  let resolveClosed: (reason: HostCloseReason) => void = () => {}
+  const closed = new Promise<HostCloseReason>((resolve) => {
+    resolveClosed = resolve
+  })
+
+  function notify() {
+    for (const listener of [...listeners]) {
+      try {
+        listener()
+      } catch (error) {
+        console.error('[multiplayer] um observador da sala falhou', error)
+      }
+    }
+  }
+
+  function finish(reason: HostCloseReason) {
+    if (done) return
+    done = true
+    status = 'closed'
+    connection = null
+    lifetime.abort()
+    resolveClosed(reason)
+    notify()
+  }
+
+  function attach(next: HostRoomConnection) {
+    connection = next
+    next.onMessage(ROOM_SERVER_MESSAGES.snapshot, (payload) => {
+      if (connection !== next || !isConfirmedSnapshot(payload)) return
+      latest = payload
+      for (const listener of [...stateListeners]) {
+        try {
+          listener(payload)
+        } catch (error) {
+          console.error('[multiplayer] um observador do estado falhou', error)
+        }
+      }
+      notify()
+    })
+    next.onMessage(ROOM_SERVER_MESSAGES.room, (payload) => {
+      if (connection !== next || !isRoomInfo(payload)) return
+      info = payload
+      notify()
+    })
+    next.onMessage(ROOM_SERVER_MESSAGES.refused, (payload) => {
+      if (connection !== next || !isRefusal(payload)) return
+      lastRefusal = payload
+      notify()
+    })
+    next.onMessage(ROOM_SERVER_MESSAGES.ack, () => {})
+    next.onLeave((code) => {
+      if (connection !== next) return
+      connection = null
+      if (closing) return finish('left')
+      const terminal = terminalClose(code)
+      if (terminal) return finish(terminal)
+      void reconnect()
+    })
+  }
+
+  async function connect(): Promise<HostRoomConnection> {
+    const admission = await config.admit(signal)
+    return config.join(admission, signal)
+  }
+
+  async function reconnect() {
+    status = 'reconnecting'
+    notify()
+    for (const delay of delays) {
+      await sleep(delay, signal)
+      if (closing || done) return
+      let next: HostRoomConnection
+      try {
+        next = await connect()
+      } catch (error) {
+        if (closing || done) return
+        const code = codeOf(error)
+        if (RETRYABLE.has(code)) continue
+        return finish(ACCESS_ENDED.has(code) ? 'access-ended' : 'ended')
+      }
+      if (closing || done) {
+        await next.leave(true).catch(() => undefined)
+        return
+      }
+      status = 'connected'
+      attach(next)
+      notify()
+      return
+    }
+    finish('transport')
+  }
+
+  async function close() {
+    if (done || closing) return
+    closing = true
+    const current = connection
+    if (current) {
+      try {
+        current.send(ROOM_CLIENT_MESSAGES.leave, {})
+        await current.leave(true)
+      } catch (error) {
+        console.error('[multiplayer] a saída da sala não confirmou', error)
+      }
+    }
+    finish('left')
+  }
+
+  attach(await connect())
+  if (config.signal) {
+    if (config.signal.aborted) void close()
+    else config.signal.addEventListener('abort', () => void close(), { once: true })
+  }
+
+  const live = () => (status === 'connected' && !done && connection ? connection : null)
+  const bridge: HostSessionBridge = Object.freeze({
+    sendInput(intent: BridgeIntent) {
+      const target = live()
+      if (!target || !latest) return false
+      seq = Math.max(seq, latest.privateState.lastInputSeq ?? 0) + 1
+      target.send(ROOM_CLIENT_MESSAGES.input, {
+        seq,
+        tick: latest.publicState.tick,
+        action: intent.action,
+        values: [...intent.values],
+      })
+      return true
+    },
+    async sendAction(intent: BridgeIntent) {
+      const target = live()
+      if (!target || !latest) return false
+      target.send(ROOM_CLIENT_MESSAGES.command, {
+        operationId: crypto.randomUUID(),
+        expectedRevision: latest.publicState.revision,
+        action: intent.action,
+        entityId: null,
+        values: [...intent.values],
+        viewTick: latest.publicState.tick,
+      })
+      return true
+    },
+    subscribeState(listener: (snapshot: ConfirmedSnapshot) => void) {
+      stateListeners.add(listener)
+      return () => {
+        stateListeners.delete(listener)
+      }
+    },
+    leave: close,
+  })
+
+  return {
+    bridge,
+    get info() {
+      return info
+    },
+    get latest() {
+      return latest
+    },
+    get status() {
+      return status
+    },
+    get lastRefusal() {
+      return lastRefusal
+    },
+    subscribe(listener) {
+      listeners.add(listener)
+      return () => {
+        listeners.delete(listener)
+      }
+    },
+    control(type) {
+      const target = live()
+      if (!target) return false
+      target.send(ROOM_CLIENT_MESSAGES[type], {})
+      return true
+    },
+    closed,
+    close,
+  }
+}

@@ -15,16 +15,50 @@ import type {
   HostSession,
   HostSessionBridge,
 } from '@sistemazero/multiplayer-client/host'
-import { confirmedSnapshot } from '../../../../../multiplayer-client/tests/support/host-fixture'
+import {
+  COMMITTED_KERNEL_FILE,
+  COMMITTED_KERNEL_HASH,
+} from '@sistemazero/multiplayer-sim/committed-kernel'
+import { createRecipientSnapshot } from '../../../../../multiplayer-sim/src/recipient'
+import { createSimulation } from '../../../../../multiplayer-sim/src/session'
 import race from '../../../../../multiplayer-sim/tests/fixtures/2d-race.json'
 import { createOnlineMultiplayerExecution } from './onlineExecution'
 
 const checked = validateRules(race)
 if (!checked.ok) throw new Error('regras da fixture inválidas')
 const rulesHash = sha256Hex(canonicalRulesBytes(checked.value))
+const SIMULATION = 'a0000000-0000-4000-8000-000000000064'
 
-function snapshot(options: Parameters<typeof confirmedSnapshot>[0] = {}): ConfirmedSnapshot {
-  return { ...confirmedSnapshot(options), rulesHash }
+/**
+ * Estados confirmados de verdade: o kernel versionado no repositório (o mesmo que o serviço e a
+ * sala local rodam), com a projeção de cada destinatário.
+ */
+const kernelBytes = new Uint8Array(
+  await Bun.file(
+    new URL(`../../../../../multiplayer-sim/kernel/${COMMITTED_KERNEL_FILE}`, import.meta.url),
+  ).arrayBuffer(),
+)
+const simulation = await createSimulation({
+  rules: race,
+  kernelBytes,
+  kernelHash: COMMITTED_KERNEL_HASH,
+  simulationId: SIMULATION,
+  seed: { public: [11, 22, 55, 66], private: [33, 44, 77, 88, 99, 111, 222, 333] },
+  players: [1, 2, 3, 4],
+  hostSlot: 1,
+})
+const ticks = Array.from({ length: 4 }, () => simulation.step([], []))
+simulation.dispose()
+
+function snapshot(options: { tick?: number; slot?: 1 | 2 } = {}): ConfirmedSnapshot {
+  return createRecipientSnapshot(ticks[options.tick ?? 0]!, {
+    simulationId: SIMULATION,
+    processGeneration: 1,
+    playerSlot: options.slot ?? 1,
+    seatEpoch: 1,
+    kernelHash: COMMITTED_KERNEL_HASH,
+    rulesHash,
+  })
 }
 
 /** Uma sessão online de mentira, com a mesma superfície da de verdade. */
@@ -148,20 +182,20 @@ describe('execução online: a mesma interface da sala local, pela sala do servi
   })
 
   test('o contexto vem do estado da sala, e o estado vai à ponte (o anterior ao vínculo, coalescido)', async () => {
-    const fake = fakeSession(snapshot({ tick: 5, slot: 2, seatEpoch: 3 }))
+    const fake = fakeSession(snapshot({ tick: 0, slot: 2 }))
     const execution = await createOnlineMultiplayerExecution({
       session: fake.session,
       rules: race,
       signal: signal(),
     })
-    expect(execution.context).toMatchObject({ playerSlot: 2, seatEpoch: 3, rulesHash })
-    expect(execution.initial.publicState.tick).toBe(5)
-    fake.push(snapshot({ tick: 6, slot: 2, seatEpoch: 3 }))
+    expect(execution.context).toMatchObject({ playerSlot: 2, seatEpoch: 1, rulesHash })
+    const first = execution.initial.publicState.tick
+    fake.push(snapshot({ tick: 1, slot: 2 }))
     const host = recordingHost()
     execution.attach(host)
-    expect(host.ticks()).toEqual([6])
-    fake.push(snapshot({ tick: 7, slot: 2, seatEpoch: 3 }))
-    expect(host.ticks()).toEqual([6, 7])
+    expect(host.ticks()).toEqual([first + 1])
+    fake.push(snapshot({ tick: 2, slot: 2 }))
+    expect(host.ticks()).toEqual([first + 1, first + 2])
     await execution.close('replaced')
   })
 
@@ -173,7 +207,7 @@ describe('execução online: a mesma interface da sala local, pela sala do servi
       signal: signal(),
     })
     execution.attach(recordingHost())
-    fake.push(snapshot({ simulationId: 'a0000000-0000-4000-8000-000000000099' }))
+    fake.push({ ...snapshot({ tick: 1 }), simulationId: 'a0000000-0000-4000-8000-000000000099' })
     expect(await execution.closed).toBe('replaced')
     expect(fake.left).toBe(0)
   })
@@ -206,22 +240,22 @@ describe('execução online: a mesma interface da sala local, pela sala do servi
       rules: race,
       signal: signal(),
     })
-    const action = checked.value.actions[0]!
-    const values = action.values.map(() => 0)
+    const move = { action: 'move', values: [1, 0] }
+    const collect = { action: 'collect', values: [20, 0, 1, 0] }
     const live = new AbortController().signal
-    execution.sink.sendInput({ action: action.id, values }, live)
-    expect(await execution.sink.sendAction({ action: action.id, values }, live)).toBe(true)
+    execution.sink.sendInput(move, live)
+    expect(await execution.sink.sendAction(collect, live)).toBe(true)
     fake.refuseForwarding()
-    expect(await execution.sink.sendAction({ action: action.id, values }, live)).toBe(false)
+    expect(await execution.sink.sendAction(collect, live)).toBe(false)
+    // Ação confirmável não vai pelo canal do movimento; ação fora das regras não vai por nenhum.
+    expect(() => execution.sink.sendInput(collect, live)).toThrow(BridgeProtocolError)
     expect(() => execution.sink.sendInput({ action: 'inexistente', values: [] }, live)).toThrow(
       BridgeProtocolError,
     )
-    expect(fake.inputs).toHaveLength(1)
+    expect(fake.inputs).toEqual([move])
     expect(fake.actions).toHaveLength(2)
     await execution.close('replaced')
-    expect(() => execution.sink.sendInput({ action: action.id, values }, live)).toThrow(
-      BridgeProtocolError,
-    )
+    expect(() => execution.sink.sendInput(move, live)).toThrow(BridgeProtocolError)
   })
 
   test('recomeçar a apresentação não sai da sala; sair da partida sai', async () => {
