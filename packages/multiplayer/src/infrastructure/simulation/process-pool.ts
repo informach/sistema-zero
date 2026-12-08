@@ -225,7 +225,8 @@ class KernelProcess {
 
 /** A rodada de uma sala no processo dela: uma chamada por vez, nunca reentrante. */
 class PooledKernel implements RoomKernel {
-  #busy = false
+  #inFlight: Promise<KernelReply> | null = null
+  #disposing: Promise<void> | null = null
   #closed = false
   #state: PublicState
 
@@ -246,17 +247,18 @@ class PooledKernel implements RoomKernel {
 
   async #call(op: 'step' | 'dispose', payload: object): Promise<KernelReply> {
     if (this.#closed) throw new RoomKernelError('STALE_GENERATION')
-    if (this.#busy) throw new RoomKernelError('RUNTIME_BUDGET_EXCEEDED')
-    this.#busy = true
+    if (this.#inFlight) throw new RoomKernelError('RUNTIME_BUDGET_EXCEEDED')
+    const call = this.owner.request({
+      room: this.room,
+      generation: this.generation,
+      op,
+      payload,
+    } as Omit<KernelRequest, 'v' | 'seq'>)
+    this.#inFlight = call
     try {
-      return await this.owner.request({
-        room: this.room,
-        generation: this.generation,
-        op,
-        payload,
-      } as Omit<KernelRequest, 'v' | 'seq'>)
+      return await call
     } finally {
-      this.#busy = false
+      this.#inFlight = null
     }
   }
 
@@ -310,15 +312,23 @@ class PooledKernel implements RoomKernel {
     this.release()
   }
 
-  async dispose(): Promise<void> {
-    if (this.#closed) return
-    try {
-      if (!this.owner.lost) await this.#call('dispose', {})
-    } catch {
-      /* o processo perdido já levou a sala junto */
-    } finally {
-      this.#retire()
-    }
+  /**
+   * Tira a sessão do processo. Com um passo em voo, espera ele voltar (o processo atende um pedido
+   * por vez) e só então descarta: a vaga do pool nunca é liberada com a sessão ainda no processo.
+   */
+  dispose(): Promise<void> {
+    if (this.#closed) return Promise.resolve()
+    this.#disposing ??= (async () => {
+      try {
+        await this.#inFlight?.catch(() => undefined)
+        if (!this.#closed && !this.owner.lost) await this.#call('dispose', {})
+      } catch {
+        /* o processo perdido já levou a sala junto */
+      } finally {
+        this.#retire()
+      }
+    })()
+    return this.#disposing
   }
 }
 

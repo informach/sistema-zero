@@ -108,6 +108,26 @@ describe('pool de processos do kernel', () => {
     await room.dispose()
   }, 30_000)
 
+  test('descartar com um passo em voo espera o passo e tira a sessão do processo', async () => {
+    const kernel = await loadCommittedKernel()
+    const kernels = new KernelProcessPool({
+      kernelPath: kernel.path,
+      kernelHash: kernel.hash,
+      maxProcesses: 1,
+    })
+    pools.push(kernels)
+    // Mais ciclos que as oito sessões do processo: uma sessão esquecida lotaria o processo.
+    for (let cycle = 0; cycle < 12; cycle++) {
+      const room = await open(kernels.forRoom({ roomId: crypto.randomUUID(), generation: 1 }))
+      const step = room.step(empty(room.state.tick + 1)).catch(() => null)
+      await room.dispose()
+      await step
+    }
+    expect(kernels.stats()).toMatchObject({ processes: 1, rooms: 0 })
+    const after = await open(kernels.forRoom({ roomId: crypto.randomUUID(), generation: 1 }))
+    await after.dispose()
+  }, 60_000)
+
   test('frame fora do formato é recusado e a sessão sai do processo', async () => {
     const kernels = await pool()
     const room = await open(kernels.forRoom({ roomId: crypto.randomUUID(), generation: 1 }))
