@@ -98,6 +98,10 @@ export const MEMBERS_LEARNER_COVERAGE: Record<string, LearnerRemovalCoverage> = 
   learner_retained_capabilities: deleted,
   learner_legacy_journey_capabilities: deleted,
   studio_ai_runs: deleted,
+  // Lote M: o livro da junção do perfil da escola (as linhas inteiras dos dois perfis) sai com
+  // qualquer um deles (as linhas antes da junção).
+  profile_merge_rows: deleted,
+  profile_merge_runs: deleted,
   help_requests: deleted,
   help_routes: deleted,
   help_route_events: deleted,
