@@ -64,6 +64,37 @@ export async function nativePensa(
     capabilitiesOf: async () => bandTools(new Map(), 'realizador'),
   })
   const kidsJourneyRepository = new DrizzleKidsJourneyRepository(conn.db)
+  // As ferramentas de cada pessoa (a criança do teste é do Construtor; o adulto, Realizador; a
+  // equipe, o catálogo inteiro): o time do Pensa e a gamificação da sessão leem a mesma fonte.
+  const learnerTools = {
+    ofProfile: async () =>
+      learnerToolsView({
+        band: 'construtor',
+        ageBand: 'construtor',
+        policy: new Map(),
+        retained: [],
+        legacyJourney: [],
+      }),
+    ofAdult: async () =>
+      learnerToolsView({
+        band: 'realizador',
+        ageBand: 'realizador',
+        policy: new Map(),
+        retained: [],
+        legacyJourney: [],
+      }),
+    ofStaff: () => ({
+      band: 'realizador' as const,
+      capabilities: CREATOR_CAPABILITIES,
+      upcoming: [],
+      catalog: 'all' as const,
+    }),
+  }
+  const sessionTools = privileged
+    ? learnerTools.ofStaff()
+    : audience === 'adult'
+      ? await learnerTools.ofAdult()
+      : await learnerTools.ofProfile()
   const accessCheck = new AccessCheckService(new DrizzleEntitlementRepository(conn.db), () => now)
   const creationRepo = new DrizzleCreationsRepository(conn.db)
   const team = new PensaTeamService(
@@ -73,30 +104,7 @@ export async function nativePensa(
       avatars: new GetAvatarsByProfilesService(new DrizzleAvatarRepository(conn.db), gamiRepo),
       accessCheck,
       kidsRegistry: { owners: (ids) => kidsJourneyRepository.listOwners(ids) },
-      tools: {
-        ofProfile: async () =>
-          learnerToolsView({
-            band: 'construtor',
-            ageBand: 'construtor',
-            policy: new Map(),
-            retained: [],
-            legacyJourney: [],
-          }),
-        ofAdult: async () =>
-          learnerToolsView({
-            band: 'realizador',
-            ageBand: 'realizador',
-            policy: new Map(),
-            retained: [],
-            legacyJourney: [],
-          }),
-        ofStaff: () => ({
-          band: 'realizador',
-          capabilities: CREATOR_CAPABILITIES,
-          upcoming: [],
-          catalog: 'all',
-        }),
-      },
+      tools: learnerTools,
       studioUnlocks: new GetStudioUnlocksService(
         gamiRepo,
         new DrizzleStudioUnlockRepository(conn.db),
@@ -410,6 +418,7 @@ export async function nativePensa(
     rewards,
     deps,
     app,
+    sessionTools,
     capabilities,
     definition,
     plan,
