@@ -1,4 +1,4 @@
-import { and, eq, gt, inArray, lte, ne } from 'drizzle-orm'
+import { and, eq, gt, inArray, isNull, lte, ne } from 'drizzle-orm'
 import { roomParticipants, roomSeats } from './schema'
 import type { RoomTransaction } from './transaction'
 
@@ -171,7 +171,10 @@ export class SeatRepository {
     return row ?? null
   }
 
-  /** Queda sem consentimento: o lugar e a época ficam guardados até `reconnectUntil`. */
+  /**
+   * Queda sem consentimento: o lugar e a época ficam guardados até `reconnectUntil`. Quem já tem
+   * uma volta em andamento (reserva nova de troca de conexão) não é marcado: a volta decide.
+   */
   async markReconnecting(input: { roomId: string; profileId: string; reconnectUntil: Date }) {
     const c = this.context
     c.assertRoom(input.roomId)
@@ -188,6 +191,7 @@ export class SeatRepository {
           eq(roomParticipants.roomId, input.roomId),
           eq(roomParticipants.profileId, input.profileId),
           eq(roomParticipants.status, 'connected'),
+          isNull(roomParticipants.reservationId),
         ),
       )
       .returning()

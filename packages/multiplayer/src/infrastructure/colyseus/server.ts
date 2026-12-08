@@ -32,9 +32,17 @@ export interface ColyseusSeat {
  * matchmaking público do Colyseus fica sem nenhum método exposto, e a sala só nasce com o runtime
  * que o serviço montou (kernel e regras conferidos) e o segredo de criação de uso único.
  */
+/**
+ * Quanto tempo a reserva de socket do Colyseus fica guardada para a mesma pessoa. Bem abaixo do
+ * prazo da reserva do Colyseus (15 s), para o cliente sempre receber uma que ainda vale.
+ */
+export const SOCKET_SEAT_REUSE_MS = 8_000
+
 export class RoomGateway {
   readonly #pending = new Map<string, { token: string; runtime: RoomRuntime }>()
   readonly #creating = new Map<string, Promise<void>>()
+  /** Uma reserva de socket por pessoa e sala: pedir de novo devolve a mesma, sem gastar vaga. */
+  readonly #seats = new Map<string, { seat: ColyseusSeat; until: number }>()
 
   constructor(private readonly deps: { store: RoomRuntimeStore; factory: RoomRuntimeFactory }) {}
 
@@ -96,14 +104,29 @@ export class RoomGateway {
     const input = parsed.data
     const owner = await this.deps.store.reservationOwner(input)
     if (!owner || owner !== actor.subjectId.toLowerCase()) throw new RoomRefusal('TICKET_INVALID')
-    const room = await this.#ensure(input.roomId.toLowerCase())
+    const roomId = input.roomId.toLowerCase()
+    const key = `${roomId}:${owner}`
+    const now = performance.now()
+    for (const [cached, entry] of this.#seats) if (entry.until <= now) this.#seats.delete(cached)
+    const reused = this.#seats.get(key)
+    if (reused) return reused.seat
+    const room = await this.#ensure(roomId)
+    let seat: ColyseusSeat
     try {
-      return (await matchMaker.reserveSeatFor(room, {
-        reservationId: input.reservationId,
+      // A sala consome a reserva válida desta pessoa no socket; o cliente nunca escolhe quem é.
+      seat = (await matchMaker.reserveSeatFor(room, {
+        profileId: owner,
       })) as unknown as ColyseusSeat
     } catch {
       throw new RoomRefusal('PLAYER_LIMIT')
     }
+    this.#seats.set(key, { seat, until: now + SOCKET_SEAT_REUSE_MS })
+    return seat
+  }
+
+  /** O socket consumiu a reserva: a próxima conexão desta pessoa pede outra. */
+  consumed(roomId: string, profileId: string): void {
+    this.#seats.delete(`${roomId.toLowerCase()}:${profileId.toLowerCase()}`)
   }
 }
 
@@ -143,6 +166,7 @@ export async function createRoomsServer(deps: {
     createAuthoritativeRoomClass({
       store: deps.store,
       takeRuntime: gateway.takeRuntime,
+      onConsumed: (roomId, profileId) => gateway.consumed(roomId, profileId),
       log: deps.log,
     }),
   )

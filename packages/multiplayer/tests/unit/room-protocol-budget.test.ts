@@ -4,6 +4,7 @@ import {
   parseRoomClientMessage,
   ROOM_CLIENT_MESSAGES,
 } from '@sistemazero/multiplayer-client/room-protocol'
+import { planDelivery } from '../../src/infrastructure/colyseus/authoritative-room'
 import {
   ConnectionBudget,
   MAX_PROTOCOL_VIOLATIONS,
@@ -97,5 +98,18 @@ describe('orçamentos da conexão', () => {
     expect(output.spend(limits.roomOutputBurstBytes, 0)).toBe(true)
     expect(output.spend(1, 0)).toBe(false)
     expect(output.spend(limits.roomOutputBytesPerSecond, 1000)).toBe(true)
+  })
+})
+
+describe('plano de entrega do estado confirmado', () => {
+  test('estado maior que a rajada de saída nunca fica parado em silêncio: é estouro de orçamento', () => {
+    const fits = () => true
+    expect(
+      planDelivery({ bytes: limits.roomOutputBurstBytes + 1, queue: 'ok', fitsOutput: fits }),
+    ).toBe('too-large')
+    expect(planDelivery({ bytes: 1_000, queue: 'ok', fitsOutput: fits })).toBe('send')
+    expect(planDelivery({ bytes: 1_000, queue: 'skip', fitsOutput: fits })).toBe('skip')
+    expect(planDelivery({ bytes: 1_000, queue: 'drop', fitsOutput: fits })).toBe('drop')
+    expect(planDelivery({ bytes: 1_000, queue: 'ok', fitsOutput: () => false })).toBe('skip')
   })
 })

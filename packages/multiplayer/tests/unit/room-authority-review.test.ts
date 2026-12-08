@@ -99,7 +99,17 @@ describe('revisão independente da autoridade', () => {
     await room.step()
     // O ocupante do lugar 2 é outro: a sala troca, nunca reaproveita a vaga do antigo.
     room.occupy(2, 'novo-ocupante')
-    for (let n = 0; n < 20; n++) await room.step((frame) => frames.push(frame))
+    // Até a saída do antigo valer, a vaga e as entregas do lugar 2 são do antigo.
+    expect(room.seatOf('novo-ocupante')).toBeNull()
+    const during = await room.step((frame) => frames.push(frame))
+    expect(during!.deliveries.find((item) => item.slot === 2)?.occupant ?? 'slot:2').toBe('slot:2')
+    const owners = new Set<string>()
+    for (let n = 0; n < 20; n++) {
+      const report = await room.step((frame) => frames.push(frame))
+      for (const item of report!.deliveries) if (item.slot === 2) owners.add(item.occupant)
+    }
+    expect(room.seatOf('novo-ocupante')).toEqual({ slot: 2, seatEpoch: 2 })
+    expect([...owners]).toContain('novo-ocupante')
     const events = eventsOf(frames).filter((event) => event.playerSlot === 2)
     expect(events[0]).toEqual({ kind: 'player-left', playerSlot: 2, seatEpoch: 1 })
     expect(events.some((event) => event.kind === 'player-joined' && event.seatEpoch === 2)).toBe(

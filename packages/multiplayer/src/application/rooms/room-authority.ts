@@ -65,6 +65,8 @@ export interface AuthorityConfig {
 export interface Delivery {
   slot: PlayerSlot
   seatEpoch: number
+  /** Dono da vaga no kernel: a sala entrega só a ele (nunca a quem ocupa o lugar depois). */
+  occupant: string
   snapshot: ConfirmedSnapshot
   /** A vaga recebeu efeito ou resultado próprio neste tick: entrega sem esperar o ritmo. */
   urgent: boolean
@@ -134,6 +136,8 @@ export class RoomAuthority {
   readonly #occupants = new Map<PlayerSlot, string>()
   /** Lugares com troca de ocupante: o novo entra só depois de a saída do antigo valer no kernel. */
   readonly #rejoin = new Set<PlayerSlot>()
+  /** Dono de cada vaga que existe no kernel (muda só quando o kernel aceita entrada ou saída). */
+  readonly #seatOwner = new Map<PlayerSlot, string>()
   readonly #validRules: ReturnType<typeof validateRules>
 
   constructor(private readonly config: AuthorityConfig) {
@@ -199,6 +203,16 @@ export class RoomAuthority {
       ? rules.value.actions.find((item) => item.id === action && item.trigger === 'input')
       : undefined
     return definition !== undefined && decodeActionValues(definition.arguments, values).ok
+  }
+
+  /** A vaga no kernel deste ocupante, se ele já tem uma. */
+  seatOf(occupantId: string): { slot: PlayerSlot; seatEpoch: number } | null {
+    for (const [slot, owner] of this.#seatOwner) {
+      if (owner !== occupantId) continue
+      const seatEpoch = this.#seats.get(slot)
+      return seatEpoch === undefined ? null : { slot, seatEpoch }
+    }
+    return null
   }
 
   /** Quem ocupa o lugar, como a sala o identificou. */
@@ -415,10 +429,13 @@ export class RoomAuthority {
         const deliveries: Delivery[] = []
         for (const slot of players) {
           const seatEpoch = this.#epochOf(slot)
+          const occupant = this.#occupants.get(slot) ?? `slot:${slot}`
           this.#seats.set(slot, seatEpoch)
+          this.#seatOwner.set(slot, occupant)
           deliveries.push({
             slot,
             seatEpoch,
+            occupant,
             snapshot: this.#recipient(result, slot, seatEpoch),
             urgent: true,
           })
@@ -542,6 +559,7 @@ export class RoomAuthority {
         this.#roster.delete(outcome.playerSlot)
         // Troca de ocupante: o novo entra no próximo frame, com a época que acabou de subir.
         if (this.#rejoin.delete(outcome.playerSlot)) this.#pendingJoins.add(outcome.playerSlot)
+        this.#seatOwner.delete(outcome.playerSlot)
         if (this.#seats.delete(outcome.playerSlot))
           report.left.push({ slot: outcome.playerSlot, seatEpoch: outcome.seatEpoch })
         this.#lastServerSeq.delete(outcome.playerSlot)
@@ -557,6 +575,10 @@ export class RoomAuthority {
           this.#pendingJoins.delete(outcome.playerSlot)
           this.#roster.add(outcome.playerSlot)
           this.#seats.set(outcome.playerSlot, outcome.seatEpoch)
+          this.#seatOwner.set(
+            outcome.playerSlot,
+            this.#occupants.get(outcome.playerSlot) ?? `slot:${outcome.playerSlot}`,
+          )
           report.joined.push({ slot: outcome.playerSlot, seatEpoch: outcome.seatEpoch })
         } else if (outcome.code !== 'ADMISSION_PENDING') {
           // Recusa definitiva (não é a janela de admissão): o pedido sai da fila.
@@ -599,6 +621,7 @@ export class RoomAuthority {
           report.deliveries.push({
             slot,
             seatEpoch,
+            occupant: this.#seatOwner.get(slot) ?? `slot:${slot}`,
             snapshot,
             urgent: snapshot.effects.length > 0 || snapshot.outcomes.length > 0,
           })
@@ -638,6 +661,7 @@ export class RoomAuthority {
     const kernel = this.#kernel
     this.#kernel = null
     this.#seats.clear()
+    this.#seatOwner.clear()
     this.#uplink = []
     this.#backlog = []
     this.#state = null
