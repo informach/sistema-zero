@@ -21,7 +21,7 @@ Implementação autorizada em 8 de dezembro de 2026. Cada lote deve ser registra
 | 0 | Plano, fonte fixada e checkpoint remoto | Identidade da base e inventário | Publicado no PR #337 |
 | 1 | Escolhas, respostas numéricas, justificativas e figuras; editor e player nativos | Parsing, correção, projeção sem gabarito, legado e UI | Publicado: `8e0fca9c` |
 | 2 | Missões em etapas e políticas de prática/avaliação | Conclusão no servidor, persistência, feedback e retomada | Publicado: `8e0fca9c` |
-| 3 | Snapshot e conversor completo; manifestos por faixa/tema; importação incremental | 3.308 identidades, limites, separação dos bancos, exportação e reimportação | Concluído; publicado no checkpoint do lote 3 |
+| 3 | Snapshot e conversor completo; manifestos por faixa/tema; importação incremental | 3.308 identidades, limites, separação dos bancos, exportação e reimportação | Acervo publicado: `a8dd8fb6`; fluxo de múltiplas partes no checkpoint seguinte |
 | 4 | Laboratórios básicos e apoio em casa | Estados, avaliadores, acessibilidade e edição | Pendente |
 | 5 | Diagnósticos, simulados, trilhas e acompanhamento por habilidade | Reserva dos itens, resultado postergado, novidade e evidências | Pendente |
 | 6 | Laboratórios avançados e 15 desafios de peças, incluindo espaço | Geometria, persistência, controles e conclusão | Pendente |
@@ -64,7 +64,14 @@ Cada entrada abaixo informa implementação, verificações executadas e pendên
 - 18 manifestos, 10 bibliotecas (cinco de prática e cinco reservadas), nas faixas Explorador a Visionário. Cada parte cabe em 50 atividades e 2 MiB e mantém a identidade da biblioteca.
 - As 116 propostas familiares estão nos guias. O índice mantém as 432 referências das 14 trilhas; sua importação nativa pertence ao lote 5.
 - Onze testes do conversor passaram com 50.624 asserções; Biome e diff sem erros. A geração e a recaptura da fonte foram conferidas byte a byte. O particionamento por bytes foi corrigido para abrir uma nova parte antes de aplicar o teto de 2 MiB. Os 58 nomes de habilidades têm projeção pública independente do acervo editorial.
-- Seleção de múltiplas partes em um fluxo no Admin está sendo acrescentada no próximo checkpoint.
+- O acervo e o conversor foram publicados em `a8dd8fb6`, retomando os arquivos que estavam preparados no encerramento da sessão anterior.
+
+### Complemento do lote 3: importação de várias partes
+
+- O Admin aceita selecionar até 50 arquivos, com teto de 2 MiB por parte e 64 MiB no conjunto, e conduz a conferência e importação na ordem selecionada.
+- Cada arquivo conserva sua prévia, decisões de conflito, destino e operação idempotente. A próxima parte só é carregada depois da confirmação; uma falha de rede conserva o mesmo comando para repetição segura.
+- O resumo mostra arquivos concluídos e restantes. Usuários com permissão apenas de leitura podem percorrer as prévias, sem executar a importação.
+- Testes DOM cobrem duas partes com destinos diferentes, repetição após resposta de rede perdida e prévia com permissão de leitura; a suíte existente de importação e o Biome passaram.
 
 ## Validação e integração
 
