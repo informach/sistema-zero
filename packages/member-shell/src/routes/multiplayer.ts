@@ -6,10 +6,19 @@ import {
 import type { SavedProjectRoomRequest } from '@sistemazero/multiplayer-client/room-protocol'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
+import { learningDeliveryActor } from '../lib/learning-delivery-actor'
 import { isPrivilegedRole } from '../lib/studio-tier'
 import type { CreationDownloadTicketView, SessionUser } from '../lib/types'
 import { StudioStorageDownloadError, signCreationDownload } from '../server/creation-download'
-import type { CallOpts, GatewayResponse } from '../server/gateway'
+import type { CallOpts, GatewayModule, GatewayResponse } from '../server/gateway'
+import {
+  NativeCreationReferenceError,
+  signNativeCreationDownload,
+} from '../server/native-creation-download'
+import {
+  createNativeFreeCreationsClient,
+  NativeFreeClientError,
+} from '../server/native-free-creations-client'
 import type { r2PresignGetUgc } from '../server/r2'
 
 /**
@@ -21,6 +30,10 @@ import type { r2PresignGetUgc } from '../server/r2'
  *   QUEM PEDE ("Guardado na sua conta"), confere as chaves e o recibo, assina os endereços e
  *   manda tudo à borda com a prova HMAC do BFF junto do JWT. As regras nunca passam por aqui: o
  *   serviço lê a cópia, confere os hashes e compila.
+ * - A fonte das criações do sujeito (Virada): a cópia V1 só abre quando o Members diz que ela é a
+ *   última (`legacy` ou `migrating`). Em `canonical_subject`, ou quando o V1 não tem o projeto, a
+ *   cópia é a revisão selada de agora no armazenamento canônico, lida pelo transporte canônico do
+ *   sujeito da sessão (o mesmo do editor) e conferida com a mesma régua (6.4b).
  * - Entrar: lugar e bilhete de upgrade numa ida só, mais o endereço público da borda para o socket.
  *   O bilhete fica com o host do navegador; o jogo nunca o vê.
  * - O jogo da sala e o fim passam pela borda com a identidade de quem pede.
@@ -64,7 +77,7 @@ const TicketSchema = z.object({
 
 export interface MultiplayerRoutesDeps {
   session: { audience: 'kids' | 'adult'; getSession(): Promise<SessionUser | null> }
-  gateway: {
+  gateway: Pick<GatewayModule, 'gatewayFetchHmac'> & {
     gatewayFetch(path: string, opts: CallOpts): Promise<GatewayResponse<unknown>>
     /** O JWT de quem pede e a prova HMAC do BFF no mesmo corpo. */
     gatewayFetchDual(path: string, opts: CallOpts): Promise<GatewayResponse<unknown>>
@@ -82,6 +95,19 @@ export interface MultiplayerRoutesDeps {
 }
 
 type RoomContext = { params: Promise<{ roomId: string }> }
+
+/** A cópia pronta para a borda: o pedido de origem e o que prende a chave de idempotência. */
+type SavedCopy = { origin: SavedProjectRoomRequest; revision: number; nonce: string }
+/**
+ * A leitura canônica que não deu cópia. `settled`: o Members disse onde o projeto NÃO está (fora do
+ * canônico ou ausente nele); sem isso, a fonte é incerta.
+ */
+type CanonicalRefusal = {
+  status: number
+  code: string
+  message?: string
+  settled: 'not-canonical' | 'not-found' | null
+}
 
 const json = (body: unknown, status: number) =>
   NextResponse.json(body, { status, headers: { 'Cache-Control': 'private, no-store' } })
@@ -146,6 +172,189 @@ async function creationKey(clientKey: string, revision: number, nonce: string): 
 }
 
 export function createMultiplayerRoutes(deps: MultiplayerRoutesDeps) {
+  const unreadable: CanonicalRefusal = {
+    status: 409,
+    code: 'SAVED_PROJECT_UNREADABLE',
+    message: 'Salve o projeto de novo e tente outra vez.',
+    settled: null,
+  }
+  const unavailable: CanonicalRefusal = { status: 503, code: 'SERVICE_UNAVAILABLE', settled: null }
+
+  /**
+   * A revisão selada de agora no armazenamento canônico (Virada), do sujeito da sessão: a mesma
+   * leitura do editor (`/api/criacoes/livres/studio/:id/baixar`), com o recibo da leitura da
+   * ferramenta, as chaves do sujeito atestado e o recibo selado conferidos antes de assinar. O
+   * Members só responde em `canonical`; fora dele recusa, e nada abre por aqui.
+   */
+  async function canonicalCopy(
+    user: SessionUser,
+    projectId: string,
+    signal: AbortSignal,
+  ): Promise<SavedCopy | CanonicalRefusal> {
+    // Só a sessão que fala por si (a conta adulta ou o perfil); suporte e crachá não leem a conta nova.
+    const actor = learningDeliveryActor(user)
+    if (!actor) return { status: 403, code: 'FORBIDDEN', settled: null }
+    const expected = {
+      tool: 'studio' as const,
+      itemId: projectId,
+      catalogAudience: actor.kind === 'learner_profile' ? ('kids' as const) : ('adult' as const),
+      studioReader: STUDIO_SEALED_STORAGE_READER,
+    }
+    try {
+      const downloaded = await createNativeFreeCreationsClient(deps.gateway, user, {
+        signal,
+      }).download(expected)
+      const ticket = downloaded.value
+      const signed = await signNativeCreationDownload({
+        ...downloaded.privateRead(),
+        expected,
+        presignGet: deps.presignGet,
+      })
+      const receipt = signed.studioSealReceipt
+      if (!receipt || !ticket.studioSealReceipt)
+        return {
+          status: 409,
+          code: 'SAVED_PROJECT_UNSEALED',
+          message:
+            'Este projeto ainda está no formato antigo da nuvem. Salve de novo para abrir a sala.',
+          settled: null,
+        }
+      const parts: SavedProjectRoomRequest['parts'] = []
+      for (const [index, part] of ticket.parts.entries()) {
+        const url = signed.parts[index]?.url
+        // A cópia selada só tem partes seladas (o assinador já recusa a mistura).
+        if (!('protocol' in part) || !url || signed.parts[index]?.hash !== part.hash)
+          return unreadable
+        parts.push({
+          ref: {
+            protocol: part.protocol,
+            hash: part.hash,
+            bytes: part.bytes,
+            nonce: part.nonce,
+            gzipSha256: part.gzipSha256,
+          },
+          storageKey: part.storageKey,
+          url,
+        })
+      }
+      return {
+        origin: {
+          kind: 'saved-project',
+          projectId,
+          revision: ticket.revision,
+          // O espaço do sujeito atestado (o perfil no Kids, a conta adulta), não o do app.
+          audience: expected.catalogAudience,
+          receipt,
+          source: { storageKey: ticket.storageKey, url: signed.downloadUrl },
+          parts,
+        },
+        revision: ticket.revision,
+        nonce: receipt.nonce,
+      }
+    } catch (error) {
+      if (error instanceof NativeFreeClientError) {
+        if (error.code === 'CREATION_NOT_FOUND')
+          return { status: 404, code: 'NOT_FOUND', settled: 'not-found' }
+        // Fora do canônico (o V1 serve) ou na pausa da virada: nada abre por aqui.
+        if (error.code === 'CREATION_REOPEN_REQUIRED' || error.code === 'CREATION_SOURCE_MIGRATING')
+          return { ...unavailable, settled: 'not-canonical' }
+        if (error.status === 403 || error.status === 410)
+          return { status: 403, code: 'FORBIDDEN', settled: null }
+        return unavailable
+      }
+      // A cópia que o Members indicou não confere (chaves de outro sujeito ou recibo ilegível).
+      if (
+        error instanceof NativeCreationReferenceError ||
+        error instanceof StudioStorageDownloadError
+      )
+        return unreadable
+      // A leitura expirou, o pedido foi cancelado ou a resposta saiu do contrato: fecha.
+      return unavailable
+    }
+  }
+  const refusal = (refused: CanonicalRefusal) =>
+    json(
+      { error: { code: refused.code, ...(refused.message ? { message: refused.message } : {}) } },
+      refused.status,
+    )
+
+  /** A cópia selada V1 (Etapa 6.4), só quando o Members diz, explicitamente, que ela é a última. */
+  async function legacyCopy(
+    user: SessionUser,
+    projectId: string,
+    data: z.infer<typeof TicketSchema>,
+  ): Promise<SavedCopy | NextResponse> {
+    // Falha fechada: só a cópia V1 que o Members diz, explicitamente, ser a última (`legacy`, ou
+    // `migrating` na pausa da virada). Sem a fonte (a leitura do modo falhou), nada abre: a
+    // cópia V1 pode estar congelada atrás da conta nova.
+    if (data.creationSource !== 'legacy' && data.creationSource !== 'migrating')
+      return json({ error: { code: 'SERVICE_UNAVAILABLE' } }, 503)
+    if (data.summary.tool !== 'studio' || data.summary.itemId !== projectId)
+      return conflict('SAVED_PROJECT_UNREADABLE', 'Salve o projeto de novo e tente outra vez.')
+    let signed: Awaited<ReturnType<typeof signCreationDownload>>
+    try {
+      // A mesma conferência da descida da nuvem: recibo selado, chaves da cópia de quem pede.
+      const view: CreationDownloadTicketView = {
+        storageKey: data.storageKey,
+        revision: data.revision,
+        bytes: data.bytes,
+        // Só o que a conferência lê (ferramenta, projeto e formato); o resto não sai daqui.
+        summary: {
+          tool: 'studio',
+          itemId: data.summary.itemId,
+          name: '',
+          kind: '',
+          itemUpdatedAt: '',
+          revision: data.revision,
+          bytes: data.bytes,
+          thumb: null,
+          syncedAt: '',
+          ...(data.summary.formatVersion === undefined
+            ? {}
+            : { formatVersion: data.summary.formatVersion }),
+        },
+        parts: data.parts ?? [],
+        ...(data.studioSealReceipt ? { studioSealReceipt: data.studioSealReceipt } : {}),
+      }
+      signed = await signCreationDownload(deps.presignGet, view, {
+        reader: STUDIO_SEALED_STORAGE_READER,
+        locator: { userId: user.id, audience: deps.session.audience, itemId: projectId },
+      })
+    } catch (error) {
+      if (!(error instanceof StudioStorageDownloadError)) throw error
+      return conflict('SAVED_PROJECT_UNREADABLE', 'Salve o projeto de novo e tente outra vez.')
+    }
+    if (!signed.studioSealReceipt)
+      return conflict(
+        'SAVED_PROJECT_UNSEALED',
+        'Este projeto ainda está no formato antigo da nuvem. Salve de novo para abrir a sala.',
+      )
+    const parts = data.parts ?? []
+    return {
+      origin: {
+        kind: 'saved-project',
+        projectId,
+        revision: data.revision,
+        audience: deps.session.audience,
+        receipt: signed.studioSealReceipt,
+        source: { storageKey: data.storageKey, url: signed.downloadUrl },
+        parts: parts.map((part, index) => ({
+          ref: {
+            protocol: part.protocol,
+            hash: part.hash,
+            bytes: part.bytes,
+            nonce: part.nonce,
+            gzipSha256: part.gzipSha256,
+          },
+          storageKey: part.storageKey,
+          url: signed.parts[index]?.url ?? '',
+        })),
+      },
+      revision: data.revision,
+      nonce: signed.studioSealReceipt.nonce,
+    }
+  }
+
   async function team(): Promise<SessionUser | null> {
     const user = await deps.session.getSession()
     return user && isPrivilegedRole(user.role) ? user : null
@@ -174,90 +383,37 @@ export function createMultiplayerRoutes(deps: MultiplayerRoutesDeps) {
           projectId,
           STUDIO_SEALED_STORAGE_READER,
         )
-        if (answer.status !== 200) return passthrough(answer)
-        const ticket = TicketSchema.safeParse(answer.body)
-        if (!ticket.success) return json({ error: { code: 'UPSTREAM_INCOMPATIBLE' } }, 503)
-        if (ticket.data.creationSource === 'canonical_subject')
-          return conflict(
-            'SAVED_PROJECT_SOURCE_PENDING',
-            'Este projeto está guardado na conta nova; a sala online dele ainda não abre.',
-          )
-        // Falha fechada: só a cópia V1 que o Members diz, explicitamente, ser a última (`legacy`, ou
-        // `migrating` na pausa da virada). Sem a fonte (a leitura do modo falhou), nada abre: a
-        // cópia V1 pode estar congelada atrás da conta nova.
-        if (ticket.data.creationSource !== 'legacy' && ticket.data.creationSource !== 'migrating')
-          return json({ error: { code: 'SERVICE_UNAVAILABLE' } }, 503)
-        if (ticket.data.summary.tool !== 'studio' || ticket.data.summary.itemId !== projectId)
-          return conflict('SAVED_PROJECT_UNREADABLE', 'Salve o projeto de novo e tente outra vez.')
-        let signed: Awaited<ReturnType<typeof signCreationDownload>>
-        try {
-          // A mesma conferência da descida da nuvem: recibo selado, chaves da cópia de quem pede.
-          const { data } = ticket
-          const view: CreationDownloadTicketView = {
-            storageKey: data.storageKey,
-            revision: data.revision,
-            bytes: data.bytes,
-            // Só o que a conferência lê (ferramenta, projeto e formato); o resto não sai daqui.
-            summary: {
-              tool: 'studio',
-              itemId: data.summary.itemId,
-              name: '',
-              kind: '',
-              itemUpdatedAt: '',
-              revision: data.revision,
-              bytes: data.bytes,
-              thumb: null,
-              syncedAt: '',
-              ...(data.summary.formatVersion === undefined
-                ? {}
-                : { formatVersion: data.summary.formatVersion }),
-            },
-            parts: data.parts ?? [],
-            ...(data.studioSealReceipt ? { studioSealReceipt: data.studioSealReceipt } : {}),
+        let copy: SavedCopy
+        if (answer.status === 404) {
+          // O V1 não tem o projeto: ele pode existir só na conta nova (criado depois da virada).
+          // Fora do canônico ou ausente nele, vale o 404 do V1.
+          const canonical = await canonicalCopy(user, projectId, request.signal)
+          if (!('origin' in canonical))
+            return canonical.settled ? passthrough(answer) : refusal(canonical)
+          copy = canonical
+        } else {
+          if (answer.status !== 200) return passthrough(answer)
+          const ticket = TicketSchema.safeParse(answer.body)
+          if (!ticket.success) return json({ error: { code: 'UPSTREAM_INCOMPATIBLE' } }, 503)
+          if (ticket.data.creationSource === 'canonical_subject') {
+            // A cópia V1 está congelada atrás da conta nova: só a revisão canônica de agora serve.
+            // Se o canônico recusa por estar fora dele (a virada voltou atrás no meio), a fonte é
+            // incerta: 503, nunca a cópia V1.
+            const canonical = await canonicalCopy(user, projectId, request.signal)
+            if (!('origin' in canonical)) return refusal(canonical)
+            copy = canonical
+          } else {
+            const legacy = await legacyCopy(user, projectId, ticket.data)
+            if (legacy instanceof NextResponse) return legacy
+            copy = legacy
           }
-          signed = await signCreationDownload(deps.presignGet, view, {
-            reader: STUDIO_SEALED_STORAGE_READER,
-            locator: { userId: user.id, audience: deps.session.audience, itemId: projectId },
-          })
-        } catch (error) {
-          if (!(error instanceof StudioStorageDownloadError)) throw error
-          return conflict('SAVED_PROJECT_UNREADABLE', 'Salve o projeto de novo e tente outra vez.')
-        }
-        if (!signed.studioSealReceipt)
-          return conflict(
-            'SAVED_PROJECT_UNSEALED',
-            'Este projeto ainda está no formato antigo da nuvem. Salve de novo para abrir a sala.',
-          )
-        const parts = ticket.data.parts ?? []
-        const origin: SavedProjectRoomRequest = {
-          kind: 'saved-project',
-          projectId,
-          revision: ticket.data.revision,
-          audience: deps.session.audience,
-          receipt: signed.studioSealReceipt,
-          source: { storageKey: ticket.data.storageKey, url: signed.downloadUrl },
-          parts: parts.map((part, index) => ({
-            ref: {
-              protocol: part.protocol,
-              hash: part.hash,
-              bytes: part.bytes,
-              nonce: part.nonce,
-              gzipSha256: part.gzipSha256,
-            },
-            storageKey: part.storageKey,
-            url: signed.parts[index]?.url ?? '',
-          })),
         }
         return passthrough(
           await deps.gateway.gatewayFetchDual('/multiplayer/v1/rooms', {
             method: 'POST',
-            body: { origin },
+            body: { origin: copy.origin },
             headers: {
-              'idempotency-key': await creationKey(
-                idempotencyKey,
-                ticket.data.revision,
-                signed.studioSealReceipt.nonce,
-              ),
+              'idempotency-key': await creationKey(idempotencyKey, copy.revision, copy.nonce),
             },
           }),
         )

@@ -6,9 +6,20 @@
   veem 404 sem borda). Criar pede ao Members o bilhete da cópia selada de QUEM PEDE
   (`getCreationDownload('studio', id, STUDIO_SEALED_STORAGE_READER)`), confere com
   `signCreationDownload`, assina os endereços e chama `gatewayFetchDual` (JWT + prova HMAC). As
-  regras nunca passam pelo BFF. A fonte canônica do sujeito (`creationSource: canonical_subject`)
-  fica recusada (`SAVED_PROJECT_SOURCE_PENDING`). Entrar devolve lugar, bilhete e
-  `MULTIPLAYER_SOCKET_URL` (sem ela, 503).
+  regras nunca passam pelo BFF. Entrar devolve lugar, bilhete e `MULTIPLAYER_SOCKET_URL` (sem ela,
+  503).
+- **Fonte canônica (6.4b, 08/12/2026).** Com `creationSource: canonical_subject` na baixa V1, ou
+  com o V1 respondendo 404 (projeto criado depois da virada), o BFF lê a revisão selada de agora
+  pelo transporte canônico do sujeito da sessão (`createNativeFreeCreationsClient(...).download`
+  com `STUDIO_SEALED_STORAGE_READER`, a mesma leitura do editor) e confere com
+  `signNativeCreationDownload` (recibo da leitura, chaves `subject-creations/v1/<tipo>/` do
+  sujeito atestado, recibo selado). A origem vai com o `audience` do sujeito (`adult` para a conta
+  adulta, `kids` para o perfil), não o do app. Fonte incerta fecha: o canônico que recusa
+  (`CREATION_REOPEN_REQUIRED`, `CREATION_SOURCE_MIGRATING`, fora do ar) depois do aviso
+  `canonical_subject` dá 503, nunca a cópia V1; depois do 404 do V1, vale o 404. Sessão sem ator
+  da entrega (suporte, crachá) não lê o canônico (403). `SAVED_PROJECT_SOURCE_PENDING` não sai
+  mais. `NativeCreationReferenceError` (`server/native-creation-download.ts`) distingue a cópia
+  que não confere (409) da leitura que expirou (503).
 - `CallOpts.headers` (só a `idempotency-key` hoje) entra na assinatura HMAC, como a borda confere.
 - A sessão da criança não alcança `/api/multiplayer/*` (`kids-bff-policy.ts`).
 - `lib/multiplayer-online.ts`: o adaptador do Estúdio (`multiplayerOnline`), criado pelo

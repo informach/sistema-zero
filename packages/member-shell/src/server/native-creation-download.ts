@@ -49,6 +49,19 @@ const tool = z.enum(['pinta', 'studio', 'molda']),
     }),
   })
 
+/**
+ * A resposta do Members aponta para um arquivo fora do item conferido (chave de outro sujeito, de
+ * outro item ou parte repetida). Multiplayer 6.4b: a sala online distingue esta recusa (a cópia não
+ * serve) da leitura que expirou ou do Members fora (indisponível). Para os outros leitores nada muda:
+ * continua um `Error` sem `code`.
+ */
+export class NativeCreationReferenceError extends Error {
+  constructor() {
+    super('A referência do arquivo não corresponde ao item conferido.')
+    this.name = 'NativeCreationReferenceError'
+  }
+}
+
 /** Only a private Members response. The generic FREE receipt alone never signs a file. */
 export async function signNativeCreationDownload(input: {
   raw: unknown
@@ -89,7 +102,7 @@ export async function signNativeCreationDownload(input: {
     },
     project = (key: string) => canonicalCreationObjectKey(identity, key),
     invalid = () => {
-      throw new Error('A referência do arquivo não corresponde ao item conferido.')
+      throw new NativeCreationReferenceError()
     }
   if (
     ticket.summary.tool !== expected.tool ||
