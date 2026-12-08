@@ -65,6 +65,20 @@ class ProvenRoomsTransport extends BunWebSockets {
     })
     this.#deps = deps
   }
+
+  protected override async onConnection(rawClient: ServerWebSocket<UpgradeData>): Promise<void> {
+    const { url, searchParams, headers } = rawClient.data
+    const proven = upgradeIsProven(this.#deps.admission, this.#deps.processId(), {
+      pathname: url,
+      sessionId: searchParams.get('sessionId'),
+      headers,
+    })
+    if (!proven) {
+      rawClient.close(UNPROVEN_SOCKET_CLOSE)
+      return
+    }
+    await super.onConnection(rawClient)
+  }
 }
 
 /** O transporte Bun WebSockets das salas, com a prova da borda exigida no upgrade e na abertura. */
