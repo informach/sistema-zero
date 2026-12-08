@@ -6,6 +6,7 @@ import {
   type SimulationSession,
 } from '@sistemazero/multiplayer-sim/session'
 import {
+  chunks,
   encodeFrame,
   FrameReader,
   IPC_VERSION,
@@ -118,7 +119,7 @@ async function handle(request: KernelRequest) {
 }
 
 const reader = new FrameReader(MAX_REQUEST_FRAME_BYTES)
-for await (const chunk of Bun.stdin.stream()) {
+for await (const chunk of chunks(Bun.stdin.stream())) {
   let frames: unknown[]
   try {
     frames = reader.push(chunk)

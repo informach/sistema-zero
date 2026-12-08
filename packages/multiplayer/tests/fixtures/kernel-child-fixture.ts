@@ -1,6 +1,7 @@
 import type { KernelSeed, PlayerSlot } from '@sistemazero/core/multiplayer'
 import { createSimulation, type SimulationSession } from '@sistemazero/multiplayer-sim/session'
 import {
+  chunks,
   encodeFrame,
   FrameReader,
   KernelRequestSchema,
@@ -20,7 +21,7 @@ export async function runFixtureChild(mode: 'hang' | 'slow' | 'garbage') {
   const writer = Bun.stdout.writer()
   const decoder = new TextDecoder()
   const reader = new FrameReader(MAX_REQUEST_FRAME_BYTES)
-  for await (const chunk of Bun.stdin.stream()) {
+  for await (const chunk of chunks(Bun.stdin.stream())) {
     for (const raw of reader.push(chunk)) {
       const request = KernelRequestSchema.parse(raw)
       const base = { v: 1, seq: request.seq, room: request.room, generation: request.generation }

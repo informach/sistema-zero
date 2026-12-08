@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto'
 import {
   canonicalRulesBytes,
   type KernelFrame,
+  type KernelSeed,
   MULTIPLAYER_LIMITS_V1 as limits,
   type PlayerSlot,
   validateRules,
@@ -17,7 +18,10 @@ import {
 } from '../../src/application/rooms/room-authority'
 import { inProcessKernels } from '../helpers/in-process-kernel'
 
-const SEED = { public: [11, 22, 55, 66], private: [33, 44, 77, 88, 99, 111, 222, 333] }
+const SEED: KernelSeed = {
+  public: [11, 22, 55, 66],
+  private: [33, 44, 77, 88, 99, 111, 222, 333],
+}
 
 function rulesHash(rules: unknown) {
   const parsed = validateRules(rules)

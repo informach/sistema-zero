@@ -153,3 +153,17 @@ export class FrameReader {
     return this.#buffer.length
   }
 }
+
+/** Lê um fluxo em pedaços até o fim (o leitor explícito vale em qualquer runtime). */
+export async function* chunks(stream: ReadableStream<Uint8Array>): AsyncGenerator<Uint8Array> {
+  const reader = stream.getReader()
+  try {
+    while (true) {
+      const { done, value } = await reader.read()
+      if (done) return
+      if (value) yield value
+    }
+  } finally {
+    reader.releaseLock()
+  }
+}

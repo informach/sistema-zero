@@ -4,6 +4,7 @@ import {
   type ConfirmedSnapshot,
   canonicalRulesBytes,
   type KernelFrame,
+  type KernelSeed,
   type PlayerSlot,
   validateRules,
 } from '@sistemazero/core/multiplayer'
@@ -32,7 +33,10 @@ import {
   KERNEL_WORK_DEADLINE_MS,
 } from '../../src/infrastructure/simulation/watchdog'
 
-const SEED = { public: [11, 22, 55, 66], private: [33, 44, 77, 88, 99, 111, 222, 333] }
+const SEED: KernelSeed = {
+  public: [11, 22, 55, 66],
+  private: [33, 44, 77, 88, 99, 111, 222, 333],
+}
 const TICKS = 150
 const pools: KernelProcessPool[] = []
 afterAll(async () => {

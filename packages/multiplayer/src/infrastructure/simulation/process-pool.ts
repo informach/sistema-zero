@@ -9,6 +9,7 @@ import {
   type RoomKernelStep,
 } from '../../domain/ports/room-kernel.port'
 import {
+  chunks,
   encodeFrame,
   FrameReader,
   IPC_VERSION,
@@ -146,10 +147,10 @@ class KernelProcess {
   }
 
   async #read() {
-    const reader = new FrameReader(MAX_REPLY_FRAME_BYTES)
+    const frames = new FrameReader(MAX_REPLY_FRAME_BYTES)
     try {
-      for await (const chunk of this.#child.stdout as ReadableStream<Uint8Array>) {
-        for (const frame of reader.push(chunk)) this.#settle(frame)
+      for await (const chunk of chunks(this.#child.stdout as ReadableStream<Uint8Array>)) {
+        for (const frame of frames.push(chunk)) this.#settle(frame)
       }
     } catch {
       this.#lose('protocol')
@@ -158,7 +159,7 @@ class KernelProcess {
 
   async #drainStderr() {
     try {
-      for await (const chunk of this.#child.stderr as ReadableStream<Uint8Array>) {
+      for await (const chunk of chunks(this.#child.stderr as ReadableStream<Uint8Array>)) {
         this.#stderr = (this.#stderr + new TextDecoder().decode(chunk)).slice(-STDERR_TAIL_BYTES)
       }
     } catch {
