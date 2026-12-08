@@ -191,6 +191,34 @@ test('curated real aliases flow through the namespace projector, preserving stor
   })
 }, 45000)
 
+test('SDK aliases retain canonical identity when merged with an authored namespace directory', async () => {
+  const raw = await fixture
+  const plan = await prepared(raw.roots)
+  const header = headerReport(raw.header)
+  const sdk = await plan.verify({
+    header,
+    pages: pageReports(plan, header, raw.pages),
+    execution: execution(plan),
+  })
+  const alias = sdk.modules.find((module) => module.name === 'sdk_alias')
+  if (!alias) throw new Error('Alias fixture required')
+  alias.kind = 'namespace'
+  alias.preloaded = false
+  const projected = prepareStudioPythonNamespace({
+    revision: sdk.projectRevision,
+    runtimeManifestSha256: originalPin,
+    compilerFeatures: [PYTHON_PUBLIC_NAMESPACE_FEATURE],
+    entrypoint: 'main.py',
+    directories: ['sdk_alias'],
+    files: [{ path: 'main.py', bindings: raw.programs.alias }],
+    sdk,
+  })
+  expect(projected.lookup({ module: '__main__', path: ['mover'] })).toMatchObject({
+    status: 'candidate',
+    value: { kind: 'external', module: 'sdk_fixture', name: 'advance' },
+  })
+}, 45000)
+
 test('pages and execution must match the private bootstrap, not the original model or another SDK', async () => {
   const raw = await fixture
   const plan = await prepared(raw.roots)

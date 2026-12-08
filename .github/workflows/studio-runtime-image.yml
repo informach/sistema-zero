@@ -17,6 +17,15 @@ on:
       - '.github/workflows/studio-runtime-image.yml'
       - 'packages/studio-runtime/runtime/validation-profile.json'
   workflow_dispatch:
+    inputs:
+      original_image_run_id:
+        description: 'Opcional: run que qualificou o SDK original para prova adicional sem reconstruí-lo'
+        type: string
+        default: ''
+      original_artifact_name:
+        description: 'Opcional: nome exato do artefato desse SDK original'
+        type: string
+        default: ''
 
 concurrency:
   group: studio-runtime-image-${{ github.ref }}
@@ -24,6 +33,7 @@ concurrency:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   image:
@@ -39,6 +49,9 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: '1.3.11'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.2'
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -67,6 +80,7 @@ jobs:
           bun packages/studio-runtime/tests/python-inspection-smoke.ts
           bun packages/studio-runtime/tests/python-mission-smoke.ts
           bun packages/studio-runtime/tests/python-module-probes-smoke.ts
+          bun packages/studio-runtime/tests/python-sdk-curation-smoke.ts
           bun packages/studio-runtime/tests/python-playtest-smoke.ts --docker --health
           bun packages/studio-runtime/tests/three-objectives-smoke.ts
       - uses: actions/upload-artifact@v4
@@ -76,8 +90,19 @@ jobs:
           path: |
             .cache/studio-python-l0/inspection-docker/**/docker-output.json
             .cache/studio-python-l0/source-analysis-docker/**/docker-output.json
+            .cache/studio-python-l0/sdk-curation-docker/**/process.json
+            .cache/studio-python-l0/sdk-curation-docker/**/result.json
           if-no-files-found: ignore
           retention-days: 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sdk-curation-receipts-${{ github.sha }}
+          path: |
+            .cache/studio-python-l0/sdk-curation-docker/**/receipt.json
+            .cache/studio-python-l0/sdk-curation-docker/**/result.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
       - name: Empacotar somente a imagem qualificada e seus recibos
         run: |
           set -euo pipefail
@@ -104,3 +129,57 @@ jobs:
           if-no-files-found: error
           compression-level: 0
           retention-days: 3
+
+  original-sdk:
+    if: github.event_name == 'workflow_dispatch' && (inputs.original_image_run_id != '' || inputs.original_artifact_name != '')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.2'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ inputs.original_image_run_id }}
+          name: ${{ inputs.original_artifact_name }}
+          path: .cache/sdk-curation-original
+      - name: Conferir o arquivo e carregar a imagem original somente no runner remoto
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import {createHash} from 'node:crypto'
+          import {createReadStream, readFileSync} from 'node:fs'
+          const checksum = readFileSync('.cache/sdk-curation-original/SHA256SUMS','utf8')
+          const expected = /^([a-f0-9]{64})\s+[^\r\n]*runtime-image\.tar\.gz\s*$/.exec(checksum)
+          if (!expected) throw new Error('Invalid archive receipt')
+          const hash = createHash('sha256')
+          for await (const bytes of createReadStream('.cache/sdk-curation-original/runtime-image.tar.gz')) hash.update(bytes)
+          if (hash.digest('hex') !== expected[1]) throw new Error('Original archive hash mismatch')
+          NODE
+          gzip -dc .cache/sdk-curation-original/runtime-image.tar.gz | docker image load
+      - name: Curar o SDK antigo real sem trocar seus bytes ou executar os modelos
+        env:
+          SDK_CURATION_ORIGINAL_ARTIFACT: ${{ github.workspace }}/.cache/sdk-curation-original
+        run: bun --no-env-file packages/studio-runtime/tests/python-sdk-curation-smoke.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sdk-original-curation-${{ github.sha }}
+          path: |
+            .cache/studio-python-l0/sdk-curation-docker/**/receipt.json
+            .cache/studio-python-l0/sdk-curation-docker/**/result.json
+            .cache/studio-python-l0/sdk-curation-docker/**/process.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 14

@@ -235,6 +235,10 @@ await copyFile(
   path.join(import.meta.dirname, 'python-module-probes-browser.mjs'),
   path.join(directory, 'driver.mjs'),
 )
+await copyFile(
+  path.join(import.meta.dirname, 'python-qa-browser-session.mjs'),
+  path.join(directory, 'python-qa-browser-session.mjs'),
+)
 await writeFile(
   path.join(directory, 'options.json'),
   JSON.stringify({

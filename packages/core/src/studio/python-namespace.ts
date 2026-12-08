@@ -535,7 +535,11 @@ export function prepareStudioPythonNamespace(input: {
               loaded,
               entry.name,
               entry.module === null
-                ? { kind: 'external', module: name, name: entry.name }
+                ? {
+                    kind: 'external',
+                    module: entry.origin?.module ?? name,
+                    name: entry.origin?.member ?? entry.name,
+                  }
                 : moduleValue(loadSdk(entry.module)),
             )
         }
