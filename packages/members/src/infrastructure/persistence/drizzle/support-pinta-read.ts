@@ -3,7 +3,9 @@ import {
   LearningStorageIdentitySchema,
 } from '@sistemazero/core/learning-identity'
 import { sql } from 'drizzle-orm'
+import { AccessDeniedError } from '../../../domain/entitlement/entitlement.errors'
 import { LearningIdentityUnavailableError } from '../../../domain/learning/learning-identity.errors'
+import { subjectClosedSql } from './creation-history-import-skips'
 import { assertCanonicalCreationSource } from './creation-source-gate'
 import { assertCreationStoreOwner, canonicalCreationSqlStore } from './creation-sql-store'
 import type { Database } from './db'
@@ -44,6 +46,28 @@ export function withSupportPintaRead<T>(
       async (tx) => {
         await tx.execute(sql`select set_config('statement_timeout',${`${SUPPORT_READ_MS}ms`},true)`)
         await assertCanonicalCreationSource(tx, async () => {}, 'snapshot')
+        // Revisão do lote V7a: o perfil cercado ou excluído (e o adulto com a área fechada) não é
+        // lido, na mesma foto da leitura.
+        const identity = scope.identity
+        const [row] = await tx.execute<{ closed: boolean }>(
+          sql`select ${
+            identity.kind === 'adult_account'
+              ? subjectClosedSql(
+                  sql`'adult_account'`,
+                  sql`${identity.accountId}::uuid`,
+                  sql`${identity.accountId}::uuid`,
+                )
+              : subjectClosedSql(
+                  sql`'learner_profile'`,
+                  sql`${identity.profileId}::uuid`,
+                  sql`${identity.creatorAccountSnapshotId}::uuid`,
+                )
+          } as closed`,
+        )
+        if (row?.closed !== false)
+          throw new AccessDeniedError(
+            'As criações deste perfil foram fechadas e não podem ser lidas.',
+          )
         return work(tx, { selection, budget: async () => {} })
       },
       { isolationLevel: 'repeatable read', accessMode: 'read only' },

@@ -13,12 +13,16 @@ import { canonicalCreationObjectKey } from '@sistemazero/core/creations/canonica
 import { inspectCreationHistoryAuthority } from '../../src/application/creations/creation-history-authority'
 import { CreationSourceCutService } from '../../src/application/creations/creation-source-cut.service'
 import { CreationSubjectAnchoringService } from '../../src/application/creations/creation-subject-anchoring.service'
-import { CreationReopenRequiredError } from '../../src/domain/creations/creation.errors'
+import {
+  CreationReopenRequiredError,
+  CreationSourceMigratingError,
+} from '../../src/domain/creations/creation.errors'
 import { CreationSourceDeactivationRefusedError } from '../../src/domain/creations/creation-history-import'
 import {
   CreationCutActiveUnresolvedError,
   CreationSourceActivationRefusedError,
 } from '../../src/domain/creations/creation-source-cut'
+import { AccessDeniedError } from '../../src/domain/entitlement/entitlement.errors'
 import { DrizzleWorkOwnership } from '../../src/infrastructure/persistence/drizzle/access-work-ownership.repository'
 import { DrizzleCreationHistoryClassificationRepository } from '../../src/infrastructure/persistence/drizzle/creation-history-classification.repository'
 import { DrizzleCreationHistoryImportRepository } from '../../src/infrastructure/persistence/drizzle/creation-history-import.repository'
@@ -26,7 +30,10 @@ import { DrizzleCreationSourceRepository } from '../../src/infrastructure/persis
 import { DrizzleCreationSourceActivationRepository } from '../../src/infrastructure/persistence/drizzle/creation-source-activation.repository'
 import { DrizzleCreationSourceModeReader } from '../../src/infrastructure/persistence/drizzle/creation-source-control'
 import { DrizzleCreationSourceCutRepository } from '../../src/infrastructure/persistence/drizzle/creation-source-cut.repository'
-import { subjectCreationReadSelection } from '../../src/infrastructure/persistence/drizzle/creation-source-gate'
+import {
+  assertCanonicalCreationSource,
+  subjectCreationReadSelection,
+} from '../../src/infrastructure/persistence/drizzle/creation-source-gate'
 import { DrizzleCreationSubjectAnchoringStore } from '../../src/infrastructure/persistence/drizzle/creation-subject-anchoring'
 import { eraseCanonicalSubjectCreationsOn } from '../../src/infrastructure/persistence/drizzle/creation-subject-erasure'
 import { DrizzleCreationsRepository } from '../../src/infrastructure/persistence/drizzle/creations.repository'
@@ -346,13 +353,20 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           workId: ctx.kidMolda,
         }),
       ).toBe(true)
+      // A posse de obra é só do Kids (o perfil); a do adulto se confere pela linha canônica
+      // importada, com o mesmo id do V1.
       expect(
-        await ownership.owns(ctx.ids.adult, {
-          kind: 'created_work',
-          tool: 'molda',
-          workId: ctx.adultMolda,
-        }),
-      ).toBe(true)
+        (
+          await subjectCreationReadSelection(db(), {
+            kind: 'adult_account',
+            accountId: ctx.ids.adult,
+          })
+        ).kind,
+      ).toBe('canonical')
+      const adultRows = await q()<{ id: string; provenance: string }[]>`
+        select id::text as id, provenance from members.learning_creations
+        where subject_kind='adult_account' and subject_id=${ctx.ids.adult} and deleted_at is null`
+      expect([...adultRows]).toEqual([{ id: ctx.adultMolda, provenance: 'history_import' }])
       // O sujeito pulado (sem âncora) não foi importado: em canonical o V1 dele não aparece (o
       // portão (b) da V7b: resolver cada sujeito pulado ativo com histórico antes da virada).
       expect(
@@ -409,6 +423,51 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         select count(*)::int as n from members.learning_creations where provenance='history_import'`
       expect(left?.n).toBe(0)
       expect(await dumpV1(database.connection)).toBe(ctx.v1Before)
+    }, 120000)
+
+    test('uma desativação que comete no meio da leitura sem trava recusa como pausa, não como conflito', async () => {
+      const ctx = await activatedSequence()
+      let calls = 0
+      // READ COMMITTED: a linha de controle ainda diz canonical; antes do registro, a desativação
+      // comete por outra conexão. A régua relê a linha de controle uma vez e recusa como pausa.
+      const refusal = await db().transaction((tx) =>
+        assertCanonicalCreationSource(
+          tx,
+          async () => {
+            calls += 1
+            if (calls === 2) {
+              const back = await ctx.cut.deactivate(actor, { run: ctx.run, apply: true })
+              expect(back.state).toBe('recorded')
+            }
+          },
+          'snapshot',
+        ).then(
+          () => null,
+          (error: unknown) => error,
+        ),
+      )
+      expect(calls).toBeGreaterThanOrEqual(2)
+      expect(refusal).toBeInstanceOf(CreationSourceMigratingError)
+      // O leitor do modo (REPEATABLE READ) lê a pausa inteira, sem conflito.
+      expect(await new DrizzleCreationSourceModeReader(db()).mode()).toBe('frozen')
+    }, 120000)
+
+    test('a leitura de suporte recusa o perfil cercado pela exclusão', async () => {
+      const ctx = await activatedSequence()
+      const support = new DrizzleSupportPintaCausalReader(db(), clock)
+      const read = (profileId: string, userId = ctx.ids.parent) =>
+        support.page(
+          {
+            kind: 'learner_profile',
+            actor: { userId, profileId, sessionId: randomUUID() },
+            sessionExpiresAt: new Date(clock().getTime() + 3_600_000).toISOString(),
+          },
+          { catalogAudience: 'kids', reader: PINTA_INVENTORY_READER_VERSION },
+        )
+      expect((await read(ctx.ids.kid)).result.entries.length).toBeGreaterThan(0)
+      await q()`insert into members.learner_profile_erasure_fences (profile_id,operation_id,fenced_at)
+        values (${ctx.ids.kid},${randomUUID()},${clock().toISOString()})`
+      expect(await failure(read(ctx.ids.kid))).toBeInstanceOf(AccessDeniedError)
     }, 120000)
 
     /** A desativação recusa pelo serviço e pelo repositório; a fonte segue virada. */

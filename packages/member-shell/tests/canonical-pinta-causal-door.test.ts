@@ -254,6 +254,33 @@ describe('virada, lote V6: a fila causal do Pinta pela porta canônica', () => {
     expect(h.calls).toEqual([])
   })
 
+  test('lote V7a: a sessão própria (sem `act`) nunca manda a marca de suporte, nem na leitura nem na escrita', async () => {
+    const h = harness()
+    const page = { protocol: 1, epoch: '0', requiredFormat: 6, entries: [entry], nextCursor: null }
+    h.answer(() => ({ status: 200, body: { result: page, readReceipt: receipt('read_own') } }))
+    expect((await h.routes.pintaCausalGraph.GET(get('/graph?reader=7'))).status).toBe(200)
+    const opId = randomUUID()
+    await h.routes.pintaCausalStatus.GET(get(`/units/${opId}`), {
+      params: Promise.resolve({ opId }),
+    })
+    await h.routes.pintaCausalAbort.POST(
+      new Request(`http://app.test/api/criacoes/livres/pinta/causal/units/${opId}/abort`, {
+        method: 'POST',
+        headers,
+      }),
+      { params: Promise.resolve({ opId }) },
+    )
+    expect(h.calls.map((call) => call.path.split('/').slice(-2).join('/'))).toEqual([
+      'graph/page',
+      'units/status',
+      'units/abort',
+    ])
+    for (const call of h.calls) {
+      expect(Object.hasOwn(call.body, 'support')).toBe(false)
+      expect(Object.hasOwn((call.body.input ?? {}) as object, 'support')).toBe(false)
+    }
+  })
+
   test('a sessão de suporte lê o grafo só para ler (como no V1) e nunca grava', async () => {
     const support = {
       ...kid,

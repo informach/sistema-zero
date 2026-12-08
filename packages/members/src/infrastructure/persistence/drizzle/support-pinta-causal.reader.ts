@@ -65,10 +65,14 @@ export class DrizzleSupportPintaCausalReader {
       .limit(1)
     if (!anchor)
       throw new AccessDeniedError('Este perfil ainda não tem criações no armazenamento novo.')
-    const identity: LearningStorageIdentity =
-      kind === 'adult_account'
-        ? { kind, accountId: subjectId }
-        : { kind, profileId: subjectId, creatorAccountSnapshotId: anchor.creator }
+    const creator = anchor.creator
+    let identity: LearningStorageIdentity
+    if (kind === 'adult_account') identity = { kind, accountId: subjectId }
+    else if (creator === null)
+      // A sessão de suporte é de uma conta da família: o perfil da escola (sem conta criadora) não
+      // é lido por esta porta.
+      throw new AccessDeniedError('Este perfil é de uma escola: o suporte da família não o lê.')
+    else identity = { kind, profileId: subjectId, creatorAccountSnapshotId: creator }
     const repository = new DrizzlePintaCausalRepository(
       this.db,
       this.clock,

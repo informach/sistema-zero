@@ -73,6 +73,76 @@ function fixture(mode: CreationSourceMode, withSupport = true) {
 
 const actor = nativeFreeActors.learner
 const opId = randomUUID()
+const sha = 'b'.repeat(64)
+const namespace = { userId: randomUUID(), audience: 'kids', tool: 'pinta' } as const
+const expiresAt = new Date(Date.now() + 600_000).toISOString()
+// Corpos VÁLIDOS das escritas que levam o corpo inteiro: sem a marca chegam ao serviço (200), com
+// a marca recusam (400). A recusa é da marca, não de um corpo torto.
+const reservePage = {
+  protocol: 1,
+  opId,
+  baseEpoch: '2',
+  reader: 6,
+  readSet: [],
+  members: [
+    {
+      itemId: 'map',
+      name: 'Map',
+      kind: 'tilemap',
+      action: 'put',
+      bytes: 1200,
+      sha256: sha,
+      formatVersion: 6,
+      itemUpdatedAt: new Date().toISOString(),
+      baseRevision: 1,
+      operation: { type: 'update' },
+    },
+  ],
+  page: 0,
+  pages: 1,
+  intentHash: 'd'.repeat(64),
+}
+const attestation = {
+  purpose: 'pinta-unit-content-v1',
+  binding: {
+    namespace,
+    opId,
+    intentHash: 'd'.repeat(64),
+    baseEpoch: '2',
+    itemId: 'map',
+    baseRevision: 1,
+    revision: 2,
+    nonce: randomUUID(),
+    baseSha256: sha,
+    candidateSha256: null,
+    expiresAt,
+  },
+  manifest: null,
+  transitions: [],
+}
+const backfillAttestation = {
+  purpose: 'pinta-backfill-content-v1',
+  binding: {
+    namespace,
+    itemId: 'map',
+    revision: 2,
+    nonce: randomUUID(),
+    baseEpoch: '2',
+    expiresAt,
+  },
+  sha256: sha,
+  manifest: {
+    version: 1,
+    itemId: 'map',
+    name: 'Map',
+    kind: 'tilemap',
+    backupVersion: 7,
+    nativeSchema: 7,
+    requiredNativeSchema: 1,
+    doorSelectors: [],
+    refs: [],
+  },
+}
 
 describe('virada, lote V7a: a leitura de suporte do grafo canônico do Pinta', () => {
   test('as leituras com a marca vão ao leitor só de leitura; sem a marca, ao serviço de sempre', async () => {
@@ -112,25 +182,38 @@ describe('virada, lote V7a: a leitura de suporte do grafo canônico do Pinta', (
   test('uma escrita com a marca recusa antes de chamar o serviço', async () => {
     const f = fixture('canonical')
     const proof = { opId, itemId: 'a1' }
-    for (const [path, body] of [
-      ['units/commit', { actor, input: { catalogAudience: 'kids', opId }, support: true }],
-      ['units/abort', { actor, input: { catalogAudience: 'kids', opId }, support: true }],
-      ['units/member', { actor, input: { catalogAudience: 'kids', ...proof }, support: true }],
-      ['units/reserve', { actor, catalogAudience: 'kids', input: {}, support: true }],
-      ['units/attest', { actor, catalogAudience: 'kids', input: {}, support: true }],
+    const writes = [
+      ['units/commit', { actor, input: { catalogAudience: 'kids', opId } }, 'commit'],
+      ['units/abort', { actor, input: { catalogAudience: 'kids', opId } }, 'abort'],
+      ['units/member', { actor, input: { catalogAudience: 'kids', ...proof } }, 'member'],
+      ['units/reserve', { actor, catalogAudience: 'kids', input: reservePage }, 'reserve'],
+      ['units/attest', { actor, catalogAudience: 'kids', input: attestation }, 'attest'],
       [
         'backfill/ticket',
         {
           actor,
           input: { catalogAudience: 'kids', epoch: '3', itemId: 'a1', revision: 2, reader: 9 },
-          support: true,
         },
+        'backfillTicket',
       ],
-      ['backfill/attest', { actor, catalogAudience: 'kids', input: {}, support: true }],
-    ] as const) {
-      const response = await post(f.app, path, body)
+      [
+        'backfill/attest',
+        { actor, catalogAudience: 'kids', input: backfillAttestation },
+        'backfillAttest',
+      ],
+    ] as const
+    for (const [path, body] of writes) {
+      const response = await post(f.app, path, { ...body, support: true })
       expect(response.status).toBe(400)
     }
+    expect(f.calls).toEqual([])
+    // O mesmo corpo sem a marca é válido e chega ao serviço de sempre (nunca ao leitor de suporte).
+    for (const [path, body] of writes) {
+      const response = await post(f.app, path, body)
+      expect(response.status).toBe(200)
+    }
+    expect(f.calls).toEqual(writes.map(([, , name]) => `causal:${name}`))
+    f.calls.length = 0
     // A marca com outro valor também não vale numa leitura.
     const wrong = await post(f.app, 'graph/page', {
       actor,
