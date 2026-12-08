@@ -272,3 +272,13 @@ volta o Worker. Depois, conferir com `containers info` se as duas aplicações v
 - O Pro aberto dentro do Arquipélago (`?embed=arquipelago`) põe os quadros um nível mais fundo.
   Cada documento da cadeia já manda COEP: as páginas pelo `next.config.ts` e os quadros, agora,
   pelo Worker. A prova usa uma página só.
+
+## Deploy na staging (08/12/2026)
+
+- Feito por ela pedir ("pode publicar"), com a imagem qualificada do GitHub (rodada 48033098104, fonte `4ac7e9f68c6d3a6d22d8d238d5a6724818e544d7`), sem build local, pelo `packages/studio-runtime/scripts/deploy-qualified-runtime.mjs` com `RUNTIME_TARGET=staging`. Worker publicado da árvore da staging local `f1d0b6e9fc` (contém o conserto; nada mudou em `packages/studio-runtime` nem em `core/src/studio` desde `92587dde3d`; perfil `228e2cba…` igual ao da imagem).
+- Docker Desktop com o armazenamento containerd: o `.Id` local é o digest do manifesto (`sha256:e35cbe2e…`), não o do config (`sha256:9437367071a5…`, o `image-id.txt` do artefato). Conferido no tar qualificado (hash do `SHA256SUMS` ok) que o manifesto `e35cbe2e…` aponta para o config `9437367071a5…`; o diretório do deploy usou o digest do manifesto.
+- Primeira tentativa interrompida pelo Claude Code por falta de memória na máquina, na etapa `BEFORE_IMAGE_PUSH`: nada publicado, Worker conferido em `5cdd981a`.
+- Resultado: `ROLLOUT_VERIFIED`. Worker `5cdd981a-2eff-499f-955d-9232efc09cd6` → `db77fac1-6d35-4dd1-8f43-c3e71c29ded3`; as duas aplicações de contêiner na imagem `sistemazero-runtime-qualified@sha256:e35cbe2e…`, saudáveis, sem falhas; variáveis e bindings iguais aos de antes.
+- Conferências depois: `/healthz` 200; `POST /v1/build` sem token 401 (igual à produção); rota inexistente 404; `analysis.html` e `frame.html` da distribuição `bc5710a1…` com `Cross-Origin-Embedder-Policy: require-corp`.
+- Volta atrás, se precisar: `wrangler rollback 5cdd981a-2eff-499f-955d-9232efc09cd6 --env staging` e conferir a imagem com `containers info`.
+- Falta: conferência com conta real no Firefox (`/estudio/pro`, `/arquipelago`, proposta do Zappy) e regressão no Chromium, no Safari e no `/estudio` clássico.
