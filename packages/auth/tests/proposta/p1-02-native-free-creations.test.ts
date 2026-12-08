@@ -10,6 +10,7 @@ import {
   schema as membersSchema,
 } from '../../../members/src/infrastructure/persistence/drizzle/schema'
 import { createNativeFreeCreations } from '../../../members/src/native-free-creations.composition'
+import { withCreationSourceMode } from '../../../members/tests/support/creation-source-mode-fixture'
 import {
   numberedAcceptanceFixture,
   numberedProofFixture,
@@ -113,78 +114,83 @@ describe.skipIf(!configured)('aplicação livre nativa — Auth HTTP e SQL reais
     })
     // Exclusão só nas fixtures: não representa execução operacional V2.
     await s.db.delete(users).where(inArray(users.id, [home.principalId, payer]))
-    const ticket = await app.reserve(actor, command)
-    expect(ticket.result.storageKey).toContain(
-      `subject-creations/v1/learner_profile/creations/${profileId}/molda/`,
-    )
-    await db
-      .update(entitlements)
-      .set({ status: 'revoked', revokedAt: new Date(), updatedAt: new Date() })
-      .where(eq(entitlements.id, id))
-    const failure = (work: Promise<unknown>) =>
-      work.then(
-        () => null,
-        (error: unknown) => error,
+    // Virada, lote V5: o gravador canônico da família só grava com a fonte global em `canonical`
+    // (o Bloqueio A); a prova roda com a fonte virada neste banco descartável e volta ao modo de
+    // antes no fim, mesmo se falhar.
+    await withCreationSourceMode({ sql: s.membersSql }, 'canonical', async () => {
+      const ticket = await app.reserve(actor, command)
+      expect(ticket.result.storageKey).toContain(
+        `subject-creations/v1/learner_profile/creations/${profileId}/molda/`,
       )
-    expect(await failure(app.reserve(actor, { ...command, itemId: randomUUID() }))).toBeInstanceOf(
-      AccessDeniedError,
-    )
-    const pending = await app.numberedIntent(actor, {
-      tool: 'molda',
-      catalogAudience: 'kids',
-      itemId: command.itemId,
-      operationId: command.numberedIntent.operationId,
-    })
-    expect(pending.result).toMatchObject({
-      state: 'pending',
-      ticket: {
-        identity: {
-          kind: 'learner_profile',
-          profileId,
-          creatorAccountSnapshotId: home.principalId,
+      await db
+        .update(entitlements)
+        .set({ status: 'revoked', revokedAt: new Date(), updatedAt: new Date() })
+        .where(eq(entitlements.id, id))
+      const failure = (work: Promise<unknown>) =>
+        work.then(
+          () => null,
+          (error: unknown) => error,
+        )
+      expect(
+        await failure(app.reserve(actor, { ...command, itemId: randomUUID() })),
+      ).toBeInstanceOf(AccessDeniedError)
+      const pending = await app.numberedIntent(actor, {
+        tool: 'molda',
+        catalogAudience: 'kids',
+        itemId: command.itemId,
+        operationId: command.numberedIntent.operationId,
+      })
+      expect(pending.result).toMatchObject({
+        state: 'pending',
+        ticket: {
+          identity: {
+            kind: 'learner_profile',
+            profileId,
+            creatorAccountSnapshotId: home.principalId,
+          },
         },
-      },
+      })
+      const accepted = await app.confirm(actor, {
+        ...command,
+        revision: ticket.result.revision,
+        numberedProof: numberedProofFixture(ticket.result),
+      })
+      expect(accepted.result.item).toMatchObject({ name: 'Modelo real', revision: 1 })
+      expect(accepted.readReceipt.request.selection.operation).toBe('confirm_accepted')
+      expect(
+        (
+          await app.numberedIntent(actor, {
+            tool: 'molda',
+            catalogAudience: 'kids',
+            itemId: command.itemId,
+            operationId: command.numberedIntent.operationId,
+          })
+        ).result.state,
+      ).toBe('committed')
+      expect(
+        (
+          await app.confirm(actor, {
+            ...command,
+            revision: ticket.result.revision,
+            numberedProof: numberedProofFixture(ticket.result),
+          })
+        ).result.item.revision,
+      ).toBe(1)
+      expect((await app.download(actor, command)).result.storageKey).toBe(ticket.result.storageKey)
+      expect((await app.list(actor, command)).result.items).toHaveLength(1)
+      await s.db
+        .update(refreshTokenFamilies)
+        .set({ revokedAt: new Date(), updatedAt: new Date() })
+        .where(eq(refreshTokenFamilies.id, study.sessionId))
+      expect(
+        await failure(
+          app.confirm(actor, {
+            ...command,
+            revision: ticket.result.revision,
+            numberedProof: numberedProofFixture(ticket.result),
+          }),
+        ),
+      ).toBeInstanceOf(AccessDeniedError)
     })
-    const accepted = await app.confirm(actor, {
-      ...command,
-      revision: ticket.result.revision,
-      numberedProof: numberedProofFixture(ticket.result),
-    })
-    expect(accepted.result.item).toMatchObject({ name: 'Modelo real', revision: 1 })
-    expect(accepted.readReceipt.request.selection.operation).toBe('confirm_accepted')
-    expect(
-      (
-        await app.numberedIntent(actor, {
-          tool: 'molda',
-          catalogAudience: 'kids',
-          itemId: command.itemId,
-          operationId: command.numberedIntent.operationId,
-        })
-      ).result.state,
-    ).toBe('committed')
-    expect(
-      (
-        await app.confirm(actor, {
-          ...command,
-          revision: ticket.result.revision,
-          numberedProof: numberedProofFixture(ticket.result),
-        })
-      ).result.item.revision,
-    ).toBe(1)
-    expect((await app.download(actor, command)).result.storageKey).toBe(ticket.result.storageKey)
-    expect((await app.list(actor, command)).result.items).toHaveLength(1)
-    await s.db
-      .update(refreshTokenFamilies)
-      .set({ revokedAt: new Date(), updatedAt: new Date() })
-      .where(eq(refreshTokenFamilies.id, study.sessionId))
-    expect(
-      await failure(
-        app.confirm(actor, {
-          ...command,
-          revision: ticket.result.revision,
-          numberedProof: numberedProofFixture(ticket.result),
-        }),
-      ),
-    ).toBeInstanceOf(AccessDeniedError)
   }, 60_000)
 })
