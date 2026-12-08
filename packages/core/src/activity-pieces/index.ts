@@ -1,0 +1,7 @@
+export { celulasNaPose, partesNaPose, planosConvexos, verticesNaPose } from './geometria'
+export type { Acao, EstadoMesa } from './mesa-estado'
+export { estadoInicial, mesa, PASSO_LIVRE, PASSO_SOLIDO } from './mesa-estado'
+export { montagemInicial } from './montagem'
+export { teclaParaAcao } from './plano'
+export * from './schemas'
+export * from './tipos'

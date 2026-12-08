@@ -1,5 +1,5 @@
 {
-  "id": "c88757e7-daf1-4356-88b9-c88d1606af3e",
+  "id": "3e1549fb-3298-4153-99f9-218b2f336abd",
   "prevId": "dc2bd89a-f18c-4a44-97b8-9f135e684f65",
   "version": "7",
   "dialect": "postgresql",
@@ -21174,2330 +21174,6 @@
       },
       "isRLSEnabled": false
     },
-    "members.learning_pensa_bindings": {
-      "name": "learning_pensa_bindings",
-      "schema": "members",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "subject_kind": {
-          "name": "subject_kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "subject_id": {
-          "name": "subject_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "creator_account_snapshot_id": {
-          "name": "creator_account_snapshot_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "auth_created_at": {
-          "name": "auth_created_at",
-          "type": "timestamp(6) with time zone",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "source": {
-          "name": "source",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "operation_id": {
-          "name": "operation_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "source_sha256": {
-          "name": "source_sha256",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "identity_facts_sha256": {
-          "name": "identity_facts_sha256",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "binding_sha256": {
-          "name": "binding_sha256",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp(6) with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {
-        "learning_pensa_binding_subject_fk": {
-          "name": "learning_pensa_binding_subject_fk",
-          "tableFrom": "learning_pensa_bindings",
-          "tableTo": "creation_subject_generations",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "subject_kind",
-            "subject_id",
-            "creator_account_snapshot_id",
-            "auth_created_at"
-          ],
-          "columnsTo": [
-            "subject_kind",
-            "subject_id",
-            "creator_account_snapshot_id",
-            "auth_created_at"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {
-        "learning_pensa_binding_provenance_uq": {
-          "name": "learning_pensa_binding_provenance_uq",
-          "nullsNotDistinct": false,
-          "columns": [
-            "id",
-            "subject_kind",
-            "subject_id",
-            "creator_account_snapshot_id",
-            "auth_created_at"
-          ]
-        }
-      },
-      "policies": {},
-      "checkConstraints": {
-        "learning_pensa_binding_source_ck": {
-          "name": "learning_pensa_binding_source_ck",
-          "value": "\"members\".\"learning_pensa_bindings\".\"source\" in ('native_acceptance','reviewed_history')"
-        },
-        "learning_pensa_binding_hash_ck": {
-          "name": "learning_pensa_binding_hash_ck",
-          "value": "\"members\".\"learning_pensa_bindings\".\"source_sha256\" ~ '^[a-f0-9]{64}$' and \"members\".\"learning_pensa_bindings\".\"identity_facts_sha256\" ~ '^[a-f0-9]{64}$' and \"members\".\"learning_pensa_bindings\".\"binding_sha256\" ~ '^[a-f0-9]{64}$'"
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "members.learning_pensa_checkpoints": {
-      "name": "learning_pensa_checkpoints",
-      "schema": "members",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "project_id": {
-          "name": "project_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "revision_id": {
-          "name": "revision_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "manifest_id": {
-          "name": "manifest_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "subject_kind": {
-          "name": "subject_kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "subject_id": {
-          "name": "subject_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "creator_account_snapshot_id": {
-          "name": "creator_account_snapshot_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "auth_created_at": {
-          "name": "auth_created_at",
-          "type": "timestamp(6) with time zone",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "snapshot": {
-          "name": "snapshot",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "snapshot_sha256": {
-          "name": "snapshot_sha256",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "status": {
-          "name": "status",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp(6) with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {
-        "learning_pensa_checkpoints_project_id_learning_pensa_projects_id_fk": {
-          "name": "learning_pensa_checkpoints_project_id_learning_pensa_projects_id_fk",
-          "tableFrom": "learning_pensa_checkpoints",
-          "tableTo": "learning_pensa_projects",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "project_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        },
-        "learning_pensa_checkpoint_subject_fk": {
-          "name": "learning_pensa_checkpoint_subject_fk",
-          "tableFrom": "learning_pensa_checkpoints",
-          "tableTo": "creation_subject_generations",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "subject_kind",
-            "subject_id",
-            "creator_account_snapshot_id",
-            "auth_created_at"
-          ],
-          "columnsTo": [
-            "subject_kind",
-            "subject_id",
-            "creator_account_snapshot_id",
-            "auth_created_at"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        },
-        "learning_pensa_checkpoint_revision_fk": {
-          "name": "learning_pensa_checkpoint_revision_fk",
-          "tableFrom": "learning_pensa_checkpoints",
-          "tableTo": "learning_pensa_revisions",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "project_id",
-            "revision_id"
-          ],
-          "columnsTo": [
-            "project_id",
-            "id"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        },
-        "learning_pensa_checkpoint_manifest_fk": {
-          "name": "learning_pensa_checkpoint_manifest_fk",
-          "tableFrom": "learning_pensa_checkpoints",
-          "tableTo": "learning_pensa_manifests",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "project_id",
-            "manifest_id"
-          ],
-          "columnsTo": [
-            "project_id",
-            "id"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
-    "members.learning_pensa_cleanup_jobs": {
-      "name": "learning_pensa_cleanup_jobs",
-      "schema": "members",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "project_id": {
-          "name": "project_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "effect_id": {
-          "name": "effect_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "manifest_id": {
-          "name": "manifest_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "subject_kind": {
-          "name": "subject_kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "subject_id": {
-          "name": "subject_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "creator_account_snapshot_id": {
-          "name": "creator_account_snapshot_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "auth_created_at": {
-          "name": "auth_created_at",
-          "type": "timestamp(6) with time zone",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "not_before": {
-          "name": "not_before",
-          "type": "timestamp(6) with time zone",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "attempts": {
-          "name": "attempts",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "lease_id": {
-          "name": "lease_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "lease_until": {
-          "name": "lease_until",
-          "type": "timestamp(6) with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "completed_at": {
-          "name": "completed_at",
-          "type": "timestamp(6) with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "error_code": {
-          "name": "error_code",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {
-        "learning_pensa_cleanup_subject_fk": {
-          "name": "learning_pensa_cleanup_subject_fk",
-          "tableFrom": "learning_pensa_cleanup_jobs",
-          "tableTo": "creation_subject_generations",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "subject_kind",
-            "subject_id",
-            "creator_account_snapshot_id",
-            "auth_created_at"
-          ],
-          "columnsTo": [
-            "subject_kind",
-            "subject_id",
-            "creator_account_snapshot_id",
-            "auth_created_at"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        },
-        "learning_pensa_cleanup_effect_fk": {
-          "name": "learning_pensa_cleanup_effect_fk",
-          "tableFrom": "learning_pensa_cleanup_jobs",
-          "tableTo": "learning_pensa_effects",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "project_id",
-            "effect_id"
-          ],
-          "columnsTo": [
-            "project_id",
-            "id"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        },
-        "learning_pensa_cleanup_manifest_fk": {
-          "name": "learning_pensa_cleanup_manifest_fk",
-          "tableFrom": "learning_pensa_cleanup_jobs",
-          "tableTo": "learning_pensa_manifests",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "project_id",
-            "manifest_id"
-          ],
-          "columnsTo": [
-            "project_id",
-            "id"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "learning_pensa_cleanup_lease_ck": {
-          "name": "learning_pensa_cleanup_lease_ck",
-          "value": "\"members\".\"learning_pensa_cleanup_jobs\".\"attempts\">=0 and ((\"members\".\"learning_pensa_cleanup_jobs\".\"lease_id\" is null)=(\"members\".\"learning_pensa_cleanup_jobs\".\"lease_until\" is null))"
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "members.learning_pensa_commands": {
-      "name": "learning_pensa_commands",
-      "schema": "members",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "project_id": {
-          "name": "project_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "subject_kind": {
-          "name": "subject_kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "subject_id": {
-          "name": "subject_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "creator_account_snapshot_id": {
-          "name": "creator_account_snapshot_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "auth_created_at": {
-          "name": "auth_created_at",
-          "type": "timestamp(6) with time zone",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "request_id": {
-          "name": "request_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "hash_version": {
-          "name": "hash_version",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "request_sha256": {
-          "name": "request_sha256",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "kind": {
-          "name": "kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "command": {
-          "name": "command",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "accepted_at": {
-          "name": "accepted_at",
-          "type": "timestamp(6) with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {
-        "learning_pensa_command_subject_fk": {
-          "name": "learning_pensa_command_subject_fk",
-          "tableFrom": "learning_pensa_commands",
-          "tableTo": "creation_subject_generations",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "subject_kind",
-            "subject_id",
-            "creator_account_snapshot_id",
-            "auth_created_at"
-          ],
-          "columnsTo": [
-            "subject_kind",
-            "subject_id",
-            "creator_account_snapshot_id",
-            "auth_created_at"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {
-        "learning_pensa_command_request_uq": {
-          "name": "learning_pensa_command_request_uq",
-          "nullsNotDistinct": false,
-          "columns": [
-            "request_id"
-          ]
-        },
-        "learning_pensa_command_hash_uq": {
-          "name": "learning_pensa_command_hash_uq",
-          "nullsNotDistinct": false,
-          "columns": [
-            "project_id",
-            "request_id",
-            "hash_version",
-            "request_sha256"
-          ]
-        }
-      },
-      "policies": {},
-      "checkConstraints": {
-        "learning_pensa_command_hash_ck": {
-          "name": "learning_pensa_command_hash_ck",
-          "value": "\"members\".\"learning_pensa_commands\".\"hash_version\" in ('legacy_actor_v1','subject_v1') and \"members\".\"learning_pensa_commands\".\"request_sha256\" ~ '^[a-f0-9]{64}$'"
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "members.learning_pensa_drafts": {
-      "name": "learning_pensa_drafts",
-      "schema": "members",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "project_id": {
-          "name": "project_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "base_revision_id": {
-          "name": "base_revision_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "revision": {
-          "name": "revision",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "status": {
-          "name": "status",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "data": {
-          "name": "data",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "updated_at": {
-          "name": "updated_at",
-          "type": "timestamp(6) with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {
-        "learning_pensa_active_draft_uq": {
-          "name": "learning_pensa_active_draft_uq",
-          "columns": [
-            {
-              "expression": "project_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": true,
-          "where": "\"members\".\"learning_pensa_drafts\".\"status\" in ('collecting','needs_choice','ready')",
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {
-        "learning_pensa_drafts_project_id_learning_pensa_projects_id_fk": {
-          "name": "learning_pensa_drafts_project_id_learning_pensa_projects_id_fk",
-          "tableFrom": "learning_pensa_drafts",
-          "tableTo": "learning_pensa_projects",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "project_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        },
-        "learning_pensa_draft_base_fk": {
-          "name": "learning_pensa_draft_base_fk",
-          "tableFrom": "learning_pensa_drafts",
-          "tableTo": "learning_pensa_revisions",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "project_id",
-            "base_revision_id"
-          ],
-          "columnsTo": [
-            "project_id",
-            "id"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {
-        "learning_pensa_draft_project_id_uq": {
-          "name": "learning_pensa_draft_project_id_uq",
-          "nullsNotDistinct": false,
-          "columns": [
-            "project_id",
-            "id"
-          ]
-        }
-      },
-      "policies": {},
-      "checkConstraints": {
-        "learning_pensa_draft_status_ck": {
-          "name": "learning_pensa_draft_status_ck",
-          "value": "\"members\".\"learning_pensa_drafts\".\"status\" in ('collecting','needs_choice','ready','accepted','discarded') and \"members\".\"learning_pensa_drafts\".\"revision\">=0"
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "members.learning_pensa_effects": {
-      "name": "learning_pensa_effects",
-      "schema": "members",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "project_id": {
-          "name": "project_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "subject_kind": {
-          "name": "subject_kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "subject_id": {
-          "name": "subject_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "creator_account_snapshot_id": {
-          "name": "creator_account_snapshot_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "auth_created_at": {
-          "name": "auth_created_at",
-          "type": "timestamp(6) with time zone",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "author_kind": {
-          "name": "author_kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "author_id": {
-          "name": "author_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "author_creator_account_snapshot_id": {
-          "name": "author_creator_account_snapshot_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "author_auth_created_at": {
-          "name": "author_auth_created_at",
-          "type": "timestamp(6) with time zone",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "command_request_id": {
-          "name": "command_request_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "command_hash_version": {
-          "name": "command_hash_version",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "command_sha256": {
-          "name": "command_sha256",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "kind": {
-          "name": "kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "record": {
-          "name": "record",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "record_sha256": {
-          "name": "record_sha256",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "status": {
-          "name": "status",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "lease_id": {
-          "name": "lease_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "lease_until": {
-          "name": "lease_until",
-          "type": "timestamp(6) with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "accepted_at": {
-          "name": "accepted_at",
-          "type": "timestamp(6) with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {
-        "learning_pensa_effect_recipient_fk": {
-          "name": "learning_pensa_effect_recipient_fk",
-          "tableFrom": "learning_pensa_effects",
-          "tableTo": "creation_subject_generations",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "subject_kind",
-            "subject_id",
-            "creator_account_snapshot_id",
-            "auth_created_at"
-          ],
-          "columnsTo": [
-            "subject_kind",
-            "subject_id",
-            "creator_account_snapshot_id",
-            "auth_created_at"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        },
-        "learning_pensa_effect_author_fk": {
-          "name": "learning_pensa_effect_author_fk",
-          "tableFrom": "learning_pensa_effects",
-          "tableTo": "creation_subject_generations",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "author_kind",
-            "author_id",
-            "author_creator_account_snapshot_id",
-            "author_auth_created_at"
-          ],
-          "columnsTo": [
-            "subject_kind",
-            "subject_id",
-            "creator_account_snapshot_id",
-            "auth_created_at"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        },
-        "learning_pensa_effect_command_fk": {
-          "name": "learning_pensa_effect_command_fk",
-          "tableFrom": "learning_pensa_effects",
-          "tableTo": "learning_pensa_commands",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "project_id",
-            "command_request_id",
-            "command_hash_version",
-            "command_sha256"
-          ],
-          "columnsTo": [
-            "project_id",
-            "request_id",
-            "hash_version",
-            "request_sha256"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {
-        "learning_pensa_effect_project_uq": {
-          "name": "learning_pensa_effect_project_uq",
-          "nullsNotDistinct": false,
-          "columns": [
-            "project_id",
-            "id"
-          ]
-        }
-      },
-      "policies": {},
-      "checkConstraints": {
-        "learning_pensa_effect_kind_ck": {
-          "name": "learning_pensa_effect_kind_ck",
-          "value": "\"members\".\"learning_pensa_effects\".\"kind\" in ('planning','help','voice','checkpoint_copy','restore_copy','reward','cleanup')"
-        },
-        "learning_pensa_effect_status_ck": {
-          "name": "learning_pensa_effect_status_ck",
-          "value": "\"members\".\"learning_pensa_effects\".\"status\" in ('accepted','running','completed','cancelled','needs_review') and ((\"members\".\"learning_pensa_effects\".\"lease_id\" is null)=(\"members\".\"learning_pensa_effects\".\"lease_until\" is null))"
-        },
-        "learning_pensa_effect_content_ck": {
-          "name": "learning_pensa_effect_content_ck",
-          "value": "(\"members\".\"learning_pensa_effects\".\"record\"->>'id'=\"members\".\"learning_pensa_effects\".\"id\"::text and \"members\".\"learning_pensa_effects\".\"record\"->>'projectId'=\"members\".\"learning_pensa_effects\".\"project_id\"::text and \"members\".\"learning_pensa_effects\".\"record\"->>'kind'=\"members\".\"learning_pensa_effects\".\"kind\" and \"members\".\"learning_pensa_effects\".\"record_sha256\" ~ '^[a-f0-9]{64}$') is true"
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "members.learning_pensa_manifest_objects": {
-      "name": "learning_pensa_manifest_objects",
-      "schema": "members",
-      "columns": {
-        "project_id": {
-          "name": "project_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "manifest_id": {
-          "name": "manifest_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "object_id": {
-          "name": "object_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "sha256": {
-          "name": "sha256",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "bytes": {
-          "name": "bytes",
-          "type": "bigint",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {
-        "learning_pensa_manifest_object_manifest_fk": {
-          "name": "learning_pensa_manifest_object_manifest_fk",
-          "tableFrom": "learning_pensa_manifest_objects",
-          "tableTo": "learning_pensa_manifests",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "project_id",
-            "manifest_id"
-          ],
-          "columnsTo": [
-            "project_id",
-            "id"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        },
-        "learning_pensa_manifest_object_hash_fk": {
-          "name": "learning_pensa_manifest_object_hash_fk",
-          "tableFrom": "learning_pensa_manifest_objects",
-          "tableTo": "learning_pensa_objects",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "object_id",
-            "project_id",
-            "sha256",
-            "bytes"
-          ],
-          "columnsTo": [
-            "id",
-            "project_id",
-            "sha256",
-            "bytes"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {
-        "learning_pensa_manifest_objects_manifest_id_object_id_pk": {
-          "name": "learning_pensa_manifest_objects_manifest_id_object_id_pk",
-          "columns": [
-            "manifest_id",
-            "object_id"
-          ]
-        }
-      },
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
-    "members.learning_pensa_manifests": {
-      "name": "learning_pensa_manifests",
-      "schema": "members",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "project_id": {
-          "name": "project_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "effect_id": {
-          "name": "effect_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "manifest": {
-          "name": "manifest",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "sha256": {
-          "name": "sha256",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp(6) with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {
-        "learning_pensa_manifest_effect_fk": {
-          "name": "learning_pensa_manifest_effect_fk",
-          "tableFrom": "learning_pensa_manifests",
-          "tableTo": "learning_pensa_effects",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "project_id",
-            "effect_id"
-          ],
-          "columnsTo": [
-            "project_id",
-            "id"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {
-        "learning_pensa_manifest_project_uq": {
-          "name": "learning_pensa_manifest_project_uq",
-          "nullsNotDistinct": false,
-          "columns": [
-            "project_id",
-            "id"
-          ]
-        }
-      },
-      "policies": {},
-      "checkConstraints": {
-        "learning_pensa_manifest_hash_ck": {
-          "name": "learning_pensa_manifest_hash_ck",
-          "value": "\"members\".\"learning_pensa_manifests\".\"sha256\" ~ '^[a-f0-9]{64}$'"
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "members.learning_pensa_messages": {
-      "name": "learning_pensa_messages",
-      "schema": "members",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "project_id": {
-          "name": "project_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "subject_kind": {
-          "name": "subject_kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "subject_id": {
-          "name": "subject_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "creator_account_snapshot_id": {
-          "name": "creator_account_snapshot_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "auth_created_at": {
-          "name": "auth_created_at",
-          "type": "timestamp(6) with time zone",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "data": {
-          "name": "data",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp(6) with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {
-        "learning_pensa_message_page_idx": {
-          "name": "learning_pensa_message_page_idx",
-          "columns": [
-            {
-              "expression": "project_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "created_at",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {
-        "learning_pensa_messages_project_id_learning_pensa_projects_id_fk": {
-          "name": "learning_pensa_messages_project_id_learning_pensa_projects_id_fk",
-          "tableFrom": "learning_pensa_messages",
-          "tableTo": "learning_pensa_projects",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "project_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        },
-        "learning_pensa_message_subject_fk": {
-          "name": "learning_pensa_message_subject_fk",
-          "tableFrom": "learning_pensa_messages",
-          "tableTo": "creation_subject_generations",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "subject_kind",
-            "subject_id",
-            "creator_account_snapshot_id",
-            "auth_created_at"
-          ],
-          "columnsTo": [
-            "subject_kind",
-            "subject_id",
-            "creator_account_snapshot_id",
-            "auth_created_at"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
-      "isRLSEnabled": false
-    },
-    "members.learning_pensa_narrations": {
-      "name": "learning_pensa_narrations",
-      "schema": "members",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "text",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "project_id": {
-          "name": "project_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "effect_id": {
-          "name": "effect_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "object_id": {
-          "name": "object_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "subject_kind": {
-          "name": "subject_kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "subject_id": {
-          "name": "subject_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "creator_account_snapshot_id": {
-          "name": "creator_account_snapshot_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "auth_created_at": {
-          "name": "auth_created_at",
-          "type": "timestamp(6) with time zone",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "chars": {
-          "name": "chars",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "status": {
-          "name": "status",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "lease_id": {
-          "name": "lease_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "lease_until": {
-          "name": "lease_until",
-          "type": "timestamp(6) with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {
-        "learning_pensa_narration_subject_fk": {
-          "name": "learning_pensa_narration_subject_fk",
-          "tableFrom": "learning_pensa_narrations",
-          "tableTo": "creation_subject_generations",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "subject_kind",
-            "subject_id",
-            "creator_account_snapshot_id",
-            "auth_created_at"
-          ],
-          "columnsTo": [
-            "subject_kind",
-            "subject_id",
-            "creator_account_snapshot_id",
-            "auth_created_at"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        },
-        "learning_pensa_narration_effect_fk": {
-          "name": "learning_pensa_narration_effect_fk",
-          "tableFrom": "learning_pensa_narrations",
-          "tableTo": "learning_pensa_effects",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "project_id",
-            "effect_id"
-          ],
-          "columnsTo": [
-            "project_id",
-            "id"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        },
-        "learning_pensa_narration_object_fk": {
-          "name": "learning_pensa_narration_object_fk",
-          "tableFrom": "learning_pensa_narrations",
-          "tableTo": "learning_pensa_objects",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "object_id",
-            "project_id"
-          ],
-          "columnsTo": [
-            "id",
-            "project_id"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "learning_pensa_narration_chars_ck": {
-          "name": "learning_pensa_narration_chars_ck",
-          "value": "\"members\".\"learning_pensa_narrations\".\"chars\" between 1 and 4000 and \"members\".\"learning_pensa_narrations\".\"id\" ~ '^[a-f0-9]{64}$'"
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "members.learning_pensa_objects": {
-      "name": "learning_pensa_objects",
-      "schema": "members",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "project_id": {
-          "name": "project_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "effect_id": {
-          "name": "effect_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "subject_kind": {
-          "name": "subject_kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "subject_id": {
-          "name": "subject_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "creator_account_snapshot_id": {
-          "name": "creator_account_snapshot_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "auth_created_at": {
-          "name": "auth_created_at",
-          "type": "timestamp(6) with time zone",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "storage_key": {
-          "name": "storage_key",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "sha256": {
-          "name": "sha256",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "bytes": {
-          "name": "bytes",
-          "type": "bigint",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "kind": {
-          "name": "kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "state": {
-          "name": "state",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {
-        "learning_pensa_object_subject_fk": {
-          "name": "learning_pensa_object_subject_fk",
-          "tableFrom": "learning_pensa_objects",
-          "tableTo": "creation_subject_generations",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "subject_kind",
-            "subject_id",
-            "creator_account_snapshot_id",
-            "auth_created_at"
-          ],
-          "columnsTo": [
-            "subject_kind",
-            "subject_id",
-            "creator_account_snapshot_id",
-            "auth_created_at"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        },
-        "learning_pensa_object_effect_fk": {
-          "name": "learning_pensa_object_effect_fk",
-          "tableFrom": "learning_pensa_objects",
-          "tableTo": "learning_pensa_effects",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "project_id",
-            "effect_id"
-          ],
-          "columnsTo": [
-            "project_id",
-            "id"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {
-        "learning_pensa_object_storage_uq": {
-          "name": "learning_pensa_object_storage_uq",
-          "nullsNotDistinct": false,
-          "columns": [
-            "storage_key"
-          ]
-        },
-        "learning_pensa_object_project_uq": {
-          "name": "learning_pensa_object_project_uq",
-          "nullsNotDistinct": false,
-          "columns": [
-            "id",
-            "project_id"
-          ]
-        },
-        "learning_pensa_object_hash_uq": {
-          "name": "learning_pensa_object_hash_uq",
-          "nullsNotDistinct": false,
-          "columns": [
-            "id",
-            "project_id",
-            "sha256",
-            "bytes"
-          ]
-        }
-      },
-      "policies": {},
-      "checkConstraints": {
-        "learning_pensa_object_data_ck": {
-          "name": "learning_pensa_object_data_ck",
-          "value": "\"members\".\"learning_pensa_objects\".\"sha256\" ~ '^[a-f0-9]{64}$' and \"members\".\"learning_pensa_objects\".\"bytes\">0 and \"members\".\"learning_pensa_objects\".\"bytes\"<=9007199254740991 and \"members\".\"learning_pensa_objects\".\"state\" in ('reserved','verified','published','orphan','retired') and \"members\".\"learning_pensa_objects\".\"kind\" in ('studio_root','asset_part','checkpoint_root','checkpoint_part','voice')"
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "members.learning_pensa_operations": {
-      "name": "learning_pensa_operations",
-      "schema": "members",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "project_id": {
-          "name": "project_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "effect_id": {
-          "name": "effect_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "subject_kind": {
-          "name": "subject_kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "subject_id": {
-          "name": "subject_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "creator_account_snapshot_id": {
-          "name": "creator_account_snapshot_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "auth_created_at": {
-          "name": "auth_created_at",
-          "type": "timestamp(6) with time zone",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "draft_id": {
-          "name": "draft_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "kind": {
-          "name": "kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "input_revision": {
-          "name": "input_revision",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "attempts": {
-          "name": "attempts",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "status": {
-          "name": "status",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "step": {
-          "name": "step",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "calls": {
-          "name": "calls",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "budget": {
-          "name": "budget",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "input": {
-          "name": "input",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "output": {
-          "name": "output",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "lease_id": {
-          "name": "lease_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "lease_until": {
-          "name": "lease_until",
-          "type": "timestamp(6) with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "error_code": {
-          "name": "error_code",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp(6) with time zone",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "updated_at": {
-          "name": "updated_at",
-          "type": "timestamp(6) with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {
-        "learning_pensa_operations_project_id_learning_pensa_projects_id_fk": {
-          "name": "learning_pensa_operations_project_id_learning_pensa_projects_id_fk",
-          "tableFrom": "learning_pensa_operations",
-          "tableTo": "learning_pensa_projects",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "project_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        },
-        "learning_pensa_operation_subject_fk": {
-          "name": "learning_pensa_operation_subject_fk",
-          "tableFrom": "learning_pensa_operations",
-          "tableTo": "creation_subject_generations",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "subject_kind",
-            "subject_id",
-            "creator_account_snapshot_id",
-            "auth_created_at"
-          ],
-          "columnsTo": [
-            "subject_kind",
-            "subject_id",
-            "creator_account_snapshot_id",
-            "auth_created_at"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        },
-        "learning_pensa_operation_effect_fk": {
-          "name": "learning_pensa_operation_effect_fk",
-          "tableFrom": "learning_pensa_operations",
-          "tableTo": "learning_pensa_effects",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "project_id",
-            "effect_id"
-          ],
-          "columnsTo": [
-            "project_id",
-            "id"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        },
-        "learning_pensa_operation_draft_fk": {
-          "name": "learning_pensa_operation_draft_fk",
-          "tableFrom": "learning_pensa_operations",
-          "tableTo": "learning_pensa_drafts",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "project_id",
-            "draft_id"
-          ],
-          "columnsTo": [
-            "project_id",
-            "id"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "learning_pensa_operation_state_ck": {
-          "name": "learning_pensa_operation_state_ck",
-          "value": "\"members\".\"learning_pensa_operations\".\"status\" in ('queued','running','waiting','succeeded','failed','cancelled') and \"members\".\"learning_pensa_operations\".\"kind\" in ('planning','help','checkpoint','restore') and \"members\".\"learning_pensa_operations\".\"calls\">=0 and \"members\".\"learning_pensa_operations\".\"attempts\">=0 and \"members\".\"learning_pensa_operations\".\"input_revision\">=0 and ((\"members\".\"learning_pensa_operations\".\"lease_id\" is null)=(\"members\".\"learning_pensa_operations\".\"lease_until\" is null))"
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "members.learning_pensa_participants": {
-      "name": "learning_pensa_participants",
-      "schema": "members",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "project_id": {
-          "name": "project_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "subject_kind": {
-          "name": "subject_kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "subject_id": {
-          "name": "subject_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "creator_account_snapshot_id": {
-          "name": "creator_account_snapshot_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "auth_created_at": {
-          "name": "auth_created_at",
-          "type": "timestamp(6) with time zone",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "binding_id": {
-          "name": "binding_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "state": {
-          "name": "state",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "code": {
-          "name": "code",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "art": {
-          "name": "art",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "acceptance_sha256": {
-          "name": "acceptance_sha256",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "joined_at": {
-          "name": "joined_at",
-          "type": "timestamp(6) with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {
-        "learning_pensa_programmer_uq": {
-          "name": "learning_pensa_programmer_uq",
-          "columns": [
-            {
-              "expression": "project_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": true,
-          "where": "\"members\".\"learning_pensa_participants\".\"code\" and \"members\".\"learning_pensa_participants\".\"state\"='active'",
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {
-        "learning_pensa_participants_project_id_learning_pensa_projects_id_fk": {
-          "name": "learning_pensa_participants_project_id_learning_pensa_projects_id_fk",
-          "tableFrom": "learning_pensa_participants",
-          "tableTo": "learning_pensa_projects",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "project_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        },
-        "learning_pensa_participant_binding_fk": {
-          "name": "learning_pensa_participant_binding_fk",
-          "tableFrom": "learning_pensa_participants",
-          "tableTo": "learning_pensa_bindings",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "binding_id",
-            "subject_kind",
-            "subject_id",
-            "creator_account_snapshot_id",
-            "auth_created_at"
-          ],
-          "columnsTo": [
-            "id",
-            "subject_kind",
-            "subject_id",
-            "creator_account_snapshot_id",
-            "auth_created_at"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {
-        "learning_pensa_participants_project_id_subject_kind_subject_id_pk": {
-          "name": "learning_pensa_participants_project_id_subject_kind_subject_id_pk",
-          "columns": [
-            "project_id",
-            "subject_kind",
-            "subject_id"
-          ]
-        }
-      },
-      "uniqueConstraints": {
-        "learning_pensa_participant_id_uq": {
-          "name": "learning_pensa_participant_id_uq",
-          "nullsNotDistinct": false,
-          "columns": [
-            "id"
-          ]
-        }
-      },
-      "policies": {},
-      "checkConstraints": {
-        "learning_pensa_participant_state_ck": {
-          "name": "learning_pensa_participant_state_ck",
-          "value": "\"members\".\"learning_pensa_participants\".\"state\" in ('active','left','removed')"
-        },
-        "learning_pensa_participant_hash_ck": {
-          "name": "learning_pensa_participant_hash_ck",
-          "value": "\"members\".\"learning_pensa_participants\".\"acceptance_sha256\" ~ '^[a-f0-9]{64}$'"
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "members.learning_pensa_progress": {
-      "name": "learning_pensa_progress",
-      "schema": "members",
-      "columns": {
-        "project_id": {
-          "name": "project_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "mission_id": {
-          "name": "mission_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "revision_id": {
-          "name": "revision_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "progress_revision": {
-          "name": "progress_revision",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "data": {
-          "name": "data",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "updated_at": {
-          "name": "updated_at",
-          "type": "timestamp(6) with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {
-        "learning_pensa_progress_project_id_learning_pensa_projects_id_fk": {
-          "name": "learning_pensa_progress_project_id_learning_pensa_projects_id_fk",
-          "tableFrom": "learning_pensa_progress",
-          "tableTo": "learning_pensa_projects",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "project_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        },
-        "learning_pensa_progress_revision_fk": {
-          "name": "learning_pensa_progress_revision_fk",
-          "tableFrom": "learning_pensa_progress",
-          "tableTo": "learning_pensa_revisions",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "project_id",
-            "revision_id"
-          ],
-          "columnsTo": [
-            "project_id",
-            "id"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {
-        "learning_pensa_progress_project_id_mission_id_pk": {
-          "name": "learning_pensa_progress_project_id_mission_id_pk",
-          "columns": [
-            "project_id",
-            "mission_id"
-          ]
-        }
-      },
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "learning_pensa_progress_content_ck": {
-          "name": "learning_pensa_progress_content_ck",
-          "value": "(\"members\".\"learning_pensa_progress\".\"progress_revision\">=0 and \"members\".\"learning_pensa_progress\".\"data\"->>'missionId'=\"members\".\"learning_pensa_progress\".\"mission_id\"::text) is true"
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "members.learning_pensa_projects": {
-      "name": "learning_pensa_projects",
-      "schema": "members",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "subject_kind": {
-          "name": "subject_kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "subject_id": {
-          "name": "subject_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "creator_account_snapshot_id": {
-          "name": "creator_account_snapshot_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "auth_created_at": {
-          "name": "auth_created_at",
-          "type": "timestamp(6) with time zone",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "binding_id": {
-          "name": "binding_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "name": {
-          "name": "name",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "status": {
-          "name": "status",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "paused": {
-          "name": "paused",
-          "type": "boolean",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "metadata_revision": {
-          "name": "metadata_revision",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "team_revision": {
-          "name": "team_revision",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "execution_revision": {
-          "name": "execution_revision",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "active_revision_id": {
-          "name": "active_revision_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "share_code": {
-          "name": "share_code",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "game_creation": {
-          "name": "game_creation",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "restored_save_revision": {
-          "name": "restored_save_revision",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "timestamp(6) with time zone",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "updated_at": {
-          "name": "updated_at",
-          "type": "timestamp(6) with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {
-        "learning_pensa_share_code_uq": {
-          "name": "learning_pensa_share_code_uq",
-          "columns": [
-            {
-              "expression": "share_code",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": true,
-          "where": "\"members\".\"learning_pensa_projects\".\"share_code\" is not null",
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        },
-        "learning_pensa_project_owner_idx": {
-          "name": "learning_pensa_project_owner_idx",
-          "columns": [
-            {
-              "expression": "subject_kind",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "subject_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            },
-            {
-              "expression": "status",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": false,
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {
-        "learning_pensa_project_binding_fk": {
-          "name": "learning_pensa_project_binding_fk",
-          "tableFrom": "learning_pensa_projects",
-          "tableTo": "learning_pensa_bindings",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "binding_id",
-            "subject_kind",
-            "subject_id",
-            "creator_account_snapshot_id",
-            "auth_created_at"
-          ],
-          "columnsTo": [
-            "id",
-            "subject_kind",
-            "subject_id",
-            "creator_account_snapshot_id",
-            "auth_created_at"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        },
-        "learning_pensa_active_revision_fk": {
-          "name": "learning_pensa_active_revision_fk",
-          "tableFrom": "learning_pensa_projects",
-          "tableTo": "learning_pensa_revisions",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "id",
-            "active_revision_id"
-          ],
-          "columnsTo": [
-            "project_id",
-            "id"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "learning_pensa_project_status_ck": {
-          "name": "learning_pensa_project_status_ck",
-          "value": "\"members\".\"learning_pensa_projects\".\"status\" in ('active','archived')"
-        },
-        "learning_pensa_project_revisions_ck": {
-          "name": "learning_pensa_project_revisions_ck",
-          "value": "\"members\".\"learning_pensa_projects\".\"metadata_revision\">=0 and \"members\".\"learning_pensa_projects\".\"team_revision\">=0 and \"members\".\"learning_pensa_projects\".\"execution_revision\">=0"
-        }
-      },
-      "isRLSEnabled": false
-    },
-    "members.learning_pensa_revisions": {
-      "name": "learning_pensa_revisions",
-      "schema": "members",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "project_id": {
-          "name": "project_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "subject_kind": {
-          "name": "subject_kind",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "subject_id": {
-          "name": "subject_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "creator_account_snapshot_id": {
-          "name": "creator_account_snapshot_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "auth_created_at": {
-          "name": "auth_created_at",
-          "type": "timestamp(6) with time zone",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "number": {
-          "name": "number",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "previous_revision_id": {
-          "name": "previous_revision_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "snapshot": {
-          "name": "snapshot",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "snapshot_sha256": {
-          "name": "snapshot_sha256",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "legacy_record": {
-          "name": "legacy_record",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "accepted_at": {
-          "name": "accepted_at",
-          "type": "timestamp(6) with time zone",
-          "primaryKey": false,
-          "notNull": true
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {
-        "learning_pensa_revisions_project_id_learning_pensa_projects_id_fk": {
-          "name": "learning_pensa_revisions_project_id_learning_pensa_projects_id_fk",
-          "tableFrom": "learning_pensa_revisions",
-          "tableTo": "learning_pensa_projects",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "project_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        },
-        "learning_pensa_revision_subject_fk": {
-          "name": "learning_pensa_revision_subject_fk",
-          "tableFrom": "learning_pensa_revisions",
-          "tableTo": "creation_subject_generations",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "subject_kind",
-            "subject_id",
-            "creator_account_snapshot_id",
-            "auth_created_at"
-          ],
-          "columnsTo": [
-            "subject_kind",
-            "subject_id",
-            "creator_account_snapshot_id",
-            "auth_created_at"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        },
-        "learning_pensa_previous_revision_fk": {
-          "name": "learning_pensa_previous_revision_fk",
-          "tableFrom": "learning_pensa_revisions",
-          "tableTo": "learning_pensa_revisions",
-          "schemaTo": "members",
-          "columnsFrom": [
-            "project_id",
-            "previous_revision_id"
-          ],
-          "columnsTo": [
-            "project_id",
-            "id"
-          ],
-          "onDelete": "restrict",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {
-        "learning_pensa_revision_project_id_uq": {
-          "name": "learning_pensa_revision_project_id_uq",
-          "nullsNotDistinct": false,
-          "columns": [
-            "project_id",
-            "id"
-          ]
-        },
-        "learning_pensa_revision_number_uq": {
-          "name": "learning_pensa_revision_number_uq",
-          "nullsNotDistinct": false,
-          "columns": [
-            "project_id",
-            "number"
-          ]
-        }
-      },
-      "policies": {},
-      "checkConstraints": {
-        "learning_pensa_revision_content_ck": {
-          "name": "learning_pensa_revision_content_ck",
-          "value": "(\"members\".\"learning_pensa_revisions\".\"number\">0 and \"members\".\"learning_pensa_revisions\".\"snapshot_sha256\" ~ '^[a-f0-9]{64}$' and \"members\".\"learning_pensa_revisions\".\"snapshot\"->>'id'=\"members\".\"learning_pensa_revisions\".\"id\"::text and \"members\".\"learning_pensa_revisions\".\"snapshot\"->>'projectId'=\"members\".\"learning_pensa_revisions\".\"project_id\"::text) is true"
-        }
-      },
-      "isRLSEnabled": false
-    },
     "members.learning_pinta_causal_objects": {
       "name": "learning_pinta_causal_objects",
       "schema": "members",
@@ -23861,13 +21537,6 @@
           "type": "varchar(32)",
           "primaryKey": false,
           "notNull": false
-        },
-        "creator_tool_preferences": {
-          "name": "creator_tool_preferences",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "'{\"version\":1,\"tools\":{}}'::jsonb"
         },
         "updated_at": {
           "name": "updated_at",
@@ -29831,11 +27500,11 @@
         },
         "participation_evidence_result_check": {
           "name": "participation_evidence_result_check",
-          "value": "(\"members\".\"participation_evidence\".\"kind\" = 'project_check' and \"members\".\"participation_evidence\".\"result\" in ('passed', 'not_yet', 'technical_unavailable') and \"members\".\"participation_evidence\".\"source\" = 'system' and \"members\".\"participation_evidence\".\"criterion_id\" is not null and \"members\".\"participation_evidence\".\"project_sha256\" is not null) or (\"members\".\"participation_evidence\".\"kind\" = 'participation' and \"members\".\"participation_evidence\".\"result\" = 'declared' and \"members\".\"participation_evidence\".\"source\" = 'learner') or (\"members\".\"participation_evidence\".\"kind\" = 'confirmation' and \"members\".\"participation_evidence\".\"result\" in ('confirmed', 'not_yet') and \"members\".\"participation_evidence\".\"source\" in ('guardian', 'teacher', 'professional') and \"members\".\"participation_evidence\".\"criterion_id\" is not null) or (\"members\".\"participation_evidence\".\"kind\" = 'interactive_response' and \"members\".\"participation_evidence\".\"criterion_id\" is null and \"members\".\"participation_evidence\".\"project_revision\" is null and \"members\".\"participation_evidence\".\"project_sha256\" is null and \"members\".\"participation_evidence\".\"statement\" is null and ((\"members\".\"participation_evidence\".\"result\" = 'saved' and \"members\".\"participation_evidence\".\"source\" = 'learner' and \"members\".\"participation_evidence\".\"evaluator_release\" is null) or (\"members\".\"participation_evidence\".\"result\" in ('passed', 'not_yet') and \"members\".\"participation_evidence\".\"source\" = 'system' and \"members\".\"participation_evidence\".\"evaluator_release\" is not null)))"
+          "value": "(\"members\".\"participation_evidence\".\"kind\" = 'project_check' and \"members\".\"participation_evidence\".\"result\" in ('passed', 'not_yet', 'technical_unavailable') and \"members\".\"participation_evidence\".\"source\" = 'system' and \"members\".\"participation_evidence\".\"criterion_id\" is not null and \"members\".\"participation_evidence\".\"project_sha256\" is not null) or (\"members\".\"participation_evidence\".\"kind\" = 'participation' and \"members\".\"participation_evidence\".\"result\" = 'declared' and \"members\".\"participation_evidence\".\"source\" = 'learner') or (\"members\".\"participation_evidence\".\"kind\" = 'confirmation' and \"members\".\"participation_evidence\".\"result\" in ('confirmed', 'not_yet') and \"members\".\"participation_evidence\".\"source\" in ('guardian', 'teacher', 'professional') and \"members\".\"participation_evidence\".\"criterion_id\" is not null) or (\"members\".\"participation_evidence\".\"kind\" = 'interactive_response' and \"members\".\"participation_evidence\".\"criterion_id\" is null and \"members\".\"participation_evidence\".\"project_revision\" is null and \"members\".\"participation_evidence\".\"project_sha256\" is null and \"members\".\"participation_evidence\".\"statement\" is null and ((\"members\".\"participation_evidence\".\"result\" = 'saved' and \"members\".\"participation_evidence\".\"source\" = 'learner' and \"members\".\"participation_evidence\".\"evaluator_release\" is null) or (\"members\".\"participation_evidence\".\"result\" in ('passed', 'not_yet', 'recorded') and \"members\".\"participation_evidence\".\"source\" = 'system' and \"members\".\"participation_evidence\".\"evaluator_release\" is not null)))"
         },
         "participation_evidence_interaction_check": {
           "name": "participation_evidence_interaction_check",
-          "value": "(\"members\".\"participation_evidence\".\"kind\" = 'interactive_response' and \"members\".\"participation_evidence\".\"interaction_payload\" is not null and jsonb_typeof(\"members\".\"participation_evidence\".\"interaction_payload\") = 'object' and \"members\".\"participation_evidence\".\"interaction_payload\" @> '{\"version\":1}'::jsonb and coalesce(jsonb_typeof(\"members\".\"participation_evidence\".\"interaction_payload\"->'state') = 'object', false) and octet_length(\"members\".\"participation_evidence\".\"interaction_payload\"::text) <= 16384) or (\"members\".\"participation_evidence\".\"kind\" <> 'interactive_response' and \"members\".\"participation_evidence\".\"interaction_payload\" is null)"
+          "value": "(\"members\".\"participation_evidence\".\"kind\" = 'interactive_response' and \"members\".\"participation_evidence\".\"interaction_payload\" is not null and jsonb_typeof(\"members\".\"participation_evidence\".\"interaction_payload\") = 'object' and \"members\".\"participation_evidence\".\"interaction_payload\" @> '{\"version\":1}'::jsonb and coalesce(jsonb_typeof(\"members\".\"participation_evidence\".\"interaction_payload\"->'state') = 'object', false) and octet_length(\"members\".\"participation_evidence\".\"interaction_payload\"::text) <= 131072) or (\"members\".\"participation_evidence\".\"kind\" <> 'interactive_response' and \"members\".\"participation_evidence\".\"interaction_payload\" is null)"
         },
         "participation_evidence_statement_check": {
           "name": "participation_evidence_statement_check",
@@ -38191,6 +35860,2330 @@
         "zappy_messages_language_ck": {
           "name": "zappy_messages_language_ck",
           "value": "\"members\".\"zappy_messages\".\"programming_language\" in ('javascript', 'python')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "members.learning_pensa_bindings": {
+      "name": "learning_pensa_bindings",
+      "schema": "members",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "subject_kind": {
+          "name": "subject_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "subject_id": {
+          "name": "subject_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "creator_account_snapshot_id": {
+          "name": "creator_account_snapshot_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "auth_created_at": {
+          "name": "auth_created_at",
+          "type": "timestamp(6) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source": {
+          "name": "source",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "operation_id": {
+          "name": "operation_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source_sha256": {
+          "name": "source_sha256",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "identity_facts_sha256": {
+          "name": "identity_facts_sha256",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "binding_sha256": {
+          "name": "binding_sha256",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp(6) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "learning_pensa_binding_subject_fk": {
+          "name": "learning_pensa_binding_subject_fk",
+          "tableFrom": "learning_pensa_bindings",
+          "tableTo": "creation_subject_generations",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "subject_kind",
+            "subject_id",
+            "creator_account_snapshot_id",
+            "auth_created_at"
+          ],
+          "columnsTo": [
+            "subject_kind",
+            "subject_id",
+            "creator_account_snapshot_id",
+            "auth_created_at"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "learning_pensa_binding_provenance_uq": {
+          "name": "learning_pensa_binding_provenance_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "id",
+            "subject_kind",
+            "subject_id",
+            "creator_account_snapshot_id",
+            "auth_created_at"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "learning_pensa_binding_source_ck": {
+          "name": "learning_pensa_binding_source_ck",
+          "value": "\"members\".\"learning_pensa_bindings\".\"source\" in ('native_acceptance','reviewed_history')"
+        },
+        "learning_pensa_binding_hash_ck": {
+          "name": "learning_pensa_binding_hash_ck",
+          "value": "\"members\".\"learning_pensa_bindings\".\"source_sha256\" ~ '^[a-f0-9]{64}$' and \"members\".\"learning_pensa_bindings\".\"identity_facts_sha256\" ~ '^[a-f0-9]{64}$' and \"members\".\"learning_pensa_bindings\".\"binding_sha256\" ~ '^[a-f0-9]{64}$'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "members.learning_pensa_checkpoints": {
+      "name": "learning_pensa_checkpoints",
+      "schema": "members",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "project_id": {
+          "name": "project_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "revision_id": {
+          "name": "revision_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "manifest_id": {
+          "name": "manifest_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "subject_kind": {
+          "name": "subject_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "subject_id": {
+          "name": "subject_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "creator_account_snapshot_id": {
+          "name": "creator_account_snapshot_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "auth_created_at": {
+          "name": "auth_created_at",
+          "type": "timestamp(6) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "snapshot": {
+          "name": "snapshot",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "snapshot_sha256": {
+          "name": "snapshot_sha256",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp(6) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "learning_pensa_checkpoints_project_id_learning_pensa_projects_id_fk": {
+          "name": "learning_pensa_checkpoints_project_id_learning_pensa_projects_id_fk",
+          "tableFrom": "learning_pensa_checkpoints",
+          "tableTo": "learning_pensa_projects",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "project_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "learning_pensa_checkpoint_subject_fk": {
+          "name": "learning_pensa_checkpoint_subject_fk",
+          "tableFrom": "learning_pensa_checkpoints",
+          "tableTo": "creation_subject_generations",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "subject_kind",
+            "subject_id",
+            "creator_account_snapshot_id",
+            "auth_created_at"
+          ],
+          "columnsTo": [
+            "subject_kind",
+            "subject_id",
+            "creator_account_snapshot_id",
+            "auth_created_at"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "learning_pensa_checkpoint_revision_fk": {
+          "name": "learning_pensa_checkpoint_revision_fk",
+          "tableFrom": "learning_pensa_checkpoints",
+          "tableTo": "learning_pensa_revisions",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "project_id",
+            "revision_id"
+          ],
+          "columnsTo": [
+            "project_id",
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "learning_pensa_checkpoint_manifest_fk": {
+          "name": "learning_pensa_checkpoint_manifest_fk",
+          "tableFrom": "learning_pensa_checkpoints",
+          "tableTo": "learning_pensa_manifests",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "project_id",
+            "manifest_id"
+          ],
+          "columnsTo": [
+            "project_id",
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "members.learning_pensa_cleanup_jobs": {
+      "name": "learning_pensa_cleanup_jobs",
+      "schema": "members",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "project_id": {
+          "name": "project_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "effect_id": {
+          "name": "effect_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "manifest_id": {
+          "name": "manifest_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "subject_kind": {
+          "name": "subject_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "subject_id": {
+          "name": "subject_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "creator_account_snapshot_id": {
+          "name": "creator_account_snapshot_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "auth_created_at": {
+          "name": "auth_created_at",
+          "type": "timestamp(6) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "not_before": {
+          "name": "not_before",
+          "type": "timestamp(6) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "attempts": {
+          "name": "attempts",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "lease_id": {
+          "name": "lease_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "lease_until": {
+          "name": "lease_until",
+          "type": "timestamp(6) with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "completed_at": {
+          "name": "completed_at",
+          "type": "timestamp(6) with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "error_code": {
+          "name": "error_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "learning_pensa_cleanup_subject_fk": {
+          "name": "learning_pensa_cleanup_subject_fk",
+          "tableFrom": "learning_pensa_cleanup_jobs",
+          "tableTo": "creation_subject_generations",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "subject_kind",
+            "subject_id",
+            "creator_account_snapshot_id",
+            "auth_created_at"
+          ],
+          "columnsTo": [
+            "subject_kind",
+            "subject_id",
+            "creator_account_snapshot_id",
+            "auth_created_at"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "learning_pensa_cleanup_effect_fk": {
+          "name": "learning_pensa_cleanup_effect_fk",
+          "tableFrom": "learning_pensa_cleanup_jobs",
+          "tableTo": "learning_pensa_effects",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "project_id",
+            "effect_id"
+          ],
+          "columnsTo": [
+            "project_id",
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "learning_pensa_cleanup_manifest_fk": {
+          "name": "learning_pensa_cleanup_manifest_fk",
+          "tableFrom": "learning_pensa_cleanup_jobs",
+          "tableTo": "learning_pensa_manifests",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "project_id",
+            "manifest_id"
+          ],
+          "columnsTo": [
+            "project_id",
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "learning_pensa_cleanup_lease_ck": {
+          "name": "learning_pensa_cleanup_lease_ck",
+          "value": "\"members\".\"learning_pensa_cleanup_jobs\".\"attempts\">=0 and ((\"members\".\"learning_pensa_cleanup_jobs\".\"lease_id\" is null)=(\"members\".\"learning_pensa_cleanup_jobs\".\"lease_until\" is null))"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "members.learning_pensa_commands": {
+      "name": "learning_pensa_commands",
+      "schema": "members",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "project_id": {
+          "name": "project_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "subject_kind": {
+          "name": "subject_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "subject_id": {
+          "name": "subject_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "creator_account_snapshot_id": {
+          "name": "creator_account_snapshot_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "auth_created_at": {
+          "name": "auth_created_at",
+          "type": "timestamp(6) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "request_id": {
+          "name": "request_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "hash_version": {
+          "name": "hash_version",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "request_sha256": {
+          "name": "request_sha256",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "command": {
+          "name": "command",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "accepted_at": {
+          "name": "accepted_at",
+          "type": "timestamp(6) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "learning_pensa_command_subject_fk": {
+          "name": "learning_pensa_command_subject_fk",
+          "tableFrom": "learning_pensa_commands",
+          "tableTo": "creation_subject_generations",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "subject_kind",
+            "subject_id",
+            "creator_account_snapshot_id",
+            "auth_created_at"
+          ],
+          "columnsTo": [
+            "subject_kind",
+            "subject_id",
+            "creator_account_snapshot_id",
+            "auth_created_at"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "learning_pensa_command_request_uq": {
+          "name": "learning_pensa_command_request_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "request_id"
+          ]
+        },
+        "learning_pensa_command_hash_uq": {
+          "name": "learning_pensa_command_hash_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "project_id",
+            "request_id",
+            "hash_version",
+            "request_sha256"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "learning_pensa_command_hash_ck": {
+          "name": "learning_pensa_command_hash_ck",
+          "value": "\"members\".\"learning_pensa_commands\".\"hash_version\" in ('legacy_actor_v1','subject_v1') and \"members\".\"learning_pensa_commands\".\"request_sha256\" ~ '^[a-f0-9]{64}$'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "members.learning_pensa_drafts": {
+      "name": "learning_pensa_drafts",
+      "schema": "members",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "project_id": {
+          "name": "project_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "base_revision_id": {
+          "name": "base_revision_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "revision": {
+          "name": "revision",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "data": {
+          "name": "data",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp(6) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "learning_pensa_active_draft_uq": {
+          "name": "learning_pensa_active_draft_uq",
+          "columns": [
+            {
+              "expression": "project_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "where": "\"members\".\"learning_pensa_drafts\".\"status\" in ('collecting','needs_choice','ready')",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "learning_pensa_drafts_project_id_learning_pensa_projects_id_fk": {
+          "name": "learning_pensa_drafts_project_id_learning_pensa_projects_id_fk",
+          "tableFrom": "learning_pensa_drafts",
+          "tableTo": "learning_pensa_projects",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "project_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "learning_pensa_draft_base_fk": {
+          "name": "learning_pensa_draft_base_fk",
+          "tableFrom": "learning_pensa_drafts",
+          "tableTo": "learning_pensa_revisions",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "project_id",
+            "base_revision_id"
+          ],
+          "columnsTo": [
+            "project_id",
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "learning_pensa_draft_project_id_uq": {
+          "name": "learning_pensa_draft_project_id_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "project_id",
+            "id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "learning_pensa_draft_status_ck": {
+          "name": "learning_pensa_draft_status_ck",
+          "value": "\"members\".\"learning_pensa_drafts\".\"status\" in ('collecting','needs_choice','ready','accepted','discarded') and \"members\".\"learning_pensa_drafts\".\"revision\">=0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "members.learning_pensa_effects": {
+      "name": "learning_pensa_effects",
+      "schema": "members",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "project_id": {
+          "name": "project_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "subject_kind": {
+          "name": "subject_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "subject_id": {
+          "name": "subject_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "creator_account_snapshot_id": {
+          "name": "creator_account_snapshot_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "auth_created_at": {
+          "name": "auth_created_at",
+          "type": "timestamp(6) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "author_kind": {
+          "name": "author_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "author_id": {
+          "name": "author_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "author_creator_account_snapshot_id": {
+          "name": "author_creator_account_snapshot_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "author_auth_created_at": {
+          "name": "author_auth_created_at",
+          "type": "timestamp(6) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "command_request_id": {
+          "name": "command_request_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "command_hash_version": {
+          "name": "command_hash_version",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "command_sha256": {
+          "name": "command_sha256",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "record": {
+          "name": "record",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "record_sha256": {
+          "name": "record_sha256",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "lease_id": {
+          "name": "lease_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "lease_until": {
+          "name": "lease_until",
+          "type": "timestamp(6) with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "accepted_at": {
+          "name": "accepted_at",
+          "type": "timestamp(6) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "learning_pensa_effect_recipient_fk": {
+          "name": "learning_pensa_effect_recipient_fk",
+          "tableFrom": "learning_pensa_effects",
+          "tableTo": "creation_subject_generations",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "subject_kind",
+            "subject_id",
+            "creator_account_snapshot_id",
+            "auth_created_at"
+          ],
+          "columnsTo": [
+            "subject_kind",
+            "subject_id",
+            "creator_account_snapshot_id",
+            "auth_created_at"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "learning_pensa_effect_author_fk": {
+          "name": "learning_pensa_effect_author_fk",
+          "tableFrom": "learning_pensa_effects",
+          "tableTo": "creation_subject_generations",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "author_kind",
+            "author_id",
+            "author_creator_account_snapshot_id",
+            "author_auth_created_at"
+          ],
+          "columnsTo": [
+            "subject_kind",
+            "subject_id",
+            "creator_account_snapshot_id",
+            "auth_created_at"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "learning_pensa_effect_command_fk": {
+          "name": "learning_pensa_effect_command_fk",
+          "tableFrom": "learning_pensa_effects",
+          "tableTo": "learning_pensa_commands",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "project_id",
+            "command_request_id",
+            "command_hash_version",
+            "command_sha256"
+          ],
+          "columnsTo": [
+            "project_id",
+            "request_id",
+            "hash_version",
+            "request_sha256"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "learning_pensa_effect_project_uq": {
+          "name": "learning_pensa_effect_project_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "project_id",
+            "id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "learning_pensa_effect_kind_ck": {
+          "name": "learning_pensa_effect_kind_ck",
+          "value": "\"members\".\"learning_pensa_effects\".\"kind\" in ('planning','help','voice','checkpoint_copy','restore_copy','reward','cleanup')"
+        },
+        "learning_pensa_effect_status_ck": {
+          "name": "learning_pensa_effect_status_ck",
+          "value": "\"members\".\"learning_pensa_effects\".\"status\" in ('accepted','running','completed','cancelled','needs_review') and ((\"members\".\"learning_pensa_effects\".\"lease_id\" is null)=(\"members\".\"learning_pensa_effects\".\"lease_until\" is null))"
+        },
+        "learning_pensa_effect_content_ck": {
+          "name": "learning_pensa_effect_content_ck",
+          "value": "(\"members\".\"learning_pensa_effects\".\"record\"->>'id'=\"members\".\"learning_pensa_effects\".\"id\"::text and \"members\".\"learning_pensa_effects\".\"record\"->>'projectId'=\"members\".\"learning_pensa_effects\".\"project_id\"::text and \"members\".\"learning_pensa_effects\".\"record\"->>'kind'=\"members\".\"learning_pensa_effects\".\"kind\" and \"members\".\"learning_pensa_effects\".\"record_sha256\" ~ '^[a-f0-9]{64}$') is true"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "members.learning_pensa_manifest_objects": {
+      "name": "learning_pensa_manifest_objects",
+      "schema": "members",
+      "columns": {
+        "project_id": {
+          "name": "project_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "manifest_id": {
+          "name": "manifest_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "object_id": {
+          "name": "object_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sha256": {
+          "name": "sha256",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "bytes": {
+          "name": "bytes",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "learning_pensa_manifest_object_manifest_fk": {
+          "name": "learning_pensa_manifest_object_manifest_fk",
+          "tableFrom": "learning_pensa_manifest_objects",
+          "tableTo": "learning_pensa_manifests",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "project_id",
+            "manifest_id"
+          ],
+          "columnsTo": [
+            "project_id",
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "learning_pensa_manifest_object_hash_fk": {
+          "name": "learning_pensa_manifest_object_hash_fk",
+          "tableFrom": "learning_pensa_manifest_objects",
+          "tableTo": "learning_pensa_objects",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "object_id",
+            "project_id",
+            "sha256",
+            "bytes"
+          ],
+          "columnsTo": [
+            "id",
+            "project_id",
+            "sha256",
+            "bytes"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "learning_pensa_manifest_objects_manifest_id_object_id_pk": {
+          "name": "learning_pensa_manifest_objects_manifest_id_object_id_pk",
+          "columns": [
+            "manifest_id",
+            "object_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "members.learning_pensa_manifests": {
+      "name": "learning_pensa_manifests",
+      "schema": "members",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "project_id": {
+          "name": "project_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "effect_id": {
+          "name": "effect_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "manifest": {
+          "name": "manifest",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sha256": {
+          "name": "sha256",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp(6) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "learning_pensa_manifest_effect_fk": {
+          "name": "learning_pensa_manifest_effect_fk",
+          "tableFrom": "learning_pensa_manifests",
+          "tableTo": "learning_pensa_effects",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "project_id",
+            "effect_id"
+          ],
+          "columnsTo": [
+            "project_id",
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "learning_pensa_manifest_project_uq": {
+          "name": "learning_pensa_manifest_project_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "project_id",
+            "id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "learning_pensa_manifest_hash_ck": {
+          "name": "learning_pensa_manifest_hash_ck",
+          "value": "\"members\".\"learning_pensa_manifests\".\"sha256\" ~ '^[a-f0-9]{64}$'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "members.learning_pensa_messages": {
+      "name": "learning_pensa_messages",
+      "schema": "members",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "project_id": {
+          "name": "project_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "subject_kind": {
+          "name": "subject_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "subject_id": {
+          "name": "subject_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "creator_account_snapshot_id": {
+          "name": "creator_account_snapshot_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "auth_created_at": {
+          "name": "auth_created_at",
+          "type": "timestamp(6) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "data": {
+          "name": "data",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp(6) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "learning_pensa_message_page_idx": {
+          "name": "learning_pensa_message_page_idx",
+          "columns": [
+            {
+              "expression": "project_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "created_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "learning_pensa_messages_project_id_learning_pensa_projects_id_fk": {
+          "name": "learning_pensa_messages_project_id_learning_pensa_projects_id_fk",
+          "tableFrom": "learning_pensa_messages",
+          "tableTo": "learning_pensa_projects",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "project_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "learning_pensa_message_subject_fk": {
+          "name": "learning_pensa_message_subject_fk",
+          "tableFrom": "learning_pensa_messages",
+          "tableTo": "creation_subject_generations",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "subject_kind",
+            "subject_id",
+            "creator_account_snapshot_id",
+            "auth_created_at"
+          ],
+          "columnsTo": [
+            "subject_kind",
+            "subject_id",
+            "creator_account_snapshot_id",
+            "auth_created_at"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "members.learning_pensa_narrations": {
+      "name": "learning_pensa_narrations",
+      "schema": "members",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "project_id": {
+          "name": "project_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "effect_id": {
+          "name": "effect_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "object_id": {
+          "name": "object_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "subject_kind": {
+          "name": "subject_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "subject_id": {
+          "name": "subject_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "creator_account_snapshot_id": {
+          "name": "creator_account_snapshot_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "auth_created_at": {
+          "name": "auth_created_at",
+          "type": "timestamp(6) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "chars": {
+          "name": "chars",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "lease_id": {
+          "name": "lease_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "lease_until": {
+          "name": "lease_until",
+          "type": "timestamp(6) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "learning_pensa_narration_subject_fk": {
+          "name": "learning_pensa_narration_subject_fk",
+          "tableFrom": "learning_pensa_narrations",
+          "tableTo": "creation_subject_generations",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "subject_kind",
+            "subject_id",
+            "creator_account_snapshot_id",
+            "auth_created_at"
+          ],
+          "columnsTo": [
+            "subject_kind",
+            "subject_id",
+            "creator_account_snapshot_id",
+            "auth_created_at"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "learning_pensa_narration_effect_fk": {
+          "name": "learning_pensa_narration_effect_fk",
+          "tableFrom": "learning_pensa_narrations",
+          "tableTo": "learning_pensa_effects",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "project_id",
+            "effect_id"
+          ],
+          "columnsTo": [
+            "project_id",
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "learning_pensa_narration_object_fk": {
+          "name": "learning_pensa_narration_object_fk",
+          "tableFrom": "learning_pensa_narrations",
+          "tableTo": "learning_pensa_objects",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "object_id",
+            "project_id"
+          ],
+          "columnsTo": [
+            "id",
+            "project_id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "learning_pensa_narration_chars_ck": {
+          "name": "learning_pensa_narration_chars_ck",
+          "value": "\"members\".\"learning_pensa_narrations\".\"chars\" between 1 and 4000 and \"members\".\"learning_pensa_narrations\".\"id\" ~ '^[a-f0-9]{64}$'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "members.learning_pensa_objects": {
+      "name": "learning_pensa_objects",
+      "schema": "members",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "project_id": {
+          "name": "project_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "effect_id": {
+          "name": "effect_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "subject_kind": {
+          "name": "subject_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "subject_id": {
+          "name": "subject_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "creator_account_snapshot_id": {
+          "name": "creator_account_snapshot_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "auth_created_at": {
+          "name": "auth_created_at",
+          "type": "timestamp(6) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "storage_key": {
+          "name": "storage_key",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "sha256": {
+          "name": "sha256",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "bytes": {
+          "name": "bytes",
+          "type": "bigint",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "state": {
+          "name": "state",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "learning_pensa_object_subject_fk": {
+          "name": "learning_pensa_object_subject_fk",
+          "tableFrom": "learning_pensa_objects",
+          "tableTo": "creation_subject_generations",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "subject_kind",
+            "subject_id",
+            "creator_account_snapshot_id",
+            "auth_created_at"
+          ],
+          "columnsTo": [
+            "subject_kind",
+            "subject_id",
+            "creator_account_snapshot_id",
+            "auth_created_at"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "learning_pensa_object_effect_fk": {
+          "name": "learning_pensa_object_effect_fk",
+          "tableFrom": "learning_pensa_objects",
+          "tableTo": "learning_pensa_effects",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "project_id",
+            "effect_id"
+          ],
+          "columnsTo": [
+            "project_id",
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "learning_pensa_object_storage_uq": {
+          "name": "learning_pensa_object_storage_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "storage_key"
+          ]
+        },
+        "learning_pensa_object_project_uq": {
+          "name": "learning_pensa_object_project_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "id",
+            "project_id"
+          ]
+        },
+        "learning_pensa_object_hash_uq": {
+          "name": "learning_pensa_object_hash_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "id",
+            "project_id",
+            "sha256",
+            "bytes"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "learning_pensa_object_data_ck": {
+          "name": "learning_pensa_object_data_ck",
+          "value": "\"members\".\"learning_pensa_objects\".\"sha256\" ~ '^[a-f0-9]{64}$' and \"members\".\"learning_pensa_objects\".\"bytes\">0 and \"members\".\"learning_pensa_objects\".\"bytes\"<=9007199254740991 and \"members\".\"learning_pensa_objects\".\"state\" in ('reserved','verified','published','orphan','retired') and \"members\".\"learning_pensa_objects\".\"kind\" in ('studio_root','asset_part','checkpoint_root','checkpoint_part','voice')"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "members.learning_pensa_operations": {
+      "name": "learning_pensa_operations",
+      "schema": "members",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "project_id": {
+          "name": "project_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "effect_id": {
+          "name": "effect_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "subject_kind": {
+          "name": "subject_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "subject_id": {
+          "name": "subject_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "creator_account_snapshot_id": {
+          "name": "creator_account_snapshot_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "auth_created_at": {
+          "name": "auth_created_at",
+          "type": "timestamp(6) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "draft_id": {
+          "name": "draft_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "kind": {
+          "name": "kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "input_revision": {
+          "name": "input_revision",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "attempts": {
+          "name": "attempts",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "step": {
+          "name": "step",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "calls": {
+          "name": "calls",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "budget": {
+          "name": "budget",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "input": {
+          "name": "input",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "output": {
+          "name": "output",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "lease_id": {
+          "name": "lease_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "lease_until": {
+          "name": "lease_until",
+          "type": "timestamp(6) with time zone",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "error_code": {
+          "name": "error_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp(6) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp(6) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "learning_pensa_operations_project_id_learning_pensa_projects_id_fk": {
+          "name": "learning_pensa_operations_project_id_learning_pensa_projects_id_fk",
+          "tableFrom": "learning_pensa_operations",
+          "tableTo": "learning_pensa_projects",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "project_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "learning_pensa_operation_subject_fk": {
+          "name": "learning_pensa_operation_subject_fk",
+          "tableFrom": "learning_pensa_operations",
+          "tableTo": "creation_subject_generations",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "subject_kind",
+            "subject_id",
+            "creator_account_snapshot_id",
+            "auth_created_at"
+          ],
+          "columnsTo": [
+            "subject_kind",
+            "subject_id",
+            "creator_account_snapshot_id",
+            "auth_created_at"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "learning_pensa_operation_effect_fk": {
+          "name": "learning_pensa_operation_effect_fk",
+          "tableFrom": "learning_pensa_operations",
+          "tableTo": "learning_pensa_effects",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "project_id",
+            "effect_id"
+          ],
+          "columnsTo": [
+            "project_id",
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "learning_pensa_operation_draft_fk": {
+          "name": "learning_pensa_operation_draft_fk",
+          "tableFrom": "learning_pensa_operations",
+          "tableTo": "learning_pensa_drafts",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "project_id",
+            "draft_id"
+          ],
+          "columnsTo": [
+            "project_id",
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "learning_pensa_operation_state_ck": {
+          "name": "learning_pensa_operation_state_ck",
+          "value": "\"members\".\"learning_pensa_operations\".\"status\" in ('queued','running','waiting','succeeded','failed','cancelled') and \"members\".\"learning_pensa_operations\".\"kind\" in ('planning','help','checkpoint','restore') and \"members\".\"learning_pensa_operations\".\"calls\">=0 and \"members\".\"learning_pensa_operations\".\"attempts\">=0 and \"members\".\"learning_pensa_operations\".\"input_revision\">=0 and ((\"members\".\"learning_pensa_operations\".\"lease_id\" is null)=(\"members\".\"learning_pensa_operations\".\"lease_until\" is null))"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "members.learning_pensa_participants": {
+      "name": "learning_pensa_participants",
+      "schema": "members",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "project_id": {
+          "name": "project_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "subject_kind": {
+          "name": "subject_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "subject_id": {
+          "name": "subject_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "creator_account_snapshot_id": {
+          "name": "creator_account_snapshot_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "auth_created_at": {
+          "name": "auth_created_at",
+          "type": "timestamp(6) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "binding_id": {
+          "name": "binding_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "state": {
+          "name": "state",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "code": {
+          "name": "code",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "art": {
+          "name": "art",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "acceptance_sha256": {
+          "name": "acceptance_sha256",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "joined_at": {
+          "name": "joined_at",
+          "type": "timestamp(6) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "learning_pensa_programmer_uq": {
+          "name": "learning_pensa_programmer_uq",
+          "columns": [
+            {
+              "expression": "project_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "where": "\"members\".\"learning_pensa_participants\".\"code\" and \"members\".\"learning_pensa_participants\".\"state\"='active'",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "learning_pensa_participants_project_id_learning_pensa_projects_id_fk": {
+          "name": "learning_pensa_participants_project_id_learning_pensa_projects_id_fk",
+          "tableFrom": "learning_pensa_participants",
+          "tableTo": "learning_pensa_projects",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "project_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "learning_pensa_participant_binding_fk": {
+          "name": "learning_pensa_participant_binding_fk",
+          "tableFrom": "learning_pensa_participants",
+          "tableTo": "learning_pensa_bindings",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "binding_id",
+            "subject_kind",
+            "subject_id",
+            "creator_account_snapshot_id",
+            "auth_created_at"
+          ],
+          "columnsTo": [
+            "id",
+            "subject_kind",
+            "subject_id",
+            "creator_account_snapshot_id",
+            "auth_created_at"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "learning_pensa_participants_project_id_subject_kind_subject_id_pk": {
+          "name": "learning_pensa_participants_project_id_subject_kind_subject_id_pk",
+          "columns": [
+            "project_id",
+            "subject_kind",
+            "subject_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {
+        "learning_pensa_participant_id_uq": {
+          "name": "learning_pensa_participant_id_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "learning_pensa_participant_state_ck": {
+          "name": "learning_pensa_participant_state_ck",
+          "value": "\"members\".\"learning_pensa_participants\".\"state\" in ('active','left','removed')"
+        },
+        "learning_pensa_participant_hash_ck": {
+          "name": "learning_pensa_participant_hash_ck",
+          "value": "\"members\".\"learning_pensa_participants\".\"acceptance_sha256\" ~ '^[a-f0-9]{64}$'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "members.learning_pensa_progress": {
+      "name": "learning_pensa_progress",
+      "schema": "members",
+      "columns": {
+        "project_id": {
+          "name": "project_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "mission_id": {
+          "name": "mission_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "revision_id": {
+          "name": "revision_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "progress_revision": {
+          "name": "progress_revision",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "data": {
+          "name": "data",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp(6) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "learning_pensa_progress_project_id_learning_pensa_projects_id_fk": {
+          "name": "learning_pensa_progress_project_id_learning_pensa_projects_id_fk",
+          "tableFrom": "learning_pensa_progress",
+          "tableTo": "learning_pensa_projects",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "project_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "learning_pensa_progress_revision_fk": {
+          "name": "learning_pensa_progress_revision_fk",
+          "tableFrom": "learning_pensa_progress",
+          "tableTo": "learning_pensa_revisions",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "project_id",
+            "revision_id"
+          ],
+          "columnsTo": [
+            "project_id",
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "learning_pensa_progress_project_id_mission_id_pk": {
+          "name": "learning_pensa_progress_project_id_mission_id_pk",
+          "columns": [
+            "project_id",
+            "mission_id"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "learning_pensa_progress_content_ck": {
+          "name": "learning_pensa_progress_content_ck",
+          "value": "(\"members\".\"learning_pensa_progress\".\"progress_revision\">=0 and \"members\".\"learning_pensa_progress\".\"data\"->>'missionId'=\"members\".\"learning_pensa_progress\".\"mission_id\"::text) is true"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "members.learning_pensa_projects": {
+      "name": "learning_pensa_projects",
+      "schema": "members",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "subject_kind": {
+          "name": "subject_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "subject_id": {
+          "name": "subject_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "creator_account_snapshot_id": {
+          "name": "creator_account_snapshot_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "auth_created_at": {
+          "name": "auth_created_at",
+          "type": "timestamp(6) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "binding_id": {
+          "name": "binding_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "name": {
+          "name": "name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "paused": {
+          "name": "paused",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "metadata_revision": {
+          "name": "metadata_revision",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "team_revision": {
+          "name": "team_revision",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "execution_revision": {
+          "name": "execution_revision",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "active_revision_id": {
+          "name": "active_revision_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "share_code": {
+          "name": "share_code",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "game_creation": {
+          "name": "game_creation",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "restored_save_revision": {
+          "name": "restored_save_revision",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp(6) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp(6) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "learning_pensa_share_code_uq": {
+          "name": "learning_pensa_share_code_uq",
+          "columns": [
+            {
+              "expression": "share_code",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "where": "\"members\".\"learning_pensa_projects\".\"share_code\" is not null",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "learning_pensa_project_owner_idx": {
+          "name": "learning_pensa_project_owner_idx",
+          "columns": [
+            {
+              "expression": "subject_kind",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "subject_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "status",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "learning_pensa_project_binding_fk": {
+          "name": "learning_pensa_project_binding_fk",
+          "tableFrom": "learning_pensa_projects",
+          "tableTo": "learning_pensa_bindings",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "binding_id",
+            "subject_kind",
+            "subject_id",
+            "creator_account_snapshot_id",
+            "auth_created_at"
+          ],
+          "columnsTo": [
+            "id",
+            "subject_kind",
+            "subject_id",
+            "creator_account_snapshot_id",
+            "auth_created_at"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "learning_pensa_active_revision_fk": {
+          "name": "learning_pensa_active_revision_fk",
+          "tableFrom": "learning_pensa_projects",
+          "tableTo": "learning_pensa_revisions",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "id",
+            "active_revision_id"
+          ],
+          "columnsTo": [
+            "project_id",
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "learning_pensa_project_status_ck": {
+          "name": "learning_pensa_project_status_ck",
+          "value": "\"members\".\"learning_pensa_projects\".\"status\" in ('active','archived')"
+        },
+        "learning_pensa_project_revisions_ck": {
+          "name": "learning_pensa_project_revisions_ck",
+          "value": "\"members\".\"learning_pensa_projects\".\"metadata_revision\">=0 and \"members\".\"learning_pensa_projects\".\"team_revision\">=0 and \"members\".\"learning_pensa_projects\".\"execution_revision\">=0"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "members.learning_pensa_revisions": {
+      "name": "learning_pensa_revisions",
+      "schema": "members",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "project_id": {
+          "name": "project_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "subject_kind": {
+          "name": "subject_kind",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "subject_id": {
+          "name": "subject_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "creator_account_snapshot_id": {
+          "name": "creator_account_snapshot_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "auth_created_at": {
+          "name": "auth_created_at",
+          "type": "timestamp(6) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "number": {
+          "name": "number",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "previous_revision_id": {
+          "name": "previous_revision_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "snapshot": {
+          "name": "snapshot",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "snapshot_sha256": {
+          "name": "snapshot_sha256",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "legacy_record": {
+          "name": "legacy_record",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "accepted_at": {
+          "name": "accepted_at",
+          "type": "timestamp(6) with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "learning_pensa_revisions_project_id_learning_pensa_projects_id_fk": {
+          "name": "learning_pensa_revisions_project_id_learning_pensa_projects_id_fk",
+          "tableFrom": "learning_pensa_revisions",
+          "tableTo": "learning_pensa_projects",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "project_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "learning_pensa_revision_subject_fk": {
+          "name": "learning_pensa_revision_subject_fk",
+          "tableFrom": "learning_pensa_revisions",
+          "tableTo": "creation_subject_generations",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "subject_kind",
+            "subject_id",
+            "creator_account_snapshot_id",
+            "auth_created_at"
+          ],
+          "columnsTo": [
+            "subject_kind",
+            "subject_id",
+            "creator_account_snapshot_id",
+            "auth_created_at"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "learning_pensa_previous_revision_fk": {
+          "name": "learning_pensa_previous_revision_fk",
+          "tableFrom": "learning_pensa_revisions",
+          "tableTo": "learning_pensa_revisions",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "project_id",
+            "previous_revision_id"
+          ],
+          "columnsTo": [
+            "project_id",
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {
+        "learning_pensa_revision_project_id_uq": {
+          "name": "learning_pensa_revision_project_id_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "project_id",
+            "id"
+          ]
+        },
+        "learning_pensa_revision_number_uq": {
+          "name": "learning_pensa_revision_number_uq",
+          "nullsNotDistinct": false,
+          "columns": [
+            "project_id",
+            "number"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "learning_pensa_revision_content_ck": {
+          "name": "learning_pensa_revision_content_ck",
+          "value": "(\"members\".\"learning_pensa_revisions\".\"number\">0 and \"members\".\"learning_pensa_revisions\".\"snapshot_sha256\" ~ '^[a-f0-9]{64}$' and \"members\".\"learning_pensa_revisions\".\"snapshot\"->>'id'=\"members\".\"learning_pensa_revisions\".\"id\"::text and \"members\".\"learning_pensa_revisions\".\"snapshot\"->>'projectId'=\"members\".\"learning_pensa_revisions\".\"project_id\"::text) is true"
         }
       },
       "isRLSEnabled": false

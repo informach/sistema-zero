@@ -1,0 +1,5 @@
+// Adaptado de informach/informach-apps, Missão Saber, e26917c48774e10cd3587b060056de831790f597.
+import { advancedFunctionsTool } from './advanced-functions'
+import { combineTools } from './combine-tools'
+import { functionsTool } from './functions'
+export const functionsFamilyTool = combineTools(functionsTool, advancedFunctionsTool)

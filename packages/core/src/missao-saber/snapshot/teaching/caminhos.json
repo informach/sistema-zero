@@ -1,0 +1,1407 @@
+[
+  {
+    "id": "caminhos-1",
+    "version": 1,
+    "title": "Quantos caminhos?",
+    "skillId": "caminhos",
+    "objective": "Contar caminhos diferentes entre dois lugares quando há poucas escolhas.",
+    "introduction": "Quando há mais de um jeito de ir de um lugar a outro, cada escolha em cada trecho conta. Se do ponto A ao B há 2 caminhos e do B ao C há 3, de A a C passando por B há 2 × 3 = 6 caminhos.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": [],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "caminhos-1-1",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:contar-caminhos",
+        "prompt": "De casa até a praça há 2 ruas. Da praça até a escola há 3 ruas. Quantos caminhos diferentes há de casa até a escola passando pela praça?",
+        "explanation": "Para cada uma das 2 ruas até a praça há 3 opções depois: 2 × 3 = 6.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando há mais de um jeito de ir de um lugar a outro, cada escolha em cada trecho conta.",
+          "Veja como se resolve. Para cada uma das 2 ruas até a praça há 3 opções depois: 2 × 3 = 6."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 5,
+            "feedback": "Somou 2 com 3; cada rua de ida combina com cada rua de continuação."
+          }
+        ]
+      },
+      {
+        "id": "caminhos-1-2",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:contar-caminhos",
+        "prompt": "Um parque tem 2 portões de entrada e 3 de saída, todos diferentes. De quantas maneiras dá para entrar por um e sair por outro?",
+        "explanation": "2 entradas × 3 saídas = 6.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando há mais de um jeito de ir de um lugar a outro, cada escolha em cada trecho conta.",
+          "Veja como se resolve. 2 entradas × 3 saídas = 6."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["6", "5", "3"],
+        "answer": "6",
+        "misconceptions": {
+          "3": "3 é só o número de portões de saída. 2 entradas × 3 saídas = 6.",
+          "5": "5 soma 2 com 3; cada entrada combina com cada saída. 2 entradas × 3 saídas = 6."
+        }
+      },
+      {
+        "id": "caminhos-1-3",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:contar-caminhos",
+        "prompt": "Numa malha, para ir de um canto ao canto oposto de um quadrado de 2 por 2 casas andando só para a direita e para cima, quantos caminhos diferentes existem?",
+        "explanation": "São 4 passos, 2 para a direita e 2 para cima, em qualquer ordem: DDCC, DCDC, DCCD, CDDC, CDCD, CCDD.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando há mais de um jeito de ir de um lugar a outro, cada escolha em cada trecho conta.",
+          "Veja como se resolve. São 4 passos, 2 para a direita e 2 para cima, em qualquer ordem: DDCC, DCDC, DCCD, CDDC, CDCD, CCDD."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 4,
+            "feedback": "4 é o número de passos; contando as ordens diferentes dá 6."
+          }
+        ]
+      },
+      {
+        "id": "caminhos-1-4",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:contar-caminhos",
+        "prompt": "Para ir de A a B há 3 estradas; de B a C há só 1. Quantos caminhos de A a C passando por B?",
+        "explanation": "3 × 1 = 3.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando há mais de um jeito de ir de um lugar a outro, cada escolha em cada trecho conta.",
+          "Veja como se resolve. 3 × 1 = 3."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["4", "3", "1"],
+        "answer": "3",
+        "misconceptions": {
+          "1": "1 é só o trecho final; antes há 3 escolhas. 3 × 1 = 3.",
+          "4": "4 soma; a única estrada de B a C não multiplica as opções. 3 × 1 = 3."
+        }
+      },
+      {
+        "id": "caminhos-1-5",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:contar-caminhos",
+        "prompt": "Um caracol quer ir de uma folha até uma flor. Pode passar pela pedra (2 caminhos até ela e 2 dela até a flor) ou pelo galho (1 caminho até ele e 3 dele até a flor). Quantos caminhos ao todo?",
+        "explanation": "Pela pedra: 2 × 2 = 4; pelo galho: 1 × 3 = 3; ao todo 4 + 3 = 7.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando há mais de um jeito de ir de um lugar a outro, cada escolha em cada trecho conta.",
+          "Veja como se resolve. Pela pedra: 2 × 2 = 4; pelo galho: 1 × 3 = 3; ao todo 4 + 3 = 7."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 7,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 8,
+            "feedback": "8 soma os quatro números; primeiro multiplique cada caminho (2 × 2 = 4 e 1 × 3 = 3) e só depois some: 7."
+          }
+        ]
+      },
+      {
+        "id": "caminhos-1-6",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:contar-caminhos",
+        "prompt": "Numa malha de 1 por 3 casas (uma linha de 3), quantos caminhos há do canto esquerdo de baixo ao canto direito de cima, andando só para a direita e para cima?",
+        "explanation": "São 3 passos para a direita e 1 para cima; o passo para cima pode ser o 1º, 2º, 3º ou 4º: 4 caminhos.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando há mais de um jeito de ir de um lugar a outro, cada escolha em cada trecho conta.",
+          "Veja como se resolve. São 3 passos para a direita e 1 para cima; o passo para cima pode ser o 1º, 2º, 3º ou 4º: 4 caminhos."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["4", "6", "3"],
+        "answer": "4",
+        "misconceptions": {
+          "3": "3 é o número de passos para a direita; há 4 posições para o passo para cima. São 3 passos para a direita e 1 para cima; o passo para cima pode ser o 1º, 2º, 3º ou 4º: 4 caminhos.",
+          "6": "6 é para a malha 2 por 2. São 3 passos para a direita e 1 para cima; o passo para cima pode ser o 1º, 2º, 3º ou 4º: 4 caminhos."
+        }
+      },
+      {
+        "id": "caminhos-1-7",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:contar-caminhos",
+        "prompt": "Numa casa de brinquedo, a sala tem 2 portas para o corredor e o corredor tem 3 portas para o jardim. De quantas maneiras dá para ir da sala ao jardim?",
+        "explanation": "2 × 3 = 6.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando há mais de um jeito de ir de um lugar a outro, cada escolha em cada trecho conta.",
+          "Veja como se resolve. 2 × 3 = 6."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 5,
+            "feedback": "Somou; os trechos vêm um depois do outro e se multiplicam."
+          }
+        ]
+      },
+      {
+        "id": "caminhos-1-8",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:contar-caminhos",
+        "prompt": "Quando dois trechos se seguem (primeiro um, depois o outro), os caminhos se multiplicam. Quando são dois jeitos diferentes de fazer a viagem inteira, eles se:",
+        "explanation": "Ou vai por um jeito, ou por outro: soma. Um trecho depois do outro: multiplica.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Quando há mais de um jeito de ir de um lugar a outro, cada escolha em cada trecho conta.",
+          "Veja como se resolve. Ou vai por um jeito, ou por outro: soma. Um trecho depois do outro: multiplica."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["Somam", "Multiplicam também", "Dividem"],
+        "answer": "Somam",
+        "misconceptions": {
+          "Multiplicam também": "Multiplicar é para trechos em sequência. Ou vai por um jeito, ou por outro: soma. Um trecho depois do outro: multiplica.",
+          "Dividem": "Dividir não aparece na contagem de caminhos. Ou vai por um jeito, ou por outro: soma. Um trecho depois do outro: multiplica."
+        }
+      }
+    ]
+  },
+  {
+    "id": "caminhos-2",
+    "version": 2,
+    "title": "O caminho mais curto",
+    "skillId": "caminhos",
+    "objective": "Comparar caminhos e escolher o mais curto somando os trechos.",
+    "introduction": "Para achar o caminho mais curto, some os trechos de cada caminho possível e compare. Um caminho com mais curvas pode ser mais curto se os trechos forem pequenos.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["caminhos-1"],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "caminhos-2-1",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:mais-curto",
+        "prompt": "De casa à padaria há dois caminhos: pela rua A são 300 metros e depois 200; pela rua B são 150 metros, 150 e 250. Quantos metros tem o caminho mais curto?",
+        "explanation": "A: 300 + 200 = 500. B: 150 + 150 + 250 = 550. O mais curto tem 500.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para achar o caminho mais curto, some os trechos de cada caminho possível e compare.",
+          "Veja como se resolve. A: 300 + 200 = 500. B: 150 + 150 + 250 = 550. O mais curto tem 500."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 500,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 550,
+            "feedback": "550 é o caminho B, o mais comprido."
+          }
+        ]
+      },
+      {
+        "id": "caminhos-2-2",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:mais-curto",
+        "prompt": "Numa malha, para ir da casa A1 até a casa C3 andando só para a direita e para cima, todos os caminhos têm:",
+        "explanation": "Qualquer caminho usa 2 passos para a direita e 2 para cima: 4 passos.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para achar o caminho mais curto, some os trechos de cada caminho possível e compare.",
+          "Veja como se resolve. Qualquer caminho usa 2 passos para a direita e 2 para cima: 4 passos."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["O mesmo comprimento: 4 passos", "Sempre 6 passos", "Comprimentos diferentes"],
+        "answer": "O mesmo comprimento: 4 passos",
+        "misconceptions": {
+          "Comprimentos diferentes": "Sem voltar, a quantidade de passos não muda. Qualquer caminho usa 2 passos para a direita e 2 para cima: 4 passos.",
+          "Sempre 6 passos": "6 passos seria para uma malha maior. Qualquer caminho usa 2 passos para a direita e 2 para cima: 4 passos."
+        }
+      },
+      {
+        "id": "caminhos-2-3",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:mais-curto",
+        "prompt": "Um entregador precisa ir da loja à casa 1 (400 metros) e depois à casa 2, que fica a 300 metros da casa 1 e a 600 metros da loja. Quantos metros ele anda indo à casa 1 primeiro?",
+        "explanation": "400 + 300 = 700.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para achar o caminho mais curto, some os trechos de cada caminho possível e compare.",
+          "Veja como se resolve. 400 + 300 = 700."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 700,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 1000,
+            "feedback": "1.000 soma 400 com 600, mas da casa 1 até a casa 2 são só 300."
+          }
+        ]
+      },
+      {
+        "id": "caminhos-2-4",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:mais-curto",
+        "prompt": "Entre um caminho reto de 500 metros e um caminho com duas curvas, formado por 3 trechos de 200 metros cada um, qual é mais curto?",
+        "explanation": "3 × 200 = 600 > 500.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para achar o caminho mais curto, some os trechos de cada caminho possível e compare.",
+          "Veja como se resolve. 3 × 200 = 600 > 500."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "O das curvas, porque cada trecho é menor",
+          "Empatam",
+          "O reto, com 500 metros, contra 600 do outro"
+        ],
+        "answer": "O reto, com 500 metros, contra 600 do outro",
+        "misconceptions": {
+          "O das curvas, porque cada trecho é menor": "Trechos menores, mas em maior quantidade: 600 no total. 3 × 200 = 600 > 500.",
+          "Empatam": "500 e 600 são diferentes. 3 × 200 = 600 > 500."
+        }
+      },
+      {
+        "id": "caminhos-2-5",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:mais-curto",
+        "prompt": "Numa cidade de ruas quadriculadas, o hospital fica 3 quarteirões ao norte e 4 a leste da escola. Qual é o menor número de quarteirões para ir da escola ao hospital pelas ruas?",
+        "explanation": "3 + 4 = 7, em qualquer ordem, sem voltar.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para achar o caminho mais curto, some os trechos de cada caminho possível e compare.",
+          "Veja como se resolve. 3 + 4 = 7, em qualquer ordem, sem voltar."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 7,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 12,
+            "feedback": "12 multiplica; andar 3 para o norte e 4 para o leste soma 7."
+          }
+        ]
+      },
+      {
+        "id": "caminhos-2-6",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:mais-curto",
+        "prompt": "Ir de A a C passando por B custa 4 + 5 = 9 passos. Outra estrada liga A a C sem passar por B, faz uma curva e tem 10 passos. Qual é o caminho mais curto?",
+        "explanation": "9 < 10: o caminho por B tem menos passos. Uma estrada sem parada intermediária pode fazer curvas; isso não significa que seja um segmento de reta.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para achar o caminho mais curto, some os trechos de cada caminho possível e compare.",
+          "Veja como se resolve. 9 < 10: o caminho por B tem menos passos. Uma estrada sem parada intermediária pode fazer curvas; isso não significa que seja um segmento de reta."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "A estrada sem passar por B, com 10 passos",
+          "Empatam",
+          "Passando por B, com 9 passos"
+        ],
+        "answer": "Passando por B, com 9 passos",
+        "misconceptions": {
+          "A estrada sem passar por B, com 10 passos": "A estrada sem passar por B tem 10 passos, mais que os 9 do caminho por B. 9 < 10: o caminho por B tem menos passos. Uma estrada sem parada intermediária pode fazer curvas; isso não significa que seja um segmento de reta.",
+          "Empatam": "9 e 10 são diferentes. 9 < 10: o caminho por B tem menos passos. Uma estrada sem parada intermediária pode fazer curvas; isso não significa que seja um segmento de reta."
+        }
+      },
+      {
+        "id": "caminhos-2-7",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:mais-curto",
+        "prompt": "Uma abelha visita 3 flores em linha: a 1ª a 2 metros da colmeia, a 2ª a 5 metros e a 3ª a 9 metros, todas na mesma direção. Quantos metros ela voa da colmeia até a 3ª flor passando pelas outras?",
+        "explanation": "Como estão em linha e na mesma direção, o total é a distância até a última: 9 metros.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para achar o caminho mais curto, some os trechos de cada caminho possível e compare.",
+          "Veja como se resolve. Como estão em linha e na mesma direção, o total é a distância até a última: 9 metros."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 9,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 16,
+            "feedback": "16 soma as três distâncias desde a colmeia, mas ela não volta à colmeia entre as flores."
+          }
+        ]
+      },
+      {
+        "id": "caminhos-2-8",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:mais-curto",
+        "prompt": "Para escolher o caminho mais curto entre vários, o método mais seguro é:",
+        "explanation": "Só o total de cada caminho decide.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Para achar o caminho mais curto, some os trechos de cada caminho possível e compare.",
+          "Veja como se resolve. Só o total de cada caminho decide."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Escolher o que tem menos curvas",
+          "Escolher o que parece menor no desenho",
+          "Somar os trechos de cada caminho e comparar os totais"
+        ],
+        "answer": "Somar os trechos de cada caminho e comparar os totais",
+        "misconceptions": {
+          "Escolher o que tem menos curvas": "Menos curvas não garante menos metros. Só o total de cada caminho decide.",
+          "Escolher o que parece menor no desenho": "O desenho pode enganar; a soma não. Só o total de cada caminho decide."
+        }
+      }
+    ]
+  },
+  {
+    "id": "caminhos-3",
+    "version": 2,
+    "title": "Caminhos com regras",
+    "skillId": "caminhos",
+    "objective": "Contar ou escolher caminhos que obedecem a uma regra: não repetir lugar, não passar por um ponto, passar por outro.",
+    "introduction": "Às vezes o caminho tem regras: não pode passar por um lugar, ou precisa passar por outro. Aí contamos só os caminhos que obedecem, e uma lista organizada ajuda.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["caminhos-2"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "caminhos-3-1",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:regras",
+        "prompt": "Numa malha de 2 por 2 casas há 6 caminhos do canto inferior esquerdo ao superior direito andando só para a direita e para cima. Quantos deles passam pelo centro da malha?",
+        "explanation": "Até o centro há 2 caminhos (DC e CD) e do centro ao fim há 2: 2 × 2 = 4.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Às vezes o caminho tem regras: não pode passar por um lugar, ou precisa passar por outro.",
+          "Veja como se resolve. Até o centro há 2 caminhos (DC e CD) e do centro ao fim há 2: 2 × 2 = 4."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 4,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 6,
+            "feedback": "6 é o total; os caminhos DDCC e CCDD não passam pelo centro."
+          }
+        ]
+      },
+      {
+        "id": "caminhos-3-2",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:regras",
+        "prompt": "Numa malha de 2 por 2 casas, quantos caminhos do canto inferior esquerdo ao superior direito, andando pelas linhas só para a direita e para cima, NÃO passam pelo centro?",
+        "explanation": "6 no total menos 4 que passam pelo centro: 2 (DDCC e CCDD).",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Às vezes o caminho tem regras: não pode passar por um lugar, ou precisa passar por outro.",
+          "Veja como se resolve. 6 no total menos 4 que passam pelo centro: 2 (DDCC e CCDD)."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["6", "2", "4"],
+        "answer": "2",
+        "misconceptions": {
+          "4": "4 é o número que passa pelo centro. 6 no total menos 4 que passam pelo centro: 2 (DDCC e CCDD).",
+          "6": "6 é o total, com e sem centro. 6 no total menos 4 que passam pelo centro: 2 (DDCC e CCDD)."
+        }
+      },
+      {
+        "id": "caminhos-3-3",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:regras",
+        "prompt": "De casa até a escola há 3 caminhos, mas um deles passa por uma rua fechada. Quantos caminhos estão disponíveis?",
+        "explanation": "3 − 1 = 2.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Às vezes o caminho tem regras: não pode passar por um lugar, ou precisa passar por outro.",
+          "Veja como se resolve. 3 − 1 = 2."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 2,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 3,
+            "feedback": "A rua fechada elimina um caminho."
+          }
+        ]
+      },
+      {
+        "id": "caminhos-3-4",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:regras",
+        "prompt": "Numa cidade, de A a B há 2 ruas e de B a C há 3 ruas. Uma das ruas de B a C está em obras. Quantos caminhos de A a C passando por B continuam abertos?",
+        "explanation": "2 × (3 − 1) = 4.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Às vezes o caminho tem regras: não pode passar por um lugar, ou precisa passar por outro.",
+          "Veja como se resolve. 2 × (3 − 1) = 4."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["5", "6", "4"],
+        "answer": "4",
+        "misconceptions": {
+          "5": "5 tira só 1 caminho, mas a rua fechada atrapalha os 2 caminhos que chegam a ela. 2 × (3 − 1) = 4.",
+          "6": "6 era o total antes das obras. 2 × (3 − 1) = 4."
+        }
+      },
+      {
+        "id": "caminhos-3-5",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:regras",
+        "prompt": "Um carteiro precisa passar pela casa 2 obrigatoriamente. Do correio até a casa 2 há 3 caminhos e da casa 2 até o fim da rota há 2. Quantas rotas ele pode fazer?",
+        "explanation": "3 × 2 = 6.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Às vezes o caminho tem regras: não pode passar por um lugar, ou precisa passar por outro.",
+          "Veja como se resolve. 3 × 2 = 6."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 5,
+            "feedback": "Somou; os trechos vêm um depois do outro."
+          }
+        ]
+      },
+      {
+        "id": "caminhos-3-6",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:regras",
+        "prompt": "Numa malha de 1 por 2 casas (uma linha de 2), os caminhos do canto inferior esquerdo ao superior direito andando só para a direita e para cima são 3. Se o cantinho de cima da esquerda (onde o caminho CDD vira) for proibido, quantos sobram?",
+        "explanation": "Os caminhos são CDD, DCD e DDC; só CDD passa pelo cantinho proibido. Sobram 2.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Às vezes o caminho tem regras: não pode passar por um lugar, ou precisa passar por outro.",
+          "Veja como se resolve. Os caminhos são CDD, DCD e DDC; só CDD passa pelo cantinho proibido. Sobram 2."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["2", "1", "3"],
+        "answer": "2",
+        "misconceptions": {
+          "1": "Só um caminho é eliminado. Os caminhos são CDD, DCD e DDC; só CDD passa pelo cantinho proibido. Sobram 2.",
+          "3": "3 é sem a proibição. Os caminhos são CDD, DCD e DDC; só CDD passa pelo cantinho proibido. Sobram 2."
+        }
+      },
+      {
+        "id": "caminhos-3-7",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:regras",
+        "prompt": "Um passeio deve visitar as praças A, B e C, uma vez cada, em qualquer ordem, começando em A. Quantas ordens diferentes são possíveis?",
+        "explanation": "Começando em A: A-B-C ou A-C-B.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Às vezes o caminho tem regras: não pode passar por um lugar, ou precisa passar por outro.",
+          "Veja como se resolve. Começando em A: A-B-C ou A-C-B."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 2,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 6,
+            "feedback": "6 seria sem fixar o começo; começando em A, sobram 2 ordens."
+          }
+        ]
+      },
+      {
+        "id": "caminhos-3-8",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:regras",
+        "prompt": "Para contar caminhos que passam por um ponto obrigatório, o jeito certo é:",
+        "explanation": "Trechos em sequência se multiplicam: cada caminho até o ponto pode continuar por qualquer caminho do ponto até o fim.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Às vezes o caminho tem regras: não pode passar por um lugar, ou precisa passar por outro.",
+          "Veja como se resolve. Trechos em sequência se multiplicam: cada caminho até o ponto pode continuar por qualquer caminho do ponto até o fim."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Contar todos os caminhos, passando ou não pelo ponto",
+          "Contar os caminhos até o ponto e os do ponto ao fim, e multiplicar",
+          "Contar os caminhos até o ponto e os do ponto ao fim, e somar"
+        ],
+        "answer": "Contar os caminhos até o ponto e os do ponto ao fim, e multiplicar",
+        "misconceptions": {
+          "Contar os caminhos até o ponto e os do ponto ao fim, e somar": "Os dois trechos vêm um depois do outro, então cada caminho da primeira parte combina com cada caminho da segunda: é multiplicação, não soma. Trechos em sequência se multiplicam: cada caminho até o ponto pode continuar por qualquer caminho do ponto até o fim.",
+          "Contar todos os caminhos, passando ou não pelo ponto": "Assim entram também os caminhos que não passam pelo ponto obrigatório. Trechos em sequência se multiplicam: cada caminho até o ponto pode continuar por qualquer caminho do ponto até o fim."
+        }
+      },
+      {
+        "id": "caminhos-3-9",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:metodo-organizado",
+        "prompt": "Coloque em ordem os passos para contar os caminhos entre dois lugares passando por um ponto do meio.",
+        "explanation": "Trechos em sequência se multiplicam; a lista de conferência pega caminhos esquecidos ou repetidos.",
+        "hints": [
+          "Veja quais passos precisam de informações dos outros.",
+          "Passos independentes podem trocar de lugar; respeite o que cada passo precisa para começar.",
+          "Uma ordem possível é: Contar os caminhos do começo até o ponto do meio → Contar os caminhos do ponto do meio até o fim → Multiplicar as duas contagens → Conferir listando alguns caminhos."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "represent",
+            "label": "Contar os caminhos do ponto do meio até o fim"
+          },
+          {
+            "id": "solve",
+            "label": "Multiplicar as duas contagens"
+          },
+          {
+            "id": "verify",
+            "label": "Conferir listando alguns caminhos"
+          },
+          {
+            "id": "understand",
+            "label": "Contar os caminhos do começo até o ponto do meio"
+          }
+        ],
+        "grading": {
+          "mode": "precedence",
+          "constraints": [["understand", "solve"], ["represent", "solve"], ["solve", "verify"]]
+        }
+      },
+      {
+        "id": "caminhos-3-10",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:argumentacao-1",
+        "prompt": "Explique por que de casa à escola, com 2 ruas até a praça e 3 ruas depois, há 6 caminhos e não 5.",
+        "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta.",
+        "hints": [
+          "Comece dizendo qual ideia você usou.",
+          "Mostre um exemplo ou uma conta que ajude a entender.",
+          "Termine respondendo à pergunta."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua explicação. Se quiser, fale e um adulto escreve para você.",
+          "minLength": 12,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa bem a ideia da missão: a combinação de escolhas em sequência.",
+          "Mostra um exemplo ou uma conta.",
+          "Termina respondendo à pergunta."
+        ],
+        "sampleResponse": "Se eu vou pela rua 1 até a praça, depois posso seguir por 3 ruas: são 3 caminhos. Se eu vou pela rua 2, mais 3 caminhos. 3 + 3 = 6. Somar 2 com 3 dá 5, mas isso contaria as ruas, não os caminhos inteiros."
+      }
+    ]
+  },
+  {
+    "id": "caminhos-4",
+    "version": 1,
+    "title": "Labirintos e becos",
+    "skillId": "caminhos",
+    "objective": "Resolver labirintos descritos em palavras e usar a estratégia de voltar quando o caminho fecha.",
+    "introduction": "Num labirinto, alguns caminhos terminam em beco. A estratégia é tentar, e, se fechar, voltar até a última bifurcação (o lugar onde o caminho se divide) e tentar outra saída. Marcar por onde já passou evita rodar em círculos.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["caminhos-3"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "caminhos-4-1",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:labirinto",
+        "prompt": "Num labirinto, na primeira bifurcação a esquerda leva a um beco e a direita segue. Na segunda bifurcação, a esquerda leva à saída. Qual sequência de escolhas sai do labirinto?",
+        "explanation": "Primeiro direita (a esquerda é beco), depois esquerda (é a saída).",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Num labirinto, alguns caminhos terminam em beco.",
+          "Veja como se resolve. Primeiro direita (a esquerda é beco), depois esquerda (é a saída)."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Direita, depois direita",
+          "Direita, depois esquerda",
+          "Esquerda, depois direita"
+        ],
+        "answer": "Direita, depois esquerda",
+        "misconceptions": {
+          "Esquerda, depois direita": "Esquerda na primeira é beco. Primeiro direita (a esquerda é beco), depois esquerda (é a saída).",
+          "Direita, depois direita": "Na segunda bifurcação a saída é à esquerda. Primeiro direita (a esquerda é beco), depois esquerda (é a saída)."
+        }
+      },
+      {
+        "id": "caminhos-4-2",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:labirinto",
+        "prompt": "Num labirinto, a primeira bifurcação tem 2 saídas; cada saída leva a outra bifurcação com 2 saídas, e cada uma dessas leva a mais uma bifurcação com 2 saídas. Só um dos caminhos leva ao fim. Quantos caminhos diferentes existem para tentar?",
+        "explanation": "2 × 2 × 2 = 8 caminhos; no pior caso, o certo é o último tentado.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Num labirinto, alguns caminhos terminam em beco.",
+          "Veja como se resolve. 2 × 2 × 2 = 8 caminhos; no pior caso, o certo é o último tentado."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 8,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 6,
+            "feedback": "Somou 2 três vezes; cada bifurcação dobra os caminhos."
+          }
+        ]
+      },
+      {
+        "id": "caminhos-4-3",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:labirinto",
+        "prompt": "Ao chegar a um beco sem saída, o melhor a fazer é:",
+        "explanation": "Voltar só até a última escolha economiza caminho e evita repetir. Marcar a saída que já foi tentada ajuda a não entrar nela outra vez.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Num labirinto, alguns caminhos terminam em beco.",
+          "Veja como se resolve. Voltar só até a última escolha economiza caminho e evita repetir. Marcar a saída que já foi tentada ajuda a não entrar nela outra vez."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Tentar de novo o mesmo caminho, com mais cuidado",
+          "Voltar até o começo e tentar tudo de novo",
+          "Voltar à última bifurcação e tentar outra saída"
+        ],
+        "answer": "Voltar à última bifurcação e tentar outra saída",
+        "misconceptions": {
+          "Tentar de novo o mesmo caminho, com mais cuidado": "Um beco continua sendo beco: repetir o mesmo caminho leva ao mesmo lugar. Voltar só até a última escolha economiza caminho e evita repetir. Marcar a saída que já foi tentada ajuda a não entrar nela outra vez.",
+          "Voltar até o começo e tentar tudo de novo": "Voltar ao começo repete trechos que já se sabe que funcionam. Voltar só até a última escolha economiza caminho e evita repetir. Marcar a saída que já foi tentada ajuda a não entrar nela outra vez."
+        }
+      },
+      {
+        "id": "caminhos-4-4",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:labirinto",
+        "prompt": "Num labirinto, Bia entra, anda 5 passos, encontra um beco e volta os 5 passos. Depois anda 8 passos até a saída. Quantos passos ela deu ao todo?",
+        "explanation": "5 + 5 + 8 = 18.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Num labirinto, alguns caminhos terminam em beco.",
+          "Veja como se resolve. 5 + 5 + 8 = 18."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 18,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 13,
+            "feedback": "Esqueceu os 5 passos de volta do beco."
+          }
+        ]
+      },
+      {
+        "id": "caminhos-4-5",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:labirinto",
+        "prompt": "Duas crianças resolvem o mesmo labirinto. Uma marca com giz os caminhos que deram em beco; a outra não marca. Quem tem menos chance de repetir um beco?",
+        "explanation": "A marcação guarda a informação do que já falhou.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Num labirinto, alguns caminhos terminam em beco.",
+          "Veja como se resolve. A marcação guarda a informação do que já falhou."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "A que marca, porque reconhece o caminho já tentado",
+          "As duas têm a mesma chance",
+          "A que não marca, porque anda mais rápido"
+        ],
+        "answer": "A que marca, porque reconhece o caminho já tentado",
+        "misconceptions": {
+          "A que não marca, porque anda mais rápido": "Andar rápido não evita entrar no mesmo beco de novo. A marcação guarda a informação do que já falhou.",
+          "As duas têm a mesma chance": "Sem marcar, é fácil esquecer qual saída já foi tentada. A marcação guarda a informação do que já falhou."
+        }
+      },
+      {
+        "id": "caminhos-4-6",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:labirinto",
+        "prompt": "Um labirinto em forma de árvore tem 1 bifurcação com 3 saídas; cada saída leva a outra bifurcação com 2 saídas. Quantos finais diferentes o labirinto tem?",
+        "explanation": "3 × 2 = 6 finais.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Num labirinto, alguns caminhos terminam em beco.",
+          "Veja como se resolve. 3 × 2 = 6 finais."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 5,
+            "feedback": "Somou 3 com 2; cada uma das 3 saídas abre em 2."
+          }
+        ]
+      },
+      {
+        "id": "caminhos-4-7",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:labirinto",
+        "prompt": "Numa descrição: 'siga em frente, na primeira bifurcação vá à direita, na segunda à esquerda, na terceira à direita'. Quantas decisões a pessoa toma?",
+        "explanation": "Três bifurcações, três decisões; 'siga em frente' não é escolha.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Num labirinto, alguns caminhos terminam em beco.",
+          "Veja como se resolve. Três bifurcações, três decisões; 'siga em frente' não é escolha."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["4", "3", "2"],
+        "answer": "3",
+        "misconceptions": {
+          "2": "São três bifurcações descritas. Três bifurcações, três decisões; 'siga em frente' não é escolha.",
+          "4": "'Siga em frente' não tem alternativa. Três bifurcações, três decisões; 'siga em frente' não é escolha."
+        }
+      },
+      {
+        "id": "caminhos-4-8",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:labirinto",
+        "prompt": "Por que marcar o caminho evita andar em círculos num labirinto com voltas?",
+        "explanation": "Ao rever a marca, a pessoa sabe que já passou ali e escolhe outra saída. A marca transforma memória em informação visível.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Num labirinto, alguns caminhos terminam em beco.",
+          "Veja como se resolve. Ao rever a marca, a pessoa sabe que já passou ali e escolhe outra saída. A marca transforma memória em informação visível."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Porque a marca deixa o caminho mais curto",
+          "Porque a marca mostra por onde já se passou",
+          "Porque a marca mostra onde fica a saída"
+        ],
+        "answer": "Porque a marca mostra por onde já se passou",
+        "misconceptions": {
+          "Porque a marca mostra onde fica a saída": "A marca não mostra a saída; ela só mostra os lugares por onde a pessoa já andou. Ao rever a marca, a pessoa sabe que já passou ali e escolhe outra saída. A marca transforma memória em informação visível.",
+          "Porque a marca deixa o caminho mais curto": "O labirinto continua do mesmo tamanho; a marca só evita que a pessoa repita trechos. Ao rever a marca, a pessoa sabe que já passou ali e escolhe outra saída. A marca transforma memória em informação visível."
+        }
+      },
+      {
+        "id": "caminhos-4-9",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:verificacao-de-solucao",
+        "prompt": "Na missão “Labirintos e becos”, você resolveu uma atividade. Coloque em ordem os passos para conferir a resposta.",
+        "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A conferência termina olhando a resposta de novo.",
+          "A ordem completa é: ler de novo a pergunta, depois olhar o desenho ou a conta que fiz, depois fazer a conta de novo, com calma, depois ver se a resposta combina com a história."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "solve",
+            "label": "Fazer a conta de novo, com calma"
+          },
+          {
+            "id": "verify",
+            "label": "Ver se a resposta combina com a história"
+          },
+          {
+            "id": "understand",
+            "label": "Ler de novo a pergunta"
+          },
+          {
+            "id": "represent",
+            "label": "Olhar o desenho ou a conta que fiz"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "caminhos-4-10",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:argumentacao-2",
+        "prompt": "Explique por que todos os caminhos numa malha, andando só para a direita e para cima, têm o mesmo número de passos.",
+        "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta.",
+        "hints": [
+          "Comece dizendo qual ideia você usou.",
+          "Mostre um exemplo ou uma conta que ajude a entender.",
+          "Termine respondendo à pergunta."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua explicação. Se quiser, fale e um adulto escreve para você.",
+          "minLength": 12,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa bem a ideia da missão: a combinação de escolhas em sequência.",
+          "Mostra um exemplo ou uma conta.",
+          "Termina respondendo à pergunta."
+        ],
+        "sampleResponse": "Para chegar ao canto de cima à direita, preciso andar certo número de casas para a direita e certo número para cima. Sem voltar, não dá para pular nenhuma nem repetir. Só muda a ordem dos passos, não a quantidade. Numa malha 2 por 2 são sempre 2 para a direita e 2 para cima: 4 passos."
+      }
+    ]
+  },
+  {
+    "id": "caminhos-5",
+    "version": 1,
+    "title": "Escolher o caminho",
+    "skillId": "caminhos",
+    "objective": "Decidir o melhor caminho quando há mais de um critério: distância, tempo, regras.",
+    "introduction": "O melhor caminho depende do que se quer: o mais curto, o mais rápido, o que passa por um lugar. Antes de escolher, é preciso saber o critério; depois, comparar só o que importa.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "challenge",
+    "prerequisites": ["caminhos-4"],
+    "estimatedMinutes": 18,
+    "items": [
+      {
+        "id": "caminhos-5-1",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:escolher",
+        "prompt": "Dois caminhos até a escola: o A tem 600 metros e leva 10 minutos; o B tem 500 metros, mas tem um semáforo que faz levar 12 minutos. Qual é o mais rápido?",
+        "explanation": "Mais curto não é o mesmo que mais rápido: 10 < 12.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. O melhor caminho depende do que se quer: o mais curto, o mais rápido, o que passa por um lugar.",
+          "Veja como se resolve. Mais curto não é o mesmo que mais rápido: 10 < 12."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["O B, porque é mais curto", "Empatam", "O A, com 10 minutos"],
+        "answer": "O A, com 10 minutos",
+        "misconceptions": {
+          "O B, porque é mais curto": "O critério pedido é tempo, e o B leva mais. Mais curto não é o mesmo que mais rápido: 10 < 12.",
+          "Empatam": "10 e 12 minutos são diferentes. Mais curto não é o mesmo que mais rápido: 10 < 12."
+        }
+      },
+      {
+        "id": "caminhos-5-2",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:escolher",
+        "prompt": "Um passeio pode ir da casa ao parque (400 metros) e do parque à sorveteria (300 metros), ou da casa direto à sorveteria (500 metros). Quantos metros a mais anda quem passa pelo parque?",
+        "explanation": "400 + 300 = 700; 700 − 500 = 200.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. O melhor caminho depende do que se quer: o mais curto, o mais rápido, o que passa por um lugar.",
+          "Veja como se resolve. 400 + 300 = 700; 700 − 500 = 200."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 200,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 700,
+            "feedback": "700 é o caminho pelo parque; a pergunta pede a diferença para 500."
+          }
+        ]
+      },
+      {
+        "id": "caminhos-5-3",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:escolher",
+        "prompt": "Se a regra é 'passar pela padaria', e o caminho pela padaria é mais comprido, qual caminho escolher?",
+        "explanation": "A regra vem antes da distância: primeiro se obedece à regra; depois, entre os que obedecem, escolhe-se o melhor.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. O melhor caminho depende do que se quer: o mais curto, o mais rápido, o que passa por um lugar.",
+          "Veja como se resolve. A regra vem antes da distância: primeiro se obedece à regra; depois, entre os que obedecem, escolhe-se o melhor."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "O que passa pela padaria",
+          "Tanto faz, os dois servem",
+          "O mais curto, sempre"
+        ],
+        "answer": "O que passa pela padaria",
+        "misconceptions": {
+          "O mais curto, sempre": "Ser mais curto não adianta se o caminho não cumpre a regra. A regra vem antes da distância: primeiro se obedece à regra; depois, entre os que obedecem, escolhe-se o melhor.",
+          "Tanto faz, os dois servem": "O caminho mais curto não passa pela padaria, então não serve. A regra vem antes da distância: primeiro se obedece à regra; depois, entre os que obedecem, escolhe-se o melhor."
+        }
+      },
+      {
+        "id": "caminhos-5-4",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:escolher",
+        "prompt": "Três caminhos até a praia medem 1.200, 900 e 1.500 metros. O de 900 está fechado. Quantos metros tem o mais curto disponível?",
+        "explanation": "Sem o de 900, o menor é 1.200.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. O melhor caminho depende do que se quer: o mais curto, o mais rápido, o que passa por um lugar.",
+          "Veja como se resolve. Sem o de 900, o menor é 1.200."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 1200,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 900,
+            "feedback": "O de 900 está fechado."
+          }
+        ]
+      },
+      {
+        "id": "caminhos-5-5",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:escolher",
+        "prompt": "Um mapa mostra dois caminhos até o cinema: um por 4 quarteirões planos e outro por 3 quarteirões de ladeira. Para quem vai de bicicleta e quer menos esforço, o critério importante é:",
+        "explanation": "O critério muda a escolha: 3 quarteirões de subida podem cansar mais que 4 planos.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. O melhor caminho depende do que se quer: o mais curto, o mais rápido, o que passa por um lugar.",
+          "Veja como se resolve. O critério muda a escolha: 3 quarteirões de subida podem cansar mais que 4 planos."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Só a quantidade de quarteirões",
+          "A subida, não só a quantidade de quarteirões",
+          "O caminho que parece mais reto no mapa"
+        ],
+        "answer": "A subida, não só a quantidade de quarteirões",
+        "misconceptions": {
+          "Só a quantidade de quarteirões": "Só contar quarteirões ignora o esforço da ladeira. O critério muda a escolha: 3 quarteirões de subida podem cansar mais que 4 planos.",
+          "O caminho que parece mais reto no mapa": "Parecer reto no desenho não diz nada sobre o esforço; o que cansa é a ladeira, e ela pode estar justamente no caminho mais reto. O critério muda a escolha: 3 quarteirões de subida podem cansar mais que 4 planos."
+        }
+      },
+      {
+        "id": "caminhos-5-6",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:escolher",
+        "prompt": "Uma entrega sai da loja, passa por 3 pontos e volta à loja. Da loja ao 1º ponto são 2 quilômetros; do 1º ao 2º e do 2º ao 3º é 1 quilômetro cada; do 3º de volta à loja são 2 quilômetros. Quantos quilômetros tem a rota?",
+        "explanation": "Loja ao 1º ponto (2), do 1º ao 2º (1), do 2º ao 3º (1), do 3º de volta à loja (2): 6.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. O melhor caminho depende do que se quer: o mais curto, o mais rápido, o que passa por um lugar.",
+          "Veja como se resolve. Loja ao 1º ponto (2), do 1º ao 2º (1), do 2º ao 3º (1), do 3º de volta à loja (2): 6."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 12,
+            "feedback": "12 conta a rota duas vezes, como se ainda faltasse voltar; a volta à loja já está nos 2 quilômetros do fim."
+          }
+        ]
+      },
+      {
+        "id": "caminhos-5-7",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:escolher",
+        "prompt": "Duda quer o caminho mais curto e Rui quer o caminho que passa pela loja de doces. Eles vão juntos. O que devem fazer?",
+        "explanation": "Combinar critérios: primeiro ficar só com os caminhos que passam pela loja, como Rui quer, e entre eles escolher o mais curto, como Duda quer.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. O melhor caminho depende do que se quer: o mais curto, o mais rápido, o que passa por um lugar.",
+          "Veja como se resolve. Combinar critérios: primeiro ficar só com os caminhos que passam pela loja, como Rui quer, e entre eles escolher o mais curto, como Duda quer."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Ir pelo mais curto e esquecer a loja",
+          "Cada um vai pelo caminho que prefere",
+          "Entre os caminhos pela loja, pegar o mais curto"
+        ],
+        "answer": "Entre os caminhos pela loja, pegar o mais curto",
+        "misconceptions": {
+          "Cada um vai pelo caminho que prefere": "Eles vão juntos; precisam de um caminho só. Combinar critérios: primeiro ficar só com os caminhos que passam pela loja, como Rui quer, e entre eles escolher o mais curto, como Duda quer.",
+          "Ir pelo mais curto e esquecer a loja": "Isso ignora o critério de Rui. Combinar critérios: primeiro ficar só com os caminhos que passam pela loja, como Rui quer, e entre eles escolher o mais curto, como Duda quer."
+        }
+      },
+      {
+        "id": "caminhos-5-8",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:escolher",
+        "prompt": "Antes de escolher um caminho, a primeira pergunta deve ser:",
+        "explanation": "O critério define a comparação: o mais curto, o mais rápido ou o que passa por algum lugar.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. O melhor caminho depende do que se quer: o mais curto, o mais rápido, o que passa por um lugar.",
+          "Veja como se resolve. O critério define a comparação: o mais curto, o mais rápido ou o que passa por algum lugar."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Qual caminho parece mais bonito?",
+          "Qual caminho tem menos curvas no mapa?",
+          "O que eu quero: mais curto, mais rápido ou outro?"
+        ],
+        "answer": "O que eu quero: mais curto, mais rápido ou outro?",
+        "misconceptions": {
+          "Qual caminho parece mais bonito?": "Beleza pode ser um critério, mas só se for o que se quer. O critério define a comparação: o mais curto, o mais rápido ou o que passa por algum lugar.",
+          "Qual caminho tem menos curvas no mapa?": "Menos curvas não quer dizer mais curto nem mais rápido; primeiro é preciso saber o que se quer. O critério define a comparação: o mais curto, o mais rápido ou o que passa por algum lugar."
+        }
+      },
+      {
+        "id": "caminhos-5-9",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:comparacao-de-metodos",
+        "prompt": "Na missão “Escolher o caminho”, coloque em ordem os passos para resolver uma atividade de dois jeitos e comparar.",
+        "explanation": "Resolver de dois jeitos e comparar ajuda a ter certeza da resposta.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A escolha vem só depois de comparar.",
+          "A ordem completa é: pensar em dois jeitos de resolver, depois resolver dos dois jeitos, depois comparar as duas respostas, depois escolher a resposta e explicar por quê."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "verify",
+            "label": "Escolher a resposta e explicar por quê"
+          },
+          {
+            "id": "understand",
+            "label": "Pensar em dois jeitos de resolver"
+          },
+          {
+            "id": "represent",
+            "label": "Resolver dos dois jeitos"
+          },
+          {
+            "id": "solve",
+            "label": "Comparar as duas respostas"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "caminhos-5-10",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:argumentacao-3",
+        "prompt": "Explique por que voltar até a última bifurcação é melhor do que voltar ao começo num labirinto.",
+        "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta.",
+        "hints": [
+          "Comece dizendo qual ideia você usou.",
+          "Mostre um exemplo ou uma conta que ajude a entender.",
+          "Termine respondendo à pergunta."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua explicação. Se quiser, fale e um adulto escreve para você.",
+          "minLength": 12,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa bem a ideia da missão: a combinação de escolhas em sequência.",
+          "Mostra um exemplo ou uma conta.",
+          "Termina respondendo à pergunta."
+        ],
+        "sampleResponse": "Os trechos antes da última bifurcação já funcionaram, senão eu não teria chegado ali. Voltar ao começo repete tudo isso à toa. Voltando só até a última escolha, eu troco só a parte que deu errado."
+      }
+    ]
+  },
+  {
+    "id": "caminhos-recuperacao-1",
+    "version": 1,
+    "title": "Caminhos e escolhas: novo encontro 1",
+    "skillId": "caminhos",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "caminhos-recuperacao-1-1",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:contar-caminhos",
+        "prompt": "Há 2 ruas de casa à praça e 5 ruas da praça à escola. Indo pela praça, quantos caminhos usam uma rua de cada trecho?",
+        "explanation": "2 × 5 = 10 caminhos.",
+        "hints": [
+          "Separe as escolhas de cada etapa da viagem.",
+          "Se cada primeira escolha permite todas as seguintes, multiplique.",
+          "2 × 5 = 10 caminhos."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 10,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "caminhos-recuperacao-1-2",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:mais-curto",
+        "prompt": "Em uma malha, o destino fica 5 casas à direita e 3 acima. Andando uma casa por vez, só na horizontal ou vertical, qual é o menor número de passos?",
+        "explanation": "São necessários 5 + 3 = 8 passos.",
+        "hints": [
+          "Conte os movimentos necessários em cada direção.",
+          "Sem obstáculos, não é preciso voltar para alcançar o destino.",
+          "São necessários 5 + 3 = 8 passos."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 8,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "caminhos-recuperacao-1-3",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:regras",
+        "prompt": "De casa à praça há 4 ruas, mas uma está fechada. Da praça ao clube há 2 ruas abertas. Quantos caminhos pela praça estão disponíveis?",
+        "explanation": "Restam 3 ruas no primeiro trecho e 2 no segundo: 6.",
+        "hints": [
+          "Descarte caminhos que desrespeitam alguma regra.",
+          "Conte apenas os percursos permitidos.",
+          "Restam 3 ruas no primeiro trecho e 2 no segundo: 6."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  },
+  {
+    "id": "caminhos-recuperacao-2",
+    "version": 1,
+    "title": "Caminhos e escolhas: novo encontro 2",
+    "skillId": "caminhos",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "caminhos-recuperacao-2-1",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:contar-caminhos",
+        "prompt": "Para sair de um salão escolhe-se uma das 3 portas e depois uma das 3 escadas. Quantos percursos diferentes há?",
+        "explanation": "3 portas × 3 escadas = 9.",
+        "hints": [
+          "Separe as escolhas de cada etapa da viagem.",
+          "Se cada primeira escolha permite todas as seguintes, multiplique.",
+          "3 portas × 3 escadas = 9."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 9,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "caminhos-recuperacao-2-2",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:mais-curto",
+        "prompt": "Para chegar ao ponto B, ande 7 casas à esquerda e 2 abaixo numa malha sem obstáculos. Qual é o menor total de passos horizontais ou verticais?",
+        "explanation": "7 + 2 = 9 passos.",
+        "hints": [
+          "Conte os movimentos necessários em cada direção.",
+          "Sem obstáculos, não é preciso voltar para alcançar o destino.",
+          "7 + 2 = 9 passos."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 9,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "caminhos-recuperacao-2-3",
+        "skillId": "caminhos",
+        "familyId": "caminhos:learn:regras",
+        "prompt": "Três caminhos para a escola passam pela ponte e dois não passam. A ponte foi fechada. Quantos desses cinco caminhos continuam possíveis?",
+        "explanation": "Os dois caminhos que evitam a ponte continuam possíveis.",
+        "hints": [
+          "Descarte caminhos que desrespeitam alguma regra.",
+          "Conte apenas os percursos permitidos.",
+          "Os dois caminhos que evitam a ponte continuam possíveis."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 2,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  }
+]

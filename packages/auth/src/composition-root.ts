@@ -855,10 +855,10 @@ export async function createApplication(env: Env): Promise<Application> {
       new DrizzleStaffAccessRightsAuthorityRepository(db, () => new Date()),
     ),
     learnerLegacyAccessOrigin: new ReadLearnerLegacyAccessOriginService(
-      new DrizzleLearnerLegacyAccessOriginRepository(db, () => new Date()),
+      new DrizzleLearnerLegacyAccessOriginRepository(db, () => new Date(), supportChildView),
     ),
     learnerLegacyAccessOriginV2: new ReadLearnerLegacyAccessOriginV2Service(
-      new DrizzleLearnerLegacyAccessOriginV2Repository(db, () => new Date()),
+      new DrizzleLearnerLegacyAccessOriginV2Repository(db, () => new Date(), supportChildView),
     ),
     learnerCertificateIdentity: new ReadLearnerCertificateIdentityService(
       new DrizzleLearnerCertificateIdentityRepository(db, () => new Date()),

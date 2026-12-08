@@ -1,0 +1,1245 @@
+[
+  {
+    "id": "precos-1",
+    "version": 1,
+    "title": "O preço de cada unidade",
+    "skillId": "precos",
+    "objective": "Compare ofertas usando uma mesma unidade.",
+    "introduction": "Ofertas com tamanhos diferentes só podem ser comparadas após encontrar o preço por unidade. Considere também o que realmente será usado.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": [],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "precos-1-1",
+        "skillId": "precos",
+        "familyId": "precos:unitario",
+        "prompt": "Um pacote de 4 cadernos custa R$ 28. Qual é o preço de cada caderno em reais?",
+        "explanation": "Dividindo os 28 reais igualmente entre 4 cadernos: 28 ÷ 4 = 7.",
+        "hints": [
+          "Lembre a ideia: Ofertas com tamanhos diferentes só podem ser comparadas após encontrar o preço por unidade. Considere também o que realmente será usado.",
+          "Aplicando a esta questão: Distribua o preço pelas quatro unidades.",
+          "Resolução guiada: Dividindo os 28 reais igualmente entre 4 cadernos: 28 ÷ 4 = 7."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["24", "7", "4"],
+        "answer": "7",
+        "misconceptions": {
+          "4": "4 conta os cadernos; não indica o preço de cada um. Dividindo os 28 reais igualmente entre 4 cadernos: 28 ÷ 4 = 7.",
+          "24": "Subtrair quatro do preço não o reparte entre as unidades. Dividindo os 28 reais igualmente entre 4 cadernos: 28 ÷ 4 = 7."
+        }
+      },
+      {
+        "id": "precos-1-2",
+        "skillId": "precos",
+        "familyId": "precos:comparacao",
+        "prompt": "A caixa A tem 6 lápis por R$ 12; B tem 10 por R$ 15. Qual tem menor preço por lápis?",
+        "explanation": "Em A cada lápis custa 2 reais; em B, 1,50 real. B tem menor preço por unidade.",
+        "hints": [
+          "Lembre a ideia: Ofertas com tamanhos diferentes só podem ser comparadas após encontrar o preço por unidade. Considere também o que realmente será usado.",
+          "Aplicando a esta questão: O preço da caixa inteira pode enganar.",
+          "Resolução guiada: Em A cada lápis custa 2 reais; em B, 1,50 real. B tem menor preço por unidade."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["A", "B", "São iguais"],
+        "answer": "B",
+        "misconceptions": {
+          "A": "A custa menos por caixa, mas contém menos lápis. Em A cada lápis custa 2 reais; em B, 1,50 real. B tem menor preço por unidade.",
+          "São iguais": "Os preços por lápis são diferentes após dividir cada preço pela quantidade. Em A cada lápis custa 2 reais; em B, 1,50 real. B tem menor preço por unidade."
+        }
+      },
+      {
+        "id": "precos-1-3",
+        "skillId": "precos",
+        "familyId": "precos:proporcao",
+        "prompt": "Três sucos iguais custam R$ 18. Quanto custam cinco, em reais, sem promoção?",
+        "explanation": "Cada suco custa 18 ÷ 3 = 6. Cinco custam 5 × 6 = 30.",
+        "hints": [
+          "Lembre a ideia: Ofertas com tamanhos diferentes só podem ser comparadas após encontrar o preço por unidade. Considere também o que realmente será usado.",
+          "Aplicando a esta questão: Ache um suco e depois cinco.",
+          "Resolução guiada: Cada suco custa 18 ÷ 3 = 6. Cinco custam 5 × 6 = 30."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["36", "20", "30"],
+        "answer": "30",
+        "misconceptions": {
+          "20": "Somar dois reais por dois sucos adicionais não mantém o preço unitário. Cada suco custa 18 ÷ 3 = 6. Cinco custam 5 × 6 = 30.",
+          "36": "36 corresponde a seis sucos pelo mesmo preço unitário. Cada suco custa 18 ÷ 3 = 6. Cinco custam 5 × 6 = 30."
+        }
+      },
+      {
+        "id": "precos-1-4",
+        "skillId": "precos",
+        "familyId": "precos:pacotes",
+        "prompt": "Você precisa de 8 pilhas. Pacotes de 4 custam R$ 10; pacotes de 6 custam R$ 13. Qual é o menor gasto para ter pelo menos 8 pilhas, em reais?",
+        "explanation": "Duas embalagens de 4 dão exatamente 8 por 20. Uma de 6 é insuficiente; uma de cada custa 23.",
+        "hints": [
+          "Lembre a ideia: Ofertas com tamanhos diferentes só podem ser comparadas após encontrar o preço por unidade. Considere também o que realmente será usado.",
+          "Aplicando a esta questão: Uma oferta por unidade menor pode exigir sobra e maior gasto total.",
+          "Resolução guiada: Duas embalagens de 4 dão exatamente 8 por 20. Uma de 6 é insuficiente; uma de cada custa 23."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["20", "23", "13"],
+        "answer": "20",
+        "misconceptions": {
+          "13": "Um pacote de seis pilhas não atende à necessidade de oito. Duas embalagens de 4 dão exatamente 8 por 20. Uma de 6 é insuficiente; uma de cada custa 23.",
+          "23": "Uma embalagem de cada atende, mas não é a opção de menor gasto. Duas embalagens de 4 dão exatamente 8 por 20. Uma de 6 é insuficiente; uma de cada custa 23."
+        }
+      },
+      {
+        "id": "precos-1-5",
+        "skillId": "precos",
+        "familyId": "precos:total",
+        "prompt": "Um produto custa R$ 35 na loja A com frete de R$ 8 e R$ 40 na B com frete grátis. Quanto se economiza comprando na B, em reais?",
+        "explanation": "O custo total em A é 43; em B, 40. A economia é 3 reais.",
+        "hints": [
+          "Lembre a ideia: Ofertas com tamanhos diferentes só podem ser comparadas após encontrar o preço por unidade. Considere também o que realmente será usado.",
+          "Aplicando a esta questão: Inclua o frete na comparação.",
+          "Resolução guiada: O custo total em A é 43; em B, 40. A economia é 3 reais."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["3", "5", "8"],
+        "answer": "3",
+        "misconceptions": {
+          "5": "5 compara apenas os preços dos produtos e ignora o frete. O custo total em A é 43; em B, 40. A economia é 3 reais.",
+          "8": "8 é o frete, mas os preços dos produtos também diferem. O custo total em A é 43; em B, 40. A economia é 3 reais."
+        }
+      },
+      {
+        "id": "precos-1-6",
+        "skillId": "precos",
+        "familyId": "precos:unidades",
+        "prompt": "Uma garrafa de 500 mL custa R$ 6 e outra de 1 L custa R$ 10. Quanto custam 1 L em garrafas menores, em reais?",
+        "explanation": "1 L tem 1.000 mL. São necessárias duas garrafas de 500 mL: 2 × 6 = 12.",
+        "hints": [
+          "Lembre a ideia: Ofertas com tamanhos diferentes só podem ser comparadas após encontrar o preço por unidade. Considere também o que realmente será usado.",
+          "Aplicando a esta questão: Compare a mesma quantidade de bebida.",
+          "Resolução guiada: 1 L tem 1.000 mL. São necessárias duas garrafas de 500 mL: 2 × 6 = 12."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["20", "6", "12"],
+        "answer": "12",
+        "misconceptions": {
+          "6": "6 compra apenas meio litro na embalagem menor. 1 L tem 1.000 mL. São necessárias duas garrafas de 500 mL: 2 × 6 = 12.",
+          "20": "20 compra dois litros na embalagem maior; a comparação pede um litro. 1 L tem 1.000 mL. São necessárias duas garrafas de 500 mL: 2 × 6 = 12."
+        }
+      }
+    ]
+  },
+  {
+    "id": "precos-2",
+    "version": 1,
+    "title": "Uma oferta que faz sentido",
+    "skillId": "precos",
+    "objective": "Considere quantidades, sobras e custo total antes de decidir.",
+    "introduction": "Uma compra vantajosa depende do objetivo. Calcule o total pago e verifique se a quantidade atende à necessidade, sem confundir preço menor com melhor decisão.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["precos-1"],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "precos-2-1",
+        "skillId": "precos",
+        "familyId": "precos:comparacao",
+        "prompt": "Um kit de 3 canetas custa R$ 11. Canetas avulsas custam R$ 4. Quanto se economiza ao comprar o kit, em reais?",
+        "explanation": "Três avulsas custam 12 reais. O kit de 11 economiza 1 real.",
+        "hints": [
+          "Lembre a ideia: Uma compra vantajosa depende do objetivo. Calcule o total pago e verifique se a quantidade atende à necessidade, sem confundir preço menor com melhor decisão.",
+          "Aplicando a esta questão: Compare o kit com exatamente três avulsas.",
+          "Resolução guiada: Três avulsas custam 12 reais. O kit de 11 economiza 1 real."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["3", "1", "4"],
+        "answer": "1",
+        "misconceptions": {
+          "3": "3 é a quantidade de canetas, não a economia. Três avulsas custam 12 reais. O kit de 11 economiza 1 real.",
+          "4": "4 é o preço de uma caneta avulsa, não a diferença entre as ofertas. Três avulsas custam 12 reais. O kit de 11 economiza 1 real."
+        }
+      },
+      {
+        "id": "precos-2-2",
+        "skillId": "precos",
+        "familyId": "precos:promocao",
+        "prompt": "Na oferta leve 3 e pague 2, cada unidade custa normalmente R$ 9. Quanto custam as três juntas, em reais?",
+        "explanation": "São cobradas apenas duas unidades: 2 × 9 = 18 reais.",
+        "hints": [
+          "Lembre a ideia: Uma compra vantajosa depende do objetivo. Calcule o total pago e verifique se a quantidade atende à necessidade, sem confundir preço menor com melhor decisão.",
+          "Aplicando a esta questão: A quantidade recebida difere da quantidade cobrada.",
+          "Resolução guiada: São cobradas apenas duas unidades: 2 × 9 = 18 reais."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["18", "6", "27"],
+        "answer": "18",
+        "misconceptions": {
+          "6": "6 é o custo médio por unidade recebida, não o total das três. São cobradas apenas duas unidades: 2 × 9 = 18 reais.",
+          "27": "27 seria o preço de três unidades sem promoção. São cobradas apenas duas unidades: 2 × 9 = 18 reais."
+        }
+      },
+      {
+        "id": "precos-2-3",
+        "skillId": "precos",
+        "familyId": "precos:pacotes",
+        "prompt": "Para um projeto são necessárias 14 folhas especiais. Cada pacote contém 5 e custa R$ 8. Qual é o gasto mínimo em reais?",
+        "explanation": "Dois pacotes têm só 10 folhas; três têm 15 e custam 24 reais. Não há venda avulsa.",
+        "hints": [
+          "Lembre a ideia: Uma compra vantajosa depende do objetivo. Calcule o total pago e verifique se a quantidade atende à necessidade, sem confundir preço menor com melhor decisão.",
+          "Aplicando a esta questão: É preciso arredondar a quantidade de pacotes para cima.",
+          "Resolução guiada: Dois pacotes têm só 10 folhas; três têm 15 e custam 24 reais. Não há venda avulsa."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["24", "16", "22,40"],
+        "answer": "24",
+        "misconceptions": {
+          "16": "Dois pacotes fornecem apenas dez folhas. Dois pacotes têm só 10 folhas; três têm 15 e custam 24 reais. Não há venda avulsa.",
+          "22,40": "22,40 pressupõe comprar uma fração de pacote, o que não foi permitido. Dois pacotes têm só 10 folhas; três têm 15 e custam 24 reais. Não há venda avulsa."
+        }
+      },
+      {
+        "id": "precos-2-4",
+        "skillId": "precos",
+        "familyId": "precos:objetivo",
+        "prompt": "O ingresso individual custa R$ 16 e o pacote familiar de até 4 pessoas custa R$ 54. Três pessoas devem pagar o quê para gastar menos?",
+        "explanation": "Três individuais custam 48, menos que 54. O pacote só é vantajoso para outra quantidade de pessoas.",
+        "hints": [
+          "Lembre a ideia: Uma compra vantajosa depende do objetivo. Calcule o total pago e verifique se a quantidade atende à necessidade, sem confundir preço menor com melhor decisão.",
+          "Aplicando a esta questão: Faça a conta para as três pessoas que irão.",
+          "Resolução guiada: Três individuais custam 48, menos que 54. O pacote só é vantajoso para outra quantidade de pessoas."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["Pacote familiar", "Três individuais", "Tanto faz"],
+        "answer": "Três individuais",
+        "misconceptions": {
+          "Pacote familiar": "O pacote inclui capacidade para quatro, mas só três pessoas irão. Três individuais custam 48, menos que 54. O pacote só é vantajoso para outra quantidade de pessoas.",
+          "Tanto faz": "Os totais são diferentes quando calculados para três pessoas. Três individuais custam 48, menos que 54. O pacote só é vantajoso para outra quantidade de pessoas."
+        }
+      },
+      {
+        "id": "precos-2-5",
+        "skillId": "precos",
+        "familyId": "precos:unidades",
+        "prompt": "Duas caixas de 250 g custam R$ 7 cada. Um saco de 500 g custa R$ 15. Quanto as caixas economizam para obter 500 g, em reais?",
+        "explanation": "Duas caixas têm 500 g e custam 14 reais, 1 real a menos que o saco.",
+        "hints": [
+          "Lembre a ideia: Uma compra vantajosa depende do objetivo. Calcule o total pago e verifique se a quantidade atende à necessidade, sem confundir preço menor com melhor decisão.",
+          "Aplicando a esta questão: Some os preços das duas caixas.",
+          "Resolução guiada: Duas caixas têm 500 g e custam 14 reais, 1 real a menos que o saco."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["8", "7", "1"],
+        "answer": "1",
+        "misconceptions": {
+          "7": "7 é o preço de uma caixa, não a economia ao comprar duas. Duas caixas têm 500 g e custam 14 reais, 1 real a menos que o saco.",
+          "8": "8 compara uma caixa com o saco, que tem o dobro da quantidade. Duas caixas têm 500 g e custam 14 reais, 1 real a menos que o saco."
+        }
+      },
+      {
+        "id": "precos-2-6",
+        "skillId": "precos",
+        "familyId": "precos:total",
+        "prompt": "Um desconto de R$ 12 exige compra mínima de R$ 80. Sua cesta custa R$ 70; acrescentar um item de R$ 15 ativa o desconto. Qual será o total pago, em reais?",
+        "explanation": "A cesta passa a 85 reais. Depois do desconto fica em 73, acima dos 70 originais.",
+        "hints": [
+          "Lembre a ideia: Uma compra vantajosa depende do objetivo. Calcule o total pago e verifique se a quantidade atende à necessidade, sem confundir preço menor com melhor decisão.",
+          "Aplicando a esta questão: O item acrescentado também precisa ser pago.",
+          "Resolução guiada: A cesta passa a 85 reais. Depois do desconto fica em 73, acima dos 70 originais."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["73", "58", "68"],
+        "answer": "73",
+        "misconceptions": {
+          "58": "58 aplica o desconto à cesta antiga, que ainda não atinge o mínimo. A cesta passa a 85 reais. Depois do desconto fica em 73, acima dos 70 originais.",
+          "68": "O item adicional custa quinze reais e precisa entrar no novo total. A cesta passa a 85 reais. Depois do desconto fica em 73, acima dos 70 originais."
+        }
+      }
+    ]
+  },
+  {
+    "id": "precos-3",
+    "version": 2,
+    "title": "Preços na mesma medida",
+    "skillId": "precos",
+    "objective": "Comparar ofertas por uma unidade comum.",
+    "introduction": "Etiquetas diferentes só ficam comparáveis quando calculamos o mesmo tipo de unidade.",
+    "lab": "groups",
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": ["precos-2"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "precos-3-1",
+        "skillId": "precos",
+        "familyId": "precos:learn:preco-unitario",
+        "prompt": "Um pacote com 3 cadernos custa R$ 18,00. Qual é o preço por caderno?",
+        "explanation": "Preço unitário é preço total dividido pela quantidade.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: preco unitario.",
+          "Confira cada etapa: Preço unitário é preço total dividido pela quantidade."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["R$ 54,00", "R$ 15,00", "R$ 6,00"],
+        "answer": "R$ 6,00",
+        "misconceptions": {
+          "R$ 15,00": "Essa alternativa usa apenas parte dos dados. Preço unitário é preço total dividido pela quantidade.",
+          "R$ 54,00": "Essa alternativa troca a relação pedida por outra. Preço unitário é preço total dividido pela quantidade."
+        }
+      },
+      {
+        "id": "precos-3-2",
+        "skillId": "precos",
+        "familyId": "precos:learn:comparacao-unitaria",
+        "prompt": "Pacote A: 3 unidades por R$ 18,00. Pacote B: 5 por R$ 27,50. Qual tem menor preço por unidade?",
+        "explanation": "Os preços unitários são R$ 6,00 e R$ 5,50.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: comparacao unitaria.",
+          "Confira cada etapa: Os preços unitários são R$ 6,00 e R$ 5,50."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["Pacote B", "Custam o mesmo por unidade", "Não é possível comparar"],
+        "answer": "Pacote B",
+        "misconceptions": {
+          "Custam o mesmo por unidade": "Essa alternativa usa apenas parte dos dados. Os preços unitários são R$ 6,00 e R$ 5,50.",
+          "Não é possível comparar": "Essa alternativa troca a relação pedida por outra. Os preços unitários são R$ 6,00 e R$ 5,50."
+        }
+      },
+      {
+        "id": "precos-3-3",
+        "skillId": "precos",
+        "familyId": "precos:learn:frete-no-total",
+        "prompt": "Loja A cobra R$ 42,00 e frete de R$ 8,00. Loja B cobra R$ 48,00 com frete grátis. Qual total é menor?",
+        "explanation": "A comparação inclui todos os custos obrigatórios, inclusive o frete.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: frete no total.",
+          "Confira cada etapa: A comparação inclui todos os custos obrigatórios, inclusive o frete."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["Os totais são iguais", "Loja B: R$ 48,00", "Loja A: R$ 42,00"],
+        "answer": "Loja B: R$ 48,00",
+        "misconceptions": {
+          "Loja A: R$ 42,00": "Essa alternativa usa apenas parte dos dados. A comparação inclui todos os custos obrigatórios, inclusive o frete.",
+          "Os totais são iguais": "Essa alternativa troca a relação pedida por outra. A comparação inclui todos os custos obrigatórios, inclusive o frete."
+        }
+      },
+      {
+        "id": "precos-3-4",
+        "skillId": "precos",
+        "familyId": "precos:learn:leve-pague",
+        "prompt": "Uma oferta “leve 4, pague 3” usa unidades de R$ 6,00. Qual é o custo efetivo por unidade levada?",
+        "explanation": "Calculamos o total pago e dividimos por todas as unidades levadas.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: leve pague.",
+          "Confira cada etapa: Calculamos o total pago e dividimos por todas as unidades levadas."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["R$ 4,50", "R$ 8,00", "R$ 6,00"],
+        "answer": "R$ 4,50",
+        "misconceptions": {
+          "R$ 6,00": "Essa alternativa usa apenas parte dos dados. Calculamos o total pago e dividimos por todas as unidades levadas.",
+          "R$ 8,00": "Essa alternativa troca a relação pedida por outra. Calculamos o total pago e dividimos por todas as unidades levadas."
+        }
+      },
+      {
+        "id": "precos-3-5",
+        "skillId": "precos",
+        "familyId": "precos:learn:quantidade-util",
+        "prompt": "Duas embalagens têm o mesmo preço. A primeira contém 500 g e perde 10% no preparo; a segunda contém 440 g sem perda. Qual oferece mais quantidade útil?",
+        "explanation": "Comparamos a quantidade realmente utilizável depois da perda informada.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: quantidade util.",
+          "Confira cada etapa: Comparamos a quantidade realmente utilizável depois da perda informada."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["As duas oferecem o mesmo", "Faltam dados para calcular", "Primeira embalagem"],
+        "answer": "Primeira embalagem",
+        "misconceptions": {
+          "As duas oferecem o mesmo": "Essa alternativa usa apenas parte dos dados. Comparamos a quantidade realmente utilizável depois da perda informada.",
+          "Faltam dados para calcular": "Essa alternativa troca a relação pedida por outra. Comparamos a quantidade realmente utilizável depois da perda informada."
+        }
+      },
+      {
+        "id": "precos-3-6",
+        "skillId": "precos",
+        "familyId": "precos:learn:parcelas-e-total",
+        "prompt": "Uma compra pode ser paga à vista por R$ 180,00 ou em 4 parcelas de R$ 48,00. Quanto a opção parcelada custa a mais?",
+        "explanation": "Multiplicamos parcela por quantidade e comparamos o total com o preço à vista.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: parcelas e total.",
+          "Confira cada etapa: Multiplicamos parcela por quantidade e comparamos o total com o preço à vista."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["R$ 12,00", "R$ 48,00", "R$ 192,00"],
+        "answer": "R$ 12,00",
+        "misconceptions": {
+          "R$ 48,00": "Essa alternativa usa apenas parte dos dados. Multiplicamos parcela por quantidade e comparamos o total com o preço à vista.",
+          "R$ 192,00": "Essa alternativa troca a relação pedida por outra. Multiplicamos parcela por quantidade e comparamos o total com o preço à vista."
+        }
+      },
+      {
+        "id": "precos-3-7",
+        "skillId": "precos",
+        "familyId": "precos:learn:custo-de-uso",
+        "prompt": "Um passe de R$ 72,00 será usado 12 vezes. Qual é o custo por uso?",
+        "explanation": "Dividimos o custo total pelo número de usos previstos.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: custo de uso.",
+          "Confira cada etapa: Dividimos o custo total pelo número de usos previstos."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"],
+          "unit": {
+            "symbol": "R$",
+            "aliases": ["reais", "real"],
+            "required": false
+          }
+        },
+        "misreads": [
+          {
+            "value": 72,
+            "feedback": "Esse é o custo total do passe. O custo por uso divide esse valor pelo número de usos."
+          }
+        ]
+      },
+      {
+        "id": "precos-3-8",
+        "skillId": "precos",
+        "familyId": "precos:learn:economia-total",
+        "prompt": "Uma escolha economiza R$ 2,50 por unidade em 8 unidades. Qual é a economia total?",
+        "explanation": "Multiplicamos a economia por unidade pela quantidade comprada.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: economia total.",
+          "Confira cada etapa: Multiplicamos a economia por unidade pela quantidade comprada."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 20,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"],
+          "unit": {
+            "symbol": "R$",
+            "aliases": ["reais", "real"],
+            "required": false
+          }
+        },
+        "misreads": [
+          {
+            "value": 2.5,
+            "feedback": "Essa é a economia de uma unidade. O total multiplica esse valor pela quantidade comprada."
+          }
+        ]
+      },
+      {
+        "id": "precos-3-9",
+        "skillId": "precos",
+        "familyId": "precos:learn:metodo-organizado",
+        "prompt": "Organize uma comparação justa entre duas embalagens.",
+        "explanation": "As duas ofertas precisam ser trazidas para a mesma unidade antes da conclusão.",
+        "hints": [
+          "Veja quais passos precisam de informações dos outros.",
+          "Passos independentes podem trocar de lugar; respeite o que cada passo precisa para começar.",
+          "Uma ordem possível é: Registrar preço e quantidade de cada opção → Escolher uma unidade comum → Calcular os dois preços por unidade → Comparar e declarar o critério usado."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "represent",
+            "label": "Escolher uma unidade comum"
+          },
+          {
+            "id": "solve",
+            "label": "Calcular os dois preços por unidade"
+          },
+          {
+            "id": "verify",
+            "label": "Comparar e declarar o critério usado"
+          },
+          {
+            "id": "understand",
+            "label": "Registrar preço e quantidade de cada opção"
+          }
+        ],
+        "grading": {
+          "mode": "precedence",
+          "constraints": [["understand", "solve"], ["represent", "solve"], ["solve", "verify"]]
+        }
+      },
+      {
+        "id": "precos-3-10",
+        "skillId": "precos",
+        "familyId": "precos:learn:argumentacao-1",
+        "prompt": "Explique por que o menor preço de etiqueta pode não ser a opção mais barata por unidade.",
+        "explanation": "Uma boa justificativa liga a ideia “Etiquetas diferentes só ficam comparáveis quando calculamos o mesmo tipo de unidade.” a uma conclusão verificável.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Declara e usa corretamente uma unidade comum e o custo completo.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Uma embalagem de 3 unidades por R$ 12 tem etiqueta menor que outra de 5 por R$ 15, mas custa R$ 4 por unidade contra R$ 3. Ao comparar quantidades iguais, a segunda é mais barata por unidade. Portanto, o menor total na etiqueta não garante o menor custo unitário."
+      }
+    ]
+  },
+  {
+    "id": "precos-4",
+    "version": 1,
+    "title": "O custo que fica escondido",
+    "skillId": "precos",
+    "objective": "Incluir frete, perdas e condições no custo total.",
+    "introduction": "Uma comparação justa inclui todos os custos obrigatórios e a quantidade realmente aproveitada.",
+    "lab": "groups",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["precos-3"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "precos-4-1",
+        "skillId": "precos",
+        "familyId": "precos:learn:preco-unitario",
+        "prompt": "Um pacote com 4 cadernos custa R$ 30,00. Qual é o preço por caderno?",
+        "explanation": "Preço unitário é preço total dividido pela quantidade.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: preco unitario.",
+          "Confira cada etapa: Preço unitário é preço total dividido pela quantidade."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["R$ 26,00", "R$ 120,00", "R$ 7,50"],
+        "answer": "R$ 7,50",
+        "misconceptions": {
+          "R$ 26,00": "Essa alternativa usa apenas parte dos dados. Preço unitário é preço total dividido pela quantidade.",
+          "R$ 120,00": "Essa alternativa troca a relação pedida por outra. Preço unitário é preço total dividido pela quantidade."
+        }
+      },
+      {
+        "id": "precos-4-2",
+        "skillId": "precos",
+        "familyId": "precos:learn:comparacao-unitaria",
+        "prompt": "Pacote A: 4 unidades por R$ 30,00. Pacote B: 7 por R$ 49,00. Qual tem menor preço por unidade?",
+        "explanation": "Os preços unitários são R$ 7,50 e R$ 7,00.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: comparacao unitaria.",
+          "Confira cada etapa: Os preços unitários são R$ 7,50 e R$ 7,00."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["Custam o mesmo por unidade", "Não é possível comparar", "Pacote B"],
+        "answer": "Pacote B",
+        "misconceptions": {
+          "Custam o mesmo por unidade": "Essa alternativa usa apenas parte dos dados. Os preços unitários são R$ 7,50 e R$ 7,00.",
+          "Não é possível comparar": "Essa alternativa troca a relação pedida por outra. Os preços unitários são R$ 7,50 e R$ 7,00."
+        }
+      },
+      {
+        "id": "precos-4-3",
+        "skillId": "precos",
+        "familyId": "precos:learn:frete-no-total",
+        "prompt": "Loja A cobra R$ 75,00 e frete de R$ 12,00. Loja B cobra R$ 82,00 com frete grátis. Qual total é menor?",
+        "explanation": "A comparação inclui todos os custos obrigatórios, inclusive o frete.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: frete no total.",
+          "Confira cada etapa: A comparação inclui todos os custos obrigatórios, inclusive o frete."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["Loja A: R$ 87,00", "Loja A: R$ 75,00", "Loja B: R$ 82,00"],
+        "answer": "Loja B: R$ 82,00",
+        "misconceptions": {
+          "Loja A: R$ 75,00": "Essa alternativa usa apenas parte dos dados. A comparação inclui todos os custos obrigatórios, inclusive o frete.",
+          "Loja A: R$ 87,00": "Essa alternativa troca a relação pedida por outra. A comparação inclui todos os custos obrigatórios, inclusive o frete."
+        }
+      },
+      {
+        "id": "precos-4-4",
+        "skillId": "precos",
+        "familyId": "precos:learn:leve-pague",
+        "prompt": "Uma oferta “leve 5, pague 4” usa unidades de R$ 8,00. Qual é o custo efetivo por unidade levada?",
+        "explanation": "Calculamos o total pago e dividimos por todas as unidades levadas.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: leve pague.",
+          "Confira cada etapa: Calculamos o total pago e dividimos por todas as unidades levadas."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["R$ 10,00", "R$ 8,00", "R$ 6,40"],
+        "answer": "R$ 6,40",
+        "misconceptions": {
+          "R$ 8,00": "Essa alternativa usa apenas parte dos dados. Calculamos o total pago e dividimos por todas as unidades levadas.",
+          "R$ 10,00": "Essa alternativa troca a relação pedida por outra. Calculamos o total pago e dividimos por todas as unidades levadas."
+        }
+      },
+      {
+        "id": "precos-4-5",
+        "skillId": "precos",
+        "familyId": "precos:learn:quantidade-util",
+        "prompt": "Duas embalagens têm o mesmo preço. A primeira contém 750 g e perde 20% no preparo; a segunda contém 640 g sem perda. Qual oferece mais quantidade útil?",
+        "explanation": "Comparamos a quantidade realmente utilizável depois da perda informada.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: quantidade util.",
+          "Confira cada etapa: Comparamos a quantidade realmente utilizável depois da perda informada."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["Segunda embalagem", "Faltam dados para calcular", "As duas oferecem o mesmo"],
+        "answer": "Segunda embalagem",
+        "misconceptions": {
+          "As duas oferecem o mesmo": "Essa alternativa usa apenas parte dos dados. Comparamos a quantidade realmente utilizável depois da perda informada.",
+          "Faltam dados para calcular": "Essa alternativa troca a relação pedida por outra. Comparamos a quantidade realmente utilizável depois da perda informada."
+        }
+      },
+      {
+        "id": "precos-4-6",
+        "skillId": "precos",
+        "familyId": "precos:learn:parcelas-e-total",
+        "prompt": "Uma compra pode ser paga à vista por R$ 320,00 ou em 6 parcelas de R$ 56,00. Quanto a opção parcelada custa a mais?",
+        "explanation": "Multiplicamos parcela por quantidade e comparamos o total com o preço à vista.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: parcelas e total.",
+          "Confira cada etapa: Multiplicamos parcela por quantidade e comparamos o total com o preço à vista."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["R$ 56,00", "R$ 16,00", "R$ 336,00"],
+        "answer": "R$ 16,00",
+        "misconceptions": {
+          "R$ 56,00": "Essa alternativa usa apenas parte dos dados. Multiplicamos parcela por quantidade e comparamos o total com o preço à vista.",
+          "R$ 336,00": "Essa alternativa troca a relação pedida por outra. Multiplicamos parcela por quantidade e comparamos o total com o preço à vista."
+        }
+      },
+      {
+        "id": "precos-4-7",
+        "skillId": "precos",
+        "familyId": "precos:learn:custo-de-uso",
+        "prompt": "Um passe de R$ 105,00 será usado 15 vezes. Qual é o custo por uso?",
+        "explanation": "Dividimos o custo total pelo número de usos previstos.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: custo de uso.",
+          "Confira cada etapa: Dividimos o custo total pelo número de usos previstos."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 7,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"],
+          "unit": {
+            "symbol": "R$",
+            "aliases": ["reais", "real"],
+            "required": false
+          }
+        },
+        "misreads": [
+          {
+            "value": 105,
+            "feedback": "Esse é o custo total do passe. O custo por uso divide esse valor pelo número de usos."
+          }
+        ]
+      },
+      {
+        "id": "precos-4-8",
+        "skillId": "precos",
+        "familyId": "precos:learn:economia-total",
+        "prompt": "Uma escolha economiza R$ 3,75 por unidade em 12 unidades. Qual é a economia total?",
+        "explanation": "Multiplicamos a economia por unidade pela quantidade comprada.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: economia total.",
+          "Confira cada etapa: Multiplicamos a economia por unidade pela quantidade comprada."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 45,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"],
+          "unit": {
+            "symbol": "R$",
+            "aliases": ["reais", "real"],
+            "required": false
+          }
+        },
+        "misreads": [
+          {
+            "value": 3.75,
+            "feedback": "Essa é a economia de uma unidade. O total multiplica esse valor pela quantidade comprada."
+          }
+        ]
+      },
+      {
+        "id": "precos-4-9",
+        "skillId": "precos",
+        "familyId": "precos:learn:verificacao-de-solucao",
+        "prompt": "Organize uma verificação de resposta para esta ideia: organize uma comparação justa entre duas embalagens.",
+        "explanation": "Verificar é repetir a relação com atenção à unidade e testar se a resposta respeita limites simples.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Retomar a pergunta e a unidade esperada → Refazer a representação ou relação usada → Recalcular e testar um limite ou caso simples → Comparar com a resposta e corrigir a etapa divergente."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "solve",
+            "label": "Recalcular e testar um limite ou caso simples"
+          },
+          {
+            "id": "verify",
+            "label": "Comparar com a resposta e corrigir a etapa divergente"
+          },
+          {
+            "id": "understand",
+            "label": "Retomar a pergunta e a unidade esperada"
+          },
+          {
+            "id": "represent",
+            "label": "Refazer a representação ou relação usada"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "precos-4-10",
+        "skillId": "precos",
+        "familyId": "precos:learn:argumentacao-2",
+        "prompt": "Justifique quais custos precisam entrar na comparação de duas ofertas.",
+        "explanation": "Uma boa justificativa liga a ideia “Uma comparação justa inclui todos os custos obrigatórios e a quantidade realmente aproveitada.” a uma conclusão verificável.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Declara e usa corretamente uma unidade comum e o custo completo.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Se uma oferta custa R$ 30 mais R$ 8 de frete e outra custa R$ 35 com frete grátis, os totais comparáveis são R$ 38 e R$ 35. Também entram taxas obrigatórias e a quantidade realmente aproveitada. A escolha deve usar o custo completo para a mesma necessidade."
+      }
+    ]
+  },
+  {
+    "id": "precos-5",
+    "version": 1,
+    "title": "Escolhas pelo custo de uso",
+    "skillId": "precos",
+    "objective": "Relacionar custo, quantidade útil e frequência de uso.",
+    "introduction": "Preço de compra e custo de uso respondem a perguntas diferentes; escolha a medida adequada.",
+    "lab": "groups",
+    "free": false,
+    "kind": "mission",
+    "stage": "challenge",
+    "prerequisites": ["precos-4"],
+    "estimatedMinutes": 18,
+    "items": [
+      {
+        "id": "precos-5-1",
+        "skillId": "precos",
+        "familyId": "precos:learn:preco-unitario",
+        "prompt": "Um pacote com 6 cadernos custa R$ 45,00. Qual é o preço por caderno?",
+        "explanation": "Preço unitário é preço total dividido pela quantidade.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: preco unitario.",
+          "Confira cada etapa: Preço unitário é preço total dividido pela quantidade."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["R$ 270,00", "R$ 39,00", "R$ 7,50"],
+        "answer": "R$ 7,50",
+        "misconceptions": {
+          "R$ 39,00": "Essa alternativa usa apenas parte dos dados. Preço unitário é preço total dividido pela quantidade.",
+          "R$ 270,00": "Essa alternativa troca a relação pedida por outra. Preço unitário é preço total dividido pela quantidade."
+        }
+      },
+      {
+        "id": "precos-5-2",
+        "skillId": "precos",
+        "familyId": "precos:learn:comparacao-unitaria",
+        "prompt": "Pacote A: 6 unidades por R$ 45,00. Pacote B: 10 por R$ 72,00. Qual tem menor preço por unidade?",
+        "explanation": "Os preços unitários são R$ 7,50 e R$ 7,20.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: comparacao unitaria.",
+          "Confira cada etapa: Os preços unitários são R$ 7,50 e R$ 7,20."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["Não é possível comparar", "Pacote B", "Custam o mesmo por unidade"],
+        "answer": "Pacote B",
+        "misconceptions": {
+          "Custam o mesmo por unidade": "Essa alternativa usa apenas parte dos dados. Os preços unitários são R$ 7,50 e R$ 7,20.",
+          "Não é possível comparar": "Essa alternativa troca a relação pedida por outra. Os preços unitários são R$ 7,50 e R$ 7,20."
+        }
+      },
+      {
+        "id": "precos-5-3",
+        "skillId": "precos",
+        "familyId": "precos:learn:frete-no-total",
+        "prompt": "Loja A cobra R$ 110,00 e frete de R$ 15,00. Loja B cobra R$ 118,00 com frete grátis. Qual total é menor?",
+        "explanation": "A comparação inclui todos os custos obrigatórios, inclusive o frete.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: frete no total.",
+          "Confira cada etapa: A comparação inclui todos os custos obrigatórios, inclusive o frete."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["Loja A: R$ 110,00", "Loja A: R$ 125,00", "Loja B: R$ 118,00"],
+        "answer": "Loja B: R$ 118,00",
+        "misconceptions": {
+          "Loja A: R$ 110,00": "Essa alternativa usa apenas parte dos dados. A comparação inclui todos os custos obrigatórios, inclusive o frete.",
+          "Loja A: R$ 125,00": "Essa alternativa troca a relação pedida por outra. A comparação inclui todos os custos obrigatórios, inclusive o frete."
+        }
+      },
+      {
+        "id": "precos-5-4",
+        "skillId": "precos",
+        "familyId": "precos:learn:leve-pague",
+        "prompt": "Uma oferta “leve 6, pague 5” usa unidades de R$ 10,00. Qual é o custo efetivo por unidade levada?",
+        "explanation": "Calculamos o total pago e dividimos por todas as unidades levadas.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: leve pague.",
+          "Confira cada etapa: Calculamos o total pago e dividimos por todas as unidades levadas."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["R$ 8,33", "R$ 12,00", "R$ 10,00"],
+        "answer": "R$ 8,33",
+        "misconceptions": {
+          "R$ 10,00": "Essa alternativa usa apenas parte dos dados. Calculamos o total pago e dividimos por todas as unidades levadas.",
+          "R$ 12,00": "Essa alternativa troca a relação pedida por outra. Calculamos o total pago e dividimos por todas as unidades levadas."
+        }
+      },
+      {
+        "id": "precos-5-5",
+        "skillId": "precos",
+        "familyId": "precos:learn:quantidade-util",
+        "prompt": "Duas embalagens têm o mesmo preço. A primeira contém 900 g e perde 25% no preparo; a segunda contém 700 g sem perda. Qual oferece mais quantidade útil?",
+        "explanation": "Comparamos a quantidade realmente utilizável depois da perda informada.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: quantidade util.",
+          "Confira cada etapa: Comparamos a quantidade realmente utilizável depois da perda informada."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["As duas oferecem o mesmo", "Segunda embalagem", "Faltam dados para calcular"],
+        "answer": "Segunda embalagem",
+        "misconceptions": {
+          "As duas oferecem o mesmo": "Essa alternativa usa apenas parte dos dados. Comparamos a quantidade realmente utilizável depois da perda informada.",
+          "Faltam dados para calcular": "Essa alternativa troca a relação pedida por outra. Comparamos a quantidade realmente utilizável depois da perda informada."
+        }
+      },
+      {
+        "id": "precos-5-6",
+        "skillId": "precos",
+        "familyId": "precos:learn:parcelas-e-total",
+        "prompt": "Uma compra pode ser paga à vista por R$ 540,00 ou em 8 parcelas de R$ 72,00. Quanto a opção parcelada custa a mais?",
+        "explanation": "Multiplicamos parcela por quantidade e comparamos o total com o preço à vista.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: parcelas e total.",
+          "Confira cada etapa: Multiplicamos parcela por quantidade e comparamos o total com o preço à vista."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["R$ 36,00", "R$ 576,00", "R$ 72,00"],
+        "answer": "R$ 36,00",
+        "misconceptions": {
+          "R$ 72,00": "Essa alternativa usa apenas parte dos dados. Multiplicamos parcela por quantidade e comparamos o total com o preço à vista.",
+          "R$ 576,00": "Essa alternativa troca a relação pedida por outra. Multiplicamos parcela por quantidade e comparamos o total com o preço à vista."
+        }
+      },
+      {
+        "id": "precos-5-7",
+        "skillId": "precos",
+        "familyId": "precos:learn:custo-de-uso",
+        "prompt": "Um passe de R$ 156,00 será usado 24 vezes. Qual é o custo por uso?",
+        "explanation": "Dividimos o custo total pelo número de usos previstos.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: custo de uso.",
+          "Confira cada etapa: Dividimos o custo total pelo número de usos previstos."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 6.5,
+          "tolerance": 0,
+          "acceptedForms": ["decimal", "fraction"],
+          "unit": {
+            "symbol": "R$",
+            "aliases": ["reais", "real"],
+            "required": false
+          }
+        },
+        "misreads": [
+          {
+            "value": 156,
+            "feedback": "Esse é o custo total do passe. O custo por uso divide esse valor pelo número de usos."
+          }
+        ]
+      },
+      {
+        "id": "precos-5-8",
+        "skillId": "precos",
+        "familyId": "precos:learn:economia-total",
+        "prompt": "Uma escolha economiza R$ 4,20 por unidade em 25 unidades. Qual é a economia total?",
+        "explanation": "Multiplicamos a economia por unidade pela quantidade comprada.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Procure a relação central desta família: economia total.",
+          "Confira cada etapa: Multiplicamos a economia por unidade pela quantidade comprada."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 105,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"],
+          "unit": {
+            "symbol": "R$",
+            "aliases": ["reais", "real"],
+            "required": false
+          }
+        },
+        "misreads": [
+          {
+            "value": 4.2,
+            "feedback": "Essa é a economia de uma unidade. O total multiplica esse valor pela quantidade comprada."
+          }
+        ]
+      },
+      {
+        "id": "precos-5-9",
+        "skillId": "precos",
+        "familyId": "precos:learn:comparacao-de-metodos",
+        "prompt": "Organize a comparação de dois caminhos de solução para esta ideia: organize uma comparação justa entre duas embalagens.",
+        "explanation": "Comparar métodos exige aplicar os mesmos dados, explicitar hipóteses e conferir se chegam à mesma conclusão.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Descrever duas estratégias possíveis → Executar ambas com os mesmos dados → Comparar hipóteses, etapas e resultados → Escolher uma conclusão e justificar o critério."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "verify",
+            "label": "Escolher uma conclusão e justificar o critério"
+          },
+          {
+            "id": "understand",
+            "label": "Descrever duas estratégias possíveis"
+          },
+          {
+            "id": "represent",
+            "label": "Executar ambas com os mesmos dados"
+          },
+          {
+            "id": "solve",
+            "label": "Comparar hipóteses, etapas e resultados"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "precos-5-10",
+        "skillId": "precos",
+        "familyId": "precos:learn:argumentacao-3",
+        "prompt": "Explique quando custo por uso é mais informativo que preço de compra.",
+        "explanation": "Uma boa justificativa liga a ideia “Preço de compra e custo de uso respondem a perguntas diferentes; escolha a medida adequada.” a uma conclusão verificável.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Declara e usa corretamente uma unidade comum e o custo completo.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Um item de R$ 40 usado 20 vezes custa R$ 2 por uso; outro de R$ 25 usado 5 vezes custa R$ 5 por uso. Quando durabilidade e frequência de uso diferem, dividir o custo pela quantidade de usos mostra melhor o impacto da compra."
+      }
+    ]
+  },
+  {
+    "id": "precos-recuperacao-1",
+    "version": 1,
+    "title": "Comparação de preços: novo encontro 1",
+    "skillId": "precos",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "precos-recuperacao-1-1",
+        "skillId": "precos",
+        "familyId": "precos:learn:preco-unitario",
+        "prompt": "Sete pastas idênticas custam R$ 31,50. Quanto custa uma pasta, em reais?",
+        "explanation": "31,50 ÷ 7 = 4,50.",
+        "hints": [
+          "Compare quantidades iguais.",
+          "Divida o preço pela quantidade comprada.",
+          "31,50 ÷ 7 = 4,50."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 4.5,
+          "tolerance": 0,
+          "acceptedForms": ["decimal", "fraction"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "precos-recuperacao-1-2",
+        "skillId": "precos",
+        "familyId": "precos:learn:frete-no-total",
+        "prompt": "Cinco cadernos de R$ 7,20 mais um frete único de R$ 9 custam quantos reais?",
+        "explanation": "5 × 7,20 + 9 = 45.",
+        "hints": [
+          "O total inclui valores fixos e valores por unidade.",
+          "Calcule os produtos e só depois acrescente a taxa fixa.",
+          "5 × 7,20 + 9 = 45."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 45,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "precos-recuperacao-1-3",
+        "skillId": "precos",
+        "familyId": "precos:learn:economia-total",
+        "prompt": "O mesmo jogo custa R$ 75 com entrega grátis na loja A; na B custa R$ 68 mais R$ 12 de entrega. Quantos reais se economiza escolhendo A?",
+        "explanation": "B custa 80; 80 − 75 = 5.",
+        "hints": [
+          "Compare o custo final para a mesma compra.",
+          "Inclua descontos e entrega antes de subtrair.",
+          "B custa 80; 80 − 75 = 5."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 5,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  },
+  {
+    "id": "precos-recuperacao-2",
+    "version": 1,
+    "title": "Comparação de preços: novo encontro 2",
+    "skillId": "precos",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "precos-recuperacao-2-1",
+        "skillId": "precos",
+        "familyId": "precos:learn:preco-unitario",
+        "prompt": "Um pacote de 1,5 kg custa R$ 18,60. Qual é o preço por kg, em reais?",
+        "explanation": "18,60 ÷ 1,5 = 12,40 por kg.",
+        "hints": [
+          "Compare quantidades iguais.",
+          "Divida o preço pela quantidade comprada.",
+          "18,60 ÷ 1,5 = 12,40 por kg."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 12.4,
+          "tolerance": 0,
+          "acceptedForms": ["decimal", "fraction"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "precos-recuperacao-2-2",
+        "skillId": "precos",
+        "familyId": "precos:learn:frete-no-total",
+        "prompt": "Um ingresso custa R$ 28 e a taxa é de R$ 3 por ingresso. Quanto custam quatro ingressos, em reais?",
+        "explanation": "4 × (28 + 3) = 124; a taxa se repete para cada ingresso.",
+        "hints": [
+          "O total inclui valores fixos e valores por unidade.",
+          "Some preço e taxa por ingresso antes de multiplicar pela quantidade de ingressos.",
+          "4 × (28 + 3) = 124; a taxa se repete para cada ingresso."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 124,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "precos-recuperacao-2-3",
+        "skillId": "precos",
+        "familyId": "precos:learn:economia-total",
+        "prompt": "Um kit custa R$ 90 com desconto de R$ 14 em A, ou R$ 72 com taxa de R$ 2 em B. Quantos reais B custa a menos?",
+        "explanation": "A: 76; B: 74; diferença 2.",
+        "hints": [
+          "Compare o custo final para a mesma compra.",
+          "Inclua descontos e entrega antes de subtrair.",
+          "A: 76; B: 74; diferença 2."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 2,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  }
+]

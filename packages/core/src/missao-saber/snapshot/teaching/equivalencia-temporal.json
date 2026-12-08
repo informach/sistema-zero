@@ -1,0 +1,1420 @@
+[
+  {
+    "id": "equivalencia-temporal-1",
+    "version": 1,
+    "title": "Valor hoje, valor depois",
+    "skillId": "equivalencia-temporal",
+    "objective": "Levar valores para o futuro e trazer para o presente com uma taxa de juros.",
+    "introduction": "R$ 100 hoje e R$ 100 daqui a um ano não valem o mesmo: hoje eles podem render. Levar ao futuro é multiplicar por (1 + i)ⁿ; trazer ao presente é dividir. Só se comparam valores na mesma data.",
+    "lab": "bars",
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": [],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "equivalencia-temporal-1-1",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:presente-futuro",
+        "prompt": "Com taxa de 10% ao ano, quanto valem daqui a 2 anos R$ 5.000 aplicados hoje, em reais?",
+        "explanation": "5.000 × 1,1² = 6.050.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. R$ 100 hoje e R$ 100 daqui a um ano não valem o mesmo: hoje eles podem render.",
+          "Confira cada etapa. 5.000 × 1,1² = 6.050."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 6050,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 6000,
+            "feedback": "6.000 soma 10% duas vezes sobre 5.000; no segundo ano a base é 5.500."
+          }
+        ]
+      },
+      {
+        "id": "equivalencia-temporal-1-2",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:presente-futuro",
+        "prompt": "Com taxa de 10% ao ano, R$ 11.000 daqui a um ano valem hoje:",
+        "explanation": "11.000 ÷ 1,1 = 10.000.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. R$ 100 hoje e R$ 100 daqui a um ano não valem o mesmo: hoje eles podem render.",
+          "Confira cada etapa. 11.000 ÷ 1,1 = 10.000."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["R$ 12.100", "R$ 9.900", "R$ 10.000"],
+        "answer": "R$ 10.000",
+        "misconceptions": {
+          "R$ 9.900": "9.900 tira 10% de 11.000, mas trazer ao presente é dividir por 1,1. 11.000 ÷ 1,1 = 10.000.",
+          "R$ 12.100": "12.100 leva ainda mais para o futuro. 11.000 ÷ 1,1 = 10.000."
+        }
+      },
+      {
+        "id": "equivalencia-temporal-1-3",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:presente-futuro",
+        "prompt": "Quanto é preciso aplicar hoje, a 5% ao ano, para ter R$ 4.410 daqui a 2 anos, em reais?",
+        "explanation": "4.410 ÷ 1,05² = 4.410 ÷ 1,1025 = 4.000.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. R$ 100 hoje e R$ 100 daqui a um ano não valem o mesmo: hoje eles podem render.",
+          "Confira cada etapa. 4.410 ÷ 1,05² = 4.410 ÷ 1,1025 = 4.000."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 4000,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 3969,
+            "feedback": "3.969 tira 10% de 4.410; o certo é dividir por 1,05 duas vezes."
+          }
+        ]
+      },
+      {
+        "id": "equivalencia-temporal-1-4",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:presente-futuro",
+        "prompt": "Para comparar R$ 1.000 hoje com R$ 1.080 daqui a um ano, o primeiro passo é:",
+        "explanation": "A conclusão depende da taxa: com 8% ao ano são equivalentes.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. R$ 100 hoje e R$ 100 daqui a um ano não valem o mesmo: hoje eles podem render.",
+          "Confira cada etapa. A conclusão depende da taxa: com 8% ao ano são equivalentes."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Dividir a diferença de R$ 80 pelos 12 meses",
+          "Comparar 1.000 com 1.080 diretamente, sem taxa",
+          "Escolher uma taxa e levar os dois valores à mesma data"
+        ],
+        "answer": "Escolher uma taxa e levar os dois valores à mesma data",
+        "misconceptions": {
+          "Comparar 1.000 com 1.080 diretamente, sem taxa": "Valores em datas diferentes não se comparam diretamente: R$ 1.000 hoje podem render até lá. A conclusão depende da taxa: com 8% ao ano são equivalentes.",
+          "Dividir a diferença de R$ 80 pelos 12 meses": "Repartir a diferença pelos meses não leva nenhum dos dois valores para a mesma data. A conclusão depende da taxa: com 8% ao ano são equivalentes."
+        }
+      },
+      {
+        "id": "equivalencia-temporal-1-5",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:presente-futuro",
+        "prompt": "Com taxa de 2% ao mês, quanto valem hoje R$ 1.040,40 que serão recebidos daqui a 2 meses, em reais?",
+        "explanation": "1.040,40 ÷ 1,02² = 1.040,40 ÷ 1,0404 = 1.000.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. R$ 100 hoje e R$ 100 daqui a um ano não valem o mesmo: hoje eles podem render.",
+          "Confira cada etapa. 1.040,40 ÷ 1,02² = 1.040,40 ÷ 1,0404 = 1.000."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 1000,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 1000.4,
+            "feedback": "Subtraiu 40 reais em vez de dividir pelo fator 1,0404."
+          }
+        ]
+      },
+      {
+        "id": "equivalencia-temporal-1-6",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:presente-futuro",
+        "prompt": "Quanto maior a taxa de juros, o valor presente de uma quantia a receber no futuro:",
+        "explanation": "Divide-se por um fator maior.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. R$ 100 hoje e R$ 100 daqui a um ano não valem o mesmo: hoje eles podem render.",
+          "Confira cada etapa. Divide-se por um fator maior."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["Não muda", "Fica maior", "Fica menor"],
+        "answer": "Fica menor",
+        "misconceptions": {
+          "Fica maior": "Uma taxa maior desconta mais. Divide-se por um fator maior.",
+          "Não muda": "O valor presente depende da taxa. Divide-se por um fator maior."
+        }
+      },
+      {
+        "id": "equivalencia-temporal-1-7",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:presente-futuro",
+        "prompt": "Com taxa de 20% ao ano, qual valor daqui a 1 ano equivale a R$ 2.500 hoje, em reais?",
+        "explanation": "2.500 × 1,2 = 3.000.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. R$ 100 hoje e R$ 100 daqui a um ano não valem o mesmo: hoje eles podem render.",
+          "Confira cada etapa. 2.500 × 1,2 = 3.000."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 3000,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 2083.33,
+            "feedback": "2.083,33 traz para o presente; a pergunta pede o valor futuro."
+          }
+        ]
+      },
+      {
+        "id": "equivalencia-temporal-1-8",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:presente-futuro",
+        "prompt": "Uma pessoa prefere receber R$ 500 hoje a R$ 520 daqui a um mês. Isso é coerente se:",
+        "explanation": "520/500 = 1,04: com rendimento acima de 4% ao mês, hoje vale mais. A urgência também pode justificar a escolha.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. R$ 100 hoje e R$ 100 daqui a um ano não valem o mesmo: hoje eles podem render.",
+          "Confira cada etapa. 520/500 = 1,04: com rendimento acima de 4% ao mês, hoje vale mais. A urgência também pode justificar a escolha."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Ela consegue mais de 4% ao mês ou precisa do dinheiro já",
+          "A inflação do mês for positiva, mesmo que baixa",
+          "Ela consegue qualquer rendimento acima de zero"
+        ],
+        "answer": "Ela consegue mais de 4% ao mês ou precisa do dinheiro já",
+        "misconceptions": {
+          "Ela consegue qualquer rendimento acima de zero": "Com rendimento de 1% ao mês, os R$ 500 viram só R$ 505, menos que os R$ 520; é preciso passar de 4%. 520/500 = 1,04: com rendimento acima de 4% ao mês, hoje vale mais. A urgência também pode justificar a escolha.",
+          "A inflação do mês for positiva, mesmo que baixa": "Uma inflação baixa, como 0,5% ao mês, fica longe de cobrir a diferença de 4% entre 500 e 520. 520/500 = 1,04: com rendimento acima de 4% ao mês, hoje vale mais. A urgência também pode justificar a escolha."
+        }
+      }
+    ]
+  },
+  {
+    "id": "equivalencia-temporal-2",
+    "version": 2,
+    "title": "Parcelas e à vista",
+    "skillId": "equivalencia-temporal",
+    "objective": "Comparar compras à vista e parceladas trazendo as parcelas para a data da compra.",
+    "introduction": "Parcelas futuras valem menos do que o mesmo número de reais hoje. Para saber se o parcelamento tem juros embutidos, traz-se cada parcela para a data da compra e compara-se com o preço à vista.",
+    "lab": "bars",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["equivalencia-temporal-1"],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "equivalencia-temporal-2-1",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:parcelas",
+        "prompt": "Um produto custa R$ 1.000 à vista ou 2 parcelas de R$ 550, a primeira em um mês e a segunda em dois meses. Qual é o total pago no parcelado, em reais?",
+        "explanation": "2 × 550 = 1.100.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Parcelas futuras valem menos do que o mesmo número de reais hoje.",
+          "Confira cada etapa. 2 × 550 = 1.100."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 1100,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 550,
+            "feedback": "550 é só uma parcela."
+          }
+        ]
+      },
+      {
+        "id": "equivalencia-temporal-2-2",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:parcelas",
+        "prompt": "Uma compra é paga em duas parcelas de R$ 550, uma daqui a 1 mês e outra daqui a 2 meses. Com taxa de 5% ao mês, o valor presente das duas parcelas é cerca de:",
+        "explanation": "550/1,05 + 550/1,05² ≈ 523,81 + 498,87 = 1.022,68. Cada parcela é trazida para hoje pelo seu próprio prazo.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Parcelas futuras valem menos do que o mesmo número de reais hoje.",
+          "Confira cada etapa. 550/1,05 + 550/1,05² ≈ 523,81 + 498,87 = 1.022,68. Cada parcela é trazida para hoje pelo seu próprio prazo."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["R$ 1.047,62", "R$ 1.022,68", "R$ 1.100"],
+        "answer": "R$ 1.022,68",
+        "misconceptions": {
+          "R$ 1.100": "1.100 soma as parcelas sem trazê-las para hoje. 550/1,05 + 550/1,05² ≈ 523,81 + 498,87 = 1.022,68. Cada parcela é trazida para hoje pelo seu próprio prazo.",
+          "R$ 1.047,62": "1.047,62 desconta as duas parcelas por um mês só; a segunda vence em dois meses. 550/1,05 + 550/1,05² ≈ 523,81 + 498,87 = 1.022,68. Cada parcela é trazida para hoje pelo seu próprio prazo."
+        }
+      },
+      {
+        "id": "equivalencia-temporal-2-3",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:parcelas",
+        "prompt": "Uma loja oferece 3 parcelas 'sem juros' de R$ 200 (a primeira hoje) ou 6% de desconto à vista sobre R$ 600. Qual é o preço à vista, em reais?",
+        "explanation": "600 × 0,94 = 564.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Parcelas futuras valem menos do que o mesmo número de reais hoje.",
+          "Confira cada etapa. 600 × 0,94 = 564."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 564,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 594,
+            "feedback": "594 tira 6 reais, não 6%."
+          }
+        ]
+      },
+      {
+        "id": "equivalencia-temporal-2-4",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:parcelas",
+        "prompt": "Se um produto tem o mesmo preço à vista e parcelado, sem desconto, para quem pode pagar à vista e aplicar o dinheiro com rendimento:",
+        "explanation": "Sem juros de verdade, adiar o pagamento permite que o dinheiro renda enquanto as parcelas não vencem.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Parcelas futuras valem menos do que o mesmo número de reais hoje.",
+          "Confira cada etapa. Sem juros de verdade, adiar o pagamento permite que o dinheiro renda enquanto as parcelas não vencem."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Parcelar é melhor, pois o dinheiro rende até cada parcela",
+          "Pagar à vista é melhor, pois evita ficar com dívida",
+          "Tanto faz, pois o total pago é o mesmo nas duas"
+        ],
+        "answer": "Parcelar é melhor, pois o dinheiro rende até cada parcela",
+        "misconceptions": {
+          "Pagar à vista é melhor, pois evita ficar com dívida": "Sem desconto à vista, pagar antes só abre mão do rendimento; essa dívida não tem custo. Sem juros de verdade, adiar o pagamento permite que o dinheiro renda enquanto as parcelas não vencem.",
+          "Tanto faz, pois o total pago é o mesmo nas duas": "O total é o mesmo, mas em datas diferentes: o dinheiro guardado rende até cada vencimento. Sem juros de verdade, adiar o pagamento permite que o dinheiro renda enquanto as parcelas não vencem."
+        }
+      },
+      {
+        "id": "equivalencia-temporal-2-5",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:parcelas",
+        "prompt": "Uma TV custa R$ 2.000 à vista ou 10 parcelas de R$ 230. Quantos por cento a mais se paga no total parcelando?",
+        "explanation": "10 × 230 = 2.300; 2.300 ÷ 2.000 = 1,15.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Parcelas futuras valem menos do que o mesmo número de reais hoje.",
+          "Confira cada etapa. 10 × 230 = 2.300; 2.300 ÷ 2.000 = 1,15."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 15,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 300,
+            "feedback": "300 é a diferença em reais; em porcentagem, compare com 2.000."
+          }
+        ]
+      },
+      {
+        "id": "equivalencia-temporal-2-6",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:parcelas",
+        "prompt": "Duas parcelas iguais de R$ 525, com vencimentos em 1 e 2 meses, a 5% ao mês, equivalem hoje a cerca de:",
+        "explanation": "525/1,05 + 525/1,1025 = 500 + 476,19.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Parcelas futuras valem menos do que o mesmo número de reais hoje.",
+          "Confira cada etapa. 525/1,05 + 525/1,1025 = 500 + 476,19."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["R$ 976,19", "R$ 1.000", "R$ 1.050"],
+        "answer": "R$ 976,19",
+        "misconceptions": {
+          "R$ 1.050": "1.050 soma sem descontar. 525/1,05 + 525/1,1025 = 500 + 476,19.",
+          "R$ 1.000": "Só a primeira parcela vale exatamente 500 hoje. 525/1,05 + 525/1,1025 = 500 + 476,19."
+        }
+      },
+      {
+        "id": "equivalencia-temporal-2-7",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:parcelas",
+        "prompt": "Um celular custa R$ 1.200 à vista ou R$ 1.260 em uma única parcela daqui a um mês. Qual é a taxa de juros embutida, em porcentagem?",
+        "explanation": "1.260 ÷ 1.200 = 1,05.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Parcelas futuras valem menos do que o mesmo número de reais hoje.",
+          "Confira cada etapa. 1.260 ÷ 1.200 = 1,05."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 5,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 60,
+            "feedback": "60 é a diferença em reais."
+          }
+        ]
+      },
+      {
+        "id": "equivalencia-temporal-2-8",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:parcelas",
+        "prompt": "O que o anúncio 'parcelado sem juros' pode esconder?",
+        "explanation": "Se existe desconto à vista, o parcelado tem um custo: os juros estão embutidos no preço parcelado.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Parcelas futuras valem menos do que o mesmo número de reais hoje.",
+          "Confira cada etapa. Se existe desconto à vista, o parcelado tem um custo: os juros estão embutidos no preço parcelado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Que as parcelas vão aumentando a cada mês",
+          "Nada; sem juros quer dizer sem nenhum custo",
+          "Que o preço inclui juros, e à vista poderia ter desconto"
+        ],
+        "answer": "Que o preço inclui juros, e à vista poderia ter desconto",
+        "misconceptions": {
+          "Nada; sem juros quer dizer sem nenhum custo": "O custo pode estar no preço, não numa taxa declarada. Se existe desconto à vista, o parcelado tem um custo: os juros estão embutidos no preço parcelado.",
+          "Que as parcelas vão aumentando a cada mês": "As parcelas anunciadas costumam ser fixas; o custo escondido está no preço, não em reajustes. Se existe desconto à vista, o parcelado tem um custo: os juros estão embutidos no preço parcelado."
+        }
+      }
+    ]
+  },
+  {
+    "id": "equivalencia-temporal-3",
+    "version": 1,
+    "title": "Antecipar e atrasar",
+    "skillId": "equivalencia-temporal",
+    "objective": "Calcular descontos por antecipação e encargos por atraso.",
+    "introduction": "Pagar antes do vencimento pode dar desconto; pagar depois gera multa e juros de mora. Antecipar uma dívida é trazê-la ao presente; atrasar é levá-la ao futuro com uma taxa, em geral, alta.",
+    "lab": "bars",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["equivalencia-temporal-2"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "equivalencia-temporal-3-1",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:antecipar",
+        "prompt": "Uma conta de R$ 400 tem multa de 2% e juros de 1% ao mês por atraso. Paga com 1 mês de atraso, quanto custa, em reais?",
+        "explanation": "400 + 2% (8) + 1% (4) = 412.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Pagar antes do vencimento pode dar desconto; pagar depois gera multa e juros de mora.",
+          "Confira cada etapa. 400 + 2% (8) + 1% (4) = 412."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 412,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 404,
+            "feedback": "404 esquece a multa de 2%."
+          }
+        ]
+      },
+      {
+        "id": "equivalencia-temporal-3-2",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:antecipar",
+        "prompt": "Uma dívida de R$ 1.100 vence em 1 mês. Com taxa de 10% ao mês, o valor justo para quitá-la hoje é:",
+        "explanation": "1.100 ÷ 1,1 = 1.000.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Pagar antes do vencimento pode dar desconto; pagar depois gera multa e juros de mora.",
+          "Confira cada etapa. 1.100 ÷ 1,1 = 1.000."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["R$ 990", "R$ 1.000", "R$ 1.100"],
+        "answer": "R$ 1.000",
+        "misconceptions": {
+          "R$ 990": "990 tira 10% de 1.100; o justo é dividir pelo fator. 1.100 ÷ 1,1 = 1.000.",
+          "R$ 1.100": "Pagar 1.100 hoje ignora a antecipação. 1.100 ÷ 1,1 = 1.000."
+        }
+      },
+      {
+        "id": "equivalencia-temporal-3-3",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:antecipar",
+        "prompt": "Um boleto de R$ 800 dá 3% de desconto se pago até 5 dias antes do vencimento. Quanto se paga com o desconto, em reais?",
+        "explanation": "800 × 0,97 = 776.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Pagar antes do vencimento pode dar desconto; pagar depois gera multa e juros de mora.",
+          "Confira cada etapa. 800 × 0,97 = 776."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 776,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 797,
+            "feedback": "797 tira 3 reais, não 3%."
+          }
+        ]
+      },
+      {
+        "id": "equivalencia-temporal-3-4",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:antecipar",
+        "prompt": "Uma dívida de cartão cobra 12% ao mês com juros compostos. Supondo que ela continue a essa taxa, R$ 1.000 não pagos por 3 meses viram cerca de:",
+        "explanation": "1.000 × 1,12³ ≈ 1.404,93.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Pagar antes do vencimento pode dar desconto; pagar depois gera multa e juros de mora.",
+          "Confira cada etapa. 1.000 × 1,12³ ≈ 1.404,93."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["R$ 1.405", "R$ 1.036", "R$ 1.360"],
+        "answer": "R$ 1.405",
+        "misconceptions": {
+          "R$ 1.360": "1.360 soma os juros sem capitalizar. 1.000 × 1,12³ ≈ 1.404,93.",
+          "R$ 1.036": "1.036 usa 1,2% ao mês. 1.000 × 1,12³ ≈ 1.404,93."
+        }
+      },
+      {
+        "id": "equivalencia-temporal-3-5",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:antecipar",
+        "prompt": "Um financiamento cobra 2% ao mês. Antecipar uma parcela de R$ 510 que vence daqui a 1 mês deveria custar quanto hoje, em reais?",
+        "explanation": "510 ÷ 1,02 = 500.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Pagar antes do vencimento pode dar desconto; pagar depois gera multa e juros de mora.",
+          "Confira cada etapa. 510 ÷ 1,02 = 500."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 500,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 499.8,
+            "feedback": "499,80 tira 2% de 510; o certo é dividir por 1,02."
+          }
+        ]
+      },
+      {
+        "id": "equivalencia-temporal-3-6",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:antecipar",
+        "prompt": "Por que a dívida do rotativo do cartão cresce tão rápido?",
+        "explanation": "Os juros compostos incidem sobre os juros dos meses anteriores, e taxas mensais de dois dígitos acumulam muito em poucos meses.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Pagar antes do vencimento pode dar desconto; pagar depois gera multa e juros de mora.",
+          "Confira cada etapa. Os juros compostos incidem sobre os juros dos meses anteriores, e taxas mensais de dois dígitos acumulam muito em poucos meses."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Porque a taxa mensal é alta e os juros são compostos",
+          "Porque a multa por atraso é cobrada todo mês",
+          "Porque a taxa é alta, mas os juros são simples"
+        ],
+        "answer": "Porque a taxa mensal é alta e os juros são compostos",
+        "misconceptions": {
+          "Porque a multa por atraso é cobrada todo mês": "A multa é cobrada uma vez; o que faz a dívida crescer mês a mês é o juro composto. Os juros compostos incidem sobre os juros dos meses anteriores, e taxas mensais de dois dígitos acumulam muito em poucos meses.",
+          "Porque a taxa é alta, mas os juros são simples": "Com juros simples ela cresceria sempre o mesmo valor; no rotativo, os juros de um mês rendem juros no seguinte. Os juros compostos incidem sobre os juros dos meses anteriores, e taxas mensais de dois dígitos acumulam muito em poucos meses."
+        }
+      },
+      {
+        "id": "equivalencia-temporal-3-7",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:antecipar",
+        "prompt": "A 10% ao mês, em quantos meses inteiros uma dívida parada passa a ser mais que o dobro da original?",
+        "explanation": "1,1⁷ ≈ 1,95 e 1,1⁸ ≈ 2,14.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Pagar antes do vencimento pode dar desconto; pagar depois gera multa e juros de mora.",
+          "Confira cada etapa. 1,1⁷ ≈ 1,95 e 1,1⁸ ≈ 2,14."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 8,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 10,
+            "feedback": "10 = 100 ÷ 10 é quando ela chegaria exatamente ao dobro com juros simples; com compostos passa do dobro já no 8º mês."
+          }
+        ]
+      },
+      {
+        "id": "equivalencia-temporal-3-8",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:antecipar",
+        "prompt": "Uma pessoa tem R$ 1.000 aplicados a 1% ao mês e uma dívida de R$ 1.000 a 8% ao mês. Pelas contas, o mais vantajoso é:",
+        "explanation": "Cada mês a dívida custa 80 e a aplicação rende 10: a dívida custa muito mais do que a aplicação rende.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Pagar antes do vencimento pode dar desconto; pagar depois gera multa e juros de mora.",
+          "Confira cada etapa. Cada mês a dívida custa 80 e a aplicação rende 10: a dívida custa muito mais do que a aplicação rende."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Manter as duas, porque os valores se equilibram",
+          "Usar a aplicação para quitar a dívida",
+          "Pagar só os juros da dívida com o rendimento"
+        ],
+        "answer": "Usar a aplicação para quitar a dívida",
+        "misconceptions": {
+          "Manter as duas, porque os valores se equilibram": "Os valores são iguais, mas as taxas não: mantendo as duas, perde-se 80 − 10 = 70 por mês. Cada mês a dívida custa 80 e a aplicação rende 10: a dívida custa muito mais do que a aplicação rende.",
+          "Pagar só os juros da dívida com o rendimento": "O rendimento de 10 por mês não cobre os 80 de juros, e a dívida continua cara. Cada mês a dívida custa 80 e a aplicação rende 10: a dívida custa muito mais do que a aplicação rende."
+        }
+      },
+      {
+        "id": "equivalencia-temporal-3-9",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:metodo-organizado",
+        "prompt": "Organize os passos para decidir se um parcelamento tem juros embutidos.",
+        "explanation": "Sem a taxa não se traz nada ao presente; a comparação só vale com os valores na mesma data.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Anotar o preço à vista e as parcelas com suas datas → Escolher a taxa de aplicação no mesmo período das parcelas anotadas → Trazer cada parcela para a data da compra e somar → Comparar a soma com o preço à vista."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "represent",
+            "label": "Escolher a taxa de aplicação no mesmo período das parcelas anotadas"
+          },
+          {
+            "id": "solve",
+            "label": "Trazer cada parcela para a data da compra e somar"
+          },
+          {
+            "id": "verify",
+            "label": "Comparar a soma com o preço à vista"
+          },
+          {
+            "id": "understand",
+            "label": "Anotar o preço à vista e as parcelas com suas datas"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "equivalencia-temporal-3-10",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:argumentacao-1",
+        "prompt": "Explique por que R$ 1.000 hoje valem mais que R$ 1.000 daqui a um ano, mesmo sem inflação.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: levar os valores para a mesma data.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Com R$ 1.000 hoje, posso aplicar e ter mais que R$ 1.000 daqui a um ano. Com taxa de 10% ao ano, seriam R$ 1.100. Por isso, receber R$ 1.000 só daqui a um ano equivale a receber cerca de R$ 909 hoje. O tempo tem valor porque o dinheiro pode render."
+      }
+    ]
+  },
+  {
+    "id": "equivalencia-temporal-4",
+    "version": 2,
+    "title": "Fluxos de pagamentos",
+    "skillId": "equivalencia-temporal",
+    "objective": "Comparar sequências de pagamentos ou recebimentos em datas diferentes.",
+    "introduction": "Um fluxo é uma lista de valores em datas. Para comparar dois fluxos, leva-se cada valor para uma mesma data com a mesma taxa e soma-se. O fluxo com maior valor presente, para quem recebe, é o melhor.",
+    "lab": "bars",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["equivalencia-temporal-3"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "equivalencia-temporal-4-1",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:fluxos",
+        "prompt": "Receber R$ 1.000 hoje e R$ 1.000 daqui a um ano, com taxa de 10% ao ano, vale quanto hoje, em reais? Arredonde para os centavos.",
+        "explanation": "1.000 + 1.000/1,1 = 1.000 + 909,09.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um fluxo é uma lista de valores em datas.",
+          "Confira cada etapa. 1.000 + 1.000/1,1 = 1.000 + 909,09."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 1909.09,
+          "tolerance": 0,
+          "acceptedForms": ["decimal", "fraction"]
+        },
+        "misreads": [
+          {
+            "value": 2000,
+            "feedback": "2.000 soma sem trazer o segundo valor para hoje."
+          }
+        ]
+      },
+      {
+        "id": "equivalencia-temporal-4-2",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:fluxos",
+        "prompt": "Com taxa de 10% ao ano, o que vale mais hoje: A = R$ 2.200 daqui a 1 ano ou B = R$ 2.420 daqui a 2 anos?",
+        "explanation": "2.200/1,1 = 2.000 e 2.420/1,21 = 2.000: ambos equivalem a R$ 2.000 hoje.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um fluxo é uma lista de valores em datas.",
+          "Confira cada etapa. 2.200/1,1 = 2.000 e 2.420/1,21 = 2.000: ambos equivalem a R$ 2.000 hoje."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "A, porque chega um ano antes",
+          "B, porque 2.420 é o maior valor",
+          "Valem o mesmo, R$ 2.000 hoje"
+        ],
+        "answer": "Valem o mesmo, R$ 2.000 hoje",
+        "misconceptions": {
+          "A, porque chega um ano antes": "Chegar antes conta, mas B compensa com um valor maior: os dois valem R$ 2.000 hoje. 2.200/1,1 = 2.000 e 2.420/1,21 = 2.000: ambos equivalem a R$ 2.000 hoje.",
+          "B, porque 2.420 é o maior valor": "Um valor maior mais tarde pode equivaler ao mesmo hoje: 2.420/1,21 = 2.000. 2.200/1,1 = 2.000 e 2.420/1,21 = 2.000: ambos equivalem a R$ 2.000 hoje."
+        }
+      },
+      {
+        "id": "equivalencia-temporal-4-3",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:fluxos",
+        "prompt": "Um prêmio pode ser recebido como R$ 30.000 hoje ou 3 parcelas anuais de R$ 11.000, a primeira hoje. Com taxa de 10% ao ano, qual é o valor presente das parcelas, em reais? Arredonde para os centavos.",
+        "explanation": "11.000 + 11.000/1,1 + 11.000/1,21 = 11.000 + 10.000 + 9.090,91.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um fluxo é uma lista de valores em datas.",
+          "Confira cada etapa. 11.000 + 11.000/1,1 + 11.000/1,21 = 11.000 + 10.000 + 9.090,91."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 30090.91,
+          "tolerance": 0,
+          "acceptedForms": ["decimal", "fraction"]
+        },
+        "misreads": [
+          {
+            "value": 33000,
+            "feedback": "33.000 soma sem descontar as parcelas futuras."
+          }
+        ]
+      },
+      {
+        "id": "equivalencia-temporal-4-4",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:fluxos",
+        "prompt": "Um prêmio pode ser recebido como R$ 30.000 hoje ou três parcelas anuais de R$ 11.000, a primeira hoje e as outras daqui a 1 e 2 anos. Qual opção é ligeiramente melhor para quem recebe, com taxa de 10% ao ano?",
+        "explanation": "30.090,91 > 30.000.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um fluxo é uma lista de valores em datas.",
+          "Confira cada etapa. 30.090,91 > 30.000."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Os R$ 30.000, porque são recebidos de uma vez",
+          "Empatam, pois a taxa anula os R$ 3.000 a mais",
+          "As parcelas, que valem cerca de R$ 30.091 hoje"
+        ],
+        "answer": "As parcelas, que valem cerca de R$ 30.091 hoje",
+        "misconceptions": {
+          "Os R$ 30.000, porque são recebidos de uma vez": "Receber de uma vez não basta: com 10% ao ano, as parcelas valem R$ 30.090,91 hoje, um pouco mais. 30.090,91 > 30.000.",
+          "Empatam, pois a taxa anula os R$ 3.000 a mais": "Descontar as parcelas futuras tira cerca de R$ 2.909, não os R$ 3.000 inteiros; sobra uma diferença de uns 91 reais. 30.090,91 > 30.000."
+        }
+      },
+      {
+        "id": "equivalencia-temporal-4-5",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:fluxos",
+        "prompt": "Um investimento pede R$ 10.000 hoje e devolve R$ 12.100 daqui a 2 anos. Qual é a taxa anual de retorno, em porcentagem?",
+        "explanation": "12.100/10.000 = 1,21 = 1,1².",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um fluxo é uma lista de valores em datas.",
+          "Confira cada etapa. 12.100/10.000 = 1,21 = 1,1²."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 10,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 21,
+            "feedback": "21% é o retorno nos 2 anos juntos."
+          }
+        ]
+      },
+      {
+        "id": "equivalencia-temporal-4-6",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:fluxos",
+        "prompt": "Ao aumentar a taxa usada para trazer fluxos ao presente, os fluxos com recebimentos mais distantes:",
+        "explanation": "O desconto cresce com o prazo: cada valor é dividido por (1 + i)ⁿ, e um n maior amplia o efeito da alta da taxa. Os recebimentos distantes perdem proporcionalmente mais que os próximos.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um fluxo é uma lista de valores em datas.",
+          "Confira cada etapa. O desconto cresce com o prazo: cada valor é dividido por (1 + i)ⁿ, e um n maior amplia o efeito da alta da taxa. Os recebimentos distantes perdem proporcionalmente mais que os próximos."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Perdem proporcionalmente mais valor presente",
+          "Perdem a mesma proporção que os próximos",
+          "Ganham valor presente, pois rendem por mais tempo"
+        ],
+        "answer": "Perdem proporcionalmente mais valor presente",
+        "misconceptions": {
+          "Perdem a mesma proporção que os próximos": "O prazo está no expoente do fator de desconto, então a mesma alta de taxa pesa mais nos valores distantes. O desconto cresce com o prazo: cada valor é dividido por (1 + i)ⁿ, e um n maior amplia o efeito da alta da taxa. Os recebimentos distantes perdem proporcionalmente mais que os próximos.",
+          "Ganham valor presente, pois rendem por mais tempo": "Render por mais tempo vale para quem aplica hoje; trazer ao presente com taxa maior reduz o valor. O desconto cresce com o prazo: cada valor é dividido por (1 + i)ⁿ, e um n maior amplia o efeito da alta da taxa. Os recebimentos distantes perdem proporcionalmente mais que os próximos."
+        }
+      },
+      {
+        "id": "equivalencia-temporal-4-7",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:fluxos",
+        "prompt": "Um aluguel de R$ 1.000 por mês é pago no início de cada mês. Com taxa de 1% ao mês, qual é o valor presente de 3 meses de aluguel, em reais? Arredonde para os centavos.",
+        "explanation": "1.000 + 1.000/1,01 + 1.000/1,0201 ≈ 1.000 + 990,10 + 980,30 = 2.970,40.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um fluxo é uma lista de valores em datas.",
+          "Confira cada etapa. 1.000 + 1.000/1,01 + 1.000/1,0201 ≈ 1.000 + 990,10 + 980,30 = 2.970,40."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 2970.4,
+          "tolerance": 0,
+          "acceptedForms": ["decimal", "fraction"]
+        },
+        "misreads": [
+          {
+            "value": 3000,
+            "feedback": "3.000 soma sem descontar os meses futuros."
+          }
+        ]
+      },
+      {
+        "id": "equivalencia-temporal-4-8",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:fluxos",
+        "prompt": "Para quem paga, entre dois fluxos de pagamento, o melhor é o que tem:",
+        "explanation": "Pagar menos em valor de hoje.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um fluxo é uma lista de valores em datas.",
+          "Confira cada etapa. Pagar menos em valor de hoje."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["Menor valor presente", "Maior valor presente", "Maior número de parcelas"],
+        "answer": "Menor valor presente",
+        "misconceptions": {
+          "Maior valor presente": "Maior valor presente é melhor para quem recebe. Pagar menos em valor de hoje.",
+          "Maior número de parcelas": "Mais parcelas não significa menor custo. Pagar menos em valor de hoje."
+        }
+      },
+      {
+        "id": "equivalencia-temporal-4-9",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:verificacao-de-solucao",
+        "prompt": "Depois de resolver uma atividade da missão “Fluxos de pagamentos”, coloque em ordem os passos para conferir a resposta.",
+        "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A conferência termina olhando a resposta de novo.",
+          "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "solve",
+            "label": "Recalcular e testar um caso simples"
+          },
+          {
+            "id": "verify",
+            "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
+          },
+          {
+            "id": "understand",
+            "label": "Retomar a pergunta e a unidade esperada"
+          },
+          {
+            "id": "represent",
+            "label": "Refazer a relação usada na solução"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "equivalencia-temporal-4-10",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:argumentacao-2",
+        "prompt": "Explique como descobrir se um parcelamento 'sem juros' tem juros embutidos.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: levar os valores para a mesma data.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Comparo o preço à vista com a soma e as datas das parcelas. A taxa embutida é aquela que iguala o valor presente das parcelas ao preço à vista. Se o total parcelado for maior, há juros embutidos. Se os totais forem iguais, a taxa embutida é zero: sem rendimento do dinheiro guardado, os custos são iguais; com rendimento líquido positivo, manter o saldo aplicado até cada vencimento favorece parcelar, pagando sempre em dia. O nome 'sem juros' não dispensa essa comparação."
+      }
+    ]
+  },
+  {
+    "id": "equivalencia-temporal-5",
+    "version": 2,
+    "title": "Decidir no tempo",
+    "skillId": "equivalencia-temporal",
+    "objective": "Analisar decisões de compra, crédito e poupança com equivalência de valores, declarando premissas.",
+    "introduction": "Decisões reais misturam contas e circunstâncias: a taxa que a pessoa consegue, o risco de não conseguir pagar, a urgência. A equivalência temporal dá o número; a decisão pesa esse número com o resto.",
+    "lab": "bars",
+    "free": false,
+    "kind": "mission",
+    "stage": "challenge",
+    "prerequisites": ["equivalencia-temporal-4"],
+    "estimatedMinutes": 18,
+    "items": [
+      {
+        "id": "equivalencia-temporal-5-1",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:decidir",
+        "prompt": "Uma geladeira custa R$ 3.000 à vista ou 12 × R$ 290. A pessoa não tem o dinheiro agora e a geladeira atual quebrou. Uma análise responsável considera:",
+        "explanation": "O número importa, mas a capacidade de pagar sem comprometer o essencial e a urgência também.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Decisões reais misturam contas e circunstâncias: a taxa que a pessoa consegue, o risco de não conseguir pagar, a urgência.",
+          "Confira cada etapa. O número importa, mas a capacidade de pagar sem comprometer o essencial e a urgência também."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Só a diferença entre o total parcelado e o preço à vista",
+          "Só o valor da parcela, que deve ser o menor possível",
+          "O custo extra, a urgência e se as parcelas cabem no orçamento"
+        ],
+        "answer": "O custo extra, a urgência e se as parcelas cabem no orçamento",
+        "misconceptions": {
+          "Só a diferença entre o total parcelado e o preço à vista": "O custo extra é só uma parte: ignora a urgência e se as parcelas cabem no mês. O número importa, mas a capacidade de pagar sem comprometer o essencial e a urgência também.",
+          "Só o valor da parcela, que deve ser o menor possível": "Parcela menor em mais meses pode custar muito mais no total. O número importa, mas a capacidade de pagar sem comprometer o essencial e a urgência também."
+        }
+      },
+      {
+        "id": "equivalencia-temporal-5-2",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:decidir",
+        "prompt": "Uma geladeira custa R$ 3.000 à vista ou 12 parcelas de R$ 290. Quanto se paga a mais no total parcelando, em reais?",
+        "explanation": "12 × 290 = 3.480; 3.480 − 3.000 = 480.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Decisões reais misturam contas e circunstâncias: a taxa que a pessoa consegue, o risco de não conseguir pagar, a urgência.",
+          "Confira cada etapa. 12 × 290 = 3.480; 3.480 − 3.000 = 480."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 480,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 3480,
+            "feedback": "3.480 é o total, não a diferença."
+          }
+        ]
+      },
+      {
+        "id": "equivalencia-temporal-5-3",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:decidir",
+        "prompt": "Esperar 6 meses guardando dinheiro para comprar à vista, em vez de parcelar, faz sentido quando:",
+        "explanation": "A decisão depende da urgência e do custo: esperar vale quando o desconto à vista ou os juros evitados compensam ficar sem o produto.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Decisões reais misturam contas e circunstâncias: a taxa que a pessoa consegue, o risco de não conseguir pagar, a urgência.",
+          "Confira cada etapa. A decisão depende da urgência e do custo: esperar vale quando o desconto à vista ou os juros evitados compensam ficar sem o produto."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Nunca, porque é melhor ter o produto logo",
+          "Sempre, porque pagar à vista sai sempre mais barato",
+          "O produto não é urgente e a economia compensa a espera"
+        ],
+        "answer": "O produto não é urgente e a economia compensa a espera",
+        "misconceptions": {
+          "Sempre, porque pagar à vista sai sempre mais barato": "Nem sempre à vista sai mais barato, e parcelar pode ser razoável em emergências. A decisão depende da urgência e do custo: esperar vale quando o desconto à vista ou os juros evitados compensam ficar sem o produto.",
+          "Nunca, porque é melhor ter o produto logo": "Ter logo tem valor, mas também tem custo; se o produto não é urgente, a espera pode compensar. A decisão depende da urgência e do custo: esperar vale quando o desconto à vista ou os juros evitados compensam ficar sem o produto."
+        }
+      },
+      {
+        "id": "equivalencia-temporal-5-4",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:decidir",
+        "prompt": "Uma pessoa guarda R$ 500 por mês, sem rendimento, para comprar à vista um produto de R$ 3.000. Em quantos meses junta o valor?",
+        "explanation": "3.000 ÷ 500 = 6.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Decisões reais misturam contas e circunstâncias: a taxa que a pessoa consegue, o risco de não conseguir pagar, a urgência.",
+          "Confira cada etapa. 3.000 ÷ 500 = 6."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 5,
+            "feedback": "Em 5 meses junta 2.500."
+          }
+        ]
+      },
+      {
+        "id": "equivalencia-temporal-5-5",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:decidir",
+        "prompt": "Um empréstimo consignado cobra 2% ao mês e o rotativo do cartão, 12% ao mês. Para quitar uma dívida de cartão, trocar pelo consignado:",
+        "explanation": "2% ao mês é muito menos que 12%. Trocar uma dívida cara por uma barata é uma estratégia comum, desde que as parcelas caibam no orçamento e não se volte a usar o rotativo.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Decisões reais misturam contas e circunstâncias: a taxa que a pessoa consegue, o risco de não conseguir pagar, a urgência.",
+          "Confira cada etapa. 2% ao mês é muito menos que 12%. Trocar uma dívida cara por uma barata é uma estratégia comum, desde que as parcelas caibam no orçamento e não se volte a usar o rotativo."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Não muda o custo, pois a dívida continua a mesma",
+          "Reduz muito o custo, se as parcelas couberem no orçamento",
+          "Aumenta o custo, pois são dois empréstimos em vez de um"
+        ],
+        "answer": "Reduz muito o custo, se as parcelas couberem no orçamento",
+        "misconceptions": {
+          "Não muda o custo, pois a dívida continua a mesma": "O valor devido é o mesmo, mas a taxa muda: a 2% ao mês em vez de 12%, os juros caem muito. 2% ao mês é muito menos que 12%. Trocar uma dívida cara por uma barata é uma estratégia comum, desde que as parcelas caibam no orçamento e não se volte a usar o rotativo.",
+          "Aumenta o custo, pois são dois empréstimos em vez de um": "O consignado quita o cartão, então continua havendo uma dívida só, e mais barata. 2% ao mês é muito menos que 12%. Trocar uma dívida cara por uma barata é uma estratégia comum, desde que as parcelas caibam no orçamento e não se volte a usar o rotativo."
+        }
+      },
+      {
+        "id": "equivalencia-temporal-5-6",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:decidir",
+        "prompt": "Uma dívida de R$ 2.000 no rotativo a 12% ao mês é trocada por um empréstimo a 2% ao mês. Quantos reais de juros se economizam no primeiro mês?",
+        "explanation": "12% de 2.000 = 240; 2% = 40; diferença 200.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Decisões reais misturam contas e circunstâncias: a taxa que a pessoa consegue, o risco de não conseguir pagar, a urgência.",
+          "Confira cada etapa. 12% de 2.000 = 240; 2% = 40; diferença 200."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 200,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 240,
+            "feedback": "240 são os juros do rotativo; a economia é a diferença para 40."
+          }
+        ]
+      },
+      {
+        "id": "equivalencia-temporal-5-7",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:decidir",
+        "prompt": "Uma pessoa recebe R$ 1.000 de bônus hoje. Qual é a pergunta mais importante antes de decidir o que fazer?",
+        "explanation": "Quitar dívidas caras costuma ser o melhor 'rendimento' disponível, e a reserva protege contra imprevistos.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Decisões reais misturam contas e circunstâncias: a taxa que a pessoa consegue, o risco de não conseguir pagar, a urgência.",
+          "Confira cada etapa. Quitar dívidas caras costuma ser o melhor 'rendimento' disponível, e a reserva protege contra imprevistos."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Qual aplicação rendeu mais no último ano",
+          "Se há dívidas caras ou falta reserva de emergência",
+          "Qual compra adiada dá para fazer agora"
+        ],
+        "answer": "Se há dívidas caras ou falta reserva de emergência",
+        "misconceptions": {
+          "Qual aplicação rendeu mais no último ano": "Rendimento passado não garante o futuro, e aplicar antes de quitar dívidas caras costuma sair caro. Quitar dívidas caras costuma ser o melhor 'rendimento' disponível, e a reserva protege contra imprevistos.",
+          "Qual compra adiada dá para fazer agora": "Gastar pode até ser a escolha final, mas antes vale ver se há dívidas caras ou falta reserva. Quitar dívidas caras costuma ser o melhor 'rendimento' disponível, e a reserva protege contra imprevistos."
+        }
+      },
+      {
+        "id": "equivalencia-temporal-5-8",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:decidir",
+        "prompt": "Por que a mesma compra parcelada pode ser razoável para uma pessoa e ruim para outra?",
+        "explanation": "O preço é o mesmo; a taxa de aplicação, a urgência e a folga no orçamento mudam a avaliação.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Decisões reais misturam contas e circunstâncias: a taxa que a pessoa consegue, o risco de não conseguir pagar, a urgência.",
+          "Confira cada etapa. O preço é o mesmo; a taxa de aplicação, a urgência e a folga no orçamento mudam a avaliação."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Não pode; parcelar é sempre igual para todos",
+          "Porque a matemática muda de pessoa para pessoa",
+          "Porque cada uma tem taxa, urgência e orçamento diferentes"
+        ],
+        "answer": "Porque cada uma tem taxa, urgência e orçamento diferentes",
+        "misconceptions": {
+          "Porque a matemática muda de pessoa para pessoa": "As contas são as mesmas; o que muda são as condições. O preço é o mesmo; a taxa de aplicação, a urgência e a folga no orçamento mudam a avaliação.",
+          "Não pode; parcelar é sempre igual para todos": "As condições de cada pessoa mudam a avaliação. O preço é o mesmo; a taxa de aplicação, a urgência e a folga no orçamento mudam a avaliação."
+        }
+      },
+      {
+        "id": "equivalencia-temporal-5-9",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:comparacao-de-metodos",
+        "prompt": "Na missão “Decidir no tempo”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.",
+        "explanation": "Comparar dois caminhos com os mesmos dados mostra se a conclusão é firme.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A escolha vem só depois de comparar.",
+          "A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "verify",
+            "label": "Escolher uma conclusão e justificar a escolha"
+          },
+          {
+            "id": "understand",
+            "label": "Descrever duas estratégias possíveis"
+          },
+          {
+            "id": "represent",
+            "label": "Executar as duas com os mesmos dados"
+          },
+          {
+            "id": "solve",
+            "label": "Comparar etapas e resultados"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "equivalencia-temporal-5-10",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:argumentacao-3",
+        "prompt": "Explique por que quitar uma dívida a 8% ao mês com dinheiro aplicado a 1% ao mês é vantajoso.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: levar os valores para a mesma data.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "A cada mês a dívida cresce 8%, ou R$ 80 para cada R$ 1.000, e a aplicação rende 1%, ou R$ 10. Mantendo as duas, perco R$ 70 por mês. Quitando a dívida com a aplicação, deixo de ganhar 10 e deixo de pagar 80. É como render 8% ao mês sem risco, em vez de 1%."
+      }
+    ]
+  },
+  {
+    "id": "equivalencia-temporal-recuperacao-1",
+    "version": 1,
+    "title": "Dinheiro em datas diferentes: novo encontro 1",
+    "skillId": "equivalencia-temporal",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "equivalencia-temporal-recuperacao-1-1",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:presente-futuro",
+        "prompt": "Com taxa hipotética de 10% por período, qual valor presente em reais equivale a R$ 1.331 daqui a três períodos?",
+        "explanation": "1.331/1,1³ = 1.000.",
+        "hints": [
+          "Valores em datas diferentes precisam ser levados à mesma data.",
+          "Para antecipar, divida pelo fator; para projetar, multiplique.",
+          "1.331/1,1³ = 1.000."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 1000,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "equivalencia-temporal-recuperacao-1-2",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:fluxos",
+        "prompt": "Um contrato hipotético paga R$ 220 em um período e R$ 242 em dois. Com taxa de 10% por período, qual é o valor presente total em reais?",
+        "explanation": "220/1,1 + 242/1,1² = 200 + 200 = 400.",
+        "hints": [
+          "Cada pagamento percorre seu próprio número de períodos.",
+          "Desconte cada fluxo até hoje e só depois some.",
+          "220/1,1 + 242/1,1² = 200 + 200 = 400."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 400,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "equivalencia-temporal-recuperacao-1-3",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:decidir",
+        "prompt": "Uma compra custa R$ 720 hoje ou R$ 792 em um período. Com taxa de comparação de 10% por período, qual é a diferença entre seus valores presentes, em reais?",
+        "explanation": "792/1,1 = 720; as alternativas são equivalentes nesse modelo.",
+        "hints": [
+          "Compare alternativas pelo valor na mesma data, usando a taxa informada.",
+          "O menor valor presente é o menor custo segundo esse modelo.",
+          "792/1,1 = 720; as alternativas são equivalentes nesse modelo."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 0,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  },
+  {
+    "id": "equivalencia-temporal-recuperacao-2",
+    "version": 1,
+    "title": "Dinheiro em datas diferentes: novo encontro 2",
+    "skillId": "equivalencia-temporal",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "equivalencia-temporal-recuperacao-2-1",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:presente-futuro",
+        "prompt": "R$ 512 hoje crescem 25% por período. A quanto equivalem daqui a dois períodos, em reais, sem custos?",
+        "explanation": "512 × 1,25² = 800.",
+        "hints": [
+          "Valores em datas diferentes precisam ser levados à mesma data.",
+          "Para antecipar, divida pelo fator; para projetar, multiplique.",
+          "512 × 1,25² = 800."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 800,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "equivalencia-temporal-recuperacao-2-2",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:fluxos",
+        "prompt": "Um fluxo entrega R$ 300 hoje e R$ 363 em dois períodos. A 10% por período, qual é seu valor presente em reais?",
+        "explanation": "300 + 363/1,21 = 600.",
+        "hints": [
+          "Cada pagamento percorre seu próprio número de períodos.",
+          "Desconte cada fluxo até hoje e só depois some.",
+          "300 + 363/1,21 = 600."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 600,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "equivalencia-temporal-recuperacao-2-3",
+        "skillId": "equivalencia-temporal",
+        "familyId": "equivalencia-temporal:learn:decidir",
+        "prompt": "Uma conta de R$ 550 vence em um período e pode ser quitada hoje por R$ 480. À taxa de comparação de 10%, qual é a economia de valor presente ao quitar hoje, em reais?",
+        "explanation": "O vencimento vale 550/1,1 = 500 hoje; 500 − 480 = 20.",
+        "hints": [
+          "Compare alternativas pelo valor na mesma data, usando a taxa informada.",
+          "O menor valor presente é o menor custo segundo esse modelo.",
+          "O vencimento vale 550/1,1 = 500 hoje; 500 − 480 = 20."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 20,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  }
+]

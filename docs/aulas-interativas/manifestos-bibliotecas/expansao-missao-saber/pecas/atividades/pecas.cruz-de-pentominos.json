@@ -1,0 +1,659 @@
+{
+  "schemaVersion": 1,
+  "kind": "activity",
+  "sourceNamespace": "informach.missao-saber.pecas",
+  "key": "pecas.cruz-de-pentominos",
+  "contentVersion": 1,
+  "content": {
+    "title": "A cruz de nove peças",
+    "description": "Forme a cruz com as nove peças diferentes.",
+    "objectives": [
+      {
+        "key": "montar",
+        "observableResult": "Combinar, girar e reposicionar as peças para preencher o alvo, revendo os encaixes.",
+        "criterionKeys": ["encaixe"]
+      }
+    ],
+    "criteria": [
+      {
+        "key": "encaixe",
+        "statement": "Montar o alvo com todas as peças sem sobreposição ou peças para fora.",
+        "verification": "interactive_check",
+        "scope": "creator_action",
+        "requiresAuthorialChange": false,
+        "ruleRef": "interactive-response-v1"
+      }
+    ],
+    "skillsPracticed": ["planejar", "testar"],
+    "curricularReferences": [],
+    "startingInstructions": "Forme a cruz com as nove peças diferentes.\n\nEscolha uma peça e use os botões ou o teclado para movê-la e girá-la. Você também pode arrastar. Salve a montagem para continuar depois; use Conferir quando quiser testar o encaixe.",
+    "playtestProcedure": [],
+    "homeGuide": null,
+    "professionalGuide": null,
+    "homeGuidance": [
+      "Convide a criança a escolher uma peça de cada vez e dizer onde pretende colocá-la. Ajude na leitura e nos controles quando necessário.",
+      "Quando uma tentativa não encaixar, pergunte o que ela pode girar ou reposicionar. Registre o apoio sem transformá-lo em desconto.",
+      "Você pode explorar a mesma ideia com formas de papel ou blocos disponíveis em casa. A montagem salva permite fazer pausas."
+    ],
+    "professionalGuidance": [
+      "Observe as tentativas de decomposição, rotação e recomposição. O encaixe conferido descreve esta tarefa; não é um diagnóstico nem um retrato geral da criança.",
+      "A faixa e os anos são uma adaptação editorial das faixas a–d da fonte. A faixa d significa 8º ano em diante; revise mediação, linguagem e referências antes de publicar.",
+      "A correção aceita qualquer montagem geometricamente válida. A montagem de referência e a estratégia permanecem na autoria da equipe."
+    ],
+    "variants": [
+      {
+        "key": "familia",
+        "title": "Montar em família",
+        "modality": "interactive",
+        "interactionPolicy": {
+          "mode": "mastery"
+        },
+        "audience": "home",
+        "devices": ["desktop", "tablet", "phone"],
+        "format": "solve",
+        "authorialContribution": "Escolher os encaixes, testar giros e construir a própria montagem.",
+        "requiredChanges": [],
+        "baseline": null,
+        "solution": null,
+        "estimatedMinutes": 20,
+        "prerequisites": [],
+        "supports": [
+          "Ler o objetivo com alguém.",
+          "Usar os botões ou o teclado no lugar do arrasto."
+        ],
+        "alternatives": [
+          "Salvar, fazer uma pausa e continuar a montagem.",
+          "Usar as diferentes vistas nos desafios de sólidos."
+        ],
+        "steps": [
+          {
+            "key": "montagem",
+            "title": "Monte as peças",
+            "learnerDocument": null,
+            "workspace": {
+              "kind": "interactive",
+              "interaction": {
+                "version": 1,
+                "prompt": "Forme a cruz com as nove peças diferentes.",
+                "hints": [],
+                "kind": "pieces",
+                "config": {
+                  "challenge": {
+                    "id": "cruz-de-pentominos",
+                    "nome": "A cruz de nove peças",
+                    "conhecidoComo": "Cruz de pentominós",
+                    "faixa": "c",
+                    "objetivo": "Forme a cruz com as nove peças diferentes.",
+                    "tipo": "malha-plano",
+                    "pecas": [
+                      {
+                        "id": "F",
+                        "nome": "Peça F",
+                        "cor": "#2FBF6B",
+                        "celulas": [[1, 0, 0], [2, 0, 0], [0, 1, 0], [1, 1, 0], [1, 2, 0]]
+                      },
+                      {
+                        "id": "I",
+                        "nome": "Peça I",
+                        "cor": "#8B5CF6",
+                        "celulas": [[0, 0, 0], [0, 1, 0], [0, 2, 0], [0, 3, 0], [0, 4, 0]]
+                      },
+                      {
+                        "id": "L",
+                        "nome": "Peça L",
+                        "cor": "#FFC23C",
+                        "celulas": [[0, 0, 0], [0, 1, 0], [0, 2, 0], [0, 3, 0], [1, 3, 0]]
+                      },
+                      {
+                        "id": "N",
+                        "nome": "Peça N",
+                        "cor": "#FF8A3D",
+                        "celulas": [[0, 0, 0], [0, 1, 0], [1, 1, 0], [1, 2, 0], [1, 3, 0]]
+                      },
+                      {
+                        "id": "P",
+                        "nome": "Peça P",
+                        "cor": "#1B5CF3",
+                        "celulas": [[0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0], [0, 2, 0]]
+                      },
+                      {
+                        "id": "T",
+                        "nome": "Peça T",
+                        "cor": "#22C9E0",
+                        "celulas": [[0, 0, 0], [1, 0, 0], [2, 0, 0], [1, 1, 0], [1, 2, 0]]
+                      },
+                      {
+                        "id": "U",
+                        "nome": "Peça U",
+                        "cor": "#0D844C",
+                        "celulas": [[0, 0, 0], [2, 0, 0], [0, 1, 0], [1, 1, 0], [2, 1, 0]]
+                      },
+                      {
+                        "id": "V",
+                        "nome": "Peça V",
+                        "cor": "#6D28D9",
+                        "celulas": [[0, 0, 0], [0, 1, 0], [0, 2, 0], [1, 2, 0], [2, 2, 0]]
+                      },
+                      {
+                        "id": "Y",
+                        "nome": "Peça Y",
+                        "cor": "#C2410C",
+                        "celulas": [[1, 0, 0], [0, 1, 0], [1, 1, 0], [1, 2, 0], [1, 3, 0]]
+                      }
+                    ],
+                    "alvo": [
+                      [3, 0, 0],
+                      [4, 0, 0],
+                      [5, 0, 0],
+                      [3, 1, 0],
+                      [4, 1, 0],
+                      [5, 1, 0],
+                      [3, 2, 0],
+                      [4, 2, 0],
+                      [5, 2, 0],
+                      [0, 3, 0],
+                      [1, 3, 0],
+                      [2, 3, 0],
+                      [3, 3, 0],
+                      [4, 3, 0],
+                      [5, 3, 0],
+                      [6, 3, 0],
+                      [7, 3, 0],
+                      [8, 3, 0],
+                      [0, 4, 0],
+                      [1, 4, 0],
+                      [2, 4, 0],
+                      [3, 4, 0],
+                      [4, 4, 0],
+                      [5, 4, 0],
+                      [6, 4, 0],
+                      [7, 4, 0],
+                      [8, 4, 0],
+                      [0, 5, 0],
+                      [1, 5, 0],
+                      [2, 5, 0],
+                      [3, 5, 0],
+                      [4, 5, 0],
+                      [5, 5, 0],
+                      [6, 5, 0],
+                      [7, 5, 0],
+                      [8, 5, 0],
+                      [3, 6, 0],
+                      [4, 6, 0],
+                      [5, 6, 0],
+                      [3, 7, 0],
+                      [4, 7, 0],
+                      [5, 7, 0],
+                      [3, 8, 0],
+                      [4, 8, 0],
+                      [5, 8, 0]
+                    ]
+                  },
+                  "initialArrangement": {
+                    "tipo": "malha",
+                    "poses": {
+                      "V": {
+                        "x": 2,
+                        "y": -4,
+                        "z": 0,
+                        "o": 1
+                      },
+                      "L": {
+                        "x": 4,
+                        "y": -2,
+                        "z": 0,
+                        "o": 3
+                      },
+                      "U": {
+                        "x": 1,
+                        "y": -8,
+                        "z": 0,
+                        "o": 1
+                      },
+                      "I": {
+                        "x": 7,
+                        "y": -6,
+                        "z": 0,
+                        "o": 1
+                      },
+                      "P": {
+                        "x": 0,
+                        "y": -12,
+                        "z": 0,
+                        "o": 0
+                      },
+                      "Y": {
+                        "x": 6,
+                        "y": -11,
+                        "z": 0,
+                        "o": 1
+                      },
+                      "N": {
+                        "x": 8,
+                        "y": -13,
+                        "z": 0,
+                        "o": 0
+                      },
+                      "F": {
+                        "x": 0,
+                        "y": -17,
+                        "z": 0,
+                        "o": 0
+                      },
+                      "T": {
+                        "x": 6,
+                        "y": -17,
+                        "z": 0,
+                        "o": 1
+                      }
+                    }
+                  }
+                },
+                "solution": {
+                  "engineVersion": "pieces-v1",
+                  "explanation": "As pontas dos braços são estreitas: só algumas peças cabem nelas. Comece por elas.",
+                  "referenceArrangement": {
+                    "tipo": "malha",
+                    "poses": {
+                      "F": {
+                        "x": 5,
+                        "y": 5,
+                        "z": 0,
+                        "o": 1
+                      },
+                      "I": {
+                        "x": 3,
+                        "y": 0,
+                        "z": 0,
+                        "o": 0
+                      },
+                      "L": {
+                        "x": 4,
+                        "y": 3,
+                        "z": 0,
+                        "o": 6
+                      },
+                      "N": {
+                        "x": 4,
+                        "y": 4,
+                        "z": 0,
+                        "o": 7
+                      },
+                      "P": {
+                        "x": 3,
+                        "y": 8,
+                        "z": 0,
+                        "o": 3
+                      },
+                      "T": {
+                        "x": 8,
+                        "y": 3,
+                        "z": 0,
+                        "o": 1
+                      },
+                      "U": {
+                        "x": 2,
+                        "y": 4,
+                        "z": 0,
+                        "o": 2
+                      },
+                      "V": {
+                        "x": 5,
+                        "y": 1,
+                        "z": 0,
+                        "o": 0
+                      },
+                      "Y": {
+                        "x": 0,
+                        "y": 4,
+                        "z": 0,
+                        "o": 7
+                      }
+                    }
+                  }
+                },
+                "provenance": {
+                  "repository": "informach/informach-apps",
+                  "commit": "e26917c48774e10cd3587b060056de831790f597",
+                  "path": "apps/missao-saber/src/features/pecas",
+                  "sourceActivityId": "cruz-de-pentominos",
+                  "sourceVersion": 1,
+                  "adaptationVersion": 1
+                }
+              }
+            },
+            "learning": {
+              "skillKey": "composicao-de-figuras",
+              "problemFamilyKey": "pecas:cruz-de-pentominos",
+              "purpose": "independent-practice",
+              "domain": "common",
+              "sourceItemId": "cruz-de-pentominos"
+            },
+            "criterionKeys": ["encaixe"],
+            "assets": []
+          }
+        ]
+      },
+      {
+        "key": "profissional",
+        "title": "Montar com mediação",
+        "modality": "interactive",
+        "interactionPolicy": {
+          "mode": "mastery"
+        },
+        "audience": "professional",
+        "devices": ["desktop", "tablet", "phone"],
+        "format": "solve",
+        "authorialContribution": "Escolher os encaixes, testar giros e construir a própria montagem.",
+        "requiredChanges": [],
+        "baseline": null,
+        "solution": null,
+        "estimatedMinutes": 20,
+        "prerequisites": [],
+        "supports": [
+          "Ler o objetivo com alguém.",
+          "Usar os botões ou o teclado no lugar do arrasto."
+        ],
+        "alternatives": [
+          "Salvar, fazer uma pausa e continuar a montagem.",
+          "Usar as diferentes vistas nos desafios de sólidos."
+        ],
+        "steps": [
+          {
+            "key": "montagem",
+            "title": "Monte as peças",
+            "learnerDocument": null,
+            "workspace": {
+              "kind": "interactive",
+              "interaction": {
+                "version": 1,
+                "prompt": "Forme a cruz com as nove peças diferentes.",
+                "hints": [],
+                "kind": "pieces",
+                "config": {
+                  "challenge": {
+                    "id": "cruz-de-pentominos",
+                    "nome": "A cruz de nove peças",
+                    "conhecidoComo": "Cruz de pentominós",
+                    "faixa": "c",
+                    "objetivo": "Forme a cruz com as nove peças diferentes.",
+                    "tipo": "malha-plano",
+                    "pecas": [
+                      {
+                        "id": "F",
+                        "nome": "Peça F",
+                        "cor": "#2FBF6B",
+                        "celulas": [[1, 0, 0], [2, 0, 0], [0, 1, 0], [1, 1, 0], [1, 2, 0]]
+                      },
+                      {
+                        "id": "I",
+                        "nome": "Peça I",
+                        "cor": "#8B5CF6",
+                        "celulas": [[0, 0, 0], [0, 1, 0], [0, 2, 0], [0, 3, 0], [0, 4, 0]]
+                      },
+                      {
+                        "id": "L",
+                        "nome": "Peça L",
+                        "cor": "#FFC23C",
+                        "celulas": [[0, 0, 0], [0, 1, 0], [0, 2, 0], [0, 3, 0], [1, 3, 0]]
+                      },
+                      {
+                        "id": "N",
+                        "nome": "Peça N",
+                        "cor": "#FF8A3D",
+                        "celulas": [[0, 0, 0], [0, 1, 0], [1, 1, 0], [1, 2, 0], [1, 3, 0]]
+                      },
+                      {
+                        "id": "P",
+                        "nome": "Peça P",
+                        "cor": "#1B5CF3",
+                        "celulas": [[0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0], [0, 2, 0]]
+                      },
+                      {
+                        "id": "T",
+                        "nome": "Peça T",
+                        "cor": "#22C9E0",
+                        "celulas": [[0, 0, 0], [1, 0, 0], [2, 0, 0], [1, 1, 0], [1, 2, 0]]
+                      },
+                      {
+                        "id": "U",
+                        "nome": "Peça U",
+                        "cor": "#0D844C",
+                        "celulas": [[0, 0, 0], [2, 0, 0], [0, 1, 0], [1, 1, 0], [2, 1, 0]]
+                      },
+                      {
+                        "id": "V",
+                        "nome": "Peça V",
+                        "cor": "#6D28D9",
+                        "celulas": [[0, 0, 0], [0, 1, 0], [0, 2, 0], [1, 2, 0], [2, 2, 0]]
+                      },
+                      {
+                        "id": "Y",
+                        "nome": "Peça Y",
+                        "cor": "#C2410C",
+                        "celulas": [[1, 0, 0], [0, 1, 0], [1, 1, 0], [1, 2, 0], [1, 3, 0]]
+                      }
+                    ],
+                    "alvo": [
+                      [3, 0, 0],
+                      [4, 0, 0],
+                      [5, 0, 0],
+                      [3, 1, 0],
+                      [4, 1, 0],
+                      [5, 1, 0],
+                      [3, 2, 0],
+                      [4, 2, 0],
+                      [5, 2, 0],
+                      [0, 3, 0],
+                      [1, 3, 0],
+                      [2, 3, 0],
+                      [3, 3, 0],
+                      [4, 3, 0],
+                      [5, 3, 0],
+                      [6, 3, 0],
+                      [7, 3, 0],
+                      [8, 3, 0],
+                      [0, 4, 0],
+                      [1, 4, 0],
+                      [2, 4, 0],
+                      [3, 4, 0],
+                      [4, 4, 0],
+                      [5, 4, 0],
+                      [6, 4, 0],
+                      [7, 4, 0],
+                      [8, 4, 0],
+                      [0, 5, 0],
+                      [1, 5, 0],
+                      [2, 5, 0],
+                      [3, 5, 0],
+                      [4, 5, 0],
+                      [5, 5, 0],
+                      [6, 5, 0],
+                      [7, 5, 0],
+                      [8, 5, 0],
+                      [3, 6, 0],
+                      [4, 6, 0],
+                      [5, 6, 0],
+                      [3, 7, 0],
+                      [4, 7, 0],
+                      [5, 7, 0],
+                      [3, 8, 0],
+                      [4, 8, 0],
+                      [5, 8, 0]
+                    ]
+                  },
+                  "initialArrangement": {
+                    "tipo": "malha",
+                    "poses": {
+                      "V": {
+                        "x": 2,
+                        "y": -4,
+                        "z": 0,
+                        "o": 1
+                      },
+                      "L": {
+                        "x": 4,
+                        "y": -2,
+                        "z": 0,
+                        "o": 3
+                      },
+                      "U": {
+                        "x": 1,
+                        "y": -8,
+                        "z": 0,
+                        "o": 1
+                      },
+                      "I": {
+                        "x": 7,
+                        "y": -6,
+                        "z": 0,
+                        "o": 1
+                      },
+                      "P": {
+                        "x": 0,
+                        "y": -12,
+                        "z": 0,
+                        "o": 0
+                      },
+                      "Y": {
+                        "x": 6,
+                        "y": -11,
+                        "z": 0,
+                        "o": 1
+                      },
+                      "N": {
+                        "x": 8,
+                        "y": -13,
+                        "z": 0,
+                        "o": 0
+                      },
+                      "F": {
+                        "x": 0,
+                        "y": -17,
+                        "z": 0,
+                        "o": 0
+                      },
+                      "T": {
+                        "x": 6,
+                        "y": -17,
+                        "z": 0,
+                        "o": 1
+                      }
+                    }
+                  }
+                },
+                "solution": {
+                  "engineVersion": "pieces-v1",
+                  "explanation": "As pontas dos braços são estreitas: só algumas peças cabem nelas. Comece por elas.",
+                  "referenceArrangement": {
+                    "tipo": "malha",
+                    "poses": {
+                      "F": {
+                        "x": 5,
+                        "y": 5,
+                        "z": 0,
+                        "o": 1
+                      },
+                      "I": {
+                        "x": 3,
+                        "y": 0,
+                        "z": 0,
+                        "o": 0
+                      },
+                      "L": {
+                        "x": 4,
+                        "y": 3,
+                        "z": 0,
+                        "o": 6
+                      },
+                      "N": {
+                        "x": 4,
+                        "y": 4,
+                        "z": 0,
+                        "o": 7
+                      },
+                      "P": {
+                        "x": 3,
+                        "y": 8,
+                        "z": 0,
+                        "o": 3
+                      },
+                      "T": {
+                        "x": 8,
+                        "y": 3,
+                        "z": 0,
+                        "o": 1
+                      },
+                      "U": {
+                        "x": 2,
+                        "y": 4,
+                        "z": 0,
+                        "o": 2
+                      },
+                      "V": {
+                        "x": 5,
+                        "y": 1,
+                        "z": 0,
+                        "o": 0
+                      },
+                      "Y": {
+                        "x": 0,
+                        "y": 4,
+                        "z": 0,
+                        "o": 7
+                      }
+                    }
+                  }
+                },
+                "provenance": {
+                  "repository": "informach/informach-apps",
+                  "commit": "e26917c48774e10cd3587b060056de831790f597",
+                  "path": "apps/missao-saber/src/features/pecas",
+                  "sourceActivityId": "cruz-de-pentominos",
+                  "sourceVersion": 1,
+                  "adaptationVersion": 1
+                }
+              }
+            },
+            "learning": {
+              "skillKey": "composicao-de-figuras",
+              "problemFamilyKey": "pecas:cruz-de-pentominos",
+              "purpose": "independent-practice",
+              "domain": "common",
+              "sourceItemId": "cruz-de-pentominos"
+            },
+            "criterionKeys": ["encaixe"],
+            "assets": []
+          }
+        ]
+      }
+    ],
+    "record": {
+      "levels": {
+        "from": 6,
+        "to": 7
+      },
+      "suggestedAges": {
+        "from": 11,
+        "to": 12
+      },
+      "primaryArea": "ma-formas-transformacoes",
+      "secondaryAreas": [],
+      "ageBand": "inventor",
+      "learningArea": "matematica"
+    },
+    "learning": {
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "sourceKey": "pecas:cruz-de-pentominos",
+      "sourceKind": "pieces",
+      "skillKeys": ["composicao-de-figuras"],
+      "prerequisiteKeys": [],
+      "trackKeys": [],
+      "stage": "challenge",
+      "gradeRange": {
+        "from": 6,
+        "to": 7
+      }
+    }
+  }
+}

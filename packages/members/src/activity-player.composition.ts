@@ -4,6 +4,10 @@ import type {
   GuardianCoverageResponse,
   LearnerAccessDecisionRequest,
 } from '@sistemazero/core/access-rights'
+import {
+  MISSAO_SABER_SKILL_NAMESPACE,
+  missaoSaberSkillLabel,
+} from '@sistemazero/core/activity-learning'
 import type { Logger } from '@sistemazero/core/logging'
 import type { WorkContinuityService } from './application/access-rights/work-continuity.service'
 import {
@@ -11,6 +15,7 @@ import {
   type ActivityObjectiveEvaluator,
   NO_CONFIRMER_IN_F1,
 } from './application/activity-attempts/activity-attempt.service'
+import { ActivityLearningService } from './application/activity-attempts/activity-learning.service'
 import { ActivityMeasurementService } from './application/activity-attempts/activity-measurement.service'
 import { PinnedRevisionActivityRules } from './application/activity-attempts/studio-objective-rules'
 import { ActivityDemoService } from './application/activity-guidance/activity-demo.service'
@@ -30,12 +35,14 @@ import { DrizzleActivityCatalogueReader } from './infrastructure/persistence/dri
 import { DrizzleActivityDemoNoticeRepository } from './infrastructure/persistence/drizzle/activity-demo-notice.repository'
 import { DrizzleActivityDemoPrivateRepository } from './infrastructure/persistence/drizzle/activity-demo-private.repository'
 import { DrizzleActivityDemoRepository } from './infrastructure/persistence/drizzle/activity-demos.repository'
+import { DrizzleActivityLearningRepository } from './infrastructure/persistence/drizzle/activity-learning.repository'
 import { DrizzleActivityLibraryRepository } from './infrastructure/persistence/drizzle/activity-library.repository'
 import { DrizzleActivityMeasurementRepository } from './infrastructure/persistence/drizzle/activity-measurements.repository'
 import { DrizzleActivitySuggestionRepository } from './infrastructure/persistence/drizzle/activity-suggestions.repository'
 import type { Database } from './infrastructure/persistence/drizzle/db'
 import type { LearnerSubjectFactory } from './interfaces/http/learner-subject'
 import type { ActivityGuidanceRoutesDeps } from './interfaces/http/routes/activity-guidance.routes'
+import type { activityLearningRoutes } from './interfaces/http/routes/activity-learning.routes'
 import type { ActivityPlayerRoutesDeps } from './interfaces/http/routes/activity-player.routes'
 
 /**
@@ -69,6 +76,7 @@ export function createActivityPlayer(input: {
   noticeEnabled: boolean
   runNoticeCycle: () => Promise<unknown>
   httpDeps: {
+    activityLearning: Parameters<typeof activityLearningRoutes>[0]
     activityPlayer: ActivityPlayerRoutesDeps
     activityGuidance: ActivityGuidanceRoutesDeps
   }
@@ -156,6 +164,21 @@ export function createActivityPlayer(input: {
     noticeEnabled: notices !== null,
     runNoticeCycle: () => notices?.runCycle() ?? Promise.resolve(null),
     httpDeps: {
+      activityLearning: {
+        learning: new ActivityLearningService({
+          attempts,
+          repository,
+          learning: new DrizzleActivityLearningRepository((namespace, skill) =>
+            namespace === MISSAO_SABER_SKILL_NAMESPACE
+              ? (missaoSaberSkillLabel(skill) ?? skill)
+              : skill,
+          ),
+          guardian: input.guardianAuthority,
+          clock: input.clock,
+        }),
+        learnerSubject: input.learnerSubject,
+        internalToken: input.env.INTERNAL_API_TOKEN,
+      },
       activityGuidance: {
         guidance,
         demos,

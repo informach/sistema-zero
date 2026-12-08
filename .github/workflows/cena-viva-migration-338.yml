@@ -1,0 +1,203 @@
+name: PR338 — gerar e provar migration 0314
+
+on:
+  push:
+    branches: [qa/cena-viva-migration-338]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr338-migration314-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  generate-and-prove:
+    name: Geração oficial e PostgreSQL descartável
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: sistemazero
+        ports:
+          - 55432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d sistemazero"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Instalar dependências do lockfile
+        run: bun install --frozen-lockfile
+
+      - name: Conferir baseline exato de staging e ponto da prova de upgrade
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import { createHash } from 'node:crypto';
+          import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+          import { join } from 'node:path';
+
+          const folder = 'packages/members/src/infrastructure/persistence/drizzle/migrations';
+          // Bytes publicados em staging 3f06180ccbc4344466431f086e3aae3136a2081c.
+          const baseline = {
+            '0313_activity_response_modes.sql': '6c8547ff928e40928b0cba6c9c8f2f075055b5b65b93b21d3324af0d31c928c1',
+            'meta/0313_snapshot.json': '9b1d0563170f6aafd98e6cce113bea9cd5bd464bf65321f1340355c70c53a710',
+            'meta/_journal.json': '363fb6487031ad3885618b54cb9fb4f43a279375bfd7ce96c4b94e08cd4c12bd',
+          };
+          for (const [file, expected] of Object.entries(baseline)) {
+            const actual = createHash('sha256').update(readFileSync(join(folder, file))).digest('hex');
+            assert.equal(actual, expected, `Baseline de staging alterado: ${file}`);
+          }
+          for (const file of [
+            '0313_creator_tool_preferences.sql',
+            '0314_creator_tool_preferences.sql',
+            'meta/0314_snapshot.json',
+          ]) assert.equal(existsSync(join(folder, file)), false, `Arquivo inesperado antes da geração: ${file}`);
+
+          const journal = JSON.parse(readFileSync(join(folder, 'meta/_journal.json'), 'utf8'));
+          assert.equal(journal.entries.length, 314);
+          assert.deepEqual(journal.entries.at(-1), {
+            idx: 313,
+            version: '7',
+            when: 1796749217310,
+            tag: '0313_activity_response_modes',
+            breakpoints: true,
+          });
+          const test = readFileSync('packages/members/tests/db/learning-preferences.test.ts', 'utf8');
+          assert.match(test, /beforeTag:\s*'0314_creator_tool_preferences'/);
+          assert.doesNotMatch(test, /0313_creator_tool_preferences/);
+          writeFileSync(join(process.env.RUNNER_TEMP, 'pr338-migration-baseline.json'), JSON.stringify({ baseline, journal }));
+          console.log('Baseline exato de staging confirmado; upgrade preparado antes da 0314.');
+          NODE
+
+      - name: Gerar 0314 pelo script oficial e CLI do lockfile
+        working-directory: packages/members
+        env:
+          DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
+        run: bun --no-env-file run db:generate --name=creator_tool_preferences
+
+      - name: Validar append único, snapshot e ADD COLUMN exclusivo
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import { execFileSync } from 'node:child_process';
+          import { createHash } from 'node:crypto';
+          import { readFileSync, writeFileSync } from 'node:fs';
+          import { join } from 'node:path';
+
+          const folder = 'packages/members/src/infrastructure/persistence/drizzle/migrations';
+          const baseline = JSON.parse(readFileSync(join(process.env.RUNNER_TEMP, 'pr338-migration-baseline.json'), 'utf8'));
+          const digest = (file) => createHash('sha256').update(readFileSync(join(folder, file))).digest('hex');
+          for (const file of ['0313_activity_response_modes.sql', 'meta/0313_snapshot.json']) {
+            assert.equal(digest(file), baseline.baseline[file], `Histórico 0313 alterado: ${file}`);
+          }
+          const journal = JSON.parse(readFileSync(join(folder, 'meta/_journal.json'), 'utf8'));
+          const { entries: beforeEntries, ...beforeHeader } = baseline.journal;
+          const { entries, ...header } = journal;
+          assert.deepEqual(header, beforeHeader, 'Cabeçalho do journal alterado');
+          assert.equal(entries.length, beforeEntries.length + 1, 'A geração deve acrescentar exatamente uma entrada');
+          assert.deepEqual(entries.slice(0, -1), beforeEntries, 'Entradas históricas do journal alteradas');
+          const added = entries.at(-1);
+          assert.ok(Number.isSafeInteger(added.when) && added.when > beforeEntries.at(-1).when, 'when da 0314 deve superar o da 0313');
+          assert.deepEqual(added, {
+            idx: 314,
+            version: '7',
+            when: added.when,
+            tag: '0314_creator_tool_preferences',
+            breakpoints: true,
+          });
+
+          const sql = readFileSync(join(folder, '0314_creator_tool_preferences.sql'), 'utf8');
+          const expectedSql = `ALTER TABLE "members"."learning_preferences" ADD COLUMN "creator_tool_preferences" jsonb DEFAULT '{"version":1,"tools":{}}'::jsonb NOT NULL;`;
+          assert.equal(sql.trim(), expectedSql, 'SQL novo deve conter somente o ADD da coluna de preferências');
+
+          const oldSnapshot = JSON.parse(readFileSync(join(folder, 'meta/0313_snapshot.json'), 'utf8'));
+          const snapshot = JSON.parse(readFileSync(join(folder, 'meta/0314_snapshot.json'), 'utf8'));
+          assert.equal(oldSnapshot.id, '3e1549fb-3298-4153-99f9-218b2f336abd');
+          assert.equal(snapshot.prevId, oldSnapshot.id, 'Snapshot 0314 deve descender do 0313 de staging');
+          assert.match(snapshot.id, /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i);
+          assert.notEqual(snapshot.id, oldSnapshot.id);
+          const expectedSnapshot = structuredClone(oldSnapshot);
+          expectedSnapshot.id = snapshot.id;
+          expectedSnapshot.prevId = oldSnapshot.id;
+          assert.equal(expectedSnapshot.tables['members.learning_preferences'].columns.creator_tool_preferences, undefined);
+          expectedSnapshot.tables['members.learning_preferences'].columns.creator_tool_preferences = {
+            name: 'creator_tool_preferences',
+            type: 'jsonb',
+            primaryKey: false,
+            notNull: true,
+            default: `'{"version":1,"tools":{}}'::jsonb`,
+          };
+          assert.deepEqual(snapshot, expectedSnapshot, 'Snapshot deve preservar todo o schema de staging e acrescentar somente a coluna');
+
+          const lines = (args) => execFileSync('git', args, { encoding: 'utf8' }).trim().split('\n').filter(Boolean).sort();
+          assert.deepEqual(lines(['diff', '--name-only', 'HEAD', '--']), [`${folder}/meta/_journal.json`]);
+          assert.deepEqual(lines(['ls-files', '--others', '--exclude-standard']), [
+            `${folder}/0314_creator_tool_preferences.sql`,
+            `${folder}/meta/0314_snapshot.json`,
+          ].sort());
+          const generated = Object.fromEntries([
+            '0314_creator_tool_preferences.sql',
+            'meta/0314_snapshot.json',
+            'meta/_journal.json',
+          ].map((file) => [file, digest(file)]));
+          writeFileSync(join(process.env.RUNNER_TEMP, 'pr338-migration-generated-hashes.json'), JSON.stringify(generated));
+          console.log(JSON.stringify({ previous: beforeEntries.at(-1), added, prevId: snapshot.prevId, sha256: generated }, null, 2));
+          NODE
+
+      - name: Contrato oficial da linhagem histórica
+        working-directory: packages/members
+        run: bun --no-env-file test tests/unit/journal-historical-lineage.test.ts
+
+      - name: Upgrade das preferências e linhagem oficial no PostgreSQL descartável
+        working-directory: packages/members
+        env:
+          ACCESS_RIGHTS_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
+          ACCESS_RIGHTS_TEST_REQUIRED: '1'
+        # Os harnesses existentes criam bancos próprios, migram a cadeia real e os eliminam.
+        # A prova histórica também chama o preflight oficial com --environment local.
+        run: bun --no-env-file test tests/db/learning-preferences.test.ts tests/db/journal-historical-lineage.test.ts
+
+      - name: Confirmar que as provas não alteraram os arquivos da migração
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import { createHash } from 'node:crypto';
+          import { readFileSync } from 'node:fs';
+          import { join } from 'node:path';
+          const folder = 'packages/members/src/infrastructure/persistence/drizzle/migrations';
+          const baseline = JSON.parse(readFileSync(join(process.env.RUNNER_TEMP, 'pr338-migration-baseline.json'), 'utf8'));
+          const generated = JSON.parse(readFileSync(join(process.env.RUNNER_TEMP, 'pr338-migration-generated-hashes.json'), 'utf8'));
+          const expected = {
+            '0313_activity_response_modes.sql': baseline.baseline['0313_activity_response_modes.sql'],
+            'meta/0313_snapshot.json': baseline.baseline['meta/0313_snapshot.json'],
+            ...generated,
+          };
+          for (const [file, hash] of Object.entries(expected)) {
+            const actual = createHash('sha256').update(readFileSync(join(folder, file))).digest('hex');
+            assert.equal(actual, hash, `Arquivo alterado durante as provas: ${file}`);
+          }
+          console.log('SQL e snapshot 0313 preservados; três arquivos gerados permanecem idênticos aos validados.');
+          NODE
+
+      - name: Preservar somente SQL 0314, snapshot 0314 e journal aprovados
+        uses: actions/upload-artifact@v4
+        with:
+          name: pr338-migration314-generated
+          if-no-files-found: error
+          retention-days: 7
+          path: |
+            packages/members/src/infrastructure/persistence/drizzle/migrations/0314_creator_tool_preferences.sql
+            packages/members/src/infrastructure/persistence/drizzle/migrations/meta/0314_snapshot.json
+            packages/members/src/infrastructure/persistence/drizzle/migrations/meta/_journal.json

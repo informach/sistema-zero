@@ -70,6 +70,9 @@ export function MatrizClient({ currentRole }: { currentRole: string }) {
           )
         }
       />
+      <Link href="/admin/faixas/importar" className="underline font-medium">
+        Importar trilhas de um acervo
+      </Link>
       {canWrite ? null : <ReadOnlyNotice />}
       {loading ? (
         <Loading what="a matriz de trilhas" />

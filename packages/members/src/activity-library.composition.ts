@@ -6,14 +6,17 @@ import {
   ActivityLibraryDirectoryService,
 } from './application/activity-library/activity-library-admin.service'
 import { ActivityManifestService } from './application/activity-library/activity-manifests.service'
+import { ActivityTrackImportService } from './application/activity-library/activity-track-import.service'
 import { DrizzleActivityLibraryRepository } from './infrastructure/persistence/drizzle/activity-library.repository'
 import { DrizzleActivityManifestRepository } from './infrastructure/persistence/drizzle/activity-manifests.repository'
+import { DrizzleActivityTrackImportRepository } from './infrastructure/persistence/drizzle/activity-track-import.repository'
 import type { Database } from './infrastructure/persistence/drizzle/db'
 import type {
   activityLibraryAdminRoutes,
   activityLibraryInternalRoutes,
 } from './interfaces/http/routes/activity-library.routes'
 import type { activityManifestRoutes } from './interfaces/http/routes/activity-manifests.routes'
+import type { activityTrackImportRoutes } from './interfaces/http/routes/activity-track-import.routes'
 
 /**
  * Bibliotecas de atividades (P1-10). Usa só variáveis existentes. A leitura infantil fica
@@ -32,6 +35,7 @@ export function createActivityLibrary(input: {
     activityLibraryAdmin: Parameters<typeof activityLibraryAdminRoutes>[0]
     activityLibraryInternal: Parameters<typeof activityLibraryInternalRoutes>[0]
     activityManifests: Parameters<typeof activityManifestRoutes>[0]
+    activityTrackImport: Parameters<typeof activityTrackImportRoutes>[0]
   }
 } {
   const repository = new DrizzleActivityLibraryRepository(input.db, input.clock)
@@ -40,6 +44,12 @@ export function createActivityLibrary(input: {
   return {
     learner: new ActivityLearnerService({ access: input.access, repository }),
     httpDeps: {
+      activityTrackImport: {
+        tracks: new ActivityTrackImportService(
+          new DrizzleActivityTrackImportRepository(input.db, input.clock),
+        ),
+        internalToken,
+      },
       activityManifests: {
         manifests: new ActivityManifestService(
           new DrizzleActivityManifestRepository(input.db, input.clock),

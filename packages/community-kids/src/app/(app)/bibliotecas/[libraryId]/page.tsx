@@ -1,3 +1,4 @@
+import { ActivityAssessmentList } from '@sistemazero/member-shell/components/activity-library/activity-assessment-list'
 import { Library } from 'lucide-react'
 import { notFound, redirect } from 'next/navigation'
 import { KidsBand } from '@/components/kids/kids-band'
@@ -29,6 +30,7 @@ export default async function BibliotecaPage({
         />
       </KidsBand>
       <KidsBand tone="ceu">
+        <ActivityAssessmentList libraryId={libraryId} subjectKey={session.id} />
         <LibraryActivities
           key={`${session.id}:${libraryId}`}
           subjectKey={session.id}

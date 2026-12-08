@@ -1,0 +1,1375 @@
+[
+  {
+    "id": "pitagoras-1",
+    "version": 1,
+    "title": "O triângulo retângulo",
+    "skillId": "pitagoras",
+    "objective": "Identificar catetos e hipotenusa e usar a relação a² + b² = c².",
+    "introduction": "No triângulo retângulo, os dois lados que formam o ângulo reto são os catetos, e o lado oposto a ele é a hipotenusa. A soma dos quadrados dos catetos é o quadrado da hipotenusa.",
+    "lab": "grid",
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": [],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "pitagoras-1-1",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:nomear-lados",
+        "prompt": "Em um triângulo retângulo, a hipotenusa é:",
+        "explanation": "A hipotenusa fica de frente para o ângulo reto e é o maior lado.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. No triângulo retângulo, os dois lados que formam o ângulo reto são os catetos, e o lado oposto a ele é a hipotenusa.",
+          "Confira cada etapa. A hipotenusa fica de frente para o ângulo reto e é o maior lado."
+        ],
+        "purpose": "discovery",
+        "domain": "obmep",
+        "type": "choice",
+        "options": [
+          "O lado oposto ao ângulo reto, sempre o maior",
+          "O lado mais curto",
+          "Qualquer lado que encoste no ângulo reto"
+        ],
+        "answer": "O lado oposto ao ângulo reto, sempre o maior",
+        "misconceptions": {
+          "O lado mais curto": "O maior ângulo fica de frente para o maior lado; o ângulo reto é o maior. A hipotenusa fica de frente para o ângulo reto e é o maior lado.",
+          "Qualquer lado que encoste no ângulo reto": "Os lados que encostam no ângulo reto são os catetos. A hipotenusa fica de frente para o ângulo reto e é o maior lado."
+        }
+      },
+      {
+        "id": "pitagoras-1-2",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:calcular-hipotenusa",
+        "prompt": "Um triângulo retângulo tem catetos de 6 cm e 8 cm. Quanto mede a hipotenusa, em cm?",
+        "explanation": "6² + 8² = 36 + 64 = 100, e a raiz quadrada de 100 é 10.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. No triângulo retângulo, os dois lados que formam o ângulo reto são os catetos, e o lado oposto a ele é a hipotenusa.",
+          "Confira cada etapa. 6² + 8² = 36 + 64 = 100, e a raiz quadrada de 100 é 10."
+        ],
+        "purpose": "discovery",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 10,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 14,
+            "feedback": "Somou os catetos; a relação soma os quadrados."
+          }
+        ]
+      },
+      {
+        "id": "pitagoras-1-3",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:reconhecer-terno",
+        "prompt": "Qual trio de medidas forma um triângulo retângulo?",
+        "explanation": "5² + 12² = 25 + 144 = 169 = 13².",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. No triângulo retângulo, os dois lados que formam o ângulo reto são os catetos, e o lado oposto a ele é a hipotenusa.",
+          "Confira cada etapa. 5² + 12² = 25 + 144 = 169 = 13²."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["5, 12 e 17", "5, 12 e 13", "4, 5 e 6"],
+        "answer": "5, 12 e 13",
+        "misconceptions": {
+          "5, 12 e 17": "5 + 12 = 17, mas Pitágoras soma os quadrados: 169 é diferente de 289. 5² + 12² = 25 + 144 = 169 = 13².",
+          "4, 5 e 6": "4² + 5² = 41, diferente de 6² = 36. 5² + 12² = 25 + 144 = 169 = 13²."
+        }
+      },
+      {
+        "id": "pitagoras-1-4",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:calcular-hipotenusa",
+        "prompt": "Os catetos de um triângulo retângulo medem 9 e 12. Quanto mede a hipotenusa?",
+        "explanation": "81 + 144 = 225, e a raiz quadrada de 225 é 15.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. No triângulo retângulo, os dois lados que formam o ângulo reto são os catetos, e o lado oposto a ele é a hipotenusa.",
+          "Confira cada etapa. 81 + 144 = 225, e a raiz quadrada de 225 é 15."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 15,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 21,
+            "feedback": "Somou os catetos em vez de somar os quadrados."
+          }
+        ]
+      },
+      {
+        "id": "pitagoras-1-5",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:nomear-lados",
+        "prompt": "Em um triângulo retângulo de catetos a e b e hipotenusa c, vale sempre:",
+        "explanation": "O quadrado da hipotenusa é a soma dos quadrados dos catetos.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. No triângulo retângulo, os dois lados que formam o ângulo reto são os catetos, e o lado oposto a ele é a hipotenusa.",
+          "Confira cada etapa. O quadrado da hipotenusa é a soma dos quadrados dos catetos."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["a + b = c", "a² + b² = c²", "a² + c² = b²"],
+        "answer": "a² + b² = c²",
+        "misconceptions": {
+          "a + b = c": "A soma dos catetos é sempre maior que a hipotenusa; a relação é entre quadrados. O quadrado da hipotenusa é a soma dos quadrados dos catetos.",
+          "a² + c² = b²": "Trocou a hipotenusa por um cateto: c é o maior lado e fica sozinho. O quadrado da hipotenusa é a soma dos quadrados dos catetos."
+        }
+      },
+      {
+        "id": "pitagoras-1-6",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:calcular-hipotenusa",
+        "prompt": "Um triângulo retângulo tem catetos 7 e 24. Qual é o seu perímetro?",
+        "explanation": "A hipotenusa é a raiz de 49 + 576 = 625, ou seja, 25; perímetro 7 + 24 + 25 = 56.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. No triângulo retângulo, os dois lados que formam o ângulo reto são os catetos, e o lado oposto a ele é a hipotenusa.",
+          "Confira cada etapa. A hipotenusa é a raiz de 49 + 576 = 625, ou seja, 25; perímetro 7 + 24 + 25 = 56."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 56,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 31,
+            "feedback": "Somou só os catetos e esqueceu a hipotenusa."
+          }
+        ]
+      },
+      {
+        "id": "pitagoras-1-7",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:diagonal-do-quadrado",
+        "prompt": "Um quadrado tem lado 1. Sua diagonal mede:",
+        "explanation": "1² + 1² = 2, então a diagonal é √2, aproximadamente 1,41.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. No triângulo retângulo, os dois lados que formam o ângulo reto são os catetos, e o lado oposto a ele é a hipotenusa.",
+          "Confira cada etapa. 1² + 1² = 2, então a diagonal é √2, aproximadamente 1,41."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["1,5", "√2", "2"],
+        "answer": "√2",
+        "misconceptions": {
+          "2": "2 é o quadrado da diagonal, não a diagonal. 1² + 1² = 2, então a diagonal é √2, aproximadamente 1,41.",
+          "1,5": "1,5 parece razoável, mas 1,5² = 2,25, maior que 2. 1² + 1² = 2, então a diagonal é √2, aproximadamente 1,41."
+        }
+      },
+      {
+        "id": "pitagoras-1-8",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:reconhecer-terno",
+        "prompt": "Os lados de um triângulo medem 8, 15 e 17. O ângulo oposto ao lado 17 é:",
+        "explanation": "64 + 225 = 289 = 17², então o triângulo é retângulo.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. No triângulo retângulo, os dois lados que formam o ângulo reto são os catetos, e o lado oposto a ele é a hipotenusa.",
+          "Confira cada etapa. 64 + 225 = 289 = 17², então o triângulo é retângulo."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": [
+          "Agudo, pois 17 < 8 + 15",
+          "Obtuso, pois 17 é o maior lado",
+          "Reto, pois 8² + 15² = 17²"
+        ],
+        "answer": "Reto, pois 8² + 15² = 17²",
+        "misconceptions": {
+          "Agudo, pois 17 < 8 + 15": "17 < 8 + 15 só garante que o triângulo existe. 64 + 225 = 289 = 17², então o triângulo é retângulo.",
+          "Obtuso, pois 17 é o maior lado": "Ser o maior lado não faz o ângulo ser obtuso; a comparação dos quadrados decide. 64 + 225 = 289 = 17², então o triângulo é retângulo."
+        }
+      }
+    ]
+  },
+  {
+    "id": "pitagoras-2",
+    "version": 1,
+    "title": "Achar um cateto",
+    "skillId": "pitagoras",
+    "objective": "Calcular um cateto conhecendo a hipotenusa e o outro cateto.",
+    "introduction": "Quando o lado desconhecido é um cateto, o quadrado dele é a diferença entre o quadrado da hipotenusa e o quadrado do outro cateto. A hipotenusa nunca fica menor que um cateto.",
+    "lab": "grid",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["pitagoras-1"],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "pitagoras-2-1",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:calcular-cateto",
+        "prompt": "A hipotenusa de um triângulo retângulo mede 13 e um cateto mede 5. Quanto mede o outro cateto?",
+        "explanation": "13² − 5² = 169 − 25 = 144, e a raiz de 144 é 12.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando o lado desconhecido é um cateto, o quadrado dele é a diferença entre o quadrado da hipotenusa e o quadrado do outro cateto.",
+          "Confira cada etapa. 13² − 5² = 169 − 25 = 144, e a raiz de 144 é 12."
+        ],
+        "purpose": "discovery",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 12,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 8,
+            "feedback": "Subtraiu os lados sem elevar ao quadrado."
+          }
+        ]
+      },
+      {
+        "id": "pitagoras-2-2",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:escada-na-parede",
+        "prompt": "Uma escada de 10 m está apoiada em uma parede, com o pé a 6 m dela. A que altura a escada toca a parede?",
+        "explanation": "10² − 6² = 100 − 36 = 64; a altura é 8 m.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando o lado desconhecido é um cateto, o quadrado dele é a diferença entre o quadrado da hipotenusa e o quadrado do outro cateto.",
+          "Confira cada etapa. 10² − 6² = 100 − 36 = 64; a altura é 8 m."
+        ],
+        "purpose": "discovery",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["8 m", "4 m", "11,7 m"],
+        "answer": "8 m",
+        "misconceptions": {
+          "4 m": "4 m subtrai 6 de 10 sem elevar ao quadrado. 10² − 6² = 100 − 36 = 64; a altura é 8 m.",
+          "11,7 m": "11,7 m somou os quadrados, como se a escada fosse um cateto. 10² − 6² = 100 − 36 = 64; a altura é 8 m."
+        }
+      },
+      {
+        "id": "pitagoras-2-3",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:calcular-cateto",
+        "prompt": "Um cabo de 25 m liga o topo de uma torre ao chão e está preso a 7 m da base. Qual é a altura da torre, em m?",
+        "explanation": "25² − 7² = 625 − 49 = 576, e a raiz de 576 é 24.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando o lado desconhecido é um cateto, o quadrado dele é a diferença entre o quadrado da hipotenusa e o quadrado do outro cateto.",
+          "Confira cada etapa. 25² − 7² = 625 − 49 = 576, e a raiz de 576 é 24."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 24,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 18,
+            "feedback": "Subtraiu 7 de 25 sem usar os quadrados."
+          }
+        ]
+      },
+      {
+        "id": "pitagoras-2-4",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:area-do-retangulo-de-catetos",
+        "prompt": "Um triângulo retângulo tem hipotenusa 20 e um cateto 16. Sua área é:",
+        "explanation": "O outro cateto é a raiz de 400 − 256 = 144, ou seja, 12; área 16 × 12 ÷ 2 = 96.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando o lado desconhecido é um cateto, o quadrado dele é a diferença entre o quadrado da hipotenusa e o quadrado do outro cateto.",
+          "Confira cada etapa. O outro cateto é a raiz de 400 − 256 = 144, ou seja, 12; área 16 × 12 ÷ 2 = 96."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["160", "120", "96"],
+        "answer": "96",
+        "misconceptions": {
+          "120": "120 usa 20 × 12 ÷ 2, com a hipotenusa no lugar do cateto. O outro cateto é a raiz de 400 − 256 = 144, ou seja, 12; área 16 × 12 ÷ 2 = 96.",
+          "160": "160 usa a hipotenusa 20 como se fosse cateto, junto com o 16. O outro cateto é a raiz de 400 − 256 = 144, ou seja, 12; área 16 × 12 ÷ 2 = 96."
+        }
+      },
+      {
+        "id": "pitagoras-2-5",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:diagonal-do-retangulo",
+        "prompt": "Um retângulo tem diagonal de 26 cm e um lado de 24 cm. Qual é o seu perímetro, em cm?",
+        "explanation": "O outro lado é a raiz de 676 − 576 = 100, ou seja, 10; perímetro 2 × (24 + 10) = 68.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando o lado desconhecido é um cateto, o quadrado dele é a diferença entre o quadrado da hipotenusa e o quadrado do outro cateto.",
+          "Confira cada etapa. O outro lado é a raiz de 676 − 576 = 100, ou seja, 10; perímetro 2 × (24 + 10) = 68."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 68,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 100,
+            "feedback": "Usou a diagonal como se fosse um lado."
+          }
+        ]
+      },
+      {
+        "id": "pitagoras-2-6",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:losango-e-diagonais",
+        "prompt": "Uma pipa em forma de losango tem diagonais de 30 cm e 40 cm. Cada lado mede:",
+        "explanation": "As diagonais se cortam ao meio: metades 15 e 20; o lado é a raiz de 225 + 400 = 625, ou seja, 25 cm.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando o lado desconhecido é um cateto, o quadrado dele é a diferença entre o quadrado da hipotenusa e o quadrado do outro cateto.",
+          "Confira cada etapa. As diagonais se cortam ao meio: metades 15 e 20; o lado é a raiz de 225 + 400 = 625, ou seja, 25 cm."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["25 cm", "35 cm", "50 cm"],
+        "answer": "25 cm",
+        "misconceptions": {
+          "35 cm": "35 cm é a média das diagonais. As diagonais se cortam ao meio: metades 15 e 20; o lado é a raiz de 225 + 400 = 625, ou seja, 25 cm.",
+          "50 cm": "50 cm usa as diagonais inteiras, e não as metades. As diagonais se cortam ao meio: metades 15 e 20; o lado é a raiz de 225 + 400 = 625, ou seja, 25 cm."
+        }
+      },
+      {
+        "id": "pitagoras-2-7",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:calcular-cateto",
+        "prompt": "Uma rampa reta tem 13 m de comprimento e sobe 5 m. Qual é a distância horizontal que ela cobre, em m?",
+        "explanation": "13² − 5² = 169 − 25 = 144, e a raiz de 144 é 12.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando o lado desconhecido é um cateto, o quadrado dele é a diferença entre o quadrado da hipotenusa e o quadrado do outro cateto.",
+          "Confira cada etapa. 13² − 5² = 169 − 25 = 144, e a raiz de 144 é 12."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 12,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 8,
+            "feedback": "Subtraiu 5 de 13 sem elevar ao quadrado."
+          }
+        ]
+      },
+      {
+        "id": "pitagoras-2-8",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:estimar-raiz",
+        "prompt": "Os catetos de um triângulo retângulo medem 1 e 2. A hipotenusa está entre:",
+        "explanation": "A hipotenusa ao quadrado é 1 + 4 = 5, e 2² < 5 < 3², ou seja, 4 < 5 < 9.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quando o lado desconhecido é um cateto, o quadrado dele é a diferença entre o quadrado da hipotenusa e o quadrado do outro cateto.",
+          "Confira cada etapa. A hipotenusa ao quadrado é 1 + 4 = 5, e 2² < 5 < 3², ou seja, 4 < 5 < 9."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["1 e 2", "2 e 3", "3 e 4"],
+        "answer": "2 e 3",
+        "misconceptions": {
+          "1 e 2": "A hipotenusa é maior que o maior cateto, que é 2. A hipotenusa ao quadrado é 1 + 4 = 5, e 2² < 5 < 3², ou seja, 4 < 5 < 9.",
+          "3 e 4": "3² = 9 já passa de 5. A hipotenusa ao quadrado é 1 + 4 = 5, e 2² < 5 < 3², ou seja, 4 < 5 < 9."
+        }
+      }
+    ]
+  },
+  {
+    "id": "pitagoras-3",
+    "version": 1,
+    "title": "Pitágoras nas figuras",
+    "skillId": "pitagoras",
+    "objective": "Achar alturas e diagonais em triângulos, retângulos, losangos e trapézios.",
+    "introduction": "Procure o triângulo retângulo escondido na figura: uma altura, uma diagonal ou metade de uma diagonal costumam criá-lo. Desenhe antes de calcular.",
+    "lab": "grid",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["pitagoras-2"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "pitagoras-3-1",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:altura-do-isosceles",
+        "prompt": "Um triângulo isósceles tem lados 13, 13 e 10. Qual é a altura relativa à base de medida 10?",
+        "explanation": "A altura divide a base em 5 e 5: 13² − 5² = 144, então a altura é 12.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Procure o triângulo retângulo escondido na figura: uma altura, uma diagonal ou metade de uma diagonal costumam criá-lo.",
+          "Confira cada etapa. A altura divide a base em 5 e 5: 13² − 5² = 144, então a altura é 12."
+        ],
+        "purpose": "discovery",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 12,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 3,
+            "feedback": "Subtraiu 10 de 13; a altura vem do triângulo retângulo com metade da base."
+          }
+        ]
+      },
+      {
+        "id": "pitagoras-3-2",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:diagonal-do-retangulo",
+        "prompt": "A diagonal de um retângulo de 9 cm por 12 cm mede:",
+        "explanation": "81 + 144 = 225, e a raiz de 225 é 15.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Procure o triângulo retângulo escondido na figura: uma altura, uma diagonal ou metade de uma diagonal costumam criá-lo.",
+          "Confira cada etapa. 81 + 144 = 225, e a raiz de 225 é 15."
+        ],
+        "purpose": "discovery",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["15 cm", "21 cm", "10,5 cm"],
+        "answer": "15 cm",
+        "misconceptions": {
+          "21 cm": "21 cm soma os lados. 81 + 144 = 225, e a raiz de 225 é 15.",
+          "10,5 cm": "10,5 cm é a média dos lados. 81 + 144 = 225, e a raiz de 225 é 15."
+        }
+      },
+      {
+        "id": "pitagoras-3-3",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:altura-do-equilatero",
+        "prompt": "Um triângulo equilátero tem lado 10. Qual é o quadrado da sua altura?",
+        "explanation": "A altura forma um triângulo retângulo com metade do lado: h² = 10² − 5² = 75.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Procure o triângulo retângulo escondido na figura: uma altura, uma diagonal ou metade de uma diagonal costumam criá-lo.",
+          "Confira cada etapa. A altura forma um triângulo retângulo com metade do lado: h² = 10² − 5² = 75."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 75,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 25,
+            "feedback": "Elevou ao quadrado só a metade do lado; falta subtrair de 100."
+          }
+        ]
+      },
+      {
+        "id": "pitagoras-3-4",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:losango-e-diagonais",
+        "prompt": "Um losango tem lado 10 cm e uma das diagonais mede 12 cm. A outra diagonal mede:",
+        "explanation": "Metade da diagonal conhecida: 6; metade da outra: raiz de 100 − 36 = 8; a diagonal inteira mede 16 cm.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Procure o triângulo retângulo escondido na figura: uma altura, uma diagonal ou metade de uma diagonal costumam criá-lo.",
+          "Confira cada etapa. Metade da diagonal conhecida: 6; metade da outra: raiz de 100 − 36 = 8; a diagonal inteira mede 16 cm."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["14 cm", "8 cm", "16 cm"],
+        "answer": "16 cm",
+        "misconceptions": {
+          "8 cm": "8 cm é só a metade da diagonal. Metade da diagonal conhecida: 6; metade da outra: raiz de 100 − 36 = 8; a diagonal inteira mede 16 cm.",
+          "14 cm": "14 cm não confere: a metade seria 7, e 6² + 7² = 85, diferente de 10² = 100. Metade da diagonal conhecida: 6; metade da outra: raiz de 100 − 36 = 8; a diagonal inteira mede 16 cm."
+        }
+      },
+      {
+        "id": "pitagoras-3-5",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:trapezio-retangulo",
+        "prompt": "Um trapézio retângulo tem bases 10 e 16 e o lado inclinado mede 10. Qual é a altura do trapézio?",
+        "explanation": "A diferença das bases é 6; a altura é a raiz de 100 − 36 = 64, ou seja, 8.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Procure o triângulo retângulo escondido na figura: uma altura, uma diagonal ou metade de uma diagonal costumam criá-lo.",
+          "Confira cada etapa. A diferença das bases é 6; a altura é a raiz de 100 − 36 = 64, ou seja, 8."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 8,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 6,
+            "feedback": "6 é a diferença das bases, não a altura."
+          }
+        ]
+      },
+      {
+        "id": "pitagoras-3-6",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:diagonal-do-cubo",
+        "prompt": "Um cubo tem aresta 3. A diagonal de uma face mede:",
+        "explanation": "A diagonal da face é a raiz de 9 + 9 = 18.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Procure o triângulo retângulo escondido na figura: uma altura, uma diagonal ou metade de uma diagonal costumam criá-lo.",
+          "Confira cada etapa. A diagonal da face é a raiz de 9 + 9 = 18."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["6", "√18, aproximadamente 4,24", "√27, aproximadamente 5,20"],
+        "answer": "√18, aproximadamente 4,24",
+        "misconceptions": {
+          "6": "6 soma duas arestas. A diagonal da face é a raiz de 9 + 9 = 18.",
+          "√27, aproximadamente 5,20": "√27 é a diagonal do cubo, que atravessa o interior. A diagonal da face é a raiz de 9 + 9 = 18."
+        }
+      },
+      {
+        "id": "pitagoras-3-7",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:altura-do-isosceles",
+        "prompt": "Um triângulo isósceles tem base 30 e altura 8. Quanto mede cada um dos lados iguais?",
+        "explanation": "Metade da base é 15: 15² + 8² = 289, e a raiz de 289 é 17.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Procure o triângulo retângulo escondido na figura: uma altura, uma diagonal ou metade de uma diagonal costumam criá-lo.",
+          "Confira cada etapa. Metade da base é 15: 15² + 8² = 289, e a raiz de 289 é 17."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 17,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 23,
+            "feedback": "Somou metade da base com a altura."
+          }
+        ]
+      },
+      {
+        "id": "pitagoras-3-8",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:diagonal-do-retangulo",
+        "prompt": "Uma tela retangular mede 80 cm por 60 cm. A diagonal dela mede:",
+        "explanation": "6.400 + 3.600 = 10.000, e a raiz de 10.000 é 100.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Procure o triângulo retângulo escondido na figura: uma altura, uma diagonal ou metade de uma diagonal costumam criá-lo.",
+          "Confira cada etapa. 6.400 + 3.600 = 10.000, e a raiz de 10.000 é 100."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["70 cm", "140 cm", "100 cm"],
+        "answer": "100 cm",
+        "misconceptions": {
+          "140 cm": "140 cm soma os lados. 6.400 + 3.600 = 10.000, e a raiz de 10.000 é 100.",
+          "70 cm": "70 cm é a média dos lados. 6.400 + 3.600 = 10.000, e a raiz de 10.000 é 100."
+        }
+      },
+      {
+        "id": "pitagoras-3-9",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:metodo-organizado",
+        "prompt": "Organize um método para achar uma medida com o teorema de Pitágoras.",
+        "explanation": "Primeiro identificamos quem é quem no triângulo, depois escrevemos a relação; resolvemos e conferimos se as medidas fazem sentido.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Localizar o ângulo reto e nomear catetos e hipotenusa → Escrever a relação a² + b² = c² com as medidas conhecidas → Isolar o quadrado da medida desconhecida e extrair a raiz → Conferir se a hipotenusa ficou maior que os catetos."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "represent",
+            "label": "Escrever a relação a² + b² = c² com as medidas conhecidas"
+          },
+          {
+            "id": "solve",
+            "label": "Isolar o quadrado da medida desconhecida e extrair a raiz"
+          },
+          {
+            "id": "verify",
+            "label": "Conferir se a hipotenusa ficou maior que os catetos"
+          },
+          {
+            "id": "understand",
+            "label": "Localizar o ângulo reto e nomear catetos e hipotenusa"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "pitagoras-3-10",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:argumentacao-1",
+        "prompt": "Explique por que a hipotenusa é sempre o maior lado de um triângulo retângulo, usando a relação de Pitágoras.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: a relação entre os quadrados dos lados do triângulo retângulo.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Como c² = a² + b² e os quadrados são positivos, c² é maior que a² e maior que b². Se c² é maior que a², então c é maior que a; o mesmo vale para b. Logo a hipotenusa supera cada cateto."
+      }
+    ]
+  },
+  {
+    "id": "pitagoras-4",
+    "version": 1,
+    "title": "Áreas com Pitágoras",
+    "skillId": "pitagoras",
+    "objective": "Calcular áreas em que a altura precisa ser descoberta pelo teorema.",
+    "introduction": "Quase sempre falta uma altura. Ache o triângulo retângulo que a contém, calcule-a e só então use a fórmula da área.",
+    "lab": "grid",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["pitagoras-3"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "pitagoras-4-1",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:area-com-altura-descoberta",
+        "prompt": "Um triângulo tem lados 10, 10 e 12. Qual é a sua área?",
+        "explanation": "A altura sobre a base 12 é a raiz de 100 − 36 = 8; área 12 × 8 ÷ 2 = 48.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quase sempre falta uma altura.",
+          "Confira cada etapa. A altura sobre a base 12 é a raiz de 100 − 36 = 8; área 12 × 8 ÷ 2 = 48."
+        ],
+        "purpose": "discovery",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 48,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 60,
+            "feedback": "Usou o lado 10 como altura."
+          }
+        ]
+      },
+      {
+        "id": "pitagoras-4-2",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:area-do-trapezio",
+        "prompt": "Um trapézio isósceles tem bases 8 e 14 e lados iguais a 5. Sua área é:",
+        "explanation": "A diferença das bases é 6, metade 3; altura raiz de 25 − 9 = 4; área (8 + 14) × 4 ÷ 2 = 44.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quase sempre falta uma altura.",
+          "Confira cada etapa. A diferença das bases é 6, metade 3; altura raiz de 25 − 9 = 4; área (8 + 14) × 4 ÷ 2 = 44."
+        ],
+        "purpose": "discovery",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["44", "35", "55"],
+        "answer": "44",
+        "misconceptions": {
+          "35": "35 esquece de somar as bases: usou 14 × 5 ÷ 2. A diferença das bases é 6, metade 3; altura raiz de 25 − 9 = 4; área (8 + 14) × 4 ÷ 2 = 44.",
+          "55": "55 usa o lado 5 como altura. A diferença das bases é 6, metade 3; altura raiz de 25 − 9 = 4; área (8 + 14) × 4 ÷ 2 = 44."
+        }
+      },
+      {
+        "id": "pitagoras-4-3",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:area-com-altura-descoberta",
+        "prompt": "Um triângulo retângulo tem hipotenusa 17 e um cateto 8. Qual é a sua área?",
+        "explanation": "O outro cateto é a raiz de 289 − 64 = 225, ou seja, 15; área 8 × 15 ÷ 2 = 60.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quase sempre falta uma altura.",
+          "Confira cada etapa. O outro cateto é a raiz de 289 − 64 = 225, ou seja, 15; área 8 × 15 ÷ 2 = 60."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 60,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 68,
+            "feedback": "Usou a hipotenusa como cateto: 17 × 8 ÷ 2."
+          }
+        ]
+      },
+      {
+        "id": "pitagoras-4-4",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:diagonal-do-quadrado",
+        "prompt": "Um quadrado tem diagonal de 10 cm. Sua área é:",
+        "explanation": "Se o lado é L, 2L² = 100, então L² = 50 cm².",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quase sempre falta uma altura.",
+          "Confira cada etapa. Se o lado é L, 2L² = 100, então L² = 50 cm²."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["100 cm²", "50 cm²", "25 cm²"],
+        "answer": "50 cm²",
+        "misconceptions": {
+          "100 cm²": "100 cm² usa a diagonal como se fosse o lado. Se o lado é L, 2L² = 100, então L² = 50 cm².",
+          "25 cm²": "25 cm² usa metade da diagonal como lado. Se o lado é L, 2L² = 100, então L² = 50 cm²."
+        }
+      },
+      {
+        "id": "pitagoras-4-5",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:losango-e-diagonais",
+        "prompt": "Um losango tem lado 13 e uma diagonal de 24. Qual é a sua área?",
+        "explanation": "Metade da outra diagonal: raiz de 169 − 144 = 5; diagonal 10; área 24 × 10 ÷ 2 = 120.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quase sempre falta uma altura.",
+          "Confira cada etapa. Metade da outra diagonal: raiz de 169 − 144 = 5; diagonal 10; área 24 × 10 ÷ 2 = 120."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 120,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 156,
+            "feedback": "Multiplicou o lado pela metade da diagonal, como em um retângulo."
+          }
+        ]
+      },
+      {
+        "id": "pitagoras-4-6",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:altura-do-equilatero",
+        "prompt": "Um triângulo equilátero de lado 2 tem área:",
+        "explanation": "A altura é a raiz de 4 − 1 = √3; área 2 × √3 ÷ 2 = √3.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quase sempre falta uma altura.",
+          "Confira cada etapa. A altura é a raiz de 4 − 1 = √3; área 2 × √3 ÷ 2 = √3."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["√3 ÷ 2, aproximadamente 0,87", "2", "√3, aproximadamente 1,73"],
+        "answer": "√3, aproximadamente 1,73",
+        "misconceptions": {
+          "2": "2 usa lado × lado ÷ 2, como se o triângulo fosse retângulo. A altura é a raiz de 4 − 1 = √3; área 2 × √3 ÷ 2 = √3.",
+          "√3 ÷ 2, aproximadamente 0,87": "√3 ÷ 2 é a altura de um triângulo equilátero de lado 1, não a área deste. A altura é a raiz de 4 − 1 = √3; área 2 × √3 ÷ 2 = √3."
+        }
+      },
+      {
+        "id": "pitagoras-4-7",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:area-com-altura-descoberta",
+        "prompt": "Um paralelogramo tem base 20 e lado 13, e a projeção desse lado sobre a base mede 5. Qual é a sua área?",
+        "explanation": "A altura é a raiz de 169 − 25 = 144, ou seja, 12; área 20 × 12 = 240.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quase sempre falta uma altura.",
+          "Confira cada etapa. A altura é a raiz de 169 − 25 = 144, ou seja, 12; área 20 × 12 = 240."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 240,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 260,
+            "feedback": "Multiplicou a base pelo lado inclinado, e não pela altura."
+          }
+        ]
+      },
+      {
+        "id": "pitagoras-4-8",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:area-com-altura-descoberta",
+        "prompt": "Um triângulo tem lados 13, 14 e 15. A altura sobre o lado 14 o divide em segmentos de 5 e 9. A área do triângulo é:",
+        "explanation": "A altura é a raiz de 169 − 25 = 144, ou seja, 12; área 14 × 12 ÷ 2 = 84.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Quase sempre falta uma altura.",
+          "Confira cada etapa. A altura é a raiz de 169 − 25 = 144, ou seja, 12; área 14 × 12 ÷ 2 = 84."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["105", "84", "91"],
+        "answer": "84",
+        "misconceptions": {
+          "91": "91 usa o lado 13 como altura. A altura é a raiz de 169 − 25 = 144, ou seja, 12; área 14 × 12 ÷ 2 = 84.",
+          "105": "105 usa o lado 15 como altura. A altura é a raiz de 169 − 25 = 144, ou seja, 12; área 14 × 12 ÷ 2 = 84."
+        }
+      },
+      {
+        "id": "pitagoras-4-9",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:verificacao-de-solucao",
+        "prompt": "Depois de resolver uma atividade da missão “Áreas com Pitágoras”, coloque em ordem os passos para conferir a resposta.",
+        "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A conferência termina olhando a resposta de novo.",
+          "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "solve",
+            "label": "Recalcular e testar um caso simples"
+          },
+          {
+            "id": "verify",
+            "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
+          },
+          {
+            "id": "understand",
+            "label": "Retomar a pergunta e a unidade esperada"
+          },
+          {
+            "id": "represent",
+            "label": "Refazer a relação usada na solução"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "pitagoras-4-10",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:argumentacao-2",
+        "prompt": "Um colega diz que um triângulo de lados 6, 8 e 11 é retângulo porque 6 + 8 > 11. Explique o erro e classifique o triângulo.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: a relação entre os quadrados dos lados do triângulo retângulo.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "A desigualdade 6 + 8 > 11 só garante que o triângulo existe. Para saber se é retângulo, comparamos quadrados: 36 + 64 = 100, e 11² = 121. Como 100 < 121, o ângulo oposto ao lado 11 é obtuso: o triângulo é obtusângulo."
+      }
+    ]
+  },
+  {
+    "id": "pitagoras-5",
+    "version": 1,
+    "title": "Pitágoras para argumentar",
+    "skillId": "pitagoras",
+    "objective": "Classificar triângulos, medir distâncias e resolver problemas em várias etapas.",
+    "introduction": "A relação também funciona ao contrário: se a soma dos quadrados dos dois menores lados é o quadrado do maior, o ângulo é reto; se é menor, o ângulo é obtuso; se é maior, agudo.",
+    "lab": "grid",
+    "free": false,
+    "kind": "mission",
+    "stage": "challenge",
+    "prerequisites": ["pitagoras-4"],
+    "estimatedMinutes": 18,
+    "items": [
+      {
+        "id": "pitagoras-5-1",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:classificar-triangulo",
+        "prompt": "Um triângulo tem lados 7, 8 e 12. Ele é:",
+        "explanation": "49 + 64 = 113, menor que 144: o ângulo oposto ao 12 é obtuso.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A relação também funciona ao contrário: se a soma dos quadrados dos dois menores lados é o quadrado do maior, o ângulo é reto; se é menor, o ângulo é obtuso; se é maior, agudo.",
+          "Confira cada etapa. 49 + 64 = 113, menor que 144: o ângulo oposto ao 12 é obtuso."
+        ],
+        "purpose": "discovery",
+        "domain": "obmep",
+        "type": "choice",
+        "options": [
+          "Retângulo, pois 7 + 8 > 12",
+          "Acutângulo, pois todos os lados são diferentes",
+          "Obtusângulo, pois 7² + 8² < 12²"
+        ],
+        "answer": "Obtusângulo, pois 7² + 8² < 12²",
+        "misconceptions": {
+          "Retângulo, pois 7 + 8 > 12": "7 + 8 > 12 só garante que o triângulo existe. 49 + 64 = 113, menor que 144: o ângulo oposto ao 12 é obtuso.",
+          "Acutângulo, pois todos os lados são diferentes": "Lados diferentes dizem que ele é escaleno, não que os ângulos são agudos. 49 + 64 = 113, menor que 144: o ângulo oposto ao 12 é obtuso."
+        }
+      },
+      {
+        "id": "pitagoras-5-2",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:distancia-no-plano",
+        "prompt": "Qual é a distância entre os pontos (1, 2) e (7, 10) no plano cartesiano?",
+        "explanation": "As diferenças são 6 e 8: raiz de 36 + 64 = 10.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A relação também funciona ao contrário: se a soma dos quadrados dos dois menores lados é o quadrado do maior, o ângulo é reto; se é menor, o ângulo é obtuso; se é maior, agudo.",
+          "Confira cada etapa. As diferenças são 6 e 8: raiz de 36 + 64 = 10."
+        ],
+        "purpose": "discovery",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 10,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 14,
+            "feedback": "Somou as diferenças horizontal e vertical."
+          }
+        ]
+      },
+      {
+        "id": "pitagoras-5-3",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:diagonal-da-caixa",
+        "prompt": "Uma caixa mede 3 por 4 por 12. O maior segmento reto que cabe dentro dela mede:",
+        "explanation": "Raiz de 9 + 16 + 144 = raiz de 169 = 13.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A relação também funciona ao contrário: se a soma dos quadrados dos dois menores lados é o quadrado do maior, o ângulo é reto; se é menor, o ângulo é obtuso; se é maior, agudo.",
+          "Confira cada etapa. Raiz de 9 + 16 + 144 = raiz de 169 = 13."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["12,6", "13", "19"],
+        "answer": "13",
+        "misconceptions": {
+          "19": "19 soma as três arestas. Raiz de 9 + 16 + 144 = raiz de 169 = 13.",
+          "12,6": "12,6 usa só duas das arestas: raiz de 16 + 144. Raiz de 9 + 16 + 144 = raiz de 169 = 13."
+        }
+      },
+      {
+        "id": "pitagoras-5-4",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:cabos-e-postes",
+        "prompt": "Um poste de 12 m é sustentado por dois cabos presos no topo e no chão, a 5 m e a 9 m da base, em lados opostos. Qual é a soma dos comprimentos dos cabos, em m?",
+        "explanation": "Os cabos medem 13 e 15: raiz de 144 + 25 e raiz de 144 + 81. Soma 28 m.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A relação também funciona ao contrário: se a soma dos quadrados dos dois menores lados é o quadrado do maior, o ângulo é reto; se é menor, o ângulo é obtuso; se é maior, agudo.",
+          "Confira cada etapa. Os cabos medem 13 e 15: raiz de 144 + 25 e raiz de 144 + 81. Soma 28 m."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 28,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 26,
+            "feedback": "Usou 13 m para os dois cabos, mas o segundo está mais longe da base."
+          }
+        ]
+      },
+      {
+        "id": "pitagoras-5-5",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:canto-reto",
+        "prompt": "Para conferir se o canto de uma quadra é reto, um pedreiro marca 3 m em um lado e 4 m no outro e mede a distância entre as marcas. O canto é reto se a distância for:",
+        "explanation": "3² + 4² = 5²: o triângulo 3, 4, 5 é retângulo.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A relação também funciona ao contrário: se a soma dos quadrados dos dois menores lados é o quadrado do maior, o ângulo é reto; se é menor, o ângulo é obtuso; se é maior, agudo.",
+          "Confira cada etapa. 3² + 4² = 5²: o triângulo 3, 4, 5 é retângulo."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["Exatamente 7 m", "Menor que 5 m", "Exatamente 5 m"],
+        "answer": "Exatamente 5 m",
+        "misconceptions": {
+          "Exatamente 7 m": "7 m é a soma dos lados: nem formaria um triângulo. 3² + 4² = 5²: o triângulo 3, 4, 5 é retângulo.",
+          "Menor que 5 m": "Menor que 5 m indica ângulo agudo, não reto. 3² + 4² = 5²: o triângulo 3, 4, 5 é retângulo."
+        }
+      },
+      {
+        "id": "pitagoras-5-6",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:distancia-no-plano",
+        "prompt": "Um barco navega 15 km para o norte e depois 20 km para o leste. A que distância, em km, ele está do ponto de partida?",
+        "explanation": "Raiz de 225 + 400 = raiz de 625 = 25 km.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A relação também funciona ao contrário: se a soma dos quadrados dos dois menores lados é o quadrado do maior, o ângulo é reto; se é menor, o ângulo é obtuso; se é maior, agudo.",
+          "Confira cada etapa. Raiz de 225 + 400 = raiz de 625 = 25 km."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 25,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 35,
+            "feedback": "Somou os dois trechos; a distância em linha reta é menor."
+          }
+        ]
+      },
+      {
+        "id": "pitagoras-5-7",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:altura-sobre-a-hipotenusa",
+        "prompt": "Em um triângulo retângulo, a altura relativa à hipotenusa a divide em segmentos de 4 e 9. A altura mede:",
+        "explanation": "A altura ao quadrado é o produto dos segmentos: 4 × 9 = 36, então a altura é 6.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A relação também funciona ao contrário: se a soma dos quadrados dos dois menores lados é o quadrado do maior, o ângulo é reto; se é menor, o ângulo é obtuso; se é maior, agudo.",
+          "Confira cada etapa. A altura ao quadrado é o produto dos segmentos: 4 × 9 = 36, então a altura é 6."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["13", "6", "6,5"],
+        "answer": "6",
+        "misconceptions": {
+          "13": "13 é a hipotenusa inteira. A altura ao quadrado é o produto dos segmentos: 4 × 9 = 36, então a altura é 6.",
+          "6,5": "6,5 é a média dos segmentos, não a altura. A altura ao quadrado é o produto dos segmentos: 4 × 9 = 36, então a altura é 6."
+        }
+      },
+      {
+        "id": "pitagoras-5-8",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:reconhecer-terno",
+        "prompt": "Se os lados de um triângulo estão na razão 3 : 4 : 5, então ele é:",
+        "explanation": "(3k)² + (4k)² = 25k² = (5k)² para qualquer k.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A relação também funciona ao contrário: se a soma dos quadrados dos dois menores lados é o quadrado do maior, o ângulo é reto; se é menor, o ângulo é obtuso; se é maior, agudo.",
+          "Confira cada etapa. (3k)² + (4k)² = 25k² = (5k)² para qualquer k."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": [
+          "Retângulo, seja qual for o tamanho",
+          "Retângulo só quando os lados medem 3, 4 e 5",
+          "Acutângulo, pois 3 + 4 é maior que 5"
+        ],
+        "answer": "Retângulo, seja qual for o tamanho",
+        "misconceptions": {
+          "Retângulo só quando os lados medem 3, 4 e 5": "A relação vale para qualquer múltiplo, pois os quadrados crescem na mesma proporção. (3k)² + (4k)² = 25k² = (5k)² para qualquer k.",
+          "Acutângulo, pois 3 + 4 é maior que 5": "3 + 4 > 5 só garante que o triângulo existe; para classificar o ângulo, compare os quadrados: 3² + 4² = 5², então ele é reto. (3k)² + (4k)² = 25k² = (5k)² para qualquer k."
+        }
+      },
+      {
+        "id": "pitagoras-5-9",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:comparacao-de-metodos",
+        "prompt": "Na missão “Pitágoras para argumentar”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.",
+        "explanation": "Comparar dois caminhos com os mesmos dados mostra se a conclusão é firme.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A escolha vem só depois de comparar.",
+          "A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha."
+        ],
+        "purpose": "guided-practice",
+        "domain": "obmep",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "verify",
+            "label": "Escolher uma conclusão e justificar a escolha"
+          },
+          {
+            "id": "understand",
+            "label": "Descrever duas estratégias possíveis"
+          },
+          {
+            "id": "represent",
+            "label": "Executar as duas com os mesmos dados"
+          },
+          {
+            "id": "solve",
+            "label": "Comparar etapas e resultados"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "pitagoras-5-10",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:argumentacao-3",
+        "prompt": "Mostre como usar o teorema de Pitágoras para calcular a área de um triângulo isósceles de lados 13, 13 e 10, explicando cada passo.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: a relação entre os quadrados dos lados do triângulo retângulo.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "A altura sobre a base 10 divide o triângulo em dois triângulos retângulos com hipotenusa 13 e cateto 5. A altura é a raiz de 169 − 25 = 144, ou seja, 12. A área é base × altura ÷ 2 = 10 × 12 ÷ 2 = 60."
+      }
+    ]
+  },
+  {
+    "id": "pitagoras-recuperacao-1",
+    "version": 1,
+    "title": "Pitágoras e distâncias: novo encontro 1",
+    "skillId": "pitagoras",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "pitagoras-recuperacao-1-1",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:calcular-hipotenusa",
+        "prompt": "Um triângulo retângulo tem catetos de 9 cm e 40 cm. Qual é a hipotenusa em cm?",
+        "explanation": "9² + 40² = 1.681 = 41².",
+        "hints": [
+          "A hipotenusa fica oposta ao ângulo reto.",
+          "Some os quadrados dos catetos e tire a raiz quadrada.",
+          "9² + 40² = 1.681 = 41²."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 41,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "pitagoras-recuperacao-1-2",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:calcular-cateto",
+        "prompt": "Uma escada de 29 m apoia-se numa parede vertical; seu pé está a 20 m da parede, no chão horizontal. A que altura chega, em m?",
+        "explanation": "29² − 20² = 441; a altura é 21.",
+        "hints": [
+          "O lado conhecido maior é a hipotenusa.",
+          "Subtraia o quadrado do cateto conhecido do quadrado da hipotenusa.",
+          "29² − 20² = 441; a altura é 21."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 21,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "pitagoras-recuperacao-1-3",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:classificar-triangulo",
+        "prompt": "Um triângulo tem lados 10, 24 e 26 cm. Ele é retângulo, acutângulo ou obtusângulo?",
+        "explanation": "10² + 24² = 676 = 26².",
+        "hints": [
+          "Compare o maior lado com os outros dois pela relação dos quadrados.",
+          "Igualdade indica ângulo reto; soma maior que o quadrado maior indica triângulo acutângulo.",
+          "10² + 24² = 676 = 26²."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["Retângulo", "Acutângulo", "Obtusângulo"],
+        "answer": "Retângulo",
+        "misconceptions": {
+          "Acutângulo": "Esta alternativa não corresponde às condições da pergunta. 10² + 24² = 676 = 26².",
+          "Obtusângulo": "Confira esta alternativa usando a relação pedida. 10² + 24² = 676 = 26²."
+        }
+      }
+    ]
+  },
+  {
+    "id": "pitagoras-recuperacao-2",
+    "version": 1,
+    "title": "Pitágoras e distâncias: novo encontro 2",
+    "skillId": "pitagoras",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "pitagoras-recuperacao-2-1",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:calcular-hipotenusa",
+        "prompt": "Uma placa retangular mede 12 cm por 35 cm. Qual é sua diagonal em cm?",
+        "explanation": "12² + 35² = 1.369 = 37².",
+        "hints": [
+          "A hipotenusa fica oposta ao ângulo reto.",
+          "Some os quadrados dos catetos e tire a raiz quadrada.",
+          "12² + 35² = 1.369 = 37²."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 37,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "pitagoras-recuperacao-2-2",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:calcular-cateto",
+        "prompt": "Uma diagonal de retângulo mede 25 cm e um lado mede 7 cm. Quanto mede o outro lado em cm?",
+        "explanation": "25² − 7² = 576 = 24².",
+        "hints": [
+          "O lado conhecido maior é a hipotenusa.",
+          "Subtraia o quadrado do cateto conhecido do quadrado da hipotenusa.",
+          "25² − 7² = 576 = 24²."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "numeric",
+        "grading": {
+          "value": 24,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "pitagoras-recuperacao-2-3",
+        "skillId": "pitagoras",
+        "familyId": "pitagoras:learn:classificar-triangulo",
+        "prompt": "Um triângulo tem lados 7, 8 e 9 cm. Ele é retângulo, acutângulo ou obtusângulo?",
+        "explanation": "7² + 8² = 113 > 81 = 9², logo todos os ângulos são agudos.",
+        "hints": [
+          "Compare o maior lado com os outros dois pela relação dos quadrados.",
+          "Igualdade indica ângulo reto; soma maior que o quadrado maior indica triângulo acutângulo.",
+          "7² + 8² = 113 > 81 = 9², logo todos os ângulos são agudos."
+        ],
+        "purpose": "independent-practice",
+        "domain": "obmep",
+        "type": "choice",
+        "options": ["Acutângulo", "Obtusângulo", "Retângulo"],
+        "answer": "Acutângulo",
+        "misconceptions": {
+          "Retângulo": "Esta alternativa não corresponde às condições da pergunta. 7² + 8² = 113 > 81 = 9², logo todos os ângulos são agudos.",
+          "Obtusângulo": "Confira esta alternativa usando a relação pedida. 7² + 8² = 113 > 81 = 9², logo todos os ângulos são agudos."
+        }
+      }
+    ]
+  }
+]

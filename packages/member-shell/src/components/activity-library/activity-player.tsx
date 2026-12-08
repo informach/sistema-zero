@@ -555,6 +555,12 @@ export function ActivityPlayer({
               response={view.interactions?.find((item) => item.stepId === step.id)}
               api={api}
               readOnly={!open || attempt.state === 'paused'}
+              feedbackMode={
+                view.content.interactionPolicy?.mode === 'assessment' &&
+                attempt.state !== 'completed'
+                  ? 'after_finish'
+                  : 'immediate'
+              }
               busy={busy}
               onView={setView}
               onBusy={setBusy}

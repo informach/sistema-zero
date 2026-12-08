@@ -9,6 +9,7 @@ import {
   createDbConnection,
   type DbConnection,
 } from '../../src/infrastructure/persistence/drizzle/db'
+import { DrizzleLearnerLegacyAccessOriginV2Repository } from '../../src/infrastructure/persistence/drizzle/learner-legacy-access-origin-v2.repository'
 import {
   familyAccounts,
   guardianAuthorities,
@@ -281,5 +282,28 @@ describe.skipIf(!configured)('suporte na área da criança — SQL real', () => 
         new Date(),
       ),
     ).toBe(false)
+  })
+
+  test('a origem das aulas (V2) aceita a sessão de suporte pela mesma régua, e cai sem ela', async () => {
+    consent = 'allowed'
+    const f = await fixture()
+    const request = {
+      purpose: 'learner_legacy_access_origin_v2' as const,
+      actor: { userId: f.guardian, profileId: f.profileId, sessionId: f.sessionId },
+      includeTeamAccess: true as const,
+    }
+    const origin = (support?: DrizzleSupportChildViewRepository) =>
+      new DrizzleLearnerLegacyAccessOriginV2Repository(db(), () => new Date(), support).read(
+        request,
+      )
+    const resolved = await origin(repo())
+    expect(resolved.state).toBe('resolved')
+    if (resolved.state === 'resolved') expect(resolved.identity.profileId).toBe(f.profileId)
+    // Sem a régua do suporte (o leitor de antes), a sessão de suporte não é sessão de estudo.
+    expect((await origin()).state).toBe('denied')
+    // A autorização desligada derruba a leitura na hora.
+    consent = 'denied'
+    expect((await origin(repo())).state).toBe('denied')
+    consent = 'allowed'
   })
 })

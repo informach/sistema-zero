@@ -69,6 +69,7 @@ const PortableStepSchema = z
       error: 'O manifesto V1 usa instruções inline, sem documento anexado.',
     }),
     workspace: PortableWorkspaceSchema,
+    learning: stepFields.learning,
     criterionKeys: keys,
     assets: empty,
   })
@@ -81,6 +82,7 @@ const PortableVariantSchema = z
     modality: z.literal('interactive', {
       error: 'O manifesto V1 aceita somente variantes interativas.',
     }),
+    interactionPolicy: variantFields.interactionPolicy,
     audience: variantFields.audience,
     devices: variantFields.devices,
     format: z.literal('solve'),
@@ -142,6 +144,7 @@ const PortableActivityContentObjectSchema = z.strictObject({
   professionalGuidance: draftFields.professionalGuidance,
   variants: z.array(PortableVariantSchema).min(1).max(24).readonly(),
   record: draftFields.record,
+  learning: draftFields.learning,
 })
 
 type PortableActivityFields = z.infer<typeof PortableActivityContentObjectSchema>
