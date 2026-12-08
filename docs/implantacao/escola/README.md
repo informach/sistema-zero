@@ -6271,3 +6271,142 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
   o V1 nunca muda. Depois de escrita nativa, só para frente: corrigir no canônico. Para ativar
   de novo depois de uma desativação, use uma `--operacao` nova. Nenhum UPDATE direto tira a fonte
   de `canonical`: a 0308 recusa sem a desativação na mesma transação.
+
+### Lote M. A junção do perfil da escola no perfil da família (commit local)
+
+#### Nota de desenho (antes do código)
+
+- **O que é.** A família junta o perfil que a escola criou (S) no perfil que ela já tem (F), quando
+  os dois são a mesma criança. Quem começa é o responsável, no Família, com a prévia e o
+  consentimento expresso. O Auth coordena; o Members, o Hub e o serviço das escolas movem o que
+  guardam, cada um com recibos. Nada é apagado: o que não vai para F fica em S, arquivado. A volta
+  existe e preserva o que F ganhou depois. Decisões da Helena: a guarda começa no Família, com
+  prévia e consentimento; a vaga de S na família se solta sozinha; as colisões são escolhidas item
+  por item na prévia; os perfis arquivados entram; "Ligar o perfil que já temos" com trabalho da
+  escola passa a juntar, com a prévia, em vez de recusar com `SCHOOL_PROVISIONAL_HAS_WORK`. A faixa
+  não muda neste lote (Guia de Perfis Pedagógicos): F fica com a faixa dele.
+- **As três coortes e quem pode juntar.**
+  - (a) `linked_archived`: o vínculo da matrícula (`institution_learner_profiles`) já está em
+    `link_existing` com F, e S ficou arquivado com trabalho (o ligar de antes da `78d09c7c11`). S
+    não tem guarda: a autoridade vem de F (`organize_activities` na guarda de agora) e do vínculo
+    que prova que S é o provisório daquela matrícula. A página do filho só oferece quando S tem
+    trabalho (a mesma leitura do Members de hoje, `school-provisional-work`).
+  - (b) `taken_provisional`: o vínculo está em `take_provisional` (S virou filho da conta) e a
+    família tem F, outro perfil da mesma criança. A autoridade: `organize_activities` em S e em F.
+  - (c) `school_ticket`: o bilhete aberto, "Ligar o perfil que já temos" com F e S com trabalho. O
+    resgate confere o código e o nascimento como hoje e, em vez de recusar, abre a junção já com a
+    prévia. A autoridade: o bilhete conferido e `organize_activities` em F. O bilhete só é
+    resgatado no passo `auth_link`; até lá, outro adulto que tente o bilhete recebe "já usado".
+  - Para as três: S e F diferentes; F ativo, pronto, filho de família (nunca provisório); o mesmo
+    nascimento quando os dois têm (senão `PROFILE_MERGE_NOT_ALLOWED`, e a tela pede para corrigir a
+    data no perfil da família); F ainda não ligado a outra matrícula da mesma escola; nenhuma
+    exclusão viva de F; uma junção viva por perfil (índices únicos parciais).
+- **Os estados (`profile_merge_runs`, Auth).** `previewing` → `preview` (ou `unavailable`, com o
+  motivo) → `consented` → `running` → `done`. Um passo que falha leva a `reverting` (a volta
+  sozinha, do passo mais novo para o mais antigo) e a `reverted`; `failed` só quando a volta também
+  não termina (a equipe confere). A prévia vence em 30 minutos (`expired`). A equipe pode desfazer
+  uma junção `done` (`reverting` → `reverted`) pela rota do superadmin; o Família não oferece
+  desfazer.
+- **Os passos, nesta ordem.** `auth_fence` (S arquivado e as sessões dele encerradas: a cerca,
+  ninguém grava mais em S), `members`, `hub`, `auth_link` (o vínculo em `link_existing` com F, o
+  crachá vai para F, o bilhete resgatado na coorte c) e `institutions` (as matrículas, as
+  atividades recebidas e os resultados). O serviço das escolas vem depois do vínculo porque a
+  correção da matrícula dele (`syncProfileLinks`) lê o vínculo do Auth: qualquer correção no meio
+  já aponta F. Cada passo guarda o recibo e o "antes" na junção; a volta usa a ordem inversa, só
+  dos passos feitos.
+- **O consentimento.** O registro guarda quem (o adulto e a sessão), quando, o hash da prévia que
+  ele viu e a escolha de cada item; o hash do consentimento vai para os pares. Pede login de até 15
+  minutos (`PARENT_REAUTH_REQUIRED` abre a confirmação na própria tela, como no bilhete).
+- **A prévia (só leitura).** Cada serviço diz o que vai de S para F (contagens por tipo), o que fica
+  em S sem escolha porque F já tem o mesmo fato (sem recompensa dupla) e os itens que colidem, para
+  escolher: a aula feita nos dois (`members:lesson:<aula>`, com o rascunho da aula junto), o jogo no
+  mural da escola no mesmo bloco (`hub:wall_post:<escola>.<bloco>`) e a atividade da escola recebida
+  pelos dois (`institutions:activity:<atividade>`). Até 200 itens; mais que isso é
+  `too_many_items`. Cada serviço devolve o hash do inventário que leu; na aplicação ele recalcula
+  sob as travas e recusa se mudou (`PROFILE_MERGE_CHANGED`), e a junção volta sozinha com o motivo
+  `changed` ("veja de novo").
+- **O propósito relido.** Antes de prever, aplicar ou desfazer, cada par relê a junção no Auth
+  (`POST /auth/internal/profile-merge-purpose`, janela de 2 s, o molde da exclusão da criança): o
+  par de perfis, o estado, a ação que a junção autoriza agora, o hash do consentimento, o
+  inventário daquele par e o hash das escolhas dele, mais os fatos de F que os pares gravam (a conta
+  criadora, a família e o nascimento no Auth). O pedido sozinho não basta. O Members e o Hub chamam
+  o Auth direto (`AUTH_INTERNAL_TOKEN`); o serviço das escolas pela borda (HMAC do `institutions`).
+- **M2, Members (o motor, no molde da J5).**
+  - Só com a fonte das criações em `canonical`. Em `legacy` ou `frozen` a prévia já recusa com o
+    erro tipado `ProfileMergeCreationSourceRequiredError` (409
+    `PROFILE_MERGE_CREATION_SOURCE_REQUIRED`), a junção fica `unavailable`
+    (`creation_source_not_canonical`) e o Família diz que juntar ainda não está disponível (na
+    coorte c, oferece usar o perfil da escola, como hoje). F também precisa estar pronto no
+    canônico: a âncora (`creation_subject_generations`) e a linha canônica com a conta criadora
+    (senão `target_not_ready`).
+  - Uma transação por par, com as travas na ordem do Members (conta criadora de F, os dois perfis
+    e as duas cotas em ordem de id, a fonte compartilhada, a gamificação dos dois). Ids, datas e
+    autoria ficam. O livro (`profile_merge_runs` e `profile_merge_rows`) guarda, por linha, a
+    tabela, a chave de antes, a de depois e a linha original (`to_jsonb`), como a J5.
+  - Fatos com a proveniência da escola (`institution_origin_sha256`, conta nula) passam para F com
+    a conta criadora de F e sem o hash da escola (a CHECK e a FK da 0273 exigem os dois juntos); a
+    linha original no livro guarda a origem da escola. A origem da atividade
+    (`institution_assignment`) e as datas não mudam.
+  - Fatos de aula (as dez tabelas com `lesson_id`, mais o vínculo `learning_lesson_subjects`): vão
+    para F. A aula que existe nos dois vira um item. "Família": tudo de S naquela aula fica em S.
+    "Escola": o de S vai para F e o de F vai para S (as tabelas de chave natural trocam por
+    "guardar, apagar e devolver" na mesma transação, com a linha inteira no livro; as de id só mudam
+    o dono).
+  - Recompensas sem duplicar: XP, moedas, insígnias, missões, liberações do Estúdio e da Jornada,
+    maestrias e certificados vão pela chave de origem; o que F já tem fica em S. O total de XP e o
+    saldo de moedas de F somam exatamente o que foi (o de S diminui igual), com o valor aplicado no
+    livro para a volta; o saldo nunca fica negativo. O que é um por perfil (avatar, quarto, casa,
+    Jornada ganha, preferências, chaves dos pais, tempo de uso) fica o de F quando F tem; senão vai.
+    Inventários do avatar e do quarto vão pelo item.
+  - Ficam em S, só contados: conversas com a equipe e com o Zappy (guardam o contexto em que
+    nasceram), ajuda, oficinas ao vivo, acessos comerciais (nunca se transferem), a faixa e as
+    execuções da trilha (a faixa não muda), a liga da semana e as âncoras imutáveis.
+  - Criações canônicas: cada criação viva de S que F não tem é COPIADA para as chaves de F (linha
+    nova com id derivado da junção, `provenance = 'profile_merge'` e `profile_merge_run_id`), com as
+    linhas que dependem do item (cabeça e objetos do Estúdio selado, unidades e objetos do Pinta
+    causal, objetos do Molda, a fila dos objetos da aula). Os bytes são copiados de S para F pelo
+    próprio Members no R2 das criações (`If-None-Match: *`, nunca sobrescreve; destino que já
+    existe só vale com os mesmos bytes), ANTES da transação; a transação confere que o conjunto
+    copiado é o que as linhas pedem. A linha de F nunca aponta para uma chave de S. S fica com as
+    dele. O rascunho da aula que existe nos dois é parte do item da aula: "Escola" grava em F uma
+    revisão nova com o conteúdo de S (a versão de F fica no livro e no R2, nas chaves imutáveis dela,
+    e a volta a restaura); "Família" deixa o de S em S. A cota de F (1 GiB, 2000 itens por
+    ferramenta) é conferida com o que chega; acima, `quota_exceeded`.
+  - A volta: pelo livro, da última linha para a primeira. Linha movida volta para S se ainda está
+    onde a junção deixou; a que F mudou depois fica em F (contada em `preserved`). Cópia de criação
+    que F não mudou vira lápide; a que F mudou fica. Os totais de XP e moedas voltam pelo valor do
+    livro.
+- **M3, Hub.** `school_wall_posts.profile_id` de S para F, com a revisão, a impressão digital, a
+  situação e a decisão da professora como estão. O jogo vivo no mesmo bloco nos dois é um item: a
+  escolha "Escola" troca os dois de dono (o de F vai para S), "Família" deixa o de S em S. A autoria
+  no mural comum (tópicos, comentários, anexos e as tabelas de sujeito) passa para F com o sujeito
+  de F (conta criadora, nascimento, hash do sujeito recalculado); reações, leitura e participação
+  vão quando F não tem a mesma; denúncias e decisões de moderação ficam como evidência.
+- **M4, serviço das escolas.** As matrículas da turma (abertas, pela régua das vagas do E6, e as
+  encerradas), os destinatários e os resultados das atividades, as mensagens do aluno, os rascunhos
+  e o plano das atividades, as decisões de autorização e as intenções de identidade vão para F. A
+  atividade recebida pelos dois é um item ("Escola" troca; "Família" deixa a de S em S). O livro
+  é uma tabela só da equipe (`profile_merge_receipts`, com a RLS, a bateria de isolamento e o teste
+  do journal).
+- **M5, Auth.** `auth_fence`: S arquivado (o estado de antes no livro) e as sessões do crachá dele
+  encerradas (`perfil_ligado`); a sessão de perfil em casa já cai porque o perfil não está ativo.
+  `auth_link`: o vínculo da matrícula passa de `take_provisional` (ou de nenhum, na coorte c) para
+  `link_existing` com F, o crachá em uso vai para F e, na coorte c, o bilhete é resgatado. A vaga de
+  S na família se solta sozinha: o arquivado não conta no teto (`createWithinLimit` conta os
+  ativos). A vaga da escola (E6) acompanha a matrícula no passo `institutions`.
+- **Família.** A tela da junção (prévia, a escolha de cada item, a confirmação com "entendi", o
+  andamento e o resultado), com as frases no tom do canvas do Família, sem travessão nem jargão. Duas
+  entradas: o bilhete ("Ligar o perfil que já temos" com trabalho abre a prévia ali mesmo) e a
+  página do filho (o cartão "Juntar com o perfil da escola", coortes a e b, só para quem organiza as
+  atividades).
+- **Borda.** As rotas novas ficam em `profile-merge-routes.ts` (JWT do responsável, nenhuma
+  alcançada pelo Kids; a volta só do superadmin; o propósito só do HMAC do `institutions`).
+- **A chave.** `PROFILE_MERGE_ENABLED` no Auth, desligada por padrão. Ligada, o Auth exige a URL e o
+  token de cada par (Members, Hub e o serviço das escolas). Desligada, tudo fica como hoje:
+  `SCHOOL_PROVISIONAL_HAS_WORK` no bilhete e nenhum cartão na página do filho.
+
+#### Registro dos sublotes
+
+| Sublote | O quê | Commit |
+|---|---|---|
+| M-1 | Esta nota de desenho | (este commit) |
