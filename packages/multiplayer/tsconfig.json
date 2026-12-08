@@ -1,5 +1,10 @@
 {
   "extends": "../../tsconfig.base.json",
-  "compilerOptions": { "types": ["bun"] },
+  "compilerOptions": {
+    // DOM só nos TIPOS (como o Members): a compilação do projeto salvo usa o
+    // `@sistemazero/studio/multiplayer-saved-project`, cujo código cita tipos do navegador.
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "types": ["bun"]
+  },
   "include": ["src", "drizzle.config.ts", "../../scripts/multiplayer"]
 }
