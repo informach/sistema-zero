@@ -3,6 +3,7 @@ import { MULTIPLAYER_LIMITS_V1 as limits } from '@sistemazero/core/multiplayer'
 import { roomConfig, SCENARIOS } from './__tests__/scenarios'
 import { createRoomClock, MAX_CATCH_UP_TICKS } from './clock'
 import { openLocalRoom } from './roomClient'
+import { ROOM_KERNEL_SETUP_OPERATIONS, type RoomKernelEvent } from './roomDeadlines'
 import type { RoomRequest, RoomResponse } from './roomProtocol'
 import { LocalRoomError } from './types'
 
@@ -25,6 +26,38 @@ function fakeWorker(respond: (request: RoomRequest) => RoomResponse | null) {
     },
   }
   return fake
+}
+
+/**
+ * O Worker real da sala, com o transporte lento: a resposta de cada passo chega `delayMs` depois de
+ * o kernel terminar. Registra o trabalho medido pelo calculador em cada passo de jogo.
+ */
+function slowTransportWorker(delayMs: number, stepWork: number[]) {
+  const native = realWorker()
+  const held = new Set<number>()
+  const operations = new Map<number, string>()
+  const port = {
+    onmessage: null as Worker['onmessage'],
+    onerror: null as Worker['onerror'],
+    postMessage(request: RoomRequest) {
+      if (request.method === 'step') held.add(request.id)
+      native.postMessage(request)
+    },
+    terminate: () => native.terminate(),
+  }
+  native.onmessage = (event: MessageEvent<RoomResponse | RoomKernelEvent>) => {
+    const data = event.data
+    if ('type' in data) {
+      if (data.type === 'room-kernel-started') operations.set(data.callId, data.operation)
+      else if (!ROOM_KERNEL_SETUP_OPERATIONS.has(operations.get(data.callId) ?? ''))
+        stepWork.push(data.durationMs)
+      port.onmessage?.call(native, event)
+    } else if (held.delete(data.id)) {
+      setTimeout(() => port.onmessage?.call(native, event), delayMs)
+    } else port.onmessage?.call(native, event)
+  }
+  native.onerror = (event) => port.onerror?.call(native, event)
+  return port as unknown as Worker
 }
 
 describe('sala local no Worker', () => {
@@ -75,6 +108,27 @@ describe('sala local no Worker', () => {
     await expect(client.step()).rejects.toBeInstanceOf(LocalRoomError)
   }, 60_000)
 
+  test('o Worker direto não mede a página: transporte lento com o kernel rápido não derruba a sala', async () => {
+    const stepWork: number[] = []
+    const client = await openLocalRoom(await roomConfig(SCENARIOS.cooperation2d.rules), {
+      createWorker: () => slowTransportWorker(limits.kernelDeadlineMs + 50, stepWork),
+    })
+    try {
+      await client.join(1)
+      await client.join(2)
+      await client.start()
+      await client.step(2)
+      expect(client.closed).toBe(false)
+      expect(client.snapshot!.stats.status).toBe('running')
+      expect(client.snapshot!.stats.failure).toBeNull()
+      // O kernel não estourou: só a entrega da resposta passou dos 100 ms.
+      expect(stepWork.length).toBeGreaterThan(0)
+      expect(Math.max(...stepWork)).toBeLessThan(limits.kernelDeadlineMs)
+    } finally {
+      await client.dispose()
+    }
+  }, 60_000)
+
   test('um passo que passa do prazo encerra o Worker e a sala fica parada, sem travar a página', async () => {
     let worker: ReturnType<typeof fakeWorker> | undefined
     const snapshot = {
@@ -88,6 +142,7 @@ describe('sala local no Worker', () => {
         )
         return worker as unknown as Worker
       },
+      faultInjectionPageDeadlines: true,
     })
     const started = performance.now()
     const error = await client.step(1).catch((reason) => reason)
@@ -159,6 +214,7 @@ test.each([1, 5, 30])('um lote de %s ticks não amplia o prazo do tick bloqueado
       )
       return worker as unknown as Worker
     },
+    faultInjectionPageDeadlines: true,
   })
   const pending = client.step(ticks).catch((error: unknown) => error)
   try {
@@ -169,6 +225,32 @@ test.each([1, 5, 30])('um lote de %s ticks não amplia o prazo do tick bloqueado
   } finally {
     await client.dispose()
   }
+})
+
+test('sem a injeção de falhas, o Worker direto segue a regra de produção: a parede só pega o transporte perdido', async () => {
+  let worker: ReturnType<typeof fakeWorker> | undefined
+  const client = await openLocalRoom(await roomConfig(SCENARIOS.cooperation2d.rules), {
+    createWorker: () => {
+      worker = fakeWorker((request) =>
+        request.method === 'step' ? null : { id: request.id, ok: true, snapshot: null },
+      )
+      return worker as unknown as Worker
+    },
+  })
+  let settled = false
+  const pending = client.step().finally(() => {
+    settled = true
+  })
+  void pending.catch(() => {})
+  try {
+    await new Promise((done) => setTimeout(done, limits.kernelDeadlineMs + 25))
+    expect(settled).toBe(false)
+    expect(client.closed).toBe(false)
+    expect(worker!.terminated).toBe(false)
+  } finally {
+    await client.dispose()
+  }
+  expect(await pending.catch((error: unknown) => error)).toBeInstanceOf(LocalRoomError)
 })
 
 test('um reset cancela os ticks ainda não enviados do lote anterior', async () => {

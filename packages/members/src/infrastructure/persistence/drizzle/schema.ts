@@ -6754,6 +6754,72 @@ export const activityDraftAuthors = members.table(
   (t) => [primaryKey({ columns: [t.draftId, t.actorId] })],
 )
 
+/** Identidade editorial de um manifesto dentro da biblioteca de destino; nunca concede acesso. */
+export const activityManifestLibraries = members.table(
+  'activity_manifest_libraries',
+  {
+    libraryId: uuid('library_id')
+      .notNull()
+      .references(() => activityLibraries.id, { onDelete: 'restrict' }),
+    sourceNamespace: varchar('source_namespace', { length: 160 }).notNull(),
+    sourceKey: varchar('source_key', { length: 160 }).notNull(),
+    contentVersion: integer('content_version').notNull(),
+    version: integer('version').notNull(),
+    lastImportedSha256: varchar('last_imported_sha256', { length: 64 }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.libraryId, t.sourceNamespace, t.sourceKey] }),
+    index('activity_manifest_libraries_origin_idx').on(t.sourceNamespace, t.sourceKey),
+    check(
+      'activity_manifest_libraries_version_ck',
+      sql`${t.contentVersion} >= 1 and ${t.version} >= 1`,
+    ),
+    check(
+      'activity_manifest_libraries_hash_ck',
+      sql`${t.lastImportedSha256} is null or ${t.lastImportedSha256} ~ '^[a-f0-9]{64}$'`,
+    ),
+  ],
+)
+
+/** Mapa estável de chaves portáveis para IDs locais; segue a atividade, não uma prévia/revisão. */
+export const activityManifestActivities = members.table(
+  'activity_manifest_activities',
+  {
+    libraryId: uuid('library_id')
+      .notNull()
+      .references(() => activityLibraries.id, { onDelete: 'restrict' }),
+    sourceNamespace: varchar('source_namespace', { length: 160 }).notNull(),
+    sourceKey: varchar('source_key', { length: 160 }).notNull(),
+    activityId: uuid('activity_id')
+      .notNull()
+      .unique()
+      .references(() => activities.id, { onDelete: 'restrict' }),
+    contentVersion: integer('content_version').notNull(),
+    version: integer('version').notNull(),
+    lastImportedSha256: varchar('last_imported_sha256', { length: 64 }),
+    idMap: jsonb('id_map').$type<Record<string, string>>().notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.libraryId, t.sourceNamespace, t.sourceKey] }),
+    check(
+      'activity_manifest_activities_version_ck',
+      sql`${t.contentVersion} >= 1 and ${t.version} >= 1`,
+    ),
+    check(
+      'activity_manifest_activities_hash_ck',
+      sql`${t.lastImportedSha256} is null or ${t.lastImportedSha256} ~ '^[a-f0-9]{64}$'`,
+    ),
+    check(
+      'activity_manifest_activities_ids_ck',
+      sql`jsonb_typeof(${t.idMap}) = 'object' and octet_length(${t.idMap}::text) <= 1048576`,
+    ),
+  ],
+)
+
 export const activityPreviews = members.table(
   'activity_previews',
   {
@@ -7720,6 +7786,8 @@ export const schema = {
   activities,
   activityDrafts,
   activityDraftAuthors,
+  activityManifestLibraries,
+  activityManifestActivities,
   activityPreviews,
   activityMaterials,
   activityEditorialReviews,
