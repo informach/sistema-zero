@@ -1,5 +1,16 @@
 # CLAUDE.md — @sistemazero/members
 
+## Virada, lote V7a2: portões da V7b (08/12/2026, sem migration)
+
+- **Jogo do Pensa do adulto fora do lugar** (`creations/<conta>/studio/pensa-<projeto>/`, da restauração
+  antiga): `misplacedPensaAdultGame` (`creation-history-import-conversion.ts`) mapeia só a forma
+  exata para a chave canônica do adulto (o resto segue `key_unmappable`); o apagamento do adulto
+  agenda a pasta exata na limpeza do Pensa (`pensa_deletion_jobs`). ⚠️ Mapeamento novo de chave na
+  importação: estreito, determinístico e no fecho do plano, sem mudar os fechos das outras formas.
+- **`transientSqlFailure`** inclui o 40P01 (impasse): o Postgres desfaz a transação inteira e quem
+  chama converte depois dela. ⚠️ Não use para continuar uma transação nem repetir no lugar.
+- Detalhes: `docs/implantacao/escola/README.md`, "Virada, lote V7a2".
+
 ## Virada, lote V7a: ativação da fonte canônica (código) (08/12/2026, migrations 0307 e 0308)
 
 - **O que é.** O código da ativação (V7b é a operação, depois). Nada ativa em ambiente real.
