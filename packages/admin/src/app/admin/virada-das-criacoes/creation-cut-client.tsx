@@ -492,6 +492,50 @@ function StepUpPanel({ onDone }: { onDone: () => void }) {
     }
   }
 
+  // O painel abre acima dos passos: rola até ele, senão quem aplicou um passo lá embaixo não o vê.
+  const anchor = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    anchor.current?.scrollIntoView?.({ behavior: 'smooth', block: 'center' })
+  }, [])
+
+  return (
+    <div ref={anchor}>
+      <StepUpCard
+        password={password}
+        code={code}
+        message={message}
+        busy={busy}
+        onPassword={setPassword}
+        onCode={setCode}
+        onConfirm={() => void confirm()}
+        onRequestCode={() => void requestCode()}
+        onDone={onDone}
+      />
+    </div>
+  )
+}
+
+function StepUpCard({
+  password,
+  code,
+  message,
+  busy,
+  onPassword,
+  onCode,
+  onConfirm,
+  onRequestCode,
+  onDone,
+}: {
+  password: string
+  code: string
+  message: string | null
+  busy: boolean
+  onPassword: (value: string) => void
+  onCode: (value: string) => void
+  onConfirm: () => void
+  onRequestCode: () => void
+  onDone: () => void
+}) {
   return (
     <Card className="space-y-3 p-4 sm:p-6" data-step-up>
       <h2 className="text-lg font-semibold">Confirme a sua identidade</h2>
@@ -505,7 +549,7 @@ function StepUpPanel({ onDone }: { onDone: () => void }) {
           type="password"
           value={password}
           autoComplete="current-password"
-          onChange={(event) => setPassword(event.target.value)}
+          onChange={(event) => onPassword(event.target.value)}
         />
       </Field>
       <Field label="Ou o código do e-mail" htmlFor="virada-step-up-code">
@@ -513,7 +557,7 @@ function StepUpPanel({ onDone }: { onDone: () => void }) {
           id="virada-step-up-code"
           value={code}
           autoComplete="one-time-code"
-          onChange={(event) => setCode(event.target.value)}
+          onChange={(event) => onCode(event.target.value)}
         />
       </Field>
       {message ? (
@@ -522,10 +566,10 @@ function StepUpPanel({ onDone }: { onDone: () => void }) {
         </p>
       ) : null}
       <div className="flex flex-wrap gap-2">
-        <Button onClick={() => void confirm()} disabled={busy || (!password && !code.trim())}>
+        <Button onClick={onConfirm} disabled={busy || (!password && !code.trim())}>
           Confirmar
         </Button>
-        <Button variant="outline" onClick={() => void requestCode()} disabled={busy}>
+        <Button variant="outline" onClick={onRequestCode} disabled={busy}>
           Pedir um código por e-mail
         </Button>
         <Button variant="ghost" onClick={onDone} disabled={busy}>

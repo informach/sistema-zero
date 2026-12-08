@@ -86,7 +86,10 @@ import {
   coursePublicationRoutes,
 } from './routes/course-publication.routes'
 import { creationCleanupRoutes } from './routes/creation-cleanup.routes'
-import { creationSourceCutAdminRoutes } from './routes/creation-source-cut-admin.routes'
+import {
+  CREATION_CUT_ADMIN_APPLY_BODY_BYTES,
+  creationSourceCutAdminRoutes,
+} from './routes/creation-source-cut-admin.routes'
 import {
   type CreationSourceCutObjectsRoutesDeps,
   creationSourceCutObjectsRoutes,
@@ -416,6 +419,10 @@ function bodyLimitForPath(pathname: string, env: Env): number {
   )
     return CENARIOS_DOCUMENTO_BODY_BYTES
   if (/^\/members\/(?:adult\/)?pensa\/projects\/[^/]+\/draft$/.test(pathname)) return 512 * 1024
+  // Virada das criações (V7b-admin): o selo da prévia leva o arquivo inteiro do passo (as chaves da
+  // classificação e da importação); o mesmo teto da rota do gateway e do esquema da rota.
+  if (/^\/members\/admin\/creation-source-cut\/steps\/[a-z]+\/apply$/.test(pathname))
+    return CREATION_CUT_ADMIN_APPLY_BODY_BYTES
   return env.MAX_REQUEST_BODY_BYTES
 }
 
@@ -435,6 +442,7 @@ export function createServer(deps: HttpDeps) {
     deps.env.MAX_REQUEST_BODY_BYTES,
     deps.env.MAX_STUDIO_BODY_BYTES,
     CREATION_PROOF_BODY_BYTES,
+    CREATION_CUT_ADMIN_APPLY_BODY_BYTES,
     1024 * 1024,
   )
   const app = new Elysia({
