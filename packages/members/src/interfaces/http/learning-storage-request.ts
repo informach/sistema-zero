@@ -41,16 +41,27 @@ export function createLearningStorageRequest(options: {
     if (!token?.trim()) throw new UnauthorizedError('Origem interna não configurada.')
     assertInternalCaller(headers['x-internal-token'], token)
     if (headers['x-auth-user-status'] !== 'active') throw new ForbiddenError('Conta inativa.')
+    const kind = headers['x-auth-kids-context']
+    // Suporte na área da criança (08/12/2026): a única sessão de suporte aceita é a `kids.support`,
+    // sempre em leitura. Ela só chega por GET (o Gateway barra o resto) e o Auth só a autoriza a
+    // LER; o escopo devolvido precisa trazer o caso de suporte igual à própria sessão.
+    const supportView = kind === 'support'
     if (
-      headers['x-auth-impersonator-id'] !== undefined ||
-      headers['x-auth-impersonation-mode'] !== undefined
+      (headers['x-auth-impersonator-id'] !== undefined ||
+        headers['x-auth-impersonation-mode'] !== undefined) &&
+      !(
+        supportView &&
+        headers['x-auth-impersonator-id']?.trim() &&
+        headers['x-auth-impersonation-mode'] !== 'write'
+      )
     )
       throw new ForbiddenError(
         options.supportRefusal ?? 'Esta sessão de suporte não permite esta ação.',
       )
-    const kind = headers['x-auth-kids-context']
+    if (supportView && !headers['x-auth-impersonator-id']?.trim())
+      throw new UnauthorizedError('Entre novamente para continuar.')
     let result: AccountSessionLearningStorageContext
-    if (kind === 'student') {
+    if (kind === 'student' || supportView) {
       if (!headers['x-auth-account-id']?.trim())
         throw new UnauthorizedError('Sessão de estudo incompleta. Entre novamente.')
       const sid = IdentityUuidSchema.safeParse(headers['x-auth-kids-session-id'])
@@ -64,7 +75,9 @@ export function createLearningStorageRequest(options: {
       if (
         scope.actor.userId !== actor.userId ||
         scope.actor.profileId !== actor.profileId ||
-        scope.actor.sessionId !== actor.sessionId
+        scope.actor.sessionId !== actor.sessionId ||
+        (scope.state === 'resolved' &&
+          (scope.verifiedActor.supportCaseId === actor.sessionId) !== supportView)
       )
         throw new LearningIdentityUnavailableError()
       result = AccountSessionLearningStorageContextSchema.parse({ kind: 'learner_profile', scope })
