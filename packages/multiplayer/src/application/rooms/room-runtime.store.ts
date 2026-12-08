@@ -1,11 +1,9 @@
-import {
-  MULTIPLAYER_LIMITS_V1,
-  type MultiplayerManifest,
-  type PublicationBinding,
-} from '@sistemazero/core/multiplayer'
+import { MULTIPLAYER_LIMITS_V1, type MultiplayerManifest } from '@sistemazero/core/multiplayer'
+import type { RoomOrigin } from '@sistemazero/core/multiplayer/room-origin'
 import { and, eq, gt, inArray } from 'drizzle-orm'
 import { RoomRefusal } from '../../domain/room-refusal'
 import { RoomRepository } from '../../infrastructure/persistence/drizzle/room.repository'
+import { roomOriginOf } from '../../infrastructure/persistence/drizzle/room-origin'
 import {
   roomParticipants,
   rooms,
@@ -25,7 +23,7 @@ export interface OpenedRoom {
   generation: number
   authorProfileId: string
   hostProfileId: string
-  binding: PublicationBinding
+  origin: RoomOrigin
   manifest: MultiplayerManifest
   rulesHash: string
   kernelHash: string
@@ -39,21 +37,6 @@ export interface ConsumedSeat {
 
 const refuse = (code: ConstructorParameters<typeof RoomRefusal>[0]): never => {
   throw new RoomRefusal(code)
-}
-
-function bindingOf(room: Room): PublicationBinding {
-  return {
-    publicationId: room.publicationId,
-    revision: room.revision,
-    accountId: room.authorAccountId,
-    profileId: room.authorProfileId,
-    audience: room.audience,
-    ownershipVersion: room.ownershipVersion,
-    space:
-      room.spaceKind === 'public'
-        ? { kind: 'public', id: null }
-        : { kind: room.spaceKind, id: room.spaceId as string },
-  }
 }
 
 /**
@@ -144,7 +127,7 @@ export class RoomRuntimeStore {
         generation: room.generation,
         authorProfileId: room.authorProfileId,
         hostProfileId: room.hostProfileId,
-        binding: bindingOf(room),
+        origin: roomOriginOf(room),
         manifest: room.manifest,
         rulesHash: room.rulesHash,
         kernelHash: room.kernelHash,

@@ -134,7 +134,11 @@ describe('origem "projeto salvo": a cópia selada, conferida e compilada no serv
     const manifest = setup({
       tamper: (sealed) => {
         const bytes = sealed.objects.get(sealed.manifestKey)!
-        sealed.objects.set(sealed.manifestKey, Uint8Array.from([...bytes.slice(0, -1), 0]))
+        // Um byte trocado no meio (o último do gzip é o tamanho e pode já ser zero).
+        sealed.objects.set(
+          sealed.manifestKey,
+          bytes.map((byte, index) => (index === 20 ? byte ^ 0xff : byte)),
+        )
       },
     })
     expect(

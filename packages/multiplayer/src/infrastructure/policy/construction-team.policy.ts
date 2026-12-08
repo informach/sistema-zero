@@ -1,4 +1,5 @@
 import { TEAM_ROLES } from '@sistemazero/core/identity'
+import type { RoomOrigin } from '@sistemazero/core/multiplayer/room-origin'
 import type { MultiplayerActor } from '../../domain/actor'
 import type { HostingDecision, HostingPolicy } from '../../domain/ports/hosting-policy.port'
 
@@ -25,7 +26,16 @@ function decide(actor: MultiplayerActor): HostingDecision {
  * e dos convidados substituem esta implementação na mesma porta `HostingPolicy`.
  */
 export class ConstructionTeamPolicy implements HostingPolicy {
-  async authorizeRoom(input: { actor: MultiplayerActor }): Promise<HostingDecision> {
+  async authorizeRoom(input: {
+    actor: MultiplayerActor
+    origin?: RoomOrigin
+  }): Promise<HostingDecision> {
+    // O projeto salvo é privado de quem o fez: só o próprio autor (perfil) abre a sala dele.
+    if (
+      input.origin?.kind === 'saved-project' &&
+      input.origin.profileId !== input.actor.subjectId.toLowerCase()
+    )
+      return { allowed: false, reason: 'HOSTING_UNAVAILABLE' }
     return decide(input.actor)
   }
   async authorizeSeat(input: { actor: MultiplayerActor }): Promise<HostingDecision> {

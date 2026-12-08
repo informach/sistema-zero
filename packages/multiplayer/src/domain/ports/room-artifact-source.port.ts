@@ -1,13 +1,13 @@
-import type { PublicationBinding } from '@sistemazero/core/multiplayer'
+import type { RoomOrigin } from '@sistemazero/core/multiplayer/room-origin'
 
 /**
- * Fonte confiável das regras compiladas de uma revisão publicada. A sala pede pelas regras do
- * hash gravado na reserva; quem chama confere o hash canônico antes de usar. O cliente nunca
- * manda regras. Até a 6.4 a fonte de produção recusa tudo; os testes cadastram as suas.
+ * Fonte confiável das regras compiladas da origem de uma sala. A sala pede pelas regras do hash
+ * gravado na reserva; quem chama confere o hash canônico antes de usar. O cliente nunca manda
+ * regras: no projeto salvo, são as que o serviço compilou da cópia que ele mesmo leu.
  */
 export interface RoomArtifactSource {
   rules(input: {
-    readonly binding: PublicationBinding
+    readonly origin: RoomOrigin
     readonly rulesHash: string
   }): Promise<{ readonly ok: true; readonly rules: unknown } | { readonly ok: false }>
 }

@@ -1,4 +1,5 @@
-import type { MultiplayerErrorCode, PublicationBinding } from '@sistemazero/core/multiplayer'
+import type { MultiplayerErrorCode } from '@sistemazero/core/multiplayer'
+import type { RoomOrigin } from '@sistemazero/core/multiplayer/room-origin'
 import type { MultiplayerActor } from '../actor'
 
 export type HostingDecision =
@@ -13,7 +14,7 @@ export type HostingDecision =
 
 export interface SeatPolicyRoom {
   readonly roomId: string
-  readonly binding: PublicationBinding
+  readonly origin: RoomOrigin
   readonly hostProfileId: string
 }
 
@@ -26,7 +27,7 @@ export interface SeatPolicyRoom {
 export interface HostingPolicy {
   authorizeRoom(input: {
     readonly actor: MultiplayerActor
-    readonly binding: PublicationBinding
+    readonly origin: RoomOrigin
     readonly now: Date
   }): Promise<HostingDecision>
   authorizeSeat(input: {

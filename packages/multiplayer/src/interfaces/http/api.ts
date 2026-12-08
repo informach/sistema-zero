@@ -4,8 +4,10 @@ import { RoomRefusal } from '../../domain/room-refusal'
 import { actorFromGateway, assertInternalCaller, HttpAuthError } from './identity'
 
 const MAX_BODY_BYTES = 4 * 1024
+/** A criação leva a cópia assinada do projeto salvo (recibo, chaves e endereços), nunca regras. */
+const MAX_CREATE_BODY_BYTES = 256 * 1024
 const PRIVATE = { 'cache-control': 'private, no-store', 'content-type': 'application/json' }
-const ROOM_ROUTE = /^\/v1\/rooms\/([0-9a-f-]{36})\/(seats|close|connect)$/i
+const ROOM_ROUTE = /^\/v1\/rooms\/([0-9a-f-]{36})\/(seats|close|connect|artifact)$/i
 
 const json = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), { status, headers: PRIVATE })
@@ -14,9 +16,12 @@ const json = (status: number, body: unknown) =>
  * Lê o corpo em pedaços e para no teto: o servidor do Colyseus aceita corpos grandes, então o
  * limite mora aqui. Corpo maior que o teto (ou sem fim) é recusado sem ser lido inteiro.
  */
-async function readBody(request: Request): Promise<Record<string, unknown> | null> {
+async function readBody(
+  request: Request,
+  limit = MAX_BODY_BYTES,
+): Promise<Record<string, unknown> | null> {
   const declared = Number(request.headers.get('content-length') ?? '0')
-  if (declared > MAX_BODY_BYTES) return null
+  if (declared > limit) return null
   const reader = request.body?.getReader()
   const parts: Uint8Array[] = []
   let size = 0
@@ -26,7 +31,7 @@ async function readBody(request: Request): Promise<Record<string, unknown> | nul
         const { done, value } = await reader.read()
         if (done) break
         size += value.byteLength
-        if (size > MAX_BODY_BYTES) {
+        if (size > limit) {
           await reader.cancel().catch(() => undefined)
           return null
         }
@@ -63,6 +68,11 @@ export interface HttpApiDeps {
     actor: MultiplayerActor,
     input: { roomId: string; generation: number; reservationId: string },
   ) => Promise<{ seat: unknown; upgradeTicket: string }>
+  /**
+   * O jogo da sala para quem tem lugar nela: o projeto conferido e as regras do servidor. Sem
+   * ela, a rota recusa.
+   */
+  artifact?: (actor: MultiplayerActor, roomId: string) => Promise<unknown>
   /** Avisa a sala aberta neste processo que quem hospeda a encerrou. */
   onRoomClosed?: (roomId: string) => Promise<void>
   internalToken: string | undefined
@@ -86,21 +96,26 @@ export function createHttpApi(deps: HttpApiDeps) {
     const roomRoute = ROOM_ROUTE.exec(url.pathname)
     const isCreate = url.pathname === '/v1/rooms'
     if (!isCreate && !roomRoute) return json(404, { error: { code: 'NOT_FOUND' } })
-    if (request.method !== 'POST') return json(405, { error: { code: 'METHOD_NOT_ALLOWED' } })
+    const action = roomRoute?.[2]
+    if (request.method !== (action === 'artifact' ? 'GET' : 'POST'))
+      return json(405, { error: { code: 'METHOD_NOT_ALLOWED' } })
     try {
       assertInternalCaller(request.headers, deps.internalToken)
       const actor = actorFromGateway(request.headers)
-      const body = await readBody(request)
+      if (action === 'artifact') {
+        if (!deps.artifact || !roomRoute?.[1]) throw new RoomRefusal('SERVICE_UNAVAILABLE')
+        return json(200, await deps.artifact(actor, roomRoute[1]))
+      }
+      const body = await readBody(request, isCreate ? MAX_CREATE_BODY_BYTES : MAX_BODY_BYTES)
       if (!body) throw new RoomRefusal('RULES_INVALID')
       if (isCreate) {
         const created = await deps.rooms.create(actor, {
-          publicationId: body.publicationId as string,
-          revision: body.revision as string | undefined,
+          origin: body.origin,
           idempotencyKey: request.headers.get('idempotency-key') ?? '',
         })
         return json(201, { room: created })
       }
-      const [, roomId, action] = roomRoute as RegExpExecArray
+      const [, roomId] = roomRoute as RegExpExecArray
       const input = { roomId: roomId as string, generation: body.generation as number }
       if (action === 'seats') return json(201, { seat: await deps.rooms.reserveSeat(actor, input) })
       if (action === 'connect') {

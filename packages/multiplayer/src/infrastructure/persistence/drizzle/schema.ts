@@ -16,6 +16,7 @@ import {
   unique,
   uniqueIndex,
   uuid,
+  varchar,
 } from 'drizzle-orm/pg-core'
 
 export const multiplayer = pgSchema('multiplayer')
@@ -27,15 +28,28 @@ export const rooms = multiplayer.table(
   'rooms',
   {
     id: uuid('id').primaryKey(),
-    publicationId: uuid('publication_id').notNull(),
+    /**
+     * De onde vem o jogo (`@sistemazero/core/multiplayer/room-origin`): `publication` (vínculo da
+     * publicação, a MP-27) ou `saved-project` (a cópia selada do projeto salvo, Etapa 6.4). Cada
+     * tipo tem só os seus campos (`rooms_origin_shape`); nenhum finge o outro.
+     */
+    // O padrão só vale para as salas que já existiam (todas de publicação); o serviço sempre grava
+    // o tipo, e um projeto salvo sem ele cai no `rooms_origin_shape`.
+    originKind: text('origin_kind', { enum: ['publication', 'saved-project'] })
+      .notNull()
+      .default('publication'),
+    publicationId: uuid('publication_id'),
+    /** Projeto salvo: o id do projeto na conta e o SHA-256 do manifesto selado da revisão. */
+    projectId: varchar('project_id', { length: 64 }),
+    sourceHash: text('source_hash'),
     revision: text('revision').notNull(),
     authorAccountId: uuid('author_account_id').notNull(),
     authorProfileId: uuid('author_profile_id').notNull(),
     authorSlot: smallint('author_slot').notNull(),
     audience: text('audience', { enum: ['kids', 'adult'] }).notNull(),
-    ownershipVersion: bigint('ownership_version', { mode: 'number' }).notNull(),
-    ownershipReceiptHash: text('ownership_receipt_hash').notNull(),
-    spaceKind: text('space_kind', { enum: ['public', 'family', 'institution'] }).notNull(),
+    ownershipVersion: bigint('ownership_version', { mode: 'number' }),
+    ownershipReceiptHash: text('ownership_receipt_hash'),
+    spaceKind: text('space_kind', { enum: ['public', 'family', 'institution'] }),
     spaceId: uuid('space_id'),
     hostProfileId: uuid('host_profile_id').notNull(),
     status: text('status', {
@@ -65,7 +79,11 @@ export const rooms = multiplayer.table(
     strictCheck('rooms_generation_range', sql`${t.generation} between 1 and 4294967295`),
     strictCheck(
       'rooms_versions_range',
-      sql`${t.ownershipVersion} between 1 and 9007199254740991 and ${t.rightsEpoch} between 0 and 9007199254740991 and ${t.policyVersion} between 1 and 9007199254740991`,
+      sql`(${t.ownershipVersion} is null or ${t.ownershipVersion} between 1 and 9007199254740991) and ${t.rightsEpoch} between 0 and 9007199254740991 and ${t.policyVersion} between 1 and 9007199254740991`,
+    ),
+    strictCheck(
+      'rooms_origin_shape',
+      sql`(${t.originKind} = 'publication' and ${t.publicationId} is not null and ${t.ownershipVersion} is not null and ${t.ownershipReceiptHash} is not null and ${t.spaceKind} is not null and ${t.projectId} is null and ${t.sourceHash} is null) or (${t.originKind} = 'saved-project' and ${t.projectId} ~ '^[A-Za-z0-9_-]{1,64}$' and ${t.sourceHash} ~ '^[a-f0-9]{64}$' and ${t.revision} ~ '^[1-9][0-9]{0,15}$' and ${t.publicationId} is null and ${t.ownershipVersion} is null and ${t.ownershipReceiptHash} is null and ${t.spaceKind} is null and ${t.spaceId} is null)`,
     ),
     strictCheck(
       'rooms_tick_cursor_range',
@@ -78,12 +96,12 @@ export const rooms = multiplayer.table(
     ),
     strictCheck(
       'rooms_space_shape',
-      sql`(${t.spaceKind} = 'public' and ${t.spaceId} is null) or (${t.spaceKind} in ('family','institution') and ${t.spaceId} is not null)`,
+      sql`(${t.spaceKind} is null and ${t.spaceId} is null) or (${t.spaceKind} = 'public' and ${t.spaceId} is null) or (${t.spaceKind} in ('family','institution') and ${t.spaceId} is not null)`,
     ),
     strictCheck('rooms_revision_length', sql`length(${t.revision}) between 1 and 160`),
     strictCheck(
       'rooms_hashes_shape',
-      sql`${t.rulesHash} ~ '^[a-f0-9]{64}$' and ${t.kernelHash} ~ '^[a-f0-9]{64}$' and ${t.ownershipReceiptHash} ~ '^[a-f0-9]{64}$'`,
+      sql`${t.rulesHash} ~ '^[a-f0-9]{64}$' and ${t.kernelHash} ~ '^[a-f0-9]{64}$' and (${t.ownershipReceiptHash} is null or ${t.ownershipReceiptHash} ~ '^[a-f0-9]{64}$')`,
     ),
     strictCheck(
       'rooms_manifest_shape',

@@ -73,7 +73,7 @@ export class RoomRuntimeFactory {
     if (opened.kernelHash !== this.deps.pool.kernelHash)
       return refuse('PROTOCOL_MISMATCH', 'kernel-mismatch')
     const artifact = await this.deps.artifacts.rules({
-      binding: opened.binding,
+      origin: opened.origin,
       rulesHash: opened.rulesHash,
     })
     if (!artifact.ok) return refuse('OWNERSHIP_UNRESOLVED', 'rules-unavailable')

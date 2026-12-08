@@ -1775,7 +1775,7 @@ jobs:
                   # transpilePackages). E o Members: ele confere as atividades das aulas no servidor com o
                   # catálogo de blocos e o avaliador do Estúdio (`@sistemazero/studio/server-project-checks`);
                   # sem ele aqui, um bloco novo era aceito na autoria (admin) e recusado na correção.
-                  packages/studio/*) add community; add community-kids; add_palco; add_escola; add admin; add members ;;
+                  packages/studio/*) add community; add community-kids; add_palco; add_escola; add admin; add members; add_multiplayer ;; # o serviço de salas compila o projeto salvo (6.4)
                   packages/multiplayer-client/*) add community; add community-kids; add_palco; add_escola; add admin; add members; add_multiplayer ;;
                   packages/multiplayer-sim/*) add community; add community-kids; add_palco; add_escola; add admin; add members; add_multiplayer ;;
                   packages/multiplayer/*) add_multiplayer ;; # salas das partidas (só staging, atrás do portão)
