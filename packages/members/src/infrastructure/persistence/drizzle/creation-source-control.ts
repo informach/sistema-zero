@@ -11,7 +11,7 @@ import {
 } from '../../../domain/creations/creation-history'
 import type { CreationSourceModeReader } from '../../../domain/ports/creation-source-mode.port'
 import type { CreationHistoryContext, CreationHistoryTransaction } from './creation-history-context'
-import { readCreationSourceOperationRecord } from './creation-history-records'
+import { readVersionedCreationSourceOperation } from './creation-source-operation-records'
 import type { Database } from './db'
 import { creationSourceControls } from './schema'
 import { sqlFailureMatches } from './transient-sql-failure'
@@ -67,7 +67,8 @@ export async function readCreationSourceState(
   if (!parsed.success) throw new CreationHistoryConflictError()
   const state = parsed.data
   if (state.operationId) {
-    const operation = await readCreationSourceOperationRecord(tx, current, state.operationId)
+    // Virada, lote V7a: o registro da operação pela versão dele (V1 do freeze, V2 da ativação).
+    const operation = await readVersionedCreationSourceOperation(tx, current, state.operationId)
     if (
       !operation ||
       operation.after.mode !== state.mode ||

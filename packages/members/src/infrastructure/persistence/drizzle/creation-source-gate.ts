@@ -11,6 +11,7 @@ import type {
   CreationSourceModeReader,
 } from '../../../domain/ports/creation-source-mode.port'
 import type { CreationHistoryTransaction } from './creation-history-context'
+import { readVersionedCreationSourceOperation } from './creation-source-operation-records'
 import {
   type CreationSqlStoreSelection,
   canonicalCreationSqlStore,
@@ -30,8 +31,10 @@ import { creationSourceControls } from './schema'
  *   trava. A fotografia REPEATABLE READ já nasceu antes de qualquer trava, então a trava não daria
  *   segurança, e leituras contínuas em `canonical` atrasariam o laço do freeze e da desativação.
  *
- * Confere a linha de controle (estado e a chave estrangeira da operação, que o banco garante), sem
- * ler o registro da operação: o leitor do registro da ativação (V2) chega com a V7.
+ * Confere a linha de controle (estado e a chave estrangeira da operação, que o banco garante). Em
+ * `legacy` e `frozen` a recusa vem antes de ler o registro. Em `canonical` (lote V7a), o registro
+ * da ativação pelo leitor versionado (`readVersionedCreationSourceOperation`): o V2 íntegro, com o
+ * corte ativado, e o estado prometido igual ao da linha de controle.
  */
 export async function assertCanonicalCreationSource(
   tx: CreationHistoryTransaction,
@@ -59,12 +62,27 @@ export async function assertCanonicalCreationSource(
   if (!state.success) throw new CreationHistoryConflictError()
   const refusal = canonicalCreationSourceRefusal(state.data.mode)
   if (refusal) throw refusal
+  const operationId = state.data.operationId
+  if (!operationId) throw new CreationHistoryConflictError()
+  const operation = await readVersionedCreationSourceOperation(
+    tx,
+    { beforeSql: async () => beforeSql() },
+    operationId,
+  )
+  if (
+    !operation ||
+    operation.after.mode !== state.data.mode ||
+    operation.after.version !== state.data.version ||
+    operation.after.operationId !== operationId
+  )
+    throw new CreationHistoryConflictError()
 }
 
 /**
  * Virada, lote V5: só o modo, numa leitura curta e sem trava, para a recusa adiantada dos
  * transportes canônicos e para `lessonDraftSource`. Quem grava confere de novo sob a trava
- * (`assertCanonicalCreationSource`). Não lê o registro da operação (ver acima).
+ * (`assertCanonicalCreationSource`, que lê o registro da ativação desde o lote V7a). Esta leitura
+ * é só a dica adiantada: não lê o registro.
  */
 export class DrizzleCreationSourceGateReader implements CreationSourceModeReader {
   constructor(private readonly db: Database) {}
