@@ -1,0 +1,44 @@
+name: Cena Viva — diagnóstico do grafo do editor
+
+on:
+  push:
+    branches: [qa/cena-viva-bundle-15547c4]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cena-viva-bundle-diagnostic-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  bundle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+      - name: Medir com o teste e os limites atuais
+        working-directory: packages/studio
+        env:
+          STUDIO_BUNDLE_BENCH_OUTPUT: ${{ runner.temp }}/cena-viva-bundle.json
+        run: bun --no-env-file test src/projects/__tests__/initialBundleBudget.test.ts
+      - name: Expor as medidas e os módulos de cada arquivo
+        if: always()
+        env:
+          STUDIO_BUNDLE_BENCH_OUTPUT: ${{ runner.temp }}/cena-viva-bundle.json
+        run: bun -e 'const p=process.env.STUDIO_BUNDLE_BENCH_OUTPUT; if(await Bun.file(p).exists()) console.log(await Bun.file(p).text()); else console.log("O build não produziu medidas.")'
+      - name: Guardar as medidas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cena-viva-bundle
+          path: ${{ runner.temp }}/cena-viva-bundle.json
+          if-no-files-found: warn
+          retention-days: 7
