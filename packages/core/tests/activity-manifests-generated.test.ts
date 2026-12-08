@@ -10,7 +10,7 @@ test('three library files and nine individual files match the real schemas and t
   expect(files.filter((file) => file.manifest.kind === 'activity')).toHaveLength(9)
   for (const file of files) {
     const url = new URL(
-      `../../../docs/bibliotecas-de-atividades/manifestos/${file.path}`,
+      `../../../docs/aulas-interativas/manifestos-bibliotecas/${file.path}`,
       import.meta.url,
     )
     const text = await readFile(url, 'utf8')

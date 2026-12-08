@@ -2,6 +2,8 @@
 
 Uma fonte editorial para as comunidades adulta e infantojuvenil, organizada em **posto → curso → materiais**. Cada curso reúne aulas, manifestos, roteiros de produção, falas prontas para ElevenLabs v4 e o **Passo a passo do projeto**. A professora grava a fala integral; a edição kids pode substituir frases exatas por Dedé ou Debinha, conforme a tabela do roteiro.
 
+Os manifestos das **bibliotecas de atividades** ficam em [manifestos-bibliotecas/](manifestos-bibliotecas/README.md), com arquivos de bibliotecas completas e de atividades individuais para importar no Admin.
+
 | Posto | Cursos e propostas nesta pasta |
 | --- | --- |
 | [Faísca](faisca/README.md) | A Chave do Farol (trilha 2D), A Ilha do Farol (trilha 3D), Cadê Todo Mundo? (extra) e missão O Jardim Secreto (2D e 3D) |

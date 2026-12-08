@@ -12,7 +12,7 @@ o editor normal do Admin. Cores, fontes, componentes, apoios de interação e na
 | Biblioteca completa (`kind: "library"`) | Lista de bibliotecas ou biblioteca aberta | Nome, endereço, descrição, referência curricular e até 50 atividades |
 | Atividade individual (`kind: "activity"`) | Biblioteca de destino aberta | Uma atividade, suas variantes, etapas, critérios e orientações |
 
-Os pilotos prontos estão em [manifestos/](./manifestos/): três bibliotecas, uma por perfil
+Os pilotos prontos estão em [manifestos-bibliotecas/](../aulas-interativas/manifestos-bibliotecas/README.md): três bibliotecas, uma por perfil
 Explorador, Construtor e Inventor, e nove arquivos de atividades individuais. Os desafios usam
 os três formatos interativos nativos: organizar passos, percorrer uma malha e descobrir padrões.
 

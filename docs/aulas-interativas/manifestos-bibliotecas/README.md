@@ -4,6 +4,9 @@ Um manifesto reúne o conteúdo editorial de uma biblioteca ou de uma atividade 
 Ele serve para preparar rascunhos no Admin, levar uma coleção para outro ambiente e trazer uma nova
 versão da mesma atividade. Depois da importação, o conteúdo continua editável no editor normal.
 
+Esta pasta, `docs/aulas-interativas/manifestos-bibliotecas/`, reúne os manifestos de bibliotecas.
+Os arquivos completos ficam em `bibliotecas/`; os de uma única atividade ficam em `atividades/`.
+
 O V1 contempla os desafios interativos de organizar passos, construir caminhos e investigar
 padrões, com instruções, dicas, soluções editoriais e orientações para os adultos. Reflexões podem
 acompanhar os desafios. Projetos e anexos exigem um formato portátil próprio e são recusados

@@ -23,7 +23,7 @@
   ações podem ser tomadas. `canonicalActivityManifestValue` só serializa dados para o hash do
   serviço; a função não cria aprovação, licença, publicação ou identidade de destino.
 - `/activity-manifests/pilot` é autoria privada. Os 3 arquivos de biblioteca e 9 individuais em
-  `docs/bibliotecas-de-atividades/manifestos/` são gerados dos modelos curados do Missão Saber.
+  `docs/aulas-interativas/manifestos-bibliotecas/` são gerados dos modelos curados do Missão Saber.
   `bun run gen:activity-manifests` regenera; `bun run check:activity-manifests` confere os bytes
   formatados pelo Biome. Testes: `activity-manifests{,-generated}.test.ts`.
 
