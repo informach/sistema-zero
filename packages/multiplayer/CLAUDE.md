@@ -46,8 +46,11 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   `processLeaseMs`, ela se cerca sozinha. A sala cercada não fecha nem altera a linha no banco.
 - **Socket só pela borda (6.3, MP-20).** `POST /v1/rooms/:id/connect` devolve `{ seat, upgradeTicket }`
   (`infrastructure/socket/socket-admission.ts`, chave derivada do `INTERNAL_API_TOKEN`; sem token,
-  não há bilhete). O upgrade exige a prova da borda (`x-mp-upgrade-*`): o `beforeUpgrade` do
-  transporte recusa sem ela (nem o "ping" do Colyseus abre), e o `onAuth` confere sala, geração,
+  não há bilhete). O upgrade exige a prova da borda (`x-mp-upgrade-*`) em `rooms-transport.ts`: o
+  `beforeUpgrade` recusa com 401, e o `onConnection` confere de novo e fecha com 1008, porque o
+  Colyseus só chama o `beforeUpgrade` com `Upgrade: websocket` e o Bun 1.3.11 faz o upgrade só com o
+  `Sec-WebSocket-Key` (sem isso, quem soubesse o `sessionId` queimava a reserva alheia). Nem o
+  "ping" do Colyseus abre sem prova. O `onAuth` confere sala, geração,
   `sessionId` e perfil e grava o `jti` em `upgrade_ticket_uses` NA MESMA transação do consumo da
   reserva. Recusa no socket sai como `ServerError(ROOM_JOIN_REFUSED_CODE, código do contrato)`:
   o erro do Colyseus só codifica número. O bilhete e a prova usam o relógio de parede (o da borda);
