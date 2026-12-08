@@ -170,6 +170,123 @@ Precisam de Postgres e Redis descartáveis e do kernel, pelo `scripts/multiplaye
   - nenhum pulado, com os cinco casos de ponta a ponta e os dois de banco.
 - No `ci-pacotes`, os 17 casos de `api-gateway/tests/multiplayer-wss.test.ts` passaram.
 
+## Revisão independente (08/12/2026)
+
+Quatro achados e três dúvidas. Cada um foi conferido no código antes da correção. O teste veio antes do conserto, e o commit do teste foi feito com ele reprovando.
+
+### Achado 1 (MÉDIA): o `beforeUpgrade` do processo dono podia ser contornado sem o cabeçalho `Upgrade`
+
+**Confirmado.** O `BunWebSockets` só chama o `beforeUpgrade` quando `Upgrade` é exatamente `websocket`, mas faz `server.upgrade(req)` em qualquer pedido.
+
+Reproduzi à parte: o Bun 1.3.11 responde 101 sem `Upgrade` e com `Upgrade: foo`, bastando o `Sec-WebSocket-Key`. Assim, um socket sem prova chegava ao Colyseus:
+- o "ping" abria;
+- no caminho de sala, a recusa do `onAuth` apagava a reserva de socket da pessoa.
+
+**Teste:** `tests/unit/rooms-transport.test.ts`, um handshake TCP cru, sem banco.
+- Casos: sem `Upgrade`, `Upgrade: foo` e prova de outro caminho ou de outro `sessionId`.
+- Reprovou com 0 de 2 no commit `cab6f795e9`, em que o transporte só saiu para `rooms-transport.ts`, sem mudar o comportamento.
+
+No ponta a ponta (`gateway-wss.test.ts`), o mesmo handshake vai à reserva real, e depois a pessoa entra pela borda com a mesma admissão.
+
+**Correção (`60b42620fa`):** o transporte das salas confere o bilhete e a prova também no `onConnection`, antes do ping, da sala e da reserva do Colyseus. Sem prova, o socket fecha com 1008 e a reserva fica intacta. O `beforeUpgrade` continua recusando com 401 no caminho comum.
+
+### Achado 2 (BAIXA): os testes de uso único não provavam o que diziam
+
+**Confirmado.** O segundo socket era recusado pela reserva do Colyseus (erro 524) antes do `onAuth`.
+
+Pelo fluxo atual do Colyseus, o `jti` repetido não é alcançável:
+- o bilhete é preso ao `sessionId`;
+- cada reserva de socket tem `sessionId` novo;
+- a reserva some quando a entrada falha.
+
+O `jti` no banco é a garantia por baixo da reserva, para a reconexão e as várias réplicas.
+
+**Testes (commit `cab6f795e9`):**
+- **"o jti já usado é recusado pelo processo dono, mesmo com a reserva de socket intacta".** O uso do bilhete é gravado antes no banco, e a entrada pela borda chega de fato ao `onAuth`. A resposta é `TICKET_INVALID`, e o lugar continua `reserved`. Sem o insert do `jti` no `onAuth`, a entrada passaria e o teste reprovaria.
+- **Réplica B:** depois de entrar pela réplica B, o mesmo bilhete pela réplica A é recusado.
+- **Gatilho exercido direto** (`tests/db/upgrade-ticket-use.test.ts`), com insert sem a aplicação no meio:
+  - outro processo: `room_upgrade_process_fence`;
+  - outra geração: `room_write_generation_fence`;
+  - sala fechada: `room_write_closed`.
+- Os testes de banco rodam no `ci-multiplayer`, sem pular: os nomes aparecem como `(pass)` no log, e o passo do serviço tem 0 pulados.
+
+### Achado 3 (BAIXA): o desligamento não era totalmente limpo
+
+**Confirmado nos quatro pontos.**
+
+**Testes (`a5dd6a3f77`, quatro reprovavam):**
+- upgrade novo durante o dreno (esperado 503);
+- upgrade esperando o limitador durante o desligamento (esperado 503, sem túnel e sem nada no processo dono);
+- HTTP em voo que nunca responde (o `stop()` termina perto do teto e registra o que ficou).
+
+**Correção (`7ec92861d8`):**
+- a rota do socket recusa com 503 durante o dreno;
+- depois do `closeAll`, o transporte não deixa nascer túnel, nem de upgrade já em curso;
+- a espera pelo HTTP em voo tem teto (`stopRequestsTimeoutMs`, 10 s, abaixo do watchdog de 15 s), e o que sobrar vai para `gateway.stop_requests_pending`;
+- `server.stop()` fica dentro de um try/catch, com o erro da promessa no log `gateway.stop_failed`.
+
+A rejeição do `server.stop()` não tem como ser provocada num teste; o guarda está no código.
+
+### Achado 4 (BAIXA): o teste não provava que a vaga de socket volta
+
+**Confirmado como lacuna do teste; o código já devolvia a vaga.** A quarta tentativa caía antes no limite de taxa.
+
+O teste foi separado em três (`a5dd6a3f77`):
+- vaga com taxa folgada: dois abertos, terceiro com 429, um fecha, o quarto abre;
+- taxa de upgrades com os sockets fechados;
+- limitador fora do ar.
+
+O teste da vaga já passava antes do conserto.
+
+### Dúvidas
+
+**Bilhete no Sentry. Era real.** Uma falha lançada na rota do socket subia ao `onError` global, que manda a exceção ao Sentry com o pedido, e a URL leva `?ticket=`. Correção (`7ec92861d8`):
+- a rota captura a falha, responde 503 e registra `gateway.socket_failed` só com o nome do erro;
+- o `beforeSend` (`protectedGatewayEvent`) reduz ao evento protegido todo evento do caminho do socket, ou com `ticket=` na URL ou na query.
+
+Teste no mesmo arquivo: o transporte lança, a resposta é 503, nada da query vai ao log, e o evento do Sentry sai sem URL, query nem bilhete.
+
+**Limitador sem prazo. Era real.** Correção:
+- `limiterTimeoutMs` (padrão de 2 s, máximo de 10 s);
+- sem resposta no prazo, a resposta é 503 (falha fechada).
+
+Teste: um armazenamento que nunca responde dá 503 em menos de 2 s, e nada chega ao processo dono.
+
+**`Reflect.construct`.** As opções agora têm o tipo `Bun.WebSocketOptions`.
+
+O resultado continua declarado como `WebSocket`. Quem compila o gateway com a lib DOM (os testes do Members e da IA) recebe o construtor do navegador, sem a forma com cabeçalhos, e não há como escolher a outra assinatura sem cast. O erro síncrono do construtor vai ao log `gateway.socket_upstream_invalid` só com o nome do erro, porque a mensagem pode trazer a URL com o `sessionId`.
+
+### Staging local
+
+A staging local tinha andado 27 commits, sem arquivo em comum com o lote. Foi juntada com o merge `0a33c2171e` (staging `005fe9a21a`).
+
+### CI da revisão
+
+**Run `48003677113`** (ref `qa/multiplayer-etapa6-3-c`, `0a33c2171e`): vermelho só no `ci-multiplayer`, com 140 de 142.
+- Os dois testes novos do `jti` passavam `Date` ao SQL cru, que o postgres.js do Bun 1.3.11 recusa antes de chegar à asserção. Era o mesmo engano registrado na 6.1.
+- Corrigido em `95a529d57c`, com instante ISO e `::timestamptz`.
+- Os demais testes da revisão, inclusive o do achado 1 com a reserva real, já passavam nessa rodada.
+
+**Run `48009980881`** (ref `qa/multiplayer-etapa6-3-d`, `95a529d57cea6faf48510c9a606d00fd96e1041f`): **verde na primeira tentativa** (attempt 1), sem variante de QA.
+- 27 jobs verdes e `deploy-staging` pulado:
+  - tipos (`typecheck-0` a `-3`);
+  - `ci-pacotes`, `ci-banco`, `ci-demais`, `ci-sandbox`, `ci-estudio`, `ci-multiplayer` e `ci`;
+  - os seis e2e do Estúdio;
+  - `community-kids-e2e`, `molda-cenarios-e2e`, `virada-browser`, `arquipelago`, `multiplayer-kernel`, `studio-python-extensions`, `studio-storage-macos`, `desktop-windows` e `members-image`.
+- `ci-multiplayer`:
+  - 23 de 23 (kernel e paridade);
+  - 149 de 149 (cliente e regras);
+  - **142 de 142** (serviço com banco, Redis e kernel reais), nenhum pulado;
+  - entre eles o gatilho direto, o `jti` já usado, o handshake sem `Upgrade` e o reuso na réplica B.
+- O CI focado foi cancelado nas refs `-c` e `-d`: a mudança alcança mais de 10 pacotes.
+
+**Commits da revisão:**
+- `cab6f795e9` e `a5dd6a3f77`: os testes, reprovando;
+- `60b42620fa` e `7ec92861d8`: os consertos;
+- `052ee017d7`: documentação;
+- `0a33c2171e`: merge da staging local;
+- `95a529d57c`: instantes ISO nos testes.
+
 ## O que fica aberto
 
 - **Conexão de 30 minutos e proxy do Railway:** não cabem no CI. Ficam para a homologação na staging com o serviço criado.
