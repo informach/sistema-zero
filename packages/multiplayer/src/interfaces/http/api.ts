@@ -6,6 +6,8 @@ import { actorFromGateway, assertInternalCaller, HttpAuthError } from './identit
 const MAX_BODY_BYTES = 4 * 1024
 /** A criação leva a cópia assinada do projeto salvo (recibo, chaves e endereços), nunca regras. */
 const MAX_CREATE_BODY_BYTES = 256 * 1024
+/** O corpo inteiro chega neste prazo (a borda e o BFF ficam na rede do servidor). */
+const BODY_DEADLINE_MS = 5_000
 const PRIVATE = { 'cache-control': 'private, no-store', 'content-type': 'application/json' }
 const ROOM_ROUTE = /^\/v1\/rooms\/([0-9a-f-]{36})\/(seats|close|connect|artifact)$/i
 
@@ -19,6 +21,7 @@ const json = (status: number, body: unknown) =>
 async function readBody(
   request: Request,
   limit = MAX_BODY_BYTES,
+  deadlineMs = BODY_DEADLINE_MS,
 ): Promise<Record<string, unknown> | null> {
   const declared = Number(request.headers.get('content-length') ?? '0')
   if (declared > limit) return null
@@ -26,9 +29,19 @@ async function readBody(
   const parts: Uint8Array[] = []
   let size = 0
   if (reader) {
+    // Um corpo que para abaixo do teto não prende a leitura: passado o prazo, recusa.
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const expired = new Promise<'expired'>((resolve) => {
+      timer = setTimeout(() => resolve('expired'), deadlineMs)
+    })
     try {
       while (true) {
-        const { done, value } = await reader.read()
+        const next = await Promise.race([reader.read(), expired])
+        if (next === 'expired') {
+          await reader.cancel().catch(() => undefined)
+          return null
+        }
+        const { done, value } = next
         if (done) break
         size += value.byteLength
         if (size > limit) {
@@ -38,6 +51,7 @@ async function readBody(
         parts.push(value)
       }
     } finally {
+      clearTimeout(timer)
       reader.releaseLock()
     }
   }
@@ -76,6 +90,8 @@ export interface HttpApiDeps {
   /** Avisa a sala aberta neste processo que quem hospeda a encerrou. */
   onRoomClosed?: (roomId: string) => Promise<void>
   internalToken: string | undefined
+  /** Só testes: o prazo da leitura do corpo (padrão 5 s). */
+  bodyDeadlineMs?: number
   ready: () => Promise<boolean>
   onError?: (error: unknown) => void
 }
@@ -106,7 +122,11 @@ export function createHttpApi(deps: HttpApiDeps) {
         if (!deps.artifact || !roomRoute?.[1]) throw new RoomRefusal('SERVICE_UNAVAILABLE')
         return json(200, await deps.artifact(actor, roomRoute[1]))
       }
-      const body = await readBody(request, isCreate ? MAX_CREATE_BODY_BYTES : MAX_BODY_BYTES)
+      const body = await readBody(
+        request,
+        isCreate ? MAX_CREATE_BODY_BYTES : MAX_BODY_BYTES,
+        deps.bodyDeadlineMs,
+      )
       if (!body) throw new RoomRefusal('RULES_INVALID')
       if (isCreate) {
         const created = await deps.rooms.create(actor, {
