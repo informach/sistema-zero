@@ -18,6 +18,7 @@ import Link from 'next/link'
 import { type KeyboardEvent, useRef, useState } from 'react'
 import { StudyDeviceManager } from '@/components/familia/parents/study-device-manager'
 import { ChildSchoolPanel } from '@/components/familia/school/child-school-panel'
+import { ProfileMergeCard } from '@/components/familia/school/profile-merge-card'
 import { SchoolBadge } from '@/components/familia/school/school-badge'
 import { SchoolTabletsRow } from '@/components/familia/school/school-tablets-row'
 import { mainEnrollment } from '@/lib/child-school'
@@ -29,7 +30,7 @@ import { LearnerRemovalCard } from '../../_components/learner-removal'
 import { SECONDARY_ACTION } from '../../_components/parent-actions'
 import { ParentShell } from '../../_components/parent-shell'
 import { ProfileEditor } from '../../_components/profile-editor'
-import { type ChildTab, familyHref } from '../../parent-routes'
+import { type ChildTab, childHref, familyHref } from '../../parent-routes'
 
 const PERMISSION_LABELS = {
   read_progress: 'Acompanhar a aprendizagem',
@@ -203,6 +204,16 @@ export function GuardedChildClient({
           ) : null}
           {item.id === 'jogo' && tab === 'jogo' ? (
             <ArquipelagoDoFilho perfilId={profile.profileId} nome={profile.label} />
+          ) : null}
+          {item.id === 'perfil' &&
+          tab === 'perfil' &&
+          profile.guardian.permissions.includes('organize_activities') ? (
+            <div className="mb-5">
+              <ProfileMergeCard
+                profileId={profile.profileId}
+                confirmNext={childHref(profile.profileId, 'perfil')}
+              />
+            </div>
           ) : null}
           {item.id === 'perfil' &&
           profile.guardian.role === 'principal' &&

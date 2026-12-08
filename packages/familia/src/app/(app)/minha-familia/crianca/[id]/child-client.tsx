@@ -20,6 +20,7 @@ import { type KeyboardEvent, useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
 import { StudyDeviceManager } from '@/components/familia/parents/study-device-manager'
 import { ChildSchoolPanel } from '@/components/familia/school/child-school-panel'
+import { ProfileMergeCard } from '@/components/familia/school/profile-merge-card'
 import { SchoolBadge } from '@/components/familia/school/school-badge'
 import { SchoolProgressFilter } from '@/components/familia/school/school-progress-filter'
 import { SchoolTabletsRow } from '@/components/familia/school/school-tablets-row'
@@ -42,7 +43,7 @@ import {
 } from '../../_components/remove-profile'
 import { statsFor, useChildrenStats } from '../../_components/use-children-stats'
 import { WeeklyReportToggle } from '../../_components/weekly-report-toggle'
-import { type ChildTab, childEditHref, familyHref } from '../../parent-routes'
+import { type ChildTab, childEditHref, childHref, familyHref } from '../../parent-routes'
 
 export type { ChildTab }
 
@@ -355,6 +356,12 @@ export function ChildClient({
       >
         <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
           <div className="flex min-w-0 flex-col gap-5">
+            {tab === 'perfil' ? (
+              <ProfileMergeCard
+                profileId={profile.id}
+                confirmNext={childHref(profile.id, 'perfil')}
+              />
+            ) : null}
             <ProfileEditor profile={profile} voiceAvailable={voiceAvailable} embedded />
             {child ? (
               <ChildBandCard
