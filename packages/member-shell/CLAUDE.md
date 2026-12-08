@@ -5933,3 +5933,17 @@ adultlesson são distintos; a fachada não fabrica histórico/binding em GET.
 - Motivo: depois da passagem das famílias legadas para o modelo novo, `profiles.list()` (a leitura
   antiga, `canUseLegacySession`) não traz mais a criança convertida.
 
+
+## Suporte na área da criança (08/12/2026)
+
+- `server/session.ts` aceita `kids.support` só com `pfl` e `act` em leitura; o proxy deixa essa
+  sessão passar pelo portão das páginas da criança; `server/media.ts` deixa ler e recusa mutação.
+- `routes/support-child-view.ts` (`createSupportChildViewRoutes`, export
+  `./routes/support-child-view`): `GET /api/support/children` e
+  `POST /api/support/children/:id/view`, só para a sessão de suporte da conta (claim `act`, sem
+  contexto Kids nem perfil). A entrada troca os cookies pela sessão da criança e encerra a sessão
+  de suporte da conta (para voltar, o suporte entra de novo pelo Admin).
+- ⚠️ `authImpersonationMode` recusa sessão com `kids` (a área da criança vista pelo suporte nunca
+  troca de modo; achado da revisão de segurança).
+- Lacunas conhecidas: downloads de material, Pensa, player de atividades e perfil da criança
+  recusam o suporte (só aceitam `kids.kind === 'student'`).
