@@ -1,5 +1,17 @@
 # @sistemazero/studio
 
+## Sala online do laboratório do Multiplayer (Etapa 6.4, 08/12/2026)
+
+- Prop `multiplayerOnline` (`studio/multiplayer-online.ts`), latchada e só com `multiplayerLab`. Sem
+  ela, a aba "Quatro jogadores" fica só com a sala local.
+- `editorHost/labOnline.ts` + `OnlineRoomSection.tsx`: abrir a sala do projeto salvo, entrar com o
+  código (`<sala>.<geração>`), pronto/começar, revogar ao trocar de projeto ou fontes, ao entrar
+  noutra sala, ao perder o direito e ao sair. A tela usa `buildSavedMultiplayerDocument` com o
+  projeto que o servidor conferiu e a execução online (`bridge/onlineExecution.ts`, a mesma
+  interface de `localExecution.ts`). O bootstrap do iframe não mudou.
+- `@sistemazero/studio/multiplayer-saved-project`: as regras do projeto salvo compiladas no
+  servidor (o mesmo compilador, descritor e kernel do laboratório; sem DOM; só JavaScript).
+
 ## Virada, lote V6 (07/12/2026)
 
 A nuvem das criações desta ferramenta vem da fábrica `creationsCloudFor` do member-shell

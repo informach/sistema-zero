@@ -8,6 +8,8 @@ api-gateway moram em `.railway/staging-gates.mjs`). Sem `MULTIPLAYER_INTERNAL_TO
 `INTERNAL_API_TOKEN` do serviço) ou sem `MULTIPLAYER_SOCKET_ORIGINS` (origens https exatas, vírgula),
 a borda inteira do Multiplayer fica desligada com aviso.
 - **HTTP:** `POST /multiplayer/v1/rooms`, `…/rooms/:roomId/{seats,connect,close}` → `/v1/...` do serviço.
+  Desde a 6.4, criar exige o JWT E a prova HMAC do `member-shell` (`mode: 'all'`), com corpo até
+  256 KiB (a cópia assinada do projeto salvo); `GET …/rooms/:roomId/artifact` é o jogo da sala.
   JWT + `authorize.roles = TEAM_ROLES` (trava da CONSTRUÇÃO, decisão de 07/12: só a equipe, só na
   staging; a regra de quem joga é só a `HostingPolicy` do serviço), token interno, `retries: 0`,
   corpo ≤ 4 KiB. O `kidsMayAccess` já nega `/multiplayer/*` (não está na lista do aluno nem do crachá).

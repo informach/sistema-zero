@@ -1,5 +1,19 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Sala online do laboratório do Multiplayer (Etapa 6.4, 08/12/2026)
+
+- `routes/multiplayer.ts` (`shell.routes.multiplayer`): só a equipe (`isPrivilegedRole`; os outros
+  veem 404 sem borda). Criar pede ao Members o bilhete da cópia selada de QUEM PEDE
+  (`getCreationDownload('studio', id, STUDIO_SEALED_STORAGE_READER)`), confere com
+  `signCreationDownload`, assina os endereços e chama `gatewayFetchDual` (JWT + prova HMAC). As
+  regras nunca passam pelo BFF. A fonte canônica do sujeito (`creationSource: canonical_subject`)
+  fica recusada (`SAVED_PROJECT_SOURCE_PENDING`). Entrar devolve lugar, bilhete e
+  `MULTIPLAYER_SOCKET_URL` (sem ela, 503).
+- `CallOpts.headers` (só a `idempotency-key` hoje) entra na assinatura HMAC, como a borda confere.
+- A sessão da criança não alcança `/api/multiplayer/*` (`kids-bff-policy.ts`).
+- `lib/multiplayer-online.ts`: o adaptador do Estúdio (`multiplayerOnline`), criado pelo
+  `studio-full-client` só com `multiplayerLab`.
+
 ## Virada, lote V6: a porta dos clientes (07/12/2026)
 
 - `lib/canonical-creations-cloud.ts`: o fio canônico de `createCreationsCloud` (`CreationsWire`), a
