@@ -2,7 +2,7 @@
 
 Serviço de salas das partidas do Sistema Zero (porta 3019). O progresso está no [plano de implementação](../../docs/superpowers/plans/2026-11-29-multiplayer-completo.md), na ordem revisada em 07/12/2026: servidor online primeiro, direitos depois, um motor por vez de ponta a ponta.
 
-## O que existe hoje (lote 6.1)
+## O que existe hoje (lotes 6.1 e 6.2)
 
 - **Reserva atômica de sala e lugar (MP-17):** `RoomService` em `src/application/rooms/room.service.ts`.
   - Três salas abertas por perfil autor, entre todos os jogos dele (`author_room_slots`).
@@ -14,7 +14,14 @@ Serviço de salas das partidas do Sistema Zero (porta 3019). O progresso está n
   - Durante a construção, a implementação é `ConstructionTeamPolicy`: só a equipe (`superadmin`, `admin`, `staff`), falando por si mesma, como no laboratório do editor.
   - Os direitos da Família, da Escola e dos convidados entram depois por essa mesma porta.
 - **Fonte da publicação:** a porta `PublicationResolver` decide autoria e revisão ativa. Até o laboratório online (lote 6.4), a implementação recusa tudo com `OWNERSHIP_UNRESOLVED`; nenhuma sala abre com o vínculo que o cliente mandar.
-- **HTTP:** `POST /v1/rooms` (com `Idempotency-Key`), `POST /v1/rooms/:id/seats` e `POST /v1/rooms/:id/close`, além de `/healthz` e `/readyz` (banco).
+- **Sala autoritativa (MP-18, lote 6.2):** uma sala do Colyseus por reserva (`src/infrastructure/colyseus/`), ligada à autoridade (`src/application/rooms/room-authority.ts`) que monta o frame canônico com as MESMAS regras da sala local do Estúdio (provado tick a tick por `tests/integration/local-room-parity.test.ts`).
+  - O cliente entra consumindo a reserva da borda (uso único): `POST /v1/rooms/:id/connect` troca a reserva pela reserva de socket, e a sala sabe a vaga pelo banco.
+  - O kernel roda em processos próprios (`src/infrastructure/simulation/`): até oito salas por processo, uma chamada em voo por sala, kernel versionado conferido pelo hash, nenhuma variável do serviço no processo.
+  - Prazos iguais aos da sala local: trabalho medido acima de 100 ms acaba a sala; o relógio de parede só pega a chamada travada (2 s no passo), que mata o processo.
+  - Processo dono: abre a sala (`reserved` → `lobby`), renova a posse a cada 3 s e para de confirmar ao perdê-la (outra geração, outro dono, sala fechada ou banco fora além do prazo).
+  - Regras só da fonte confiável (`RoomArtifactSource`), com hash canônico conferido; kernel diferente do qualificado recusa a sala. Até a 6.4 a fonte de produção recusa tudo.
+  - Pausada, a sala só não anda: o movimento guarda o último pedido, a ação espera na fila limitada.
+- **HTTP:** `POST /v1/rooms` (com `Idempotency-Key`), `POST /v1/rooms/:id/seats`, `POST /v1/rooms/:id/connect` e `POST /v1/rooms/:id/close`, além de `/healthz` e `/readyz` (banco), no mesmo servidor do Colyseus. O matchmaking público do Colyseus fica sem nenhum método, e sem CORS aberto.
   - A identidade vem só dos `x-auth-*` da borda e do `x-internal-token`.
   - As recusas saem com o código de `MULTIPLAYER_ERRORS`, sem detalhe interno.
   - A borda (gateway) entra no lote 6.3.

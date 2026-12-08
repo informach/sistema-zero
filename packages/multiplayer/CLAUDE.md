@@ -32,17 +32,34 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
 - **Identidade** só dos `x-auth-*` da borda e do `x-internal-token`. Na sessão de perfil,
   `x-auth-account-id` é a conta do responsável e `x-auth-user-id` o perfil que ocupa o lugar.
 
+- **A sala online segue a sala local.** A montagem do frame (`room-authority.ts`) é a mesma de
+  `studio/.../simulator/controller.ts`; mudar uma sem a outra quebra a paridade
+  (`tests/integration/local-room-parity.test.ts`). Os prazos do kernel (`watchdog.ts`) são
+  conferidos contra `roomDeadlines.ts` no mesmo teste.
+- **O kernel nunca roda na thread do Colyseus.** Só pelo `KernelProcessPool` (processo filho,
+  quadros com tamanho na frente). O processo nasce com `kernelProcessEnvironment()`: nenhuma
+  variável do serviço. Resposta fora do pedido em voo derruba o processo.
+- **Quem cria sala é só o `RoomGateway`.** `matchMaker.controller.exposedMethods = []`; a sala nasce
+  com o runtime montado (kernel e regras conferidos) e um segredo de criação de uso único. O
+  matchmaker do Colyseus é global por processo: um servidor por processo, inclusive nos testes.
+- **Posse.** A sala renova `lease_until` a cada `processLeaseRenewMs`; sem renovar além de
+  `processLeaseMs`, ela se cerca sozinha. A sala cercada não fecha nem altera a linha no banco.
+
 ## Testes
 
 - `bun run test`: unitários, sem banco nem `.env`. Os de banco (`tests/db/`) e a qualificação usam
   `dbTest` e pulam calados sem `MP_TEST_DATABASE_URL`.
+- Os testes do pool sobem processos filhos de verdade; os de prazo usam processos de teste
+  (`tests/fixtures/kernel-*-process.ts`) que travam ou dizem ter passado do orçamento.
 - `bun --no-env-file scripts/multiplayer/test-foundation.ts` (o passo do CI): sobe Postgres e Redis
   descartáveis em containers desta execução, exige o kernel qualificado e roda tudo, sem pular.
 - `bun run test:db`: o mesmo, sem a exigência do kernel.
 
 ## Em aberto
 
-- A camada de aplicação (`RoomService`) usa direto os repositórios transacionais de
-  `infrastructure/persistence`, porque as invariantes são os locks e as restrições do Postgres.
-  Separar portas de unidade de trabalho fica para quando a sala do Colyseus (6.2) precisar de outra
-  implementação.
+- A camada de aplicação (`RoomService`, `RoomRuntimeStore`) usa direto os repositórios
+  transacionais de `infrastructure/persistence`, porque as invariantes são os locks e as restrições
+  do Postgres. A 6.2 não precisou de outra implementação; as portas de unidade de trabalho ficam
+  para quando precisar.
+- Publicação resolvida de verdade (6.4), borda/WSS (6.3), journal e checkpoint duráveis (6.5) e
+  várias réplicas com Redis (6.6). Até a 6.6, a sala roda no processo que criou a reserva.

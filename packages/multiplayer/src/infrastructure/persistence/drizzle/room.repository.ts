@@ -29,6 +29,8 @@ export class RoomRepository {
     to: typeof rooms.$inferSelect.status
     now: Date
     closeReason?: string
+    /** O processo dono renova a posse junto com a transição. */
+    leaseUntil?: Date
   }) {
     const c = this.context
     c.assertRoom(input.roomId)
@@ -37,6 +39,7 @@ export class RoomRepository {
       .set({
         status: input.to,
         updatedAt: input.now,
+        ...(input.leaseUntil ? { leaseUntil: input.leaseUntil } : {}),
         ...(input.to === 'closed' ? { closedAt: input.now, closeReason: input.closeReason } : {}),
       })
       .where(
@@ -45,6 +48,33 @@ export class RoomRepository {
           eq(rooms.generation, input.generation),
           eq(rooms.processId, input.processId),
           eq(rooms.status, input.from),
+        ),
+      )
+      .returning()
+    return room ?? null
+  }
+  /**
+   * O processo dono renova a posse da sala aberta. Sem linha devolvida, a posse acabou (outra
+   * geração, outro processo ou sala fechada): quem chamou para de confirmar qualquer coisa.
+   */
+  async renewLease(input: {
+    roomId: string
+    generation: number
+    processId: string
+    now: Date
+    leaseUntil: Date
+  }) {
+    const c = this.context
+    c.assertRoom(input.roomId)
+    const [room] = await c.db
+      .update(rooms)
+      .set({ leaseUntil: input.leaseUntil, updatedAt: input.now })
+      .where(
+        and(
+          eq(rooms.id, input.roomId),
+          eq(rooms.generation, input.generation),
+          eq(rooms.processId, input.processId),
+          inArray(rooms.status, ['lobby', 'running']),
         ),
       )
       .returning()

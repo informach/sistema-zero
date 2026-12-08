@@ -1,0 +1,40 @@
+import { randomUUID } from 'node:crypto'
+import { EventRepository } from '../../infrastructure/persistence/drizzle/event.repository'
+import { RoomRepository } from '../../infrastructure/persistence/drizzle/room.repository'
+import type { rooms } from '../../infrastructure/persistence/drizzle/schema'
+import { SeatRepository } from '../../infrastructure/persistence/drizzle/seat.repository'
+import { SlotRepository } from '../../infrastructure/persistence/drizzle/slot.repository'
+import type { RoomTransaction } from '../../infrastructure/persistence/drizzle/transaction'
+
+/**
+ * Fecha uma sala JÁ bloqueada na transação: todos saem, o evento fica no diário e o slot do autor
+ * e a vaga de anfitrião voltam juntos. Usado pela reserva (MP-17) e pelo processo dono (MP-18).
+ */
+export async function closeLockedRoom(
+  context: RoomTransaction,
+  room: typeof rooms.$inferSelect,
+  reason: string,
+  now: Date,
+) {
+  const closed = await new RoomRepository(context).transition({
+    roomId: room.id,
+    generation: room.generation,
+    processId: room.processId,
+    from: room.status,
+    to: 'closed',
+    now,
+    closeReason: reason,
+  })
+  if (!closed) throw new Error('A sala bloqueada mudou antes do encerramento.')
+  await new SeatRepository(context).leaveAll(room.id, now)
+  await new EventRepository(context).append({
+    id: randomUUID(),
+    roomId: room.id,
+    generation: room.generation,
+    kind: `room-${reason}`,
+    correlationId: randomUUID(),
+    createdAt: now,
+  })
+  if (!(await new SlotRepository(context).releaseClosed(room.id, room.generation)))
+    throw new Error('O slot do autor não voltou junto com o encerramento da sala.')
+}

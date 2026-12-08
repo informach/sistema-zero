@@ -8,11 +8,16 @@
  * - trocar de projeto ou mudar as fontes depois de começar encerra a partida (`changed`);
  * - no Mundo 3D, antes das telas, o mundo gravado é fotografado num quadro escondido
  *   (`labWorldCapture.ts`): o compilador publica o mapa dessa foto, e cada tela recebe o mapa;
+ * - no Turtle (Etapa 4.1), as regras saem do projeto aberto pelo analisador da distribuição
+ *   Python do projeto, a sala abre antes das telas, e cada tela é uma execução Python protegida
+ *   do mesmo projeto: a admissão da vaga só entra se a revisão capturada for a compilada;
  * - parar, recomeçar e falhar revogam as execuções pela sala e removem os quadros.
  *
  * Nada aqui é gravado no projeto. O DOM (quadros e ponte) fica com quem hospeda (`mount`).
  */
 import type { RulesArtifact } from '@sistemazero/core/multiplayer'
+import type { ServerPythonParser } from '../../../python/language/serverSyntaxError'
+import type { PythonMultiplayerAdmission } from '../../../runtime/python/multiplayer/admission'
 import { prepareEditableStudioProject } from '../../../state/editableProjectValidation'
 import type {
   PreviewDocumentFactory,
@@ -29,7 +34,15 @@ import type { LocalRoomClient } from '../simulator/roomClient'
 import type { RoomSnapshot } from '../simulator/roomProtocol'
 import { simulatorControls } from '../simulator/rulesControls'
 import type { LocalRoomConfig, PlayerSlot } from '../simulator/types'
-import { LabProblem, labAppearance, labSourceKey, labSupport } from './labInputs'
+import {
+  isLabPythonEngine,
+  type LabEngineId,
+  LabProblem,
+  labAppearance,
+  labSourceKey,
+  labSupport,
+} from './labInputs'
+import { labTurtlePresentation } from './labPython'
 import { captureWorldPhoto, worldCaptureScript, worldCaptureTransform } from './labWorldCapture'
 
 export const LAB_SLOTS: readonly PlayerSlot[] = [1, 2, 3, 4]
@@ -86,6 +99,8 @@ export interface LabSessionDeps {
     signal: AbortSignal,
     /** A foto do mundo gravado (só no Mundo 3D). */
     worldPhoto?: World3dCollisionMapExport,
+    /** O parser do quadro de análise do projeto (só no Turtle). */
+    pythonParser?: ServerPythonParser,
   ) => Promise<LabCompiled>
   readonly openRoom: (config: LocalRoomConfig) => Promise<LocalRoomClient>
   readonly createExecution: typeof createLocalMultiplayerExecution
@@ -102,8 +117,70 @@ export interface LabSessionDeps {
    * Sem ele, o Mundo 3D não abre no laboratório.
    */
   readonly captureFrame?: (document: string) => { readonly window: Window | null; remove(): void }
+  /** As telas do Turtle (Etapa 4.1). Sem isto, os projetos Python não abrem no laboratório. */
+  readonly python?: LabPythonHost
   readonly parentOrigin: string
   readonly onChange: (state: LabState) => void
+}
+
+export interface LabPythonHost {
+  /**
+   * A release Python do projeto declara o Multiplayer? Sem isso a execução recusaria a extensão;
+   * o laboratório diz antes, sem abrir sala nem quadro.
+   */
+  supports(project: LabProject): boolean
+  /** O parser do quadro de análise da distribuição do projeto; `dispose` fecha o quadro. */
+  parser(
+    project: LabProject,
+    revision: string,
+    signal: AbortSignal,
+  ): Promise<{ readonly parser: ServerPythonParser; dispose(): void }>
+  /** A revisão da execução Python do projeto, a mesma que a execução captura ao rodar. */
+  revision(project: LabProject, signal: AbortSignal): Promise<string>
+  /**
+   * Abre a tela com a execução Python da admissão desta vaga, sempre do `project` que o
+   * laboratório compilou e mediu (o mesmo objeto nas quatro telas: a execução exige o mesmo
+   * objeto durante a carga, e a store pode trocá-lo sem mudar a fonte). Uma falha da execução,
+   * antes ou depois de entrar na partida, vai para `report`. `unmount` encerra as execuções.
+   */
+  mount(
+    slot: PlayerSlot,
+    admission: PythonMultiplayerAdmission,
+    report: (error: unknown) => void,
+    project: LabProject,
+  ): void
+}
+
+/** A mesma execução, avisando quando a ponte da tela é anexada. */
+function attachedExecution(
+  execution: LocalMultiplayerExecution,
+  attached: () => void,
+): LocalMultiplayerExecution {
+  return Object.freeze({
+    get context() {
+      return execution.context
+    },
+    get rules() {
+      return execution.rules
+    },
+    get initial() {
+      return execution.initial
+    },
+    get sink() {
+      return execution.sink
+    },
+    get signal() {
+      return execution.signal
+    },
+    get closed() {
+      return execution.closed
+    },
+    attach(host: Parameters<LocalMultiplayerExecution['attach']>[0]) {
+      execution.attach(host)
+      attached()
+    },
+    close: (reason?: Parameters<LocalMultiplayerExecution['close']>[0]) => execution.close(reason),
+  })
 }
 
 export interface LabSession {
@@ -133,6 +210,12 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
   let unsubscribeProject: (() => void) | null = null
   let unsubscribeRoom: (() => void) | null = null
   let stopping: Promise<void> | null = null
+  /** O motor da partida aberta. */
+  let engineId: LabEngineId | null = null
+  /** O parser do Turtle enquanto as regras compilam. */
+  let pythonParser: { readonly parser: ServerPythonParser; dispose(): void } | null = null
+  /** O projeto Turtle que compilou e foi medido: é o que as quatro telas executam. */
+  let pythonProject: LabProject | null = null
 
   function set(next: Partial<LabState>) {
     state = { ...state, ...next }
@@ -170,7 +253,13 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
 
   async function openRoomFor(project: unknown, signal: AbortSignal) {
     if (!kernel) throw new LabProblem('kernel')
-    const result = await deps.compile(project, kernel.hash, signal, worldPhoto?.photo)
+    const result = await deps.compile(
+      project,
+      kernel.hash,
+      signal,
+      worldPhoto?.photo,
+      pythonParser?.parser,
+    )
     signal.throwIfAborted()
     compiled = result
     const opened = await deps.openRoom({ rules: result.rules, kernel, minimumPlayers: 2 })
@@ -201,6 +290,7 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
           if (normalized.id !== projectId) throw new LabProblem('changed')
           const support = labSupport(normalized)
           if (!support.ok) throw new LabProblem(support.code)
+          if (isLabPythonEngine(support.engineId)) throw new LabProblem('python')
           const key = labSourceKey(normalized)
           if (sourceKey === null) {
             sourceKey = key
@@ -359,6 +449,128 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
     }
   }
 
+  /**
+   * Turtle: as regras do projeto aberto, pelo analisador da distribuição do projeto, e a sala
+   * aberta antes das telas. A revisão compilada é a que cada admissão confere.
+   */
+  async function preparePython(project: LabProject, signal: AbortSignal) {
+    const host = deps.python
+    if (!host) throw new LabProblem('python-editor')
+    if (!host.supports(project)) throw new LabProblem('python-runtime')
+    storeKey = labSourceKey(project)
+    let revision: string
+    try {
+      revision = await host.revision(project, signal)
+    } catch (error) {
+      signal.throwIfAborted()
+      // A execução recusa o projeto com uma frase clara (blocos ainda não aplicados ao código,
+      // dependências desatualizadas): ela é a causa, sem o prefixo do erro.
+      if (error instanceof LabProblem) throw error
+      const reason = error instanceof Error ? error.message : String(error)
+      throw new LabProblem('python-project', reason, { reason })
+    }
+    signal.throwIfAborted()
+    sourceKey = revision
+    pythonParser = await host.parser(project, revision, signal)
+    try {
+      signal.throwIfAborted()
+      await openRoomFor(project, signal)
+    } finally {
+      pythonParser?.dispose()
+      pythonParser = null
+    }
+    const now = deps.currentProject()
+    if (!now || now.id !== projectId || labSourceKey(now) !== storeKey)
+      throw new LabProblem('changed')
+    pythonProject = project
+  }
+
+  async function mountPythonAll(signal: AbortSignal) {
+    const host = deps.python
+    const compiledProject = pythonProject
+    if (!host) throw new LabProblem('python-editor')
+    if (!compiledProject) throw new LabProblem('failed', 'O projeto compilado não está guardado.')
+    for (const slot of LAB_SLOTS) {
+      signal.throwIfAborted()
+      const controller = new AbortController()
+      slotControllers.push(controller)
+      let attached = false
+      let mine: LocalMultiplayerExecution | null = null
+      let refused: LabProblem | null = null
+      let settle: { resolve(): void; reject(error: unknown): void } | null = null
+      const entered = new Promise<void>((resolve, reject) => {
+        settle = { resolve, reject }
+      })
+      const report = (error: unknown) => {
+        const problem =
+          refused ??
+          (error instanceof LabProblem
+            ? error
+            : new LabProblem('python-screen', `Jogador ${slot}: ${String(error)}`))
+        if (!attached) settle?.reject(problem)
+        // A sala revogou esta execução (recomeço, fim): a tela encerra sozinha e não é falha; uma
+        // revogação de outro motivo já para a partida pelo `closed`.
+        else if (mine && runs.includes(mine) && !mine.signal.aborted && !controller.signal.aborted)
+          void fail(problem)
+      }
+      const admission: PythonMultiplayerAdmission = {
+        signal: controller.signal,
+        async prepare(snapshot, identity, prepareSignal) {
+          try {
+            if (
+              snapshot.projectId !== projectId ||
+              snapshot.revision !== sourceKey ||
+              identity.revision !== snapshot.revision
+            )
+              throw new LabProblem('changed')
+            const local = room
+            const rules = compiled
+            if (!local || !rules) throw new LabProblem('failed', 'A sala não está aberta.')
+            const execution = await deps.createExecution({
+              room: local,
+              slot,
+              rules: rules.rules,
+              signal: prepareSignal,
+            })
+            if (execution.context.rulesHash !== rules.rulesHash) {
+              await execution.close('replaced')
+              throw new LabProblem('failed', 'O hash das regras da sala diverge do compilado.')
+            }
+            runs.push(execution)
+            mine = execution
+            void execution.closed.then((reason) => {
+              if (reason !== 'replaced' && runs.includes(execution))
+                void fail(new LabProblem('python-screen', `Jogador ${slot}: ${reason}`))
+            })
+            return {
+              execution: attachedExecution(execution, () => {
+                attached = true
+                settle?.resolve()
+              }),
+              declarationRules: rules.declarationRules,
+              presentation: labTurtlePresentation(rules.rules),
+            }
+          } catch (error) {
+            refused = error instanceof LabProblem ? error : new LabProblem('failed', String(error))
+            throw error
+          }
+        },
+      }
+      host.mount(slot, admission, report, compiledProject)
+      const aborted = () => settle?.reject(signal.reason)
+      signal.addEventListener('abort', aborted, { once: true })
+      try {
+        await entered
+      } finally {
+        signal.removeEventListener('abort', aborted)
+      }
+    }
+  }
+
+  function mountScreens(signal: AbortSignal) {
+    return engineId && isLabPythonEngine(engineId) ? mountPythonAll(signal) : mountAll(signal)
+  }
+
   function startClock(local: LocalRoomClient) {
     clock?.stop()
     clock = createRoomClock({
@@ -389,6 +601,9 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
       await retireRuns()
       unsubscribeRoom?.()
       unsubscribeRoom = null
+      pythonParser?.dispose()
+      pythonParser = null
+      pythonProject = null
       const local = room
       room = null
       compiled = null
@@ -419,14 +634,16 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
         return
       }
       projectId = project.id
+      engineId = support.engineId
       lifetime = new AbortController()
       const signal = lifetime.signal
       set({ phase: 'preparing', problem: null, snapshot: null })
       watchProject()
       try {
         kernel ??= await deps.loadKernel(signal)
-        if (support.engineId === 'world-3d') await photographWorld(project, signal)
-        await mountAll(signal)
+        if (isLabPythonEngine(support.engineId)) await preparePython(project, signal)
+        else if (support.engineId === 'world-3d') await photographWorld(project, signal)
+        await mountScreens(signal)
         signal.throwIfAborted()
         if (!room) throw new LabProblem('failed', 'A sala não abriu.')
         startClock(room)
@@ -478,7 +695,7 @@ export function createLabSession(deps: LabSessionDeps): LabSession {
           throw new LabProblem('failed', 'A sala não revogou todas as execuções antigas.')
         await retireRuns()
         await local.start()
-        await mountAll(signal)
+        await mountScreens(signal)
         signal.throwIfAborted()
         startClock(local)
         set({ phase: 'playing' })

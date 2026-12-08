@@ -1,6 +1,6 @@
 import { createHash, randomUUID } from 'node:crypto'
 import { MULTIPLAYER_LIMITS_V1, type PublicationBinding } from '@sistemazero/core/multiplayer'
-import { and, asc, eq, lte } from 'drizzle-orm'
+import { and, asc, eq, inArray, lte } from 'drizzle-orm'
 import { z } from 'zod'
 import type { MultiplayerActor } from '../../domain/actor'
 import type { HostingPolicy } from '../../domain/ports/hosting-policy.port'
@@ -17,6 +17,7 @@ import {
   type RoomTransaction,
   withRoomTransaction,
 } from '../../infrastructure/persistence/drizzle/transaction'
+import { closeLockedRoom } from './close-room'
 
 type Room = typeof rooms.$inferSelect
 
@@ -294,8 +295,9 @@ export class RoomService {
   }
 
   /**
-   * Varredura das salas reservadas cujo processo dono nunca chegou. Uma sala que falha não para
-   * as outras: cada uma tem a própria transação, e as falhas são contadas à parte.
+   * Varredura das salas sem dono: a reservada cujo processo nunca chegou e a aberta cuja posse
+   * venceu sem renovação (processo caído ou cercado). Até a recuperação (6.5), a sala sem dono
+   * fecha e devolve slot e vaga. Uma sala que falha não para as outras.
    */
   async sweepAbandoned(): Promise<{ closed: number; failed: number }> {
     const now = this.deps.clock()
@@ -306,7 +308,12 @@ export class RoomService {
         hostProfileId: rooms.hostProfileId,
       })
       .from(rooms)
-      .where(and(eq(rooms.status, 'reserved'), lte(rooms.leaseUntil, now)))
+      .where(
+        and(
+          inArray(rooms.status, ['reserved', 'lobby', 'running', 'recovering']),
+          lte(rooms.leaseUntil, now),
+        ),
+      )
       .orderBy(asc(rooms.id))
       .limit(100)
     let closed = 0
@@ -332,8 +339,14 @@ export class RoomService {
       async (context) => {
         const room = await context.lockRoom(candidate.id)
         const at = this.deps.clock()
-        if (room?.status !== 'reserved' || room.leaseUntil > at) return false
-        await this.closeLocked(context, room, 'reservation-expired', at)
+        if (!room || room.status === 'closed' || room.status === 'draining' || room.leaseUntil > at)
+          return false
+        await this.closeLocked(
+          context,
+          room,
+          room.status === 'reserved' ? 'reservation-expired' : 'owner-lost',
+          at,
+        )
         return true
       },
     )
@@ -396,28 +409,8 @@ export class RoomService {
     }
   }
 
-  private async closeLocked(context: RoomTransaction, room: Room, reason: string, now: Date) {
-    const closed = await new RoomRepository(context).transition({
-      roomId: room.id,
-      generation: room.generation,
-      processId: room.processId,
-      from: room.status,
-      to: 'closed',
-      now,
-      closeReason: reason,
-    })
-    if (!closed) throw new Error('A sala bloqueada mudou antes do encerramento.')
-    await new SeatRepository(context).leaveAll(room.id, now)
-    await new EventRepository(context).append({
-      id: randomUUID(),
-      roomId: room.id,
-      generation: room.generation,
-      kind: `room-${reason}`,
-      correlationId: randomUUID(),
-      createdAt: now,
-    })
-    if (!(await new SlotRepository(context).releaseClosed(room.id, room.generation)))
-      throw new Error('O slot do autor não voltou junto com o encerramento da sala.')
+  private closeLocked(context: RoomTransaction, room: Room, reason: string, now: Date) {
+    return closeLockedRoom(context, room, reason, now)
   }
 
   private async peek(roomId: string) {

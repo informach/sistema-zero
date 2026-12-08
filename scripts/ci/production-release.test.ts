@@ -83,7 +83,7 @@ function github(
       }
     if (path.startsWith('/actions/runs/10/attempts/2/jobs?'))
       return {
-        total_count: 9,
+        total_count: productionCiJobs.length,
         jobs: productionCiJobs.map((name) => ({
           name,
           run_id: 10,
@@ -125,7 +125,7 @@ describe('approved promoted source, before provider access', () => {
       sha,
       approvedHead: headSha,
       tree,
-      ci: { run: 10, attempt: 2, passedJobs: 9 },
+      ci: { run: 10, attempt: 2, passedJobs: productionCiJobs.length },
       planArtifact: { id: 20, run: 30 },
     })
     expect(fixture.calls).toContain(
@@ -190,14 +190,14 @@ describe('approved promoted source, before provider access', () => {
       ),
     ).rejects.toThrow('Limite de paginação')
   })
-  test('binds all nine jobs to one successful CI attempt and the plan to the same internal PR', async () => {
+  test('binds every required job to one successful CI attempt and the plan to the same internal PR', async () => {
     const fixture = github()
     const result = await resolveProductionSource(sha, fixture.get)
     expect(result).toMatchObject({
       sha,
       approvedHead: headSha,
       tree,
-      ci: { run: 10, attempt: 2, passedJobs: 9 },
+      ci: { run: 10, attempt: 2, passedJobs: productionCiJobs.length },
       planArtifact: { id: 20, run: 30 },
     })
     expect(fixture.calls).toContain('/actions/runs/10/attempts/2/jobs?per_page=100&page=1')
