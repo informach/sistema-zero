@@ -91,8 +91,16 @@ O workflow de medida (`.github/workflows/qa-python-coep.yml`) só existe nos com
 
 ## CI completo
 
-Ref `qa/python-firefox-coep-final`, no SHA deste recibo. O número da rodada e o resultado entram
-logo abaixo, num commit só de docs.
+Ref `qa/python-firefox-coep-final`, SHA `2d3aba7323594390de5c8c18be4ba488502b07ff` (o commit do
+recibo), `gh workflow run ci.yml`, rodada **48022208293: success**. Todos os jobs estão verdes:
+`ci`, as partes `ci-*`, os quatro `typecheck-*`, as três partes do `studio-e2e-chromium`,
+`studio-e2e-firefox`, `-firefox-webgl` e `-webkit`, `community-kids-e2e`, `arquipelago`,
+`molda-cenarios-e2e`, `desktop-windows`, `studio-storage-macos`, `virada-browser`, `members-image`,
+`multiplayer-kernel` e `studio-python-extensions`. O `deploy-staging` foi pulado, como deve ser
+fora da staging. No `studio-python-extensions`, o e2e novo deu 12 de 12 (40,9 s): Chromium, Firefox
+e WebKit, `estudio` e `pro`, analisador e Turtle. O CI focado da ref foi cancelado: a mudança desde
+a `origin/staging` alcança mais de 10 pacotes (o plano reprovou na `-medida-b`, rodada
+48021370884). Esta anotação entrou depois, num commit só de docs.
 
 ## Deploy do studio-runtime no staging (não feito; passo para a dona)
 
