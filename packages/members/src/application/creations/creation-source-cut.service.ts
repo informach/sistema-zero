@@ -89,6 +89,8 @@ export interface CreationSealReport {
   activeUnresolved: number
   reasons: Counts<string>
   skips: CreationCutSkips
+  /** O estado do corte que a prévia viu: a aplicação do CLI sela exatamente este (CAS). */
+  manifest: { revision: number; chainHash: string }
   sealed: number
   skipList: {
     keyHash: string
@@ -701,7 +703,14 @@ export class CreationSourceCutService {
    */
   async seal(
     actor: CreationHistoryActor,
-    input: { run: string; cutId: string; apply: boolean; expected?: CreationCutSkips },
+    input: {
+      run: string
+      cutId: string
+      apply: boolean
+      expected?: CreationCutSkips
+      /** Revisão do lote V7a: a revisão e a cadeia da prévia; sem elas, as da leitura de agora. */
+      expectedManifest?: { revision: number; chainHash: string }
+    },
   ): Promise<CreationSealReport> {
     const preview = await this.withAuthority(actor, [actor.userId], (authority) =>
       this.deps.cuts.previewSeal(authority, input.cutId),
@@ -715,6 +724,7 @@ export class CreationSourceCutService {
       activeUnresolved: preview.activeUnresolved,
       reasons,
       skips: preview.summary,
+      manifest: { revision: preview.manifest.revision, chainHash: preview.manifest.chainHash },
       sealed: 0,
       skipList: preview.skips.map((entry) => ({
         keyHash: entry.keyHash,
@@ -738,8 +748,8 @@ export class CreationSourceCutService {
         action: 'seal_manifest',
         id,
         cutId: input.cutId,
-        expectedRevision: view.revision,
-        expectedChainHash: view.chainHash,
+        expectedRevision: input.expectedManifest?.revision ?? view.revision,
+        expectedChainHash: input.expectedManifest?.chainHash ?? view.chainHash,
         expectedSkips: input.expected ?? preview.summary,
       }),
     )

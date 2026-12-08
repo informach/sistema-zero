@@ -220,13 +220,25 @@ export async function runCreationCutStep(
       if (input.preview?.cutId && input.preview.cutId !== cutId)
         throw new CreationCutStepRefusedError('O corte mudou desde a prévia. Nada foi feito.')
       let expected: z.infer<typeof CreationCutSkipsSchema> | undefined
+      let expectedManifest: { revision: number; chainHash: string } | undefined
       if (apply) {
-        const seen = z.object({ skips: CreationCutSkipsSchema }).safeParse(input.preview?.report)
+        // A prévia guarda os pulados e o estado do corte que ela viu (a revisão e a cadeia): a
+        // aplicação sela exatamente esse estado, ou recusa se o corte andou.
+        const seen = z
+          .object({
+            skips: CreationCutSkipsSchema,
+            manifest: z.object({
+              revision: z.number().int().min(0),
+              chainHash: z.string().regex(/^[0-9a-f]{64}$/),
+            }),
+          })
+          .safeParse(input.preview?.report)
         if (!seen.success)
           throw new CreationCutStepRefusedError(
-            'A prévia não tem os pulados do selo. Faça a prévia de novo. Nada foi feito.',
+            'A prévia não tem os pulados nem o estado do corte. Faça a prévia de novo. Nada foi feito.',
           )
         expected = seen.data.skips
+        expectedManifest = seen.data.manifest
       }
       report = {
         ...(await deps.service.seal(input.actor, {
@@ -234,6 +246,7 @@ export async function runCreationCutStep(
           cutId,
           apply,
           ...(expected ? { expected } : {}),
+          ...(expectedManifest ? { expectedManifest } : {}),
         })),
       }
       break

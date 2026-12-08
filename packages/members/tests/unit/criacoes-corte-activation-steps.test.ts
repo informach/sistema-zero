@@ -69,6 +69,7 @@ function harness(mode: 'frozen' | 'canonical') {
         activeUnresolved: 0,
         reasons: { not_anchored: 1 },
         skips,
+        manifest: { revision: 7, chainHash: sha('5') },
         sealed: input.apply ? 1 : 0,
         skipList: [
           {
@@ -145,13 +146,25 @@ describe('criacoes-corte.ts lote V7a: seal, activate e deactivate', () => {
     expect(preview.summary).toMatchObject({ skippedItems: 1, reasons: { not_anchored: 1 } })
     const applied = await h.run('seal', 'apply', preview)
     expect(applied.summary).toMatchObject({ sealed: 1 })
-    expect(h.calls.at(-1)?.input).toMatchObject({ apply: true, cutId, expected: skips })
-    // Sem os pulados na prévia, a aplicação recusa antes de chamar o serviço.
+    expect(h.calls.at(-1)?.input).toMatchObject({
+      apply: true,
+      cutId,
+      expected: skips,
+      expectedManifest: { revision: 7, chainHash: sha('5') },
+    })
+    // A cadeia fica só no arquivo, nunca na tela.
+    expect(JSON.stringify(preview.summary)).not.toContain(sha('5'))
+    // Sem os pulados ou sem o estado do corte na prévia, a aplicação recusa antes do serviço.
     const calls = h.calls.length
-    const broken = { ...preview, report: {} }
-    expect(await refusal(() => h.run('seal', 'apply', broken))).toBeInstanceOf(
-      CreationCutStepRefusedError,
-    )
+    const report = preview.report as Record<string, unknown>
+    for (const broken of [
+      { ...preview, report: {} },
+      { ...preview, report: { ...report, manifest: undefined } },
+      { ...preview, report: { ...report, manifest: { revision: 7 } } },
+    ])
+      expect(await refusal(() => h.run('seal', 'apply', broken))).toBeInstanceOf(
+        CreationCutStepRefusedError,
+      )
     expect(h.calls).toHaveLength(calls)
   })
 
