@@ -244,3 +244,77 @@ test('history admission is its own immutable provenance, not a renewable 600-sec
     }).success,
   ).toBe(false)
 })
+test('virada V7a: a sealed manifest keeps pending keys only for skipped subjects', () => {
+  const sealed = {
+    ...view(),
+    revision: 3,
+    state: 'manifest_sealed',
+    endReached: true,
+    pageCount: 1,
+    itemCount: 3,
+    unresolvedCount: 2,
+    manifestHash: sha,
+  }
+  expect(CreationCutViewSchema.safeParse(sealed).success).toBe(false)
+  const skipped = { items: 2, unresolved: 2, root: sha }
+  expect(CreationCutViewSchema.safeParse({ ...sealed, skipped }).success).toBe(true)
+  expect(CreationCutViewSchema.safeParse({ ...sealed, state: 'activated', skipped }).success).toBe(
+    true,
+  )
+  expect(
+    CreationCutViewSchema.safeParse({ ...sealed, skipped: { ...skipped, unresolved: 1 } }).success,
+  ).toBe(false)
+  expect(
+    CreationCutViewSchema.safeParse({ ...sealed, skipped: { ...skipped, items: 4 } }).success,
+  ).toBe(false)
+  expect(
+    CreationCutViewSchema.safeParse({ ...sealed, skipped: { items: 1, unresolved: 2, root: sha } })
+      .success,
+  ).toBe(false)
+  // Só o selo registra os pulados: uma captura em andamento não os tem.
+  expect(
+    CreationCutViewSchema.safeParse({
+      ...view(),
+      state: 'captured',
+      pageCount: 1,
+      endReached: true,
+      skipped: { items: 0, unresolved: 0, root: sha },
+    }).success,
+  ).toBe(false)
+})
+test('virada V7a: deactivate is its own command and the seal may carry the previewed skips', () => {
+  const deactivate = {
+    purpose: 'creation_source_cut_v1',
+    action: 'deactivate',
+    id: randomUUID(),
+    cutId: randomUUID(),
+    expectedRevision: 5,
+    activationOperationId: randomUUID(),
+    expectedChainHash: sha,
+  }
+  expect(CreationCutCommandSchema.safeParse(deactivate).success).toBe(true)
+  expect(
+    CreationCutCommandSchema.safeParse({ ...deactivate, activationOperationId: 'x' }).success,
+  ).toBe(false)
+  const seal = {
+    purpose: 'creation_source_cut_v1',
+    action: 'seal_manifest',
+    id: randomUUID(),
+    cutId: randomUUID(),
+    expectedRevision: 2,
+    expectedChainHash: sha,
+  }
+  expect(CreationCutCommandSchema.safeParse(seal).success).toBe(true)
+  expect(
+    CreationCutCommandSchema.safeParse({
+      ...seal,
+      expectedSkips: { items: 1, unresolved: 1, root: sha },
+    }).success,
+  ).toBe(true)
+  expect(
+    CreationCutCommandSchema.safeParse({
+      ...seal,
+      expectedSkips: { items: 1, unresolved: 2, root: sha },
+    }).success,
+  ).toBe(false)
+})
