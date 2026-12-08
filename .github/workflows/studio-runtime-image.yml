@@ -18,6 +18,10 @@ on:
       - 'packages/studio-runtime/runtime/validation-profile.json'
   workflow_dispatch:
     inputs:
+      curation_only:
+        description: 'Somente curadoria no SDK preservado; exige artefato/run e NÃO qualifica uma imagem nova'
+        type: boolean
+        default: false
       original_image_run_id:
         description: 'Opcional: run que qualificou o SDK original para prova adicional sem reconstruí-lo'
         type: string
@@ -37,6 +41,7 @@ permissions:
 
 jobs:
   image:
+    if: inputs.curation_only != true
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     env:
@@ -132,7 +137,7 @@ jobs:
           retention-days: 3
 
   original-sdk:
-    if: github.event_name == 'workflow_dispatch' && (inputs.original_image_run_id != '' || inputs.original_artifact_name != '')
+    if: github.event_name == 'workflow_dispatch' && (inputs.curation_only == true || inputs.original_image_run_id != '' || inputs.original_artifact_name != '')
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
