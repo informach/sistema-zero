@@ -219,6 +219,34 @@ describe('turma de curso ao vivo', () => {
     expect((await f.live.room(bia, f.session.id)).lesson).toBeNull()
   })
 
+  test('catálogo: o gravado marcado entra com a origem; o gravado comum fica de fora', async () => {
+    const f = await setup()
+    const marked = f.courses.add({ modality: 'recorded', liveCohortEligible: true, lessons: 3 })
+    const plain = f.courses.add({ modality: 'recorded', lessons: 2 })
+    const listed = (await f.live.catalog(admin, 'admin')).courses
+    expect(listed.find((course) => course.id === marked.course.id)?.cohortSource).toBe('recorded')
+    expect(listed.find((course) => course.id === f.course.id)).not.toHaveProperty('cohortSource')
+    expect(listed.some((course) => course.id === plain.course.id)).toBe(false)
+    // A turma aberta do gravado marcado aparece para a criança, com a aula do encontro na sala.
+    const { cohort, sessions } = await f.live.createCohort(admin, marked.course.id, {
+      ...cohortInput,
+      schedule: [{ startsAt, endsAt, lessonId: marked.lessons[2]!.id }],
+    })
+    await f.live.updateCohort(admin, cohort.id, { status: 'open' })
+    await f.live.enroll(admin, cohort.id, {
+      accountId: bia.accountId,
+      learnerId: bia.id,
+      learnerName: bia.name,
+    })
+    const seen = await f.live.catalog(bia, 'learner')
+    expect(seen.cohorts.some((item) => item.id === cohort.id)).toBe(true)
+    expect((await f.live.room(bia, sessions[0]!.id)).lesson).toEqual({
+      courseId: marked.course.id,
+      courseSlug: marked.course.slug,
+      lessonId: marked.lessons[2]!.id,
+    })
+  })
+
   test('turma antiga do roteiro (sem curso) é ignorada: fora do catálogo e sem sala', async () => {
     const f = await setup()
     const old = structuredClone(f.repository.cohorts.get(f.cohort.id)!)

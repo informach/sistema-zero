@@ -1,3 +1,4 @@
+import { type CohortCourseSource, cohortCourseSource } from '@sistemazero/core/course/modality'
 import { ForbiddenError } from '@sistemazero/core/http'
 import { playbackLessonStructure } from '@sistemazero/core/learning'
 import type {
@@ -35,6 +36,18 @@ import { readSubmissionStates } from './studio-submission-store'
 type Transaction = Parameters<Parameters<Database['transaction']>[0]>[0]
 
 /** O chamador já qualificou a autoridade e mantém a mesma transação de leitura. */
+/**
+ * Partes sem ordem: no curso ao vivo, sempre; no gravado marcado para turma, quando a aula foi dada
+ * num encontro (há parte aberta pela professora com a criança na sala), porque o plano do encontro
+ * escolhe e ordena as partes. Fora disso, a ordem das partes vale como sempre.
+ */
+export function cohortSectionsFreeOrder(
+  source: CohortCourseSource | null,
+  mediatedSectionIds: ReadonlySet<string> | undefined,
+): boolean {
+  return source === 'live' || (source === 'recorded' && (mediatedSectionIds?.size ?? 0) > 0)
+}
+
 export async function readQualifiedLearningSectionFacts(
   tx: Transaction,
   identity: LearningStorageIdentity,
@@ -50,6 +63,8 @@ export async function readQualifiedLearningSectionFacts(
       origin: courses.origin,
       modality: courses.modality,
       status: courses.status,
+      // "Pode ser usado em turma ao vivo" (curso gravado marcado, `cohortCourseSource`).
+      metadata: courses.metadata,
     })
     .from(lessons)
     .innerJoin(courses, eq(courses.id, lessons.courseId))
@@ -144,9 +159,11 @@ export async function readQualifiedLearningSectionFacts(
         })
     }
   }
-  // Curso ao vivo: a parte aberta pela professora com a criança na sala dispensa o vídeo dela.
+  // Curso de turma (ao vivo, ou gravado marcado, 08/12/2026): a parte aberta pela professora com
+  // a criança na sala dispensa o vídeo dela. Quiz, construção e objetivos seguem exigidos.
+  const cohortSource = cohortCourseSource(metadata.course)
   const mediatedSectionIds =
-    metadata.course.modality === 'live' && !completedAt
+    cohortSource !== null && !completedAt
       ? await readLiveMediatedSections(tx, owner.userId, lesson.id)
       : undefined
   return {
@@ -165,7 +182,7 @@ export async function readQualifiedLearningSectionFacts(
     submissions,
     certificateIssued: certificate !== null,
     drafts,
-    freeOrder: metadata.course.modality === 'live',
+    freeOrder: cohortSectionsFreeOrder(cohortSource, mediatedSectionIds),
     ...(mediatedSectionIds?.size ? { mediatedSectionIds } : {}),
   }
 }

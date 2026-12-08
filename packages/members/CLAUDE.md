@@ -1854,9 +1854,23 @@ Decisão preservada 4.
     gravado. As aulas abrem pela data do encontro: o curso devolvido pela vaga vem com
     `sequentialLock: false`, e a tela da aula respeita (`sequenceSettled` em
     `LearnerLessonViewService.read`, que substituiu o `sequenceByAssignment` da escola).
-  - Faltam: a instrução mediada nessas aulas, a montagem no Admin e o Família/Kids. ⚠️ Aula de curso
-    gravado pode ter Estúdio com entrega; a sala ao vivo guarda o projeto sem entrega (conferir na
-    parte da sala).
+  - Parte 4 (feita): instrução mediada. `learning-section-facts.reader.ts` lê as partes abertas
+    pela professora em todo curso de turma (`cohortCourseSource` ≠ `null`, ainda não concluído); a
+    ordem das partes cai no gravado marcado só quando a aula foi dada num encontro
+    (`cohortSectionsFreeOrder`). A sala (start, admit, open-section) roda igual com a turma do
+    gravado (`tests/db/live-mediation.test.ts`).
+  - Parte 5 (feita): `listLiveCourses` passou a devolver os cursos DE TURMA (ao vivo e gravados
+    marcados; a oficina da escola segue filtrando `modality === 'live'`). O resumo
+    `LiveCourseSummary.cohortSource: 'recorded'` leva a origem ao Admin, que mostra "Curso gravado"
+    e, no diálogo da turma, a lista "Aulas dos encontros" (os encontros saem na ordem do curso,
+    cada um com o `lessonId`). O catálogo das famílias mostra a turma aberta dele como as outras.
+  - Parte 6: a sala do Família/Kids não confere modalidade (a aula vem pela rota de sempre e a
+    vaga decide). O projeto da sala (`learning-live-project.reader.ts`) passou a aceitar o curso de
+    turma (`cohortCourseSource`), não só o ao vivo. ⚠️ A aula de curso gravado pode ter Estúdio com
+    entrega (a régua `liveLessonCompletionIssues` só vale na publicação do ao vivo): na sala o projeto
+    fica salvo sem entrega, e a parte com "envio em dia" se completa em casa, pela própria aula, que
+    a vaga abre. ⚠️ No caminho nativo vale a régua do ao vivo: a vaga sozinha não abre sem licença
+    positiva do curso. Falta conferir na staging com uma turma de verdade.
 - **Testes:**
   - Core `lesson-requirements.test.ts`;
   - `tests/db/live-mediation.test.ts` (Postgres real, encontro de verdade).
