@@ -1,3 +1,4 @@
+import { ActivityLearningPanel } from '@sistemazero/member-shell/components/activity-library/activity-learning-panel'
 import { Library } from 'lucide-react'
 import { redirect } from 'next/navigation'
 import { KidsBand } from '@/components/kids/kids-band'
@@ -28,6 +29,13 @@ export default async function BibliotecasPage() {
       </KidsBand>
       <KidsBand tone="ceu">
         <LibrariesHome key={session.id} subjectKey={session.id} />
+        <details className="mt-8">
+          <summary className="min-h-11 cursor-pointer font-semibold">O que foi praticado</summary>
+          <ActivityLearningPanel
+            endpoint="/api/bibliotecas/acompanhamento"
+            subjectKey={session.id}
+          />
+        </details>
       </KidsBand>
     </>
   )

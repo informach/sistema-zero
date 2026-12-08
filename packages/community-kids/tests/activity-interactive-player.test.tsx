@@ -3,6 +3,8 @@ import type {
   ActivityPlayerView,
   RecordActivityInteractionCommand,
 } from '@sistemazero/core/activity-attempts'
+import { toLearnerActivityInteraction } from '@sistemazero/core/activity-interactions'
+import { createActivityPiecesInteraction } from '@sistemazero/core/activity-pieces/editorial'
 import { ActivityPlayer } from '@sistemazero/member-shell/components/activity-library/activity-player'
 import { createActivityPlayerApi } from '@sistemazero/member-shell/components/activity-library/activity-player-api'
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
@@ -49,6 +51,7 @@ function fakeServer(
           stepId: body.stepId,
           state: body.state,
           withSupport: body.withSupport,
+          ...(body.support ? { support: body.support } : {}),
           result: passed ? 'passed' : 'saved',
           feedback: passed ? 'A sequência funciona.' : '',
           summary: passed ? 'Sequência registrada' : '',
@@ -63,6 +66,44 @@ function fakeServer(
 }
 
 describe('atividade interativa no player real', () => {
+  test('peças só habilitam conferir depois de uma mudança real na montagem', () => {
+    const base = interactionPlayerView()
+    const definition = createActivityPiecesInteraction('katamino-5x3')
+    const initial: ActivityPlayerView = {
+      ...base,
+      content: {
+        ...base.content,
+        steps: base.content.steps.map((step) => ({
+          ...step,
+          workspace: {
+            kind: 'interactive',
+            interaction: toLearnerActivityInteraction(definition),
+          },
+        })),
+      },
+    }
+    fakeServer(initial)
+    mount(initial)
+    expect(screen.getByRole('button', { name: 'Conferir resposta' })).toHaveProperty(
+      'disabled',
+      true,
+    )
+    fireEvent.click(
+      screen.getByRole('button', { name: definition.config.challenge.pecas[0]!.nome }),
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Direita' }))
+    expect(screen.getByRole('button', { name: 'Conferir resposta' })).toHaveProperty(
+      'disabled',
+      false,
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Esquerda' }))
+    expect(screen.getByRole('button', { name: 'Conferir resposta' })).toHaveProperty(
+      'disabled',
+      true,
+    )
+    expect(commandBodies).toHaveLength(0)
+  })
+
   test('salvar retém a resposta; conferir usa o servidor; edição posterior impede concluir com resultado antigo', async () => {
     const initial = interactionPlayerView()
     fakeServer(initial)
@@ -102,6 +143,7 @@ describe('atividade interativa no player real', () => {
       'action',
       'state',
       'withSupport',
+      'support',
       'operationId',
     ])
   })
@@ -133,6 +175,48 @@ describe('atividade interativa no player real', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Conferir resposta' }))
     await screen.findByText('A sequência funciona.')
     expect(commandBodies[1]?.withSupport).toBe(true)
+    expect(commandBodies[1]?.support).toEqual({ access: false, solutionHint: true, openedHints: 1 })
+  })
+
+  test('ajuda para ler e usar botões fica registrada sem virar pista de solução', async () => {
+    const initial = interactionPlayerView()
+    fakeServer(initial)
+    mount(initial)
+    fireEvent.click(
+      screen.getByRole('checkbox', { name: 'Recebi ajuda para ler ou usar os botões' }),
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Conferir resposta' }))
+    await screen.findByText('A sequência funciona.')
+    expect(commandBodies[0]?.withSupport).toBe(false)
+    expect(commandBodies[0]?.support).toEqual({ access: true, solutionHint: false, openedHints: 0 })
+  })
+
+  test('ao retomar conserva as pistas já abertas e não as transforma em uma primeira resposta autônoma', async () => {
+    let initial = interactionPlayerView()
+    initial = {
+      ...initial,
+      interactions: [
+        {
+          stepId: initial.content.steps[0]!.id,
+          state: { kind: 'ordering', order: ['planejar', 'criar', 'testar'] },
+          result: 'saved',
+          feedback: '',
+          summary: '',
+          withSupport: true,
+          support: { access: true, solutionHint: true, openedHints: 1 },
+          recordedAt: '2026-12-08T12:00:00.000Z',
+        },
+      ],
+    }
+    fakeServer(initial)
+    mount(initial)
+    expect(
+      screen.getByRole('checkbox', { name: 'Recebi ajuda para ler ou usar os botões' }),
+    ).toHaveProperty('checked', true)
+    expect(screen.getByText(/^Pista 1:/).textContent?.length).toBeGreaterThan(8)
+    fireEvent.click(screen.getByRole('button', { name: 'Conferir resposta' }))
+    await screen.findByText('A sequência funciona.')
+    expect(commandBodies[0]?.support).toEqual({ access: true, solutionHint: true, openedHints: 1 })
   })
 
   test('retoma os passos guardados e bloqueia escrita quando outra tela mudou a tentativa', async () => {
@@ -207,7 +291,7 @@ describe('atividade interativa no player real', () => {
     await screen.findByRole('button', { name: 'Atualizar andamento' })
     fireEvent.click(screen.getByRole('button', { name: 'Atualizar andamento' }))
     await waitFor(() =>
-      expect(screen.queryByRole('button', { name: 'Atualizar andamento' })).toBeNull(),
+      expect(screen.queryByRole('button', { name: 'Atualizar andamento' }) === null).toBe(true),
     )
     fireEvent.click(screen.getByRole('button', { name: 'Concluir atividade' }))
     await waitFor(() =>

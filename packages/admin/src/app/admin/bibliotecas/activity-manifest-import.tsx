@@ -45,6 +45,14 @@ type Props = {
 }
 type Resolution = ApplyActivityManifestCommand['resolutions'][number]
 type Preview = { view: ActivityManifestPreviewView; manifest: ActivityManifest }
+type ImportedPart = {
+  index: number
+  name: string
+  result: ActivityManifestApplyView
+  kind: ActivityManifest['kind']
+}
+const MAX_SELECTED_FILES = 50
+const MAX_SELECTION_BYTES = 64 * 1024 * 1024
 type Failure = {
   message: string
   issues: ReturnType<typeof activityErrorIssues>
@@ -92,6 +100,9 @@ function ManifestImportSession({
   const [open, setOpen] = useState(false)
   const [source, setSource] = useState('')
   const [fileName, setFileName] = useState<string | null>(null)
+  const [files, setFiles] = useState<readonly File[]>([])
+  const [fileIndex, setFileIndex] = useState(0)
+  const [importedParts, setImportedParts] = useState<readonly ImportedPart[]>([])
   const [preview, setPreview] = useState<Preview | null>(null)
   const [resolutions, setResolutions] = useState<Record<string, Resolution>>({})
   const [busy, setBusy] = useState<'file' | 'preview' | 'apply' | 'open' | null>(null)
@@ -125,7 +136,7 @@ function ManifestImportSession({
         live.current.mounted && live.current.epoch === epoch && !controller.signal.aborted,
     }
   }
-  function change(text: string, name: string | null = null) {
+  function change(text: string, name: string | null = null, keepSelection = false) {
     live.current.epoch++
     live.current.controller?.abort()
     setSource(text)
@@ -136,8 +147,14 @@ function ManifestImportSession({
     setResult(null)
     setAwaitingRetry(false)
     pendingApply.current = null
+    if (!keepSelection) {
+      setFiles([])
+      setFileIndex(0)
+      setImportedParts([])
+    }
   }
   async function readFile(file: File) {
+    change('', file.name, true)
     const request = begin()
     setBusy('file')
     setFailure(null)
@@ -150,7 +167,7 @@ function ManifestImportSession({
         )
       const text = await file.text()
       if (!request.current()) return
-      change(text, file.name)
+      change(text, file.name, true)
       setBusy(null)
     } catch (error) {
       if (request.current()) {
@@ -158,6 +175,33 @@ function ManifestImportSession({
         setBusy(null)
       }
     }
+  }
+  async function readFiles(selection: readonly File[]) {
+    if (!selection.length || locked) return
+    if (
+      selection.length > MAX_SELECTED_FILES ||
+      selection.some((file) => file.size > ACTIVITY_MANIFEST_MAX_BYTES) ||
+      selection.reduce((total, file) => total + file.size, 0) > MAX_SELECTION_BYTES
+    ) {
+      setFailure(
+        failureOf(
+          new ActivityManifestSourceError(
+            'Selecione até 50 arquivos, com até 2 MiB por arquivo e 64 MiB no total.',
+          ),
+        ),
+      )
+      return
+    }
+    setFiles(selection)
+    setFileIndex(0)
+    setImportedParts([])
+    await readFile(selection[0]!)
+  }
+  async function nextFile() {
+    const next = files[fileIndex + 1]
+    if (!next || busy !== null || disabled || awaitingRetry || (canWrite && !result)) return
+    setFileIndex((current) => current + 1)
+    await readFile(next)
   }
   async function inspect() {
     if (locked) return
@@ -234,7 +278,17 @@ function ManifestImportSession({
       setAwaitingRetry(false)
       pendingApply.current = null
       setBusy(null)
-      await openResult(applied, preview.manifest.kind)
+      if (files.length > 1) {
+        setImportedParts((parts) => [
+          ...parts.filter((part) => part.index !== fileIndex),
+          {
+            index: fileIndex,
+            name: fileName ?? `Parte ${fileIndex + 1}`,
+            result: applied,
+            kind: preview.manifest.kind,
+          },
+        ])
+      } else await openResult(applied, preview.manifest.kind)
     } catch (error) {
       if (!request.current()) return
       setFailure(failureOf(error))
@@ -335,21 +389,81 @@ function ManifestImportSession({
             {disabledReason ?? 'Resolva as alterações pendentes antes de importar.'}
           </p>
         ) : null}
+        {files.length > 1 ? (
+          <section
+            aria-label="Partes selecionadas"
+            className="space-y-2 rounded-xl border border-border p-4 text-sm"
+          >
+            <p className="font-semibold">
+              Arquivo {fileIndex + 1} de {files.length}: {fileName}
+            </p>
+            <p>
+              {importedParts.length} de {files.length} arquivos importados. Confira e aplique cada
+              parte; as anteriores ficam salvas.
+            </p>
+            <p className="text-muted-foreground">
+              A seleção fica nesta tela. Se você sair, pode selecionar os arquivos novamente: a
+              conferência identifica o que já foi importado.
+            </p>
+            {importedParts.length ? (
+              <details>
+                <summary className="min-h-11 cursor-pointer py-3">Ver arquivos importados</summary>
+                <ul className="space-y-2">
+                  {importedParts.map((part) => (
+                    <li key={part.index} className="flex flex-wrap items-center gap-2">
+                      <Check className="size-4 text-success" />
+                      <span className="min-w-0 flex-1 break-all">{part.name}</span>
+                      <Button
+                        variant="ghost"
+                        className="min-h-11"
+                        disabled={busy !== null || awaitingRetry}
+                        onClick={() => void openResult(part.result, part.kind)}
+                      >
+                        Abrir resultado
+                      </Button>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ) : null}
+            {!canWrite && preview && files[fileIndex + 1] ? (
+              <Button
+                variant="outline"
+                className="min-h-11"
+                disabled={busy !== null || disabled}
+                onClick={() => void nextFile()}
+              >
+                Próximo arquivo para conferir
+              </Button>
+            ) : null}
+            {!source && failure && files[fileIndex] ? (
+              <Button
+                variant="outline"
+                className="min-h-11"
+                disabled={busy !== null || disabled}
+                onClick={() => void readFile(files[fileIndex]!)}
+              >
+                Tentar ler esta parte
+              </Button>
+            ) : null}
+          </section>
+        ) : null}
         <fieldset className="min-w-0 space-y-4" disabled={locked}>
           <Field
             label="Escolher arquivo JSON"
             htmlFor={`${id}-file`}
-            hint="Até 2 MiB e 50 atividades por arquivo."
+            hint="Você pode selecionar várias partes. Até 2 MiB e 50 atividades por arquivo."
           >
             <input
               id={`${id}-file`}
               type="file"
+              multiple
               accept=".json,application/json"
               className="block min-h-11 w-full rounded-lg border border-input p-2 text-sm"
               onChange={(event) => {
-                const file = event.currentTarget.files?.[0]
+                const selected = Array.from(event.currentTarget.files ?? [])
                 event.currentTarget.value = ''
-                if (file) void readFile(file)
+                if (selected.length) void readFiles(selected)
               }}
             />
           </Field>
@@ -539,7 +653,8 @@ function ManifestImportSession({
             {result ? (
               <div role="status" className="space-y-3 rounded-xl bg-success/15 p-4">
                 <p className="flex items-center gap-2 font-semibold">
-                  <Check className="size-4" /> Importação concluída
+                  <Check className="size-4" />{' '}
+                  {files[fileIndex + 1] ? 'Parte importada' : 'Importação concluída'}
                 </p>
                 <p className="text-sm">
                   Confira os rascunhos no editor. A revisão e a publicação continuam no fluxo
@@ -571,10 +686,19 @@ function ManifestImportSession({
                     ) : null}
                   </div>
                 ))}
+                {files[fileIndex + 1] ? (
+                  <Button
+                    className="min-h-11"
+                    disabled={busy !== null || disabled}
+                    onClick={() => void nextFile()}
+                  >
+                    Carregar próxima parte
+                  </Button>
+                ) : null}
                 <Button
                   variant="outline"
                   className="min-h-11"
-                  disabled={busy !== null}
+                  disabled={busy !== null || Boolean(files[fileIndex + 1])}
                   onClick={() => void openResult(result, preview.manifest.kind)}
                 >
                   {preview.manifest.kind === 'activity'
@@ -584,7 +708,7 @@ function ManifestImportSession({
                 <Button
                   variant="ghost"
                   className="min-h-11"
-                  disabled={busy !== null}
+                  disabled={busy !== null || Boolean(files[fileIndex + 1])}
                   onClick={() => change('')}
                 >
                   Importar outro arquivo

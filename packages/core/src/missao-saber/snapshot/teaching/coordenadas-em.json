@@ -1,0 +1,1388 @@
+[
+  {
+    "id": "coordenadas-em-1",
+    "version": 1,
+    "title": "Distâncias e pontos médios",
+    "skillId": "coordenadas-em",
+    "objective": "Calcular distância entre pontos, ponto médio e usar essas fórmulas para classificar figuras.",
+    "introduction": "A distância entre (x₁, y₁) e (x₂, y₂) é √((x₂ − x₁)² + (y₂ − y₁)²), o Pitágoras da malha. O ponto médio é a média das coordenadas. Com isso se reconhecem triângulos isósceles, retângulos e losangos.",
+    "lab": "grid",
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": [],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "coordenadas-em-1-1",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:distancia",
+        "prompt": "Qual é a distância entre os pontos (1, 2) e (7, 10)?",
+        "explanation": "√(6² + 8²) = √100 = 10.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A distância entre (x₁, y₁) e (x₂, y₂) é √((x₂ − x₁)² + (y₂ − y₁)²), o Pitágoras da malha.",
+          "Confira cada etapa. √(6² + 8²) = √100 = 10."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 10,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 14,
+            "feedback": "14 soma as diferenças; a distância usa Pitágoras."
+          }
+        ]
+      },
+      {
+        "id": "coordenadas-em-1-2",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:distancia",
+        "prompt": "O ponto médio do segmento de (−3, 4) a (5, −2) é:",
+        "explanation": "((−3 + 5)/2, (4 − 2)/2) = (1, 1).",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A distância entre (x₁, y₁) e (x₂, y₂) é √((x₂ − x₁)² + (y₂ − y₁)²), o Pitágoras da malha.",
+          "Confira cada etapa. ((−3 + 5)/2, (4 − 2)/2) = (1, 1)."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["(2, 2)", "(4, 3)", "(1, 1)"],
+        "answer": "(1, 1)",
+        "misconceptions": {
+          "(2, 2)": "(2, 2) somou as coordenadas mas não dividiu por 2. ((−3 + 5)/2, (4 − 2)/2) = (1, 1).",
+          "(4, 3)": "(4, 3) é metade da distância em cada eixo, não o ponto médio. ((−3 + 5)/2, (4 − 2)/2) = (1, 1)."
+        }
+      },
+      {
+        "id": "coordenadas-em-1-3",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:distancia",
+        "prompt": "O triângulo de vértices (0, 0), (4, 0) e (2, 3) é isósceles. Qual é o comprimento de cada um dos lados iguais? Arredonde para uma casa decimal.",
+        "explanation": "√(2² + 3²) = √13 ≈ 3,6 para os dois lados que chegam a (2, 3).",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A distância entre (x₁, y₁) e (x₂, y₂) é √((x₂ − x₁)² + (y₂ − y₁)²), o Pitágoras da malha.",
+          "Confira cada etapa. √(2² + 3²) = √13 ≈ 3,6 para os dois lados que chegam a (2, 3)."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 3.6,
+          "tolerance": 0,
+          "acceptedForms": ["decimal", "fraction"]
+        },
+        "misreads": [
+          {
+            "value": 4,
+            "feedback": "4 é a base, o lado diferente."
+          }
+        ]
+      },
+      {
+        "id": "coordenadas-em-1-4",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:distancia",
+        "prompt": "Os pontos A(0, 0), B(4, 0), C(4, 3) formam um triângulo:",
+        "explanation": "AB é horizontal e BC é vertical: ângulo reto em B. A hipotenusa AC mede 5.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A distância entre (x₁, y₁) e (x₂, y₂) é √((x₂ − x₁)² + (y₂ − y₁)²), o Pitágoras da malha.",
+          "Confira cada etapa. AB é horizontal e BC é vertical: ângulo reto em B. A hipotenusa AC mede 5."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["Isósceles, com AB = AC", "Retângulo em B", "Retângulo em A"],
+        "answer": "Retângulo em B",
+        "misconceptions": {
+          "Isósceles, com AB = AC": "AB mede 4 e AC mede 5, pois é a hipotenusa; os lados são 3, 4 e 5, todos diferentes. AB é horizontal e BC é vertical: ângulo reto em B. A hipotenusa AC mede 5.",
+          "Retângulo em A": "Em A se encontram AB, horizontal, e AC, inclinado; o ângulo reto está em B, onde os lados são horizontal e vertical. AB é horizontal e BC é vertical: ângulo reto em B. A hipotenusa AC mede 5."
+        }
+      },
+      {
+        "id": "coordenadas-em-1-5",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:distancia",
+        "prompt": "Um ponto P(x, 0) está no eixo x e equidista de A(1, 3) e B(5, 1). Qual é o valor de x?",
+        "explanation": "(x − 1)² + 9 = (x − 5)² + 1 dá −2x + 10 = −10x + 26, x = 2.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A distância entre (x₁, y₁) e (x₂, y₂) é √((x₂ − x₁)² + (y₂ − y₁)²), o Pitágoras da malha.",
+          "Confira cada etapa. (x − 1)² + 9 = (x − 5)² + 1 dá −2x + 10 = −10x + 26, x = 2."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 2,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 3,
+            "feedback": "3 é a média das abscissas, mas as ordenadas diferentes deslocam o ponto."
+          }
+        ]
+      },
+      {
+        "id": "coordenadas-em-1-6",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:distancia",
+        "prompt": "Se M(2, 5) é o ponto médio de AB e A = (−1, 3), então B é:",
+        "explanation": "B = 2M − A = (4 + 1, 10 − 3).",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A distância entre (x₁, y₁) e (x₂, y₂) é √((x₂ − x₁)² + (y₂ − y₁)²), o Pitágoras da malha.",
+          "Confira cada etapa. B = 2M − A = (4 + 1, 10 − 3)."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["(5, 7)", "(0,5; 4)", "(3, 2)"],
+        "answer": "(5, 7)",
+        "misconceptions": {
+          "(0,5; 4)": "(0,5; 4) é o ponto médio de A e M. B = 2M − A = (4 + 1, 10 − 3).",
+          "(3, 2)": "(3, 2) é M − A, um deslocamento, não o ponto. B = 2M − A = (4 + 1, 10 − 3)."
+        }
+      },
+      {
+        "id": "coordenadas-em-1-7",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:distancia",
+        "prompt": "Qual é o perímetro do quadrilátero de vértices (0, 0), (3, 0), (3, 4) e (0, 4)?",
+        "explanation": "É um retângulo 3 por 4: 2 × (3 + 4) = 14.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A distância entre (x₁, y₁) e (x₂, y₂) é √((x₂ − x₁)² + (y₂ − y₁)²), o Pitágoras da malha.",
+          "Confira cada etapa. É um retângulo 3 por 4: 2 × (3 + 4) = 14."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 14,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 12,
+            "feedback": "12 é a área."
+          }
+        ]
+      },
+      {
+        "id": "coordenadas-em-1-8",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:distancia",
+        "prompt": "Os pontos (0, 0), (2, 1), (4, 2) são:",
+        "explanation": "As inclinações entre pares são iguais (1/2): os três estão na reta y = x/2. Pelas distâncias também se vê: a de (0, 0) a (4, 2) é a soma das outras duas.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A distância entre (x₁, y₁) e (x₂, y₂) é √((x₂ − x₁)² + (y₂ − y₁)²), o Pitágoras da malha.",
+          "Confira cada etapa. As inclinações entre pares são iguais (1/2): os três estão na reta y = x/2. Pelas distâncias também se vê: a de (0, 0) a (4, 2) é a soma das outras duas."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Vértices de um triângulo retângulo",
+          "Vértices de um triângulo isósceles",
+          "Colineares, todos na reta y = x/2"
+        ],
+        "answer": "Colineares, todos na reta y = x/2",
+        "misconceptions": {
+          "Vértices de um triângulo isósceles": "(2, 1) está à mesma distância dos outros dois, mas porque é o ponto médio: os três estão alinhados e não formam triângulo. As inclinações entre pares são iguais (1/2): os três estão na reta y = x/2. Pelas distâncias também se vê: a de (0, 0) a (4, 2) é a soma das outras duas.",
+          "Vértices de um triângulo retângulo": "Não há triângulo: a inclinação de (0, 0) a (2, 1) e a de (2, 1) a (4, 2) são iguais a 1/2, então os pontos estão alinhados. As inclinações entre pares são iguais (1/2): os três estão na reta y = x/2. Pelas distâncias também se vê: a de (0, 0) a (4, 2) é a soma das outras duas."
+        }
+      }
+    ]
+  },
+  {
+    "id": "coordenadas-em-2",
+    "version": 2,
+    "title": "Retas no plano",
+    "skillId": "coordenadas-em",
+    "objective": "Escrever a equação da reta, reconhecer inclinação e intercepto, e decidir paralelismo e perpendicularidade.",
+    "introduction": "Uma reta y = mx + b tem inclinação m (variação de y por unidade de x) e intercepto b. Duas retas não verticais são paralelas quando têm o mesmo m, e perpendiculares quando o produto das inclinações é −1. Retas verticais têm equação x = c, são paralelas entre si e perpendiculares às horizontais.",
+    "lab": "grid",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["coordenadas-em-1"],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "coordenadas-em-2-1",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:reta",
+        "prompt": "Qual é a inclinação da reta que passa por (1, 3) e (4, 12)?",
+        "explanation": "(12 − 3)/(4 − 1) = 3.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma reta y = mx + b tem inclinação m (variação de y por unidade de x) e intercepto b.",
+          "Confira cada etapa. (12 − 3)/(4 − 1) = 3."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 9,
+            "feedback": "9 é a variação de y; divida pela variação de x."
+          }
+        ]
+      },
+      {
+        "id": "coordenadas-em-2-2",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:reta",
+        "prompt": "A equação da reta que passa por (2, 1) com inclinação −2 é:",
+        "explanation": "1 = −2 × 2 + b dá b = 5.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma reta y = mx + b tem inclinação m (variação de y por unidade de x) e intercepto b.",
+          "Confira cada etapa. 1 = −2 × 2 + b dá b = 5."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["y = 2x − 3", "y = −2x + 1", "y = −2x + 5"],
+        "answer": "y = −2x + 5",
+        "misconceptions": {
+          "y = −2x + 1": "Com b = 1 a reta passa por (0, 1), não por (2, 1). 1 = −2 × 2 + b dá b = 5.",
+          "y = 2x − 3": "A inclinação deve ser −2. 1 = −2 × 2 + b dá b = 5."
+        }
+      },
+      {
+        "id": "coordenadas-em-2-3",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:reta",
+        "prompt": "A reta perpendicular a y = 3x + 1 tem que inclinação? Arredonde para duas casas decimais e inclua o sinal.",
+        "explanation": "O produto das inclinações é −1: −1/3 ≈ −0,33.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma reta y = mx + b tem inclinação m (variação de y por unidade de x) e intercepto b.",
+          "Confira cada etapa. O produto das inclinações é −1: −1/3 ≈ −0,33."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": -0.33,
+          "tolerance": 0,
+          "acceptedForms": ["decimal", "fraction"]
+        },
+        "misreads": [
+          {
+            "value": -3,
+            "feedback": "−3 é o oposto, não o oposto do inverso."
+          },
+          {
+            "value": 0.33,
+            "feedback": "O sinal: a perpendicular a uma reta crescente é decrescente."
+          }
+        ]
+      },
+      {
+        "id": "coordenadas-em-2-4",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:reta",
+        "prompt": "As retas 2x + 3y = 6 e 4x + 6y = 5 são:",
+        "explanation": "Mesma inclinação (−2/3), interceptos diferentes.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma reta y = mx + b tem inclinação m (variação de y por unidade de x) e intercepto b.",
+          "Confira cada etapa. Mesma inclinação (−2/3), interceptos diferentes."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["Coincidentes", "Paralelas e distintas", "Perpendiculares"],
+        "answer": "Paralelas e distintas",
+        "misconceptions": {
+          "Coincidentes": "Multiplicando a primeira por 2 dá 4x + 6y = 12, não 5. Mesma inclinação (−2/3), interceptos diferentes.",
+          "Perpendiculares": "Inclinações iguais, não de produto −1. Mesma inclinação (−2/3), interceptos diferentes."
+        }
+      },
+      {
+        "id": "coordenadas-em-2-5",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:reta",
+        "prompt": "Em que valor de x a reta y = 2x − 8 cruza o eixo x?",
+        "explanation": "0 = 2x − 8 dá x = 4.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma reta y = mx + b tem inclinação m (variação de y por unidade de x) e intercepto b.",
+          "Confira cada etapa. 0 = 2x − 8 dá x = 4."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 4,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": -8,
+            "feedback": "−8 é o intercepto no eixo y."
+          }
+        ]
+      },
+      {
+        "id": "coordenadas-em-2-6",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:reta",
+        "prompt": "A mediatriz do segmento de (0, 0) a (4, 2) é a reta:",
+        "explanation": "Passa pelo ponto médio (2, 1) com inclinação −1/(1/2) = −2.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma reta y = mx + b tem inclinação m (variação de y por unidade de x) e intercepto b.",
+          "Confira cada etapa. Passa pelo ponto médio (2, 1) com inclinação −1/(1/2) = −2."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["y = −2x", "y = x/2", "y = −2x + 5"],
+        "answer": "y = −2x + 5",
+        "misconceptions": {
+          "y = x/2": "y = x/2 é a própria reta do segmento. Passa pelo ponto médio (2, 1) com inclinação −1/(1/2) = −2.",
+          "y = −2x": "y = −2x não passa pelo ponto médio (2, 1). Passa pelo ponto médio (2, 1) com inclinação −1/(1/2) = −2."
+        }
+      },
+      {
+        "id": "coordenadas-em-2-7",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:reta",
+        "prompt": "Qual é a distância do ponto (3, 4) à reta y = 0 (eixo x)?",
+        "explanation": "A distância ao eixo x é o valor absoluto de y.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma reta y = mx + b tem inclinação m (variação de y por unidade de x) e intercepto b.",
+          "Confira cada etapa. A distância ao eixo x é o valor absoluto de y."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 4,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 5,
+            "feedback": "5 é a distância à origem, não ao eixo."
+          }
+        ]
+      },
+      {
+        "id": "coordenadas-em-2-8",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:reta",
+        "prompt": "A reta que passa por (2, 5) e (2, −1) é:",
+        "explanation": "Mesma abscissa: inclinação indefinida.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Uma reta y = mx + b tem inclinação m (variação de y por unidade de x) e intercepto b.",
+          "Confira cada etapa. Mesma abscissa: inclinação indefinida."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["y = 2x + 1", "Horizontal: y = 2", "Vertical: x = 2"],
+        "answer": "Vertical: x = 2",
+        "misconceptions": {
+          "Horizontal: y = 2": "Horizontal teria a mesma ordenada. Mesma abscissa: inclinação indefinida.",
+          "y = 2x + 1": "Essa reta não passa por (2, −1). Mesma abscissa: inclinação indefinida."
+        }
+      }
+    ]
+  },
+  {
+    "id": "coordenadas-em-3",
+    "version": 2,
+    "title": "Interseções e sistemas",
+    "skillId": "coordenadas-em",
+    "objective": "Achar interseções de retas, resolver sistemas geometricamente e interpretar soluções.",
+    "introduction": "Cruzar duas retas é resolver um sistema de duas equações. Uma solução: retas concorrentes. Nenhuma: paralelas. Infinitas: coincidentes. Problemas de 'encontro' e 'empate' são interseções.",
+    "lab": "grid",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["coordenadas-em-2"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "coordenadas-em-3-1",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:intersecao",
+        "prompt": "As retas y = x + 1 e y = 3x − 5 se cruzam em que valor de x?",
+        "explanation": "x + 1 = 3x − 5 dá x = 3.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Cruzar duas retas é resolver um sistema de duas equações.",
+          "Confira cada etapa. x + 1 = 3x − 5 dá x = 3."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 4,
+            "feedback": "4 é o valor de y no cruzamento."
+          }
+        ]
+      },
+      {
+        "id": "coordenadas-em-3-2",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:intersecao",
+        "prompt": "O sistema y = 2x + 1 e 2y = 4x + 2 tem:",
+        "explanation": "A segunda equação é o dobro da primeira: as duas descrevem a mesma reta, e todo ponto dela é solução.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Cruzar duas retas é resolver um sistema de duas equações.",
+          "Confira cada etapa. A segunda equação é o dobro da primeira: as duas descrevem a mesma reta, e todo ponto dela é solução."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["Infinitas soluções", "Nenhuma solução", "Uma única solução"],
+        "answer": "Infinitas soluções",
+        "misconceptions": {
+          "Uma única solução": "Uma única solução seria de retas com inclinações diferentes; aqui as duas têm inclinação 2 e o mesmo intercepto, então coincidem. A segunda equação é o dobro da primeira: as duas descrevem a mesma reta, e todo ponto dela é solução.",
+          "Nenhuma solução": "Nenhuma solução seria de paralelas distintas; dividindo a segunda equação por 2 sai y = 2x + 1, a mesma reta. A segunda equação é o dobro da primeira: as duas descrevem a mesma reta, e todo ponto dela é solução."
+        }
+      },
+      {
+        "id": "coordenadas-em-3-3",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:intersecao",
+        "prompt": "Um ciclista parte de x = 0 a 20 km/h e outro, ao mesmo tempo, de x = 30 km a 10 km/h, ambos no sentido positivo. Depois de quantas horas o primeiro alcança o segundo?",
+        "explanation": "20t = 30 + 10t dá t = 3.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Cruzar duas retas é resolver um sistema de duas equações.",
+          "Confira cada etapa. 20t = 30 + 10t dá t = 3."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 1.5,
+            "feedback": "1,5 divide 30 por 20 e esquece que o segundo também se move."
+          }
+        ]
+      },
+      {
+        "id": "coordenadas-em-3-4",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:intersecao",
+        "prompt": "As retas x + y = 5 e x − y = 1 se cruzam em:",
+        "explanation": "Somando: 2x = 6, x = 3; y = 2.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Cruzar duas retas é resolver um sistema de duas equações.",
+          "Confira cada etapa. Somando: 2x = 6, x = 3; y = 2."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["(2, 3)", "(3, 2)", "(4, 1)"],
+        "answer": "(3, 2)",
+        "misconceptions": {
+          "(2, 3)": "(2, 3) satisfaz a primeira, mas 2 − 3 = −1. Somando: 2x = 6, x = 3; y = 2.",
+          "(4, 1)": "(4, 1) satisfaz a primeira, mas 4 − 1 = 3. Somando: 2x = 6, x = 3; y = 2."
+        }
+      },
+      {
+        "id": "coordenadas-em-3-5",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:intersecao",
+        "prompt": "Para que valor de k as retas y = kx + 2 e y = 3x − 1 são paralelas?",
+        "explanation": "Mesma inclinação.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Cruzar duas retas é resolver um sistema de duas equações.",
+          "Confira cada etapa. Mesma inclinação."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 3,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": -3,
+            "feedback": "−3 daria retas concorrentes."
+          }
+        ]
+      },
+      {
+        "id": "coordenadas-em-3-6",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:intersecao",
+        "prompt": "O triângulo formado pelas retas y = 0, x = 0 e x + y = 6 tem área:",
+        "explanation": "Catetos 6 e 6: 6 × 6 ÷ 2 = 18.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Cruzar duas retas é resolver um sistema de duas equações.",
+          "Confira cada etapa. Catetos 6 e 6: 6 × 6 ÷ 2 = 18."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["36", "18", "12"],
+        "answer": "18",
+        "misconceptions": {
+          "12": "12 não corresponde a catetos 6 e 6. Catetos 6 e 6: 6 × 6 ÷ 2 = 18.",
+          "36": "36 esquece de dividir por 2. Catetos 6 e 6: 6 × 6 ÷ 2 = 18."
+        }
+      },
+      {
+        "id": "coordenadas-em-3-7",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:intersecao",
+        "prompt": "A reta y = mx passa pelo ponto de interseção de y = x + 2 e y = −x + 6. Quanto vale m?",
+        "explanation": "Interseção (2, 4); 4 = 2m dá m = 2.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Cruzar duas retas é resolver um sistema de duas equações.",
+          "Confira cada etapa. Interseção (2, 4); 4 = 2m dá m = 2."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 2,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 4,
+            "feedback": "4 é a ordenada da interseção; m = 4/2."
+          }
+        ]
+      },
+      {
+        "id": "coordenadas-em-3-8",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:intersecao",
+        "prompt": "Duas retas com inclinações 2 e 2 e interceptos 3 e 7:",
+        "explanation": "Paralelas distintas.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Cruzar duas retas é resolver um sistema de duas equações.",
+          "Confira cada etapa. Paralelas distintas."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["Se cruzam em x = 5", "Nunca se cruzam", "Se cruzam em x = 2"],
+        "answer": "Nunca se cruzam",
+        "misconceptions": {
+          "Se cruzam em x = 2": "2x + 3 = 2x + 7 não tem solução. Paralelas distintas.",
+          "Se cruzam em x = 5": "Nenhum x resolve. Paralelas distintas."
+        }
+      },
+      {
+        "id": "coordenadas-em-3-9",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:metodo-organizado",
+        "prompt": "Organize os passos para achar a equação da mediatriz de um segmento.",
+        "explanation": "A mediatriz passa pelo ponto médio e é perpendicular ao segmento. Se AB for horizontal, ela é vertical; se AB for vertical, ela é horizontal. Só no caso oblíquo usamos a inclinação −1/m.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Ler os extremos distintos A e B e calcular o ponto médio M → Verificar se AB é horizontal, vertical ou oblíquo → Determinar a direção perpendicular: vertical, horizontal ou de inclinação −1/m, respectivamente → Escrever a reta perpendicular que passa por M."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "represent",
+            "label": "Verificar se AB é horizontal, vertical ou oblíquo"
+          },
+          {
+            "id": "solve",
+            "label": "Determinar a direção perpendicular: vertical, horizontal ou de inclinação −1/m, respectivamente"
+          },
+          {
+            "id": "verify",
+            "label": "Escrever a reta perpendicular que passa por M"
+          },
+          {
+            "id": "understand",
+            "label": "Ler os extremos distintos A e B e calcular o ponto médio M"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "coordenadas-em-3-10",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:argumentacao-1",
+        "prompt": "Explique por que a fórmula da distância é o teorema de Pitágoras.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: as relações entre coordenadas: distância, inclinação e ponto médio.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Dois pontos (x₁, y₁) e (x₂, y₂) formam com o ponto (x₂, y₁) um triângulo retângulo: um cateto horizontal de comprimento |x₂ − x₁| e um vertical de |y₂ − y₁|. A distância entre os pontos é a hipotenusa, então vale √((x₂ − x₁)² + (y₂ − y₁)²)."
+      }
+    ]
+  },
+  {
+    "id": "coordenadas-em-4",
+    "version": 2,
+    "title": "Áreas e circunferências",
+    "skillId": "coordenadas-em",
+    "objective": "Calcular áreas de polígonos por coordenadas e trabalhar com a equação da circunferência.",
+    "introduction": "A área de um triângulo por coordenadas é metade do valor absoluto do determinante, ou base × altura quando um lado é paralelo a um eixo. A circunferência de centro (a, b) e raio r é (x − a)² + (y − b)² = r².",
+    "lab": "grid",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["coordenadas-em-3"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "coordenadas-em-4-1",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:area-circ",
+        "prompt": "Qual é a área do triângulo de vértices (0, 0), (5, 0) e (2, 4)?",
+        "explanation": "Base 5 no eixo x, altura 4: 10.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A área de um triângulo por coordenadas é metade do valor absoluto do determinante, ou base × altura quando um lado é paralelo a um eixo.",
+          "Confira cada etapa. Base 5 no eixo x, altura 4: 10."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 10,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 20,
+            "feedback": "Esqueceu de dividir por 2."
+          }
+        ]
+      },
+      {
+        "id": "coordenadas-em-4-2",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:area-circ",
+        "prompt": "A circunferência de centro (2, −1) e raio 3 tem equação:",
+        "explanation": "Os sinais invertem e o raio aparece ao quadrado.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A área de um triângulo por coordenadas é metade do valor absoluto do determinante, ou base × altura quando um lado é paralelo a um eixo.",
+          "Confira cada etapa. Os sinais invertem e o raio aparece ao quadrado."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "(x − 2)² + (y + 1)² = 9",
+          "(x − 2)² + (y + 1)² = 3",
+          "(x + 2)² + (y − 1)² = 9"
+        ],
+        "answer": "(x − 2)² + (y + 1)² = 9",
+        "misconceptions": {
+          "(x + 2)² + (y − 1)² = 9": "Os sinais estão trocados: o centro seria (−2, 1). Os sinais invertem e o raio aparece ao quadrado.",
+          "(x − 2)² + (y + 1)² = 3": "O lado direito é r² = 9. Os sinais invertem e o raio aparece ao quadrado."
+        }
+      },
+      {
+        "id": "coordenadas-em-4-3",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:area-circ",
+        "prompt": "Qual é o raio da circunferência x² + y² − 4x + 6y − 3 = 0?",
+        "explanation": "Completando quadrados: (x − 2)² + (y + 3)² = 3 + 4 + 9 = 16.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A área de um triângulo por coordenadas é metade do valor absoluto do determinante, ou base × altura quando um lado é paralelo a um eixo.",
+          "Confira cada etapa. Completando quadrados: (x − 2)² + (y + 3)² = 3 + 4 + 9 = 16."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 4,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 16,
+            "feedback": "16 é r²."
+          }
+        ]
+      },
+      {
+        "id": "coordenadas-em-4-4",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:area-circ",
+        "prompt": "O ponto (3, 4) em relação à circunferência x² + y² = 25 está:",
+        "explanation": "9 + 16 = 25.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A área de um triângulo por coordenadas é metade do valor absoluto do determinante, ou base × altura quando um lado é paralelo a um eixo.",
+          "Confira cada etapa. 9 + 16 = 25."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["Fora", "Sobre ela", "Dentro"],
+        "answer": "Sobre ela",
+        "misconceptions": {
+          "Dentro": "Dentro exigiria soma menor que 25. 9 + 16 = 25.",
+          "Fora": "Fora exigiria soma maior que 25. 9 + 16 = 25."
+        }
+      },
+      {
+        "id": "coordenadas-em-4-5",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:area-circ",
+        "prompt": "Qual é a área do triângulo de vértices (1, 1), (4, 1) e (4, 5)?",
+        "explanation": "Catetos 3 e 4: 6.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A área de um triângulo por coordenadas é metade do valor absoluto do determinante, ou base × altura quando um lado é paralelo a um eixo.",
+          "Confira cada etapa. Catetos 3 e 4: 6."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 12,
+            "feedback": "12 é o produto dos catetos; a área é a metade."
+          }
+        ]
+      },
+      {
+        "id": "coordenadas-em-4-6",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:area-circ",
+        "prompt": "A reta y = 5 em relação à circunferência x² + y² = 25 é:",
+        "explanation": "A distância do centro à reta é 5, igual ao raio. Substituindo y = 5, sobra x² = 0: um único ponto comum.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A área de um triângulo por coordenadas é metade do valor absoluto do determinante, ou base × altura quando um lado é paralelo a um eixo.",
+          "Confira cada etapa. A distância do centro à reta é 5, igual ao raio. Substituindo y = 5, sobra x² = 0: um único ponto comum."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Exterior, sem pontos comuns",
+          "Tangente, no ponto (0, 5)",
+          "Secante, em (−5, 5) e (5, 5)"
+        ],
+        "answer": "Tangente, no ponto (0, 5)",
+        "misconceptions": {
+          "Secante, em (−5, 5) e (5, 5)": "Substituindo y = 5: x² + 25 = 25, logo x = 0, e há um só ponto comum. Os pontos (±5, 5) ficam fora da circunferência. A distância do centro à reta é 5, igual ao raio. Substituindo y = 5, sobra x² = 0: um único ponto comum.",
+          "Exterior, sem pontos comuns": "A distância do centro à reta é 5, igual ao raio: a reta toca a circunferência em (0, 5). A distância do centro à reta é 5, igual ao raio. Substituindo y = 5, sobra x² = 0: um único ponto comum."
+        }
+      },
+      {
+        "id": "coordenadas-em-4-7",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:area-circ",
+        "prompt": "Qual é a área do quadrilátero de vértices (0, 0), (4, 0), (4, 3) e (0, 5)?",
+        "explanation": "Trapézio com bases 3 e 5 (verticais) e altura 4: (3 + 5) × 4 ÷ 2 = 16.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A área de um triângulo por coordenadas é metade do valor absoluto do determinante, ou base × altura quando um lado é paralelo a um eixo.",
+          "Confira cada etapa. Trapézio com bases 3 e 5 (verticais) e altura 4: (3 + 5) × 4 ÷ 2 = 16."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 16,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 20,
+            "feedback": "20 seria um retângulo 4 por 5, mas o lado direito tem altura 3."
+          }
+        ]
+      },
+      {
+        "id": "coordenadas-em-4-8",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:area-circ",
+        "prompt": "Quantos pontos têm em comum as circunferências x² + y² = 4 e (x − 6)² + y² = 4?",
+        "explanation": "Os centros são (0, 0) e (6, 0), a distância 6, e os raios medem 2. Como 6 > 2 + 2, as circunferências são exteriores.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. A área de um triângulo por coordenadas é metade do valor absoluto do determinante, ou base × altura quando um lado é paralelo a um eixo.",
+          "Confira cada etapa. Os centros são (0, 0) e (6, 0), a distância 6, e os raios medem 2. Como 6 > 2 + 2, as circunferências são exteriores."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["Um, o ponto (3, 0)", "Nenhum, pois 6 > 2 + 2", "Dois, pois 6 < 4 + 4"],
+        "answer": "Nenhum, pois 6 > 2 + 2",
+        "misconceptions": {
+          "Um, o ponto (3, 0)": "(3, 0) é o ponto médio entre os centros, mas fica a 3 de cada um, e os raios medem 2; não está em nenhuma das duas. Os centros são (0, 0) e (6, 0), a distância 6, e os raios medem 2. Como 6 > 2 + 2, as circunferências são exteriores.",
+          "Dois, pois 6 < 4 + 4": "4 é o quadrado do raio: os raios medem 2, e 6 > 2 + 2, então as circunferências não se encontram. Os centros são (0, 0) e (6, 0), a distância 6, e os raios medem 2. Como 6 > 2 + 2, as circunferências são exteriores."
+        }
+      },
+      {
+        "id": "coordenadas-em-4-9",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:verificacao-de-solucao",
+        "prompt": "Depois de resolver uma atividade da missão “Áreas e circunferências”, coloque em ordem os passos para conferir a resposta.",
+        "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A conferência termina olhando a resposta de novo.",
+          "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "solve",
+            "label": "Recalcular e testar um caso simples"
+          },
+          {
+            "id": "verify",
+            "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
+          },
+          {
+            "id": "understand",
+            "label": "Retomar a pergunta e a unidade esperada"
+          },
+          {
+            "id": "represent",
+            "label": "Refazer a relação usada na solução"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "coordenadas-em-4-10",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:argumentacao-2",
+        "prompt": "Explique por que duas retas perpendiculares não verticais têm inclinações com produto −1, usando um exemplo com inclinação 2. O que muda se uma delas for horizontal?",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: as relações entre coordenadas: distância, inclinação e ponto médio.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Uma reta de inclinação 2 sobe 2 para cada 1 que anda: vetor (1, 2). Girar esse vetor um quarto de volta dá (−2, 1), de inclinação −1/2. O produto 2 × (−1/2) = −1. Para m diferente de zero, girar (1, m) dá (−m, 1), de inclinação −1/m. Se m = 0, a reta é horizontal e sua perpendicular é vertical, cuja inclinação não é definida; nesse caso não se usa o produto −1."
+      }
+    ]
+  },
+  {
+    "id": "coordenadas-em-5",
+    "version": 1,
+    "title": "Coordenadas para resolver",
+    "skillId": "coordenadas-em",
+    "objective": "Escolher um sistema de coordenadas conveniente para provar propriedades e resolver problemas.",
+    "introduction": "Colocar eixos numa figura transforma geometria em conta. A escolha dos eixos importa: origem num vértice, um lado sobre um eixo, coordenadas com letras para provar o caso geral.",
+    "lab": "grid",
+    "free": false,
+    "kind": "mission",
+    "stage": "challenge",
+    "prerequisites": ["coordenadas-em-4"],
+    "estimatedMinutes": 18,
+    "items": [
+      {
+        "id": "coordenadas-em-5-1",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:resolver",
+        "prompt": "Para provar que as diagonais de um retângulo têm o mesmo comprimento, coloca-se o retângulo com vértices (0, 0), (a, 0), (a, b), (0, b). As diagonais medem:",
+        "explanation": "De (0, 0) a (a, b) e de (a, 0) a (0, b).",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Colocar eixos numa figura transforma geometria em conta.",
+          "Confira cada etapa. De (0, 0) a (a, b) e de (a, 0) a (0, b)."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["√(a² + b²) ambas", "a e b", "a + b e a − b"],
+        "answer": "√(a² + b²) ambas",
+        "misconceptions": {
+          "a + b e a − b": "As diagonais não são somas de lados. De (0, 0) a (a, b) e de (a, 0) a (0, b).",
+          "a e b": "a e b são os lados. De (0, 0) a (a, b) e de (a, 0) a (0, b)."
+        }
+      },
+      {
+        "id": "coordenadas-em-5-2",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:resolver",
+        "prompt": "Um quadrado tem vértices (0, 0), (4, 0), (4, 4), (0, 4). Qual é a distância do centro ao vértice (4, 4)? Arredonde para duas casas decimais.",
+        "explanation": "Centro (2, 2): √(2² + 2²) = √8 ≈ 2,83.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Colocar eixos numa figura transforma geometria em conta.",
+          "Confira cada etapa. Centro (2, 2): √(2² + 2²) = √8 ≈ 2,83."
+        ],
+        "purpose": "discovery",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 2.83,
+          "tolerance": 0,
+          "acceptedForms": ["decimal", "fraction"]
+        },
+        "misreads": [
+          {
+            "value": 4,
+            "feedback": "4 é o lado do quadrado; do centro ao vértice é metade da diagonal, √8."
+          }
+        ]
+      },
+      {
+        "id": "coordenadas-em-5-3",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:resolver",
+        "prompt": "Os pontos médios dos lados de qualquer quadrilátero formam:",
+        "explanation": "O segmento que liga os pontos médios de dois lados consecutivos é paralelo à diagonal que fecha o triângulo com eles; os lados opostos da figura ficam paralelos à mesma diagonal.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Colocar eixos numa figura transforma geometria em conta.",
+          "Confira cada etapa. O segmento que liga os pontos médios de dois lados consecutivos é paralelo à diagonal que fecha o triângulo com eles; os lados opostos da figura ficam paralelos à mesma diagonal."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["Um retângulo sempre", "Um quadrado sempre", "Um paralelogramo"],
+        "answer": "Um paralelogramo",
+        "misconceptions": {
+          "Um retângulo sempre": "Só é retângulo quando as diagonais são perpendiculares. O segmento que liga os pontos médios de dois lados consecutivos é paralelo à diagonal que fecha o triângulo com eles; os lados opostos da figura ficam paralelos à mesma diagonal.",
+          "Um quadrado sempre": "Só é quadrado em casos especiais. O segmento que liga os pontos médios de dois lados consecutivos é paralelo à diagonal que fecha o triângulo com eles; os lados opostos da figura ficam paralelos à mesma diagonal."
+        }
+      },
+      {
+        "id": "coordenadas-em-5-4",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:resolver",
+        "prompt": "As medianas de um triângulo se encontram no baricentro. Para o triângulo (0, 0), (6, 0), (0, 9), qual é a abscissa do baricentro?",
+        "explanation": "Média das abscissas: (0 + 6 + 0)/3 = 2.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Colocar eixos numa figura transforma geometria em conta.",
+          "Confira cada etapa. Média das abscissas: (0 + 6 + 0)/3 = 2."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 2,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 3,
+            "feedback": "3 é a média de 0 e 6, mas o baricentro usa os três vértices."
+          }
+        ]
+      },
+      {
+        "id": "coordenadas-em-5-5",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:resolver",
+        "prompt": "Para achar o ponto da reta y = x mais próximo de (4, 0), o método por coordenadas é:",
+        "explanation": "O pé da perpendicular é o ponto mais próximo. A perpendicular a y = x por (4, 0) é y = −x + 4, que cruza y = x em (2, 2).",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Colocar eixos numa figura transforma geometria em conta.",
+          "Confira cada etapa. O pé da perpendicular é o ponto mais próximo. A perpendicular a y = x por (4, 0) é y = −x + 4, que cruza y = x em (2, 2)."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Cruzar a perpendicular por (4, 0) com y = x: (2, 2)",
+          "Subir na vertical de (4, 0) até y = x: (4, 4)",
+          "Tomar o ponto em que a reta começa: (0, 0)"
+        ],
+        "answer": "Cruzar a perpendicular por (4, 0) com y = x: (2, 2)",
+        "misconceptions": {
+          "Subir na vertical de (4, 0) até y = x: (4, 4)": "A vertical não é perpendicular a y = x; (4, 4) está a distância 4, e (2, 2) está a √8 ≈ 2,83. O pé da perpendicular é o ponto mais próximo. A perpendicular a y = x por (4, 0) é y = −x + 4, que cruza y = x em (2, 2).",
+          "Tomar o ponto em que a reta começa: (0, 0)": "A reta não começa em (0, 0): ela segue nos dois sentidos. A origem está a distância 4, mais longe que (2, 2), a √8 ≈ 2,83. O pé da perpendicular é o ponto mais próximo. A perpendicular a y = x por (4, 0) é y = −x + 4, que cruza y = x em (2, 2)."
+        }
+      },
+      {
+        "id": "coordenadas-em-5-6",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:resolver",
+        "prompt": "Um losango tem diagonais sobre os eixos, com vértices (±5, 0) e (0, ±3). Qual é a sua área?",
+        "explanation": "Diagonais 10 e 6: 10 × 6 ÷ 2 = 30.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Colocar eixos numa figura transforma geometria em conta.",
+          "Confira cada etapa. Diagonais 10 e 6: 10 × 6 ÷ 2 = 30."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 30,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 60,
+            "feedback": "60 é o produto das diagonais; a área é a metade."
+          }
+        ]
+      },
+      {
+        "id": "coordenadas-em-5-7",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:resolver",
+        "prompt": "O lugar geométrico dos pontos equidistantes de A(0, 0) e B(6, 0) é:",
+        "explanation": "A mediatriz de AB, vertical pelo ponto médio.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Colocar eixos numa figura transforma geometria em conta.",
+          "Confira cada etapa. A mediatriz de AB, vertical pelo ponto médio."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": ["A reta x = 3", "A circunferência de diâmetro AB", "A reta y = 3"],
+        "answer": "A reta x = 3",
+        "misconceptions": {
+          "A circunferência de diâmetro AB": "A circunferência de diâmetro AB é o lugar dos pontos que veem AB sob ângulo reto. A mediatriz de AB, vertical pelo ponto médio.",
+          "A reta y = 3": "y = 3 não é equidistante de A e B em geral. A mediatriz de AB, vertical pelo ponto médio."
+        }
+      },
+      {
+        "id": "coordenadas-em-5-8",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:resolver",
+        "prompt": "Ao provar uma propriedade geral com coordenadas, por que usar letras (a, b) em vez de números?",
+        "explanation": "Números verificam um caso; letras cobrem todas as figuras da família. O caso geral exige parâmetros.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Colocar eixos numa figura transforma geometria em conta.",
+          "Confira cada etapa. Números verificam um caso; letras cobrem todas as figuras da família. O caso geral exige parâmetros."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "choice",
+        "options": [
+          "Porque as contas com letras ficam mais curtas",
+          "Não faz diferença, se o exemplo for bem escolhido",
+          "Porque números provam só um caso, e letras, todos"
+        ],
+        "answer": "Porque números provam só um caso, e letras, todos",
+        "misconceptions": {
+          "Porque as contas com letras ficam mais curtas": "Com letras as contas costumam ficar mais longas, não mais curtas; o ganho é que o resultado vale para todas as figuras da família. Números verificam um caso; letras cobrem todas as figuras da família. O caso geral exige parâmetros.",
+          "Não faz diferença, se o exemplo for bem escolhido": "Um exemplo, por melhor que seja, verifica um caso só; é isso que separa exemplo de prova. Números verificam um caso; letras cobrem todas as figuras da família. O caso geral exige parâmetros."
+        }
+      },
+      {
+        "id": "coordenadas-em-5-9",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:comparacao-de-metodos",
+        "prompt": "Na missão “Coordenadas para resolver”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.",
+        "explanation": "Comparar dois caminhos com os mesmos dados mostra se a conclusão é firme.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A escolha vem só depois de comparar.",
+          "A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha."
+        ],
+        "purpose": "guided-practice",
+        "domain": "canguru",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "verify",
+            "label": "Escolher uma conclusão e justificar a escolha"
+          },
+          {
+            "id": "understand",
+            "label": "Descrever duas estratégias possíveis"
+          },
+          {
+            "id": "represent",
+            "label": "Executar as duas com os mesmos dados"
+          },
+          {
+            "id": "solve",
+            "label": "Comparar etapas e resultados"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "coordenadas-em-5-10",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:argumentacao-3",
+        "prompt": "Explique como provar com coordenadas que as diagonais de um paralelogramo se cortam ao meio.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: as relações entre coordenadas: distância, inclinação e ponto médio.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Coloque o paralelogramo com vértices (0, 0), (a, 0), (b, c) e (a + b, c). O ponto médio da diagonal de (0, 0) a (a + b, c) é ((a + b)/2, c/2). O ponto médio da outra, de (a, 0) a (b, c), é ((a + b)/2, c/2). São o mesmo ponto, então as diagonais se cortam ao meio, para qualquer paralelogramo."
+      }
+    ]
+  },
+  {
+    "id": "coordenadas-em-recuperacao-1",
+    "version": 1,
+    "title": "Geometria analítica: novo encontro 1",
+    "skillId": "coordenadas-em",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "coordenadas-em-recuperacao-1-1",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:distancia",
+        "prompt": "Qual é a distância entre A(−4, 2) e B(8, 7)?",
+        "explanation": "As diferenças são 12 e 5: √(144 + 25) = 13.",
+        "hints": [
+          "A distância combina as variações horizontal e vertical.",
+          "Use a raiz da soma dos quadrados das diferenças.",
+          "As diferenças são 12 e 5: √(144 + 25) = 13."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 13,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "coordenadas-em-recuperacao-1-2",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:intersecao",
+        "prompt": "As retas y = 4x − 9 e y = x + 6 se encontram em qual coordenada x?",
+        "explanation": "4x − 9 = x + 6; 3x = 15.",
+        "hints": [
+          "No encontro de duas retas, o ponto satisfaz as duas equações.",
+          "Iguale as expressões para y e resolva x.",
+          "4x − 9 = x + 6; 3x = 15."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 5,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "coordenadas-em-recuperacao-1-3",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:area-circ",
+        "prompt": "Qual é o raio da circunferência (x − 5)² + (y + 2)² = 81?",
+        "explanation": "r² = 81, portanto r = 9.",
+        "hints": [
+          "A equação reduzida revela centro e raio da circunferência.",
+          "Compare (x − a)² + (y − b)² = r².",
+          "r² = 81, portanto r = 9."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 9,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  },
+  {
+    "id": "coordenadas-em-recuperacao-2",
+    "version": 1,
+    "title": "Geometria analítica: novo encontro 2",
+    "skillId": "coordenadas-em",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "coordenadas-em-recuperacao-2-1",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:distancia",
+        "prompt": "Um ponto (x, 0), com x > 0, está a distância 10 de (0, 6). Qual é x?",
+        "explanation": "x² + 6² = 100; x² = 64, x = 8.",
+        "hints": [
+          "A distância combina as variações horizontal e vertical.",
+          "Use a raiz da soma dos quadrados das diferenças.",
+          "x² + 6² = 100; x² = 64, x = 8."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 8,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "coordenadas-em-recuperacao-2-2",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:intersecao",
+        "prompt": "No encontro de x + y = 11 e 2x − y = 7, qual é a coordenada y?",
+        "explanation": "Somando: 3x = 18, x = 6; y = 5.",
+        "hints": [
+          "No encontro de duas retas, o ponto satisfaz as duas equações.",
+          "Some as equações para eliminar y; depois substitua x e descubra y.",
+          "Somando: 3x = 18, x = 6; y = 5."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 5,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "coordenadas-em-recuperacao-2-3",
+        "skillId": "coordenadas-em",
+        "familyId": "coordenadas-em:learn:area-circ",
+        "prompt": "Qual é a coordenada y do centro da circunferência (x + 3)² + (y − 7)² = 16?",
+        "explanation": "O centro é (−3, 7); o sinal dentro do parêntese é o oposto.",
+        "hints": [
+          "A equação reduzida revela centro e raio da circunferência.",
+          "Compare (x − a)² + (y − b)² = r².",
+          "O centro é (−3, 7); o sinal dentro do parêntese é o oposto."
+        ],
+        "purpose": "independent-practice",
+        "domain": "canguru",
+        "type": "numeric",
+        "grading": {
+          "value": 7,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  }
+]

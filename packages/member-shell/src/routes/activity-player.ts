@@ -33,6 +33,7 @@ import {
   LearnerActivitySuggestionListSchema,
   OpenGuardianActivityDemoCommandSchema,
 } from '@sistemazero/core/activity-guidance'
+import { ACTIVITY_INTERACTION_REQUEST_MAX_BYTES } from '@sistemazero/core/activity-interactions'
 import { LearnerActivityContentSchema } from '@sistemazero/core/activity-library'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { createLogger } from '@sistemazero/core/logging'
@@ -600,7 +601,11 @@ export function createActivityPlayerRoutes(deps: {
           return failure('NOT_FOUND', 'Ação não encontrada.', 404)
         const body = await bodyOf(
           request,
-          action === 'verifications' ? ATTEMPT_PROJECT_MAX_BYTES + 16 * 1024 : 16 * 1024,
+          action === 'verifications'
+            ? ATTEMPT_PROJECT_MAX_BYTES + 16 * 1024
+            : action === 'interactions'
+              ? ACTIVITY_INTERACTION_REQUEST_MAX_BYTES
+              : 16 * 1024,
         )
         if (body instanceof Response) return body
         if (action === 'interactions') {

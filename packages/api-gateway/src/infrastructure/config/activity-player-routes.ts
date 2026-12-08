@@ -1,3 +1,4 @@
+import { ACTIVITY_INTERACTION_REQUEST_MAX_BYTES } from '@sistemazero/core/activity-interactions'
 import type { GatewayConfigInput } from './gateway-config.schema'
 
 type Route = NonNullable<GatewayConfigInput['routes']>[number]
@@ -40,6 +41,13 @@ export function activityPlayerGatewayRoutes(transforms: Route['transforms']): Ro
     maxBodyBytes,
   })
   return [
+    read('members-activity-learning', '/members/activity-learning', 60),
+    read('members-activity-assessments', '/members/activity-assessments', 60),
+    read(
+      'members-parents-child-activity-learning',
+      '/members/parents/children/:profileId/activity-learning',
+      60,
+    ),
     read('members-activity-libraries', '/members/activity-libraries'),
     read('members-activity-library-access', '/members/activity-libraries/:libraryId/access'),
     read(
@@ -50,6 +58,12 @@ export function activityPlayerGatewayRoutes(transforms: Route['transforms']): Ro
     read('members-activity-attempts-list', '/members/activity-attempts'),
     write('members-activity-attempts-start', '/members/activity-attempts', 20, COMMAND_BYTES),
     read('members-activity-attempt', '/members/activity-attempts/:attemptId', 240),
+    write(
+      'members-activity-attempt-interactions',
+      '/members/activity-attempts/:attemptId/interactions',
+      60,
+      ACTIVITY_INTERACTION_REQUEST_MAX_BYTES,
+    ),
     write(
       'members-activity-attempt-action',
       '/members/activity-attempts/:attemptId/:action',

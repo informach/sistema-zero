@@ -15,6 +15,14 @@ import { Textarea } from '@sistemazero/ui/textarea'
 import { ArrowDown, ArrowUp, Plus, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 import { checkboxClass } from './activity-fields'
+import { ActivityFigureEditor } from './activity-figure-editor'
+import { ActivityLabEditor, createDefaultActivityLabInteraction } from './activity-lab-editor'
+import {
+  ActivityPiecesEditor,
+  createDefaultActivityPiecesInteraction,
+} from './activity-pieces-editor'
+import { ChoiceFields, JustificationFields, NumericFields } from './activity-question-fields'
+import { ACTIVITY_QUESTION_TEMPLATES } from './activity-question-templates'
 
 type DefinitionOf<K extends ActivityInteractionDefinition['kind']> = Extract<
   ActivityInteractionDefinition,
@@ -31,6 +39,11 @@ const kindLabels = {
   ordering: 'Organizar passos',
   grid_path: 'Construir caminhos',
   pattern: 'Investigar padrões',
+  choice: 'Escolher uma resposta',
+  numeric: 'Responder com um número',
+  justification: 'Explicar o raciocínio',
+  lab: 'Investigar em um laboratório',
+  pieces: 'Montar figuras e sólidos',
 }
 const bandLabels = { explorador: 'Explorador', construtor: 'Construtor', inventor: 'Inventor' }
 const commandLabels = { N: '↑ Cima', E: '→ Direita', S: '↓ Baixo', W: '← Esquerda' }
@@ -128,12 +141,38 @@ export function ActivityInteractionEditor({ id, value, disabled, onChange }: Edi
     >
       <legend className="px-2 text-sm font-semibold">Desafio interativo</legend>
       <div className="grid gap-4 sm:grid-cols-2">
-        <div className="space-y-1">
-          <p className="text-sm font-medium">{kindLabels[value.kind]}</p>
-          <p className="text-sm text-muted-foreground">
-            A criança pode experimentar, salvar e tentar de novo.
-          </p>
-        </div>
+        <Field
+          label="Tipo de desafio"
+          htmlFor={`${id}-kind`}
+          hint="Trocar o tipo preenche esta etapa com um novo ponto de partida."
+        >
+          <Select
+            id={`${id}-kind`}
+            value={value.kind}
+            onChange={(event) => {
+              const kind = event.target.value
+              const template =
+                kind === 'pieces'
+                  ? createDefaultActivityPiecesInteraction()
+                  : kind === 'lab'
+                    ? createDefaultActivityLabInteraction()
+                    : kind === 'choice' || kind === 'numeric' || kind === 'justification'
+                      ? ACTIVITY_QUESTION_TEMPLATES[kind]
+                      : MISSAO_SABER_PILOT_ACTIVITIES.find((item) => item.interaction.kind === kind)
+                          ?.interaction
+              if (!template) return
+              const next = structuredClone(template)
+              setHintsText({ source: next.hints.join('\n'), text: next.hints.join('\n') })
+              onChange(next)
+            }}
+          >
+            {Object.entries(kindLabels).map(([kind, label]) => (
+              <option key={kind} value={kind}>
+                {label}
+              </option>
+            ))}
+          </Select>
+        </Field>
         <Field
           label="Usar um modelo"
           htmlFor={`${id}-template`}
@@ -174,7 +213,20 @@ export function ActivityInteractionEditor({ id, value, disabled, onChange }: Edi
           rows={3}
           maxLength={1600}
           value={value.prompt}
-          onChange={(event) => onChange({ ...value, prompt: event.target.value })}
+          onChange={(event) =>
+            onChange(
+              value.kind === 'lab'
+                ? {
+                    ...value,
+                    prompt: event.target.value,
+                    config: {
+                      ...value.config,
+                      activity: { ...value.config.activity, prompt: event.target.value },
+                    },
+                  }
+                : { ...value, prompt: event.target.value },
+            )
+          }
         />
       </Field>
       <Field
@@ -207,6 +259,32 @@ export function ActivityInteractionEditor({ id, value, disabled, onChange }: Edi
       {value.kind === 'pattern' ? (
         <PatternFields id={id} value={value} disabled={disabled} onChange={onChange} />
       ) : null}
+      {value.kind === 'choice' ? (
+        <ChoiceFields id={id} value={value} disabled={disabled} onChange={onChange} />
+      ) : null}
+      {value.kind === 'numeric' ? (
+        <NumericFields id={id} value={value} disabled={disabled} onChange={onChange} />
+      ) : null}
+      {value.kind === 'justification' ? (
+        <JustificationFields id={id} value={value} disabled={disabled} onChange={onChange} />
+      ) : null}
+      {value.kind === 'lab' ? (
+        <ActivityLabEditor id={id} value={value} disabled={disabled} onChange={onChange} />
+      ) : null}
+      {value.kind === 'pieces' ? (
+        <ActivityPiecesEditor id={id} value={value} disabled={disabled} onChange={onChange} />
+      ) : null}
+      <ActivityFigureEditor
+        id={`${id}-figure`}
+        value={value.figure}
+        disabled={disabled}
+        onChange={(figure) => {
+          const next = { ...value }
+          if (figure) next.figure = figure
+          else delete next.figure
+          onChange(next)
+        }}
+      />
       <Field
         label="Devolutiva depois de resolver"
         htmlFor={`${id}-explanation`}
@@ -215,7 +293,15 @@ export function ActivityInteractionEditor({ id, value, disabled, onChange }: Edi
         <Textarea
           id={`${id}-explanation`}
           rows={2}
-          maxLength={800}
+          maxLength={
+            value.kind === 'choice' ||
+            value.kind === 'numeric' ||
+            value.kind === 'justification' ||
+            value.kind === 'lab' ||
+            value.kind === 'pieces'
+              ? 4000
+              : 800
+          }
           value={value.solution.explanation}
           onChange={(event) => {
             const next = structuredClone(value)

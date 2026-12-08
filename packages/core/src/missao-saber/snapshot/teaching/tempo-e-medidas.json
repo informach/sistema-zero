@@ -1,0 +1,1381 @@
+[
+  {
+    "id": "tempo-e-medidas-1",
+    "version": 1,
+    "title": "Horas e minutos",
+    "skillId": "tempo-e-medidas",
+    "objective": "Ler horas, calcular quanto tempo passou e a que horas algo termina.",
+    "introduction": "Uma hora tem 60 minutos e meia hora tem 30. Para saber quanto tempo passou, conte de um horário até o outro, passando pelas horas cheias.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": [],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "tempo-e-medidas-1-1",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:duracao",
+        "prompt": "A aula começa às 8 horas e termina às 9 horas e 30 minutos. Quantos minutos dura a aula?",
+        "explanation": "Das 8 às 9 são 60 minutos; mais 30: 90 minutos.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Uma hora tem 60 minutos e meia hora tem 30.",
+          "Veja como se resolve. Das 8 às 9 são 60 minutos; mais 30: 90 minutos."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 90,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 130,
+            "feedback": "Juntou 1 hora e 30 minutos como 130; uma hora tem 60 minutos."
+          }
+        ]
+      },
+      {
+        "id": "tempo-e-medidas-1-2",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:duracao",
+        "prompt": "O filme começa às 15 horas e dura 1 hora e 45 minutos. A que horas termina?",
+        "explanation": "15 h + 1 h = 16 h; mais 45 minutos: 16 h 45.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Uma hora tem 60 minutos e meia hora tem 30.",
+          "Veja como se resolve. 15 h + 1 h = 16 h; mais 45 minutos: 16 h 45."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["16 horas e 45 minutos", "16 horas e 15 minutos", "17 horas e 45 minutos"],
+        "answer": "16 horas e 45 minutos",
+        "misconceptions": {
+          "16 horas e 15 minutos": "Somou 15 minutos em vez de 45. 15 h + 1 h = 16 h; mais 45 minutos: 16 h 45.",
+          "17 horas e 45 minutos": "Somou 2 horas e 45 minutos; a duração é 1 hora e 45. 15 h + 1 h = 16 h; mais 45 minutos: 16 h 45."
+        }
+      },
+      {
+        "id": "tempo-e-medidas-1-3",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:duracao",
+        "prompt": "Lia saiu de casa às 7 horas e 40 minutos e chegou à escola às 8 horas e 10 minutos. Quantos minutos durou o caminho?",
+        "explanation": "De 7 h 40 até 8 h são 20 minutos; até 8 h 10, mais 10: 30 minutos.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Uma hora tem 60 minutos e meia hora tem 30.",
+          "Veja como se resolve. De 7 h 40 até 8 h são 20 minutos; até 8 h 10, mais 10: 30 minutos."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 30,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 70,
+            "feedback": "70 subtraiu 40 de 110 como se a hora tivesse 100 minutos; passe pelas 8 horas."
+          }
+        ]
+      },
+      {
+        "id": "tempo-e-medidas-1-4",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:duracao",
+        "prompt": "Meia hora depois das 11 horas e 45 minutos são:",
+        "explanation": "11 h 45 + 15 min = 12 h; mais 15 min: 12 h 15.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Uma hora tem 60 minutos e meia hora tem 30.",
+          "Veja como se resolve. 11 h 45 + 15 min = 12 h; mais 15 min: 12 h 15."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["12 horas e 15 minutos", "12 horas e 45 minutos", "12 horas e 5 minutos"],
+        "answer": "12 horas e 15 minutos",
+        "misconceptions": {
+          "12 horas e 5 minutos": "12 h 05 seria somar 20 minutos; meia hora são 30. 11 h 45 + 15 min = 12 h; mais 15 min: 12 h 15.",
+          "12 horas e 45 minutos": "Somou uma hora inteira em vez de meia. 11 h 45 + 15 min = 12 h; mais 15 min: 12 h 15."
+        }
+      },
+      {
+        "id": "tempo-e-medidas-1-5",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:duracao",
+        "prompt": "Um bolo entra no forno às 16 horas e 20 minutos e precisa de 50 minutos. A que horas ele sai? Responda só os minutos do horário de saída.",
+        "explanation": "16 h 20 + 40 min = 17 h; mais 10 min: 17 h 10. Os minutos são 10.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Uma hora tem 60 minutos e meia hora tem 30.",
+          "Veja como se resolve. 16 h 20 + 40 min = 17 h; mais 10 min: 17 h 10. Os minutos são 10."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 10,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 70,
+            "feedback": "70 minutos passam de uma hora; o bolo sai às 17 h 10."
+          }
+        ]
+      },
+      {
+        "id": "tempo-e-medidas-1-6",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:duracao",
+        "prompt": "Um relógio de ponteiros marca 3 horas. Quando o ponteiro grande der meia volta, que horas serão?",
+        "explanation": "Meia volta do ponteiro grande são 30 minutos.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Uma hora tem 60 minutos e meia hora tem 30.",
+          "Veja como se resolve. Meia volta do ponteiro grande são 30 minutos."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["6 horas", "3 horas e 30 minutos", "3 horas e 6 minutos"],
+        "answer": "3 horas e 30 minutos",
+        "misconceptions": {
+          "3 horas e 6 minutos": "Meia volta do ponteiro grande são 30 minutos, não 6. Meia volta do ponteiro grande são 30 minutos.",
+          "6 horas": "Só o ponteiro pequeno indo do 3 ao 6 daria 6 horas, e isso leva 3 horas. Meia volta do ponteiro grande são 30 minutos."
+        }
+      },
+      {
+        "id": "tempo-e-medidas-1-7",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:duracao",
+        "prompt": "Uma partida tem dois tempos de 45 minutos e um intervalo de 15 minutos. Quantos minutos dura tudo?",
+        "explanation": "45 + 45 + 15 = 105 minutos, ou 1 hora e 45 minutos.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Uma hora tem 60 minutos e meia hora tem 30.",
+          "Veja como se resolve. 45 + 45 + 15 = 105 minutos, ou 1 hora e 45 minutos."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 105,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 90,
+            "feedback": "90 esquece o intervalo."
+          }
+        ]
+      },
+      {
+        "id": "tempo-e-medidas-1-8",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:duracao",
+        "prompt": "São 10 horas e 50 minutos. Daqui a 25 minutos serão:",
+        "explanation": "10 h 50 + 10 min = 11 h; mais 15 min: 11 h 15.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Uma hora tem 60 minutos e meia hora tem 30.",
+          "Veja como se resolve. 10 h 50 + 10 min = 11 h; mais 15 min: 11 h 15."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["11 horas e 5 minutos", "11 horas e 25 minutos", "11 horas e 15 minutos"],
+        "answer": "11 horas e 15 minutos",
+        "misconceptions": {
+          "11 horas e 5 minutos": "11 h 05 seria somar 15 minutos, não 25. 10 h 50 + 10 min = 11 h; mais 15 min: 11 h 15.",
+          "11 horas e 25 minutos": "Somou 25 depois das 11 horas, mas 10 dos 25 minutos foram usados para chegar às 11. 10 h 50 + 10 min = 11 h; mais 15 min: 11 h 15."
+        }
+      }
+    ]
+  },
+  {
+    "id": "tempo-e-medidas-2",
+    "version": 1,
+    "title": "Dias, semanas e meses",
+    "skillId": "tempo-e-medidas",
+    "objective": "Contar dias entre datas, usar semanas de 7 dias e ler um calendário.",
+    "introduction": "Uma semana tem 7 dias. No calendário, os dias de uma mesma coluna são o mesmo dia da semana, sempre 7 a mais. Contar dias entre duas datas pede atenção para incluir ou não as pontas.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["tempo-e-medidas-1"],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "tempo-e-medidas-2-1",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:calendario",
+        "prompt": "Hoje é dia 5. A festa é no dia 19 do mesmo mês. Quantos dias faltam?",
+        "explanation": "19 − 5 = 14 dias: duas semanas.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Uma semana tem 7 dias.",
+          "Veja como se resolve. 19 − 5 = 14 dias: duas semanas."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 14,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 15,
+            "feedback": "15 contaria o dia de hoje também; faltam 14 dias."
+          }
+        ]
+      },
+      {
+        "id": "tempo-e-medidas-2-2",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:calendario",
+        "prompt": "O dia 3 de um mês caiu numa quarta-feira. Em que dia da semana cai o dia 17?",
+        "explanation": "17 − 3 = 14, duas semanas exatas: mesmo dia da semana.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Uma semana tem 7 dias.",
+          "Veja como se resolve. 17 − 3 = 14, duas semanas exatas: mesmo dia da semana."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Quinta-feira", "Quarta-feira", "Terça-feira"],
+        "answer": "Quarta-feira",
+        "misconceptions": {
+          "Quinta-feira": "Quinta seria o dia 18. 17 − 3 = 14, duas semanas exatas: mesmo dia da semana.",
+          "Terça-feira": "Terça seria o dia 16. 17 − 3 = 14, duas semanas exatas: mesmo dia da semana."
+        }
+      },
+      {
+        "id": "tempo-e-medidas-2-3",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:calendario",
+        "prompt": "Um curso tem aulas às segundas e quartas durante 6 semanas. Quantas aulas são ao todo?",
+        "explanation": "2 aulas por semana × 6 semanas = 12.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Uma semana tem 7 dias.",
+          "Veja como se resolve. 2 aulas por semana × 6 semanas = 12."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 12,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 8,
+            "feedback": "Somou 2 com 6; são 2 aulas em cada uma das 6 semanas."
+          }
+        ]
+      },
+      {
+        "id": "tempo-e-medidas-2-4",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:calendario",
+        "prompt": "Se hoje é sexta-feira, que dia da semana foi há 9 dias?",
+        "explanation": "Há 7 dias foi sexta; há 9 dias foram 2 dias antes: quarta.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Uma semana tem 7 dias.",
+          "Veja como se resolve. Há 7 dias foi sexta; há 9 dias foram 2 dias antes: quarta."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Quarta-feira", "Sábado", "Quinta-feira"],
+        "answer": "Quarta-feira",
+        "misconceptions": {
+          "Quinta-feira": "Quinta foi há 8 dias. Há 7 dias foi sexta; há 9 dias foram 2 dias antes: quarta.",
+          "Sábado": "Sábado foi há 6 dias. Há 7 dias foi sexta; há 9 dias foram 2 dias antes: quarta."
+        }
+      },
+      {
+        "id": "tempo-e-medidas-2-5",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:calendario",
+        "prompt": "Um mês tem 31 dias e começa numa terça-feira. Em que dia do mês cai a última terça-feira?",
+        "explanation": "Terças nos dias 1, 8, 15, 22 e 29; a próxima seria 36.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Uma semana tem 7 dias.",
+          "Veja como se resolve. Terças nos dias 1, 8, 15, 22 e 29; a próxima seria 36."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 29,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 31,
+            "feedback": "O dia 31 é uma quinta-feira; a última terça é o dia 29."
+          }
+        ]
+      },
+      {
+        "id": "tempo-e-medidas-2-6",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:calendario",
+        "prompt": "Ana ficou doente de 12 a 15 de março, incluindo os dois dias. Quantos dias ela ficou doente?",
+        "explanation": "12, 13, 14 e 15: 4 dias.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Uma semana tem 7 dias.",
+          "Veja como se resolve. 12, 13, 14 e 15: 4 dias."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["5", "3", "4"],
+        "answer": "4",
+        "misconceptions": {
+          "3": "15 − 12 = 3 não conta o primeiro dia. 12, 13, 14 e 15: 4 dias.",
+          "5": "5 contaria um dia a mais. 12, 13, 14 e 15: 4 dias."
+        }
+      },
+      {
+        "id": "tempo-e-medidas-2-7",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:calendario",
+        "prompt": "Faltam 3 semanas e 4 dias para as férias. Quantos dias faltam?",
+        "explanation": "3 × 7 = 21; 21 + 4 = 25.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Uma semana tem 7 dias.",
+          "Veja como se resolve. 3 × 7 = 21; 21 + 4 = 25."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 25,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 7,
+            "feedback": "Somou 3 com 4; cada semana tem 7 dias."
+          }
+        ]
+      },
+      {
+        "id": "tempo-e-medidas-2-8",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:calendario",
+        "prompt": "Um mês tem 30 dias. Quantas semanas completas ele tem, e quantos dias sobram?",
+        "explanation": "4 × 7 = 28; 30 − 28 = 2.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Uma semana tem 7 dias.",
+          "Veja como se resolve. 4 × 7 = 28; 30 − 28 = 2."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["4 semanas e sobram 2 dias", "4 semanas e sobram 4 dias", "5 semanas exatas"],
+        "answer": "4 semanas e sobram 2 dias",
+        "misconceptions": {
+          "4 semanas e sobram 4 dias": "30 − 28 = 2, não 4. 4 × 7 = 28; 30 − 28 = 2.",
+          "5 semanas exatas": "5 semanas seriam 35 dias. 4 × 7 = 28; 30 − 28 = 2."
+        }
+      }
+    ]
+  },
+  {
+    "id": "tempo-e-medidas-3",
+    "version": 1,
+    "title": "Comprimentos",
+    "skillId": "tempo-e-medidas",
+    "objective": "Medir e comparar comprimentos com centímetros e metros e somar pedaços.",
+    "introduction": "Um metro tem 100 centímetros. Para comparar comprimentos, as medidas precisam estar na mesma unidade. Pedaços em fila se somam; o que se dobra se divide.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["tempo-e-medidas-2"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "tempo-e-medidas-3-1",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:comprimento",
+        "prompt": "Uma fita tem 2 metros. Cortam-se 60 centímetros. Quantos centímetros sobram?",
+        "explanation": "2 metros = 200 centímetros; 200 − 60 = 140.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um metro tem 100 centímetros.",
+          "Veja como se resolve. 2 metros = 200 centímetros; 200 − 60 = 140."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 140,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 58,
+            "feedback": "Subtraiu como se 2 metros fossem 2 centímetros; 2 metros são 200 centímetros."
+          }
+        ]
+      },
+      {
+        "id": "tempo-e-medidas-3-2",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:comprimento",
+        "prompt": "Qual é o mais comprido: um lápis de 15 centímetros, um barbante de meio metro ou um clipe de 3 centímetros?",
+        "explanation": "Meio metro = 50 centímetros, mais que 15 e que 3.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um metro tem 100 centímetros.",
+          "Veja como se resolve. Meio metro = 50 centímetros, mais que 15 e que 3."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "O clipe",
+          "O barbante: meio metro são 50 centímetros",
+          "O lápis, porque 15 é o maior número"
+        ],
+        "answer": "O barbante: meio metro são 50 centímetros",
+        "misconceptions": {
+          "O lápis, porque 15 é o maior número": "Compare na mesma unidade: meio metro são 50 centímetros, mais que 15. Meio metro = 50 centímetros, mais que 15 e que 3.",
+          "O clipe": "3 centímetros é o menor dos três. Meio metro = 50 centímetros, mais que 15 e que 3."
+        }
+      },
+      {
+        "id": "tempo-e-medidas-3-3",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:comprimento",
+        "prompt": "Três tábuas de 40 centímetros são colocadas em fila, uma encostada na outra. Qual é o comprimento total, em centímetros?",
+        "explanation": "3 × 40 = 120.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um metro tem 100 centímetros.",
+          "Veja como se resolve. 3 × 40 = 120."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 120,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 43,
+            "feedback": "Somou 3 com 40; são três tábuas de 40."
+          }
+        ]
+      },
+      {
+        "id": "tempo-e-medidas-3-4",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:comprimento",
+        "prompt": "Uma corda de 6 metros é cortada em pedaços de 1 metro e meio. Quantos pedaços saem?",
+        "explanation": "1 metro e meio + 1 metro e meio = 3 metros; 3 + 3 = 6 metros. São 4 pedaços.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um metro tem 100 centímetros.",
+          "Veja como se resolve. 1 metro e meio + 1 metro e meio = 3 metros; 3 + 3 = 6 metros. São 4 pedaços."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["4", "3", "6"],
+        "answer": "4",
+        "misconceptions": {
+          "3": "3 pedaços de 1 metro e meio dão 4 metros e meio. 1 metro e meio + 1 metro e meio = 3 metros; 3 + 3 = 6 metros. São 4 pedaços.",
+          "6": "6 seria com pedaços de 1 metro. 1 metro e meio + 1 metro e meio = 3 metros; 3 + 3 = 6 metros. São 4 pedaços."
+        }
+      },
+      {
+        "id": "tempo-e-medidas-3-5",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:comprimento",
+        "prompt": "Uma formiga anda 25 centímetros, para, e anda mais 35 centímetros na mesma direção. Quantos centímetros faltam para completar 1 metro?",
+        "explanation": "25 + 35 = 60; 100 − 60 = 40.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um metro tem 100 centímetros.",
+          "Veja como se resolve. 25 + 35 = 60; 100 − 60 = 40."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 40,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 60,
+            "feedback": "60 é o que já andou; faltam 40 para 100."
+          }
+        ]
+      },
+      {
+        "id": "tempo-e-medidas-3-6",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:comprimento",
+        "prompt": "Um lápis mede 12 centímetros e uma borracha 4 centímetros. Quantas borrachas em fila têm o comprimento do lápis?",
+        "explanation": "4 + 4 + 4 = 12.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um metro tem 100 centímetros.",
+          "Veja como se resolve. 4 + 4 + 4 = 12."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["3", "4", "8"],
+        "answer": "3",
+        "misconceptions": {
+          "4": "4 borrachas dariam 16 centímetros. 4 + 4 + 4 = 12.",
+          "8": "8 é a diferença entre 12 e 4, não a quantidade. 4 + 4 + 4 = 12."
+        }
+      },
+      {
+        "id": "tempo-e-medidas-3-7",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:comprimento",
+        "prompt": "Um caminho tem 1 quilômetro. Um menino já andou 400 metros. Quantos metros faltam?",
+        "explanation": "1 quilômetro = 1.000 metros; 1.000 − 400 = 600.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um metro tem 100 centímetros.",
+          "Veja como se resolve. 1 quilômetro = 1.000 metros; 1.000 − 400 = 600."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 600,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 399,
+            "feedback": "Um quilômetro são 1.000 metros, não 1 metro."
+          }
+        ]
+      },
+      {
+        "id": "tempo-e-medidas-3-8",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:comprimento",
+        "prompt": "Para medir o comprimento de uma sala, a melhor unidade é:",
+        "explanation": "A sala tem alguns metros; centímetros dariam números enormes e quilômetros, números minúsculos.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um metro tem 100 centímetros.",
+          "Veja como se resolve. A sala tem alguns metros; centímetros dariam números enormes e quilômetros, números minúsculos."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Centímetro", "Metro", "Quilômetro"],
+        "answer": "Metro",
+        "misconceptions": {
+          "Centímetro": "Centímetro serve para coisas pequenas, como um lápis. A sala tem alguns metros; centímetros dariam números enormes e quilômetros, números minúsculos.",
+          "Quilômetro": "Quilômetro serve para distâncias entre lugares. A sala tem alguns metros; centímetros dariam números enormes e quilômetros, números minúsculos."
+        }
+      },
+      {
+        "id": "tempo-e-medidas-3-9",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:metodo-organizado",
+        "prompt": "Coloque em ordem os passos para calcular a que horas algo termina.",
+        "explanation": "Passar pela hora cheia evita errar com minutos acima de 60; a conferência pega o erro de 11 h 75.",
+        "hints": [
+          "O que você faz primeiro?",
+          "O primeiro passo é anotar o horário de início.",
+          "A ordem completa é: anotar o horário de início, depois somar os minutos até completar a hora seguinte, depois somar o tempo que ainda falta depois da hora cheia, depois conferir se os minutos ficaram abaixo de 60."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "represent",
+            "label": "Somar os minutos até completar a hora seguinte"
+          },
+          {
+            "id": "solve",
+            "label": "Somar o tempo que ainda falta depois da hora cheia"
+          },
+          {
+            "id": "verify",
+            "label": "Conferir se os minutos ficaram abaixo de 60"
+          },
+          {
+            "id": "understand",
+            "label": "Anotar o horário de início"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "tempo-e-medidas-3-10",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:argumentacao-1",
+        "prompt": "Explique como descobrir quanto tempo passou das 7 h 40 até as 8 h 10, sem usar '110 − 40'.",
+        "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta.",
+        "hints": [
+          "Comece dizendo qual ideia você usou.",
+          "Mostre um exemplo ou uma conta que ajude a entender.",
+          "Termine respondendo à pergunta."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua explicação. Se quiser, fale e um adulto escreve para você.",
+          "minLength": 12,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa bem a ideia da missão: a unidade e a passagem pela hora cheia.",
+          "Mostra um exemplo ou uma conta.",
+          "Termina respondendo à pergunta."
+        ],
+        "sampleResponse": "Das 7 h 40 até as 8 h em ponto faltam 20 minutos, porque 40 + 20 = 60. Das 8 h até as 8 h 10 são mais 10 minutos. Então 20 + 10 = 30 minutos. Fazer 110 − 40 trata a hora como se tivesse 100 minutos, e ela tem 60."
+      }
+    ]
+  },
+  {
+    "id": "tempo-e-medidas-4",
+    "version": 1,
+    "title": "Peso e capacidade",
+    "skillId": "tempo-e-medidas",
+    "objective": "Comparar massas e capacidades, usar quilos, gramas, litros e mililitros.",
+    "introduction": "Um quilo tem 1.000 gramas e um litro tem 1.000 mililitros. Meio quilo são 500 gramas; meio litro são 500 mililitros. Comparar exige a mesma unidade.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["tempo-e-medidas-3"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "tempo-e-medidas-4-1",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:massa",
+        "prompt": "Um pacote de arroz tem 1 quilo e um de feijão tem 500 gramas. Quantos gramas pesam os dois juntos?",
+        "explanation": "1.000 + 500 = 1.500 gramas.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um quilo tem 1.000 gramas e um litro tem 1.000 mililitros.",
+          "Veja como se resolve. 1.000 + 500 = 1.500 gramas."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 1500,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 501,
+            "feedback": "1 quilo são 1.000 gramas, não 1 grama."
+          }
+        ]
+      },
+      {
+        "id": "tempo-e-medidas-4-2",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:capacidade",
+        "prompt": "Uma jarra tem 2 litros. Quantos copos de 250 mililitros ela enche?",
+        "explanation": "2 litros = 2.000 mililitros; 2.000 ÷ 250 = 8.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um quilo tem 1.000 gramas e um litro tem 1.000 mililitros.",
+          "Veja como se resolve. 2 litros = 2.000 mililitros; 2.000 ÷ 250 = 8."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["8", "4", "2"],
+        "answer": "8",
+        "misconceptions": {
+          "2": "2 é o número de litros, não de copos. 2 litros = 2.000 mililitros; 2.000 ÷ 250 = 8.",
+          "4": "4 copos seriam 1 litro. 2 litros = 2.000 mililitros; 2.000 ÷ 250 = 8."
+        }
+      },
+      {
+        "id": "tempo-e-medidas-4-3",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:massa",
+        "prompt": "Uma caixa vazia pesa 300 gramas. Dentro dela há 4 latas de 200 gramas. Quanto pesa a caixa cheia, em gramas?",
+        "explanation": "4 × 200 = 800; 800 + 300 = 1.100 gramas.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um quilo tem 1.000 gramas e um litro tem 1.000 mililitros.",
+          "Veja como se resolve. 4 × 200 = 800; 800 + 300 = 1.100 gramas."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 1100,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 800,
+            "feedback": "800 é só o peso das latas; a caixa vazia pesa 300."
+          }
+        ]
+      },
+      {
+        "id": "tempo-e-medidas-4-4",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:massa",
+        "prompt": "O que pesa mais: 1 quilo de algodão ou 1 quilo de pregos?",
+        "explanation": "1 quilo é 1 quilo; o algodão só ocupa mais espaço.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um quilo tem 1.000 gramas e um litro tem 1.000 mililitros.",
+          "Veja como se resolve. 1 quilo é 1 quilo; o algodão só ocupa mais espaço."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["O algodão", "Pesam o mesmo", "Os pregos"],
+        "answer": "Pesam o mesmo",
+        "misconceptions": {
+          "Os pregos": "Os pregos são pesados para o tamanho deles, mas a quantidade é a mesma: 1 quilo. 1 quilo é 1 quilo; o algodão só ocupa mais espaço.",
+          "O algodão": "O algodão é maior em tamanho, não em peso. 1 quilo é 1 quilo; o algodão só ocupa mais espaço."
+        }
+      },
+      {
+        "id": "tempo-e-medidas-4-5",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:capacidade",
+        "prompt": "Uma garrafa de 1 litro e meio é dividida igualmente em 3 copos. Quantos mililitros vão em cada copo?",
+        "explanation": "1.500 ÷ 3 = 500 mililitros.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um quilo tem 1.000 gramas e um litro tem 1.000 mililitros.",
+          "Veja como se resolve. 1.500 ÷ 3 = 500 mililitros."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 500,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 5,
+            "feedback": "1 litro e meio são 1.500 mililitros, não 15."
+          }
+        ]
+      },
+      {
+        "id": "tempo-e-medidas-4-6",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:massa",
+        "prompt": "Uma balança de dois pratos está equilibrada com uma melancia de um lado e, do outro, dois pesos de 2 quilos e um de 500 gramas. Quanto pesa a melancia?",
+        "explanation": "2 + 2 = 4 quilos; mais 500 gramas: 4 quilos e meio.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um quilo tem 1.000 gramas e um litro tem 1.000 mililitros.",
+          "Veja como se resolve. 2 + 2 = 4 quilos; mais 500 gramas: 4 quilos e meio."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["4 quilos e meio", "4 quilos", "2 quilos e meio"],
+        "answer": "4 quilos e meio",
+        "misconceptions": {
+          "4 quilos": "Esqueceu os 500 gramas. 2 + 2 = 4 quilos; mais 500 gramas: 4 quilos e meio.",
+          "2 quilos e meio": "Contou só um peso de 2 quilos. 2 + 2 = 4 quilos; mais 500 gramas: 4 quilos e meio."
+        }
+      },
+      {
+        "id": "tempo-e-medidas-4-7",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:capacidade",
+        "prompt": "Um balde de 10 litros é enchido com uma caneca de 500 mililitros. Quantas canecas são necessárias?",
+        "explanation": "10 litros = 10.000 mililitros; 10.000 ÷ 500 = 20.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um quilo tem 1.000 gramas e um litro tem 1.000 mililitros.",
+          "Veja como se resolve. 10 litros = 10.000 mililitros; 10.000 ÷ 500 = 20."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 20,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 2,
+            "feedback": "2 canecas dão só 1 litro."
+          }
+        ]
+      },
+      {
+        "id": "tempo-e-medidas-4-8",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:capacidade",
+        "prompt": "Qual recipiente cabe mais água: um copo de 300 mililitros, uma garrafa de meio litro ou uma xícara de 200 mililitros?",
+        "explanation": "Meio litro = 500 mililitros, mais que 300 e que 200.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um quilo tem 1.000 gramas e um litro tem 1.000 mililitros.",
+          "Veja como se resolve. Meio litro = 500 mililitros, mais que 300 e que 200."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "A garrafa, com 500 mililitros",
+          "O copo, porque 300 é o maior número",
+          "A xícara"
+        ],
+        "answer": "A garrafa, com 500 mililitros",
+        "misconceptions": {
+          "O copo, porque 300 é o maior número": "Meio litro são 500 mililitros, mais que 300. Meio litro = 500 mililitros, mais que 300 e que 200.",
+          "A xícara": "200 mililitros é o menor dos três. Meio litro = 500 mililitros, mais que 300 e que 200."
+        }
+      },
+      {
+        "id": "tempo-e-medidas-4-9",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:verificacao-de-solucao",
+        "prompt": "Na missão “Peso e capacidade”, você resolveu uma atividade. Coloque em ordem os passos para conferir a resposta.",
+        "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A conferência termina olhando a resposta de novo.",
+          "A ordem completa é: ler de novo a pergunta, depois olhar o desenho ou a conta que fiz, depois fazer a conta de novo, com calma, depois ver se a resposta combina com a história."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "solve",
+            "label": "Fazer a conta de novo, com calma"
+          },
+          {
+            "id": "verify",
+            "label": "Ver se a resposta combina com a história"
+          },
+          {
+            "id": "understand",
+            "label": "Ler de novo a pergunta"
+          },
+          {
+            "id": "represent",
+            "label": "Olhar o desenho ou a conta que fiz"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "tempo-e-medidas-4-10",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:argumentacao-2",
+        "prompt": "Por que 1 quilo de algodão pesa o mesmo que 1 quilo de pregos? Explique com suas palavras.",
+        "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta.",
+        "hints": [
+          "Comece dizendo qual ideia você usou.",
+          "Mostre um exemplo ou uma conta que ajude a entender.",
+          "Termine respondendo à pergunta."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua explicação. Se quiser, fale e um adulto escreve para você.",
+          "minLength": 12,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa bem a ideia da missão: a unidade e a passagem pela hora cheia.",
+          "Mostra um exemplo ou uma conta.",
+          "Termina respondendo à pergunta."
+        ],
+        "sampleResponse": "Quilo é uma medida de peso, e 1 quilo é sempre 1 quilo. O algodão é fofo e ocupa um saco enorme; os pregos ficam num saquinho. Muda o tamanho, não o peso. Na balança os dois ficam equilibrados."
+      }
+    ]
+  },
+  {
+    "id": "tempo-e-medidas-5",
+    "version": 1,
+    "title": "Medir para resolver",
+    "skillId": "tempo-e-medidas",
+    "objective": "Escolher a unidade e a conta certas em problemas com tempo, comprimento, peso e capacidade.",
+    "introduction": "Um problema de medida pede três decisões: que grandeza é (tempo, comprimento, peso, capacidade), que unidade usar e que conta fazer. Uma estimativa antes da conta ajuda a perceber erros.",
+    "lab": null,
+    "free": false,
+    "kind": "mission",
+    "stage": "challenge",
+    "prerequisites": ["tempo-e-medidas-4"],
+    "estimatedMinutes": 18,
+    "items": [
+      {
+        "id": "tempo-e-medidas-5-1",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:resolver",
+        "prompt": "Uma receita pede 250 gramas de farinha. O pacote tem 1 quilo. Quantas receitas dá para fazer com o pacote?",
+        "explanation": "1.000 ÷ 250 = 4.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um problema de medida pede três decisões: que grandeza é (tempo, comprimento, peso, capacidade), que unidade usar e que conta fazer.",
+          "Veja como se resolve. 1.000 ÷ 250 = 4."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 4,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 250,
+            "feedback": "250 é a quantidade por receita; o pacote tem 1.000 gramas."
+          }
+        ]
+      },
+      {
+        "id": "tempo-e-medidas-5-2",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:resolver",
+        "prompt": "Um ônibus passa a cada 20 minutos. O primeiro passa às 6 horas. Quantos ônibus passam até as 8 horas, contando o das 6 e o das 8?",
+        "explanation": "Das 6 às 8 são 120 minutos, 6 intervalos de 20: 6 + 1 = 7 ônibus.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um problema de medida pede três decisões: que grandeza é (tempo, comprimento, peso, capacidade), que unidade usar e que conta fazer.",
+          "Veja como se resolve. Das 6 às 8 são 120 minutos, 6 intervalos de 20: 6 + 1 = 7 ônibus."
+        ],
+        "purpose": "discovery",
+        "domain": "common",
+        "type": "choice",
+        "options": ["8", "7", "6"],
+        "answer": "7",
+        "misconceptions": {
+          "6": "6 é o número de intervalos; há um ônibus a mais que intervalos. Das 6 às 8 são 120 minutos, 6 intervalos de 20: 6 + 1 = 7 ônibus.",
+          "8": "8 contaria um ônibus depois das 8 horas. Das 6 às 8 são 120 minutos, 6 intervalos de 20: 6 + 1 = 7 ônibus."
+        }
+      },
+      {
+        "id": "tempo-e-medidas-5-3",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:resolver",
+        "prompt": "Uma piscina infantil recebe 30 litros por minuto. Quantos minutos leva para colocar 600 litros?",
+        "explanation": "600 ÷ 30 = 20 minutos.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um problema de medida pede três decisões: que grandeza é (tempo, comprimento, peso, capacidade), que unidade usar e que conta fazer.",
+          "Veja como se resolve. 600 ÷ 30 = 20 minutos."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 20,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 570,
+            "feedback": "Subtraiu; a pergunta é quantos grupos de 30 cabem em 600."
+          }
+        ]
+      },
+      {
+        "id": "tempo-e-medidas-5-4",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:resolver",
+        "prompt": "Um cachorro pesa 12 quilos e um gato pesa 4 quilos. Quantas vezes o cachorro é mais pesado que o gato?",
+        "explanation": "12 ÷ 4 = 3.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um problema de medida pede três decisões: que grandeza é (tempo, comprimento, peso, capacidade), que unidade usar e que conta fazer.",
+          "Veja como se resolve. 12 ÷ 4 = 3."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["3 vezes", "8 vezes", "16 vezes"],
+        "answer": "3 vezes",
+        "misconceptions": {
+          "8 vezes": "8 é a diferença em quilos, não quantas vezes. 12 ÷ 4 = 3.",
+          "16 vezes": "16 é a soma dos pesos. 12 ÷ 4 = 3."
+        }
+      },
+      {
+        "id": "tempo-e-medidas-5-5",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:resolver",
+        "prompt": "Uma corrida começa às 9 horas. Bia terminou 1 hora e 20 minutos depois; Caio terminou às 10 horas e 5 minutos. Quantos minutos antes de Bia Caio terminou?",
+        "explanation": "Bia terminou às 10 h 20; Caio às 10 h 05: 15 minutos antes.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um problema de medida pede três decisões: que grandeza é (tempo, comprimento, peso, capacidade), que unidade usar e que conta fazer.",
+          "Veja como se resolve. Bia terminou às 10 h 20; Caio às 10 h 05: 15 minutos antes."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 15,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 5,
+            "feedback": "5 são os minutos do horário de Caio; a diferença para 10 h 20 é 15."
+          }
+        ]
+      },
+      {
+        "id": "tempo-e-medidas-5-6",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:resolver",
+        "prompt": "Uma estimativa: quanto pesa uma maçã comum?",
+        "explanation": "Seis ou sete maçãs dão um quilo; cada uma tem em torno de 150 gramas.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um problema de medida pede três decisões: que grandeza é (tempo, comprimento, peso, capacidade), que unidade usar e que conta fazer.",
+          "Veja como se resolve. Seis ou sete maçãs dão um quilo; cada uma tem em torno de 150 gramas."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": ["Cerca de 1 quilo e meio", "Cerca de 15 gramas", "Cerca de 150 gramas"],
+        "answer": "Cerca de 150 gramas",
+        "misconceptions": {
+          "Cerca de 15 gramas": "15 gramas é o peso de uma colher de açúcar. Seis ou sete maçãs dão um quilo; cada uma tem em torno de 150 gramas.",
+          "Cerca de 1 quilo e meio": "1 quilo e meio é o peso de uma melancia pequena. Seis ou sete maçãs dão um quilo; cada uma tem em torno de 150 gramas."
+        }
+      },
+      {
+        "id": "tempo-e-medidas-5-7",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:resolver",
+        "prompt": "Uma fita de 3 metros será cortada em pedaços de 50 centímetros para laços. Quantos laços saem?",
+        "explanation": "300 ÷ 50 = 6.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um problema de medida pede três decisões: que grandeza é (tempo, comprimento, peso, capacidade), que unidade usar e que conta fazer.",
+          "Veja como se resolve. 300 ÷ 50 = 6."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 60,
+            "feedback": "3 metros são 300 centímetros, e 300 ÷ 50 = 6."
+          }
+        ]
+      },
+      {
+        "id": "tempo-e-medidas-5-8",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:resolver",
+        "prompt": "Um menino disse que sua sala de aula tem 8 centímetros de comprimento. O que está errado?",
+        "explanation": "Estimar antes de medir evita trocar metro por centímetro.",
+        "hints": [
+          "Leia de novo: o que a pergunta quer saber?",
+          "Lembre o que a missão explicou. Um problema de medida pede três decisões: que grandeza é (tempo, comprimento, peso, capacidade), que unidade usar e que conta fazer.",
+          "Veja como se resolve. Estimar antes de medir evita trocar metro por centímetro."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "choice",
+        "options": [
+          "A unidade: uma sala tem cerca de 8 metros; 8 centímetros é o tamanho de um dedo",
+          "Nada; salas pequenas têm 8 centímetros",
+          "O número: deveria ser 800 centímetros de largura, não de comprimento"
+        ],
+        "answer": "A unidade: uma sala tem cerca de 8 metros; 8 centímetros é o tamanho de um dedo",
+        "misconceptions": {
+          "Nada; salas pequenas têm 8 centímetros": "Em 8 centímetros não cabe nem uma cadeira. Estimar antes de medir evita trocar metro por centímetro.",
+          "O número: deveria ser 800 centímetros de largura, não de comprimento": "800 centímetros é o mesmo que 8 metros; o erro é a unidade, não a direção. Estimar antes de medir evita trocar metro por centímetro."
+        }
+      },
+      {
+        "id": "tempo-e-medidas-5-9",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:comparacao-de-metodos",
+        "prompt": "Na missão “Medir para resolver”, coloque em ordem os passos para resolver uma atividade de dois jeitos e comparar.",
+        "explanation": "Resolver de dois jeitos e comparar ajuda a ter certeza da resposta.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A escolha vem só depois de comparar.",
+          "A ordem completa é: pensar em dois jeitos de resolver, depois resolver dos dois jeitos, depois comparar as duas respostas, depois escolher a resposta e explicar por quê."
+        ],
+        "purpose": "guided-practice",
+        "domain": "common",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "verify",
+            "label": "Escolher a resposta e explicar por quê"
+          },
+          {
+            "id": "understand",
+            "label": "Pensar em dois jeitos de resolver"
+          },
+          {
+            "id": "represent",
+            "label": "Resolver dos dois jeitos"
+          },
+          {
+            "id": "solve",
+            "label": "Comparar as duas respostas"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "tempo-e-medidas-5-10",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:argumentacao-3",
+        "prompt": "Um mês de 30 dias começa numa segunda. Explique como descobrir quantas segundas ele tem.",
+        "explanation": "Uma boa explicação diz qual ideia você usou, mostra um exemplo ou uma conta e termina respondendo à pergunta.",
+        "hints": [
+          "Comece dizendo qual ideia você usou.",
+          "Mostre um exemplo ou uma conta que ajude a entender.",
+          "Termine respondendo à pergunta."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua explicação. Se quiser, fale e um adulto escreve para você.",
+          "minLength": 12,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa bem a ideia da missão: a unidade e a passagem pela hora cheia.",
+          "Mostra um exemplo ou uma conta.",
+          "Termina respondendo à pergunta."
+        ],
+        "sampleResponse": "As segundas ficam de 7 em 7 dias: 1, 8, 15, 22, 29. A próxima seria 36, e o mês só vai até 30. Então são 5 segundas. Dá para conferir: 4 semanas são 28 dias e sobram os dias 29 e 30, que são segunda e terça."
+      }
+    ]
+  },
+  {
+    "id": "tempo-e-medidas-recuperacao-1",
+    "version": 1,
+    "title": "Tempo e medidas: novo encontro 1",
+    "skillId": "tempo-e-medidas",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "tempo-e-medidas-recuperacao-1-1",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:duracao",
+        "prompt": "Uma oficina começa às 14h35 e termina às 15h20 no mesmo dia. Quantos minutos dura?",
+        "explanation": "Até 15h são 25 minutos; mais 20, total 45.",
+        "hints": [
+          "Separe o tempo até a próxima hora e o restante.",
+          "Uma hora equivale a 60 minutos.",
+          "Até 15h são 25 minutos; mais 20, total 45."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 45,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "tempo-e-medidas-recuperacao-1-2",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:comprimento",
+        "prompt": "Uma fita de 2 m perde um pedaço de 35 cm. Quantos centímetros restam?",
+        "explanation": "2 m = 200 cm; 200 − 35 = 165.",
+        "hints": [
+          "Use a mesma unidade antes de comparar.",
+          "Um metro tem 100 centímetros.",
+          "2 m = 200 cm; 200 − 35 = 165."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 165,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "tempo-e-medidas-recuperacao-1-3",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:capacidade",
+        "prompt": "Quantos copos de 200 mL são necessários para completar 2 litros, sem derramar?",
+        "explanation": "2.000 ÷ 200 = 10.",
+        "hints": [
+          "Compare a capacidade de um recipiente com o total.",
+          "Um litro equivale a 1.000 mL.",
+          "2.000 ÷ 200 = 10."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 10,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  },
+  {
+    "id": "tempo-e-medidas-recuperacao-2",
+    "version": 1,
+    "title": "Tempo e medidas: novo encontro 2",
+    "skillId": "tempo-e-medidas",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "tempo-e-medidas-recuperacao-2-1",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:duracao",
+        "prompt": "Um filme de 85 minutos começa às 10h. Quantos minutos passam das 11h quando termina?",
+        "explanation": "Após os primeiros 60 minutos, restam 25; termina às 11h25.",
+        "hints": [
+          "Separe o tempo até a próxima hora e o restante.",
+          "Uma hora equivale a 60 minutos.",
+          "Após os primeiros 60 minutos, restam 25; termina às 11h25."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 25,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "tempo-e-medidas-recuperacao-2-2",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:comprimento",
+        "prompt": "Um caminho mede 125 cm e outro 75 cm. Juntos, quantos metros medem?",
+        "explanation": "125 + 75 = 200 cm = 2 m.",
+        "hints": [
+          "Use a mesma unidade antes de comparar.",
+          "Um metro tem 100 centímetros.",
+          "125 + 75 = 200 cm = 2 m."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 2,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "tempo-e-medidas-recuperacao-2-3",
+        "skillId": "tempo-e-medidas",
+        "familyId": "tempo-e-medidas:learn:capacidade",
+        "prompt": "Uma garrafa tinha 1 litro. Foram servidos 3 copos de 150 mL. Quantos mL sobraram?",
+        "explanation": "1.000 − 3 × 150 = 550.",
+        "hints": [
+          "Compare a capacidade de um recipiente com o total.",
+          "Um litro equivale a 1.000 mL.",
+          "1.000 − 3 × 150 = 550."
+        ],
+        "purpose": "independent-practice",
+        "domain": "common",
+        "type": "numeric",
+        "grading": {
+          "value": 550,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  }
+]

@@ -1,0 +1,1416 @@
+[
+  {
+    "id": "inflacao-1",
+    "version": 1,
+    "title": "Quando o dinheiro compra menos",
+    "skillId": "inflacao",
+    "objective": "Entender inflação como aumento geral de preços e seu efeito no poder de compra.",
+    "introduction": "Inflação é quando os preços sobem em geral e o mesmo dinheiro compra menos. A conta de quanto se perde compara o que cabia antes com o que cabe depois.",
+    "lab": "bars",
+    "free": false,
+    "kind": "mission",
+    "stage": "discover",
+    "prerequisites": [],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "inflacao-1-1",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:poder-de-compra",
+        "prompt": "Um pão custava R$ 0,50 e passou a custar R$ 0,80. Quantos pães a menos R$ 20 compram agora?",
+        "explanation": "Antes: 20 ÷ 0,5 = 40 pães; agora: 20 ÷ 0,8 = 25; diferença 15.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Inflação é quando os preços sobem em geral e o mesmo dinheiro compra menos.",
+          "Confira cada etapa. Antes: 20 ÷ 0,5 = 40 pães; agora: 20 ÷ 0,8 = 25; diferença 15."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 15,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 25,
+            "feedback": "25 é a quantidade de agora; a pergunta pede a diferença."
+          }
+        ]
+      },
+      {
+        "id": "inflacao-1-2",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:conceito",
+        "prompt": "Inflação significa:",
+        "explanation": "É um aumento geral e contínuo dos preços, que reduz o poder de compra do dinheiro. A inflação é medida por uma cesta de produtos e serviços, não por um item isolado.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Inflação é quando os preços sobem em geral e o mesmo dinheiro compra menos.",
+          "Confira cada etapa. É um aumento geral e contínuo dos preços, que reduz o poder de compra do dinheiro. A inflação é medida por uma cesta de produtos e serviços, não por um item isolado."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Queda geral dos salários em reais",
+          "Aumento geral e contínuo dos preços",
+          "Aumento do preço de um único produto"
+        ],
+        "answer": "Aumento geral e contínuo dos preços",
+        "misconceptions": {
+          "Aumento do preço de um único produto": "Um produto pode subir por motivo próprio, como uma safra ruim; inflação é o conjunto. É um aumento geral e contínuo dos preços, que reduz o poder de compra do dinheiro. A inflação é medida por uma cesta de produtos e serviços, não por um item isolado.",
+          "Queda geral dos salários em reais": "Com inflação, os salários em reais podem até subir; o que cai é o quanto eles compram. É um aumento geral e contínuo dos preços, que reduz o poder de compra do dinheiro. A inflação é medida por uma cesta de produtos e serviços, não por um item isolado."
+        }
+      },
+      {
+        "id": "inflacao-1-3",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:poder-de-compra",
+        "prompt": "Uma cesta de compras custava R$ 400 e, com inflação de 6% no ano, passou a custar quanto, em reais?",
+        "explanation": "400 × 1,06 = 424.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Inflação é quando os preços sobem em geral e o mesmo dinheiro compra menos.",
+          "Confira cada etapa. 400 × 1,06 = 424."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 424,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 406,
+            "feedback": "Somou 6 reais em vez de 6%."
+          }
+        ]
+      },
+      {
+        "id": "inflacao-1-4",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:poder-de-compra",
+        "prompt": "Se os preços sobem 25%, R$ 100 passam a comprar o mesmo que quantos reais compravam antes?",
+        "explanation": "100 ÷ 1,25 = 80: o dinheiro perdeu 20% do poder de compra.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Inflação é quando os preços sobem em geral e o mesmo dinheiro compra menos.",
+          "Confira cada etapa. 100 ÷ 1,25 = 80: o dinheiro perdeu 20% do poder de compra."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["R$ 80", "R$ 125", "R$ 75"],
+        "answer": "R$ 80",
+        "misconceptions": {
+          "R$ 75": "R$ 75 tira 25% de 100, mas a perda de poder de compra é 1 − 1/1,25 = 20%. 100 ÷ 1,25 = 80: o dinheiro perdeu 20% do poder de compra.",
+          "R$ 125": "R$ 125 é o que custa agora o que custava 100. 100 ÷ 1,25 = 80: o dinheiro perdeu 20% do poder de compra."
+        }
+      },
+      {
+        "id": "inflacao-1-5",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:poder-de-compra",
+        "prompt": "Uma mesada de R$ 100 não mudou em um ano com inflação de 10%. Quanto ela vale hoje em poder de compra do ano passado, em reais? Arredonde para os centavos.",
+        "explanation": "100 ÷ 1,1 = 90,91: compra o que 90,91 compravam antes.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Inflação é quando os preços sobem em geral e o mesmo dinheiro compra menos.",
+          "Confira cada etapa. 100 ÷ 1,1 = 90,91: compra o que 90,91 compravam antes."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 90.91,
+          "tolerance": 0,
+          "acceptedForms": ["decimal", "fraction"]
+        },
+        "misreads": [
+          {
+            "value": 90,
+            "feedback": "90 tira 10% de 100, mas a perda de poder de compra é 1 − 1/1,1, cerca de 9,1%."
+          }
+        ]
+      },
+      {
+        "id": "inflacao-1-6",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:conceito",
+        "prompt": "Quem mais perde com inflação alta é quem:",
+        "explanation": "Dinheiro parado compra menos a cada mês.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Inflação é quando os preços sobem em geral e o mesmo dinheiro compra menos.",
+          "Confira cada etapa. Dinheiro parado compra menos a cada mês."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Tem dívida com juros fixos abaixo da inflação",
+          "Guarda dinheiro parado, sem rendimento",
+          "Tem salário reajustado acima da inflação"
+        ],
+        "answer": "Guarda dinheiro parado, sem rendimento",
+        "misconceptions": {
+          "Tem dívida com juros fixos abaixo da inflação": "Uma dívida fixa fica mais leve em poder de compra quando os preços sobem. Dinheiro parado compra menos a cada mês.",
+          "Tem salário reajustado acima da inflação": "Reajuste acima da inflação aumenta o poder de compra. Dinheiro parado compra menos a cada mês."
+        }
+      },
+      {
+        "id": "inflacao-1-7",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:poder-de-compra",
+        "prompt": "Uma passagem de ônibus subiu de R$ 4,40 para R$ 5,50. De quantos por cento foi o aumento?",
+        "explanation": "5,5 ÷ 4,4 = 1,25: aumento de 25%.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Inflação é quando os preços sobem em geral e o mesmo dinheiro compra menos.",
+          "Confira cada etapa. 5,5 ÷ 4,4 = 1,25: aumento de 25%."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 25,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 1.1,
+            "feedback": "1,10 é a diferença em reais; a porcentagem compara com 4,40."
+          }
+        ]
+      },
+      {
+        "id": "inflacao-1-8",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:conceito",
+        "prompt": "Uma cesta com 4 produtos teve variações de +10%, +2%, 0% e −4% no ano. A inflação dessa cesta, se cada produto pesa igual no gasto, foi de:",
+        "explanation": "A média das variações: (10 + 2 + 0 − 4) ÷ 4 = 2%.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Inflação é quando os preços sobem em geral e o mesmo dinheiro compra menos.",
+          "Confira cada etapa. A média das variações: (10 + 2 + 0 − 4) ÷ 4 = 2%."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["2%", "8%", "10%"],
+        "answer": "2%",
+        "misconceptions": {
+          "8%": "8% soma sem dividir pelos 4 produtos. A média das variações: (10 + 2 + 0 − 4) ÷ 4 = 2%.",
+          "10%": "10% é só o maior aumento. A média das variações: (10 + 2 + 0 − 4) ÷ 4 = 2%."
+        }
+      }
+    ]
+  },
+  {
+    "id": "inflacao-2",
+    "version": 1,
+    "title": "Reajuste é para repor",
+    "skillId": "inflacao",
+    "objective": "Calcular reajustes que repõem a inflação e reconhecer ganho ou perda real.",
+    "introduction": "Um reajuste igual à inflação mantém o poder de compra; abaixo dela é perda real, acima é ganho real. O ganho real vem da divisão dos fatores, não da subtração das taxas.",
+    "lab": "bars",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["inflacao-1"],
+    "estimatedMinutes": 12,
+    "items": [
+      {
+        "id": "inflacao-2-1",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:reajuste",
+        "prompt": "Um salário de R$ 2.500 precisa de um reajuste que reponha uma inflação de 4%. Qual é o novo salário, em reais?",
+        "explanation": "2.500 × 1,04 = 2.600.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um reajuste igual à inflação mantém o poder de compra; abaixo dela é perda real, acima é ganho real.",
+          "Confira cada etapa. 2.500 × 1,04 = 2.600."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 2600,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 2504,
+            "feedback": "Somou 4 reais em vez de 4%."
+          }
+        ]
+      },
+      {
+        "id": "inflacao-2-2",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:ganho-real",
+        "prompt": "Um salário subiu 8% em um ano em que a inflação foi 5%. O ganho real foi:",
+        "explanation": "1,08 ÷ 1,05 é cerca de 1,029: ganho real de 2,9%.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um reajuste igual à inflação mantém o poder de compra; abaixo dela é perda real, acima é ganho real.",
+          "Confira cada etapa. 1,08 ÷ 1,05 é cerca de 1,029: ganho real de 2,9%."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["13%", "Cerca de 2,9%", "3%"],
+        "answer": "Cerca de 2,9%",
+        "misconceptions": {
+          "3%": "3% é a subtração das taxas; o ganho real divide os fatores, e dá um pouco menos. 1,08 ÷ 1,05 é cerca de 1,029: ganho real de 2,9%.",
+          "13%": "13% soma as taxas, o que não tem sentido aqui. 1,08 ÷ 1,05 é cerca de 1,029: ganho real de 2,9%."
+        }
+      },
+      {
+        "id": "inflacao-2-3",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:reajuste",
+        "prompt": "O aluguel de R$ 1.200 foi reajustado pela inflação de 5% no primeiro ano e 4% no segundo. Quanto ficou, em reais?",
+        "explanation": "1.200 × 1,05 = 1.260; 1.260 × 1,04 = 1.310,40.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um reajuste igual à inflação mantém o poder de compra; abaixo dela é perda real, acima é ganho real.",
+          "Confira cada etapa. 1.200 × 1,05 = 1.260; 1.260 × 1,04 = 1.310,40."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 1310.4,
+          "tolerance": 0,
+          "acceptedForms": ["decimal", "fraction"]
+        },
+        "misreads": [
+          {
+            "value": 1308,
+            "feedback": "Somou as taxas (9%); o segundo reajuste incide sobre 1.260."
+          }
+        ]
+      },
+      {
+        "id": "inflacao-2-4",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:ganho-real",
+        "prompt": "Uma mesada subiu de R$ 50 para R$ 52 em um ano com inflação de 6%. Em poder de compra, a mesada:",
+        "explanation": "52 ÷ 50 = 1,04 < 1,06.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um reajuste igual à inflação mantém o poder de compra; abaixo dela é perda real, acima é ganho real.",
+          "Confira cada etapa. 52 ÷ 50 = 1,04 < 1,06."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Ganhou valor, porque aumentou 2 reais",
+          "Perdeu valor, porque subiu 4% e os preços subiram 6%",
+          "Ficou igual"
+        ],
+        "answer": "Perdeu valor, porque subiu 4% e os preços subiram 6%",
+        "misconceptions": {
+          "Ganhou valor, porque aumentou 2 reais": "Aumentar em reais não basta se os preços subiram mais. 52 ÷ 50 = 1,04 < 1,06.",
+          "Ficou igual": "Igual seria um reajuste de 6%: R$ 53. 52 ÷ 50 = 1,04 < 1,06."
+        }
+      },
+      {
+        "id": "inflacao-2-5",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:reajuste",
+        "prompt": "Para manter o poder de compra depois de uma inflação de 12%, um valor de R$ 850 deveria ir a quanto, em reais?",
+        "explanation": "850 × 1,12 = 952.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um reajuste igual à inflação mantém o poder de compra; abaixo dela é perda real, acima é ganho real.",
+          "Confira cada etapa. 850 × 1,12 = 952."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 952,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 862,
+            "feedback": "Somou 12 reais em vez de 12%."
+          }
+        ]
+      },
+      {
+        "id": "inflacao-2-6",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:ganho-real",
+        "prompt": "Um investimento rendeu 10% em um ano com inflação de 10%. Em poder de compra, o investidor:",
+        "explanation": "1,10 ÷ 1,10 = 1: rendimento real zero, o dinheiro compra o mesmo que antes.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um reajuste igual à inflação mantém o poder de compra; abaixo dela é perda real, acima é ganho real.",
+          "Confira cada etapa. 1,10 ÷ 1,10 = 1: rendimento real zero, o dinheiro compra o mesmo que antes."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["Perdeu 10%", "Ganhou 10%", "Ficou no mesmo lugar"],
+        "answer": "Ficou no mesmo lugar",
+        "misconceptions": {
+          "Ganhou 10%": "Os 10% de rendimento só repuseram a inflação. 1,10 ÷ 1,10 = 1: rendimento real zero, o dinheiro compra o mesmo que antes.",
+          "Perdeu 10%": "Os preços subiram 10%, mas o dinheiro também rendeu 10%; uma alta compensou a outra. 1,10 ÷ 1,10 = 1: rendimento real zero, o dinheiro compra o mesmo que antes."
+        }
+      },
+      {
+        "id": "inflacao-2-7",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:reajuste",
+        "prompt": "Um produto custava R$ 60 há dois anos. A inflação foi 10% em cada ano. Se hoje ele custa R$ 66, ele ficou quantos por cento mais barato em termos reais? Arredonde para o inteiro mais próximo.",
+        "explanation": "Acompanhando a inflação, custaria 60 × 1,21 = 72,60; 66 ÷ 72,60 = 0,909: cerca de 9% mais barato em termos reais.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um reajuste igual à inflação mantém o poder de compra; abaixo dela é perda real, acima é ganho real.",
+          "Confira cada etapa. Acompanhando a inflação, custaria 60 × 1,21 = 72,60; 66 ÷ 72,60 = 0,909: cerca de 9% mais barato em termos reais."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 9,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 10,
+            "feedback": "10% divide a diferença de 6,60 pelo preço de hoje (66); o desconto real compara com o preço corrigido: 6,60 ÷ 72,60 = 9,1%."
+          }
+        ]
+      },
+      {
+        "id": "inflacao-2-8",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:ganho-real",
+        "prompt": "Uma poupança rendeu 6% em um ano; a inflação foi 7%. O que aconteceu com o dinheiro?",
+        "explanation": "Há mais reais na conta, mas eles compram menos do que antes.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um reajuste igual à inflação mantém o poder de compra; abaixo dela é perda real, acima é ganho real.",
+          "Confira cada etapa. Há mais reais na conta, mas eles compram menos do que antes."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Aumentou em reais e diminuiu em poder de compra",
+          "Diminuiu em reais e em poder de compra",
+          "Aumentou em reais e em poder de compra"
+        ],
+        "answer": "Aumentou em reais e diminuiu em poder de compra",
+        "misconceptions": {
+          "Aumentou em reais e em poder de compra": "Os reais aumentaram, mas render 6% com preços subindo 7% é perda de poder de compra. Há mais reais na conta, mas eles compram menos do que antes.",
+          "Diminuiu em reais e em poder de compra": "Em reais o saldo cresceu 6%; só o poder de compra diminuiu. Há mais reais na conta, mas eles compram menos do que antes."
+        }
+      }
+    ]
+  },
+  {
+    "id": "inflacao-3",
+    "version": 2,
+    "title": "Índices e cestas",
+    "skillId": "inflacao",
+    "objective": "Ler índices de preços, pesos de uma cesta e variação acumulada.",
+    "introduction": "Um índice de preços acompanha uma cesta com pesos: o que pesa mais no gasto pesa mais no índice. Variações mensais se acumulam por multiplicação.",
+    "lab": "bars",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["inflacao-2"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "inflacao-3-1",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:indice",
+        "prompt": "Um índice de preços valia 100 em janeiro e 104 em dezembro. Qual foi a inflação do ano, em porcentagem?",
+        "explanation": "104 ÷ 100 = 1,04: 4%.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um índice de preços acompanha uma cesta com pesos: o que pesa mais no gasto pesa mais no índice.",
+          "Confira cada etapa. 104 ÷ 100 = 1,04: 4%."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 4,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 104,
+            "feedback": "104 é o valor do índice, não a variação."
+          }
+        ]
+      },
+      {
+        "id": "inflacao-3-2",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:cesta-com-pesos",
+        "prompt": "Em uma cesta, alimentação pesa 40% e subiu 10%; o restante pesa 60% e subiu 0%. A inflação da cesta foi:",
+        "explanation": "0,4 × 10% + 0,6 × 0% = 4%.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um índice de preços acompanha uma cesta com pesos: o que pesa mais no gasto pesa mais no índice.",
+          "Confira cada etapa. 0,4 × 10% + 0,6 × 0% = 4%."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["10%", "4%", "5%"],
+        "answer": "4%",
+        "misconceptions": {
+          "10%": "10% foi só a alimentação, que pesa 40%. 0,4 × 10% + 0,6 × 0% = 4%.",
+          "5%": "5% seria a média simples, ignorando os pesos. 0,4 × 10% + 0,6 × 0% = 4%."
+        }
+      },
+      {
+        "id": "inflacao-3-3",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:acumulado",
+        "prompt": "A inflação foi 2% em um mês e 3% no mês seguinte. Qual foi a inflação acumulada nos dois meses, em porcentagem? Responda com duas casas decimais.",
+        "explanation": "1,02 × 1,03 = 1,0506: 5,06%.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um índice de preços acompanha uma cesta com pesos: o que pesa mais no gasto pesa mais no índice.",
+          "Confira cada etapa. 1,02 × 1,03 = 1,0506: 5,06%."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 5.06,
+          "tolerance": 0,
+          "acceptedForms": ["decimal", "fraction"]
+        },
+        "misreads": [
+          {
+            "value": 5,
+            "feedback": "Somou as taxas; o acumulado multiplica os fatores."
+          }
+        ]
+      },
+      {
+        "id": "inflacao-3-4",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:cesta-com-pesos",
+        "prompt": "Uma família gasta 50% com moradia, 30% com alimentação e 20% com transporte. Moradia subiu 2%, alimentação 8% e transporte 5%. A inflação sentida por essa família foi de:",
+        "explanation": "0,5 × 2 + 0,3 × 8 + 0,2 × 5 = 1 + 2,4 + 1 = 4,4%.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um índice de preços acompanha uma cesta com pesos: o que pesa mais no gasto pesa mais no índice.",
+          "Confira cada etapa. 0,5 × 2 + 0,3 × 8 + 0,2 × 5 = 1 + 2,4 + 1 = 4,4%."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["5%", "15%", "4,4%"],
+        "answer": "4,4%",
+        "misconceptions": {
+          "5%": "5% é a média simples das três variações. 0,5 × 2 + 0,3 × 8 + 0,2 × 5 = 1 + 2,4 + 1 = 4,4%.",
+          "15%": "15% soma as variações sem os pesos. 0,5 × 2 + 0,3 × 8 + 0,2 × 5 = 1 + 2,4 + 1 = 4,4%."
+        }
+      },
+      {
+        "id": "inflacao-3-5",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:indice",
+        "prompt": "Um índice passou de 120 para 132. Qual foi a variação percentual?",
+        "explanation": "132 ÷ 120 = 1,1: 10%.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um índice de preços acompanha uma cesta com pesos: o que pesa mais no gasto pesa mais no índice.",
+          "Confira cada etapa. 132 ÷ 120 = 1,1: 10%."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 10,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 12,
+            "feedback": "12 é a diferença de pontos; a porcentagem compara com 120."
+          }
+        ]
+      },
+      {
+        "id": "inflacao-3-6",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:acumulado",
+        "prompt": "Se a inflação foi 1% ao mês durante 12 meses, a inflação do ano fica:",
+        "explanation": "1,01¹² é cerca de 1,127: a inflação do ano fica perto de 12,7%.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um índice de preços acompanha uma cesta com pesos: o que pesa mais no gasto pesa mais no índice.",
+          "Confira cada etapa. 1,01¹² é cerca de 1,127: a inflação do ano fica perto de 12,7%."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["Exatamente 12%", "Um pouco abaixo de 12%", "Um pouco acima de 12%"],
+        "answer": "Um pouco acima de 12%",
+        "misconceptions": {
+          "Exatamente 12%": "12% soma as taxas; multiplicar os fatores dá mais que isso. 1,01¹² é cerca de 1,127: a inflação do ano fica perto de 12,7%.",
+          "Um pouco abaixo de 12%": "Cada mês incide sobre preços que já subiram, então o acumulado passa da soma, não fica abaixo. 1,01¹² é cerca de 1,127: a inflação do ano fica perto de 12,7%."
+        }
+      },
+      {
+        "id": "inflacao-3-7",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:acumulado",
+        "prompt": "Depois de dois anos com inflação de 5% e 8%, um índice que valia 200 passa a valer quanto?",
+        "explanation": "200 × 1,05 × 1,08 = 226,80.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um índice de preços acompanha uma cesta com pesos: o que pesa mais no gasto pesa mais no índice.",
+          "Confira cada etapa. 200 × 1,05 × 1,08 = 226,80."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 226.8,
+          "tolerance": 0,
+          "acceptedForms": ["decimal", "fraction"]
+        },
+        "misreads": [
+          {
+            "value": 226,
+            "feedback": "Somou as taxas (13%); o segundo ano incide sobre 210."
+          }
+        ]
+      },
+      {
+        "id": "inflacao-3-8",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:cesta-com-pesos",
+        "prompt": "Uma cesta oficial tem 50% de alimentos, que subiram 8%, e 50% de transporte, que subiu 2%: inflação de 5%. Uma família tem 75% dos gastos em alimentos e 25% em transporte, com as mesmas altas. Essa família:",
+        "explanation": "A inflação da cesta familiar é 0,75 × 8% + 0,25 × 2% = 6,5%, maior que os 5% da cesta oficial.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Um índice de preços acompanha uma cesta com pesos: o que pesa mais no gasto pesa mais no índice.",
+          "Confira cada etapa. A inflação da cesta familiar é 0,75 × 8% + 0,25 × 2% = 6,5%, maior que os 5% da cesta oficial."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Sente uma inflação menor que a oficial",
+          "Sente exatamente 5%",
+          "Sente uma inflação maior que a oficial"
+        ],
+        "answer": "Sente uma inflação maior que a oficial",
+        "misconceptions": {
+          "Sente exatamente 5%": "A inflação oficial é uma média; a de cada família depende dos seus pesos. A inflação da cesta familiar é 0,75 × 8% + 0,25 × 2% = 6,5%, maior que os 5% da cesta oficial.",
+          "Sente uma inflação menor que a oficial": "Nesta cesta de dois itens, o peso maior dos alimentos aumenta a média: 6,5%, acima de 5%. A inflação da cesta familiar é 0,75 × 8% + 0,25 × 2% = 6,5%, maior que os 5% da cesta oficial."
+        }
+      },
+      {
+        "id": "inflacao-3-9",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:metodo-organizado",
+        "prompt": "Organize um método para saber se um reajuste repôs a inflação.",
+        "explanation": "Com os dois fatores em mãos, a divisão diz se houve ganho ou perda real; subtrair taxas dá só uma aproximação.",
+        "hints": [
+          "Descubra qual passo define o objetivo antes da execução.",
+          "Coloque a representação antes do cálculo e a conferência depois dele.",
+          "A ordem completa é: Anotar o valor antes e depois do reajuste → Calcular o fator do reajuste dividindo o depois pelo antes → Calcular o fator da inflação do período, 1 mais a taxa → Dividir os dois fatores para achar o ganho ou a perda real."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "represent",
+            "label": "Calcular o fator do reajuste dividindo o depois pelo antes"
+          },
+          {
+            "id": "solve",
+            "label": "Calcular o fator da inflação do período, 1 mais a taxa"
+          },
+          {
+            "id": "verify",
+            "label": "Dividir os dois fatores para achar o ganho ou a perda real"
+          },
+          {
+            "id": "understand",
+            "label": "Anotar o valor antes e depois do reajuste"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "inflacao-3-10",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:argumentacao-1",
+        "prompt": "Explique por que 'a inflação caiu' não significa 'os preços caíram', com um exemplo numérico de dois anos.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: a diferença entre valor nominal e poder de compra.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Se em um ano a inflação foi 10% e no seguinte foi 4%, um produto de R$ 100 vai a R$ 110 e depois a R$ 114,40. A inflação caiu de 10% para 4%, mas o preço continuou subindo; só subiu mais devagar. Preço só cai com inflação negativa."
+      }
+    ]
+  },
+  {
+    "id": "inflacao-4",
+    "version": 1,
+    "title": "Preços no tempo",
+    "skillId": "inflacao",
+    "objective": "Comparar valores de épocas diferentes e ler gráficos de inflação.",
+    "introduction": "Comparar R$ 100 de hoje com R$ 100 de anos atrás exige corrigir pela inflação acumulada. Um gráfico de inflação mostra a velocidade de subida, não o nível dos preços.",
+    "lab": "bars",
+    "free": false,
+    "kind": "mission",
+    "stage": "practice",
+    "prerequisites": ["inflacao-3"],
+    "estimatedMinutes": 15,
+    "items": [
+      {
+        "id": "inflacao-4-1",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:corrigir-valores",
+        "prompt": "Um brinquedo custava R$ 80 há 3 anos, e a inflação acumulada no período foi 25%. Quanto custaria hoje só pela inflação, em reais?",
+        "explanation": "80 × 1,25 = 100.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Comparar R$ 100 de hoje com R$ 100 de anos atrás exige corrigir pela inflação acumulada.",
+          "Confira cada etapa. 80 × 1,25 = 100."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 100,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 105,
+            "feedback": "Somou 25 reais em vez de 25%."
+          }
+        ]
+      },
+      {
+        "id": "inflacao-4-2",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:corrigir-valores",
+        "prompt": "Um salário de R$ 1.000 em 2016 equivale hoje, com inflação acumulada de 60%, a:",
+        "explanation": "1.000 × 1,6 = 1.600.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Comparar R$ 100 de hoje com R$ 100 de anos atrás exige corrigir pela inflação acumulada.",
+          "Confira cada etapa. 1.000 × 1,6 = 1.600."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": ["R$ 625", "R$ 1.600", "R$ 1.060"],
+        "answer": "R$ 1.600",
+        "misconceptions": {
+          "R$ 1.060": "R$ 1.060 soma 60 reais em vez de 60%. 1.000 × 1,6 = 1.600.",
+          "R$ 625": "R$ 625 é o cálculo ao contrário: quanto 1.000 de hoje valiam em 2016. 1.000 × 1,6 = 1.600."
+        }
+      },
+      {
+        "id": "inflacao-4-3",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:corrigir-valores",
+        "prompt": "Se a inflação acumulada em 10 anos foi 100%, R$ 500 de hoje equivalem a quantos reais de 10 anos atrás?",
+        "explanation": "500 ÷ 2 = 250.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Comparar R$ 100 de hoje com R$ 100 de anos atrás exige corrigir pela inflação acumulada.",
+          "Confira cada etapa. 500 ÷ 2 = 250."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 250,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 1000,
+            "feedback": "1.000 seria levar 500 de dez anos atrás para hoje."
+          }
+        ]
+      },
+      {
+        "id": "inflacao-4-4",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:ler-grafico",
+        "prompt": "Um gráfico de inflação mensal mostra: jan 1%, fev 0,5%, mar 0,2%, abr 0%. Os preços em abril, em relação a janeiro:",
+        "explanation": "Inflação zero significa preços estáveis no mês, não preços de volta ao passado.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Comparar R$ 100 de hoje com R$ 100 de anos atrás exige corrigir pela inflação acumulada.",
+          "Confira cada etapa. Inflação zero significa preços estáveis no mês, não preços de volta ao passado."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Continuaram mais altos; só pararam de subir",
+          "Voltaram ao nível de janeiro",
+          "Caíram"
+        ],
+        "answer": "Continuaram mais altos; só pararam de subir",
+        "misconceptions": {
+          "Voltaram ao nível de janeiro": "Para voltar, seria necessária inflação negativa. Inflação zero significa preços estáveis no mês, não preços de volta ao passado.",
+          "Caíram": "Nenhum mês teve variação negativa. Inflação zero significa preços estáveis no mês, não preços de volta ao passado."
+        }
+      },
+      {
+        "id": "inflacao-4-5",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:corrigir-valores",
+        "prompt": "Um ingresso custava R$ 20 quando o índice de preços era 150; hoje o índice é 180. Quanto custaria o ingresso hoje, só pela inflação, em reais?",
+        "explanation": "20 × 180 ÷ 150 = 24.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Comparar R$ 100 de hoje com R$ 100 de anos atrás exige corrigir pela inflação acumulada.",
+          "Confira cada etapa. 20 × 180 ÷ 150 = 24."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 24,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 50,
+            "feedback": "Somou 30 pontos de índice ao preço como se fossem reais."
+          }
+        ]
+      },
+      {
+        "id": "inflacao-4-6",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:ler-grafico",
+        "prompt": "Em um gráfico, a inflação anual caiu de 10% para 4%. Isso significa que:",
+        "explanation": "Os preços subiram menos que no ano anterior, mas continuaram subindo: 4% ainda é aumento; só a velocidade diminuiu.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Comparar R$ 100 de hoje com R$ 100 de anos atrás exige corrigir pela inflação acumulada.",
+          "Confira cada etapa. Os preços subiram menos que no ano anterior, mas continuaram subindo: 4% ainda é aumento; só a velocidade diminuiu."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Os preços subiram, porém mais devagar",
+          "Os preços voltaram ao nível anterior",
+          "Os preços caíram 6% no ano"
+        ],
+        "answer": "Os preços subiram, porém mais devagar",
+        "misconceptions": {
+          "Os preços caíram 6% no ano": "6 é a diferença entre as duas taxas; queda da inflação não é queda de preços. Os preços subiram menos que no ano anterior, mas continuaram subindo: 4% ainda é aumento; só a velocidade diminuiu.",
+          "Os preços voltaram ao nível anterior": "Com 4% de inflação os preços subiram mais 4%. Os preços subiram menos que no ano anterior, mas continuaram subindo: 4% ainda é aumento; só a velocidade diminuiu."
+        }
+      },
+      {
+        "id": "inflacao-4-7",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:corrigir-valores",
+        "prompt": "Uma mesada de R$ 30 em 2020 foi reajustada para R$ 39 em 2024, e a inflação do período foi 30%. Em termos reais, a mesada ficou quantos por cento maior? Responda 0 se não mudou.",
+        "explanation": "39 ÷ 30 = 1,3, igual ao fator da inflação: o poder de compra não mudou.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Comparar R$ 100 de hoje com R$ 100 de anos atrás exige corrigir pela inflação acumulada.",
+          "Confira cada etapa. 39 ÷ 30 = 1,3, igual ao fator da inflação: o poder de compra não mudou."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 0,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 30,
+            "feedback": "30% foi o reajuste nominal, que apenas repôs a inflação."
+          }
+        ]
+      },
+      {
+        "id": "inflacao-4-8",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:ler-grafico",
+        "prompt": "Um gráfico mostra que o preço de um produto subiu 20% enquanto a inflação geral foi 5%. Podemos dizer que esse produto:",
+        "explanation": "Subiu 20% contra 5% do conjunto: encareceu em termos relativos.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Comparar R$ 100 de hoje com R$ 100 de anos atrás exige corrigir pela inflação acumulada.",
+          "Confira cada etapa. Subiu 20% contra 5% do conjunto: encareceu em termos relativos."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Subiu só por causa da inflação",
+          "Ficou mais caro em relação aos outros produtos",
+          "Ficou mais barato"
+        ],
+        "answer": "Ficou mais caro em relação aos outros produtos",
+        "misconceptions": {
+          "Subiu só por causa da inflação": "A inflação explica só 5 dos 20 pontos. Subiu 20% contra 5% do conjunto: encareceu em termos relativos.",
+          "Ficou mais barato": "Subir mais que a média é ficar relativamente mais caro. Subiu 20% contra 5% do conjunto: encareceu em termos relativos."
+        }
+      },
+      {
+        "id": "inflacao-4-9",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:verificacao-de-solucao",
+        "prompt": "Depois de resolver uma atividade da missão “Preços no tempo”, coloque em ordem os passos para conferir a resposta.",
+        "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A conferência termina olhando a resposta de novo.",
+          "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "solve",
+            "label": "Recalcular e testar um caso simples"
+          },
+          {
+            "id": "verify",
+            "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
+          },
+          {
+            "id": "understand",
+            "label": "Retomar a pergunta e a unidade esperada"
+          },
+          {
+            "id": "represent",
+            "label": "Refazer a relação usada na solução"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "inflacao-4-10",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:argumentacao-2",
+        "prompt": "Um colega diz que um salário que subiu 5% em um ano com inflação de 5% 'ganhou 5%'. Explique o erro usando poder de compra.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: a diferença entre valor nominal e poder de compra.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Se os preços subiram 5%, o que custava R$ 100 custa R$ 105. Um salário que subiu 5% compra exatamente a mesma cesta de antes: o ganho em reais foi de 5%, mas o ganho em poder de compra foi zero. 'Ganhar' de verdade seria subir mais que os preços."
+      }
+    ]
+  },
+  {
+    "id": "inflacao-5",
+    "version": 1,
+    "title": "Inflação para decidir",
+    "skillId": "inflacao",
+    "objective": "Analisar afirmações e escolhas financeiras considerando a inflação.",
+    "introduction": "Toda comparação de dinheiro no tempo precisa perguntar: nominal ou real? A resposta muda decisões sobre salário, poupança e dívida.",
+    "lab": "bars",
+    "free": false,
+    "kind": "mission",
+    "stage": "challenge",
+    "prerequisites": ["inflacao-4"],
+    "estimatedMinutes": 18,
+    "items": [
+      {
+        "id": "inflacao-5-1",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:decisao",
+        "prompt": "Uma pessoa guarda R$ 5.000 em casa por um ano com inflação de 8%. Ao final, o dinheiro:",
+        "explanation": "5.000 ÷ 1,08 é cerca de 4.630: as notas são as mesmas, mas compram menos.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Toda comparação de dinheiro no tempo precisa perguntar: nominal ou real?",
+          "Confira cada etapa. 5.000 ÷ 1,08 é cerca de 4.630: as notas são as mesmas, mas compram menos."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Continua sendo R$ 5.000 e compra o mesmo que comprava antes",
+          "Continua sendo R$ 5.000, mas compra o que R$ 4.630 compravam antes",
+          "Continua sendo R$ 5.000, mas compra o que R$ 4.600 compravam antes"
+        ],
+        "answer": "Continua sendo R$ 5.000, mas compra o que R$ 4.630 compravam antes",
+        "misconceptions": {
+          "Continua sendo R$ 5.000, mas compra o que R$ 4.600 compravam antes": "4.600 tira 8% de 5.000; o poder de compra se acha dividindo por 1,08, o que dá cerca de 4.630. 5.000 ÷ 1,08 é cerca de 4.630: as notas são as mesmas, mas compram menos.",
+          "Continua sendo R$ 5.000 e compra o mesmo que comprava antes": "Com preços 8% maiores, o mesmo dinheiro compra menos. 5.000 ÷ 1,08 é cerca de 4.630: as notas são as mesmas, mas compram menos."
+        }
+      },
+      {
+        "id": "inflacao-5-2",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:decisao",
+        "prompt": "Um investimento rende 11% ao ano e a inflação é 5%. Qual é o rendimento real aproximado, em porcentagem, arredondado para uma casa decimal?",
+        "explanation": "1,11 ÷ 1,05 = 1,0571: cerca de 5,7%.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Toda comparação de dinheiro no tempo precisa perguntar: nominal ou real?",
+          "Confira cada etapa. 1,11 ÷ 1,05 = 1,0571: cerca de 5,7%."
+        ],
+        "purpose": "discovery",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 5.7,
+          "tolerance": 0,
+          "acceptedForms": ["decimal", "fraction"]
+        },
+        "misreads": [
+          {
+            "value": 6,
+            "feedback": "6% é a subtração das taxas; a divisão dos fatores dá 5,7%."
+          }
+        ]
+      },
+      {
+        "id": "inflacao-5-3",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:decisao",
+        "prompt": "Um empregador oferece reajuste de 3% em um ano com inflação de 4,5%. Aceitar significa:",
+        "explanation": "1,03 ÷ 1,045 é cerca de 0,986: uma perda de cerca de 1,4%.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Toda comparação de dinheiro no tempo precisa perguntar: nominal ou real?",
+          "Confira cada etapa. 1,03 ÷ 1,045 é cerca de 0,986: uma perda de cerca de 1,4%."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Perder cerca de 4,5% de poder de compra",
+          "Ganhar cerca de 3% de poder de compra",
+          "Perder cerca de 1,4% de poder de compra"
+        ],
+        "answer": "Perder cerca de 1,4% de poder de compra",
+        "misconceptions": {
+          "Ganhar cerca de 3% de poder de compra": "Os 3% são ganho nominal; como os preços subiram 4,5%, o poder de compra caiu. 1,03 ÷ 1,045 é cerca de 0,986: uma perda de cerca de 1,4%.",
+          "Perder cerca de 4,5% de poder de compra": "4,5% esquece o reajuste; os 3% compensam boa parte da alta dos preços. 1,03 ÷ 1,045 é cerca de 0,986: uma perda de cerca de 1,4%."
+        }
+      },
+      {
+        "id": "inflacao-5-4",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:decisao",
+        "prompt": "Uma dívida fixa de R$ 1.000, sem juros, será paga daqui a um ano. Com inflação de 10%, quanto ela pesa hoje em poder de compra, em reais? Arredonde para o inteiro mais próximo.",
+        "explanation": "1.000 ÷ 1,1 = 909: a dívida fixa fica mais leve com a inflação.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Toda comparação de dinheiro no tempo precisa perguntar: nominal ou real?",
+          "Confira cada etapa. 1.000 ÷ 1,1 = 909: a dívida fixa fica mais leve com a inflação."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 909,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 1100,
+            "feedback": "1.100 seria uma dívida corrigida pela inflação; esta é fixa."
+          }
+        ]
+      },
+      {
+        "id": "inflacao-5-5",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:decisao",
+        "prompt": "Uma notícia diz: 'a inflação de 2025 foi positiva e a menor em cinco anos'. O que se pode concluir?",
+        "explanation": "Os preços subiram menos em 2025 do que nos quatro anos anteriores, mas ainda subiram: inflação menor é subida mais lenta, não descida.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Toda comparação de dinheiro no tempo precisa perguntar: nominal ou real?",
+          "Confira cada etapa. Os preços subiram menos em 2025 do que nos quatro anos anteriores, mas ainda subiram: inflação menor é subida mais lenta, não descida."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Que os preços subiram mais devagar que nos anos anteriores",
+          "Que os preços caíram em 2025, depois de anos subindo",
+          "Que os preços de 2025 são os menores em cinco anos"
+        ],
+        "answer": "Que os preços subiram mais devagar que nos anos anteriores",
+        "misconceptions": {
+          "Que os preços caíram em 2025, depois de anos subindo": "Só inflação negativa faria os preços caírem. Os preços subiram menos em 2025 do que nos quatro anos anteriores, mas ainda subiram: inflação menor é subida mais lenta, não descida.",
+          "Que os preços de 2025 são os menores em cinco anos": "Os preços de 2025 são os maiores da série, só subiram mais devagar. Os preços subiram menos em 2025 do que nos quatro anos anteriores, mas ainda subiram: inflação menor é subida mais lenta, não descida."
+        }
+      },
+      {
+        "id": "inflacao-5-6",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:decisao",
+        "prompt": "Uma família quer manter o poder de compra de R$ 2.000 guardados durante um ano com inflação de 6%. Quantos reais de rendimento ela precisa, no mínimo?",
+        "explanation": "6% de 2.000 = 120.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Toda comparação de dinheiro no tempo precisa perguntar: nominal ou real?",
+          "Confira cada etapa. 6% de 2.000 = 120."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 120,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": [
+          {
+            "value": 6,
+            "feedback": "6 é a taxa; o valor depende dos 2.000."
+          }
+        ]
+      },
+      {
+        "id": "inflacao-5-7",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:decisao",
+        "prompt": "Entre uma aplicação que rende 9% ao ano e outra que rende 'inflação + 3%', em um ano com inflação de 7%, a melhor foi:",
+        "explanation": "Inflação mais 3%: 1,07 × 1,03 = 1,1021, mais que 1,09.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Toda comparação de dinheiro no tempo precisa perguntar: nominal ou real?",
+          "Confira cada etapa. Inflação mais 3%: 1,07 × 1,03 = 1,1021, mais que 1,09."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "As duas empatam",
+          "A primeira, porque 9% é mais que 3%",
+          "A segunda: 1,07 × 1,03, cerca de 10,2%"
+        ],
+        "answer": "A segunda: 1,07 × 1,03, cerca de 10,2%",
+        "misconceptions": {
+          "A primeira, porque 9% é mais que 3%": "Os 3% são além da inflação de 7%. Inflação mais 3%: 1,07 × 1,03 = 1,1021, mais que 1,09.",
+          "As duas empatam": "10,2% e 9% são diferentes. Inflação mais 3%: 1,07 × 1,03 = 1,1021, mais que 1,09."
+        }
+      },
+      {
+        "id": "inflacao-5-8",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:decisao",
+        "prompt": "Por que comparar o preço de um produto hoje com o preço de 20 anos atrás sem corrigir pela inflação leva a conclusões erradas?",
+        "explanation": "Sem corrigir, tudo parece ter ficado mais caro, mesmo o que ficou mais barato em termos reais. A comparação certa usa valores corrigidos pela inflação acumulada.",
+        "hints": [
+          "Separe os dados da pergunta antes de calcular.",
+          "Retome a ideia da missão. Toda comparação de dinheiro no tempo precisa perguntar: nominal ou real?",
+          "Confira cada etapa. Sem corrigir, tudo parece ter ficado mais caro, mesmo o que ficou mais barato em termos reais. A comparação certa usa valores corrigidos pela inflação acumulada."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "choice",
+        "options": [
+          "Porque há 20 anos os preços eram em outra moeda",
+          "Porque o real de hoje compra mais que o de 20 anos atrás",
+          "Porque o real de hoje compra menos que o de 20 anos atrás"
+        ],
+        "answer": "Porque o real de hoje compra menos que o de 20 anos atrás",
+        "misconceptions": {
+          "Porque o real de hoje compra mais que o de 20 anos atrás": "É o contrário: com a inflação, cada real compra menos com o passar dos anos. Sem corrigir, tudo parece ter ficado mais caro, mesmo o que ficou mais barato em termos reais. A comparação certa usa valores corrigidos pela inflação acumulada.",
+          "Porque há 20 anos os preços eram em outra moeda": "O real circula desde 1994, então há 20 anos os preços já eram em reais; o problema é o real ter perdido poder de compra. Sem corrigir, tudo parece ter ficado mais caro, mesmo o que ficou mais barato em termos reais. A comparação certa usa valores corrigidos pela inflação acumulada."
+        }
+      },
+      {
+        "id": "inflacao-5-9",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:comparacao-de-metodos",
+        "prompt": "Na missão “Inflação para decidir”, coloque em ordem os passos para resolver uma atividade por dois caminhos e comparar.",
+        "explanation": "Comparar dois caminhos com os mesmos dados mostra se a conclusão é firme.",
+        "hints": [
+          "O que precisa vir primeiro, antes de fazer qualquer conta?",
+          "A escolha vem só depois de comparar.",
+          "A ordem completa é: descrever duas estratégias possíveis, depois executar as duas com os mesmos dados, depois comparar etapas e resultados, depois escolher uma conclusão e justificar a escolha."
+        ],
+        "purpose": "guided-practice",
+        "domain": "olitef",
+        "type": "ordering",
+        "steps": [
+          {
+            "id": "verify",
+            "label": "Escolher uma conclusão e justificar a escolha"
+          },
+          {
+            "id": "understand",
+            "label": "Descrever duas estratégias possíveis"
+          },
+          {
+            "id": "represent",
+            "label": "Executar as duas com os mesmos dados"
+          },
+          {
+            "id": "solve",
+            "label": "Comparar etapas e resultados"
+          }
+        ],
+        "grading": {
+          "mode": "exact",
+          "order": ["understand", "represent", "solve", "verify"]
+        }
+      },
+      {
+        "id": "inflacao-5-10",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:argumentacao-3",
+        "prompt": "Mostre por que duas famílias com o mesmo salário podem sentir inflações diferentes, usando uma cesta com pesos.",
+        "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado.",
+        "hints": [
+          "Declare primeiro a relação que você vai usar.",
+          "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
+          "Conclua retomando exatamente o que precisava ser explicado."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "justification",
+        "response": {
+          "label": "Escreva sua justificativa",
+          "minLength": 30,
+          "maxLength": 800
+        },
+        "rubric": [
+          "Usa com correção a ideia central: a diferença entre valor nominal e poder de compra.",
+          "Conecta a relação ao caso ou afirmação da atividade.",
+          "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
+        ],
+        "sampleResponse": "Uma família gasta 60% com alimentação e 40% com transporte; outra gasta 20% e 80%. Se a alimentação sobe 10% e o transporte 0%, a primeira sente 0,6 × 10 = 6% e a segunda sente 0,2 × 10 = 2%. A inflação oficial é uma média dos pesos de todo mundo; a de cada casa depende de onde o dinheiro dela vai."
+      }
+    ]
+  },
+  {
+    "id": "inflacao-recuperacao-1",
+    "version": 1,
+    "title": "Inflação e poder de compra: novo encontro 1",
+    "skillId": "inflacao",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "São três questões novas. Experimente antes de pedir uma pista; se precisar, ela está aqui para ajudar. O segundo encontro abre em outro dia, depois de você responder às três questões deste encontro.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "inflacao-recuperacao-1-1",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:cesta-com-pesos",
+        "prompt": "Numa cesta hipotética, 60% do gasto é com alimentos que sobem 10%; os outros 40% não mudam. Qual é a alta da cesta, em %?",
+        "explanation": "0,60 × 10% + 0,40 × 0% = 6%.",
+        "hints": [
+          "O índice da cesta depende de quanto cada item pesa no gasto.",
+          "Calcule a média das variações ponderada pelas participações iniciais.",
+          "0,60 × 10% + 0,40 × 0% = 6%."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "inflacao-recuperacao-1-2",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:ganho-real",
+        "prompt": "Um valor cresce 21% e os preços sobem 10% no mesmo período. Qual é o ganho real exato, em %?",
+        "explanation": "1,21/1,10 − 1 = 0,10 = 10%.",
+        "hints": [
+          "Compare o fator do rendimento ao fator dos preços.",
+          "Divida (1 + rendimento) por (1 + inflação), subtraia 1 e converta em %.",
+          "1,21/1,10 − 1 = 0,10 = 10%."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 10,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "inflacao-recuperacao-1-3",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:corrigir-valores",
+        "prompt": "Uma quantia era R$ 680. Com inflação acumulada hipotética de 25%, qual quantia em reais preserva seu poder de compra?",
+        "explanation": "680 × 1,25 = 850.",
+        "hints": [
+          "Manter poder de compra exige acompanhar o fator dos preços.",
+          "Multiplique o valor antigo pelo fator acumulado da inflação.",
+          "680 × 1,25 = 850."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 850,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  },
+  {
+    "id": "inflacao-recuperacao-2",
+    "version": 1,
+    "title": "Inflação e poder de compra: novo encontro 2",
+    "skillId": "inflacao",
+    "objective": "Aplicar três estratégias em situações novas e observar o que já consegue resolver sem pistas.",
+    "introduction": "Em outro dia, reencontre as três estratégias em situações diferentes. Repetir uma questão ajuda a estudar; a autonomia usa a primeira tentativa em questões novas.",
+    "lab": null,
+    "free": false,
+    "kind": "recovery",
+    "stage": "practice",
+    "prerequisites": [],
+    "estimatedMinutes": 6,
+    "items": [
+      {
+        "id": "inflacao-recuperacao-2-1",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:cesta-com-pesos",
+        "prompt": "Uma cesta tem metade do gasto em um grupo que sobe 8% e metade em outro que sobe 4%. Qual é a alta da cesta, em %?",
+        "explanation": "0,5 × 8% + 0,5 × 4% = 6%.",
+        "hints": [
+          "O índice da cesta depende de quanto cada item pesa no gasto.",
+          "Calcule a média das variações ponderada pelas participações iniciais.",
+          "0,5 × 8% + 0,5 × 4% = 6%."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 6,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "inflacao-recuperacao-2-2",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:ganho-real",
+        "prompt": "Um salário cresce 8% enquanto os preços sobem 20%. Qual é a variação real em %, com sinal?",
+        "explanation": "1,08/1,20 − 1 = −0,10 = −10%.",
+        "hints": [
+          "Compare o fator do rendimento ao fator dos preços.",
+          "Divida (1 + rendimento) por (1 + inflação), subtraia 1 e converta em %.",
+          "1,08/1,20 − 1 = −0,10 = −10%."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": -10,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      },
+      {
+        "id": "inflacao-recuperacao-2-3",
+        "skillId": "inflacao",
+        "familyId": "inflacao:learn:corrigir-valores",
+        "prompt": "Uma cesta passou de R$ 240 para R$ 276. Qual foi a inflação dessa cesta em %?",
+        "explanation": "(276 − 240)/240 = 0,15 = 15%.",
+        "hints": [
+          "Manter poder de compra exige acompanhar o fator dos preços.",
+          "Divida o aumento pelo preço inicial e converta a razão em porcentagem.",
+          "(276 − 240)/240 = 0,15 = 15%."
+        ],
+        "purpose": "independent-practice",
+        "domain": "olitef",
+        "type": "numeric",
+        "grading": {
+          "value": 15,
+          "tolerance": 0,
+          "acceptedForms": ["integer", "decimal"]
+        },
+        "misreads": []
+      }
+    ]
+  }
+]

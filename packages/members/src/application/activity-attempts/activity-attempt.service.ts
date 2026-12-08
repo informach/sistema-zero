@@ -33,8 +33,14 @@ import {
   VariantSuccessorCommandSchema,
   VerifyAttemptCommandSchema,
 } from '@sistemazero/core/activity-attempts'
-import { parseActivityInteractionState } from '@sistemazero/core/activity-interactions'
-import { evaluateActivityInteraction } from '@sistemazero/core/activity-interactions/evaluate'
+import {
+  mergeActivityInteractionSupport,
+  parseActivityInteractionState,
+} from '@sistemazero/core/activity-interactions'
+import {
+  evaluateActivityInteraction,
+  isActivityInteractionAnswered,
+} from '@sistemazero/core/activity-interactions/evaluate'
 import { toLearnerActivityContent } from '@sistemazero/core/activity-library'
 import { ValidationError } from '@sistemazero/core/errors'
 import type { SectionObjectiveRule } from '@sistemazero/core/learning'
@@ -51,6 +57,7 @@ import {
 import {
   ACTIVITY_INTERACTION_EVALUATOR_RELEASE,
   ActivityInteractionPayloadSchema,
+  assertActivityInteractionPayloadSize,
 } from '../../domain/activity-attempts/interactive-response'
 import {
   citedLearnerMaterial,
@@ -1113,6 +1120,15 @@ export class ActivityAttemptService {
     } catch {
       throw new ValidationError('Resposta inválida para esta atividade.')
     }
+    const answered = isActivityInteractionAnswered(step.workspace.interaction, state)
+    if ((command.support?.openedHints ?? 0) > step.workspace.interaction.hints.length)
+      throw new ValidationError('A quantidade de pistas não corresponde a esta atividade.')
+    if (
+      command.action === 'submit' &&
+      attempt.policy.policyVersion === 'sz-activity-attempt-v3' &&
+      !answered
+    )
+      throw new ValidationError('Preencha uma resposta válida antes de registrar esta etapa.')
     const evaluation =
       command.action === 'submit'
         ? evaluateActivityInteraction(step.workspace.interaction, state)
@@ -1122,6 +1138,8 @@ export class ActivityAttemptService {
       state,
       feedback: evaluation?.feedback ?? '',
       summary: evaluation?.summary ?? '',
+      submitted: command.action === 'submit' && answered,
+      ...(evaluation?.review ? { review: evaluation.review } : {}),
     })
     const now = this.deps.clock()
     await this.deps.repository.inLearnerOperation(
@@ -1146,6 +1164,28 @@ export class ActivityAttemptService {
           { state: 'in_progress' },
           now,
         )
+        const previousInteraction = (
+          await this.deps.repository.latestInteractions(attempt.id, tx)
+        ).find((item) => item.stepId === command.stepId)
+        const previousPayload = previousInteraction
+          ? ActivityInteractionPayloadSchema.parse(previousInteraction.interactionPayload)
+          : undefined
+        const support = mergeActivityInteractionSupport(
+          command,
+          previousInteraction
+            ? {
+                withSupport: previousInteraction.withSupport,
+                ...(previousPayload?.support ? { support: previousPayload.support } : {}),
+              }
+            : undefined,
+        )
+        const interactionPayload = {
+          ...payload,
+          ...(support.support ? { support: support.support } : {}),
+        }
+        // O envelope inclui a devolutiva privada e os apoios conservados da etapa. Se exceder
+        // o CHECK do banco, a transação desfaz também o CAS e não consome a operação.
+        assertActivityInteractionPayloadSize(interactionPayload)
         await this.deps.repository.insertEvidence(
           tx,
           [
@@ -1160,9 +1200,9 @@ export class ActivityAttemptService {
               result: evaluation?.result ?? 'saved',
               source: evaluation ? 'system' : 'learner',
               actorId: learner.profileId,
-              withSupport: command.withSupport,
+              withSupport: support.withSupport,
               statement: null,
-              interactionPayload: payload,
+              interactionPayload,
               evaluatorRelease: evaluation ? ACTIVITY_INTERACTION_EVALUATOR_RELEASE : null,
               operationId: command.operationId,
             },
@@ -1277,6 +1317,9 @@ export class ActivityAttemptService {
           result: item.result,
           feedback: payload.data.feedback,
           summary: payload.data.summary,
+          ...(payload.data.submitted !== undefined ? { submitted: payload.data.submitted } : {}),
+          ...(payload.data.review ? { review: payload.data.review } : {}),
+          ...(payload.data.support ? { support: payload.data.support } : {}),
           withSupport: item.withSupport,
           recordedAt: item.recordedAt.toISOString(),
         })
@@ -1331,10 +1374,11 @@ export class ActivityAttemptService {
             role: item.source as 'guardian' | 'teacher' | 'professional',
             result: item.result as 'confirmed' | 'not_yet',
           })),
-        interactions: interactions.map(({ stepId, result, withSupport }) => ({
+        interactions: interactions.map(({ stepId, result, withSupport, submitted }) => ({
           stepId,
           result,
           withSupport,
+          ...(submitted !== undefined ? { submitted } : {}),
         })),
         confirmerAvailable,
       },
@@ -1346,7 +1390,11 @@ export class ActivityAttemptService {
     if (attempt.profileId !== learner.profileId) throw attemptErrors.notFound()
     const pinned = await this.pinned(attempt.revisionId)
     if (pinned.revision.withdrawal?.blocksExecution) throw new ActivityRevisionWithdrawnError()
-    const content = toLearnerActivityContent(pinned.content, attempt.variantId)
+    const deferFeedback =
+      attempt.policy.interactionMode === 'assessment' && attempt.state !== 'completed'
+    const content = toLearnerActivityContent(pinned.content, attempt.variantId, {
+      revealAssessmentHints: !deferFeedback,
+    })
     if (!content) throw new ActivityAccessDeniedError()
     const { facts, revisions, evidence, interactions } = await this.facts(attempt, true)
     const decision = decideAttemptCompletion(attempt.policy, facts)
@@ -1376,7 +1424,18 @@ export class ActivityAttemptService {
         revision: item.projectRevision,
         result: item.result,
       })),
-      ...(interactions.length ? { interactions } : {}),
+      ...(interactions.length
+        ? {
+            interactions: deferFeedback
+              ? interactions.map(({ review: _review, ...response }) => ({
+                  ...response,
+                  result: response.result === 'saved' ? 'saved' : 'pending',
+                  feedback: '',
+                  summary: '',
+                }))
+              : interactions,
+          }
+        : {}),
       missing,
       context: {
         kind: 'activity',

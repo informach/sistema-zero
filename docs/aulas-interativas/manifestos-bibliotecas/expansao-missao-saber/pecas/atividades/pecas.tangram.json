@@ -1,0 +1,505 @@
+{
+  "schemaVersion": 1,
+  "kind": "activity",
+  "sourceNamespace": "informach.missao-saber.pecas",
+  "key": "pecas.tangram",
+  "contentVersion": 1,
+  "content": {
+    "title": "Tangram",
+    "description": "Junte as sete peças para formar um quadrado.",
+    "objectives": [
+      {
+        "key": "montar",
+        "observableResult": "Combinar, girar e reposicionar as peças para preencher o alvo, revendo os encaixes.",
+        "criterionKeys": ["encaixe"]
+      }
+    ],
+    "criteria": [
+      {
+        "key": "encaixe",
+        "statement": "Montar o alvo com todas as peças sem sobreposição ou peças para fora.",
+        "verification": "interactive_check",
+        "scope": "creator_action",
+        "requiresAuthorialChange": false,
+        "ruleRef": "interactive-response-v1"
+      }
+    ],
+    "skillsPracticed": ["planejar", "testar"],
+    "curricularReferences": [],
+    "startingInstructions": "Junte as sete peças para formar um quadrado.\n\nEscolha uma peça e use os botões ou o teclado para movê-la e girá-la. Você também pode arrastar. Salve a montagem para continuar depois; use Conferir quando quiser testar o encaixe.",
+    "playtestProcedure": [],
+    "homeGuide": null,
+    "professionalGuide": null,
+    "homeGuidance": [
+      "Convide a criança a escolher uma peça de cada vez e dizer onde pretende colocá-la. Ajude na leitura e nos controles quando necessário.",
+      "Quando uma tentativa não encaixar, pergunte o que ela pode girar ou reposicionar. Registre o apoio sem transformá-lo em desconto.",
+      "Você pode explorar a mesma ideia com formas de papel ou blocos disponíveis em casa. A montagem salva permite fazer pausas."
+    ],
+    "professionalGuidance": [
+      "Observe as tentativas de decomposição, rotação e recomposição. O encaixe conferido descreve esta tarefa; não é um diagnóstico nem um retrato geral da criança.",
+      "A faixa e os anos são uma adaptação editorial das faixas a–d da fonte. A faixa d significa 8º ano em diante; revise mediação, linguagem e referências antes de publicar.",
+      "A correção aceita qualquer montagem geometricamente válida. A montagem de referência e a estratégia permanecem na autoria da equipe."
+    ],
+    "variants": [
+      {
+        "key": "familia",
+        "title": "Montar em família",
+        "modality": "interactive",
+        "interactionPolicy": {
+          "mode": "mastery"
+        },
+        "audience": "home",
+        "devices": ["desktop", "tablet", "phone"],
+        "format": "solve",
+        "authorialContribution": "Escolher os encaixes, testar giros e construir a própria montagem.",
+        "requiredChanges": [],
+        "baseline": null,
+        "solution": null,
+        "estimatedMinutes": 20,
+        "prerequisites": [],
+        "supports": [
+          "Ler o objetivo com alguém.",
+          "Usar os botões ou o teclado no lugar do arrasto."
+        ],
+        "alternatives": [
+          "Salvar, fazer uma pausa e continuar a montagem.",
+          "Usar as diferentes vistas nos desafios de sólidos."
+        ],
+        "steps": [
+          {
+            "key": "montagem",
+            "title": "Monte as peças",
+            "learnerDocument": null,
+            "workspace": {
+              "kind": "interactive",
+              "interaction": {
+                "version": 1,
+                "prompt": "Junte as sete peças para formar um quadrado.",
+                "hints": [],
+                "kind": "pieces",
+                "config": {
+                  "challenge": {
+                    "id": "tangram",
+                    "nome": "Tangram",
+                    "conhecidoComo": "Tangram",
+                    "faixa": "a",
+                    "objetivo": "Junte as sete peças para formar um quadrado.",
+                    "tipo": "livre-plano",
+                    "pecas": [
+                      {
+                        "id": "grande-1",
+                        "nome": "Triângulo grande",
+                        "cor": "#2FBF6B",
+                        "partes": [[[-2, -0.666667], [2, -0.666667], [0, 1.333333]]]
+                      },
+                      {
+                        "id": "grande-2",
+                        "nome": "Outro triângulo grande",
+                        "cor": "#8B5CF6",
+                        "partes": [[[-0.666667, -2], [1.333333, 0], [-0.666667, 2]]]
+                      },
+                      {
+                        "id": "medio",
+                        "nome": "Triângulo médio",
+                        "cor": "#FFC23C",
+                        "partes": [
+                          [[0.666667, -1.333333], [0.666667, 0.666667], [-1.333333, 0.666667]]
+                        ]
+                      },
+                      {
+                        "id": "pequeno-1",
+                        "nome": "Triângulo pequeno",
+                        "cor": "#FF8A3D",
+                        "partes": [[[0.333333, -1], [0.333333, 1], [-0.666667, 0]]]
+                      },
+                      {
+                        "id": "pequeno-2",
+                        "nome": "Outro triângulo pequeno",
+                        "cor": "#1B5CF3",
+                        "partes": [[[0, -0.666667], [1, 0.333333], [-1, 0.333333]]]
+                      },
+                      {
+                        "id": "quadrado",
+                        "nome": "Quadrado",
+                        "cor": "#22C9E0",
+                        "partes": [[[-1, 0], [0, -1], [1, 0], [0, 1]]]
+                      },
+                      {
+                        "id": "paralelogramo",
+                        "nome": "Paralelogramo",
+                        "cor": "#0D844C",
+                        "partes": [[[-1.5, 0.5], [-0.5, -0.5], [1.5, -0.5], [0.5, 0.5]]]
+                      }
+                    ],
+                    "alvo": [[[0, 0], [4, 0], [4, 4], [0, 4]]],
+                    "modo": "cobrir",
+                    "giro": 45,
+                    "espelho": true
+                  },
+                  "initialArrangement": {
+                    "tipo": "livre-plano",
+                    "poses": {
+                      "grande-2": {
+                        "x": 1.33,
+                        "y": -2.8,
+                        "angulo": 180,
+                        "espelho": false
+                      },
+                      "quadrado": {
+                        "x": 3.5,
+                        "y": -1.8,
+                        "angulo": 180,
+                        "espelho": false
+                      },
+                      "paralelogramo": {
+                        "x": 5.5,
+                        "y": -2.3,
+                        "angulo": 90,
+                        "espelho": false
+                      },
+                      "pequeno-1": {
+                        "x": 1,
+                        "y": -5.97,
+                        "angulo": 270,
+                        "espelho": false
+                      },
+                      "medio": {
+                        "x": 3.17,
+                        "y": -5.97,
+                        "angulo": 90,
+                        "espelho": false
+                      },
+                      "grande-1": {
+                        "x": 1.33,
+                        "y": -9.8,
+                        "angulo": 90,
+                        "espelho": false
+                      },
+                      "pequeno-2": {
+                        "x": 3.5,
+                        "y": -8.13,
+                        "angulo": 0,
+                        "espelho": false
+                      }
+                    }
+                  }
+                },
+                "solution": {
+                  "engineVersion": "pieces-v1",
+                  "explanation": "Comece pelos dois triângulos grandes: eles formam metade do quadrado. O resto se encaixa no outro triângulo.",
+                  "referenceArrangement": {
+                    "tipo": "livre-plano",
+                    "poses": {
+                      "grande-1": {
+                        "x": 2,
+                        "y": 0.666667,
+                        "angulo": 0,
+                        "espelho": false
+                      },
+                      "grande-2": {
+                        "x": 0.666667,
+                        "y": 2,
+                        "angulo": 0,
+                        "espelho": false
+                      },
+                      "medio": {
+                        "x": 3.333333,
+                        "y": 3.333333,
+                        "angulo": 0,
+                        "espelho": false
+                      },
+                      "pequeno-1": {
+                        "x": 3.666667,
+                        "y": 1,
+                        "angulo": 0,
+                        "espelho": false
+                      },
+                      "pequeno-2": {
+                        "x": 2,
+                        "y": 2.666667,
+                        "angulo": 0,
+                        "espelho": false
+                      },
+                      "quadrado": {
+                        "x": 3,
+                        "y": 2,
+                        "angulo": 0,
+                        "espelho": false
+                      },
+                      "paralelogramo": {
+                        "x": 1.5,
+                        "y": 3.5,
+                        "angulo": 0,
+                        "espelho": false
+                      }
+                    }
+                  }
+                },
+                "provenance": {
+                  "repository": "informach/informach-apps",
+                  "commit": "e26917c48774e10cd3587b060056de831790f597",
+                  "path": "apps/missao-saber/src/features/pecas",
+                  "sourceActivityId": "tangram",
+                  "sourceVersion": 1,
+                  "adaptationVersion": 1
+                }
+              }
+            },
+            "learning": {
+              "skillKey": "composicao-de-figuras",
+              "problemFamilyKey": "pecas:tangram",
+              "purpose": "independent-practice",
+              "domain": "common",
+              "sourceItemId": "tangram"
+            },
+            "criterionKeys": ["encaixe"],
+            "assets": []
+          }
+        ]
+      },
+      {
+        "key": "profissional",
+        "title": "Montar com mediação",
+        "modality": "interactive",
+        "interactionPolicy": {
+          "mode": "mastery"
+        },
+        "audience": "professional",
+        "devices": ["desktop", "tablet", "phone"],
+        "format": "solve",
+        "authorialContribution": "Escolher os encaixes, testar giros e construir a própria montagem.",
+        "requiredChanges": [],
+        "baseline": null,
+        "solution": null,
+        "estimatedMinutes": 20,
+        "prerequisites": [],
+        "supports": [
+          "Ler o objetivo com alguém.",
+          "Usar os botões ou o teclado no lugar do arrasto."
+        ],
+        "alternatives": [
+          "Salvar, fazer uma pausa e continuar a montagem.",
+          "Usar as diferentes vistas nos desafios de sólidos."
+        ],
+        "steps": [
+          {
+            "key": "montagem",
+            "title": "Monte as peças",
+            "learnerDocument": null,
+            "workspace": {
+              "kind": "interactive",
+              "interaction": {
+                "version": 1,
+                "prompt": "Junte as sete peças para formar um quadrado.",
+                "hints": [],
+                "kind": "pieces",
+                "config": {
+                  "challenge": {
+                    "id": "tangram",
+                    "nome": "Tangram",
+                    "conhecidoComo": "Tangram",
+                    "faixa": "a",
+                    "objetivo": "Junte as sete peças para formar um quadrado.",
+                    "tipo": "livre-plano",
+                    "pecas": [
+                      {
+                        "id": "grande-1",
+                        "nome": "Triângulo grande",
+                        "cor": "#2FBF6B",
+                        "partes": [[[-2, -0.666667], [2, -0.666667], [0, 1.333333]]]
+                      },
+                      {
+                        "id": "grande-2",
+                        "nome": "Outro triângulo grande",
+                        "cor": "#8B5CF6",
+                        "partes": [[[-0.666667, -2], [1.333333, 0], [-0.666667, 2]]]
+                      },
+                      {
+                        "id": "medio",
+                        "nome": "Triângulo médio",
+                        "cor": "#FFC23C",
+                        "partes": [
+                          [[0.666667, -1.333333], [0.666667, 0.666667], [-1.333333, 0.666667]]
+                        ]
+                      },
+                      {
+                        "id": "pequeno-1",
+                        "nome": "Triângulo pequeno",
+                        "cor": "#FF8A3D",
+                        "partes": [[[0.333333, -1], [0.333333, 1], [-0.666667, 0]]]
+                      },
+                      {
+                        "id": "pequeno-2",
+                        "nome": "Outro triângulo pequeno",
+                        "cor": "#1B5CF3",
+                        "partes": [[[0, -0.666667], [1, 0.333333], [-1, 0.333333]]]
+                      },
+                      {
+                        "id": "quadrado",
+                        "nome": "Quadrado",
+                        "cor": "#22C9E0",
+                        "partes": [[[-1, 0], [0, -1], [1, 0], [0, 1]]]
+                      },
+                      {
+                        "id": "paralelogramo",
+                        "nome": "Paralelogramo",
+                        "cor": "#0D844C",
+                        "partes": [[[-1.5, 0.5], [-0.5, -0.5], [1.5, -0.5], [0.5, 0.5]]]
+                      }
+                    ],
+                    "alvo": [[[0, 0], [4, 0], [4, 4], [0, 4]]],
+                    "modo": "cobrir",
+                    "giro": 45,
+                    "espelho": true
+                  },
+                  "initialArrangement": {
+                    "tipo": "livre-plano",
+                    "poses": {
+                      "grande-2": {
+                        "x": 1.33,
+                        "y": -2.8,
+                        "angulo": 180,
+                        "espelho": false
+                      },
+                      "quadrado": {
+                        "x": 3.5,
+                        "y": -1.8,
+                        "angulo": 180,
+                        "espelho": false
+                      },
+                      "paralelogramo": {
+                        "x": 5.5,
+                        "y": -2.3,
+                        "angulo": 90,
+                        "espelho": false
+                      },
+                      "pequeno-1": {
+                        "x": 1,
+                        "y": -5.97,
+                        "angulo": 270,
+                        "espelho": false
+                      },
+                      "medio": {
+                        "x": 3.17,
+                        "y": -5.97,
+                        "angulo": 90,
+                        "espelho": false
+                      },
+                      "grande-1": {
+                        "x": 1.33,
+                        "y": -9.8,
+                        "angulo": 90,
+                        "espelho": false
+                      },
+                      "pequeno-2": {
+                        "x": 3.5,
+                        "y": -8.13,
+                        "angulo": 0,
+                        "espelho": false
+                      }
+                    }
+                  }
+                },
+                "solution": {
+                  "engineVersion": "pieces-v1",
+                  "explanation": "Comece pelos dois triângulos grandes: eles formam metade do quadrado. O resto se encaixa no outro triângulo.",
+                  "referenceArrangement": {
+                    "tipo": "livre-plano",
+                    "poses": {
+                      "grande-1": {
+                        "x": 2,
+                        "y": 0.666667,
+                        "angulo": 0,
+                        "espelho": false
+                      },
+                      "grande-2": {
+                        "x": 0.666667,
+                        "y": 2,
+                        "angulo": 0,
+                        "espelho": false
+                      },
+                      "medio": {
+                        "x": 3.333333,
+                        "y": 3.333333,
+                        "angulo": 0,
+                        "espelho": false
+                      },
+                      "pequeno-1": {
+                        "x": 3.666667,
+                        "y": 1,
+                        "angulo": 0,
+                        "espelho": false
+                      },
+                      "pequeno-2": {
+                        "x": 2,
+                        "y": 2.666667,
+                        "angulo": 0,
+                        "espelho": false
+                      },
+                      "quadrado": {
+                        "x": 3,
+                        "y": 2,
+                        "angulo": 0,
+                        "espelho": false
+                      },
+                      "paralelogramo": {
+                        "x": 1.5,
+                        "y": 3.5,
+                        "angulo": 0,
+                        "espelho": false
+                      }
+                    }
+                  }
+                },
+                "provenance": {
+                  "repository": "informach/informach-apps",
+                  "commit": "e26917c48774e10cd3587b060056de831790f597",
+                  "path": "apps/missao-saber/src/features/pecas",
+                  "sourceActivityId": "tangram",
+                  "sourceVersion": 1,
+                  "adaptationVersion": 1
+                }
+              }
+            },
+            "learning": {
+              "skillKey": "composicao-de-figuras",
+              "problemFamilyKey": "pecas:tangram",
+              "purpose": "independent-practice",
+              "domain": "common",
+              "sourceItemId": "tangram"
+            },
+            "criterionKeys": ["encaixe"],
+            "assets": []
+          }
+        ]
+      }
+    ],
+    "record": {
+      "levels": {
+        "from": 2,
+        "to": 3
+      },
+      "suggestedAges": {
+        "from": 7,
+        "to": 8
+      },
+      "primaryArea": "ma-formas-transformacoes",
+      "secondaryAreas": [],
+      "ageBand": "explorador",
+      "learningArea": "matematica"
+    },
+    "learning": {
+      "sourceNamespace": "informach.missao-saber.acervo",
+      "sourceKey": "pecas:tangram",
+      "sourceKind": "pieces",
+      "skillKeys": ["composicao-de-figuras"],
+      "prerequisiteKeys": [],
+      "trackKeys": [],
+      "stage": "challenge",
+      "gradeRange": {
+        "from": 2,
+        "to": 3
+      }
+    }
+  }
+}

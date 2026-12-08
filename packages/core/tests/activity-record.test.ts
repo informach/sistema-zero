@@ -34,15 +34,25 @@ describe('ficha da atividade', () => {
   test('accepts a level range tied to BNCC and a suggested age range', () => {
     expect(ActivityPublicationContentSchema.safeParse(withRecord(record)).success).toBe(true)
     expect(
+      ActivityPublicationContentSchema.safeParse(
+        withRecord({
+          ...record,
+          levels: { from: 10, to: 12 },
+          suggestedAges: { from: 14, to: 17 },
+        }),
+      ).success,
+    ).toBe(true)
+    expect(
       ActivityPublicationContentSchema.safeParse(withRecord({ ...record, suggestedAges: null }))
         .success,
     ).toBe(true)
   })
 
-  test('refuses inverted ranges, levels outside 0–9 and repeated areas', () => {
+  test('refuses inverted ranges, levels outside 0–12 and repeated areas', () => {
     const refused = (value: unknown) => ActivityRecordSchema.safeParse(value).success === false
     expect(refused({ ...record, levels: { from: 2, to: 1 } })).toBe(true)
-    expect(refused({ ...record, levels: { from: 0, to: 10 } })).toBe(true)
+    expect(refused({ ...record, levels: { from: -1, to: 0 } })).toBe(true)
+    expect(refused({ ...record, levels: { from: 0, to: 13 } })).toBe(true)
     expect(refused({ ...record, suggestedAges: { from: 8, to: 6 } })).toBe(true)
     expect(refused({ ...record, secondaryAreas: ['pc-padroes-classificacao'] })).toBe(true)
     expect(refused({ ...record, secondaryAreas: ['ma-medidas', 'ma-medidas'] })).toBe(true)

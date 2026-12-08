@@ -1,5 +1,8 @@
 import { ACTIVITY_MATERIAL_CONFIRM_CONSUMER } from '@sistemazero/core/activity-library'
-import { ACTIVITY_MANIFEST_COMMAND_MAX_BYTES } from '@sistemazero/core/activity-manifests'
+import {
+  ACTIVITY_MANIFEST_COMMAND_MAX_BYTES,
+  ACTIVITY_TRACK_IMPORT_MAX_BYTES,
+} from '@sistemazero/core/activity-manifests'
 import { TEAM_ADMIN_ROLES, TEAM_ROLES } from '@sistemazero/core/identity'
 import type { GatewayConfigInput } from './gateway-config.schema'
 
@@ -21,6 +24,22 @@ export function activityLibraryGatewayRoutes(transforms: Route['transforms']): R
   const team = [...TEAM_ROLES],
     admin = [...TEAM_ADMIN_ROLES]
   const staffRoutes: [string, Method, string, string[], number, number][] = [
+    [
+      'track-import-preview',
+      'POST',
+      'activity-track-import/preview',
+      team,
+      20,
+      ACTIVITY_TRACK_IMPORT_MAX_BYTES + 65_536,
+    ],
+    [
+      'track-import-apply',
+      'POST',
+      'activity-track-import/apply',
+      admin,
+      10,
+      ACTIVITY_TRACK_IMPORT_MAX_BYTES + 65_536,
+    ],
     ['libraries', 'GET', 'activity-libraries', team, 120, 0],
     ['library-create', 'POST', 'activity-libraries', admin, 30, 8_192],
     ['library', 'GET', 'activity-libraries/:libraryId', team, 120, 0],
@@ -106,7 +125,9 @@ export function activityLibraryGatewayRoutes(transforms: Route['transforms']): R
       ...(method === 'GET' ? {} : { maxBodyBytes, audit: {} }),
       // Um lote tem até 50 atividades. O retry de uma aplicação pertence ao comando
       // idempotente do Admin, não a uma segunda tentativa automática do proxy.
-      ...(id.startsWith('manifest-') ? { timeoutMs: 45_000, retries: 0 } : {}),
+      ...(id.startsWith('manifest-') || id.startsWith('track-import-')
+        ? { timeoutMs: 45_000, retries: 0 }
+        : {}),
     })),
     internal('material-confirm', 'materials/confirm', ACTIVITY_MATERIAL_CONFIRM_CONSUMER),
     internal('published', 'published', 'funnel'),
