@@ -228,6 +228,31 @@ describe('virada das criações pela administração: o serviço', () => {
       ).toBeInstanceOf(CreationCutAdminRefusedError)
   })
 
+  test('um selo de antes do vínculo (a versão 1 do arquivo) recusa com o recado de refazer a prévia', async () => {
+    const f = fixture()
+    const preview = await f.service.preview(actor, 'precopy', { operation })
+    // O selo de uma instalação anterior: o mesmo segredo, o arquivo ainda sem o vínculo.
+    const sealer = f.service as unknown as {
+      open(token: string): { file: Record<string, unknown> }
+      seal(input: Record<string, unknown>): { token: string }
+    }
+    const { binding: _binding, ...file } = sealer.open(preview.token).file
+    const old = sealer.seal({
+      step: 'precopy',
+      actorId: actor.userId,
+      operation,
+      environment: 'local',
+      resume: 0,
+      file: { ...file, version: 'criacoes-corte-passo-v1' },
+    })
+    const refused = await refusal(() =>
+      f.service.apply(actor, 'precopy', { token: old.token, confirmation: 'PRECOPIAR' }, null),
+    )
+    expect(refused instanceof CreationCutAdminRefusedError).toBe(true)
+    expect(String((refused as Error).message)).toContain('versão anterior')
+    expect(f.calls.filter((call) => call.input.apply === true)).toEqual([])
+  })
+
   test('fora da staging e do banco local, nada roda', async () => {
     const f = fixture({ environment: null })
     for (const work of [

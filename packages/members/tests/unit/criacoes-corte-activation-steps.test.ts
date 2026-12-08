@@ -14,6 +14,7 @@ import type { CreationHistoryImportRepository } from '../../src/domain/ports/cre
 const operation = randomUUID(),
   cutId = randomUUID(),
   subject = randomUUID(),
+  activationId = randomUUID(),
   actor = { userId: randomUUID(), sessionId: randomUUID() }
 const sha = (c: string) => c.repeat(64)
 const skips = { items: 1, unresolved: 1, root: sha('a') }
@@ -36,7 +37,8 @@ function harness(mode: 'frozen' | 'canonical') {
       databaseFingerprint: sha('1'),
       takenAt: '2026-12-08T12:00:00.000000Z',
       sourceMode: mode,
-      freezeOperationId: mode === 'frozen' ? command.freeze.operationId : null,
+      // Em canonical, a linha de controle guarda a operação da ativação.
+      freezeOperationId: mode === 'frozen' ? command.freeze.operationId : activationId,
       openCut: mode === 'frozen' ? { id: cutId, revision: 7, state: 'manifest_sealed' } : null,
       subjects: [],
     }),
@@ -90,6 +92,7 @@ function harness(mode: 'frozen' | 'canonical') {
       calls.push({ step: 'deactivate', input })
       return {
         preview: {
+          activation: { command: { id: activationId } },
           cut: { id: cutId, revision: 8, chainHash: sha('2'), state: 'activated' },
           proof: {
             nativeRows: 0,
@@ -223,9 +226,20 @@ describe('criacoes-corte.ts lote V7a: seal, activate e deactivate', () => {
     })
     const applied = await h.run('deactivate', 'apply', preview)
     expect(applied.summary).toMatchObject({ deactivated: 1 })
+    // A aplicação desativa a ativação que a prévia mostrou (o vínculo vai ao serviço).
+    expect(h.calls.at(-1)?.input).toMatchObject({
+      apply: true,
+      expected: {
+        activationOperationId: activationId,
+        cutId,
+        expectedRevision: 8,
+        expectedChainHash: sha('2'),
+      },
+    })
     const text = formatCreationCutStepSummary(applied, 'resultado.json')
     expect(text).toContain('lote V7a')
     expect(text).not.toContain(cutId)
+    expect(text).not.toContain(activationId)
   })
 
   test('o arquivo do passo aceita os três passos novos', () => {
@@ -240,6 +254,11 @@ describe('criacoes-corte.ts lote V7a: seal, activate e deactivate', () => {
       takenAt: '2026-12-08T12:00:00.000000Z',
       sourceMode: 'canonical',
       cutId,
+      binding: {
+        freezeOperationId: activationId,
+        openCut: null,
+        activation: { operationId: activationId, cutId, revision: 8, chainHash: sha('2') },
+      },
       summary: { zeroNativeWrites: 1 },
       report: {},
     }

@@ -11,6 +11,7 @@ export {
   type CreationCutStepFile,
   CreationCutStepFileSchema,
   CreationCutStepRefusedError,
+  parseCreationCutStepPreview,
   runCreationCutStep,
 } from '../../src/application/creations/creation-cut-steps'
 

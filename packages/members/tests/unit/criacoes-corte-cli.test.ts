@@ -818,6 +818,11 @@ describe('criacoes-corte.ts lote V4: os passos do corte', () => {
       takenAt: '2026-12-07T12:00:00.000000Z',
       sourceMode: 'frozen',
       cutId: id,
+      binding: {
+        freezeOperationId: randomUUID(),
+        openCut: { id, revision: 4 },
+        activation: null,
+      },
       summary: { items: 4, committed: 3, skipped: { fenced: 1 }, blocked: {} },
       report: { outcomes: [{ keyHash: 'b'.repeat(64), userId: id, state: 'skipped' }] },
     }

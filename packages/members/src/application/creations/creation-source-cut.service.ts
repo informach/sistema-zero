@@ -2,6 +2,7 @@ import type {
   CreationCutSkips,
   CreationCutView,
   CreationSourceActivate,
+  CreationSourceDeactivate,
 } from '@sistemazero/core/creations/creation-source-cut'
 import {
   canonicalHistoryIdentityRecords,
@@ -115,6 +116,14 @@ export type CreationActivationExpected = Pick<
   | 'objectsRoot'
   | 'drainReceiptHash'
   | 'retirementRoot'
+>
+/**
+ * A ativação que a prévia da desativação mostrou (revisão de segurança, 08/12/2026): a aplicação
+ * desativa exatamente essa, ou recusa.
+ */
+export type CreationDeactivationExpected = Pick<
+  CreationSourceDeactivate,
+  'activationOperationId' | 'cutId' | 'expectedRevision' | 'expectedChainHash'
 >
 export interface CreationImportReport {
   items: number
@@ -704,12 +713,21 @@ export class CreationSourceCutService {
   /**
    * Antes da ativação: volta ao legado com todo corte do freeze abortado. `force` (o hash das
    * linhas mudadas da prévia, confirmado pelo operador) apaga também a cópia que mudou.
+   * `expectedFreezeOperationId` (o freeze que a prévia mostrou) recusa outro freeze; o comando
+   * leva esse freeze, e o repositório confere de novo sob a trava exclusiva da fonte.
    */
   async unfreeze(
     actor: CreationHistoryActor,
-    input: { run: string; force?: { changedHash: string } },
+    input: { run: string; force?: { changedHash: string }; expectedFreezeOperationId?: string },
   ) {
     const freezeOperationId = await this.currentFreeze()
+    if (
+      input.expectedFreezeOperationId !== undefined &&
+      input.expectedFreezeOperationId !== freezeOperationId
+    )
+      throw new CreationSourceUnfreezeRefusedError(
+        'A fonte foi pausada de novo desde a prévia (outro freeze). Faça a prévia de novo. Nada foi feito.',
+      )
     return this.withAuthority(actor, [actor.userId], (authority) =>
       this.deps.imports.unfreeze(authority, {
         id: creationHistoryImportNonce(input.run, 'unfreeze', freezeOperationId),
@@ -838,12 +856,32 @@ export class CreationSourceCutService {
   /**
    * Virada, lote V7a: a desativação (canonical de volta à pausa), só com a prova SQL de nenhuma
    * escrita nativa desde a ativação. Depois de escrita nativa, só para frente: recusa.
+   * `expected` (a ativação que a prévia mostrou) recusa outra ativação ou outro estado do corte; o
+   * comando leva exatamente esses valores, que o repositório confere sob a trava exclusiva.
    */
-  async deactivate(actor: CreationHistoryActor, input: { run: string; apply: boolean }) {
+  async deactivate(
+    actor: CreationHistoryActor,
+    input: { run: string; apply: boolean; expected?: CreationDeactivationExpected },
+  ) {
     const preview = await this.withAuthority(actor, [actor.userId], (authority) =>
       this.deps.activation.deactivationPreview(authority),
     )
     if (!input.apply) return { preview, state: null }
+    const target: CreationDeactivationExpected = input.expected ?? {
+      activationOperationId: preview.activation.command.id,
+      cutId: preview.cut.id,
+      expectedRevision: preview.cut.revision,
+      expectedChainHash: preview.cut.chainHash,
+    }
+    if (
+      target.activationOperationId !== preview.activation.command.id ||
+      target.cutId !== preview.cut.id ||
+      target.expectedRevision !== preview.cut.revision ||
+      target.expectedChainHash !== preview.cut.chainHash
+    )
+      throw new CreationSourceDeactivationRefusedError(
+        'A ativação que a prévia mostrou não é mais a de agora (a fonte foi desativada, ou desativada e ativada de novo). Faça a prévia de novo. Nada foi feito.',
+      )
     if (!preview.proof.zeroNativeWrites)
       throw new CreationSourceDeactivationRefusedError(
         'Houve escrita nativa depois da virada: depois de escrita nativa, só para frente. Nada foi feito.',
@@ -852,11 +890,11 @@ export class CreationSourceCutService {
       this.deps.activation.deactivate(authority, {
         purpose: 'creation_source_cut_v1',
         action: 'deactivate',
-        id: creationHistoryImportNonce(input.run, 'deactivate', preview.activation.command.id),
-        cutId: preview.cut.id,
-        expectedRevision: preview.cut.revision,
-        activationOperationId: preview.activation.command.id,
-        expectedChainHash: preview.cut.chainHash,
+        id: creationHistoryImportNonce(input.run, 'deactivate', target.activationOperationId),
+        cutId: target.cutId,
+        expectedRevision: target.expectedRevision,
+        activationOperationId: target.activationOperationId,
+        expectedChainHash: target.expectedChainHash,
       }),
     )
     return { preview, state: result.state }

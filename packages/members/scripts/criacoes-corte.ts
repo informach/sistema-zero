@@ -59,9 +59,9 @@ import {
 } from './lib/criacoes-corte-cli'
 import {
   type CreationCutStepFile,
-  CreationCutStepFileSchema,
   CreationCutStepRefusedError,
   formatCreationCutStepSummary,
+  parseCreationCutStepPreview,
   runCreationCutStep,
 } from './lib/criacoes-corte-steps'
 
@@ -233,11 +233,14 @@ async function step(options: CriacoesCorteStepCommand): Promise<number> {
   let preview: CreationCutStepFile | undefined
   if (options.step === 'apply') {
     try {
-      preview = CreationCutStepFileSchema.parse(
-        JSON.parse(readFileSync(options.previewFile, 'utf8')),
+      // A prévia da versão anterior (sem o vínculo com a pausa e o corte) recusa com o recado.
+      preview = parseCreationCutStepPreview(JSON.parse(readFileSync(options.previewFile, 'utf8')))
+    } catch (error) {
+      console.error(
+        error instanceof CreationCutStepRefusedError
+          ? error.message
+          : 'A prévia não pôde ser lida ou não é uma prévia do corte. Nada foi feito.',
       )
-    } catch {
-      console.error('A prévia não pôde ser lida ou não é uma prévia do corte. Nada foi feito.')
       return 2
     }
     try {

@@ -1,8 +1,14 @@
 import { CreationCutSkipsSchema } from '@sistemazero/core/creations/creation-source-cut'
+import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { z } from 'zod'
-import type { CreationHistoryImportRepository } from '../../domain/ports/creation-history-import.port'
+import { creationHistoryImportNonce } from '../../domain/creations/creation-history-import'
+import type {
+  CreationHistoryImportRepository,
+  CreationImportSelection,
+} from '../../domain/ports/creation-history-import.port'
 import type {
   CreationActivationExpected,
+  CreationDeactivationExpected,
   CreationSourceCutService,
 } from './creation-source-cut.service'
 
@@ -56,9 +62,37 @@ export const CREATION_CUT_QUALIFY_CONFIRMATION = 'ANCORAR'
  * no lote V7a também seal, activate e deactivate) em prévia ou aplicação. A prévia só lê e guarda a impressão do banco e as contagens; a aplicação confere a
  * prévia (passo, rodada, ambiente e impressão do banco) e grava pelo serviço do corte. O arquivo
  * tem os ids (só para o operador); a tela recebe só as contagens.
+ *
+ * Versão 2 (revisão de segurança, 08/12/2026): o arquivo leva o vínculo (`binding`) com o estado
+ * que a prévia viu, e a aplicação recusa quando ele não é mais o de agora. A versão 1 (sem o
+ * vínculo) recusa com o recado de refazer a prévia (`parseCreationCutStepPreview`).
  */
-export const CREATION_CUT_STEP_FILE_VERSION = 'criacoes-corte-passo-v1'
+export const CREATION_CUT_STEP_FILE_VERSION = 'criacoes-corte-passo-v2'
+const PREVIOUS_STEP_FILE_VERSIONS: ReadonlySet<unknown> = new Set(['criacoes-corte-passo-v1'])
 const counts = z.record(z.string(), z.union([z.number(), z.record(z.string(), z.number())]))
+const sha = z.string().regex(/^[0-9a-f]{64}$/)
+/**
+ * O que a prévia viu, em todo passo, e a aplicação exige igual:
+ * - `freezeOperationId`: a operação na linha de controle da fonte (o freeze em `frozen`; em
+ *   `canonical`, a ativação; null no legado). Outro freeze, a volta ao legado ou uma virada
+ *   recusam;
+ * - `openCut`: o corte aberto desse freeze (o id e a revisão), conferido onde conta;
+ * - `activation`: só na desativação, a ativação e o corte ativado (id, revisão e cadeia) que a
+ *   prévia mostrou. Outra ativação recusa.
+ */
+export const CreationCutStepBindingSchema = z.strictObject({
+  freezeOperationId: IdentityUuidSchema.nullable(),
+  openCut: z.strictObject({ id: IdentityUuidSchema, revision: z.number().int().min(0) }).nullable(),
+  activation: z
+    .strictObject({
+      operationId: IdentityUuidSchema,
+      cutId: IdentityUuidSchema,
+      revision: z.number().int().min(0),
+      chainHash: sha,
+    })
+    .nullable(),
+})
+export type CreationCutStepBinding = z.infer<typeof CreationCutStepBindingSchema>
 export const CreationCutStepFileSchema = z.object({
   version: z.literal(CREATION_CUT_STEP_FILE_VERSION),
   command: z.enum([
@@ -81,6 +115,7 @@ export const CreationCutStepFileSchema = z.object({
   takenAt: z.string(),
   sourceMode: z.enum(['legacy', 'frozen', 'canonical']).nullable(),
   cutId: z.uuid().nullable(),
+  binding: CreationCutStepBindingSchema,
   summary: counts,
   report: z.unknown(),
 })
@@ -88,8 +123,64 @@ export type CreationCutStepFile = z.infer<typeof CreationCutStepFileSchema>
 
 export class CreationCutStepRefusedError extends Error {}
 
+/**
+ * Lê a prévia guardada (o arquivo do CLI ou o selo da página). A versão anterior, sem o vínculo
+ * com o estado que a prévia viu, recusa com o recado de refazer a prévia.
+ */
+export function parseCreationCutStepPreview(raw: unknown): CreationCutStepFile {
+  const version =
+    raw && typeof raw === 'object' ? (raw as { version?: unknown }).version : undefined
+  if (PREVIOUS_STEP_FILE_VERSIONS.has(version))
+    throw new CreationCutStepRefusedError(
+      `A prévia é da versão anterior (${String(version)}), sem o vínculo com a pausa e o corte que ela viu. Faça a prévia de novo. Nada foi feito.`,
+    )
+  const parsed = CreationCutStepFileSchema.safeParse(raw)
+  if (!parsed.success)
+    throw new CreationCutStepRefusedError(
+      'A prévia não pôde ser lida ou não é uma prévia do corte. Nada foi feito.',
+    )
+  return parsed.data
+}
+
+const STALE_FREEZE =
+  'A pausa da fonte mudou desde a prévia (um freeze novo, a volta ao legado ou a virada). Faça a prévia de novo. Nada foi feito.'
+const STALE_ACTIVATION =
+  'A ativação que a prévia mostrou não é mais a de agora (a fonte foi desativada, ou desativada e ativada de novo). Faça a prévia de novo. Nada foi feito.'
+
+function liveBinding(selection: CreationImportSelection): CreationCutStepBinding {
+  return {
+    freezeOperationId: selection.freezeOperationId,
+    openCut: selection.openCut
+      ? { id: selection.openCut.id, revision: selection.openCut.revision }
+      : null,
+    activation: null,
+  }
+}
+
+const sameOpenCut = (a: CreationCutStepBinding['openCut'], b: CreationCutStepBinding['openCut']) =>
+  a?.id === b?.id && a?.revision === b?.revision
+
+/**
+ * A operação da fonte que a prévia viu ainda é a de agora. A exceção é o freeze desta mesma rodada
+ * (a prévia viu o legado e o freeze já foi gravado): aplicar de novo devolve `replayed`.
+ */
+function assertSameSourceOperation(
+  command: CreationCutStep,
+  run: string,
+  seen: CreationCutStepBinding,
+  live: CreationCutStepBinding,
+) {
+  if (seen.freezeOperationId === live.freezeOperationId) return
+  if (
+    command === 'freeze' &&
+    seen.freezeOperationId === null &&
+    live.freezeOperationId === creationHistoryImportNonce(run, 'freeze')
+  )
+    return
+  throw new CreationCutStepRefusedError(command === 'deactivate' ? STALE_ACTIVATION : STALE_FREEZE)
+}
+
 /** Lote V7a: o comando da prévia da ativação, guardado no arquivo do operador. */
-const sha = z.string().regex(/^[0-9a-f]{64}$/)
 export const CreationActivationExpectedSchema = z.strictObject({
   cutId: z.uuid(),
   expectedRevision: z.number().int().min(0),
@@ -139,6 +230,8 @@ export async function runCreationCutStep(
   deps: { service: CreationSourceCutService; imports: CreationHistoryImportRepository },
 ): Promise<CreationCutStepFile> {
   const selection = await deps.imports.select()
+  const binding = liveBinding(selection)
+  let seen: CreationCutStepBinding | null = null
   if (input.phase === 'apply') {
     const preview = input.preview
     if (
@@ -152,6 +245,8 @@ export async function runCreationCutStep(
       )
     if (preview.databaseFingerprint !== selection.databaseFingerprint)
       throw new CreationCutStepRefusedError('A prévia foi feita em outro banco. Nada foi feito.')
+    seen = preview.binding
+    assertSameSourceOperation(input.command, input.operation, seen, binding)
   }
   const apply = input.phase === 'apply'
   const run = input.operation
@@ -191,6 +286,9 @@ export async function runCreationCutStep(
     case 'capture': {
       if (selection.sourceMode !== 'frozen')
         throw new CreationCutStepRefusedError('A fonte não está pausada (freeze). Nada foi feito.')
+      // A captura abre o corte que falta (a revisão anda nela mesma): só o corte visto conta.
+      if (seen?.openCut && seen.openCut.id !== binding.openCut?.id)
+        throw new CreationCutStepRefusedError('O corte mudou desde a prévia. Nada foi feito.')
       if (!apply) {
         report = {
           openCut: selection.openCut ? 1 : 0,
@@ -227,6 +325,10 @@ export async function runCreationCutStep(
         throw new CreationCutStepRefusedError('Não há corte aberto deste freeze. Nada foi feito.')
       if (input.preview?.cutId && input.preview.cutId !== cutId)
         throw new CreationCutStepRefusedError('O corte mudou desde a prévia. Nada foi feito.')
+      if (seen && !sameOpenCut(seen.openCut, binding.openCut))
+        throw new CreationCutStepRefusedError(
+          'O corte andou desde a prévia (outra revisão). Faça a prévia de novo. Nada foi feito.',
+        )
       report = { openCut: 1, openCutRevision: selection.openCut?.revision ?? 0, aborted: 0 }
       if (apply) {
         const view = await deps.service.abort(input.actor, { run, cutId })
@@ -237,6 +339,12 @@ export async function runCreationCutStep(
     case 'unfreeze': {
       if (selection.sourceMode !== 'frozen')
         throw new CreationCutStepRefusedError('A fonte não está pausada (freeze). Nada foi feito.')
+      // O que a volta apaga depende dos cortes do freeze: um corte aberto ou abortado depois da
+      // prévia muda a conta, então a prévia vale só com os mesmos cortes.
+      if (seen && !sameOpenCut(seen.openCut, binding.openCut))
+        throw new CreationCutStepRefusedError(
+          'Os cortes deste freeze mudaram desde a prévia. Faça a prévia de novo. Nada foi feito.',
+        )
       const now = await deps.service.unfreezePreview(input.actor)
       report = {
         openCuts: now.openCuts,
@@ -258,8 +366,10 @@ export async function runCreationCutStep(
           )
         force = { changedHash: seen.data.changedHash }
       }
+      // O freeze da prévia vai junto: o serviço recusa outro, e o repositório confere sob a trava.
       const result = await deps.service.unfreeze(input.actor, {
         run,
+        ...(seen?.freezeOperationId ? { expectedFreezeOperationId: seen.freezeOperationId } : {}),
         ...(force ? { force } : {}),
       })
       report.unfrozen = result.state === 'recorded' ? 1 : 0
@@ -373,9 +483,34 @@ export async function runCreationCutStep(
         throw new CreationCutStepRefusedError(
           'A fonte não está virada (canonical). Nada foi feito.',
         )
-      const result = await deps.service.deactivate(input.actor, { run, apply })
+      // A aplicação desativa a ativação que a prévia mostrou (o serviço recusa outra, e o
+      // repositório confere a ativação, o corte, a revisão e a cadeia sob a trava).
+      let expected: CreationDeactivationExpected | undefined
+      if (apply) {
+        if (!seen?.activation)
+          throw new CreationCutStepRefusedError(
+            'A prévia não tem a ativação que ela mostrou. Faça a prévia de novo. Nada foi feito.',
+          )
+        expected = {
+          activationOperationId: seen.activation.operationId,
+          cutId: seen.activation.cutId,
+          expectedRevision: seen.activation.revision,
+          expectedChainHash: seen.activation.chainHash,
+        }
+      }
+      const result = await deps.service.deactivate(input.actor, {
+        run,
+        apply,
+        ...(expected ? { expected } : {}),
+      })
       const proof = result.preview.proof
       cutId = result.preview.cut.id
+      binding.activation = {
+        operationId: result.preview.activation.command.id,
+        cutId: result.preview.cut.id,
+        revision: result.preview.cut.revision,
+        chainHash: result.preview.cut.chainHash,
+      }
       report = {
         nativeRows: proof.nativeRows,
         nativeIntents: proof.nativeIntents,
@@ -404,6 +539,7 @@ export async function runCreationCutStep(
     takenAt: selection.takenAt,
     sourceMode: selection.sourceMode,
     cutId,
+    binding,
     summary: flatten(report),
     report,
   })

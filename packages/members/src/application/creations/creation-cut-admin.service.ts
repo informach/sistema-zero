@@ -17,8 +17,8 @@ import {
   CREATION_CUT_UNFREEZE_FORCE_CONFIRMATION,
   type CreationCutStep,
   type CreationCutStepFile,
-  CreationCutStepFileSchema,
   CreationCutStepRefusedError,
+  parseCreationCutStepPreview,
   runCreationCutStep,
 } from './creation-cut-steps'
 import type { CreationHistoryActor } from './creation-history-authority'
@@ -289,9 +289,8 @@ export class CreationCutAdminService {
       throw new CreationCutAdminRefusedError(
         `Para forçar a volta, digite ${CREATION_CUT_UNFREEZE_FORCE_CONFIRMATION} (só na volta ao legado). Nada foi feito.`,
       )
-    const preview = CreationCutStepFileSchema.safeParse(seal.file)
-    if (!preview.success)
-      throw new CreationCutAdminRefusedError('A prévia não pôde ser lida. Faça a prévia de novo.')
+    // Um selo de antes do vínculo (a versão 1 do arquivo) recusa com o recado de refazer a prévia.
+    const preview = await refusals(async () => parseCreationCutStepPreview(seal.file))
     const file: CreationCutStepFile = await refusals(() =>
       runCreationCutStep(
         {
@@ -300,7 +299,7 @@ export class CreationCutAdminService {
           operation: seal.operation,
           environment,
           actor,
-          preview: preview.data,
+          preview,
           acceptSkips: input.acceptSkipsConfirmation !== undefined,
           force: input.forceConfirmation !== undefined,
           budgetMs: CREATION_CUT_ADMIN_BUDGET_MS,
