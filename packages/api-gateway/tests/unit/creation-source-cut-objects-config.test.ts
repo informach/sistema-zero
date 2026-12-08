@@ -17,6 +17,8 @@ test('os bytes da importação das criações não existem na borda', () => {
         registry.resolve(method, `/members/internal/creation-source-cut/objects/${path}`, 'v1'),
       ).toBeUndefined()
   expect(
-    config.routes.some((route) => String(route.pathPattern).includes('creation-source-cut')),
+    config.routes.some((route) =>
+      String(route.pathPattern).startsWith('/members/internal/creation-source-cut'),
+    ),
   ).toBe(false)
 })

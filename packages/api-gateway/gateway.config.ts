@@ -24,6 +24,7 @@ import { cenariosRoutes } from './src/infrastructure/config/cenarios-routes'
 import { communityAgreementsGatewayRoutes } from './src/infrastructure/config/community-agreements-routes'
 import { consentPolicyGatewayRoutes } from './src/infrastructure/config/consent-policy-routes'
 import { conversationHistoryGatewayRoutes } from './src/infrastructure/config/conversation-history-routes'
+import { creationSourceCutAdminGatewayRoutes } from './src/infrastructure/config/creation-source-cut-admin-routes'
 import { earlyExitAuthorityGatewayRoutes } from './src/infrastructure/config/early-exit-authority-routes'
 import { editorialGatewayRoutes } from './src/infrastructure/config/editorial-routes'
 import { familyAccountGatewayRoutes } from './src/infrastructure/config/family-account-routes'
@@ -1917,6 +1918,8 @@ const config: GatewayConfigInput = {
     ...activityPlayerGatewayRoutes(membersInternalTransforms),
     ...activityLibraryGatewayRoutes(membersInternalTransforms),
     ...learningHistoryGatewayRoutes(membersInternalTransforms),
+    // Virada das criações, lote V7b-admin: a página "Virada das criações" do Admin.
+    ...creationSourceCutAdminGatewayRoutes(membersInternalTransforms),
     ...conversationHistoryGatewayRoutes(membersInternalTransforms),
     ...consentPolicyGatewayRoutes(authInternalTransforms),
     ...assuranceGatewayRoutes(authInternalTransforms),
