@@ -104,3 +104,13 @@ novo pelo Admin.
 - Publicar o texto aprovado na staging (Admin → Autorizações), depois do deploy da migration.
 - Conferir na staging com uma família de teste: ligar a autorização, entrar pelo Admin, ver a área,
   desligar e ver a sessão cair.
+
+## Revisão de segurança (08/12) e lacunas conhecidas
+
+Corrigido em 5a2dd76c08: a troca de modo da impersonação ignorava o contexto `kids.support` e
+emitia uma sessão de perfil fora do teto e da autorização, em escrita; o logout de "todas as
+sessões" pela sessão de suporte derrubava a família; a lista de irmãos aparecia ao suporte.
+
+Lacunas de funcionamento (recusam, não liberam): na área da criança vista pelo suporte, os
+downloads de material, o Pensa, o player de atividades, o perfil da criança e o Arquipélago ainda
+respondem recusa ou erro, porque só aceitam a sessão do aluno. Ficam para a conferência na staging.

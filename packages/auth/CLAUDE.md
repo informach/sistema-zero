@@ -1640,3 +1640,22 @@ passagem das famílias legadas para o modelo novo, a criança entra pelo código
 nomes dos irmãos no Arquipélago (recordes, visitas) vinham vazios. Prova SQL em
 `tests/db/family-identity.test.ts`.
 
+
+## Suporte na área da criança (08/12/2026)
+
+Decisão e texto aprovado: `docs/propostas/sistema-zero-familia-2026-12-03/suporte-na-crianca-2026-12-08.md`.
+
+- A sessão de suporte da conta de um responsável (impersonação, sem contexto Kids nem perfil) usa
+  `GET /auth/support/children` e `POST /auth/support/children/:id/view` (`SupportChildViewService`).
+  A entrada exige guarda atual `read_progress` e a autorização `support_access` vigente
+  (`DrizzleSupportChildViewRepository.allowed`) e emite uma família comum com
+  `kids_context = { kind: 'support', sessionId }`, o operador em `impersonator_user_id`,
+  `impersonation_writable = false`, a criança como perfil ativo e prazo de no máximo 30 minutos
+  (nunca além da família de suporte de origem). Sem tabela nova.
+- `validateSession` roda a cada verificação de JWT (`validateKidsSession`), na renovação
+  (`RefreshService.kidsSessionValid`), no escopo de aprendizagem (`learner-storage.repository`,
+  `supportCaseId` = a própria sessão) e no controle de acesso (`access-identity`, só `read`).
+- ⚠️ Nenhuma sessão Kids troca de modo (`ChangeImpersonationModeService` recusa `kidsContext`):
+  trocar emitiria uma sessão de perfil sem o contexto, fora do teto e da autorização (achado da
+  revisão). O logout de "todas as sessões" pela sessão de suporte só encerra a si mesma.
+- O emissor (`jose-token-issuer.ts`) só aceita `kids.support` com `pfl` e `act` em leitura.
