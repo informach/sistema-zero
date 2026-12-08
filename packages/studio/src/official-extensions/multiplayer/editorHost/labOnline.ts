@@ -272,9 +272,11 @@ export function createOnlineLabSession(deps: OnlineLabDeps): OnlineLabSession {
       opening?.abort()
       opening = controller
       set({ phase: 'opening', problem: null })
-      if (pendingCreate?.projectId !== project.id)
-        pendingCreate = { projectId: project.id, idempotencyKey: `sala-${crypto.randomUUID()}` }
-      const request = pendingCreate
+      let request = pendingCreate
+      if (!request || request.projectId !== project.id) {
+        request = { projectId: project.id, idempotencyKey: `sala-${crypto.randomUUID()}` }
+        pendingCreate = request
+      }
       let room: { roomId: string; generation: number }
       try {
         room = await deps.online.createRoom({

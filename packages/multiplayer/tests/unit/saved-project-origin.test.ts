@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import type { RoomOrigin } from '@sistemazero/core/multiplayer/room-origin'
 import { COMMITTED_KERNEL_HASH } from '@sistemazero/multiplayer-sim/committed-kernel'
 import { compileSavedMultiplayerProject } from '@sistemazero/studio/multiplayer-saved-project'
 import { multiplayerGatewayFromEnv } from '../../../api-gateway/src/infrastructure/config/multiplayer-routes'
@@ -254,7 +255,7 @@ describe('origem "projeto salvo": a cópia selada, conferida e compilada no serv
   test('com o teto de entradas cheio de salas abertas, a origem nova é recusada e nenhuma sala perde as regras', async () => {
     const artifacts = new SavedProjectArtifacts({ maxEntries: 2, maxBytes: 64 * 1024 * 1024 })
     const s = setup({ artifacts })
-    const origins = []
+    const origins: RoomOrigin[] = []
     for (const revision of [1, 2]) {
       const result = await s.resolver.resolve({
         actor: s.actor,
