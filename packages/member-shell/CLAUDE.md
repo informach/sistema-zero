@@ -14,6 +14,19 @@
 - `lib/multiplayer-online.ts`: o adaptador do Estúdio (`multiplayerOnline`), criado pelo
   `studio-full-client` só com `multiplayerLab`.
 
+## Virada, lote V8: o V1 selado em `canonical` (08/12/2026, nada mudou aqui)
+
+- Com a fonte em `canonical`, toda escrita V1 do Members recusa com 409 `CREATION_REOPEN_REQUIRED` e
+  `details.creationSource: 'canonical_subject'` antes de qualquer outra resposta (base vencida, cota,
+  partes, a recusa do perfil de origem da escola). O BFF V1 (`routes/creations.ts`,
+  `studio-sealed-writes.ts`, `pinta-palette-writes.ts`, `pinta-causal.ts` com `source-canonical`,
+  `pinta-lesson-draft.ts` e a fachada do adulto) repassa a indicação, e a porta da V6
+  (`creationsCloudFor`, a fila causal, o Estúdio selado) passa ao transporte canônico. ⚠️ Rota V1
+  nova no BFF repassa o corpo da recusa (`details`) sem trocar o código.
+- O recado `CREATION_PROFILE_SCHOOL_ORIGIN` só aparece fora de `canonical`. A galeria de sempre do
+  perfil de origem da escola abre no Members em `canonical`, mas o player do Kids segue com a
+  galeria da aula (D3) para ele. Detalhes: `docs/implantacao/escola/README.md`, "Virada, lote V8".
+
 ## Virada, lote V6: a porta dos clientes (07/12/2026)
 
 - `lib/canonical-creations-cloud.ts`: o fio canônico de `createCreationsCloud` (`CreationsWire`), a
@@ -615,6 +628,24 @@ nunca concede acesso. O "Joguei esta versão" segue para jogos sem a extensão. 
 adulto não passa `onRoundPlayed`. Testes: `tests/training-round.test.ts` e, no Kids,
 `activity-play-stage-rounds.test.tsx` e o caso "o jogo conta a partida" de `activity-player.test.tsx`.
 
+## Controles públicos dos desafios interativos (08/12/2026)
+
+`ActivityInteractionFields` (`components/activity-library/activity-interaction-fields.tsx`) é a
+peça visual compartilhada por tentativa e demonstração do adulto: recebe `interaction` público,
+`state`, `disabled` e `onChange`, sem solução ou acesso ao avaliador. Ordenação, comandos de
+percurso e padrões usam os tokens/componentes do Sistema Zero e controles acessíveis por teclado.
+Prompt/dicas e persistência ficam no consumidor. `traceActivityGridPath` só desenha a trajetória;
+não concede conclusão. A tentativa envia respostas ao servidor; a demonstração do Família mantém
+escolhas locais, sem chamar interações da criança. Não importar `/activity-interactions/evaluate`
+ou `/activity-interactions/pilot` em componentes do cliente.
+
+O BFF `routes/activity-player.ts` aceita `POST /api/bibliotecas/tentativas/:attemptId/interactions`
+pela ação da tentativa já existente. Confere `RecordActivityInteractionCommandSchema` estrito,
+sessão da criança e permissão de escrita; preserva a versão/operação e os conflitos do Members.
+O corpo segue limitado a 16 KiB. Resultado, identidade e solução enviados pelo navegador são
+recusados antes da rede; a resposta de sucesso passa por `ActivityPlayerViewSchema`. Não usa R2.
+Teste: `tests/activity-interaction-routes.test.ts`.
+
 ## Estúdio da variante no player (Jogo de Treino, Etapa 3, 05/12/2026)
 
 `ActivityStudioEditor` e `ActivityStudioWorkspace` recebem `studio?: ActivityVariantStudio` (o player
@@ -730,8 +761,14 @@ A área dos pais mudou para o Família (CLAUDE.md de lá); o que os DOIS apps us
   régua `readParentSession` 403 `PARENT_SESSION_REQUIRED`).
 - `routes/session-step-up.ts` (`createSessionStepUpRoutes`, export `./routes/session-step-up`): o
   "confirmar a identidade" da sessão regular do Família (senha OU código, `strict`) →
-  `POST /auth/session/step-up[/request]`, que grava os tokens novos da mesma família de sessão.
-  Recusa suporte, perfil, Kids e sessão sem `regularSessionId`.
+  `POST /auth/session/step-up[/request]`. O Auth devolve só o access novo da mesma família
+  (`AuthSessionAccessToken`, sem `refreshToken`) e a rota regrava só ele (`setAccessCookie`).
+  ⚠️ Até 08/12/2026 ela exigia `refreshToken` e toda confirmação certa virava 503: nenhuma ação
+  com login recente funcionava no Família (excluir criança, código de aparelho...). Teste
+  `tests/session-step-up-routes.test.ts`. A prova vai por `gatewayFetchOnce` (uma vez, sem
+  refresh-on-401: com o `gatewayFetch` cada senha/código errado contava duas vezes e um refresh
+  recusado deslogava; o access perto de vencer é renovado antes, sem a prova; teste em
+  `tests/gateway-hmac.test.ts`). Recusa suporte, perfil, Kids e sessão sem `regularSessionId`.
 - `lib/study-request.ts` (cliente de `/api/study/*`, `/api/familia/*` e `/api/parents/*` com
   `sessionFetch` e frase própria por código; `CONNECTION_MESSAGE`), `lib/study-access.ts`
   (`requestedStudyDestination`, o `?aluno=` das duas áreas), `lib/profile-allowance.ts`
@@ -5910,3 +5947,17 @@ adultlesson são distintos; a fachada não fabrica histórico/binding em GET.
 - Motivo: depois da passagem das famílias legadas para o modelo novo, `profiles.list()` (a leitura
   antiga, `canUseLegacySession`) não traz mais a criança convertida.
 
+
+## Suporte na área da criança (08/12/2026)
+
+- `server/session.ts` aceita `kids.support` só com `pfl` e `act` em leitura; o proxy deixa essa
+  sessão passar pelo portão das páginas da criança; `server/media.ts` deixa ler e recusa mutação.
+- `routes/support-child-view.ts` (`createSupportChildViewRoutes`, export
+  `./routes/support-child-view`): `GET /api/support/children` e
+  `POST /api/support/children/:id/view`, só para a sessão de suporte da conta (claim `act`, sem
+  contexto Kids nem perfil). A entrada troca os cookies pela sessão da criança e encerra a sessão
+  de suporte da conta (para voltar, o suporte entra de novo pelo Admin).
+- ⚠️ `authImpersonationMode` recusa sessão com `kids` (a área da criança vista pelo suporte nunca
+  troca de modo; achado da revisão de segurança).
+- Lacunas conhecidas: downloads de material, Pensa, player de atividades e perfil da criança
+  recusam o suporte (só aceitam `kids.kind === 'student'`).

@@ -130,6 +130,10 @@ describe('contexto Kids dos headers do Gateway', () => {
     ).toBeNull()
     expect(gatewayKidsContextFromHeaders({})).toBeNull()
     expect(gatewayKidsContextFromHeaders({ [KIDS_IDENTITY_HEADERS.context]: 'outro' })).toBeNull()
+    // Suporte na área da criança: um contexto Kids próprio, nunca o aluno.
+    expect(gatewayKidsContextFromHeaders({ [KIDS_IDENTITY_HEADERS.context]: 'support' })).toEqual({
+      kind: 'support',
+    })
   })
 
   test('a sessão do crachá da escola é um contexto Kids (nunca a sessão de um adulto)', () => {

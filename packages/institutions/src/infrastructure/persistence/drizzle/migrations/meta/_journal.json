@@ -267,6 +267,20 @@
       "when": 1796668560268,
       "tag": "0037_zappy_rule_by_band",
       "breakpoints": true
+    },
+    {
+      "idx": 38,
+      "version": "7",
+      "when": 1796726529563,
+      "tag": "0038_m_juncao_recibos",
+      "breakpoints": true
+    },
+    {
+      "idx": 39,
+      "version": "7",
+      "when": 1796726530475,
+      "tag": "0039_m_juncao_recibos_rls",
+      "breakpoints": true
     }
   ]
 }

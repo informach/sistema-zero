@@ -220,6 +220,7 @@ import {
   uuid,
   varchar,
 } from 'drizzle-orm/pg-core'
+import type { ActivityInteractionPayload } from '../../../domain/activity-attempts/interactive-response'
 import type { AvatarConfig } from '../../../domain/avatar/avatar-config'
 import type { CourseAudience } from '../../../domain/course/course'
 import type { CourseDestination, CourseOrigin } from '../../../domain/course/course-distribution'
@@ -4173,10 +4174,15 @@ function canonicalCreationOwnerFields() {
 function canonicalCreationProvenanceFields() {
   return {
     provenance: text('provenance')
-      .$type<'native_intent' | 'history_import'>()
+      .$type<'native_intent' | 'history_import' | 'profile_merge'>()
       .notNull()
       .default('native_intent'),
     importAdmissionId: uuid('import_admission_id'),
+    /**
+     * Lote M: a cópia que a junção do perfil da escola gravou em F (`provenance = 'profile_merge'`).
+     * O CHECK da proveniência entra NOT VALID na custom do lote M.
+     */
+    profileMergeRunId: uuid('profile_merge_run_id'),
   }
 }
 
@@ -6743,6 +6749,72 @@ export const activityDraftAuthors = members.table(
   (t) => [primaryKey({ columns: [t.draftId, t.actorId] })],
 )
 
+/** Identidade editorial de um manifesto dentro da biblioteca de destino; nunca concede acesso. */
+export const activityManifestLibraries = members.table(
+  'activity_manifest_libraries',
+  {
+    libraryId: uuid('library_id')
+      .notNull()
+      .references(() => activityLibraries.id, { onDelete: 'restrict' }),
+    sourceNamespace: varchar('source_namespace', { length: 160 }).notNull(),
+    sourceKey: varchar('source_key', { length: 160 }).notNull(),
+    contentVersion: integer('content_version').notNull(),
+    version: integer('version').notNull(),
+    lastImportedSha256: varchar('last_imported_sha256', { length: 64 }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.libraryId, t.sourceNamespace, t.sourceKey] }),
+    index('activity_manifest_libraries_origin_idx').on(t.sourceNamespace, t.sourceKey),
+    check(
+      'activity_manifest_libraries_version_ck',
+      sql`${t.contentVersion} >= 1 and ${t.version} >= 1`,
+    ),
+    check(
+      'activity_manifest_libraries_hash_ck',
+      sql`${t.lastImportedSha256} is null or ${t.lastImportedSha256} ~ '^[a-f0-9]{64}$'`,
+    ),
+  ],
+)
+
+/** Mapa estável de chaves portáveis para IDs locais; segue a atividade, não uma prévia/revisão. */
+export const activityManifestActivities = members.table(
+  'activity_manifest_activities',
+  {
+    libraryId: uuid('library_id')
+      .notNull()
+      .references(() => activityLibraries.id, { onDelete: 'restrict' }),
+    sourceNamespace: varchar('source_namespace', { length: 160 }).notNull(),
+    sourceKey: varchar('source_key', { length: 160 }).notNull(),
+    activityId: uuid('activity_id')
+      .notNull()
+      .unique()
+      .references(() => activities.id, { onDelete: 'restrict' }),
+    contentVersion: integer('content_version').notNull(),
+    version: integer('version').notNull(),
+    lastImportedSha256: varchar('last_imported_sha256', { length: 64 }),
+    idMap: jsonb('id_map').$type<Record<string, string>>().notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.libraryId, t.sourceNamespace, t.sourceKey] }),
+    check(
+      'activity_manifest_activities_version_ck',
+      sql`${t.contentVersion} >= 1 and ${t.version} >= 1`,
+    ),
+    check(
+      'activity_manifest_activities_hash_ck',
+      sql`${t.lastImportedSha256} is null or ${t.lastImportedSha256} ~ '^[a-f0-9]{64}$'`,
+    ),
+    check(
+      'activity_manifest_activities_ids_ck',
+      sql`jsonb_typeof(${t.idMap}) = 'object' and octet_length(${t.idMap}::text) <= 1048576`,
+    ),
+  ],
+)
+
 export const activityPreviews = members.table(
   'activity_previews',
   {
@@ -7270,6 +7342,7 @@ export const participationEvidence = members.table(
     withSupport: boolean('with_support').notNull().default(false),
     statement: text('statement'),
     evaluatorRelease: text('evaluator_release'),
+    interactionPayload: jsonb('interaction_payload').$type<ActivityInteractionPayload>(),
     operationId: uuid('operation_id').notNull(),
     recordedAt: timestamp('recorded_at', { withTimezone: true }).notNull(),
   },
@@ -7277,11 +7350,15 @@ export const participationEvidence = members.table(
     unique('participation_evidence_operation_uq').on(t.attemptId, t.operationId, t.criterionId),
     check(
       'participation_evidence_kind_check',
-      sql`${t.kind} in ('project_check', 'participation', 'confirmation')`,
+      sql`${t.kind} in ('project_check', 'participation', 'confirmation', 'interactive_response')`,
     ),
     check(
       'participation_evidence_result_check',
-      sql`(${t.kind} = 'project_check' and ${t.result} in ('passed', 'not_yet', 'technical_unavailable') and ${t.source} = 'system' and ${t.criterionId} is not null and ${t.projectSha256} is not null) or (${t.kind} = 'participation' and ${t.result} = 'declared' and ${t.source} = 'learner') or (${t.kind} = 'confirmation' and ${t.result} in ('confirmed', 'not_yet') and ${t.source} in ('guardian', 'teacher', 'professional') and ${t.criterionId} is not null)`,
+      sql`(${t.kind} = 'project_check' and ${t.result} in ('passed', 'not_yet', 'technical_unavailable') and ${t.source} = 'system' and ${t.criterionId} is not null and ${t.projectSha256} is not null) or (${t.kind} = 'participation' and ${t.result} = 'declared' and ${t.source} = 'learner') or (${t.kind} = 'confirmation' and ${t.result} in ('confirmed', 'not_yet') and ${t.source} in ('guardian', 'teacher', 'professional') and ${t.criterionId} is not null) or (${t.kind} = 'interactive_response' and ${t.criterionId} is null and ${t.projectRevision} is null and ${t.projectSha256} is null and ${t.statement} is null and ((${t.result} = 'saved' and ${t.source} = 'learner' and ${t.evaluatorRelease} is null) or (${t.result} in ('passed', 'not_yet') and ${t.source} = 'system' and ${t.evaluatorRelease} is not null)))`,
+    ),
+    check(
+      'participation_evidence_interaction_check',
+      sql`(${t.kind} = 'interactive_response' and ${t.interactionPayload} is not null and jsonb_typeof(${t.interactionPayload}) = 'object' and ${t.interactionPayload} @> '{"version":1}'::jsonb and coalesce(jsonb_typeof(${t.interactionPayload}->'state') = 'object', false) and octet_length(${t.interactionPayload}::text) <= 16384) or (${t.kind} <> 'interactive_response' and ${t.interactionPayload} is null)`,
     ),
     check(
       'participation_evidence_statement_check',
@@ -7704,6 +7781,8 @@ export const schema = {
   activities,
   activityDrafts,
   activityDraftAuthors,
+  activityManifestLibraries,
+  activityManifestActivities,
   activityPreviews,
   activityMaterials,
   activityEditorialReviews,
@@ -7840,6 +7919,7 @@ export {
   lessonCreationIntents,
 } from './lesson-creation-intent.schema'
 export { numberedCreationIntents } from './numbered-creation-intent.schema'
+export { profileMergeRows, profileMergeRuns } from './profile-merge.schema'
 export { subjectDomainOrigins, subjectDomainReviewReceipts } from './subject-domain-origin.schema'
 
 /**

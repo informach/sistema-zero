@@ -13,6 +13,12 @@ export const CONSENT_PURPOSES = [
   'live_camera',
   'live_transmission',
   'live_recording',
+  /**
+   * Ajuda do suporte na área da criança (08/12/2026, texto aprovado pela direção): com ela
+   * vigente, a sessão de suporte entra no perfil da criança só para olhar, por até 30 minutos.
+   * Contexto `platform`. O suporte nunca a concede (`CONSENT_SUPPORT_ALLOW_FORBIDDEN`).
+   */
+  'support_access',
 ] as const
 export const ConsentPurposeSchema = z.enum(CONSENT_PURPOSES)
 export type ConsentPurpose = z.infer<typeof ConsentPurposeSchema>

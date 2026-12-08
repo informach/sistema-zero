@@ -1,5 +1,81 @@
 # CLAUDE.md — @sistemazero/admin
 
+## Manifestos de bibliotecas e atividades (08/12/2026)
+
+- `ActivityManifestImport` aparece na lista de bibliotecas e dentro de cada biblioteca. A lista
+  recebe uma biblioteca inteira; o detalhe aceita biblioteca ou atividade avulsa no destino aberto.
+  Arquivo JSON e colagem usam o contrato `@sistemazero/core/activity-manifests`: V1 interativo,
+  orientações inline, até 50 atividades e 2 MiB. Projetos e anexos não são exportados parcialmente.
+- A prévia é do servidor (`POST /api/activity-library/manifests/preview`), com os estados nova,
+  atualizar, sem mudança e conflito. `ActivityManifestComparison` mostra as seções diferentes;
+  o conteúdo detalhado só monta ao expandir. Conflitos exigem **manter** ou **usar arquivo**, sem
+  escolha destrutiva prévia. Impedimentos sem ações disponíveis bloqueiam a aplicação. O aviso
+  `library.reason` também aparece em atualização: metadados de biblioteca já publicada podem
+  mudar no catálogo; as revisões publicadas das atividades permanecem iguais.
+  `currentContent: null` em item existente também pode indicar limite de tamanho da comparação:
+  mostre o recado do servidor e comparação indisponível, nunca um rascunho aparentemente vazio.
+- Aplicar (`POST .../manifests/apply`) manda `expectedFingerprint` e conserva o mesmo corpo e
+  `operationId` quando a resposta não chega. Edição de fonte invalida a prévia; recusa de prévia
+  vencida pede outra conferência. Mudança de destino, permissão ou sessão descarta respostas
+  atrasadas. O servidor mantém as identidades portáteis e detecta edição manual; a UI não deriva
+  identidade de título, posição ou slug. Reimportar não remove atividades ausentes do arquivo.
+- Importar grava rascunhos e dados de biblioteca, sem aprovar, publicar ou conceder acesso.
+  Atividade avulsa abre o editor normal; biblioteca abre seu detalhe, com acesso aos rascunhos.
+  Pontos importados atualizam a lista em grupos de cinco sem perder as páginas carregadas.
+- `ActivityManifestExport` lê o conteúdo **salvo** pelos GETs `libraries/:id/manifest` e
+  `activities/:id/manifest`. Edição local pendente desabilita o download. A equipe de leitura
+  pode conferir arquivos e exportar; só a administração aplica. O JSON editorial
+  contém respostas de referência e nunca é enviado ao catálogo infantil.
+  O download usa JSON indentado quando cabe em 2 MiB; acima disso usa a forma compacta,
+  sem acrescentar bytes ao teto. O arquivo baixado precisa ser aceito pelo próprio importador.
+- Preserve fontes, componentes, cores e alvos de toque do Admin. Testes DOM isolados em
+  `tests/activity-manifests-ui.test.ts`; prova de navegador em
+  `tests/activity-manifests-browser.mjs` (UI real, fontes canônicas, API simulada). A prova SQL
+  real e as verificações de acesso ficam nas suítes Members/BFF; esta UI não as substitui.
+
+## Bibliotecas: autoria e importação de desafios interativos (08/12/2026)
+
+- A variante `modality: 'interactive'` usa `format: 'solve'` e desafios `ordering`, `grid_path`
+  ou `pattern`. `ActivityInteractionEditor` (`bibliotecas/activity-interaction-editor.tsx`) edita
+  enunciado, pistas, cartões/dependências, mapa e padrões por campos visuais, sem JSON livre.
+  `DraftContentEditor` oferece guias inline; `EditorialReviewPanel` preserva a revisão normal.
+- `MissaoSaberImport` prepara um modelo por vez na biblioteca escolhida: **9 modelos, 3 por faixa**
+  Explorador (7–8), Construtor (9–10) e Inventor (11–12). POST cria o rascunho; PUT grava o conteúdo.
+  A mesma preparação conserva requestIds e rascunho ao repetir uma falha. Não gera aprovação,
+  revisão publicada, licença ou venda. O módulo `/activity-interactions/pilot` contém soluções:
+  seu uso é editorial, nunca no bundle da criança. Idade, faixa e nível são marcações separadas.
+- Bibliotecas com política curricular continuam exigindo referências; os modelos não inventam
+  códigos BNCC. Outra pessoa da equipe revisa a prévia antes de publicar. Esta entrega não
+  publicou bibliotecas/atividades remotamente. Preserve componentes e tokens visuais do Admin;
+  o conteúdo aproveitado do Missão Saber não traz o CSS nem a interface daquele aplicativo.
+- Testes: `activity-interaction-editor.test.tsx`, `missao-saber-import.test.tsx` (fixture isolada),
+  `activity-libraries-ui.test.ts` e regressões de autoria. Os typechecks focais verificados estão
+  verdes; a checagem completa continua pendente no CI. Evidências e limites em
+  `docs/bibliotecas-de-atividades/atividades-interativas-2026-12-08.md`.
+
+## A virada das criações (08/12/2026, lote V7b-admin)
+
+- **Aba "Virada das criações"** em Configuração, Transição (`/admin/virada-das-criacoes`, só
+  superadmin e admin, `TRANSICAO_TABS` e `RESTRICTED_PATHS` em `components/admin/nav.ts`). Cliente
+  `app/admin/virada-das-criacoes/creation-cut-client.tsx`, textos em `lib/creation-cut.ts`, BFF
+  `server/creation-cut.ts` e `app/api/creation-cut/*` (só repassa ao Gateway, com o corpo refeito
+  por um esquema estrito). ⚠️ O navegador nunca monta a prévia: ela volta como um selo opaco do
+  Members e vai de volta igual.
+- **Confirmar a identidade** (`server/session-step-up.ts`, `app/api/session/step-up`): o mesmo
+  `POST /auth/session/step-up` do Família. Use para outra ação que peça login recente.
+  - O Auth devolve só o access novo (sem `refreshToken`): `setAccessCookie` regrava só ele, e o
+    cookie do refresh fica.
+  - ⚠️ A prova vai por `gatewayFetchWithoutRetry`, nunca pelo `gatewayFetch`: o refresh-on-401
+    mandaria a mesma senha ou código de novo e contaria o erro duas vezes. O access vencido é
+    renovado antes, sem a prova.
+  - ⚠️ A senha ou o código errado é 401 do Auth com a sessão viva. O BFF devolve 401 com o código
+    da recusa (`STEP_UP_PROOF_REFUSAL_CODES`, `lib/session-step-up.ts`), e qualquer outro 401 como
+    `UNAUTHENTICATED`. O painel chama `apiSend(..., { refusalCodesOn401 })` e mostra o recado; sem a
+    lista, todo 401 vai ao login. Outra tela de confirmação declara os mesmos códigos.
+- Testes: `tests/creation-cut-bff.test.ts`, `tests/creation-cut-ui.test.tsx`, `tests/nav.test.ts`,
+  `tests/session-step-up-no-retry.test.ts`, `tests/api-step-up-refusal.test.ts`.
+  Detalhes: `docs/implantacao/escola/README.md`, "Virada, lote V7b-admin".
+
 ## O padrão do ranking pela idade no placar e na ficha (07/12/2026)
 
 - O placar da faixa (`lib/band-scoreboard.ts`) recebe `rankingDefault` POR CRIANÇA em cada item (saiu

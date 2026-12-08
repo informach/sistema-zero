@@ -1,5 +1,72 @@
 # CLAUDE.md — @sistemazero/core
 
+## Manifestos portáteis de bibliotecas e atividades (08/12/2026)
+
+- Subpath `@sistemazero/core/activity-manifests`, sem framework ou I/O. V1 admite biblioteca
+  completa e atividade individual. A biblioteca tem `sourceNamespace`, `key`, `contentVersion`,
+  metadados em `library` e `activities[]`; cada entrada mantém sua própria origem/chave/versão,
+  permitindo exportar acervos de fontes diferentes. Nenhum UUID de destino vai no cabeçalho.
+- `PortableActivityContentSchema` mantém conteúdo editorial interativo, solução privada,
+  proveniência e guias inline. IDs de objetivos/critérios/variantes/etapas viram `key`; referências
+  viram `criterionKeys`. Chave de etapa é local à variante. Projetos, anexos, documentos e
+  configuração do Estúdio são recusados explicitamente, nunca descartados para exportar.
+- `materializeActivityManifestContent(content, resolveId)` e
+  `exportActivityManifestContent(rawDraft, resolveKey)` usam resolvedores estáveis do serviço.
+  UUIDs/chaves repetidos no mesmo escopo e referências inexistentes são recusados. Exportação
+  não portátil lança `ActivityManifestPortabilityError` com código e problemas por caminho.
+- Limites distintos: manifesto de 2 MiB UTF-8 e até 50 atividades; comando de importação aceita
+  mais 64 KiB para decisões/metadados. Cada conteúdo materializado reserva 4 KiB no teto de 1 MiB
+  do salvamento normal. A medição troca as chaves por UUIDs antes de conferir o tamanho.
+- Comandos `PreviewActivityManifestCommandSchema`/`ApplyActivityManifestCommandSchema` e visões
+  `ActivityManifestPreviewViewSchema`/`ActivityManifestApplyViewSchema` são estritos. Decisões
+  identificam `kind + sourceNamespace + key`; o servidor decide conflitos, autoridade e quais
+  ações podem ser tomadas. `canonicalActivityManifestValue` só serializa dados para o hash do
+  serviço; a função não cria aprovação, licença, publicação ou identidade de destino.
+- `/activity-manifests/pilot` é autoria privada. Os 3 arquivos de biblioteca e 9 individuais em
+  `docs/aulas-interativas/manifestos-bibliotecas/` são gerados dos modelos curados do Missão Saber.
+  `bun run gen:activity-manifests` regenera; `bun run check:activity-manifests` confere os bytes
+  formatados pelo Biome. Testes: `activity-manifests{,-generated}.test.ts`.
+
+## Biblioteca: desafios interativos com o mesmo histórico (08/12/2026)
+
+- `activity-library`: `variant.modality?: 'project' | 'interactive'`; ausência mantém projeto.
+  Nunca materialize um default em revisões legadas: seus bytes/hash e regras devem continuar iguais.
+  Interativa usa `format: 'solve'`, `baseline: null`, `solution: null`, `requiredChanges: []` e
+  etapas `interactive` ou `reflection`. O caminho de projeto conserva construção, alteração autoral,
+  documentos e experimentação obrigatórios. Não usar projetos fictícios para publicar um puzzle.
+- Workspace editorial `{kind:'interactive', interaction: ActivityInteractionDefinition}` contém
+  solução privada. `toLearnerActivityContent` projeta por allowlist com `toLearnerActivityInteraction`.
+  O schema público também recusa a solução; nunca espalhar o workspace editorial no DTO infantil.
+  A etapa interativa tem um critério `interactive_check`, `scope: creator_action`, sem mudança autoral,
+  com `ruleRef = INTERACTIVE_CRITERION_RULE_REF` (`interactive-response-v1`). O `native_check` continua
+  exclusivo do Estúdio. Guias inline `homeGuidance?`/`professionalGuidance?` substituem arquivos só
+  para interativas; `learnerDocument: null` usa as instruções inline da modalidade.
+- `/activity-interactions` é framework-free e seguro para o navegador: schemas, estados parciais,
+  projeção pública e helpers visuais. `/activity-interactions/evaluate` avalia no servidor a definição
+  fixada; `/activity-interactions/pilot` contém conteúdo com soluções e só entra na autoria da equipe.
+  Motores iniciais: `ordering`, `grid_path`, `pattern`. Não executar código editorial arbitrário.
+- `activity-attempts`: `RecordActivityInteractionCommandSchema` recebe `save|submit`, estado,
+  `operationId`, `expectedVersion`, etapa e apoio. Não aceita resultado declarado. O serviço confere
+  o estado contra a configuração da revisão. `view.interactions?` traz a última resposta própria de
+  cada etapa; `facts.interactions?` alimenta o requisito `interactive_response`. Salvar ou responder
+  errado depois de um acerto invalida aquele acerto para conclusão; apoio não reduz mérito.
+- Política v1 continua lendo/concluindo projetos antigos. V2 aceita uma etapa e exige resposta
+  conferida de cada desafio; reflexão continua declaração separada. Telemetria agregada não é usada
+  como evidência de conclusão. Testes: `tests/activity-interactive-contracts.test.ts` e os testes
+  anteriores de biblioteca, autoria, Estúdio, reflexão e tentativas.
+
+## A junção do perfil da escola no da família (lote M do Sistema Zero Escola, 08/12/2026)
+
+Subpath novo `@sistemazero/core/profile-merge` (não reexportado no barrel). Os pares
+(`members`, `hub`, `institutions`), os passos na ordem (`auth_fence`, `members`, `hub`,
+`auth_link`, `institutions`; a volta na ordem inversa), as origens das três coortes, a máquina de
+estados, a prévia por serviço (`moves`, `kept`, os itens que colidem e o `inventoryHash`) e o hash
+da prévia, as escolhas item por item (`profileMergeChoicesCover`, `profileMergeChoicesOf`), o
+registro e o hash do consentimento, o pedido aos pares, o propósito relido no Auth (janela de 2 s,
+com os fatos de F: a conta criadora, a família e o nascimento em UTC6) e o recibo com hash. ⚠️ O
+módulo usa o `sha256Hex` do Node: a tela do Família só importa tipos dele (`import type`). Prova:
+`tests/profile-merge.test.ts`. Desenho: `docs/implantacao/escola/README.md`, "Lote M".
+
 ## A Cena Viva saiu das extensões em construção (C7b-a, 07/12/2026)
 
 - `studio/unreleased-extensions.ts`: só o Multiplayer na lista. Com a trava da voz gravada

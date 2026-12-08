@@ -170,3 +170,37 @@ describe('createClaimsUserResolver — hora da autenticação da sessão regular
     expect(await resolver.resolve({ kind: 'hmac', subject: 'funnel' })).toBeNull()
   })
 })
+
+describe('createClaimsUserResolver — suporte na área da criança (kids.support)', () => {
+  const sid = '71d3df1b-b2b1-4eaf-ab91-cc4b4b76d900'
+  const child = { role: 'customer', status: 'active' }
+  const support = {
+    ...child,
+    kids: { kind: 'support', sessionId: sid },
+    pfl: { accountId: 'conta-1', name: 'Bia', nickname: 'Bia' },
+    act: { sub: 'admin-1', mode: 'readonly' },
+  }
+  test('vira contexto support com a conta, o ator e o modo leitura, sem e-mail do adulto', async () => {
+    const user = await resolver.resolve(jwt('perfil-1', support))
+    expect(user).toMatchObject({
+      id: 'perfil-1',
+      kidsContext: 'support',
+      kidsSessionId: sid,
+      accountId: 'conta-1',
+      impersonatorId: 'admin-1',
+      impersonationMode: 'readonly',
+    })
+    expect(user?.regularSessionId).toBeUndefined()
+  })
+  test('sem perfil, sem ator ou com o ator em escrita, recusa', async () => {
+    const { pfl: _pfl, ...noProfile } = support
+    const { act: _act, ...noActor } = support
+    expect(await resolver.resolve(jwt('perfil-1', noProfile))).toBeNull()
+    expect(await resolver.resolve(jwt('perfil-1', noActor))).toBeNull()
+    expect(
+      await resolver.resolve(
+        jwt('perfil-1', { ...support, act: { sub: 'admin-1', mode: 'write' } }),
+      ),
+    ).toBeNull()
+  })
+})

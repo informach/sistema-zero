@@ -8,6 +8,10 @@ import { schoolWallPosts } from './school-wall.schema'
 
 export { schoolWallPosts } from './school-wall.schema'
 
+import { profileMergeReceipts } from './profile-merge.schema'
+
+export { profileMergeReceipts } from './profile-merge.schema'
+
 import {
   attachmentObjectCleanups,
   learnerAttachmentCleanups,
@@ -806,6 +810,7 @@ export const schema = {
   studioReservationCleanups,
   wallParticipants,
   schoolWallPosts,
+  profileMergeReceipts,
 }
 
 export type SpaceRow = typeof spaces.$inferSelect

@@ -48,6 +48,12 @@ export interface CourseFields {
    * currículo do Estúdio em silêncio. `null`/`[]` LIMPA de propósito.
    */
   studioUnlockBlocks?: string[] | null
+  /**
+   * Curso GRAVADO que pode ser usado em turma ao vivo (proposta Família, 08/12/2026), em
+   * `metadata.liveCohortEligible`. AUSENTE preserva; só vale no gravado (o ao vivo já é de turma).
+   * Desmarcar com turma do curso é recusado sob a trava do curso.
+   */
+  liveCohortEligible?: boolean
   status: CourseStatus
   /**
    * Audiência da plataforma. `null` = "não informado": no CREATE vira `adult`;

@@ -21,6 +21,7 @@ import { type InstitutionRoutesDeps, institutionRoutes } from './routes/institut
 import { type InternalRoutesDeps, internalRoutes } from './routes/internal.routes'
 import { learnerRemovalPeerRoutes } from './routes/learner-removal-peer.routes'
 import { type ModerationRoutesDeps, moderationRoutes } from './routes/moderation.routes'
+import { profileMergeRoutes } from './routes/profile-merge.routes'
 import { type ReactionsRoutesDeps, reactionsRoutes } from './routes/reactions.routes'
 import { type ReportRoutesDeps, reportRoutes } from './routes/report.routes'
 import { type SchoolWallRoutesDeps, schoolWallRoutes } from './routes/school-wall.routes'
@@ -38,6 +39,8 @@ export interface HttpDeps {
   adultRemovalPeer?: Parameters<typeof adultRemovalPeerRoutes>[0]
   /** Exclusão do perfil da criança: o par (com o Auth configurado) e a fila dos anexos. */
   learnerRemoval?: Parameters<typeof learnerRemovalPeerRoutes>[0]
+  /** Lote M do Sistema Zero Escola: o par Hub da junção do perfil da escola no da família. */
+  profileMergePeer?: Parameters<typeof profileMergeRoutes>[0]
   /** Probe de readiness (`/readyz`): banco alcançável. */
   communityAgreements: Parameters<typeof communityAgreementsRoutes>[0]
   readiness: ReadinessProbe
@@ -143,6 +146,7 @@ export function createServer(deps: HttpDeps) {
     )
     .use(deps.adultRemovalPeer ? adultRemovalPeerRoutes(deps.adultRemovalPeer) : new Elysia())
     .use(deps.learnerRemoval ? learnerRemovalPeerRoutes(deps.learnerRemoval) : new Elysia())
+    .use(deps.profileMergePeer ? profileMergeRoutes(deps.profileMergePeer) : new Elysia())
     .use(adminRoutes(deps.admin))
     .use(moderationRoutes(deps.moderation))
     .use(internalRoutes(deps.internal))

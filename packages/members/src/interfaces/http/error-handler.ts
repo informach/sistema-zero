@@ -21,6 +21,7 @@ import { SCHOLARSHIP_ERROR_STATUS } from '@sistemazero/core/scholarships'
 import { HELP_ERROR_STATUS } from '@sistemazero/core/support-routing'
 import {
   ACTIVITY_LIBRARY_ERROR_STATUS,
+  ActivityManifestError,
   ActivityPublicationRefusedError,
 } from '../../domain/activity-library/errors'
 import { BAND_AUTHORING_ERROR_STATUS } from '../../domain/band-authoring/band-authoring'
@@ -68,6 +69,10 @@ const DOMAIN_STATUS: Record<string, number> = {
   // Virada, lote V1: a fonte antiga pausada (503 com Retry-After, abaixo), já virada (409) e o
   // perfil removido (410).
   CREATION_SOURCE_MIGRATING: 503,
+  // Virada das criações, lote V7b-admin (a página do Admin).
+  CREATION_CUT_STEP_REFUSED: 409,
+  CREATION_CUT_RECENT_LOGIN_REQUIRED: 403,
+  CREATION_CUT_ADMIN_ENVIRONMENT: 403,
   CREATION_REOPEN_REQUIRED: 409,
   LEARNER_PROFILE_REMOVED: 410,
   ...SCHOLARSHIP_ERROR_STATUS,
@@ -125,6 +130,16 @@ const DOMAIN_STATUS: Record<string, number> = {
   LEARNER_REMOVAL_NOT_CONFIRMED: 409,
   LEARNER_REMOVAL_PEER_CONFLICT: 409,
   LEARNER_REMOVAL_PURPOSE_UNAVAILABLE: 503,
+  // Lote M do Sistema Zero Escola: a junção do perfil da escola no da família.
+  PROFILE_MERGE_CREATION_SOURCE_REQUIRED: 409,
+  PROFILE_MERGE_TARGET_NOT_READY: 409,
+  PROFILE_MERGE_STORAGE_UNAVAILABLE: 503,
+  PROFILE_MERGE_QUOTA_EXCEEDED: 409,
+  PROFILE_MERGE_TOO_MANY_ITEMS: 409,
+  PROFILE_MERGE_CHANGED: 409,
+  PROFILE_MERGE_PURPOSE_MISMATCH: 409,
+  PROFILE_MERGE_PURPOSE_UNAVAILABLE: 503,
+  PROFILE_MERGE_PREVIEW_TIMEOUT: 503,
   LEARNER_REMOVAL_CREATIONS_PENDING: 503,
   ADULT_REMOVAL_PEER_NOT_CONFIRMED: 409,
   HISTORY_CLASSIFICATION_REVIEW_REQUIRED: 409,
@@ -211,6 +226,7 @@ const DOMAIN_STATUS: Record<string, number> = {
   CLONE_SAME_AUDIENCE: 409,
   // Cursos ao vivo (14/10/2026).
   COURSE_MODALITY_LOCKED: 409,
+  COURSE_COHORT_SOURCE_LOCKED: 409,
   LIVE_LESSON_CLOSED: 403,
   CONCURRENCY_CONFLICT: 409,
   COURSE_EQUIVALENCE_IN_USE: 409,
@@ -306,6 +322,7 @@ export function buildErrorResponse(input: {
       | { digests: string[] }
       | { familias: string[] }
       | { issues: readonly ActivityPublicationIssue[] }
+      | { issues: readonly Readonly<{ path: readonly (string | number)[]; message: string }>[] }
       | { creationSource: CreationSourceHint }
   }
   /** Cabeçalhos da resposta de erro (hoje só o `retry-after` da fonte das criações pausada). */
@@ -379,7 +396,7 @@ export function buildErrorResponse(input: {
     }
   }
   // Recusa da autoria de atividades: o Admin aponta cada falta pelo caminho no conteúdo.
-  if (error instanceof ActivityPublicationRefusedError) {
+  if (error instanceof ActivityPublicationRefusedError || error instanceof ActivityManifestError) {
     return {
       status: DOMAIN_STATUS[error.code] ?? 422,
       body: {

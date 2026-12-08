@@ -1,4 +1,5 @@
 import { isParentsCourse } from '@sistemazero/core/course/learner'
+import { recordedCourseLiveCohortEligible } from '@sistemazero/core/course/modality'
 import { type Course, isCourseAccessible } from '../../domain/course/course'
 import { CourseNotFoundError, LiveLessonClosedError } from '../../domain/course/course.errors'
 import { type CourseSession, courseServesSession } from '../../domain/course/course-distribution'
@@ -26,8 +27,9 @@ export interface CourseAccess {
   course: Course
   entitlement: EntitlementAggregate
   /**
-   * Curso AO VIVO visto por quem NÃO é equipe: as aulas que a vaga abre agora. Ausente = sem
-   * restrição por aula (curso gravado, ou a equipe num curso ao vivo).
+   * Curso AO VIVO visto por quem NÃO é equipe, ou curso gravado marcado aberto só pela vaga na
+   * turma: as aulas que a vaga abre agora. Ausente = sem restrição por aula (curso gravado com
+   * matrícula, ou a equipe).
    */
   liveLessonIds?: ReadonlySet<string>
 }
@@ -161,7 +163,8 @@ export class CheckAccessService {
       throw new AccessDeniedError()
     if (course.audience === 'kids' && !parentsCourse && learnerId && this.profiles) {
       const scoped = await this.profiles.read(learnerId, [course.slug])
-      if (scoped && !scoped.access.grants.includes(course.slug)) throw new AccessDeniedError()
+      if (scoped && !scoped.access.grants.includes(course.slug))
+        return this.requireRecordedCohortSeat(userId, course, learnerId, scope)
     }
     // Chave-mestra da AUDIÊNCIA do curso: `all_courses` cobre só `adult`,
     // `all_kids_courses` só `kids`. A do outro tipo não entra no OR.
@@ -171,7 +174,8 @@ export class CheckAccessService {
       this.clock(),
       { masterType: course.audience === 'adult' ? 'all_courses' : 'all_kids_courses' },
     )
-    if (!entitlement) throw new AccessDeniedError()
+    if (!entitlement)
+      return this.requireRecordedCohortSeat(userId, course, learnerId ?? userId, scope)
     const active = await this.entitlements.listActiveByUser(userId, this.clock())
     if (parentsCourse)
       return {
@@ -296,6 +300,35 @@ export class CheckAccessService {
     )
       throw new AccessDeniedError()
     return now
+  }
+  /**
+   * Curso GRAVADO marcado "pode ser usado em turma ao vivo" (08/12/2026), sem matrícula: a vaga na
+   * turma abre só as aulas dos encontros, pelo prazo de cada uma (a mesma régua do ao vivo, nunca o
+   * curso inteiro nem uma matrícula gravada). As aulas da turma abrem pela data do encontro, não
+   * pela ordem do curso: o curso devolvido vem com a trava sequencial desligada. Sem vaga, a recusa
+   * de sempre (403).
+   */
+  private async requireRecordedCohortSeat(
+    accountId: string,
+    course: Course,
+    learnerId: string,
+    scope: AccessScope,
+  ): Promise<CourseAccess> {
+    if (!recordedCourseLiveCohortEligible(course)) throw new AccessDeniedError()
+    const now = this.clock()
+    const open = await this.live.openLessons({ accountId, learnerId, courseId: course.id, now })
+    if (open.length === 0) throw new AccessDeniedError()
+    const target =
+      scope === 'course' ? null : open.find((lesson) => lesson.lessonId === scope.lessonId)
+    if (scope !== 'course' && !target) throw new LiveLessonClosedError()
+    const endsAt =
+      target?.endsAt ??
+      open.reduce((latest, lesson) => (lesson.endsAt > latest ? lesson.endsAt : latest), now)
+    return {
+      course: { ...course, sequentialLock: false },
+      entitlement: EntitlementAggregate.virtualLiveSeat(accountId, course.slug, now, endsAt),
+      liveLessonIds: new Set(open.map((lesson) => lesson.lessonId)),
+    }
   }
   /**
    * Curso AO VIVO. A equipe passa (o rascunho incluído: é ela que prepara a turma); quem não é

@@ -19,5 +19,5 @@
 
 - Trilha Criação de Jogos · Faísca, item 8 (proposta Cena Viva de 06/12/2026). Referência: Construção 3D com câmera preparada. Como observar (do guia): Indica uma relação espacial: perto, longe, em cima.
 - Faixa e marcações (painel do curso no Admin, ou `bun scripts/cursos/trilha-por-faixa.ts marcar --ator <seu id>`): faixa Faísca, área Criação de Jogos, BNCC EI03CO04, EF01MA12, competências: Rever uma decisão.
-- Extensão inicial: Cena Viva, palco 3D. A aula usa o editor no jeito da faixa Faísca (a plataforma liga, C7b).
+- Extensão inicial: Cena Viva, palco 3D. A aula usa o editor no jeito da faixa Faísca, que a plataforma liga para a faixa (C7b, na staging desde 08/12/2026).
 - Gerado por `docs/aulas-interativas-tecnico/qa/gerar-faixa-faisca-cena-viva.ts`; não editar os arquivos gerados à mão.

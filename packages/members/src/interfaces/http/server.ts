@@ -1,4 +1,5 @@
 import { swagger } from '@elysiajs/swagger'
+import { ACTIVITY_MANIFEST_COMMAND_MAX_BYTES } from '@sistemazero/core/activity-manifests'
 import {
   type AccountDeletionFence,
   assertAccountMutationAllowed,
@@ -30,6 +31,7 @@ import { liveMediaRoutes } from '../../infrastructure/live/live-media.routes'
 import { liveRecordingRoutes } from '../../infrastructure/live/live-recording.routes'
 import type { OwnRecordingProvider } from '../../infrastructure/live/own-recording.provider'
 import { buildErrorResponse } from './error-handler'
+import { assertMergedProfileMutationAllowed, type MergedProfileFence } from './merged-profile-fence'
 import { nativeFreeCreationsBodyLimit } from './native-free-creations-body-limit'
 import { isOversizeBody, markOversizeBody, setRawBody } from './raw-body'
 import { accessRightsAdminRoutes } from './routes/access-rights-admin.routes'
@@ -45,6 +47,10 @@ import {
   activityLibraryAdminRoutes,
   activityLibraryInternalRoutes,
 } from './routes/activity-library.routes'
+import {
+  ACTIVITY_MANIFEST_COMMAND_PATH,
+  activityManifestRoutes,
+} from './routes/activity-manifests.routes'
 import { activityPlayerRoutes } from './routes/activity-player.routes'
 import { type AdminRoutesDeps, adminRoutes } from './routes/admin.routes'
 import { adminGamificationBandsRoutes } from './routes/admin-gamification-bands.routes'
@@ -80,6 +86,7 @@ import {
   coursePublicationRoutes,
 } from './routes/course-publication.routes'
 import { creationCleanupRoutes } from './routes/creation-cleanup.routes'
+import { creationSourceCutAdminRoutes } from './routes/creation-source-cut-admin.routes'
 import {
   type CreationSourceCutObjectsRoutesDeps,
   creationSourceCutObjectsRoutes,
@@ -127,6 +134,7 @@ import { pintaCausalRoutes } from './routes/pinta-causal.routes'
 import { pintaLessonDraftRoutes } from './routes/pinta-lesson-draft.routes'
 import { pintaPaletteWriteRoutes } from './routes/pinta-palette-writes.routes'
 import { profileCapacityRoutes } from './routes/profile-capacity.routes'
+import { profileMergeRoutes } from './routes/profile-merge.routes'
 import { scholarshipRoutes } from './routes/scholarship.routes'
 import { type SchoolAccessRoutesDeps, schoolAccessRoutes } from './routes/school-access.routes'
 import { type SchoolContentRoutesDeps, schoolContentRoutes } from './routes/school-content.routes'
@@ -180,6 +188,8 @@ export interface HttpDeps {
   adultRemovalPeer?: Parameters<typeof adultRemovalPeerRoutes>[0]
   /** Exclusão definitiva do perfil da criança (lote 3). */
   learnerRemovalPeer?: Parameters<typeof learnerRemovalPeerRoutes>[0]
+  /** Lote M do Sistema Zero Escola: o par Members da junção do perfil da escola no da família. */
+  profileMergePeer?: Parameters<typeof profileMergeRoutes>[0]
   /** P1-05: entrega de componentes comprados (só o funil, pelo Gateway). */
   commerceFulfillment?: Parameters<typeof commerceFulfillmentRoutes>[0]
   /** P1-09: bolsas próprias (equipe e área dos responsáveis). */
@@ -208,6 +218,7 @@ export interface HttpDeps {
   conversations?: Parameters<typeof canonicalConversationRoutes>[0]
   activityLibraryAdmin?: Parameters<typeof activityLibraryAdminRoutes>[0]
   activityLibraryInternal?: Parameters<typeof activityLibraryInternalRoutes>[0]
+  activityManifests?: Parameters<typeof activityManifestRoutes>[0]
   profileCapacity?: Parameters<typeof profileCapacityRoutes>[0]
   arquipelagoCoins?: Parameters<typeof arquipelagoCoinsRoutes>[0]
   arquipelagoInternal?: Parameters<typeof arquipelagoInternalRoutes>[0]
@@ -231,6 +242,8 @@ export interface HttpDeps {
   env: Env
   logger: Logger
   accountDeletionFence: AccountDeletionFence
+  /** Lote M: o perfil da escola juntado no da família não grava mais (`merged-profile-fence.ts`). */
+  mergedProfileFence?: MergedProfileFence
   /** Probe de readiness (`/readyz`): banco alcançável. */
   readiness: ReadinessProbe
   members: MembersRoutesDeps
@@ -281,6 +294,11 @@ export interface HttpDeps {
    * interno e o member-shell. Fora do gateway público. Sem ela, a rota não existe.
    */
   creationSourceCutObjects?: CreationSourceCutObjectsRoutesDeps
+  /**
+   * Virada das criações, lote V7b-admin: a página "Virada das criações" do Admin (inventário,
+   * estado e os passos do corte com prévia e aplicação). Sem o Auth, a rota não existe.
+   */
+  creationCutAdmin?: Parameters<typeof creationSourceCutAdminRoutes>[0]
   /** Revisão do C3b: a entrega do desenho do Pinta em casa desse perfil (transporte privado). */
   schoolOriginLessonDeliveries?: SchoolOriginLessonDeliveriesRoutesDeps
   /** C4: a fonte do jogo do mural da escola (só o serviço das escolas). */
@@ -388,6 +406,7 @@ function bodyLimitForPath(pathname: string, env: Env): number {
   // Rascunho inteiro e revisão com todas as observações de critério (P1-10).
   if (ACTIVITY_DRAFT_SAVE_PATH.test(pathname)) return ACTIVITY_DRAFT_BODY_BYTES
   if (ACTIVITY_REVIEW_PATH.test(pathname)) return ACTIVITY_REVIEW_BODY_BYTES
+  if (ACTIVITY_MANIFEST_COMMAND_PATH.test(pathname)) return ACTIVITY_MANIFEST_COMMAND_MAX_BYTES
   // Uma definição fixada/restauração pode conter o documento inteiro, limitado a 8 MiB.
   if (
     /^\/members\/cenarios\/cenarios\/[^/]+\/lotes$/.test(pathname) ||
@@ -473,13 +492,18 @@ export function createServer(deps: HttpDeps) {
       if (headers) Object.assign(set.headers, headers)
       return body
     })
-    .onBeforeHandle({ as: 'global' }, ({ request, headers }) =>
-      assertAccountMutationAllowed({
+    .onBeforeHandle({ as: 'global' }, async ({ request, headers }) => {
+      await assertAccountMutationAllowed({
         method: request.method,
         headers,
         fence: deps.accountDeletionFence,
-      }),
-    )
+      })
+      await assertMergedProfileMutationAllowed({
+        method: request.method,
+        headers,
+        fence: deps.mergedProfileFence,
+      })
+    })
 
   if (deps.env.NODE_ENV !== 'production') {
     app.use(
@@ -633,6 +657,9 @@ export function createServer(deps: HttpDeps) {
       : new Elysia(),
   )
   app.use(
+    deps.creationCutAdmin ? creationSourceCutAdminRoutes(deps.creationCutAdmin) : new Elysia(),
+  )
+  app.use(
     schoolOriginLessonDeliveriesRoutes(
       deps.schoolOriginLessonDeliveries ?? { internalToken: deps.admin.internalToken },
     ),
@@ -702,6 +729,7 @@ export function createServer(deps: HttpDeps) {
   app.use(
     deps.learnerRemovalPeer ? learnerRemovalPeerRoutes(deps.learnerRemovalPeer) : new Elysia(),
   )
+  app.use(deps.profileMergePeer ? profileMergeRoutes(deps.profileMergePeer) : new Elysia())
   app.use(deps.scholarships ? scholarshipRoutes(deps.scholarships) : new Elysia())
   app.use(deps.supportRouting ? supportRoutingRoutes(deps.supportRouting) : new Elysia())
   app.use(deps.editorial ? editorialRoutes(deps.editorial) : new Elysia())
@@ -731,6 +759,7 @@ export function createServer(deps: HttpDeps) {
       ? activityLibraryInternalRoutes(deps.activityLibraryInternal)
       : new Elysia(),
   )
+  app.use(deps.activityManifests ? activityManifestRoutes(deps.activityManifests) : new Elysia())
   app.use(helpRoutes(deps.help))
   app.use(deps.adultHelp ? helpRoutes(deps.adultHelp, 'adult') : new Elysia())
   app.use(deps.live ? liveRoutes(deps.live) : new Elysia())

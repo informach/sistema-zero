@@ -1,5 +1,27 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## A junção do perfil da escola no da família (lote M do Sistema Zero Escola, 08/12/2026)
+
+`src/infrastructure/config/profile-merge-routes.ts`: `profileMergeGatewayRoutes` (o responsável,
+JWT de conta ativa: `auth-profile-merge-candidates`, `-start`, `-read`, `-consent`; e
+`auth-admin-profile-merge-revert`, só o superadmin, com trilha) em `gateway.config.ts`, e
+`profileMergeInstitutionsRoutes` (`auth-internal-profile-merge-purpose`, só o HMAC do
+`institutions`) dentro das rotas do serviço das escolas, na lista do consumidor
+(`PROFILE_MERGE_CONSUMER_ROUTE_IDS`). O Kids não alcança nenhuma (o `kidsMayAccess` sem mudança).
+O começo e o consentimento têm 30 s; o resgate do bilhete (`auth-school-tickets-redeem`) também
+passou a 30 s (revisão do lote M), porque o resgate com trabalho da escola começa a junção e o Auth
+espera a prévia dos três pares por até 8 s antes de responder com `previewing`; a conferência fica
+no padrão de 15 s.
+Prova: `tests/unit/profile-merge-config.test.ts` e a lista do consumidor em `institutions-config`.
+
+## A virada das criações pela administração (08/12/2026, lote V7b-admin)
+
+- `src/infrastructure/config/creation-source-cut-admin-routes.ts` (importado no `gateway.config.ts`):
+  `/members/admin/creation-source-cut/{inventory,status,steps/:step/preview,steps/:step/apply}`, só
+  `TEAM_ADMIN_ROLES`, auditoria nas escritas, 120 s e 4 MiB na aplicação. ⚠️ A rota privada dos bytes
+  (`/members/internal/creation-source-cut/objects`) nunca entra na borda. Testes:
+  `creation-source-cut-admin-routes-config.test.ts` e `creation-source-cut-objects-config.test.ts`.
+
 ## Borda WSS do Multiplayer (lote 6.3, MP-20, 08/12/2026)
 
 `src/infrastructure/config/multiplayer-routes.ts` (`multiplayerGatewayFromEnv`, no `gateway.config.ts`):
@@ -395,6 +417,14 @@ escreve com `audit`; rascunho e revisão com corpo de 1 MB, mesmo valor do Membe
 `published` só para `funnel`). O consumidor `admin-bff` só entra na config com
 `ADMIN_HMAC_SECRET` (opcional; o mesmo valor no Admin). A leitura infantil não tem rota até a
 P1-11. Teste: `tests/unit/activity-library-routes-config.test.ts`.
+
+Manifestos V1 (08/12/2026): `POST activity-manifests/preview` permite equipe;
+`POST activity-manifests/apply` exige administração, conta ativa e auditoria. O teto
+`ACTIVITY_MANIFEST_COMMAND_MAX_BYTES` do Core é compartilhado com Members e BFF (arquivo
+até 2 MiB, mais 64 KiB para o comando; até 50 atividades). As duas rotas têm prazo de 45 s
+e `retries: 0`; o Admin repete o mesmo `operationId` quando falta a resposta. A exportação
+`GET activity-libraries/:libraryId/manifest` e `GET library-activities/:activityId/manifest`
+é da equipe, sem escrita. Nenhuma dessas rotas é acessível pelo Kids.
 
 ## Histórico de aprendizagem (P1-02 A1+A2 etapa 1, 02/12/2026)
 
@@ -1255,3 +1285,15 @@ member-shell. O worker já chamava a rota nativa do Members; sem este registro
 a borda devolvia404 e o cron reportava tombstoneCompactionFailed. Não usar
 JWT, curinga de edição ou consumidor genérico. Compactação legada não remove
 os tombstones privados activity-demo-private, que precisam impedir PUT tardio.
+
+## Suporte na área da criança (08/12/2026)
+
+- Claim `kids.support` (`{ kind: 'support', sessionId }`): o token é da criança (`pfl`), sempre
+  com o ator do suporte (`act`) em leitura; sem um deles, `jwt.strategy` e o
+  `claims-user-resolver` recusam. `x-auth-kids-context: support`.
+- `kidsMayAccess`: o contexto `support` só faz GET nas rotas da criança (nenhuma escrita; sair é
+  o logout público). A introspecção (`/auth/kids/session/validate`) confere a cada pedido a
+  família, o operador, a guarda e a autorização `support_access`.
+- Rotas `auth-support-children` (GET) e `auth-support-child-view` (POST); a entrada é controle
+  permitido em leitura no `impersonation-write` (a sessão que ela emite é sempre de leitura).
+- Desenho e texto aprovado: `docs/propostas/sistema-zero-familia-2026-12-03/suporte-na-crianca-2026-12-08.md`.

@@ -86,6 +86,7 @@ import { VerifyOtpService } from './application/otp/verify-otp.service'
 import { CreatePasswordTokenService } from './application/password-reset/create-password-token.service'
 import { ForgotPasswordService } from './application/password-reset/forgot-password.service'
 import { ResetPasswordService } from './application/password-reset/reset-password.service'
+import { ProfileMergeService } from './application/profile-merge/profile-merge.service'
 import { ArchiveProfileService } from './application/profiles/archive-profile.service'
 import { CreateProfileService } from './application/profiles/create-profile.service'
 import { ExitProfileSessionService } from './application/profiles/exit-profile-session.service'
@@ -105,6 +106,7 @@ import { SchoolAccessService } from './application/school-access/school-access.s
 import { SessionStepUpService } from './application/session/session-step-up.service'
 import { StaffOperationsService } from './application/staff/staff-operations.service'
 import { StudyAccessService } from './application/study-access/study-access.service'
+import { SupportChildViewService } from './application/support-child-view/support-child-view.service'
 import { AuthTokenService } from './application/tokens/auth-token.service'
 import type { Env } from './infrastructure/config/env'
 import { createAdultRemovalPeerHttpGateway } from './infrastructure/gateways/adult-removal-peer-http.gateway'
@@ -114,6 +116,7 @@ import { createMembersLearnerMaterializationGateway } from './infrastructure/gat
 import { createMembersProfileCapacityGateway } from './infrastructure/gateways/members-profile-capacity.gateway'
 import { createMembersProfileJourneyGateway } from './infrastructure/gateways/members-profile-journey.gateway'
 import { createMembersSchoolProvisionalWorkGateway } from './infrastructure/gateways/members-school-provisional-work.gateway'
+import { createProfileMergePeerHttpGateway } from './infrastructure/gateways/profile-merge-peer-http.gateway'
 import {
   createGatewayMessagingClient,
   createNullMessagingClient,
@@ -179,6 +182,7 @@ import { DrizzleProfileAdmissionRepository } from './infrastructure/persistence/
 import { DrizzleProfileAdultNoticeRepository } from './infrastructure/persistence/drizzle/profile-adult-notice.repository'
 import { DrizzleProfileAffiliationsRepository } from './infrastructure/persistence/drizzle/profile-affiliations.repository'
 import { DrizzleProfileCreationTermsRepository } from './infrastructure/persistence/drizzle/profile-creation-terms.repository'
+import { DrizzleProfileMergeRepository } from './infrastructure/persistence/drizzle/profile-merge.repository'
 import { DrizzleRankingCohortFactsRepository } from './infrastructure/persistence/drizzle/ranking-cohort-facts.repository'
 import { DrizzleRefreshTokenRepository } from './infrastructure/persistence/drizzle/refresh-token.repository'
 import { DrizzleRegularSessionStepUpRepository } from './infrastructure/persistence/drizzle/regular-session-step-up.repository'
@@ -190,6 +194,7 @@ import { DrizzleStaffConversationAuthorityRepository } from './infrastructure/pe
 import { DrizzleStaffLearningPreviewRepository } from './infrastructure/persistence/drizzle/staff-learning-preview.repository'
 import { DrizzleStaffRecipientDirectoryRepository } from './infrastructure/persistence/drizzle/staff-recipient-directory.repository'
 import { DrizzleStudyAccessRepository } from './infrastructure/persistence/drizzle/study-access.repository'
+import { DrizzleSupportChildViewRepository } from './infrastructure/persistence/drizzle/support-child-view.repository'
 import { DrizzleTeamOperationAuthorityRepository } from './infrastructure/persistence/drizzle/team-operation-authority.repository'
 import { DrizzleUserRepository } from './infrastructure/persistence/drizzle/user.repository'
 import { createBunPasswordHasher } from './infrastructure/security/bun-password-hasher'
@@ -283,6 +288,15 @@ export async function createApplication(env: Env): Promise<Application> {
       : createNullMessagingClient(logger)
 
   const signing = await loadSigningMaterial(env, logger)
+  // Suporte na área da criança: guarda + autorização `support_access`, conferidas a cada pedido.
+  const supportChildView = new DrizzleSupportChildViewRepository(
+    db,
+    new DrizzleConsentRepository(
+      db,
+      () => new Date(),
+      () => crypto.randomUUID(),
+    ),
+  )
   const tokenIssuer = createJoseTokenIssuer({
     validateDesktopSession: (claims) =>
       claims.desktop
@@ -291,15 +305,23 @@ export async function createApplication(env: Env): Promise<Application> {
     validateKidsSession: (claims) =>
       !claims.kids
         ? Promise.resolve(false)
-        : claims.kids.kind === 'school'
-          ? // E5: a sessão do crachá da escola tem leitor próprio (tablet, crachá e perfil de agora).
-            schoolAccessRepository.validateSession(claims.kids, claims.sub, new Date())
-          : studyAccessRepository.validateSession(
+        : claims.kids.kind === 'support'
+          ? supportChildView.validateSession(
               claims.kids,
-              claims.pfl?.accountId ?? claims.sub,
-              claims.pfl ? claims.sub : null,
+              claims.pfl?.accountId ?? '',
+              claims.sub,
+              claims.act?.sub,
               new Date(),
-            ),
+            )
+          : claims.kids.kind === 'school'
+            ? // E5: a sessão do crachá da escola tem leitor próprio (tablet, crachá e perfil de agora).
+              schoolAccessRepository.validateSession(claims.kids, claims.sub, new Date())
+            : studyAccessRepository.validateSession(
+                claims.kids,
+                claims.pfl?.accountId ?? claims.sub,
+                claims.pfl ? claims.sub : null,
+                new Date(),
+              ),
     signing,
     issuer: env.JWT_ISSUER,
     audience: env.JWT_AUDIENCE,
@@ -354,6 +376,7 @@ export async function createApplication(env: Env): Promise<Application> {
     impersonationSessions,
     logger,
     studyAccessRepository,
+    supportChildView,
   )
   const logout = new LogoutService(refreshTokens)
   const getMe = new GetMeService(users)
@@ -634,6 +657,41 @@ export async function createApplication(env: Env): Promise<Application> {
         logger,
       )
     : null
+  // Lote M do Sistema Zero Escola: a junção do perfil da escola no da família (rotas, propósito e
+  // trabalhador). Ligada, exige os três pares (o env já recusa sem eles).
+  const profileMerges = env.PROFILE_MERGE_ENABLED
+    ? new ProfileMergeService({
+        repository: new DrizzleProfileMergeRepository(db),
+        peers: [
+          createProfileMergePeerHttpGateway({
+            peer: 'members',
+            baseUrl: env.MEMBERS_BASE_URL,
+            internalToken: membersToken ?? '',
+          }),
+          createProfileMergePeerHttpGateway({
+            peer: 'hub',
+            baseUrl: hubBaseUrl ?? '',
+            internalToken: hubToken ?? '',
+          }),
+          createProfileMergePeerHttpGateway({
+            peer: 'institutions',
+            baseUrl: env.INSTITUTIONS_BASE_URL ?? '',
+            internalToken: env.INSTITUTIONS_INTERNAL_TOKEN ?? '',
+          }),
+        ],
+        guardianAuthority: new DrizzleGuardianAuthorizationRepository(connection.db),
+        provisionalWork: createMembersSchoolProvisionalWorkGateway({
+          baseUrl: env.MEMBERS_BASE_URL,
+          admissionToken: env.MEMBERS_PROFILE_ADMISSION_TOKEN,
+          timeoutMs: Math.min(env.MEMBERS_REQUEST_TIMEOUT_MS, 1_500),
+        }),
+        // A volta da cerca só reativa S (coorte b) se a conta ainda tiver lugar no teto.
+        allowance: profileAllowance,
+        logger,
+      })
+    : null
+  // Lote M: o ligar com trabalho da escola começa a junção com a prévia (o bilhete, coorte c).
+  schoolAccess.useProfileMerges(profileMerges)
   const listProfiles = new ListProfilesService(profilesRepo)
   const createProfile = new CreateProfileService(
     profilesRepo,
@@ -651,6 +709,15 @@ export async function createApplication(env: Env): Promise<Application> {
     impersonationSessions,
     refreshTokens,
   )
+  const supportChildViewService = new SupportChildViewService({
+    authority: supportChildView,
+    users,
+    profiles: profilesRepo,
+    impersonationSessions,
+    refreshTokens,
+    authTokens,
+    logger,
+  })
   const exitProfileSession = new ExitProfileSessionService(
     users,
     hasher,
@@ -720,6 +787,7 @@ export async function createApplication(env: Env): Promise<Application> {
       new DrizzleProfileAdministrationRepository(db, () => crypto.randomUUID()),
     ),
     ...(learnerRemoval ? { learnerRemoval } : {}),
+    ...(profileMerges ? { profileMerges } : {}),
     parentAgeDeclarations: new ParentAgeDeclarationService(
       new DrizzleParentAgeDeclarationRepository(db, () => crypto.randomUUID()),
     ),
@@ -749,7 +817,7 @@ export async function createApplication(env: Env): Promise<Application> {
       () => new Date(),
     ),
     readAccessIdentity: new ReadAccessIdentityService(
-      new DrizzleAccessIdentityRepository(db, studyAccessRepository),
+      new DrizzleAccessIdentityRepository(db, studyAccessRepository, supportChildView),
       () => new Date(),
     ),
     staffOperations: new StaffOperationsService(
@@ -774,7 +842,7 @@ export async function createApplication(env: Env): Promise<Application> {
       new DrizzleLearnerProfileRepository(db, () => crypto.randomUUID()),
     ),
     learnerStorage: new ReadLearnerStorageService(
-      new DrizzleLearnerStorageRepository(db, () => new Date()),
+      new DrizzleLearnerStorageRepository(db, () => new Date(), supportChildView),
     ),
     schoolLearningScope: new ReadSchoolLearningScopeService(
       new DrizzleSchoolLearningScopeRepository(db, () => new Date()),
@@ -900,6 +968,7 @@ export async function createApplication(env: Env): Promise<Application> {
     createImpersonationToken,
     exchangeImpersonationToken,
     changeImpersonationMode,
+    supportChildView: supportChildViewService,
     sessionStepUp,
     // Report dos pais (S2S members): identidade mínima em lote.
     users,
@@ -1008,6 +1077,7 @@ export async function createApplication(env: Env): Promise<Application> {
       profileAdmissionWorker.start()
       adultRemovalWorker?.start()
       learnerRemovalWorker?.start()
+      profileMerges?.startWorker()
       if (adultNoticeState === 'enabled') {
         // Boot + intervalo (deploys frequentes não deixam o job sem rodar).
         runAdultNoticeCycle()
@@ -1036,6 +1106,7 @@ export async function createApplication(env: Env): Promise<Application> {
       await profileAdmissionWorker.stop()
       await adultRemovalWorker?.stop()
       await learnerRemovalWorker?.stop()
+      await profileMerges?.stopWorker()
       await purgeCycle
       await connection.close()
       logger.info('app.stopped')

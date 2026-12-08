@@ -158,6 +158,45 @@ describe('o guia de mediação', () => {
     expect(screen.queryByLabelText('Ficha da atividade') === null).toBe(true)
   })
 
+  test('mostra o guia inline e a prática do desafio sem pressupor projeto ou Estúdio', () => {
+    render(
+      <GuideContent
+        guide={{
+          ...guide,
+          homeGuidance: ['Deixe a criança experimentar e contar como escolheu a ordem.'],
+          playtestProcedure: [],
+          variants: [
+            {
+              variantId: VARIANT,
+              title: 'Organizar uma criação',
+              modality: 'interactive',
+              format: 'solve',
+              tool: null,
+              devices: ['desktop', 'tablet'],
+              estimatedMinutes: 10,
+              authorialContribution: 'Planejar e revisar uma sequência de ações.',
+              requiredChanges: [],
+              prerequisites: [],
+              supports: [],
+              alternatives: [],
+              steps: [{ title: 'Organizar os passos', kind: 'interactive' }],
+            },
+          ],
+        }}
+      />,
+    )
+    expect(screen.getByText('Como mediar este desafio')).toBeTruthy()
+    expect(
+      screen.getByText('Deixe a criança experimentar e contar como escolheu a ordem.'),
+    ).toBeTruthy()
+    expect(
+      screen.getByText(/Resolver um desafio · Desafio interativo · cerca de 10 min/),
+    ).toBeTruthy()
+    expect(screen.getByText('O que a criança pratica')).toBeTruthy()
+    expect(screen.getByText('Planejar e revisar uma sequência de ações.')).toBeTruthy()
+    expect(screen.queryByText('O que a criança constrói') === null).toBe(true)
+  })
+
   test('com ficha: nível com a referência BNCC, idade como sugestão, áreas e códigos separados', () => {
     render(
       <GuideContent

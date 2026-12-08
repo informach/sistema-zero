@@ -77,6 +77,7 @@ import type { SchoolAccessService } from '../../application/school-access/school
 import type { SessionStepUpService } from '../../application/session/session-step-up.service'
 import type { StaffOperationsService } from '../../application/staff/staff-operations.service'
 import type { StudyAccessService } from '../../application/study-access/study-access.service'
+import type { SupportChildViewService } from '../../application/support-child-view/support-child-view.service'
 import type { FamilyDirectoryReader } from '../../domain/ports/family-directory.port'
 import type { ProfileRepository } from '../../domain/ports/profile-repository.port'
 import type { TokenIssuer } from '../../domain/ports/token-issuer.port'
@@ -138,6 +139,11 @@ import { parentReportDeliveryRoutes } from './routes/parent-report-delivery.rout
 import { parentReportGamesRoutes } from './routes/parent-report-games.routes'
 import { pensaParticipantFactsRoutes } from './routes/pensa-participant-facts.routes'
 import { profileAffiliationsRoutes } from './routes/profile-affiliations.routes'
+import {
+  profileMergeAdminRoutes,
+  profileMergePurposeRoutes,
+  profileMergeRoutes,
+} from './routes/profile-merge.routes'
 import { type ProfilesRoutesDeps, profilesRoutes } from './routes/profiles.routes'
 import { rankingCohortFactsRoutes } from './routes/ranking-cohort-facts.routes'
 import { schoolAccessRoutes } from './routes/school-access.routes'
@@ -149,6 +155,7 @@ import { staffConversationAuthorityRoutes } from './routes/staff-conversation-au
 import { staffLearningPreviewRoutes } from './routes/staff-learning-preview.routes'
 import { staffRecipientDirectoryRoutes } from './routes/staff-recipient-directory.routes'
 import { studyAccessRoutes } from './routes/study-access.routes'
+import { supportChildViewRoutes } from './routes/support-child-view.routes'
 import { teamOperationAuthorityRoutes } from './routes/team-operation-authority.routes'
 
 export interface HttpDeps {
@@ -203,6 +210,8 @@ export interface HttpDeps {
   /** Exclusão definitiva do perfil da criança (proposta Família, 06/12/2026). */
   learnerRemoval?: Parameters<typeof learnerRemovalRoutes>[0]['removal'] &
     Parameters<typeof learnerRemovalPurposeRoutes>[0]['removal']
+  /** Lote M do Sistema Zero Escola: a junção do perfil da escola no da família. */
+  profileMerges?: Parameters<typeof profileMergeRoutes>[0]['merges']
   parentAgeDeclarations?: Parameters<typeof parentAgeDeclarationRoutes>[0]['declarations']
   /** Parental directory by current guardian authority, separate from financial/legacy profiles. */
   parentLearnerDirectory?: Parameters<typeof parentLearnerDirectoryRoutes>[0]['directory']
@@ -266,6 +275,8 @@ export interface HttpDeps {
   createImpersonationToken: CreateImpersonationTokenService
   exchangeImpersonationToken: ExchangeImpersonationTokenService
   changeImpersonationMode: ChangeImpersonationModeService
+  /** Suporte na área da criança (`/auth/support/*`), com a autorização `support_access`. */
+  supportChildView?: SupportChildViewService
   /** Confirmação de identidade da sessão regular própria (`/auth/session/step-up*`). */
   sessionStepUp?: SessionStepUpService
   /** Report dos pais (S2S members): identidade mínima em lote (users/emails + profiles/batch). */
@@ -377,6 +388,14 @@ export function createServer(deps: HttpDeps) {
         learnerRemovalRoutes({
           service: deps.familyManagement.guardians,
           removal: deps.learnerRemoval,
+          internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+        }),
+      )
+    if (deps.profileMerges)
+      app.use(
+        profileMergeRoutes({
+          service: deps.familyManagement.guardians,
+          merges: deps.profileMerges,
           internalToken: deps.env.AUTH_INTERNAL_TOKEN,
         }),
       )
@@ -515,6 +534,20 @@ export function createServer(deps: HttpDeps) {
         internalToken: deps.env.AUTH_INTERNAL_TOKEN,
       }),
     )
+  if (deps.profileMerges) {
+    app.use(
+      profileMergePurposeRoutes({
+        merges: deps.profileMerges,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+    app.use(
+      profileMergeAdminRoutes({
+        merges: deps.profileMerges,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  }
   if (deps.adultRemovalPurpose)
     app.use(
       adultRemovalPurposeRoutes({
@@ -780,6 +813,16 @@ export function createServer(deps: HttpDeps) {
         exchange: deps.exchangeImpersonationToken,
         changeMode: deps.changeImpersonationMode,
       }),
+    )
+    .use(
+      deps.supportChildView
+        ? supportChildViewRoutes({
+            service: deps.supportChildView,
+            internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+            trustProxy: deps.env.TRUST_PROXY,
+            trustedProxyHops: deps.env.TRUSTED_PROXY_HOPS,
+          })
+        : new Elysia(),
     )
     .use(
       deps.sessionStepUp

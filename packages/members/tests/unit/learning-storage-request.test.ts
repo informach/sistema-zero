@@ -22,7 +22,12 @@ const actor: LearnerStorageScopeRequest = {
   profileId: randomUUID(),
   sessionId: randomUUID(),
 }
-function resolved(input: LearnerStorageScopeRequest, time: number, origin = creator) {
+function resolved(
+  input: LearnerStorageScopeRequest,
+  time: number,
+  origin = creator,
+  supportCaseId: string | null = null,
+) {
   return ResolvedLearnerStorageScopeSchema.parse({
     state: 'resolved',
     actor: input,
@@ -32,7 +37,7 @@ function resolved(input: LearnerStorageScopeRequest, time: number, origin = crea
       sessionId: input.sessionId,
       effectiveProfileId: input.profileId,
       familyId,
-      supportCaseId: null,
+      supportCaseId,
       authorizationVersion: 1,
     },
     identity: {
@@ -379,4 +384,35 @@ test('prepared HTTP endpoints derive subject from headers, reject injected conte
     (await app.handle(request('GET', { ...h.headers, 'x-internal-token': 'wrong' }))).status,
   ).toBe(401)
   expect(data.get(`profile:${actor.profileId}`)).toBe('green')
+})
+
+test('suporte na área da criança: só a sessão kids.support em leitura, com o caso reconhecido pelo Auth', async () => {
+  const h = harness()
+  const support = {
+    ...studentHeaders(),
+    'x-auth-kids-context': 'support',
+    'x-auth-impersonator-id': randomUUID(),
+  }
+  h.setImplementation(async (input) => resolved(input, base, creator, input.sessionId))
+  const context = await h.request(support).resolve()
+  expect(context).toMatchObject({ kind: 'learner_profile', scope: { actor } })
+  // Sem o ator, ou com o ator em escrita, recusa.
+  const { 'x-auth-impersonator-id': _actor, ...noActor } = support
+  await expect(h.request(noActor).resolve()).rejects.toBeInstanceOf(UnauthorizedError)
+  await expect(
+    h.request({ ...support, 'x-auth-impersonation-mode': 'write' }).resolve(),
+  ).rejects.toBeInstanceOf(ForbiddenError)
+  // O Auth precisa reconhecer o caso de suporte; o aluno com caso de suporte também é recusado.
+  h.setImplementation(async (input) => resolved(input, base))
+  await expect(h.request(support).resolve()).rejects.toBeInstanceOf(
+    LearningIdentityUnavailableError,
+  )
+  h.setImplementation(async (input) => resolved(input, base, creator, input.sessionId))
+  await expect(h.request(studentHeaders()).resolve()).rejects.toBeInstanceOf(
+    LearningIdentityUnavailableError,
+  )
+  // Outra sessão de suporte (sem kids.support) continua recusada.
+  await expect(
+    h.request({ ...studentHeaders(), 'x-auth-impersonator-id': randomUUID() }).resolve(),
+  ).rejects.toBeInstanceOf(ForbiddenError)
 })

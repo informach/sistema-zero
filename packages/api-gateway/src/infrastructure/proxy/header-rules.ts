@@ -139,7 +139,7 @@ export interface IdentityHeaderInput {
   profileName?: string
   profilePublic?: boolean
   impersonatorId?: string
-  kidsContext?: 'student' | 'school'
+  kidsContext?: 'student' | 'school' | 'support'
   kidsInstitutionId?: string
   desktopDeviceId?: string
   kidsSessionId?: string

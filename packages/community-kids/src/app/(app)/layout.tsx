@@ -263,6 +263,8 @@ export default async function AppLayout({ children }: { children: React.ReactNod
             }
             actorName={actorLabel(session.act)}
             mode={session.act.mode}
+            // Na área da criança vista pelo suporte não existe modo de edição.
+            allowWrite={!session.kids}
           />
         ) : null}
         <FocusModeProvider viewerId={session.id}>

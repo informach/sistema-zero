@@ -10,6 +10,31 @@ const sessionId = '71d3df1b-b2b1-4eaf-ab91-cc4b4b76d900'
 const deviceId = '2c6a1a52-6d51-4f63-9a3e-0f1e8d0a7b11'
 const grantId = '9a0e2f4c-3b1d-4c5e-8f7a-6b5c4d3e2f10'
 
+describe('claim kids: suporte na área da criança', () => {
+  test('aceita só o suporte sem aparelho, grant ou escola', () => {
+    expect(parseKidsSessionClaim({ kind: 'support', sessionId, role: 'admin' })).toEqual({
+      kind: 'support',
+      sessionId,
+    })
+    for (const value of [
+      { kind: 'support' },
+      { kind: 'support', sessionId: 'abc' },
+      { kind: 'support', sessionId, deviceId },
+      { kind: 'support', sessionId, grantId },
+      { kind: 'support', sessionId, institutionId: deviceId },
+      { kind: 'support', sessionId, badgeId: deviceId },
+    ])
+      expect(parseKidsSessionClaim(value)).toBeNull()
+  })
+
+  test('o suporte só casa com o mesmo suporte, nunca com o aluno', () => {
+    const support: KidsSessionClaim = { kind: 'support', sessionId }
+    expect(sameKidsSession(support, { kind: 'support', sessionId })).toBe(true)
+    expect(sameKidsSession(support, { kind: 'support', sessionId: deviceId })).toBe(false)
+    expect(sameKidsSession(support, { kind: 'student', sessionId, deviceId, grantId })).toBe(false)
+  })
+})
+
 describe('claim kids: leitura estrita', () => {
   test('aceita o aluno completo e devolve só os campos do contrato', () => {
     expect(

@@ -71,7 +71,7 @@ import {
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 type Budget = () => Promise<void>
 /** A versão da regra do que este par apaga. Mudou a lista, muda a versão. */
-export const MEMBERS_LEARNER_POLICY = 'members-learner-v4'
+export const MEMBERS_LEARNER_POLICY = 'members-learner-v5'
 
 type Step = { key: string; table: PgTable; where: (profileId: string) => SQL | undefined }
 const kids = (user: AnyPgColumn, audience: AnyPgColumn) => (p: string) =>
@@ -199,6 +199,28 @@ const MORE_DELETE_STEPS: { key: string; where: (p: string) => SQL }[] = [
   // inteira); na pasta estreita, a operação vai à revisão (`shared_creation_folder`).
   { key: 'private_narrations', where: byProfile },
 ]
+
+/**
+ * Lote M: o livro da junção do perfil da escola guarda as linhas inteiras dos dois perfis
+ * (`to_jsonb`). Sai com qualquer um deles: primeiro `profile_merge_rows`, depois `profile_merge_runs`
+ * (FK restrita). Sem o livro, a volta daquela junção não desfaz mais nada; segurar a exclusão com uma
+ * junção ainda viva é do Auth, antes de chamar este par. ⚠️ Uma chave só no recibo, e só quando
+ * houve junção: o `deleted` do contrato aceita no máximo 100 chaves, e o par já usa quase todas.
+ */
+async function eraseProfileMergeLedgerOn(tx: Tx, profileId: string, budget: Budget) {
+  const merged = sql`source_profile_id=${profileId}::uuid or target_profile_id=${profileId}::uuid`
+  await budget()
+  const lines = await count(
+    tx,
+    sql`delete from ${T('profile_merge_rows')} where run_id in (select run_id from ${T('profile_merge_runs')} where ${merged}) returning 1`,
+  )
+  await budget()
+  const runs = await count(
+    tx,
+    sql`delete from ${T('profile_merge_runs')} where ${merged} returning 1`,
+  )
+  return lines + runs
+}
 
 const ACTIVE_PENSA = sql`('queued','running','waiting','failed')`
 
@@ -586,6 +608,8 @@ const STAGES: readonly ((context: StageContext) => Promise<Partial<Tally>>)[] = 
         sql`delete from ${T(step.key)} where ${step.where(profileId)} returning 1`,
       )
     }
+    const ledger = await eraseProfileMergeLedgerOn(tx, profileId, budget)
+    if (ledger) deleted.profile_merge_ledger = ledger
     return { deleted }
   },
   async ({ tx, profileId, budget }) => {

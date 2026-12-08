@@ -1,5 +1,9 @@
 import { TEAM_ADMIN_ROLES, TEAM_ROLES } from '@sistemazero/core/identity'
 import type { GatewayConfigInput } from './gateway-config.schema'
+import {
+  PROFILE_MERGE_CONSUMER_ROUTE_IDS,
+  profileMergeInstitutionsRoutes,
+} from './profile-merge-routes'
 import { schoolLessonAssignmentGatewayRoutes } from './school-lesson-assignment-routes'
 import {
   SCHOOL_LICENSES_CONSUMER_ROUTE_IDS,
@@ -71,6 +75,8 @@ export const INSTITUTIONS_CONSUMER_ROUTE_IDS = [
   'auth-internal-guardian-authorization',
   // C4: o mural da escola (o envio e a decisão no hub; a fonte do jogo no Members).
   ...SCHOOL_WALL_CONSUMER_ROUTE_IDS,
+  // Lote M: o propósito da junção do perfil da escola no da família, relido no Auth.
+  ...PROFILE_MERGE_CONSUMER_ROUTE_IDS,
 ] as const
 
 /**
@@ -1293,12 +1299,15 @@ export function institutionsGateway(opts: {
         pathPattern: '/auth/school/session/exit',
       },
       // O bilhete no Família: conferir e resgatar (o Auth confere a sessão regular e limita por conta).
+      // Lote M: o resgate com o perfil da escola que tem trabalho começa a junção e espera a prévia
+      // dos três pares por até 8 s no Auth: mais folga que o padrão de 15 s.
       ...(['check', 'redeem'] as const).map((step) => ({
         ...tabletNoAuth,
         id: `auth-school-tickets-${step}`,
         methods: ['POST' as const],
         pathPattern: `/auth/school/tickets/${step}`,
         rateLimit: { max: 30, windowMs: 60_000, by: 'ip' as const },
+        ...(step === 'redeem' ? { timeoutMs: 30_000 } : {}),
       })),
       // As internas do Auth: o perfil pela matrícula, o perfil de agora, os bilhetes e os crachás (até
       // 40 alunos), o fim do acesso, o código do tablet, a lista e o desligar dos tablets.
@@ -1468,6 +1477,8 @@ export function institutionsGateway(opts: {
         hubTransforms: opts.hubTransforms ?? [],
         membersTransforms: opts.membersTransforms ?? [],
       }),
+      // Lote M: o propósito da junção, relido pelo serviço das escolas.
+      ...profileMergeInstitutionsRoutes(opts.authTransforms ?? []),
     ],
   }
 }

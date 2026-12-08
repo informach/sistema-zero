@@ -65,6 +65,24 @@ describe('ChangeImpersonationModeService', () => {
     }
   }
 
+  test('a área da criança vista pelo suporte (kids.support) nunca troca de modo', async () => {
+    const { refreshTokens, tokens, service, target, actor } = setup()
+    const view = await tokens.issueForUser(target, {
+      kids: { kind: 'support', sessionId: randomUUID() },
+      profile: { profileId: randomUUID(), claim: { accountId: target.id, name: 'Bia' } },
+      impersonation: {
+        actorId: actor.id,
+        act: { sub: actor.id, email: actor.email, name: actor.fullName, mode: 'readonly' },
+      },
+    })
+    for (const mode of ['write', 'readonly'] as const)
+      await expect(
+        service.execute({ refreshToken: view.refreshToken, mode }),
+      ).rejects.toBeInstanceOf(InvalidRefreshTokenError)
+    const record = await refreshTokens.findByHash(sha256Hex(view.refreshToken))
+    expect(record?.impersonationWritable).toBeFalse()
+  })
+
   test('ativa write ao rotacionar a mesma família impersonada', async () => {
     const { refreshTokens, issuer, tokens, service, target, actor } = setup()
     const initial = await tokens.issueForUser(target, {

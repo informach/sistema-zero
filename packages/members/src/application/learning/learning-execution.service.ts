@@ -749,7 +749,10 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
     // Revisão do C3b: a leitura da admissão de casa vai junto com a da aula, na mesma janela.
     const [view, lessonDraftSource] = await Promise.all([
       this.deps.view.read(scope.context, scope.lesson, {
-        sequenceByAssignment: scope.sequenceByAssignment === true,
+        // A autorização devolve o curso sem a trava quando a aula abriu só pela vaga.
+        sequenceSettled:
+          scope.sequenceByAssignment === true ||
+          (!scope.privileged && !usesSequentialLock(scope.course)),
       }),
       this.lessonDraftSource(request, scope.context),
     ])

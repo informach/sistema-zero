@@ -126,6 +126,7 @@ import { PensaTeamService } from './application/pensa/team.service'
 import { FamilyProfileAllocationsService } from './application/profile-admission/family-profile-allocations.service'
 import { FamilyProfileSourcesService } from './application/profile-admission/family-profile-sources.service'
 import { GetProfileAllowanceService } from './application/profile-allowance/get-profile-allowance.service'
+import { ProfileMergePeerService } from './application/profile-merge/profile-merge-peer.service'
 import { AdultProfileService } from './application/profiles/adult-profile.service'
 import { GetPublicProfileService } from './application/profiles/get-public-profile.service'
 import { GetProfilesOverviewService } from './application/profiles-overview/get-profiles-overview.service'
@@ -202,6 +203,8 @@ import { createParentReportAcceptanceHttpGateway } from './infrastructure/gatewa
 import { createParentReportDeliveryHttpGateway } from './infrastructure/gateways/parent-report-delivery-http.gateway'
 import { createParentReportGamesGateway } from './infrastructure/gateways/parent-report-games.gateway'
 import { createProfileCommercialOriginGateway } from './infrastructure/gateways/profile-commercial-origin.gateway'
+import { createProfileMergePurposeHttpGateway } from './infrastructure/gateways/profile-merge-purpose-http.gateway'
+import { R2ProfileMergeObjectCopier } from './infrastructure/gateways/r2-profile-merge-objects'
 import { createSchoolClassSessionHttpGateway } from './infrastructure/gateways/school-class-session-http.gateway'
 import { createSchoolLearningScopeHttpGateway } from './infrastructure/gateways/school-learning-scope-http.gateway'
 import { createSchoolLessonAssignmentHttpGateway } from './infrastructure/gateways/school-lesson-assignment-http.gateway'
@@ -232,6 +235,8 @@ import { ArquipelagoCoinsRepository } from './infrastructure/persistence/drizzle
 import { ArquipelagoCourseActivityRepository } from './infrastructure/persistence/drizzle/arquipelago-course-activity.repository'
 import { ArquipelagoInventoryRepository } from './infrastructure/persistence/drizzle/arquipelago-inventory.repository'
 import { DrizzleAvatarRepository } from './infrastructure/persistence/drizzle/avatar.repository'
+import { DrizzleCanonicalCreationTombstonesRepository } from './infrastructure/persistence/drizzle/canonical-creation-tombstones.repository'
+import { DrizzleCanonicalPrecopyOrphansRepository } from './infrastructure/persistence/drizzle/canonical-precopy-orphans.repository'
 import { DrizzleCenariosRepository } from './infrastructure/persistence/drizzle/cenarios.repository'
 import { DrizzlePublicacoesDeCenariosRepository } from './infrastructure/persistence/drizzle/cenarios-publicacoes.repository'
 import { DrizzleCertificateRepository } from './infrastructure/persistence/drizzle/certificate.repository'
@@ -294,6 +299,7 @@ import { DrizzlePensaTeamRepository } from './infrastructure/persistence/drizzle
 import { DrizzlePintaCausalRepository } from './infrastructure/persistence/drizzle/pinta-causal-units.repository'
 import { DrizzleProcessedWebhookRepository } from './infrastructure/persistence/drizzle/processed-webhook.repository'
 import { DrizzleProfileCapacityRepository } from './infrastructure/persistence/drizzle/profile-capacity.repository'
+import { DrizzleProfileMergeRepository } from './infrastructure/persistence/drizzle/profile-merge.repository'
 import { DrizzleProgressRepository } from './infrastructure/persistence/drizzle/progress.repository'
 import { DrizzleQuizAttemptRepository } from './infrastructure/persistence/drizzle/quiz-attempt.repository'
 import { DrizzleRenewalReminderRepository } from './infrastructure/persistence/drizzle/renewal-reminder.repository'
@@ -1472,7 +1478,14 @@ export async function createApplication(env: Env): Promise<Application> {
       adultCreationDownload: new GetCreationDownloadService(adultCreationsRepo),
     }),
   )
-  const compactCreationTombstones = new CompactCreationTombstonesService(creationsRepo, clock)
+  // Virada, lote V8: em `canonical`, a compactação das lápides canônicas roda no lugar da V1.
+  const compactCreationTombstones = new CompactCreationTombstonesService(
+    creationsRepo,
+    clock,
+    new DrizzleCanonicalCreationTombstonesRepository(db),
+    // Virada, lote V8: no mesmo cron, os órfãos da pré-cópia vão para a fila de retirada canônica.
+    new DrizzleCanonicalPrecopyOrphansRepository(db),
+  )
 
   // Motor de acesso (webhooks)
   const grant = new GrantEntitlementService({
@@ -1786,6 +1799,13 @@ export async function createApplication(env: Env): Promise<Application> {
   })
   // P1-02 (A1+A2 etapa 1): classificação dos fatos de aula antigos, só administração.
   const learningHistory = createLearningHistory({ db, env, clock, logger })
+  // Virada das criações, lote V7b-admin: a página do Admin (só staging e banco local).
+  const creationCutAdmin = createCreationCutAdmin({
+    db,
+    env,
+    clock,
+    railwayEnvironment: process.env.RAILWAY_ENVIRONMENT_NAME,
+  })
   const adminLearningHistory = createAdminLearningHistory({ db, env, clock })
   const hubAccessCheck = createHubAccessCheck({ env, clock, db })
   const canonicalCreationRetirement = createCanonicalCreationRetirement({ env, clock, db })
@@ -1886,6 +1906,33 @@ export async function createApplication(env: Env): Promise<Application> {
           clock,
         )
       : undefined
+  // Lote M do Sistema Zero Escola: o par Members da junção do perfil da escola no da família. Sem
+  // o Auth, a rota não existe; sem o R2 das criações, a prévia com criações a copiar recusa. O
+  // mesmo repositório é a cerca do perfil juntado (a borda recusa as gravações dele).
+  const profileMerges = new DrizzleProfileMergeRepository(db, clock)
+  const profileMergePeer =
+    env.AUTH_BASE_URL && env.AUTH_INTERNAL_TOKEN
+      ? new ProfileMergePeerService({
+          repository: profileMerges,
+          purpose: createProfileMergePurposeHttpGateway({
+            baseUrl: env.AUTH_BASE_URL,
+            internalToken: env.AUTH_INTERNAL_TOKEN,
+          }),
+          objects:
+            env.R2_ACCOUNT_ID &&
+            env.R2_ACCESS_KEY_ID &&
+            env.R2_SECRET_ACCESS_KEY &&
+            env.R2_UGC_BUCKET
+              ? new R2ProfileMergeObjectCopier({
+                  accountId: env.R2_ACCOUNT_ID,
+                  accessKeyId: env.R2_ACCESS_KEY_ID,
+                  secretAccessKey: env.R2_SECRET_ACCESS_KEY,
+                  creationsBucket: env.R2_UGC_BUCKET,
+                })
+              : null,
+          clock,
+        })
+      : undefined
   // E6 e A2: as referências da BNCC de cada aula (o Admin grava; o Admin e a escola leem).
   const curriculumRefs = new LessonCurriculumRefsService({
     repository: new DrizzleLessonCurriculumRefsRepository(db),
@@ -1915,6 +1962,9 @@ export async function createApplication(env: Env): Promise<Application> {
             internalToken: env.INTERNAL_API_TOKEN,
           },
         }
+      : {}),
+    ...(profileMergePeer
+      ? { profileMergePeer: { service: profileMergePeer, internalToken: env.INTERNAL_API_TOKEN } }
       : {}),
     familyProfileSources: {
       service: familyProfileSources,
@@ -1981,6 +2031,7 @@ export async function createApplication(env: Env): Promise<Application> {
       requireAdminEnabled: env.REQUIRE_ADMIN,
     },
     ...learningHistory.httpDeps,
+    ...creationCutAdmin.httpDeps,
     ...adminLearningHistory.httpDeps,
     ...hubAccessCheck.httpDeps,
     ...canonicalCreationRetirement.httpDeps,
@@ -2081,6 +2132,7 @@ export async function createApplication(env: Env): Promise<Application> {
     env,
     logger,
     accountDeletionFence: userDataPurgeRepository,
+    mergedProfileFence: profileMerges,
     readiness,
     members: {
       // Virada, lote V6: a leitura de acesso das páginas de ferramenta diz a fonte fora do `legacy`.
@@ -2741,6 +2793,7 @@ import { createCanonicalCreationRetirement } from './canonical-creation-retireme
 import { commerceFulfillmentHttpDeps } from './commerce.composition'
 import { createConversationHistory } from './conversation-history.composition'
 import { createConversations } from './conversations.composition'
+import { createCreationCutAdmin } from './creation-cut-admin.composition'
 import { createCurrentOwnedLesson } from './current-owned-lesson.composition'
 import { createHubAccessCheck } from './hub-access-check.composition'
 import { createHubModerationDeliveryService } from './hub-moderation-delivery.composition'

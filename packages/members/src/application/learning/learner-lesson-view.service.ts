@@ -23,14 +23,15 @@ export class LearnerLessonViewService {
   ) {}
 
   /**
-   * `sequenceByAssignment`: revisão do C2. Só a execução do crachá liga, depois que o serviço das
-   * escolas confirmou a atividade da professora para esta aula (`LearningExecutionService`); a
-   * trava de sequência não é aplicada de novo aqui. Todo o resto da leitura continua igual.
+   * `sequenceSettled`: a execução (`LearningExecutionService`) já decidiu a trava de sequência e ela
+   * não é aplicada de novo aqui. Liga quando o serviço das escolas confirmou a atividade da
+   * professora para esta aula (revisão do C2) ou quando a aula abriu só pela vaga na turma (curso
+   * gravado marcado, 08/12/2026: abre pela data do encontro). Todo o resto da leitura continua igual.
    */
   async read(
     input: LearningStorageContext,
     lessonInput: LessonWithContent,
-    options: { sequenceByAssignment?: boolean } = {},
+    options: { sequenceSettled?: boolean } = {},
   ) {
     const current = captureLearningStorageWindow(input, this.deps.clock),
       context = current.context,
@@ -42,7 +43,7 @@ export class LearnerLessonViewService {
     if (!lesson.isPublished || !orderedPublishedLessonIds.includes(lesson.id))
       throw new LessonNotFoundError()
     const { course } = courseState
-    if (options.sequenceByAssignment !== true)
+    if (options.sequenceSettled !== true)
       assertLessonUnlockedFromState(
         course,
         lesson.id,

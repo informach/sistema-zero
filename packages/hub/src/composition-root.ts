@@ -18,6 +18,7 @@ import { ModerationFeedbackService } from './application/moderation/feedback.ser
 import { GeneralModerationService } from './application/moderation/general-moderation.service'
 import { ModerationService } from './application/moderation/moderation.service'
 import { ReportService } from './application/moderation/report.service'
+import { ProfileMergeHubPeerService } from './application/profile-merge/profile-merge-peer.service'
 import { PurgeUserDataService } from './application/purge-user-data/purge-user-data.service'
 import { ReactionService } from './application/reactions/reaction.service'
 import { ReadCommunityService } from './application/read-community/read-community.service'
@@ -49,6 +50,7 @@ import { createHubModerationTargetHttpGateway } from './infrastructure/gateways/
 import { createLearnerRemovalPurposeHttpGateway } from './infrastructure/gateways/learner-removal-purpose-http.gateway'
 import { createMembersHttpGateway } from './infrastructure/gateways/members-http.gateway'
 import { createModerationDeliveryHttpGateway } from './infrastructure/gateways/moderation-delivery-http.gateway'
+import { createProfileMergePurposeHttpGateway } from './infrastructure/gateways/profile-merge-purpose-http.gateway'
 import { createPublicationConsentHttpGateway } from './infrastructure/gateways/publication-consent-http.gateway'
 import { createStudioArtifactHttpGateway } from './infrastructure/gateways/studio-artifact-http.gateway'
 import { createStudioReservationCleanupHttpGateway } from './infrastructure/gateways/studio-reservation-cleanup-http.gateway'
@@ -68,6 +70,7 @@ import { DrizzleGeneralThreadRepository } from './infrastructure/persistence/dri
 import { DrizzleInstitutionWallRepository } from './infrastructure/persistence/drizzle/institution-wall.repository'
 import { DrizzleLearnerAttachmentCleanupRepository } from './infrastructure/persistence/drizzle/learner-attachment-cleanup.repository'
 import { DrizzleLearnerRemovalPeerRepository } from './infrastructure/persistence/drizzle/learner-removal-peer.repository'
+import { DrizzleProfileMergeHubRepository } from './infrastructure/persistence/drizzle/profile-merge.repository'
 import { DrizzleProtectedReportTargetReader } from './infrastructure/persistence/drizzle/protected-report-target.reader'
 import { DrizzleReactionRepository } from './infrastructure/persistence/drizzle/reaction.repository'
 import { DrizzleReadStateRepository } from './infrastructure/persistence/drizzle/read-state.repository'
@@ -348,6 +351,17 @@ export async function createApplication(env: Env): Promise<Application> {
           () => new Date(),
         )
       : undefined
+  // Lote M do Sistema Zero Escola: o par Hub da junção do perfil da escola no da família.
+  const profileMergePeer =
+    env.AUTH_BASE_URL && env.AUTH_INTERNAL_TOKEN
+      ? new ProfileMergeHubPeerService({
+          repository: new DrizzleProfileMergeHubRepository(db),
+          purpose: createProfileMergePurposeHttpGateway({
+            baseUrl: env.AUTH_BASE_URL,
+            internalToken: env.AUTH_INTERNAL_TOKEN,
+          }),
+        })
+      : undefined
   const generalModerationDeliveries = new DrizzleGeneralModerationDeliveryRepository(db)
   const server = createServer({
     communityAgreements: {
@@ -368,6 +382,9 @@ export async function createApplication(env: Env): Promise<Application> {
       objects: new DrizzleAttachmentObjectCleanupRepository(db, () => new Date()),
       internalToken: env.INTERNAL_API_TOKEN,
     },
+    ...(profileMergePeer
+      ? { profileMergePeer: { service: profileMergePeer, internalToken: env.INTERNAL_API_TOKEN } }
+      : {}),
     ...(adultRemovalPeer
       ? { adultRemovalPeer: { service: adultRemovalPeer, internalToken: env.INTERNAL_API_TOKEN } }
       : {}),

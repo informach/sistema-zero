@@ -29,6 +29,7 @@ import type { InstitutionSchoolStudentsService } from '../../application/institu
 import type { InstitutionSchoolWallService } from '../../application/institution-school-wall.service'
 import type { InstitutionSchoolWorkshopsService } from '../../application/institution-school-workshops.service'
 import type { ProfileClassBandsService } from '../../application/profile-class-bands.service'
+import type { ProfileMergeInstitutionsPeerService } from '../../application/profile-merge/profile-merge-peer.service'
 import {
   AssignmentGradingNotAllowedError,
   AssignmentInstitutionUnavailableError,
@@ -60,6 +61,7 @@ import {
   UpstreamUnavailableError,
 } from '../../domain/invitation'
 import { MuralConsentNotAllowedError, MuralNotClinicError } from '../../domain/mural'
+import { ProfileMergeError } from '../../domain/profile-merge'
 import {
   SchoolClassAgeBandTooHighError,
   SchoolConflictError,
@@ -84,6 +86,7 @@ import { enrollmentRoutes } from './enrollment.routes'
 import { invitationRoutes } from './invitation.routes'
 import { muralRoutes } from './mural.routes'
 import { profileClassBandsRoutes } from './profile-class-bands.routes'
+import { profileMergeRoutes } from './profile-merge.routes'
 import { schoolRoutes } from './school.routes'
 import {
   schoolAccessRoutes,
@@ -150,6 +153,8 @@ export interface HttpDeps {
   schoolWall?: InstitutionSchoolWallService
   /** Trilhas por faixa (T3): a turma vigente e o piso de cada perfil, para o members. */
   profileClassBands?: ProfileClassBandsService
+  /** Lote M do Sistema Zero Escola: o par da junção do perfil da escola no da família. */
+  profileMergePeer?: ProfileMergeInstitutionsPeerService
   /**
    * Trilhas por faixa (G1b): o ranking da turma no app Escola e no tablet (este, com
    * `schoolAccess`). Sem ele (testes de antes), essas rotas não existem.
@@ -324,6 +329,11 @@ export function createServer(deps: HttpDeps) {
         return envelope('CLASS_RANKING_UNAVAILABLE', error.message)
       }
       // C4: o mural da escola (o código e o status vêm do próprio erro).
+      // Lote M: a junção do perfil da escola (o código e o status vêm do próprio erro).
+      if (error instanceof ProfileMergeError) {
+        set.status = error.status
+        return envelope(error.code, error.message)
+      }
       if (error instanceof SchoolWallError) {
         set.status = error.status
         return envelope(error.code, error.message)
@@ -438,6 +448,11 @@ export function createServer(deps: HttpDeps) {
   }
   if (deps.schoolPeople) {
     app.use(schoolPeopleRoutes({ people: deps.schoolPeople, internalToken: deps.internalToken }))
+  }
+  if (deps.profileMergePeer) {
+    app.use(
+      profileMergeRoutes({ service: deps.profileMergePeer, internalToken: deps.internalToken }),
+    )
   }
   if (deps.profileClassBands) {
     app.use(

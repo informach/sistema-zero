@@ -158,6 +158,19 @@ describe.skipIf(!testDatabaseUrl)('índice das criações (Postgres real)', () =
     if (!origins?.includes('CREATE TABLE "members"."creation_profile_origins"'))
       throw new Error('A 0284 mudou: ajuste o marcador de origem desta fixture.')
     await conn.sql.unsafe(origins)
+    // Virada, lote V8: o gravador V1 lê a linha de controle da fonte antes de gravar
+    // (`refuseLegacyCreationWriteWhenCanonical`). Só a tabela da 0218 (a FK aponta para
+    // `creation_source_operations`, que este schema esparso não monta) com a linha `legacy` da 0219.
+    await conn.sql.unsafe('drop table if exists members.creation_source_controls cascade')
+    await conn.sql.unsafe(`create table members.creation_source_controls (
+      id text primary key not null,
+      mode text default 'legacy' not null,
+      version integer default 0 not null,
+      operation_id uuid
+    )`)
+    await conn.sql.unsafe(
+      "insert into members.creation_source_controls (id, mode, version, operation_id) values ('creations', 'legacy', 0, null)",
+    )
     repo = new DrizzleCreationsRepository(conn.db)
   })
 

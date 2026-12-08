@@ -26,6 +26,7 @@ import { InstitutionSchoolWallService } from '../../src/application/institution-
 import type { AssignmentActor } from '../../src/domain/assignment'
 import { EnrollmentInvalidError } from '../../src/domain/enrollment'
 import { InvitationConflictError, StaffActorLeftError } from '../../src/domain/institution'
+import { ProfileMergeError } from '../../src/domain/profile-merge'
 import {
   SchoolConflictError,
   SchoolInvalidError,
@@ -64,6 +65,7 @@ import {
   tenantRepositoryFactory,
 } from '../../src/infrastructure/persistence/drizzle/institution.repository'
 import { pgErrorCode } from '../../src/infrastructure/persistence/drizzle/pg-errors'
+import { DrizzleProfileMergeInstitutionsRepository } from '../../src/infrastructure/persistence/drizzle/profile-merge.repository'
 import {
   DrizzleSchoolStaffRepository,
   DrizzleSchoolTenantRepository,
@@ -154,13 +156,17 @@ const TABLES = [
   'educator_delegations',
   'workshop_offerings',
   'workshop_schedules',
+  'profile_merge_receipts',
 ] as const
 /**
  * Tabelas que o espaço da instituição NÃO lê: sem permissão, ler dá 42501 também na própria
  * instituição. E1: as duas que havia (`enrollment_plans` e `courtesy_grants`) saíram; a lista fica
  * para a próxima.
  */
-const STAFF_ONLY_TABLES: readonly string[] = []
+const STAFF_ONLY_TABLES: readonly string[] = [
+  // Lote M (0038 e 0039): o livro da junção do perfil da escola no da família.
+  'profile_merge_receipts',
+]
 const TENANT_TABLES = TABLES.filter((t) => !STAFF_ONLY_TABLES.includes(t))
 const ACTOR = { id: '11111111-1111-4111-8111-111111111111', name: 'Equipe' }
 /** As contas das famílias de A e de B (lote 14). */
@@ -265,7 +271,7 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
   })
 
   beforeEach(async () => {
-    await connection.sql`truncate institutions.workshop_schedules, institutions.workshop_offerings, institutions.educator_delegations, institutions.class_sessions, institutions.assignment_messages, institutions.assignment_threads, institutions.assignment_instructions, institutions.assignment_students, institutions.class_enrollments, institutions.learner_registrations, institutions.import_batches, institutions.implantation_steps, institutions.charges, institutions.contract_modules, institutions.contracts, institutions.class_teachers, institutions.classes, institutions.school_years, institutions.identity_intents, institutions.enrollment_authorization_decisions, institutions.assignment_results, institutions.assignment_recipients, institutions.assignments, institutions.enrollments, institutions.staff_entries, institutions.invitations, institutions.institutions`
+    await connection.sql`truncate institutions.profile_merge_receipts, institutions.workshop_schedules, institutions.workshop_offerings, institutions.educator_delegations, institutions.class_sessions, institutions.assignment_messages, institutions.assignment_threads, institutions.assignment_instructions, institutions.assignment_students, institutions.class_enrollments, institutions.learner_registrations, institutions.import_batches, institutions.implantation_steps, institutions.charges, institutions.contract_modules, institutions.contracts, institutions.class_teachers, institutions.classes, institutions.school_years, institutions.identity_intents, institutions.enrollment_authorization_decisions, institutions.assignment_results, institutions.assignment_recipients, institutions.assignments, institutions.enrollments, institutions.staff_entries, institutions.invitations, institutions.institutions`
     // E1: as duas são escolas (a clínica e a parceira saíram); só a grade.
     const a = await staff.createInstitution({
       kind: 'escola',
@@ -5649,4 +5655,174 @@ describe.skipIf(!url)('isolamento por instituição no Postgres', () => {
     expect(sent.every((n) => n <= SCHOOL_WALL_AUTHORS_MAX)).toBe(true)
     expect(sent.reduce((a, b) => a + b, 0)).toBe(2002)
   }, 60_000)
+
+  test('lote M: a junção leva a matrícula de S para F pela régua das vagas e a volta devolve', async () => {
+    const S = '2a2a2a2a-2a2a-4a2a-8a2a-2a2a2a2a2a2a'
+    const F = '2b2b2b2b-2b2b-4b2b-8b2b-2b2b2b2b2b2b'
+    const matricula = semente.A.matricula ?? ''
+    await connection.sql`update institutions.class_enrollments set profile_id = ${S} where id = ${matricula}`
+    // A decisão da família é append-only e nominal (a 0013 tira UPDATE da equipe): fica em S, só
+    // contada na prévia.
+    await withStaff(connection.db, (tx) =>
+      tx.execute(sql`
+        insert into institutions.enrollment_authorization_decisions (institution_id, enrollment_id,
+          profile_id, actor_id, version, text, decided_at)
+        values (${A}, ${inscricaoA}, ${S}, ${FAMILIA_A}, ${ENROLLMENT_AUTHORIZATION_VERSION},
+          'Texto da autorização.', now())`),
+    )
+    const changing: string[][] = []
+    const seated: string[][] = []
+    const repo = new DrizzleProfileMergeInstitutionsRepository(connection.db, {
+      registrationsChanging: async (institutionId, registrationIds, work) => {
+        changing.push([institutionId, ...registrationIds])
+        return work()
+      },
+      seatRegistrations: async (institutionId, registrationIds, releases = []) => {
+        seated.push([institutionId, ...registrationIds, ...releases])
+      },
+    })
+    const pair = { sourceProfileId: S, targetProfileId: F }
+    const runId = '3c3c3c3c-3c3c-4c3c-8c3c-3c3c3c3c3c3c'
+    const preview = await repo.preview(runId, pair)
+    expect(preview.moves.class_enrollments).toBe(1)
+    expect(preview.moves.enrollment_authorization_decisions).toBeUndefined()
+    expect(preview.kept.enrollment_authorization_decisions).toBe(1)
+    const request = {
+      purpose: 'profile_merge_peer_v1' as const,
+      action: 'apply' as const,
+      peer: 'institutions' as const,
+      runId,
+      pair,
+      consentHash: 'c'.repeat(64),
+      inventoryHash: preview.inventoryHash,
+      choices: {},
+    }
+    const receipt = await repo.apply(request)
+    expect(receipt.moved.class_enrollments).toBe(1)
+    expect(receipt.kept.enrollment_authorization_decisions).toBe(1)
+    expect(changing).toEqual([[A, semente.A.cadastro ?? '']])
+    const [moved] = await connection.sql<{ profile_id: string }[]>`
+      select profile_id from institutions.class_enrollments where id = ${matricula}`
+    expect(moved?.profile_id).toBe(F)
+    const decided = await connection.sql<{ profile_id: string }[]>`
+      select profile_id::text from institutions.enrollment_authorization_decisions
+      where profile_id in (${S}, ${F})`
+    expect(decided.map((row) => row.profile_id)).toEqual([S])
+    // O livro é só da equipe: o espaço da escola não lê.
+    expect(
+      await sqlState(() =>
+        withInstitution(connection.db, A, (tx) =>
+          tx.execute(
+            sql`select count(*)::int as n from institutions.profile_merge_receipts where institution_id = ${A}`,
+          ),
+        ),
+      ),
+    ).toBe('42501')
+    expect(seated).toEqual([])
+    // A repetição devolve o recibo e acerta as vagas de novo (S pode perder a dele).
+    expect((await repo.apply(request)).replay).toBe(true)
+    expect(seated).toEqual([[A, semente.A.cadastro ?? '', S]])
+    const back = await repo.revert({
+      purpose: 'profile_merge_peer_v1',
+      action: 'revert',
+      peer: 'institutions',
+      runId,
+      pair,
+      consentHash: 'c'.repeat(64),
+    })
+    expect(back.moved.class_enrollments).toBe(1)
+    const [restored] = await connection.sql<{ profile_id: string }[]>`
+      select profile_id from institutions.class_enrollments where id = ${matricula}`
+    expect(restored?.profile_id).toBe(S)
+    // Depois da volta, o livro fica enxuto (sem as cópias), e a volta repetida acerta as vagas com F.
+    const [ledger] = await withStaff(connection.db, (tx) =>
+      tx.execute<{ rows: unknown[] }>(
+        sql`select rows from institutions.profile_merge_receipts where run_id = ${runId}`,
+      ),
+    )
+    expect(ledger?.rows.length).toBe(1)
+    seated.length = 0
+    const again = await repo.revert({
+      purpose: 'profile_merge_peer_v1',
+      action: 'revert',
+      peer: 'institutions',
+      runId,
+      pair,
+      consentHash: 'c'.repeat(64),
+    })
+    expect(again.replay).toBe(true)
+    expect(seated).toEqual([[A, semente.A.cadastro ?? '', F]])
+  })
+
+  test('lote M: a troca da atividade dos dois volta uma vez só, também em paralelo', async () => {
+    const S = '4d4d4d4d-4d4d-4d4d-8d4d-4d4d4d4d4d4d'
+    const F = '4e4e4e4e-4e4e-4e4e-8e4e-4e4e4e4e4e4e'
+    const lessons = JSON.stringify([{ id: AULA, number: 1, title: 'Aula da troca' }])
+    const [tarefa] = await withStaff(connection.db, (tx) =>
+      tx.execute<{ id: string }>(sql`
+        insert into institutions.assignments (institution_id, kind, status, created_by, created_by_role,
+          lesson_set_id, lesson_set_title, course_id, course_title, lesson_ids, lessons,
+          plan_profile_id, starts_at, passed_at, accept_late, objective)
+        values (${A}, 'tarefa', 'ativa', ${ACTOR.id}, 'gestao', ${CONJUNTO}, 'Troca', ${CURSO}, 'Curso',
+          array[${AULA}]::uuid[], ${lessons}::jsonb, null, now() - interval '1 day', now() - interval '1 day', true, null)
+        returning id`),
+    )
+    const assignmentId = tarefa?.id ?? ''
+    await withStaff(connection.db, async (tx) => {
+      await tx.execute(sql`
+        insert into institutions.assignment_recipients (assignment_id, institution_id, profile_id, enrollment_id)
+        values (${assignmentId}, ${A}, ${S}, ${inscricaoA}), (${assignmentId}, ${A}, ${F}, ${inscricaoA})`)
+      await tx.execute(sql`
+        insert into institutions.assignment_results (assignment_id, institution_id, profile_id, cutoff_at,
+          lessons_total, lessons_done, objectives_total, objectives_passed, quizzes_total, quizzes_passed,
+          verifications, lessons_done_at, did_lessons, done_before_start)
+        values (${assignmentId}, ${A}, ${S}, now(), 1, 1, 0, 0, 0, 0, 0, now(), true, false),
+               (${assignmentId}, ${A}, ${F}, now(), 1, 0, 0, 0, 0, 0, 0, null, false, false)`)
+    })
+    const doneOf = async (profileId: string) => {
+      const [row] = await withStaff(connection.db, (tx) =>
+        tx.execute<{
+          lessons_done: number
+        }>(sql`select lessons_done from institutions.assignment_results
+          where assignment_id = ${assignmentId} and profile_id = ${profileId}`),
+      )
+      return row?.lessons_done ?? null
+    }
+    const repo = new DrizzleProfileMergeInstitutionsRepository(connection.db, null)
+    const pair = { sourceProfileId: S, targetProfileId: F }
+    const runId = '5f5f5f5f-5f5f-4f5f-8f5f-5f5f5f5f5f5f'
+    const preview = await repo.preview(runId, pair)
+    const key = `institutions:activity:${assignmentId}`
+    expect(preview.items.map((item) => item.key)).toEqual([key])
+    const request = {
+      purpose: 'profile_merge_peer_v1' as const,
+      action: 'apply' as const,
+      peer: 'institutions' as const,
+      runId,
+      pair,
+      consentHash: 'c'.repeat(64),
+      inventoryHash: preview.inventoryHash,
+      choices: { [key]: 'school' as const },
+    }
+    // Dois pedidos iguais ao mesmo tempo: um aplica, o outro devolve o recibo (nunca "mudou").
+    const applied = await Promise.all([repo.apply(request), repo.apply(request)])
+    expect(applied.map((receipt) => receipt.replay).sort()).toEqual([false, true])
+    expect([await doneOf(S), await doneOf(F)]).toEqual([0, 1])
+    const revert = {
+      purpose: 'profile_merge_peer_v1' as const,
+      action: 'revert' as const,
+      peer: 'institutions' as const,
+      runId,
+      pair,
+      consentHash: 'c'.repeat(64),
+    }
+    const reverted = await Promise.all([repo.revert(revert), repo.revert(revert)])
+    expect(reverted.map((receipt) => receipt.replay).sort()).toEqual([false, true])
+    // A troca voltou uma vez só: cada resultado com o dono de antes.
+    expect([await doneOf(S), await doneOf(F)]).toEqual([1, 0])
+    const other = await repo
+      .revert({ ...revert, consentHash: 'd'.repeat(64) })
+      .catch((error: unknown) => error)
+    expect(other instanceof ProfileMergeError).toBe(true)
+  })
 })

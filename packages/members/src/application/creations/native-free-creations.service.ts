@@ -3,7 +3,10 @@ import type { FreeToolSelection } from '@sistemazero/core/creations/free-tool-ac
 import { NumberedCreationProofSchema } from '@sistemazero/core/creations/numbered-intent'
 import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
 import { z } from 'zod'
-import type { AuthorizedFreeToolContext } from '../../domain/creations/authorized-free-tool-context'
+import {
+  type AuthorizedFreeToolContext,
+  nativeFreeToolCreationContext,
+} from '../../domain/creations/authorized-free-tool-context'
 import { type ProductCreationTool, toCreationSummary } from '../../domain/creations/creation'
 import { CreationNotFoundError } from '../../domain/creations/creation.errors'
 import type { LearningCreationContext } from '../../domain/creations/learning-creation-context'
@@ -63,8 +66,10 @@ export class NativeFreeCreationsService {
       },
     })
     qualified.assertCurrent()
+    // Virada, lote V8: o perfil de origem da escola guarda aqui como qualquer perfil, sem nunca ser
+    // admitido por este caminho (`nativeFreeToolCreationContext`).
     const identity = qualified.identity,
-      storage = qualified.creationContext(operation),
+      storage = nativeFreeToolCreationContext(qualified, operation),
       location: CreationProjectionLocation = {
         userId: identity.kind === 'adult_account' ? identity.accountId : identity.profileId,
         audience: identity.kind === 'adult_account' ? 'adult' : 'kids',

@@ -400,7 +400,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       const demo = GuardianActivityDemoSchema.parse(
         (await open(parent, kid, { operationId: randomUUID(), revisionId: revisionId() })).body,
       )
-      const materialId = demo.content.steps[0]?.learnerDocument.materialId
+      const materialId = demo.content.steps[0]?.learnerDocument?.materialId
       if (!materialId) throw new Error('sem documento da criança')
       const material = await h.call(
         h.parentHeaders(parent),

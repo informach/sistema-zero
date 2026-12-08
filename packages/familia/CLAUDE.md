@@ -1,5 +1,38 @@
 # CLAUDE.md — @sistemazero/familia
 
+## A junção do perfil da escola no da família (lote M do Sistema Zero Escola, 08/12/2026)
+
+- **Tela:** `components/familia/school/profile-merge-flow.tsx` (a prévia, o que fica no perfil da
+  escola, a escolha de cada item, o "Entendi", a confirmação com o `ConfirmIdentityForm` ali mesmo,
+  o andamento lido a cada 2 s e o resultado). Frases em `lib/profile-merge.ts` (puras, só tipos do
+  core: o módulo do core usa o crypto do Node).
+- **Entradas:** o bilhete (`BilheteFlow`: o resgate que devolve `merge` abre a tela no lugar da
+  escolha) e a página do filho (`ProfileMergeCard`, na aba Perfil, só com `organize_activities`, e
+  só quando a aba está aberta; sem par ou com a junção desligada, nada aparece).
+- **BFF:** `server/profile-merge.ts` (`GET /api/familia/children/:id/juncao`, `POST /api/familia/juncoes`,
+  `GET /api/familia/juncoes/:runId`, `POST /api/familia/juncoes/:runId/confirmar`), composto em
+  `server/school-routes.ts`; o resgate do bilhete passa a junção validada (`readProfileMerge`).
+- **Revisão do lote M:**
+  - ⚠️ Com a junção desligada no Auth, o bilhete fica igual ao de antes, frase por frase. A
+    conferência traz `profileMergeAvailable: true` só com ela ligada (`readTicketCheck` só passa o
+    `true`), e só então o "O que acontece" diz que a prévia vem antes. O cartão na página do filho
+    leva o espaço nele mesmo (`className`): sem par, nenhum vão vazio.
+  - A tela lê de novo a prévia em preparo (`previewing`: o Auth responde antes dos três serviços) e
+    os passos que andam (`mergeIsPolled`). A leitura para com a frase na sessão que acabou (401, com
+    "Entrar de novo"), na junção de outra conta (404) e na outra conta em outra aba (409); 429, 5xx
+    e a rede caída seguem tentando.
+  - Cada passo diz o estado em texto (`mergeStepStateText`). O consentimento recusado porque a
+    prévia mudou oferece "Ver de novo"; a prévia que não pôde ser preparada, "Tentar de novo". A
+    frase dos itens é verdadeira no rascunho da aula (a versão de casa que perde fica no histórico do
+    perfil da família, não no da escola).
+  - No bilhete, a junção que não deu (ou não anda mais) oferece "Usar o perfil da escola"
+    (`onUseSchoolProfile`); "Voltar" e uma conferência nova tiram a junção da tela, e o "Continuar"
+    do bilhete some enquanto ela está aberta. O nascimento diferente e a junção em andamento chegam
+    com a frase do Auth (`ticketErrorText(code, message)`, só para `PROFILE_MERGE_*`).
+  - O cartão trata `failed` como viva (espera a equipe). A junção viva começada por outro adulto
+    vem sem `runId` do Auth: o cartão só avisa, sem o botão que dava num 404.
+- Provas: `profile-merge-bff`, `profile-merge-ticket` e `profile-merge-screens`.
+
 ## O padrão do ranking pela idade (07/12/2026)
 
 - Aba Limites: o `rankingDefault` que o members devolve com as chaves é pela faixa da IDADE (a turma
@@ -270,6 +303,23 @@ Os cursos para pais (catálogo Kids, `learner: parents`) abrem aqui, com a sess�
   de redirecionamentos vem com o corte do ramo dos pais.
 - Testes: `tests/course-reads.test.ts` e o bloco "os cursos para pais no Aprender" de
   `tests/learn-shelves.test.tsx`.
+
+## Bibliotecas: desafios interativos no guia e na demonstração (08/12/2026)
+
+- `GuideContent` mostra `homeGuidance` inline e, nas variantes `modality: 'interactive'`,
+  "O que a criança pratica". `tool` pode ser `null`: apresentar "Desafio interativo", sem
+  pressupor Estúdio nem documento externo. Variantes antigas continuam com o guia de projeto.
+- `DemoClient` usa `ActivityInteractionFields` do member-shell e a projeção pública do Core;
+  nunca importa avaliador, piloto editorial nem solução. Prompt e dicas estão na própria tela.
+  As escolhas ficam no estado React, entre etapas; abrir de novo, mudar conta/criança ou perder
+  a sessão descarta esse estado. Não há endpoint de resposta de demonstração, avaliação,
+  salvamento, conclusão ou evidência da criança. A tela explica esse limite.
+- Instruções baixáveis só aparecem com `learnerDocument` presente. As mesmas capacidades e
+  prazos do servidor continuam valendo: interagir exige `canEdit && canExecute`, consulta exige
+  `canRead`; a troca de sessão fecha a tela. A continuidade da interativa não promete exportar
+  escolhas locais. Projeto/Estúdio conserva o salvamento e a exportação já existentes.
+- Testes: `tests/activity-libraries.test.tsx` e `tests/demo-client.test.tsx` cobrem guia inline,
+  exploração sem requisição de resposta, documento nulo, consulta bloqueada e troca de conta.
 
 ## Bibliotecas: a promessa do treino organizado (Jogo de Treino, 05/12/2026)
 

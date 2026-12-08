@@ -1,0 +1,4 @@
+ALTER TABLE "auth"."assurance_policies" DROP CONSTRAINT "assurance_policies_purpose_ck";--> statement-breakpoint
+ALTER TABLE "auth"."consent_policies" DROP CONSTRAINT "consent_policies_purpose_ck";--> statement-breakpoint
+ALTER TABLE "auth"."assurance_policies" ADD CONSTRAINT "assurance_policies_purpose_ck" CHECK ("auth"."assurance_policies"."purpose" in ('educational_access','profile_administration','guardian_transfer','profile_claim','learning_followup','community_participation','social_publication','voice_messages','conversational_ai','live_microphone','live_camera','live_transmission','live_recording','support_access'));--> statement-breakpoint
+ALTER TABLE "auth"."consent_policies" ADD CONSTRAINT "consent_policies_purpose_ck" CHECK ("auth"."consent_policies"."purpose" in ('learning_followup','community_participation','social_publication','voice_messages','conversational_ai','live_microphone','live_camera','live_transmission','live_recording','support_access'));

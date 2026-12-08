@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test'
+import { ACTIVITY_MANIFEST_COMMAND_MAX_BYTES } from '@sistemazero/core/activity-manifests'
 import config from '../../gateway.config'
 import { kidsMayAccess } from '../../src/application/auth/kids-access-policy'
 import { routeConfigSchema } from '../../src/infrastructure/config/gateway-config.schema'
@@ -15,6 +16,10 @@ test('bibliotecas (P1-10): a equipe lê a autoria; escrever, revisar e publicar 
     ['GET', `activity-libraries/${ID}`, TEAM],
     ['GET', `activity-libraries/${ID}/activities`, TEAM],
     ['GET', `activity-libraries/${ID}/activities/${ID}`, TEAM],
+    ['GET', `activity-libraries/${ID}/manifest`, TEAM],
+    ['GET', `library-activities/${ID}/manifest`, TEAM],
+    ['POST', 'activity-manifests/preview', TEAM],
+    ['POST', 'activity-manifests/apply', ADMIN],
     ['GET', 'activity-materials', TEAM],
     ['GET', `activity-drafts/${ID}`, TEAM],
     ['GET', `activity-drafts/${ID}/previews`, TEAM],
@@ -51,6 +56,34 @@ test('bibliotecas (P1-10): a equipe lê a autoria; escrever, revisar e publicar 
   expect(
     registry.resolve('PUT', `/members/admin/activity-drafts/${ID}`, 'v1')?.route.maxBodyBytes,
   ).toBe(1_048_576)
+})
+
+test('manifestos: limite compartilhado, conta ativa e aplicação sem retry automático', () => {
+  for (const operation of ['preview', 'apply']) {
+    const route = registry.resolve(
+      'POST',
+      `/members/admin/activity-manifests/${operation}`,
+      'v1',
+    )?.route
+    expect(route?.maxBodyBytes).toBe(ACTIVITY_MANIFEST_COMMAND_MAX_BYTES)
+    expect(route?.authorize?.statuses).toEqual(['active'])
+    expect(route?.rateLimit?.by).toBe('principal')
+    expect(route?.retries).toBe(0)
+    expect(route?.timeoutMs).toBe(45_000)
+  }
+  const student = {
+    kind: 'student' as const,
+    sessionId: crypto.randomUUID(),
+    deviceId: crypto.randomUUID(),
+    grantId: crypto.randomUUID(),
+  }
+  for (const [method, path] of [
+    ['POST', '/members/admin/activity-manifests/preview'],
+    ['POST', '/members/admin/activity-manifests/apply'],
+    ['GET', `/members/admin/activity-libraries/${ID}/manifest`],
+    ['GET', `/members/admin/library-activities/${ID}/manifest`],
+  ] as const)
+    expect(kidsMayAccess(student, path, method, ID)).toBe(false)
 })
 
 test('rotas internas: confirmação só pelo Admin, diretório só pelo funil; a criança não alcança', () => {

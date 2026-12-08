@@ -24,7 +24,8 @@ export class LogoutService {
     // deixaria os outros dispositivos logados). ⚠️ Com o refresh de um ALUNO do Kids o
     // pedido vale só para a sessão dele: o `userId` da família é a CONTA, e o aluno
     // derrubaria o responsável e os irmãos em todos os aparelhos.
-    if (command.allSessions && record.kidsContext?.kind !== 'student')
+    // A sessão de suporte (inclusive a da área da criança) também só encerra a si mesma.
+    if (command.allSessions && !record.kidsContext && !record.impersonatorUserId)
       await this.refreshTokens.revokeAllForUser(record.userId)
     else await this.refreshTokens.revokeFamily(record.familyId)
   }

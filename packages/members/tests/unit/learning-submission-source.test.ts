@@ -228,6 +228,10 @@ describe('fonte da entrega do desenho da aula (revisão do C2b)', () => {
             revision: 1,
             storageKey: `creations/${profileId}/pinta/x/1.json.gz`,
             parts: [],
+            // A galeria da aula do D3 leva a impressão de cada trabalho (o plano do Members sempre
+            // põe). Lote V8: a galeria de sempre (sem a impressão) do perfil da escola em casa vai à
+            // conferência de todo perfil (`tests/unit/virada-v8.test.ts`).
+            contentFingerprint: `v1:${'a'.repeat(64)}`,
           },
         ],
       },

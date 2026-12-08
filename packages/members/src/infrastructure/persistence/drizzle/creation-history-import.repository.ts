@@ -87,6 +87,7 @@ import {
   type CreationHistoryRowConversion,
   type CreationHistoryV1Row,
   type CreationHistoryV1Source,
+  creationHistoryImportSourceTool,
   creationRowImportObjects,
   lessonCreationImportObjects,
   planCreationHistoryKeyImport,
@@ -653,8 +654,8 @@ export class DrizzleCreationHistoryImportRepository implements CreationHistoryIm
               subjectKind: subject.kind,
               subjectId: id,
               creatorAccountSnapshotId: learningSubjectCoordinates(target.identity).accountId ?? id,
-              tool: String(
-                entry.sourceKey.split('/')[subject.kind === 'adult_account' ? 3 : 2],
+              tool: creationHistoryImportSourceTool(
+                entry.sourceKey,
               ) as typeof creationHistoryPrecopies.$inferInsert.tool,
               role: entry.role,
               codec: entry.codec,
@@ -689,6 +690,9 @@ export class DrizzleCreationHistoryImportRepository implements CreationHistoryIm
         : null
     const [sourceAfter, targetAfter, planAfter] = after ? after.split(':') : ['', '', '']
     // Sujeito cercado ou apagado não ganha cópia nova: o apagamento retira as pastas dele.
+    // Virada, lote V8: com a fonte em `canonical` nada é copiado (a pré-cópia já não planeja: a
+    // importação acabou), para a limpeza dos órfãos (`canonical-precopy-orphans.repository.ts`)
+    // nunca ver um destino retirado voltar ao R2. Em `legacy` e `frozen`, a mesma lista.
     const rows = await this.db.execute<{
       source_key_hash: string
       target_key_hash: string
@@ -703,6 +707,8 @@ export class DrizzleCreationHistoryImportRepository implements CreationHistoryIm
       from ${creationHistoryPrecopies} p where p.state='planned'
         and (p.source_key_hash,p.target_key_hash,p.plan_hash) > (${sourceAfter},${targetAfter},${planAfter})
         and not ${precopySubjectClosedSql()}
+        and not exists(select 1 from members.creation_source_controls s
+          where s.id='creations' and s.mode='canonical')
       order by p.source_key_hash,p.target_key_hash,p.plan_hash limit ${limit}`)
     return Array.from(rows).map((row) => ({
       sourceKeyHash: row.source_key_hash,
@@ -1416,7 +1422,7 @@ export class DrizzleCreationHistoryImportRepository implements CreationHistoryIm
         const native = sql.join(
           tables.map(
             (table) =>
-              sql`(select count(*) from members.${sql.identifier(table)} c where c.provenance='native_intent' and c.creator_account_snapshot_id is not null)`,
+              sql`(select count(*) from members.${sql.identifier(table)} c where c.provenance in ('native_intent','profile_merge') and c.creator_account_snapshot_id is not null)`,
           ),
           sql`+`,
         )
@@ -2020,7 +2026,7 @@ export async function readNativeCreationRowsOn(
         sql`select c.subject_kind, c.subject_id, c.creator_account_snapshot_id, false as intent,
           ${table}::text||':'||${purgeRowKey(table)}||':'||${creationHistoryRowDigest('c', table)} as f
           from members.${sql.identifier(table)} c
-          where c.provenance='native_intent' and c.creator_account_snapshot_id is not null`,
+          where c.provenance in ('native_intent','profile_merge') and c.creator_account_snapshot_id is not null`,
     ),
     sql`select c.subject_kind, c.subject_id, c.creator_account_snapshot_id, false as intent,
       'learning_molda_objects:'||${fixed(['id', 'item_id', 'object_key'])} as f
@@ -2028,7 +2034,7 @@ export async function readNativeCreationRowsOn(
     sql`select c.subject_kind, c.subject_id, c.creator_account_snapshot_id, false as intent,
       'learning_lesson_creation_objects:'||${fixed(['id', 'operation_id', 'tool', 'block_id', 'revision', 'object_key', 'role', 'gzip_sha256', 'bytes'])} as f
       from members.learning_lesson_creation_objects c
-      where c.provenance='native_intent' and c.creator_account_snapshot_id is not null`,
+      where c.provenance in ('native_intent','profile_merge') and c.creator_account_snapshot_id is not null`,
     sql`select c.subject_kind, c.subject_id, c.creator_account_snapshot_id, true as intent,
       'numbered_creation_intents:'||${fixed(['operation_id', 'tool', 'item_id', 'revision', 'request_hash', 'ticket_hash', 'ack_hash', 'proof_hash'])} as f
       from members.numbered_creation_intents c where c.creator_account_snapshot_id is not null`,

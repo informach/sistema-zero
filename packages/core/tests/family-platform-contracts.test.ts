@@ -110,7 +110,7 @@ describe('contratos da família durável e da execução contextual', () => {
     ).toBe(false)
   })
 
-  test('ator aprendiz exige perfil e não pode assumir um caso de suporte', () => {
+  test('ator aprendiz exige perfil e só leva o suporte da própria sessão', () => {
     const actor = {
       actorId: profileId,
       sessionId: otherId,
@@ -125,6 +125,11 @@ describe('contratos da família durável e da execução contextual', () => {
       false,
     )
     expect(VerifiedActorSchema.safeParse({ ...actor, supportCaseId: familyId }).success).toBe(false)
+    // Suporte na área da criança: o caso é a própria sessão de suporte.
+    expect(VerifiedActorSchema.safeParse({ ...actor, supportCaseId: otherId }).success).toBe(true)
+    expect(
+      VerifiedActorSchema.safeParse({ ...actor, kind: 'service', supportCaseId: otherId }).success,
+    ).toBe(false)
     expect(VerifiedActorSchema.safeParse({ ...actor, authorizationVersion: 0 }).success).toBe(false)
   })
 

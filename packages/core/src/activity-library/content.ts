@@ -1,7 +1,8 @@
 import { z } from 'zod'
+import { ActivityInteractionDefinitionSchema } from '../activity-interactions'
 import { ContentRefSchema } from '../contracts'
 import { IdentityUuidSchema } from '../identity'
-import { ActivityCriterionSchema } from './criteria'
+import { ActivityCriterionSchema, INTERACTIVE_CRITERION_RULE_REF } from './criteria'
 import {
   ActivityAssetRefSchema,
   ActivityDeviceSchema,
@@ -22,6 +23,8 @@ export const ACTIVITY_REFLECTION_STATEMENTS_MAX = 6
 export const ACTIVITY_REFLECTION_STATEMENT_MAX = 160
 const description = z.string().trim().min(1).max(4_000)
 const notes = z.array(description).max(40).readonly()
+/** Ausente nas revisões anteriores: equivale a projeto sem mudar o JSON publicado. */
+export const ActivityModalitySchema = z.enum(['project', 'interactive'])
 export const ActivityObjectiveSchema = z
   .strictObject({
     id: IdentityUuidSchema,
@@ -53,6 +56,10 @@ const workspace = z
     }),
     z.strictObject({ kind: z.literal('playtest'), projectStepId: IdentityUuidSchema }),
     z.strictObject({
+      kind: z.literal('interactive'),
+      interaction: ActivityInteractionDefinitionSchema,
+    }),
+    z.strictObject({
       kind: z.literal('reflection'),
       /**
        * Frases de autoria que a criança pode escolher no Contar ("Escolha o que vale para você"),
@@ -72,7 +79,7 @@ export const ActivityStepSchema = z
   .strictObject({
     id: IdentityUuidSchema,
     title,
-    learnerDocument: LearnerDocumentRefSchema,
+    learnerDocument: LearnerDocumentRefSchema.nullable(),
     workspace,
     criterionIds: z
       .array(IdentityUuidSchema)
@@ -88,6 +95,7 @@ export const ActivityVariantSchema = z
   .strictObject({
     id: IdentityUuidSchema,
     title,
+    modality: ActivityModalitySchema.optional(),
     audience: z.enum(['home', 'professional']),
     devices: z
       .array(ActivityDeviceSchema)
@@ -97,36 +105,86 @@ export const ActivityVariantSchema = z
       .readonly(),
     format: ActivityFormatSchema,
     authorialContribution: description,
-    requiredChanges: z.array(description).min(1).max(30).readonly(),
-    baseline: ActivityProjectRefSchema,
-    solution: ActivityProjectRefSchema,
+    requiredChanges: z.array(description).max(30).readonly(),
+    baseline: ActivityProjectRefSchema.nullable(),
+    solution: ActivityProjectRefSchema.nullable(),
     estimatedMinutes: z.number().int().min(1).max(240),
     prerequisites: notes,
     supports: notes,
     alternatives: z.array(description).min(1).max(20).readonly(),
-    steps: z.array(ActivityStepSchema).min(2).max(64).readonly(),
+    steps: z.array(ActivityStepSchema).min(1).max(64).readonly(),
     /** Objetivos do Estúdio conferidos pelos critérios `native_check` (P1-11 F3). */
     studioObjectives: ActivityStudioObjectivesSchema.optional(),
     /** O Estúdio da variante: paleta, extensões e montador (Jogo de Treino). */
     studio: ActivityVariantStudioSchema.optional(),
   })
   .superRefine((variant, ctx) => {
-    if (variant.studio && variant.baseline.tool !== 'studio')
+    const issue = (path: (string | number)[], message: string) =>
+      ctx.addIssue({ code: 'custom', path, message })
+    if (variant.modality === 'interactive') {
+      if (variant.format !== 'solve')
+        issue(['format'], 'O desafio interativo usa o formato Resolver.')
+      if (variant.baseline !== null || variant.solution !== null)
+        issue(['baseline'], 'O desafio interativo não usa projeto base nem solução de projeto.')
+      if (variant.studio || variant.studioObjectives)
+        issue(
+          ['studio'],
+          'O desafio interativo não usa a configuração nem os objetivos do Estúdio.',
+        )
+      if (variant.requiredChanges.length)
+        issue(
+          ['requiredChanges'],
+          'O desafio interativo usa critérios de resposta, não mudanças no projeto.',
+        )
+      if (!variant.steps.some((step) => step.workspace.kind === 'interactive'))
+        issue(['steps'], 'Inclua ao menos um desafio interativo.')
+      const ids = new Set<string>()
+      for (const [index, step] of variant.steps.entries()) {
+        if (ids.has(step.id)) issue(['steps', index, 'id'], 'Etapa repetida.')
+        ids.add(step.id)
+        if (step.workspace.kind !== 'interactive' && step.workspace.kind !== 'reflection')
+          issue(
+            ['steps', index, 'workspace'],
+            'Esta modalidade aceita desafios interativos e reflexão.',
+          )
+      }
+      return
+    }
+    if (variant.format === 'solve')
+      issue(['format'], 'O formato Resolver exige modalidade interativa.')
+    if (!variant.requiredChanges.length)
+      issue(['requiredChanges'], 'O projeto precisa declarar ao menos uma mudança autoral.')
+    if (variant.steps.length < 2)
+      issue(['steps'], 'A atividade de projeto precisa de construção e experimentação.')
+    for (const [index, step] of variant.steps.entries()) {
+      if (!step.learnerDocument)
+        issue(
+          ['steps', index, 'learnerDocument'],
+          'Cada etapa de projeto precisa do documento da criança.',
+        )
+      if (step.workspace.kind === 'interactive')
+        issue(['steps', index, 'workspace'], 'O desafio interativo exige modalidade interativa.')
+    }
+    const baseline = variant.baseline,
+      solution = variant.solution
+    if (!baseline || !solution) {
+      if (!baseline) issue(['baseline'], 'O projeto precisa de um ponto de partida.')
+      if (!solution) issue(['solution'], 'O projeto precisa de uma solução de referência.')
+      return
+    }
+    if (variant.studio && baseline.tool !== 'studio')
       ctx.addIssue({
         code: 'custom',
         path: ['studio'],
         message: 'A configuração do Estúdio só vale para um projeto base do Estúdio.',
       })
-    if (variant.baseline.tool !== variant.solution.tool)
+    if (baseline.tool !== solution.tool)
       ctx.addIssue({
         code: 'custom',
         path: ['solution'],
         message: 'A solução precisa pertencer à ferramenta do projeto base.',
       })
-    if (
-      variant.baseline.sha256 === variant.solution.sha256 ||
-      variant.baseline.materialId === variant.solution.materialId
-    )
+    if (baseline.sha256 === solution.sha256 || baseline.materialId === solution.materialId)
       ctx.addIssue({
         code: 'custom',
         path: ['baseline'],
@@ -146,16 +204,16 @@ export const ActivityVariantSchema = z
       const field = step.workspace
       if (field.kind === 'project') {
         authored = true
-        if (field.tool === variant.baseline.tool) {
+        if (field.tool === baseline.tool) {
           latestMainProjectId = step.id
           lastMainEdit = index
         }
-        if (!mainProjectStarted && field.tool === variant.baseline.tool) {
+        if (!mainProjectStarted && field.tool === baseline.tool) {
           mainProjectStarted = true
           if (
             field.start.kind !== 'material' ||
-            field.start.project.materialId !== variant.baseline.materialId ||
-            field.start.project.sha256 !== variant.baseline.sha256
+            field.start.project.materialId !== baseline.materialId ||
+            field.start.project.sha256 !== baseline.sha256
           )
             ctx.addIssue({
               code: 'custom',
@@ -165,8 +223,8 @@ export const ActivityVariantSchema = z
         }
         if (
           field.start.kind === 'material' &&
-          (field.start.project.materialId === variant.solution.materialId ||
-            field.start.project.sha256 === variant.solution.sha256)
+          (field.start.project.materialId === solution.materialId ||
+            field.start.project.sha256 === solution.sha256)
         )
           ctx.addIssue({
             code: 'custom',
@@ -204,7 +262,7 @@ export const ActivityVariantSchema = z
             path: location,
             message: 'A partida exige o projeto de uma etapa anterior.',
           })
-        else if (target.tool === variant.baseline.tool) {
+        else if (target.tool === baseline.tool) {
           playtested = true
           lastMainPlaytest = index
           if (field.projectStepId !== latestMainProjectId)
@@ -258,9 +316,12 @@ export const ActivityPublicationContentSchema = z
       .max(40)
       .readonly(),
     startingInstructions: description,
-    playtestProcedure: z.array(description).min(1).max(30).readonly(),
+    playtestProcedure: z.array(description).max(30).readonly(),
     homeGuide: HomeActivityGuideRefSchema.nullable(),
     professionalGuide: ProfessionalActivityGuideRefSchema.nullable(),
+    /** Guias inline dos desafios; ausência preserva a revisão legada e seu hash. */
+    homeGuidance: notes.optional(),
+    professionalGuidance: notes.optional(),
     variants: z.array(ActivityVariantSchema).min(1).max(24).readonly(),
     /** Ficha: nível, idade sugerida e áreas. Opcional (revisões anteriores não têm). */
     record: ActivityRecordSchema.optional(),
@@ -269,18 +330,62 @@ export const ActivityPublicationContentSchema = z
     const authorialCriteria = content.criteria.filter(
       (criterion) => criterion.scope === 'artifact' && criterion.requiresAuthorialChange,
     )
-    if (!authorialCriteria.length)
+    const projectVariants = content.variants.filter((variant) => variant.modality !== 'interactive')
+    if (projectVariants.length && !content.playtestProcedure.length)
+      ctx.addIssue({
+        code: 'custom',
+        path: ['playtestProcedure'],
+        message: 'Descreva como experimentar o projeto.',
+      })
+    if (projectVariants.length && !authorialCriteria.length)
       ctx.addIssue({
         code: 'custom',
         path: ['criteria'],
         message: 'É necessário ao menos um critério de mudança autoral no projeto.',
       })
     for (const [index, variant] of content.variants.entries()) {
+      if (variant.modality === 'interactive') {
+        for (const [stepIndex, step] of variant.steps.entries()) {
+          const linkedCriteria = step.criterionIds.map((id) =>
+            content.criteria.find((item) => item.id === id),
+          )
+          if (
+            step.workspace.kind === 'interactive' &&
+            (linkedCriteria.length !== 1 || linkedCriteria[0]?.verification !== 'interactive_check')
+          )
+            ctx.addIssue({
+              code: 'custom',
+              path: ['variants', index, 'steps', stepIndex, 'criterionIds'],
+              message: 'Cada desafio precisa de um critério de resposta interativa.',
+            })
+          if (
+            step.workspace.kind !== 'interactive' &&
+            linkedCriteria.some((item) => item?.verification === 'interactive_check')
+          )
+            ctx.addIssue({
+              code: 'custom',
+              path: ['variants', index, 'steps', stepIndex, 'criterionIds'],
+              message: 'O critério de resposta precisa estar ligado a um desafio interativo.',
+            })
+          if (
+            linkedCriteria.some(
+              (item) => item?.verification === 'native_check' || item?.requiresAuthorialChange,
+            )
+          )
+            ctx.addIssue({
+              code: 'custom',
+              path: ['variants', index, 'steps', stepIndex, 'criterionIds'],
+              message:
+                'O desafio usa critérios de resposta ou reflexão, sem conferência de projeto.',
+            })
+        }
+        continue
+      }
       const linked = new Set(
         variant.steps
           .filter(
             (step) =>
-              step.workspace.kind === 'project' && step.workspace.tool === variant.baseline.tool,
+              step.workspace.kind === 'project' && step.workspace.tool === variant.baseline?.tool,
           )
           .flatMap((step) => step.criterionIds),
       )
@@ -291,7 +396,32 @@ export const ActivityPublicationContentSchema = z
           message: 'A mudança autoral precisa estar ligada à construção do projeto principal.',
         })
     }
-    if (content.variants.some((variant) => variant.audience === 'home') && !content.homeGuide)
+    for (const [index, criterion] of content.criteria.entries()) {
+      if (
+        criterion.verification === 'interactive_check' &&
+        (criterion.ruleRef !== INTERACTIVE_CRITERION_RULE_REF ||
+          criterion.scope !== 'creator_action' ||
+          criterion.requiresAuthorialChange)
+      )
+        ctx.addIssue({
+          code: 'custom',
+          path: ['criteria', index],
+          message:
+            'O critério interativo usa a conferência de resposta publicada, sem mudança autoral.',
+        })
+      if (criterion.verification === 'interactive_check' && projectVariants.length)
+        ctx.addIssue({
+          code: 'custom',
+          path: ['criteria', index],
+          message: 'Não misture critérios interativos com variantes de projeto.',
+        })
+    }
+    if (
+      content.variants.some((variant) => variant.audience === 'home') &&
+      !content.homeGuide &&
+      (projectVariants.some((variant) => variant.audience === 'home') ||
+        !content.homeGuidance?.length)
+    )
       ctx.addIssue({
         code: 'custom',
         path: ['homeGuide'],
@@ -299,15 +429,23 @@ export const ActivityPublicationContentSchema = z
       })
     if (
       content.variants.some((variant) => variant.audience === 'professional') &&
-      !content.professionalGuide
+      !content.professionalGuide &&
+      (projectVariants.some((variant) => variant.audience === 'professional') ||
+        !content.professionalGuidance?.length)
     )
       ctx.addIssue({
         code: 'custom',
         path: ['professionalGuide'],
         message: 'A oferta profissional precisa de guia profissional.',
       })
-    const solutionIds = new Set(content.variants.map((variant) => variant.solution.materialId)),
-      solutionHashes = new Set(content.variants.map((variant) => variant.solution.sha256))
+    const solutionIds = new Set(
+        content.variants.flatMap((variant) =>
+          variant.solution ? [variant.solution.materialId] : [],
+        ),
+      ),
+      solutionHashes = new Set(
+        content.variants.flatMap((variant) => (variant.solution ? [variant.solution.sha256] : [])),
+      )
     for (const [variantIndex, variant] of content.variants.entries()) {
       const learnerMaterials = [
         variant.baseline,
@@ -321,7 +459,9 @@ export const ActivityPublicationContentSchema = z
       ]
       if (
         learnerMaterials.some(
-          (material) => solutionIds.has(material.materialId) || solutionHashes.has(material.sha256),
+          (material) =>
+            material !== null &&
+            (solutionIds.has(material.materialId) || solutionHashes.has(material.sha256)),
         )
       )
         ctx.addIssue({

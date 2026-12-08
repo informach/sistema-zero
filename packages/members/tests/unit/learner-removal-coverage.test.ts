@@ -26,7 +26,12 @@ const PERSON = new Set([
   'requested_by',
   'created_by',
   'assignee_profile_id',
+  // Lote M: os dois perfis da junção do perfil da escola no da família.
+  'source_profile_id',
+  'target_profile_id',
 ])
+/** Colunas que guardam a linha inteira de outra tabela (um livro com `to_jsonb`): dado de pessoa. */
+const ROW_COPY = new Set(['original'])
 /** Apagadas em cascata pela tabela-mãe (a renovação do vínculo revisado sai com o vínculo, lote V7a). */
 const CASCADED = new Set([
   'teacher_messages',
@@ -53,7 +58,7 @@ describe('exclusão da criança: cobertura das tabelas do members', () => {
   test('toda tabela com coluna de pessoa está classificada, e a classificação confere', () => {
     const tables = membersTables()
     const unclassified = [...tables]
-      .filter(([, columns]) => columns.some((column) => PERSON.has(column)))
+      .filter(([, columns]) => columns.some((column) => PERSON.has(column) || ROW_COPY.has(column)))
       .map(([name]) => name)
       .filter((name) => !MEMBERS_LEARNER_COVERAGE[name])
     expect(unclassified).toEqual([])

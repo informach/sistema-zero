@@ -366,6 +366,46 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       )
     }, 120_000)
 
+    test('lote V7a2: o jogo do Pensa do adulto fora do lugar entra na limpeza do Pensa; o bem guardado e o do UUID com linha Kids, não', async () => {
+      const adultId = randomUUID()
+      const pensa = () => `pensa-${randomUUID().replaceAll('-', '')}`
+      const misplaced = pensa(),
+        placed = pensa(),
+        shared = pensa()
+      const v1 = (audience: 'adult' | 'kids', item: string, ref: string) =>
+        sql()`insert into members.creations (id,audience,user_id,account_id,tool,item_id,name,kind,item_updated_at,created_at,synced_at,revision,storage_ref,format_version)
+        values (${randomUUID()},${audience},${adultId},${adultId},'studio',${item},'Jogo','game',${iso},${iso},${iso},2,${ref},7)`
+      // A restauração antiga do Pensa do adulto: fora do lugar, sem o adult/.
+      await v1('adult', misplaced, `creations/${adultId}/studio/${misplaced}/2.json.gz`)
+      await v1('adult', placed, `creations/adult/${adultId}/studio/${placed}/2.json.gz`)
+      // O perfil-padrão legado com o UUID da conta tem o mesmo item: a pasta é dele também.
+      await v1('adult', shared, `creations/${adultId}/studio/${shared}/2.json.gz`)
+      await v1('kids', shared, `creations/${adultId}/studio/${shared}/1.json.gz`)
+      await sql()`insert into members.account_deletion_fences (account_id,created_at) values (${adultId},${iso})`
+      const receipt = await erase({ kind: 'adult_account', accountId: adultId })
+      expect(receipt.scheduled.prefixes).toContain(`creations/adult/${adultId}/`)
+      const jobs = await sql()<{ prefixes: string[]; account: string; profile: string }[]>`
+        select prefixes, account_id::text as account, profile_id::text as profile
+        from members.pensa_deletion_jobs where account_id=${adultId}`
+      expect([...jobs]).toEqual([
+        {
+          prefixes: [`creations/${adultId}/studio/${misplaced}/`],
+          account: adultId,
+          profile: adultId,
+        },
+      ])
+      // As linhas V1 do adulto saíram; a do perfil com o mesmo UUID fica. Repetir não agenda de novo.
+      const [left] = await sql()<{ adult: number; kids: number }[]>`
+        select count(*) filter (where audience='adult')::int as adult,
+          count(*) filter (where audience='kids')::int as kids
+        from members.creations where user_id=${adultId}`
+      expect(left).toEqual({ adult: 0, kids: 1 })
+      await erase({ kind: 'adult_account', accountId: adultId })
+      const [again] = await sql()<{ n: number }[]>`
+        select count(*)::int as n from members.pensa_deletion_jobs where account_id=${adultId}`
+      expect(again?.n).toBe(1)
+    }, 120_000)
+
     test('perfil só legado com a cerca da exclusão: apaga o V1 sem conta criadora; construtor recusa', async () => {
       const account = randomUUID(),
         legacy = randomUUID()

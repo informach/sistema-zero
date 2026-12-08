@@ -1019,6 +1019,9 @@ const CourseBodyProperties = {
       t.Null(),
     ]),
   ),
+  // Curso GRAVADO que pode ser usado em turma ao vivo (`metadata.liveCohortEligible`). Ausente
+  // preserva; num curso ao vivo é ignorado (ele já é de turma).
+  liveCohortEligible: t.Optional(t.Boolean()),
 }
 export const CourseBody = t.Object(CourseBodyProperties)
 /** PATCH exige a versão lida para impedir que uma aba antiga sobrescreva outra edição. */

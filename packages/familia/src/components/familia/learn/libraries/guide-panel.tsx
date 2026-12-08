@@ -89,6 +89,7 @@ export function GuideContent({ guide }: { guide: ActivityMediationGuide }) {
       {guide.record ? <RecordSummary record={guide.record} /> : null}
       {guide.description ? <p>{guide.description}</p> : null}
       <List title="Objetivo" items={guide.objectives} />
+      <List title="Como mediar este desafio" items={guide.homeGuidance ?? []} />
       {guide.startingInstructions ? (
         <div className="flex flex-col gap-1">
           <h5 className="font-bold">Para começar</h5>
@@ -103,13 +104,18 @@ export function GuideContent({ guide }: { guide: ActivityMediationGuide }) {
         >
           <h4 className="sz-h4">{variant.title}</h4>
           <p className="text-muted-foreground">
-            {ACTIVITY_FORMAT_LABELS[variant.format]} · {ACTIVITY_TOOL_LABELS[variant.tool]} · cerca
-            de {variant.estimatedMinutes} min ·{' '}
+            {ACTIVITY_FORMAT_LABELS[variant.format]} ·{' '}
+            {variant.tool ? ACTIVITY_TOOL_LABELS[variant.tool] : 'Desafio interativo'} · cerca de{' '}
+            {variant.estimatedMinutes} min ·{' '}
             {variant.devices.map((device) => ACTIVITY_DEVICE_LABELS[device]).join(', ')}
           </p>
           {variant.authorialContribution ? (
             <div className="flex flex-col gap-1">
-              <h5 className="font-bold">O que a criança constrói</h5>
+              <h5 className="font-bold">
+                {variant.modality === 'interactive'
+                  ? 'O que a criança pratica'
+                  : 'O que a criança constrói'}
+              </h5>
               <p>{variant.authorialContribution}</p>
             </div>
           ) : null}

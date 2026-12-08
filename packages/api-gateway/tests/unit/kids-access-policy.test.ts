@@ -381,3 +381,21 @@ test('extras da mensalidade e crédito do curso: token Kids (aluno) nunca chega 
         kidsMayAccess(claim, `/funnel/internal/family-account/${action}`, 'POST', 'responsavel'),
       ).toBe(false)
 })
+
+describe('suporte na área da criança (kids.support)', () => {
+  const support: KidsSessionClaim = { kind: 'support', sessionId: crypto.randomUUID() }
+  test('lê as rotas da criança e nunca escreve', () => {
+    expect(kidsMayAccess(support, '/members/courses/farol/lessons/x', 'GET', 'crianca')).toBe(true)
+    expect(kidsMayAccess(support, '/hub/showcase', 'GET', 'crianca')).toBe(true)
+    for (const method of ['POST', 'PUT', 'PATCH', 'DELETE'])
+      expect(
+        kidsMayAccess(support, '/members/courses/farol/lessons/x/position', method, 'crianca'),
+      ).toBe(false)
+    expect(kidsMayAccess(support, '/hub/internal/showcase-thread', 'POST', 'crianca')).toBe(false)
+    expect(kidsMayAccess(support, '/auth/kids/profile/details', 'GET', 'crianca')).toBe(false)
+  })
+  test('continua fora da área dos pais, de admin e de internal', () => {
+    for (const path of ['/members/parents/x', '/members/admin/x', '/auth/internal/x'])
+      expect(kidsMayAccess(support, path, 'GET', 'crianca')).toBe(false)
+  })
+})

@@ -25,6 +25,7 @@ export const PURPOSE_LABELS: Record<ConsentPurpose, string> = {
   live_camera: 'Câmera na oficina',
   live_transmission: 'Transmissão ao vivo',
   live_recording: 'Gravação da oficina',
+  support_access: 'Ajuda do suporte na área da criança',
 }
 const EFFECTIVE_LABELS: Record<ParentConsentReview['effective']['state'], string> = {
   allowed: 'Autorização atual',

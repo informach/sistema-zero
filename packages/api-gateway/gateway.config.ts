@@ -24,6 +24,7 @@ import { cenariosRoutes } from './src/infrastructure/config/cenarios-routes'
 import { communityAgreementsGatewayRoutes } from './src/infrastructure/config/community-agreements-routes'
 import { consentPolicyGatewayRoutes } from './src/infrastructure/config/consent-policy-routes'
 import { conversationHistoryGatewayRoutes } from './src/infrastructure/config/conversation-history-routes'
+import { creationSourceCutAdminGatewayRoutes } from './src/infrastructure/config/creation-source-cut-admin-routes'
 import { earlyExitAuthorityGatewayRoutes } from './src/infrastructure/config/early-exit-authority-routes'
 import { editorialGatewayRoutes } from './src/infrastructure/config/editorial-routes'
 import { familyAccountGatewayRoutes } from './src/infrastructure/config/family-account-routes'
@@ -54,6 +55,7 @@ import {
   pintaCausalRoutes,
   studioSealedRoutes,
 } from './src/infrastructure/config/pinta-causal-routes'
+import { profileMergeGatewayRoutes } from './src/infrastructure/config/profile-merge-routes'
 import { scholarshipGatewayRoutes } from './src/infrastructure/config/scholarship-routes'
 import {
   schoolLessonCreationsGatewayRoutes,
@@ -1677,6 +1679,8 @@ const config: GatewayConfigInput = {
     ...familyIdentityGatewayRoutes(authInternalTransforms),
     ...familyMembershipGatewayRoutes(authInternalTransforms),
     ...adultRemovalAdminGatewayRoutes(authInternalTransforms),
+    // Lote M do Sistema Zero Escola: a junção do perfil da escola no da família.
+    ...profileMergeGatewayRoutes(authInternalTransforms),
     {
       id: 'auth-profiles-list',
       methods: ['GET'],
@@ -1731,6 +1735,30 @@ const config: GatewayConfigInput = {
       authorize: { statuses: ['active'] },
       transforms: authInternalTransforms,
       rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    },
+    // Suporte na área da criança (08/12/2026): a sessão de suporte da conta de um responsável lista
+    // as crianças convertidas e entra, só para olhar, na que tem a autorização `support_access`. O
+    // Auth confere a sessão de suporte, a guarda e a autorização; a entrada emite uma sessão também
+    // de leitura (controle permitido em `impersonation-write`).
+    {
+      id: 'auth-support-children',
+      methods: ['GET'],
+      pathPattern: '/auth/support/children',
+      service: 'auth',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: authInternalTransforms,
+      rateLimit: { max: 60, windowMs: 60_000, by: 'principal' },
+    },
+    {
+      id: 'auth-support-child-view',
+      methods: ['POST'],
+      pathPattern: '/auth/support/children/:id/view',
+      service: 'auth',
+      auth: { required: true, mode: 'any', strategies: ['jwt'] },
+      authorize: { statuses: ['active'] },
+      transforms: authInternalTransforms,
+      rateLimit: { max: 20, windowMs: 60_000, by: 'principal' },
     },
     // Os irmãos da criança na sessão de PERFIL (Arquipélago, fase3-12): só id e nome dos outros
     // perfis ativos da mesma conta, para o BFF pôr o nome nos recordes e nas visitas do jogo. O
@@ -1917,6 +1945,8 @@ const config: GatewayConfigInput = {
     ...activityPlayerGatewayRoutes(membersInternalTransforms),
     ...activityLibraryGatewayRoutes(membersInternalTransforms),
     ...learningHistoryGatewayRoutes(membersInternalTransforms),
+    // Virada das criações, lote V7b-admin: a página "Virada das criações" do Admin.
+    ...creationSourceCutAdminGatewayRoutes(membersInternalTransforms),
     ...conversationHistoryGatewayRoutes(membersInternalTransforms),
     ...consentPolicyGatewayRoutes(authInternalTransforms),
     ...assuranceGatewayRoutes(authInternalTransforms),

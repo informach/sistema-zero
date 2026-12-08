@@ -1,5 +1,26 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## Bibliotecas: resolver desafios no player nativo (08/12/2026)
+
+- O `ActivityPlayer` do member-shell abre a modalidade `interactive` com ordenação, caminhos e
+  padrões, preservando as atividades de projeto existentes. O piloto tem **9 modelos em 3 faixas**:
+  Explorador (7–8), Construtor (9–10) e Inventor (11–12), preparados pelo importador do Admin.
+  Nenhuma biblioteca/atividade desse piloto foi publicada remotamente nesta entrega.
+- Respostas usam o BFF `/api/bibliotecas/tentativas/:attemptId/interactions`. O cliente envia
+  estado, versão e operação; o Members confere a revisão fixada e decide a conclusão. Não importar
+  soluções, `/activity-interactions/pilot` ou o avaliador editorial no cliente Kids. Mudança local
+  impede concluir com acerto antigo; salvar também exige nova conferência. Pistas marcam apoio,
+  leitura em voz alta e auxílio para usar controles não. Preservar pausa, retomada e recuperação
+  explícita de conflito sem apagar silenciosamente a resposta local.
+- Identidade visual da plataforma: paleta do perfil, Nunito, Baloo 2 pela classe canônica
+  `sz-display`, cartões e botões existentes, Zappy oficial, controles nativos por botão/teclado
+  e alvos de toque de ao menos 44px. O CSS/interface do Missão Saber não é portado.
+- `tests/activity-interactive-player.test.tsx` cobre o player; `tests/visual/` contém o ensaio em
+  loopback com player/CSS reais e **API simulada**, sem tráfego para ambientes publicados. As
+  provas de transação e persistência usam PostgreSQL real em testes separados do Members.
+  O typecheck focal do player/Família/novos testes Kids passou; o CI completo permanece pendente.
+  Detalhes: `docs/bibliotecas-de-atividades/atividades-interativas-2026-12-08.md`.
+
 ## Virada, lote V6: a porta dos clientes (07/12/2026)
 
 As páginas do Estúdio, do Estúdio Pro, do Pinta e do Molda passam `creationSource` (de

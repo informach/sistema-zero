@@ -211,7 +211,8 @@ export function createMemberProxy(cfg: MemberProxyConfig) {
       // passa pela entrada do responsável, que encaminha ao login do Família.
       if (kids && parentArea)
         return copyResponseCookies(response, loginRedirect(req, '/login/responsavel'))
-      if (kids && !parentArea && kids.kind !== 'student') {
+      // O suporte na área da criança (`kids.support`, só leitura) vê as mesmas páginas da criança.
+      if (kids && !parentArea && kids.kind !== 'student' && kids.kind !== 'support') {
         const url = req.nextUrl.clone()
         url.pathname = '/pais'
         url.search = ''

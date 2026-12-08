@@ -592,7 +592,9 @@ describe.skipIf(!accessRightsDatabaseUrl)(
 
       // O V1 não mudou (o delta entrou antes do freeze); o status e a prova.
       expect(await dumpV1(connection)).toBe(v1WithDelta)
-      expect(v1WithDelta.startsWith(v1Before.slice(0, 20))).toBe(true)
+      // O delta mudou o V1 antes do freeze. O retrato ordena pelo texto da linha, que começa pelo
+      // id (um UUID aleatório): comparar um prefixo dependia da sorte da ordenação.
+      expect(v1WithDelta).not.toBe(v1Before)
       const status = await cut.status(actor, cutId)
       console.log('V4 status', JSON.stringify(status))
       expect(status.inFlightDropped).toBe(2)
@@ -1516,6 +1518,77 @@ ${formatCreationCutStepSummary(forced, 'r.json')}`)
           ),
         ),
       ).toBeInstanceOf(LearningConflictError)
+    }, 180000)
+
+    test('lote V7a2: o jogo do Pensa do adulto fora do lugar entra pelo mapeamento: o plano lê a chave fora do lugar e a linha fica na chave canônica do adulto', async () => {
+      const connection = database.connection
+      const storage = fakeUgcStorage()
+      const adult = randomUUID(),
+        game = `pensa-${randomUUID().replaceAll('-', '')}`,
+        hash = part(5)
+      // A restauração antiga do Pensa do adulto (antes do lote V6b): o principal e a parte em
+      // creations/<conta>/studio/..., sem o adult/, na revisão da linha.
+      const misplacedMain = `creations/${adult}/studio/${game}/2.json.gz`,
+        misplacedPart = `creations/${adult}/studio/${game}/parts/${hash}.2.gz`
+      const main = storage.put(misplacedMain, { jogo: 'restaurado' }),
+        asset = storage.put(misplacedPart, { parte: 5 })
+      await seedV1Creation(connection, {
+        audience: 'adult',
+        user: adult,
+        account: adult,
+        tool: 'studio',
+        item: game,
+        kind: 'game',
+        revision: 2,
+        storageRef: misplacedMain,
+        bytes: main.bytes + asset.bytes,
+        parts: [{ hash, bytes: asset.bytes, rev: 2 }],
+      })
+      const auth = creationAnchoringAuthFake({ clock })
+      auth.add(
+        { kind: 'adult', id: actor.userId, createdAt: adultBirth },
+        { kind: 'adult', id: adult, createdAt: adultBirth },
+      )
+      const { imports, cut, anchoring } = services(auth)
+      await anchor(anchoring)
+      const run = randomUUID()
+      await cut.precopy(actor, { run, apply: true })
+      // O plano guarda a origem fora do lugar e o destino canônico de sempre do adulto.
+      const identity = { kind: 'adult_account' as const, accountId: adult }
+      const canonicalMain = canonicalCreationObjectKey(
+          identity,
+          `creations/adult/${adult}/studio/${game}/2.json.gz`,
+        ),
+        canonicalPart = canonicalCreationObjectKey(
+          identity,
+          `creations/adult/${adult}/studio/${game}/parts/${hash}.2.gz`,
+        )
+      const planned = await q()<{ source: string; target: string; role: string }[]>`
+        select source_storage_key as source, target_storage_key as target, role
+        from members.creation_history_precopies where subject_id=${adult} order by role`
+      expect([...planned]).toEqual([
+        { source: misplacedMain, target: canonicalMain, role: 'main' },
+        { source: misplacedPart, target: canonicalPart, role: 'part' },
+      ])
+      // O trabalhador dos bytes copia da chave fora do lugar, como qualquer outro objeto.
+      expect((await drainCreationPrecopies(imports, storage)).measured).toBe(2)
+      await cut.freeze(actor, { run })
+      const cutId = (await cut.capture(actor, { run })).cut.id
+      await cut.classify(actor, { run, cutId, apply: true })
+      const imported = await cut.import(actor, { run, cutId, apply: true })
+      expect(imported).toMatchObject({ committed: 1, blocked: {}, failed: {} })
+      const [row] = await q()<{ ref: string; provenance: string }[]>`
+        select storage_ref as ref, provenance from members.learning_creations
+        where subject_kind='adult_account' and subject_id=${adult} and item_id=${game}`
+      expect(row).toEqual({ ref: canonicalMain, provenance: 'history_import' })
+      // Os bytes estão na chave canônica, iguais aos da origem fora do lugar.
+      expect(storage.sha(canonicalMain)).toBe(storage.sha(misplacedMain))
+      expect(storage.sha(canonicalPart)).toBe(storage.sha(misplacedPart))
+      // A admissão guarda os recibos dos dois objetos com a origem fora do lugar.
+      const receipts = await q()<{ source: string }[]>`
+        select source_storage_key as source from members.creation_source_import_objects
+        where cut_id=${cutId} and target_id=${adult} order by role`
+      expect([...receipts].map((entry) => entry.source)).toEqual([misplacedMain, misplacedPart])
     }, 180000)
   },
 )

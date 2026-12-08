@@ -12,13 +12,14 @@ import {
 import { ValidationError } from '@sistemazero/core/errors'
 import type { ActivityOrigin } from '@sistemazero/core/learning-context'
 import type { LearningStorageIdentity } from '@sistemazero/core/learning-identity'
-import { and, asc, desc, eq, inArray, sql } from 'drizzle-orm'
+import { and, asc, desc, eq, inArray, ne, sql } from 'drizzle-orm'
 import type { JourneyCourseLease } from '../../../application/journey-executions/journey-course-authority'
 import type { AccessSelection } from '../../../domain/access-rights/access-facts'
 import type { OriginalWorkStart } from '../../../domain/access-rights/work-start'
 import { CurrentActivityGuardian } from '../../../domain/activity-attempts/activity-guardian-context'
 import type { CurrentActivityLearner } from '../../../domain/activity-attempts/activity-operation-context'
 import { attemptErrors } from '../../../domain/activity-attempts/attempt'
+import type { ActivityInteractionPayload } from '../../../domain/activity-attempts/interactive-response'
 import {
   ActivityAccessDeniedError,
   ActivityRevisionWithdrawnError,
@@ -105,7 +106,7 @@ export type ProjectRevisionRecord = Readonly<{
 export type EvidenceRecord = Readonly<{
   id: string
   attemptId: string
-  kind: 'project_check' | 'participation' | 'confirmation'
+  kind: 'project_check' | 'participation' | 'confirmation' | 'interactive_response'
   stepId: string
   criterionId: string | null
   projectRevision: number | null
@@ -115,6 +116,8 @@ export type EvidenceRecord = Readonly<{
   actorId: string
   withSupport: boolean
   statement: string | null
+  /** Ausente nas evidências anteriores aos formatos interativos. */
+  interactionPayload?: ActivityInteractionPayload | null
   recordedAt: Date
 }>
 export type NewEvidence = Omit<EvidenceRecord, 'recordedAt'> &
@@ -200,6 +203,7 @@ const toEvidence = (row: EvidenceRow): EvidenceRecord => ({
   actorId: row.actorId,
   withSupport: row.withSupport,
   statement: row.statement,
+  interactionPayload: row.interactionPayload,
   recordedAt: row.recordedAt,
 })
 
@@ -944,7 +948,13 @@ export class DrizzleActivityAttemptRepository {
     const rows = await tx
       .select()
       .from(participationEvidence)
-      .where(inArray(participationEvidence.attemptId, [...attemptIds]))
+      .where(
+        and(
+          inArray(participationEvidence.attemptId, [...attemptIds]),
+          // Respostas interativas têm leitura própria, sem teto por quantidade de eventos.
+          ne(participationEvidence.kind, 'interactive_response'),
+        ),
+      )
       .orderBy(desc(participationEvidence.sequence))
       .limit(EVIDENCE_LIMIT)
     return rows.reverse().map(toEvidence)
@@ -957,6 +967,25 @@ export class DrizzleActivityAttemptRepository {
       .insert(participationEvidence)
       .values(rows.map((row) => ({ ...row, recordedAt: now })))
       .onConflictDoNothing()
+  }
+
+  /**
+   * Uma resposta atual por etapa, sempre da tentativa individual. A paginação do histórico não
+   * pode esconder uma etapa concluída depois de muitos salvamentos em outra etapa.
+   */
+  async latestInteractions(attemptId: string, tx: Tx | Database = this.db) {
+    await this.beforeSql(tx)
+    const rows = await tx
+      .selectDistinctOn([participationEvidence.stepId])
+      .from(participationEvidence)
+      .where(
+        and(
+          eq(participationEvidence.attemptId, attemptId),
+          eq(participationEvidence.kind, 'interactive_response'),
+        ),
+      )
+      .orderBy(asc(participationEvidence.stepId), desc(participationEvidence.sequence))
+    return rows.map(toEvidence)
   }
 
   // ── Dupla ────────────────────────────────────────────────────────────────────────────────

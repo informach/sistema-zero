@@ -17,6 +17,13 @@ export type KidsSessionClaim =
       institutionId: string
       badgeId: string
     }
+  /**
+   * Suporte na área da criança (08/12/2026): a sessão de suporte (impersonação da conta de um
+   * responsável, `act` sempre em modo leitura) vê a área da criança convertida quando a autorização
+   * `support_access` está vigente. `sub` = o perfil e `pfl` = a criança; sem aparelho nem grant. Só
+   * leitura e no máximo 30 minutos: o Auth confere operador, guarda e autorização a cada pedido.
+   */
+  | { kind: 'support'; sessionId: string }
 
 /** A sessão do crachá da escola (E5). */
 export type SchoolSessionClaim = Extract<KidsSessionClaim, { kind: 'school' }>
@@ -60,6 +67,14 @@ export function parseKidsSessionClaim(value: unknown): KidsSessionClaim | null {
     }
   }
   if (
+    value.kind === 'support' &&
+    !('deviceId' in value) &&
+    !('grantId' in value) &&
+    !('institutionId' in value) &&
+    !('badgeId' in value)
+  )
+    return { kind: 'support', sessionId: value.sessionId }
+  if (
     value.kind === 'school' &&
     'deviceId' in value &&
     'institutionId' in value &&
@@ -87,6 +102,7 @@ export function sameKidsSession(
 ): boolean {
   if (!a || !b) return !a && !b
   if (a.sessionId !== b.sessionId || a.kind !== b.kind) return false
+  if (a.kind === 'support' && b.kind === 'support') return true
   if (a.kind === 'school' && b.kind === 'school')
     return (
       a.deviceId === b.deviceId && a.institutionId === b.institutionId && a.badgeId === b.badgeId

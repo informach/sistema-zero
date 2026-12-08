@@ -1,5 +1,6 @@
 import 'server-only'
 import { canonicalHmacMessage, type RegularSessionApp, signHmac } from '@sistemazero/core/security'
+import { decodeJwt } from 'jose'
 import { headers } from 'next/headers'
 import { getEnv } from '../lib/env'
 import type { ImpersonationMode } from '../lib/types'
@@ -195,6 +196,16 @@ export interface GatewayModuleOptions {
   app?: RegularSessionApp
 }
 
+/** O access vence em até 30 s (ou não tem `exp`): renovar antes de mandar uma prova. */
+function accessNearExpiry(token: string): boolean {
+  try {
+    const { exp } = decodeJwt(token)
+    return typeof exp !== 'number' || exp * 1000 <= Date.now() + 30_000
+  } catch {
+    return true
+  }
+}
+
 export function createGatewayModule(session: SessionModule, options: GatewayModuleOptions = {}) {
   // O Kids abre a sessão do responsável pelo `platform`; o app da sessão regular só vale fora dele.
   const loginContext = (): Record<string, string> =>
@@ -302,6 +313,26 @@ export function createGatewayModule(session: SessionModule, options: GatewayModu
       const renewed = await tryRefresh()
       if (renewed) res = await authenticatedFetch(path, opts, renewed)
     }
+    return {
+      status: res.status,
+      body: await readJson<T>(res),
+      ...(res.headers.get('retry-after') ? { retryAfter: res.headers.get('retry-after')! } : {}),
+    }
+  }
+
+  /**
+   * Chamada que leva uma PROVA (senha ou código da confirmação de login): vai UMA vez. O access
+   * vencido ou perto de vencer é renovado ANTES, sem a prova; o 401 do Auth (prova errada) volta
+   * cru, sem rotação nem repetição. Com o `gatewayFetch`, cada erro contava duas vezes no limite de
+   * tentativas e um refresh recusado deslogava (revisão de segurança, 08/12/2026).
+   */
+  async function gatewayFetchOnce<T = unknown>(
+    path: string,
+    opts: CallOpts = {},
+  ): Promise<GatewayResponse<T>> {
+    let access = await session.getAccessToken()
+    if (!access || accessNearExpiry(access)) access = (await tryRefresh()) ?? access
+    const res = await authenticatedFetch(path, opts, access)
     return {
       status: res.status,
       body: await readJson<T>(res),
@@ -509,6 +540,7 @@ export function createGatewayModule(session: SessionModule, options: GatewayModu
     refreshSession,
     tryRefresh,
     gatewayFetch,
+    gatewayFetchOnce,
     gatewayFetchDual,
     gatewayFetchWithRefreshProof,
     gatewayFetchReadonly,

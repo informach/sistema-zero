@@ -155,6 +155,54 @@ describe('turma de curso ao vivo', () => {
     )
   })
 
+  test('curso gravado marcado: os encontros escolhem aulas publicadas, em ordem, sem repetir', async () => {
+    const f = await setup()
+    const { course, lessons } = f.courses.add({
+      modality: 'recorded',
+      liveCohortEligible: true,
+      lessons: 4,
+    })
+    const pick = (...ids: (string | undefined)[]) => ({
+      ...cohortInput,
+      schedule: [
+        { startsAt, endsAt, lessonId: ids[0] },
+        { ...later, lessonId: ids[1] },
+      ],
+    })
+    const { cohort, sessions } = await f.live.createCohort(
+      admin,
+      course.id,
+      pick(lessons[1]!.id, lessons[3]!.id),
+    )
+    expect(cohort).toMatchObject({ courseId: course.id, courseSource: 'recorded' })
+    expect(sessions.map((session) => session.lessonId)).toEqual([lessons[1]!.id, lessons[3]!.id])
+    expect(sessions[0]!.plan.title).toBe('Encontro 2')
+    expect(sessions[1]!.contentPlan?.lessonId).toBe(lessons[3]!.id)
+    // Sem aula, aula de outro curso, fora de ordem ou repetida: recusado.
+    for (const bad of [
+      pick(lessons[0]!.id, undefined),
+      pick(lessons[0]!.id, f.lessons[0]!.id),
+      pick(lessons[2]!.id, lessons[1]!.id),
+      pick(lessons[2]!.id, lessons[2]!.id),
+    ])
+      await expect(f.live.createCohort(admin, course.id, bad)).rejects.toBeInstanceOf(
+        ValidationError,
+      )
+    // A turma de curso ao vivo segue sem `courseSource` e não aceita outra aula na posição.
+    expect(f.cohort).not.toHaveProperty('courseSource')
+    await expect(
+      f.live.createCohort(admin, f.course.id, pick(f.lessons[1]!.id, f.lessons[0]!.id)),
+    ).rejects.toBeInstanceOf(ValidationError)
+    const sameOrder = await f.live.createCohort(
+      admin,
+      f.course.id,
+      pick(f.lessons[0]!.id, f.lessons[1]!.id),
+    )
+    expect(sameOrder.sessions.map((session) => session.lessonId)).toEqual(
+      f.lessons.map((lesson) => lesson.id),
+    )
+  })
+
   test('a sala manda o endereço da aula (não o roteiro) e só dentro do prazo', async () => {
     const f = await setup()
     const room = await f.live.room(bia, f.session.id)
@@ -169,6 +217,35 @@ describe('turma de curso ao vivo', () => {
     expect((await f.live.room(ana, f.sessions[1]!.id)).lesson?.lessonId).toBe(f.lessons[1]!.id)
     f.setTime('2026-12-07T17:00:00Z')
     expect((await f.live.room(bia, f.session.id)).lesson).toBeNull()
+  })
+
+  test('catálogo: o gravado marcado entra com a origem; o gravado comum fica de fora', async () => {
+    const f = await setup()
+    const marked = f.courses.add({ modality: 'recorded', liveCohortEligible: true, lessons: 3 })
+    const plain = f.courses.add({ modality: 'recorded', lessons: 2 })
+    const listed = (await f.live.catalog(admin, 'admin')).courses
+    if (!listed) throw new Error('O catálogo do admin devia trazer os cursos.')
+    expect(listed.find((course) => course.id === marked.course.id)?.cohortSource).toBe('recorded')
+    expect(listed.find((course) => course.id === f.course.id)).not.toHaveProperty('cohortSource')
+    expect(listed.some((course) => course.id === plain.course.id)).toBe(false)
+    // A turma aberta do gravado marcado aparece para a criança, com a aula do encontro na sala.
+    const { cohort, sessions } = await f.live.createCohort(admin, marked.course.id, {
+      ...cohortInput,
+      schedule: [{ startsAt, endsAt, lessonId: marked.lessons[2]!.id }],
+    })
+    await f.live.updateCohort(admin, cohort.id, { status: 'open' })
+    await f.live.enroll(admin, cohort.id, {
+      accountId: bia.accountId,
+      learnerId: bia.id,
+      learnerName: bia.name,
+    })
+    const seen = await f.live.catalog(bia, 'learner')
+    expect(seen.cohorts.some((item) => item.id === cohort.id)).toBe(true)
+    expect((await f.live.room(bia, sessions[0]!.id)).lesson).toEqual({
+      courseId: marked.course.id,
+      courseSlug: marked.course.slug,
+      lessonId: marked.lessons[2]!.id,
+    })
   })
 
   test('turma antiga do roteiro (sem curso) é ignorada: fora do catálogo e sem sala', async () => {

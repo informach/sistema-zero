@@ -1,5 +1,175 @@
 # CLAUDE.md — @sistemazero/members
 
+## Respostas interativas da Biblioteca (08/12/2026, migration 0311)
+
+- `POST /members/activity-attempts/:attemptId/interactions` recebe o comando estrito do Core:
+  `operationId`, `expectedVersion`, `stepId`, `action: save | submit`, `state` e `withSupport`.
+  `ActivityAttemptService.recordInteraction` valida o estado contra a definição da revisão FIXADA.
+  Salvar registra `saved`; só `submit` chama o avaliador determinístico de
+  `@sistemazero/core/activity-interactions/evaluate`. Resultado e gabarito nunca vêm do cliente.
+- A operação usa a mesma identidade, licença, prazo original, retirada por segurança, travas e
+  ledger das tentativas existentes. O CAS avança `attempt.version` em cada resposta: outra aba
+  com versão antiga recebe conflito, e replay do mesmo pedido não duplica estado nem evidência.
+- `participation_evidence.interaction_payload` guarda estado limitado e feedback versionados;
+  `kind = interactive_response` distingue resposta de projeto, declaração e confirmação.
+  `saved` tem fonte `learner`; `passed/not_yet` têm fonte `system` e versão do avaliador.
+  A migration gerada acrescenta a coluna e amplia as CHECKs, sem tabela nova. A exclusão e a
+  junção de perfis seguem a dependência existente da tentativa; o payload não contém perfil.
+- `latestInteractions` lê a última resposta de CADA etapa da própria tentativa, sem o teto do
+  histórico. Respostas de outra criança da dupla não completam a atividade. Salvar novamente
+  invalida a conferência anterior; o histórico permanece. `facts.interactions` alimenta a política
+  v2; `complete` continua sendo a única conclusão e premiação, na mesma transação.
+- Não cria régua, PDI, diagnóstico ou inferência de habilidade. A visão expõe resposta, resultado
+  local da tarefa, ajuda declarada e data. Atividades de projeto v1 conservam seus requisitos.
+- Prova de integração: `tests/db/activity-interactions.test.ts` usa o harness oficial e as
+  migrations reais (`ACCESS_RIGHTS_TEST_DATABASE_URL` local descartável). Sem essa variável, o
+  teste é pulado; isso não qualifica a persistência SQL.
+
+## A junção do perfil da escola no da família (lote M do Sistema Zero Escola, 08/12/2026, migrations 0309 e 0310)
+
+O motor da junção (o molde da J5). Desenho e limites: `docs/implantacao/escola/README.md`, "Lote M".
+- **Rotas privadas** `POST /members/internal/profile-merge/{preview,apply,revert}`
+  (`profile-merge.routes.ts`, `INTERNAL_API_TOKEN`, só o Auth). `ProfileMergePeerService` relê o
+  propósito no Auth (`createProfileMergePurposeHttpGateway`) antes de qualquer coisa.
+- ⚠️ **Só com a fonte das criações em `canonical`:** em `legacy` ou `frozen` a prévia recusa com
+  `ProfileMergeCreationSourceRequiredError` (409 `PROFILE_MERGE_CREATION_SOURCE_REQUIRED`). F precisa
+  da âncora e da linha canônica com a conta criadora igual à do Auth (`PROFILE_MERGE_TARGET_NOT_READY`).
+- **O que move** (`domain/profile-merge/members-merge-plan.ts`: a tabela, a forma do dono e a chave
+  que colide; `tests/unit/profile-merge-plan.test.ts` confere cada uma no esquema). O repositório
+  (`profile-merge.repository.ts`) lê as colunas no `information_schema`: a coluna da conta
+  (`account_id`, `creator_account_snapshot_id` ou `creator_account_id`) recebe a conta criadora de F
+  e o `institution_origin_sha256` some (as CHECKs e a FK da 0273 exigem os dois juntos). O que F já
+  tem fica em S; a aula feita nos dois é item (`members:lesson:<aula>`; "Escola" troca as linhas de
+  chave natural por guardar, apagar e devolver na mesma transação; nas de id, a de S vai primeiro e a
+  volta das de F deixa de fora as que acabaram de chegar, senão a linha de S quicava de volta).
+- **Tudo o que é da criança tem destino:** cada tabela que a exclusão apaga ou retém
+  (`MEMBERS_LEARNER_COVERAGE`) está no plano: vai (`MEMBERS_MERGE_FACT_TABLES`, as tentativas da
+  Biblioteca e os dependentes delas), fica contada em S (`MEMBERS_MERGE_KEPT_TABLES`, com `count`
+  para somar grupos: oficinas ao vivo, Pensa, V1 das criações, trabalho de criação em andamento),
+  segue a mãe que fica (`MEMBERS_MERGE_FOLLOWING_TABLES`), é copiada (as criações) ou é o livro.
+  `tests/unit/profile-merge-plan.test.ts` reprova tabela nova da criança sem destino. ⚠️ Tabela nova
+  com perfil: classifique na cobertura da exclusão E no plano da junção.
+- **Tentativas da Biblioteca:** a que vai leva junto a vaga de S na dupla
+  (`shared_learning_participants`), a evidência que S registrou nela (`participation_evidence.actor_id`)
+  e a autoria das revisões do projeto (`attempt_project_revisions.writer_profile_id`, também as da dupla
+  dessa tentativa). `MEMBERS_MERGE_ATTEMPT_DEPENDENTS`.
+- **XP e moedas:** os eventos vão pela chave de origem; o gasto preso a um item (a compra da peça do
+  avatar, do quarto e da casa, `<comprador>:<item>` no fim da chave, `MEMBERS_MERGE_ITEM_DEBITS`) vai
+  só com o item: se F já tem o item, o item e o gasto ficam em S. O total de XP de F soma o que foi;
+  as moedas só PASSAM de S para F até o saldo de S (`mergeRewardApply`: nunca se cria nem se destrói
+  moeda). O livro (`reward_adjust` e `reward_deltas`) guarda o que mudou DE FATO em cada lado; a volta
+  desfaz por ele e devolve a S só o que ainda sai de F (`mergeRewardRevert`). F sem perfil de
+  gamificação ganha um novo (a sequência e o resto do de S, os totais pela soma); o de S fica em S.
+- **Repetição:** a aplicação e a volta repetidas devolvem o recibo gravado, fora e DENTRO da
+  transação (a chamada concorrente que esperava as travas não vira "mudou"); o par confere antes de
+  copiar os bytes. Aplicar o que já voltou é `PROFILE_MERGE_CHANGED`.
+- **A cerca do perfil juntado:** com a junção aplicada, as gravações (POST/PUT/PATCH/DELETE) das
+  sessões de perfil de S são recusadas na borda do Members (`merged-profile-fence.ts`, 403), no mesmo
+  `onBeforeHandle` da cerca da exclusão da conta: uma leitura pelo índice da origem
+  (`isMergedAway`), só para o Kids, o crachá e a sessão de perfil. O token de S dura até 15 minutos
+  depois da cerca do Auth; antes do passo do Members, uma gravação em S muda o inventário e a junção
+  volta sozinha.
+- **Criações:** as vivas de S que F não tem, em todas as ferramentas, são copiadas para as chaves
+  de F (`provenance = 'profile_merge'`, `profile_merge_run_id`, id derivado) na régua da importação
+  da V4: o piso (o de S quando F não tem; senão o de F soma a versão exigida e a leitura causal, e o
+  Pinta ganha uma época nova do grafo), a cabeça do Estúdio selado (a mesma geração), a linha
+  inteira, as filas dos objetos (aula, Molda, Estúdio selado e Pinta causal, pelas chaves vivas) e
+  as unidades do grafo do Pinta (a em voo vencida). ⚠️ Cada comando leva o marcador do gravador
+  verificado da 0220 (`mergeWriterMarkers`: Estúdio, paleta, grafo) e o desliga depois. A paleta do
+  Pinta vai só quando F ainda não tem o Pinta. Os bytes vão antes da transação pelo
+  `R2ProfileMergeObjectCopier` (sem o R2, a prévia com criações recusa com
+  `PROFILE_MERGE_STORAGE_UNAVAILABLE`). O rascunho da aula nos dois é item
+  (`members:creation:<ferramenta>.<bloco>`; "Escola" grava em F uma revisão nova).
+  `assertLessonCreationObjectsPromotable` aceita a parte `profile_merge` sem intenção. ⚠️ A cópia é
+  escrita nativa de F: a impressão nativa e a prova da desativação (V7a), o inventário do corte, a
+  régua dos pulados e o uso administrativo leem `provenance in ('native_intent','profile_merge')`.
+- **Livro:** `profile_merge_runs` e `profile_merge_rows` (0309, gerada), com a linha de antes e a de
+  depois. A volta desfaz da última para a primeira só o que segue como a junção deixou; a cópia de
+  criação que F não mudou vira lápide (pelo gravador da ferramenta; o grafo do Pinta de F ganha uma
+  época nova). A troca "Escola" volta sem colidir: a cópia de F em S sai (`swap_in`), a de S volta
+  (`to_target`) e a de F volta (`swap_out`); o lugar ocupado preserva, nunca derruba a transação. O
+  rascunho "Escola" volta à revisão de antes, mas `last_reserved_revision` nunca recua. A linha é
+  achada pelo id ou pela chave natural, com subconsultas sem correlação (o índice vale). 0310
+  (custom): as sete CHECKs da proveniência aceitam `profile_merge`, NOT VALID (o VALIDATE planejado
+  na V4 segue com os mesmos nomes).
+- ⚠️ **Data no SQL cru:** `${at(now)}` (`toISOString()::timestamptz`); o postgres.js do Drizzle
+  recusa um `Date` cru.
+- **Exclusão:** o livro (as linhas inteiras dos dois perfis) sai com qualquer um deles, na exclusão
+  da criança (`eraseProfileMergeLedgerOn`, política `members-learner-v5`) e na purga da conta. A
+  cobertura confere `source_profile_id`/`target_profile_id` e a coluna `original`. ⚠️ No recibo da
+  exclusão é uma chave só (`profile_merge_ledger`) e só quando houve junção: o `deleted` do contrato
+  aceita 100 chaves e o par já chega a 98 no pior caso. Tabela nova na exclusão: conte as chaves.
+- Provas: `tests/unit/profile-merge-plan.test.ts`, `profile-merge-peer.service`,
+  `merged-profile-fence`; Postgres real: `tests/db/profile-merge.test.ts`
+  (`ACCESS_RIGHTS_TEST_DATABASE_URL`: a troca "Escola" e a volta, o rascunho "Escola" e a cópia, as
+  moedas, a repetição concorrente).
+
+## Virada, lote V7b-admin: a página "Virada das criações" (08/12/2026, sem migration)
+
+- **Rotas** `/members/admin/creation-source-cut` (`creation-source-cut-admin.routes.ts`,
+  `CreationCutAdminService`, `creation-cut-admin.composition.ts`): inventário, estado e prévia e
+  aplicação de cada passo. O executor dos passos é `application/creations/creation-cut-steps.ts`
+  (o CLI re-exporta). ⚠️ Passo novo do corte: no executor, para valer no CLI e na página.
+- ⚠️ O ator sai só dos cabeçalhos do Gateway (`creationCutAdminActor`); a prévia é um selo cifrado
+  com o token interno (nunca confiar numa prévia montada pelo navegador); pausar, ativar, desativar,
+  abortar e voltar pedem login recente (15 min). Só staging e local.
+- ⚠️ **Revisão de segurança (08/12/2026):**
+  - o ambiente sai só de `resolveCreationCutEnvironment` (`creation-cut-environment.ts`), a régua
+    da página e do CLI, que falha fechada: `staging` só com `RAILWAY_ENVIRONMENT_NAME` exatamente
+    `staging`; `local` só sem Railway, com o banco e o Auth em loopback e fora de produção;
+  - a autoridade reaproveitada do serviço do corte é da mesma pessoa e da mesma sessão;
+  - o arquivo do passo é `criacoes-corte-passo-v2`, com o `binding` (o freeze, o corte aberto e, na
+    desativação, a ativação que a prévia viu). A aplicação recusa quando ele não é o de agora, e a
+    prévia v1 pede uma nova. Passo novo grava e confere o vínculo no executor.
+- Os passos longos aceitam `budgetMs` (o serviço do corte e a ancoragem): `partial` e repetir.
+- ⚠️ As falhas trocadas por "indisponível" (`LearningStorageUnavailableError`,
+  `CreationHistoryUnavailableError`) NÃO levam a original em `cause`, nem texto, SQL ou parâmetros.
+  O commit e65f80bded desfez de propósito a tentativa de guardar a `cause`, e
+  `tests/unit/private-learning-storage.test.ts` exige isso. Não reintroduzir.
+- Detalhes: `docs/implantacao/escola/README.md`, "Virada, lote V7b-admin".
+
+## Virada, lote V7a2: portões da V7b (08/12/2026, sem migration)
+
+- **Jogo do Pensa do adulto fora do lugar** (`creations/<conta>/studio/pensa-<projeto>/`, da restauração
+  antiga): `misplacedPensaAdultGame` (`creation-history-import-conversion.ts`) mapeia só a forma
+  exata para a chave canônica do adulto (o resto segue `key_unmappable`); o apagamento do adulto
+  agenda a pasta exata na limpeza do Pensa (`pensa_deletion_jobs`). ⚠️ Mapeamento novo de chave na
+  importação: estreito, determinístico e no fecho do plano, sem mudar os fechos das outras formas.
+- **`transientSqlFailure`** inclui o 40P01 (impasse): o Postgres desfaz a transação inteira e quem
+  chama converte depois dela. ⚠️ Não use para continuar uma transação nem repetir no lugar.
+- Detalhes: `docs/implantacao/escola/README.md`, "Virada, lote V7a2".
+
+## Virada, lote V8: o V1 selado e as travas da transição fora (08/12/2026, sem migration)
+
+- **Só em `canonical`.** A produção fica em `legacy` por semanas: em `legacy` e `frozen` as respostas
+  são as de antes. Detalhes, a tabela por modo e o que a produção precisa:
+  `docs/implantacao/escola/README.md`, "Virada, lote V8".
+- **V1 selado:** `refuseLegacyCreationWriteWhenCanonical` (`creation-source-control.ts`) no começo
+  de `CreationSqlStore.write` com o store antigo (escopo legado e de sujeito) e da escrita do ramo
+  legado de `withPintaSqlStore`: em `canonical`, 409 `CREATION_REOPEN_REQUIRED` com
+  `canonical_subject` antes de qualquer resposta antecipada (base vencida, cota, partes). ⚠️
+  Gravador V1 novo passa por um desses dois pontos. A leitura V1 segue (só leitura).
+- **Perfil de origem da escola:** `assertLegacyCreationProfileOrigin` não recusa em `canonical`; as
+  ferramentas livres dele no canônico usam `nativeFreeToolCreationContext` (nunca admite).
+- **Galeria de sempre em casa desse perfil:** abre em `canonical` (`LearnerGalleryDeliveryService`
+  com `creationSource`); `subjectCreationReadSelection` sem a opção trata o perfil da escola como
+  todo perfil; `assertLearningSubmissionSource` manda a galeria sem a impressão (a de sempre) à
+  conferência de todo perfil. A galeria do D3 leva sempre a impressão.
+- **Perfil da família no tablet:** já abria em `canonical` desde a revisão do C3 (prova nova).
+- **Compactação canônica:** `DrizzleCanonicalCreationTombstonesRepository`, chamada por
+  `CompactCreationTombstonesService` quando o V1 recusa com o 409 (só em `canonical`); a mesma
+  retenção e o mesmo lote, 24 h de folga depois da ativação
+  (`CANONICAL_TOMBSTONE_ACTIVATION_GRACE_MS`), nenhum objeto apagado (a fila de retirada canônica
+  confere as referências).
+- **Órfãos da pré-cópia (o que a V4 deixou):** `DrizzleCanonicalPrecopyOrphansRepository`, no mesmo
+  cron, depois da compactação canônica e da mesma folga: os destinos das ferramentas livres fora do
+  corte ativado e sem referência vão para a fila de retirada canônica (recibos da fila). Um sujeito
+  por transação (`lockCanonicalSubject`), nunca com corte capaz de admitir. `claimPrecopies` não
+  devolve nada em `canonical`. ⚠️ Não limpar no `abort` nem no selo: o recibo da pré-cópia é
+  imutável e um corte futuro o reaproveita. O rascunho da aula fica (a fila da aula sem trabalhador).
+- **Testes:** `tests/unit/virada-v8.test.ts`, `tests/unit/precopy-orphans.test.ts` e, no banco real,
+  `tests/db/virada-v8.test.ts` e `tests/db/precopy-orphans.test.ts`.
+
 ## Virada, lote V7a: ativação da fonte canônica (código) (08/12/2026, migrations 0307 e 0308)
 
 - **O que é.** O código da ativação (V7b é a operação, depois). Nada ativa em ambiente real.
@@ -1764,9 +1934,47 @@ Decisão preservada 4.
   - `calculateSectionProgress` passa `mediatedBlockIds` por parte;
   - `learningLessonRequirements` faz o mesmo no formato antigo;
   - o Core (`lessonCompletionRequirements`) só troca a trava de vídeo.
-- ⚠️ **Ainda não:** curso GRAVADO como fonte de turma. Precisa de uma marcação editorial "adequada
-  para oficina" (a proposta diz que o Sistema Zero declara a adequação), que não existe; hoje a turma
-  é só de curso ao vivo.
+- **Curso GRAVADO como fonte de turma (em andamento, 08/12/2026):** decisões dela (07/12): a equipe
+  marca no Admin; a família ganha só as aulas dos encontros, nunca o curso inteiro; a parte aberta
+  pelo educador conta como vista (quiz e construção seguem exigidos).
+  - Parte 1 (feita): marcação `metadata.liveCohortEligible` (Core `recordedCourseLiveCohortEligible`
+    e `cohortCourseSource` em `core/course/modality`), sem migration. Só no gravado: ausente preserva,
+    virar ao vivo apaga, e desmarcar com turma do curso dá 409 `COURSE_COHORT_SOURCE_LOCKED` sob a
+    mesma trava da troca de modalidade (`updateCourse`). `CourseView.liveCohortEligible`; caixa
+    "Pode ser usado em turma ao vivo" no formulário do curso do Admin.
+  - Parte 2 (feita): `createCohort` aceita o gravado marcado (`LiveCourseRecord.cohortSource`).
+    Cada intervalo do `schedule` diz a aula (`lessonId`): subconjunto das publicadas, em ordem
+    crescente do curso, sem repetir, até 24 (`cohortEncounterLessons`). No ao vivo segue uma data por
+    aula publicada (`lessonId` ausente ou igual à da posição). A turma guarda `courseSource:
+    'recorded'` (ausente = ao vivo) e o repositório confere a origem de novo sob a trava do curso
+    (`createCohort` em `live.repository.ts`; recados "não é mais ao vivo" / "não pode mais ter
+    turma"). ⚠️ Bun: `expect(promessa).rejects` com esse `LiveConflictError` travou o teste de banco;
+    use `.catch((e) => e)`.
+  - Parte 3 (feita): acesso. Sem matrícula, o gravado marcado abre pela vaga com a régua do ao
+    vivo: no caminho antigo (`CheckAccessService.requireRecordedCohortSeat`) a vaga basta, como no
+    `assertLive`; no nativo (`LearningCourseAuthorization`/`LearningLessonAuthorization`) o
+    `recorded.read` recusado cai na licença positiva E na vaga. Só as aulas dos encontros
+    (`liveLessonIds`, `LIVE_LESSON_CLOSED` nas outras), entitlement virtual `virtualLiveSeat`, nada
+    gravado. As aulas abrem pela data do encontro: o curso devolvido pela vaga vem com
+    `sequentialLock: false`, e a tela da aula respeita (`sequenceSettled` em
+    `LearnerLessonViewService.read`, que substituiu o `sequenceByAssignment` da escola).
+  - Parte 4 (feita): instrução mediada. `learning-section-facts.reader.ts` lê as partes abertas
+    pela professora em todo curso de turma (`cohortCourseSource` ≠ `null`, ainda não concluído); a
+    ordem das partes cai no gravado marcado só quando a aula foi dada num encontro
+    (`cohortSectionsFreeOrder`). A sala (start, admit, open-section) roda igual com a turma do
+    gravado (`tests/db/live-mediation.test.ts`).
+  - Parte 5 (feita): `listLiveCourses` passou a devolver os cursos DE TURMA (ao vivo e gravados
+    marcados; a oficina da escola segue filtrando `modality === 'live'`). O resumo
+    `LiveCourseSummary.cohortSource: 'recorded'` leva a origem ao Admin, que mostra "Curso gravado"
+    e, no diálogo da turma, a lista "Aulas dos encontros" (os encontros saem na ordem do curso,
+    cada um com o `lessonId`). O catálogo das famílias mostra a turma aberta dele como as outras.
+  - Parte 6: a sala do Família/Kids não confere modalidade (a aula vem pela rota de sempre e a
+    vaga decide). O projeto da sala (`learning-live-project.reader.ts`) passou a aceitar o curso de
+    turma (`cohortCourseSource`), não só o ao vivo. ⚠️ A aula de curso gravado pode ter Estúdio com
+    entrega (a régua `liveLessonCompletionIssues` só vale na publicação do ao vivo): na sala o projeto
+    fica salvo sem entrega, e a parte com "envio em dia" se completa em casa, pela própria aula, que
+    a vaga abre. ⚠️ No caminho nativo vale a régua do ao vivo: a vaga sozinha não abre sem licença
+    positiva do curso. Falta conferir na staging com uma turma de verdade.
 - **Testes:**
   - Core `lesson-requirements.test.ts`;
   - `tests/db/live-mediation.test.ts` (Postgres real, encontro de verdade).
@@ -2462,6 +2670,61 @@ base do `SELF_REVIEW`), `activity_previews`, `activity_materials` (sha256, públ
   `tests/db/activity-library-delivery-lock.test.ts`, `tests/activity-library-routes.test.ts`.
   `tests/support/activity-library-fixture.ts` publica uma biblioteca pelo fluxo real (usada também
   pelo probe da P1-05). Guia: `docs/implantacao/fase-1/bibliotecas.md`.
+
+### Manifestos editoriais V1 (08/12/2026)
+
+- `ActivityManifestService` usa a porta `domain/activity-library/activity-manifest-repository.ts`;
+  `DrizzleActivityManifestRepository` é composto em `activity-library.composition.ts`. Contratos,
+  limites e conversores estão em `@sistemazero/core/activity-manifests` (puro, reutilizado no Admin).
+  O arquivo pode representar biblioteca completa ou atividade individual, com chaves portáveis.
+  V1 aceita somente conteúdo interativo inline, sem projetos, materiais ou configuração do Estúdio.
+  Biblioteca mista recusa a exportação inteira e identifica a atividade não portátil; não omite itens.
+- Rotas administrativas com sessão própria regular e `private, no-store`:
+  `POST /members/admin/activity-manifests/preview` (TEAM_ROLES),
+  `POST /members/admin/activity-manifests/apply` (TEAM_ADMIN_ROLES),
+  `GET /members/admin/activity-libraries/:libraryId/manifest` e
+  `GET /members/admin/library-activities/:activityId/manifest` (TEAM_ROLES).
+  Corpo: manifesto até 2 MiB, comando até 2 MiB + 64 KiB, máximo 50 atividades. Cada conteúdo
+  materializado deixa 4 KiB de margem no limite normal de 1 MiB do editor de rascunhos.
+- Prévia/exportação usam transação `REPEATABLE READ READ ONLY`. A prévia compara conteúdo atual,
+  última importação e arquivo: create/update/unchanged/conflict. Metadados da biblioteca também
+  entram na comparação. Conflitos exigem keep/replace explícito; slug nunca escolhe implicitamente
+  uma biblioteca existente. Biblioteca arquivada bloqueia; rascunho arquivado permite só keep.
+  Atividade publicada sem rascunho pode criar um novo explicitamente; não há recibo com draftId
+  inexistente. O aviso da prévia informa que mudar metadados de biblioteca já publicada muda o
+  catálogo imediatamente, embora as revisões publicadas das atividades permaneçam iguais.
+  Os conteúdos atuais usados na comparação têm orçamento agregado de 2 MiB. Acima dele,
+  `currentContent:null` vem com motivo explícito para exportar o item antes de decidir; não
+  significa conteúdo vazio e não altera o conteúdo que será aplicado.
+- `0312_activity_manifests` (gerada por Drizzle) acrescenta somente vínculos editoriais:
+  `activity_manifest_libraries` e `activity_manifest_activities`, com origem namespace/key,
+  versão, hash da última importação e mapa estável de IDs de objetivos/critérios/variantes/etapas.
+  A identidade é por biblioteca de destino. Não renomear chaves para atualizar um item existente.
+  Exportação manual usa `sistema-zero.manual` e chaves prefixadas com UUID; GET não cria vínculo.
+  Roundtrip na mesma biblioteca reconhece o item original. Nós criados depois no editor conservam
+  seus UUIDs, inclusive etapas novas em variantes já importadas, sem aliases redundantes no mapa.
+- Aplicação é uma transação com ledger `activity_library_operations` e operationId exclusivo.
+  Mesmo comando/ator devolve o recibo original; reuso diferente é 409. Depois da trava de operação
+  e origem, a ordem é biblioteca → atividade → rascunho (a mesma do saveDraft/publicação).
+  O fingerprint cobre metadados, estado/versão, revisões vigentes, todos os rascunhos da biblioteca
+  e versões de vínculos; alteração posterior à prévia exige nova conferência. Todas as decisões
+  são validadas antes da primeira escrita. Falha no segundo item reverte o lote inteiro.
+  Duas origens tentando criar o mesmo slug são resolvidas pela UNIQUE: o rollback da perdedora
+  vira `ACTIVITY_MANIFEST_PREVIEW_STALE`, sem ocultar outras falhas SQL como conflito de slug.
+- O resultado é rascunho normal editável; o importador entra em `activity_draft_authors`, mantendo
+  os autores anteriores e o bloqueio `SELF_REVIEW`. Não publica, aprova, exclui itens ausentes,
+  concede acesso, cria tentativa ou premia. Hash de conteúdo usa o mesmo `canonicalJson` da autoria
+  normal. IDs de revisões e tentativas já fixadas continuam intactos.
+- Erros: `ACTIVITY_MANIFEST_PREVIEW_STALE` (409), `ACTIVITY_MANIFEST_CONFLICT` (409),
+  `ACTIVITY_MANIFEST_OPERATION_CONFLICT` (409), `ACTIVITY_MANIFEST_NOT_PORTABLE` (422 com issues).
+  Rede/5xx exige repetir o comando idêntico com o mesmo operationId; prévia vencida pede nova
+  conferência. Não trocar operação silenciosamente depois de resposta ambígua.
+- Provas: `tests/db/activity-manifests.test.ts` (PostgreSQL real, migrations oficiais duas vezes,
+  atomicidade, concorrência, roundtrip, publicação/tentativa fixada e recuperação sem draft),
+  `tests/activity-manifests-routes.test.ts` (fronteira de acesso/erros). Rodar com
+  `ACCESS_RIGHTS_TEST_DATABASE_URL` local descartável e `ACCESS_RIGHTS_TEST_REQUIRED=1`;
+  teste pulado não qualifica o banco. Regressão: `tests/proposta/p1-10.test.ts` e
+  `tests/db/activity-library-delivery-lock.test.ts`.
 
 ## A1+A2 etapa 2, área E0: seções e action-check nativos (02/12/2026)
 
@@ -7612,3 +7875,11 @@ query/audiencekids; Pinta S2S exige sujeito learner e ticketKids, sem inferênci
 Prova Authreal3/21 e PG4/16 são separadas dos dublês de codecs; dados staging47sem
 binding continuam hold. Política V1 não é30/90adultlesson: não representar novo acesso
 com grant FREE/child fictício. Nova fonte comercial continua dependente dessa entrega.
+
+## Suporte na área da criança (08/12/2026)
+
+`interfaces/http/learning-storage-request.ts` aceita a sessão `kids.support` (ator do suporte em
+leitura) como a do aluno e exige que o Auth devolva o escopo com `verifiedActor.supportCaseId`
+igual à própria sessão; qualquer outra sessão de suporte segue recusada. Ela só chega por GET (o
+Gateway barra o resto) e o Auth só a autoriza a `read`. Desenho:
+`docs/propostas/sistema-zero-familia-2026-12-03/suporte-na-crianca-2026-12-08.md`.

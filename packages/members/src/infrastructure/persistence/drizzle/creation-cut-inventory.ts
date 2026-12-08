@@ -600,7 +600,7 @@ async function readOwners(tx: Reader): Promise<OwnerState[]> {
         Object.values(CREATION_HISTORY_CANONICAL_TABLES).map(
           (table) => sql`exists(select 1 from members.${sql.identifier(table)} c
             where c.subject_kind=o.subject_kind and c.subject_id=o.user_id
-              and c.provenance='native_intent' and c.creator_account_snapshot_id is not null)`,
+              and c.provenance in ('native_intent','profile_merge') and c.creator_account_snapshot_id is not null)`,
         ),
         sql` or `,
       )}) as native_canonical
@@ -715,4 +715,14 @@ function pickCount(found: readonly Row[], bucket: string) {
 }
 function entries<K extends string, V>(record: Record<K, V>) {
   return Object.entries(record) as [K, V][]
+}
+
+/** Lote V7b-admin: a pré-cópia planejada e medida (a página mostra o andamento dos bytes). */
+export async function readCreationPrecopyCounts(db: Database) {
+  const [row] = await db.execute<{ planned: number; measured: number }>(
+    sql`select count(*) filter (where state='planned')::int as planned,
+      count(*) filter (where state='measured')::int as measured
+      from members.creation_history_precopies`,
+  )
+  return { planned: Number(row?.planned ?? 0), measured: Number(row?.measured ?? 0) }
 }

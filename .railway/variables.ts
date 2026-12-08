@@ -660,6 +660,11 @@ const extra: Record<string, Record<string, string[]>> = {
       'HELPDESK_INTERNAL_TOKEN',
       'ARQUIPELAGO_BASE_URL',
       'ARQUIPELAGO_INTERNAL_TOKEN',
+      // Lote M do Sistema Zero Escola (08/12/2026): a junção do perfil da escola no da família.
+      // Criar no painel do staging antes de ligar; o serviço das escolas só existe no staging.
+      'PROFILE_MERGE_ENABLED',
+      'INSTITUTIONS_BASE_URL',
+      'INSTITUTIONS_INTERNAL_TOKEN',
     ],
     messaging: [],
     'marketing-app': [],

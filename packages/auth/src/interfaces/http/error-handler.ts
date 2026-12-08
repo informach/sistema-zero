@@ -55,6 +55,7 @@ const DOMAIN_STATUS: Record<string, number> = {
   ACCOUNT_DELETION_IN_PROGRESS: 409,
   // Impersonação (admin "entra como" um usuário na community).
   IMPERSONATION_FORBIDDEN: 403,
+  SUPPORT_CHILD_VIEW_NOT_ALLOWED: 403,
   TARGET_NOT_IMPERSONABLE: 409,
   INVALID_IMPERSONATION_TOKEN: 401,
   // Perfis (estilo Netflix).
@@ -117,6 +118,11 @@ const DOMAIN_STATUS: Record<string, number> = {
   SCHOOL_TICKET_USED: 409,
   SCHOOL_LINK_CONFLICT: 409,
   SCHOOL_PROVISIONAL_HAS_WORK: 409,
+  // Lote M: a junção do perfil da escola no da família.
+  PROFILE_MERGE_NOT_ALLOWED: 409,
+  PROFILE_MERGE_CONFLICT: 409,
+  PROFILE_MERGE_NOT_FOUND: 404,
+  PROFILE_MERGE_CONSENT_MISMATCH: 409,
   SCHOOL_LINK_PROFILE_UNAVAILABLE: 403,
   SCHOOL_ACCESS_UNAVAILABLE: 503,
   // Pertença adulta à família, apelido e saídas (proposta Família, 1.5).

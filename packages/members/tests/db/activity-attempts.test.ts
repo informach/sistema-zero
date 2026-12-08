@@ -309,8 +309,9 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-11: player de atividades no Postgr
     const kid = h.child()
     const attempt = attemptOf((await start(kid, await licensed(kid))).body)
     const home = published.activity.publication.variants.find((v) => v.audience === 'home')
-    const doc = home?.steps[0]?.learnerDocument.materialId
-    if (!home || !doc) throw new Error('fixture sem documento')
+    const doc = home?.steps[0]?.learnerDocument?.materialId
+    if (!home?.baseline || !home.solution || !doc)
+      throw new Error('fixture sem documento de projeto')
     const material = (materialId: string) =>
       h.call(
         h.studentHeaders(kid),

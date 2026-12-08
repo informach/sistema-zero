@@ -41,8 +41,8 @@ describe('activity publication content structure', () => {
       variant = first(content.variants),
       step = first(variant.steps)
     for (const baseline of [
-      { ...variant.baseline, materialId: variant.solution.materialId },
-      { ...variant.baseline, sha256: variant.solution.sha256 },
+      { ...variant.baseline, materialId: required(variant.solution).materialId },
+      { ...variant.baseline, sha256: required(variant.solution).sha256 },
     ])
       expect(ActivityVariantSchema.safeParse({ ...variant, baseline }).success).toBe(false)
     expect(
@@ -273,7 +273,7 @@ describe('activity publication content structure', () => {
     for (const privateValue of [
       required(content.homeGuide).materialId,
       required(content.professionalGuide).materialId,
-      variant.solution.materialId,
+      required(variant.solution).materialId,
       first(content.criteria).ruleRef,
     ])
       expect(serialized).not.toContain(privateValue)
@@ -326,7 +326,7 @@ describe('activity publication content structure', () => {
               ...step,
               workspace: {
                 kind: 'project',
-                tool: source.solution.tool,
+                tool: required(source.solution).tool,
                 start: { kind: 'material', project: source.solution },
                 importFromSteps: [],
               },

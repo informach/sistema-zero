@@ -1,5 +1,8 @@
 import type { CourseLearner } from '@sistemazero/core/course/learner'
-import type { CourseModality } from '@sistemazero/core/course/modality'
+import {
+  type CourseModality,
+  recordedCourseLiveCohortEligible,
+} from '@sistemazero/core/course/modality'
 import type { ModuleAnimation } from '@sistemazero/core/course/module-animation'
 import type {
   Course,
@@ -53,6 +56,8 @@ export interface CourseView {
    * `metadata.studioUnlockBlocks`; vazio = não libera nada.
    */
   studioUnlockBlocks: string[]
+  /** Curso gravado que pode ser usado em turma ao vivo (`metadata.liveCohortEligible`). */
+  liveCohortEligible: boolean
   /** Jornada única (J6): de onde vem o curso e para qual app ele vai. */
   origin?: CourseOrigin
   destination?: CourseDestination | null
@@ -86,6 +91,7 @@ export function toCourseView(c: Course): CourseView {
     modality: c.modality,
     learner: c.learner,
     studioUnlockBlocks: resolveStudioUnlockBlocks(c),
+    liveCohortEligible: recordedCourseLiveCohortEligible(c),
     clonedFrom: resolveClonedFrom(c),
     ...(c.origin ? { origin: c.origin, destination: c.destination ?? null } : {}),
     createdAt: c.createdAt.toISOString(),

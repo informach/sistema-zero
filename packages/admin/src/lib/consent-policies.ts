@@ -10,6 +10,7 @@ export const CONSENT_PURPOSE_LABELS: Record<ConsentPolicy['purpose'], string> = 
   live_camera: 'Câmera na oficina',
   live_transmission: 'Transmissão ao vivo',
   live_recording: 'Gravação da oficina',
+  support_access: 'Suporte na área da criança',
 }
 export const CONSENT_CONTEXT_LABELS: Record<ConsentPolicy['contextKind'], string> = {
   platform: 'Plataforma',

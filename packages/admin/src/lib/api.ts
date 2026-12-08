@@ -1,6 +1,7 @@
 /**
  * Cliente fetch para os Route Handlers do BFF (mesma origem). Em 401 (sessão
- * expirada e refresh falhou) redireciona para o login. Erros do gateway/catálogo
+ * expirada e refresh falhou) redireciona para o login, salvo os códigos de recusa
+ * que a chamada declara (`refusalCodesOn401`). Erros do gateway/catálogo
  * chegam no envelope `{ error: { code, message } }`.
  */
 export interface ApiError {
@@ -18,9 +19,21 @@ function extractError(status: number, body: unknown): ApiError {
   }
 }
 
-async function handle<T>(res: Response, signal?: AbortSignal): Promise<T> {
+async function handle<T>(
+  res: Response,
+  signal?: AbortSignal,
+  refusalCodesOn401?: readonly string[],
+): Promise<T> {
   signal?.throwIfAborted()
   if (res.status === 401 && typeof window !== 'undefined') {
+    // Só quem pede: um 401 com um destes códigos é uma recusa a mostrar (a senha ou o código
+    // errado da confirmação de identidade), não a sessão expirada. Qualquer outro 401 vai ao login.
+    if (refusalCodesOn401?.length) {
+      const body = await res.json().catch(() => null)
+      signal?.throwIfAborted()
+      const refused = extractError(401, body)
+      if (refusalCodesOn401.includes(refused.code)) throw refused
+    }
     window.location.href = '/login'
     throw { status: 401, code: 'UNAUTHORIZED', message: 'Sessão expirada.' } satisfies ApiError
   }
@@ -48,7 +61,14 @@ export async function apiSend<T>(
   path: string,
   method: 'POST' | 'PUT' | 'PATCH' | 'DELETE',
   body?: unknown,
-  options?: { signal?: AbortSignal },
+  options?: {
+    signal?: AbortSignal
+    /**
+     * Códigos de um 401 que são uma recusa a mostrar na tela, não a sessão expirada (hoje só a
+     * confirmação de identidade: `STEP_UP_PROOF_REFUSAL_CODES`). Sem a lista, todo 401 vai ao login.
+     */
+    refusalCodesOn401?: readonly string[]
+  },
 ): Promise<T> {
   options?.signal?.throwIfAborted()
   return handle<T>(
@@ -59,6 +79,7 @@ export async function apiSend<T>(
       ...(options?.signal ? { signal: options.signal } : {}),
     }),
     options?.signal,
+    options?.refusalCodesOn401,
   )
 }
 

@@ -11,6 +11,7 @@ import type { SessionUser } from '@sistemazero/member-shell/lib/types'
 import type { CallOpts, GatewayResponse } from '@sistemazero/member-shell/server/gateway'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
+import { readProfileMerge } from './profile-merge'
 
 /**
  * O bilhete da escola no Família (lote F, telas F1 a F3 do canvas). O responsável confere o código e
@@ -66,6 +67,8 @@ const PASSING_CODES = new Set([
   'SCHOOL_LINK_CONFLICT',
   'SCHOOL_LINK_PROFILE_UNAVAILABLE',
   'SCHOOL_PROVISIONAL_HAS_WORK',
+  'PROFILE_MERGE_NOT_ALLOWED',
+  'PROFILE_MERGE_CONFLICT',
   'SCHOOL_ACCESS_UNAVAILABLE',
   'PARENT_REAUTH_REQUIRED',
   'FORBIDDEN',
@@ -109,7 +112,10 @@ function text(value: unknown, max = 200): value is string {
 /** A resposta da conferência, só com o que a tela mostra. Fora da forma, `null`. */
 export function readTicketCheck(body: unknown) {
   if (typeof body !== 'object' || body === null) return null
-  const { status, student, expiresAt, mode, profileId } = body as Record<string, unknown>
+  const { status, student, expiresAt, mode, profileId, profileMergeAvailable } = body as Record<
+    string,
+    unknown
+  >
   if (typeof student !== 'object' || student === null) return null
   const { name, className, institutionName } = student as Record<string, unknown>
   if (!text(className, 80) || !text(institutionName)) return null
@@ -118,6 +124,8 @@ export function readTicketCheck(body: unknown) {
       status: 'ok' as const,
       student: { name, className, institutionName },
       expiresAt,
+      // Lote M: só com a junção ligada no Auth. Desligada, a resposta fica igual à de antes.
+      ...(profileMergeAvailable === true ? { profileMergeAvailable: true as const } : {}),
     }
   if (
     status === 'redeemed' &&
@@ -223,6 +231,7 @@ export function createSchoolTicketRoutes(deps: SchoolTicketDeps) {
           mode?: unknown
           profileId?: unknown
           replay?: unknown
+          merge?: unknown
         }>('/auth/school/tickets/redeem', {
           method: 'POST',
           body: {
@@ -233,6 +242,13 @@ export function createSchoolTicketRoutes(deps: SchoolTicketDeps) {
           },
         })
         if (result.status !== 200) return upstreamRefusal(result)
+        // Lote M: o perfil da escola já tinha trabalho e a junção começou com a prévia. O bilhete
+        // ainda não foi resgatado (isso fica para o passo do vínculo): nada de correção agora.
+        if (result.body && 'merge' in result.body) {
+          const merge = readProfileMerge(result.body)
+          if (!merge) return refuse('SERVICE_UNAVAILABLE', 502)
+          return NextResponse.json({ mode: 'link_existing', merge }, { headers: NO_STORE })
+        }
         const mode = result.body?.mode
         const profileId = result.body?.profileId
         if (

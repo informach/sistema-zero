@@ -42,11 +42,17 @@ import {
 import { activeAccountPredicate } from './account-deletion-state'
 import type { Database } from './db'
 import {
+  expireStaleProfileMergeRuns,
+  PROFILE_MERGE_HOLDING_STATES,
+  profileMergeRunsOf,
+} from './profile-merge.repository'
+import {
   institutionBadges as badges,
   institutionDeviceCodes as deviceCodes,
   institutionDevices as devices,
   institutionLearnerProfiles as learners,
   profileAdmissions,
+  profileMergeRuns,
   profiles,
   institutionSchoolSessions as sessions,
   studyAttempts,
@@ -721,6 +727,22 @@ export class DrizzleSchoolAccessRepository implements SchoolAccessRepository {
       if (!learner || learner.linkMode !== null || learner.profileId !== ticket.profileId)
         return { outcome: 'used' as const }
       let profileId = ticket.profileId
+      // Lote M: enquanto uma junção prende o perfil da escola (a prévia, o consentimento, os passos
+      // ou a volta que não terminou), assumir o provisório é recusado como bilhete já usado. Ligar
+      // outro perfil segue para a pergunta do trabalho, e a junção do mesmo adulto é devolvida igual.
+      // A prévia abandonada (vencida ou parada) solta o bilhete aqui mesmo, sob as travas.
+      await expireStaleProfileMergeRuns(tx, input.now, profileMergeRunsOf([ticket.profileId]))
+      const [merging] = await tx
+        .select({ id: profileMergeRuns.id })
+        .from(profileMergeRuns)
+        .where(
+          and(
+            eq(profileMergeRuns.sourceProfileId, ticket.profileId),
+            inArray(profileMergeRuns.state, [...PROFILE_MERGE_HOLDING_STATES]),
+          ),
+        )
+        .limit(1)
+      if (merging && input.mode === 'take_provisional') return { outcome: 'used' as const }
       if (input.mode === 'take_provisional') {
         // O provisório vira filho da família: a conta passa a ser a dona (o legado de hoje), a
         // custódia da escola sai e a admissão Kids roda como na criação de um perfil.
@@ -793,7 +815,7 @@ export class DrizzleSchoolAccessRepository implements SchoolAccessRepository {
         // família usa o perfil da escola. A pergunta vem aqui, com o aluno e o bilhete travados.
         if (!input.provisionalHasWork) return { outcome: 'link_unavailable' as const }
         if (await input.provisionalHasWork(ticket.profileId))
-          return { outcome: 'provisional_has_work' as const }
+          return { outcome: 'provisional_has_work' as const, ticketId: ticket.id }
         profileId = targetId
         // O provisório fica arquivado (sem somar); o crachá passa para o perfil da família e a
         // sessão aberta do provisório acaba.
