@@ -1,7 +1,10 @@
 import { describe, expect, mock, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import { canonicalCreationObjectKey } from '@sistemazero/core/creations/canonical-object-retirement'
+import { FreeToolAccessReadReceiptSchema } from '@sistemazero/core/creations/free-tool-access'
 import {
   STUDIO_SEALED_STORAGE_PROTOCOL,
+  STUDIO_SEALED_STORAGE_READER,
   studioSealedBlobKey,
 } from '@sistemazero/core/creations/studio-sealed-storage'
 import type { SessionUser } from '../src/lib/types'
@@ -23,6 +26,8 @@ function user(role = 'admin'): SessionUser {
     role,
     status: 'active',
     sessionExpiresAt: new Date(Date.now() + 600_000).toISOString(),
+    // A conta adulta da equipe fala por si: o ator da entrega (o transporte canônico) sai daqui.
+    regularSessionId: randomUUID(),
   }
 }
 
@@ -72,15 +77,112 @@ function ticketFor(owner: SessionUser, overrides: { summary?: Record<string, unk
   return ticket
 }
 
+/** O comando que o BFF manda ao transporte canônico do Members (`/members/internal/free-creations`). */
+type CanonicalCommand = {
+  actor: { kind: string; accountId: string; sessionId: string; sessionExpiresAt: string }
+  input: { tool: string; itemId: string; catalogAudience: string; studioReader?: string }
+}
+
+/**
+ * A revisão de agora no armazenamento canônico (Virada), como o Members responde à baixa do
+ * transporte canônico: a cópia selada imutável (selo, recibo e partes) no endereço do sujeito, com o
+ * recibo da leitura da ferramenta de quem pede.
+ */
+function canonicalCopy(
+  owner: SessionUser,
+  command: CanonicalCommand,
+  options: { keyOwner?: string; sealed?: boolean; revision?: number } = {},
+) {
+  const nonce = randomUUID()
+  const partNonce = randomUUID()
+  const hash = 'c'.repeat(64)
+  const revision = options.revision ?? 9
+  const keyOwner = options.keyOwner ?? owner.id
+  const identity = { kind: 'adult_account' as const, accountId: keyOwner }
+  const locator = { userId: keyOwner, audience: 'adult' as const, itemId: projectId }
+  const at = Date.now()
+  const summary = {
+    tool: 'studio',
+    itemId: projectId,
+    name: 'Coleta',
+    kind: 'game',
+    itemUpdatedAt: new Date(at).toISOString(),
+    revision,
+    formatVersion: 3,
+    bytes: 150,
+    thumb: null,
+    syncedAt: new Date(at).toISOString(),
+  }
+  return {
+    result: {
+      storageKey: canonicalCreationObjectKey(
+        identity,
+        studioSealedBlobKey(locator, nonce, 'sealed'),
+      ),
+      revision,
+      bytes: 150,
+      summary,
+      parts: [
+        {
+          storageKey: canonicalCreationObjectKey(
+            identity,
+            studioSealedBlobKey(locator, partNonce, 'sealed', hash),
+          ),
+          hash,
+          bytes: 50,
+          protocol: STUDIO_SEALED_STORAGE_PROTOCOL,
+          nonce: partNonce,
+          gzipSha256: 'd'.repeat(64),
+        },
+      ],
+      ...(options.sealed === false
+        ? {}
+        : {
+            studioSealReceipt: {
+              protocol: STUDIO_SEALED_STORAGE_PROTOCOL,
+              nonce,
+              requirements: { envelopeVersion: 2, projectFormat: 3, materials: 'legacy' },
+              gzipSha256: '1'.repeat(64),
+              jsonSha256: '2'.repeat(64),
+              manifestBytes: 150,
+            },
+          }),
+    },
+    readReceipt: FreeToolAccessReadReceiptSchema.parse({
+      purpose: 'free_tool_access_read_v1',
+      request: {
+        purpose: 'free_tool_access_v1',
+        actor: command.actor,
+        selection: {
+          resource: { kind: 'free_tool', tool: 'studio' },
+          catalogAudience: command.input.catalogAudience,
+          operation: 'export_own',
+        },
+      },
+      identity: { kind: 'adult_account', accountId: owner.id },
+      generationCreatedAt: '2026-01-01T00:00:00.123456Z',
+      observationHash: '3'.repeat(64),
+      checkedAt: new Date(at).toISOString(),
+      validUntil: new Date(at + 1500).toISOString(),
+    }),
+  }
+}
+
 function setup(
   options: {
     session?: SessionUser | null
     ticket?: GatewayResponse<unknown>
     socketUrl?: string
+    /**
+     * A resposta do transporte canônico do Members. Sem ela, o sujeito está no V1 (`legacy`): o
+     * canônico recusa pedindo para reabrir pelo V1, como o Members faz fora de `canonical`.
+     */
+    canonical?: (command: CanonicalCommand) => GatewayResponse<unknown>
   } = {},
 ) {
   const session = options.session === undefined ? user() : options.session
   const calls: { kind: 'jwt' | 'dual'; path: string; opts: CallOpts }[] = []
+  const canonicalCalls: { path: string; body: CanonicalCommand }[] = []
   const presigned: string[] = []
   const replies = new Map<string, GatewayResponse>()
   const ticket: GatewayResponse<unknown> =
@@ -92,6 +194,22 @@ function setup(
       gatewayFetch: async (path, opts) => {
         calls.push({ kind: 'jwt', path, opts })
         return replies.get(path) ?? { status: 201, body: {} }
+      },
+      // A mesma assinatura do módulo do gateway (`opts` opcional, `T` com padrão).
+      gatewayFetchHmac: async <T = unknown>(path: string, opts: CallOpts = {}) => {
+        const body = opts.body as CanonicalCommand
+        canonicalCalls.push({ path, body })
+        return (
+          options.canonical
+            ? options.canonical(body)
+            : {
+                status: 409,
+                body: {
+                  error: { code: 'CREATION_REOPEN_REQUIRED' },
+                  details: { creationSource: 'legacy' },
+                },
+              }
+        ) as GatewayResponse<T>
       },
       gatewayFetchDual: async (path, opts) => {
         calls.push({ kind: 'dual', path, opts })
@@ -112,7 +230,7 @@ function setup(
     },
     socketUrl: () => (options.socketUrl === undefined ? SOCKET_URL : options.socketUrl),
   })
-  return { routes, calls, presigned, replies, session }
+  return { routes, calls, canonicalCalls, presigned, replies, session }
 }
 
 const post = (body: unknown, headers: Record<string, string> = {}) =>
@@ -209,17 +327,168 @@ describe('BFF da sala online (só a equipe, só o projeto salvo de quem pede)', 
     ).toBe(404)
   })
 
-  test('a fonte nova do sujeito (conta nova) fica recusada com a frase própria, sem fingir a antiga', async () => {
+  test('a fonte canônica do sujeito (conta nova) abre a revisão selada de agora, lida pelo transporte canônico', async () => {
     const owner = user()
     const s = setup({
       session: owner,
+      // O V1 só avisa a fonte: a cópia V1 está congelada atrás da conta nova e não serve.
       ticket: { status: 200, body: { ...ticketFor(owner), creationSource: 'canonical_subject' } },
+      canonical: (command) => ({ status: 200, body: canonicalCopy(owner, command) }),
     })
     const response = await s.routes.rooms.POST(
       post({ origin: { kind: 'saved-project', projectId } }, KEY),
     )
-    expect(response.status).toBe(409)
-    expect((await response.json()).error.code).toBe('SAVED_PROJECT_SOURCE_PENDING')
+    expect(response.status).toBe(201)
+    // Uma leitura só, no transporte canônico do sujeito da sessão, com o leitor selado.
+    expect(s.canonicalCalls).toHaveLength(1)
+    const [read] = s.canonicalCalls
+    expect(read?.path).toBe('/members/internal/free-creations/adult/download')
+    expect(read?.body.actor).toMatchObject({ kind: 'adult_account', accountId: owner.id })
+    expect(read?.body.input).toEqual({
+      tool: 'studio',
+      itemId: projectId,
+      catalogAudience: 'adult',
+      studioReader: STUDIO_SEALED_STORAGE_READER,
+    })
+    // A borda recebe a cópia canônica (chaves do sujeito, recibo e revisão de agora), nunca a V1.
+    expect(s.calls).toHaveLength(1)
+    const origin = JSON.parse(JSON.stringify(s.calls[0]?.opts.body)).origin
+    const prefix = `subject-creations/v1/adult_account/creations/adult/${owner.id}/studio/${projectId}/seals/`
+    expect(origin).toMatchObject({
+      kind: 'saved-project',
+      projectId,
+      revision: 9,
+      audience: 'adult',
+    })
+    expect(origin.receipt.jsonSha256).toBe('2'.repeat(64))
+    expect(origin.source.storageKey.startsWith(prefix)).toBe(true)
+    expect(origin.parts).toHaveLength(1)
+    expect(origin.parts[0].storageKey.startsWith(prefix)).toBe(true)
+    expect(origin.parts[0].ref).toEqual({
+      protocol: STUDIO_SEALED_STORAGE_PROTOCOL,
+      hash: 'c'.repeat(64),
+      bytes: 50,
+      nonce: origin.parts[0].ref.nonce,
+      gzipSha256: 'd'.repeat(64),
+    })
+    expect(s.presigned.every((key) => key.startsWith(prefix))).toBe(true)
+    expect(s.presigned).toHaveLength(2)
+    expect(JSON.stringify(s.calls[0]?.opts.body)).not.toContain('"rules"')
+  })
+
+  test('o projeto que só existe na conta nova (o V1 não o tem) também abre pelo canônico', async () => {
+    const owner = user()
+    const s = setup({
+      session: owner,
+      ticket: { status: 404, body: { error: { code: 'CREATION_NOT_FOUND' } } },
+      canonical: (command) => ({ status: 200, body: canonicalCopy(owner, command) }),
+    })
+    const response = await s.routes.rooms.POST(
+      post({ origin: { kind: 'saved-project', projectId } }, KEY),
+    )
+    expect(response.status).toBe(201)
+    expect(s.canonicalCalls).toHaveLength(1)
+    expect(JSON.parse(JSON.stringify(s.calls[0]?.opts.body)).origin.audience).toBe('adult')
+  })
+
+  test('o projeto que não está em lugar nenhum segue 404: o canônico que manda reabrir pelo V1 não inventa nada', async () => {
+    const owner = user()
+    for (const canonical of [
+      {
+        status: 409,
+        body: {
+          error: { code: 'CREATION_REOPEN_REQUIRED' },
+          details: { creationSource: 'legacy' },
+        },
+      },
+      { status: 503, body: { error: { code: 'CREATION_SOURCE_MIGRATING' } } },
+      { status: 404, body: { error: { code: 'CREATION_NOT_FOUND' } } },
+    ]) {
+      const s = setup({
+        session: owner,
+        ticket: { status: 404, body: { error: { code: 'CREATION_NOT_FOUND' } } },
+        canonical: () => canonical,
+      })
+      const response = await s.routes.rooms.POST(
+        post({ origin: { kind: 'saved-project', projectId } }, KEY),
+      )
+      expect(response.status).toBe(404)
+      expect(s.calls).toEqual([])
+      expect(s.presigned).toEqual([])
+    }
+  })
+
+  test('fonte canônica incerta fecha: a volta ao V1, a pausa ou o canônico fora não abrem cópia nenhuma', async () => {
+    const owner = user()
+    for (const canonical of [
+      // A virada voltou atrás entre as duas leituras: a cópia V1 pode não ser a última que ela viu.
+      {
+        status: 409,
+        body: {
+          error: { code: 'CREATION_REOPEN_REQUIRED' },
+          details: { creationSource: 'legacy' },
+        },
+      },
+      { status: 503, body: { error: { code: 'CREATION_SOURCE_MIGRATING' } } },
+      { status: 502, body: null },
+      // Resposta fora do contrato (sem o recibo da leitura).
+      { status: 200, body: { result: {} } },
+    ]) {
+      const s = setup({
+        session: owner,
+        ticket: { status: 200, body: { ...ticketFor(owner), creationSource: 'canonical_subject' } },
+        canonical: () => canonical,
+      })
+      const response = await s.routes.rooms.POST(
+        post({ origin: { kind: 'saved-project', projectId } }, KEY),
+      )
+      expect(response.status).toBe(503)
+      expect((await response.json()).error.code).toBe('SERVICE_UNAVAILABLE')
+      expect(s.calls).toEqual([])
+      expect(s.presigned).toEqual([])
+    }
+    // O projeto apagado na conta nova: 404, sem abrir a cópia V1 congelada.
+    const gone = setup({
+      session: owner,
+      ticket: { status: 200, body: { ...ticketFor(owner), creationSource: 'canonical_subject' } },
+      canonical: () => ({ status: 404, body: { error: { code: 'CREATION_NOT_FOUND' } } }),
+    })
+    const missing = await gone.routes.rooms.POST(
+      post({ origin: { kind: 'saved-project', projectId } }, KEY),
+    )
+    expect(missing.status).toBe(404)
+    expect(gone.calls).toEqual([])
+  })
+
+  test('a cópia canônica de outra pessoa ou sem selo não vira sala', async () => {
+    const owner = user()
+    for (const options of [{ keyOwner: randomUUID() }, { sealed: false }]) {
+      const s = setup({
+        session: owner,
+        ticket: { status: 200, body: { ...ticketFor(owner), creationSource: 'canonical_subject' } },
+        canonical: (command) => ({ status: 200, body: canonicalCopy(owner, command, options) }),
+      })
+      const response = await s.routes.rooms.POST(
+        post({ origin: { kind: 'saved-project', projectId } }, KEY),
+      )
+      expect(response.status).toBe(409)
+      expect(s.calls).toEqual([])
+    }
+  })
+
+  test('a sessão que não fala por si (suporte) não lê a conta nova de ninguém', async () => {
+    const owner: SessionUser = { ...user(), act: { sub: randomUUID(), mode: 'readonly' } }
+    const s = setup({
+      session: owner,
+      ticket: { status: 200, body: { ...ticketFor(owner), creationSource: 'canonical_subject' } },
+      canonical: (command) => ({ status: 200, body: canonicalCopy(owner, command) }),
+    })
+    const response = await s.routes.rooms.POST(
+      post({ origin: { kind: 'saved-project', projectId } }, KEY),
+    )
+    expect(response.status).toBe(403)
+    expect(s.canonicalCalls).toEqual([])
+    expect(s.calls).toEqual([])
   })
 
   test('a baixa sem a fonte explícita (a leitura do modo falhou no Members) não abre a cópia V1', async () => {
