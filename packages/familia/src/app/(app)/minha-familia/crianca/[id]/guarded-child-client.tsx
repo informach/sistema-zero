@@ -208,12 +208,13 @@ export function GuardedChildClient({
           {item.id === 'perfil' &&
           tab === 'perfil' &&
           profile.guardian.permissions.includes('organize_activities') ? (
-            <div className="mb-5">
-              <ProfileMergeCard
-                profileId={profile.profileId}
-                confirmNext={childHref(profile.profileId, 'perfil')}
-              />
-            </div>
+            // O espaço vai no próprio cartão: sem par para juntar (ou com a junção desligada), a
+            // página fica igual à de antes, sem um vão vazio.
+            <ProfileMergeCard
+              className="mb-5"
+              profileId={profile.profileId}
+              confirmNext={childHref(profile.profileId, 'perfil')}
+            />
           ) : null}
           {item.id === 'perfil' &&
           profile.guardian.role === 'principal' &&

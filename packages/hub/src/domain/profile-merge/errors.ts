@@ -11,6 +11,14 @@ export class ProfileMergeChangedError extends DomainError {
   }
 }
 
+/** Itens para escolher demais para uma tela só (o Auth fecha a prévia com `too_many_items`). → 409 */
+export class ProfileMergeTooManyItemsError extends DomainError {
+  readonly code = PROFILE_MERGE_ERROR_CODES.tooManyItems
+  constructor() {
+    super('Há itens demais para escolher.')
+  }
+}
+
 /** O propósito relido no Auth não autoriza este pedido. → 409 */
 export class ProfileMergePurposeMismatchError extends DomainError {
   readonly code = PROFILE_MERGE_ERROR_CODES.purposeMismatch

@@ -125,6 +125,8 @@ export function BilheteFlow({
   // Lote M: o perfil da escola com trabalho abre a junção com a prévia (o bilhete segue aberto até o
   // passo do vínculo).
   const [merge, setMerge] = useState<ProfileMergeView | null>(null)
+  /** A conferência disse que a junção está ligada (desligada, a tela fica igual à de antes). */
+  const [mergeAvailable, setMergeAvailable] = useState(false)
   const [done, setDone] = useState<Done | null>(null)
   const [live, setLive] = useState('')
   const headingRef = useRef<HTMLHeadingElement>(null)
@@ -174,6 +176,8 @@ export function BilheteFlow({
 
   async function check(event: React.FormEvent) {
     event.preventDefault()
+    // Lote M: um bilhete conferido de novo nunca herda a junção do anterior.
+    setMerge(null)
     setError('')
     setCodeError('')
     setBirthError('')
@@ -217,6 +221,8 @@ export function BilheteFlow({
         return
       }
       setChecked(found)
+      // Lote M: só a conferência com a junção ligada no Auth muda a frase do "O que acontece".
+      setMergeAvailable(body?.profileMergeAvailable === true)
       // Sem os filhos lidos, nada é escolhido (nem o perfil da escola): a tela pede para tentar de novo.
       const sameBirth = profiles
         ? orderProfileOptions(profiles, birthIso).filter((option) => option.sameBirthDate)
@@ -277,7 +283,9 @@ export function BilheteFlow({
         // Qualquer outra recusa (também depois de confirmar que é você): a confirmação sai e a frase
         // aparece junto da escolha, que continua marcada.
         setReauth(false)
-        setError(ticketErrorText(errorCode))
+        // Lote M: o nascimento diferente e a junção em andamento chegam com a frase do Auth.
+        const message = (body?.error as { message?: string } | undefined)?.message
+        setError(ticketErrorText(errorCode, message))
         return
       }
       setReauth(false)
@@ -306,6 +314,16 @@ export function BilheteFlow({
     } finally {
       setBusy(false)
     }
+  }
+
+  /**
+   * Lote M: a junção que não deu (ou que não anda mais) oferece o caminho de antes: usar o perfil
+   * que a escola criou, como mais um filho. A junção sai da tela antes do resgate.
+   */
+  function takeSchoolProfile() {
+    setMerge(null)
+    setChoice('novo')
+    void redeem('novo')
   }
 
   function another() {
@@ -449,6 +467,7 @@ export function BilheteFlow({
                   setMerge(null)
                   void redeem()
                 }}
+                onUseSchoolProfile={takeSchoolProfile}
               />
             ) : profiles === null ? (
               <div className="sz-card flex flex-col items-start gap-4 p-5 sm:p-6">
@@ -529,13 +548,16 @@ export function BilheteFlow({
                   setStep(1)
                   setReauth(false)
                   setSchoolHasWork(false)
+                  // Lote M: voltar ao bilhete tira a junção da tela (ela segue no Auth até vencer).
+                  setMerge(null)
                   setError('')
                 }}
                 className="sz-btn-outline min-h-12 px-6"
               >
                 Voltar
               </button>
-              {reauth || profiles === null ? null : (
+              {/* Com a junção na tela, quem decide é ela (o "Continuar" do bilhete sai). */}
+              {reauth || profiles === null || merge ? null : (
                 <button
                   type="button"
                   disabled={busy || !choice}
@@ -567,7 +589,10 @@ export function BilheteFlow({
                       ]
                     : [
                         `${student} fica com um perfil só, na escola e em casa`,
-                        `O perfil que a escola criou é arquivado. Se ${student} já fez atividades nele na escola, mostramos antes o que vem dele e você decide, sem perder nada`,
+                        // Lote M: a frase nova só com a junção ligada; desligada, a de antes.
+                        mergeAvailable
+                          ? `O perfil que a escola criou é arquivado. Se ${student} já fez atividades nele na escola, mostramos antes o que vem dele e você decide, sem perder nada`
+                          : `O perfil que a escola criou é arquivado. Se ${student} já fez atividades nele na escola, avisamos antes e você usa o perfil da escola, para não perder nada`,
                         'Você continua responsável pelo perfil. A escola não passa a mandar nele',
                         'Cursos, conquistas e projetos de casa continuam como estão',
                       ]

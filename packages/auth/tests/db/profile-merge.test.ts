@@ -5,6 +5,7 @@ import { profileMergeChoicesHash } from '@sistemazero/core/profile-merge'
 import { eq } from 'drizzle-orm'
 import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { SchoolAccessService } from '../../src/application/school-access/school-access.service'
+import { AccountRemovalRequiredError } from '../../src/domain/family/family.errors'
 import type { AccessTokenClaims } from '../../src/domain/ports/token-issuer.port'
 import {
   ProfileMergeBirthDateMismatchError,
@@ -17,11 +18,16 @@ import {
   createDbConnection,
   type DbConnection,
 } from '../../src/infrastructure/persistence/drizzle/db'
-import { DrizzleProfileMergeRepository } from '../../src/infrastructure/persistence/drizzle/profile-merge.repository'
+import { DrizzleLearnerRemovalRepository } from '../../src/infrastructure/persistence/drizzle/learner-removal.repository'
+import {
+  DrizzleProfileMergeRepository,
+  type ProfileMergeLease,
+} from '../../src/infrastructure/persistence/drizzle/profile-merge.repository'
 import {
   institutionAccessTickets,
   institutionBadges,
   institutionLearnerProfiles,
+  learnerRemovalOperations,
   profileMergeRuns,
   profiles,
 } from '../../src/infrastructure/persistence/drizzle/schema'
@@ -45,6 +51,17 @@ const failure = (promise: PromiseLike<unknown>) =>
     () => null,
     (error: unknown) => error,
   )
+
+/** O código do Postgres do erro, também embrulhado em `cause` pelo Drizzle. */
+function pgCode(error: unknown): string | null {
+  let current: unknown = error
+  for (let depth = 0; depth < 5 && typeof current === 'object' && current !== null; depth++) {
+    const code = (current as { code?: unknown }).code
+    if (typeof code === 'string') return code
+    current = (current as { cause?: unknown }).cause
+  }
+  return null
+}
 
 describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (lote M)', () => {
   let conn: DbConnection
@@ -189,6 +206,45 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
       .where(eq(profileMergeRuns.id, runId))
   }
 
+  /** O arrendamento do trabalhador (a junção em `running`, livre e vencida). */
+  async function leaseOf(runId: string): Promise<ProfileMergeLease> {
+    const [work] = await merges.claim(1, runId)
+    if (!work) throw new Error('a junção não foi pega')
+    return { runId, token: work.leaseToken }
+  }
+
+  /** Uma junção gravada direto no banco (sem coorte), para as réguas do banco. */
+  async function rawRun(source: string, target: string, state: 'previewing' | 'expired') {
+    const id = randomUUID()
+    const now = new Date()
+    await conn.db.insert(profileMergeRuns).values({
+      id,
+      origin: 'taken_provisional',
+      sourceProfileId: source,
+      targetProfileId: target,
+      institutionId: randomUUID(),
+      registrationId: randomUUID(),
+      startedBy: adult.id,
+      startedSessionId: randomUUID(),
+      state,
+      reason: state === 'expired' ? 'expired' : null,
+      createdAt: now,
+      updatedAt: now,
+      finishedAt: state === 'expired' ? now : null,
+    })
+    return id
+  }
+
+  async function takenPair() {
+    const student = await learnerWithTicket()
+    await school().redeemTicket(claimsOf(adult), {
+      code: student.code,
+      birthDate: '2016-03-14',
+      mode: 'take_provisional',
+    })
+    return { student, target: await familyChild() }
+  }
+
   test('coorte b: o perfil assumido junta com o outro perfil da família, e a volta restaura', async () => {
     const student = await learnerWithTicket()
     await school().redeemTicket(claimsOf(adult), {
@@ -240,48 +296,64 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
     expect(apply.run?.allows).toBeNull()
     expect(apply.run?.choicesHash).toBe(profileMergeChoicesHash({}))
 
-    const fence = await merges.applyFence(runId)
-    expect(fence).toEqual({ status: 'active' })
+    const lease = await leaseOf(runId)
+    // A cerca grava o passo no mesmo commit (com o estado de antes).
+    const fenced = await merges.applyFence(lease)
+    expect(fenced?.auth_fence?.state).toBe('done')
+    expect(fenced?.auth_fence?.before).toEqual({ status: 'active' })
     const [archived] = await conn.db
       .select()
       .from(profiles)
       .where(eq(profiles.id, student.provisionalId))
     expect(archived?.status).toBe('archived')
-    await merges.recordStep(runId, 'auth_fence', { state: 'done', before: fence })
+    // Repetir a cerca não regrava o "antes" (a cerca é idempotente pelo passo gravado).
+    expect((await merges.applyFence(lease))?.auth_fence?.before).toEqual({ status: 'active' })
     expect(
       (await merges.purpose({ purpose: 'profile_merge_purpose_v1', runId, peer: 'members' })).run
         ?.allows,
     ).toBe('apply')
-    await merges.recordStep(runId, 'members', { state: 'done' })
-    await merges.recordStep(runId, 'hub', { state: 'done' })
+    expect(await merges.recordStep(lease, 'running', 'members', { state: 'done' })).not.toBeNull()
+    expect(await merges.recordStep(lease, 'running', 'hub', { state: 'done' })).not.toBeNull()
 
-    const link = await merges.applyLink(runId)
+    const linkedSteps = await merges.applyLink(lease)
+    expect(linkedSteps?.auth_link?.state).toBe('done')
     const [linked] = await conn.db
       .select()
       .from(institutionLearnerProfiles)
       .where(eq(institutionLearnerProfiles.provisionalProfileId, student.provisionalId))
     expect(linked?.linkMode).toBe('link_existing')
     expect(linked?.profileId).toBe(target)
-    await merges.recordStep(runId, 'auth_link', { state: 'done', before: link })
 
-    // A volta: o vínculo e o perfil voltam como estavam.
-    await merges.startReverting(runId, 'step_failed')
-    await merges.revertLink(runId, link as never)
+    // A volta: os passos relidos do banco; o vínculo e o perfil voltam como estavam.
+    const reverting = await merges.startReverting(lease, 'step_failed')
+    expect(Object.keys(reverting ?? {}).sort()).toEqual([
+      'auth_fence',
+      'auth_link',
+      'hub',
+      'members',
+    ])
+    expect((await merges.revertLink(lease))?.auth_link?.state).toBe('reverted')
     const [back] = await conn.db
       .select()
       .from(institutionLearnerProfiles)
       .where(eq(institutionLearnerProfiles.provisionalProfileId, student.provisionalId))
     expect(back?.linkMode).toBe('take_provisional')
     expect(back?.profileId).toBe(student.provisionalId)
-    await merges.revertFence(runId, fence as { status: string })
+    expect(await merges.recordStep(lease, 'reverting', 'hub', { state: 'reverted' })).not.toBeNull()
+    expect(
+      await merges.recordStep(lease, 'reverting', 'members', { state: 'reverted' }),
+    ).not.toBeNull()
+    // Com lugar no teto da conta, S volta a ser ativo.
+    expect((await merges.revertFence(lease, 10))?.auth_fence?.receipt).toEqual({ preserved: 0 })
     const [active] = await conn.db
       .select()
       .from(profiles)
       .where(eq(profiles.id, student.provisionalId))
     expect(active?.status).toBe('active')
-    await merges.finish(runId, 'reverted', 'step_failed')
+    expect(await merges.finish(lease, 'reverting', 'reverted')).toBe(true)
     const view = await merges.readForStaff(runId)
     expect(view.state).toBe('reverted')
+    expect(view.reason).toBe('step_failed')
     expect(view.finishedAt).not.toBeNull()
   })
 
@@ -317,13 +389,11 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
     expect(pending?.state).toBe('pending')
 
     await running(runId)
-    await merges.recordStep(runId, 'auth_fence', {
-      state: 'done',
-      before: await merges.applyFence(runId),
-    })
-    await merges.recordStep(runId, 'members', { state: 'done' })
-    await merges.recordStep(runId, 'hub', { state: 'done' })
-    const link = await merges.applyLink(runId)
+    const lease = await leaseOf(runId)
+    expect(await merges.applyFence(lease)).not.toBeNull()
+    await merges.recordStep(lease, 'running', 'members', { state: 'done' })
+    await merges.recordStep(lease, 'running', 'hub', { state: 'done' })
+    expect((await merges.applyLink(lease))?.auth_link?.state).toBe('done')
     const [redeemed] = await conn.db
       .select()
       .from(institutionAccessTickets)
@@ -337,8 +407,10 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
       .where(eq(institutionBadges.registrationId, student.registrationId))
     expect(badge?.profileId).toBe(target)
 
-    await merges.startReverting(runId, 'step_failed')
-    await merges.revertLink(runId, link as never)
+    await merges.startReverting(lease, 'step_failed')
+    await merges.recordStep(lease, 'reverting', 'hub', { state: 'reverted' })
+    await merges.recordStep(lease, 'reverting', 'members', { state: 'reverted' })
+    await merges.revertLink(lease)
     const [reopened] = await conn.db
       .select()
       .from(institutionAccessTickets)
@@ -350,6 +422,13 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
       .from(institutionBadges)
       .where(eq(institutionBadges.registrationId, student.registrationId))
     expect(badgeBack?.profileId).toBe(student.provisionalId)
+    // S do bilhete não tem conta: a volta da cerca não confere teto e o devolve ativo.
+    expect((await merges.revertFence(lease, null))?.auth_fence?.state).toBe('reverted')
+    const [provisional] = await conn.db
+      .select()
+      .from(profiles)
+      .where(eq(profiles.id, student.provisionalId))
+    expect(provisional?.status).toBe('active')
   })
 
   test('as recusas: nascimento diferente, F provisório, sem vínculo', async () => {
@@ -404,24 +483,252 @@ describe.skipIf(!databaseUrl)('Junção do perfil da escola no PostgreSQL real (
       mode: 'take_provisional',
     })
     const target = await familyChild()
-    const fromTarget = await merges.candidates(target, {
+    const fromTarget = await merges.candidates({ actorId: adult.id }, target, {
       organizes: async (ids) => new Set(ids),
       hasWork: async () => true,
     })
     expect(fromTarget.map((entry) => [entry.origin, entry.source.profileId])).toEqual([
       ['taken_provisional', student.provisionalId],
     ])
-    const fromSource = await merges.candidates(student.provisionalId, {
+    const fromSource = await merges.candidates({ actorId: adult.id }, student.provisionalId, {
       organizes: async (ids) => new Set(ids),
       hasWork: async () => true,
     })
     expect(fromSource.map((entry) => entry.target.profileId)).toEqual([target])
     // Sem organizar S, nada.
     expect(
-      await merges.candidates(target, {
+      await merges.candidates({ actorId: adult.id }, target, {
         organizes: async () => new Set([target]),
         hasWork: async () => true,
       }),
+    ).toEqual([])
+    // A junção de outro adulto aparece com o estado e sem o id (só quem começou a lê).
+    const runId = randomUUID()
+    await merges.startFromProfiles(
+      actor(),
+      runId,
+      { sourceProfileId: student.provisionalId, targetProfileId: target },
+      { target: later, source: later },
+    )
+    const mine = await merges.candidates({ actorId: adult.id }, target, {
+      organizes: async (ids) => new Set(ids),
+      hasWork: async () => true,
+    })
+    expect(mine.map((entry) => [entry.runId, entry.state])).toEqual([[runId, 'previewing']])
+    // Outro adulto que organiza os dois não é o dono de S: o par da coorte b nem aparece.
+    expect(
+      await merges.candidates({ actorId: randomUUID() }, target, {
+        organizes: async (ids) => new Set(ids),
+        hasWork: async () => true,
+      }),
+    ).toEqual([])
+  })
+
+  test('H1: a coorte b só junta perfis da mesma conta, pelo dono de S', async () => {
+    const { student, target } = await takenPair()
+    // F de outra conta (um responsável companheiro com o próprio perfil) não serve.
+    const other = UserAggregate.register({
+      id: randomUUID(),
+      email: Email.create(`juncao-outra-${randomUUID()}@example.com`),
+      passwordHash: 'unused-test-hash',
+      firstName: 'Bruno',
+      lastName: 'Lima',
+      role: 'customer',
+    })
+    await users.create(other)
+    const foreign = randomUUID()
+    const now = new Date()
+    await conn.db.insert(profiles).values({
+      id: foreign,
+      accountUserId: other.id,
+      name: 'Theo da outra conta',
+      birthDate: '2016-03-14',
+      admissionState: 'ready',
+      createdAt: now,
+      updatedAt: now,
+    })
+    expect(
+      await failure(
+        merges.startFromProfiles(
+          { actorId: other.id, sessionId: randomUUID() },
+          randomUUID(),
+          { sourceProfileId: student.provisionalId, targetProfileId: foreign },
+          { target: later, source: later },
+        ),
+      ),
+    ).toBeInstanceOf(ProfileMergeNotAllowedError)
+    // Na mesma conta, quem não é o dono de S também não começa.
+    expect(
+      await failure(
+        merges.startFromProfiles(
+          { actorId: other.id, sessionId: randomUUID() },
+          randomUUID(),
+          { sourceProfileId: student.provisionalId, targetProfileId: target },
+          { target: later, source: later },
+        ),
+      ),
+    ).toBeInstanceOf(ProfileMergeNotAllowedError)
+    expect(
+      await conn.db
+        .select({ id: profileMergeRuns.id })
+        .from(profileMergeRuns)
+        .where(eq(profileMergeRuns.sourceProfileId, student.provisionalId)),
+    ).toEqual([])
+  })
+
+  test('a prévia abandonada solta o par; failed prende até a equipe pedir a volta', async () => {
+    const { student, target } = await takenPair()
+    const pair = { sourceProfileId: student.provisionalId, targetProfileId: target }
+    const stale = randomUUID()
+    await merges.startFromProfiles(actor(), stale, pair, { target: later, source: later })
+    // A prévia vencida: outro adulto começa e a velha vira `expired` sob as travas.
+    const past = new Date(Date.now() - 60 * 60_000)
+    await conn.db
+      .update(profileMergeRuns)
+      .set({ state: 'preview', preview: [], previewHash: 'a'.repeat(64), previewExpiresAt: past })
+      .where(eq(profileMergeRuns.id, stale))
+    const fresh = randomUUID()
+    const started = await merges.startFromProfiles(actor(), fresh, pair, {
+      target: later,
+      source: later,
+    })
+    expect(started.created).toBe(true)
+    expect((await merges.readForStaff(stale)).state).toBe('expired')
+    // A `previewing` parada (o processo caiu): a varredura a fecha como `peer_unavailable`.
+    await conn.db
+      .update(profileMergeRuns)
+      .set({ createdAt: past, updatedAt: past })
+      .where(eq(profileMergeRuns.id, fresh))
+    await merges.sweep()
+    const swept = await merges.readForStaff(fresh)
+    expect([swept.state, swept.reason]).toEqual(['unavailable', 'peer_unavailable'])
+    // `failed` prende o par: ninguém começa outra até a equipe pedir a volta de novo.
+    const held = randomUUID()
+    await merges.startFromProfiles(actor(), held, pair, { target: later, source: later })
+    await running(held)
+    await conn.db
+      .update(profileMergeRuns)
+      .set({ state: 'failed', reason: 'step_failed', finishedAt: new Date() })
+      .where(eq(profileMergeRuns.id, held))
+    expect(
+      await failure(
+        merges.startFromProfiles(actor(), randomUUID(), pair, { target: later, source: later }),
+      ),
+    ).toBeInstanceOf(ProfileMergeConflictError)
+    await merges.requestRevert(held, STAFF)
+    const retaken = await merges.readForStaff(held)
+    expect([retaken.state, retaken.reason, retaken.finishedAt]).toEqual([
+      'reverting',
+      'step_failed',
+      null,
+    ])
+  })
+
+  test('o arrendamento: um trabalhador por junção, e a falha solta com espera', async () => {
+    const { student, target } = await takenPair()
+    const runId = randomUUID()
+    await merges.startFromProfiles(
+      actor(),
+      runId,
+      { sourceProfileId: student.provisionalId, targetProfileId: target },
+      { target: later, source: later },
+    )
+    await running(runId)
+    const lease = await leaseOf(runId)
+    // Com o arrendamento de pé, ninguém mais pega a junção.
+    expect(await merges.claim(1, runId)).toEqual([])
+    const stranger: ProfileMergeLease = { runId, token: randomUUID() }
+    expect(await merges.renewLease(stranger, 'running')).toBe(false)
+    expect(await merges.recordStep(stranger, 'running', 'auth_fence', { state: 'done' })).toBeNull()
+    expect(await merges.applyFence(stranger)).toBeNull()
+    expect(await merges.startReverting(stranger, 'changed')).toBeNull()
+    expect(await merges.finish(stranger, 'running', 'done')).toBe(false)
+    expect(await merges.renewLease(lease, 'running')).toBe(true)
+    // Uma falha passageira solta o arrendamento e espera um minuto.
+    expect(await merges.failStep(lease, 'running', 'members', 'ProfileMergePeerPendingError')).toBe(
+      'retry',
+    )
+    const [row] = await conn.db
+      .select({
+        attempts: profileMergeRuns.attempts,
+        leaseToken: profileMergeRuns.leaseToken,
+        nextAttemptAt: profileMergeRuns.nextAttemptAt,
+      })
+      .from(profileMergeRuns)
+      .where(eq(profileMergeRuns.id, runId))
+    expect(row?.attempts).toBe(1)
+    expect(row?.leaseToken).toBeNull()
+    expect((row?.nextAttemptAt?.getTime() ?? 0) > Date.now() + 30_000).toBe(true)
+    expect(await merges.claim(1, runId)).toEqual([])
+    // O token velho não grava mais nada.
+    expect(await merges.recordStep(lease, 'running', 'members', { state: 'done' })).toBeNull()
+  })
+
+  test('o banco recusa um perfil que seja S de uma junção viva e F de outra', async () => {
+    const a = await familyChild()
+    const b = await familyChild()
+    const c = await familyChild()
+    await rawRun(a, b, 'previewing')
+    // b é F da primeira: não pode ser S de outra (o gatilho; os índices cobrem um papel só).
+    expect(pgCode(await failure(rawRun(b, c, 'previewing')))).toBe('23505')
+    // c como F de b também não, e a junção terminada não prende.
+    expect(pgCode(await failure(rawRun(c, a, 'previewing')))).toBe('23505')
+    expect(await rawRun(b, c, 'expired')).toBeString()
+  })
+
+  test('H6: a exclusão da criança apaga as junções terminadas e espera as que prendem', async () => {
+    const removals = new DrizzleLearnerRemovalRepository(conn.db)
+    const operation = async (profileId: string) => {
+      const id = randomUUID()
+      const requestedAt = new Date(Date.now() - 8 * 24 * 60 * 60_000)
+      await conn.db.insert(learnerRemovalOperations).values({
+        id,
+        profileId,
+        requestedBy: adult.id,
+        state: 'erasing',
+        requestedAt,
+        eraseAfter: new Date(requestedAt.getTime() + 7 * 24 * 60 * 60_000),
+        purposeHash: 'c'.repeat(64),
+        confirmationRecord: {} as never,
+        receipts: { members: { namespace: 'members', retained: {} } },
+      })
+      return id
+    }
+    const other = await familyChild()
+    const ended = await familyChild()
+    await rawRun(other, ended, 'expired')
+    expect(await removals.finalize(await operation(ended), ['members'])).toBe('finalized')
+    expect(await conn.db.select().from(profiles).where(eq(profiles.id, ended))).toEqual([])
+    expect(
+      await conn.db
+        .select({ id: profileMergeRuns.id })
+        .from(profileMergeRuns)
+        .where(eq(profileMergeRuns.targetProfileId, ended)),
+    ).toEqual([])
+    const holding = await familyChild()
+    await rawRun(other, holding, 'previewing')
+    expect(await removals.finalize(await operation(holding), ['members'])).toBe('review')
+    expect(
+      (await conn.db.select({ id: profiles.id }).from(profiles).where(eq(profiles.id, holding)))
+        .length,
+    ).toBe(1)
+  })
+
+  test('H6: a cascata da conta legada apaga as junções terminadas e recusa as que prendem', async () => {
+    const first = await familyChild()
+    const second = await familyChild()
+    const live = await rawRun(first, second, 'previewing')
+    expect(await failure(users.deleteById(adult.id))).toBeInstanceOf(AccountRemovalRequiredError)
+    await conn.db
+      .update(profileMergeRuns)
+      .set({ state: 'expired', reason: 'expired', finishedAt: new Date() })
+      .where(eq(profileMergeRuns.id, live))
+    await users.deleteById(adult.id)
+    expect(
+      await conn.db
+        .select({ id: profileMergeRuns.id })
+        .from(profileMergeRuns)
+        .where(eq(profileMergeRuns.id, live)),
     ).toEqual([])
   })
 })

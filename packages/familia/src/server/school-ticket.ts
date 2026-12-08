@@ -112,7 +112,10 @@ function text(value: unknown, max = 200): value is string {
 /** A resposta da conferência, só com o que a tela mostra. Fora da forma, `null`. */
 export function readTicketCheck(body: unknown) {
   if (typeof body !== 'object' || body === null) return null
-  const { status, student, expiresAt, mode, profileId } = body as Record<string, unknown>
+  const { status, student, expiresAt, mode, profileId, profileMergeAvailable } = body as Record<
+    string,
+    unknown
+  >
   if (typeof student !== 'object' || student === null) return null
   const { name, className, institutionName } = student as Record<string, unknown>
   if (!text(className, 80) || !text(institutionName)) return null
@@ -121,6 +124,8 @@ export function readTicketCheck(body: unknown) {
       status: 'ok' as const,
       student: { name, className, institutionName },
       expiresAt,
+      // Lote M: só com a junção ligada no Auth. Desligada, a resposta fica igual à de antes.
+      ...(profileMergeAvailable === true ? { profileMergeAvailable: true as const } : {}),
     }
   if (
     status === 'redeemed' &&

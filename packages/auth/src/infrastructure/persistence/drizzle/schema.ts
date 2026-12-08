@@ -2711,6 +2711,11 @@ export const profileMergeRuns = auth.table(
     attempts: integer('attempts').notNull().default(0),
     nextAttemptAt: timestamp('next_attempt_at', { withTimezone: true }),
     leaseUntil: timestamp('lease_until', { withTimezone: true }),
+    /**
+     * O token do arrendamento (sorteado a cada pegada do trabalhador): o passo, o fim e a volta só
+     * gravam com ele, então dois trabalhadores nunca andam a mesma junção.
+     */
+    leaseToken: uuid('lease_token'),
     lastError: text('last_error'),
     /** A equipe que pediu a volta de uma junção pronta (só o superadmin). */
     revertRequestedBy: uuid('revert_requested_by'),
@@ -2719,15 +2724,21 @@ export const profileMergeRuns = auth.table(
     finishedAt: timestamp('finished_at', { withTimezone: true }),
   },
   (t) => [
+    // Uma junção que prende o perfil por papel (`failed` também prende, até a equipe resolver). O
+    // gatilho `profile_merge_runs_one_live` (migration 0059, à mão) cobre os dois papéis juntos.
     uniqueIndex('profile_merge_runs_source_live_uq')
       .on(t.sourceProfileId)
-      .where(sql`${t.state} in ('previewing','preview','consented','running','reverting')`),
+      .where(
+        sql`${t.state} in ('previewing','preview','consented','running','reverting','failed')`,
+      ),
     uniqueIndex('profile_merge_runs_target_live_uq')
       .on(t.targetProfileId)
-      .where(sql`${t.state} in ('previewing','preview','consented','running','reverting')`),
+      .where(
+        sql`${t.state} in ('previewing','preview','consented','running','reverting','failed')`,
+      ),
     index('profile_merge_runs_due_idx')
       .on(t.nextAttemptAt, t.id)
-      .where(sql`${t.state} in ('running','reverting')`),
+      .where(sql`${t.state} in ('consented','running','reverting')`),
     index('profile_merge_runs_learner_idx').on(t.institutionId, t.registrationId),
     check(
       'profile_merge_runs_state_ck',

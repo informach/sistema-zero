@@ -4,6 +4,7 @@ import type { KidsSessionClaim } from '@sistemazero/core/security'
 import config from '../../gateway.config'
 import { kidsMayAccess } from '../../src/application/auth/kids-access-policy'
 import { routeConfigSchema } from '../../src/infrastructure/config/gateway-config.schema'
+import { institutionsGateway } from '../../src/infrastructure/config/institutions-routes'
 import { profileMergeInstitutionsRoutes } from '../../src/infrastructure/config/profile-merge-routes'
 import { RouteRegistry } from '../../src/infrastructure/routing/route-registry'
 
@@ -59,4 +60,16 @@ test('o propósito é só do HMAC do serviço das escolas', () => {
   expect(registry.resolve('POST', '/auth/internal/profile-merge-purpose', 'v1')?.route.id).not.toBe(
     'auth-internal-profile-merge-purpose',
   )
+})
+
+test('o resgate do bilhete que começa a junção tem mais prazo; a conferência fica no padrão', () => {
+  const { routes } = institutionsGateway({
+    url: 'http://institutions.local:3016',
+    transforms: [],
+    resilience: { timeoutMs: 15_000 },
+  })
+  const byId = new Map(routes.map((route) => [route.id, route]))
+  // O Auth espera a prévia dos três pares por até 8 s antes de responder com `previewing`.
+  expect(byId.get('auth-school-tickets-redeem')?.timeoutMs).toBe(30_000)
+  expect(byId.get('auth-school-tickets-check')?.timeoutMs).toBeUndefined()
 })

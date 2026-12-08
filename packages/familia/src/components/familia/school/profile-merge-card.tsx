@@ -5,9 +5,14 @@ import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fet
 import { useCallback, useEffect, useState } from 'react'
 import { AuthAlert } from '@/components/community/auth/auth-fields'
 import { firstName } from '@/lib/child-school'
+import { cn } from '@/lib/cn'
 import { ProfileMergeFlow } from './profile-merge-flow'
 
-const LIVE = new Set(['preview', 'consented', 'running', 'reverting'])
+/**
+ * Os estados em que a junção ainda prende o par: a prévia, os passos e a volta, e também `failed`
+ * (a volta que não terminou espera a equipe).
+ */
+const LIVE = new Set(['previewing', 'preview', 'consented', 'running', 'reverting', 'failed'])
 
 /** A frase do cartão, pela coorte: o provisório ligado antes (a) ou os dois perfis na conta (b). */
 export function mergeCandidateText(candidate: ProfileMergeCandidate): string {
@@ -19,16 +24,27 @@ export function mergeCandidateText(candidate: ProfileMergeCandidate): string {
 }
 
 /**
+ * A junção viva deste par foi começada por outro adulto da família: o Auth não devolve o id dela
+ * (só quem começou lê a junção), e o cartão só avisa, sem botão.
+ */
+export function mergeStartedByOther(candidate: ProfileMergeCandidate): boolean {
+  return candidate.runId === null && candidate.state !== null && LIVE.has(candidate.state)
+}
+
+/**
  * Lote M do Sistema Zero Escola: o cartão "Juntar com o perfil da escola" na página do filho (as
  * coortes a e b), só para quem organiza as atividades. Sem par para juntar (ou com a junção
- * desligada), não aparece nada.
+ * desligada), não aparece nada (nem o espaço do cartão: `className` vai no próprio cartão).
  */
 export function ProfileMergeCard({
   profileId,
   confirmNext,
+  className,
 }: {
   profileId: string
   confirmNext: string
+  /** O espaço em volta do cartão, só quando ele aparece. */
+  className?: string
 }) {
   const [candidates, setCandidates] = useState<ProfileMergeCandidate[]>([])
   const [view, setView] = useState<ProfileMergeView | null>(null)
@@ -73,6 +89,7 @@ export function ProfileMergeCard({
         error?: { message?: string }
       } | null
       if (!res.ok || !body?.merge) {
+        // A frase do Auth vem escrita para a tela (o nascimento diferente diz o que corrigir).
         setError(body?.error?.message ?? 'Não deu para preparar a prévia agora. Tente de novo.')
         return
       }
@@ -86,24 +103,26 @@ export function ProfileMergeCard({
 
   if (view)
     return (
-      <ProfileMergeFlow
-        key={view.runId}
-        initial={view}
-        confirmNext={confirmNext}
-        onRestart={() => {
-          const candidate = candidates.find(
-            (entry) =>
-              entry.source.profileId === view.source.profileId &&
-              entry.target.profileId === view.target.profileId,
-          )
-          setView(null)
-          if (candidate) void open({ ...candidate, runId: null, state: null })
-        }}
-      />
+      <div className={className}>
+        <ProfileMergeFlow
+          key={view.runId}
+          initial={view}
+          confirmNext={confirmNext}
+          onRestart={() => {
+            const candidate = candidates.find(
+              (entry) =>
+                entry.source.profileId === view.source.profileId &&
+                entry.target.profileId === view.target.profileId,
+            )
+            setView(null)
+            if (candidate) void open({ ...candidate, runId: null, state: null })
+          }}
+        />
+      </div>
     )
   if (!candidates.length) return null
   return (
-    <div className="flex flex-col gap-4">
+    <div className={cn('flex flex-col gap-4', className)}>
       {candidates.map((candidate) => (
         <section
           key={`${candidate.source.profileId}-${candidate.target.profileId}`}
@@ -111,18 +130,27 @@ export function ProfileMergeCard({
         >
           <h2 className="sz-h3">Juntar com o perfil da escola</h2>
           <p className="text-muted-foreground text-sm">{mergeCandidateText(candidate)}</p>
-          {error ? <AuthAlert tone="error">{error}</AuthAlert> : null}
-          <button
-            type="button"
-            className="sz-btn min-h-12 px-6"
-            disabled={busy}
-            aria-busy={busy || undefined}
-            onClick={() => void open(candidate)}
-          >
-            {candidate.state && LIVE.has(candidate.state)
-              ? 'Ver a junção'
-              : 'Ver o que vem da escola'}
-          </button>
+          {mergeStartedByOther(candidate) ? (
+            <AuthAlert tone="info" live={false}>
+              Outro adulto da família já começou a juntar estes perfis. Quando a junção terminar,{' '}
+              {firstName(candidate.target.name)} continua tudo num perfil só.
+            </AuthAlert>
+          ) : (
+            <>
+              {error ? <AuthAlert tone="error">{error}</AuthAlert> : null}
+              <button
+                type="button"
+                className="sz-btn min-h-12 px-6"
+                disabled={busy}
+                aria-busy={busy || undefined}
+                onClick={() => void open(candidate)}
+              >
+                {candidate.state && LIVE.has(candidate.state)
+                  ? 'Ver a junção'
+                  : 'Ver o que vem da escola'}
+              </button>
+            </>
+          )}
         </section>
       ))}
     </div>

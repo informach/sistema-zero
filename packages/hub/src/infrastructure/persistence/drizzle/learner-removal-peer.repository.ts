@@ -28,6 +28,7 @@ import {
   moderationActions,
   moderationSeen,
   mutesBans,
+  profileMergeReceipts,
   reactions,
   readState,
   reports,
@@ -41,8 +42,11 @@ import {
 } from './schema'
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
-/** A versão da regra do que este par apaga. Mudou a lista, muda a versão. */
-export const HUB_LEARNER_POLICY = 'hub-learner-v1'
+/**
+ * A versão da regra do que este par apaga. Mudou a lista, muda a versão (v2: o livro da junção do
+ * perfil da escola, lote M).
+ */
+export const HUB_LEARNER_POLICY = 'hub-learner-v2'
 
 const ids = (column: SQL | object, values: readonly string[]) =>
   values.length
@@ -302,6 +306,12 @@ export class DrizzleLearnerRemovalPeerRepository {
       deleted.school_wall_posts = await count(
         tx,
         sql`delete from ${schoolWallPosts} where profile_id=${P}::uuid returning 1`,
+      )
+      // Lote M: o livro da junção do perfil da escola guarda cópias das linhas (S ou F).
+      await budget()
+      deleted.profile_merge_receipts = await count(
+        tx,
+        sql`delete from ${profileMergeReceipts} where source_profile_id=${P}::uuid or target_profile_id=${P}::uuid returning 1`,
       )
       if (!collision) {
         await budget()

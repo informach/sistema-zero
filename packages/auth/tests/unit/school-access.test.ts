@@ -589,4 +589,30 @@ describe('SchoolAccessService sem banco (E5)', () => {
       ),
     ).toBeInstanceOf(SchoolProvisionalHasWorkError)
   })
+
+  test('lote M: a conferência do bilhete diz que a junção existe só com ela ligada', async () => {
+    const checkTicket = async () => ({
+      outcome: 'ok' as const,
+      fullName: 'Theo Almeida Costa',
+      className: '5º ano B',
+      institutionName: 'Escola Ipê Amarelo',
+      expiresAt: new Date('2026-12-20T12:00:00.000Z'),
+    })
+    const { service } = stub({ checkTicket } as never)
+    const claims = adult({ app: 'familia' })
+    const off = await service.checkTicket(claims, { code: 'K7QM-4P2X', birthDate: '2016-03-14' })
+    // Desligada, a resposta de antes, sem o campo.
+    expect(off).toEqual({
+      status: 'ok',
+      student: {
+        name: 'Theo Almeida Costa',
+        className: '5º ano B',
+        institutionName: 'Escola Ipê Amarelo',
+      },
+      expiresAt: '2026-12-20T12:00:00.000Z',
+    })
+    service.useProfileMerges({ startFromTicket: async () => ({}) as never })
+    const on = await service.checkTicket(claims, { code: 'K7QM-4P2X', birthDate: '2016-03-14' })
+    expect(on).toEqual({ ...off, profileMergeAvailable: true })
+  })
 })

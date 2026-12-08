@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import type { ProfileMergeView } from '@sistemazero/core/profile-merge'
 import type { SessionUser } from '@sistemazero/member-shell/lib/types'
-import { createSchoolTicketRoutes } from '../src/server/school-ticket'
+import { createSchoolTicketRoutes, readTicketCheck } from '../src/server/school-ticket'
 
 /**
  * Lote M do Sistema Zero Escola: "Ligar o perfil que já temos" com o perfil da escola que já tem
@@ -67,5 +67,81 @@ describe('o bilhete com o perfil da escola que já tem trabalho', () => {
     expect(body.mode).toBe('link_existing')
     expect(body.merge.runId).toBe(RUN)
     expect(calls).toEqual(['/auth/school/tickets/redeem'])
+  })
+})
+
+describe('revisão do lote M: o bilhete no BFF', () => {
+  const student = {
+    name: 'Theo Almeida Costa',
+    className: '5º ano B',
+    institutionName: 'Escola Ipê',
+  }
+  const expiresAt = '2027-04-02T15:00:00.000Z'
+
+  test('a conferência só passa a junção ligada quando o Auth diz true; desligada, igual a antes', () => {
+    expect(readTicketCheck({ status: 'ok', student, expiresAt })).toEqual({
+      status: 'ok',
+      student,
+      expiresAt,
+    })
+    expect(
+      Object.keys(
+        readTicketCheck({ status: 'ok', student, expiresAt, profileMergeAvailable: 'sim' }) ?? {},
+      ),
+    ).toEqual(['status', 'student', 'expiresAt'])
+    expect(
+      readTicketCheck({ status: 'ok', student, expiresAt, profileMergeAvailable: true }),
+    ).toEqual({
+      status: 'ok',
+      student,
+      expiresAt,
+      profileMergeAvailable: true,
+    })
+  })
+
+  function redeemWith(reply: { status: number; body: unknown }) {
+    const routes = createSchoolTicketRoutes({
+      getSession: async () => parent,
+      gatewayFetch: (async (path: string) =>
+        path === '/auth/school/tickets/redeem' ? reply : { status: 404, body: null }) as never,
+    })
+    return routes.redeem.POST(
+      new Request('https://familia.test/api/familia/bilhete/resgatar', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'x-sz-session': sid },
+        body: JSON.stringify({
+          code: 'K7QM-4P2X',
+          birthDate: '2016-03-14',
+          mode: 'link_existing',
+          profileId: F,
+        }),
+      }),
+    )
+  }
+
+  test('a junção ainda preparando a prévia (previewing) passa para a tela ler de novo', async () => {
+    const response = await redeemWith({
+      status: 200,
+      body: {
+        mode: 'link_existing',
+        profileId: F,
+        replay: false,
+        merge: { ...view, state: 'previewing', preview: null },
+      },
+    })
+    expect(response.status).toBe(200)
+    const body = (await response.json()) as { merge: ProfileMergeView }
+    expect(body.merge.state).toBe('previewing')
+  })
+
+  test('o nascimento diferente passa com o código e a frase do Auth', async () => {
+    const message =
+      'As datas de nascimento dos dois perfis são diferentes. Corrija a data no perfil da família antes de juntar.'
+    const response = await redeemWith({
+      status: 409,
+      body: { error: { code: 'PROFILE_MERGE_NOT_ALLOWED', message } },
+    })
+    expect(response.status).toBe(409)
+    expect(await response.json()).toEqual({ error: { code: 'PROFILE_MERGE_NOT_ALLOWED', message } })
   })
 })

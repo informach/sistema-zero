@@ -57,7 +57,13 @@ export function createProfileMergePeerHttpGateway(options: {
   peer: ProfileMergePeer
   baseUrl: string
   internalToken: string
+  /** O prazo de `apply` e `revert` (padrão 120 s; o arrendamento do trabalhador dura mais). */
   timeoutMs?: number
+  /**
+   * O prazo da prévia (padrão 20 s): o começo espera a prévia por pouco tempo e a que passar disso
+   * fecha a junção como `peer_unavailable`, sem prender o par.
+   */
+  previewTimeoutMs?: number
   fetchImpl?: (url: URL, init?: RequestInit) => Promise<Response>
 }): ProfileMergePeerClient {
   const base = new URL(PATHS[options.peer], options.baseUrl)
@@ -73,7 +79,11 @@ export function createProfileMergePeerHttpGateway(options: {
         'x-consumer-id': 'auth',
       },
       body: JSON.stringify(request),
-      signal: AbortSignal.timeout(options.timeoutMs ?? 120_000),
+      signal: AbortSignal.timeout(
+        action === 'preview'
+          ? (options.previewTimeoutMs ?? 20_000)
+          : (options.timeoutMs ?? 120_000),
+      ),
     })
 
   async function step(

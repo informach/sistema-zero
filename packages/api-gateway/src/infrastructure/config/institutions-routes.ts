@@ -1299,12 +1299,15 @@ export function institutionsGateway(opts: {
         pathPattern: '/auth/school/session/exit',
       },
       // O bilhete no Família: conferir e resgatar (o Auth confere a sessão regular e limita por conta).
+      // Lote M: o resgate com o perfil da escola que tem trabalho começa a junção e espera a prévia
+      // dos três pares por até 8 s no Auth: mais folga que o padrão de 15 s.
       ...(['check', 'redeem'] as const).map((step) => ({
         ...tabletNoAuth,
         id: `auth-school-tickets-${step}`,
         methods: ['POST' as const],
         pathPattern: `/auth/school/tickets/${step}`,
         rateLimit: { max: 30, windowMs: 60_000, by: 'ip' as const },
+        ...(step === 'redeem' ? { timeoutMs: 30_000 } : {}),
       })),
       // As internas do Auth: o perfil pela matrícula, o perfil de agora, os bilhetes e os crachás (até
       // 40 alunos), o fim do acesso, o código do tablet, a lista e o desligar dos tablets.

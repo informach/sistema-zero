@@ -512,6 +512,9 @@ export class SchoolAccessService {
         institutionName: result.institutionName,
       },
       expiresAt: result.expiresAt.toISOString(),
+      // Lote M: com a junção ligada, a tela diz que o perfil da escola com trabalho abre a prévia
+      // (desligada, o campo não vem e a tela fica como antes).
+      ...(this.merges ? { profileMergeAvailable: true as const } : {}),
     }
   }
 

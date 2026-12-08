@@ -2,24 +2,26 @@
 
 import type { ProfileMergeChoice, ProfileMergeView } from '@sistemazero/core/profile-merge'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
-import { Check, Circle } from 'lucide-react'
+import { Check, Circle, X } from 'lucide-react'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { ConfirmIdentityForm } from '@/app/(app)/minha-familia/confirmar/confirm-form'
 import { AuthAlert, LiveMessage } from '@/components/community/auth/auth-fields'
 import { firstName } from '@/lib/child-school'
 import { cn } from '@/lib/cn'
+import { loginHref, safeLoginNext } from '@/lib/login-next'
 import {
   MERGE_ITEM_KIND_LABELS,
   MERGE_STEP_LABELS,
   mergeChoicesComplete,
   mergeDate,
-  mergeIsMoving,
+  mergeIsPolled,
   mergeItems,
   mergeKeptLines,
   mergeMoveLines,
   mergeNextAction,
   mergeReasonText,
+  mergeStepStateText,
 } from '@/lib/profile-merge'
 
 /** O tempo entre duas leituras do andamento. */
@@ -28,23 +30,61 @@ export const MERGE_POLL_MS = 2_000
 /** A espera entre as leituras (estável: o efeito do andamento não recomeça a cada desenho). */
 const delay = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms))
 
+/** Por que a leitura do andamento parou (a sessão que acabou leva ao login). */
+type PollStop = { text: string; login: boolean }
+
+/**
+ * A resposta da leitura que encerra o andamento: a sessão que acabou (401), a junção que não é
+ * desta conta (404), a outra conta em outra aba (409) e as outras recusas. Os limites de pedidos
+ * (429), a falha do servidor e a rede caída seguem tentando.
+ */
+function pollStopOf(status: number, body: { error?: { code?: string; message?: string } } | null) {
+  if (status === 401)
+    return { text: 'A sua sessão acabou. Entre de novo para ver o andamento.', login: true }
+  if (status === 404)
+    return {
+      text: 'Não encontramos esta junção na sua conta. Abra a página de novo.',
+      login: false,
+    }
+  if (body?.error?.code === 'SESSION_CHANGED')
+    return {
+      text: 'Você entrou com outra conta em outra aba. Abra esta página de novo.',
+      login: false,
+    }
+  if (status >= 400 && status < 500 && status !== 429)
+    return {
+      text:
+        body?.error?.message?.trim() ||
+        'Não deu para acompanhar a junção agora. Abra esta página de novo.',
+      login: false,
+    }
+  return null
+}
+
 /**
  * Lote M do Sistema Zero Escola: a tela da junção do perfil da escola no perfil da família. O
  * responsável vê o que vem do perfil da escola, o que fica nele, escolhe item por item o que colide,
  * confirma (com login recente; a confirmação de identidade abre aqui mesmo) e acompanha o andamento
- * até o fim. Serve às duas entradas: o bilhete e a página do filho.
+ * até o fim. Serve às duas entradas: o bilhete e a página do filho. A prévia que ainda está sendo
+ * preparada (`previewing`) e os passos que andam são lidos de tempos em tempos.
  */
 export function ProfileMergeFlow({
   initial,
   confirmNext,
   onRestart,
+  onUseSchoolProfile,
   pause = delay,
 }: {
   initial: ProfileMergeView
-  /** Para onde a confirmação de identidade volta sem `onConfirmed` (não usado aqui, só por segurança). */
+  /** Para onde a confirmação de identidade (e o "entre de novo") volta. */
   confirmNext: string
-  /** Pedir a prévia de novo (a junção que mudou ou venceu). */
+  /** Pedir a prévia de novo (a junção que mudou, venceu ou não pôde ser preparada). */
   onRestart?: () => void
+  /**
+   * Só no bilhete (coorte c): a junção que não deu ou não anda mais oferece usar o perfil que a
+   * escola criou, como mais um filho (o caminho de antes da junção).
+   */
+  onUseSchoolProfile?: () => void
   pause?: (ms: number) => Promise<void>
 }) {
   const [view, setView] = useState(initial)
@@ -52,47 +92,65 @@ export function ProfileMergeFlow({
   const [understood, setUnderstood] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  /** O consentimento recusado porque a prévia mudou ou venceu: a tela oferece ver de novo. */
+  const [stale, setStale] = useState(false)
   const [reauth, setReauth] = useState(false)
+  const [stopped, setStopped] = useState<PollStop | null>(null)
   const [live, setLive] = useState('')
   const child = firstName(view.target.name)
   const items = mergeItems(view)
-  const moving = mergeIsMoving(view)
+  const polled = mergeIsPolled(view) && !stopped
 
-  // O andamento: lê a junção de tempos em tempos enquanto ela anda.
+  // O andamento: lê a junção de tempos em tempos enquanto a prévia é preparada ou os passos andam.
   useEffect(() => {
-    if (!moving) return
-    let stopped = false
+    if (!polled) return
+    let cancelled = false
     void (async () => {
-      while (!stopped) {
+      while (!cancelled) {
         await pause(MERGE_POLL_MS)
-        if (stopped) return
+        if (cancelled) return
         try {
           const res = await fetch(`/api/familia/juncoes/${encodeURIComponent(view.runId)}`)
-          const body = (await res.json().catch(() => null)) as { merge?: ProfileMergeView } | null
+          const body = (await res.json().catch(() => null)) as {
+            merge?: ProfileMergeView
+            error?: { code?: string; message?: string }
+          } | null
+          if (cancelled) return
           if (res.ok && body?.merge) {
-            setView(body.merge)
-            if (!mergeIsMoving(body.merge)) {
+            const next = body.merge
+            setView(next)
+            if (!mergeIsPolled(next)) {
               setLive(
-                body.merge.state === 'done'
+                next.state === 'done'
                   ? 'Pronto: os dois perfis viraram um só.'
-                  : 'A junção parou.',
+                  : next.state === 'preview'
+                    ? 'A prévia está pronta. Veja o que vem do perfil da escola.'
+                    : 'A junção parou.',
               )
               return
             }
+            continue
+          }
+          const stop = pollStopOf(res.status, body)
+          if (stop) {
+            // A frase vai num alerta (`role="alert"`), que já é anunciado.
+            setStopped(stop)
+            return
           }
         } catch {
-          // A próxima volta tenta de novo.
+          // A rede caiu: a próxima volta tenta de novo.
         }
       }
     })()
     return () => {
-      stopped = true
+      cancelled = true
     }
-  }, [moving, view.runId, pause])
+  }, [polled, view.runId, pause])
 
   async function confirm() {
     if (!view.preview || !understood || !mergeChoicesComplete(items, choices)) return
     setError('')
+    setStale(false)
     setBusy(true)
     try {
       const res = await fetch(`/api/familia/juncoes/${encodeURIComponent(view.runId)}/confirmar`, {
@@ -116,11 +174,15 @@ export function ProfileMergeFlow({
           return
         }
         setReauth(false)
-        setError(
-          code === 'PROFILE_MERGE_CONSENT_MISMATCH'
-            ? 'A prévia mudou ou venceu. Veja de novo antes de confirmar.'
-            : (body?.error?.message ?? 'Não deu para confirmar agora. Tente de novo.'),
-        )
+        if (code === 'PROFILE_MERGE_CONSENT_MISMATCH') {
+          setStale(true)
+          setError(
+            body?.error?.message?.trim() ||
+              'A prévia mudou ou venceu. Veja de novo antes de confirmar.',
+          )
+          return
+        }
+        setError(body?.error?.message ?? 'Não deu para confirmar agora. Tente de novo.')
         return
       }
       setReauth(false)
@@ -138,6 +200,12 @@ export function ProfileMergeFlow({
   const moves = mergeMoveLines(peers)
   const kept = mergeKeptLines(peers)
   const ready = understood && mergeChoicesComplete(items, choices)
+  const hasDrafts = items.some((item) => item.kind === 'creation')
+  const hasOthers = items.some((item) => item.kind !== 'creation')
+  const ended =
+    view.state === 'unavailable' || view.state === 'reverted' || view.state === 'expired'
+  const offerSchoolProfile =
+    Boolean(onUseSchoolProfile) && ended && (view.state === 'unavailable' || action !== 'retry')
 
   return (
     <section className="sz-card flex flex-col gap-5 p-5 sm:p-6" aria-labelledby="juncao-titulo">
@@ -154,12 +222,30 @@ export function ProfileMergeFlow({
         </p>
       </div>
 
-      {view.state === 'unavailable' || view.state === 'failed' ? (
+      {view.state === 'failed' ? (
         <AuthAlert tone="info">
-          {view.state === 'failed'
-            ? 'Não deu para terminar, e a nossa equipe já está conferindo. Nada se perde.'
-            : mergeReasonText(view.reason, view)}
+          Não deu para terminar, e a nossa equipe já está conferindo. Nada se perde.
         </AuthAlert>
+      ) : null}
+
+      {stopped ? (
+        <div className="flex flex-col items-start gap-3">
+          <AuthAlert tone="error">{stopped.text}</AuthAlert>
+          {stopped.login ? (
+            <Link
+              href={loginHref(safeLoginNext(confirmNext))}
+              className="sz-btn-outline min-h-11 px-5"
+            >
+              Entrar de novo
+            </Link>
+          ) : null}
+        </div>
+      ) : null}
+
+      {action === 'prepare' && !stopped ? (
+        <p className="text-sm" role="status">
+          Preparando a prévia: estamos vendo o que vem do perfil da escola. Leva alguns segundos.
+        </p>
       ) : null}
 
       {action === 'choose' ? (
@@ -174,7 +260,16 @@ export function ProfileMergeFlow({
           </div>
         ) : (
           <div className="flex flex-col gap-5">
-            {error ? <AuthAlert tone="error">{error}</AuthAlert> : null}
+            {error ? (
+              <div className="flex flex-col items-start gap-3">
+                <AuthAlert tone="error">{error}</AuthAlert>
+                {stale && onRestart ? (
+                  <button type="button" className="sz-btn min-h-12 px-6" onClick={onRestart}>
+                    Ver de novo
+                  </button>
+                ) : null}
+              </div>
+            ) : null}
             <div className="flex flex-col gap-2">
               <h3 className="font-semibold">O que vem do perfil da escola</h3>
               {moves.length ? (
@@ -204,9 +299,19 @@ export function ProfileMergeFlow({
                 <legend className="mb-1 font-semibold">
                   Feito nos dois perfis: escolha o que fica com {child}
                 </legend>
-                <p className="text-muted-foreground text-sm">
-                  A versão que não ficar continua guardada no perfil da escola.
-                </p>
+                {hasOthers ? (
+                  <p className="text-muted-foreground text-sm">
+                    {hasDrafts ? 'Nas aulas, nos jogos e nas atividades, a' : 'A'} versão que não
+                    ficar continua guardada no perfil da escola.
+                  </p>
+                ) : null}
+                {hasDrafts ? (
+                  <p className="text-muted-foreground text-sm">
+                    No rascunho da aula, se ficar o de casa, o da escola continua guardado no perfil
+                    da escola. Se ficar o da escola, o de casa fica guardado no histórico do perfil{' '}
+                    {view.target.name} e volta se a junção for desfeita.
+                  </p>
+                ) : null}
                 {items.map((item) => (
                   <div key={item.key} className="flex flex-col gap-2 rounded-lg border p-3">
                     <p className="text-sm">
@@ -290,16 +395,13 @@ export function ProfileMergeFlow({
               <li key={step.step} className="flex items-center gap-2">
                 {step.state === 'done' ? (
                   <Check aria-hidden className="size-4" />
+                ) : step.state === 'failed' ? (
+                  <X aria-hidden className="size-4" />
                 ) : (
                   <Circle aria-hidden className="size-4" />
                 )}
                 <span className={cn(step.state === 'done' ? '' : 'text-muted-foreground')}>
-                  {MERGE_STEP_LABELS[step.step]}
-                  {step.state === 'done'
-                    ? ' (feito)'
-                    : step.state === 'reverted'
-                      ? ' (desfeito)'
-                      : ''}
+                  {MERGE_STEP_LABELS[step.step]} ({mergeStepStateText(step.state, view)})
                 </span>
               </li>
             ))}
@@ -312,13 +414,32 @@ export function ProfileMergeFlow({
         </div>
       ) : null}
 
-      {view.state === 'reverted' || view.state === 'expired' ? (
+      {ended ? (
         <div className="flex flex-col items-start gap-3">
           <AuthAlert tone="info">{mergeReasonText(view.reason, view)}</AuthAlert>
-          {action === 'retry' && onRestart ? (
-            <button type="button" className="sz-btn min-h-12 px-6" onClick={onRestart}>
-              Ver de novo
-            </button>
+          {offerSchoolProfile ? (
+            <p className="text-muted-foreground text-sm">
+              Se preferir, use o perfil que a escola criou: ele passa a fazer parte da sua família,
+              como mais um filho, com o que {child} já fez na escola.
+            </p>
+          ) : null}
+          {(action === 'retry' && onRestart) || offerSchoolProfile ? (
+            <div className="flex flex-wrap items-center gap-3">
+              {action === 'retry' && onRestart ? (
+                <button type="button" className="sz-btn min-h-12 px-6" onClick={onRestart}>
+                  {view.state === 'unavailable' ? 'Tentar de novo' : 'Ver de novo'}
+                </button>
+              ) : null}
+              {offerSchoolProfile ? (
+                <button
+                  type="button"
+                  className="sz-btn-outline min-h-12 px-6"
+                  onClick={onUseSchoolProfile}
+                >
+                  Usar o perfil da escola
+                </button>
+              ) : null}
+            </div>
           ) : null}
         </div>
       ) : null}

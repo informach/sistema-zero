@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto'
 import {
   PROFILE_MERGE_LIVE_STATES,
   PROFILE_MERGE_PREVIEW_TTL_MS,
@@ -27,7 +28,7 @@ import {
   profileMergeConsentHash,
   profileMergePreviewHash,
 } from '@sistemazero/core/profile-merge'
-import { and, asc, desc, eq, inArray, isNull, lte, ne, or, sql } from 'drizzle-orm'
+import { and, asc, desc, eq, inArray, isNull, lte, ne, or, type SQL, sql } from 'drizzle-orm'
 import {
   ProfileMergeBirthDateMismatchError,
   ProfileMergeConflictError,
@@ -43,6 +44,7 @@ import {
   learnerRemovalOperations,
   institutionLearnerProfiles as learners,
   profileAdmissions,
+  profileGuardians,
   profiles,
   profileMergeRuns as runs,
   institutionSchoolSessions as sessions,
@@ -61,15 +63,22 @@ export interface ProfileMergeActor {
   sessionId: string
 }
 
-/** A autorização da guarda de agora (2 s), conferida de novo no fim do SQL. */
-export type ProfileMergeAuthorization = (profileId: string) => Promise<Date | null>
+/** O arrendamento de uma junção pelo trabalhador: a junção e o token de quem a pegou. */
+export interface ProfileMergeLease {
+  runId: string
+  token: string
+}
 
 /** O que o trabalhador do Auth precisa de uma junção para andar. */
 export interface ProfileMergeWork {
   runId: string
+  /** O token do arrendamento: cada passo, o fim e a volta só valem com ele. */
+  leaseToken: string
   origin: ProfileMergeOrigin
   state: 'running' | 'reverting'
   pair: ProfileMergePair
+  /** A conta dona de S (a coorte b): a volta da cerca confere o teto de perfis dela. */
+  sourceAccountUserId: string | null
   consentHash: string
   choices: ProfileMergeChoices
   peers: ProfileMergePeerPreview[]
@@ -84,8 +93,31 @@ export type StepRecord = {
   before?: unknown
 }
 
-const LIVE = [...PROFILE_MERGE_LIVE_STATES] as ProfileMergeState[]
-const LEASE_MS = 2 * 60_000
+export type ProfileMergeSteps = Record<string, StepRecord>
+
+/**
+ * Os estados que prendem o par: os vivos e `failed` (a volta que não terminou fica com a equipe e
+ * segura os dois perfis até ela resolver; a equipe pode pedir a volta de novo).
+ */
+export const PROFILE_MERGE_HOLDING_STATES = [
+  ...PROFILE_MERGE_LIVE_STATES,
+  'failed',
+] as const satisfies readonly ProfileMergeState[]
+/** Os estados em que nada mais anda (a exclusão do perfil pode apagar a linha). */
+export const PROFILE_MERGE_TERMINAL_STATES = [
+  'unavailable',
+  'expired',
+  'done',
+  'reverted',
+] as const satisfies readonly ProfileMergeState[]
+const HOLDING: ProfileMergeState[] = [...PROFILE_MERGE_HOLDING_STATES]
+/** Mais que o maior prazo de um passo (o pedido a um par espera até 2 minutos); renovado a cada passo. */
+const LEASE_MS = 5 * 60_000
+/**
+ * A prévia que ficou em `previewing` mais que isto (o processo caiu no meio): a junção fica
+ * `unavailable` (`peer_unavailable`) e solta o par. Os pares respondem a prévia em até 20 s.
+ */
+export const PROFILE_MERGE_PREVIEWING_STALE_MS = 2 * 60_000
 /** Tentativas de um passo antes de a junção voltar (ou, na volta, ir para a equipe). */
 export const PROFILE_MERGE_MAX_ATTEMPTS = 5
 
@@ -93,14 +125,67 @@ function lockKey(profileId: string) {
   return sql`select pg_advisory_xact_lock(hashtextextended(${`profile-merge:${profileId}`}, 0))`
 }
 
+/** As travas do par, em ordem de id (a mesma ordem do gatilho `profile_merge_runs_one_live`). */
 async function lockPair(tx: Tx, pair: ProfileMergePair) {
   for (const id of [pair.sourceProfileId, pair.targetProfileId].sort())
     await tx.execute(lockKey(id))
 }
 
+/** A mesma trava do resgate do bilhete (`school-learner:<escola>:<matrícula>`). */
+async function lockLearner(tx: Tx, institutionId: string, registrationId: string) {
+  await tx.execute(
+    sql`select pg_advisory_xact_lock(hashtextextended(${`school-learner:${institutionId}:${registrationId}`}, 0))`,
+  )
+}
+
 async function profileForUpdate(tx: Tx, id: string): Promise<ProfileRow | null> {
   const [row] = await tx.select().from(profiles).where(eq(profiles.id, id)).for('update').limit(1)
   return row ?? null
+}
+
+/** As junções em que um destes perfis aparece (como S ou como F). */
+export function profileMergeRunsOf(profileIds: readonly string[]): SQL | undefined {
+  return or(
+    inArray(runs.sourceProfileId, [...profileIds]),
+    inArray(runs.targetProfileId, [...profileIds]),
+  )
+}
+
+/**
+ * A prévia abandonada não prende o par nem o bilhete para sempre: a `preview` vencida vira
+ * `expired`, e a `previewing` parada (o processo caiu no meio da prévia) vira `unavailable` com
+ * `peer_unavailable`. `scope` limita às junções de alguns perfis ou de uma junção; sem ele, todas
+ * (a varredura do trabalhador).
+ */
+export async function expireStaleProfileMergeRuns(tx: Tx, now: Date, scope?: SQL) {
+  await tx
+    .update(runs)
+    .set({
+      state: 'expired',
+      reason: 'expired',
+      leaseUntil: null,
+      leaseToken: null,
+      updatedAt: now,
+      finishedAt: now,
+    })
+    .where(and(eq(runs.state, 'preview'), lte(runs.previewExpiresAt, now), scope))
+  await tx
+    .update(runs)
+    .set({
+      state: 'unavailable',
+      reason: 'peer_unavailable',
+      leaseUntil: null,
+      leaseToken: null,
+      updatedAt: now,
+      finishedAt: now,
+    })
+    .where(
+      and(
+        eq(runs.state, 'previewing'),
+        lte(runs.updatedAt, new Date(now.getTime() - PROFILE_MERGE_PREVIEWING_STALE_MS)),
+        scope,
+      ),
+    )
 }
 
 /** F: ativo, pronto, filho de família (nunca o provisório da escola), sem exclusão viva. */
@@ -131,6 +216,50 @@ function assertSameBirth(source: ProfileRow, target: ProfileRow) {
     throw new ProfileMergeBirthDateMismatchError()
 }
 
+/** Na coorte b, S e F são da mesma conta (e da mesma família, quando os dois têm família). */
+function sameAccount(source: ProfileRow, target: ProfileRow): boolean {
+  return (
+    source.accountUserId !== null &&
+    source.accountUserId === target.accountUserId &&
+    (source.familyId === null || target.familyId === null || source.familyId === target.familyId)
+  )
+}
+
+/**
+ * Quem junta o perfil assumido (coorte b) manda nele como dono: no perfil legado (sem custódia), a
+ * conta dona; no perfil da família, a guarda principal ativa. Organizar as atividades não basta: a
+ * junção arquiva S e leva o que é dele para F, o que pede o mesmo que arquivar o perfil.
+ */
+async function ownsSource(db: Reader, actorId: string, source: ProfileRow): Promise<boolean> {
+  if (source.custodyKind === null) return source.accountUserId === actorId
+  const [guardian] = await db
+    .select({ userId: profileGuardians.userId })
+    .from(profileGuardians)
+    .where(
+      and(
+        eq(profileGuardians.profileId, source.id),
+        eq(profileGuardians.userId, actorId),
+        eq(profileGuardians.role, 'principal'),
+        eq(profileGuardians.state, 'active'),
+      ),
+    )
+    .limit(1)
+  return Boolean(guardian)
+}
+
+const SOURCE_AUTHORITY_MESSAGE =
+  'Só o responsável principal pelo perfil que veio da escola pode juntar os dois perfis, e os dois precisam ser da mesma família.'
+
+async function assertSourceAuthority(
+  db: Reader,
+  actorId: string,
+  source: ProfileRow,
+  target: ProfileRow,
+) {
+  if (!sameAccount(source, target) || !(await ownsSource(db, actorId, source)))
+    throw new ProfileMergeNotAllowedError(SOURCE_AUTHORITY_MESSAGE)
+}
+
 /** F não pode já representar outro aluno na mesma escola. */
 async function assertTargetFreeInSchool(tx: Tx, learner: LearnerRow, targetId: string) {
   const [taken] = await tx
@@ -145,6 +274,16 @@ async function assertTargetFreeInSchool(tx: Tx, learner: LearnerRow, targetId: s
     )
     .limit(1)
   if (taken) throw new ProfileMergeNotAllowedError()
+}
+
+/** S já foi juntado (e a junção não foi desfeita): não junta de novo. */
+async function assertNotMerged(tx: Tx, sourceId: string) {
+  const [done] = await tx
+    .select({ id: runs.id })
+    .from(runs)
+    .where(and(eq(runs.sourceProfileId, sourceId), eq(runs.state, 'done')))
+    .limit(1)
+  if (done) throw new ProfileMergeNotAllowedError()
 }
 
 async function learnerOfProvisional(tx: Reader, sourceId: string): Promise<LearnerRow | null> {
@@ -205,8 +344,8 @@ async function institutionNameOf(
   return badge?.name ?? null
 }
 
-function stepsOf(row: Row): Record<string, StepRecord> {
-  return (row.steps ?? {}) as Record<string, StepRecord>
+function stepsOf(row: Pick<Row, 'steps'>): ProfileMergeSteps {
+  return (row.steps ?? {}) as ProfileMergeSteps
 }
 
 function previewsOf(row: Row): ProfileMergePeerPreview[] {
@@ -218,6 +357,16 @@ function choicesOf(row: Row): ProfileMergeChoices {
   return record?.choices ?? {}
 }
 
+/** O erro de índice único (23505), também embrulhado em `cause` pelo Drizzle. */
+function isUniqueViolation(error: unknown): boolean {
+  let current: unknown = error
+  for (let depth = 0; depth < 5 && typeof current === 'object' && current !== null; depth++) {
+    if ((current as { code?: unknown }).code === '23505') return true
+    current = (current as { cause?: unknown }).cause
+  }
+  return false
+}
+
 /** O passo seguinte: na aplicação, o primeiro não feito; na volta, o último feito. */
 export function nextProfileMergeStep(
   state: 'running' | 'reverting',
@@ -227,10 +376,25 @@ export function nextProfileMergeStep(
   return [...PROFILE_MERGE_STEPS].reverse().find((step) => steps[step]?.state === 'done') ?? null
 }
 
+type LinkBefore = {
+  learner?: {
+    profileId: string
+    linkMode: LearnerRow['linkMode']
+    linkedBy: string | null
+    linkedAt: string | null
+  }
+  badgeIds?: string[]
+  ticket?: { id: string } | null
+}
+
 /**
  * Lote M (Sistema Zero Escola): a junção do perfil da escola no da família, lado Auth. Começar
  * (coortes a e b pela página do filho; c pelo bilhete), guardar a prévia, o consentimento, o
  * propósito para os pares e os passos do próprio Auth (a cerca e o vínculo), com a volta.
+ *
+ * O trabalhador anda com um arrendamento (`leaseToken`): cada passo, o fim e a volta só gravam com
+ * o token e o estado de quem pegou a junção, e os passos do Auth gravam o passo na mesma transação
+ * da mudança (uma queda entre os dois não deixa passo feito sem registro).
  */
 export class DrizzleProfileMergeRepository {
   constructor(
@@ -242,7 +406,8 @@ export class DrizzleProfileMergeRepository {
 
   /**
    * As coortes a e b. `authorized` traz até quando vale a guarda de agora do adulto (2 s) sobre
-   * cada perfil que ele organiza; F sempre, S só na coorte b (S da coorte a não tem guarda).
+   * cada perfil que ele organiza; F sempre, S só na coorte b (S da coorte a não tem guarda). Na
+   * coorte b, S e F são da mesma conta e o adulto é o dono de S (conta dona ou guarda principal).
    */
   async startFromProfiles(
     actor: ProfileMergeActor,
@@ -252,6 +417,11 @@ export class DrizzleProfileMergeRepository {
   ): Promise<{ run: ProfileMergeView; created: boolean }> {
     return this.db.transaction(async (tx) => {
       await lockPair(tx, pair)
+      await expireStaleProfileMergeRuns(
+        tx,
+        this.clock(),
+        profileMergeRunsOf([pair.sourceProfileId, pair.targetProfileId]),
+      )
       const replay = await this.liveReplay(tx, actor, pair)
       if (replay) return { run: await this.viewOf(tx, replay), created: false }
       const source = await profileForUpdate(tx, pair.sourceProfileId)
@@ -260,8 +430,10 @@ export class DrizzleProfileMergeRepository {
       const learner = await learnerOfProvisional(tx, source.id)
       const origin = cohortOf(learner, source, target.id)
       if (!origin || !learner) throw new ProfileMergeNotAllowedError()
+      await assertNotMerged(tx, source.id)
       if (origin === 'taken_provisional') {
         if (!authorized.source) throw new ProfileMergeNotAllowedError()
+        await assertSourceAuthority(tx, actor.actorId, source, target)
         await assertTargetFreeInSchool(tx, learner, target.id)
       }
       assertSameBirth(source, target)
@@ -303,6 +475,11 @@ export class DrizzleProfileMergeRepository {
       if (!hint) throw new ProfileMergeNotAllowedError()
       const pair = { sourceProfileId: hint.profileId, targetProfileId: input.targetProfileId }
       await lockPair(tx, pair)
+      await expireStaleProfileMergeRuns(
+        tx,
+        this.clock(),
+        profileMergeRunsOf([pair.sourceProfileId, pair.targetProfileId]),
+      )
       const replay = await this.liveReplay(tx, actor, pair)
       if (replay) return { run: await this.viewOf(tx, replay), created: false }
       const ticket = await this.openTicket(tx, input.ticketId)
@@ -334,18 +511,18 @@ export class DrizzleProfileMergeRepository {
     })
   }
 
-  /** A junção viva do mesmo adulto e do mesmo par volta igual; qualquer outra viva é conflito. */
+  /**
+   * A junção viva do mesmo adulto e do mesmo par volta igual (ainda na prévia); qualquer outra que
+   * prenda um dos perfis (viva ou `failed`) é conflito.
+   */
   private async liveReplay(tx: Tx, actor: ProfileMergeActor, pair: ProfileMergePair) {
     const live = await tx
       .select()
       .from(runs)
       .where(
         and(
-          inArray(runs.state, LIVE),
-          or(
-            inArray(runs.sourceProfileId, [pair.sourceProfileId, pair.targetProfileId]),
-            inArray(runs.targetProfileId, [pair.sourceProfileId, pair.targetProfileId]),
-          ),
+          inArray(runs.state, HOLDING),
+          profileMergeRunsOf([pair.sourceProfileId, pair.targetProfileId]),
         ),
       )
       .for('update')
@@ -448,9 +625,11 @@ export class DrizzleProfileMergeRepository {
 
   // ── Ler ────────────────────────────────────────────────────────────────────────────────────
 
-  /** A junção, só para quem começou. A prévia vencida aparece como vencida. */
+  /** A junção, só para quem começou. A prévia vencida (ou parada) aparece como terminou. */
   async read(actor: ProfileMergeActor, runId: string): Promise<ProfileMergeView> {
-    await this.expireStale(runId)
+    await this.db.transaction((tx) =>
+      expireStaleProfileMergeRuns(tx, this.clock(), eq(runs.id, runId)),
+    )
     const [row] = await this.db
       .select()
       .from(runs)
@@ -465,14 +644,6 @@ export class DrizzleProfileMergeRepository {
     const [row] = await this.db.select().from(runs).where(eq(runs.id, runId)).limit(1)
     if (!row) throw new ProfileMergeNotFoundError()
     return this.viewOf(this.db, row)
-  }
-
-  private async expireStale(runId: string) {
-    const now = this.clock()
-    await this.db
-      .update(runs)
-      .set({ state: 'expired', reason: 'expired', updatedAt: now, finishedAt: now })
-      .where(and(eq(runs.id, runId), eq(runs.state, 'preview'), lte(runs.previewExpiresAt, now)))
   }
 
   private async viewOf(db: Reader, row: Row): Promise<ProfileMergeView> {
@@ -520,10 +691,12 @@ export class DrizzleProfileMergeRepository {
   /**
    * Os pares que o adulto pode juntar a partir de um perfil (a página do filho): o provisório
    * arquivado ligado a este perfil (coorte a) e o perfil assumido da escola com outro perfil da
-   * conta (coorte b). `organizes` diz quais perfis o adulto organiza agora (a guarda de agora). A
-   * coorte a só aparece quando S tem trabalho (`hasWork`, a leitura do Members).
+   * conta (coorte b, só para o dono de S). `organizes` diz quais perfis o adulto organiza agora (a
+   * guarda de agora). A coorte a só aparece quando S tem trabalho (`hasWork`, a leitura do
+   * Members). A junção de outro adulto aparece com o estado e sem o id (só quem começou a lê).
    */
   async candidates(
+    actor: Pick<ProfileMergeActor, 'actorId'>,
     profileId: string,
     deps: {
       organizes: (profileIds: string[]) => Promise<Set<string>>
@@ -577,7 +750,7 @@ export class DrizzleProfileMergeRepository {
         !a.birthDate || !b.birthDate || a.birthDate === b.birthDate
       for (const entry of taken) {
         if (entry.source.id !== profileId) {
-          if (sameChild(entry.source, self))
+          if (sameChild(entry.source, self) && sameAccount(entry.source, self))
             pairs.push({
               origin: 'taken_provisional',
               source: entry.source,
@@ -601,7 +774,7 @@ export class DrizzleProfileMergeRepository {
           .orderBy(asc(profiles.sortOrder))
           .limit(10)
         for (const other of others)
-          if (sameChild(self, other))
+          if (sameChild(self, other) && sameAccount(self, other))
             pairs.push({
               origin: 'taken_provisional',
               source: self,
@@ -617,9 +790,13 @@ export class DrizzleProfileMergeRepository {
     const out: ProfileMergeCandidate[] = []
     for (const pair of pairs) {
       if (!organized.has(pair.target.id)) continue
-      if (pair.origin === 'taken_provisional' && !organized.has(pair.source.id)) continue
+      if (
+        pair.origin === 'taken_provisional' &&
+        (!organized.has(pair.source.id) || !(await ownsSource(this.db, actor.actorId, pair.source)))
+      )
+        continue
       const [last] = await this.db
-        .select({ id: runs.id, state: runs.state })
+        .select({ id: runs.id, state: runs.state, startedBy: runs.startedBy })
         .from(runs)
         .where(
           and(eq(runs.sourceProfileId, pair.source.id), eq(runs.targetProfileId, pair.target.id)),
@@ -637,7 +814,7 @@ export class DrizzleProfileMergeRepository {
           pair.learner.institutionId,
           pair.learner.registrationId,
         ),
-        runId: last?.id ?? null,
+        runId: last && last.startedBy === actor.actorId ? last.id : null,
         state: last?.state ?? null,
       })
     }
@@ -648,16 +825,15 @@ export class DrizzleProfileMergeRepository {
 
   /**
    * O consentimento do responsável que começou, com login recente: o hash da prévia que ele viu e
-   * a escolha de cada item. Confere de novo o par sob as travas. A junção fica `consented` e o
-   * trabalhador a leva adiante.
+   * a escolha de cada item. Confere de novo o par sob as travas (na coorte b, também a conta e o
+   * dono de S). A junção fica `consented` e o trabalhador a leva adiante.
    */
   async consent(
     actor: ProfileMergeActor,
     runId: string,
     command: ProfileMergeConsentCommand,
-    authorizedTarget: Date,
+    authorized: { target: Date; source: Date | null },
   ): Promise<ProfileMergeView> {
-    await this.expireStale(runId)
     return this.db.transaction(async (tx) => {
       const [hint] = await tx
         .select({ source: runs.sourceProfileId, target: runs.targetProfileId })
@@ -667,6 +843,7 @@ export class DrizzleProfileMergeRepository {
       if (!hint) throw new ProfileMergeNotFoundError()
       const pair = { sourceProfileId: hint.source, targetProfileId: hint.target }
       await lockPair(tx, pair)
+      await expireStaleProfileMergeRuns(tx, this.clock(), eq(runs.id, runId))
       return withCurrentParentCommand(
         tx,
         actor.actorId,
@@ -694,8 +871,12 @@ export class DrizzleProfileMergeRepository {
             throw new ProfileMergeConsentMismatchError(
               'Escolha o que fica para cada item antes de confirmar.',
             )
-          await this.recheckPair(tx, row)
-          if (authorizedTarget.getTime() <= this.clock().getTime())
+          await this.recheckPair(tx, row, actor.actorId)
+          const at = this.clock().getTime()
+          if (
+            authorized.target.getTime() <= at ||
+            (row.origin === 'taken_provisional' && (authorized.source?.getTime() ?? 0) <= at)
+          )
             throw new SchoolAccessUnavailableError()
           const record = ProfileMergeConsentRecordSchema.parse({
             runId: row.id,
@@ -726,8 +907,8 @@ export class DrizzleProfileMergeRepository {
     })
   }
 
-  /** O par segue juntável como na prévia (o vínculo, os perfis, o bilhete). */
-  private async recheckPair(tx: Tx, row: Row) {
+  /** O par segue juntável como na prévia (o vínculo, os perfis, o bilhete e, na coorte b, o dono). */
+  private async recheckPair(tx: Tx, row: Row, actorId: string) {
     const source = await profileForUpdate(tx, row.sourceProfileId)
     const target = await assertTarget(tx, await profileForUpdate(tx, row.targetProfileId))
     const learner = await learnerOfProvisional(tx, row.sourceProfileId)
@@ -748,6 +929,7 @@ export class DrizzleProfileMergeRepository {
     } else if (cohortOf(learner, source, target.id) !== row.origin) {
       throw new ProfileMergeConsentMismatchError()
     }
+    if (row.origin === 'taken_provisional') await assertSourceAuthority(tx, actorId, source, target)
     assertSameBirth(source, target)
   }
 
@@ -814,7 +996,15 @@ export class DrizzleProfileMergeRepository {
 
   // ── O trabalhador ─────────────────────────────────────────────────────────────────────────
 
-  /** Pega até `limit` junções que andam (`consented`, `running`, `reverting`), com arrendamento. */
+  /** A varredura do trabalhador: as prévias abandonadas soltam o par (vencidas ou paradas). */
+  async sweep(): Promise<void> {
+    await this.db.transaction((tx) => expireStaleProfileMergeRuns(tx, this.clock()))
+  }
+
+  /**
+   * Pega até `limit` junções que andam (`consented`, `running`, `reverting`) livres e vencidas, com
+   * um arrendamento novo (token sorteado a cada pegada).
+   */
   async claim(limit: number, onlyRunId?: string): Promise<ProfileMergeWork[]> {
     const now = this.clock()
     return this.db.transaction(async (tx) => {
@@ -835,15 +1025,28 @@ export class DrizzleProfileMergeRepository {
       const work: ProfileMergeWork[] = []
       for (const row of rows) {
         const state = row.state === 'reverting' ? 'reverting' : 'running'
+        const leaseToken = randomUUID()
         await tx
           .update(runs)
-          .set({ state, leaseUntil: new Date(now.getTime() + LEASE_MS), updatedAt: now })
+          .set({
+            state,
+            leaseToken,
+            leaseUntil: new Date(now.getTime() + LEASE_MS),
+            updatedAt: now,
+          })
           .where(eq(runs.id, row.id))
+        const [source] = await tx
+          .select({ accountUserId: profiles.accountUserId })
+          .from(profiles)
+          .where(eq(profiles.id, row.sourceProfileId))
+          .limit(1)
         work.push({
           runId: row.id,
+          leaseToken,
           origin: row.origin,
           state,
           pair: { sourceProfileId: row.sourceProfileId, targetProfileId: row.targetProfileId },
+          sourceAccountUserId: source?.accountUserId ?? null,
           consentHash: row.consentHash ?? '',
           choices: choicesOf(row),
           peers: previewsOf(row),
@@ -855,114 +1058,254 @@ export class DrizzleProfileMergeRepository {
     })
   }
 
-  /** Guarda o passo feito (ou desfeito) com o recibo. */
-  async recordStep(runId: string, step: ProfileMergeStep, record: Omit<StepRecord, 'at'>) {
+  /** A junção travada só se o arrendamento ainda é de quem pergunta e o estado é o esperado. */
+  private async leased(
+    tx: Tx,
+    lease: ProfileMergeLease,
+    state: 'running' | 'reverting',
+  ): Promise<Row | null> {
+    const [row] = await tx
+      .select()
+      .from(runs)
+      .where(eq(runs.id, lease.runId))
+      .for('update')
+      .limit(1)
+    return row && row.leaseToken === lease.token && row.state === state ? row : null
+  }
+
+  /** Grava o passo na junção travada e renova o arrendamento. Devolve os passos gravados. */
+  private async writeStep(
+    tx: Tx,
+    row: Row,
+    step: ProfileMergeStep,
+    record: Omit<StepRecord, 'at'>,
+  ): Promise<ProfileMergeSteps> {
     const now = this.clock()
-    await this.db.transaction(async (tx) => {
-      const [row] = await tx.select().from(runs).where(eq(runs.id, runId)).for('update').limit(1)
-      if (!row) throw new ProfileMergeNotFoundError()
-      const steps = {
-        ...stepsOf(row),
-        [step]: { ...stepsOf(row)[step], ...record, at: now.toISOString() },
-      }
-      await tx
-        .update(runs)
-        .set({
-          steps: steps as Record<string, Record<string, unknown>>,
-          attempts: 0,
-          lastError: null,
-          updatedAt: now,
-        })
-        .where(eq(runs.id, runId))
+    const current = stepsOf(row)
+    const steps: ProfileMergeSteps = {
+      ...current,
+      [step]: { ...current[step], ...record, at: now.toISOString() },
+    }
+    await tx
+      .update(runs)
+      .set({
+        steps: steps as Record<string, Record<string, unknown>>,
+        attempts: 0,
+        lastError: null,
+        leaseUntil: new Date(now.getTime() + LEASE_MS),
+        updatedAt: now,
+      })
+      .where(eq(runs.id, row.id))
+    return steps
+  }
+
+  /** Renova o arrendamento antes de cada passo; `false` = outro trabalhador pegou a junção. */
+  async renewLease(lease: ProfileMergeLease, state: 'running' | 'reverting'): Promise<boolean> {
+    const now = this.clock()
+    const [row] = await this.db
+      .update(runs)
+      .set({ leaseUntil: new Date(now.getTime() + LEASE_MS), updatedAt: now })
+      .where(and(eq(runs.id, lease.runId), eq(runs.leaseToken, lease.token), eq(runs.state, state)))
+      .returning({ id: runs.id })
+    return Boolean(row)
+  }
+
+  /**
+   * Guarda o passo de um par feito (ou desfeito) com o recibo, só com o arrendamento e o estado.
+   * Devolve os passos gravados, ou `null` quando o arrendamento já não é de quem pergunta.
+   */
+  async recordStep(
+    lease: ProfileMergeLease,
+    state: 'running' | 'reverting',
+    step: ProfileMergeStep,
+    record: Omit<StepRecord, 'at'>,
+  ): Promise<ProfileMergeSteps | null> {
+    return this.db.transaction(async (tx) => {
+      const row = await this.leased(tx, lease, state)
+      return row ? this.writeStep(tx, row, step, record) : null
     })
   }
 
   /** O fim: `done` (aplicada) ou `reverted` (voltou), soltando o arrendamento. */
   async finish(
-    runId: string,
-    state: 'done' | 'reverted' | 'failed',
-    reason?: ProfileMergeReason | null,
-  ) {
+    lease: ProfileMergeLease,
+    from: 'running' | 'reverting',
+    state: 'done' | 'reverted',
+  ): Promise<boolean> {
     const now = this.clock()
-    await this.db
+    const [row] = await this.db
       .update(runs)
       .set({
         state,
-        ...(reason !== undefined ? { reason } : {}),
         leaseUntil: null,
+        leaseToken: null,
         nextAttemptAt: null,
         updatedAt: now,
         finishedAt: now,
       })
-      .where(and(eq(runs.id, runId), inArray(runs.state, ['running', 'reverting'])))
+      .where(and(eq(runs.id, lease.runId), eq(runs.leaseToken, lease.token), eq(runs.state, from)))
+      .returning({ id: runs.id })
+    return Boolean(row)
   }
 
-  /** Começa a volta (uma recusa definitiva, tentativas demais ou o pedido da equipe). */
-  async startReverting(runId: string, reason: ProfileMergeReason) {
+  /**
+   * Começa a volta (uma recusa definitiva de um passo): o arrendamento continua com quem pegou, e
+   * os passos voltam relidos do banco. `null` = o arrendamento ou o estado já não conferem.
+   */
+  async startReverting(
+    lease: ProfileMergeLease,
+    reason: ProfileMergeReason,
+  ): Promise<ProfileMergeSteps | null> {
     const now = this.clock()
-    await this.db
+    const [row] = await this.db
       .update(runs)
       .set({
         state: 'reverting',
         reason,
         attempts: 0,
-        leaseUntil: null,
+        lastError: null,
         nextAttemptAt: now,
+        leaseUntil: new Date(now.getTime() + LEASE_MS),
         updatedAt: now,
       })
-      .where(and(eq(runs.id, runId), eq(runs.state, 'running')))
+      .where(
+        and(eq(runs.id, lease.runId), eq(runs.leaseToken, lease.token), eq(runs.state, 'running')),
+      )
+      .returning({ steps: runs.steps })
+    return row ? stepsOf(row) : null
   }
 
-  /** A equipe desfaz uma junção pronta (superadmin). */
-  async requestRevert(runId: string, staffId: string): Promise<void> {
-    const now = this.clock()
-    const [row] = await this.db
-      .update(runs)
-      .set({
-        state: 'reverting',
-        reason: 'reverted_by_staff',
-        revertRequestedBy: staffId,
-        attempts: 0,
-        nextAttemptAt: now,
+  /**
+   * Uma falha do passo, numa transação só e com o arrendamento: espera crescente (1 minuto,
+   * dobrando, até 1 hora) e solta o arrendamento. Na quinta seguida: na aplicação, o passo incerto
+   * de um par entra no registro (a resposta pode ter se perdido depois de ele aplicar) e a junção
+   * começa a volta; na volta, a junção fica `failed` para a equipe.
+   */
+  async failStep(
+    lease: ProfileMergeLease,
+    state: 'running' | 'reverting',
+    step: ProfileMergeStep,
+    error: string,
+  ): Promise<'retry' | 'reverting' | 'failed' | 'lost'> {
+    return this.db.transaction(async (tx) => {
+      const row = await this.leased(tx, lease, state)
+      if (!row) return 'lost'
+      const now = this.clock()
+      const attempts = row.attempts + 1
+      const release = {
         leaseUntil: null,
-        finishedAt: null,
-        updatedAt: now,
-      })
-      .where(and(eq(runs.id, runId), eq(runs.state, 'done')))
-      .returning({ id: runs.id })
-    if (!row) throw new ProfileMergeConflictError()
-  }
-
-  /** Uma falha passageira: espera crescente (1 minuto, dobrando, até 1 hora). */
-  async fail(runId: string, error: string): Promise<number> {
-    const now = this.clock()
-    const [row] = await this.db
-      .update(runs)
-      .set({
-        attempts: sql`${runs.attempts} + 1`,
+        leaseToken: null,
         lastError: error.slice(0, 200),
-        leaseUntil: null,
-        nextAttemptAt: sql`${now}::timestamptz + least(interval '1 hour', interval '1 minute' * power(2, ${runs.attempts}))`,
         updatedAt: now,
-      })
-      .where(eq(runs.id, runId))
-      .returning({ attempts: runs.attempts })
-    return row?.attempts ?? 0
+      }
+      if (attempts < PROFILE_MERGE_MAX_ATTEMPTS) {
+        await tx
+          .update(runs)
+          .set({
+            ...release,
+            attempts,
+            nextAttemptAt: new Date(
+              now.getTime() + Math.min(3_600_000, 60_000 * 2 ** (attempts - 1)),
+            ),
+          })
+          .where(eq(runs.id, row.id))
+        return 'retry'
+      }
+      if (state === 'reverting') {
+        await tx
+          .update(runs)
+          .set({ ...release, attempts, state: 'failed', nextAttemptAt: null, finishedAt: now })
+          .where(eq(runs.id, row.id))
+        return 'failed'
+      }
+      const current = stepsOf(row)
+      const steps: ProfileMergeSteps =
+        step === 'members' || step === 'hub' || step === 'institutions'
+          ? {
+              ...current,
+              [step]: { state: 'done', receipt: { uncertain: true }, at: now.toISOString() },
+            }
+          : current
+      await tx
+        .update(runs)
+        .set({
+          ...release,
+          attempts: 0,
+          state: 'reverting',
+          reason: 'step_failed',
+          steps: steps as Record<string, Record<string, unknown>>,
+          nextAttemptAt: now,
+        })
+        .where(eq(runs.id, row.id))
+      return 'reverting'
+    })
   }
 
-  // ── Os passos do Auth ─────────────────────────────────────────────────────────────────────
+  /**
+   * A equipe desfaz uma junção pronta, ou retoma a volta de uma `failed` (superadmin). As travas
+   * do par vêm antes da linha (a mesma ordem do começo e do gatilho de uma junção viva por perfil).
+   */
+  async requestRevert(runId: string, staffId: string): Promise<void> {
+    try {
+      await this.db.transaction(async (tx) => {
+        const [hint] = await tx
+          .select({ source: runs.sourceProfileId, target: runs.targetProfileId })
+          .from(runs)
+          .where(eq(runs.id, runId))
+          .limit(1)
+        if (!hint) throw new ProfileMergeConflictError()
+        await lockPair(tx, { sourceProfileId: hint.source, targetProfileId: hint.target })
+        const [row] = await tx.select().from(runs).where(eq(runs.id, runId)).for('update').limit(1)
+        if (row?.state !== 'done' && row?.state !== 'failed') throw new ProfileMergeConflictError()
+        const now = this.clock()
+        await tx
+          .update(runs)
+          .set({
+            state: 'reverting',
+            reason: row.state === 'done' ? 'reverted_by_staff' : row.reason,
+            revertRequestedBy: staffId,
+            attempts: 0,
+            lastError: null,
+            nextAttemptAt: now,
+            leaseUntil: null,
+            leaseToken: null,
+            finishedAt: null,
+            updatedAt: now,
+          })
+          .where(eq(runs.id, runId))
+      })
+    } catch (error) {
+      // Outra junção viva já prende S ou F (o índice único ou o gatilho): a equipe resolve antes.
+      if (isUniqueViolation(error)) throw new ProfileMergeConflictError()
+      throw error
+    }
+  }
+
+  // ── Os passos do Auth (cada um grava o passo na mesma transação da mudança) ─────────────────
+
+  private async pairOf(tx: Tx, runId: string): Promise<ProfileMergePair | null> {
+    const [hint] = await tx
+      .select({ source: runs.sourceProfileId, target: runs.targetProfileId })
+      .from(runs)
+      .where(eq(runs.id, runId))
+      .limit(1)
+    return hint ? { sourceProfileId: hint.source, targetProfileId: hint.target } : null
+  }
 
   /**
    * `auth_fence`: S arquivado (a cerca: o crachá e a sessão de perfil em casa só valem com o
-   * perfil ativo) e as sessões abertas do crachá dele encerradas. Guarda o estado de antes.
+   * perfil ativo) e as sessões abertas do crachá dele encerradas. Guarda o estado de antes, no
+   * mesmo commit do passo. As travas do par antes da linha da junção (a ordem do começo).
+   * `null` = o arrendamento já não é de quem pergunta.
    */
-  async applyFence(runId: string): Promise<StepRecord['before']> {
+  async applyFence(lease: ProfileMergeLease): Promise<ProfileMergeSteps | null> {
     return this.db.transaction(async (tx) => {
-      const row = await this.runFor(tx, runId, 'running')
-      await lockPair(tx, {
-        sourceProfileId: row.sourceProfileId,
-        targetProfileId: row.targetProfileId,
-      })
+      const pair = await this.pairOf(tx, lease.runId)
+      if (!pair) return null
+      await lockPair(tx, pair)
+      const row = await this.leased(tx, lease, 'running')
+      if (!row) return null
+      if (stepsOf(row).auth_fence) return stepsOf(row)
       const source = await profileForUpdate(tx, row.sourceProfileId)
       if (!source) throw new ProfileMergeNotFoundError()
       const now = this.clock()
@@ -992,31 +1335,73 @@ export class DrizzleProfileMergeRepository {
         .update(sessions)
         .set({ endedAt: now, endReason: 'perfil_ligado' })
         .where(and(eq(sessions.profileId, source.id), isNull(sessions.endedAt)))
-      return before
+      return this.writeStep(tx, row, 'auth_fence', { state: 'done', before })
     })
   }
 
-  /** A volta da cerca: S volta ao estado de antes se ainda está como a junção deixou. */
-  async revertFence(runId: string, before: { status?: string } | undefined): Promise<void> {
-    await this.db.transaction(async (tx) => {
-      const row = await this.runFor(tx, runId, 'reverting')
+  /**
+   * A volta da cerca: S volta ao estado de antes se ainda está como a junção deixou, e só se a
+   * conta dona de S tem lugar no teto de perfis (`maxProfiles`, lido pelo serviço; o arquivado não
+   * conta, e a família pode ter usado a vaga). Sem lugar, S fica arquivado com o que voltou para ele
+   * (o recibo conta `preserved`, motivo `profile_limit`).
+   */
+  async revertFence(
+    lease: ProfileMergeLease,
+    maxProfiles: number | null,
+  ): Promise<ProfileMergeSteps | null> {
+    return this.db.transaction(async (tx) => {
+      const row = await this.leased(tx, lease, 'reverting')
+      if (!row) return null
+      const record = stepsOf(row).auth_fence
+      if (record?.state !== 'done') return stepsOf(row)
+      const before = record.before as { status?: string } | undefined
       const source = await profileForUpdate(tx, row.sourceProfileId)
-      if (!source) return
-      if (before?.status === 'active' && source.status === 'archived')
-        await tx
-          .update(profiles)
-          .set({ status: 'active', updatedAt: this.clock() })
-          .where(eq(profiles.id, source.id))
+      let preserved = 0
+      if (source && before?.status === 'active' && source.status === 'archived') {
+        if (source.accountUserId) {
+          // A mesma trava do criar perfil (`createWithinLimit`): a contagem e a volta juntas.
+          await tx.execute(
+            sql`select pg_advisory_xact_lock(hashtextextended(${`profile:${source.accountUserId}`}, 0))`,
+          )
+          if (maxProfiles === null) throw new Error('profile merge: teto de perfis desconhecido')
+          const [agg] = await tx
+            .select({ count: sql<number>`count(*)::int` })
+            .from(profiles)
+            .where(
+              and(eq(profiles.accountUserId, source.accountUserId), eq(profiles.status, 'active')),
+            )
+          if ((agg?.count ?? 0) >= maxProfiles) preserved = 1
+        }
+        if (!preserved)
+          await tx
+            .update(profiles)
+            .set({ status: 'active', updatedAt: this.clock() })
+            .where(eq(profiles.id, source.id))
+      }
+      return this.writeStep(tx, row, 'auth_fence', {
+        state: 'reverted',
+        receipt: preserved ? { preserved, reason: 'profile_limit' } : { preserved },
+      })
     })
   }
 
   /**
    * `auth_link`: o vínculo da matrícula vai para F em `link_existing`, o crachá em uso vai junto e,
-   * na coorte c, o bilhete é resgatado. Confere que o vínculo ainda é o da prévia.
+   * na coorte c, o bilhete é resgatado. Confere que o vínculo ainda é o da prévia. As travas na
+   * ordem do resgate do bilhete (a do aluno, o bilhete, o vínculo).
    */
-  async applyLink(runId: string): Promise<StepRecord['before']> {
+  async applyLink(lease: ProfileMergeLease): Promise<ProfileMergeSteps | null> {
     return this.db.transaction(async (tx) => {
-      const row = await this.runFor(tx, runId, 'running')
+      const row = await this.leased(tx, lease, 'running')
+      if (!row) return null
+      if (stepsOf(row).auth_link) return stepsOf(row)
+      await lockLearner(tx, row.institutionId, row.registrationId)
+      const ticket =
+        row.origin === 'school_ticket' && row.ticketId
+          ? await this.openTicket(tx, row.ticketId).catch(() => {
+              throw new ProfileMergeConsentMismatchError()
+            })
+          : null
       const [learner] = await tx
         .select()
         .from(learners)
@@ -1079,10 +1464,7 @@ export class DrizzleProfileMergeRepository {
         )
         .returning({ id: badges.id })
       before.badgeIds = moved.map((badge) => badge.id)
-      if (row.origin === 'school_ticket' && row.ticketId) {
-        const ticket = await this.openTicket(tx, row.ticketId).catch(() => {
-          throw new ProfileMergeConsentMismatchError()
-        })
+      if (ticket) {
         await tx
           .update(tickets)
           .set({
@@ -1095,29 +1477,28 @@ export class DrizzleProfileMergeRepository {
           .where(eq(tickets.id, ticket.id))
         before.ticket = { id: ticket.id }
       }
-      return before
+      return this.writeStep(tx, row, 'auth_link', { state: 'done', before })
     })
   }
 
-  /** A volta do vínculo: só o que ainda está como a junção deixou. */
-  async revertLink(
-    runId: string,
-    before:
-      | {
-          learner?: {
-            profileId: string
-            linkMode: LearnerRow['linkMode']
-            linkedBy: string | null
-            linkedAt: string | null
-          }
-          badgeIds?: string[]
-          ticket?: { id: string } | null
-        }
-      | undefined,
-  ): Promise<{ preserved: number }> {
+  /** A volta do vínculo: só o que ainda está como a junção deixou, com o passo no mesmo commit. */
+  async revertLink(lease: ProfileMergeLease): Promise<ProfileMergeSteps | null> {
     return this.db.transaction(async (tx) => {
-      const row = await this.runFor(tx, runId, 'reverting')
+      const row = await this.leased(tx, lease, 'reverting')
+      if (!row) return null
+      const record = stepsOf(row).auth_link
+      if (record?.state !== 'done') return stepsOf(row)
+      const before = record.before as LinkBefore | undefined
+      await lockLearner(tx, row.institutionId, row.registrationId)
       let preserved = 0
+      const [ticket] = before?.ticket
+        ? await tx
+            .select({ id: tickets.id })
+            .from(tickets)
+            .where(eq(tickets.id, before.ticket.id))
+            .for('update')
+            .limit(1)
+        : []
       const [learner] = await tx
         .select()
         .from(learners)
@@ -1155,7 +1536,7 @@ export class DrizzleProfileMergeRepository {
           .where(
             and(inArray(badges.id, before.badgeIds), eq(badges.profileId, row.targetProfileId)),
           )
-      if (before?.ticket) {
+      if (ticket) {
         const [other] = await tx
           .select({ id: tickets.id })
           .from(tickets)
@@ -1179,30 +1560,21 @@ export class DrizzleProfileMergeRepository {
               redemptionMode: null,
             })
             .where(
-              and(
-                eq(tickets.id, before.ticket.id),
-                eq(tickets.redeemedProfileId, row.targetProfileId),
-              ),
+              and(eq(tickets.id, ticket.id), eq(tickets.redeemedProfileId, row.targetProfileId)),
             )
       }
-      return { preserved }
+      return this.writeStep(tx, row, 'auth_link', { state: 'reverted', receipt: { preserved } })
     })
   }
 
-  private async runFor(tx: Tx, runId: string, state: 'running' | 'reverting'): Promise<Row> {
-    const [row] = await tx.select().from(runs).where(eq(runs.id, runId)).for('update').limit(1)
-    if (!row || row.state !== state) throw new ProfileMergeNotFoundError()
-    return row
-  }
-
-  /** A junção viva do perfil provisório do bilhete (o resgate não anda enquanto ela existe). */
+  /** A junção que prende o perfil provisório do bilhete (o resgate não anda enquanto ela existe). */
   async liveForSource(
     sourceProfileId: string,
   ): Promise<{ runId: string; startedBy: string } | null> {
     const [row] = await this.db
       .select({ id: runs.id, startedBy: runs.startedBy })
       .from(runs)
-      .where(and(eq(runs.sourceProfileId, sourceProfileId), inArray(runs.state, LIVE)))
+      .where(and(eq(runs.sourceProfileId, sourceProfileId), inArray(runs.state, HOLDING)))
       .limit(1)
     return row ? { runId: row.id, startedBy: row.startedBy } : null
   }

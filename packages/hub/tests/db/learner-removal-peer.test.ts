@@ -24,6 +24,7 @@ import {
   channels,
   comments,
   learnerAttachmentCleanups,
+  profileMergeReceipts,
   reactions,
   reports,
   spaces,
@@ -214,7 +215,7 @@ describe.skipIf(!databaseUrl)('par Hub da exclusão da criança (PostgreSQL)', (
       s = await seed(profileId),
       input = command(profileId, guardian)
     const receipt = await peer(guardian).purge(input)
-    expect(receipt.policy).toBe('hub-learner-v1')
+    expect(receipt.policy).toBe('hub-learner-v2')
     expect(receipt.retained).toEqual({})
     expect(receipt.held).toEqual({ reports: 1 })
     expect(receipt.queued).toEqual({ attachment_prefix: 1, other_attachments: 1 })
@@ -273,6 +274,40 @@ describe.skipIf(!databaseUrl)('par Hub da exclusão da criança (PostgreSQL)', (
     expect(await queue.fail(job)).toBe(true)
     expect(await queue.complete(job)).toBe(true)
     expect(await queue.complete(job)).toBe(false)
+  })
+
+  test('o livro da junção do perfil da escola (lote M) sai junto, como S ou como F', async () => {
+    const profileId = randomUUID(),
+      guardian = randomUUID(),
+      other = randomUUID(),
+      asTarget = randomUUID(),
+      asSource = randomUUID(),
+      unrelated = randomUUID()
+    await seed(profileId)
+    const row = (runId: string, source: string, targetId: string) => ({
+      runId,
+      sourceProfileId: source,
+      targetProfileId: targetId,
+      state: 'reverted' as const,
+      consentHash: 'c'.repeat(64),
+      rows: [{ table: 'threads', original: { author_id: source } }],
+      revertedAt: new Date(at - 1000),
+    })
+    await connection.db
+      .insert(profileMergeReceipts)
+      .values([
+        row(asTarget, other, profileId),
+        row(asSource, profileId, other),
+        row(unrelated, other, randomUUID()),
+      ])
+    const receipt = await peer(guardian).purge(command(profileId, guardian))
+    expect(receipt.policy).toBe('hub-learner-v2')
+    expect(receipt.deleted.profile_merge_receipts).toBe(2)
+    const left = await connection.db
+      .select({ runId: profileMergeReceipts.runId })
+      .from(profileMergeReceipts)
+      .where(inArray(profileMergeReceipts.runId, [asTarget, asSource, unrelated]))
+    expect(left).toEqual([{ runId: unrelated }])
   })
 
   test('perfil-padrão com o UUID de quem pediu: o conteúdo sem vínculo fica para a equipe', async () => {

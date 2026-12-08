@@ -20,6 +20,7 @@ CREATE TABLE "auth"."profile_merge_runs" (
 	"attempts" integer DEFAULT 0 NOT NULL,
 	"next_attempt_at" timestamp with time zone,
 	"lease_until" timestamp with time zone,
+	"lease_token" uuid,
 	"last_error" text,
 	"revert_requested_by" uuid,
 	"created_at" timestamp with time zone NOT NULL,
@@ -36,7 +37,7 @@ CREATE TABLE "auth"."profile_merge_runs" (
 ALTER TABLE "auth"."profile_merge_runs" ADD CONSTRAINT "profile_merge_runs_source_profile_id_profiles_id_fk" FOREIGN KEY ("source_profile_id") REFERENCES "auth"."profiles"("id") ON DELETE restrict ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "auth"."profile_merge_runs" ADD CONSTRAINT "profile_merge_runs_target_profile_id_profiles_id_fk" FOREIGN KEY ("target_profile_id") REFERENCES "auth"."profiles"("id") ON DELETE restrict ON UPDATE no action;--> statement-breakpoint
 ALTER TABLE "auth"."profile_merge_runs" ADD CONSTRAINT "profile_merge_runs_ticket_id_institution_access_tickets_id_fk" FOREIGN KEY ("ticket_id") REFERENCES "auth"."institution_access_tickets"("id") ON DELETE restrict ON UPDATE no action;--> statement-breakpoint
-CREATE UNIQUE INDEX "profile_merge_runs_source_live_uq" ON "auth"."profile_merge_runs" USING btree ("source_profile_id") WHERE "auth"."profile_merge_runs"."state" in ('previewing','preview','consented','running','reverting');--> statement-breakpoint
-CREATE UNIQUE INDEX "profile_merge_runs_target_live_uq" ON "auth"."profile_merge_runs" USING btree ("target_profile_id") WHERE "auth"."profile_merge_runs"."state" in ('previewing','preview','consented','running','reverting');--> statement-breakpoint
-CREATE INDEX "profile_merge_runs_due_idx" ON "auth"."profile_merge_runs" USING btree ("next_attempt_at","id") WHERE "auth"."profile_merge_runs"."state" in ('running','reverting');--> statement-breakpoint
+CREATE UNIQUE INDEX "profile_merge_runs_source_live_uq" ON "auth"."profile_merge_runs" USING btree ("source_profile_id") WHERE "auth"."profile_merge_runs"."state" in ('previewing','preview','consented','running','reverting','failed');--> statement-breakpoint
+CREATE UNIQUE INDEX "profile_merge_runs_target_live_uq" ON "auth"."profile_merge_runs" USING btree ("target_profile_id") WHERE "auth"."profile_merge_runs"."state" in ('previewing','preview','consented','running','reverting','failed');--> statement-breakpoint
+CREATE INDEX "profile_merge_runs_due_idx" ON "auth"."profile_merge_runs" USING btree ("next_attempt_at","id") WHERE "auth"."profile_merge_runs"."state" in ('consented','running','reverting');--> statement-breakpoint
 CREATE INDEX "profile_merge_runs_learner_idx" ON "auth"."profile_merge_runs" USING btree ("institution_id","registration_id");
