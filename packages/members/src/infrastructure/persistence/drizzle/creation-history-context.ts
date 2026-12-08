@@ -102,6 +102,16 @@ export async function withCreationHistoryAuthority<T>(
             { ...current, beforeSql },
             new Date(current.assertCurrent()),
           )
+          // Os gatilhos adiados dos recibos (0233) rodam no COMMIT, e o Postgres desliga o
+          // statement_timeout antes do trabalho do COMMIT (finish_xact_command). Sem isto, um
+          // COMMIT que começa dentro da janela podia esperar uma trava, terminar depois do prazo e
+          // devolver sucesso, sem nenhuma conferência depois dele (o null do teste
+          // creation-source-cut.test.ts:451). Os gatilhos adiados rodam aqui, num comando com o que
+          // sobra da janela, e a janela é conferida depois deles; o COMMIT fica sem trabalho.
+          if (write) {
+            await beforeSql(tx)
+            await tx.execute(sql`set constraints all immediate`)
+          }
           current.assertCurrent()
           return result
         },

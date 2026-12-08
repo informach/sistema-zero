@@ -19,11 +19,13 @@ import type {
 } from '../../src/application/learning/learning-execution-request'
 import { SchoolLessonAuthorization } from '../../src/application/school-access/school-lesson-authorization'
 import { SchoolOriginLessonCreationsService } from '../../src/application/school-access/school-origin-lesson-creations.service'
+import { createCanonicalLessonCreations } from '../../src/canonical-lesson-creations.composition'
 import { CourseNotFoundError, LessonNotFoundError } from '../../src/domain/course/course.errors'
 import {
   SchoolOriginCreationSourceRequiredError,
   SchoolOriginProfileNotAdmittedError,
 } from '../../src/domain/creations/creation.errors'
+import { CreationHistoryConflictError } from '../../src/domain/creations/creation-history'
 import { LearningCreationContext } from '../../src/domain/creations/learning-creation-context'
 import { LearnerProfileConflictError } from '../../src/domain/learning/learner-profile.errors'
 import { DrizzleCourseRepository } from '../../src/infrastructure/persistence/drizzle/course.repository'
@@ -50,6 +52,7 @@ import {
   createSchoolLessonCreations,
   createSchoolOriginLessonCreations,
 } from '../../src/school-lesson-creations.composition'
+import { withCreationSourceMode } from '../support/creation-source-mode-fixture'
 import {
   currentLearningActorFixture,
   institutionalLearningActorFixture,
@@ -440,6 +443,107 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect(state.origins).toEqual([])
       expect(state.intents).toEqual([])
       expect(state.creations).toEqual([])
+    })
+
+    /**
+     * Virada, lote V5: o mesmo perfil da escola pelo transporte de todo sujeito
+     * (`createCanonicalLessonCreations`: `CanonicalLessonCreationAccess` sobre o repositório real),
+     * com a mesma sessão do perfil e a mesma aula do C3b.
+     */
+    function subjectHome(f: Badge) {
+      const db = database.connection.db,
+        clock = f.options.clock,
+        catalogue = new DrizzleCourseRepository(db),
+        c3b = home(f)
+      const resolve = async (actor: LearningDeliveryActor) =>
+        institutionalLearningActorFixture({
+          clock,
+          authCreatedAtUTC6: f.generationCreatedAt,
+          profileId: f.profileId,
+          institutionId: f.institutionId,
+          registrationId: f.registrationId,
+          authorizerAccountId: c3b.authorizerAccountId,
+          familyId: c3b.familyId,
+          deliveryActor: actor,
+        })
+      const lessons = {
+        authorizeLesson: async (input: NativeLearningExecutionRequest, id: string) => {
+          const lesson = await catalogue.findLessonWithContent(id)
+          if (!lesson?.isPublished) throw new LessonNotFoundError()
+          const course = await catalogue.findCourseById(lesson.courseId)
+          if (!course) throw new CourseNotFoundError()
+          return {
+            context: await input.storage.resolve(),
+            course,
+            lesson,
+            commerceAccessSource: null,
+            privileged: false,
+            assertCurrent: () => clock().getTime(),
+          }
+        },
+      }
+      const service = createCanonicalLessonCreations({
+        db,
+        clock,
+        actors: { resolve },
+        courses: catalogue,
+        lessons,
+        sections: sections(clock),
+      })
+      return { service, target: c3b.target }
+    }
+
+    test('virada, lote V5: o perfil da escola pelo transporte de todo sujeito é o C3b; em canonical recusa igual até a V7', async () => {
+      const f = schoolExecutionRequestFixture(),
+        school = tablet(f),
+        subject = subjectHome(f),
+        c3b = home(f)
+      const first = request(0),
+        reserved = await school.service.reserve(school.target, first)
+      await school.service.confirm(school.target, proofOf(reserved.intent, 'd'.repeat(64)))
+      const firstTicket = pending(reserved.intent).ticket
+
+      // legacy: ler, baixar, gravar por cima, confirmar e apagar, como a casa do C3b.
+      expect((await subject.service.read(subject.target)).item?.revision).toBe(firstTicket.revision)
+      expect((await subject.service.download(subject.target)).storageRef).toBe(
+        firstTicket.storageKey,
+      )
+      const next = request(firstTicket.revision),
+        again = await subject.service.reserve(subject.target, next)
+      expect(again.reservation.ok).toBe(true)
+      const nextTicket = pending(again.intent).ticket
+      expect(nextTicket.identity).toMatchObject({
+        profileId: f.profileId,
+        creatorAccountSnapshotId: null,
+      })
+      expect(
+        (await subject.service.confirm(subject.target, proofOf(again.intent, 'e'.repeat(64))))
+          .result.ok,
+      ).toBe(true)
+      expect((await c3b.service.read(c3b.target)).item?.revision).toBe(nextTicket.revision)
+      expect((await school.service.read(school.target)).item?.revision).toBe(nextTicket.revision)
+
+      // canonical (simulado neste banco): o gravador da aula da escola lê o registro da operação da
+      // fonte, e o leitor do registro da ativação (V2) é da V7. O transporte novo e a casa do C3b
+      // recusam igual, sem mudar nada (bloqueante para a V7, ver o README da escola, lote V5).
+      await withCreationSourceMode(database.connection, 'canonical', async () => {
+        const viaSubject = await failure(subject.service.read(subject.target)),
+          viaC3b = await failure(c3b.service.read(c3b.target))
+        expect(viaSubject).toBeInstanceOf(CreationHistoryConflictError)
+        expect(viaC3b).toBeInstanceOf(CreationHistoryConflictError)
+      })
+      expect((await subject.service.read(subject.target)).item?.revision).toBe(nextTicket.revision)
+
+      // Apagar pelo transporte novo vale para o tablet (o mesmo item).
+      expect(
+        (
+          await subject.service.remove(subject.target, {
+            baseRevision: nextTicket.revision,
+            maxFormatVersion: 2,
+          })
+        ).result,
+      ).toMatchObject({ ok: true, deleted: true })
+      expect((await school.service.read(school.target)).item).toBeNull()
     })
 
     test('outro perfil admitido não alcança o rascunho do colega no mesmo bloco', async () => {

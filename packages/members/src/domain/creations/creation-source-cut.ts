@@ -5,6 +5,8 @@ import {
 } from '@sistemazero/core/creations/creation-history-key'
 import {
   CreationCutCommandSchema,
+  type CreationCutImportAdmissionSchema,
+  type CreationCutImportCommitSchema,
   CreationCutOperationResultSchema,
   CreationCutViewSchema,
   CreationSourceActivateSchema,
@@ -83,7 +85,9 @@ export const CreationCutOperationRecordSchema = z
           after.state !== 'manifest_sealed' ||
           command.expectedChainHash !== before.chainHash)) ||
       (command.action === 'abort' &&
-        (after.state !== 'aborted' || command.expectedChainHash !== before.chainHash))
+        (after.state !== 'aborted' || command.expectedChainHash !== before.chainHash)) ||
+      ((command.action === 'import_admission' || command.action === 'import_commit') &&
+        (before.state !== 'captured' || after.state !== 'captured'))
     )
       ctx.addIssue({ code: 'custom', message: 'Ação incompatível com os estados do manifesto.' })
     if (before && command.action !== 'begin') {
@@ -122,6 +126,18 @@ export const CreationCutOperationRecordSchema = z
             })
         )
           ctx.addIssue({ code: 'custom', message: 'Página do manifesto divergente da captura.' })
+      } else if (command.action === 'import_admission' || command.action === 'import_commit') {
+        if (
+          resultItems.length ||
+          after.pageCount !== before.pageCount ||
+          after.itemCount !== before.itemCount ||
+          after.unresolvedCount !== before.unresolvedCount ||
+          after.manifestHash !== before.manifestHash ||
+          keyText(after.lastCursor) !== keyText(before.lastCursor) ||
+          after.endReached !== before.endReached ||
+          after.chainHash !== creationCutImportChainHash(command, before.chainHash)
+        )
+          ctx.addIssue({ code: 'custom', message: 'Importação sem cadeia correspondente.' })
       } else if (
         command.action === 'reconcile' ||
         command.action === 'seal_manifest' ||
@@ -217,6 +233,33 @@ export const CreationSourceActivationRecordSchema = z
       })
   })
 export type CreationSourceActivationRecord = z.infer<typeof CreationSourceActivationRecordSchema>
+
+/**
+ * Virada, lote V4: a cadeia do manifesto também passa pela admissão e pelo commit de cada chave
+ * (de `captured` para `captured`), sem mudar a coorte capturada.
+ */
+export function creationCutImportChainHash(
+  command:
+    | z.infer<typeof CreationCutImportAdmissionSchema>
+    | z.infer<typeof CreationCutImportCommitSchema>,
+  previousHash: string,
+) {
+  return command.action === 'import_admission'
+    ? creationCutValueHash('import_admission', {
+        previousHash,
+        operationId: command.id,
+        keyHash: command.keyHash,
+        itemHash: command.itemHash,
+        objectPlanHash: command.objectPlanHash,
+      })
+    : creationCutValueHash('import_commit', {
+        previousHash,
+        operationId: command.id,
+        admissionId: command.admissionId,
+        targetRecordHash: command.targetRecordHash,
+        objectReceiptsRoot: command.objectReceiptsRoot,
+      })
+}
 
 export const creationCutOperationRecordHash = (record: unknown) =>
   creationCutValueHash('operation_record', record)

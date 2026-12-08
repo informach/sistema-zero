@@ -16,6 +16,7 @@ import {
 import type { CanonicalCreationRetirementRepository } from '../../../domain/ports/canonical-creation-retirement.port'
 import { canonicalCreationRetirementReceipts as receipts } from './canonical-creation-retirement.schema'
 import { reapCanonicalPintaUnits } from './canonical-pinta-unit-retirement'
+import { canonicalRowIsLive } from './canonical-provenance'
 import {
   lockRetirementOwner,
   readRetirementIdentity,
@@ -53,6 +54,13 @@ function eligible(tx: Tx, tool: Tool, now: Date, leaseExpiredBefore: Date) {
 
   return and(
     lte(o.notBefore, now),
+    // Virada, lote V4: a fila importada no escuro só anda depois da ativação (o Molda não é
+    // importado: a fila dele não tem a proveniência).
+    tool === 'pinta'
+      ? canonicalRowIsLive(pinta.provenance)
+      : tool === 'studio'
+        ? canonicalRowIsLive(studio.provenance)
+        : undefined,
     or(isNull(o.lockedAt), lt(o.lockedAt, leaseExpiredBefore)),
     notExists(tx.select({ id: creations.id }).from(creations).where(referenced)),
     tool === 'pinta'

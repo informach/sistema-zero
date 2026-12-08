@@ -192,7 +192,7 @@ export async function assertLessonCreationObjectsPromotable(
       authUTC6: sql<string>`to_char(${objects.authCreatedAt} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`,
     })
     .from(objects)
-    .innerJoin(
+    .leftJoin(
       intents,
       and(
         eq(intents.subjectKind, objects.subjectKind),
@@ -204,8 +204,21 @@ export async function assertLessonCreationObjectsPromotable(
     .where(and(owner(context), inArray(objects.objectKey, keys)))
     .orderBy(asc(objects.objectKey))
   const found = await query
-  for (const record of found)
+  for (const record of found) {
+    // Virada, lote V4: a parte reaproveitada de um rascunho importado do histórico não tem
+    // intenção nativa (nem bilhete). Vale a linha da fila, conferida abaixo como as outras.
+    if (record.row.provenance === 'history_import') {
+      if (
+        record.row.role !== 'part' ||
+        record.row.ticketHash !== null ||
+        record.row.importAdmissionId === null
+      )
+        throw new CreationObjectNotPromotableError()
+      continue
+    }
+    if (record.ticket === null) throw new CreationObjectNotPromotableError()
     assertLessonCreationObjectRow(record.row, record.ticket, record.authUTC6)
+  }
   const rows = found.map((record) => record.row)
   if (
     rows.length !== wanted.length ||

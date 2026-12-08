@@ -35,7 +35,10 @@ import {
   lessonFactAudience,
 } from '../../domain/learning/legacy-lesson-fact-kind'
 import { isSchoolOriginLearningStorageContext } from '../../domain/learning/school-origin-learning-storage-context'
-import type { CreationSourceModeReader } from '../../domain/ports/creation-source-mode.port'
+import type {
+  CreationSourceMode,
+  CreationSourceModeReader,
+} from '../../domain/ports/creation-source-mode.port'
 import type { LearningConversationRepository } from '../../domain/ports/learning-conversation-repository.port'
 import type { LearningCourseProgressReader } from '../../domain/ports/learning-course-progress-reader.port'
 import type { LearningEventDeliveryLifecycleSource } from '../../domain/ports/learning-event-delivery-lifecycle.port'
@@ -125,6 +128,11 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
        * perfil está sendo preparado. Só lê. Sem a porta, vale o mais restritivo (preparando).
        */
       schoolOriginAdmission?: Pick<SchoolOriginAdmissionReader, 'admitted'>
+      /**
+       * Virada, lote V5: o modo da fonte global para a família e o adulto dizerem a pausa da virada
+       * (`lessonDraftSource: 'migrating'`). Sem a porta, ou com a leitura falhando, nada muda.
+       */
+      creationSourceGate?: CreationSourceModeReader
       sections: LearnerSectionProgressionService
       activities: LearnerActivityService
       view: LearnerLessonViewService
@@ -743,7 +751,7 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
       this.deps.view.read(scope.context, scope.lesson, {
         sequenceByAssignment: scope.sequenceByAssignment === true,
       }),
-      this.schoolOriginLessonDraftSource(request, scope.context),
+      this.lessonDraftSource(request, scope.context),
     ])
     const result = { ...view, commerceAccessSource: scope.commerceAccessSource }
     if (isSchoolLearningExecutionRequest(request)) {
@@ -769,6 +777,35 @@ export class LearningExecutionService implements LearningLessonExecutionAuthoriz
     }
     scope.assertCurrent()
     return lessonDraftSource ? { ...result, lessonDraftSource } : result
+  }
+
+  /**
+   * Virada, lote V5: `lessonDraftSource` para todo sujeito de uma sessão de conta.
+   *
+   * - O perfil de origem institucional: a regra do C3b, igual (abaixo).
+   * - A família e o adulto: só `migrating` com a fonte em `frozen` (a pausa da virada; o cliente de
+   *   hoje trata como a nuvem de sempre, e o V1 responde 503 com `retry-after`). Em `legacy` e em
+   *   `canonical`, sem o campo, como antes: o cliente de hoje leva `canonical` ao transporte da
+   *   casa da escola, então o valor da família e do adulto vem com a V6, distinto
+   *   (`canonical_subject`), junto com o cliente. A leitura do modo vai junto com a da aula; se
+   *   falha, fica sem o campo.
+   */
+  private async lessonDraftSource(
+    request: LearningExecutionRequest,
+    context: AuthorizedLearningLesson['context'],
+  ) {
+    if (isSchoolLearningExecutionRequest(request)) return undefined
+    if (isSchoolOriginLearningStorageContext(context))
+      return this.schoolOriginLessonDraftSource(request, context)
+    const gate = this.deps.creationSourceGate
+    if (!gate) return undefined
+    let mode: CreationSourceMode
+    try {
+      mode = await gate.mode()
+    } catch {
+      return undefined
+    }
+    return mode === 'frozen' ? ('migrating' as const) : undefined
   }
 
   /**

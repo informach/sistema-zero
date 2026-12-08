@@ -111,16 +111,239 @@ jobs:
       - name: Typecheck (todos os pacotes, um grupo por runner)
         run: bun scripts/ci/typecheck-workspaces.mjs "$TYPECHECK_SHARD" "$TYPECHECK_SHARDS"
 
+  # O antigo job único `ci` levava ~70 min em sequência e só começava depois do typecheck
+  # (run 47825701277). Ele foi dividido nas partes `ci-*` abaixo, que rodam em paralelo entre si
+  # e com o typecheck, com os mesmos passos, comandos, variáveis e limites (execução só no
+  # GitHub). Cada parte repete a preparação de que precisa e mantém juntos, na ordem original,
+  # os passos que dependem uns dos outros (imagem, bancos, navegadores, Python, kernel).
+  # Este job só agrega: continua sendo o check obrigatório da main e o que o deploy-staging
+  # espera, e reprova se o typecheck, o kernel ou qualquer parte falhar, for cancelado ou pulado.
+  # scripts/ci/ci-paralelo.test.ts trava a divisão contra scripts/ci/ci-paralelo-passos.json.
   ci:
     name: ci
-    needs: [typecheck, multiplayer-kernel]
+    needs: [typecheck, multiplayer-kernel, ci-estudio, ci-pacotes, ci-banco, ci-multiplayer, ci-sandbox, ci-demais]
     # A failed/skipped predecessor must produce a failing required `ci` check, not a skip.
     if: ${{ always() }}
-    # LG06 (46203330050): a qualificação completa passou em 89min55s, com 37min no
-    # typecheck sequencial. Reserve margem para a carga maior da staging, mantendo
-    # todas as suítes e os deadlines individuais/do produto. Execução só no GitHub.
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 5
+    steps:
+      - name: Exigir sucesso de todos os grupos de tipos
+        env:
+          TYPECHECK_RESULT: ${{ needs.typecheck.result }}
+        run: test "$TYPECHECK_RESULT" = success
+
+      - name: Exigir kernel certificado antes de preparar a suíte
+        env:
+          KERNEL_RESULT: ${{ needs.multiplayer-kernel.result }}
+        run: test "$KERNEL_RESULT" = success
+
+      - name: Exigir sucesso de todas as partes da suíte
+        env:
+          ESTUDIO_RESULT: ${{ needs.ci-estudio.result }}
+          PACOTES_RESULT: ${{ needs.ci-pacotes.result }}
+          BANCO_RESULT: ${{ needs.ci-banco.result }}
+          MULTIPLAYER_RESULT: ${{ needs.ci-multiplayer.result }}
+          SANDBOX_RESULT: ${{ needs.ci-sandbox.result }}
+          DEMAIS_RESULT: ${{ needs.ci-demais.result }}
+        run: >-
+          test "$ESTUDIO_RESULT" = success &&
+          test "$PACOTES_RESULT" = success &&
+          test "$BANCO_RESULT" = success &&
+          test "$MULTIPLAYER_RESULT" = success &&
+          test "$SANDBOX_RESULT" = success &&
+          test "$DEMAIS_RESULT" = success
+
+  # Só a suíte do Estúdio, com a CPU do runner inteira para os projetos grandes: nada pesado
+  # roda ao lado dela. Prepara o Chromium da prova de persistência, o compilador confiável
+  # (a conversão Pro faz build real com o vite do runtime) e o kernel certificado do
+  # Multiplayer, como no job único: o simulador, os adaptadores e as fixtures de autoria
+  # (`multiplayer-client/tests/support`) leem o artefato pelo `qualified-kernel.ts`.
+  # Sem sucesso do produtor, esta parte é pulada e o `ci` reprova.
+  ci-estudio:
+    name: ci-estudio
+    needs: [multiplayer-kernel]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          # Mesma minor do dev local — lockfile e comportamento de teste estáveis.
+          bun-version: '1.3.11'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Preparar fontes Ubuntu assinadas antes das instalações
+        run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+
+      - name: Instalar dependências (lockfile congelado)
+        run: bun install --frozen-lockfile
+
+      - name: Preparar navegadores das provas de persistência do Studio
+        working-directory: packages/studio
+        run: bunx playwright install --with-deps chromium
+
+      - name: Instalar o compilador confiável para as provas fora da imagem
+        run: npm ci --ignore-scripts --no-audit --no-fund --prefix packages/studio-runtime/runtime
+
+      # Os mesmos passos do kernel que o job único rodava antes da suíte do Estúdio, na mesma
+      # ordem: o Python 3.13 dos hosts certificados, os hosts e o artefato desta revisão.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      # O WASM precisa ser construído da fonte atual antes das suítes. O passo
+      # dedicado evita builds concorrentes e não omite testes dos pacotes novos.
+      - name: Preparar os hosts certificados do kernel Multiplayer
+        run: |
+          python -m pip install --require-hashes -r packages/multiplayer-sim/python/requirements-parity.txt
+          node packages/multiplayer-sim/node_modules/playwright-core/cli.js install --with-deps chromium firefox webkit
+
+      # O produtor verifica a reprodução duas vezes. A suíte consome somente o
+      # artefato desta revisão e confere fonte/hash/ABI antes dos testes reais.
+      - uses: actions/download-artifact@v4
+        with:
+          name: multiplayer-kernel-${{ github.sha }}
+          path: .cache/multiplayer-sim
+
+      # As provas das áreas do Python com o CPython de verdade (`areas.differential` e
+      # `areas.transaction`) usam o analisador do Estúdio, que chama `ast.parse(..., optimize=0)`
+      # (Python 3.13 ou mais novo). O compilador usa a gramática exata do runtime do aluno, sem
+      # executar a fonte: o 3.14.2 que a suíte já usava no job único.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.2'
+
+      - name: Testes do Studio com CPU disponível para os projetos grandes
+        run: bun run --filter '@sistemazero/studio' test
+        env:
+          # WebKit roda com as mesmas asserções no job obrigatório studio-storage-macos.
+          # WORKAROUND do port Linux: perde o journal no reload com CAS grande em voo;
+          # macOS e Windows passaram o mesmo cenário (run 38838008325 / prova local).
+          # macOS é a referência recomendada para Safari: playwright.dev/docs/browsers#webkit.
+          STUDIO_STORAGE_BROWSER: chromium
+
+  # Suítes dos pacotes web e serviços (de dois em dois) e as conferências dos kits do Estúdio,
+  # que precisam do compilador confiável e do Chromium exato do executor Pro. Como no job único,
+  # as suítes rodam depois do FFmpeg, do Chromium e do perfil AppArmor do gravador, e antes de
+  # qualquer setup-python (com o Python do runner).
+  ci-pacotes:
+    name: ci-pacotes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          # Mesma minor do dev local — lockfile e comportamento de teste estáveis.
+          bun-version: '1.3.11'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Preparar fontes Ubuntu assinadas antes das instalações
+        run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+
+      - name: Instalar dependências (lockfile congelado)
+        run: bun install --frozen-lockfile
+
+      - name: Preparar testes de mídia das oficinas
+        working-directory: packages/live-recorder
+        run: |
+          sudo apt-get update
+          # Speech models and GPU driver recommendations are not used by these tests.
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          bunx playwright install --with-deps chromium
+          # Ubuntu 24 restringe user namespaces de binários fora dos perfis do sistema.
+          # Autorizar somente o Chromium instalado pelo Playwright mantém seu sandbox ativo.
+          sudo tee /etc/apparmor.d/sistemazero-playwright >/dev/null <<EOF
+          abi <abi/4.0>,
+          include <tunables/global>
+          profile sistemazero-playwright "$HOME/.cache/ms-playwright/**/chrome" flags=(unconfined) {
+            userns,
+          }
+          profile sistemazero-playwright-headless "$HOME/.cache/ms-playwright/**/chrome-headless-shell" flags=(unconfined) {
+            userns,
+          }
+          EOF
+          sudo apparmor_parser -r /etc/apparmor.d/sistemazero-playwright
+
+      - name: Verificar transporte do runtime do gravador
+        working-directory: packages/live-recorder
+        run: |
+          # O gravador precisa do handshake Playwright corrigido no Bun 1.4.
+          # O restante do monorepo conserva seu runtime de testes atual.
+          npm install --prefix "$RUNNER_TEMP/live-recorder-runtime" --no-audit --no-fund bun@1.4.3
+          LIVE_RECORDER_BUN="$RUNNER_TEMP/live-recorder-runtime/node_modules/.bin/bun" bun run test:transport
+
+      - name: Preparar navegadores das provas de persistência do Studio
+        working-directory: packages/studio
+        run: bunx playwright install --with-deps chromium
+
+      - name: Instalar o compilador confiável para as provas fora da imagem
+        run: npm ci --ignore-scripts --no-audit --no-fund --prefix packages/studio-runtime/runtime
+
+      - name: Preparar o Chromium exato do executor Pro fora da imagem
+        # Os exports usam o playwright-core fixado no runtime, que tem revisão
+        # própria de Chromium; o browser do Studio/gravador não o substitui.
+        run: node packages/studio-runtime/runtime/node_modules/playwright-core/cli.js install --with-deps chromium --only-shell
+
+      # Credenciais e posse de portas do runtime são homologadas no Windows; o
+      # FFmpeg empacotado do desktop também precisa de uma plataforma suportada.
+      - name: Testes dos pacotes web e serviços
+        run: node scripts/ci/test-service-packages.mjs
+
+      # O mesmo Python 3.14.2 com que estas conferências rodavam no job único: os geradores
+      # Python e o py_compile da homologação do Pinta usam o `python3` do PATH.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.2'
+
+      - name: Verificar IR gerada dos exemplos e receitas de jogos
+        working-directory: packages/studio
+        run: |
+          bun run check:game-3d-examples
+          bun run check:world-3d-examples
+          bun run check:game-2d-recipes
+          bun run check:game-2d-advanced-recipes
+
+      - name: Verificar fontes, regras e exports dos kits de jogos
+        working-directory: packages/studio
+        run: |
+          bun run check:pro-kits
+          bun run check:pro-typescript-libs
+          bun run check:python-text-sources
+          bun run check:python-visual-examples
+          bun run check:pgzero-games
+          bun run check:raylib-games
+          bun run check:pygame-games
+          (cd ../pinta && bun run check:pygame-gallery && bun run test:scripts)
+          # O trecho da cena no pinta.py é gerado do pacote portátil do Pinta.
+          bun scripts/gen-pinta-scene-python.ts --check
+          # Homologação dos cenários sem navegador: gera em pasta temporária e confere Tiled
+          # (ida e volta pelo importador), o hash do Phaser e o py_compile do projeto Pygame.
+          # Os dois códigos gerados dos cenários regionais também são conferidos: o adaptador
+          # regional do Phaser e o runtime regional composto nos jogos 2D do Estúdio.
+          (cd ../pinta && bun run check:phaser && bun run check:region-phaser && bun run check:homologacao)
+          bun run check:pinta-region-runtime
+          bun --no-env-file test ./scripts/python/reference-game-audio.test.ts ./scripts/python/generate-visual-example-block-metadata.test.ts ./scripts/python/pgzero-art-png.test.ts
+          bun run test:canvas-survival
+          bun run test:grid-games
+          bun run verify:canvas-export
+          bun run verify:grid-export
+
+  # Provas em PostgreSQL real, na ordem original. Os passos dividem bancos (o `sistemazero` da
+  # porta 55432 e o de marketing/auth da 15439) e criam os descartáveis logo antes de usá-los,
+  # por isso ficam todos nesta parte, com os mesmos três serviços do job único.
+  ci-banco:
+    name: ci-banco
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
     services:
       marketing-postgres:
         image: postgres:16
@@ -159,16 +382,6 @@ jobs:
           --health-timeout 5s
           --health-retries 5
     steps:
-      - name: Exigir sucesso de todos os grupos de tipos
-        env:
-          TYPECHECK_RESULT: ${{ needs.typecheck.result }}
-        run: test "$TYPECHECK_RESULT" = success
-
-      - name: Exigir kernel certificado antes de preparar a suíte
-        env:
-          KERNEL_RESULT: ${{ needs.multiplayer-kernel.result }}
-        run: test "$KERNEL_RESULT" = success
-
       - uses: actions/checkout@v5
 
       - uses: oven-sh/setup-bun@v2
@@ -186,279 +399,16 @@ jobs:
       - name: Instalar dependências (lockfile congelado)
         run: bun install --frozen-lockfile
 
-      - name: Verificar tipos do promotor operacional Python
-        run: bun run --cwd packages/studio-runtime typecheck:promoter
-
-      - name: Conferir declarações portáteis da conversão Pro
-        run: bun run --cwd packages/studio check:pro-runtime-declarations
-
-      - name: Conferir bootstrap portátil do Multiplayer
-        run: bun run --cwd packages/studio check:multiplayer-bootstrap
-
-      - name: Verificar barreira de manutenção
-        run: bun test scripts/release scripts/ci scripts/cursos ./scripts/molda-cenarios-arte.test.ts
-
-      - name: Auditar dependências da imagem do Studio Pro
-        working-directory: packages/studio-runtime
-        run: bun run audit:image
-
-      - name: Construir imagem do Studio Pro
-        working-directory: packages/studio-runtime
-        run: bun run build:image
-
-      - name: Verificar imagem e objetivos dos kits no sandbox sem rede
-        working-directory: packages/studio-runtime
-        run: |
-          bun tests/image-smoke.ts
-          bun tests/validation-smoke.ts
-          bun tests/templates-smoke.ts
-
-      - name: Compilar o cenário regional Pro sem rede e preservar seu PNG
-        env:
-          STUDIO_REGIONAL_TEST_IMAGE: sistemazero-studio-runtime:verify
-        run: bun --no-env-file test ./packages/member-shell/tests/studio-regional-build.test.ts
-
-      - name: Lint (biome ci)
-        # Exibir todos os erros: centenas de avisos/infos podem consumir o teto
-        # de diagnósticos e esconder a causa da reprovação. Não altera as regras.
-        run: bun run ci --diagnostic-level=error --max-diagnostics=none
-
-      # Studio's isolated unit runner intentionally discovers only src/. These QA
-      # helpers live beside Playwright specs and local CLIs, so select them explicitly.
-      - name: Validate local Python qualification contracts
-        run: |
-          bun --no-env-file test ./scripts/local-studio-stack/isolation.test.ts ./scripts/local-studio-stack/python-input.test.ts ./experiments/studio-python-runtime/qualification/space_arena.test.ts
-          python3 -B -m unittest discover -s experiments/studio-python-runtime/qualification -p input_presentation_test.py
-
-      - name: Validate Python performance and reproduction instruments
-        working-directory: packages/studio
-        run: bun --no-env-file test ./scripts/python/reproduction.test.ts ./scripts/python/approved-eval.test.ts ./e2e-runtime/performanceAcceptance.test.ts ./e2e-runtime/gamePerformance.test.ts ./e2e-python-editor/f1AcceptanceReporter.test.ts
-
-      - name: Verificar cancelamento Python por RPC no runtime real
-        working-directory: packages/studio-language-service
-        run: bun run verify:rpc
-        timeout-minutes: 2
-
-      - name: Preparar e verificar biblioteca padrão Python hermética
-        env:
-          STUDIO_PYTHON_BUILD_TEST_VENDOR_DIRECTORY: .cache/studio-python-runtime/vendor
-        run: |
-          bun packages/studio/scripts/build-python-runtime.ts
-          bun test ./packages/studio/scripts/python/prepare-stdlib.test.ts
-          bun test ./packages/studio/scripts/python/provided-modules.test.ts
-
-      - name: Provar objetivos Python com programas reais no sandbox sem rede
-        timeout-minutes: 8
-        env:
-          STUDIO_PYTHON_TEST_CACHE: ${{ github.workspace }}/.cache/studio-python-runtime
-        run: |
-          bun packages/studio-runtime/tests/python-mission-smoke.ts
-          bun packages/studio-runtime/tests/python-playtest-smoke.ts --docker --health
-
-      - name: Provar objetivos Jogo 3D e three.js no sandbox sem rede
-        timeout-minutes: 5
-        env:
-          STUDIO_PYTHON_TEST_CACHE: ${{ github.workspace }}/.cache/studio-python-runtime
-        run: bun packages/studio-runtime/tests/three-objectives-smoke.ts
-
-      - name: Preservar evidências dos objetivos Python e 3D
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: python-project-mission-evidence
-          retention-days: 7
-          if-no-files-found: ignore
-          path: |
-            .cache/studio-python-runtime/playtest-docker/**/native-output.json
-            .cache/studio-python-runtime/playtest-docker/**/python-playtest-result.json
-            .cache/studio-python-runtime/playtest-docker/**/cleanup.json
-            .cache/studio-python-runtime/mission-docker/**/process.json
-            .cache/studio-python-runtime/mission-docker/**/judge.json
-            .cache/studio-python-runtime/mission-docker/**/cleanup.json
-            .cache/studio-python-runtime/mission-docker/**/python-mission-options.json
-            .cache/studio-python-runtime/mission-docker/**/python-mission-result.json
-            .cache/studio-python-runtime/three-objectives/**/summary.json
-            .cache/studio-python-runtime/three-objectives/**/cleanup.json
-            .cache/studio-python-runtime/three-objectives/**/scene.jpg
-
-      - name: Preparar testes de mídia das oficinas
-        working-directory: packages/live-recorder
-        run: |
-          sudo apt-get update
-          # Speech models and GPU driver recommendations are not used by these tests.
-          sudo apt-get install -y --no-install-recommends ffmpeg
-          bunx playwright install --with-deps chromium
-          # Ubuntu 24 restringe user namespaces de binários fora dos perfis do sistema.
-          # Autorizar somente o Chromium instalado pelo Playwright mantém seu sandbox ativo.
-          sudo tee /etc/apparmor.d/sistemazero-playwright >/dev/null <<EOF
-          abi <abi/4.0>,
-          include <tunables/global>
-          profile sistemazero-playwright "$HOME/.cache/ms-playwright/**/chrome" flags=(unconfined) {
-            userns,
-          }
-          profile sistemazero-playwright-headless "$HOME/.cache/ms-playwright/**/chrome-headless-shell" flags=(unconfined) {
-            userns,
-          }
-          EOF
-          sudo apparmor_parser -r /etc/apparmor.d/sistemazero-playwright
-
-      - name: Verificar transporte do runtime do gravador
-        working-directory: packages/live-recorder
-        run: |
-          # O gravador precisa do handshake Playwright corrigido no Bun 1.4.
-          # O restante do monorepo conserva seu runtime de testes atual.
-          npm install --prefix "$RUNNER_TEMP/live-recorder-runtime" --no-audit --no-fund bun@1.4.3
-          LIVE_RECORDER_BUN="$RUNNER_TEMP/live-recorder-runtime/node_modules/.bin/bun" bun run test:transport
-
-      # O Bun 1.3.11 ainda pode encerrar a VM durante o descarte de workers reais
-      # (oven-sh/bun#33936). A suíte completa usa o runtime corrigido, como o gravador;
-      # o restante do pipeline mantém seu runtime e a geração de artefatos atual.
-      - name: Testes do Molda no runtime corrigido de workers
-        working-directory: packages/molda
-        run: |
-          npm install --prefix "$RUNNER_TEMP/molda-runtime" --no-audit --no-fund bun@1.4.4
-          export PATH="$RUNNER_TEMP/molda-runtime/node_modules/.bin:$PATH"
-          bun --version
-          bun run test
-
-      # Pacotes puros e rápidos: documento, comandos e migração dos cenários 3D, a
-      # oficina e o cliente dos agentes. Nenhum outro job os executava.
-      - name: Cenários 3D (núcleo, motor, oficina e agente)
-        run: |
-          bun run --cwd packages/molda-cenarios conferir:runtime
-          bun run --cwd packages/studio check:scene3d-runtime
-          bun test --cwd packages/molda-cenarios-core
-          bun test --cwd packages/molda-cenarios-motor
-          bun test --cwd packages/molda-cenarios
-          bun test --cwd packages/molda-cenarios-agente
-
+      # O Pensa integrado abre o Chromium da revisão do Playwright 1.65.1, o mesmo que esta
+      # instalação do Estúdio fornecia a ele no job único.
       - name: Preparar navegadores das provas de persistência do Studio
         working-directory: packages/studio
         run: bunx playwright install --with-deps chromium
 
-      - name: Instalar o compilador confiável para as provas fora da imagem
-        run: npm ci --ignore-scripts --no-audit --no-fund --prefix packages/studio-runtime/runtime
-
-      - name: Preparar o Chromium exato do executor Pro fora da imagem
-        # Os exports usam o playwright-core fixado no runtime, que tem revisão
-        # própria de Chromium; o browser do Studio/gravador não o substitui.
-        run: node packages/studio-runtime/runtime/node_modules/playwright-core/cli.js install --with-deps chromium --only-shell
-
-      # Credenciais e posse de portas do runtime são homologadas no Windows; o
-      # FFmpeg empacotado do desktop também precisa de uma plataforma suportada.
-      - name: Testes dos pacotes web e serviços
-        run: node scripts/ci/test-service-packages.mjs
-
-      # As provas das áreas do Python com o CPython de verdade (`areas.differential` e
-      # `areas.transaction`) usam o analisador do Estúdio, que chama `ast.parse(..., optimize=0)`
-      # (Python 3.13, o do Pyodide). Também qualifica os bindings Multiplayer.
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.13'
-
-      # O WASM precisa ser construído da fonte atual antes das suítes. O passo
-      # dedicado evita builds concorrentes e não omite testes dos pacotes novos.
-      - name: Preparar os hosts certificados do kernel Multiplayer
-        run: |
-          python -m pip install --require-hashes -r packages/multiplayer-sim/python/requirements-parity.txt
-          node packages/multiplayer-sim/node_modules/playwright-core/cli.js install --with-deps chromium firefox webkit
-
-      # O produtor verifica a reprodução duas vezes. A suíte consome somente o
-      # artefato desta revisão e confere fonte/hash/ABI antes dos testes reais.
-      - uses: actions/download-artifact@v4
-        with:
-          name: multiplayer-kernel-${{ github.sha }}
-          path: .cache/multiplayer-sim
-      - name: Multiplayer (kernel, regras, cliente e paridade)
-        env:
-          MULTIPLAYER_REQUIRE_QUALIFIED_KERNEL: '1'
-        run: bun --no-env-file scripts/multiplayer/test-kernel-suites.ts
-      # Serviço de salas (lote 6.1): Postgres e Redis descartáveis em containers próprios desta
-      # execução, a reserva atômica de sala e lugar e a qualificação do transporte.
-      - name: Multiplayer (serviço de salas, banco e transporte reais)
-        env:
-          MULTIPLAYER_REQUIRE_QUALIFIED_KERNEL: '1'
-        run: bun --no-env-file scripts/multiplayer/test-foundation.ts
-
-      # O compilador usa a gramática exata do runtime do aluno, sem executar a fonte.
-      # Wasmtime acima permanece no Python 3.13 certificado para a paridade do kernel.
+      # O mesmo Python 3.14.2 que estes passos tinham no PATH no job único.
       - uses: actions/setup-python@v5
         with:
           python-version: '3.14.2'
-      - name: Conferir fonte versionada de preços familiares
-        run: python packages/catalog/scripts/export-family-pricing.py check
-
-      - name: Testes do Studio com CPU disponível para os projetos grandes
-        run: bun run --filter '@sistemazero/studio' test
-        env:
-          # WebKit roda com as mesmas asserções no job obrigatório studio-storage-macos.
-          # WORKAROUND do port Linux: perde o journal no reload com CAS grande em voo;
-          # macOS e Windows passaram o mesmo cenário (run 38838008325 / prova local).
-          # macOS é a referência recomendada para Safari: playwright.dev/docs/browsers#webkit.
-          STUDIO_STORAGE_BROWSER: chromium
-
-      - name: Verificar IR gerada dos exemplos e receitas de jogos
-        working-directory: packages/studio
-        run: |
-          bun run check:game-3d-examples
-          bun run check:world-3d-examples
-          bun run check:game-2d-recipes
-          bun run check:game-2d-advanced-recipes
-
-      - name: Verificar fontes, regras e exports dos kits de jogos
-        working-directory: packages/studio
-        run: |
-          bun run check:pro-kits
-          bun run check:pro-typescript-libs
-          bun run check:python-text-sources
-          bun run check:python-visual-examples
-          bun run check:pgzero-games
-          bun run check:raylib-games
-          bun run check:pygame-games
-          (cd ../pinta && bun run check:pygame-gallery && bun run test:scripts)
-          # O trecho da cena no pinta.py é gerado do pacote portátil do Pinta.
-          bun scripts/gen-pinta-scene-python.ts --check
-          # Homologação dos cenários sem navegador: gera em pasta temporária e confere Tiled
-          # (ida e volta pelo importador), o hash do Phaser e o py_compile do projeto Pygame.
-          # Os dois códigos gerados dos cenários regionais também são conferidos: o adaptador
-          # regional do Phaser e o runtime regional composto nos jogos 2D do Estúdio.
-          (cd ../pinta && bun run check:phaser && bun run check:region-phaser && bun run check:homologacao)
-          bun run check:pinta-region-runtime
-          bun --no-env-file test ./scripts/python/reference-game-audio.test.ts ./scripts/python/generate-visual-example-block-metadata.test.ts ./scripts/python/pgzero-art-png.test.ts
-          bun run test:canvas-survival
-          bun run test:grid-games
-          bun run verify:canvas-export
-          bun run verify:grid-export
-
-      # Portão estático adicional ao bun test. Inclui os módulos parentais transferidos
-      # para o Família: nenhum crítico declarado pode sair do grafo de imports dos testes.
-      - name: Alcance dos módulos críticos de Kids e Família
-        run: |
-          bun --no-env-file test scripts/ci/report-test-reachability.test.ts
-          bun --no-env-file scripts/ci/report-test-reachability.ts
-
-      # Valida os 42 manifestos comuns, versionados junto dos roteiros em
-      # docs/aulas-interativas/<posto>/<curso>.
-      - name: Manifestos das aulas interativas
-        run: |
-          bun docs/aulas-interativas-tecnico/qa/validar-manifestos.ts
-
-
-      - name: Falas ElevenLabs atualizadas
-        run: bun docs/aulas-interativas-tecnico/qa/gerar-falas-elevenlabs.ts --check
-
-      - name: Roteiros das aulas interativas
-        run: python3 docs/aulas-interativas-tecnico/validar-roteiros.py
-
-      # O `bun run --filter '*' test` só cobre packages/*: os testes dos cinco cursos e os guardas
-      # do vocabulário comum (docs/aulas-interativas-tecnico/qa) nunca rodavam aqui (06/10/2026).
-      # Não precisam de banco nem de navegador: leem os manifestos e montam os projetos com o
-      # Blockly do Studio sobre o happy-dom.
-      - name: Testes dos cursos e guardas de vocabulário
-        run: bun test docs/aulas-interativas-tecnico/qa
-
-      - name: Tutoriais do Como Fazer
-        run: bun docs/como-fazer/validar.ts
 
       - name: Testes DB fiscal (Postgres real)
         run: cd packages/fiscal && test -n "$TEST_DATABASE_URL" && bun --no-env-file test tests/db
@@ -696,6 +646,257 @@ jobs:
           name: pensa-native-failure
           path: packages/pensa/.cache/playwright-native-results
           if-no-files-found: ignore
+
+  # Kernel, regras, cliente e paridade com o artefato certificado desta revisão. Sem sucesso do
+  # produtor, esta parte é pulada (não prepara nada) e o `ci` reprova.
+  ci-multiplayer:
+    name: ci-multiplayer
+    needs: [multiplayer-kernel]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          # Mesma minor do dev local — lockfile e comportamento de teste estáveis.
+          bun-version: '1.3.11'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Preparar fontes Ubuntu assinadas antes das instalações
+        run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+
+      - name: Instalar dependências (lockfile congelado)
+        run: bun install --frozen-lockfile
+
+      # Python 3.13 qualifica os bindings Multiplayer (Wasmtime da paridade do kernel).
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      # O WASM precisa ser construído da fonte atual antes das suítes. O passo
+      # dedicado evita builds concorrentes e não omite testes dos pacotes novos.
+      - name: Preparar os hosts certificados do kernel Multiplayer
+        run: |
+          python -m pip install --require-hashes -r packages/multiplayer-sim/python/requirements-parity.txt
+          node packages/multiplayer-sim/node_modules/playwright-core/cli.js install --with-deps chromium firefox webkit
+
+      # O produtor verifica a reprodução duas vezes. A suíte consome somente o
+      # artefato desta revisão e confere fonte/hash/ABI antes dos testes reais.
+      - uses: actions/download-artifact@v4
+        with:
+          name: multiplayer-kernel-${{ github.sha }}
+          path: .cache/multiplayer-sim
+      - name: Multiplayer (kernel, regras, cliente e paridade)
+        env:
+          MULTIPLAYER_REQUIRE_QUALIFIED_KERNEL: '1'
+        run: bun --no-env-file scripts/multiplayer/test-kernel-suites.ts
+      # Serviço de salas (lote 6.1): Postgres e Redis descartáveis em containers próprios desta
+      # execução, a reserva atômica de sala e lugar e a qualificação do transporte.
+      - name: Multiplayer (serviço de salas, banco e transporte reais)
+        env:
+          MULTIPLAYER_REQUIRE_QUALIFIED_KERNEL: '1'
+        run: bun --no-env-file scripts/multiplayer/test-foundation.ts
+
+  # Imagem do Studio Pro e Python hermético: a imagem construída aqui é a que os objetivos dos
+  # kits, o cenário regional e os objetivos Python e 3D usam no sandbox sem rede. Tudo com o
+  # Python do runner, como no job único.
+  ci-sandbox:
+    name: ci-sandbox
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          # Mesma minor do dev local — lockfile e comportamento de teste estáveis.
+          bun-version: '1.3.11'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Instalar dependências (lockfile congelado)
+        run: bun install --frozen-lockfile
+
+      - name: Auditar dependências da imagem do Studio Pro
+        working-directory: packages/studio-runtime
+        run: bun run audit:image
+
+      - name: Construir imagem do Studio Pro
+        working-directory: packages/studio-runtime
+        run: bun run build:image
+
+      - name: Verificar imagem e objetivos dos kits no sandbox sem rede
+        working-directory: packages/studio-runtime
+        run: |
+          bun tests/image-smoke.ts
+          bun tests/validation-smoke.ts
+          bun tests/templates-smoke.ts
+
+      - name: Compilar o cenário regional Pro sem rede e preservar seu PNG
+        env:
+          STUDIO_REGIONAL_TEST_IMAGE: sistemazero-studio-runtime:verify
+        run: bun --no-env-file test ./packages/member-shell/tests/studio-regional-build.test.ts
+
+      # Studio's isolated unit runner intentionally discovers only src/. These QA
+      # helpers live beside Playwright specs and local CLIs, so select them explicitly.
+      - name: Validate local Python qualification contracts
+        run: |
+          bun --no-env-file test ./scripts/local-studio-stack/isolation.test.ts ./scripts/local-studio-stack/python-input.test.ts ./experiments/studio-python-runtime/qualification/space_arena.test.ts
+          python3 -B -m unittest discover -s experiments/studio-python-runtime/qualification -p input_presentation_test.py
+
+      - name: Validate Python performance and reproduction instruments
+        working-directory: packages/studio
+        run: bun --no-env-file test ./scripts/python/reproduction.test.ts ./scripts/python/approved-eval.test.ts ./e2e-runtime/performanceAcceptance.test.ts ./e2e-runtime/gamePerformance.test.ts ./e2e-python-editor/f1AcceptanceReporter.test.ts
+
+      - name: Verificar cancelamento Python por RPC no runtime real
+        working-directory: packages/studio-language-service
+        run: bun run verify:rpc
+        timeout-minutes: 2
+
+      - name: Preparar e verificar biblioteca padrão Python hermética
+        env:
+          STUDIO_PYTHON_BUILD_TEST_VENDOR_DIRECTORY: .cache/studio-python-runtime/vendor
+        run: |
+          bun packages/studio/scripts/build-python-runtime.ts
+          bun test ./packages/studio/scripts/python/prepare-stdlib.test.ts
+          bun test ./packages/studio/scripts/python/provided-modules.test.ts
+
+      - name: Provar objetivos Python com programas reais no sandbox sem rede
+        timeout-minutes: 8
+        env:
+          STUDIO_PYTHON_TEST_CACHE: ${{ github.workspace }}/.cache/studio-python-runtime
+        run: |
+          bun packages/studio-runtime/tests/python-mission-smoke.ts
+          bun packages/studio-runtime/tests/python-playtest-smoke.ts --docker --health
+
+      - name: Provar objetivos Jogo 3D e three.js no sandbox sem rede
+        timeout-minutes: 5
+        env:
+          STUDIO_PYTHON_TEST_CACHE: ${{ github.workspace }}/.cache/studio-python-runtime
+        run: bun packages/studio-runtime/tests/three-objectives-smoke.ts
+
+      - name: Preservar evidências dos objetivos Python e 3D
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: python-project-mission-evidence
+          retention-days: 7
+          if-no-files-found: ignore
+          path: |
+            .cache/studio-python-runtime/playtest-docker/**/native-output.json
+            .cache/studio-python-runtime/playtest-docker/**/python-playtest-result.json
+            .cache/studio-python-runtime/playtest-docker/**/cleanup.json
+            .cache/studio-python-runtime/mission-docker/**/process.json
+            .cache/studio-python-runtime/mission-docker/**/judge.json
+            .cache/studio-python-runtime/mission-docker/**/cleanup.json
+            .cache/studio-python-runtime/mission-docker/**/python-mission-options.json
+            .cache/studio-python-runtime/mission-docker/**/python-mission-result.json
+            .cache/studio-python-runtime/three-objectives/**/summary.json
+            .cache/studio-python-runtime/three-objectives/**/cleanup.json
+            .cache/studio-python-runtime/three-objectives/**/scene.jpg
+
+  # Conferências rápidas e independentes: tipos do promotor, arquivos gerados, a barreira de
+  # manutenção (inclui scripts/ci), o lint, o Molda, os Cenários 3D e as aulas interativas.
+  ci-demais:
+    name: ci-demais
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          # Mesma minor do dev local — lockfile e comportamento de teste estáveis.
+          bun-version: '1.3.11'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Instalar dependências (lockfile congelado)
+        run: bun install --frozen-lockfile
+
+      - name: Verificar tipos do promotor operacional Python
+        run: bun run --cwd packages/studio-runtime typecheck:promoter
+
+      - name: Conferir declarações portáteis da conversão Pro
+        run: bun run --cwd packages/studio check:pro-runtime-declarations
+
+      - name: Conferir bootstrap portátil do Multiplayer
+        run: bun run --cwd packages/studio check:multiplayer-bootstrap
+
+      - name: Verificar barreira de manutenção
+        run: bun test scripts/release scripts/ci scripts/cursos ./scripts/molda-cenarios-arte.test.ts
+
+      - name: Lint (biome ci)
+        # Exibir todos os erros: centenas de avisos/infos podem consumir o teto
+        # de diagnósticos e esconder a causa da reprovação. Não altera as regras.
+        run: bun run ci --diagnostic-level=error --max-diagnostics=none
+
+      # O Bun 1.3.11 ainda pode encerrar a VM durante o descarte de workers reais
+      # (oven-sh/bun#33936). A suíte completa usa o runtime corrigido, como o gravador;
+      # o restante do pipeline mantém seu runtime e a geração de artefatos atual.
+      - name: Testes do Molda no runtime corrigido de workers
+        working-directory: packages/molda
+        run: |
+          npm install --prefix "$RUNNER_TEMP/molda-runtime" --no-audit --no-fund bun@1.4.4
+          export PATH="$RUNNER_TEMP/molda-runtime/node_modules/.bin:$PATH"
+          bun --version
+          bun run test
+
+      # Pacotes puros e rápidos: documento, comandos e migração dos cenários 3D, a
+      # oficina e o cliente dos agentes. Nenhum outro job os executava.
+      - name: Cenários 3D (núcleo, motor, oficina e agente)
+        run: |
+          bun run --cwd packages/molda-cenarios conferir:runtime
+          bun run --cwd packages/studio check:scene3d-runtime
+          bun test --cwd packages/molda-cenarios-core
+          bun test --cwd packages/molda-cenarios-motor
+          bun test --cwd packages/molda-cenarios
+          bun test --cwd packages/molda-cenarios-agente
+
+      # O mesmo Python 3.14.2 com que estes passos rodavam no job único.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14.2'
+      - name: Conferir fonte versionada de preços familiares
+        run: python packages/catalog/scripts/export-family-pricing.py check
+
+      # Portão estático adicional ao bun test. Inclui os módulos parentais transferidos
+      # para o Família: nenhum crítico declarado pode sair do grafo de imports dos testes.
+      - name: Alcance dos módulos críticos de Kids e Família
+        run: |
+          bun --no-env-file test scripts/ci/report-test-reachability.test.ts
+          bun --no-env-file scripts/ci/report-test-reachability.ts
+
+      # Valida os 42 manifestos comuns, versionados junto dos roteiros em
+      # docs/aulas-interativas/<posto>/<curso>.
+      - name: Manifestos das aulas interativas
+        run: |
+          bun docs/aulas-interativas-tecnico/qa/validar-manifestos.ts
+
+
+      - name: Falas ElevenLabs atualizadas
+        run: bun docs/aulas-interativas-tecnico/qa/gerar-falas-elevenlabs.ts --check
+
+      - name: Roteiros das aulas interativas
+        run: python3 docs/aulas-interativas-tecnico/validar-roteiros.py
+
+      # O `bun run --filter '*' test` só cobre packages/*: os testes dos cinco cursos e os guardas
+      # do vocabulário comum (docs/aulas-interativas-tecnico/qa) nunca rodavam aqui (06/10/2026).
+      # Não precisam de banco nem de navegador: leem os manifestos e montam os projetos com o
+      # Blockly do Studio sobre o happy-dom.
+      - name: Testes dos cursos e guardas de vocabulário
+        run: bun test docs/aulas-interativas-tecnico/qa
+
+      - name: Tutoriais do Como Fazer
+        run: bun docs/como-fazer/validar.ts
 
   # O jogo tem uma prova própria: um problema no executor Pro não pode impedir que
   # suas revisões, migrations, contratos e cliente sejam exercitados neste mesmo commit.

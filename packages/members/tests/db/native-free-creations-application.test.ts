@@ -13,6 +13,7 @@ import {
   learningCreations,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { freeToolActorFixture } from '../fakes/free-tool-actor-fixture'
+import { simulateCanonicalCreationSource } from '../support/creation-source-mode-fixture'
 import {
   numberedAcceptanceFixture,
   numberedProofFixture,
@@ -25,6 +26,8 @@ describe.skipIf(!accessRightsDatabaseUrl)('aplicação nativa de criações livr
   const db = () => database.connection.db
   beforeAll(async () => {
     database = await openAccessRightsDatabase()
+    // Virada, lote V5: o gravador canônico da família e do adulto só grava com a fonte virada.
+    await simulateCanonicalCreationSource(database.connection)
   }, 60_000)
   afterAll(async () => {
     await database?.close()

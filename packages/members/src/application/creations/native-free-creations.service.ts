@@ -198,8 +198,10 @@ export class NativeFreeCreationsService {
     actor: LearningDeliveryActor,
     input: { catalogAudience: 'kids' | 'adult'; nonce: string; revision: number },
   ) {
-    const command = structuredClone(input)
-    return this.run(actor, { ...command, tool: 'pinta' }, 'read_own', (context) =>
+    // Virada, lote V5: o catálogo só escolhe a autorização; o repositório recebe o comando estrito
+    // (o teste de banco achou o `catalogAudience` recusado pelo esquema do repositório).
+    const { catalogAudience, ...command } = structuredClone(input)
+    return this.run(actor, { catalogAudience, tool: 'pinta' }, 'read_own', (context) =>
       this.deps.creations.paletteTicket(context, command),
     )
   }
@@ -207,8 +209,8 @@ export class NativeFreeCreationsService {
     actor: LearningDeliveryActor,
     input: { catalogAudience: 'kids' | 'adult'; itemId: string },
   ) {
-    const command = structuredClone(input)
-    return this.run(actor, { ...command, tool: 'studio' }, 'read_own', (context) =>
+    const { catalogAudience, ...command } = structuredClone(input)
+    return this.run(actor, { catalogAudience, tool: 'studio' }, 'read_own', (context) =>
       this.deps.creations.studioHead(context, command),
     )
   }
@@ -216,8 +218,8 @@ export class NativeFreeCreationsService {
     actor: LearningDeliveryActor,
     input: { catalogAudience: 'kids' | 'adult'; itemId: string; nonce: string; revision: number },
   ) {
-    const command = structuredClone(input)
-    return this.run(actor, { ...command, tool: 'studio' }, 'read_own', (context) =>
+    const { catalogAudience, ...command } = structuredClone(input)
+    return this.run(actor, { catalogAudience, tool: 'studio' }, 'read_own', (context) =>
       this.deps.creations.studioTicket(context, command),
     )
   }

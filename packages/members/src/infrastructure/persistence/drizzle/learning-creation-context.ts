@@ -111,7 +111,11 @@ export async function bindNewLearningCreation(
   if (invalid.length) throw new LearningSubjectClassificationRequiredError()
 }
 
-/** Só uma decisão histórica explícita e já gravada pode ocupar esta chave; nunca substituir vínculo. */
+/**
+ * Só uma decisão histórica explícita e já gravada pode ocupar esta chave; nunca substituir vínculo.
+ * Virada, lote V4: um vínculo de reserva nativa do MESMO sujeito e criador já ocupa a chave com um
+ * fato exato e é aceito como está (nada é reescrito).
+ */
 export async function bindReviewedLearningCreation(
   store: Reader,
   input: {
@@ -140,7 +144,8 @@ export async function bindReviewedLearningCreation(
   await input.beforeSql()
   const [accepted] = await store.execute<{ valid: boolean }>(sql`select (
       b.subject_kind=${identity.kind} and b.creator_account_snapshot_id=${owner.accountId}::uuid
-      and b.source='reviewed_history' and b.decision_id=${decisionId}::uuid and b.source_hash=${sourceHash}
+      and ((b.source='reviewed_history' and b.decision_id=${decisionId}::uuid and b.source_hash=${sourceHash})
+        or (b.source='native_reservation' and b.decision_id is null and b.source_hash is null))
       and b.binding_hash=${creationSubjectBindingHashSql(sql.raw('b'))}) is true as valid
     from ${creationSubjectBindings} b where b.user_id=${key.userId}::uuid
       and b.physical_audience=${key.physicalAudience} and b.scope=${key.scope}

@@ -7,6 +7,8 @@ import type {
   LiveHomeCreationIndex,
   LiveHomeProjectStorage,
 } from '../../domain/ports/live-home-projects.port'
+import { canonicalRowIsLive } from '../persistence/drizzle/canonical-provenance'
+import { readCreationSourceMode } from '../persistence/drizzle/creation-source-control'
 import type { Database } from '../persistence/drizzle/db'
 import { creations, learningCreations } from '../persistence/drizzle/schema'
 
@@ -51,11 +53,22 @@ function toCreation(learnerId: string, row: Row): LiveHomeCreation | null {
  * Índice das criações do Estúdio do perfil: o canônico (`learning_creations`) manda; o antigo
  * (`creations`) só vale para o item que ainda não passou para o canônico. Só itens vivos e já
  * confirmados (com arquivo guardado).
+ *
+ * Virada, lote V5, pela fonte global:
+ * - `legacy` e `frozen`: o canônico só do perfil da escola (sem conta criadora) e o V1, como hoje. A
+ *   linha canônica da família (uma cópia importada no escuro, um corte abortado) não aparece.
+ * - `canonical`: só o canônico, sem o V1. Uma obra apagada no canônico não volta pelo V1, e o que
+ *   ficou fora da importação (em revisão) não é oferecido; a mesma régua da posse.
  */
 export class DrizzleLiveHomeCreationIndex implements LiveHomeCreationIndex {
   constructor(private readonly db: Database) {}
 
-  private canonical(learnerId: string, itemId?: string) {
+  /** O modo da fonte global, numa leitura curta; sem a linha (ou com falha), o de hoje. */
+  private async sourceIsCanonical() {
+    return (await readCreationSourceMode(this.db)) === 'canonical'
+  }
+
+  private canonical(learnerId: string, canonicalSource: boolean, itemId?: string) {
     return this.db
       .select({
         itemId: learningCreations.itemId,
@@ -73,8 +86,13 @@ export class DrizzleLiveHomeCreationIndex implements LiveHomeCreationIndex {
           eq(learningCreations.subjectKind, 'learner_profile'),
           eq(learningCreations.userId, learnerId),
           eq(learningCreations.tool, 'studio'),
+          // Virada, lote V5: fora de `canonical`, só a linha do perfil da escola (sem conta
+          // criadora), como hoje.
+          ...(canonicalSource ? [] : [isNull(learningCreations.accountId)]),
           isNull(learningCreations.deletedAt),
           isNotNull(learningCreations.storageRef),
+          // Virada, lote V4: a cópia importada só manda depois da ativação.
+          canonicalRowIsLive(learningCreations.provenance),
           ...(itemId ? [eq(learningCreations.itemId, itemId)] : []),
         ),
       )
@@ -110,10 +128,9 @@ export class DrizzleLiveHomeCreationIndex implements LiveHomeCreationIndex {
   }
 
   async candidates(learnerId: string, limit: number): Promise<LiveHomeCandidate[]> {
-    const [canonical, legacy] = await Promise.all([
-      this.canonical(learnerId),
-      this.legacy(learnerId),
-    ])
+    const canonicalSource = await this.sourceIsCanonical()
+    const canonical: Row[] = await this.canonical(learnerId, canonicalSource)
+    const legacy: Row[] = canonicalSource ? [] : await this.legacy(learnerId)
     const seen = new Set(canonical.map((row) => row.itemId))
     const rows: Row[] = [...canonical, ...legacy.filter((row) => !seen.has(row.itemId))]
     // O selado (cenário regional) ainda não vai para a oficina: nem aparece na escolha.
@@ -134,8 +151,10 @@ export class DrizzleLiveHomeCreationIndex implements LiveHomeCreationIndex {
   }
 
   async current(learnerId: string, itemId: string): Promise<LiveHomeCreation | null> {
-    const [canonical] = await this.canonical(learnerId, itemId)
+    const canonicalSource = await this.sourceIsCanonical()
+    const [canonical] = await this.canonical(learnerId, canonicalSource, itemId)
     if (canonical) return toCreation(learnerId, canonical)
+    if (canonicalSource) return null
     const [legacy] = await this.legacy(learnerId, itemId)
     return legacy ? toCreation(learnerId, legacy) : null
   }

@@ -52,6 +52,11 @@ export {
 } from './creation-history.schema'
 
 import {
+  creationHistoryImportRows,
+  creationHistoryPrecopies,
+  creationSourceUnfreezes,
+} from './creation-history-import.schema'
+import {
   creationSourceCutItems,
   creationSourceCutOperations,
   creationSourceCuts,
@@ -61,6 +66,11 @@ import { creationSubjectGenerations } from './creation-subject-generation.schema
 import { storageOriginKeyColumn } from './storage-origin-key.schema'
 import { subjectDomainOrigins, subjectDomainReviewReceipts } from './subject-domain-origin.schema'
 
+export {
+  creationHistoryImportRows,
+  creationHistoryPrecopies,
+  creationSourceUnfreezes,
+} from './creation-history-import.schema'
 export {
   creationSourceCutItems,
   creationSourceCutOperations,
@@ -4058,6 +4068,22 @@ function canonicalCreationOwnerFields() {
     userId: uuid('subject_id').notNull(),
     accountId: uuid('creator_account_snapshot_id'),
     storageOriginKey: storageOriginKeyColumn(),
+    ...canonicalCreationProvenanceFields(),
+  }
+}
+
+/**
+ * Virada, lote V4: de onde veio a linha canônica. `native_intent` (o padrão: todo gravador nativo)
+ * ou `history_import` (a importação do histórico V1, com a admissão que a escreveu). O CHECK e a FK
+ * entram NOT VALID na custom 0306 e são validados num lote posterior, numa custom própria.
+ */
+function canonicalCreationProvenanceFields() {
+  return {
+    provenance: text('provenance')
+      .$type<'native_intent' | 'history_import'>()
+      .notNull()
+      .default('native_intent'),
+    importAdmissionId: uuid('import_admission_id'),
   }
 }
 
@@ -7368,6 +7394,9 @@ export const schema = {
   creationSourceCutItems,
   creationSourceCutOperations,
   creationSourceImportObjects,
+  creationHistoryPrecopies,
+  creationHistoryImportRows,
+  creationSourceUnfreezes,
   subjectDomainOrigins,
   subjectDomainReviewReceipts,
   lessonCreationIntents,

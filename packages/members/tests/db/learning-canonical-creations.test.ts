@@ -38,6 +38,10 @@ import {
   learningCreations,
   learningPintaCausalObjects,
 } from '../../src/infrastructure/persistence/drizzle/schema'
+import {
+  useCreationSourceMode,
+  withCreationSourceMode,
+} from '../support/creation-source-mode-fixture'
 import { insertFreeToolLicenseFixture } from '../support/free-tool-license-fixture'
 import { learningCreationContextFixture } from '../support/learning-creation-context-fixture'
 import {
@@ -56,6 +60,9 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-02 U1b: stores canônicos de cria�
     new DrizzleCanonicalLearningCreationsRepository(db(), readClock)
   beforeAll(async () => {
     database = await openAccessRightsDatabase()
+    // Virada, lote V5: o gravador canônico da família e do adulto só grava com a fonte virada; a
+    // semente V1 grava com a fonte em `legacy` (o gatilho 0219).
+    await useCreationSourceMode(database.connection, 'canonical')
     await db()
       .insert(adultJourneyPolicy)
       .values({
@@ -166,27 +173,30 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-02 U1b: stores canônicos de cria�
     const f = await fixture(),
       legacy = new DrizzleCreationsRepository(db(), 'kids'),
       input = palette()
-    const old = await legacy.reserveUpload({
-      ...input,
-      userId: f.creator,
-      accountId: f.creator,
-      now: clock(),
-    })
-    if (!old.ok || !old.paletteTicket)
-      throw new Error('A fonte exige ticket real da paleta antiga.')
-    // Prova da persistência do protocolo: a verificação de bytes R2 é outra unidade, não um Auth fake.
-    expect(
-      await legacy.commit({
+    // A semente V1 grava com a fonte em `legacy` (o gatilho 0219); depois volta ao `canonical`.
+    await withCreationSourceMode(database.connection, 'legacy', async () => {
+      const old = await legacy.reserveUpload({
+        ...input,
         userId: f.creator,
-        tool: 'pinta',
-        itemId: input.itemId,
-        revision: old.revision,
-        storageRef: 'não usado pelo protocolo de paleta',
+        accountId: f.creator,
         now: clock(),
-        limits,
-        paletteProof: { accountId: f.creator, ticket: old.paletteTicket, sha256: 'a'.repeat(64) },
-      }),
-    ).toMatchObject({ ok: true })
+      })
+      if (!old.ok || !old.paletteTicket)
+        throw new Error('A fonte exige ticket real da paleta antiga.')
+      // Prova da persistência do protocolo: a verificação de bytes R2 é outra unidade, não um Auth fake.
+      expect(
+        await legacy.commit({
+          userId: f.creator,
+          tool: 'pinta',
+          itemId: input.itemId,
+          revision: old.revision,
+          storageRef: 'não usado pelo protocolo de paleta',
+          now: clock(),
+          limits,
+          paletteProof: { accountId: f.creator, ticket: old.paletteTicket, sha256: 'a'.repeat(64) },
+        }),
+      ).toMatchObject({ ok: true })
+    })
     const oldRows = await db().select().from(creations).where(eq(creations.userId, f.creator)),
       oldFloors = await db()
         .select()
@@ -264,14 +274,16 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-02 U1b: stores canônicos de cria�
     const f = await fixture(),
       input = command(),
       legacy = new DrizzleCreationsRepository(db(), 'kids')
-    expect(
-      await legacy.reserveUpload({
-        ...input,
-        userId: f.creator,
-        accountId: f.creator,
-        now: clock(),
-      }),
-    ).toMatchObject({ ok: true })
+    await withCreationSourceMode(database.connection, 'legacy', async () => {
+      expect(
+        await legacy.reserveUpload({
+          ...input,
+          userId: f.creator,
+          accountId: f.creator,
+          now: clock(),
+        }),
+      ).toMatchObject({ ok: true })
+    })
     await db().insert(accountDeletionFences).values({ accountId: f.creator, createdAt: clock() })
     expect(await native().get(f.child, { tool: input.tool, itemId: input.itemId })).toBeNull()
     expect(await native().reserve(f.child, input)).toMatchObject({ ok: true })
@@ -474,7 +486,12 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-02 U1b: stores canônicos de cria�
   test('a mesma primitiva de época mantém bigint e não incrementa o piso de outro sujeito ou da fonte', async () => {
     const f = await fixture(),
       oldActor = { userId: f.creator, accountId: f.creator, audience: 'kids' as const }
-    expect(await bumpPintaEpoch(db(), oldActor, true, 6)).toBe(1n)
+    // A primitiva grava direto (sem a régua dos transportes): o V1 só com a fonte em `legacy`.
+    expect(
+      await withCreationSourceMode(database.connection, 'legacy', () =>
+        bumpPintaEpoch(db(), oldActor, true, 6),
+      ),
+    ).toBe(1n)
     const advance = (context: LearningCreationContext) =>
       withLearningStorageWrite(db(), context.storage, clock, async (tx, identity, _at, budget) => {
         await qualifyCreationSubjectGeneration(tx, context, true, budget)
