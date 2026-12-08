@@ -10,6 +10,7 @@ import { afterAll, beforeEach, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { PINTA_INVENTORY_READER_VERSION } from '@sistemazero/core/creations'
 import { canonicalCreationObjectKey } from '@sistemazero/core/creations/canonical-object-retirement'
+import type postgres from 'postgres'
 import { inspectCreationHistoryAuthority } from '../../src/application/creations/creation-history-authority'
 import { CreationSourceCutService } from '../../src/application/creations/creation-source-cut.service'
 import { CreationSubjectAnchoringService } from '../../src/application/creations/creation-subject-anchoring.service'
@@ -20,6 +21,7 @@ import {
 import { CreationSourceDeactivationRefusedError } from '../../src/domain/creations/creation-history-import'
 import {
   CreationCutActiveUnresolvedError,
+  CreationCutConflictError,
   CreationSourceActivationRefusedError,
 } from '../../src/domain/creations/creation-source-cut'
 import { AccessDeniedError } from '../../src/domain/entitlement/entitlement.errors'
@@ -533,6 +535,121 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       const proof = await expectDeactivationRefused(ctx)
       expect(proof).toMatchObject({ nativeIntents: 1, baselineIntents: 0, nativeRows: 0 })
     }, 120000)
+
+    test('as recusas da ativação: V1 mudado depois do selo, linha importada mudada ou sumida, arquivo não medido ou diferente, chave sem commit e linha fora do corte', async () => {
+      const storage = fakeUgcStorage()
+      const seeded = await seed(storage)
+      const s = services(seeded.auth)
+      await anchor(s.anchoring)
+      const run = randomUUID()
+      await s.cut.precopy(actor, { run, apply: true })
+      await drainCreationPrecopies(s.imports, storage)
+      await s.cut.freeze(actor, { run })
+      const frozen = await control()
+      const cutId = (await s.cut.capture(actor, { run })).cut.id
+      await s.cut.classify(actor, { run, cutId, apply: true })
+      expect((await s.cut.import(actor, { run, cutId, apply: true })).failed).toEqual({})
+      await s.cut.seal(actor, { run, cutId, apply: true })
+      shift = AFTER_DRAIN_MS
+      const preview = async (id = cutId, r = run) =>
+        (await s.cut.activate(actor, { run: r, cutId: id, apply: false })).preview
+      const refused = async (id = cutId, r = run) =>
+        failure(
+          s.cut.activate(actor, {
+            run: r,
+            cutId: id,
+            apply: true,
+            acceptedSkipsRoot: (await preview(id, r)).activeSkipped.root,
+          }),
+        )
+      /** Uma falsificação de banco descartável: os gatilhos da tabela desligados só nesta transação. */
+      const forge = (table: string, work: (tx: postgres.TransactionSql) => Promise<unknown>) =>
+        q().begin(async (tx) => {
+          await tx.unsafe(`alter table members.${table} disable trigger user`)
+          await work(tx)
+          await tx.unsafe(`alter table members.${table} enable trigger user`)
+        })
+      expect((await preview()).blockers).toEqual({ active_skipped_subjects: 1 })
+      expect((await preview()).objects.measured).toBeGreaterThan(0)
+
+      // O V1 mudou depois do selo: a ativação recusa (o selo não vale mais); desfeito, a prévia volta.
+      await forge(
+        'creations',
+        (tx) => tx`update members.creations set name=name||' (mudou)'
+        where user_id=${seeded.ids.kid} and item_id='k-molda'`,
+      )
+      expect(await refused()).toBeInstanceOf(CreationCutConflictError)
+      await forge(
+        'creations',
+        (tx) => tx`update members.creations set name=left(name,length(name)-8)
+        where user_id=${seeded.ids.kid} and item_id='k-molda'`,
+      )
+
+      // Uma linha importada diferente do livro.
+      await q()`update members.learning_creations set name='Mudou' where subject_id=${seeded.ids.adult} and item_id='a-molda'`
+      expect((await preview()).blockers).toMatchObject({ imported_rows_changed: 1 })
+      expect(await refused()).toBeInstanceOf(CreationSourceActivationRefusedError)
+      const [original] = await q()<{ name: string }[]>`select name from members.creations
+        where user_id=${seeded.ids.adult} and item_id='a-molda'`
+      await q()`update members.learning_creations set name=${original?.name ?? ''}
+        where subject_id=${seeded.ids.adult} and item_id='a-molda'`
+      expect((await preview()).blockers).toEqual({ active_skipped_subjects: 1 })
+
+      // Um arquivo medido diferente da origem, e um arquivo sem recibo medido.
+      const [object] = await q()<{ id: string; receipt: unknown; hash: string }[]>`
+        select admission_id::text||':'||target_key_hash as id, receipt, receipt_hash as hash
+        from members.creation_source_import_objects where cut_id=${cutId} and state='measured' limit 1`
+      if (!object) throw new Error('A importação devia ter arquivos medidos.')
+      const where = (tx: postgres.TransactionSql) =>
+        tx`admission_id::text||':'||target_key_hash=${object.id}`
+      await forge(
+        'creation_source_import_objects',
+        (tx) => tx`update members.creation_source_import_objects
+        set receipt=jsonb_set(receipt,'{targetBytes}',to_jsonb((receipt->>'targetBytes')::int+1)) where ${where(tx)}`,
+      )
+      expect((await preview()).blockers).toMatchObject({ objects_unequal: 1 })
+      expect(await refused()).toBeInstanceOf(CreationSourceActivationRefusedError)
+      await forge(
+        'creation_source_import_objects',
+        (tx) => tx`update members.creation_source_import_objects
+        set state='planned', receipt=null, receipt_hash=null where ${where(tx)}`,
+      )
+      expect((await preview()).blockers).toMatchObject({ objects_unmeasured: 1 })
+      expect(await refused()).toBeInstanceOf(CreationSourceActivationRefusedError)
+      await forge(
+        'creation_source_import_objects',
+        (tx) => tx`update members.creation_source_import_objects
+        set state='measured', receipt=${tx.json(object.receipt as postgres.JSONValue)}, receipt_hash=${object.hash}
+        where ${where(tx)}`,
+      )
+      expect((await preview()).blockers).toEqual({ active_skipped_subjects: 1 })
+
+      // Uma linha importada sumida sem apagamento legítimo.
+      await forge(
+        'learning_creations',
+        (tx) => tx`delete from members.learning_creations
+        where subject_id=${seeded.ids.adult} and item_id='a-molda'`,
+      )
+      expect((await preview()).blockers).toMatchObject({ imported_rows_missing: 1 })
+      expect(await refused()).toBeInstanceOf(CreationSourceActivationRefusedError)
+
+      // Outro corte da mesma pausa, selado sem importar: as chaves ativas sem commit e as linhas
+      // importadas pelo primeiro corte, fora deste.
+      await s.cut.abort(actor, { run, cutId })
+      const again = randomUUID()
+      const secondCut = (await s.cut.capture(actor, { run: again })).cut.id
+      await s.cut.classify(actor, { run: again, cutId: secondCut, apply: true })
+      await s.cut.seal(actor, { run: again, cutId: secondCut, apply: true })
+      const late = await preview(secondCut, again)
+      expect(late.itemsWithoutCommit).toBeGreaterThan(0)
+      expect(late.blockers).toMatchObject({
+        items_without_commit: late.itemsWithoutCommit,
+        imported_rows_outside_cut: late.rows.outside,
+      })
+      expect(late.rows.outside).toBeGreaterThan(0)
+      expect(await refused(secondCut, again)).toBeInstanceOf(CreationSourceActivationRefusedError)
+      expect(await control()).toEqual(frozen)
+    }, 180000)
 
     /** Um perfil da família com uma criação V1, conhecido pelo Auth sintético. */
     async function seedKid(
