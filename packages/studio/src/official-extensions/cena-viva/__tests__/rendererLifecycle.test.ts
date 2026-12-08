@@ -63,7 +63,11 @@ describe('Cena Viva: construção interrompida do renderer 3D', () => {
   test('preserva recuperação saudável, descarte normal e método próprio do canvas', () => {
     const canvas = document.createElement('canvas')
     const nativeAdd = canvas.addEventListener
-    const ownAdd: typeof canvas.addEventListener = (type, listener, options) => {
+    const ownAdd: typeof canvas.addEventListener = (
+      type: string,
+      listener: EventListenerOrEventListenerObject,
+      options?: boolean | AddEventListenerOptions,
+    ) => {
       nativeAdd.call(canvas, type, listener, options)
     }
     Object.defineProperty(canvas, 'addEventListener', {

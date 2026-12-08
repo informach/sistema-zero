@@ -47,7 +47,7 @@ export const gameTwoDAudioRuntime = `  // ---- Áudio (Web Audio, sem assets) --
     } catch (e) {}
     return audioCtx;
   }
-  function _tryResumeAudioContext() {
+  function _tryResumeAudio() {
     var ctx = audioCtx;
     if (_paused || !ctx) return false;
     if (ctx.state !== 'suspended' || typeof ctx.resume !== 'function') return true;
@@ -66,7 +66,7 @@ export const gameTwoDAudioRuntime = `  // ---- Áudio (Web Audio, sem assets) --
     _releaseClips();
     if (_paused) return;
     var ctx = ensureAudio();
-    _tryResumeAudioContext();
+    _tryResumeAudio();
     if (ctx && !_musicStop && _musicState && !_paused && _musicTimer === null) _musicNext();
   }
   if (window.addEventListener) {
@@ -79,7 +79,7 @@ export const gameTwoDAudioRuntime = `  // ---- Áudio (Web Audio, sem assets) --
     var ctx = ensureAudio();
     if (!ctx) return;
     try {
-      if (!_tryResumeAudioContext()) return;
+      if (!_tryResumeAudio()) return;
       var osc = ctx.createOscillator();
       var gain = ctx.createGain();
       osc.type = 'square';
@@ -101,7 +101,7 @@ export const gameTwoDAudioRuntime = `  // ---- Áudio (Web Audio, sem assets) --
     var ctx = ensureAudio();
     if (!ctx) return;
     try {
-      if (!_tryResumeAudioContext()) return;
+      if (!_tryResumeAudio()) return;
       var osc = ctx.createOscillator(), gain = ctx.createGain();
       var t = ctx.currentTime;
       osc.type = type || 'square';
@@ -123,7 +123,7 @@ export const gameTwoDAudioRuntime = `  // ---- Áudio (Web Audio, sem assets) --
     var ctx = ensureAudio();
     if (!ctx) return;
     try {
-      if (!_tryResumeAudioContext()) return;
+      if (!_tryResumeAudio()) return;
       var t0 = ctx.currentTime;
       var pk = _finiteNumber(peak, 0.1);
       for (var i = 0; i < notes.length; i++) {

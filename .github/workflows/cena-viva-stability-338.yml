@@ -50,7 +50,13 @@ jobs:
           retention-days: 7
       - name: Falhas de áudio e de construção da mesa, pausa e retomada
         working-directory: packages/studio
-        run: bun --no-env-file test src/official-extensions/cena-viva src/official-extensions/game-2d/__tests__/engine.test.ts src/official-extensions/game-2d/__tests__/runtime.test.ts src/official-extensions/game-2d/__tests__/runtimeArchitecture.test.ts src/official-extensions/game-2d/__tests__/runtimeTypecheck.test.ts
+        run: bun --no-env-file test src/official-extensions/cena-viva src/official-extensions/game-2d/__tests__/engine.test.ts src/official-extensions/game-2d/__tests__/runtime.test.ts src/official-extensions/game-2d/__tests__/runtimeArchitecture.test.ts src/official-extensions/game-2d/__tests__/runtimeTypecheck.test.ts src/official-extensions/game-2d/__tests__/bundle.test.ts
+      - name: Conferir declarações da cópia histórica
+        working-directory: packages/studio
+        run: bun --no-env-file test src/modes/pro/runtimeDeclarations.test.ts
+      - name: Conferir projeção atual e atualização explícita do histórico no BFF
+        working-directory: packages/member-shell
+        run: bun --no-env-file test tests/studio-regional-build.test.ts
       - name: Manter o orçamento de carregamento
         working-directory: packages/studio
         env:

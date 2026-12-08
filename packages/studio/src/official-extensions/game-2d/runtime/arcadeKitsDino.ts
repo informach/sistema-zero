@@ -428,7 +428,7 @@ export const gameTwoDArcadeDinoRuntime = `  // ---- Pulo no chão (genérico) + 
     var ctx = ensureAudio();
     if (!ctx) return;
     try {
-      if (!_tryResumeAudioContext()) return;
+      if (!_tryResumeAudio()) return;
       var o = ctx.createOscillator(), g = ctx.createGain();
       o.type = 'square';
       var t = ctx.currentTime;
@@ -445,7 +445,7 @@ export const gameTwoDArcadeDinoRuntime = `  // ---- Pulo no chão (genérico) + 
     var ctx = ensureAudio();
     if (!ctx) return;
     try {
-      if (!_tryResumeAudioContext()) return;
+      if (!_tryResumeAudio()) return;
       var o = ctx.createOscillator(), g = ctx.createGain();
       o.type = 'sawtooth';
       var t = ctx.currentTime;
@@ -462,7 +462,7 @@ export const gameTwoDArcadeDinoRuntime = `  // ---- Pulo no chão (genérico) + 
     var ctx = ensureAudio();
     if (!ctx) return;
     try {
-      if (!_tryResumeAudioContext()) return;
+      if (!_tryResumeAudio()) return;
       var t = ctx.currentTime;
       function note(freq, start, dur) {
         var o = ctx.createOscillator(), g = ctx.createGain();
