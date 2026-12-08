@@ -14,9 +14,12 @@ import { runFamiliaComponentBrowser } from './fixtures/familia-component-browser
 // 1. `legacy` (sem o campo na leitura da aula): o rascunho sobe pela nuvem V1 de sempre
 //    (`/api/creations/lesson-pinta/...`), nada vai ao canônico, e o envio do desenho vai à entrega de
 //    sempre. É o comportamento de hoje.
-// 2. A pausa (`migrating`): o V1 responde 503 `CREATION_SOURCE_MIGRATING`; a pílula diz, com calma,
-//    que o trabalho está guardado neste aparelho; quando a pausa acaba desfeita (o descongelamento),
-//    a fila esvazia no V1 sozinha e a pílula volta a "Guardado na sua conta".
+// 2. A pausa (`migrating`): reabrir não sobe nada (as marcas deste aparelho dizem que o desenho já
+//    está na conta); quem põe o desenho na fila é o "Enviar", que guarda na conta o que está na tela
+//    antes de enviar. O V1 responde 503 `CREATION_SOURCE_MIGRATING`; a pílula diz, com calma, que o
+//    trabalho está guardado neste aparelho; quando a pausa acaba desfeita (o descongelamento), a fila
+//    esvazia no V1 sozinha, a pílula volta a "Guardado na sua conta" e o envio segue pela entrega de
+//    sempre.
 // 3. `canonical_subject` (a virada simulada): o rascunho vai ao transporte de todo sujeito
 //    (`/api/criacoes/aulas/...`), com o MESMO bloco e a base que este aparelho já conhecia (as marcas
 //    da nuvem V1 valem: a importação mantém a revisão). O envio do desenho segue pela rota de sempre
@@ -42,7 +45,6 @@ const state = {
   fingerprint: null,
   pending: null,
   pauses: 0,
-  hideV1: false,
 }
 const calls = []
 const lessonFor = () =>
@@ -75,11 +77,10 @@ await runFamiliaComponentBrowser(
       if (url.pathname.endsWith('/navigation')) return send({ sectionId: null })
       // ── A nuvem V1 de sempre (o rascunho do Pinta completo, formato 8).
       if (url.pathname.startsWith(V1)) {
-        // A leitura V1 do rascunho: a revisão confirmada (a entrega confere o desenho selado). Na
-        // pausa, esta página faz de conta que é outro aparelho: nada na conta ainda, então o bloco
-        // sobe o que está neste aparelho e a fila encontra a pausa.
+        // A leitura V1 do rascunho: a revisão confirmada (a entrega confere o desenho selado). Fora
+        // de `legacy` ela não acha nada (a reabertura fica com o que está neste aparelho).
         if (url.pathname === `${V1}/download`) {
-          if (state.mode !== 'legacy' || state.revision === 0 || state.hideV1)
+          if (state.mode !== 'legacy' || state.revision === 0)
             return send({ error: { code: 'CREATION_NOT_FOUND' } }, 404)
           const at = new Date().toISOString()
           return send({
@@ -238,12 +239,20 @@ await runFamiliaComponentBrowser(
 
     // ── 2. A pausa: o "migrando" e a fila que esvazia depois do descongelamento.
     state.mode = 'frozen'
-    state.hideV1 = true
     const before = calls.length
     await open('migrating')
+    // Reabrir não sobe nada (o desenho deste aparelho já está na conta): sem trabalho na fila, a
+    // pílula não diz nada. A criança aperta Enviar na pausa: o desenho entra na fila e espera.
+    assert.equal(
+      calls.slice(before).some((c) => c.path === `${V1}/upload`),
+      false,
+      'reabrir na pausa não sobe o desenho que já está na conta',
+    )
+    await page.getByRole('button', { name: 'Enviar meu desenho' }).click()
+    await page.getByRole('dialog').getByRole('button', { name: 'Enviar', exact: true }).click()
     await page.getByText(MIGRANDO).first().waitFor({ timeout: 45_000 })
     assert.equal(await page.getByText(/Não consegui guardar|Não deu para guardar/).count(), 0)
-    await waitForCall('a fila tentou de novo na pausa', () => state.pauses >= 1)
+    await waitForCall('a fila tentou de novo na pausa', () => state.pauses >= 2)
     await page.screenshot({ path: join(artifacts, 'migrando.png'), fullPage: true })
     // O descongelamento: a virada volta atrás; a fila esvazia no V1 sozinha.
     state.mode = 'legacy'
@@ -253,6 +262,12 @@ await runFamiliaComponentBrowser(
       60_000,
     )
     await page.getByText('Guardado na sua conta').first().waitFor({ timeout: 60_000 })
+    // O envio apertado na pausa termina sozinho, pela entrega de sempre.
+    await page.getByText(/^Desenho enviado!/).waitFor({ timeout: 60_000 })
+    assert.ok(
+      calls.slice(before).some((c) => c.path === ENTREGA && c.method === 'POST'),
+      'depois da pausa o envio foi à entrega de sempre',
+    )
     assert.equal(
       calls.slice(before).some((c) => c.path.startsWith('/api/criacoes/')),
       false,
