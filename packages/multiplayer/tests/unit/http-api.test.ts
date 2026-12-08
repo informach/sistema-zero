@@ -149,6 +149,35 @@ describe('HTTP das salas', () => {
     })
   })
 
+  test('a criação leva o sinal de quem pediu: a borda que desiste cancela a leitura e a transação', async () => {
+    let seen: AbortSignal | undefined
+    const handle = api({
+      create: async (_actor, _input, options) => {
+        seen = options?.signal
+        return {
+          roomId: 'r',
+          generation: 1,
+          authorSlot: 1,
+          revision: 'r1',
+          status: 'reserved',
+          reservedUntil: '2026-12-07T12:00:30.000Z',
+        }
+      },
+    })
+    const controller = new AbortController()
+    const request = new Request('http://mp/v1/rooms', {
+      method: 'POST',
+      headers: gateway({ 'idempotency-key': 'chave-de-teste-00001' }),
+      body: JSON.stringify({ origin: { kind: 'publication', publicationId: 'p' } }),
+      signal: controller.signal,
+    })
+    expect((await handle(request)).status).toBe(201)
+    expect(seen).toBeDefined()
+    expect(seen?.aborted).toBe(false)
+    controller.abort()
+    expect(seen?.aborted).toBe(true)
+  })
+
   test('a recusa tipada sai com o código do contrato e o status dele, sem detalhe interno', async () => {
     const handle = api({
       reserveSeat: async () => {

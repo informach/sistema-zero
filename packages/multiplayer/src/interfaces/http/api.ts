@@ -129,10 +129,16 @@ export function createHttpApi(deps: HttpApiDeps) {
       )
       if (!body) throw new RoomRefusal('RULES_INVALID')
       if (isCreate) {
-        const created = await deps.rooms.create(actor, {
-          origin: body.origin,
-          idempotencyKey: request.headers.get('idempotency-key') ?? '',
-        })
+        // O sinal do pedido: a borda que desiste (prazo de 10 s) cancela a leitura da cópia e a
+        // transação antes do commit, e a sala não fica órfã.
+        const created = await deps.rooms.create(
+          actor,
+          {
+            origin: body.origin,
+            idempotencyKey: request.headers.get('idempotency-key') ?? '',
+          },
+          { signal: request.signal },
+        )
         return json(201, { room: created })
       }
       const [, roomId] = roomRoute as RegExpExecArray

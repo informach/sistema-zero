@@ -2,10 +2,15 @@ import { afterEach, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { COMMITTED_KERNEL_HASH } from '@sistemazero/multiplayer-sim/committed-kernel'
 import { compileSavedMultiplayerProject } from '@sistemazero/studio/multiplayer-saved-project'
+import { multiplayerGatewayFromEnv } from '../../../api-gateway/src/infrastructure/config/multiplayer-routes'
 import { familyProject } from '../../../studio/tests/multiplayer/fixtures'
 import type { MultiplayerActor } from '../../src/domain/actor'
-import { SavedProjectResolver } from '../../src/infrastructure/origin/saved-project.resolver'
+import {
+  SAVED_PROJECT_RESOLVE_TIMEOUT_MS,
+  SavedProjectResolver,
+} from '../../src/infrastructure/origin/saved-project.resolver'
 import { SavedProjectArtifacts } from '../../src/infrastructure/origin/saved-project-artifacts'
+import { roomOriginKey } from '../../src/infrastructure/persistence/drizzle/room-origin'
 import {
   type SealedProject,
   savedProjectRequest,
@@ -40,6 +45,7 @@ function setup(
     actor?: MultiplayerActor
     sealedFor?: string
     tamper?: (s: SealedProject) => void
+    artifacts?: SavedProjectArtifacts
   } = {},
 ) {
   const actor = options.actor ?? team()
@@ -52,7 +58,7 @@ function setup(
   options.tamper?.(sealed)
   const storage = startSealedStorage(sealed.objects)
   stops.push(() => storage.stop())
-  const artifacts = new SavedProjectArtifacts()
+  const artifacts = options.artifacts ?? new SavedProjectArtifacts()
   const resolver = new SavedProjectResolver({
     storageBase: new URL(storage.base),
     allowLoopbackHttp: true,
@@ -86,6 +92,8 @@ describe('origem "projeto salvo": a cópia selada, conferida e compilada no serv
     })
     expect(result.room.ownershipReceiptHash).toBeNull()
     expect(result.room.manifest.kernelHash).toBe(COMMITTED_KERNEL_HASH)
+    // As regras só ficam quando a sala nasce (o serviço confirma a reserva depois da transação).
+    result.room.hold?.commit(now())
     const rules = await s.artifacts.rules({
       origin: result.room.origin,
       rulesHash: result.room.manifest.rulesHash,
@@ -222,11 +230,121 @@ describe('origem "projeto salvo": a cópia selada, conferida e compilada no serv
     const s = setup()
     const result = await s.resolver.resolve({ actor: s.actor, origin: s.request, now: now() })
     if (!result.ok) throw new Error('recusado')
-    // Recém-resolvida, a origem espera a sala nascer.
+    result.room.hold?.commit(now())
+    // Recém-guardada, a origem espera a varredura ver a sala no banco.
     s.artifacts.retainOnly([], now())
     expect(s.artifacts.size).toBe(1)
-    // Passado o prazo sem sala, sai.
+    // Passado o prazo sem sala aberta, sai.
     s.artifacts.retainOnly([], new Date(now().getTime() + 5 * 60_000))
     expect(s.artifacts.size).toBe(0)
+  })
+
+  test('resolver sem a sala nascer (criação recusada ou repetida) não guarda nada', async () => {
+    const s = setup()
+    const result = await s.resolver.resolve({ actor: s.actor, origin: s.request, now: now() })
+    if (!result.ok) throw new Error(`recusado: ${result.reason}`)
+    expect(s.artifacts.size).toBe(0)
+    expect(s.artifacts.artifact(result.room.origin)).toBeNull()
+    result.room.hold?.release()
+    // Confirmar depois de soltar não guarda: a reserva vale uma vez.
+    result.room.hold?.commit(now())
+    expect(s.artifacts.size).toBe(0)
+  })
+
+  test('com o teto de entradas cheio de salas abertas, a origem nova é recusada e nenhuma sala perde as regras', async () => {
+    const artifacts = new SavedProjectArtifacts({ maxEntries: 2, maxBytes: 64 * 1024 * 1024 })
+    const s = setup({ artifacts })
+    const origins = []
+    for (const revision of [1, 2]) {
+      const result = await s.resolver.resolve({
+        actor: s.actor,
+        origin: { ...s.request, revision },
+        now: now(),
+      })
+      if (!result.ok) throw new Error(`recusado: ${result.reason}`)
+      result.room.hold?.commit(now())
+      origins.push(result.room.origin)
+    }
+    expect(
+      await s.resolver.resolve({
+        actor: s.actor,
+        origin: { ...s.request, revision: 3 },
+        now: now(),
+      }),
+    ).toEqual({ ok: false, reason: 'CAPACITY_REACHED' })
+    for (const origin of origins) expect(artifacts.artifact(origin)).not.toBeNull()
+    // A sala da revisão 1 fechou: a varredura solta a entrada dela e a nova cabe.
+    artifacts.retainOnly([roomOriginKey(origins[1]!)], new Date(now().getTime() + 5 * 60_000))
+    const third = await s.resolver.resolve({
+      actor: s.actor,
+      origin: { ...s.request, revision: 3 },
+      now: now(),
+    })
+    expect(third.ok).toBe(true)
+  })
+
+  test('o teto também é de bytes, e a reserva pendente conta até ser solta', async () => {
+    const probe = setup()
+    const first = await probe.resolver.resolve({
+      actor: probe.actor,
+      origin: probe.request,
+      now: now(),
+    })
+    if (!first.ok) throw new Error('recusado')
+    first.room.hold?.commit(now())
+    const one = probe.artifacts.bytes
+    expect(one).toBeGreaterThan(0)
+    const artifacts = new SavedProjectArtifacts({ maxEntries: 32, maxBytes: Math.floor(one * 1.5) })
+    const s = setup({ artifacts })
+    const pending = await s.resolver.resolve({ actor: s.actor, origin: s.request, now: now() })
+    if (!pending.ok) throw new Error('recusado')
+    const other = { ...s.request, revision: 8 }
+    expect(await s.resolver.resolve({ actor: s.actor, origin: other, now: now() })).toEqual({
+      ok: false,
+      reason: 'CAPACITY_REACHED',
+    })
+    pending.room.hold?.release()
+    expect((await s.resolver.resolve({ actor: s.actor, origin: other, now: now() })).ok).toBe(true)
+    expect(
+      await setup({
+        artifacts: new SavedProjectArtifacts({ maxEntries: 32, maxBytes: 1 }),
+      }).resolver.resolve({ actor: s.actor, origin: s.request, now: now() }),
+    ).toMatchObject({ ok: false })
+  })
+
+  test('quem pediu desistiu (a borda cancelou): nada é lido até o fim nem guardado', async () => {
+    const s = setup()
+    const controller = new AbortController()
+    controller.abort()
+    expect(
+      await s.resolver.resolve({
+        actor: s.actor,
+        origin: s.request,
+        now: now(),
+        signal: controller.signal,
+      }),
+    ).toMatchObject({ ok: false })
+    expect(s.artifacts.size).toBe(0)
+  })
+
+  test('o prazo da conferência cabe no prazo da borda para criar a sala, com folga para a transação', () => {
+    const gateway = multiplayerGatewayFromEnv(
+      {
+        MULTIPLAYER_URL: 'http://multiplayer.internal:3019',
+        MULTIPLAYER_INTERNAL_TOKEN: 'x'.repeat(32),
+        MULTIPLAYER_SOCKET_ORIGINS: 'https://kids.example',
+      },
+      {
+        loadBalancer: 'round-robin',
+        timeoutMs: 15_000,
+        circuitBreaker: { enabled: true, failureRate: 0.5, minThroughput: 20, cooldownMs: 10_000 },
+        retry: { maxRetries: 1, baseDelayMs: 50, maxDelayMs: 1_000 },
+      },
+      () => {},
+    )
+    const create = gateway?.routes.find((route) => route.id === 'multiplayer-room-create')
+    expect(create?.timeoutMs).toBeNumber()
+    // A conferência e a compilação, mais a leitura do corpo e a transação, dentro do prazo da borda.
+    expect(SAVED_PROJECT_RESOLVE_TIMEOUT_MS + 2_000).toBeLessThanOrEqual(create?.timeoutMs ?? 0)
   })
 })

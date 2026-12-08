@@ -13,6 +13,7 @@ interface OriginSource<Request> {
     readonly actor: MultiplayerActor
     readonly origin: Request
     readonly now: Date
+    readonly signal?: AbortSignal
   }): Promise<RoomOriginResolution>
 }
 
@@ -33,6 +34,7 @@ export class RoomOriginRouter implements RoomOriginResolver {
     readonly actor: MultiplayerActor
     readonly origin: SavedProjectRoomRequest | PublicationRoomRequest
     readonly now: Date
+    readonly signal?: AbortSignal
   }): Promise<RoomOriginResolution> {
     const { origin } = input
     if (origin.kind === 'saved-project') {
