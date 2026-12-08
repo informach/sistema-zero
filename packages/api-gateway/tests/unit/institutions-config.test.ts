@@ -179,6 +179,8 @@ describe('Instituições no gateway', () => {
         'hub-internal-school-wall-withdraw',
         'members-internal-school-wall-sources',
         'members-internal-school-wall-download',
+        // Lote M: o propósito da junção do perfil da escola no da família.
+        'auth-internal-profile-merge-purpose',
       ],
     })
     // Toda rota da lista existe (as daqui e o envio do Messaging da config real). E1: o consumidor

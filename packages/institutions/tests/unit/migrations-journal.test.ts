@@ -78,6 +78,13 @@ describe('journal de migrations', () => {
     expect(at('0022_e4_atividades_recados_aula')).toBe(at('0021_e4_atividade_da_turma') + 1)
     expect(at('0023_e4_atividades_rls')).toBe(at('0022_e4_atividades_recados_aula') + 1)
   })
+  it('M: a 0038 (gerada) cria o livro da junção e a 0039 (as políticas) vem logo depois', () => {
+    const tags = entries.map((e) => e.tag)
+    const at = (tag: string) => tags.indexOf(tag)
+    expect(at('0038_m_juncao_recibos')).toBeGreaterThan(at('0037_zappy_rule_by_band'))
+    // Tabela nova sem as políticas reprova a bateria: as duas sobem juntas, nesta ordem.
+    expect(at('0039_m_juncao_recibos_rls')).toBe(at('0038_m_juncao_recibos') + 1)
+  })
   it('K: a 0024 (gerada) dá o tipo do recado depois das políticas da E4 (a coluna nova não muda)', () => {
     const tags = entries.map((e) => e.tag)
     const at = (tag: string) => tags.indexOf(tag)

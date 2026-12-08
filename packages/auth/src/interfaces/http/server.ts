@@ -139,6 +139,11 @@ import { parentReportDeliveryRoutes } from './routes/parent-report-delivery.rout
 import { parentReportGamesRoutes } from './routes/parent-report-games.routes'
 import { pensaParticipantFactsRoutes } from './routes/pensa-participant-facts.routes'
 import { profileAffiliationsRoutes } from './routes/profile-affiliations.routes'
+import {
+  profileMergeAdminRoutes,
+  profileMergePurposeRoutes,
+  profileMergeRoutes,
+} from './routes/profile-merge.routes'
 import { type ProfilesRoutesDeps, profilesRoutes } from './routes/profiles.routes'
 import { rankingCohortFactsRoutes } from './routes/ranking-cohort-facts.routes'
 import { schoolAccessRoutes } from './routes/school-access.routes'
@@ -205,6 +210,8 @@ export interface HttpDeps {
   /** Exclusão definitiva do perfil da criança (proposta Família, 06/12/2026). */
   learnerRemoval?: Parameters<typeof learnerRemovalRoutes>[0]['removal'] &
     Parameters<typeof learnerRemovalPurposeRoutes>[0]['removal']
+  /** Lote M do Sistema Zero Escola: a junção do perfil da escola no da família. */
+  profileMerges?: Parameters<typeof profileMergeRoutes>[0]['merges']
   parentAgeDeclarations?: Parameters<typeof parentAgeDeclarationRoutes>[0]['declarations']
   /** Parental directory by current guardian authority, separate from financial/legacy profiles. */
   parentLearnerDirectory?: Parameters<typeof parentLearnerDirectoryRoutes>[0]['directory']
@@ -384,6 +391,14 @@ export function createServer(deps: HttpDeps) {
           internalToken: deps.env.AUTH_INTERNAL_TOKEN,
         }),
       )
+    if (deps.profileMerges)
+      app.use(
+        profileMergeRoutes({
+          service: deps.familyManagement.guardians,
+          merges: deps.profileMerges,
+          internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+        }),
+      )
     if (deps.parentLearnerDirectory)
       app.use(
         parentLearnerDirectoryRoutes({
@@ -519,6 +534,20 @@ export function createServer(deps: HttpDeps) {
         internalToken: deps.env.AUTH_INTERNAL_TOKEN,
       }),
     )
+  if (deps.profileMerges) {
+    app.use(
+      profileMergePurposeRoutes({
+        merges: deps.profileMerges,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+    app.use(
+      profileMergeAdminRoutes({
+        merges: deps.profileMerges,
+        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
+      }),
+    )
+  }
   if (deps.adultRemovalPurpose)
     app.use(
       adultRemovalPurposeRoutes({

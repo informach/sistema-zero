@@ -153,10 +153,12 @@ export const learningLessonCreationObjects = members.table(
     completedAt: timestamp('completed_at', { withTimezone: true, precision: 6 }),
     receiptHash: varchar('receipt_hash', { length: 64 }),
     provenance: text('provenance')
-      .$type<'native_intent' | 'history_import'>()
+      .$type<'native_intent' | 'history_import' | 'profile_merge'>()
       .notNull()
       .default('native_intent'),
     importAdmissionId: uuid('import_admission_id'),
+    /** Lote M: o objeto que a junção do perfil da escola copiou para F. */
+    profileMergeRunId: uuid('profile_merge_run_id'),
   },
   (t) => [
     unique('learning_lesson_creation_objects_key_uq').on(t.objectKey),

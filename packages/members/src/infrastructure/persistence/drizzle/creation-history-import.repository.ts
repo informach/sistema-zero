@@ -1422,7 +1422,7 @@ export class DrizzleCreationHistoryImportRepository implements CreationHistoryIm
         const native = sql.join(
           tables.map(
             (table) =>
-              sql`(select count(*) from members.${sql.identifier(table)} c where c.provenance='native_intent' and c.creator_account_snapshot_id is not null)`,
+              sql`(select count(*) from members.${sql.identifier(table)} c where c.provenance in ('native_intent','profile_merge') and c.creator_account_snapshot_id is not null)`,
           ),
           sql`+`,
         )
@@ -2026,7 +2026,7 @@ export async function readNativeCreationRowsOn(
         sql`select c.subject_kind, c.subject_id, c.creator_account_snapshot_id, false as intent,
           ${table}::text||':'||${purgeRowKey(table)}||':'||${creationHistoryRowDigest('c', table)} as f
           from members.${sql.identifier(table)} c
-          where c.provenance='native_intent' and c.creator_account_snapshot_id is not null`,
+          where c.provenance in ('native_intent','profile_merge') and c.creator_account_snapshot_id is not null`,
     ),
     sql`select c.subject_kind, c.subject_id, c.creator_account_snapshot_id, false as intent,
       'learning_molda_objects:'||${fixed(['id', 'item_id', 'object_key'])} as f
@@ -2034,7 +2034,7 @@ export async function readNativeCreationRowsOn(
     sql`select c.subject_kind, c.subject_id, c.creator_account_snapshot_id, false as intent,
       'learning_lesson_creation_objects:'||${fixed(['id', 'operation_id', 'tool', 'block_id', 'revision', 'object_key', 'role', 'gzip_sha256', 'bytes'])} as f
       from members.learning_lesson_creation_objects c
-      where c.provenance='native_intent' and c.creator_account_snapshot_id is not null`,
+      where c.provenance in ('native_intent','profile_merge') and c.creator_account_snapshot_id is not null`,
     sql`select c.subject_kind, c.subject_id, c.creator_account_snapshot_id, true as intent,
       'numbered_creation_intents:'||${fixed(['operation_id', 'tool', 'item_id', 'revision', 'request_hash', 'ticket_hash', 'ack_hash', 'proof_hash'])} as f
       from members.numbered_creation_intents c where c.creator_account_snapshot_id is not null`,

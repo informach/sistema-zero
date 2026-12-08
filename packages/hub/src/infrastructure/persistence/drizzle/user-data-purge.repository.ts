@@ -1,4 +1,4 @@
-import { eq, inArray } from 'drizzle-orm'
+import { eq, inArray, or } from 'drizzle-orm'
 import type { UserDataPurgeRepository } from '../../../domain/ports/user-data-purge-repository.port'
 import type { Database } from './db'
 import { lockLearningSubject } from './learning-subject-lock'
@@ -9,14 +9,15 @@ import {
   communityAgreementReceipts,
   moderationSeen,
   mutesBans,
+  profileMergeReceipts,
   reactions,
   readState,
 } from './schema'
 import { lockStudioAccount } from './thread.repository'
 
 /**
- * Purga o estado de interação do usuário (reações, leitura, mutes/bans) numa
- * transação. Conteúdo autorado (threads/comments) NÃO é tocado — é histórico
+ * Purga o estado de interação do usuário (reações, leitura, mutes/bans) e o livro da junção do
+ * perfil da escola dos perfis da conta (lote M) numa transação. Conteúdo autorado (threads/comments) NÃO é tocado — é histórico
  * imutável (`author_id` é snapshot do auth, sem FK).
  */
 export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
@@ -49,6 +50,15 @@ export class DrizzleUserDataPurgeRepository implements UserDataPurgeRepository {
       // Retorno da moderação (lote 7): o texto do pedido de revisão e a marca de "visto" são da pessoa.
       await tx.delete(appeals).where(inArray(appeals.authorId, owners))
       await tx.delete(moderationSeen).where(inArray(moderationSeen.userId, owners))
+      // Lote M: o livro da junção do perfil da escola (cópias das linhas dos perfis da conta).
+      await tx
+        .delete(profileMergeReceipts)
+        .where(
+          or(
+            inArray(profileMergeReceipts.sourceProfileId, owners),
+            inArray(profileMergeReceipts.targetProfileId, owners),
+          ),
+        )
     })
   }
 }

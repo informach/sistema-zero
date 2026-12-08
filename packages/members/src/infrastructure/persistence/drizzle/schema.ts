@@ -4173,10 +4173,15 @@ function canonicalCreationOwnerFields() {
 function canonicalCreationProvenanceFields() {
   return {
     provenance: text('provenance')
-      .$type<'native_intent' | 'history_import'>()
+      .$type<'native_intent' | 'history_import' | 'profile_merge'>()
       .notNull()
       .default('native_intent'),
     importAdmissionId: uuid('import_admission_id'),
+    /**
+     * Lote M: a cópia que a junção do perfil da escola gravou em F (`provenance = 'profile_merge'`).
+     * O CHECK da proveniência entra NOT VALID na custom do lote M.
+     */
+    profileMergeRunId: uuid('profile_merge_run_id'),
   }
 }
 
@@ -7840,6 +7845,7 @@ export {
   lessonCreationIntents,
 } from './lesson-creation-intent.schema'
 export { numberedCreationIntents } from './numbered-creation-intent.schema'
+export { profileMergeRows, profileMergeRuns } from './profile-merge.schema'
 export { subjectDomainOrigins, subjectDomainReviewReceipts } from './subject-domain-origin.schema'
 
 /**

@@ -5,12 +5,14 @@ import { EmailAlreadyInUseError } from '../../../domain/user/user.errors'
 import { assertAccountNotDeleting } from './account-deletion-state'
 import type { Database } from './db'
 import { assertLegacyAccountCascadeAllowed } from './legacy-account-deletion-guard'
+import { PROFILE_MERGE_TERMINAL_STATES, profileMergeRunsOf } from './profile-merge.repository'
 import {
   accountDeletionPreparations,
   impersonationTokens,
   institutionLinks,
   otpCodes,
   passwordResetTokens,
+  profileMergeRuns,
   profiles,
   refreshTokens,
   studyDevices,
@@ -230,6 +232,18 @@ export class DrizzleUserRepository implements UserRepository {
         .where(
           inArray(institutionLinks.subjectId, [id, ...ownedProfiles.map((profile) => profile.id)]),
         )
+      // Lote M: as junções terminadas dos perfis da conta (como S ou como F) saem antes deles (FK
+      // RESTRICT). Uma junção que ainda prende um perfil da conta já recusou acima
+      // (`assertLegacyAccountCascadeAllowed`).
+      if (ownedProfiles.length)
+        await tx
+          .delete(profileMergeRuns)
+          .where(
+            and(
+              inArray(profileMergeRuns.state, [...PROFILE_MERGE_TERMINAL_STATES]),
+              profileMergeRunsOf(ownedProfiles.map((profile) => profile.id)),
+            ),
+          )
       // A trilha do consentimento da fala (`profile_voice_input_events`, dado pessoal da
       // criança) sai junto pela FK `ON DELETE CASCADE` do `profile_id`.
       await tx.delete(profiles).where(eq(profiles.accountUserId, id))

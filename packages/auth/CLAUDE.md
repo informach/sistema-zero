@@ -1,5 +1,67 @@
 # CLAUDE.md — @sistemazero/auth
 
+## A junção do perfil da escola no da família (lote M do Sistema Zero Escola, 08/12/2026)
+
+Desenho e limites: `docs/implantacao/escola/README.md`, "Lote M". O Auth coordena.
+- **`profile_merge_runs`** (migrations `0058_profile_merge_runs`, gerada, e
+  `0059_profile_merge_runs_one_live`, à mão): a junção com o estado, a prévia de cada par e o hash,
+  o consentimento (quem, a sessão, quando, o hash da prévia e a escolha de cada item), os passos
+  (`steps`: recibo e "antes" de cada um) e o arrendamento do trabalhador (`lease_until` e
+  `lease_token`). Uma junção que prende o perfil por vez: os dois índices únicos parciais (um por
+  papel) e o gatilho `profile_merge_runs_one_live` da 0059 (S de uma e F de outra também não). Prendem
+  `previewing`, `preview`, `consented`, `running`, `reverting` e `failed`
+  (`PROFILE_MERGE_HOLDING_STATES`): a `failed` segura o par até a equipe pedir a volta de novo.
+- **Coortes** (`DrizzleProfileMergeRepository`): `linked_archived` (o vínculo em `link_existing`
+  com F e S arquivado; a autoridade é a de F) e `taken_provisional` pela página do filho;
+  `school_ticket` pelo resgate do bilhete. ⚠️ Na coorte b, S e F são da MESMA conta (e da mesma
+  família quando os dois têm) e quem junta é o DONO de S (a conta dona no perfil legado, a guarda
+  principal no da família), no começo e de novo no consentimento, além de organizar as atividades
+  dos dois: um responsável companheiro nunca leva o perfil para outra família. O nascimento dos dois
+  precisa bater quando os dois têm; F não pode já estar ligado a outra matrícula da escola; S já
+  juntado (`done`) não junta de novo.
+- **A prévia abandonada:** a `preview` vencida vira `expired` e a `previewing` parada há mais de
+  2 min vira `unavailable` (`peer_unavailable`), sob as travas do par no começo, no consentimento, no
+  resgate do bilhete e na varredura de cada volta do trabalhador (`expireStaleProfileMergeRuns`).
+- **O resgate:** `link_existing` com trabalho e a junção ligada (`SchoolAccessService.useProfileMerges`)
+  começa a junção e devolve `{ mode, profileId, replay, merge }`; desligada, segue
+  `SCHOOL_PROVISIONAL_HAS_WORK`. O bilhete só é resgatado no passo `auth_link`. Enquanto uma junção
+  prende S, assumir o provisório responde "já usado". A conferência do bilhete diz
+  `profileMergeAvailable: true` só com a junção ligada (a tela do Família muda a frase só então).
+- **O começo espera a prévia por até 8 s** (`previewWaitMs`): depois responde com a junção em
+  `previewing` e a prévia termina sozinha (o Família consulta o andamento). A prévia de cada par tem
+  20 s (`previewTimeoutMs` do gateway do par); `apply` e `revert`, 120 s.
+- **Passos** (`ProfileMergeService`, o trabalhador a cada 15 s e o empurrão logo depois do
+  consentimento ou do pedido da equipe, na MESMA fila da volta periódica: com uma volta em
+  andamento, o empurrão corre logo depois dela). Cada pegada sorteia um `lease_token`; o
+  arrendamento (5 min) é renovado a cada passo, e `recordStep`, `finish`, `startReverting` e
+  `failStep` só gravam com o token e o estado (outro trabalhador → `lost`, nada gravado). A volta
+  relê os passos do banco. `auth_fence` arquiva S e encerra as sessões do crachá (`perfil_ligado`);
+  os pares pelo `createProfileMergePeerHttpGateway` (S2S direto, o token interno de cada um);
+  `auth_link` move o vínculo, o crachá e o bilhete (as travas na ordem do resgate). ⚠️ Os passos do
+  Auth gravam o passo na MESMA transação da mudança (uma queda no meio não deixa passo feito sem
+  registro). Recusa definitiva de um par (`PROFILE_MERGE_CHANGED`) ou cinco falhas seguidas levam à
+  volta; o passo incerto de um par entra na volta. Na volta, cinco falhas deixam a junção `failed`;
+  a equipe retoma pela mesma rota da volta. A volta da cerca só reativa S se a conta dona tiver
+  lugar no teto de perfis (`allowance`, o Members); sem lugar, S fica arquivado (recibo
+  `profile_limit`).
+- **A exclusão:** a exclusão da criança vai à revisão com uma junção que prende o perfil (no
+  `claimDue` e no `finalize`) e apaga as junções terminadas dele (`unavailable`, `expired`, `done`,
+  `reverted`) antes do perfil, na mesma transação (a FK é RESTRICT). A cascata da conta legada recusa
+  (`AccountRemovalRequiredError`) com uma junção que prende um perfil da conta e apaga as terminadas.
+- ⚠️ A cerca arquiva S e encerra as sessões do crachá (a renovação da sessão de perfil em casa já
+  recusa o perfil arquivado), mas o access JWT do Kids de S (até 900 s) segue assinado até vencer: o
+  Auth não tem lista de revogação. Fechar essa janela cabe a quem recebe a escrita (o Members
+  recusar o perfil arquivado).
+- **Rotas:** `GET /auth/parents/profiles/:id/merge-candidates` (a junção de outro adulto aparece com
+  o estado e `runId: null`; a coorte b só para o dono de S), `POST /auth/parents/profile-merges`,
+  `GET /auth/parents/profile-merges/:runId` (só quem começou), `POST .../:runId/consent` (login
+  recente, no SQL), `POST /auth/admin/profile-merges/:runId/revert` (só o superadmin; `done` ou
+  `failed`) e `POST /auth/internal/profile-merge-purpose` (os pares; `requireInternalFactSource`).
+- **`PROFILE_MERGE_ENABLED`** (desligada): ligada, exige `MEMBERS_INTERNAL_TOKEN`, `HUB_BASE_URL`,
+  `HUB_INTERNAL_TOKEN`, `INSTITUTIONS_BASE_URL` e `INSTITUTIONS_INTERNAL_TOKEN` (env) e não sobe sem.
+- Provas: `tests/unit/profile-merge.service.test.ts`, `profile-merge-peer-gateway`, os casos do lote
+  M em `school-access`; Postgres real: `tests/db/profile-merge.test.ts` (as coortes, a mesma conta e
+  o dono de S, a prévia abandonada, `failed`, o arrendamento, o gatilho e a exclusão).
 
 ## A coorte da Jornada Kids saiu (07/12/2026, trilhas por faixa, lote FC2)
 

@@ -1,5 +1,19 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## A junção do perfil da escola no da família (lote M do Sistema Zero Escola, 08/12/2026)
+
+`src/infrastructure/config/profile-merge-routes.ts`: `profileMergeGatewayRoutes` (o responsável,
+JWT de conta ativa: `auth-profile-merge-candidates`, `-start`, `-read`, `-consent`; e
+`auth-admin-profile-merge-revert`, só o superadmin, com trilha) em `gateway.config.ts`, e
+`profileMergeInstitutionsRoutes` (`auth-internal-profile-merge-purpose`, só o HMAC do
+`institutions`) dentro das rotas do serviço das escolas, na lista do consumidor
+(`PROFILE_MERGE_CONSUMER_ROUTE_IDS`). O Kids não alcança nenhuma (o `kidsMayAccess` sem mudança).
+O começo e o consentimento têm 30 s; o resgate do bilhete (`auth-school-tickets-redeem`) também
+passou a 30 s (revisão do lote M), porque o resgate com trabalho da escola começa a junção e o Auth
+espera a prévia dos três pares por até 8 s antes de responder com `previewing`; a conferência fica
+no padrão de 15 s.
+Prova: `tests/unit/profile-merge-config.test.ts` e a lista do consumidor em `institutions-config`.
+
 ## A virada das criações pela administração (08/12/2026, lote V7b-admin)
 
 - `src/infrastructure/config/creation-source-cut-admin-routes.ts` (importado no `gateway.config.ts`):

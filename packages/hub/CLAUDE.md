@@ -1,5 +1,38 @@
 # CLAUDE.md — @sistemazero/hub
 
+## A junção do perfil da escola no da família (lote M do Sistema Zero Escola, 08/12/2026, migration 0041)
+
+`POST /hub/internal/profile-merge/{preview,apply,revert}` (`profile-merge.routes.ts`, o token
+interno, só o Auth). `ProfileMergeHubPeerService` relê o propósito no Auth. O repositório
+(`DrizzleProfileMergeHubRepository`) move `school_wall_posts` de S para F com a revisão, a impressão
+digital, a situação e a decisão da professora; o jogo vivo no mesmo bloco nos dois é item
+(`hub:wall_post:<escola>.<bloco>`; "Escola" troca os dois de dono passando pela situação
+`substituido` dentro da transação, por causa do índice único dos vivos). A autoria no mural comum vai
+com o sujeito de F e o hash do sujeito recalculado (`sha256(canonicalJson(...))`): tópicos,
+comentários e só os vínculos de sujeito deles (`general_content_subjects` com `target_kind` em
+`thread`/`comment`, `learning_publication_subjects` com `thread`). ⚠️ Os vínculos de anexo, denúncia e
+recurso e as reservas de publicação ficam em S com o dono deles (`attachments.owner_id`,
+`reports.reporter_id`, `appeals.author_id`, `studio_publication_reservations.author_id`): o leitor do
+anexo exige o mesmo dono nos dois. Reações, leitura, silenciamentos, participação, moderação vista,
+denúncias, recursos, anexos e reservas ficam em S, só contados (`kept`). Itens para escolher acima de
+`PROFILE_MERGE_ITEM_MAX`: 409 `PROFILE_MERGE_TOO_MANY_ITEMS` (nunca um corte calado).
+- **Repetição:** a aplicação e a volta pegam a trava da junção (`hub-profile-merge-run:<runId>`) e
+  depois as do sujeito, e releem o recibo com `for update`: o mesmo pedido (também em paralelo)
+  devolve o recibo gravado (`replay: true`); outro consentimento é `PROFILE_MERGE_CHANGED`.
+- **O livro** (`profile_merge_receipts`, 0041, gerada; linhas em `profile-merge-ledger.ts`): cada
+  linha com a entidade (`wall:<id>`, `wall_swap:<escola>.<bloco>`, `thread:<id>`, `comment:<id>`), a
+  chave, a de antes e a de depois. A volta anda por entidade, do fim para o começo: volta inteira só
+  quando todas as linhas ainda têm o dono que a junção deixou (compara só as colunas de dono,
+  `PROFILE_MERGE_OWNERSHIP`) e devolve só essas colunas (a edição depois da junção fica); senão fica
+  inteira em F (`preserved`). A troca "Escola" volta junta num ponto de salvamento, com a situação de
+  agora de cada jogo; um conflito de unicidade (F mandou outro jogo vivo no mesmo bloco) deixa o par
+  onde está.
+- **Apagamento:** o par da exclusão da criança (política `hub-learner-v2`) e a purga da conta
+  (`DrizzleUserDataPurgeRepository`) apagam as linhas do livro em que o perfil é S ou F.
+- Provas: `tests/unit/profile-merge-peer.service.test.ts`, `tests/unit/profile-merge-ledger.test.ts`;
+  Postgres real: `tests/db/profile-merge.test.ts` e o caso do livro em
+  `tests/db/learner-removal-peer.test.ts`.
+
 ## Mostra adulta pela faixa Realizador (07/12/2026, lote FA)
 
 - `getAdultCreatorState` (`GET /members/internal/adult-creator-state`) valida as capacidades pelo
@@ -13,7 +46,7 @@
 - **Rota:** `POST /hub/internal/learner-removal/peer` (`learner-removal-peer.routes.ts`), S2S do
   Auth com o token interno. Recusa `authorization` e `x-auth-*`.
 - **Serviço:** `LearnerRemovalPeerService` relê o propósito no Auth antes da transação. O
-  repositório (`learner-removal-peer.repository.ts`, política `hub-learner-v1`) apaga numa
+  repositório (`learner-removal-peer.repository.ts`, política `hub-learner-v2`) apaga numa
   transação, com orçamento de tempo até o fim da janela de 2 s do propósito.
 - **Trava:** `hub-learning-subject:learner_profile:<P>`.
 - **O que some:** posts e jogos da criança (em cascata: comentários de outros, anexos e entregas),

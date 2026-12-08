@@ -118,6 +118,11 @@ const DOMAIN_STATUS: Record<string, number> = {
   SCHOOL_TICKET_USED: 409,
   SCHOOL_LINK_CONFLICT: 409,
   SCHOOL_PROVISIONAL_HAS_WORK: 409,
+  // Lote M: a junção do perfil da escola no da família.
+  PROFILE_MERGE_NOT_ALLOWED: 409,
+  PROFILE_MERGE_CONFLICT: 409,
+  PROFILE_MERGE_NOT_FOUND: 404,
+  PROFILE_MERGE_CONSENT_MISMATCH: 409,
   SCHOOL_LINK_PROFILE_UNAVAILABLE: 403,
   SCHOOL_ACCESS_UNAVAILABLE: 503,
   // Pertença adulta à família, apelido e saídas (proposta Família, 1.5).

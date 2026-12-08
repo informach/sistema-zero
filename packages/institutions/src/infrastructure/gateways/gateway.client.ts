@@ -1,5 +1,6 @@
 import { canonicalHmacMessage, signHmac } from '@sistemazero/core/security'
 import type { GatewayResult, InstitutionsGateway, SendEmailInput } from '../../domain/invitation'
+import type { ProfileMergePurposeGateway } from '../../domain/profile-merge'
 import type { SchoolAccessGateway } from '../../domain/school-access'
 import type { FamilyGuardianGateway, SchoolContentGateway } from '../../domain/school-activities'
 import type { SchoolClassRankingGateway } from '../../domain/school-class-ranking'
@@ -15,6 +16,7 @@ import type {
  * acesso do aluno da escola no Auth (perfil provisório, bilhete, crachá e tablet).
  */
 export type InstitutionsGatewayClient = InstitutionsGateway &
+  ProfileMergePurposeGateway &
   SchoolContentGateway &
   FamilyGuardianGateway &
   SchoolAccessGateway &
@@ -295,6 +297,14 @@ export function createInstitutionsGatewayClient(
       })
     },
 
+    profileMergePurpose(input) {
+      return post('/auth/internal/profile-merge-purpose', {
+        purpose: input.purpose,
+        runId: input.runId,
+        peer: input.peer,
+      })
+    },
+
     resolveSchoolProfiles(input) {
       return post(
         '/auth/internal/school/profiles/resolve',
@@ -461,6 +471,7 @@ export function createNullInstitutionsGateway(): InstitutionsGatewayClient {
     classRanking: async () => unavailable,
     ensureLearnerProfile: async () => unavailable,
     resolveSchoolProfiles: async () => unavailable,
+    profileMergePurpose: async () => unavailable,
     issueSchoolTickets: async () => unavailable,
     issueSchoolBadges: async () => unavailable,
     revokeSchoolLearner: async () => unavailable,

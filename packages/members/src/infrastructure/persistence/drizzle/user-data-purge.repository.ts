@@ -78,6 +78,8 @@ import {
   pintaCausalObjects,
   pintaCausalUnits,
   privateNarrations,
+  profileMergeRows,
+  profileMergeRuns,
   profilePreferences,
   quizAttempts,
   renewalRemindersSent,
@@ -774,6 +776,22 @@ export class DrizzleUserDataPurgeRepository
         .where(
           or(eq(usageTimeClocks.accountId, accountId), inArray(usageTimeClocks.userId, userIds)),
         )
+      // Lote M: o livro da junção do perfil da escola (as linhas inteiras dos dois perfis) sai com
+      // qualquer perfil da conta, as linhas antes da junção (FK restrita). A junção só acontece com
+      // perfis canônicos, que esta purga recusa acima; fica aqui para nenhum caminho deixar o livro.
+      const merged = or(
+        inArray(profileMergeRuns.sourceProfileId, userIds),
+        inArray(profileMergeRuns.targetProfileId, userIds),
+      )
+      await tx
+        .delete(profileMergeRows)
+        .where(
+          inArray(
+            profileMergeRows.runId,
+            tx.select({ runId: profileMergeRuns.runId }).from(profileMergeRuns).where(merged),
+          ),
+        )
+      await tx.delete(profileMergeRuns).where(merged)
       return privateOperation.state === 'private_pending'
     })
     if (privatePending) throw new DemoPrivatePendingError()

@@ -30,6 +30,11 @@ import type { Database } from './db'
 import { readGuardianAuthority } from './family.repository'
 import { readForCurrentParent, withCurrentParentCommand } from './parent-session-state'
 import {
+  PROFILE_MERGE_HOLDING_STATES,
+  PROFILE_MERGE_TERMINAL_STATES,
+  profileMergeRunsOf,
+} from './profile-merge.repository'
+import {
   guardianCreationDeclarations,
   guardianInvitations,
   institutionAccessTickets,
@@ -40,6 +45,7 @@ import {
   learnerRemovalOperations as operations,
   profileCreationIntents,
   profileGuardians,
+  profileMergeRuns,
   profiles,
   studyCodes,
   studyGrants,
@@ -102,6 +108,23 @@ async function schoolHistory(tx: Tx, profileId: string) {
   const [row] = await tx.execute<{ count: number }>(
     sql`select (select count(*) from ${institutionLinks} where subject_kind='profile' and subject_id=${profileId}::uuid) + (select count(*) from ${institutionLearnerProfiles} where profile_id=${profileId}::uuid or provisional_profile_id=${profileId}::uuid) + (select count(*) from ${institutionAccessTickets} where profile_id=${profileId}::uuid or redeemed_profile_id=${profileId}::uuid) + (select count(*) from ${institutionBadges} where profile_id=${profileId}::uuid) + (select count(*) from ${institutionSchoolSessions} where profile_id=${profileId}::uuid) as count`,
   )
+  return Number(row?.count ?? 0)
+}
+
+/**
+ * Lote M: uma junção do perfil da escola que ainda prende este perfil (viva ou `failed`, como S ou
+ * como F). Nada é apagado no meio de uma junção: a operação vai à revisão da equipe.
+ */
+async function holdingMerges(tx: Tx, profileId: string) {
+  const [row] = await tx
+    .select({ count: sql<number>`count(*)::int` })
+    .from(profileMergeRuns)
+    .where(
+      and(
+        inArray(profileMergeRuns.state, [...PROFILE_MERGE_HOLDING_STATES]),
+        profileMergeRunsOf([profileId]),
+      ),
+    )
   return Number(row?.count ?? 0)
 }
 
@@ -424,7 +447,8 @@ export class DrizzleLearnerRemovalRepository {
         // Com histórico escolar ou com o UUID de uma conta, nada é apagado: revisão antes dos pares.
         if (
           (await schoolHistory(tx, row.profileId)) > 0 ||
-          (await sharesAccountId(tx, row.profileId))
+          (await sharesAccountId(tx, row.profileId)) ||
+          (await holdingMerges(tx, row.profileId)) > 0
         ) {
           await tx
             .update(operations)
@@ -492,7 +516,11 @@ export class DrizzleLearnerRemovalRepository {
       if (decision === 'incomplete') return 'incomplete'
       const now = this.clock()
       const profileId = row.profileId
-      if (decision === 'review' || (await schoolHistory(tx, profileId)) > 0) {
+      if (
+        decision === 'review' ||
+        (await schoolHistory(tx, profileId)) > 0 ||
+        (await holdingMerges(tx, profileId)) > 0
+      ) {
         await tx
           .update(operations)
           .set({ state: 'review', leaseUntil: null })
@@ -528,6 +556,16 @@ export class DrizzleLearnerRemovalRepository {
       await plain(
         sql`delete from ${guardianCreationDeclarations} where profile_id=${profileId}::uuid`,
       )
+      // Lote M: as junções terminadas do perfil (como S ou como F) saem antes dele (FK RESTRICT); as
+      // que ainda prendem o perfil já levaram a operação à revisão acima.
+      await tx
+        .delete(profileMergeRuns)
+        .where(
+          and(
+            inArray(profileMergeRuns.state, [...PROFILE_MERGE_TERMINAL_STATES]),
+            profileMergeRunsOf([profileId]),
+          ),
+        )
       await plain(sql`delete from ${profiles} where id=${profileId}::uuid`)
       await tx
         .update(operations)

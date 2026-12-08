@@ -33,6 +33,7 @@ import {
   schoolBadgeNickname,
   schoolDeviceStatus,
 } from '@sistemazero/core/institutions'
+import type { ProfileMergeView } from '@sistemazero/core/profile-merge'
 import type { SchoolSessionClaim } from '@sistemazero/core/security'
 import { saoPauloDayKey } from '@sistemazero/core/time'
 import { guardianSessionFromClaims } from '../../domain/guardian-session/guardian-session-carrier'
@@ -105,8 +106,17 @@ export interface SchoolAccessServiceDeps {
  *   provisório).
  * ⚠️ Nunca grava nem registra no log um código, um token, o nascimento ou um e-mail.
  */
+/** Lote M: quem começa a junção pelo bilhete (o `ProfileMergeService` do Auth). */
+export interface ProfileMergeStarter {
+  startFromTicket(
+    actor: { actorId: string; sessionId: string },
+    input: { ticketId: string; targetProfileId: string },
+  ): Promise<ProfileMergeView>
+}
+
 export class SchoolAccessService {
   private readonly clock: () => Date
+  private merges: ProfileMergeStarter | null = null
 
   constructor(private readonly deps: SchoolAccessServiceDeps) {
     this.clock = deps.clock ?? (() => new Date())
@@ -502,6 +512,9 @@ export class SchoolAccessService {
         institutionName: result.institutionName,
       },
       expiresAt: result.expiresAt.toISOString(),
+      // Lote M: com a junção ligada, a tela diz que o perfil da escola com trabalho abre a prévia
+      // (desligada, o campo não vem e a tela fica como antes).
+      ...(this.merges ? { profileMergeAvailable: true as const } : {}),
     }
   }
 
@@ -566,12 +579,39 @@ export class SchoolAccessService {
         case 'link_conflict':
           throw new SchoolLinkConflictError()
         case 'provisional_has_work':
+          // Lote M: com a junção ligada, o perfil da escola com trabalho não recusa mais o ligar:
+          // a junção começa com a prévia (fora desta transação), e o bilhete só é resgatado no
+          // passo do vínculo. Desligada (ou sem o bilhete), a recusa de antes.
+          if (this.merges && redeemed.ticketId && targetProfileId)
+            return { outcome: 'merge' as const, ticketId: redeemed.ticketId, targetProfileId }
           throw new SchoolProvisionalHasWorkError()
         default:
           throw new SchoolLinkProfileUnavailableError()
       }
     })
+    if (result.outcome === 'merge') {
+      const merges = this.merges
+      if (!merges) throw new SchoolProvisionalHasWorkError()
+      const merge = await merges.startFromTicket(parent, {
+        ticketId: result.ticketId,
+        targetProfileId: result.targetProfileId,
+      })
+      return {
+        mode: 'link_existing' as const,
+        profileId: result.targetProfileId,
+        replay: false,
+        merge,
+      }
+    }
     return { mode: result.mode, profileId: result.profileId, replay: result.replay }
+  }
+
+  /**
+   * Lote M: a junção do perfil da escola no da família, ligada depois da construção (o coordenador
+   * nasce depois do acesso da escola na composição). Sem ela, o ligar com trabalho recusa como antes.
+   */
+  useProfileMerges(merges: ProfileMergeStarter | null) {
+    this.merges = merges
   }
 
   // ── Apoio ──────────────────────────────────────────────────────────────────────────────────

@@ -600,7 +600,7 @@ async function readOwners(tx: Reader): Promise<OwnerState[]> {
         Object.values(CREATION_HISTORY_CANONICAL_TABLES).map(
           (table) => sql`exists(select 1 from members.${sql.identifier(table)} c
             where c.subject_kind=o.subject_kind and c.subject_id=o.user_id
-              and c.provenance='native_intent' and c.creator_account_snapshot_id is not null)`,
+              and c.provenance in ('native_intent','profile_merge') and c.creator_account_snapshot_id is not null)`,
         ),
         sql` or `,
       )}) as native_canonical

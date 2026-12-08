@@ -207,11 +207,14 @@ export async function assertLessonCreationObjectsPromotable(
   for (const record of found) {
     // Virada, lote V4: a parte reaproveitada de um rascunho importado do histórico não tem
     // intenção nativa (nem bilhete). Vale a linha da fila, conferida abaixo como as outras.
-    if (record.row.provenance === 'history_import') {
+    // Lote M: a parte copiada pela junção do perfil da escola também não tem intenção nativa.
+    if (record.row.provenance === 'history_import' || record.row.provenance === 'profile_merge') {
       if (
         record.row.role !== 'part' ||
         record.row.ticketHash !== null ||
-        record.row.importAdmissionId === null
+        (record.row.provenance === 'history_import'
+          ? record.row.importAdmissionId === null
+          : record.row.profileMergeRunId === null)
       )
         throw new CreationObjectNotPromotableError()
       continue

@@ -64,6 +64,12 @@ export const TICKET_ERRORS: Record<string, string> = {
     'Não foi possível usar este perfil. Escolha outro perfil da sua família.',
   SCHOOL_PROVISIONAL_HAS_WORK:
     'O perfil da escola já tem atividades feitas na escola. Para não perder nada, use o perfil da escola.',
+  // Lote M (a junção ligada): o perfil da família não pode receber o da escola (o nascimento
+  // diferente vem com a frase do Auth, que diz o que corrigir) ou já há uma junção em andamento.
+  PROFILE_MERGE_NOT_ALLOWED:
+    'Não foi possível juntar o perfil da escola com este perfil. Confira se é o perfil da mesma criança.',
+  PROFILE_MERGE_CONFLICT:
+    'Já existe uma junção em andamento para um destes perfis. Espere ela terminar e tente de novo.',
   SCHOOL_ACCESS_UNAVAILABLE: 'Não foi possível conferir o acesso agora. Tente novamente.',
   TOO_MANY_REQUESTS: 'Muitas tentativas seguidas. Espere alguns minutos e tente de novo.',
   FORBIDDEN: 'Use o bilhete na sua conta do Família.',
@@ -74,7 +80,15 @@ export const TICKET_ERRORS: Record<string, string> = {
   INVALID_INPUT: 'Confira o código e a data de nascimento.',
 }
 
-export function ticketErrorText(code: string): string {
+/**
+ * Lote M: as recusas da junção trazem a frase do Auth, escrita para a tela (o nascimento diferente
+ * diz o que corrigir). Só para estes códigos a frase do servidor vence a da tabela.
+ */
+const SERVER_MESSAGE_CODES = new Set(['PROFILE_MERGE_NOT_ALLOWED', 'PROFILE_MERGE_CONFLICT'])
+
+export function ticketErrorText(code: string, message?: string | null): string {
+  const fromServer = message?.trim()
+  if (SERVER_MESSAGE_CODES.has(code) && fromServer) return fromServer
   return TICKET_ERRORS[code] ?? 'Não deu para continuar agora. Tente de novo em instantes.'
 }
 

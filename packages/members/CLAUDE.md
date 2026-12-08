@@ -1,5 +1,84 @@
 # CLAUDE.md — @sistemazero/members
 
+## A junção do perfil da escola no da família (lote M do Sistema Zero Escola, 08/12/2026, migrations 0309 e 0310)
+
+O motor da junção (o molde da J5). Desenho e limites: `docs/implantacao/escola/README.md`, "Lote M".
+- **Rotas privadas** `POST /members/internal/profile-merge/{preview,apply,revert}`
+  (`profile-merge.routes.ts`, `INTERNAL_API_TOKEN`, só o Auth). `ProfileMergePeerService` relê o
+  propósito no Auth (`createProfileMergePurposeHttpGateway`) antes de qualquer coisa.
+- ⚠️ **Só com a fonte das criações em `canonical`:** em `legacy` ou `frozen` a prévia recusa com
+  `ProfileMergeCreationSourceRequiredError` (409 `PROFILE_MERGE_CREATION_SOURCE_REQUIRED`). F precisa
+  da âncora e da linha canônica com a conta criadora igual à do Auth (`PROFILE_MERGE_TARGET_NOT_READY`).
+- **O que move** (`domain/profile-merge/members-merge-plan.ts`: a tabela, a forma do dono e a chave
+  que colide; `tests/unit/profile-merge-plan.test.ts` confere cada uma no esquema). O repositório
+  (`profile-merge.repository.ts`) lê as colunas no `information_schema`: a coluna da conta
+  (`account_id`, `creator_account_snapshot_id` ou `creator_account_id`) recebe a conta criadora de F
+  e o `institution_origin_sha256` some (as CHECKs e a FK da 0273 exigem os dois juntos). O que F já
+  tem fica em S; a aula feita nos dois é item (`members:lesson:<aula>`; "Escola" troca as linhas de
+  chave natural por guardar, apagar e devolver na mesma transação; nas de id, a de S vai primeiro e a
+  volta das de F deixa de fora as que acabaram de chegar, senão a linha de S quicava de volta).
+- **Tudo o que é da criança tem destino:** cada tabela que a exclusão apaga ou retém
+  (`MEMBERS_LEARNER_COVERAGE`) está no plano: vai (`MEMBERS_MERGE_FACT_TABLES`, as tentativas da
+  Biblioteca e os dependentes delas), fica contada em S (`MEMBERS_MERGE_KEPT_TABLES`, com `count`
+  para somar grupos: oficinas ao vivo, Pensa, V1 das criações, trabalho de criação em andamento),
+  segue a mãe que fica (`MEMBERS_MERGE_FOLLOWING_TABLES`), é copiada (as criações) ou é o livro.
+  `tests/unit/profile-merge-plan.test.ts` reprova tabela nova da criança sem destino. ⚠️ Tabela nova
+  com perfil: classifique na cobertura da exclusão E no plano da junção.
+- **Tentativas da Biblioteca:** a que vai leva junto a vaga de S na dupla
+  (`shared_learning_participants`), a evidência que S registrou nela (`participation_evidence.actor_id`)
+  e a autoria das revisões do projeto (`attempt_project_revisions.writer_profile_id`, também as da dupla
+  dessa tentativa). `MEMBERS_MERGE_ATTEMPT_DEPENDENTS`.
+- **XP e moedas:** os eventos vão pela chave de origem; o gasto preso a um item (a compra da peça do
+  avatar, do quarto e da casa, `<comprador>:<item>` no fim da chave, `MEMBERS_MERGE_ITEM_DEBITS`) vai
+  só com o item: se F já tem o item, o item e o gasto ficam em S. O total de XP de F soma o que foi;
+  as moedas só PASSAM de S para F até o saldo de S (`mergeRewardApply`: nunca se cria nem se destrói
+  moeda). O livro (`reward_adjust` e `reward_deltas`) guarda o que mudou DE FATO em cada lado; a volta
+  desfaz por ele e devolve a S só o que ainda sai de F (`mergeRewardRevert`). F sem perfil de
+  gamificação ganha um novo (a sequência e o resto do de S, os totais pela soma); o de S fica em S.
+- **Repetição:** a aplicação e a volta repetidas devolvem o recibo gravado, fora e DENTRO da
+  transação (a chamada concorrente que esperava as travas não vira "mudou"); o par confere antes de
+  copiar os bytes. Aplicar o que já voltou é `PROFILE_MERGE_CHANGED`.
+- **A cerca do perfil juntado:** com a junção aplicada, as gravações (POST/PUT/PATCH/DELETE) das
+  sessões de perfil de S são recusadas na borda do Members (`merged-profile-fence.ts`, 403), no mesmo
+  `onBeforeHandle` da cerca da exclusão da conta: uma leitura pelo índice da origem
+  (`isMergedAway`), só para o Kids, o crachá e a sessão de perfil. O token de S dura até 15 minutos
+  depois da cerca do Auth; antes do passo do Members, uma gravação em S muda o inventário e a junção
+  volta sozinha.
+- **Criações:** as vivas de S que F não tem, em todas as ferramentas, são copiadas para as chaves
+  de F (`provenance = 'profile_merge'`, `profile_merge_run_id`, id derivado) na régua da importação
+  da V4: o piso (o de S quando F não tem; senão o de F soma a versão exigida e a leitura causal, e o
+  Pinta ganha uma época nova do grafo), a cabeça do Estúdio selado (a mesma geração), a linha
+  inteira, as filas dos objetos (aula, Molda, Estúdio selado e Pinta causal, pelas chaves vivas) e
+  as unidades do grafo do Pinta (a em voo vencida). ⚠️ Cada comando leva o marcador do gravador
+  verificado da 0220 (`mergeWriterMarkers`: Estúdio, paleta, grafo) e o desliga depois. A paleta do
+  Pinta vai só quando F ainda não tem o Pinta. Os bytes vão antes da transação pelo
+  `R2ProfileMergeObjectCopier` (sem o R2, a prévia com criações recusa com
+  `PROFILE_MERGE_STORAGE_UNAVAILABLE`). O rascunho da aula nos dois é item
+  (`members:creation:<ferramenta>.<bloco>`; "Escola" grava em F uma revisão nova).
+  `assertLessonCreationObjectsPromotable` aceita a parte `profile_merge` sem intenção. ⚠️ A cópia é
+  escrita nativa de F: a impressão nativa e a prova da desativação (V7a), o inventário do corte, a
+  régua dos pulados e o uso administrativo leem `provenance in ('native_intent','profile_merge')`.
+- **Livro:** `profile_merge_runs` e `profile_merge_rows` (0309, gerada), com a linha de antes e a de
+  depois. A volta desfaz da última para a primeira só o que segue como a junção deixou; a cópia de
+  criação que F não mudou vira lápide (pelo gravador da ferramenta; o grafo do Pinta de F ganha uma
+  época nova). A troca "Escola" volta sem colidir: a cópia de F em S sai (`swap_in`), a de S volta
+  (`to_target`) e a de F volta (`swap_out`); o lugar ocupado preserva, nunca derruba a transação. O
+  rascunho "Escola" volta à revisão de antes, mas `last_reserved_revision` nunca recua. A linha é
+  achada pelo id ou pela chave natural, com subconsultas sem correlação (o índice vale). 0310
+  (custom): as sete CHECKs da proveniência aceitam `profile_merge`, NOT VALID (o VALIDATE planejado
+  na V4 segue com os mesmos nomes).
+- ⚠️ **Data no SQL cru:** `${at(now)}` (`toISOString()::timestamptz`); o postgres.js do Drizzle
+  recusa um `Date` cru.
+- **Exclusão:** o livro (as linhas inteiras dos dois perfis) sai com qualquer um deles, na exclusão
+  da criança (`eraseProfileMergeLedgerOn`, política `members-learner-v5`) e na purga da conta. A
+  cobertura confere `source_profile_id`/`target_profile_id` e a coluna `original`. ⚠️ No recibo da
+  exclusão é uma chave só (`profile_merge_ledger`) e só quando houve junção: o `deleted` do contrato
+  aceita 100 chaves e o par já chega a 98 no pior caso. Tabela nova na exclusão: conte as chaves.
+- Provas: `tests/unit/profile-merge-plan.test.ts`, `profile-merge-peer.service`,
+  `merged-profile-fence`; Postgres real: `tests/db/profile-merge.test.ts`
+  (`ACCESS_RIGHTS_TEST_DATABASE_URL`: a troca "Escola" e a volta, o rascunho "Escola" e a cópia, as
+  moedas, a repetição concorrente).
+
 ## Virada, lote V7b-admin: a página "Virada das criações" (08/12/2026, sem migration)
 
 - **Rotas** `/members/admin/creation-source-cut` (`creation-source-cut-admin.routes.ts`,

@@ -126,6 +126,7 @@ import { PensaTeamService } from './application/pensa/team.service'
 import { FamilyProfileAllocationsService } from './application/profile-admission/family-profile-allocations.service'
 import { FamilyProfileSourcesService } from './application/profile-admission/family-profile-sources.service'
 import { GetProfileAllowanceService } from './application/profile-allowance/get-profile-allowance.service'
+import { ProfileMergePeerService } from './application/profile-merge/profile-merge-peer.service'
 import { AdultProfileService } from './application/profiles/adult-profile.service'
 import { GetPublicProfileService } from './application/profiles/get-public-profile.service'
 import { GetProfilesOverviewService } from './application/profiles-overview/get-profiles-overview.service'
@@ -202,6 +203,8 @@ import { createParentReportAcceptanceHttpGateway } from './infrastructure/gatewa
 import { createParentReportDeliveryHttpGateway } from './infrastructure/gateways/parent-report-delivery-http.gateway'
 import { createParentReportGamesGateway } from './infrastructure/gateways/parent-report-games.gateway'
 import { createProfileCommercialOriginGateway } from './infrastructure/gateways/profile-commercial-origin.gateway'
+import { createProfileMergePurposeHttpGateway } from './infrastructure/gateways/profile-merge-purpose-http.gateway'
+import { R2ProfileMergeObjectCopier } from './infrastructure/gateways/r2-profile-merge-objects'
 import { createSchoolClassSessionHttpGateway } from './infrastructure/gateways/school-class-session-http.gateway'
 import { createSchoolLearningScopeHttpGateway } from './infrastructure/gateways/school-learning-scope-http.gateway'
 import { createSchoolLessonAssignmentHttpGateway } from './infrastructure/gateways/school-lesson-assignment-http.gateway'
@@ -296,6 +299,7 @@ import { DrizzlePensaTeamRepository } from './infrastructure/persistence/drizzle
 import { DrizzlePintaCausalRepository } from './infrastructure/persistence/drizzle/pinta-causal-units.repository'
 import { DrizzleProcessedWebhookRepository } from './infrastructure/persistence/drizzle/processed-webhook.repository'
 import { DrizzleProfileCapacityRepository } from './infrastructure/persistence/drizzle/profile-capacity.repository'
+import { DrizzleProfileMergeRepository } from './infrastructure/persistence/drizzle/profile-merge.repository'
 import { DrizzleProgressRepository } from './infrastructure/persistence/drizzle/progress.repository'
 import { DrizzleQuizAttemptRepository } from './infrastructure/persistence/drizzle/quiz-attempt.repository'
 import { DrizzleRenewalReminderRepository } from './infrastructure/persistence/drizzle/renewal-reminder.repository'
@@ -1902,6 +1906,33 @@ export async function createApplication(env: Env): Promise<Application> {
           clock,
         )
       : undefined
+  // Lote M do Sistema Zero Escola: o par Members da junção do perfil da escola no da família. Sem
+  // o Auth, a rota não existe; sem o R2 das criações, a prévia com criações a copiar recusa. O
+  // mesmo repositório é a cerca do perfil juntado (a borda recusa as gravações dele).
+  const profileMerges = new DrizzleProfileMergeRepository(db, clock)
+  const profileMergePeer =
+    env.AUTH_BASE_URL && env.AUTH_INTERNAL_TOKEN
+      ? new ProfileMergePeerService({
+          repository: profileMerges,
+          purpose: createProfileMergePurposeHttpGateway({
+            baseUrl: env.AUTH_BASE_URL,
+            internalToken: env.AUTH_INTERNAL_TOKEN,
+          }),
+          objects:
+            env.R2_ACCOUNT_ID &&
+            env.R2_ACCESS_KEY_ID &&
+            env.R2_SECRET_ACCESS_KEY &&
+            env.R2_UGC_BUCKET
+              ? new R2ProfileMergeObjectCopier({
+                  accountId: env.R2_ACCOUNT_ID,
+                  accessKeyId: env.R2_ACCESS_KEY_ID,
+                  secretAccessKey: env.R2_SECRET_ACCESS_KEY,
+                  creationsBucket: env.R2_UGC_BUCKET,
+                })
+              : null,
+          clock,
+        })
+      : undefined
   // E6 e A2: as referências da BNCC de cada aula (o Admin grava; o Admin e a escola leem).
   const curriculumRefs = new LessonCurriculumRefsService({
     repository: new DrizzleLessonCurriculumRefsRepository(db),
@@ -1931,6 +1962,9 @@ export async function createApplication(env: Env): Promise<Application> {
             internalToken: env.INTERNAL_API_TOKEN,
           },
         }
+      : {}),
+    ...(profileMergePeer
+      ? { profileMergePeer: { service: profileMergePeer, internalToken: env.INTERNAL_API_TOKEN } }
       : {}),
     familyProfileSources: {
       service: familyProfileSources,
@@ -2098,6 +2132,7 @@ export async function createApplication(env: Env): Promise<Application> {
     env,
     logger,
     accountDeletionFence: userDataPurgeRepository,
+    mergedProfileFence: profileMerges,
     readiness,
     members: {
       // Virada, lote V6: a leitura de acesso das páginas de ferramenta diz a fonte fora do `legacy`.
