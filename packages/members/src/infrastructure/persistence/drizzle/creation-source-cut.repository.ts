@@ -2,6 +2,7 @@ import {
   type CreationCutItemSnapshot,
   type CreationCutManifestCommand,
   CreationCutManifestCommandSchema,
+  type CreationCutSkips,
   type CreationCutView,
   CreationCutViewSchema,
   creationCutInitialHash,
@@ -18,11 +19,15 @@ import {
   creationHistoryKeyText,
 } from '../../../domain/creations/creation-history'
 import {
+  CreationCutActiveUnresolvedError,
   CreationCutConflictError,
   CreationCutIncompleteError,
   type CreationCutOperationRecord,
   CreationCutOperationRecordSchema,
+  type CreationCutSkipEntry,
+  creationCutManifestHash,
   creationCutOperationRecordHash,
+  creationCutSkipsSummary,
 } from '../../../domain/creations/creation-source-cut'
 import type { CreationHistoryAuthorityInput } from '../../../domain/ports/creation-history-repository.port'
 import type { CreationSourceCutRepository } from '../../../domain/ports/creation-source-cut-repository.port'
@@ -41,6 +46,7 @@ import {
   creationSourceCuts as cuts,
   creationSourceCutItems as items,
   creationSourceCutOperations as operations,
+  creationSourceCutSkips as skipLedger,
 } from './creation-source-cut.schema'
 import {
   checkedCreationCutItem,
@@ -48,6 +54,7 @@ import {
   readCreationCut,
   readCreationCutOperation,
 } from './creation-source-cut-records'
+import { readCreationCutSkipsInTransaction } from './creation-source-cut-skips'
 import { readCreationCutSnapshots } from './creation-source-cut-snapshots'
 import type { Database } from './db'
 
@@ -87,6 +94,31 @@ export class DrizzleCreationSourceCutRepository implements CreationSourceCutRepo
     )
   }
 
+  /**
+   * Virada, lote V7a: a prévia do selo, só lendo: o manifesto, os itens de sujeito pulado (com o
+   * motivo) e quantas chaves pendentes de sujeito ativo ainda impedem o selo.
+   */
+  previewSeal(authority: CreationHistoryAuthorityInput, input: string) {
+    const id = IdentityUuidSchema.parse(input)
+    return withCreationHistoryAuthority(
+      this.db,
+      authority,
+      this.clock,
+      false,
+      async (tx, current) => {
+        const manifest = await readCreationCut(tx, current, id)
+        const found = await readCreationCutSkipsInTransaction(tx, current, id)
+        return {
+          manifest,
+          skips: found.entries,
+          summary: creationCutSkipsSummary(found.entries),
+          activeUnresolved: found.activeUnresolved,
+          items: found.items,
+        }
+      },
+    )
+  }
+
   execute(
     authority: CreationHistoryAuthorityInput,
     input: CreationCutManifestCommand,
@@ -120,6 +152,7 @@ export class DrizzleCreationSourceCutRepository implements CreationSourceCutRepo
         let view: CreationCutView
         let beforeView: CreationCutView | null = null
         let resultItems: CreationCutItemSnapshot[] = []
+        let sealSkips: CreationCutSkipEntry[] = []
         if (command.action === 'begin') {
           if (
             source.mode !== 'frozen' ||
@@ -302,19 +335,40 @@ export class DrizzleCreationSourceCutRepository implements CreationSourceCutRepo
               before.chainHash !== command.expectedChainHash
             )
               throw new CreationCutConflictError()
-            if (before.unresolvedCount !== 0) throw new CreationCutIncompleteError()
-            const root = await verifyCreationCutManifestInTransaction(tx, current, before)
-            const manifestHash = creationCutValueHash('manifest', {
+            // Virada, lote V7a: com os pulados da prévia, só a chave de sujeito pulado pode ficar
+            // pendente (registrada no livro do selo, com o motivo). Sem eles, a régua antiga.
+            let skipped: CreationCutSkips | undefined
+            if (command.expectedSkips) {
+              const found = await readCreationCutSkipsInTransaction(tx, current, before.id)
+              if (found.activeUnresolved > 0)
+                throw new CreationCutActiveUnresolvedError(found.activeUnresolved)
+              skipped = creationCutSkipsSummary(found.entries)
+              if (
+                creationCutValueHash('skips', skipped) !==
+                creationCutValueHash('skips', command.expectedSkips)
+              )
+                throw new CreationCutConflictError()
+              sealSkips = found.entries
+            } else if (before.unresolvedCount !== 0) throw new CreationCutIncompleteError()
+            const root = await verifyCreationCutManifestInTransaction(
+              tx,
+              current,
+              before,
+              new Set(sealSkips.map((entry) => entry.keyHash)),
+            )
+            const manifestHash = creationCutManifestHash({
               freeze: before.freeze,
               chainHash: before.chainHash,
               itemCount: before.itemCount,
               itemsRoot: root,
+              ...(skipped ? { skipped } : {}),
             })
             view = CreationCutViewSchema.parse({
               ...before,
               revision: before.revision + 1,
               state: 'manifest_sealed',
               manifestHash,
+              ...(skipped ? { skipped } : {}),
               updatedAt: createdAt,
               chainHash: creationCutValueHash('seal', {
                 previousHash: before.chainHash,
@@ -365,6 +419,23 @@ export class DrizzleCreationSourceCutRepository implements CreationSourceCutRepo
           recordHash: creationCutOperationRecordHash(operation),
           createdAt,
         })
+        // Lote V7a: o livro dos pulados nasce depois do recibo do selo, na mesma transação.
+        for (let start = 0; start < sealSkips.length; start += 500) {
+          await current.beforeSql(tx)
+          await tx.insert(skipLedger).values(
+            sealSkips.slice(start, start + 500).map((entry) => ({
+              cutId: view.id,
+              keyHash: entry.keyHash,
+              itemHash: entry.itemHash,
+              sealOperationId: command.id,
+              sealKind: 'seal_manifest' as const,
+              subjectKind: entry.subjectKind,
+              subjectId: entry.subjectId,
+              reason: entry.reason,
+              classification: entry.classification,
+            })),
+          )
+        }
         current.assertCurrent()
         return { state: 'recorded' as const, operation }
       },
@@ -446,6 +517,8 @@ export async function verifyCreationCutManifestInTransaction(
   tx: CreationHistoryTransaction,
   current: CreationHistoryContext,
   view: CreationCutView,
+  /** Lote V7a: os itens de sujeito pulado (o livro do selo): o V1 igual, sem exigir a âncora. */
+  skipped: ReadonlySet<string> = new Set<string>(),
 ) {
   await current.beforeSql(tx)
   const [invalid] =
@@ -497,12 +570,13 @@ export async function verifyCreationCutManifestInTransaction(
         now = byKey.get(creationHistoryKeyText(snapshot.key))
       if (
         !now ||
-        snapshot.classification.state !== 'anchored' ||
-        now.classification.state !== 'anchored' ||
         now.summaryHash !== snapshot.summaryHash ||
         now.sourceHash !== snapshot.sourceHash ||
-        creationCutValueHash('classification', now.classification) !==
-          creationCutValueHash('classification', snapshot.classification)
+        (!skipped.has(snapshot.keyHash) &&
+          (snapshot.classification.state !== 'anchored' ||
+            now.classification.state !== 'anchored' ||
+            creationCutValueHash('classification', now.classification) !==
+              creationCutValueHash('classification', snapshot.classification)))
       )
         throw new CreationCutIncompleteError()
       root = creationCutValueHash('items_step', {
