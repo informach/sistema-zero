@@ -1,5 +1,32 @@
 # CLAUDE.md — @sistemazero/core
 
+## Manifestos portáteis de bibliotecas e atividades (08/12/2026)
+
+- Subpath `@sistemazero/core/activity-manifests`, sem framework ou I/O. V1 admite biblioteca
+  completa e atividade individual. A biblioteca tem `sourceNamespace`, `key`, `contentVersion`,
+  metadados em `library` e `activities[]`; cada entrada mantém sua própria origem/chave/versão,
+  permitindo exportar acervos de fontes diferentes. Nenhum UUID de destino vai no cabeçalho.
+- `PortableActivityContentSchema` mantém conteúdo editorial interativo, solução privada,
+  proveniência e guias inline. IDs de objetivos/critérios/variantes/etapas viram `key`; referências
+  viram `criterionKeys`. Chave de etapa é local à variante. Projetos, anexos, documentos e
+  configuração do Estúdio são recusados explicitamente, nunca descartados para exportar.
+- `materializeActivityManifestContent(content, resolveId)` e
+  `exportActivityManifestContent(rawDraft, resolveKey)` usam resolvedores estáveis do serviço.
+  UUIDs/chaves repetidos no mesmo escopo e referências inexistentes são recusados. Exportação
+  não portátil lança `ActivityManifestPortabilityError` com código e problemas por caminho.
+- Limites distintos: manifesto de 2 MiB UTF-8 e até 50 atividades; comando de importação aceita
+  mais 64 KiB para decisões/metadados. Cada conteúdo materializado reserva 4 KiB no teto de 1 MiB
+  do salvamento normal. A medição troca as chaves por UUIDs antes de conferir o tamanho.
+- Comandos `PreviewActivityManifestCommandSchema`/`ApplyActivityManifestCommandSchema` e visões
+  `ActivityManifestPreviewViewSchema`/`ActivityManifestApplyViewSchema` são estritos. Decisões
+  identificam `kind + sourceNamespace + key`; o servidor decide conflitos, autoridade e quais
+  ações podem ser tomadas. `canonicalActivityManifestValue` só serializa dados para o hash do
+  serviço; a função não cria aprovação, licença, publicação ou identidade de destino.
+- `/activity-manifests/pilot` é autoria privada. Os 3 arquivos de biblioteca e 9 individuais em
+  `docs/bibliotecas-de-atividades/manifestos/` são gerados dos modelos curados do Missão Saber.
+  `bun run gen:activity-manifests` regenera; `bun run check:activity-manifests` confere os bytes
+  formatados pelo Biome. Testes: `activity-manifests{,-generated}.test.ts`.
+
 ## Biblioteca: desafios interativos com o mesmo histórico (08/12/2026)
 
 - `activity-library`: `variant.modality?: 'project' | 'interactive'`; ausência mantém projeto.

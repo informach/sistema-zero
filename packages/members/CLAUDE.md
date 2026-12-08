@@ -2671,6 +2671,61 @@ base do `SELF_REVIEW`), `activity_previews`, `activity_materials` (sha256, públ
   `tests/support/activity-library-fixture.ts` publica uma biblioteca pelo fluxo real (usada também
   pelo probe da P1-05). Guia: `docs/implantacao/fase-1/bibliotecas.md`.
 
+### Manifestos editoriais V1 (08/12/2026)
+
+- `ActivityManifestService` usa a porta `domain/activity-library/activity-manifest-repository.ts`;
+  `DrizzleActivityManifestRepository` é composto em `activity-library.composition.ts`. Contratos,
+  limites e conversores estão em `@sistemazero/core/activity-manifests` (puro, reutilizado no Admin).
+  O arquivo pode representar biblioteca completa ou atividade individual, com chaves portáveis.
+  V1 aceita somente conteúdo interativo inline, sem projetos, materiais ou configuração do Estúdio.
+  Biblioteca mista recusa a exportação inteira e identifica a atividade não portátil; não omite itens.
+- Rotas administrativas com sessão própria regular e `private, no-store`:
+  `POST /members/admin/activity-manifests/preview` (TEAM_ROLES),
+  `POST /members/admin/activity-manifests/apply` (TEAM_ADMIN_ROLES),
+  `GET /members/admin/activity-libraries/:libraryId/manifest` e
+  `GET /members/admin/library-activities/:activityId/manifest` (TEAM_ROLES).
+  Corpo: manifesto até 2 MiB, comando até 2 MiB + 64 KiB, máximo 50 atividades. Cada conteúdo
+  materializado deixa 4 KiB de margem no limite normal de 1 MiB do editor de rascunhos.
+- Prévia/exportação usam transação `REPEATABLE READ READ ONLY`. A prévia compara conteúdo atual,
+  última importação e arquivo: create/update/unchanged/conflict. Metadados da biblioteca também
+  entram na comparação. Conflitos exigem keep/replace explícito; slug nunca escolhe implicitamente
+  uma biblioteca existente. Biblioteca arquivada bloqueia; rascunho arquivado permite só keep.
+  Atividade publicada sem rascunho pode criar um novo explicitamente; não há recibo com draftId
+  inexistente. O aviso da prévia informa que mudar metadados de biblioteca já publicada muda o
+  catálogo imediatamente, embora as revisões publicadas das atividades permaneçam iguais.
+  Os conteúdos atuais usados na comparação têm orçamento agregado de 2 MiB. Acima dele,
+  `currentContent:null` vem com motivo explícito para exportar o item antes de decidir; não
+  significa conteúdo vazio e não altera o conteúdo que será aplicado.
+- `0312_activity_manifests` (gerada por Drizzle) acrescenta somente vínculos editoriais:
+  `activity_manifest_libraries` e `activity_manifest_activities`, com origem namespace/key,
+  versão, hash da última importação e mapa estável de IDs de objetivos/critérios/variantes/etapas.
+  A identidade é por biblioteca de destino. Não renomear chaves para atualizar um item existente.
+  Exportação manual usa `sistema-zero.manual` e chaves prefixadas com UUID; GET não cria vínculo.
+  Roundtrip na mesma biblioteca reconhece o item original. Nós criados depois no editor conservam
+  seus UUIDs, inclusive etapas novas em variantes já importadas, sem aliases redundantes no mapa.
+- Aplicação é uma transação com ledger `activity_library_operations` e operationId exclusivo.
+  Mesmo comando/ator devolve o recibo original; reuso diferente é 409. Depois da trava de operação
+  e origem, a ordem é biblioteca → atividade → rascunho (a mesma do saveDraft/publicação).
+  O fingerprint cobre metadados, estado/versão, revisões vigentes, todos os rascunhos da biblioteca
+  e versões de vínculos; alteração posterior à prévia exige nova conferência. Todas as decisões
+  são validadas antes da primeira escrita. Falha no segundo item reverte o lote inteiro.
+  Duas origens tentando criar o mesmo slug são resolvidas pela UNIQUE: o rollback da perdedora
+  vira `ACTIVITY_MANIFEST_PREVIEW_STALE`, sem ocultar outras falhas SQL como conflito de slug.
+- O resultado é rascunho normal editável; o importador entra em `activity_draft_authors`, mantendo
+  os autores anteriores e o bloqueio `SELF_REVIEW`. Não publica, aprova, exclui itens ausentes,
+  concede acesso, cria tentativa ou premia. Hash de conteúdo usa o mesmo `canonicalJson` da autoria
+  normal. IDs de revisões e tentativas já fixadas continuam intactos.
+- Erros: `ACTIVITY_MANIFEST_PREVIEW_STALE` (409), `ACTIVITY_MANIFEST_CONFLICT` (409),
+  `ACTIVITY_MANIFEST_OPERATION_CONFLICT` (409), `ACTIVITY_MANIFEST_NOT_PORTABLE` (422 com issues).
+  Rede/5xx exige repetir o comando idêntico com o mesmo operationId; prévia vencida pede nova
+  conferência. Não trocar operação silenciosamente depois de resposta ambígua.
+- Provas: `tests/db/activity-manifests.test.ts` (PostgreSQL real, migrations oficiais duas vezes,
+  atomicidade, concorrência, roundtrip, publicação/tentativa fixada e recuperação sem draft),
+  `tests/activity-manifests-routes.test.ts` (fronteira de acesso/erros). Rodar com
+  `ACCESS_RIGHTS_TEST_DATABASE_URL` local descartável e `ACCESS_RIGHTS_TEST_REQUIRED=1`;
+  teste pulado não qualifica o banco. Regressão: `tests/proposta/p1-10.test.ts` e
+  `tests/db/activity-library-delivery-lock.test.ts`.
+
 ## A1+A2 etapa 2, área E0: seções e action-check nativos (02/12/2026)
 
 Sujeito por requisição: createLearnerSubjectFactory (learner-subject.ts) sobre

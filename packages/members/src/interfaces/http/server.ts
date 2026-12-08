@@ -1,4 +1,5 @@
 import { swagger } from '@elysiajs/swagger'
+import { ACTIVITY_MANIFEST_COMMAND_MAX_BYTES } from '@sistemazero/core/activity-manifests'
 import {
   type AccountDeletionFence,
   assertAccountMutationAllowed,
@@ -46,6 +47,10 @@ import {
   activityLibraryAdminRoutes,
   activityLibraryInternalRoutes,
 } from './routes/activity-library.routes'
+import {
+  ACTIVITY_MANIFEST_COMMAND_PATH,
+  activityManifestRoutes,
+} from './routes/activity-manifests.routes'
 import { activityPlayerRoutes } from './routes/activity-player.routes'
 import { type AdminRoutesDeps, adminRoutes } from './routes/admin.routes'
 import { adminGamificationBandsRoutes } from './routes/admin-gamification-bands.routes'
@@ -213,6 +218,7 @@ export interface HttpDeps {
   conversations?: Parameters<typeof canonicalConversationRoutes>[0]
   activityLibraryAdmin?: Parameters<typeof activityLibraryAdminRoutes>[0]
   activityLibraryInternal?: Parameters<typeof activityLibraryInternalRoutes>[0]
+  activityManifests?: Parameters<typeof activityManifestRoutes>[0]
   profileCapacity?: Parameters<typeof profileCapacityRoutes>[0]
   arquipelagoCoins?: Parameters<typeof arquipelagoCoinsRoutes>[0]
   arquipelagoInternal?: Parameters<typeof arquipelagoInternalRoutes>[0]
@@ -400,6 +406,7 @@ function bodyLimitForPath(pathname: string, env: Env): number {
   // Rascunho inteiro e revisão com todas as observações de critério (P1-10).
   if (ACTIVITY_DRAFT_SAVE_PATH.test(pathname)) return ACTIVITY_DRAFT_BODY_BYTES
   if (ACTIVITY_REVIEW_PATH.test(pathname)) return ACTIVITY_REVIEW_BODY_BYTES
+  if (ACTIVITY_MANIFEST_COMMAND_PATH.test(pathname)) return ACTIVITY_MANIFEST_COMMAND_MAX_BYTES
   // Uma definição fixada/restauração pode conter o documento inteiro, limitado a 8 MiB.
   if (
     /^\/members\/cenarios\/cenarios\/[^/]+\/lotes$/.test(pathname) ||
@@ -752,6 +759,7 @@ export function createServer(deps: HttpDeps) {
       ? activityLibraryInternalRoutes(deps.activityLibraryInternal)
       : new Elysia(),
   )
+  app.use(deps.activityManifests ? activityManifestRoutes(deps.activityManifests) : new Elysia())
   app.use(helpRoutes(deps.help))
   app.use(deps.adultHelp ? helpRoutes(deps.adultHelp, 'adult') : new Elysia())
   app.use(deps.live ? liveRoutes(deps.live) : new Elysia())

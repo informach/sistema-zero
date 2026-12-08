@@ -1,5 +1,38 @@
 # CLAUDE.md — @sistemazero/admin
 
+## Manifestos de bibliotecas e atividades (08/12/2026)
+
+- `ActivityManifestImport` aparece na lista de bibliotecas e dentro de cada biblioteca. A lista
+  recebe uma biblioteca inteira; o detalhe aceita biblioteca ou atividade avulsa no destino aberto.
+  Arquivo JSON e colagem usam o contrato `@sistemazero/core/activity-manifests`: V1 interativo,
+  orientações inline, até 50 atividades e 2 MiB. Projetos e anexos não são exportados parcialmente.
+- A prévia é do servidor (`POST /api/activity-library/manifests/preview`), com os estados nova,
+  atualizar, sem mudança e conflito. `ActivityManifestComparison` mostra as seções diferentes;
+  o conteúdo detalhado só monta ao expandir. Conflitos exigem **manter** ou **usar arquivo**, sem
+  escolha destrutiva prévia. Impedimentos sem ações disponíveis bloqueiam a aplicação. O aviso
+  `library.reason` também aparece em atualização: metadados de biblioteca já publicada podem
+  mudar no catálogo; as revisões publicadas das atividades permanecem iguais.
+  `currentContent: null` em item existente também pode indicar limite de tamanho da comparação:
+  mostre o recado do servidor e comparação indisponível, nunca um rascunho aparentemente vazio.
+- Aplicar (`POST .../manifests/apply`) manda `expectedFingerprint` e conserva o mesmo corpo e
+  `operationId` quando a resposta não chega. Edição de fonte invalida a prévia; recusa de prévia
+  vencida pede outra conferência. Mudança de destino, permissão ou sessão descarta respostas
+  atrasadas. O servidor mantém as identidades portáteis e detecta edição manual; a UI não deriva
+  identidade de título, posição ou slug. Reimportar não remove atividades ausentes do arquivo.
+- Importar grava rascunhos e dados de biblioteca, sem aprovar, publicar ou conceder acesso.
+  Atividade avulsa abre o editor normal; biblioteca abre seu detalhe, com acesso aos rascunhos.
+  Pontos importados atualizam a lista em grupos de cinco sem perder as páginas carregadas.
+- `ActivityManifestExport` lê o conteúdo **salvo** pelos GETs `libraries/:id/manifest` e
+  `activities/:id/manifest`. Edição local pendente desabilita o download. A equipe de leitura
+  pode conferir arquivos e exportar; só a administração aplica. O JSON editorial
+  contém respostas de referência e nunca é enviado ao catálogo infantil.
+  O download usa JSON indentado quando cabe em 2 MiB; acima disso usa a forma compacta,
+  sem acrescentar bytes ao teto. O arquivo baixado precisa ser aceito pelo próprio importador.
+- Preserve fontes, componentes, cores e alvos de toque do Admin. Testes DOM isolados em
+  `tests/activity-manifests-ui.test.ts`; prova de navegador em
+  `tests/activity-manifests-browser.mjs` (UI real, fontes canônicas, API simulada). A prova SQL
+  real e as verificações de acesso ficam nas suítes Members/BFF; esta UI não as substitui.
+
 ## Bibliotecas: autoria e importação de desafios interativos (08/12/2026)
 
 - A variante `modality: 'interactive'` usa `format: 'solve'` e desafios `ordering`, `grid_path`

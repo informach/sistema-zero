@@ -73,6 +73,8 @@
     "./guardianship": "./src/guardianship/index.ts",
     "./consents": "./src/consents/index.ts",
     "./activity-library": "./src/activity-library/index.ts",
+    "./activity-manifests": "./src/activity-manifests/index.ts",
+    "./activity-manifests/pilot": "./src/activity-manifests/pilot.ts",
     "./activity-interactions": "./src/activity-interactions/index.ts",
     "./activity-interactions/evaluate": "./src/activity-interactions/evaluate.ts",
     "./activity-interactions/pilot": "./src/activity-interactions/pilot.ts",
@@ -167,6 +169,8 @@
     "./security/sha256": "./src/security/sha256.ts"
   },
   "scripts": {
+    "gen:activity-manifests": "bun ../../docs/bibliotecas-de-atividades/manifestos/generate.ts",
+    "check:activity-manifests": "bun ../../docs/bibliotecas-de-atividades/manifestos/generate.ts --check",
     "gen:pinta-scene-transform": "bun scripts/gen-pinta-scene-transform.ts",
     "check:pinta-scene-transform": "bun scripts/gen-pinta-scene-transform.ts --check",
     "gen:bncc": "bun scripts/gen-bncc-catalog.ts",
