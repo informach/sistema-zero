@@ -127,6 +127,7 @@ import { pintaCausalRoutes } from './routes/pinta-causal.routes'
 import { pintaLessonDraftRoutes } from './routes/pinta-lesson-draft.routes'
 import { pintaPaletteWriteRoutes } from './routes/pinta-palette-writes.routes'
 import { profileCapacityRoutes } from './routes/profile-capacity.routes'
+import { profileMergeRoutes } from './routes/profile-merge.routes'
 import { scholarshipRoutes } from './routes/scholarship.routes'
 import { type SchoolAccessRoutesDeps, schoolAccessRoutes } from './routes/school-access.routes'
 import { type SchoolContentRoutesDeps, schoolContentRoutes } from './routes/school-content.routes'
@@ -180,6 +181,8 @@ export interface HttpDeps {
   adultRemovalPeer?: Parameters<typeof adultRemovalPeerRoutes>[0]
   /** Exclusão definitiva do perfil da criança (lote 3). */
   learnerRemovalPeer?: Parameters<typeof learnerRemovalPeerRoutes>[0]
+  /** Lote M do Sistema Zero Escola: o par Members da junção do perfil da escola no da família. */
+  profileMergePeer?: Parameters<typeof profileMergeRoutes>[0]
   /** P1-05: entrega de componentes comprados (só o funil, pelo Gateway). */
   commerceFulfillment?: Parameters<typeof commerceFulfillmentRoutes>[0]
   /** P1-09: bolsas próprias (equipe e área dos responsáveis). */
@@ -702,6 +705,7 @@ export function createServer(deps: HttpDeps) {
   app.use(
     deps.learnerRemovalPeer ? learnerRemovalPeerRoutes(deps.learnerRemovalPeer) : new Elysia(),
   )
+  app.use(deps.profileMergePeer ? profileMergeRoutes(deps.profileMergePeer) : new Elysia())
   app.use(deps.scholarships ? scholarshipRoutes(deps.scholarships) : new Elysia())
   app.use(deps.supportRouting ? supportRoutingRoutes(deps.supportRouting) : new Elysia())
   app.use(deps.editorial ? editorialRoutes(deps.editorial) : new Elysia())
