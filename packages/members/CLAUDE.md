@@ -1,5 +1,32 @@
 # CLAUDE.md — @sistemazero/members
 
+## Virada, lote V7a: ativação da fonte canônica (código) (08/12/2026, migrations 0307 e 0308)
+
+- **O que é.** O código da ativação (V7b é a operação, depois). Nada ativa em ambiente real.
+  Detalhes, decisões e o roteiro do operador: `docs/implantacao/escola/README.md`, "Virada, lote
+  V7a: ativação (código)".
+- **Leitor versionado:** `readVersionedCreationSourceOperation`
+  (`creation-source-operation-records.ts`): `frozen/1` pelo registro V1, `canonical/2` pelo V2 com
+  o corte `activated` e o recibo `activate`. Vale em `readCreationSourceState`,
+  `DrizzleCreationSourceModeReader` e `assertCanonicalCreationSource`. ⚠️ Leitor novo da fonte em
+  `canonical` usa este, nunca a linha de controle sozinha (a dica adiantada é a exceção).
+- **Ativar e desativar:** `creation-source-activation.repository.ts` (CAS sob a trava exclusiva;
+  a prova no registro V2; a desativação compara com a linha de base das linhas nativas). Serviço
+  do corte: `seal`, `activate`, `deactivate`. CLI: `seal` (SELAR), `activate` (ATIVAR),
+  `deactivate` (DESATIVAR).
+- **Selo:** só sujeito pulado pode ficar pendente; o livro `creation_source_cut_skips` guarda o
+  motivo (`creation-source-cut-skips.ts`; a régua em `creation-history-import-skips.ts`).
+- **Renovação do vínculo:** `creation_subject_binding_renewals`; o vínculo efetivo é a renovação
+  mais nova (`effectiveCreationBindingSql` em `learning-creation-context.ts`). ⚠️ Leitor novo do
+  vínculo revisado usa o vínculo efetivo.
+- **Suporte no grafo canônico do Pinta:** `support: true` só nas leituras
+  (`support-pinta-causal.reader.ts`, `SupportPintaReadScope`); escrita com a marca recusa.
+- ⚠️ **Testes de banco em `canonical`:** `tests/support/creation-source-mode-fixture.ts` faz uma
+  ativação de verdade (`prepareCreationSourceActivation`, logo depois de abrir o banco, antes da
+  semente V1 de sujeito ativo). Operação `canonical` falsa não passa mais (o leitor V2 e a 0308).
+- **A ancoragem do lote V3** conta só os cortes do freeze atual.
+- **Pensa:** fica no V1 até a frente V6b (o canônico com a restauração); a V7b exige a V6b.
+
 ## Virada, lote V6: a fonte para os clientes (07/12/2026)
 
 - `lessonDraftSource: 'canonical_subject'` para a família e o adulto só com a fonte em `canonical`.
@@ -23,9 +50,9 @@
 - **A regra.** `canonicalCreationSourceRefusal` (`domain/creations/canonical-creation-source.ts`):
   `legacy` 409 `CREATION_REOPEN_REQUIRED`, `frozen` 503 `CREATION_SOURCE_MIGRATING`, `canonical`
   passa. `assertCanonicalCreationSource` (`creation-source-gate.ts`): na escrita, a trava e a linha
-  de controle do 0219 (`FOR SHARE`); na leitura, só a linha da fotografia, sem a trava. ⚠️ Não lê o
-  registro da operação: trocar pelo leitor V2 aqui, em `readCreationSourceState` e no
-  `DrizzleCreationSourceModeReader` é bloqueante para a V7. Sem trava, para a recusa adiantada e
+  de controle do 0219 (`FOR SHARE`); na leitura, só a linha da fotografia, sem a trava. Feito no
+  lote V7a: em `canonical` lê o registro da ativação pelo leitor versionado (V2), como
+  `readCreationSourceState` e o `DrizzleCreationSourceModeReader`. Sem trava, para a recusa adiantada e
   `lessonDraftSource`: `DrizzleCreationSourceGateReader`. Leitores vivos:
   `subjectCreationReadSelection` (V1 em `legacy`/`frozen`; o perfil da escola fica no V1).
 - ⚠️ **Store canônico livre:** os três pontos de entrada de `CreationSqlStore` (`read`, `inspect`,
@@ -43,9 +70,9 @@
 - **Livres e Pinta causal:** NativeFree e `CanonicalPintaCausalService`
   (`native-free-creations.composition.ts`), rotas `/members/internal/free-creations/{learner,adult}/*`
   e `.../pinta/*`, com a régua em `onBeforeHandle` para todo sujeito.
-- ⚠️ **Testes de banco em `canonical`:** a CHECK das operações só aceita `frozen/1`. As provas usam
-  `tests/support/creation-source-mode-fixture.ts` (`useCreationSourceMode`), só no banco descartável.
-  A semente V1 grava com `legacy` (o gatilho 0219).
+- ⚠️ **Testes de banco em `canonical`:** desde o lote V7a, a fixture
+  `tests/support/creation-source-mode-fixture.ts` (`useCreationSourceMode`) aponta para uma ativação
+  de verdade, só no banco descartável. A semente V1 grava com `legacy` (o gatilho 0219).
 - **Rascunho da aula importado:** resolvido pela segunda revisão do V4. A importação registra os
   objetos em `learning_lesson_creation_objects` (`history_import`), e apagar ou substituir pelo
   caminho canônico passa a retirar o objeto anterior.
@@ -59,7 +86,8 @@
   Nada vivo o monta; nada é ativado; o V1 nunca muda. Detalhes, ordem de operação e limites:
   `docs/implantacao/escola/README.md`, "Virada, lote V4: motor de importação (escuro)".
 - **Onde está.** Serviço `application/creations/creation-source-cut.service.ts` (freeze, captura,
-  classificação automática, pré-cópia, importação, abort, volta ao legado, desativação recusada).
+  classificação automática, pré-cópia, importação, abort, volta ao legado; o lote V7a trouxe o selo com
+  os pulados, a ativação e a desativação).
   Repositório `creation-history-import.repository.ts`, conversão pura
   `creation-history-import-conversion.ts`, domínio `domain/creations/creation-history-import.ts`.
   Rota privada (não montada) `interfaces/http/routes/creation-source-cut-objects.routes.ts`. CLI

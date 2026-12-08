@@ -5814,3 +5814,186 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
 - A galeria da família deriva a chave canônica das partes pelo prefixo do arquivo principal (a
   projeção fixa do core). Uma linha canônica com o principal fora do prefixo recusa a cópia.
 - Sem migration.
+
+### Virada, lote V7a: ativação (código) (commit local)
+
+#### Nota de desenho
+
+- **O que é.** O código que a virada da staging (V7b, uma operação) precisa antes de alguém
+  ativar a fonte canônica. Depois do V7a, a sequência inteira roda num banco descartável, com o
+  código de verdade: inventory, qualify (V3), precopy, freeze, capture, classify, import (V4),
+  seal e activate. A volta antes de qualquer escrita nativa também: deactivate, abort e unfreeze.
+  Nada ativa em nenhum ambiente real no V7a.
+- **O registro da ativação (V2).** `creation-source-operation-v2`, numa operação `canonical/2` de
+  `creation_source_operations`. Leva o comando (`activate`), a auditoria, o manifesto ativado e a
+  prova que a transação conferiu no SQL: o recibo da drenagem, as raízes das importações, dos
+  objetos e da retirada (sempre vazia), os pulados do selo, as linhas importadas, as apagadas por
+  um apagamento legítimo e a linha de base das linhas nativas de família e adulto. O freeze segue
+  no registro V1, byte a byte.
+- **O leitor versionado.** `readVersionedCreationSourceOperation` lê a linha uma vez. `frozen/1`:
+  o registro V1 do freeze. `canonical/2`: o hash, o esquema e a correlação com a linha, e num
+  comando só o corte `activated` com a mesma visão e o recibo `activate` do corte. Outro modo ou
+  versão: conflito. Ele vale em `readCreationSourceState` (e assim no
+  `DrizzleCreationSourceModeReader`, no gravador da aula da escola e na régua do tablet) e em
+  `assertCanonicalCreationSource`. A dica adiantada (`DrizzleCreationSourceGateReader`) segue só
+  com a linha de controle: quem grava confere de novo sob a trava.
+- **A CHECK e as guardas (0307 e 0308).** A CHECK das operações aceita `canonical/2` e segue com
+  `frozen/1`. O livro das operações só cresce. Uma operação `canonical/2` só nasce na transação
+  que grava o recibo `activate` do corte, ativa o corte e vira a linha de controle. A linha de
+  controle só fica em `canonical` numa ativação cujo corte segue `activated` (uma ativação
+  desfeita não volta por UPDATE).
+- **O CAS da ativação.** Trava exclusiva da fonte, sem esperar na fila e sem trava de conta ou
+  cota depois dela. Confere de novo: a fonte pausada pelo freeze do corte; o corte selado na
+  revisão e no manifesto do comando; a folga da drenagem (20 min desde o freeze, acima do prazo de
+  600 s das URLs de envio); toda chave de sujeito ativo com commit; nenhuma admissão sem commit;
+  os objetos medidos e iguais (gzip, JSON e bytes); as linhas importadas iguais ao livro e nenhuma
+  fora deste corte; o V1 igual desde o selo (só o sujeito fechado depois do selo pode perder
+  linhas); as raízes da prévia. Qualquer diferença recusa sem gravar nada.
+- **A desativação.** De `canonical` de volta à pausa do mesmo freeze, só com a prova SQL de
+  nenhuma escrita nativa desde a ativação: as linhas nativas de família e adulto iguais à linha de
+  base, nenhuma intenção nativa aceita desde a ativação, toda linha importada igual ao livro e
+  nada sumido fora de um apagamento legítimo (`erasedDuringFreeze` conta à parte). O corte volta
+  de `activated` para `manifest_sealed`, e o livro `creation_source_deactivations` guarda a prova.
+  Senão: "depois de escrita nativa, só para frente". O perfil da escola (criador nulo) grava nativo
+  em qualquer modo e fica fora da linha de base.
+- **O selo (decisão).** Exige zero chave pendente só entre os sujeitos ativos. O item de sujeito
+  pulado entra no livro `creation_source_cut_skips` com o motivo da régua da importação (cercado,
+  apagado, escola, origem em conflito, o mesmo UUID, nativo canônico ou sem a origem `creations`;
+  este cobre os não ancorados do lote V3: os fatos do Auth ausentes ou em conflito, o limite do
+  inventário e o arquivado quando a política manda). A raiz dos pulados entra no hash do
+  manifesto. Uma chave pendente de sujeito ativo recusa o selo. O motivo fino do lote V3 fica no
+  arquivo do resultado do qualify.
+- **A renovação (decisão).** Num freeze novo depois de uma volta ao legado, a chave cujo V1 mudou
+  ganha uma decisão nova. O vínculo antigo fica imutável; `creation_subject_binding_renewals`
+  registra a decisão e o hash novos, o vínculo anterior, a volta e o freeze. Mesmo sujeito e
+  criador sempre. O vínculo efetivo é a renovação mais nova. Sai em cascata com o vínculo (o
+  apagamento e a purga apagam o vínculo).
+
+#### O que foi feito
+
+- **Core.** O manifesto selado aceita `skipped` (os pulados, com a raiz); o selo leva os pulados
+  da prévia (`expectedSkips`); o comando `deactivate` entra nos recibos do corte.
+- **Members.** O registro V2 com a prova, o leitor versionado nos três lugares, o selo com os
+  pulados (`creation-source-cut-skips.ts`, a régua em `creation-history-import-skips.ts`), a
+  renovação (`bindReviewedLearningCreation` e o retrato do corte pelo vínculo efetivo; a
+  classificação decide de novo a chave cuja cabeça é de outro hash), o repositório da ativação
+  (`creation-source-activation.repository.ts`) e o serviço do corte com `seal`, `activate` e
+  `deactivate`.
+- **CLI.** `seal` (`SELAR`), `activate` (`ATIVAR`) e `deactivate` (`DESATIVAR`), no molde dos passos
+  do lote V4: prévia e aplicação, as fontes explícitas, `--expect-environment`, `--actor`,
+  `--operacao`, a palavra digitada e os ids só nos arquivos. A aplicação manda o que a prévia
+  guardou (os pulados do selo, o comando da ativação) e o Members confere de novo.
+- **O suporte lê o grafo canônico do Pinta.** A sessão de suporte é de impersonação, e o Auth não
+  a aceita como sessão própria do aluno. Como a porta V1, o BFF manda `support: true` só nas
+  leituras; o Members aceita a marca só no inventário, no item e no estado da unidade, lê a
+  identidade canônica pela âncora do sujeito e lê numa transação só de leitura, com a fonte em
+  `canonical`. Escrita com a marca recusa (400); sem o leitor montado, 403.
+- **A ancoragem (lote V3) conta só os cortes do freeze atual.** Numa virada de verdade nada muda
+  (a volta exige todo corte do freeze abortado); um corte de outro freeze não fecha a ancoragem.
+- **O inventário** ganha o aviso dos sujeitos ativos com histórico V1 que a importação pula (sem
+  a origem `creations`, em conflito ou com o mesmo UUID). O nativo canônico não entra nessa conta
+  (o inventário não lê as linhas nativas por sujeito); a prévia do selo mostra todos.
+- **O Pensa.** O jogo do Pensa é uma criação V1 do Estúdio (`pensa-<id>`). A restauração grava no
+  V1 (recusada em `canonical`) e a cópia, a carga do projeto e as missões leem o V1 (velho em
+  `canonical`). A frente V6b (outra frente, em paralelo) leva o Pensa ao canônico, com a
+  restauração. O V7a não mexe no Pensa. A V7b exige a V6b publicada.
+
+#### Migrations
+
+- Members `0307_creation_source_activation` (gerada pelo drizzle-kit): a CHECK das operações
+  (`frozen/1` ou `canonical/2`), o `deactivate` no recibo do corte e os três livros
+  (`creation_source_cut_skips`, `creation_source_deactivations` e
+  `creation_subject_binding_renewals`, este com a chave do vínculo em cascata).
+- Members `0308_creation_source_activation_guards` (custom): as três funções do corte (o resto é
+  a 0233/0306 byte a byte), os livros só crescendo, a guarda da operação `canonical/2`, a guarda da
+  linha de controle em `canonical`, a dos pulados, a da desativação e a da renovação.
+
+#### Testes
+
+- Core: `creation-source-cut` (9).
+- Members: `creation-source-activation-records` (4), `creation-source-activation-migrations` (5),
+  `creation-source-writer-guards` (17: o leitor V2 na régua; o registro forjado, o do freeze no
+  lugar da ativação, o corte desfeito e a falta do registro recusam), `criacoes-corte-cli` (16),
+  `criacoes-corte-activation-steps` (4), `canonical-pinta-support-read` (3),
+  `learner-removal-coverage` (1), `creation-cut-inventory` (3). Seguem verdes:
+  `creation-history-import` (14), `creation-history-import-migrations` (7),
+  `creation-source-cut-schema` (8), `creation-source-cut-provenance` (5),
+  `creation-subject-anchoring` (17), `canonical-creation-transports` (15),
+  `creation-source-cut-objects-routes` (2), `legacy-creation-erasure` (8),
+  `creation-subject-erasure` (27) e `creation-source-migrating-routes` (5).
+- Member-shell: `canonical-pinta-causal-door` (6, a marca só na sessão de suporte).
+- **No Postgres real (escritos, rodam no CI):** `creation-source-activation` (3: a sequência
+  inteira com a família, o adulto e o perfil sem âncora pulado no selo com o motivo; o selo que
+  recusa a chave pendente de sujeito ativo; a drenagem; em `canonical`, o leitor V2, a posse com os
+  ids da importação, o sujeito pulado sem o V1 na tela, a leitura de suporte do grafo e o V1
+  pedindo para reabrir; a desativação sem escrita nativa, a linha de controle que não volta para a
+  ativação desfeita, o abort e a volta apagando o importado com o V1 igual; a recusa depois de uma
+  escrita nativa, pelo serviço e pelo repositório; a renovação da chave mudada depois da volta e o
+  novo freeze, com o vínculo antigo igual, até a ativação). A fixture
+  `creation-source-mode-fixture.ts` agora faz uma ativação de verdade; mudaram para ela
+  `canonical-creation-transports`, `creation-history-import`, `creation-source-client-door`,
+  `cross-domain-generation-anchor`, `school-origin-lesson-creations` (o canário passa a servir em
+  `canonical`), `creation-source-writer-guards`, `creation-subject-anchoring`,
+  `legacy-creation-erasure` e `creation-cut-inventory` (o aviso novo).
+- O perfil da escola não tem linha V1 (a 0285 recusa), então não entra em corte nenhum; o canário
+  em `canonical` é a prova de `school-origin-lesson-creations`.
+
+#### Roteiro do operador para a V7b (staging)
+
+- **Antes de tudo (portões, cada um bloqueia a V7b):**
+  1. A frente V6b (o Pensa no canônico, com a restauração) publicada na staging.
+  2. A migração das famílias legadas da frente Família (item 2): a família sem `family_accounts`,
+     sem responsáveis e com `custodyKind` nulo, com criança canônica, não termina a exclusão.
+  3. O recarregamento forçado das abas (portão a). As abertas antes da V6 não têm a porta dos
+     clientes, e o Pinta causal precisa da fonte da página. Não há mecanismo no member-shell, no
+     Kids nem no Família. Na staging: avisar a equipe e recarregar as abas à mão depois da
+     ativação. Em produção é bloqueio: um mecanismo de verdade (sinal do servidor que pede o
+     recarregamento) antes de qualquer virada.
+  4. Os sujeitos pulados com histórico (portão b). Antes da V7b, o `inventory` conta "Sujeitos
+     ativos com histórico V1 que a importação pula"; cada um é ancorado (qualify), juntado ou
+     aceito por escrito. A prévia do `seal` lista todos, com o motivo, no arquivo.
+  5. Medir o selo e a ativação dentro da janela da autoridade (portão c): os dois varrem a fonte
+     inteira em 2 s. Rodar a prévia do `seal` e do `activate` na staging e anotar o tempo. Se não
+     cabe, o desenho precisa mudar antes de produção.
+  6. O trabalhador dos bytes ligado. A rota privada `/members/internal/creation-source-cut/objects`
+     não está montada e o Members não tem as credenciais do R2 (só os apps). Montar a rota atrás do
+     token interno e rodar `copyCreationHistoryImportObjects` (member-shell) num contêiner de app
+     com o R2, até não sobrar objeto planejado.
+- **Como rodar cada passo no serviço `members` da staging.** A imagem não leva `scripts/`.
+  Empacotar o CLI num arquivo só:
+  `bun build packages/members/scripts/criacoes-corte.ts --target bun --outfile criacoes-corte.mjs`.
+  Mandar pelo `railway ssh` do serviço `members` (o padrão de `scripts/cursos/lib/railway.ts`: o
+  arquivo em base64 pela entrada padrão, gravado num diretório temporário com `0600`) e rodar lá
+  dentro com `bun`. `DATABASE_URL`, `AUTH_BASE_URL` e `AUTH_INTERNAL_TOKEN` já existem no serviço;
+  a sessão do operador vai em `CRIACOES_CORTE_SESSAO`, nunca no argumento. Toda chamada com
+  `--expect-environment staging` (confere `RAILWAY_ENVIRONMENT_NAME`). Os arquivos de prévia e de
+  resultado ficam no contêiner: trazer de volta por um `railway ssh ... cat <arquivo>` redirecionado
+  para um arquivo local (os ids nunca vão para a tela).
+- **A ordem.** Uma `--operacao` (UUID) por rodada; cada passo com `--previa` e depois `--aplicar`
+  com a palavra:
+  1. `inventory` (sem bloqueio; os avisos lidos e resolvidos);
+  2. `qualify` (`ANCORAR`);
+  3. `precopy` (`PRECOPIAR`) com o legado vivo, e o trabalhador dos bytes;
+  4. `freeze` (`CONGELAR`): a partir daqui o V1 só lê; os clientes guardam na fila local;
+  5. `capture` (`CAPTURAR`), `classify` (`CLASSIFICAR`);
+  6. `precopy` de novo (o delta) e o trabalhador; `import` (`IMPORTAR`) até não sobrar
+     `objects_pending` nem `failed`;
+  7. `seal` (`SELAR`): ler a lista dos pulados no arquivo da prévia antes de aplicar;
+  8. esperar a folga da drenagem (20 min desde o freeze; a prévia do `activate` mostra
+     `drain_pending` e a hora);
+  9. `activate` (`ATIVAR`): a prévia mostra os bloqueios; aplicar só com zero.
+- **A fumaça (logo depois da ativação).**
+  - Contagens e bytes iguais: `status` do corte e o `inventory` (as linhas importadas por tabela, os
+    objetos medidos) contra o V1.
+  - sha256 por amostra: para algumas chaves de cada ferramenta, baixar o V1 e o canônico do R2 e
+    comparar o sha256 do gzip com o recibo.
+  - Navegador: uma criança e um adulto abrem Estúdio, Pinta (o grafo causal), Molda e um rascunho
+    da aula, veem as obras de antes com o mesmo nome e revisão, salvam e reabrem. O suporte abre o
+    Pinta de uma criança e só lê. Um rascunho selado importado abre.
+  - O recarregamento das abas (portão 3), anunciado à equipe.
+- **A volta (rollback).** Só antes de qualquer escrita nativa: `deactivate` (`DESATIVAR`; a prévia
+  mostra a prova), depois `abort` (`ABORTAR`) e `unfreeze` (`VOLTAR`), que apaga a cópia importada;
+  o V1 nunca muda. Depois de escrita nativa, só para frente: corrigir no canônico. Para ativar
+  de novo depois de uma desativação, use uma `--operacao` nova.
+- **Risco aceito.** Voltar de `canonical` por um UPDATE direto na linha de controle não tem
+  gatilho (os testes usam esse atalho no banco descartável). Só o caminho do CLI é o caminho.
