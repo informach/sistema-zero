@@ -142,18 +142,53 @@ export function mergeReasonText(reason: ProfileMergeReason | null, view: Profile
   }
 }
 
-/** A junção ainda anda (a tela consulta o andamento de tempos em tempos). */
+/** A junção ainda anda: os passos (aplicar ou desfazer) seguem sozinhos. */
 export function mergeIsMoving(view: ProfileMergeView): boolean {
   return view.state === 'consented' || view.state === 'running' || view.state === 'reverting'
 }
 
-/** O que a junção pede de quem está na tela: escolher, esperar, ver de novo ou nada. */
-export function mergeNextAction(view: ProfileMergeView): 'choose' | 'wait' | 'retry' | 'none' {
+/**
+ * A tela consulta a junção de tempos em tempos: enquanto os passos andam e enquanto a prévia ainda
+ * está sendo preparada (`previewing`: o Auth responde antes de os três serviços terminarem).
+ */
+export function mergeIsPolled(view: ProfileMergeView): boolean {
+  return view.state === 'previewing' || mergeIsMoving(view)
+}
+
+/**
+ * O que a junção pede de quem está na tela: escolher, esperar a prévia, esperar os passos, ver de
+ * novo ou nada.
+ */
+export function mergeNextAction(
+  view: ProfileMergeView,
+): 'choose' | 'prepare' | 'wait' | 'retry' | 'none' {
   if (view.state === 'preview') return 'choose'
-  if (mergeIsMoving(view) || view.state === 'previewing') return 'wait'
-  if (view.state === 'expired' || (view.state === 'reverted' && view.reason === 'changed'))
+  if (view.state === 'previewing') return 'prepare'
+  if (mergeIsMoving(view)) return 'wait'
+  if (
+    view.state === 'expired' ||
+    (view.state === 'reverted' && view.reason === 'changed') ||
+    (view.state === 'unavailable' && view.reason === 'peer_unavailable')
+  )
     return 'retry'
   return 'none'
+}
+
+/** O estado de um passo em texto (nunca só a cor ou o ícone). */
+export function mergeStepStateText(
+  state: ProfileMergeView['steps'][number]['state'],
+  view: ProfileMergeView,
+): string {
+  switch (state) {
+    case 'done':
+      return 'feito'
+    case 'reverted':
+      return 'desfeito'
+    case 'failed':
+      return 'não deu'
+    default:
+      return view.state === 'reverting' ? 'não feito' : 'falta'
+  }
 }
 
 /** A data curta (fuso de São Paulo) de uma versão, ou nada. */

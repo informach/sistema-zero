@@ -12,6 +12,25 @@
 - **BFF:** `server/profile-merge.ts` (`GET /api/familia/children/:id/juncao`, `POST /api/familia/juncoes`,
   `GET /api/familia/juncoes/:runId`, `POST /api/familia/juncoes/:runId/confirmar`), composto em
   `server/school-routes.ts`; o resgate do bilhete passa a junção validada (`readProfileMerge`).
+- **Revisão do lote M:**
+  - ⚠️ Com a junção desligada no Auth, o bilhete fica igual ao de antes, frase por frase. A
+    conferência traz `profileMergeAvailable: true` só com ela ligada (`readTicketCheck` só passa o
+    `true`), e só então o "O que acontece" diz que a prévia vem antes. O cartão na página do filho
+    leva o espaço nele mesmo (`className`): sem par, nenhum vão vazio.
+  - A tela lê de novo a prévia em preparo (`previewing`: o Auth responde antes dos três serviços) e
+    os passos que andam (`mergeIsPolled`). A leitura para com a frase na sessão que acabou (401, com
+    "Entrar de novo"), na junção de outra conta (404) e na outra conta em outra aba (409); 429, 5xx
+    e a rede caída seguem tentando.
+  - Cada passo diz o estado em texto (`mergeStepStateText`). O consentimento recusado porque a
+    prévia mudou oferece "Ver de novo"; a prévia que não pôde ser preparada, "Tentar de novo". A
+    frase dos itens é verdadeira no rascunho da aula (a versão de casa que perde fica no histórico do
+    perfil da família, não no da escola).
+  - No bilhete, a junção que não deu (ou não anda mais) oferece "Usar o perfil da escola"
+    (`onUseSchoolProfile`); "Voltar" e uma conferência nova tiram a junção da tela, e o "Continuar"
+    do bilhete some enquanto ela está aberta. O nascimento diferente e a junção em andamento chegam
+    com a frase do Auth (`ticketErrorText(code, message)`, só para `PROFILE_MERGE_*`).
+  - O cartão trata `failed` como viva (espera a equipe). A junção viva começada por outro adulto
+    vem sem `runId` do Auth: o cartão só avisa, sem o botão que dava num 404.
 - Provas: `profile-merge-bff`, `profile-merge-ticket` e `profile-merge-screens`.
 
 ## O padrão do ranking pela idade (07/12/2026)
