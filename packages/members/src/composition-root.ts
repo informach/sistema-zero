@@ -1786,6 +1786,13 @@ export async function createApplication(env: Env): Promise<Application> {
   })
   // P1-02 (A1+A2 etapa 1): classificação dos fatos de aula antigos, só administração.
   const learningHistory = createLearningHistory({ db, env, clock, logger })
+  // Virada das criações, lote V7b-admin: a página do Admin (só staging e banco local).
+  const creationCutAdmin = createCreationCutAdmin({
+    db,
+    env,
+    clock,
+    railwayEnvironment: process.env.RAILWAY_ENVIRONMENT_NAME,
+  })
   const adminLearningHistory = createAdminLearningHistory({ db, env, clock })
   const hubAccessCheck = createHubAccessCheck({ env, clock, db })
   const canonicalCreationRetirement = createCanonicalCreationRetirement({ env, clock, db })
@@ -1981,6 +1988,7 @@ export async function createApplication(env: Env): Promise<Application> {
       requireAdminEnabled: env.REQUIRE_ADMIN,
     },
     ...learningHistory.httpDeps,
+    ...creationCutAdmin.httpDeps,
     ...adminLearningHistory.httpDeps,
     ...hubAccessCheck.httpDeps,
     ...canonicalCreationRetirement.httpDeps,
@@ -2741,6 +2749,7 @@ import { createCanonicalCreationRetirement } from './canonical-creation-retireme
 import { commerceFulfillmentHttpDeps } from './commerce.composition'
 import { createConversationHistory } from './conversation-history.composition'
 import { createConversations } from './conversations.composition'
+import { createCreationCutAdmin } from './creation-cut-admin.composition'
 import { createCurrentOwnedLesson } from './current-owned-lesson.composition'
 import { createHubAccessCheck } from './hub-access-check.composition'
 import { createHubModerationDeliveryService } from './hub-moderation-delivery.composition'

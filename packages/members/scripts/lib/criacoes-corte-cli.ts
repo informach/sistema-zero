@@ -1,4 +1,12 @@
 import { resolve } from 'node:path'
+import {
+  CREATION_CUT_ACCEPT_SKIPS_CONFIRMATION,
+  CREATION_CUT_QUALIFY_CONFIRMATION,
+  CREATION_CUT_STEP_COMMANDS,
+  CREATION_CUT_STEP_CONFIRMATIONS,
+  CREATION_CUT_UNFREEZE_FORCE_CONFIRMATION,
+  type CreationCutStep,
+} from '../../src/application/creations/creation-cut-steps'
 import type { CreationCutInventory } from '../../src/domain/creations/creation-cut-inventory'
 import {
   CREATION_ANCHORING_OUTCOMES,
@@ -60,49 +68,21 @@ export const CRIACOES_CORTE_LATER_COMMANDS: readonly string[] = []
 
 /**
  * Lote V4 (escuro): os passos da importação, cada um com prévia e aplicação, pelo serviço do
- * corte do Members (`CreationSourceCutService`), nunca pelo banco direto.
+ * corte do Members (`CreationSourceCutService`), nunca pelo banco direto. As listas e as palavras
+ * moram no executor (`src/application/creations/creation-cut-steps.ts`), o mesmo das rotas de
+ * administração (lote V7b-admin).
  */
-export const CRIACOES_CORTE_STEP_COMMANDS = [
-  'precopy',
-  'freeze',
-  'capture',
-  'classify',
-  'import',
-  'abort',
-  'unfreeze',
-  'seal',
-  'activate',
-  'deactivate',
-] as const
-export type CriacoesCorteStep = (typeof CRIACOES_CORTE_STEP_COMMANDS)[number]
+export const CRIACOES_CORTE_STEP_COMMANDS = CREATION_CUT_STEP_COMMANDS
+export type CriacoesCorteStep = CreationCutStep
 /** A palavra que o operador digita para gravar cada passo. */
-export const CRIACOES_CORTE_STEP_CONFIRMATIONS: Record<CriacoesCorteStep, string> = {
-  precopy: 'PRECOPIAR',
-  freeze: 'CONGELAR',
-  capture: 'CAPTURAR',
-  classify: 'CLASSIFICAR',
-  import: 'IMPORTAR',
-  abort: 'ABORTAR',
-  unfreeze: 'VOLTAR',
-  seal: 'SELAR',
-  activate: 'ATIVAR',
-  deactivate: 'DESATIVAR',
-}
-/**
- * A volta forçada (só no `unfreeze --aplicar`): apaga também as linhas importadas que mudaram
- * depois da importação, as mesmas da prévia (o hash delas). Fica gravada no livro da volta.
- */
-export const CRIACOES_CORTE_UNFREEZE_FORCE_CONFIRMATION = 'FORCAR-VOLTA'
-/**
- * Lote V7a: a segunda palavra da ativação com sujeitos pulados ativos com histórico (só no
- * `activate --aplicar`). Aceita a lista da prévia (a raiz dela); só na staging.
- */
-export const CRIACOES_CORTE_ACCEPT_SKIPS_CONFIRMATION = 'ACEITAR-PULADOS'
+export const CRIACOES_CORTE_STEP_CONFIRMATIONS = CREATION_CUT_STEP_CONFIRMATIONS
+export const CRIACOES_CORTE_UNFREEZE_FORCE_CONFIRMATION = CREATION_CUT_UNFREEZE_FORCE_CONFIRMATION
+export const CRIACOES_CORTE_ACCEPT_SKIPS_CONFIRMATION = CREATION_CUT_ACCEPT_SKIPS_CONFIRMATION
 
 export class CriacoesCorteUsageError extends Error {}
 
 /** A palavra que o operador digita para gravar (lote V3). */
-export const CRIACOES_CORTE_QUALIFY_CONFIRMATION = 'ANCORAR'
+export const CRIACOES_CORTE_QUALIFY_CONFIRMATION = CREATION_CUT_QUALIFY_CONFIRMATION
 export const CRIACOES_CORTE_PAUSE_DEFAULT_MS = 200
 export const CRIACOES_CORTE_LOCK_TIMEOUT_DEFAULT_MS = 300
 /**

@@ -62,6 +62,8 @@ export interface CreationPrecopyReport {
   alreadyPlanned: number
   measured: number
   blocked: Counts<CreationHistoryImportBlock>
+  /** Lote V7b-admin: o tempo da chamada acabou antes do fim; repetir a mesma rodada continua. */
+  partial?: number
 }
 export interface CreationCaptureReport {
   cut: CreationCutView
@@ -78,6 +80,8 @@ export interface CreationClassifyReport {
   reconciled: number
   /** Lote V7a: chaves mudadas depois de uma volta ao legado, decididas de novo (renovação). */
   renewed: number
+  /** Lote V7b-admin: o tempo da chamada acabou antes do fim; repetir a mesma rodada continua. */
+  partial?: number
   /** Só no arquivo: cada chave decidida (sujeito, motivo); nunca na tela. */
   decisions: { keyHash: string; userId: string; decision: string }[]
 }
@@ -122,6 +126,8 @@ export interface CreationImportReport {
   blocked: Counts<CreationHistoryImportBlock>
   /** Chaves que falharam e não pararam a rodada: unavailable, conflict, integrity, error. */
   failed: Counts<string>
+  /** Lote V7b-admin: o tempo da chamada acabou antes do fim; repetir a mesma rodada continua. */
+  partial?: number
   /** Só no arquivo: chave e motivo de cada uma que ficou de fora. */
   outcomes: { keyHash: string; userId: string; state: string; reason?: string }[]
 }
@@ -146,6 +152,17 @@ export class CreationSourceCutService {
       clock: () => Date
     },
   ) {}
+
+  /**
+   * Lote V7b-admin: o prazo de uma aplicação longa chamada pela página da administração. Sem
+   * orçamento, nunca acaba (o CLI). Cada passo é idempotente pela rodada: o que ficou para depois
+   * continua na próxima chamada com a mesma rodada.
+   */
+  private budget(budgetMs: number | undefined) {
+    if (!budgetMs || budgetMs <= 0) return () => false
+    const until = this.deps.clock().getTime() + budgetMs
+    return () => this.deps.clock().getTime() >= until
+  }
 
   /** Uma inspeção por janela; uma janela vencida no meio repete o passo uma vez, com outra. */
   private async withAuthority<T>(
@@ -280,8 +297,9 @@ export class CreationSourceCutService {
    */
   async classify(
     actor: CreationHistoryActor,
-    input: { run: string; cutId: string; apply: boolean },
+    input: { run: string; cutId: string; apply: boolean; budgetMs?: number },
   ): Promise<CreationClassifyReport> {
+    const exhausted = this.budget(input.apply ? input.budgetMs : undefined)
     const { skip } = await this.skips()
     const report: CreationClassifyReport = {
       items: 0,
@@ -334,6 +352,12 @@ export class CreationSourceCutService {
             classification.reason === 'binding_unproven')
         if (classification.reason !== 'unclassified' && !renewal) {
           bump(report.pending, classification.reason)
+          continue
+        }
+        // Acabou o prazo: as decisões que faltam ficam para a próxima chamada da mesma rodada (o
+        // retrato muda só com a decisão gravada, então nada se perde nem se repete à toa).
+        if (input.apply && exhausted()) {
+          report.partial = 1
           continue
         }
         if (renewal) report.renewed++
@@ -437,8 +461,9 @@ export class CreationSourceCutService {
   /** Com o legado vivo ou na pausa: planeja a pré-cópia dos sujeitos importáveis. */
   async precopy(
     actor: CreationHistoryActor,
-    input: { run: string; apply: boolean },
+    input: { run: string; apply: boolean; budgetMs?: number },
   ): Promise<CreationPrecopyReport> {
+    const exhausted = this.budget(input.apply ? input.budgetMs : undefined)
     const { selection } = await this.skips()
     const report: CreationPrecopyReport = {
       subjects: 0,
@@ -455,6 +480,10 @@ export class CreationSourceCutService {
       if (entry.skip) {
         bump(report.skipped, entry.skip)
         continue
+      }
+      if (exhausted()) {
+        report.partial = 1
+        break
       }
       report.subjects++
       const result = await this.withAuthority(actor, [actor.userId], (authority) =>
@@ -480,8 +509,9 @@ export class CreationSourceCutService {
    */
   async import(
     actor: CreationHistoryActor,
-    input: { run: string; cutId: string; apply: boolean },
+    input: { run: string; cutId: string; apply: boolean; budgetMs?: number },
   ): Promise<CreationImportReport> {
+    const exhausted = this.budget(input.apply ? input.budgetMs : undefined)
     const report: CreationImportReport = {
       items: 0,
       committed: 0,
@@ -494,6 +524,10 @@ export class CreationSourceCutService {
       outcomes: [],
     }
     for await (const item of this.items(actor, input.cutId)) {
+      if (exhausted()) {
+        report.partial = 1
+        break
+      }
       report.items++
       const classification = item.snapshot.classification
       const subjectId =
