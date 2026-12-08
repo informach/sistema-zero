@@ -52,7 +52,6 @@ import {
   seedV1Floor,
 } from '../support/creation-history-import-fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
-import { publishKidsSeedForTest } from './kids-journey-seed-fixture'
 
 const birth = '2026-11-01T12:00:00.123456Z'
 const adultBirth = '2025-02-01T10:00:00.654321Z'
@@ -80,7 +79,6 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       shift = 0
       database = await openAccessRightsDatabase()
       opened.push(database)
-      await publishKidsSeedForTest(database.connection.db)
     }, 60000)
     afterAll(async () => {
       for (const entry of opened) await entry.close()

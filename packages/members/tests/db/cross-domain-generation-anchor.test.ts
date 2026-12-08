@@ -358,7 +358,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       // para frente): esta prova roda num banco próprio, por último.
       const shared = { database, journey }
       database = await openAccessRightsDatabase()
-      journey = await publishKidsSeedForTest(database.connection.db)
+      journey = new DrizzleKidsJourneyRepository(database.connection.db)
       try {
         await withCreationSourceMode(database.connection, 'canonical', async () => {
           const db = database.connection.db,

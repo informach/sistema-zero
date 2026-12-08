@@ -972,7 +972,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       // selo recusaria a virada), então esta prova roda num banco próprio, por último.
       const shared = { database, journey }
       database = await openAccessRightsDatabase()
-      journey = await publishKidsSeedForTest(database.connection.db)
+      journey = new DrizzleKidsJourneyRepository(database.connection.db)
       try {
         const auth = creationAnchoringAuthFake({ clock })
         const parent = randomUUID(),
