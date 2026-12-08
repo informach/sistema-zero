@@ -132,6 +132,66 @@ describe('host do navegador (MP-21): a sala online pela borda', () => {
     expect(session.bridge.sendInput({ action: 'move', values: [1, 0] })).toBe(false)
   })
 
+  test('a recusa do adaptador do BFF (outra classe, o mesmo formato) também acaba o direito sem insistir', async () => {
+    // O adaptador real (`MultiplayerOnlineError` do member-shell) não é `HostAdmissionError`: o host
+    // lê o código pela forma (`Error` com `code`), não pela classe.
+    class AdapterRefusal extends Error {
+      constructor(readonly code: string) {
+        super(code)
+        this.name = 'AdapterRefusal'
+      }
+    }
+    for (const code of [
+      'SPACE_FORBIDDEN',
+      'HOSTING_UNAVAILABLE',
+      'ACCESS_ENDED',
+      // O BFF responde 404 para quem saiu da equipe; a borda, 401/403 sem o código do contrato.
+      'NOT_FOUND',
+      'FORBIDDEN',
+      'UNAUTHENTICATED',
+      'HTTP_401',
+      'HTTP_403',
+      'HTTP_404',
+    ]) {
+      const r = rig({ refuse: (attempt) => (attempt > 1 ? new AdapterRefusal(code) : null) })
+      const session = await createHostSession(r.config)
+      r.connections[0]!.drop(1006)
+      expect({ code, reason: await session.closed }).toEqual({ code, reason: 'access-ended' })
+      expect({ code, admissions: r.admissions }).toEqual({ code, admissions: [1, 2] })
+    }
+  })
+
+  test('falha passageira do adaptador (rede, 5xx, limite) tenta de novo; recusa desconhecida encerra sem insistir', async () => {
+    class AdapterRefusal extends Error {
+      constructor(readonly code: string) {
+        super(code)
+      }
+    }
+    for (const failure of [
+      new TypeError('Failed to fetch'),
+      new AdapterRefusal('SERVICE_UNAVAILABLE'),
+      new AdapterRefusal('UPSTREAM_TIMEOUT'),
+      new AdapterRefusal('HTTP_502'),
+      new AdapterRefusal('HTTP_429'),
+    ]) {
+      const r = rig({ refuse: (attempt) => (attempt > 1 ? failure : null) })
+      const session = await createHostSession(r.config)
+      r.connections[0]!.drop(1006)
+      expect({ failure: String(failure), reason: await session.closed }).toEqual({
+        failure: String(failure),
+        reason: 'transport',
+      })
+      expect(r.admissions).toEqual([1, 2, 3, 4])
+    }
+    const r = rig({
+      refuse: (attempt) => (attempt > 1 ? new AdapterRefusal('UPSTREAM_INCOMPATIBLE') : null),
+    })
+    const session = await createHostSession(r.config)
+    r.connections[0]!.drop(1006)
+    expect(await session.closed).toBe('ended')
+    expect(r.admissions).toEqual([1, 2])
+  })
+
   test('tentativas esgotadas acabam como falha de transporte', async () => {
     const r = rig({
       refuse: (attempt) => (attempt > 1 ? new RoomJoinError('TICKET_INVALID') : null),

@@ -87,13 +87,43 @@ export interface HostSessionConfig {
 const DEFAULT_RECONNECT_DELAYS_MS = [250, 500, 1_000, 2_000, 4_000] as const
 /** A saída consentida do Colyseus (`CloseCode.CONSENTED`). */
 const CONSENTED = 4000
-const RETRYABLE = new Set(['TICKET_INVALID', 'SERVICE_UNAVAILABLE', 'RATE_LIMITED'])
+/**
+ * Falhas passageiras: o bilhete que venceu, o serviço ou a borda fora e o limite de pedidos. O
+ * adaptador do BFF diz `HTTP_<status>` quando a resposta não traz o código do contrato.
+ */
+const RETRYABLE = new Set([
+  'TICKET_INVALID',
+  'SERVICE_UNAVAILABLE',
+  'RATE_LIMITED',
+  'CAPACITY_REACHED',
+  'BAD_GATEWAY',
+  'UPSTREAM_TIMEOUT',
+  'NO_UPSTREAM_AVAILABLE',
+  'CIRCUIT_OPEN',
+  'AUTH_UNAVAILABLE',
+  'HTTP_408',
+  'HTTP_429',
+])
+/**
+ * O direito acabou: a política recusa, ou a borda e o BFF não deixam mais a pessoa passar (o BFF
+ * responde 404 a quem saiu da equipe; a borda, 401/403).
+ */
 const ACCESS_ENDED = new Set([
   'SPACE_FORBIDDEN',
   'HOSTING_UNAVAILABLE',
   'PARENT_PERMISSION_REQUIRED',
   'ACCESS_ENDED',
+  'NOT_FOUND',
+  'FORBIDDEN',
+  'UNAUTHORIZED',
+  'UNAUTHENTICATED',
+  'INVALID_TOKEN',
+  'INVALID_SESSION',
+  'HTTP_401',
+  'HTTP_403',
+  'HTTP_404',
 ])
+const isRetryable = (code: string) => RETRYABLE.has(code) || /^HTTP_5\d\d$/.test(code)
 
 const record = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -133,8 +163,15 @@ function isRefusal(value: unknown): value is RoomRefusedMessage {
   )
 }
 
+/**
+ * O código da recusa pela forma, não pela classe: o adaptador de quem hospeda (o do BFF lança o
+ * próprio erro) e a sala dizem o código num `Error` com `code` texto. Sem código (a rede caiu, o
+ * `fetch` falhou), é falha passageira.
+ */
 function codeOf(error: unknown): string {
   if (error instanceof RoomJoinError || error instanceof HostAdmissionError) return error.code
+  if (error instanceof Error && 'code' in error && typeof error.code === 'string' && error.code)
+    return error.code
   return 'SERVICE_UNAVAILABLE'
 }
 
@@ -280,7 +317,7 @@ export async function createHostSession(config: HostSessionConfig): Promise<Host
       } catch (error) {
         if (closing || done) return
         const code = codeOf(error)
-        if (RETRYABLE.has(code)) continue
+        if (isRetryable(code)) continue
         return finish(ACCESS_ENDED.has(code) ? 'access-ended' : 'ended')
       }
       if (closing || done) {
