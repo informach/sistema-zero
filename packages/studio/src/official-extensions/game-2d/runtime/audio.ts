@@ -47,6 +47,14 @@ export const gameTwoDAudioRuntime = `  // ---- Áudio (Web Audio, sem assets) --
     } catch (e) {}
     return audioCtx;
   }
+  function _audioStartFailed(error) {
+    if (error && (error.name === 'InvalidStateError' || error.name === 'NotAllowedError')) {
+      warnOnce('audio-start', 'o navegador não conseguiu iniciar o som. Interaja com o jogo para tentar de novo.');
+      return;
+    }
+    // Só a indisponibilidade esperada do áudio é recuperável; preserve outros erros.
+    throw error;
+  }
   function _tryResumeAudioContext() {
     var ctx = audioCtx;
     if (_paused || !ctx) return false;
@@ -55,8 +63,13 @@ export const gameTwoDAudioRuntime = `  // ---- Áudio (Web Audio, sem assets) --
       // O dispositivo pode recusar a retomada depois que o gesto terminou (WebKit).
       // Observe a promessa sem desativar o contexto: outro gesto/efeito pode tentar de novo.
       var pending = ctx.resume();
-      if (pending && typeof pending.catch === 'function') pending.catch(function () {});
-    } catch (error) { return false; }
+      if (pending && typeof pending.catch === 'function') pending.catch(_audioStartFailed);
+    } catch (error) {
+      // false impede criar fontes após uma recusa síncrona. A mesma classificação assíncrona
+      // mantém um erro inesperado visível, fora dos catch genéricos dos efeitos.
+      Promise.reject(error).catch(_audioStartFailed);
+      return false;
+    }
     return true;
   }
   function unlockAudio() {

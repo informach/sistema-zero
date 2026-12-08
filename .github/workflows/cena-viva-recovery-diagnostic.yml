@@ -1,0 +1,115 @@
+name: Cena Viva — recuperação de áudio e mesa 3D
+on:
+  push:
+    branches: [qa/cena-viva-recovery-338]
+permissions:
+  contents: read
+concurrency:
+  group: cena-viva-recovery-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      NODE_OPTIONS: --max-old-space-size=8192
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+      - name: Gerar inventário compatível e perfil pelo caminho oficial
+        run: |
+          bun run --cwd packages/studio gen:pro-engine-copies
+          bun run --cwd packages/studio-runtime gen:validation-profile
+          bun run --cwd packages/studio check:pro-engine-copies
+          bun run --cwd packages/studio-runtime check:validation-profile
+      - name: Registrar arquivos gerados
+        run: |
+          node --input-type=module <<'JS'
+          import { readFileSync } from 'node:fs'
+          for (const path of ['packages/core/src/studio/pro-engine-copies.generated.ts', 'packages/studio-runtime/runtime/validation-profile.json']) {
+            console.log('GENERATED_FILE ' + JSON.stringify({path,content:readFileSync(path,'utf8')}))
+          }
+          JS
+          git diff --stat
+      - name: Contratos da Cena Viva e recuperação do áudio
+        working-directory: packages/studio
+        run: |
+          bun --no-env-file test ./src/official-extensions/cena-viva
+          bun --no-env-file test ./src/official-extensions/game-2d/__tests__/engine.test.ts
+          bun --no-env-file test ./src/blockly/__tests__/cenaVivaExpansion.integration.test.ts
+      - name: Preservar orçamento de carregamento
+        working-directory: packages/studio
+        env:
+          STUDIO_BUNDLE_BENCH_OUTPUT: ${{ runner.temp }}/cena-viva-recovery-bundle.json
+        run: bun --no-env-file test src/projects/__tests__/initialBundleBudget.test.ts
+      - name: Tipos do Estúdio
+        run: bun run --filter @sistemazero/studio typecheck
+      - name: Guardar gerados e medida
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cena-viva-recovery-generated
+          path: |
+            packages/core/src/studio/pro-engine-copies.generated.ts
+            packages/studio-runtime/runtime/validation-profile.json
+            ${{ runner.temp }}/cena-viva-recovery-bundle.json
+          if-no-files-found: warn
+          retention-days: 7
+  browsers:
+    name: Recuperação — ${{ matrix.browser }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - browser: chromium
+            os: ubuntu-24.04
+          - browser: firefox
+            os: ubuntu-24.04
+          - browser: webkit
+            os: macos-latest
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Preparar fontes Ubuntu assinadas
+        if: runner.os == 'Linux'
+        run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - run: bun install --frozen-lockfile
+      - working-directory: packages/studio
+        run: bunx playwright install --with-deps ${{ matrix.browser }}
+      - name: GL por software e tela virtual para Firefox
+        if: matrix.browser == 'firefox'
+        run: sudo apt-get install -y --no-install-recommends libgl1 libegl1 libegl-mesa0 libglx-mesa0 libgl1-mesa-dri libgbm1 xvfb
+      - name: Palcos e exemplo afetado no Chromium
+        if: matrix.browser == 'chromium'
+        working-directory: packages/studio
+        run: bunx playwright test e2e/cena-viva-expansion.spec.ts e2e/examples-gallery.spec.ts --grep='Cena Viva (2d|3d):|Chame o amigo' --project=chromium --repeat-each=3
+      - name: Palcos no WebKit
+        if: matrix.browser == 'webkit'
+        working-directory: packages/studio
+        run: bunx playwright test e2e/cena-viva-expansion.spec.ts --project=webkit --repeat-each=3
+      - name: Palcos no Firefox com WebGL real
+        if: matrix.browser == 'firefox'
+        working-directory: packages/studio
+        run: xvfb-run -a -s "-screen 0 1440x1000x24" bunx playwright test e2e/cena-viva-expansion.spec.ts --project=firefox --headed --repeat-each=3
+      - name: Guardar traces
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cena-viva-recovery-${{ matrix.browser }}
+          path: packages/studio/.cache/playwright-results
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 7
