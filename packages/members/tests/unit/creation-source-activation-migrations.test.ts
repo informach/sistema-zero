@@ -57,10 +57,15 @@ describe('virada, lote V7a: migrations da ativação', () => {
     expect(index(GUARDS)).toBe(index(ACTIVATION) + 1)
   })
 
-  test('a CHECK das operações aceita canonical/2 e segue aceitando frozen/1', () => {
+  test('a CHECK das operações aceita canonical/2 (com a linha de base nativa) e segue aceitando frozen/1', () => {
     const sql = migration(ACTIVATION)
+    const column = (name: string) => `"members"."creation_source_operations"."${name}"`
     expect(sql).toContain(
-      `"creation_source_operations_state_check" CHECK ((("members"."creation_source_operations"."mode"='frozen' and "members"."creation_source_operations"."version"=1) or ("members"."creation_source_operations"."mode"='canonical' and "members"."creation_source_operations"."version"=2)) is true)`,
+      `"creation_source_operations_state_check" CHECK (((${column('mode')}='frozen' and ${column('version')}=1 and ${column('native_baseline')} is null) or (${column('mode')}='canonical' and ${column('version')}=2 and jsonb_typeof(${column('native_baseline')})='array')) is true)`,
+    )
+    // A coluna entra nula: as linhas frozen/1 que já existem seguem válidas.
+    expect(sql).toContain(
+      'ALTER TABLE "members"."creation_source_operations" ADD COLUMN "native_baseline" jsonb;',
     )
     const check = getTableConfig(creationSourceOperations).checks.find(
       (entry) => entry.name === 'creation_source_operations_state_check',

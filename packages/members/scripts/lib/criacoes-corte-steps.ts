@@ -309,9 +309,10 @@ export async function runCreationCutStep(
       cutId = result.preview.cut.id
       report = {
         nativeRows: proof.nativeRows,
+        nativeIntents: proof.nativeIntents,
         baselineRows: proof.baselineRows,
-        nativeChanged: proof.nativeHash === proof.baselineHash ? 0 : 1,
-        intentsSinceActivation: proof.intentsSinceActivation,
+        baselineIntents: proof.baselineIntents,
+        changedSubjects: proof.changedSubjects,
         importedRows: proof.importedRows,
         importedRowsChanged: proof.importedRowsChanged,
         importedRowsMissing: proof.importedRowsMissing,

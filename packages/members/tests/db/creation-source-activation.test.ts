@@ -31,7 +31,6 @@ import { DrizzleCreationSubjectAnchoringStore } from '../../src/infrastructure/p
 import { eraseCanonicalSubjectCreationsOn } from '../../src/infrastructure/persistence/drizzle/creation-subject-erasure'
 import { DrizzleCreationsRepository } from '../../src/infrastructure/persistence/drizzle/creations.repository'
 import { DrizzleJourneyHistoryReviewRepository } from '../../src/infrastructure/persistence/drizzle/journey-history-review.repository'
-import { learningCreations } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleSupportPintaCausalReader } from '../../src/infrastructure/persistence/drizzle/support-pinta-causal.reader'
 import { creationAnchoringAuthFake } from '../support/creation-anchoring-auth-fake'
 import {
@@ -381,7 +380,8 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect(preview.preview.proof).toMatchObject({
         zeroNativeWrites: true,
         nativeRows: 0,
-        intentsSinceActivation: 0,
+        nativeIntents: 0,
+        changedSubjects: 0,
         importedRowsChanged: 0,
         importedRowsMissing: 0,
       })
@@ -411,38 +411,11 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect(await dumpV1(database.connection)).toBe(ctx.v1Before)
     }, 120000)
 
-    test('depois de uma escrita nativa, a desativação recusa: só para frente', async () => {
-      const ctx = await activatedSequence()
-      // Uma escrita nativa do adulto no canônico depois da ativação.
-      await db()
-        .insert(learningCreations)
-        .values({
-          id: randomUUID(),
-          subjectKind: 'adult_account',
-          userId: ctx.ids.adult,
-          accountId: ctx.ids.adult,
-          audience: 'adult',
-          tool: 'molda',
-          itemId: 'a-nativo',
-          name: 'Nativo depois da virada',
-          kind: 'model',
-          revision: 1,
-          formatVersion: 1,
-          bytes: 1,
-          storageRef: canonicalCreationObjectKey(
-            { kind: 'adult_account', accountId: ctx.ids.adult },
-            `creations/adult/${ctx.ids.adult}/molda/a-nativo/1.json.gz`,
-          ),
-          itemUpdatedAt: clock(),
-          createdAt: clock(),
-          syncedAt: clock(),
-        })
+    /** A desativação recusa pelo serviço e pelo repositório; a fonte segue virada. */
+    async function expectDeactivationRefused(ctx: Awaited<ReturnType<typeof activatedSequence>>) {
       const preview = await ctx.cut.deactivate(actor, { run: ctx.run, apply: false })
-      expect(preview.preview.proof).toMatchObject({
-        zeroNativeWrites: false,
-        nativeRows: 1,
-        baselineRows: 0,
-      })
+      expect(preview.preview.proof.zeroNativeWrites).toBe(false)
+      expect(preview.preview.proof.changedSubjects).toBe(1)
       const refused = await failure(ctx.cut.deactivate(actor, { run: ctx.run, apply: true }))
       expect(refused).toBeInstanceOf(CreationSourceDeactivationRefusedError)
       expect(String((refused as Error).message)).toContain('só para frente')
@@ -465,6 +438,40 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       )
       expect(direct).toBeInstanceOf(CreationSourceDeactivationRefusedError)
       expect((await control())?.mode).toBe('canonical')
+      return preview.preview.proof
+    }
+
+    test('depois de uma escrita nativa (com o criador explícito), a desativação recusa: só para frente', async () => {
+      const ctx = await activatedSequence()
+      // Uma escrita nativa do adulto no canônico depois da ativação, com o criador explícito.
+      const key = canonicalCreationObjectKey(
+        { kind: 'adult_account', accountId: ctx.ids.adult },
+        `creations/adult/${ctx.ids.adult}/molda/a-nativo/1.json.gz`,
+      )
+      await q()`insert into members.learning_creations
+        (id,subject_kind,subject_id,creator_account_snapshot_id,audience,tool,item_id,name,kind,
+          item_updated_at,revision,format_version,last_reserved_revision,bytes,storage_ref,created_at,synced_at)
+        values (${randomUUID()},'adult_account',${ctx.ids.adult},${ctx.ids.adult},'adult','molda','a-nativo',
+          'Nativo depois da virada','model',now(),1,1,1,1,${key},now(),now())`
+      const proof = await expectDeactivationRefused(ctx)
+      expect(proof).toMatchObject({ nativeRows: 1, baselineRows: 0 })
+    }, 120000)
+
+    test('uma intenção nativa depois da ativação também recusa a desativação', async () => {
+      const ctx = await activatedSequence()
+      // A reserva numerada do adulto (sem gravar a criação): a impressão nativa conta as intenções.
+      const [generation] = await q()<{ birth: string }[]>`
+        select to_char(auth_created_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as birth
+        from members.creation_subject_generations
+        where subject_kind='adult_account' and subject_id=${ctx.ids.adult}`
+      await q()`insert into members.numbered_creation_intents
+        (subject_kind,subject_id,creator_account_snapshot_id,auth_created_at,operation_id,tool,item_id,revision,
+          request,request_hash,ticket,ticket_hash,accepted_at,expires_at)
+        values ('adult_account',${ctx.ids.adult},${ctx.ids.adult},${generation?.birth ?? ''}::timestamptz,
+          ${randomUUID()},'molda','a-reserva',1,'{}'::jsonb,${'a'.repeat(64)},'{}'::jsonb,${'b'.repeat(64)},
+          now(),now()+interval '600 seconds')`
+      const proof = await expectDeactivationRefused(ctx)
+      expect(proof).toMatchObject({ nativeIntents: 1, baselineIntents: 0, nativeRows: 0 })
     }, 120000)
 
     /** Um perfil da família com uma criação V1, conhecido pelo Auth sintético. */

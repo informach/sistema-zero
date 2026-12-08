@@ -1,6 +1,6 @@
 {
-  "id": "772628f7-d95e-40f1-b626-61035b45c8a2",
-  "prevId": "f7e8f137-737e-493a-8958-49511cb76e56",
+  "id": "e6b7484b-68f5-4c84-ab00-11f3e2937bf3",
+  "prevId": "d5acbbd8-8895-4f35-bae2-d782347a34ff",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -12967,6 +12967,12 @@
           "type": "timestamp (6) with time zone",
           "primaryKey": false,
           "notNull": true
+        },
+        "native_baseline": {
+          "name": "native_baseline",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
         }
       },
       "indexes": {},
@@ -12987,7 +12993,7 @@
       "checkConstraints": {
         "creation_source_operations_state_check": {
           "name": "creation_source_operations_state_check",
-          "value": "((\"members\".\"creation_source_operations\".\"mode\"='frozen' and \"members\".\"creation_source_operations\".\"version\"=1) or (\"members\".\"creation_source_operations\".\"mode\"='canonical' and \"members\".\"creation_source_operations\".\"version\"=2)) is true"
+          "value": "((\"members\".\"creation_source_operations\".\"mode\"='frozen' and \"members\".\"creation_source_operations\".\"version\"=1 and \"members\".\"creation_source_operations\".\"native_baseline\" is null) or (\"members\".\"creation_source_operations\".\"mode\"='canonical' and \"members\".\"creation_source_operations\".\"version\"=2 and jsonb_typeof(\"members\".\"creation_source_operations\".\"native_baseline\")='array')) is true"
         },
         "creation_source_operations_record_check": {
           "name": "creation_source_operations_record_check",

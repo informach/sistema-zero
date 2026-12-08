@@ -10,6 +10,7 @@ import {
   creationCutValueHash,
 } from '@sistemazero/core/creations/creation-source-cut'
 import { and, eq, sql } from 'drizzle-orm'
+import { z } from 'zod'
 import {
   CreationHistoryConflictError,
   creationHistoryValueHash,
@@ -23,6 +24,7 @@ import {
 import {
   CREATION_SOURCE_ACTIVATION_BLOCKERS,
   CREATION_SOURCE_DRAIN_GRACE_MS,
+  CREATION_SOURCE_NATIVE_PROJECTION,
   CreationCutConflictError,
   CreationCutOperationRecordSchema,
   type CreationCutSkipReason,
@@ -32,9 +34,12 @@ import {
   CreationSourceActivationRecordSchema,
   CreationSourceActivationRefusedError,
   type CreationSourceDrainReceipt,
+  type CreationSourceNativeBaselineEntry,
+  CreationSourceNativeBaselineEntrySchema,
   creationCutOperationRecordHash,
   creationSourceActivationChainHash,
   creationSourceDrainReceiptHash,
+  creationSourceNativeBaselineHash,
 } from '../../../domain/creations/creation-source-cut'
 import type { CreationHistoryAuthorityInput } from '../../../domain/ports/creation-history-repository.port'
 import type { CreationSourceActivationRepository } from '../../../domain/ports/creation-source-activation.port'
@@ -45,7 +50,7 @@ import {
   withCreationHistoryAuthority,
 } from './creation-history-context'
 import {
-  countNativeCreationIntentsSinceOn,
+  readClosedSubjectsOn,
   readCreationImportProofOn,
   readNativeCreationRowsOn,
 } from './creation-history-import.repository'
@@ -97,8 +102,16 @@ export class DrizzleCreationSourceActivationRepository
       authority,
       this.clock,
       false,
-      async (tx, current, at) =>
-        measureActivation(tx, current, await readCreationCut(tx, current, cutId), at),
+      async (tx, current, at): Promise<CreationSourceActivationPreview> => {
+        // A lista por sujeito da linha de base fica no banco: a prévia leva só os totais e o hash.
+        const { nativeBaseline: _baseline, ...preview } = await measureActivation(
+          tx,
+          current,
+          await readCreationCut(tx, current, cutId),
+          at,
+        )
+        return preview
+      },
     )
   }
 
@@ -212,7 +225,10 @@ export class DrizzleCreationSourceActivationRepository
                   },
             importedRows: measured.rows.importedRows,
             erasedDuringFreeze: measured.rows.erased,
-            native: measured.native,
+            native: {
+              projection: CREATION_SOURCE_NATIVE_PROJECTION,
+              ...measured.native,
+            },
           },
           before: { mode: 'frozen', version: 1, operationId: command.freeze.operationId },
           after: { mode: 'canonical', version: 2, operationId: command.id },
@@ -231,6 +247,7 @@ export class DrizzleCreationSourceActivationRepository
           record,
           recordHash: creationHistoryValueHash('source_operation_record', record),
           createdAt: at,
+          nativeBaseline: measured.nativeBaseline,
         })
         await writeCutTransition(tx, current, actorId, command, cut, view, createdAt)
         await current.beforeSql(tx)
@@ -417,9 +434,11 @@ async function readActivation(
 }
 
 /**
- * A prova SQL de nenhuma escrita nativa desde a ativação: as linhas nativas de família e adulto
- * iguais à linha de base da ativação, nenhuma intenção nativa aceita desde ela, toda linha
- * importada igual ao livro e nenhuma sumida sem apagamento legítimo.
+ * A prova SQL de nenhuma escrita nativa desde a ativação: a impressão nativa de cada sujeito não
+ * fechado (as linhas e as intenções, em todas as tabelas canônicas nativas) igual à linha de base
+ * da ativação, nenhum sujeito novo com escrita nativa, toda linha importada igual ao livro e
+ * nenhuma sumida sem apagamento legítimo. O sujeito fechado agora (apagado ou cercado) fica fora
+ * dos dois lados: um apagamento legítimo não trava a volta.
  */
 async function deactivationProof(
   tx: Tx,
@@ -427,26 +446,49 @@ async function deactivationProof(
   activation: CreationSourceActivationRecord,
 ): Promise<CreationSourceDeactivationProof> {
   const beforeSql = () => current.beforeSql(tx)
-  const native = await readNativeCreationRowsOn(tx, beforeSql)
-  const intents = await countNativeCreationIntentsSinceOn(tx, beforeSql, activation.createdAt)
+  await beforeSql()
+  const [stored] = await tx
+    .select({ baseline: creationSourceOperations.nativeBaseline })
+    .from(creationSourceOperations)
+    .where(eq(creationSourceOperations.id, activation.command.id))
+  const parsed = z.array(CreationSourceNativeBaselineEntrySchema).safeParse(stored?.baseline)
+  if (
+    !parsed.success ||
+    creationSourceNativeBaselineHash(parsed.data) !== activation.proof.native.baselineHash
+  )
+    throw new CreationHistoryConflictError()
+  const now = await readNativeCreationRowsOn(tx, beforeSql)
+  const before = new Map(parsed.data.map((entry) => [entry.subject, entry]))
+  const after = new Map(now.map((entry) => [entry.subject, entry]))
+  // Um sujeito da linha de base que sumiu agora: fechado (apagamento legítimo) ou apagado por uma
+  // escrita nativa.
+  const vanished = parsed.data.filter((entry) => !after.has(entry.subject)).map((e) => e.subject)
+  const closed = await readClosedSubjectsOn(tx, beforeSql, vanished)
+  let changedSubjects = 0
+  for (const [subject, entry] of after) {
+    const base = before.get(subject)
+    if (
+      !base ||
+      base.hash !== entry.hash ||
+      base.rows !== entry.rows ||
+      base.intents !== entry.intents
+    )
+      changedSubjects++
+  }
+  for (const subject of vanished) if (!closed.has(subject)) changedSubjects++
+  const kept = parsed.data.filter((entry) => !closed.has(entry.subject))
   const rows = await readCreationImportProofOn(tx, beforeSql, activation.command.cutId)
-  const baseline = activation.proof.native
   return {
-    nativeRows: native.rows,
-    nativeHash: native.hash,
-    baselineRows: baseline.rows,
-    baselineHash: baseline.hash,
-    intentsSinceActivation: intents,
+    nativeRows: now.reduce((sum, entry) => sum + entry.rows, 0),
+    nativeIntents: now.reduce((sum, entry) => sum + entry.intents, 0),
+    baselineRows: kept.reduce((sum, entry) => sum + entry.rows, 0),
+    baselineIntents: kept.reduce((sum, entry) => sum + entry.intents, 0),
+    changedSubjects,
     importedRows: rows.importedRows,
     importedRowsChanged: rows.changed,
     importedRowsMissing: rows.missing,
     erasedDuringFreeze: rows.erased,
-    zeroNativeWrites:
-      native.rows === baseline.rows &&
-      native.hash === baseline.hash &&
-      intents === 0 &&
-      rows.changed === 0 &&
-      rows.missing === 0,
+    zeroNativeWrites: changedSubjects === 0 && rows.changed === 0 && rows.missing === 0,
   }
 }
 
@@ -484,7 +526,9 @@ async function measureActivation(
   current: CreationHistoryContext,
   cut: CreationCutView,
   at: Date,
-): Promise<CreationSourceActivationPreview> {
+): Promise<
+  CreationSourceActivationPreview & { nativeBaseline: CreationSourceNativeBaselineEntry[] }
+> {
   const beforeSql = () => current.beforeSql(tx)
   const freeze = await readVersionedCreationSourceOperation(tx, current, cut.freeze.operationId)
   if (freeze?.version !== 'creation-source-operation-v1') throw new CreationCutConflictError()
@@ -589,8 +633,10 @@ async function measureActivation(
   for (const entry of activeList)
     activeReasons[entry.reason] = (activeReasons[entry.reason] ?? 0) + 1
   const rows = await readCreationImportProofOn(tx, beforeSql, cut.id)
-  const native = await readNativeCreationRowsOn(tx, beforeSql)
-  const preview: CreationSourceActivationPreview = {
+  const nativeBaseline = await readNativeCreationRowsOn(tx, beforeSql)
+  const preview: CreationSourceActivationPreview & {
+    nativeBaseline: CreationSourceNativeBaselineEntry[]
+  } = {
     cut,
     drain,
     drainReadyAt: new Date(drainReadyAt).toISOString(),
@@ -628,7 +674,13 @@ async function measureActivation(
       root: creationCutValueHash('accepted_skips', activeList),
       list: activeList,
     },
-    native,
+    native: {
+      subjects: nativeBaseline.length,
+      rows: nativeBaseline.reduce((sum, entry) => sum + entry.rows, 0),
+      intents: nativeBaseline.reduce((sum, entry) => sum + entry.intents, 0),
+      baselineHash: creationSourceNativeBaselineHash(nativeBaseline),
+    },
+    nativeBaseline,
     blockers: {},
     command: {
       cutId: cut.id,

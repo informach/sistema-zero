@@ -327,11 +327,13 @@ export const creationSourceUnfreezeRecordHash = (record: CreationSourceUnfreezeR
  * sumida (a apagada por um apagamento legítimo conta à parte).
  */
 export interface CreationSourceDeactivationProof {
+  /** As linhas e intenções nativas de agora (sem os sujeitos fechados agora) e a linha de base. */
   nativeRows: number
-  nativeHash: string
+  nativeIntents: number
   baselineRows: number
-  baselineHash: string
-  intentsSinceActivation: number
+  baselineIntents: number
+  /** Os sujeitos não fechados cuja impressão nativa mudou desde a ativação (ou apareceram). */
+  changedSubjects: number
   importedRows: number
   importedRowsChanged: number
   importedRowsMissing: number

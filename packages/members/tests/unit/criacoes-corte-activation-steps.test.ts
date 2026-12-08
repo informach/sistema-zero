@@ -54,7 +54,7 @@ function harness(mode: 'frozen' | 'canonical') {
       root: sha('7'),
       list: [{ subjectKind: 'learner_profile', subjectId: subject, reason: 'not_anchored' }],
     },
-    native: { rows: 0, hash: sha('0') },
+    native: { subjects: 0, rows: 0, intents: 0, baselineHash: sha('0') },
     blockers: { active_skipped_subjects: 1 },
     drainReadyAt: '2026-12-08T11:20:00.000Z',
     command,
@@ -92,10 +92,10 @@ function harness(mode: 'frozen' | 'canonical') {
           cut: { id: cutId, revision: 8, chainHash: sha('2'), state: 'activated' },
           proof: {
             nativeRows: 0,
-            nativeHash: sha('0'),
+            nativeIntents: 0,
             baselineRows: 0,
-            baselineHash: sha('0'),
-            intentsSinceActivation: 0,
+            baselineIntents: 0,
+            changedSubjects: 0,
             importedRows: 5,
             importedRowsChanged: 0,
             importedRowsMissing: 0,
@@ -203,7 +203,11 @@ describe('criacoes-corte.ts lote V7a: seal, activate e deactivate', () => {
     )
     const h = harness('canonical')
     const preview = await h.run('deactivate', 'preview')
-    expect(preview.summary).toMatchObject({ zeroNativeWrites: 1, nativeChanged: 0, deactivated: 0 })
+    expect(preview.summary).toMatchObject({
+      zeroNativeWrites: 1,
+      changedSubjects: 0,
+      deactivated: 0,
+    })
     const applied = await h.run('deactivate', 'apply', preview)
     expect(applied.summary).toMatchObject({ deactivated: 1 })
     const text = formatCreationCutStepSummary(applied, 'resultado.json')

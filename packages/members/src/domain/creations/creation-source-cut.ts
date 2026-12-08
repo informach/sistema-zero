@@ -331,6 +331,25 @@ export const creationSourceDrainReceiptHash = (receipt: CreationSourceDrainRecei
   creationCutValueHash('drain_receipt', CreationSourceDrainReceiptSchema.parse(receipt))
 
 const count = z.number().int().min(0).max(2147483647)
+/**
+ * Virada, lote V7a: a projeção das linhas e intenções nativas de família e adulto (todas as tabelas
+ * canônicas nativas: as seis da importação, os objetos do Molda e da aula, as intenções numeradas
+ * e as da aula), por colunas fixas: uma coluna acrescentada depois não muda o hash. O sujeito
+ * fechado (apagado ou cercado) fica fora, na linha de base e na conferência.
+ */
+export const CREATION_SOURCE_NATIVE_PROJECTION = 'native-canonical-v1'
+export const CreationSourceNativeBaselineEntrySchema = z.strictObject({
+  subject: z.string().min(1).max(80),
+  rows: count,
+  intents: count,
+  hash: Sha256Schema,
+})
+export type CreationSourceNativeBaselineEntry = z.infer<
+  typeof CreationSourceNativeBaselineEntrySchema
+>
+export const creationSourceNativeBaselineHash = (
+  entries: readonly CreationSourceNativeBaselineEntry[],
+) => creationCutValueHash('native_baseline', entries)
 /** O que a ativação provou no SQL, dentro da transação dela (lote V7a). */
 export const CreationSourceActivationProofSchema = z.strictObject({
   drain: CreationSourceDrainReceiptSchema,
@@ -342,8 +361,17 @@ export const CreationSourceActivationProofSchema = z.strictObject({
   acceptedSkips: z.strictObject({ subjects: count, root: Sha256Schema }).nullable(),
   importedRows: count,
   erasedDuringFreeze: count,
-  /** A linha de base das linhas nativas de família e adulto, para a prova da desativação. */
-  native: z.strictObject({ rows: count, hash: Sha256Schema }),
+  /**
+   * A linha de base nativa (a lista por sujeito fica na coluna `native_baseline` da operação; aqui
+   * o hash dela e os totais), para a prova da desativação.
+   */
+  native: z.strictObject({
+    projection: z.literal(CREATION_SOURCE_NATIVE_PROJECTION),
+    subjects: count,
+    rows: count,
+    intents: count,
+    baselineHash: Sha256Schema,
+  }),
 })
 export type CreationSourceActivationProof = z.infer<typeof CreationSourceActivationProofSchema>
 
@@ -492,7 +520,7 @@ export interface CreationSourceActivationPreview {
     root: string
     list: { subjectKind: string; subjectId: string; reason: CreationCutSkipReason }[]
   }
-  native: { rows: number; hash: string }
+  native: { subjects: number; rows: number; intents: number; baselineHash: string }
   blockers: Partial<Record<CreationSourceActivationBlocker, number>>
   command: Omit<CreationSourceActivate, 'purpose' | 'action' | 'id'>
 }

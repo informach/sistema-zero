@@ -48,17 +48,21 @@ export async function readVersionedCreationSourceOperation(
   id: string,
 ): Promise<CreationSourceOperationRecord | CreationSourceActivationRecord | null> {
   id = IdentityUuidSchema.parse(id)
+  // A linha de base nativa da ativação (lote V7a) não é lida aqui: este leitor corre em toda leitura
+  // canônica; só a desativação a lê, conferida pelo hash do registro.
+  const { nativeBaseline: _baseline, ...columns } = getTableColumns(creationSourceOperations)
   await current.beforeSql(tx)
   const [row] = await tx
     .select({
-      ...getTableColumns(creationSourceOperations),
+      ...columns,
       createdAtUTC6: sql<string>`to_char(${creationSourceOperations.createdAt} at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"')`,
     })
     .from(creationSourceOperations)
     .where(eq(creationSourceOperations.id, id))
     .limit(1)
   if (!row) return null
-  if (row.mode === 'frozen' && row.version === 1) return checkedCreationSourceFreezeRow(row)
+  if (row.mode === 'frozen' && row.version === 1)
+    return checkedCreationSourceFreezeRow({ ...row, nativeBaseline: null })
   if (row.mode !== 'canonical' || row.version !== 2) throw new CreationHistoryConflictError()
   let record: CreationSourceActivationRecord
   try {

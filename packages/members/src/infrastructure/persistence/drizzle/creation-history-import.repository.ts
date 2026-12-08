@@ -52,6 +52,7 @@ import {
   CreationCutConflictError,
   type CreationCutOperationRecord,
   CreationCutOperationRecordSchema,
+  type CreationSourceNativeBaselineEntry,
   creationCutImportChainHash,
   creationCutOperationRecordHash,
 } from '../../../domain/creations/creation-source-cut'
@@ -1998,37 +1999,82 @@ export async function readCreationImportProofOn(
 }
 
 /**
- * Virada, lote V7a: a impressão das linhas nativas de família e adulto nas seis tabelas canônicas
- * (`native_intent`, criador não nulo): a ativação guarda como linha de base e a desativação
- * compara. Cada linha pela tabela, o sujeito, a chave e o hash da projeção fixa. O perfil da
- * escola (criador nulo) grava nativo em qualquer modo e fica de fora.
+ * Virada, lote V7a: a impressão nativa de família e adulto, por sujeito, em todas as tabelas
+ * canônicas nativas (as seis da importação com a projeção fixa versionada, os objetos do Molda e da
+ * aula e as intenções numeradas e da aula, por colunas fixas: uma coluna acrescentada depois não
+ * muda nada). A ativação guarda como linha de base; a desativação compara. O perfil da escola
+ * (criador nulo) grava nativo em qualquer modo e fica de fora; o sujeito fechado (apagado ou
+ * cercado) também, para um apagamento legítimo não travar a volta.
  */
-export async function readNativeCreationRowsOn(tx: Tx, beforeSql: () => Promise<void>) {
-  const parts = PURGE_ORDER.map(
-    (table) =>
-      sql`select ${table}::text||':'||c.subject_kind||':'||c.subject_id::text||':'||${purgeRowKey(table)}||':'||${creationHistoryRowDigest('c', table)} as f
-        from members.${sql.identifier(table)} c
-        where c.provenance='native_intent' and c.creator_account_snapshot_id is not null`,
-  )
-  await beforeSql()
-  const [row] = await tx.execute<{ rows: number; hash: string }>(
-    sql`select count(*)::int as rows, encode(sha256(convert_to(coalesce(string_agg(x.f, E'\n' order by x.f collate "C"),''),'UTF8')),'hex') as hash
-      from (${sql.join(parts, sql` union all `)}) x`,
-  )
-  return { rows: Number(row?.rows ?? 0), hash: String(row?.hash ?? '') }
-}
-
-/** Virada, lote V7a: as intenções nativas de família e adulto aceitas desde um instante. */
-export async function countNativeCreationIntentsSinceOn(
+export async function readNativeCreationRowsOn(
   tx: Tx,
   beforeSql: () => Promise<void>,
-  since: string,
-) {
+): Promise<CreationSourceNativeBaselineEntry[]> {
+  const fixed = (columns: string[]) =>
+    sql`encode(sha256(convert_to(jsonb_build_array(${sql.raw(
+      columns.map((column) => `c.${column}`).join(','),
+    )})::text,'UTF8')),'hex')`
+  const parts = [
+    ...PURGE_ORDER.map(
+      (table) =>
+        sql`select c.subject_kind, c.subject_id, c.creator_account_snapshot_id, false as intent,
+          ${table}::text||':'||${purgeRowKey(table)}||':'||${creationHistoryRowDigest('c', table)} as f
+          from members.${sql.identifier(table)} c
+          where c.provenance='native_intent' and c.creator_account_snapshot_id is not null`,
+    ),
+    sql`select c.subject_kind, c.subject_id, c.creator_account_snapshot_id, false as intent,
+      'learning_molda_objects:'||${fixed(['id', 'item_id', 'object_key'])} as f
+      from members.learning_molda_objects c where c.creator_account_snapshot_id is not null`,
+    sql`select c.subject_kind, c.subject_id, c.creator_account_snapshot_id, false as intent,
+      'learning_lesson_creation_objects:'||${fixed(['id', 'operation_id', 'tool', 'block_id', 'revision', 'object_key', 'role', 'gzip_sha256', 'bytes'])} as f
+      from members.learning_lesson_creation_objects c
+      where c.provenance='native_intent' and c.creator_account_snapshot_id is not null`,
+    sql`select c.subject_kind, c.subject_id, c.creator_account_snapshot_id, true as intent,
+      'numbered_creation_intents:'||${fixed(['operation_id', 'tool', 'item_id', 'revision', 'request_hash', 'ticket_hash', 'ack_hash', 'proof_hash'])} as f
+      from members.numbered_creation_intents c where c.creator_account_snapshot_id is not null`,
+    sql`select c.subject_kind, c.subject_id, c.creator_account_snapshot_id, true as intent,
+      'lesson_creation_intents:'||${fixed(['operation_id', 'tool', 'block_id', 'revision', 'request_hash', 'ticket_hash', 'ack_hash', 'proof_hash'])} as f
+      from members.lesson_creation_intents c where c.creator_account_snapshot_id is not null`,
+  ]
   await beforeSql()
-  const [row] = await tx.execute<{ n: number }>(sql`select (
-      (select count(*) from members.numbered_creation_intents i
-        where i.creator_account_snapshot_id is not null and i.accepted_at>=${since}::timestamptz)
-      + (select count(*) from members.lesson_creation_intents i
-        where i.creator_account_snapshot_id is not null and i.accepted_at>=${since}::timestamptz))::int as n`)
-  return Number(row?.n ?? 0)
+  const rows = await tx.execute<{ subject: string; rows: number; intents: number; hash: string }>(
+    sql`select x.subject_kind||':'||x.subject_id::text as subject,
+        count(*) filter (where not x.intent)::int as rows, count(*) filter (where x.intent)::int as intents,
+        encode(sha256(convert_to(string_agg(x.f, E'\n' order by x.f collate "C"),'UTF8')),'hex') as hash
+      from (${sql.join(parts, sql` union all `)}) x
+      where not ${subjectClosedSql(sql.raw('x.subject_kind'), sql.raw('x.subject_id'), sql.raw('x.creator_account_snapshot_id'))}
+      group by 1 order by 1 collate "C"`,
+  )
+  return Array.from(rows).map((row) => ({
+    subject: String(row.subject),
+    rows: Number(row.rows),
+    intents: Number(row.intents),
+    hash: String(row.hash),
+  }))
+}
+
+/** Virada, lote V7a: se cada sujeito (`kind:id`) está fechado agora (apagado ou cercado). */
+export async function readClosedSubjectsOn(
+  tx: Tx,
+  beforeSql: () => Promise<void>,
+  subjects: readonly string[],
+) {
+  if (!subjects.length) return new Set<string>()
+  await beforeSql()
+  const rows = await tx.execute<{ subject: string }>(
+    sql`select x.subject from (values ${sql.join(
+      subjects.map((subject) => {
+        const [kind = '', id = ''] = subject.split(':')
+        return sql`(${subject}::text, ${kind}::text, ${id}::uuid)`
+      }),
+      sql`,`,
+    )}) as x(subject, kind, id)
+      where ${subjectClosedSql(
+        sql.raw('x.kind'),
+        sql.raw('x.id'),
+        sql`(select g.creator_account_snapshot_id from members.creation_subject_generations g
+          where g.subject_kind=x.kind and g.subject_id=x.id)`,
+      )}`,
+  )
+  return new Set<string>(Array.from(rows).map((row) => String(row.subject)))
 }
