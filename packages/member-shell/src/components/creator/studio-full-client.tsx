@@ -23,6 +23,7 @@ import type { CreationsCloud } from '../../lib/creations-cloud'
 import { createStoredSyncedMarks } from '../../lib/creations-sync'
 import { creatorStorageNamespace } from '../../lib/creator-storage-namespace'
 import type { EmbeddedCreationControl } from '../../lib/embedded-creation-control'
+import { createMultiplayerOnlineAdapter } from '../../lib/multiplayer-online'
 import { editorExitPath, linkStudioMission } from '../../lib/pensa-mission-link'
 import {
   clearPensaRestore,
@@ -591,6 +592,11 @@ export function StudioFullClient({
   })
 
   // No Kids a descrição com o Zappy vale sem o posto, mas some com a conversa desligada pelos pais.
+  // Sala online do laboratório (Etapa 6.4): só junto do laboratório, que só a equipe recebe.
+  const multiplayerOnline = useMemo(
+    () => (multiplayerLab ? createMultiplayerOnlineAdapter() : undefined),
+    [multiplayerLab],
+  )
   const share = useStudioShare(
     challenge,
     audience === 'kids' ? !aiChatOff : zappyEnabled,
@@ -900,6 +906,7 @@ export function StudioFullClient({
               tier={tier}
               showExamples={showExamples}
               multiplayerLab={multiplayerLab}
+              multiplayerOnline={multiplayerOnline}
               recordedSpeechAllowed={recordedSpeechAllowed}
               professional={proAvailable && tier.canPromoteToPro}
               taskSession={taskSession}

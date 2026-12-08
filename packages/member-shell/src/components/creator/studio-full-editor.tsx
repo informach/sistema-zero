@@ -6,6 +6,7 @@ import type {
   EditableStudioProject as Project,
   StudioHandle,
   StudioMoldaLibraryAdapter,
+  StudioMultiplayerOnline,
   StudioPintaLibraryAdapter,
   StudioShareAdapter,
   StudioTaskSession,
@@ -47,6 +48,7 @@ export function StudioFullEditor({
   tier,
   showExamples,
   multiplayerLab,
+  multiplayerOnline,
   recordedSpeechAllowed = false,
   professional,
   taskSession,
@@ -68,6 +70,8 @@ export function StudioFullEditor({
   tier: StudioTier
   showExamples: boolean
   multiplayerLab?: boolean
+  /** A sala online do laboratório (só com `multiplayerLab`): as rotas do BFF deste app. */
+  multiplayerOnline?: StudioMultiplayerOnline
   /** O gravador das falas da Cena Viva (a chave dos pais, decidida no servidor do host). */
   recordedSpeechAllowed?: boolean
   professional: boolean
@@ -322,6 +326,7 @@ export function StudioFullEditor({
             teamLibrary={teamLibrary}
             showExamples={showExamples}
             multiplayerLab={multiplayerLab}
+            multiplayerOnline={multiplayerOnline}
             recordedSpeechAllowed={recordedSpeechAllowed}
             taskSession={taskSession}
           />

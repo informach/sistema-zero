@@ -24,6 +24,10 @@ export const EnvSchema = z
     // codifica só o caminho `/validar/:id` (degradado; em PRODUÇÃO deve ser setada para o
     // QR resolver ao ser escaneado).
     APP_PUBLIC_URL: z.string().url().optional(),
+    // Multiplayer (Etapa 6.4, só staging, atrás do portão do serviço): o endereço PÚBLICO da borda
+    // onde o navegador abre o socket da sala online do laboratório (https). Ausente, a sala online
+    // não abre (a rota de entrada responde 503).
+    MULTIPLAYER_SOCKET_URL: z.string().url().optional(),
     // Sentry (opcional): ausente = no-op. Espelho de erros LOCAIS da área do aluno.
     SENTRY_DSN: z.string().url().optional(),
     // Segredo HMAC (= GATEWAY_HMAC_SECRET dos serviços) p/ VERIFICAR a chamada S2S

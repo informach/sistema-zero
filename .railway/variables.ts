@@ -605,6 +605,10 @@ const common: Record<string, string[]> = {
     'HOST',
     'INTERNAL_API_TOKEN',
     'MP_DATABASE_URL',
+    // Etapa 6.4: a base dos endereços assinados das cópias seladas dos projetos salvos (a mesma
+    // origem do `STUDIO_GALLERY_STORAGE_BASE_URL` do Members). Sem ela, a sala do projeto salvo
+    // não abre.
+    'MP_SAVED_PROJECT_STORAGE_BASE_URL',
     'NODE_ENV',
     'PORT',
   ],

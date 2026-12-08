@@ -12,6 +12,7 @@ import { createGalleryDeliveryRoutes } from './gallery-delivery'
 import { createLearningRoutes } from './learning'
 import { createMoradaFileRoutes } from './morada-files'
 import { createMoradaBuyRoutes, createMoradaHouseRoutes } from './morada-house'
+import { createMultiplayerRoutes } from './multiplayer'
 import { createParentChildrenStatsRoute } from './parent-children-stats'
 import { createPintaLessonDeliveryRoutes } from './pinta-lesson-delivery'
 import { createPintaLessonModelReadRoute, createPintaLessonReadRoutes } from './pinta-lesson-read'
@@ -30,6 +31,7 @@ import {
   resolveDownloadMedia,
   WATERMARK_MAX_BYTES,
 } from '../lib/download-mime'
+import { getEnv } from '../lib/env'
 import { documentMatchesParentSession, parentSessionOf } from '../lib/parent-session'
 import { redactProfilesForProfileSession } from '../lib/profile-redaction'
 import { IMPERSONATION_MODES } from '../lib/types'
@@ -53,6 +55,7 @@ import {
   r2GetObjectPrivate,
   r2HeadObjectPrivate,
   r2PresignGetPrivate,
+  r2PresignGetUgc,
 } from '../server/r2'
 import type { SessionModule } from '../server/session'
 import { watermarkImage } from '../server/watermark'
@@ -2190,6 +2193,14 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     studioContext,
     studioRuntime: createStudioLessonRuntimeRoutes(members),
     studioFree: createStudioFreeRuntimeRoutes(members, session.audience),
+    // Sala online do laboratório da equipe (Etapa 6.4): o projeto salvo pela borda.
+    multiplayer: createMultiplayerRoutes({
+      session,
+      gateway,
+      members,
+      presignGet: r2PresignGetUgc,
+      socketUrl: () => getEnv().MULTIPLAYER_SOCKET_URL,
+    }),
     studioSubmissionGet,
     pintaSubmit,
     pintaSubmissionGet,

@@ -1,0 +1,97 @@
+import type { StudioMultiplayerOnline } from '@sistemazero/studio'
+import { sessionFetch } from './session-fetch'
+
+/**
+ * O adaptador da sala online do laboratório (Etapa 6.4) para o Estúdio: as rotas do BFF deste app
+ * (`/api/multiplayer/salas…`). Só a página que liga o laboratório (a equipe) o cria. O bilhete de
+ * upgrade vai direto para o host do navegador (`multiplayer-client`), nunca para o jogo.
+ */
+export class MultiplayerOnlineError extends Error {
+  constructor(readonly code: string) {
+    super(code)
+    this.name = 'MultiplayerOnlineError'
+  }
+}
+
+const record = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null && !Array.isArray(value)
+const text = (value: unknown): value is string => typeof value === 'string' && value.length > 0
+
+const BASE = '/api/multiplayer/salas'
+
+export function createMultiplayerOnlineAdapter(
+  request: (input: string, init: RequestInit) => Promise<Response> = sessionFetch,
+): StudioMultiplayerOnline {
+  async function call(path: string, init: RequestInit, signal: AbortSignal): Promise<unknown> {
+    const response = await request(path, { ...init, signal, cache: 'no-store' })
+    const body: unknown = await response.json().catch(() => null)
+    if (!response.ok) {
+      const code =
+        record(body) && record(body.error) && text(body.error.code)
+          ? body.error.code
+          : `HTTP_${response.status}`
+      throw new MultiplayerOnlineError(code)
+    }
+    return body
+  }
+  const json = (body: unknown): RequestInit => ({
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(body),
+  })
+  const room = (roomId: string, action: string) => `${BASE}/${encodeURIComponent(roomId)}/${action}`
+
+  return {
+    async createRoom({ projectId, signal }) {
+      const body = await call(
+        BASE,
+        {
+          ...json({ origin: { kind: 'saved-project', projectId } }),
+          headers: {
+            'content-type': 'application/json',
+            'idempotency-key': `sala-${crypto.randomUUID()}`,
+          },
+        },
+        signal,
+      )
+      const created = record(body) && record(body.room) ? body.room : null
+      if (!created || !text(created.roomId) || typeof created.generation !== 'number')
+        throw new MultiplayerOnlineError('UPSTREAM_INCOMPATIBLE')
+      return { roomId: created.roomId, generation: created.generation }
+    },
+    async admit({ roomId, generation, signal }) {
+      const body = await call(room(roomId, 'entrada'), json({ generation }), signal)
+      const seat = record(body) && record(body.seat) ? body.seat : null
+      if (
+        !record(body) ||
+        !seat ||
+        !text(seat.name) ||
+        !text(seat.sessionId) ||
+        !text(seat.roomId) ||
+        !text(body.upgradeTicket) ||
+        !text(body.socketUrl)
+      )
+        throw new MultiplayerOnlineError('UPSTREAM_INCOMPATIBLE')
+      return {
+        seat: {
+          name: seat.name,
+          sessionId: seat.sessionId,
+          roomId: seat.roomId,
+          ...(text(seat.processId) ? { processId: seat.processId } : {}),
+          ...(text(seat.publicAddress) ? { publicAddress: seat.publicAddress } : {}),
+          ...(text(seat.reconnectionToken) ? { reconnectionToken: seat.reconnectionToken } : {}),
+        },
+        upgradeTicket: body.upgradeTicket,
+        socketUrl: body.socketUrl,
+      }
+    },
+    async artifact({ roomId, signal }) {
+      const body = await call(room(roomId, 'jogo'), { method: 'GET' }, signal)
+      if (!record(body)) throw new MultiplayerOnlineError('UPSTREAM_INCOMPATIBLE')
+      return { project: body.project, rules: body.rules, declarationRules: body.declarationRules }
+    },
+    async close({ roomId, generation, signal }) {
+      await call(room(roomId, 'fim'), json({ generation }), signal)
+    },
+  }
+}

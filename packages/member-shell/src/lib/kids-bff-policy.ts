@@ -43,6 +43,8 @@ export function kidsMayUseBff(
     pathname.startsWith('/api/payments/') ||
     pathname === '/api/commerce' ||
     pathname.startsWith('/api/commerce/') ||
-    pathname.startsWith('/api/helpdesk/portal/')
+    pathname.startsWith('/api/helpdesk/portal/') ||
+    // Etapa 6.4: a sala online do laboratório é só da equipe (a borda também nega ao aluno).
+    pathname.startsWith('/api/multiplayer/')
   return !adultOnly
 }
