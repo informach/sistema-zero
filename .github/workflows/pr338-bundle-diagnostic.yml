@@ -1,0 +1,56 @@
+name: PR 338 — orçamento do Estúdio
+
+# Prova dirigida da regressão de fragmentação. O gate canônico segue em ci.yml.
+on:
+  push:
+    branches: [qa/cena-viva-bundle-338]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cena-viva-bundle-338
+  cancel-in-progress: true
+
+jobs:
+  bundle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+      - name: Preservar repertório e os dois palcos
+        working-directory: packages/studio
+        run: bun --no-env-file test src/official-extensions/cena-viva/__tests__/starter.test.ts src/studio/extension-presentation.test.ts
+      - name: Preservar orçamento e carregamento sob demanda
+        working-directory: packages/studio
+        env:
+          STUDIO_BUNDLE_BENCH_OUTPUT: ${{ github.workspace }}/.cache/pr338-bundle.json
+        run: bun --no-env-file test src/projects/__tests__/initialBundleBudget.test.ts
+      - name: Registrar medidas
+        if: always()
+        run: |
+          node --input-type=module <<'JS'
+          import { existsSync, readFileSync } from 'node:fs'
+          const path = '.cache/pr338-bundle.json'
+          if (!existsSync(path)) process.exit(0)
+          const { initial, route, modes } = JSON.parse(readFileSync(path, 'utf8'))
+          for (const [name, value] of [['initial', initial], ['route', route], ...modes.map((mode) => [mode.modeName, mode])]) {
+            console.log(JSON.stringify({ name, files: value.files.length, raw: value.raw, gzip: value.gzip }))
+          }
+          JS
+      - name: Guardar medidas completas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pr338-bundle
+          path: .cache/pr338-bundle.json
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 7
