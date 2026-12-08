@@ -207,7 +207,7 @@ describe('atividade interativa no player real', () => {
     await screen.findByRole('button', { name: 'Atualizar andamento' })
     fireEvent.click(screen.getByRole('button', { name: 'Atualizar andamento' }))
     await waitFor(() =>
-      expect(screen.queryByRole('button', { name: 'Atualizar andamento' })).toBeNull(),
+      expect(screen.queryByRole('button', { name: 'Atualizar andamento' }) === null).toBe(true),
     )
     fireEvent.click(screen.getByRole('button', { name: 'Concluir atividade' }))
     await waitFor(() =>

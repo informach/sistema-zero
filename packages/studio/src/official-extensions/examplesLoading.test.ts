@@ -195,7 +195,7 @@ describe('catálogos lazy das extensões oficiais', () => {
       expect(examples).toHaveLength(golden.count + (sceneExample ? 1 : 0))
       if (extension.manifest.id === 'cena-viva') {
         const cenaViva = goldenCatalogs['cena-viva']
-        expect(examples.map((example) => example.name)).toEqual(cenaViva.names)
+        expect(examples.map((example) => example.name)).toEqual([...cenaViva.names])
         const previousSha256 = createHash('sha256')
           .update(JSON.stringify(examples.slice(0, 4)))
           .digest('hex')
