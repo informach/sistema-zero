@@ -771,4 +771,31 @@ describe('serviço Multiplayer só no staging, atrás do portão (lote 6.1)', ()
     expect(declaration?.[1]).not.toContain(`'DATABASE_URL'`)
     expect(source.slice(source.indexOf('  production: {'))).not.toMatch(/\bmultiplayer:/)
   })
+
+  // Lote 6.3 (MP-20): a borda do Multiplayer no api-gateway só existe com o serviço. As três
+  // variáveis entram na IaC do api-gateway junto com o portão; sem o id, nada muda no plano.
+  const gatewayMultiplayer = [
+    'MULTIPLAYER_INTERNAL_TOKEN',
+    'MULTIPLAYER_SOCKET_ORIGINS',
+    'MULTIPLAYER_URL',
+  ]
+  test('6.3: as variáveis da borda do Multiplayer só entram no api-gateway com o portão aberto', async () => {
+    const envOf = async (environment: 'staging' | 'production', id: string | undefined) =>
+      Object.keys(
+        (await servicesOf(environment, id)).find((item) => item.name === 'api-gateway')?.env ?? {},
+      )
+    for (const id of [undefined, '']) {
+      const env = await envOf('staging', id)
+      for (const name of gatewayMultiplayer) expect(env).not.toContain(name)
+    }
+    const opened = await envOf('staging', multiplayerId)
+    for (const name of gatewayMultiplayer) expect(opened).toContain(name)
+    const production = await envOf('production', multiplayerId)
+    for (const name of gatewayMultiplayer) expect(production).not.toContain(name)
+    const { gatedStagingVariables } = await import('../../.railway/staging-gates.mjs')
+    expect(
+      gatedStagingVariables('api-gateway', { MULTIPLAYER_SERVICE_ID: multiplayerId }).sort(),
+    ).toEqual(gatewayMultiplayer)
+    expect(gatedStagingVariables('api-gateway', { MULTIPLAYER_SERVICE_ID: '' })).toEqual([])
+  })
 })

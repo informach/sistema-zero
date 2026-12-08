@@ -1,0 +1,704 @@
+import { afterEach, describe, expect, test } from 'bun:test'
+import { createHmac, randomUUID } from 'node:crypto'
+import { createServer } from 'node:net'
+import type { Logger } from '@sistemazero/core/logging'
+import type { KidsSessionClaim } from '@sistemazero/core/security'
+import type { ServerWebSocket } from 'bun'
+import { kidsMayAccess } from '../src/application/auth/kids-access-policy'
+import { type Application, createApplication } from '../src/composition-root'
+import type { GatewayStore } from '../src/domain/ports/gateway-store.port'
+import { SOCKET_CLOSE_CODES } from '../src/domain/ws/socket-transport.port'
+import { loadEnv } from '../src/infrastructure/config/env'
+import type { GatewayConfigInput } from '../src/infrastructure/config/gateway-config.schema'
+import {
+  MULTIPLAYER_SOCKET_PATH_PREFIX,
+  multiplayerGatewayFromEnv,
+} from '../src/infrastructure/config/multiplayer-routes'
+import { createInMemoryStore } from '../src/infrastructure/store/in-memory-store'
+import { recordingLogger } from './helpers'
+
+/**
+ * MP-20: a borda WSS de verdade. O gateway sobe escutando numa porta e o "processo dono" é um
+ * servidor WebSocket real em outra porta; o cliente é o WebSocket do Bun. Nada aqui simula o
+ * handshake com `fetch`. A prova com o serviço de salas, o banco e o SDK pinado mora em
+ * `packages/multiplayer/tests/integration/gateway-wss.test.ts`.
+ */
+
+const TOKEN = 'token-interno-de-teste-da-borda-0001'
+const ORIGIN = 'https://kids.staging.sistemazero.test'
+const NODE = 'proc_A1b2C3'
+
+async function availablePort(): Promise<number> {
+  const listener = createServer()
+  await new Promise<void>((resolve, reject) => {
+    listener.once('error', reject)
+    listener.listen(0, '127.0.0.1', () => resolve())
+  })
+  const address = listener.address()
+  await new Promise<void>((resolve) => listener.close(() => resolve()))
+  if (!address || typeof address === 'string') throw new Error('Sem porta de teste.')
+  return address.port
+}
+
+const b64url = (value: Buffer | string) => Buffer.from(value).toString('base64url')
+const key = (purpose: string) =>
+  createHmac('sha256', TOKEN).update(`sistemazero/multiplayer/${purpose}/v1`).digest()
+
+interface TicketClaims {
+  v: number
+  aud: string
+  jti: string
+  sub: string
+  room: string
+  gen: number
+  node: string
+  sid: string
+  iat: number
+  exp: number
+}
+
+/** O mesmo formato que o serviço de salas emite, escrito à parte para conferir o contrato. */
+function ticket(overrides: Partial<TicketClaims> = {}, secretKey = key('upgrade-ticket')) {
+  const now = Date.now()
+  const claims: TicketClaims = {
+    v: 1,
+    aud: 'multiplayer-socket',
+    jti: randomUUID(),
+    sub: randomUUID(),
+    room: randomUUID(),
+    gen: 1,
+    node: NODE,
+    sid: `sess_${randomUUID().slice(0, 8)}`,
+    iat: now,
+    exp: now + 15_000,
+    ...overrides,
+  }
+  const payload = b64url(JSON.stringify(claims))
+  const signature = b64url(
+    createHmac('sha256', secretKey).update(`mp-upgrade-ticket.v1.${payload}`).digest(),
+  )
+  return { claims, value: `${payload}.${signature}` }
+}
+
+interface Upstream {
+  port: number
+  upgrades: { url: string; headers: Record<string, string> }[]
+  received: (string | Buffer)[]
+  closes: { code: number; reason: string }[]
+  sockets: ServerWebSocket<unknown>[]
+  stop(): void
+}
+
+/** O processo dono de mentira: aceita o upgrade, devolve o que recebe e registra tudo. */
+function upstream(): Upstream {
+  const state: Omit<Upstream, 'port' | 'stop'> = {
+    upgrades: [],
+    received: [],
+    closes: [],
+    sockets: [],
+  }
+  const server = Bun.serve({
+    hostname: '127.0.0.1',
+    port: 0,
+    fetch(request, srv) {
+      const url = new URL(request.url)
+      if (url.pathname === '/healthz') return new Response('ok')
+      state.upgrades.push({
+        url: `${url.pathname}${url.search}`,
+        headers: Object.fromEntries(request.headers),
+      })
+      if (srv.upgrade(request, { data: {} })) return undefined
+      return new Response('não é websocket', { status: 400 })
+    },
+    websocket: {
+      open(ws) {
+        state.sockets.push(ws)
+      },
+      message(ws, message) {
+        state.received.push(message)
+        ws.send(message)
+      },
+      close(_ws, code, reason) {
+        state.closes.push({ code, reason })
+      },
+    },
+  })
+  // A escuta para na hora; a promessa do `stop` do Bun 1.3.11 não resolve depois de um WebSocket.
+  return {
+    ...state,
+    port: server.port ?? 0,
+    stop: () => {
+      void server.stop(true)
+    },
+  }
+}
+
+function socketRoute(overrides: Record<string, unknown> = {}) {
+  return {
+    id: 'multiplayer-socket',
+    kind: 'multiplayer' as const,
+    pathPrefix: MULTIPLAYER_SOCKET_PATH_PREFIX,
+    service: 'multiplayer',
+    origins: [ORIGIN],
+    internalToken: TOKEN,
+    ...overrides,
+    limits: {
+      maxFrameBytes: 4096,
+      messagesPerSecond: 20,
+      messageBurst: 20,
+      upgradesPerMinutePerSubject: 30,
+      upgradesPerMinutePerIp: 120,
+      maxSocketsPerSubject: 2,
+      upstreamOpenTimeoutMs: 2_000,
+      ...((overrides.limits as Record<string, number> | undefined) ?? {}),
+    },
+  }
+}
+
+function configFor(
+  port: number,
+  socketOverrides: Record<string, unknown> = {},
+): GatewayConfigInput {
+  return {
+    services: {
+      multiplayer: {
+        name: 'multiplayer',
+        upstreamGroups: {
+          default: [{ url: `http://127.0.0.1:${port}`, id: 'mp', healthCheckPath: '/healthz' }],
+        },
+        retry: { maxRetries: 0 },
+      },
+    },
+    routes: [],
+    sockets: [socketRoute(socketOverrides)],
+  }
+}
+
+interface Harness {
+  app: Application
+  port: number
+  logs: ReturnType<typeof recordingLogger>['entries']
+}
+
+const cleanup: (() => Promise<void> | void)[] = []
+afterEach(async () => {
+  for (const step of cleanup.splice(0).reverse()) await step()
+})
+
+async function gateway(
+  config: GatewayConfigInput,
+  options: { store?: GatewayStore; logger?: Logger } = {},
+): Promise<Harness> {
+  const port = await availablePort()
+  const recorded = recordingLogger()
+  const app = await createApplication(
+    loadEnv({ LOG_LEVEL: 'debug', SHUTDOWN_DRAIN_MS: '0', PORT: String(port) }),
+    { rawConfig: config, store: options.store, logger: options.logger ?? recorded.logger },
+  )
+  await app.start()
+  cleanup.push(() => app.stop())
+  return { app, port, logs: recorded.entries }
+}
+
+interface ClientSocket {
+  ws: WebSocket
+  opened: Promise<boolean>
+  closed: Promise<{ code: number; reason: string }>
+  messages: (string | ArrayBuffer)[]
+}
+
+function connect(
+  port: number,
+  path: string,
+  headers: Record<string, string> = { origin: ORIGIN },
+): ClientSocket {
+  const ws = new WebSocket(`ws://127.0.0.1:${port}${path}`, { headers })
+  ws.binaryType = 'arraybuffer'
+  const messages: (string | ArrayBuffer)[] = []
+  const opened = new Promise<boolean>((resolve) => {
+    ws.addEventListener('open', () => resolve(true), { once: true })
+    ws.addEventListener('close', () => resolve(false), { once: true })
+  })
+  const closed = new Promise<{ code: number; reason: string }>((resolve) => {
+    ws.addEventListener('close', (event) => resolve({ code: event.code, reason: event.reason }), {
+      once: true,
+    })
+  })
+  ws.addEventListener('message', (event) => messages.push(event.data as string | ArrayBuffer))
+  cleanup.push(() => {
+    if (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING) ws.close()
+  })
+  return { ws, opened, closed, messages }
+}
+
+const socketPath = (claims: { node: string; room: string }, value: string, extra = '') =>
+  `${MULTIPLAYER_SOCKET_PATH_PREFIX}/${claims.node}/${claims.room}?ticket=${encodeURIComponent(value)}${extra}`
+
+/** O status do handshake, lido de um socket TCP cru (o WebSocket do navegador não mostra). */
+async function handshakeStatus(
+  port: number,
+  path: string,
+  headers: Record<string, string> = { origin: ORIGIN },
+): Promise<number> {
+  const lines = [
+    `GET ${path} HTTP/1.1`,
+    `host: 127.0.0.1:${port}`,
+    'connection: Upgrade',
+    'upgrade: websocket',
+    'sec-websocket-version: 13',
+    `sec-websocket-key: ${Buffer.from(randomUUID().slice(0, 16)).toString('base64')}`,
+    ...Object.entries(headers).map(([name, value]) => `${name}: ${value}`),
+    '',
+    '',
+  ]
+  const response = Promise.withResolvers<string>()
+  let buffer = ''
+  const socket = await Bun.connect({
+    hostname: '127.0.0.1',
+    port,
+    socket: {
+      data(_socket, data) {
+        buffer += data.toString()
+        if (buffer.includes('\r\n')) response.resolve(buffer)
+      },
+      close() {
+        response.resolve(buffer)
+      },
+    },
+  })
+  socket.write(lines.join('\r\n'))
+  const text = await response.promise
+  socket.end()
+  return Number(/^HTTP\/1\.1 (\d{3})/.exec(text)?.[1] ?? 0)
+}
+
+async function until(check: () => boolean, message: string, timeoutMs = 5_000) {
+  const deadline = Date.now() + timeoutMs
+  while (Date.now() < deadline) {
+    if (check()) return
+    await Bun.sleep(10)
+  }
+  throw new Error(`Esperava: ${message}`)
+}
+
+describe('MP-20: a borda WSS do Multiplayer', () => {
+  test('o túnel abre com o bilhete e a origem permitida; o processo dono recebe só o que a borda provou', async () => {
+    const up = upstream()
+    cleanup.push(() => up.stop())
+    const gw = await gateway(configFor(up.port))
+    const { claims, value } = ticket()
+    const client = connect(
+      gw.port,
+      socketPath(claims, value, '&sessionId=de-outra-pessoa&reconnectionToken=x'),
+      {
+        origin: ORIGIN,
+        cookie: 'sid=roubado',
+        authorization: 'Bearer forjado',
+        'x-auth-user-id': randomUUID(),
+        'x-auth-user-role': 'superadmin',
+        'x-internal-token': 'forjado',
+      },
+    )
+    expect(await client.opened).toBe(true)
+    await until(() => up.sockets.length === 1, 'socket no processo dono')
+    const [seen] = up.upgrades
+    // O caminho e o sessionId vêm só do bilhete assinado; nada da query do cliente passa.
+    expect(seen?.url).toBe(`/${claims.node}/${claims.room}?sessionId=${claims.sid}`)
+    const headers = seen?.headers ?? {}
+    for (const forbidden of [
+      'cookie',
+      'authorization',
+      'x-auth-user-id',
+      'x-auth-user-role',
+      'origin',
+    ])
+      expect(headers[forbidden]).toBeUndefined()
+    expect(headers['x-internal-token']).toBeUndefined()
+    expect(headers['x-mp-upgrade-ticket']).toBe(value)
+    expect(headers['x-mp-upgrade-origin']).toBe(ORIGIN)
+    const at = headers['x-mp-upgrade-at'] ?? ''
+    expect(headers['x-mp-upgrade-proof']).toBe(
+      b64url(
+        createHmac('sha256', key('upgrade-proof'))
+          .update(`mp-upgrade-proof.v1.${claims.jti}.${ORIGIN}.${at}`)
+          .digest(),
+      ),
+    )
+    // Ida e volta em binário, sem mexer nos bytes.
+    client.ws.send(new Uint8Array([10, 20, 30]))
+    await until(() => client.messages.length === 1, 'eco do processo dono')
+    expect([...new Uint8Array(client.messages[0] as ArrayBuffer)]).toEqual([10, 20, 30])
+    // Nenhum log leva a query (bilhete) nem o sessionId.
+    const logged = JSON.stringify(gw.logs)
+    expect(logged.includes(value)).toBe(false)
+    expect(logged.includes(claims.sid)).toBe(false)
+    expect(logged.includes('ticket=')).toBe(false)
+  })
+
+  test('origem fora da lista, ausente ou falsa não faz upgrade nem chega ao processo dono', async () => {
+    const up = upstream()
+    cleanup.push(() => up.stop())
+    const gw = await gateway(configFor(up.port))
+    const { claims, value } = ticket()
+    const path = socketPath(claims, value)
+    expect(await handshakeStatus(gw.port, path, { origin: 'https://evil.example' })).toBe(403)
+    expect(await handshakeStatus(gw.port, path, {})).toBe(403)
+    expect(await handshakeStatus(gw.port, path, { origin: `${ORIGIN}.evil.example` })).toBe(403)
+    expect(await handshakeStatus(gw.port, path, { origin: 'null' })).toBe(403)
+    expect(await connect(gw.port, path, { origin: 'https://evil.example' }).opened).toBe(false)
+    expect(up.upgrades).toHaveLength(0)
+  })
+
+  test('bilhete ausente, adulterado, vencido, longo demais, de outra sala ou de outro nó é recusado antes do processo dono', async () => {
+    const up = upstream()
+    cleanup.push(() => up.stop())
+    const gw = await gateway(configFor(up.port))
+    const good = ticket()
+    const base = `${MULTIPLAYER_SOCKET_PATH_PREFIX}/${good.claims.node}/${good.claims.room}`
+    const tampered = `${good.value.slice(0, -2)}${good.value.endsWith('AA') ? 'AB' : 'AA'}`
+    const otherSecret = ticket(
+      { room: good.claims.room },
+      Buffer.from('outro-segredo-qualquer-0000000000'),
+    )
+    const expired = ticket({
+      room: good.claims.room,
+      iat: Date.now() - 20_000,
+      exp: Date.now() - 1,
+    })
+    const tooLong = ticket({ room: good.claims.room, exp: Date.now() + 60_000 })
+    const otherRoom = ticket()
+    const otherNode = ticket({ room: good.claims.room, node: 'proc_outro' })
+    const wrongAudience = ticket({ room: good.claims.room, aud: 'outra-coisa' })
+    const futureIssue = ticket({
+      room: good.claims.room,
+      iat: Date.now() + 60_000,
+      exp: Date.now() + 70_000,
+    })
+    const extraClaim = (() => {
+      const claims = { ...good.claims, jti: randomUUID(), admin: true }
+      const payload = b64url(JSON.stringify(claims))
+      const signature = b64url(
+        createHmac('sha256', key('upgrade-ticket'))
+          .update(`mp-upgrade-ticket.v1.${payload}`)
+          .digest(),
+      )
+      return `${payload}.${signature}`
+    })()
+    const cases: [string, string][] = [
+      ['sem bilhete', base],
+      [
+        'dois bilhetes',
+        `${base}?ticket=${encodeURIComponent(good.value)}&ticket=${encodeURIComponent(good.value)}`,
+      ],
+      ['adulterado', `${base}?ticket=${encodeURIComponent(tampered)}`],
+      ['outro segredo', `${base}?ticket=${encodeURIComponent(otherSecret.value)}`],
+      ['vencido', `${base}?ticket=${encodeURIComponent(expired.value)}`],
+      ['prazo acima de 30 s', `${base}?ticket=${encodeURIComponent(tooLong.value)}`],
+      ['outra sala', `${base}?ticket=${encodeURIComponent(otherRoom.value)}`],
+      ['outro nó', `${base}?ticket=${encodeURIComponent(otherNode.value)}`],
+      ['outra audiência', `${base}?ticket=${encodeURIComponent(wrongAudience.value)}`],
+      ['emitido no futuro', `${base}?ticket=${encodeURIComponent(futureIssue.value)}`],
+      ['campo a mais', `${base}?ticket=${encodeURIComponent(extraClaim)}`],
+      ['lixo enorme', `${base}?ticket=${'a'.repeat(4096)}`],
+    ]
+    for (const [name, path] of cases) {
+      const status = await handshakeStatus(gw.port, path)
+      expect({ name, status }).toEqual({ name, status: 401 })
+    }
+    expect(up.upgrades).toHaveLength(0)
+    // O bilhete bom, no mesmo caminho, passa: a recusa acima era do bilhete.
+    expect(await connect(gw.port, `${base}?ticket=${encodeURIComponent(good.value)}`).opened).toBe(
+      true,
+    )
+  })
+
+  test('nodeBinding nunca vira endereço: caminho estranho é 404 e o destino é sempre o upstream configurado', async () => {
+    const up = upstream()
+    cleanup.push(() => up.stop())
+    const gw = await gateway(configFor(up.port))
+    const room = randomUUID()
+    const { value } = ticket({ room })
+    for (const node of ['..', '%2e%2e', 'evil.example:80', 'a%2Fb', '127.0.0.1', 'x'.repeat(65)]) {
+      const status = await handshakeStatus(
+        gw.port,
+        `${MULTIPLAYER_SOCKET_PATH_PREFIX}/${node}/${room}?ticket=${encodeURIComponent(value)}`,
+      )
+      expect({ node, status }).toEqual({ node, status: 404 })
+    }
+    expect(
+      await handshakeStatus(
+        gw.port,
+        `${MULTIPLAYER_SOCKET_PATH_PREFIX}/${NODE}/nao-e-uuid?ticket=x`,
+      ),
+    ).toBe(404)
+    expect(
+      await handshakeStatus(
+        gw.port,
+        `${MULTIPLAYER_SOCKET_PATH_PREFIX}/${NODE}/${room}/extra?ticket=x`,
+      ),
+    ).toBe(404)
+    expect(up.upgrades).toHaveLength(0)
+  })
+
+  test('o caminho do socket não é rota HTTP: GET sem upgrade recebe 426 e nunca vira proxy', async () => {
+    const up = upstream()
+    cleanup.push(() => up.stop())
+    const gw = await gateway(configFor(up.port))
+    const { claims, value } = ticket()
+    const response = await fetch(`http://127.0.0.1:${gw.port}${socketPath(claims, value)}`, {
+      headers: { origin: ORIGIN },
+    })
+    expect(response.status).toBe(426)
+    expect(up.upgrades).toHaveLength(0)
+  })
+
+  test('quadro acima do teto derruba só aquele socket, sem chegar ao processo dono', async () => {
+    const up = upstream()
+    cleanup.push(() => up.stop())
+    const gw = await gateway(configFor(up.port))
+    const { claims, value } = ticket()
+    const client = connect(gw.port, socketPath(claims, value))
+    expect(await client.opened).toBe(true)
+    await until(() => up.sockets.length === 1, 'socket no processo dono')
+    client.ws.send(new Uint8Array(4097))
+    expect((await client.closed).code).toBe(1009)
+    await until(() => up.closes.length === 1, 'o processo dono soube do fechamento')
+    expect(up.received.every((message) => message.length <= 4096)).toBe(true)
+  })
+
+  test('rajada de mensagens acima da taxa fecha com RATE_LIMITED tipado', async () => {
+    const up = upstream()
+    cleanup.push(() => up.stop())
+    const gw = await gateway(configFor(up.port))
+    const { claims, value } = ticket()
+    const client = connect(gw.port, socketPath(claims, value))
+    expect(await client.opened).toBe(true)
+    for (let n = 0; n < 60; n++) client.ws.send(new Uint8Array([n]))
+    expect((await client.closed).code).toBe(SOCKET_CLOSE_CODES.rateLimited)
+    expect(up.received.length).toBeLessThanOrEqual(20)
+  })
+
+  test('limite de upgrades por pessoa e de sockets simultâneos; limitador fora do ar recusa (falha fechada)', async () => {
+    const up = upstream()
+    cleanup.push(() => up.stop())
+    const gw = await gateway(
+      configFor(up.port, { limits: { upgradesPerMinutePerSubject: 3, maxSocketsPerSubject: 2 } }),
+    )
+    const sub = randomUUID()
+    const room = randomUUID()
+    const first = ticket({ sub, room })
+    const second = ticket({ sub, room })
+    const third = ticket({ sub, room })
+    const a = connect(gw.port, socketPath(first.claims, first.value))
+    const b = connect(gw.port, socketPath(second.claims, second.value))
+    expect(await a.opened).toBe(true)
+    expect(await b.opened).toBe(true)
+    // Dois sockets abertos: o terceiro da mesma pessoa é recusado.
+    expect(await handshakeStatus(gw.port, socketPath(third.claims, third.value))).toBe(429)
+    a.ws.close()
+    await a.closed
+    // A quarta tentativa estoura a taxa de upgrades por pessoa (3 por minuto).
+    const fourth = ticket({ sub, room })
+    expect(await handshakeStatus(gw.port, socketPath(fourth.claims, fourth.value))).toBe(429)
+
+    const broken: GatewayStore = {
+      ...createInMemoryStore(),
+      async slidingWindow() {
+        throw new Error('limitador fora do ar')
+      },
+    }
+    const up2 = upstream()
+    cleanup.push(() => up2.stop())
+    const gw2 = await gateway(configFor(up2.port), { store: broken })
+    const lone = ticket()
+    expect(await handshakeStatus(gw2.port, socketPath(lone.claims, lone.value))).toBe(503)
+    expect(up2.upgrades).toHaveLength(0)
+  })
+
+  test('códigos de fechamento sanitizados: o tipado passa sem motivo; o resto vira SERVICE_UNAVAILABLE', async () => {
+    const up = upstream()
+    cleanup.push(() => up.stop())
+    const gw = await gateway(configFor(up.port))
+    const outcomes: [number, string, number][] = [
+      [4104, 'segredo interno do processo', 4104],
+      [4000, '', 4000],
+      [1011, 'stack trace', SOCKET_CLOSE_CODES.unavailable],
+      [4999, 'qualquer', SOCKET_CLOSE_CODES.unavailable],
+    ]
+    for (const [sent, reason, expected] of outcomes) {
+      const before = up.sockets.length
+      const { claims, value } = ticket()
+      const client = connect(gw.port, socketPath(claims, value))
+      expect(await client.opened).toBe(true)
+      await until(() => up.sockets.length === before + 1, 'socket no processo dono')
+      up.sockets.at(-1)?.close(sent, reason)
+      expect(await client.closed).toEqual({ code: expected, reason: '' })
+    }
+  })
+
+  test('cancelamento dos dois lados: o cliente sai e o processo dono fecha; o processo cai e o cliente fecha tipado', async () => {
+    const up = upstream()
+    cleanup.push(() => up.stop())
+    const gw = await gateway(configFor(up.port))
+    const leave = ticket()
+    const leaver = connect(gw.port, socketPath(leave.claims, leave.value))
+    expect(await leaver.opened).toBe(true)
+    await until(() => up.sockets.length === 1, 'socket no processo dono')
+    leaver.ws.close(4000)
+    await until(() => up.closes.length === 1, 'o processo dono fechou junto')
+    expect(up.closes[0]?.code).toBe(4000)
+    const drop = ticket()
+    const dropper = connect(gw.port, socketPath(drop.claims, drop.value))
+    expect(await dropper.opened).toBe(true)
+    await until(() => up.sockets.length === 2, 'segundo socket')
+    dropper.ws.close()
+    await until(() => up.closes.length === 2, 'o processo dono viu a queda')
+    expect(up.closes[1]?.code).toBe(1000)
+
+    const stay = ticket()
+    const stayer = connect(gw.port, socketPath(stay.claims, stay.value))
+    expect(await stayer.opened).toBe(true)
+    await until(() => up.sockets.length === 3, 'terceiro socket')
+    up.stop()
+    expect((await stayer.closed).code).toBe(SOCKET_CLOSE_CODES.unavailable)
+  })
+
+  test('processo dono fora do ar: o cliente fecha com SERVICE_UNAVAILABLE, sem tentar de novo por conta própria', async () => {
+    const port = await availablePort()
+    const gw = await gateway(configFor(port))
+    const { claims, value } = ticket()
+    const client = connect(gw.port, socketPath(claims, value))
+    expect((await client.closed).code).toBe(SOCKET_CLOSE_CODES.unavailable)
+  })
+
+  test('o desligamento da borda fecha os túneis abertos dos dois lados', async () => {
+    const up = upstream()
+    cleanup.push(() => up.stop())
+    const gw = await gateway(configFor(up.port))
+    const { claims, value } = ticket()
+    const client = connect(gw.port, socketPath(claims, value))
+    expect(await client.opened).toBe(true)
+    await until(() => up.sockets.length === 1, 'socket no processo dono')
+    await gw.app.stop()
+    expect((await client.closed).code).toBe(SOCKET_CLOSE_CODES.unavailable)
+    await until(() => up.closes.length === 1, 'o processo dono fechou junto')
+  })
+})
+
+describe('MP-20: configuração da borda do Multiplayer', () => {
+  const resilience = {
+    loadBalancer: 'round-robin' as const,
+    timeoutMs: 15_000,
+    circuitBreaker: { enabled: true, failureRate: 0.5, minThroughput: 20, cooldownMs: 10_000 },
+    retry: { maxRetries: 1, baseDelayMs: 50, maxDelayMs: 1_000 },
+  }
+  const env = {
+    MULTIPLAYER_URL: 'http://multiplayer.railway.internal:3019',
+    MULTIPLAYER_INTERNAL_TOKEN: TOKEN,
+    MULTIPLAYER_SOCKET_ORIGINS: `${ORIGIN}, https://admin.staging.sistemazero.test`,
+  }
+
+  test('fora da onda (sem MULTIPLAYER_URL), nada do Multiplayer existe na borda', () => {
+    const warnings: string[] = []
+    expect(multiplayerGatewayFromEnv({}, resilience, (m) => warnings.push(m))).toBeNull()
+    expect(warnings).toHaveLength(0)
+  })
+
+  test('token curto, origens ausentes ou com curinga desligam a borda inteira com aviso', () => {
+    for (const broken of [
+      { ...env, MULTIPLAYER_INTERNAL_TOKEN: 'curto' },
+      { ...env, MULTIPLAYER_SOCKET_ORIGINS: '' },
+      { ...env, MULTIPLAYER_SOCKET_ORIGINS: '*' },
+      { ...env, MULTIPLAYER_SOCKET_ORIGINS: 'http://evil.example' },
+      { ...env, MULTIPLAYER_SOCKET_ORIGINS: 'https://ok.example/caminho' },
+      { ...env, NODE_ENV: 'production', MULTIPLAYER_URL: 'http://localhost:3019' },
+    ]) {
+      const warnings: string[] = []
+      expect(multiplayerGatewayFromEnv(broken, resilience, (m) => warnings.push(m))).toBeNull()
+      expect(warnings.length).toBeGreaterThan(0)
+    }
+  })
+
+  test('rotas HTTP só da equipe (construção), com token interno, sem nova tentativa e com teto de corpo', () => {
+    const multiplayer = multiplayerGatewayFromEnv(env, resilience, () => {})
+    if (!multiplayer) throw new Error('borda do Multiplayer ausente')
+    expect(multiplayer.service.retry?.maxRetries).toBe(0)
+    expect(multiplayer.routes.map((route) => route.pathPattern).sort()).toEqual([
+      '/multiplayer/v1/rooms',
+      '/multiplayer/v1/rooms/:roomId/close',
+      '/multiplayer/v1/rooms/:roomId/connect',
+      '/multiplayer/v1/rooms/:roomId/seats',
+    ])
+    for (const route of multiplayer.routes) {
+      expect(route.methods).toEqual(['POST'])
+      expect(route.auth).toEqual({ required: true, mode: 'any', strategies: ['jwt'] })
+      expect(route.authorize).toEqual({
+        roles: ['superadmin', 'admin', 'staff'],
+        statuses: ['active'],
+      })
+      expect(route.retries).toBe(0)
+      expect(route.maxBodyBytes).toBe(4096)
+      expect(route.rateLimit?.by).toBe('principal')
+      expect(route.transforms).toContainEqual({
+        type: 'header-inject',
+        options: { headers: { 'x-internal-token': TOKEN } },
+      })
+    }
+    expect(multiplayer.socket.origins).toEqual([ORIGIN, 'https://admin.staging.sistemazero.test'])
+    expect(multiplayer.socket.pathPrefix).toBe(MULTIPLAYER_SOCKET_PATH_PREFIX)
+  })
+
+  test('o perfil infantil (aluno e crachá da escola) não alcança nenhuma rota do Multiplayer', () => {
+    const claims: KidsSessionClaim[] = [
+      { kind: 'student', sessionId: randomUUID(), deviceId: randomUUID(), grantId: randomUUID() },
+      {
+        kind: 'school',
+        sessionId: randomUUID(),
+        deviceId: randomUUID(),
+        institutionId: randomUUID(),
+        badgeId: randomUUID(),
+      },
+    ]
+    const room = randomUUID()
+    for (const claim of claims)
+      for (const path of [
+        '/multiplayer/v1/rooms',
+        `/multiplayer/v1/rooms/${room}/seats`,
+        `/multiplayer/v1/rooms/${room}/connect`,
+        `/multiplayer/v1/rooms/${room}/close`,
+        `${MULTIPLAYER_SOCKET_PATH_PREFIX}/${NODE}/${room}`,
+      ])
+        for (const method of ['GET', 'POST'])
+          expect({
+            kind: claim.kind,
+            path,
+            method,
+            ok: kidsMayAccess(claim, path, method, room),
+          }).toEqual({
+            kind: claim.kind,
+            path,
+            method,
+            ok: false,
+          })
+  })
+
+  test('socket com serviço inexistente ou origem curinga não sobe', async () => {
+    const port = await availablePort()
+    const env2 = loadEnv({ LOG_LEVEL: 'error', SHUTDOWN_DRAIN_MS: '0', PORT: String(port) })
+    await expect(
+      createApplication(env2, {
+        rawConfig: { ...configFor(port), sockets: [socketRoute({ service: 'fantasma' })] },
+      }),
+    ).rejects.toThrow()
+    await expect(
+      createApplication(env2, {
+        rawConfig: { ...configFor(port), sockets: [socketRoute({ origins: ['*'] })] },
+      }),
+    ).rejects.toThrow()
+    await expect(
+      createApplication(env2, {
+        rawConfig: { ...configFor(port), sockets: [socketRoute({ internalToken: 'curto' })] },
+      }),
+    ).rejects.toThrow()
+  })
+})
