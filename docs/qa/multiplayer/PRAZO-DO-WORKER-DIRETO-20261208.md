@@ -49,4 +49,7 @@ O que não mudou:
 ## Validação
 
 - Local, um arquivo por vez: `roomClient.test.ts` 19 pass, `localExecution.test.ts` 8 pass, `confirmationClient.test.ts` 7 pass.
-- CI: ver o run registrado no relatório da entrega.
+- CI completo, run `48133347384`, sobre `5c27553d2438afd7aa4fb9187e26c3386da4bc8d` (ref `qa/multiplayer-prazo-direto-20261208`):
+  - o job `ci-estudio` (`147718159897`) passou sem nenhum `(fail)`;
+  - o teste que caía passou ("carregar a janela…", 453 ms), assim como o novo teste do transporte lento (556 ms), os dois de injeção de falhas com a opção e o da regra padrão.
+- No mesmo run, o `studio-e2e-webkit` (macOS) foi cancelado no limite de 20 min do job, durante o passo "E2E da gravação de saída no WebKit". Os e2e abrem a sala supervisionada, sem `createWorker`, e não passam pelo caminho mudado.
