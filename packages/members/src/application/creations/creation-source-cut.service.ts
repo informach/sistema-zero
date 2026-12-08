@@ -2,6 +2,7 @@ import type {
   CreationCutSkips,
   CreationCutView,
   CreationSourceActivate,
+  CreationSourceDeactivate,
 } from '@sistemazero/core/creations/creation-source-cut'
 import {
   canonicalHistoryIdentityRecords,
@@ -62,6 +63,8 @@ export interface CreationPrecopyReport {
   alreadyPlanned: number
   measured: number
   blocked: Counts<CreationHistoryImportBlock>
+  /** Lote V7b-admin: o tempo da chamada acabou antes do fim; repetir a mesma rodada continua. */
+  partial?: number
 }
 export interface CreationCaptureReport {
   cut: CreationCutView
@@ -78,6 +81,8 @@ export interface CreationClassifyReport {
   reconciled: number
   /** Lote V7a: chaves mudadas depois de uma volta ao legado, decididas de novo (renovação). */
   renewed: number
+  /** Lote V7b-admin: o tempo da chamada acabou antes do fim; repetir a mesma rodada continua. */
+  partial?: number
   /** Só no arquivo: cada chave decidida (sujeito, motivo); nunca na tela. */
   decisions: { keyHash: string; userId: string; decision: string }[]
 }
@@ -112,6 +117,14 @@ export type CreationActivationExpected = Pick<
   | 'drainReceiptHash'
   | 'retirementRoot'
 >
+/**
+ * A ativação que a prévia da desativação mostrou (revisão de segurança, 08/12/2026): a aplicação
+ * desativa exatamente essa, ou recusa.
+ */
+export type CreationDeactivationExpected = Pick<
+  CreationSourceDeactivate,
+  'activationOperationId' | 'cutId' | 'expectedRevision' | 'expectedChainHash'
+>
 export interface CreationImportReport {
   items: number
   committed: number
@@ -122,6 +135,8 @@ export interface CreationImportReport {
   blocked: Counts<CreationHistoryImportBlock>
   /** Chaves que falharam e não pararam a rodada: unavailable, conflict, integrity, error. */
   failed: Counts<string>
+  /** Lote V7b-admin: o tempo da chamada acabou antes do fim; repetir a mesma rodada continua. */
+  partial?: number
   /** Só no arquivo: chave e motivo de cada uma que ficou de fora. */
   outcomes: { keyHash: string; userId: string; state: string; reason?: string }[]
 }
@@ -134,7 +149,7 @@ export interface CreationImportReport {
  * selo com os pulados, a ativação e a desativação.
  */
 export class CreationSourceCutService {
-  #cached: { ids: string; at: number; authority: CreationHistoryAuthorityInput } | null = null
+  #cached: { key: string; at: number; authority: CreationHistoryAuthorityInput } | null = null
   constructor(
     private readonly deps: {
       source: HistoryIdentitySource
@@ -147,21 +162,37 @@ export class CreationSourceCutService {
     },
   ) {}
 
-  /** Uma inspeção por janela; uma janela vencida no meio repete o passo uma vez, com outra. */
+  /**
+   * Lote V7b-admin: o prazo de uma aplicação longa chamada pela página da administração. Sem
+   * orçamento, nunca acaba (o CLI). Cada passo é idempotente pela rodada: o que ficou para depois
+   * continua na próxima chamada com a mesma rodada.
+   */
+  private budget(budgetMs: number | undefined) {
+    if (!budgetMs || budgetMs <= 0) return () => false
+    const until = this.deps.clock().getTime() + budgetMs
+    return () => this.deps.clock().getTime() >= until
+  }
+
+  /**
+   * Uma inspeção por janela; uma janela vencida no meio repete o passo uma vez, com outra. A
+   * inspeção reaproveitada é da MESMA pessoa e da MESMA sessão (revisão de segurança, 08/12/2026):
+   * a página da administração serve todas as administradoras com uma instância só, e a autoridade
+   * de uma nunca vale para a outra (o recibo gravaria o ator errado).
+   */
   private async withAuthority<T>(
     actor: CreationHistoryActor,
     ids: readonly string[],
     work: (authority: CreationHistoryAuthorityInput) => Promise<T>,
   ): Promise<T> {
-    const key = ids.join(',')
+    const key = JSON.stringify([actor.userId, actor.sessionId, ids])
     for (let attempt = 0; ; attempt++) {
       const now = this.deps.clock().getTime()
       const cached = this.#cached
       const authority =
-        cached && cached.ids === key && now - cached.at < AUTHORITY_REUSE_MS
+        cached && cached.key === key && now - cached.at < AUTHORITY_REUSE_MS
           ? cached.authority
           : (await inspectCreationHistoryAuthority(this.deps, actor, ids)).authority
-      this.#cached = { ids: key, at: authority.startedAt, authority }
+      this.#cached = { key, at: authority.startedAt, authority }
       try {
         return await work(authority)
       } catch (error) {
@@ -280,8 +311,9 @@ export class CreationSourceCutService {
    */
   async classify(
     actor: CreationHistoryActor,
-    input: { run: string; cutId: string; apply: boolean },
+    input: { run: string; cutId: string; apply: boolean; budgetMs?: number },
   ): Promise<CreationClassifyReport> {
+    const exhausted = this.budget(input.apply ? input.budgetMs : undefined)
     const { skip } = await this.skips()
     const report: CreationClassifyReport = {
       items: 0,
@@ -334,6 +366,12 @@ export class CreationSourceCutService {
             classification.reason === 'binding_unproven')
         if (classification.reason !== 'unclassified' && !renewal) {
           bump(report.pending, classification.reason)
+          continue
+        }
+        // Acabou o prazo: as decisões que faltam ficam para a próxima chamada da mesma rodada (o
+        // retrato muda só com a decisão gravada, então nada se perde nem se repete à toa).
+        if (input.apply && exhausted()) {
+          report.partial = 1
           continue
         }
         if (renewal) report.renewed++
@@ -437,8 +475,9 @@ export class CreationSourceCutService {
   /** Com o legado vivo ou na pausa: planeja a pré-cópia dos sujeitos importáveis. */
   async precopy(
     actor: CreationHistoryActor,
-    input: { run: string; apply: boolean },
+    input: { run: string; apply: boolean; budgetMs?: number },
   ): Promise<CreationPrecopyReport> {
+    const exhausted = this.budget(input.apply ? input.budgetMs : undefined)
     const { selection } = await this.skips()
     const report: CreationPrecopyReport = {
       subjects: 0,
@@ -455,6 +494,10 @@ export class CreationSourceCutService {
       if (entry.skip) {
         bump(report.skipped, entry.skip)
         continue
+      }
+      if (exhausted()) {
+        report.partial = 1
+        break
       }
       report.subjects++
       const result = await this.withAuthority(actor, [actor.userId], (authority) =>
@@ -480,8 +523,9 @@ export class CreationSourceCutService {
    */
   async import(
     actor: CreationHistoryActor,
-    input: { run: string; cutId: string; apply: boolean },
+    input: { run: string; cutId: string; apply: boolean; budgetMs?: number },
   ): Promise<CreationImportReport> {
+    const exhausted = this.budget(input.apply ? input.budgetMs : undefined)
     const report: CreationImportReport = {
       items: 0,
       committed: 0,
@@ -494,6 +538,10 @@ export class CreationSourceCutService {
       outcomes: [],
     }
     for await (const item of this.items(actor, input.cutId)) {
+      if (exhausted()) {
+        report.partial = 1
+        break
+      }
       report.items++
       const classification = item.snapshot.classification
       const subjectId =
@@ -665,12 +713,21 @@ export class CreationSourceCutService {
   /**
    * Antes da ativação: volta ao legado com todo corte do freeze abortado. `force` (o hash das
    * linhas mudadas da prévia, confirmado pelo operador) apaga também a cópia que mudou.
+   * `expectedFreezeOperationId` (o freeze que a prévia mostrou) recusa outro freeze; o comando
+   * leva esse freeze, e o repositório confere de novo sob a trava exclusiva da fonte.
    */
   async unfreeze(
     actor: CreationHistoryActor,
-    input: { run: string; force?: { changedHash: string } },
+    input: { run: string; force?: { changedHash: string }; expectedFreezeOperationId?: string },
   ) {
     const freezeOperationId = await this.currentFreeze()
+    if (
+      input.expectedFreezeOperationId !== undefined &&
+      input.expectedFreezeOperationId !== freezeOperationId
+    )
+      throw new CreationSourceUnfreezeRefusedError(
+        'A fonte foi pausada de novo desde a prévia (outro freeze). Faça a prévia de novo. Nada foi feito.',
+      )
     return this.withAuthority(actor, [actor.userId], (authority) =>
       this.deps.imports.unfreeze(authority, {
         id: creationHistoryImportNonce(input.run, 'unfreeze', freezeOperationId),
@@ -799,12 +856,32 @@ export class CreationSourceCutService {
   /**
    * Virada, lote V7a: a desativação (canonical de volta à pausa), só com a prova SQL de nenhuma
    * escrita nativa desde a ativação. Depois de escrita nativa, só para frente: recusa.
+   * `expected` (a ativação que a prévia mostrou) recusa outra ativação ou outro estado do corte; o
+   * comando leva exatamente esses valores, que o repositório confere sob a trava exclusiva.
    */
-  async deactivate(actor: CreationHistoryActor, input: { run: string; apply: boolean }) {
+  async deactivate(
+    actor: CreationHistoryActor,
+    input: { run: string; apply: boolean; expected?: CreationDeactivationExpected },
+  ) {
     const preview = await this.withAuthority(actor, [actor.userId], (authority) =>
       this.deps.activation.deactivationPreview(authority),
     )
     if (!input.apply) return { preview, state: null }
+    const target: CreationDeactivationExpected = input.expected ?? {
+      activationOperationId: preview.activation.command.id,
+      cutId: preview.cut.id,
+      expectedRevision: preview.cut.revision,
+      expectedChainHash: preview.cut.chainHash,
+    }
+    if (
+      target.activationOperationId !== preview.activation.command.id ||
+      target.cutId !== preview.cut.id ||
+      target.expectedRevision !== preview.cut.revision ||
+      target.expectedChainHash !== preview.cut.chainHash
+    )
+      throw new CreationSourceDeactivationRefusedError(
+        'A ativação que a prévia mostrou não é mais a de agora (a fonte foi desativada, ou desativada e ativada de novo). Faça a prévia de novo. Nada foi feito.',
+      )
     if (!preview.proof.zeroNativeWrites)
       throw new CreationSourceDeactivationRefusedError(
         'Houve escrita nativa depois da virada: depois de escrita nativa, só para frente. Nada foi feito.',
@@ -813,11 +890,11 @@ export class CreationSourceCutService {
       this.deps.activation.deactivate(authority, {
         purpose: 'creation_source_cut_v1',
         action: 'deactivate',
-        id: creationHistoryImportNonce(input.run, 'deactivate', preview.activation.command.id),
-        cutId: preview.cut.id,
-        expectedRevision: preview.cut.revision,
-        activationOperationId: preview.activation.command.id,
-        expectedChainHash: preview.cut.chainHash,
+        id: creationHistoryImportNonce(input.run, 'deactivate', target.activationOperationId),
+        cutId: target.cutId,
+        expectedRevision: target.expectedRevision,
+        activationOperationId: target.activationOperationId,
+        expectedChainHash: target.expectedChainHash,
       }),
     )
     return { preview, state: result.state }

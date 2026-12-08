@@ -14,6 +14,14 @@ espera a prévia dos três pares por até 8 s antes de responder com `previewing
 no padrão de 15 s.
 Prova: `tests/unit/profile-merge-config.test.ts` e a lista do consumidor em `institutions-config`.
 
+## A virada das criações pela administração (08/12/2026, lote V7b-admin)
+
+- `src/infrastructure/config/creation-source-cut-admin-routes.ts` (importado no `gateway.config.ts`):
+  `/members/admin/creation-source-cut/{inventory,status,steps/:step/preview,steps/:step/apply}`, só
+  `TEAM_ADMIN_ROLES`, auditoria nas escritas, 120 s e 4 MiB na aplicação. ⚠️ A rota privada dos bytes
+  (`/members/internal/creation-source-cut/objects`) nunca entra na borda. Testes:
+  `creation-source-cut-admin-routes-config.test.ts` e `creation-source-cut-objects-config.test.ts`.
+
 ## Borda WSS do Multiplayer (lote 6.3, MP-20, 08/12/2026)
 
 `src/infrastructure/config/multiplayer-routes.ts` (`multiplayerGatewayFromEnv`, no `gateway.config.ts`):

@@ -235,6 +235,8 @@ import { ArquipelagoCoinsRepository } from './infrastructure/persistence/drizzle
 import { ArquipelagoCourseActivityRepository } from './infrastructure/persistence/drizzle/arquipelago-course-activity.repository'
 import { ArquipelagoInventoryRepository } from './infrastructure/persistence/drizzle/arquipelago-inventory.repository'
 import { DrizzleAvatarRepository } from './infrastructure/persistence/drizzle/avatar.repository'
+import { DrizzleCanonicalCreationTombstonesRepository } from './infrastructure/persistence/drizzle/canonical-creation-tombstones.repository'
+import { DrizzleCanonicalPrecopyOrphansRepository } from './infrastructure/persistence/drizzle/canonical-precopy-orphans.repository'
 import { DrizzleCenariosRepository } from './infrastructure/persistence/drizzle/cenarios.repository'
 import { DrizzlePublicacoesDeCenariosRepository } from './infrastructure/persistence/drizzle/cenarios-publicacoes.repository'
 import { DrizzleCertificateRepository } from './infrastructure/persistence/drizzle/certificate.repository'
@@ -1476,7 +1478,14 @@ export async function createApplication(env: Env): Promise<Application> {
       adultCreationDownload: new GetCreationDownloadService(adultCreationsRepo),
     }),
   )
-  const compactCreationTombstones = new CompactCreationTombstonesService(creationsRepo, clock)
+  // Virada, lote V8: em `canonical`, a compactação das lápides canônicas roda no lugar da V1.
+  const compactCreationTombstones = new CompactCreationTombstonesService(
+    creationsRepo,
+    clock,
+    new DrizzleCanonicalCreationTombstonesRepository(db),
+    // Virada, lote V8: no mesmo cron, os órfãos da pré-cópia vão para a fila de retirada canônica.
+    new DrizzleCanonicalPrecopyOrphansRepository(db),
+  )
 
   // Motor de acesso (webhooks)
   const grant = new GrantEntitlementService({
@@ -1790,6 +1799,13 @@ export async function createApplication(env: Env): Promise<Application> {
   })
   // P1-02 (A1+A2 etapa 1): classificação dos fatos de aula antigos, só administração.
   const learningHistory = createLearningHistory({ db, env, clock, logger })
+  // Virada das criações, lote V7b-admin: a página do Admin (só staging e banco local).
+  const creationCutAdmin = createCreationCutAdmin({
+    db,
+    env,
+    clock,
+    railwayEnvironment: process.env.RAILWAY_ENVIRONMENT_NAME,
+  })
   const adminLearningHistory = createAdminLearningHistory({ db, env, clock })
   const hubAccessCheck = createHubAccessCheck({ env, clock, db })
   const canonicalCreationRetirement = createCanonicalCreationRetirement({ env, clock, db })
@@ -2015,6 +2031,7 @@ export async function createApplication(env: Env): Promise<Application> {
       requireAdminEnabled: env.REQUIRE_ADMIN,
     },
     ...learningHistory.httpDeps,
+    ...creationCutAdmin.httpDeps,
     ...adminLearningHistory.httpDeps,
     ...hubAccessCheck.httpDeps,
     ...canonicalCreationRetirement.httpDeps,
@@ -2776,6 +2793,7 @@ import { createCanonicalCreationRetirement } from './canonical-creation-retireme
 import { commerceFulfillmentHttpDeps } from './commerce.composition'
 import { createConversationHistory } from './conversation-history.composition'
 import { createConversations } from './conversations.composition'
+import { createCreationCutAdmin } from './creation-cut-admin.composition'
 import { createCurrentOwnedLesson } from './current-owned-lesson.composition'
 import { createHubAccessCheck } from './hub-access-check.composition'
 import { createHubModerationDeliveryService } from './hub-moderation-delivery.composition'

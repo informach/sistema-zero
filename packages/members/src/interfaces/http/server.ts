@@ -81,6 +81,7 @@ import {
   coursePublicationRoutes,
 } from './routes/course-publication.routes'
 import { creationCleanupRoutes } from './routes/creation-cleanup.routes'
+import { creationSourceCutAdminRoutes } from './routes/creation-source-cut-admin.routes'
 import {
   type CreationSourceCutObjectsRoutesDeps,
   creationSourceCutObjectsRoutes,
@@ -287,6 +288,11 @@ export interface HttpDeps {
    * interno e o member-shell. Fora do gateway público. Sem ela, a rota não existe.
    */
   creationSourceCutObjects?: CreationSourceCutObjectsRoutesDeps
+  /**
+   * Virada das criações, lote V7b-admin: a página "Virada das criações" do Admin (inventário,
+   * estado e os passos do corte com prévia e aplicação). Sem o Auth, a rota não existe.
+   */
+  creationCutAdmin?: Parameters<typeof creationSourceCutAdminRoutes>[0]
   /** Revisão do C3b: a entrega do desenho do Pinta em casa desse perfil (transporte privado). */
   schoolOriginLessonDeliveries?: SchoolOriginLessonDeliveriesRoutesDeps
   /** C4: a fonte do jogo do mural da escola (só o serviço das escolas). */
@@ -642,6 +648,9 @@ export function createServer(deps: HttpDeps) {
     deps.creationSourceCutObjects
       ? creationSourceCutObjectsRoutes(deps.creationSourceCutObjects)
       : new Elysia(),
+  )
+  app.use(
+    deps.creationCutAdmin ? creationSourceCutAdminRoutes(deps.creationCutAdmin) : new Elysia(),
   )
   app.use(
     schoolOriginLessonDeliveriesRoutes(

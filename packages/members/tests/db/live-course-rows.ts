@@ -76,7 +76,10 @@ export async function persistLiveCourse(
     values
       (${course.id}, 0, ${course.slug}, ${course.title}, ${course.status}, ${course.audience},
        'iniciante', '2d', 'reward', false, false,
-       ${JSON.stringify({ modality: course.modality })}::jsonb, now(), now())
+       ${JSON.stringify({
+         modality: course.modality,
+         ...(course.cohortSource === 'recorded' ? { liveCohortEligible: true } : {}),
+       })}::jsonb, now(), now())
     on conflict (id) do nothing`
   // When the `modality` column exists (course side, migration 0113) it is the authority.
   const [column] = await connection.sql`

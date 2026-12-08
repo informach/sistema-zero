@@ -1,5 +1,18 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Virada, lote V8: o V1 selado em `canonical` (08/12/2026, nada mudou aqui)
+
+- Com a fonte em `canonical`, toda escrita V1 do Members recusa com 409 `CREATION_REOPEN_REQUIRED` e
+  `details.creationSource: 'canonical_subject'` antes de qualquer outra resposta (base vencida, cota,
+  partes, a recusa do perfil de origem da escola). O BFF V1 (`routes/creations.ts`,
+  `studio-sealed-writes.ts`, `pinta-palette-writes.ts`, `pinta-causal.ts` com `source-canonical`,
+  `pinta-lesson-draft.ts` e a fachada do adulto) repassa a indicação, e a porta da V6
+  (`creationsCloudFor`, a fila causal, o Estúdio selado) passa ao transporte canônico. ⚠️ Rota V1
+  nova no BFF repassa o corpo da recusa (`details`) sem trocar o código.
+- O recado `CREATION_PROFILE_SCHOOL_ORIGIN` só aparece fora de `canonical`. A galeria de sempre do
+  perfil de origem da escola abre no Members em `canonical`, mas o player do Kids segue com a
+  galeria da aula (D3) para ele. Detalhes: `docs/implantacao/escola/README.md`, "Virada, lote V8".
+
 ## Virada, lote V6: a porta dos clientes (07/12/2026)
 
 - `lib/canonical-creations-cloud.ts`: o fio canônico de `createCreationsCloud` (`CreationsWire`), a
@@ -720,7 +733,10 @@ A área dos pais mudou para o Família (CLAUDE.md de lá); o que os DOIS apps us
   (`AuthSessionAccessToken`, sem `refreshToken`) e a rota regrava só ele (`setAccessCookie`).
   ⚠️ Até 08/12/2026 ela exigia `refreshToken` e toda confirmação certa virava 503: nenhuma ação
   com login recente funcionava no Família (excluir criança, código de aparelho...). Teste
-  `tests/session-step-up-routes.test.ts`. Recusa suporte, perfil, Kids e sessão sem `regularSessionId`.
+  `tests/session-step-up-routes.test.ts`. A prova vai por `gatewayFetchOnce` (uma vez, sem
+  refresh-on-401: com o `gatewayFetch` cada senha/código errado contava duas vezes e um refresh
+  recusado deslogava; o access perto de vencer é renovado antes, sem a prova; teste em
+  `tests/gateway-hmac.test.ts`). Recusa suporte, perfil, Kids e sessão sem `regularSessionId`.
 - `lib/study-request.ts` (cliente de `/api/study/*`, `/api/familia/*` e `/api/parents/*` com
   `sessionFetch` e frase própria por código; `CONNECTION_MESSAGE`), `lib/study-access.ts`
   (`requestedStudyDestination`, o `?aluno=` das duas áreas), `lib/profile-allowance.ts`

@@ -488,6 +488,10 @@ export async function servePythonPreview(
       'Access-Control-Allow-Origin': manifest.parentOrigin,
       Vary: 'Origin',
       'Cross-Origin-Resource-Policy': 'cross-origin',
+      // Firefox has no `credentialless` iframe: under the COEP of /estudio/pro it embeds this
+      // cross-origin launcher only when the document declares COEP itself. The launcher loads its
+      // own origin and the runtime route (CORS/CORP), and the frame it opens declares COEP too.
+      ...(executable ? { 'Cross-Origin-Embedder-Policy': 'require-corp' } : {}),
       'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
       ...(file.role === 'project' ? { 'Content-Disposition': 'attachment' } : {}),
     })

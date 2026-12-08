@@ -79,6 +79,72 @@ O motor da junção (o molde da J5). Desenho e limites: `docs/implantacao/escola
   (`ACCESS_RIGHTS_TEST_DATABASE_URL`: a troca "Escola" e a volta, o rascunho "Escola" e a cópia, as
   moedas, a repetição concorrente).
 
+## Virada, lote V7b-admin: a página "Virada das criações" (08/12/2026, sem migration)
+
+- **Rotas** `/members/admin/creation-source-cut` (`creation-source-cut-admin.routes.ts`,
+  `CreationCutAdminService`, `creation-cut-admin.composition.ts`): inventário, estado e prévia e
+  aplicação de cada passo. O executor dos passos é `application/creations/creation-cut-steps.ts`
+  (o CLI re-exporta). ⚠️ Passo novo do corte: no executor, para valer no CLI e na página.
+- ⚠️ O ator sai só dos cabeçalhos do Gateway (`creationCutAdminActor`); a prévia é um selo cifrado
+  com o token interno (nunca confiar numa prévia montada pelo navegador); pausar, ativar, desativar,
+  abortar e voltar pedem login recente (15 min). Só staging e local.
+- ⚠️ **Revisão de segurança (08/12/2026):**
+  - o ambiente sai só de `resolveCreationCutEnvironment` (`creation-cut-environment.ts`), a régua
+    da página e do CLI, que falha fechada: `staging` só com `RAILWAY_ENVIRONMENT_NAME` exatamente
+    `staging`; `local` só sem Railway, com o banco e o Auth em loopback e fora de produção;
+  - a autoridade reaproveitada do serviço do corte é da mesma pessoa e da mesma sessão;
+  - o arquivo do passo é `criacoes-corte-passo-v2`, com o `binding` (o freeze, o corte aberto e, na
+    desativação, a ativação que a prévia viu). A aplicação recusa quando ele não é o de agora, e a
+    prévia v1 pede uma nova. Passo novo grava e confere o vínculo no executor.
+- Os passos longos aceitam `budgetMs` (o serviço do corte e a ancoragem): `partial` e repetir.
+- ⚠️ As falhas trocadas por "indisponível" (`LearningStorageUnavailableError`,
+  `CreationHistoryUnavailableError`) NÃO levam a original em `cause`, nem texto, SQL ou parâmetros.
+  O commit e65f80bded desfez de propósito a tentativa de guardar a `cause`, e
+  `tests/unit/private-learning-storage.test.ts` exige isso. Não reintroduzir.
+- Detalhes: `docs/implantacao/escola/README.md`, "Virada, lote V7b-admin".
+
+## Virada, lote V7a2: portões da V7b (08/12/2026, sem migration)
+
+- **Jogo do Pensa do adulto fora do lugar** (`creations/<conta>/studio/pensa-<projeto>/`, da restauração
+  antiga): `misplacedPensaAdultGame` (`creation-history-import-conversion.ts`) mapeia só a forma
+  exata para a chave canônica do adulto (o resto segue `key_unmappable`); o apagamento do adulto
+  agenda a pasta exata na limpeza do Pensa (`pensa_deletion_jobs`). ⚠️ Mapeamento novo de chave na
+  importação: estreito, determinístico e no fecho do plano, sem mudar os fechos das outras formas.
+- **`transientSqlFailure`** inclui o 40P01 (impasse): o Postgres desfaz a transação inteira e quem
+  chama converte depois dela. ⚠️ Não use para continuar uma transação nem repetir no lugar.
+- Detalhes: `docs/implantacao/escola/README.md`, "Virada, lote V7a2".
+
+## Virada, lote V8: o V1 selado e as travas da transição fora (08/12/2026, sem migration)
+
+- **Só em `canonical`.** A produção fica em `legacy` por semanas: em `legacy` e `frozen` as respostas
+  são as de antes. Detalhes, a tabela por modo e o que a produção precisa:
+  `docs/implantacao/escola/README.md`, "Virada, lote V8".
+- **V1 selado:** `refuseLegacyCreationWriteWhenCanonical` (`creation-source-control.ts`) no começo
+  de `CreationSqlStore.write` com o store antigo (escopo legado e de sujeito) e da escrita do ramo
+  legado de `withPintaSqlStore`: em `canonical`, 409 `CREATION_REOPEN_REQUIRED` com
+  `canonical_subject` antes de qualquer resposta antecipada (base vencida, cota, partes). ⚠️
+  Gravador V1 novo passa por um desses dois pontos. A leitura V1 segue (só leitura).
+- **Perfil de origem da escola:** `assertLegacyCreationProfileOrigin` não recusa em `canonical`; as
+  ferramentas livres dele no canônico usam `nativeFreeToolCreationContext` (nunca admite).
+- **Galeria de sempre em casa desse perfil:** abre em `canonical` (`LearnerGalleryDeliveryService`
+  com `creationSource`); `subjectCreationReadSelection` sem a opção trata o perfil da escola como
+  todo perfil; `assertLearningSubmissionSource` manda a galeria sem a impressão (a de sempre) à
+  conferência de todo perfil. A galeria do D3 leva sempre a impressão.
+- **Perfil da família no tablet:** já abria em `canonical` desde a revisão do C3 (prova nova).
+- **Compactação canônica:** `DrizzleCanonicalCreationTombstonesRepository`, chamada por
+  `CompactCreationTombstonesService` quando o V1 recusa com o 409 (só em `canonical`); a mesma
+  retenção e o mesmo lote, 24 h de folga depois da ativação
+  (`CANONICAL_TOMBSTONE_ACTIVATION_GRACE_MS`), nenhum objeto apagado (a fila de retirada canônica
+  confere as referências).
+- **Órfãos da pré-cópia (o que a V4 deixou):** `DrizzleCanonicalPrecopyOrphansRepository`, no mesmo
+  cron, depois da compactação canônica e da mesma folga: os destinos das ferramentas livres fora do
+  corte ativado e sem referência vão para a fila de retirada canônica (recibos da fila). Um sujeito
+  por transação (`lockCanonicalSubject`), nunca com corte capaz de admitir. `claimPrecopies` não
+  devolve nada em `canonical`. ⚠️ Não limpar no `abort` nem no selo: o recibo da pré-cópia é
+  imutável e um corte futuro o reaproveita. O rascunho da aula fica (a fila da aula sem trabalhador).
+- **Testes:** `tests/unit/virada-v8.test.ts`, `tests/unit/precopy-orphans.test.ts` e, no banco real,
+  `tests/db/virada-v8.test.ts` e `tests/db/precopy-orphans.test.ts`.
+
 ## Virada, lote V7a: ativação da fonte canônica (código) (08/12/2026, migrations 0307 e 0308)
 
 - **O que é.** O código da ativação (V7b é a operação, depois). Nada ativa em ambiente real.
@@ -1843,9 +1909,47 @@ Decisão preservada 4.
   - `calculateSectionProgress` passa `mediatedBlockIds` por parte;
   - `learningLessonRequirements` faz o mesmo no formato antigo;
   - o Core (`lessonCompletionRequirements`) só troca a trava de vídeo.
-- ⚠️ **Ainda não:** curso GRAVADO como fonte de turma. Precisa de uma marcação editorial "adequada
-  para oficina" (a proposta diz que o Sistema Zero declara a adequação), que não existe; hoje a turma
-  é só de curso ao vivo.
+- **Curso GRAVADO como fonte de turma (em andamento, 08/12/2026):** decisões dela (07/12): a equipe
+  marca no Admin; a família ganha só as aulas dos encontros, nunca o curso inteiro; a parte aberta
+  pelo educador conta como vista (quiz e construção seguem exigidos).
+  - Parte 1 (feita): marcação `metadata.liveCohortEligible` (Core `recordedCourseLiveCohortEligible`
+    e `cohortCourseSource` em `core/course/modality`), sem migration. Só no gravado: ausente preserva,
+    virar ao vivo apaga, e desmarcar com turma do curso dá 409 `COURSE_COHORT_SOURCE_LOCKED` sob a
+    mesma trava da troca de modalidade (`updateCourse`). `CourseView.liveCohortEligible`; caixa
+    "Pode ser usado em turma ao vivo" no formulário do curso do Admin.
+  - Parte 2 (feita): `createCohort` aceita o gravado marcado (`LiveCourseRecord.cohortSource`).
+    Cada intervalo do `schedule` diz a aula (`lessonId`): subconjunto das publicadas, em ordem
+    crescente do curso, sem repetir, até 24 (`cohortEncounterLessons`). No ao vivo segue uma data por
+    aula publicada (`lessonId` ausente ou igual à da posição). A turma guarda `courseSource:
+    'recorded'` (ausente = ao vivo) e o repositório confere a origem de novo sob a trava do curso
+    (`createCohort` em `live.repository.ts`; recados "não é mais ao vivo" / "não pode mais ter
+    turma"). ⚠️ Bun: `expect(promessa).rejects` com esse `LiveConflictError` travou o teste de banco;
+    use `.catch((e) => e)`.
+  - Parte 3 (feita): acesso. Sem matrícula, o gravado marcado abre pela vaga com a régua do ao
+    vivo: no caminho antigo (`CheckAccessService.requireRecordedCohortSeat`) a vaga basta, como no
+    `assertLive`; no nativo (`LearningCourseAuthorization`/`LearningLessonAuthorization`) o
+    `recorded.read` recusado cai na licença positiva E na vaga. Só as aulas dos encontros
+    (`liveLessonIds`, `LIVE_LESSON_CLOSED` nas outras), entitlement virtual `virtualLiveSeat`, nada
+    gravado. As aulas abrem pela data do encontro: o curso devolvido pela vaga vem com
+    `sequentialLock: false`, e a tela da aula respeita (`sequenceSettled` em
+    `LearnerLessonViewService.read`, que substituiu o `sequenceByAssignment` da escola).
+  - Parte 4 (feita): instrução mediada. `learning-section-facts.reader.ts` lê as partes abertas
+    pela professora em todo curso de turma (`cohortCourseSource` ≠ `null`, ainda não concluído); a
+    ordem das partes cai no gravado marcado só quando a aula foi dada num encontro
+    (`cohortSectionsFreeOrder`). A sala (start, admit, open-section) roda igual com a turma do
+    gravado (`tests/db/live-mediation.test.ts`).
+  - Parte 5 (feita): `listLiveCourses` passou a devolver os cursos DE TURMA (ao vivo e gravados
+    marcados; a oficina da escola segue filtrando `modality === 'live'`). O resumo
+    `LiveCourseSummary.cohortSource: 'recorded'` leva a origem ao Admin, que mostra "Curso gravado"
+    e, no diálogo da turma, a lista "Aulas dos encontros" (os encontros saem na ordem do curso,
+    cada um com o `lessonId`). O catálogo das famílias mostra a turma aberta dele como as outras.
+  - Parte 6: a sala do Família/Kids não confere modalidade (a aula vem pela rota de sempre e a
+    vaga decide). O projeto da sala (`learning-live-project.reader.ts`) passou a aceitar o curso de
+    turma (`cohortCourseSource`), não só o ao vivo. ⚠️ A aula de curso gravado pode ter Estúdio com
+    entrega (a régua `liveLessonCompletionIssues` só vale na publicação do ao vivo): na sala o projeto
+    fica salvo sem entrega, e a parte com "envio em dia" se completa em casa, pela própria aula, que
+    a vaga abre. ⚠️ No caminho nativo vale a régua do ao vivo: a vaga sozinha não abre sem licença
+    positiva do curso. Falta conferir na staging com uma turma de verdade.
 - **Testes:**
   - Core `lesson-requirements.test.ts`;
   - `tests/db/live-mediation.test.ts` (Postgres real, encontro de verdade).

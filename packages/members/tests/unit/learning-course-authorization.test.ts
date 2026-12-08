@@ -465,3 +465,31 @@ test('Jornada não cria autorização por conta histórica, prévia ou suporte',
     LearningIdentityUnavailableError,
   )
 })
+
+test('curso gravado marcado: sem matrícula, licença e vaga abrem só as aulas dos encontros', async () => {
+  const h = setup()
+  const seatLesson = randomUUID()
+  h.deps.live.open = async () => [{ lessonId: seatLesson, endsAt: new Date(h.base + 1000) }]
+  h.license()
+  // Sem a marcação, a vaga não abre o curso gravado.
+  await expect(
+    h.service().course(h.request, { kind: 'slug', slug: 'curso' }),
+  ).rejects.toBeInstanceOf(AccessDeniedError)
+  h.course.metadata = { liveCohortEligible: true }
+  const opened = await h.service().course(h.request, { kind: 'slug', slug: 'curso' })
+  expect([...(opened.liveLessonIds ?? [])]).toEqual([seatLesson])
+  // As aulas da turma abrem pela data do encontro, não pela ordem do curso.
+  expect(opened.course.sequentialLock).toBe(false)
+  expect(opened.course.version).toBe(h.course.version)
+  // A vaga sozinha não substitui a licença positiva (régua do ao vivo).
+  h.license('journey')
+  await expect(
+    h.service().course(h.request, { kind: 'slug', slug: 'curso' }),
+  ).rejects.toBeInstanceOf(AccessDeniedError)
+  // Sem vaga, recusado.
+  h.license()
+  h.deps.live.open = async () => []
+  await expect(
+    h.service().course(h.request, { kind: 'slug', slug: 'curso' }),
+  ).rejects.toBeInstanceOf(AccessDeniedError)
+})

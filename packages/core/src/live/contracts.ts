@@ -106,6 +106,11 @@ export interface LiveCourseRef {
 export interface LiveCourseSummary extends LiveCourseRef {
   description: string
   coverImageUrl: string | null
+  /**
+   * `recorded`: curso gravado marcado "pode ser usado em turma ao vivo" (a turma escolhe as aulas
+   * dos encontros). Ausente = curso ao vivo (uma data por aula publicada).
+   */
+  cohortSource?: 'recorded'
   /** Aulas publicadas, na ordem do curso: uma por encontro. */
   lessons: { id: string; title: string }[]
 }
@@ -141,8 +146,17 @@ export interface LiveCohort {
   owner?: LiveCohortOwner | null
   status: 'draft' | 'open' | 'closed' | 'archived'
   createdAt: string
-  /** O curso ao vivo da turma. Ausente só em turma antiga do roteiro (`programId`). */
+  /**
+   * O curso da turma: ao vivo, ou gravado marcado "pode ser usado em turma ao vivo"
+   * (`courseSource`). Ausente só em turma antiga do roteiro (`programId`).
+   */
   courseId?: string | null
+  /**
+   * De onde a turma saiu (`core/course/modality` `cohortCourseSource`). Ausente = curso ao vivo
+   * (toda turma de antes de 08/12/2026). `recorded`: os encontros usam um subconjunto das aulas de
+   * um curso gravado, e a vaga abre só essas aulas, nunca o curso inteiro.
+   */
+  courseSource?: 'live' | 'recorded'
   /** Resumo do curso para listas e filtros (a plataforma vem do curso). */
   course?: LiveCourseRef | null
   /**
@@ -468,10 +482,17 @@ export interface LiveCreateCohort {
   /** Ausente ou `null` = a turma não é vendida às famílias (só a equipe inscreve). */
   sale?: LiveCohortSale | null
   /**
-   * Um intervalo por AULA PUBLICADA do curso, na ordem do curso. `parts` = o recorte do encontro
+   * Curso ao vivo: um intervalo por AULA PUBLICADA, na ordem do curso (`lessonId` ausente ou
+   * igual à aula daquela posição). Curso gravado marcado: cada intervalo diz a aula (`lessonId`),
+   * um subconjunto das publicadas em ordem crescente do curso. `parts` = o recorte do encontro
    * (ausente = todas as partes, obrigatórias).
    */
-  schedule: { startsAt: string; endsAt: string; parts?: LiveContentPlanChoice[] | null }[]
+  schedule: {
+    startsAt: string
+    endsAt: string
+    lessonId?: string
+    parts?: LiveContentPlanChoice[] | null
+  }[]
 }
 /** Room control request. `expectedVersion` matters only for state transitions. */
 export interface LiveControlRequest {

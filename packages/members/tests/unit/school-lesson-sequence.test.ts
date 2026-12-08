@@ -140,7 +140,7 @@ describe('revisão do C2: a atividade da professora decide a sequência no table
     const view = await service.open(school as never, course.slug, later)
     expect(view.id).toBe(later)
     // A vista não repete a trava: a atividade já decidiu.
-    expect(viewed).toEqual([{ sequenceByAssignment: true }])
+    expect(viewed).toEqual([{ sequenceSettled: true }])
   })
 
   test('sem a atividade, com erro na leitura ou sem a leitura composta, a trava continua (423)', async () => {
@@ -166,7 +166,7 @@ describe('revisão do C2: a atividade da professora decide a sequência no table
     const second = compose({ assigned: true, completed: [ordered[0]] })
     await second.service.open(school as never, course.slug, ordered[1])
     expect([first.asked, second.asked]).toEqual([[], []])
-    expect(second.viewed).toEqual([{ sequenceByAssignment: false }])
+    expect(second.viewed).toEqual([{ sequenceSettled: false }])
     const own = compose({ assigned: true })
     expect(
       await rejection(own.service.authorizeLesson(account as never, ordered[2])),

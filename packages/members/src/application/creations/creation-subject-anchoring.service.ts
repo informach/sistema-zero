@@ -286,6 +286,12 @@ export class CreationSubjectAnchoringService {
       environment: 'staging' | 'local'
       pauseMs: number
       lockTimeoutMs: number
+      /**
+       * Lote V7b-admin: o tempo desta chamada (a página da administração). Acabou entre dois
+       * lotes: volta sem `finishedAt`, e repetir a mesma prévia com a mesma operação devolve os
+       * aplicados como repetidos e continua o resto.
+       */
+      budgetMs?: number
     },
     result: CreationAnchoringResult,
   ): Promise<CreationAnchoringResult> {
@@ -306,7 +312,12 @@ export class CreationSubjectAnchoringService {
         throw new CreationAnchoringSettingsError(
           `A espera por trava precisa ficar abaixo de ${state.deadlockTimeoutMs - DEADLOCK_MARGIN_MS} ms (o deadlock_timeout do banco menos a folga). Nada foi feito.`,
         )
+      let stopped = false
       for (const batch of preview.batches) {
+        if (input.budgetMs && this.timer() - started >= input.budgetMs) {
+          stopped = true
+          break
+        }
         subjects += batch.length
         await this.eachInWindow(
           actor,
@@ -329,7 +340,7 @@ export class CreationSubjectAnchoringService {
             result.outcomes.push(this.outcome(item, 'needs_review', 'auth_inspection_failed')),
         )
       }
-      result.finishedAt = this.deps.clock().toISOString()
+      if (!stopped) result.finishedAt = this.deps.clock().toISOString()
     } catch (error) {
       result.stoppedBy =
         error instanceof CreationAnchoringSourceClosedError ||

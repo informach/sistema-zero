@@ -119,6 +119,14 @@ export async function assertLearningSubmissionSource(
     owner = learningSubjectCoordinates(identity),
     audience = learningAudience(identity.kind)
   if (!isGallerySubmission(project) && !isPintaLessonDelivery(project)) return
+  // Virada, lote V8: em casa, com a fonte em `canonical`, o perfil de origem da escola também
+  // entrega pela galeria de sempre (as criações livres dele, que agora moram no canônico). A galeria
+  // da aula do D3 leva a impressão de cada trabalho; a de sempre, nenhuma: essa vai à conferência de
+  // todo perfil (abaixo), que lê o canônico em `canonical` e recusa em `legacy` e `frozen`.
+  const schoolOriginHomeGallery =
+    isSchoolOriginLearningStorageContext(context) &&
+    isGallerySubmission(project) &&
+    project.items.every((item) => item.contentFingerprint === undefined)
   // C2b (revisão): quem entrega escolhe a fonte, nunca a origem do perfil. A sessão do crachá
   // entrega só o objeto canônico confirmado no C1, tanto do perfil de origem institucional quanto
   // do perfil criado pela família e ligado à escola (`link_existing`); a conta e a família seguem
@@ -126,7 +134,10 @@ export async function assertLearningSubmissionSource(
   // Revisão do C3b: a sessão do próprio perfil em casa, quando o perfil veio da escola, entrega do
   // mesmo objeto canônico (o rascunho da aula do C3b): o V1 nunca guarda esse perfil. O perfil
   // criado pela família segue na V1, com a galeria de sempre.
-  if (isSchoolLearningStorageContext(context) || isSchoolOriginLearningStorageContext(context)) {
+  if (
+    !schoolOriginHomeGallery &&
+    (isSchoolLearningStorageContext(context) || isSchoolOriginLearningStorageContext(context))
+  ) {
     // D3: a galeria da aula, no tablet e em casa desse perfil, entrega só os objetos canônicos
     // confirmados dos editores DESTA aula (nunca a ferramenta livre nem a V1).
     if (isGallerySubmission(project)) {
@@ -181,6 +192,8 @@ export async function assertLearningSubmissionSource(
   // armazenamento canônico (as mesmas conferências, as linhas e as travas de lá); em `legacy` e
   // `frozen`, o V1 como sempre. A seleção lê a linha de controle na mesma fotografia.
   const selection = await subjectCreationReadSelection(tx, identity)
+  // Lote V8: a galeria de sempre do perfil de origem da escola só com a fonte em `canonical`.
+  if (schoolOriginHomeGallery && selection.kind !== 'canonical') throw new LearningConflictError()
   const locked =
     selection.kind === 'canonical'
       ? await tx

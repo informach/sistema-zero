@@ -17,6 +17,7 @@ import { learningStoragePrincipalKey } from '../../domain/learning/learning-stor
 import { isSchoolOriginLearningStorageContext } from '../../domain/learning/school-origin-learning-storage-context'
 import { submissionNote } from '../../domain/learning/submission-document'
 import type { CourseRepository } from '../../domain/ports/course-repository.port'
+import type { CreationSourceModeReader } from '../../domain/ports/creation-source-mode.port'
 import type { GalleryCopyAttempt } from '../../domain/ports/gallery-copy-repository.port'
 import type { LearningCourseProgressReader } from '../../domain/ports/learning-course-progress-reader.port'
 import type { LearningCreationReader } from '../../domain/ports/learning-creation-reader.port'
@@ -53,8 +54,25 @@ export class LearnerGalleryDeliveryService {
       submit: Pick<LearnerSubmissionService, 'execute' | 'acknowledge'>
       studioSource: Pick<StudioGallerySourceService, 'load'>
       pintaSource: Pick<PintaLessonSourceService, 'load'>
+      /**
+       * Virada, lote V8: o modo da fonte das criações, lido só para o perfil de origem da escola em
+       * casa (a galeria de sempre abre para ele com a fonte em `canonical`). Sem a porta, ou com a
+       * leitura falhando, a recusa de antes.
+       */
+      creationSource?: CreationSourceModeReader
     },
   ) {}
+
+  /** Lote V8: a galeria de sempre do perfil de origem da escola em casa só abre em `canonical`. */
+  private async schoolOriginGalleryOpen() {
+    const reader = this.deps.creationSource
+    if (!reader) return false
+    try {
+      return (await reader.mode()) === 'canonical'
+    } catch {
+      return false
+    }
+  }
 
   private async protocol(
     authorize: () => Promise<AuthorizedLearningLesson>,
@@ -69,7 +87,15 @@ export class LearnerGalleryDeliveryService {
     // Revisão do C3b: em casa, o perfil assumido da escola não entrega pela galeria de sempre (o mesmo
     // motivo do C2b: ela escolhe criações das ferramentas livres, que ele ainda não guarda na conta).
     // D3: a galeria da aula dele vai pelo caminho próprio, com os trabalhos desta aula.
-    if (!pinta && isSchoolOriginLearningStorageContext(scope.context))
+    // Virada, lote V8: com a fonte em `canonical` esse perfil guarda as ferramentas livres no
+    // canônico como qualquer perfil, e a galeria de sempre abre para ele: os leitores e a conferência
+    // SQL da entrega (`assertLearningSubmissionSource`) leem o canônico dele. Em `legacy` e `frozen`,
+    // a recusa de antes.
+    if (
+      !pinta &&
+      isSchoolOriginLearningStorageContext(scope.context) &&
+      !(await this.schoolOriginGalleryOpen())
+    )
       throw new SchoolOriginGalleryDeliveryClosedError()
     const storage = scope.context,
       creationViewer =

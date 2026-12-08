@@ -86,6 +86,16 @@ export class CloneSameAudienceError extends DomainError {
  * Trocar a modalidade (gravado ⇄ ao vivo) de um curso que já tem turma das oficinas. A turma é
  * feita das aulas do curso ao vivo: virar gravado deixaria a turma sem curso. → 409.
  */
+/** Desmarcar "pode ser usado em turma ao vivo" num curso gravado que já tem turma. */
+export class CourseCohortSourceLockedError extends DomainError {
+  readonly code = 'COURSE_COHORT_SOURCE_LOCKED'
+  constructor(
+    message = 'Este curso já tem turma nas oficinas. A opção "pode ser usado em turma ao vivo" só sai num curso sem turma.',
+  ) {
+    super(message)
+  }
+}
+
 export class CourseModalityLockedError extends DomainError {
   readonly code = 'COURSE_MODALITY_LOCKED'
   constructor(

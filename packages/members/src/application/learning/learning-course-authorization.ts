@@ -2,6 +2,7 @@ import type { AccessDecision, ResourceRef } from '@sistemazero/core/access-right
 import type { CommerceAccessSource } from '@sistemazero/core/commerce'
 import { InstantSchema } from '@sistemazero/core/contracts'
 import { isParentsCourse } from '@sistemazero/core/course/learner'
+import { recordedCourseLiveCohortEligible } from '@sistemazero/core/course/modality'
 import { ForbiddenError } from '@sistemazero/core/http'
 import { IdentityUuidSchema, isTeamRole } from '@sistemazero/core/identity'
 import {
@@ -232,8 +233,18 @@ export class LearningCourseAuthorization {
         isParentsCourse(course)
       )
         throw new AccessDeniedError()
-      if (course.modality === 'recorded') {
-        const legacy = await this.deps.recorded.read(context, course)
+      // Curso gravado marcado "pode ser usado em turma ao vivo" (08/12/2026): sem matrícula ou
+      // licença do curso, vale a régua do ao vivo (licença positiva E vaga), que abre só as aulas
+      // dos encontros (`liveLessonIds`), nunca o curso inteiro.
+      const legacy =
+        course.modality === 'recorded'
+          ? await this.deps.recorded.read(context, course).catch((error: unknown) => {
+              if (error instanceof AccessDeniedError && recordedCourseLiveCohortEligible(course))
+                return null
+              throw error
+            })
+          : null
+      if (legacy) {
         deadline = Math.min(deadline, Date.parse(legacy.validUntil))
         assertCurrent()
         if (legacy.license) {
@@ -307,16 +318,15 @@ export class LearningCourseAuthorization {
           accessType: positive.resource.kind === 'journey' ? 'journey' : 'course',
           expiresAt: period.endsAt,
         }
-        if (course.modality === 'live') {
-          const seats = await this.deps.live.open({
-            profileId: actor.userId,
-            courseId: course.id,
-            now: new Date(assertCurrent()),
-          })
-          if (!seats.length) throw new AccessDeniedError()
-          liveLessonIds = new Set(seats.map((seat) => seat.lessonId))
-          deadline = Math.min(deadline, ...seats.map((seat) => seat.endsAt.getTime()))
-        }
+        // Ao vivo, ou gravado marcado sem matrícula: a vaga decide quais aulas abrem.
+        const seats = await this.deps.live.open({
+          profileId: actor.userId,
+          courseId: course.id,
+          now: new Date(assertCurrent()),
+        })
+        if (!seats.length) throw new AccessDeniedError()
+        liveLessonIds = new Set(seats.map((seat) => seat.lessonId))
+        deadline = Math.min(deadline, ...seats.map((seat) => seat.endsAt.getTime()))
       }
     }
     assertCurrent()
@@ -329,7 +339,8 @@ export class LearningCourseAuthorization {
             validUntil: new Date(deadline).toISOString(),
           })
         : null,
-      course,
+      // Aberto só pela vaga: as aulas abrem pela data do encontro, sem a trava sequencial.
+      course: liveLessonIds ? { ...course, sequentialLock: false } : course,
       access,
       period,
       commerceAccessSource,

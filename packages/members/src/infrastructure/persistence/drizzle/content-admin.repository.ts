@@ -1,5 +1,9 @@
 import { randomUUID } from 'node:crypto'
 import { DEFAULT_WORKLOAD_HOURS } from '@sistemazero/core/course/certificate'
+import {
+  LIVE_COHORT_ELIGIBLE_KEY,
+  recordedCourseLiveCohortEligible,
+} from '@sistemazero/core/course/modality'
 import { ValidationError } from '@sistemazero/core/errors'
 import {
   isPdfAttachment,
@@ -17,6 +21,7 @@ import type {
 } from '../../../domain/course/course'
 import {
   CloneSameAudienceError,
+  CourseCohortSourceLockedError,
   CourseConflictError,
   CourseEquivalenceInUseError,
   CourseModalityLockedError,
@@ -191,6 +196,9 @@ function buildCourseMetadata(fields: CourseFields): Record<string, unknown> | nu
     .map((type) => type.trim())
     .filter((type) => type.length > 0)
   if (blocks.length > 0) metadata.studioUnlockBlocks = [...new Set(blocks)]
+  // Só o curso gravado leva "pode ser usado em turma ao vivo" (o ao vivo já é de turma).
+  if (fields.liveCohortEligible && (fields.modality ?? 'recorded') === 'recorded')
+    metadata[LIVE_COHORT_ELIGIBLE_KEY] = true
   return Object.keys(metadata).length > 0 ? metadata : null
 }
 
@@ -645,13 +653,28 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
           )
         // Trocar a modalidade só sem turma: a turma das oficinas é feita das aulas do curso ao
         // vivo. Conferido sob a trava do curso (a turma guarda o `courseId` no documento).
-        if (previous && previous.modality !== course.modality) {
+        // A mesma régua vale para desmarcar "pode ser usado em turma ao vivo" num curso gravado:
+        // a turma dele é feita das aulas desse curso.
+        const modalityChanged = previous !== undefined && previous.modality !== course.modality
+        const cohortSourceDropped =
+          previous !== undefined &&
+          !modalityChanged &&
+          recordedCourseLiveCohortEligible({
+            modality: previous.modality,
+            metadata: previous.metadata,
+          }) &&
+          !recordedCourseLiveCohortEligible({
+            modality: course.modality,
+            metadata: course.metadata,
+          })
+        if (modalityChanged || cohortSourceDropped) {
           const [cohort] = await tx
             .select({ id: liveCohorts.id })
             .from(liveCohorts)
             .where(sql`${liveCohorts.document}->>'courseId' = ${course.id}`)
             .limit(1)
-          if (cohort) throw new CourseModalityLockedError()
+          if (cohort && modalityChanged) throw new CourseModalityLockedError()
+          if (cohort) throw new CourseCohortSourceLockedError()
         }
         return withEditorialPublicationInTransaction(
           tx,

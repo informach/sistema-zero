@@ -47,7 +47,7 @@ function json(body: unknown, status: number) {
  */
 export function createSessionStepUpRoutes(deps: {
   session: Pick<SessionModule, 'getSession' | 'setAccessCookie'>
-  gateway: Pick<GatewayModule, 'gatewayFetch'>
+  gateway: Pick<GatewayModule, 'gatewayFetch' | 'gatewayFetchOnce'>
 }) {
   async function guard(): Promise<NextResponse | null> {
     const user = await deps.session.getSession()
@@ -90,7 +90,8 @@ export function createSessionStepUpRoutes(deps: {
         )
       let res: Awaited<ReturnType<typeof deps.gateway.gatewayFetch>>
       try {
-        res = await deps.gateway.gatewayFetch('/auth/session/step-up', {
+        // A prova vai uma vez só: senha ou código errado (401) não gira o refresh nem repete.
+        res = await deps.gateway.gatewayFetchOnce('/auth/session/step-up', {
           method: 'POST',
           body: parsed.data,
         })

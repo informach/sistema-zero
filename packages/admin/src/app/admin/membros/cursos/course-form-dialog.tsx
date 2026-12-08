@@ -78,6 +78,8 @@ interface FormState {
   workloadHours: string
   /** Blocos que este curso libera no Estúdio livre (currículo, 08/2026). */
   studioUnlockBlocks: string[]
+  /** Curso gravado que pode ser usado em turma ao vivo (Oficinas). */
+  liveCohortEligible: boolean
   /**
    * Jornada única (J6): curso da Jornada compartilhada ou específico de um app. A cópia antiga da
    * Jornada não é escolha (fica como está).
@@ -110,6 +112,8 @@ const EMPTY: FormState = {
   // Padrão e mínimo de 1 hora (decisão da dona, 30/11/2026).
   workloadHours: String(DEFAULT_WORKLOAD_HOURS),
   studioUnlockBlocks: [],
+  // Padrão DESLIGADO: a equipe marca de propósito o curso gravado que serve para turma.
+  liveCohortEligible: false,
   // Curso Kids para a criança nasce específico do Kids; a Jornada é escolhida de propósito.
   distribution: 'kids',
 }
@@ -133,6 +137,7 @@ function formFromCourse(c: CourseView): FormState {
     videoBeforeActivity: c.videoBeforeActivity ?? false,
     workloadHours: String(c.workloadHours ?? DEFAULT_WORKLOAD_HOURS),
     studioUnlockBlocks: c.studioUnlockBlocks ?? [],
+    liveCohortEligible: c.liveCohortEligible ?? false,
     distribution:
       courseDistributionOf(c) ??
       adjustedDistribution(
@@ -338,6 +343,9 @@ export function CourseFormDialog({
         // SEMPRE enviado (como os demais): o members PRESERVA quando ausente, então
         // omitir aqui esconderia uma limpeza intencional do professor.
         studioUnlockBlocks: form.studioUnlockBlocks,
+        // SEMPRE enviado: só vale no curso gravado (o ao vivo já é de turma). Desmarcar num
+        // curso com turma volta 409 com o recado, mostrado no toast.
+        liveCohortEligible: form.modality === 'recorded' && !isParents && form.liveCohortEligible,
         // A cópia antiga da Jornada não muda de origem: o campo não vai.
         ...(effectiveDistribution === 'journey_copy'
           ? {}
@@ -509,6 +517,27 @@ export function CourseFormDialog({
             </option>
           </Select>
         </Field>
+        {form.modality === 'recorded' && !isParents ? (
+          <Field
+            label="Turma ao vivo"
+            htmlFor="clivecohort"
+            hint="Marque quando as aulas deste curso servem para um encontro com educador. A família da turma recebe só as aulas dos encontros, não o curso inteiro. Com turma montada, a opção não sai mais."
+          >
+            <label
+              htmlFor="clivecohort"
+              className="flex items-center gap-2 text-muted-foreground text-sm"
+            >
+              <input
+                id="clivecohort"
+                type="checkbox"
+                checked={form.liveCohortEligible}
+                onChange={(e) => setForm((f) => ({ ...f, liveCohortEligible: e.target.checked }))}
+                className="size-4"
+              />
+              Pode ser usado em turma ao vivo
+            </label>
+          </Field>
+        ) : null}
         {form.distribution === 'journey_copy' ? (
           <Field label="Origem do curso">
             <p className="text-sm text-muted-foreground">

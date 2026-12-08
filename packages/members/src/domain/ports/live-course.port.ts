@@ -1,10 +1,15 @@
-import type { CourseModality } from '@sistemazero/core/course/modality'
+import type { CohortCourseSource, CourseModality } from '@sistemazero/core/course/modality'
 import type { LiveCourseSummary, LiveStudioConfig } from '@sistemazero/core/live'
 
 /** Um curso lido pelas oficinas: o resumo público + o que decide se ele pode ter turma. */
-export interface LiveCourseRecord extends LiveCourseSummary {
+export interface LiveCourseRecord extends Omit<LiveCourseSummary, 'cohortSource'> {
   status: 'draft' | 'published' | 'archived'
   modality: CourseModality
+  /**
+   * Se o curso pode ter turma (`cohortCourseSource`): `live`, `recorded` (gravado marcado "pode ser
+   * usado em turma ao vivo") ou `null`.
+   */
+  cohortSource: CohortCourseSource | null
 }
 
 /** As partes da aula PUBLICADA, na ordem (a estrutura publicada, `lesson_structures`). */
@@ -39,8 +44,9 @@ export interface LiveCoursePort {
   /** O curso, de qualquer modalidade (quem chama confere), com as aulas PUBLICADAS em ordem. */
   findCourse(courseId: string): Promise<LiveCourseRecord | null>
   /**
-   * Cursos AO VIVO não arquivados: por ids (os das turmas listadas) e/ou pela plataforma.
-   * Sem filtro nenhum, todos os cursos ao vivo.
+   * Cursos DE TURMA não arquivados (ao vivo, e gravados marcados "pode ser usado em turma ao
+   * vivo", 08/12/2026): por ids (os das turmas listadas) e/ou pela plataforma. Sem filtro nenhum,
+   * todos. Quem só aceita ao vivo filtra pela `modality` (oficina da escola).
    */
   listLiveCourses(filter: {
     ids?: string[]

@@ -22,6 +22,7 @@ import {
   LEGACY_CREATION_ERASURE_TABLES,
   type ParsedCreationErasureSubject,
 } from '../../../domain/creations/creation-subject-erasure'
+import { deterministicSourceId } from '../../../domain/gamification/source-id'
 import type { CreationCleanupJob } from '../../../domain/ports/creation-cleanup-repository.port'
 import { isAdultNamespaceClosed } from './adult-namespace-lifecycle'
 import { lockCanonicalSubject } from './canonical-subject-lock'
@@ -32,12 +33,61 @@ import {
 import { readLearnerCreationFence } from './creation-subject-fence'
 import type { Database } from './db'
 import { galleryCopyAttemptPrefix } from './gallery-copy.repository'
-import { galleryCopyAttempts } from './schema'
+import { galleryCopyAttempts, pensaDeletionJobs } from './schema'
 
 type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 type Budget = () => Promise<void>
 
 const T = (table: string) => sql`${sql.identifier('members')}.${sql.identifier(table)}`
+
+/** Sorteado uma vez (lote V7a2): o id da limpeza do jogo do Pensa adulto fora do lugar. */
+const MISPLACED_PENSA_JOB_NAMESPACE = 'c4f1e2a9-6b3d-4f8e-9a71-2d5c8b0e3f46'
+
+/**
+ * Virada, lote V7a2 (portão 7): o jogo do Pensa do adulto que a restauração antiga gravou fora do
+ * lugar (`creations/<conta>/studio/pensa-<projeto>/`, sem o `adult/`) fica fora do prefixo do
+ * adulto que o apagamento agenda. A pasta exata de cada um vai para a limpeza do Pensa
+ * (`pensa_deletion_jobs`, que apaga os prefixos dados), na transação do apagamento. Só a forma que
+ * a importação mapeia: a linha V1 do adulto aponta para lá; com uma linha Kids do mesmo UUID e do
+ * mesmo item (o perfil-padrão legado), nada é agendado.
+ */
+export function misplacedPensaAdultGamePrefix(accountId: string, itemId: string) {
+  return `creations/${accountId}/studio/${itemId}/`
+}
+
+async function scheduleMisplacedPensaAdultGames(
+  tx: Tx,
+  accountId: string,
+  due: Date,
+  now: Date,
+  beforeSql: Budget,
+) {
+  await beforeSql()
+  const rows = await tx.execute<{ item: string }>(sql`select distinct a.item_id as item
+    from ${T('creations')} a
+    where a.user_id=${accountId}::uuid and a.audience='adult' and a.tool='studio'
+      and a.item_id ~ '^pensa-[0-9a-f]{32}$'
+      and starts_with(a.storage_ref, ${`creations/${accountId}/studio/`}::text || a.item_id || '/')
+      and not exists(select 1 from ${T('creations')} k where k.user_id=a.user_id
+        and k.audience='kids' and k.tool='studio' and k.item_id=a.item_id)
+    order by a.item_id`)
+  for (const row of rows) {
+    await beforeSql()
+    await tx
+      .insert(pensaDeletionJobs)
+      .values({
+        id: deterministicSourceId(MISPLACED_PENSA_JOB_NAMESPACE, `${accountId}:${row.item}`),
+        accountId,
+        profileId: accountId,
+        prefixes: [misplacedPensaAdultGamePrefix(accountId, row.item)],
+        notBefore: due,
+        createdAt: now,
+        updatedAt: now,
+      })
+      .onConflictDoNothing()
+  }
+  return rows.length
+}
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/
 /** Sondas só para derivar os prefixos das funções de chave existentes (nada é gravado nelas). */
 const PROBE_ITEM = 'sz-erasure-probe'
@@ -437,6 +487,10 @@ export async function eraseCanonicalSubjectCreationsOn(
     await beforeSql()
     deleted[table] = await count(tx, sql`delete from ${T(table)} where ${bySubject} returning 1`)
   }
+
+  // Lote V7a2: antes de apagar as linhas V1 (elas dizem onde está o jogo fora do lugar).
+  if (subject.kind === 'adult_account')
+    await scheduleMisplacedPensaAdultGames(tx, id, due, now, beforeSql)
 
   const legacyWhere = (table: (typeof LEGACY_CREATION_ERASURE_TABLES)[number]) =>
     table === 'creation_subject_bindings'

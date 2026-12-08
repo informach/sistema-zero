@@ -1,4 +1,8 @@
-import { type CourseModality, courseModalityOf } from '@sistemazero/core/course/modality'
+import {
+  type CourseModality,
+  cohortCourseSource,
+  courseModalityOf,
+} from '@sistemazero/core/course/modality'
 import type { LiveStudioConfig } from '@sistemazero/core/live'
 import { and, asc, eq, inArray, ne } from 'drizzle-orm'
 import type {
@@ -83,6 +87,7 @@ export class DrizzleLiveCourseRepository implements LiveCoursePort {
       coverImageUrl: row.coverImageUrl,
       status: row.status,
       modality: courseModality(row),
+      cohortSource: cohortCourseSource({ modality: courseModality(row), metadata: row.metadata }),
       lessons: lessonsByCourse.get(row.id) ?? [],
     }))
   }
@@ -105,8 +110,14 @@ export class DrizzleLiveCourseRepository implements LiveCoursePort {
         ),
       )
       .orderBy(asc(courses.title), asc(courses.id))
-    // A modalidade é filtrada aqui (e não no SQL) enquanto a coluna pode não existir.
-    return this.records(rows.filter((row) => courseModality(row) === 'live'))
+    // A origem da turma é filtrada aqui (e não no SQL): a modalidade enquanto a coluna pode não
+    // existir, e a marcação do gravado mora no jsonb.
+    return this.records(
+      rows.filter(
+        (row) =>
+          cohortCourseSource({ modality: courseModality(row), metadata: row.metadata }) !== null,
+      ),
+    )
   }
 
   async lessonSections(lessonId: string): Promise<LiveLessonSections | null> {

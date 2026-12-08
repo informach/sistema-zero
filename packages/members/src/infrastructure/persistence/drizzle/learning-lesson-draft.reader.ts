@@ -62,7 +62,8 @@ export class DrizzleLearningLessonDraftReader implements LearningLessonDraftRead
           blocks.map((block) => block.id),
           audience,
           // Lote V6: a verificação de projeto lê o canônico do perfil da escola; a guarda do envio
-          // antigo do Pinta pede a régua antiga (`schoolProfile: 'legacy'`).
+          // antigo do Pinta pede a régua antiga (`schoolProfile: 'legacy'`; desde o lote V8, a de
+          // todo perfil, o canônico com a fonte em `canonical`).
           await subjectCreationReadSelection(tx, metadata.identity, undefined, {
             schoolProfile: options.schoolProfile ?? 'canonical',
           }),
