@@ -1788,9 +1788,13 @@ Decisão preservada 4.
     gravado. As aulas abrem pela data do encontro: o curso devolvido pela vaga vem com
     `sequentialLock: false`, e a tela da aula respeita (`sequenceSettled` em
     `LearnerLessonViewService.read`, que substituiu o `sequenceByAssignment` da escola).
-  - Faltam: a instrução mediada nessas aulas, a montagem no Admin e o Família/Kids. ⚠️ Aula de curso
-    gravado pode ter Estúdio com entrega; a sala ao vivo guarda o projeto sem entrega (conferir na
-    parte da sala).
+  - Parte 4 (feita): instrução mediada. `learning-section-facts.reader.ts` lê as partes abertas
+    pela professora em todo curso de turma (`cohortCourseSource` ≠ `null`, ainda não concluído); a
+    ordem das partes cai no gravado marcado só quando a aula foi dada num encontro
+    (`cohortSectionsFreeOrder`). A sala (start, admit, open-section) roda igual com a turma do
+    gravado (`tests/db/live-mediation.test.ts`).
+  - Faltam: a montagem no Admin e o Família/Kids. ⚠️ Aula de curso gravado pode ter Estúdio com
+    entrega; a sala ao vivo guarda o projeto sem entrega (conferir na parte da sala).
 - **Testes:**
   - Core `lesson-requirements.test.ts`;
   - `tests/db/live-mediation.test.ts` (Postgres real, encontro de verdade).
