@@ -8,6 +8,7 @@ import type { Database } from './infrastructure/persistence/drizzle/db'
 import { DrizzleFreeToolAccessReader } from './infrastructure/persistence/drizzle/free-tool-access.reader'
 import { DrizzleCanonicalLearningCreationsRepository } from './infrastructure/persistence/drizzle/learning-creations.repository'
 import { DrizzleLearningPintaCausalRepository } from './infrastructure/persistence/drizzle/learning-pinta-causal.repository'
+import { DrizzleSupportPintaCausalReader } from './infrastructure/persistence/drizzle/support-pinta-causal.reader'
 
 /**
  * Virada, lote V5: as ferramentas livres no armazenamento canônico (NativeFree: Estúdio, Pinta e
@@ -57,6 +58,8 @@ export function createNativeFreeCreations(input: {
           access,
           causal: new DrizzleLearningPintaCausalRepository(db, clock),
         }),
+        // Lote V7a: a leitura de suporte do grafo canônico (só leitura, como no V1).
+        support: new DrizzleSupportPintaCausalReader(db, clock),
       },
     },
   }

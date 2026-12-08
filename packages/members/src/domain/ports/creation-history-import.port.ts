@@ -34,6 +34,11 @@ export interface CreationCutItemView {
   /** As contas de origem das linhas V1 da chave, da captura (o resumo do plano). */
   origins: string[]
   originCount: number
+  /**
+   * Virada, lote V7a: a decisão da cabeça é de outro hash do V1 (a chave mudou depois de uma volta
+   * ao legado). A classificação decide de novo e o vínculo revisado ganha uma renovação.
+   */
+  staleDecision: boolean
 }
 
 export interface CreationPrecopyPlanResult {

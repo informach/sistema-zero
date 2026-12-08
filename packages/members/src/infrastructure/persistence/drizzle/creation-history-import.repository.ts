@@ -34,7 +34,6 @@ import {
   type CreationHistoryImportBlock,
   CreationHistoryImportBlockedError,
   type CreationHistoryImportObject,
-  type CreationHistoryImportSkip,
   type CreationHistoryImportTable,
   type CreationHistoryObjectMeasurement,
   CreationHistoryObjectMeasurementSchema,
@@ -53,6 +52,7 @@ import {
   CreationCutConflictError,
   type CreationCutOperationRecord,
   CreationCutOperationRecordSchema,
+  type CreationSourceNativeBaselineEntry,
   creationCutImportChainHash,
   creationCutOperationRecordHash,
 } from '../../../domain/creations/creation-source-cut'
@@ -68,7 +68,6 @@ import type {
   CreationSourceUnfreezePreview,
 } from '../../../domain/ports/creation-history-import.port'
 import type { CreationHistoryAuthorityInput } from '../../../domain/ports/creation-history-repository.port'
-import { adultNamespaceClosed } from './adult-namespace-lifecycle'
 import {
   type CreationHistoryContext,
   type CreationHistoryTransaction,
@@ -96,6 +95,12 @@ import {
   CREATION_HISTORY_ROW_DIGEST_VERSION,
   creationHistoryRowDigest,
 } from './creation-history-import-digest'
+import {
+  skipOfFlags,
+  subjectClosedSql,
+  subjectFlagsSql,
+  subjectSkipOn,
+} from './creation-history-import-skips'
 import { readCreationHistoryKeys } from './creation-history-source'
 import { lockCreationSource, readCreationSourceState } from './creation-source-control'
 import { creationCutHeaderValues } from './creation-source-cut.repository'
@@ -183,100 +188,6 @@ async function readKeyRows(tx: Tx, key: CreationHistoryKey, beforeSql: () => Pro
 const subjectIdOf = (identity: LearningStorageIdentity | LearningSubject) =>
   identity.kind === 'adult_account' ? identity.accountId : identity.profileId
 const audienceOf = (kind: LearningSubject['kind']) => (kind === 'adult_account' ? 'adult' : 'kids')
-
-/** Os pulos de UM sujeito, pela mesma régua da seleção do lote V3 (só banco, na transação). */
-async function subjectSkipOn(
-  tx: Tx,
-  subject: LearningSubject,
-  beforeSql: () => Promise<void>,
-): Promise<CreationHistoryImportSkip | null> {
-  await beforeSql()
-  const [row] = await tx.execute<Row>(subjectFlagsSql(subject))
-  return skipOfFlags(row)
-}
-
-/** A primeira regra que vale, na ordem da seleção do lote V3, mais as do lote V4. */
-function skipOfFlags(row: Row | undefined): CreationHistoryImportSkip | null {
-  if (row?.fenced === true || row?.creator_fenced === true) return 'fenced'
-  if (row?.erased === true) return 'erased'
-  if (row?.school_origin === true) return 'school_origin'
-  if (row?.conflicting === true) return 'conflicting_origin'
-  if (row?.same_uuid === true) return 'same_uuid'
-  if (row?.native_canonical === true) return 'native_canonical'
-  if (row?.creations_origin !== true) return 'not_anchored'
-  return null
-}
-
-/**
- * Os fatos de pulo de UM sujeito (só banco): a cerca do perfil, da conta adulta e, no perfil, a da
- * conta criadora (exclusão da conta ou remoção adulta); o apagamento registrado; a origem escola;
- * a origem em conflito (outra conta nas linhas V1, na âncora, na linha canônica ou na Jornada); o
- * mesmo UUID nos dois públicos; e linha canônica nativa de família ou adulto (o sujeito já grava
- * no canônico, como o perfil ligado à escola).
- */
-function subjectFlagsSql(subject: LearningSubject) {
-  const id = subjectIdOf(subject),
-    kind = subject.kind,
-    audience = audienceOf(kind),
-    other = kind === 'adult_account' ? 'kids' : 'adult'
-  const v1 = (aud: string) =>
-    sql.join(
-      Object.values(CREATION_HISTORY_V1_TABLES).map(
-        (table) =>
-          sql`select account_id from members.${sql.identifier(table)} v where v.user_id=${id}::uuid and v.audience=${aud}`,
-      ),
-      sql` union all `,
-    )
-  const native = sql.join(
-    Object.values(CREATION_HISTORY_CANONICAL_TABLES).map(
-      (table) =>
-        sql`exists(select 1 from members.${sql.identifier(table)} c where c.subject_kind=${kind} and c.subject_id=${id}::uuid and c.provenance='native_intent' and c.creator_account_snapshot_id is not null)`,
-    ),
-    sql` or `,
-  )
-  return sql`with origins as (select distinct account_id from (${v1(audience)}) o),
-    generation as (select creator_account_snapshot_id as creator from members.creation_subject_generations
-      where subject_kind=${kind} and subject_id=${id}::uuid),
-    creator as (select coalesce((select creator from generation),(select min(account_id::text)::uuid from origins)) as id)
-    select
-    ${kind === 'learner_profile' ? sql`(members.learner_profile_creations_closed(${id}::uuid))` : adultNamespaceClosed(sql`${id}::uuid`)} as fenced,
-    ${kind === 'learner_profile' ? sql`coalesce((select ${accountPurgeFenced(sql`k.id`)} from creator k where k.id is not null),false)` : sql`false`} as creator_fenced,
-    exists(select 1 from members.creation_subject_erasures e where e.subject_kind=${kind} and e.subject_id=${id}::uuid) as erased,
-    (${kind}='learner_profile' and (exists(select 1 from members.creation_profile_origins po where po.profile_id=${id}::uuid and po.origin='institutional')
-      or exists(select 1 from members.canonical_learner_profiles cp where cp.profile_id=${id}::uuid and cp.creator_account_snapshot_id is null)
-      or exists(select 1 from generation g where g.creator is null))) as school_origin,
-    ((select count(*) from origins)>1
-      or (${kind}='adult_account' and exists(select 1 from origins o where o.account_id<>${id}::uuid))
-      or exists(select 1 from generation g, origins o where g.creator is distinct from o.account_id)
-      or exists(select 1 from members.canonical_learner_profiles cp, origins o where ${kind}='learner_profile'
-        and cp.profile_id=${id}::uuid and cp.creator_account_snapshot_id is distinct from o.account_id)
-      or exists(select 1 from members.kids_journey_earned kj, origins o where ${kind}='learner_profile'
-        and kj.user_id=${id}::uuid and kj.account_id is distinct from o.account_id)) as conflicting,
-    exists(${v1(other)}) as same_uuid,
-    (${native}) as native_canonical,
-    exists(select 1 from members.subject_domain_origins d where d.subject_kind=${kind} and d.subject_id=${id}::uuid and d.domain='creations') as creations_origin`
-}
-
-/**
- * A conta inteira purgada pelo caminho legado (`account_deletion_fences`): os perfis dela saem
- * junto. A remoção adulta (V2) do criador NÃO fecha o perfil: a criança segue com outro
- * responsável e leva a galeria.
- */
-function accountPurgeFenced(account: SQL) {
-  return sql`exists(select 1 from members.account_deletion_fences f where f.account_id=${account})`
-}
-
-/**
- * O sujeito está cercado ou apagado: o perfil pela própria cerca (`deleted_at` canônico ou
- * `learner_profile_erasure_fences`) ou pela purga legada da conta criadora; o adulto pelo
- * namespace encerrado; os dois pelo registro de apagamento.
- */
-function subjectClosedSql(kind: SQL, id: SQL, creator: SQL) {
-  return sql`(case when ${kind}='learner_profile'
-      then members.learner_profile_creations_closed(${id}) or ${accountPurgeFenced(creator)}
-      else ${adultNamespaceClosed(id)} end
-    or exists(select 1 from members.creation_subject_erasures e where e.subject_kind=${kind} and e.subject_id=${id}))`
-}
 
 /** A linha `p` da pré-cópia é de um sujeito cercado ou apagado. */
 function precopySubjectClosedSql() {
@@ -550,7 +461,32 @@ export class DrizzleCreationHistoryImportRepository implements CreationHistoryIm
         const byKey = new Map(
           Array.from(summaries).map((row) => [`${row.plan}\n${row.key}`, row.summary] as const),
         )
+        // Lote V7a: a decisão da cabeça com outro hash do V1 (a chave mudou depois de uma volta).
+        const decisionIds = [
+          ...new Set<string>(
+            checked.flatMap((item) =>
+              item.snapshot.classification.decisionId
+                ? [item.snapshot.classification.decisionId]
+                : [],
+            ),
+          ),
+        ]
+        const decided = new Map<string, string>()
+        if (decisionIds.length) {
+          await current.beforeSql(tx)
+          const rows = await tx.execute<{ id: string; source: string }>(
+            sql`select id::text as id, source_hash as source from members.creation_history_decisions
+              where id in (${sql.join(
+                decisionIds.map((id) => sql`${id}::uuid`),
+                sql`,`,
+              )})`,
+          )
+          for (const row of rows) decided.set(row.id, row.source)
+        }
         return checked.map((item) => {
+          const classification = item.snapshot.classification,
+            decision = classification.decisionId,
+            decidedSource = decision === null ? undefined : decided.get(decision)
           const summary = CreationHistorySummarySchema.safeParse(
             byKey.get(`${item.planId}\n${item.snapshot.keyHash}`),
           )
@@ -564,6 +500,10 @@ export class DrizzleCreationHistoryImportRepository implements CreationHistoryIm
             snapshot: item.snapshot,
             origins: [...summary.data.origins],
             originCount: summary.data.originCount,
+            staleDecision:
+              classification.state === 'needs_resolution' &&
+              decidedSource !== undefined &&
+              decidedSource !== item.snapshot.sourceHash,
           }
         })
       },
@@ -2005,4 +1945,137 @@ function rowKeyOf(entry: CreationHistoryV1Row): string {
     case 'pintaUnits':
       return String(row.op_id)
   }
+}
+
+/**
+ * Virada, lote V7a: a prova SQL das linhas importadas de UM corte, na transação de quem chama (a
+ * ativação e a desativação, sob a trava exclusiva da fonte):
+ *
+ * - `importedRows`: as linhas `history_import` das seis tabelas canônicas;
+ * - `changed`: as que não batem mais com o livro (pela projeção da versão do livro);
+ * - `outside`: as que nenhum livro deste corte cobre (a cópia de um corte abortado que este corte
+ *   não adotou viraria viva com a fonte em `canonical`);
+ * - `missing` e `erased`: as linhas do livro deste corte que sumiram, à parte as de um apagamento
+ *   legítimo (sujeito apagado ou cercado).
+ */
+export async function readCreationImportProofOn(
+  tx: Tx,
+  beforeSql: () => Promise<void>,
+  cutId: string,
+) {
+  const tables = PURGE_ORDER
+  const sum = (part: (table: CreationHistoryImportTable) => SQL) =>
+    sql.join(
+      tables.map((table) => sql`(${part(table)})`),
+      sql`+`,
+    )
+  const imported = (table: CreationHistoryImportTable) =>
+    sql`select count(*) from members.${sql.identifier(table)} c where c.provenance='history_import'`
+  const changed = (table: CreationHistoryImportTable) =>
+    sql`select count(*) from members.${sql.identifier(table)} c where c.provenance='history_import' and not ${ledgerKeepsRow(table)}`
+  const outside = (table: CreationHistoryImportTable) =>
+    sql`select count(*) from members.${sql.identifier(table)} c where c.provenance='history_import'
+      and not exists(select 1 from ${creationHistoryImportRows} r join ${operations} o on o.id=r.admission_id
+        where r.cut_id=${cutId}::uuid and r.target_table=${table} and r.row_key=${purgeRowKey(table)}
+          and c.subject_kind=o.target_kind and c.subject_id=o.target_id)`
+  const gone = (table: CreationHistoryImportTable, closed: boolean) =>
+    sql`select count(*) from ${creationHistoryImportRows} r join ${operations} o on o.id=r.admission_id
+      where r.cut_id=${cutId}::uuid and r.target_table=${table}
+        and not exists(select 1 from members.${sql.identifier(table)} c
+          where ${purgeRowKey(table)}=r.row_key and c.subject_kind=o.target_kind and c.subject_id=o.target_id)
+        and ${closed ? sql`` : sql`not `}${subjectClosedSql(sql.raw('o.target_kind'), sql.raw('o.target_id'), sql.raw('o.target_creator_account_snapshot_id'))}`
+  await beforeSql()
+  const [row] = await tx.execute<Row>(sql`select (${sum(imported)})::int as imported,
+    (${sum(changed)})::int as changed, (${sum(outside)})::int as outside,
+    (${sum((table) => gone(table, false))})::int as missing,
+    (${sum((table) => gone(table, true))})::int as erased`)
+  return {
+    importedRows: Number(row?.imported ?? 0),
+    changed: Number(row?.changed ?? 0),
+    outside: Number(row?.outside ?? 0),
+    missing: Number(row?.missing ?? 0),
+    erased: Number(row?.erased ?? 0),
+  }
+}
+
+/**
+ * Virada, lote V7a: a impressão nativa de família e adulto, por sujeito, em todas as tabelas
+ * canônicas nativas (as seis da importação com a projeção fixa versionada, os objetos do Molda e da
+ * aula e as intenções numeradas e da aula, por colunas fixas: uma coluna acrescentada depois não
+ * muda nada). A ativação guarda como linha de base; a desativação compara. O perfil da escola
+ * (criador nulo) grava nativo em qualquer modo e fica de fora; o sujeito fechado (apagado ou
+ * cercado) também, para um apagamento legítimo não travar a volta.
+ */
+export async function readNativeCreationRowsOn(
+  tx: Tx,
+  beforeSql: () => Promise<void>,
+): Promise<CreationSourceNativeBaselineEntry[]> {
+  const fixed = (columns: string[]) =>
+    sql`encode(sha256(convert_to(jsonb_build_array(${sql.raw(
+      columns.map((column) => `c.${column}`).join(','),
+    )})::text,'UTF8')),'hex')`
+  const parts = [
+    ...PURGE_ORDER.map(
+      (table) =>
+        sql`select c.subject_kind, c.subject_id, c.creator_account_snapshot_id, false as intent,
+          ${table}::text||':'||${purgeRowKey(table)}||':'||${creationHistoryRowDigest('c', table)} as f
+          from members.${sql.identifier(table)} c
+          where c.provenance='native_intent' and c.creator_account_snapshot_id is not null`,
+    ),
+    sql`select c.subject_kind, c.subject_id, c.creator_account_snapshot_id, false as intent,
+      'learning_molda_objects:'||${fixed(['id', 'item_id', 'object_key'])} as f
+      from members.learning_molda_objects c where c.creator_account_snapshot_id is not null`,
+    sql`select c.subject_kind, c.subject_id, c.creator_account_snapshot_id, false as intent,
+      'learning_lesson_creation_objects:'||${fixed(['id', 'operation_id', 'tool', 'block_id', 'revision', 'object_key', 'role', 'gzip_sha256', 'bytes'])} as f
+      from members.learning_lesson_creation_objects c
+      where c.provenance='native_intent' and c.creator_account_snapshot_id is not null`,
+    sql`select c.subject_kind, c.subject_id, c.creator_account_snapshot_id, true as intent,
+      'numbered_creation_intents:'||${fixed(['operation_id', 'tool', 'item_id', 'revision', 'request_hash', 'ticket_hash', 'ack_hash', 'proof_hash'])} as f
+      from members.numbered_creation_intents c where c.creator_account_snapshot_id is not null`,
+    sql`select c.subject_kind, c.subject_id, c.creator_account_snapshot_id, true as intent,
+      'lesson_creation_intents:'||${fixed(['operation_id', 'tool', 'block_id', 'revision', 'request_hash', 'ticket_hash', 'ack_hash', 'proof_hash'])} as f
+      from members.lesson_creation_intents c where c.creator_account_snapshot_id is not null`,
+  ]
+  await beforeSql()
+  const rows = await tx.execute<{ subject: string; rows: number; intents: number; hash: string }>(
+    sql`select x.subject_kind||':'||x.subject_id::text as subject,
+        count(*) filter (where not x.intent)::int as rows, count(*) filter (where x.intent)::int as intents,
+        encode(sha256(convert_to(string_agg(x.f, E'\n' order by x.f collate "C"),'UTF8')),'hex') as hash
+      from (${sql.join(parts, sql` union all `)}) x
+      where not ${subjectClosedSql(sql.raw('x.subject_kind'), sql.raw('x.subject_id'), sql.raw('x.creator_account_snapshot_id'))}
+      group by x.subject_kind, x.subject_id
+      order by x.subject_kind collate "C", x.subject_id::text collate "C"`,
+  )
+  return Array.from(rows).map((row) => ({
+    subject: String(row.subject),
+    rows: Number(row.rows),
+    intents: Number(row.intents),
+    hash: String(row.hash),
+  }))
+}
+
+/** Virada, lote V7a: se cada sujeito (`kind:id`) está fechado agora (apagado ou cercado). */
+export async function readClosedSubjectsOn(
+  tx: Tx,
+  beforeSql: () => Promise<void>,
+  subjects: readonly string[],
+) {
+  if (!subjects.length) return new Set<string>()
+  await beforeSql()
+  const rows = await tx.execute<{ subject: string }>(
+    sql`select x.subject from (values ${sql.join(
+      subjects.map((subject) => {
+        const [kind = '', id = ''] = subject.split(':')
+        return sql`(${subject}::text, ${kind}::text, ${id}::uuid)`
+      }),
+      sql`,`,
+    )}) as x(subject, kind, id)
+      where ${subjectClosedSql(
+        sql.raw('x.kind'),
+        sql.raw('x.id'),
+        sql`(select g.creator_account_snapshot_id from members.creation_subject_generations g
+          where g.subject_kind=x.kind and g.subject_id=x.id)`,
+      )}`,
+  )
+  return new Set<string>(Array.from(rows).map((row) => String(row.subject)))
 }

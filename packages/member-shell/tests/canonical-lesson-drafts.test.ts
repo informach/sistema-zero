@@ -199,10 +199,16 @@ describe('canonical_subject: o rascunho da aula no transporte de todo sujeito', 
       retryMs: [],
     })
     cloud.molda?.enqueue(BLOCK, molda(300))
-    await settle()
+    // Espera pela resposta da pausa, não por um prazo fixo: com a máquina do CI ocupada, 30 ms
+    // não bastavam para a fila chegar ao primeiro 503 (o bloco ainda estava em "salvando").
+    const paused = () => server.calls.filter((call) => call.url.startsWith(canonicalBase)).length
+    for (let i = 0; i < 100 && cloud.molda?.getState(BLOCK).migrating !== true; i += 1)
+      await settle()
     expect(cloud.molda?.getState(BLOCK)).toMatchObject({ status: 'saving', migrating: true })
     // Mais pausas que o teto de tentativas (vazio): o trabalho segue na fila.
-    await settle()
+    const seen = paused()
+    for (let i = 0; i < 100 && paused() < seen + 2; i += 1) await settle()
+    expect(paused()).toBeGreaterThanOrEqual(seen + 2)
     expect(cloud.molda?.getState(BLOCK).status).toBe('saving')
     server.state.mode = 'canonical'
     await cloud.molda?.confirm(BLOCK, 3000)

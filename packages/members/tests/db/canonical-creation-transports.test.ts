@@ -4,7 +4,7 @@
  *
  * - `legacy`: toda rota nova recusa (409 `CREATION_REOPEN_REQUIRED`) e o V1 serve como antes.
  * - `frozen` (a pausa do corte da V4): a pausa (503 `CREATION_SOURCE_MIGRATING`).
- * - `canonical` (simulado neste banco, como a V7 faria): a criança da família e o adulto leem,
+ * - `canonical` (a ativação de verdade deste corte, lote V7a): a criança da família e o adulto leem,
  *   listam, baixam, gravam e apagam pelo caminho canônico, sobre as linhas importadas pela V4 (o
  *   mesmo `id` e o mesmo `item_id`). A posse e a lista da casa da oficina leem o canônico.
  *
@@ -41,6 +41,7 @@ import { DrizzleWorkOwnership } from '../../src/infrastructure/persistence/drizz
 import { DrizzleCreationHistoryClassificationRepository } from '../../src/infrastructure/persistence/drizzle/creation-history-classification.repository'
 import { DrizzleCreationHistoryImportRepository } from '../../src/infrastructure/persistence/drizzle/creation-history-import.repository'
 import { DrizzleCreationSourceRepository } from '../../src/infrastructure/persistence/drizzle/creation-source.repository'
+import { DrizzleCreationSourceActivationRepository } from '../../src/infrastructure/persistence/drizzle/creation-source-activation.repository'
 import { DrizzleCreationSourceCutRepository } from '../../src/infrastructure/persistence/drizzle/creation-source-cut.repository'
 import {
   DrizzleCreationSourceGateReader,
@@ -67,7 +68,10 @@ import {
   fakeUgcStorage,
   seedV1Creation,
 } from '../support/creation-history-import-fixture'
-import { useCreationSourceMode } from '../support/creation-source-mode-fixture'
+import {
+  enterCanonicalCreationSource,
+  leaveCanonicalCreationSource,
+} from '../support/creation-source-mode-fixture'
 import {
   numberedAcceptanceFixture,
   numberedProofFixture,
@@ -451,6 +455,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         cuts: new DrizzleCreationSourceCutRepository(db(), real),
         classifier: new DrizzleCreationHistoryClassificationRepository(db(), real),
         imports,
+        activation: new DrizzleCreationSourceActivationRepository(db(), real),
         clock: real,
       })
       const anchoring = new CreationSubjectAnchoringService({
@@ -496,8 +501,9 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect(imported.blocked).toEqual({})
       const v1AfterImport = await dumpV1(connection)
 
-      // ── canonical (simulado neste banco): a família e o adulto pelo caminho canônico.
-      await useCreationSourceMode(connection, 'canonical')
+      // ── canonical (lote V7a: o selo e a ativação de verdade deste corte): a família e o adulto
+      // pelo caminho canônico.
+      await enterCanonicalCreationSource(connection)
       const kidList = await t.free.list(kid.actor, kidMolda)
       expect(kidList.result.items.map((item) => [item.itemId, item.revision]).sort()).toEqual([
         ['k-legado', 1],
@@ -749,21 +755,11 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       ).toBe(true)
       expect((await home.candidates(ids.kid, 10)).map((c) => c.itemId)).not.toContain('k-jogo')
       expect(await home.current(ids.kid, 'k-jogo')).toBeNull()
-      await useCreationSourceMode(connection, 'legacy')
-      expect((await home.candidates(ids.kid, 10)).find((c) => c.itemId === 'k-jogo')?.name).toBe(
-        'Obra',
-      )
-      expect((await subjectCreationReadSelection(db(), kidIdentity)).kind).toBe('legacy')
-      expect(
-        await ownership.owns(ids.kid, {
-          kind: 'created_work',
-          tool: 'molda',
-          workId: nativeKid.id,
-        }),
-      ).toBe(false)
-      expect(await failure(t.free.list(kid.actor, kidMolda))).toBeInstanceOf(
-        CreationReopenRequiredError,
-      )
+      // Lote V7a (revisão): depois de escrita nativa a volta é só para frente. A desativação recusa
+      // e a 0308 recusa tirar a linha de controle de canonical sem ela: a fonte segue virada.
+      expect(await leaveCanonicalCreationSource(connection)).toBe('native_writes')
+      expect((await subjectCreationReadSelection(db(), kidIdentity)).kind).toBe('canonical')
+      expect(await home.current(ids.kid, 'k-jogo')).toBeNull()
 
       // O V1 não mudou desde a importação: os transportes canônicos nunca o tocam.
       expect(await dumpV1(connection)).toEqual(v1AfterImport)

@@ -223,6 +223,16 @@ export async function readCreationSourceOperationRecord(
     .where(eq(operations.id, id))
     .limit(1)
   if (!row) return null
+  return checkedCreationSourceFreezeRow(row)
+}
+
+/**
+ * O registro V1 do freeze de uma linha já lida (o leitor versionado do lote V7a lê a linha uma vez
+ * e só então escolhe a versão). Byte a byte o que o leitor do V1 sempre conferiu.
+ */
+export function checkedCreationSourceFreezeRow(
+  row: typeof operations.$inferSelect & { createdAtUTC6: string },
+) {
   const record = checked(row.record, row.recordHash, 'source_operation_record', (value) =>
     CreationSourceOperationRecordSchema.parse(value),
   )

@@ -9,7 +9,10 @@ import {
   CreationSourceMigratingError,
   LearnerProfileRemovedError,
 } from '../../src/domain/creations/creation.errors'
-import { CreationHistoryUnavailableError } from '../../src/domain/creations/creation-history'
+import {
+  CreationHistoryConflictError,
+  CreationHistoryUnavailableError,
+} from '../../src/domain/creations/creation-history'
 import { LearningCreationContext } from '../../src/domain/creations/learning-creation-context'
 import { LearningIdentityUnavailableError } from '../../src/domain/learning/learning-identity.errors'
 import { LearningStorageUnavailableError } from '../../src/domain/learning/learning-storage.errors'
@@ -27,6 +30,7 @@ import {
 import { withPrivateLearningStorage } from '../../src/infrastructure/persistence/drizzle/private-learning-storage'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
 import { freeToolActorFixture } from '../fakes/free-tool-actor-fixture'
+import { activationRecordFixture } from '../support/creation-source-activation-record-fixture'
 import { institutionalLearningActorFixture } from '../support/learning-creation-context-fixture'
 
 /**
@@ -284,11 +288,19 @@ describe('gravador e leitor canônicos da família e do adulto (Bloqueio A, fech
     canonical: ['canonical', 2, operation],
   } as const
 
-  function canonicalTx(mode: keyof typeof rows) {
+  // Virada, lote V7a: em canonical a régua lê o registro da ativação (V2) e o vínculo com o corte.
+  const activation = activationRecordFixture(operation)
+  function canonicalTx(
+    mode: keyof typeof rows,
+    record: unknown[] | null = activation.row,
+    linked = true,
+  ) {
     const log: string[] = []
     const tx = drizzle(
       async (text) => {
         log.push(text)
+        if (text.includes('"creation_source_operations"')) return { rows: record ? [record] : [] }
+        if (text.includes('"creation_source_cuts"')) return { rows: [{ ok: linked }] }
         if (text.includes('"creation_source_controls"')) return { rows: [[...rows[mode]]] }
         return { rows: [] }
       },
@@ -338,11 +350,16 @@ describe('gravador e leitor canônicos da família e do adulto (Bloqueio A, fech
     expect(
       await refusal(() => assertCanonicalCreationRead(read.tx, async () => {}, context)),
     ).toBeNull()
-    // A leitura só lê a linha de controle da fotografia: sem a trava e sem FOR SHARE.
-    expect(read.log).toHaveLength(1)
+    // A leitura lê a linha de controle da fotografia e o registro da ativação (V2) com o vínculo
+    // ao corte, sem a trava e sem FOR SHARE.
+    expect(read.log).toHaveLength(3)
     expect(read.log[0]).toContain('"creation_source_controls"')
-    expect(read.log[0]).not.toContain('pg_advisory')
-    expect(read.log[0]).not.toContain('for share')
+    expect(read.log[1]).toContain('"creation_source_operations"')
+    expect(read.log[2]).toContain('"creation_source_cuts"')
+    for (const text of read.log) {
+      expect(text).not.toContain('pg_advisory')
+      expect(text).not.toContain('for share')
+    }
     for (const mode of ['legacy', 'frozen'] as const) {
       const blocked = canonicalTx(mode)
       expect(
@@ -350,6 +367,33 @@ describe('gravador e leitor canônicos da família e do adulto (Bloqueio A, fech
       ).toBeInstanceOf(
         mode === 'legacy' ? CreationReopenRequiredError : CreationSourceMigratingError,
       )
+    }
+  })
+
+  test('canonical sem um registro de ativação íntegro recusa (o leitor V2, lote V7a)', async () => {
+    const context = LearningCreationContext.capture(
+      freeToolActorFixture({ clock, kind: 'learner_profile' }),
+      clock,
+    )
+    // A simulação antiga (registro vazio, hashes falsos), o registro do freeze no lugar da
+    // ativação, o corte que não está mais ativado e a falta do registro: todos recusam.
+    const forged = [...activation.row]
+    forged[6] = {}
+    const frozen = [...activation.row]
+    frozen[4] = 'frozen'
+    frozen[5] = 1
+    for (const tx of [
+      canonicalTx('canonical', forged).tx,
+      canonicalTx('canonical', frozen).tx,
+      canonicalTx('canonical', activation.row, false).tx,
+      canonicalTx('canonical', null).tx,
+    ]) {
+      expect(
+        await refusal(() => assertCanonicalCreationWrite(tx, async () => {}, context)),
+      ).toBeInstanceOf(CreationHistoryConflictError)
+      expect(
+        await refusal(() => assertCanonicalCreationRead(tx, async () => {}, context)),
+      ).toBeInstanceOf(CreationHistoryConflictError)
     }
   })
 

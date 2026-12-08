@@ -1,14 +1,22 @@
 import { createHash, randomUUID } from 'node:crypto'
 import * as P from '@sistemazero/core/pensa'
-import { and, count, desc, eq, inArray, isNull, ne, sql } from 'drizzle-orm'
+import { and, count, desc, eq, inArray, ne, sql } from 'drizzle-orm'
 import { pensaOperationRetryable } from '../../../domain/pensa/operation-budget'
 import { pensaError } from '../../../domain/pensa/project.errors'
+import type { CreationSourceMode } from '../../../domain/ports/creation-source-mode.port'
 import { isAdultNamespaceClosed } from './adult-namespace-lifecycle'
 import type { Database } from './db'
+import {
+  lockPensaCreationSource,
+  pensaCreationStore,
+  pensaCreationWhere,
+  pensaDeletionPrefixes,
+  readPensaCreationSourceMode,
+  selectPensaCreation,
+} from './pensa-creation-source'
 import { lockPensaAccount, releasePensaReservation, releasePensaUsage } from './pensa-reservations'
 import {
   accountDeletionFences,
-  creations,
   pensaCheckpoints,
   pensaDeletionJobs,
   pensaExecutionEvents,
@@ -37,6 +45,11 @@ export interface PensaProjectState {
   gameCreation: P.PensaCreationRef | null
   restoredSaveRevision: string | null
   studioAuthoring: P.PensaAuthoring
+  /**
+   * Virada, lote V6b: o modo da fonte das criações que esta carga leu (a fotografia). Quem grava
+   * confere de novo sob a trava (`lockPensaCreationSource`).
+   */
+  creationSourceMode: CreationSourceMode
 }
 
 const activeDraftStatuses = ['collecting', 'needs_choice', 'ready']
@@ -152,17 +165,20 @@ export class DrizzlePensaProjectRepository {
         .where(eq(pensaMissionProgress.projectId, projectId))
     ).map((r) => P.PensaMissionProgressSchema.parse(r.data))
     const revision = revisionRow ? P.PensaProjectRevisionSchema.parse(revisionRow.snapshot) : null
+    // Virada, lote V6b: o jogo vem do armazenamento da fonte (o V1 em `legacy` e `frozen`, o
+    // canônico em `canonical`), lido pelo sujeito e pelo `item_id`, sem trava.
+    const creationSourceMode = await readPensaCreationSourceMode(tx, 'snapshot')
+    const gameStore = pensaCreationStore(creationSourceMode)
+    const gameItem = { tool: 'studio' as const, itemId: pensaGameId(projectId) }
     if (project.gameProfileId) {
       const boundGame = await tx
-        .select({ id: creations.id })
-        .from(creations)
+        .select({ id: gameStore.table.id })
+        .from(gameStore.table)
         .where(
-          and(
-            eq(creations.userId, project.gameProfileId),
-            eq(creations.audience, project.audience),
-            eq(creations.tool, 'studio'),
-            eq(creations.itemId, pensaGameId(projectId)),
-            isNull(creations.deletedAt),
+          pensaCreationWhere(
+            gameStore,
+            { userId: project.gameProfileId, audience: project.audience },
+            gameItem,
           ),
         )
         .limit(1)
@@ -198,20 +214,13 @@ export class DrizzlePensaProjectRepository {
     )
       .reverse()
       .map((r) => P.PensaMessageSchema.parse(r.data))
-    const hasGame = await tx
-      .select()
-      .from(creations)
-      .where(
-        and(
-          eq(creations.userId, programmerProfileId),
-          eq(creations.audience, project.audience),
-          eq(creations.tool, 'studio'),
-          eq(creations.itemId, pensaGameId(projectId)),
-          isNull(creations.deletedAt),
-        ),
-      )
-      .limit(1)
-    const game = hasGame[0]
+    const game = await selectPensaCreation(
+      tx,
+      gameStore,
+      { userId: programmerProfileId, audience: project.audience },
+      gameItem,
+      null,
+    )
     const gameCreation: P.PensaCreationRef | null =
       game?.storageRef && !game.pendingRevision
         ? {
@@ -239,7 +248,7 @@ export class DrizzlePensaProjectRepository {
         ? String(restore.output.nextSaveRevision)
         : null
     const codeLocked =
-      hasGame.length > 0 ||
+      game !== undefined ||
       progress.some(
         (p) =>
           p.status !== 'planned' &&
@@ -256,6 +265,7 @@ export class DrizzlePensaProjectRepository {
       gameCreation,
       restoredSaveRevision,
       studioAuthoring: game?.kind === 'pro' ? 'code' : (revision?.technical.authoring ?? 'blocks'),
+      creationSourceMode,
       team: {
         viewerProfileId: actor.profileId,
         ownerProfileId: project.userId,
@@ -502,13 +512,16 @@ export class DrizzlePensaProjectRepository {
   ) {
     if (operation.status === 'succeeded' || operation.status === 'cancelled') return
     if (operation.kind === 'restore' && Array.isArray(operation.output.files)) {
-      const destinations = operation.output.files.flatMap((file) =>
-        file &&
-        typeof file === 'object' &&
-        'destination' in file &&
-        typeof file.destination === 'string'
-          ? [file.destination]
-          : [],
+      // Virada, lote V6b: um destino canônico fica com a retirada canônica (registrado na reserva).
+      const destinations = pensaDeletionPrefixes(
+        operation.output.files.flatMap((file) =>
+          file &&
+          typeof file === 'object' &&
+          'destination' in file &&
+          typeof file.destination === 'string'
+            ? [file.destination]
+            : [],
+        ),
       )
       if (destinations.length)
         await tx.insert(pensaDeletionJobs).values({
@@ -647,6 +660,7 @@ export class DrizzlePensaProjectRepository {
         `${b.existing?.profileId}/${b.existing?.tool}/${b.existing?.creationId}`,
       ),
     )
+    let store: ReturnType<typeof pensaCreationStore> | null = null
     for (const slot of slots) {
       if (!slot.existing) continue
       const ref = slot.existing
@@ -656,20 +670,15 @@ export class DrizzlePensaProjectRepository {
           : state.members.find((m) => m.profileId === ref.profileId)?.accountId
       if (!accountId || ref.tool === 'studio')
         pensaError('CREATION_CHANGED', 'Escolha uma arte guardada por uma pessoa desta equipe.')
-      const [saved] = await tx
-        .select()
-        .from(creations)
-        .where(
-          and(
-            eq(creations.userId, ref.profileId),
-            eq(creations.audience, state.project.audience),
-            eq(creations.accountId, accountId),
-            eq(creations.tool, ref.tool),
-            eq(creations.itemId, ref.creationId),
-            isNull(creations.deletedAt),
-          ),
-        )
-        .for('update')
+      // Virada, lote V6b: o modo de novo, sob a trava compartilhada da fonte, antes da primeira arte.
+      store ??= pensaCreationStore(await lockPensaCreationSource(tx, state.creationSourceMode))
+      const saved = await selectPensaCreation(
+        tx,
+        store,
+        { userId: ref.profileId, audience: state.project.audience, accountId },
+        { tool: ref.tool, itemId: ref.creationId },
+        'update',
+      )
       if (!saved?.storageRef || saved.pendingRevision)
         pensaError('CREATION_NOT_SAVED', 'Espere a arte escolhida ficar guardada na conta.')
       if (
@@ -722,6 +731,7 @@ export class DrizzlePensaProjectRepository {
     requireComplete = true,
   ) {
     const slots = state.revision?.definition.assetSlots ?? []
+    let store: ReturnType<typeof pensaCreationStore> | null = null
     for (const delivery of deliveries) {
       const ref = delivery.creation
       if (
@@ -730,20 +740,16 @@ export class DrizzlePensaProjectRepository {
         (mission.destination === 'studio' && ref.creationId !== pensaGameId(state.project.id))
       )
         pensaError('CREATION_CHANGED', 'Escolha a criação desta missão.')
-      const [saved] = await tx
-        .select()
-        .from(creations)
-        .where(
-          and(
-            eq(creations.userId, actor.profileId),
-            eq(creations.audience, actor.audience ?? 'kids'),
-            eq(creations.accountId, actor.accountId),
-            eq(creations.tool, ref.tool),
-            eq(creations.itemId, ref.creationId),
-            isNull(creations.deletedAt),
-          ),
-        )
-        .for('update')
+      // Virada, lote V6b: o modo de novo, sob a trava compartilhada da fonte, antes da primeira
+      // entrega; a criação vem do armazenamento da fonte, travada como antes.
+      store ??= pensaCreationStore(await lockPensaCreationSource(tx, state.creationSourceMode))
+      const saved = await selectPensaCreation(
+        tx,
+        store,
+        { userId: actor.profileId, audience: actor.audience ?? 'kids', accountId: actor.accountId },
+        { tool: ref.tool, itemId: ref.creationId },
+        'update',
+      )
       if (!saved?.storageRef || saved.pendingRevision)
         pensaError('CREATION_NOT_SAVED', 'Espere sua criação ficar guardada na conta.')
       if (
@@ -825,7 +831,11 @@ export class DrizzlePensaProjectRepository {
         id: projectId,
         accountId: actor.accountId,
         profileId: actor.profileId,
-        prefixes: [...people.map((p) => `creations/${p}/pensa/${projectId}/`), ...abandoned],
+        // Virada, lote V6b: os destinos canônicos ficam com a retirada canônica.
+        prefixes: [
+          ...people.map((p) => `creations/${p}/pensa/${projectId}/`),
+          ...pensaDeletionPrefixes(abandoned),
+        ],
         notBefore: new Date(now.getTime() + 600_000),
         createdAt: now,
         updatedAt: now,

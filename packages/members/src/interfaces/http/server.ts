@@ -80,6 +80,10 @@ import {
   coursePublicationRoutes,
 } from './routes/course-publication.routes'
 import { creationCleanupRoutes } from './routes/creation-cleanup.routes'
+import {
+  type CreationSourceCutObjectsRoutesDeps,
+  creationSourceCutObjectsRoutes,
+} from './routes/creation-source-cut-objects.routes'
 import { type CreationsRoutesDeps, creationsRoutes } from './routes/creations.routes'
 import { currentOwnedLessonRoutes } from './routes/current-owned-lesson.routes'
 import { editorialRoutes } from './routes/editorial.routes'
@@ -272,6 +276,11 @@ export interface HttpDeps {
   canonicalLessonCreations?: CanonicalLessonCreationsRoutesDeps
   nativeFreeCreations?: NativeFreeCreationsRoutesDeps
   canonicalPintaCausal?: CanonicalPintaCausalRoutesDeps
+  /**
+   * Virada, lote V7a: a rota privada dos bytes da importação (claim e measure), só com o token
+   * interno e o member-shell. Fora do gateway público. Sem ela, a rota não existe.
+   */
+  creationSourceCutObjects?: CreationSourceCutObjectsRoutesDeps
   /** Revisão do C3b: a entrega do desenho do Pinta em casa desse perfil (transporte privado). */
   schoolOriginLessonDeliveries?: SchoolOriginLessonDeliveriesRoutesDeps
   /** C4: a fonte do jogo do mural da escola (só o serviço das escolas). */
@@ -616,6 +625,11 @@ export function createServer(deps: HttpDeps) {
   app.use(
     deps.canonicalPintaCausal
       ? canonicalPintaCausalRoutes(deps.canonicalPintaCausal)
+      : new Elysia(),
+  )
+  app.use(
+    deps.creationSourceCutObjects
+      ? creationSourceCutObjectsRoutes(deps.creationSourceCutObjects)
       : new Elysia(),
   )
   app.use(

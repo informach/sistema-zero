@@ -8,8 +8,13 @@ import {
   type CreationCutImportAdmissionSchema,
   type CreationCutImportCommitSchema,
   CreationCutOperationResultSchema,
+  type CreationCutSkips,
+  CreationCutSkipsSchema,
+  type CreationCutView,
   CreationCutViewSchema,
+  type CreationSourceActivate,
   CreationSourceActivateSchema,
+  type CreationSourceDeactivate,
   creationCutInitialHash,
   creationCutPageHash,
   creationCutRequestHash,
@@ -70,7 +75,7 @@ export const CreationCutOperationRecordSchema = z
       before.freeze.version !== after.freeze.version ||
       before.createdAt !== after.createdAt ||
       before.state === 'aborted' ||
-      before.state === 'activated'
+      (before.state === 'activated' && command.action !== 'deactivate')
     )
       ctx.addIssue({ code: 'custom', message: 'Transição sem estado anterior correlacionado.' })
     else if (
@@ -87,9 +92,29 @@ export const CreationCutOperationRecordSchema = z
       (command.action === 'abort' &&
         (after.state !== 'aborted' || command.expectedChainHash !== before.chainHash)) ||
       ((command.action === 'import_admission' || command.action === 'import_commit') &&
-        (before.state !== 'captured' || after.state !== 'captured'))
+        (before.state !== 'captured' || after.state !== 'captured')) ||
+      // Virada, lote V7a: a ativação sai do manifesto selado; a desativação volta a ele.
+      (command.action === 'activate' &&
+        (before.state !== 'manifest_sealed' ||
+          after.state !== 'activated' ||
+          command.manifestHash !== before.manifestHash ||
+          command.freeze.operationId !== before.freeze.operationId ||
+          command.freeze.version !== before.freeze.version)) ||
+      (command.action === 'deactivate' &&
+        (before.state !== 'activated' ||
+          after.state !== 'manifest_sealed' ||
+          command.expectedChainHash !== before.chainHash))
     )
       ctx.addIssue({ code: 'custom', message: 'Ação incompatível com os estados do manifesto.' })
+    // Lote V7a: os pulados nascem só no selo e não mudam depois dele.
+    if (
+      before &&
+      command.action !== 'begin' &&
+      command.action !== 'seal_manifest' &&
+      creationCutValueHash('skips', before.skipped ?? null) !==
+        creationCutValueHash('skips', after.skipped ?? null)
+    )
+      ctx.addIssue({ code: 'custom', message: 'Os pulados do selo mudaram depois do selo.' })
     if (before && command.action !== 'begin') {
       const keyText = (key: typeof before.lastCursor) => (key ? creationHistoryKeyText(key) : null)
       const resultItems = record.result.items
@@ -174,7 +199,10 @@ export const CreationCutOperationRecordSchema = z
           resultItems.length ||
           after.unresolvedCount !== before.unresolvedCount ||
           (command.action === 'seal_manifest' &&
-            (before.unresolvedCount !== 0 ||
+            // Lote V7a: só a chave de sujeito pulado (registrado no selo) pode seguir pendente.
+            (before.unresolvedCount !== (after.skipped?.unresolved ?? 0) ||
+              creationCutValueHash('skips', command.expectedSkips ?? null) !==
+                creationCutValueHash('skips', after.skipped ?? null) ||
               after.chainHash !==
                 creationCutValueHash('seal', {
                   previousHash: before.chainHash,
@@ -190,18 +218,174 @@ export const CreationCutOperationRecordSchema = z
                 })))
         )
           ctx.addIssue({ code: 'custom', message: 'Fechamento sem cadeia correspondente.' })
+      } else if (command.action === 'activate' || command.action === 'deactivate') {
+        if (
+          resultItems.length ||
+          after.pageCount !== before.pageCount ||
+          after.itemCount !== before.itemCount ||
+          after.unresolvedCount !== before.unresolvedCount ||
+          after.manifestHash !== before.manifestHash ||
+          keyText(after.lastCursor) !== keyText(before.lastCursor) ||
+          after.endReached !== before.endReached ||
+          after.chainHash !== creationSourceActivationChainHash(command, before.chainHash)
+        )
+          ctx.addIssue({ code: 'custom', message: 'Ativação sem cadeia correspondente.' })
       }
     }
   })
 export type CreationCutOperationRecord = z.infer<typeof CreationCutOperationRecordSchema>
 
-/** Prepared reader contract only; V1 frozen records and hashes remain unchanged. */
+/** Virada, lote V7a: a cadeia do manifesto na ativação e na desativação (a coorte não muda). */
+export function creationSourceActivationChainHash(
+  command: CreationSourceActivate | CreationSourceDeactivate,
+  previousHash: string,
+) {
+  return command.action === 'activate'
+    ? creationCutValueHash('activate', {
+        previousHash,
+        operationId: command.id,
+        manifestHash: command.manifestHash,
+      })
+    : creationCutValueHash('deactivate', {
+        previousHash,
+        operationId: command.id,
+        activationOperationId: command.activationOperationId,
+      })
+}
+
+/** O hash do manifesto selado (os pulados entram só quando o selo os registra, lote V7a). */
+export function creationCutManifestHash(input: {
+  freeze: CreationCutView['freeze']
+  chainHash: string
+  itemCount: number
+  itemsRoot: string
+  skipped?: CreationCutSkips
+}) {
+  return creationCutValueHash('manifest', {
+    freeze: input.freeze,
+    chainHash: input.chainHash,
+    itemCount: input.itemCount,
+    itemsRoot: input.itemsRoot,
+    ...(input.skipped ? { skipped: input.skipped } : {}),
+  })
+}
+
+/** Virada, lote V7a: por que a importação pula o sujeito de um item do selo. */
+export const CREATION_CUT_SKIP_REASONS = [
+  'fenced',
+  'erased',
+  'school_origin',
+  'conflicting_origin',
+  'same_uuid',
+  'native_canonical',
+  'not_anchored',
+] as const
+export type CreationCutSkipReason = (typeof CREATION_CUT_SKIP_REASONS)[number]
+export interface CreationCutSkipEntry {
+  keyHash: string
+  itemHash: string
+  subjectKind: 'adult_account' | 'learner_profile'
+  subjectId: string
+  reason: CreationCutSkipReason
+  classification: 'anchored' | 'needs_resolution'
+}
+/** A raiz dos pulados, na ordem da chave (o livro do selo e o manifesto usam a mesma). */
+export function creationCutSkipsSummary(
+  entries: readonly CreationCutSkipEntry[],
+): CreationCutSkips {
+  const sorted = [...entries].sort((a, b) =>
+    a.keyHash < b.keyHash ? -1 : a.keyHash > b.keyHash ? 1 : 0,
+  )
+  return {
+    items: sorted.length,
+    unresolved: sorted.filter((entry) => entry.classification === 'needs_resolution').length,
+    root: creationCutValueHash(
+      'skips_root',
+      sorted.map((entry) => ({
+        keyHash: entry.keyHash,
+        itemHash: entry.itemHash,
+        subjectKind: entry.subjectKind,
+        subjectId: entry.subjectId,
+        reason: entry.reason,
+        classification: entry.classification,
+      })),
+    ),
+  }
+}
+
+/**
+ * Virada, lote V7a: o recibo da drenagem. Na pausa o gatilho 0219 recusa toda escrita V1; o que
+ * sobra é um envio já assinado (URL de até 600 s). A ativação espera a folga da retirada (20 min)
+ * desde o freeze, e o recibo guarda esses fatos.
+ */
+export const CREATION_SOURCE_DRAIN_GRACE_MS = 20 * 60_000
+export const CreationSourceDrainReceiptSchema = z.strictObject({
+  freezeOperationId: IdentityUuidSchema,
+  frozenAt: z.iso.datetime({ precision: 6 }),
+  graceMs: z.literal(CREATION_SOURCE_DRAIN_GRACE_MS),
+  uploadUrlTtlSeconds: z.number().int().positive(),
+  guard: z.literal('guard_legacy_creation_source'),
+})
+export type CreationSourceDrainReceipt = z.infer<typeof CreationSourceDrainReceiptSchema>
+export const creationSourceDrainReceiptHash = (receipt: CreationSourceDrainReceipt) =>
+  creationCutValueHash('drain_receipt', CreationSourceDrainReceiptSchema.parse(receipt))
+
+const count = z.number().int().min(0).max(2147483647)
+/**
+ * Virada, lote V7a: a projeção das linhas e intenções nativas de família e adulto (todas as tabelas
+ * canônicas nativas: as seis da importação, os objetos do Molda e da aula, as intenções numeradas
+ * e as da aula), por colunas fixas: uma coluna acrescentada depois não muda o hash. O sujeito
+ * fechado (apagado ou cercado) fica fora, na linha de base e na conferência.
+ */
+export const CREATION_SOURCE_NATIVE_PROJECTION = 'native-canonical-v1'
+export const CreationSourceNativeBaselineEntrySchema = z.strictObject({
+  subject: z.string().min(1).max(80),
+  rows: count,
+  intents: count,
+  hash: Sha256Schema,
+})
+export type CreationSourceNativeBaselineEntry = z.infer<
+  typeof CreationSourceNativeBaselineEntrySchema
+>
+export const creationSourceNativeBaselineHash = (
+  entries: readonly CreationSourceNativeBaselineEntry[],
+) => creationCutValueHash('native_baseline', entries)
+/** O que a ativação provou no SQL, dentro da transação dela (lote V7a). */
+export const CreationSourceActivationProofSchema = z.strictObject({
+  drain: CreationSourceDrainReceiptSchema,
+  imports: z.strictObject({ keys: count, commits: count, root: Sha256Schema }),
+  objects: z.strictObject({ measured: count, root: Sha256Schema }),
+  retirementRoot: Sha256Schema,
+  skipped: CreationCutSkipsSchema.nullable(),
+  /** Os sujeitos pulados ativos com histórico V1 aceitos expressamente (só na staging). */
+  acceptedSkips: z.strictObject({ subjects: count, root: Sha256Schema }).nullable(),
+  importedRows: count,
+  erasedDuringFreeze: count,
+  /**
+   * A linha de base nativa (a lista por sujeito fica na coluna `native_baseline` da operação; aqui
+   * o hash dela e os totais), para a prova da desativação.
+   */
+  native: z.strictObject({
+    projection: z.literal(CREATION_SOURCE_NATIVE_PROJECTION),
+    subjects: count,
+    rows: count,
+    intents: count,
+    baselineHash: Sha256Schema,
+  }),
+})
+export type CreationSourceActivationProof = z.infer<typeof CreationSourceActivationProofSchema>
+
+/**
+ * Virada, lote V7a: o registro da ativação (V2). O freeze segue no V1, byte a byte. A prova
+ * (`proof`) é o que a transação da ativação conferiu no SQL; a desativação compara com ela.
+ */
 export const CreationSourceActivationRecordSchema = z
   .strictObject({
     version: z.literal('creation-source-operation-v2'),
     command: CreationSourceActivateSchema,
     audit: CreationHistoryAuditSchema,
     manifest: CreationCutViewSchema,
+    proof: CreationSourceActivationProofSchema,
     before: z.strictObject({
       mode: z.literal('frozen'),
       version: z.literal(1),
@@ -225,7 +409,15 @@ export const CreationSourceActivationRecordSchema = z
       manifest.manifestHash !== command.manifestHash ||
       manifest.state !== 'activated' ||
       manifest.revision !== command.expectedRevision + 1 ||
-      manifest.updatedAt !== record.createdAt
+      manifest.updatedAt !== record.createdAt ||
+      record.proof.drain.freezeOperationId !== command.freeze.operationId ||
+      creationSourceDrainReceiptHash(record.proof.drain) !== command.drainReceiptHash ||
+      record.proof.imports.root !== command.importsRoot ||
+      record.proof.objects.root !== command.objectsRoot ||
+      record.proof.retirementRoot !== command.retirementRoot ||
+      creationCutValueHash('skips', record.proof.skipped) !==
+        creationCutValueHash('skips', manifest.skipped ?? null) ||
+      (command.acceptedSkipsRoot ?? null) !== (record.proof.acceptedSkips?.root ?? null)
     )
       ctx.addIssue({
         code: 'custom',
@@ -276,4 +468,59 @@ export class CreationCutIncompleteError extends DomainError {
   constructor() {
     super('A captura integral e a classificação de geração ainda não estão comprovadas.')
   }
+}
+/** Virada, lote V7a: o selo recusa enquanto um sujeito ativo tem chave pendente. */
+export class CreationCutActiveUnresolvedError extends DomainError {
+  readonly code = 'CREATION_SOURCE_CUT_ACTIVE_UNRESOLVED'
+  constructor(readonly count: number) {
+    super(
+      `Há ${count} chave(s) pendente(s) de sujeito ativo. Classifique ou resolva antes de selar. Nada foi feito.`,
+    )
+  }
+}
+/** Virada, lote V7a: a ativação recusa sem gravar nada, com o motivo. */
+export class CreationSourceActivationRefusedError extends DomainError {
+  readonly code = 'CREATION_SOURCE_ACTIVATION_REFUSED'
+}
+
+/** Virada, lote V7a: o que ainda impede a ativação, cada um com a contagem (só a prévia mostra). */
+export const CREATION_SOURCE_ACTIVATION_BLOCKERS = {
+  cut_not_sealed: 'o corte não está selado',
+  drain_pending: 'a folga da drenagem (20 min desde o freeze) ainda não passou',
+  items_without_commit: 'chave de sujeito ativo sem importação confirmada',
+  admissions_without_commit: 'admissão sem commit',
+  objects_unmeasured: 'arquivo sem recibo medido',
+  objects_unequal: 'arquivo medido diferente da origem',
+  imported_rows_changed: 'linha importada diferente do livro',
+  imported_rows_missing: 'linha importada sumida sem apagamento legítimo',
+  imported_rows_outside_cut: 'linha importada fora deste corte',
+  active_skipped_subjects: 'sujeito pulado ativo com histórico V1 (resolver antes de ativar)',
+} as const
+export type CreationSourceActivationBlocker = keyof typeof CREATION_SOURCE_ACTIVATION_BLOCKERS
+
+/** A prévia da ativação, só lendo: as provas e o comando que a ativação vai conferir de novo. */
+export interface CreationSourceActivationPreview {
+  cut: CreationCutView
+  drain: CreationSourceDrainReceipt
+  drainReadyAt: string
+  imports: { keys: number; commits: number; root: string }
+  itemsWithoutCommit: number
+  admissionsWithoutCommit: number
+  objects: { measured: number; planned: number; unequal: number; root: string }
+  retirementRoot: string
+  rows: { importedRows: number; changed: number; outside: number; missing: number; erased: number }
+  /**
+   * Os sujeitos do livro do selo, nem cercados nem apagados, que ainda têm linhas V1: depois da
+   * ativação o V1 deles some da tela e salvar falha (o qualify recusa sujeito com histórico).
+   * A lista tem ids e fica só no arquivo do operador.
+   */
+  activeSkipped: {
+    subjects: number
+    reasons: Partial<Record<CreationCutSkipReason, number>>
+    root: string
+    list: { subjectKind: string; subjectId: string; reason: CreationCutSkipReason }[]
+  }
+  native: { subjects: number; rows: number; intents: number; baselineHash: string }
+  blockers: Partial<Record<CreationSourceActivationBlocker, number>>
+  command: Omit<CreationSourceActivate, 'purpose' | 'action' | 'id'>
 }

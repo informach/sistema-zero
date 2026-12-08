@@ -34,6 +34,7 @@ import { reapCanonicalPintaUnits } from '../../src/infrastructure/persistence/dr
 import { DrizzleCreationHistoryClassificationRepository } from '../../src/infrastructure/persistence/drizzle/creation-history-classification.repository'
 import { DrizzleCreationHistoryImportRepository } from '../../src/infrastructure/persistence/drizzle/creation-history-import.repository'
 import { DrizzleCreationSourceRepository } from '../../src/infrastructure/persistence/drizzle/creation-source.repository'
+import { DrizzleCreationSourceActivationRepository } from '../../src/infrastructure/persistence/drizzle/creation-source-activation.repository'
 import { DrizzleCreationSourceCutRepository } from '../../src/infrastructure/persistence/drizzle/creation-source-cut.repository'
 import { canonicalCreationSqlStore } from '../../src/infrastructure/persistence/drizzle/creation-sql-store'
 import { DrizzleCreationSubjectAnchoringStore } from '../../src/infrastructure/persistence/drizzle/creation-subject-anchoring'
@@ -63,7 +64,7 @@ import {
   seedV1Floor,
   seedV1StudioHead,
 } from '../support/creation-history-import-fixture'
-import { withCreationSourceMode } from '../support/creation-source-mode-fixture'
+import { enterCanonicalCreationSource } from '../support/creation-source-mode-fixture'
 import { insertCreationSubjectGenerationFixture } from '../support/creation-subject-generation-fixture'
 import { lessonCreationProtocolFixture } from '../support/lesson-creation-protocol-fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
@@ -107,6 +108,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         cuts: new DrizzleCreationSourceCutRepository(db(), clock),
         classifier: new DrizzleCreationHistoryClassificationRepository(db(), clock),
         imports,
+        activation: new DrizzleCreationSourceActivationRepository(db(), clock),
         clock,
       })
       const anchoring = new CreationSubjectAnchoringService({
@@ -722,6 +724,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         cuts: new DrizzleCreationSourceCutRepository(db(), clock),
         classifier: new DrizzleCreationHistoryClassificationRepository(db(), clock),
         imports: flaky,
+        activation: new DrizzleCreationSourceActivationRepository(db(), clock),
         clock,
       })
       const partial = await crashing.import(actor, { run, cutId, apply: true })
@@ -799,25 +802,30 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         ).toMatchObject({ ok: true })
       }
 
-      // Nova rodada: a chave igual entra de novo, a nova entra, a mudada fica bloqueada (o vínculo
-      // revisado é imutável e guarda o hash antigo).
+      // Nova rodada: a chave igual entra de novo e a nova entra. A mudada também: o vínculo revisado
+      // segue imutável, e o lote V7a acrescenta a renovação dele (o hash antigo e o novo, presos a
+      // esta pausa), sem decisão nova.
       const second = randomUUID()
       await cut.freeze(actor, { run: second })
       const secondCut = (await cut.capture(actor, { run: second })).cut.id
       const classified = await cut.classify(actor, { run: second, cutId: secondCut, apply: true })
       expect(classified).toMatchObject({
         anchored: 1,
-        assigned: 1,
-        pending: { origin_unproven: 1 },
+        assigned: 2,
+        renewed: 1,
+        pending: {},
       })
+      const renewals = await q()<{ n: number }[]>`
+        select count(*)::int as n from members.creation_subject_binding_renewals where user_id=${adult}`
+      expect(renewals[0]?.n).toBe(1)
       await cut.precopy(actor, { run: second, apply: true })
       await drainCreationPrecopies(imports, storage)
       const fresh = await cut.import(actor, { run: second, cutId: secondCut, apply: true })
-      expect(fresh).toMatchObject({ committed: 2, blocked: { item_not_anchored: 1 } })
+      expect(fresh).toMatchObject({ committed: 3, blocked: {}, failed: {} })
       const status = await cut.status(actor, secondCut)
       expect(status.adoptedRows).toBe(0)
-      expect(status.importedRows).toEqual({ learning_creations: 2 })
-      expect(await rows('learning_creations', 'subject_id', adult)).toHaveLength(2)
+      expect(status.importedRows).toEqual({ learning_creations: 3 })
+      expect(await rows('learning_creations', 'subject_id', adult)).toHaveLength(3)
       expect((await cut.proof(actor)).importedRowsChanged).toBe(0)
     }, 180000)
 
@@ -1229,8 +1237,9 @@ ${formatCreationCutStepSummary(forced, 'r.json')}`)
 
       // Linhas NATIVAS gravadas na pausa seguem vivas: a retirada pega. A casa ao vivo segue a régua
       // da V5: fora de `canonical`, só a linha canônica do perfil da escola aparece; a da família (que
-      // o gravador nativo só grava em `canonical`, o Bloqueio A) aparece com a fonte virada
-      // (simulada aqui, voltando depois à pausa do corte).
+      // o gravador nativo só grava em `canonical`, o Bloqueio A) fica na linha canônica, para quando a
+      // fonte virar. (Lote V7a, revisão: virar exige o selo e a ativação deste corte, e a prova segue
+      // com a volta; a leitura em canonical é da bateria da ativação.)
       const native = {
         kind: 'learner_profile' as const,
         profileId: ids.nativeKid,
@@ -1286,9 +1295,11 @@ ${formatCreationCutStepSummary(forced, 'r.json')}`)
           attempts: 0,
         })
       expect(await home.current(ids.nativeKid, 'n-jogo')).toBeNull()
-      await withCreationSourceMode(database.connection, 'canonical', async () => {
-        expect((await home.current(ids.nativeKid, 'n-jogo'))?.storageRef).toBe(nativeRef)
-      })
+      expect(
+        (await rows('learning_creations', 'subject_id', ids.nativeKid)).map(
+          (entry) => (entry.row as { storage_ref?: string }).storage_ref,
+        ),
+      ).toEqual([nativeRef])
       const later = clock()
       const job = await retirement.claim(later, new Date(later.getTime() - 600_000))
       expect(job?.subject).toEqual(native)
@@ -1395,19 +1406,9 @@ ${formatCreationCutStepSummary(forced, 'r.json')}`)
         ticket: null,
       })
 
-      // Simula a ativação da V7 neste banco descartável (como em creation-source-writer-guards).
-      // O repositório da aula ainda não lê esta ativação simulada (o registro da operação da fonte
-      // só aceita o freeze até a V7): o teste roda as mesmas funções SQL que o caminho canônico da
-      // aula chama dentro da transação dele, depois de ler a fonte.
-      const activation = randomUUID()
-      await q().unsafe(
-        'alter table members.creation_source_operations drop constraint creation_source_operations_state_check',
-      )
-      await q()`insert into members.creation_source_operations
-        (id,actor_id,actor_session_id,request_hash,mode,version,record,record_hash,created_at)
-        values (${activation},${randomUUID()},${randomUUID()},${'a'.repeat(64)},'canonical',2,'{}'::jsonb,${'b'.repeat(64)},now())`
-      await q()`update members.creation_source_controls
-        set mode='canonical', version=2, operation_id=${activation} where id='creations'`
+      // A fonte virada (lote V7a: o selo e a ativação de verdade deste corte). O teste roda as
+      // mesmas funções SQL que o caminho canônico da aula chama dentro da transação dele.
+      await enterCanonicalCreationSource(database.connection)
 
       // Trocar: a revisão 2 reaproveita a parte importada (sem subir de novo) e retira o principal.
       const reserving = lessonCreationProtocolFixture('lesson-studio', 'reserve', {

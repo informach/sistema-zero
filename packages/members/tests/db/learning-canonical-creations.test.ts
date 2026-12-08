@@ -38,10 +38,7 @@ import {
   learningCreations,
   learningPintaCausalObjects,
 } from '../../src/infrastructure/persistence/drizzle/schema'
-import {
-  useCreationSourceMode,
-  withCreationSourceMode,
-} from '../support/creation-source-mode-fixture'
+import { enterCanonicalCreationSource } from '../support/creation-source-mode-fixture'
 import { insertFreeToolLicenseFixture } from '../support/free-tool-license-fixture'
 import { learningCreationContextFixture } from '../support/learning-creation-context-fixture'
 import {
@@ -58,23 +55,41 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-02 U1b: stores canônicos de cria�
   const db = () => database.connection.db
   const native = (readClock = clock) =>
     new DrizzleCanonicalLearningCreationsRepository(db(), readClock)
+  async function openDatabase() {
+    const opened = await openAccessRightsDatabase()
+    await opened.connection.db.insert(adultJourneyPolicy).values({
+      id: 'adult',
+      version: 1,
+      updatedAt: clock(),
+      policy: {
+        schemaVersion: 1,
+        stages: [{ id: 'inicio', title: 'Início', requirements: [], capabilities: ['pinta'] }],
+      },
+    })
+    return opened
+  }
   beforeAll(async () => {
-    database = await openAccessRightsDatabase()
-    // Virada, lote V5: o gravador canônico da família e do adulto só grava com a fonte virada; a
-    // semente V1 grava com a fonte em `legacy` (o gatilho 0219).
-    await useCreationSourceMode(database.connection, 'canonical')
-    await db()
-      .insert(adultJourneyPolicy)
-      .values({
-        id: 'adult',
-        version: 1,
-        updatedAt: clock(),
-        policy: {
-          schemaVersion: 1,
-          stages: [{ id: 'inicio', title: 'Início', requirements: [], capabilities: ['pinta'] }],
-        },
-      })
+    database = await openDatabase()
+    // Virada, lotes V5 e V7a: o gravador canônico da família e do adulto só grava com a fonte
+    // virada (a ativação de verdade deste banco).
+    await enterCanonicalCreationSource(database.connection)
   }, 60000)
+  /**
+   * Lote V7a (revisão): a prova que semeia o V1 (só em `legacy`, pelo gatilho 0219) roda num banco
+   * próprio, com a semente antes da virada. Depois de uma escrita nativa a fonte não volta ao
+   * legado (só para frente), então o banco das outras provas fica em `canonical`.
+   */
+  async function onLegacyDatabase(work: () => Promise<void>) {
+    const shared = database
+    database = await openDatabase()
+    try {
+      await work()
+    } finally {
+      const own = database
+      database = shared
+      await own.close()
+    }
+  }
   afterAll(async () => {
     await database?.close()
   })
@@ -169,132 +184,150 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-02 U1b: stores canônicos de cria�
       return error
     }
   }
-  test('adulto regular antigo na Kids, adulto canônico e criança igual conservam três pisos e paletas independentes', async () => {
-    const f = await fixture(),
-      legacy = new DrizzleCreationsRepository(db(), 'kids'),
-      input = palette()
-    // A semente V1 grava com a fonte em `legacy` (o gatilho 0219); depois volta ao `canonical`.
-    await withCreationSourceMode(database.connection, 'legacy', async () => {
-      const old = await legacy.reserveUpload({
-        ...input,
-        userId: f.creator,
-        accountId: f.creator,
-        now: clock(),
-      })
-      if (!old.ok || !old.paletteTicket)
-        throw new Error('A fonte exige ticket real da paleta antiga.')
-      // Prova da persistência do protocolo: a verificação de bytes R2 é outra unidade, não um Auth fake.
-      expect(
-        await legacy.commit({
-          userId: f.creator,
-          tool: 'pinta',
-          itemId: input.itemId,
-          revision: old.revision,
-          storageRef: 'não usado pelo protocolo de paleta',
-          now: clock(),
-          limits,
-          paletteProof: { accountId: f.creator, ticket: old.paletteTicket, sha256: 'a'.repeat(64) },
-        }),
-      ).toMatchObject({ ok: true })
-    })
-    const oldRows = await db().select().from(creations).where(eq(creations.userId, f.creator)),
-      oldFloors = await db()
-        .select()
-        .from(creationInventoryFloors)
-        .where(eq(creationInventoryFloors.userId, f.creator))
-    const childReservation = await native().reserve(f.child, palette()),
-      adultReservation = await native().reserve(f.adult, palette())
-    if (
-      !childReservation.ok ||
-      !childReservation.paletteTicket ||
-      !adultReservation.ok ||
-      !adultReservation.paletteTicket
-    )
-      throw new Error('As duas identidades reais precisam de intenções distintas.')
-    expect(
-      await native().commit(f.child, {
-        tool: 'pinta',
-        itemId: input.itemId,
-        revision: childReservation.revision,
-        limits,
-        paletteProof: { ticket: childReservation.paletteTicket, sha256: 'b'.repeat(64) },
+  test(
+    'adulto regular antigo na Kids, adulto canônico e criança igual conservam três pisos e paletas independentes',
+    () =>
+      onLegacyDatabase(async () => {
+        const f = await fixture(),
+          legacy = new DrizzleCreationsRepository(db(), 'kids'),
+          input = palette()
+        // A semente V1 grava com a fonte em `legacy` (o gatilho 0219), antes da virada deste banco.
+        {
+          const old = await legacy.reserveUpload({
+            ...input,
+            userId: f.creator,
+            accountId: f.creator,
+            now: clock(),
+          })
+          if (!old.ok || !old.paletteTicket)
+            throw new Error('A fonte exige ticket real da paleta antiga.')
+          // Prova da persistência do protocolo: a verificação de bytes R2 é outra unidade, não um Auth fake.
+          expect(
+            await legacy.commit({
+              userId: f.creator,
+              tool: 'pinta',
+              itemId: input.itemId,
+              revision: old.revision,
+              storageRef: 'não usado pelo protocolo de paleta',
+              now: clock(),
+              limits,
+              paletteProof: {
+                accountId: f.creator,
+                ticket: old.paletteTicket,
+                sha256: 'a'.repeat(64),
+              },
+            }),
+          ).toMatchObject({ ok: true })
+        }
+        await enterCanonicalCreationSource(database.connection)
+        const oldRows = await db().select().from(creations).where(eq(creations.userId, f.creator)),
+          oldFloors = await db()
+            .select()
+            .from(creationInventoryFloors)
+            .where(eq(creationInventoryFloors.userId, f.creator))
+        const childReservation = await native().reserve(f.child, palette()),
+          adultReservation = await native().reserve(f.adult, palette())
+        if (
+          !childReservation.ok ||
+          !childReservation.paletteTicket ||
+          !adultReservation.ok ||
+          !adultReservation.paletteTicket
+        )
+          throw new Error('As duas identidades reais precisam de intenções distintas.')
+        expect(
+          await native().commit(f.child, {
+            tool: 'pinta',
+            itemId: input.itemId,
+            revision: childReservation.revision,
+            limits,
+            paletteProof: { ticket: childReservation.paletteTicket, sha256: 'b'.repeat(64) },
+          }),
+        ).toMatchObject({ ok: true })
+        expect(
+          await native().commit(f.adult, {
+            tool: 'pinta',
+            itemId: input.itemId,
+            revision: adultReservation.revision,
+            limits,
+            paletteProof: { ticket: adultReservation.paletteTicket, sha256: 'c'.repeat(64) },
+          }),
+        ).toMatchObject({ ok: true })
+        const heads = await db()
+          .select()
+          .from(learningCreationInventoryFloors)
+          .where(eq(learningCreationInventoryFloors.userId, f.creator))
+        expect(new Set(heads.map((h) => h.subjectKind))).toEqual(
+          new Set(['adult_account', 'learner_profile']),
+        )
+        expect(new Set(heads.map((h) => h.paletteGeneration)).size).toBe(2)
+        expect(
+          await native().paletteTicket(f.child, {
+            nonce: childReservation.paletteTicket.nonce,
+            revision: 1,
+          }),
+        ).toMatchObject({ committed: true })
+        expect(
+          await native().paletteTicket(f.adult, {
+            nonce: adultReservation.paletteTicket.nonce,
+            revision: 1,
+          }),
+        ).toMatchObject({ committed: true })
+        expect(await db().select().from(creations).where(eq(creations.userId, f.creator))).toEqual(
+          oldRows,
+        )
+        expect(
+          await db()
+            .select()
+            .from(creationInventoryFloors)
+            .where(eq(creationInventoryFloors.userId, f.creator)),
+        ).toEqual(oldFloors)
+        const records = await db()
+          .select()
+          .from(learningCreations)
+          .where(eq(learningCreations.userId, f.creator))
+        expect(records).toHaveLength(2)
+        expect(new Set(records.map((r) => r.storageRef)).size).toBe(2)
+        expect(
+          records.every((row) =>
+            row.storageRef?.startsWith(`subject-creations/v1/${row.subjectKind}/`),
+          ),
+        ).toBe(true)
       }),
-    ).toMatchObject({ ok: true })
-    expect(
-      await native().commit(f.adult, {
-        tool: 'pinta',
-        itemId: input.itemId,
-        revision: adultReservation.revision,
-        limits,
-        paletteProof: { ticket: adultReservation.paletteTicket, sha256: 'c'.repeat(64) },
-      }),
-    ).toMatchObject({ ok: true })
-    const heads = await db()
-      .select()
-      .from(learningCreationInventoryFloors)
-      .where(eq(learningCreationInventoryFloors.userId, f.creator))
-    expect(new Set(heads.map((h) => h.subjectKind))).toEqual(
-      new Set(['adult_account', 'learner_profile']),
-    )
-    expect(new Set(heads.map((h) => h.paletteGeneration)).size).toBe(2)
-    expect(
-      await native().paletteTicket(f.child, {
-        nonce: childReservation.paletteTicket.nonce,
-        revision: 1,
-      }),
-    ).toMatchObject({ committed: true })
-    expect(
-      await native().paletteTicket(f.adult, {
-        nonce: adultReservation.paletteTicket.nonce,
-        revision: 1,
-      }),
-    ).toMatchObject({ committed: true })
-    expect(await db().select().from(creations).where(eq(creations.userId, f.creator))).toEqual(
-      oldRows,
-    )
-    expect(
-      await db()
-        .select()
-        .from(creationInventoryFloors)
-        .where(eq(creationInventoryFloors.userId, f.creator)),
-    ).toEqual(oldFloors)
-    const records = await db()
-      .select()
-      .from(learningCreations)
-      .where(eq(learningCreations.userId, f.creator))
-    expect(records).toHaveLength(2)
-    expect(new Set(records.map((r) => r.storageRef)).size).toBe(2)
-    expect(
-      records.every((row) =>
-        row.storageRef?.startsWith(`subject-creations/v1/${row.subjectKind}/`),
-      ),
-    ).toBe(true)
-  })
-  test('criança sob B ignora cerca do criador A e não lê a obra antiga sem importação explícita', async () => {
-    const f = await fixture(),
-      input = command(),
-      legacy = new DrizzleCreationsRepository(db(), 'kids')
-    await withCreationSourceMode(database.connection, 'legacy', async () => {
-      expect(
-        await legacy.reserveUpload({
-          ...input,
-          userId: f.creator,
+    120000,
+  )
+  test(
+    'criança sob B ignora cerca do criador A e não lê a obra antiga sem importação explícita',
+    () =>
+      onLegacyDatabase(async () => {
+        const f = await fixture(),
+          input = command(),
+          legacy = new DrizzleCreationsRepository(db(), 'kids')
+        expect(
+          await legacy.reserveUpload({
+            ...input,
+            userId: f.creator,
+            accountId: f.creator,
+            now: clock(),
+          }),
+        ).toMatchObject({ ok: true })
+        await enterCanonicalCreationSource(database.connection)
+        await db()
+          .insert(accountDeletionFences)
+          .values({ accountId: f.creator, createdAt: clock() })
+        expect(await native().get(f.child, { tool: input.tool, itemId: input.itemId })).toBeNull()
+        expect(await native().reserve(f.child, input)).toMatchObject({ ok: true })
+        expect(
+          await native().get(f.child, { tool: input.tool, itemId: input.itemId }),
+        ).toMatchObject({
           accountId: f.creator,
-          now: clock(),
-        }),
-      ).toMatchObject({ ok: true })
-    })
-    await db().insert(accountDeletionFences).values({ accountId: f.creator, createdAt: clock() })
-    expect(await native().get(f.child, { tool: input.tool, itemId: input.itemId })).toBeNull()
-    expect(await native().reserve(f.child, input)).toMatchObject({ ok: true })
-    expect(await native().get(f.child, { tool: input.tool, itemId: input.itemId })).toMatchObject({
-      accountId: f.creator,
-      revision: 0,
-    })
-    expect(await db().select().from(creations).where(eq(creations.userId, f.creator))).toHaveLength(
-      1,
-    )
-  })
+          revision: 0,
+        })
+        expect(
+          await db().select().from(creations).where(eq(creations.userId, f.creator)),
+        ).toHaveLength(1)
+      }),
+    120000,
+  )
   test('geração Auth divergente é recusada sem adotar o autorizador nem alterar a obra', async () => {
     const f = await fixture(false),
       input = command()
@@ -483,40 +516,51 @@ describe.skipIf(!accessRightsDatabaseUrl)('P1-02 U1b: stores canônicos de cria�
       await database.connection.sql.unsafe(`drop function public.${name}()`)
     }
   })
-  test('a mesma primitiva de época mantém bigint e não incrementa o piso de outro sujeito ou da fonte', async () => {
-    const f = await fixture(),
-      oldActor = { userId: f.creator, accountId: f.creator, audience: 'kids' as const }
-    // A primitiva grava direto (sem a régua dos transportes): o V1 só com a fonte em `legacy`.
-    expect(
-      await withCreationSourceMode(database.connection, 'legacy', () =>
-        bumpPintaEpoch(db(), oldActor, true, 6),
-      ),
-    ).toBe(1n)
-    const advance = (context: LearningCreationContext) =>
-      withLearningStorageWrite(db(), context.storage, clock, async (tx, identity, _at, budget) => {
-        await qualifyCreationSubjectGeneration(tx, context, true, budget)
-        return bumpPintaEpoch(
-          tx,
-          { ...learningSubjectCoordinates(identity), audience: learningAudience(identity.kind) },
-          true,
-          6,
-          canonicalCreationSqlStore(identity),
-        )
-      })
-    expect(await advance(f.child)).toBe(1n)
-    expect(await advance(f.child)).toBe(2n)
-    expect(await advance(f.adult)).toBe(1n)
-    const old = await db()
-      .select()
-      .from(creationInventoryFloors)
-      .where(eq(creationInventoryFloors.userId, f.creator))
-    expect(old).toHaveLength(1)
-    expect(old[0]?.graphEpoch).toBe(1n)
-    const canonical = await db()
-      .select()
-      .from(learningCreationInventoryFloors)
-      .where(eq(learningCreationInventoryFloors.userId, f.creator))
-    expect(canonical.find((row) => row.subjectKind === 'learner_profile')?.graphEpoch).toBe(2n)
-    expect(canonical.find((row) => row.subjectKind === 'adult_account')?.graphEpoch).toBe(1n)
-  })
+  test(
+    'a mesma primitiva de época mantém bigint e não incrementa o piso de outro sujeito ou da fonte',
+    () =>
+      onLegacyDatabase(async () => {
+        const f = await fixture(),
+          oldActor = { userId: f.creator, accountId: f.creator, audience: 'kids' as const }
+        // A primitiva grava direto (sem a régua dos transportes): o V1 só com a fonte em `legacy`,
+        // antes da virada deste banco.
+        expect(await bumpPintaEpoch(db(), oldActor, true, 6)).toBe(1n)
+        await enterCanonicalCreationSource(database.connection)
+        const advance = (context: LearningCreationContext) =>
+          withLearningStorageWrite(
+            db(),
+            context.storage,
+            clock,
+            async (tx, identity, _at, budget) => {
+              await qualifyCreationSubjectGeneration(tx, context, true, budget)
+              return bumpPintaEpoch(
+                tx,
+                {
+                  ...learningSubjectCoordinates(identity),
+                  audience: learningAudience(identity.kind),
+                },
+                true,
+                6,
+                canonicalCreationSqlStore(identity),
+              )
+            },
+          )
+        expect(await advance(f.child)).toBe(1n)
+        expect(await advance(f.child)).toBe(2n)
+        expect(await advance(f.adult)).toBe(1n)
+        const old = await db()
+          .select()
+          .from(creationInventoryFloors)
+          .where(eq(creationInventoryFloors.userId, f.creator))
+        expect(old).toHaveLength(1)
+        expect(old[0]?.graphEpoch).toBe(1n)
+        const canonical = await db()
+          .select()
+          .from(learningCreationInventoryFloors)
+          .where(eq(learningCreationInventoryFloors.userId, f.creator))
+        expect(canonical.find((row) => row.subjectKind === 'learner_profile')?.graphEpoch).toBe(2n)
+        expect(canonical.find((row) => row.subjectKind === 'adult_account')?.graphEpoch).toBe(1n)
+      }),
+    120000,
+  )
 })

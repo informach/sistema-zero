@@ -238,13 +238,13 @@ describe('criacoes-corte.ts: argumentos', () => {
     ).toBe('--json e --lista precisam de arquivos diferentes.')
   })
 
-  test('seal e activate são subcomandos futuros (lote V7) e apontam o serviço administrativo', () => {
-    for (const command of CRIACOES_CORTE_LATER_COMMANDS) {
+  test('lote V7a: seal, activate e deactivate são passos do corte, não mais subcomandos futuros', () => {
+    expect(CRIACOES_CORTE_LATER_COMMANDS).toEqual([])
+    for (const command of ['seal', 'activate', 'deactivate']) {
       const message = usage(() => parseCriacoesCorteArgs([command], env))
-      expect(message).toContain('subcomando futuro')
-      expect(message).toContain('serviço administrativo do Members')
+      expect(message).not.toContain('subcomando futuro')
+      expect(message).toBe('Use --previa <arquivo> ou --aplicar <arquivo da prévia>.')
     }
-    expect(CRIACOES_CORTE_LATER_COMMANDS).toEqual(['seal', 'activate'])
     expect(CRIACOES_CORTE_STEP_COMMANDS).toEqual([
       'precopy',
       'freeze',
@@ -253,6 +253,9 @@ describe('criacoes-corte.ts: argumentos', () => {
       'import',
       'abort',
       'unfreeze',
+      'seal',
+      'activate',
+      'deactivate',
     ])
   })
 })
@@ -596,6 +599,7 @@ describe('criacoes-corte.ts lote V4: os passos do corte', () => {
         {
           command,
           force: false,
+          acceptSkips: false,
           step: 'preview',
           previewFile: 'p.json',
           operation,
@@ -637,6 +641,9 @@ describe('criacoes-corte.ts lote V4: os passos do corte', () => {
       import: 'IMPORTAR',
       abort: 'ABORTAR',
       unfreeze: 'VOLTAR',
+      seal: 'SELAR',
+      activate: 'ATIVAR',
+      deactivate: 'DESATIVAR',
     })
   })
 
@@ -673,6 +680,48 @@ describe('criacoes-corte.ts lote V4: os passos do corte', () => {
         ),
       ),
     ).toBe('--forcar só vale com --aplicar.')
+  })
+
+  test('lote V7a: aceitar os pulados só no activate --aplicar, com a palavra ACEITAR-PULADOS', () => {
+    const apply = (command: 'activate' | 'seal', extra: string[]) =>
+      stepArgs(command, [
+        '--aplicar',
+        'p.json',
+        '--resultado',
+        'r.json',
+        '--confirmar',
+        CRIACOES_CORTE_STEP_CONFIRMATIONS[command],
+        ...extra,
+      ])
+    expect(
+      parseCriacoesCorteArgs(
+        apply('activate', ['--aceitar-pulados', 'ACEITAR-PULADOS']),
+        qualifyEnv,
+      ),
+    ).toMatchObject({ command: 'activate', step: 'apply', acceptSkips: true })
+    expect(parseCriacoesCorteArgs(apply('activate', []), qualifyEnv)).toMatchObject({
+      acceptSkips: false,
+    })
+    expect(
+      usage(() =>
+        parseCriacoesCorteArgs(apply('activate', ['--aceitar-pulados', 'SIM']), qualifyEnv),
+      ),
+    ).toBe(
+      'Para aceitar os sujeitos pulados, confirme com --aceitar-pulados ACEITAR-PULADOS. Nada foi feito.',
+    )
+    expect(
+      usage(() =>
+        parseCriacoesCorteArgs(apply('seal', ['--aceitar-pulados', 'ACEITAR-PULADOS']), qualifyEnv),
+      ),
+    ).toBe('--aceitar-pulados só vale com activate. Nada foi feito.')
+    expect(
+      usage(() =>
+        parseCriacoesCorteArgs(
+          stepArgs('activate', ['--previa', 'p.json', '--aceitar-pulados', 'ACEITAR-PULADOS']),
+          qualifyEnv,
+        ),
+      ),
+    ).toBe('--aceitar-pulados só vale com --aplicar.')
   })
 
   test('recusas: sem passo, com resultado na prévia, sem sessão, fora do ambiente', () => {

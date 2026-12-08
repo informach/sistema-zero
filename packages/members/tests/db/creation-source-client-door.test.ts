@@ -3,7 +3,7 @@
  * servidor diz aos clientes, lida da linha de controle de verdade.
  *
  * - `lessonDraftSource`: nada em `legacy`; `canonical_subject` para a família e o adulto com a fonte
- *   em `canonical` (simulada neste banco, como a V7 faria); o perfil da escola segue o C3b.
+ *   em `canonical` (a ativação de verdade deste banco, ida e volta); o perfil da escola segue o C3b.
  * - A lista V1 e a leitura de acesso das ferramentas: `creationSource` só fora do `legacy`.
  * - O "envio em dia" do perfil da escola lê o canônico em qualquer modo (a decisão do lote V6).
  */

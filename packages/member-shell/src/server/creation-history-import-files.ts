@@ -16,9 +16,10 @@ import { r2CreateObjectUgc, r2GetObjectUgc } from './r2'
  * objeto V1 imutável e grava os mesmos bytes na chave canônica só se ela ainda não existe
  * (`r2CreateObjectUgc`, `If-None-Match: *`: o R2 recusa com 412 e nunca sobrescreve). Depois lê o
  * destino, abre o gzip, confere o JSON e devolve a medida (sha256 do gzip e do JSON, tamanhos). O
- * Members compõe o recibo e só aceita bytes idênticos e iguais à linha V1. Nada vivo chama este
- * módulo: a V7 liga o trabalhador na rede privada (token interno, nunca o gateway público) para o
- * ensaio na staging. O V1 nunca é apagado.
+ * Members compõe o recibo e só aceita bytes idênticos e iguais à linha V1. Nenhuma rota viva chama
+ * este módulo: desde o lote V7a o operador roda uma passada pelo `railway ssh` no contêiner do app
+ * com o R2 (`creation-history-copy-run.ts`), falando com o Members pela rede privada (token interno,
+ * nunca o gateway público). O V1 nunca é apagado.
  */
 export interface CreationHistoryImportTransport {
   post(path: string, body: unknown): Promise<{ status: number; body: unknown }>

@@ -4,6 +4,7 @@ import { canonicalCreationSourceRefusal } from '../../../domain/creations/canoni
 import {
   CreationHistoryConflictError,
   CreationHistoryUnavailableError,
+  type CreationSourceState,
   CreationSourceStateSchema,
 } from '../../../domain/creations/creation-history'
 import type {
@@ -11,6 +12,7 @@ import type {
   CreationSourceModeReader,
 } from '../../../domain/ports/creation-source-mode.port'
 import type { CreationHistoryTransaction } from './creation-history-context'
+import { readVersionedCreationSourceOperation } from './creation-source-operation-records'
 import {
   type CreationSqlStoreSelection,
   canonicalCreationSqlStore,
@@ -30,8 +32,15 @@ import { creationSourceControls } from './schema'
  *   trava. A fotografia REPEATABLE READ já nasceu antes de qualquer trava, então a trava não daria
  *   segurança, e leituras contínuas em `canonical` atrasariam o laço do freeze e da desativação.
  *
- * Confere a linha de controle (estado e a chave estrangeira da operação, que o banco garante), sem
- * ler o registro da operação: o leitor do registro da ativação (V2) chega com a V7.
+ * Confere a linha de controle (estado e a chave estrangeira da operação, que o banco garante). Em
+ * `legacy` e `frozen` a recusa vem antes de ler o registro. Em `canonical` (lote V7a), o registro
+ * da ativação pelo leitor versionado (`readVersionedCreationSourceOperation`): o V2 íntegro, com o
+ * corte ativado, e o estado prometido igual ao da linha de controle.
+ *
+ * Revisão do lote V7a: em `snapshot` numa transação READ COMMITTED, cada comando vê uma foto nova;
+ * uma desativação que comete entre a linha de controle e o registro faz o elo do corte faltar. Então,
+ * só nesse caso, a linha de controle é relida uma vez: se mudou, vale o estado novo (a pausa recusa
+ * como pausa, não como conflito). Em REPEATABLE READ a releitura vê a mesma foto e o conflito fica.
  */
 export async function assertCanonicalCreationSource(
   tx: CreationHistoryTransaction,
@@ -44,6 +53,27 @@ export async function assertCanonicalCreationSource(
       sql`select pg_advisory_xact_lock_shared(hashtextextended('creation-source:creations',0))`,
     )
   }
+  const state = await readCreationSourceControl(tx, beforeSql, access)
+  try {
+    await assertCreationSourceActivation(tx, beforeSql, state)
+  } catch (error) {
+    if (access !== 'snapshot' || !(error instanceof CreationHistoryConflictError)) throw error
+    const again = await readCreationSourceControl(tx, beforeSql, 'snapshot')
+    if (
+      again.mode === state.mode &&
+      again.version === state.version &&
+      again.operationId === state.operationId
+    )
+      throw error
+    await assertCreationSourceActivation(tx, beforeSql, again)
+  }
+}
+
+async function readCreationSourceControl(
+  tx: CreationHistoryTransaction,
+  beforeSql: () => Promise<void>,
+  access: 'snapshot' | 'share',
+) {
   await beforeSql()
   const query = tx
     .select({
@@ -57,14 +87,46 @@ export async function assertCanonicalCreationSource(
   if (!row) throw new CreationHistoryUnavailableError()
   const state = CreationSourceStateSchema.safeParse(row)
   if (!state.success) throw new CreationHistoryConflictError()
-  const refusal = canonicalCreationSourceRefusal(state.data.mode)
+  return state.data
+}
+
+/**
+ * A conferência do registro da ativação (lote V7a), a mesma da régua dos transportes. Fora de
+ * `canonical`, recusa pela semântica do V1 (`canonicalCreationSourceRefusal`) antes de ler o
+ * registro. Em `canonical`, o registro V2 íntegro pelo leitor versionado
+ * (`readVersionedCreationSourceOperation`, com o vínculo ao corte ativado) e o estado prometido
+ * (`after.mode`, `version` e `operationId`) igual ao da linha de controle; senão,
+ * `CreationHistoryConflictError`. Exportada para o Pensa (lote V6b), que lê o modo pela própria
+ * régua e confere o registro só em `canonical`.
+ */
+export async function assertCreationSourceActivation(
+  tx: CreationHistoryTransaction,
+  beforeSql: () => Promise<void>,
+  state: CreationSourceState,
+) {
+  const refusal = canonicalCreationSourceRefusal(state.mode)
   if (refusal) throw refusal
+  const operationId = state.operationId
+  if (!operationId) throw new CreationHistoryConflictError()
+  const operation = await readVersionedCreationSourceOperation(
+    tx,
+    { beforeSql: async () => beforeSql() },
+    operationId,
+  )
+  if (
+    !operation ||
+    operation.after.mode !== state.mode ||
+    operation.after.version !== state.version ||
+    operation.after.operationId !== operationId
+  )
+    throw new CreationHistoryConflictError()
 }
 
 /**
  * Virada, lote V5: só o modo, numa leitura curta e sem trava, para a recusa adiantada dos
  * transportes canônicos e para `lessonDraftSource`. Quem grava confere de novo sob a trava
- * (`assertCanonicalCreationSource`). Não lê o registro da operação (ver acima).
+ * (`assertCanonicalCreationSource`, que lê o registro da ativação desde o lote V7a). Esta leitura
+ * é só a dica adiantada: não lê o registro.
  */
 export class DrizzleCreationSourceGateReader implements CreationSourceModeReader {
   constructor(private readonly db: Database) {}

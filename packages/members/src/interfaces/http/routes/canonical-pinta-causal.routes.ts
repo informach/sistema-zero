@@ -10,9 +10,11 @@ import { Elysia } from 'elysia'
 import { z } from 'zod'
 import type { CanonicalPintaCausalService } from '../../../application/creations/canonical-pinta-causal.service'
 import { canonicalCreationSourceRefusal } from '../../../domain/creations/canonical-creation-source'
+import { AccessDeniedError } from '../../../domain/entitlement/entitlement.errors'
 import { LearningIdentityUnavailableError } from '../../../domain/learning/learning-identity.errors'
 import type { CreationSourceModeReader } from '../../../domain/ports/creation-source-mode.port'
 import { withPrivateLearningStorage } from '../../../infrastructure/persistence/drizzle/private-learning-storage'
+import type { DrizzleSupportPintaCausalReader } from '../../../infrastructure/persistence/drizzle/support-pinta-causal.reader'
 import { assertInternalCaller, assertMemberShellConsumer } from '../auth'
 
 export type CanonicalPintaCausalRoutesDeps = {
@@ -36,6 +38,14 @@ export type CanonicalPintaCausalRoutesDeps = {
     | 'abort'
     | 'commit'
   >
+  /**
+   * Virada, lote V7a: a leitura de suporte (`support: true`, só nas leituras), como a porta V1:
+   * a sessão de suporte não é sessão própria do aluno no Auth. Sem o leitor, a marca recusa.
+   */
+  support?: Pick<
+    DrizzleSupportPintaCausalReader,
+    'page' | 'archivePage' | 'galleryPage' | 'item' | 'archiveItem' | 'galleryItem' | 'status'
+  >
 }
 type Kind = 'learner' | 'adult'
 
@@ -47,8 +57,15 @@ const revision = z.number().int().positive().max(2147483647)
 const opId = z.uuid()
 const envelope = <T extends z.ZodType>(input: T) =>
   z.strictObject({ actor: LearningDeliveryActorSchema, input })
+/** Lote V7a: só as leituras aceitam a marca da leitura de suporte; as escritas recusam a chave. */
+const readEnvelope = <T extends z.ZodType>(input: T) =>
+  z.strictObject({
+    actor: LearningDeliveryActorSchema,
+    input,
+    support: z.literal(true).optional(),
+  })
 
-const PageBody = envelope(
+const PageBody = readEnvelope(
   z.union([
     z.strictObject({
       catalogAudience,
@@ -66,7 +83,7 @@ const PageBody = envelope(
   ]),
 )
 const pinned = { catalogAudience, epoch, itemId, revision }
-const ItemBody = envelope(
+const ItemBody = readEnvelope(
   z.union([
     z.strictObject({ ...pinned, reader }),
     z.strictObject({ ...pinned, mode: z.literal('archive') }),
@@ -89,7 +106,9 @@ const BackfillAttestBody = z.strictObject({
   catalogAudience,
   input: PintaCausalBackfillAttestationSchema,
 })
-const StatusBody = envelope(z.strictObject({ catalogAudience, opId, cursor: itemId.optional() }))
+const StatusBody = readEnvelope(
+  z.strictObject({ catalogAudience, opId, cursor: itemId.optional() }),
+)
 const MemberBody = envelope(z.strictObject({ catalogAudience, opId, itemId }))
 const OperationBody = envelope(z.strictObject({ catalogAudience, opId }))
 
@@ -113,6 +132,10 @@ function decode<T extends { actor: z.infer<typeof LearningDeliveryActorSchema> }
  * fonte atual no Auth a cada operação. Escuro antes da V7: toda rota recusa fora de `canonical`.
  */
 export function canonicalPintaCausalRoutes(deps: CanonicalPintaCausalRoutesDeps) {
+  function supportReader() {
+    if (!deps.support) throw new AccessDeniedError('A leitura de suporte não está disponível.')
+    return deps.support
+  }
   function subjectRoutes(kind: Kind) {
     const causal = deps.causal
     const controller = new Elysia({ prefix: `/members/internal/free-creations/${kind}/pinta` })
@@ -142,31 +165,34 @@ export function canonicalPintaCausalRoutes(deps: CanonicalPintaCausalRoutesDeps)
       .post('/graph/page', ({ body }) => {
         const c = decode(PageBody, body, kind),
           input = c.input
+        // Lote V7a: a leitura de suporte (`support: true`) lê pelo leitor só de leitura.
+        const reader = c.support ? supportReader() : causal
         // Um embrulho por ramo: cada leitura tem o tipo dela (a união não infere um só `T`).
-        if (!('mode' in input)) return withPrivateLearningStorage(() => causal.page(c.actor, input))
+        if (!('mode' in input)) return withPrivateLearningStorage(() => reader.page(c.actor, input))
         const query = {
           catalogAudience: input.catalogAudience,
           ...(input.epoch ? { epoch: input.epoch } : {}),
           ...(input.cursor ? { cursor: input.cursor } : {}),
         }
         return input.mode === 'gallery'
-          ? withPrivateLearningStorage(() => causal.galleryPage(c.actor, query))
-          : withPrivateLearningStorage(() => causal.archivePage(c.actor, query))
+          ? withPrivateLearningStorage(() => reader.galleryPage(c.actor, query))
+          : withPrivateLearningStorage(() => reader.archivePage(c.actor, query))
       })
       .post('/graph/item', ({ body }) => {
         const c = decode(ItemBody, body, kind),
           input = c.input
-        if (!('mode' in input)) return withPrivateLearningStorage(() => causal.item(c.actor, input))
+        const reader = c.support ? supportReader() : causal
+        if (!('mode' in input)) return withPrivateLearningStorage(() => reader.item(c.actor, input))
         if (input.mode === 'gallery')
           return withPrivateLearningStorage(() =>
-            causal.galleryItem(c.actor, {
+            reader.galleryItem(c.actor, {
               catalogAudience: input.catalogAudience,
               itemId: input.itemId,
               revision: input.revision,
             }),
           )
         return withPrivateLearningStorage(() =>
-          causal.archiveItem(c.actor, {
+          reader.archiveItem(c.actor, {
             catalogAudience: input.catalogAudience,
             epoch: input.epoch,
             itemId: input.itemId,
@@ -180,7 +206,8 @@ export function canonicalPintaCausalRoutes(deps: CanonicalPintaCausalRoutesDeps)
       })
       .post('/units/status', ({ body }) => {
         const c = decode(StatusBody, body, kind)
-        return withPrivateLearningStorage(() => causal.status(c.actor, c.input))
+        const reader = c.support ? supportReader() : causal
+        return withPrivateLearningStorage(() => reader.status(c.actor, c.input))
       })
       .post('/units/member', ({ body }) => {
         const c = decode(MemberBody, body, kind)

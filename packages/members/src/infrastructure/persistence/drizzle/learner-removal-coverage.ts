@@ -136,6 +136,13 @@ export const MEMBERS_LEARNER_COVERAGE: Record<string, LearnerRemovalCoverage> = 
     'livro da virada (chaves e hashes): a chave da linha leva o id, sem conteúdo',
   ),
   creation_source_unfreezes: notChild('operador da equipe que voltou a fonte ao legado'),
+  // Virada, lote V7a: o livro do selo (os pulados, com o motivo), a desativação e a renovação do
+  // vínculo revisado. A renovação sai em cascata com o vínculo (`creation_subject_bindings`).
+  creation_source_cut_skips: held(
+    'livro da virada das criações: só chaves, hashes e o motivo do pulo',
+  ),
+  creation_source_deactivations: notChild('operador da equipe que desativou a fonte'),
+  creation_subject_binding_renewals: deleted,
   pensa_projects: deleted,
   pensa_project_members: deleted,
   pensa_project_roles: deleted,

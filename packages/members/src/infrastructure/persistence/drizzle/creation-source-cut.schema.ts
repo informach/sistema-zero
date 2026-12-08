@@ -22,7 +22,10 @@ import {
   uuid,
   varchar,
 } from 'drizzle-orm/pg-core'
-import type { CreationCutOperationRecord } from '../../../domain/creations/creation-source-cut'
+import type {
+  CreationCutOperationRecord,
+  CreationCutSkipReason,
+} from '../../../domain/creations/creation-source-cut'
 import {
   creationHistoryDecisions,
   creationHistoryItems,
@@ -332,7 +335,7 @@ export const creationSourceCutOperations = members.table(
     check(
       'creation_cut_operation_union_check',
       sql`(
-    (${t.kind} in ('begin','capture','reconcile','seal_manifest','abort','activate') and ${t.keyHash} is null and ${t.itemHash} is null and ${t.sourceHash} is null and ${t.tool} is null and ${t.scopeRef} is null and ${t.targetKind} is null and ${t.targetId} is null and ${t.targetCreatorAccountSnapshotId} is null and ${t.targetAuthCreatedAt} is null and ${t.targetGenerationHash} is null and ${t.targetDomain} is null and ${t.targetDomainReceiptRef} is null and ${t.targetDomainOriginHash} is null and ${t.admissionId} is null and ${t.admissionKind} is null and ${t.admissionHash} is null)
+    (${t.kind} in ('begin','capture','reconcile','seal_manifest','abort','activate','deactivate') and ${t.keyHash} is null and ${t.itemHash} is null and ${t.sourceHash} is null and ${t.tool} is null and ${t.scopeRef} is null and ${t.targetKind} is null and ${t.targetId} is null and ${t.targetCreatorAccountSnapshotId} is null and ${t.targetAuthCreatedAt} is null and ${t.targetGenerationHash} is null and ${t.targetDomain} is null and ${t.targetDomainReceiptRef} is null and ${t.targetDomainOriginHash} is null and ${t.admissionId} is null and ${t.admissionKind} is null and ${t.admissionHash} is null)
     or (${t.kind}='import_admission' and ${t.keyHash} ~ '^[0-9a-f]{64}$' and ${t.itemHash} ~ '^[0-9a-f]{64}$' and ${t.sourceHash} ~ '^[0-9a-f]{64}$' and ${t.tool} is not null and ${t.scopeRef} is not null and ${t.targetKind} in ('adult_account','learner_profile') and ${t.targetId} is not null and ${t.targetCreatorAccountSnapshotId} is not null and ${t.targetAuthCreatedAt} is not null and ${t.targetGenerationHash} ~ '^[0-9a-f]{64}$' and ${t.targetDomain}='creations' and ${t.targetDomainReceiptRef} is not null and ${t.targetDomainOriginHash} ~ '^[0-9a-f]{64}$' and (${t.targetKind}<>'adult_account' or ${t.targetId}=${t.targetCreatorAccountSnapshotId}) and ${t.admissionId} is null and ${t.admissionKind} is null and ${t.admissionHash} is null)
     or (${t.kind}='import_commit' and ${t.keyHash} is null and ${t.itemHash} is null and ${t.sourceHash} is null and ${t.tool} is null and ${t.scopeRef} is null and ${t.targetKind} is null and ${t.targetId} is null and ${t.targetCreatorAccountSnapshotId} is null and ${t.targetAuthCreatedAt} is null and ${t.targetGenerationHash} is null and ${t.targetDomain} is null and ${t.targetDomainReceiptRef} is null and ${t.targetDomainOriginHash} is null and ${t.admissionId} is not null and ${t.admissionKind}='import_admission' and ${t.admissionHash} ~ '^[0-9a-f]{64}$')
     ) is true`,
@@ -419,6 +422,51 @@ export const creationSourceImportObjects = members.table(
     check(
       'creation_import_objects_keys_check',
       sql`(length(${t.sourceStorageKey}) between 1 and 1024 and length(${t.targetStorageKey}) between 1 and 1024 and ${t.sourceKeyHash}=encode(sha256(convert_to(${t.sourceStorageKey},'UTF8')),'hex') and ${t.targetKeyHash}=encode(sha256(convert_to(${t.targetStorageKey},'UTF8')),'hex') and (${t.receipt} is null or (${t.receipt}->>'sourceKeyHash'=${t.sourceKeyHash} and ${t.receipt}->>'targetKeyHash'=${t.targetKeyHash}))) is true`,
+    ),
+  ],
+)
+
+/**
+ * Virada, lote V7a: os itens que o selo registra como pulados, com o motivo do sujeito (a régua da
+ * importação). O sujeito pulado não entra na virada; nada é descartado calado. Nasce na transação
+ * do próprio selo e nunca muda.
+ */
+export const creationSourceCutSkips = members.table(
+  'creation_source_cut_skips',
+  {
+    cutId: uuid('cut_id').notNull(),
+    keyHash: hash('key_hash').notNull(),
+    itemHash: hash('item_hash').notNull(),
+    sealOperationId: uuid('seal_operation_id').notNull(),
+    sealKind: text('seal_kind').$type<'seal_manifest'>().notNull(),
+    subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
+    subjectId: uuid('subject_id').notNull(),
+    reason: text('reason').$type<CreationCutSkipReason>().notNull(),
+    classification: text('classification').$type<'anchored' | 'needs_resolution'>().notNull(),
+  },
+  (t) => [
+    primaryKey({ name: 'creation_cut_skips_pk', columns: [t.cutId, t.keyHash] }),
+    foreignKey({
+      name: 'creation_cut_skips_item_fk',
+      columns: [t.cutId, t.keyHash, t.itemHash],
+      foreignColumns: [
+        creationSourceCutItems.cutId,
+        creationSourceCutItems.keyHash,
+        creationSourceCutItems.itemHash,
+      ],
+    }),
+    foreignKey({
+      name: 'creation_cut_skips_seal_fk',
+      columns: [t.sealOperationId, t.sealKind, t.cutId],
+      foreignColumns: [
+        creationSourceCutOperations.id,
+        creationSourceCutOperations.kind,
+        creationSourceCutOperations.cutId,
+      ],
+    }),
+    check(
+      'creation_cut_skips_check',
+      sql`(${t.sealKind}='seal_manifest' and ${t.subjectKind} in ('adult_account','learner_profile') and ${t.reason} in ('fenced','erased','school_origin','conflicting_origin','same_uuid','native_canonical','not_anchored') and ${t.classification} in ('anchored','needs_resolution') and ${t.keyHash} ~ '^[0-9a-f]{64}$' and ${t.itemHash} ~ '^[0-9a-f]{64}$') is true`,
     ),
   ],
 )

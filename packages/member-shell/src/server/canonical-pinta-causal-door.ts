@@ -158,9 +158,20 @@ export function createCanonicalPintaCausalDoor(deps: {
           {
             method: 'POST',
             signal: req.signal,
+            // Lote V7a: a leitura de suporte leva a marca (o Members só a aceita nas leituras e lê
+            // pela âncora do sujeito, como a porta V1: a sessão de suporte não é própria do aluno).
             body: SIDE_CATALOG.has(path)
-              ? { actor: delivery, catalogAudience, input: payload }
-              : { actor: delivery, input: { catalogAudience, ...(payload as object) } },
+              ? {
+                  actor: delivery,
+                  catalogAudience,
+                  input: payload,
+                  ...(support ? { support: true } : {}),
+                }
+              : {
+                  actor: delivery,
+                  input: { catalogAudience, ...(payload as object) },
+                  ...(support ? { support: true } : {}),
+                },
           },
         )
         if (response.status < 200 || response.status >= 300) return response

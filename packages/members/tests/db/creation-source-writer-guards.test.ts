@@ -42,6 +42,7 @@ import {
   lessons,
   modules,
 } from '../../src/infrastructure/persistence/drizzle/schema'
+import { enterCanonicalCreationSource } from '../support/creation-source-mode-fixture'
 import { currentOwnedLessonFixture } from '../support/current-owned-lesson-fixture'
 import { insertFreeToolLicenseFixture } from '../support/free-tool-license-fixture'
 import { learningCreationContextFixture } from '../support/learning-creation-context-fixture'
@@ -408,16 +409,8 @@ describe.skipIf(!accessRightsDatabaseUrl)('gravadores V1 e a fonte das criaçõe
         profile = randomUUID(),
         account = randomUUID()
       await freeze(db)
-      // Simula a ativação da V7 neste banco descartável: a CHECK de hoje só aceita `frozen/1`.
-      const activation = randomUUID()
-      await database.connection.sql.unsafe(
-        'alter table members.creation_source_operations drop constraint creation_source_operations_state_check',
-      )
-      await database.connection.sql`insert into members.creation_source_operations
-        (id,actor_id,actor_session_id,request_hash,mode,version,record,record_hash,created_at)
-        values (${activation},${randomUUID()},${randomUUID()},${'a'.repeat(64)},'canonical',2,'{}'::jsonb,${'b'.repeat(64)},now())`
-      await database.connection.sql`update members.creation_source_controls
-        set mode='canonical', version=2, operation_id=${activation} where id='creations'`
+      // A fonte virada: o selo e a ativação de verdade desta pausa (lote V7a).
+      await enterCanonicalCreationSource(database.connection)
       const draft = await adultLessonDraft(db)
       const refusals = [
         await failure(() => kids.reserveUpload(upload(profile, account, 'nova'))),

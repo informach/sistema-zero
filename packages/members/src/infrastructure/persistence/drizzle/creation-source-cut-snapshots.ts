@@ -16,7 +16,11 @@ import {
   creationHistoryKeyHash,
   readCreationHistoryDecisionRecords,
 } from './creation-history-records'
-import { creationSubjectBindingHashSql } from './learning-creation-context'
+import {
+  creationSubjectBindingHashSql,
+  creationSubjectBindingRenewalHashSql,
+  effectiveCreationBindingSql,
+} from './learning-creation-context'
 
 export interface CreationCutProvenanceRow extends Record<string, unknown> {
   ordinal: number
@@ -52,8 +56,14 @@ export async function readCreationCutSnapshots(
       }),
       sql`,`,
     )}) select r.ordinal,h.decision_id as "decisionId",b.subject_kind as "boundKind",
-    b.creator_account_snapshot_id as "boundOrigin",b.decision_id as "boundDecision",b.source_hash as "boundSourceHash",
-    b.binding_hash as "bindingHash",b.binding_hash=${creationSubjectBindingHashSql(sql.raw('b'))} as "bindingValid",
+    b.creator_account_snapshot_id as "boundOrigin",
+    coalesce(renewal.decision_id,b.decision_id) as "boundDecision",
+    coalesce(renewal.source_hash,b.source_hash) as "boundSourceHash",
+    coalesce(renewal.renewal_hash,b.binding_hash) as "bindingHash",
+    (b.binding_hash=${creationSubjectBindingHashSql(sql.raw('b'))} and (renewal.user_id is null
+      or (b.source='reviewed_history' and renewal.subject_kind=b.subject_kind
+        and renewal.creator_account_snapshot_id=b.creator_account_snapshot_id
+        and renewal.renewal_hash=${creationSubjectBindingRenewalHashSql(sql.raw('renewal'))}))) as "bindingValid",
     b.source='reviewed_history' as reviewed,
     to_char(g.auth_created_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"') as "generationBirth",
     g.creator_account_snapshot_id as "generationOrigin",g.generation_hash as "generationHash",
@@ -61,6 +71,7 @@ export async function readCreationCutSnapshots(
       g.creator_account_snapshot_id,to_char(g.auth_created_at at time zone 'UTC','YYYY-MM-DD"T"HH24:MI:SS.US"Z"'))::text,'UTF8')),'hex') as "generationValid"
     from requested r left join members.creation_history_heads h on (h.user_id,h.physical_audience,h.scope,h.tool,h.scope_ref)=(r.user_id,r.physical_audience,r.scope,r.tool,r.scope_ref)
     left join members.creation_subject_bindings b on (b.user_id,b.physical_audience,b.scope,b.tool,b.scope_ref)=(r.user_id,r.physical_audience,r.scope,r.tool,r.scope_ref)
+    ${effectiveCreationBindingSql(sql.raw('b'))}
     left join members.creation_subject_generations g on g.subject_kind=b.subject_kind and g.subject_id=r.user_id
     order by r.ordinal`)
   if (rows.length !== summaries.length) throw new CreationHistoryConflictError()
@@ -125,7 +136,8 @@ export function creationCutSnapshot(
   )
     return pending('origin_unproven')
   // Virada, lote V4: o vínculo de uma reserva nativa do MESMO sujeito (o rascunho da aula do adulto
-  // do FAM115 grava no V1 com a autoridade do sujeito) prova tanto quanto o da revisão.
+  // do FAM115 grava no V1 com a autoridade do sujeito) prova tanto quanto o da revisão. Lote V7a: o
+  // vínculo revisado vale pela renovação mais nova (a chave mudada depois de uma volta ao legado).
   const reviewedBinding =
       row.reviewed === true &&
       row.boundDecision === record.view.id &&

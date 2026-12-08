@@ -6,7 +6,7 @@ import { PINTA_PALETTE_WRITE_PROTOCOL } from '@sistemazero/core/creations/pinta-
 import type { LearningCreationContext } from '../../src/domain/creations/learning-creation-context'
 import type { LearningCreationUpload } from '../../src/domain/ports/learning-creations-repository.port'
 import { DrizzleCanonicalLearningCreationsRepository } from '../../src/infrastructure/persistence/drizzle/learning-creations.repository'
-import { simulateCanonicalCreationSource } from '../support/creation-source-mode-fixture'
+import { enterCanonicalCreationSource } from '../support/creation-source-mode-fixture'
 import { insertFreeToolLicenseFixture } from '../support/free-tool-license-fixture'
 import { learningCreationContextFixture } from '../support/learning-creation-context-fixture'
 import { numberedAcceptanceFixture } from '../support/numbered-creation-intent-fixture'
@@ -19,7 +19,7 @@ describe.skipIf(!accessRightsDatabaseUrl)('criações canônicas: orçamento por
   beforeAll(async () => {
     database = await openAccessRightsDatabase()
     // Virada, lote V5: o gravador canônico da família e do adulto só grava com a fonte virada.
-    await simulateCanonicalCreationSource(database.connection)
+    await enterCanonicalCreationSource(database.connection)
   }, 60_000)
   afterAll(async () => {
     await database?.close()

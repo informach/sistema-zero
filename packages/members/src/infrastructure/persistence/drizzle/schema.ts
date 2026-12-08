@@ -54,11 +54,13 @@ export {
 import {
   creationHistoryImportRows,
   creationHistoryPrecopies,
+  creationSourceDeactivations,
   creationSourceUnfreezes,
 } from './creation-history-import.schema'
 import {
   creationSourceCutItems,
   creationSourceCutOperations,
+  creationSourceCutSkips,
   creationSourceCuts,
   creationSourceImportObjects,
 } from './creation-source-cut.schema'
@@ -69,11 +71,13 @@ import { subjectDomainOrigins, subjectDomainReviewReceipts } from './subject-dom
 export {
   creationHistoryImportRows,
   creationHistoryPrecopies,
+  creationSourceDeactivations,
   creationSourceUnfreezes,
 } from './creation-history-import.schema'
 export {
   creationSourceCutItems,
   creationSourceCutOperations,
+  creationSourceCutSkips,
   creationSourceCuts,
   creationSourceImportObjects,
 } from './creation-source-cut.schema'
@@ -3831,6 +3835,95 @@ export const creationSubjectBindings = members.table(
   ],
 )
 
+/**
+ * Virada, lote V7a: a renovação de um vínculo revisado. Num freeze novo depois de uma volta ao
+ * legado, a chave cujo V1 mudou ganha uma decisão nova; o vínculo antigo fica imutável e a
+ * renovação registra a decisão e o hash novos. O vínculo efetivo é a renovação mais nova. Mesmo
+ * sujeito e criador sempre (trocar de dono é outra classificação). Sai junto com o vínculo.
+ */
+export const creationSubjectBindingRenewals = members.table(
+  'creation_subject_binding_renewals',
+  {
+    userId: uuid('user_id').notNull(),
+    physicalAudience: text('physical_audience').$type<CourseAudience>().notNull(),
+    scope: text('scope').$type<'item' | 'inventory' | 'causal_unit'>().notNull(),
+    tool: creationToolEnum('tool').notNull(),
+    scopeRef: varchar('scope_ref', { length: 64 }).notNull(),
+    renewalSeq: integer('renewal_seq').notNull(),
+    subjectKind: text('subject_kind').$type<LearningSubject['kind']>().notNull(),
+    creatorAccountSnapshotId: uuid('creator_account_snapshot_id').notNull(),
+    decisionId: uuid('decision_id').notNull(),
+    sourceHash: varchar('source_hash', { length: 64 }).notNull(),
+    previousBindingHash: varchar('previous_binding_hash', { length: 64 }).notNull(),
+    freezeOperationId: uuid('freeze_operation_id').notNull(),
+    freezeMode: text('freeze_mode').$type<'frozen'>().notNull(),
+    freezeVersion: integer('freeze_version').notNull(),
+    unfreezeId: uuid('unfreeze_id').notNull(),
+    renewedAt: timestamp('renewed_at', { withTimezone: true, precision: 6 }).notNull(),
+    renewalHash: varchar('renewal_hash', { length: 64 }).notNull(),
+  },
+  (t) => [
+    primaryKey({
+      name: 'creation_subject_binding_renewals_pk',
+      columns: [t.userId, t.physicalAudience, t.scope, t.tool, t.scopeRef, t.renewalSeq],
+    }),
+    foreignKey({
+      name: 'creation_binding_renewal_binding_fk',
+      columns: [t.userId, t.physicalAudience, t.scope, t.tool, t.scopeRef],
+      foreignColumns: [
+        creationSubjectBindings.userId,
+        creationSubjectBindings.physicalAudience,
+        creationSubjectBindings.scope,
+        creationSubjectBindings.tool,
+        creationSubjectBindings.scopeRef,
+      ],
+    }).onDelete('cascade'),
+    foreignKey({
+      name: 'creation_binding_renewal_decision_fk',
+      columns: [
+        t.decisionId,
+        t.userId,
+        t.physicalAudience,
+        t.scope,
+        t.tool,
+        t.scopeRef,
+        t.subjectKind,
+        t.creatorAccountSnapshotId,
+        t.sourceHash,
+      ],
+      foreignColumns: [
+        creationHistoryDecisions.id,
+        creationHistoryDecisions.userId,
+        creationHistoryDecisions.physicalAudience,
+        creationHistoryDecisions.scope,
+        creationHistoryDecisions.tool,
+        creationHistoryDecisions.scopeRef,
+        creationHistoryDecisions.targetKind,
+        creationHistoryDecisions.targetCreatorAccountSnapshotId,
+        creationHistoryDecisions.sourceHash,
+      ],
+    }),
+    foreignKey({
+      name: 'creation_binding_renewal_freeze_fk',
+      columns: [t.freezeOperationId, t.freezeMode, t.freezeVersion],
+      foreignColumns: [
+        creationSourceOperations.id,
+        creationSourceOperations.mode,
+        creationSourceOperations.version,
+      ],
+    }),
+    foreignKey({
+      name: 'creation_binding_renewal_unfreeze_fk',
+      columns: [t.unfreezeId],
+      foreignColumns: [creationSourceUnfreezes.id],
+    }),
+    check(
+      'creation_subject_binding_renewals_check',
+      sql`(${t.renewalSeq}>=1 and ${t.subjectKind} in ('adult_account','learner_profile') and (${t.subjectKind}<>'adult_account' or ${t.creatorAccountSnapshotId}=${t.userId}) and ${t.freezeMode}='frozen' and ${t.freezeVersion}=1 and ${t.sourceHash} ~ '^[0-9a-f]{64}$' and ${t.previousBindingHash} ~ '^[0-9a-f]{64}$' and ${t.renewalHash} ~ '^[0-9a-f]{64}$') is true`,
+    ),
+  ],
+)
+
 function creationFields() {
   return {
     id: uuid('id').primaryKey(),
@@ -7394,9 +7487,11 @@ export const schema = {
   creationSourceCutItems,
   creationSourceCutOperations,
   creationSourceImportObjects,
+  creationSourceCutSkips,
   creationHistoryPrecopies,
   creationHistoryImportRows,
   creationSourceUnfreezes,
+  creationSourceDeactivations,
   subjectDomainOrigins,
   subjectDomainReviewReceipts,
   lessonCreationIntents,
@@ -7567,6 +7662,7 @@ export const schema = {
   adultHelpTutorials,
   creations,
   creationSubjectBindings,
+  creationSubjectBindingRenewals,
   creationHistoryPlans,
   creationHistoryItems,
   creationHistoryDecisions,

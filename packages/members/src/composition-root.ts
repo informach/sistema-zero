@@ -248,6 +248,7 @@ import {
   DrizzleCourseStartsRepository,
 } from './infrastructure/persistence/drizzle/course-reminders.repository'
 import { DrizzleCreationCleanupRepository } from './infrastructure/persistence/drizzle/creation-cleanup.repository'
+import { DrizzleCreationHistoryImportRepository } from './infrastructure/persistence/drizzle/creation-history-import.repository'
 import { DrizzleCreationSourceModeReader } from './infrastructure/persistence/drizzle/creation-source-control'
 import { DrizzleCreationSourceGateReader } from './infrastructure/persistence/drizzle/creation-source-gate'
 import { DrizzleCreationsRepository } from './infrastructure/persistence/drizzle/creations.repository'
@@ -2347,6 +2348,12 @@ export async function createApplication(env: Env): Promise<Application> {
     },
     nativeFreeCreations: nativeFreeCreations.nativeFreeCreations,
     canonicalPintaCausal: nativeFreeCreations.canonicalPintaCausal,
+    // Virada, lote V7a: a rota privada dos bytes da importação (só o token interno e o
+    // member-shell, na rede privada; nunca no gateway público).
+    creationSourceCutObjects: {
+      internalToken: env.INTERNAL_API_TOKEN,
+      imports: new DrizzleCreationHistoryImportRepository(db, clock),
+    },
     // Revisão do C3b: a entrega do desenho do Pinta em casa desse perfil, do objeto canônico dos
     // rascunhos do C3b, pelo gravador canônico. Nunca admite; a galeria segue fechada a ele.
     schoolOriginLessonDeliveries: {

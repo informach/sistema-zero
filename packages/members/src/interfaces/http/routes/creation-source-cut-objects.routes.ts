@@ -10,14 +10,17 @@ import type { CreationHistoryImportRepository } from '../../../domain/ports/crea
 import { assertInternalCaller, assertMemberShellConsumer } from '../auth'
 
 /**
- * Virada, lote V4 (escuro): a rota privada dos bytes da importação. Só o token interno e o
- * member-shell; nenhuma identidade de usuário entra. NÃO está no gateway público nem montada no
- * composition root: a V7 liga o trabalhador na rede privada para o ensaio na staging.
+ * Virada, lotes V4 e V7a: a rota privada dos bytes da importação. Só o token interno e o
+ * member-shell; nenhuma identidade de usuário entra. Montada no Members desde o lote V7a (a rede
+ * privada, para o trabalhador dos bytes que o operador roda no contêiner do app com o R2, ver
+ * `scripts/criacoes/copiar-bytes.ts` e `member-shell/scripts/remote/criacoes-copia-bytes.ts`), e
+ * NUNCA no gateway público.
  */
-export function creationSourceCutObjectsRoutes(deps: {
+export interface CreationSourceCutObjectsRoutesDeps {
   internalToken: string | undefined
   imports: Pick<CreationHistoryImportRepository, 'claimPrecopies' | 'measurePrecopy'>
-}) {
+}
+export function creationSourceCutObjectsRoutes(deps: CreationSourceCutObjectsRoutesDeps) {
   return new Elysia({ prefix: CREATION_HISTORY_OBJECTS_PATH })
     .onTransform(({ headers, set }) => {
       set.headers['cache-control'] = 'private, no-store'

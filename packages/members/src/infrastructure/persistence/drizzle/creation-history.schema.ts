@@ -14,6 +14,7 @@ import {
   varchar,
 } from 'drizzle-orm/pg-core'
 import type { CourseAudience } from '../../../domain/course/course'
+import type { CreationSourceNativeBaselineEntry } from '../../../domain/creations/creation-source-cut'
 import { creationToolEnum } from './creation-tool.schema'
 
 const members = pgSchema('members')
@@ -190,17 +191,30 @@ export const creationSourceOperations = members.table(
     actorId: uuid('actor_id').notNull(),
     actorSessionId: uuid('actor_session_id').notNull(),
     requestHash: varchar('request_hash', { length: 64 }).notNull(),
-    mode: text('mode').$type<'frozen'>().notNull(),
+    // Virada, lote V7a: o freeze (frozen/1, registro V1) e a ativação (canonical/2, registro V2).
+    mode: text('mode').$type<'frozen' | 'canonical'>().notNull(),
     version: integer('version').notNull(),
     record: jsonb('record')
-      .$type<import('../../../domain/creations/creation-history').CreationSourceOperationRecord>()
+      .$type<
+        | import('../../../domain/creations/creation-history').CreationSourceOperationRecord
+        | import('../../../domain/creations/creation-source-cut').CreationSourceActivationRecord
+      >()
       .notNull(),
     recordHash: varchar('record_hash', { length: 64 }).notNull(),
     createdAt: timestamp('created_at', { withTimezone: true, precision: 6 }).notNull(),
+    /**
+     * Virada, lote V7a: só na ativação, a linha de base das linhas e intenções nativas de família e
+     * adulto por sujeito (a prova da desativação). Fora do registro: o leitor V2 corre em toda
+     * leitura canônica e não lê esta coluna; o registro guarda o hash dela.
+     */
+    nativeBaseline: jsonb('native_baseline').$type<CreationSourceNativeBaselineEntry[]>(),
   },
   (t) => [
     unique('creation_source_operations_state_uq').on(t.id, t.mode, t.version),
-    check('creation_source_operations_state_check', sql`${t.mode}='frozen' and ${t.version}=1`),
+    check(
+      'creation_source_operations_state_check',
+      sql`((${t.mode}='frozen' and ${t.version}=1 and ${t.nativeBaseline} is null) or (${t.mode}='canonical' and ${t.version}=2 and jsonb_typeof(${t.nativeBaseline})='array')) is true`,
+    ),
     check(
       'creation_source_operations_record_check',
       sql`(jsonb_typeof(${t.record})='object') is true`,

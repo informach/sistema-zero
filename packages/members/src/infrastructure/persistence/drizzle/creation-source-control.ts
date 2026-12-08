@@ -11,7 +11,7 @@ import {
 } from '../../../domain/creations/creation-history'
 import type { CreationSourceModeReader } from '../../../domain/ports/creation-source-mode.port'
 import type { CreationHistoryContext, CreationHistoryTransaction } from './creation-history-context'
-import { readCreationSourceOperationRecord } from './creation-history-records'
+import { readVersionedCreationSourceOperation } from './creation-source-operation-records'
 import type { Database } from './db'
 import { creationSourceControls } from './schema'
 import { sqlFailureMatches } from './transient-sql-failure'
@@ -67,7 +67,8 @@ export async function readCreationSourceState(
   if (!parsed.success) throw new CreationHistoryConflictError()
   const state = parsed.data
   if (state.operationId) {
-    const operation = await readCreationSourceOperationRecord(tx, current, state.operationId)
+    // Virada, lote V7a: o registro da operação pela versão dele (V1 do freeze, V2 da ativação).
+    const operation = await readVersionedCreationSourceOperation(tx, current, state.operationId)
     if (
       !operation ||
       operation.after.mode !== state.mode ||
@@ -86,9 +87,11 @@ export async function readCreationSourceState(
 export class DrizzleCreationSourceModeReader implements CreationSourceModeReader {
   constructor(private readonly db: Database) {}
   async mode() {
+    // Revisão do lote V7a: a linha de controle, o registro e o elo do corte na MESMA foto: uma
+    // desativação que comete no meio não vira um conflito falso.
     const state = await this.db.transaction(
       (tx) => readCreationSourceState(tx, { beforeSql: async () => {} }, 'snapshot'),
-      { accessMode: 'read only' },
+      { isolationLevel: 'repeatable read', accessMode: 'read only' },
     )
     return state.mode
   }

@@ -31,6 +31,7 @@ import { retirePintaPointer, trackPintaObjects } from './pinta-causal-retirement
 import { bumpPintaEpoch, type PintaCausalActor, pintaScope } from './pinta-causal-scope'
 import { type PintaSqlRuntime, withPintaSqlStore } from './pinta-causal-sql-runtime'
 import type { creations as c } from './schema'
+import { SupportPintaReadScope, withSupportPintaRead } from './support-pinta-read'
 
 export type Tx = Parameters<Parameters<Database['transaction']>[0]>[0]
 export type Actor = PintaCausalActor
@@ -160,11 +161,20 @@ export async function readCommittedPintaItem(
 export class DrizzlePintaGraphRepository {
   protected readonly context: LearningCreationContext | null
   protected readonly selection: CreationSqlStoreSelection
+  /** Virada, lote V7a: a leitura de suporte do grafo canônico (só leitura, como no V1). */
+  protected readonly support: SupportPintaReadScope | null
   constructor(
     protected readonly db: Database,
     protected readonly clock: () => Date = () => new Date(),
-    context?: LearningCreationContext,
+    context?: LearningCreationContext | SupportPintaReadScope,
   ) {
+    if (context instanceof SupportPintaReadScope) {
+      this.context = null
+      this.support = context
+      this.selection = canonicalCreationSqlStore(context.identity)
+      return
+    }
+    this.support = null
     this.context = context ?? null
     if (this.context) {
       if (!(this.context instanceof LearningCreationContext))
@@ -178,6 +188,7 @@ export class DrizzlePintaGraphRepository {
     write: boolean,
     work: (tx: Tx, runtime: PintaSqlRuntime) => Promise<T>,
   ) {
+    if (this.support) return withSupportPintaRead(this.db, this.support, actor, write, work)
     return withPintaSqlStore(this.db, this.clock, actor, this.selection, this.context, write, work)
   }
 

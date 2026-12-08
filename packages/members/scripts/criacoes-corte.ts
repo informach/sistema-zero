@@ -25,7 +25,8 @@
  * Lote V4 (escuro): `precopy`, `freeze`, `capture`, `classify`, `import`, `abort` e `unfreeze`, cada um com
  * `--previa <arquivo>` (só lê) e `--aplicar <prévia> --resultado <arquivo> --confirmar <PALAVRA>`,
  * as mesmas fontes explícitas e o mesmo `--expect-environment` do qualify, pelo serviço do corte
- * (`CreationSourceCutService`). `seal` e `activate` são subcomandos futuros (lote V7).
+ * (`CreationSourceCutService`). Lote V7a: `seal` (SELAR), `activate` (ATIVAR) e `deactivate`
+ * (DESATIVAR), no mesmo molde.
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { DomainError } from '@sistemazero/core/errors'
@@ -41,6 +42,7 @@ import { readCreationCutInventory } from '../src/infrastructure/persistence/driz
 import { DrizzleCreationHistoryClassificationRepository } from '../src/infrastructure/persistence/drizzle/creation-history-classification.repository'
 import { DrizzleCreationHistoryImportRepository } from '../src/infrastructure/persistence/drizzle/creation-history-import.repository'
 import { DrizzleCreationSourceRepository } from '../src/infrastructure/persistence/drizzle/creation-source.repository'
+import { DrizzleCreationSourceActivationRepository } from '../src/infrastructure/persistence/drizzle/creation-source-activation.repository'
 import { DrizzleCreationSourceCutRepository } from '../src/infrastructure/persistence/drizzle/creation-source-cut.repository'
 import { DrizzleCreationSubjectAnchoringStore } from '../src/infrastructure/persistence/drizzle/creation-subject-anchoring'
 import { createDbConnection } from '../src/infrastructure/persistence/drizzle/db'
@@ -261,6 +263,7 @@ async function step(options: CriacoesCorteStepCommand): Promise<number> {
     cuts: new DrizzleCreationSourceCutRepository(connection.db, clock),
     classifier: new DrizzleCreationHistoryClassificationRepository(connection.db, clock),
     imports,
+    activation: new DrizzleCreationSourceActivationRepository(connection.db, clock),
     clock,
   })
   try {
@@ -269,6 +272,7 @@ async function step(options: CriacoesCorteStepCommand): Promise<number> {
         command: options.command,
         phase: options.step,
         force: options.force,
+        acceptSkips: options.acceptSkips,
         operation: options.operation,
         environment: options.environment,
         actor: options.actor,
