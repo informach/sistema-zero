@@ -20,14 +20,14 @@ const StepUpBody = z.union([
  */
 function isAccessToken(value: unknown): value is AuthSessionAccessToken {
   if (!value || typeof value !== 'object') return false
-  const tokens = value as Record<string, unknown>
+  const { accessToken, tokenType, expiresIn, refreshExpiresIn } = value as Record<string, unknown>
   return (
-    typeof tokens.accessToken === 'string' &&
-    tokens.accessToken.length > 0 &&
-    tokens.tokenType === 'Bearer' &&
-    typeof tokens.expiresIn === 'number' &&
-    typeof tokens.refreshExpiresIn === 'number' &&
-    tokens.refreshExpiresIn > 0
+    typeof accessToken === 'string' &&
+    accessToken.length > 0 &&
+    tokenType === 'Bearer' &&
+    typeof expiresIn === 'number' &&
+    typeof refreshExpiresIn === 'number' &&
+    refreshExpiresIn > 0
   )
 }
 
