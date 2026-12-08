@@ -290,7 +290,7 @@ describe.skipIf(!configured)('suporte na área da criança — SQL real', () => 
     const request = {
       purpose: 'learner_legacy_access_origin_v2' as const,
       actor: { userId: f.guardian, profileId: f.profileId, sessionId: f.sessionId },
-      includeTeamAccess: true,
+      includeTeamAccess: true as const,
     }
     const origin = (support?: DrizzleSupportChildViewRepository) =>
       new DrizzleLearnerLegacyAccessOriginV2Repository(db(), () => new Date(), support).read(
