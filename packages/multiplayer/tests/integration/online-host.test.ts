@@ -3,6 +3,7 @@ import {
   STUDIO_SEALED_STORAGE_READER,
   studioSealedBlobKey,
 } from '@sistemazero/core/creations/studio-sealed-storage'
+import { multiplayerActionChannel } from '@sistemazero/core/multiplayer'
 import type { BridgeCloseReason, HostBridge } from '@sistemazero/multiplayer-client/bridge'
 import {
   createHostSession,
@@ -308,9 +309,11 @@ describe.skipIf(!enabled)('Etapa 6.4: a sala online do projeto salvo, pela borda
 
     // O controle do jogador 2 chega ao kernel pela borda (o servidor confirma a sequência).
     const second = executions[1]!
-    const move =
-      second.rules.actions.find((action) => action.id === 'move') ?? second.rules.actions[0]!
-    const values = move.values.map(() => 0)
+    const move = second.rules.actions.find(
+      (action) => multiplayerActionChannel(action) === 'movement',
+    )
+    if (!move) throw new Error('as regras do Jogo 2D salvo não têm ação de movimento')
+    const values = move.arguments.map(() => 0)
     for (let n = 0; n < 10; n++) {
       second.sink.sendInput({ action: move.id, values }, new AbortController().signal)
       await Bun.sleep(40)
