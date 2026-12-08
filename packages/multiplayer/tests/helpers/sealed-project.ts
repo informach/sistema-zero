@@ -1,0 +1,141 @@
+import { createHash, randomUUID } from 'node:crypto'
+import { gzipSync } from 'node:zlib'
+import {
+  STUDIO_SEALED_PARTS_VERSION,
+  STUDIO_SEALED_STORAGE_PROTOCOL,
+  StudioSealedManifestSchema,
+  type StudioSealedPartRef,
+  type StudioSealedReceipt,
+  studioSealedBlobKey,
+} from '@sistemazero/core/creations/studio-sealed-storage'
+import type { SavedProjectRoomRequest } from '@sistemazero/multiplayer-client/room-protocol'
+
+const sha256 = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex')
+const encoder = new TextEncoder()
+
+/** Um PNG de 1×1 de verdade (o saneamento do projeto confere a assinatura da imagem). */
+export const TINY_PNG =
+  'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=='
+
+export interface SealedProject {
+  receipt: StudioSealedReceipt
+  manifestKey: string
+  parts: { ref: StudioSealedPartRef; storageKey: string }[]
+  /** Os bytes de cada chave, como o R2 guarda (gzip). */
+  objects: Map<string, Uint8Array>
+}
+
+/**
+ * Sela um projeto como o "Guardado na sua conta" do Estúdio (`sz-studio-parts` v2): o manifesto
+ * com o programa sem os materiais e cada material numa parte endereçada pelo conteúdo.
+ */
+export function sealProject(
+  project: { formatVersion: number; assets?: unknown[] } & Record<string, unknown>,
+  locator: { userId: string; audience: 'kids' | 'adult'; itemId: string },
+): SealedProject {
+  const nonce = randomUUID()
+  const objects = new Map<string, Uint8Array>()
+  const parts: SealedProject['parts'] = []
+  const hashes: string[] = []
+  for (const asset of project.assets ?? []) {
+    const json = encoder.encode(JSON.stringify(asset))
+    const hash = sha256(json)
+    const gz = gzipSync(json)
+    const partNonce = randomUUID()
+    const storageKey = studioSealedBlobKey(locator, partNonce, 'sealed', hash)
+    objects.set(storageKey, gz)
+    hashes.push(hash)
+    parts.push({
+      ref: {
+        protocol: STUDIO_SEALED_STORAGE_PROTOCOL,
+        hash,
+        bytes: gz.byteLength,
+        nonce: partNonce,
+        gzipSha256: sha256(gz),
+      },
+      storageKey,
+    })
+  }
+  const requirements = {
+    envelopeVersion: STUDIO_SEALED_PARTS_VERSION,
+    projectFormat: project.formatVersion,
+    materials: 'legacy',
+  } as const
+  const manifest = StudioSealedManifestSchema.parse({
+    format: 'sz-studio-parts',
+    version: STUDIO_SEALED_PARTS_VERSION,
+    requirements,
+    program: { ...project, assets: [] },
+    assets: hashes,
+  })
+  const json = encoder.encode(JSON.stringify(manifest))
+  const gz = gzipSync(json)
+  const manifestKey = studioSealedBlobKey(locator, nonce, 'sealed')
+  objects.set(manifestKey, gz)
+  return {
+    receipt: {
+      protocol: STUDIO_SEALED_STORAGE_PROTOCOL,
+      nonce,
+      requirements: manifest.requirements,
+      gzipSha256: sha256(gz),
+      jsonSha256: sha256(json),
+      manifestBytes: gz.byteLength,
+    },
+    manifestKey,
+    parts,
+    objects,
+  }
+}
+
+/** A assinatura de mentira do armazenamento: só o endereço com ela é servido. */
+export const SIGNATURE = 'X-Amz-Signature=assinado'
+
+const urlOf = (base: string, key: string) =>
+  `${base}${key.split('/').map(encodeURIComponent).join('/')}?${SIGNATURE}`
+
+/** O pedido de sala que o BFF monta: o recibo do Members e os endereços que ele assinou. */
+export function savedProjectRequest(
+  base: string,
+  sealed: SealedProject,
+  options: { projectId: string; revision: number; audience: 'kids' | 'adult' },
+): SavedProjectRoomRequest {
+  return {
+    kind: 'saved-project',
+    projectId: options.projectId,
+    revision: options.revision,
+    audience: options.audience,
+    receipt: sealed.receipt,
+    source: { storageKey: sealed.manifestKey, url: urlOf(base, sealed.manifestKey) },
+    parts: sealed.parts.map((part) => ({
+      ref: part.ref,
+      storageKey: part.storageKey,
+      url: urlOf(base, part.storageKey),
+    })),
+  }
+}
+
+/** O armazenamento privado de mentira (o R2 atrás dos endereços assinados), em loopback. */
+export function startSealedStorage(objects: Map<string, Uint8Array>) {
+  const reads: string[] = []
+  const server = Bun.serve({
+    port: 0,
+    hostname: '127.0.0.1',
+    fetch(request) {
+      const url = new URL(request.url)
+      const key = decodeURIComponent(url.pathname.replace(/^\/bucket\//, ''))
+      reads.push(key)
+      if (url.search !== `?${SIGNATURE}`) return new Response('sem assinatura', { status: 403 })
+      const bytes = objects.get(key)
+      return bytes
+        ? new Response(bytes, { headers: { 'content-type': 'application/gzip' } })
+        : new Response('ausente', { status: 404 })
+    },
+  })
+  return {
+    base: `http://127.0.0.1:${server.port}/bucket/`,
+    reads,
+    async stop() {
+      await server.stop(true)
+    },
+  }
+}

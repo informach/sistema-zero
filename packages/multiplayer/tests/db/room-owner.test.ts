@@ -36,7 +36,7 @@ async function setup() {
   const store = new RoomRuntimeStore({ db: rig.db.orm, clock: rig.clock.now, processId })
   const binding = publications.register(manifestFor(race2d, kernel.hash))
   const created = await rooms.create(teamActor(), {
-    publicationId: binding.publicationId,
+    origin: { kind: 'publication', publicationId: binding.publicationId },
     idempotencyKey: key(),
   })
   return { rig, kernel, rooms, store, created }

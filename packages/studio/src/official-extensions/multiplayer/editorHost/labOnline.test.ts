@@ -1,0 +1,281 @@
+import { describe, expect, test } from 'bun:test'
+import type { ConfirmedSnapshot } from '@sistemazero/core/multiplayer'
+import type {
+  HostCloseReason,
+  HostSession,
+  HostSessionBridge,
+} from '@sistemazero/multiplayer-client/host'
+import type { RoomInfoMessage } from '@sistemazero/multiplayer-client/room-protocol'
+import { confirmedSnapshot } from '../../../../../multiplayer-client/tests/support/host-fixture'
+import {
+  createOnlineLabSession,
+  type OnlineLabDeps,
+  type OnlineLabState,
+  OnlineRoomRefusal,
+  roomCode,
+} from './labOnline'
+
+const ROOM = 'a0000000-0000-4000-8000-0000000000aa'
+const PROJECT = '01JF8ZQ2V3X4Y5Z6A7B8C9D0EF'
+
+function fakeSession() {
+  let latest: ConfirmedSnapshot | null = null
+  let info: RoomInfoMessage | null = null
+  const listeners = new Set<() => void>()
+  let resolveClosed: (reason: HostCloseReason) => void = () => {}
+  const closed = new Promise<HostCloseReason>((resolve) => {
+    resolveClosed = resolve
+  })
+  const controls: string[] = []
+  let closes = 0
+  const bridge: HostSessionBridge = {
+    sendInput: () => true,
+    sendAction: async () => true,
+    subscribeState: () => () => {},
+    async leave() {
+      closes++
+      resolveClosed('left')
+    },
+  }
+  const session: HostSession = {
+    bridge,
+    get info() {
+      return info
+    },
+    get latest() {
+      return latest
+    },
+    get status() {
+      return 'connected' as const
+    },
+    get lastRefusal() {
+      return null
+    },
+    subscribe(listener) {
+      listeners.add(listener)
+      return () => listeners.delete(listener)
+    },
+    control(type) {
+      controls.push(type)
+      return true
+    },
+    closed,
+    async close() {
+      closes++
+      resolveClosed('left')
+    },
+  }
+  const notify = () => {
+    for (const listener of [...listeners]) listener()
+  }
+  return {
+    session,
+    controls,
+    get closes() {
+      return closes
+    },
+    room(next: Partial<RoomInfoMessage>) {
+      info = {
+        version: 1,
+        status: 'lobby',
+        round: 1,
+        minimumPlayers: 2,
+        players: [1],
+        ready: [],
+        hostSlot: 1,
+        you: { slot: 1, seatEpoch: 1 },
+        ...next,
+      }
+      notify()
+    },
+    state(snapshot: ConfirmedSnapshot) {
+      latest = snapshot
+      notify()
+    },
+    end(reason: HostCloseReason) {
+      resolveClosed(reason)
+    },
+  }
+}
+
+function rig(overrides: Partial<OnlineLabDeps> = {}) {
+  const sessions: ReturnType<typeof fakeSession>[] = []
+  const created: unknown[] = []
+  const mounted: string[] = []
+  const unmounted: number[] = []
+  const states: OnlineLabState[] = []
+  let project: { id: string; key?: string } | null = { id: PROJECT }
+  const projectListeners = new Set<() => void>()
+  const executions: { closed: string | null }[] = []
+  const deps: OnlineLabDeps = {
+    online: {
+      async createRoom(input) {
+        created.push(input)
+        return { roomId: ROOM, generation: 1 }
+      },
+      async admit() {
+        return { seat: { name: 'x', sessionId: 's', roomId: ROOM }, upgradeTicket: 't' }
+      },
+      async artifact() {
+        return { project: { id: PROJECT }, rules: { r: 1 }, declarationRules: { d: 1 } }
+      },
+      async close() {},
+    },
+    async openSession() {
+      const fake = fakeSession()
+      sessions.push(fake)
+      return fake.session
+    },
+    currentProject: () => project,
+    subscribeProject: (listener) => {
+      projectListeners.add(listener)
+      return () => projectListeners.delete(listener)
+    },
+    projectKey: (value) => ('key' in value && typeof value.key === 'string' ? value.key : 'k1'),
+    async present(input) {
+      const record: { closed: string | null } = { closed: null }
+      executions.push(record)
+      mounted.push(`${input.roomId}:${input.artifact.project && 'p'}`)
+      return {
+        async close(reason) {
+          record.closed = reason
+        },
+      }
+    },
+    unmount: () => unmounted.push(1),
+    onChange: (state) => states.push(state),
+    ...overrides,
+  }
+  return {
+    deps,
+    sessions,
+    created,
+    mounted,
+    unmounted,
+    states,
+    executions,
+    setProject(next: { id: string; key?: string } | null) {
+      project = next
+      for (const listener of [...projectListeners]) listener()
+    },
+  }
+}
+
+const settle = () => new Promise((resolve) => setTimeout(resolve, 0))
+
+describe('laboratório online no editor (só a equipe): abrir, entrar, jogar e revogar', () => {
+  test('o código da sala leva a sala e a geração, e só esse formato entra', () => {
+    expect(roomCode.format({ roomId: ROOM, generation: 1 })).toBe(`${ROOM}.1`)
+    expect(roomCode.parse(` ${ROOM}.1 `)).toEqual({ roomId: ROOM, generation: 1 })
+    for (const code of ['', ROOM, `${ROOM}.0`, `${ROOM}.x`, 'outra.1', `${ROOM}.1.2`])
+      expect(roomCode.parse(code)).toBeNull()
+  })
+
+  test('abrir cria a sala do projeto salvo aberto e entra nela como anfitriã', async () => {
+    const r = rig()
+    const session = createOnlineLabSession(r.deps)
+    await session.open()
+    expect(r.created).toEqual([{ projectId: PROJECT, signal: expect.any(AbortSignal) }])
+    expect(r.sessions).toHaveLength(1)
+    expect(session.state).toMatchObject({ phase: 'lobby', room: { roomId: ROOM, generation: 1 } })
+    await session.leave()
+  })
+
+  test('a recusa do servidor vira o problema com o código, sem sessão aberta', async () => {
+    const r = rig({
+      online: {
+        ...rig().deps.online,
+        createRoom: async () => {
+          throw new OnlineRoomRefusal('OWNERSHIP_UNRESOLVED')
+        },
+      },
+    })
+    const session = createOnlineLabSession(r.deps)
+    await session.open()
+    expect(session.state).toMatchObject({
+      phase: 'failed',
+      problem: { code: 'OWNERSHIP_UNRESOLVED' },
+    })
+    expect(r.sessions).toHaveLength(0)
+  })
+
+  test('com a rodada começada, o jogo da sala é montado com a execução online', async () => {
+    const r = rig()
+    const session = createOnlineLabSession(r.deps)
+    await session.join(`${ROOM}.1`)
+    const fake = r.sessions[0]!
+    fake.room({ status: 'running', players: [1, 2], ready: [1, 2] })
+    fake.state(confirmedSnapshot())
+    await settle()
+    await settle()
+    expect(r.mounted).toEqual([`${ROOM}:p`])
+    expect(session.state.phase).toBe('playing')
+    // Outra rodada (recomeço): a apresentação antiga sai e a nova monta.
+    fake.state(confirmedSnapshot({ simulationId: 'a0000000-0000-4000-8000-000000000099' }))
+    await settle()
+    await settle()
+    expect(r.executions[0]!.closed).toBe('replaced')
+    expect(r.mounted).toHaveLength(2)
+    await session.leave()
+  })
+
+  test('pronto e começar vão pela sessão; começar só para quem hospeda', async () => {
+    const r = rig()
+    const session = createOnlineLabSession(r.deps)
+    await session.join(`${ROOM}.1`)
+    const fake = r.sessions[0]!
+    fake.room({ hostSlot: 2, you: { slot: 1, seatEpoch: 1 } })
+    session.ready()
+    session.start()
+    expect(fake.controls).toEqual(['ready'])
+    fake.room({ hostSlot: 1, you: { slot: 1, seatEpoch: 1 } })
+    session.start()
+    expect(fake.controls).toEqual(['ready', 'start'])
+    await session.leave()
+  })
+
+  test('trocar de projeto ou de fontes revoga: sai da sala e tira a tela', async () => {
+    for (const next of [{ id: 'outro' }, { id: PROJECT, key: 'k2' }, null]) {
+      const r = rig()
+      const session = createOnlineLabSession(r.deps)
+      await session.join(`${ROOM}.1`)
+      r.setProject(next)
+      await settle()
+      expect(r.sessions[0]!.closes).toBe(1)
+      expect(session.state).toMatchObject({ phase: 'failed', problem: { code: 'changed' } })
+      expect(r.unmounted.length).toBeGreaterThan(0)
+    }
+  })
+
+  test('entrar noutra sala fecha a anterior antes', async () => {
+    const r = rig()
+    const session = createOnlineLabSession(r.deps)
+    await session.join(`${ROOM}.1`)
+    await session.join(`${ROOM}.1`)
+    expect(r.sessions[0]!.closes).toBe(1)
+    expect(r.sessions).toHaveLength(2)
+    await session.leave()
+  })
+
+  test('o fim da sessão pelo servidor encerra com o motivo; sair é consentido', async () => {
+    const r = rig()
+    const session = createOnlineLabSession(r.deps)
+    await session.join(`${ROOM}.1`)
+    r.sessions[0]!.end('access-ended')
+    await settle()
+    expect(session.state).toMatchObject({ phase: 'failed', problem: { code: 'access-ended' } })
+    const again = createOnlineLabSession(r.deps)
+    await again.join(`${ROOM}.1`)
+    await again.leave()
+    expect(again.state.phase).toBe('closed')
+    expect(r.sessions[1]!.closes).toBe(1)
+  })
+
+  test('código inválido não abre nada', async () => {
+    const r = rig()
+    const session = createOnlineLabSession(r.deps)
+    await session.join('qualquer')
+    expect(session.state).toMatchObject({ phase: 'failed', problem: { code: 'code' } })
+    expect(r.sessions).toHaveLength(0)
+  })
+})

@@ -37,7 +37,7 @@ async function openRoom(harness: RoomsHarness, host = new Player(harness)) {
     harness,
     '/v1/rooms',
     host.actor,
-    { publicationId: binding.publicationId },
+    { origin: { kind: 'publication', publicationId: binding.publicationId } },
     { 'idempotency-key': key() },
   )
   return { host, roomId: created.body.room.roomId, generation: created.body.room.generation }

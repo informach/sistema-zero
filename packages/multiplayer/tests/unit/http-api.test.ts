@@ -3,7 +3,7 @@ import type { RoomService } from '../../src/application/rooms/room.service'
 import { RoomRefusal } from '../../src/domain/room-refusal'
 import { loadEnv } from '../../src/infrastructure/config/env'
 import { ConstructionTeamPolicy } from '../../src/infrastructure/policy/construction-team.policy'
-import { createHttpApi } from '../../src/interfaces/http/api'
+import { createHttpApi, type HttpApiDeps } from '../../src/interfaces/http/api'
 import { actorFromGateway } from '../../src/interfaces/http/identity'
 
 const USER = '0d6c1c0e-2f4b-4a51-8a8e-6c7a1b2c3d4e'
@@ -18,11 +18,12 @@ const gateway = (extra: Record<string, string> = {}) =>
     ...extra,
   })
 
-function api(rooms: Partial<RoomService>) {
+function api(rooms: Partial<RoomService>, extra: Partial<HttpApiDeps> = {}) {
   return createHttpApi({
     rooms: rooms as RoomService,
     internalToken: TOKEN,
     ready: async () => true,
+    ...extra,
   })
 }
 
@@ -130,7 +131,7 @@ describe('HTTP das salas', () => {
         method: 'POST',
         headers: gateway({ 'idempotency-key': 'chave-de-teste-00001' }),
         body: JSON.stringify({
-          publicationId: 'p',
+          origin: { kind: 'publication', publicationId: 'p' },
           subjectId: 'outra-pessoa',
           role: 'superadmin',
         }),
@@ -140,7 +141,10 @@ describe('HTTP das salas', () => {
     expect(response.headers.get('cache-control')).toBe('private, no-store')
     expect(seen).toEqual({
       actor: { subjectId: USER, accountId: USER, role: 'admin', delegatedSession: false },
-      input: { publicationId: 'p', revision: undefined, idempotencyKey: 'chave-de-teste-00001' },
+      input: {
+        origin: { kind: 'publication', publicationId: 'p' },
+        idempotencyKey: 'chave-de-teste-00001',
+      },
     })
   })
 
@@ -175,19 +179,91 @@ describe('HTTP das salas', () => {
   })
 
   test('corpo grande ou que não é objeto é recusado antes do serviço', async () => {
-    const handle = api({})
+    const room = '6f1c2d3e-4b5a-4c6d-8e7f-0a1b2c3d4e5f'
+    let created = 0
+    const handle = api({
+      create: async () => {
+        created++
+        throw new RoomRefusal('OWNERSHIP_UNRESOLVED')
+      },
+    })
+    // Lugar, conexão e fim leem até 4 KiB; só a criação (a cópia assinada do projeto) lê mais.
+    const seat = await handle(
+      new Request(`http://mp/v1/rooms/${room}/seats`, {
+        method: 'POST',
+        headers: gateway(),
+        body: JSON.stringify({ generation: 1, pad: 'x'.repeat(5000) }),
+      }),
+    )
+    expect(seat.status).toBe(422)
+    const signedPlan = await handle(
+      new Request('http://mp/v1/rooms', {
+        method: 'POST',
+        headers: gateway({ 'idempotency-key': 'chave-de-teste-00001' }),
+        body: JSON.stringify({ origin: { kind: 'saved-project', pad: 'x'.repeat(60_000) } }),
+      }),
+    )
+    expect(signedPlan.status).toBe(503)
+    expect(created).toBe(1)
     const big = await handle(
       new Request('http://mp/v1/rooms', {
         method: 'POST',
         headers: gateway(),
-        body: JSON.stringify({ publicationId: 'x'.repeat(5000) }),
+        body: JSON.stringify({ origin: { pad: 'x'.repeat(300 * 1024) } }),
       }),
     )
     expect(big.status).toBe(422)
+    expect(created).toBe(1)
     const list = await handle(
       new Request('http://mp/v1/rooms', { method: 'POST', headers: gateway(), body: '[1]' }),
     )
     expect(list.status).toBe(422)
+  })
+
+  test('o jogo da sala sai só por GET, com a identidade da borda, para quem tem lugar', async () => {
+    const room = '6f1c2d3e-4b5a-4c6d-8e7f-0a1b2c3d4e5f'
+    const seen: unknown[] = []
+    const handle = api(
+      {},
+      {
+        artifact: async (actor, roomId) => {
+          seen.push([actor.subjectId, roomId])
+          if (actor.role !== 'admin') throw new RoomRefusal('SPACE_FORBIDDEN')
+          return { project: { id: 'p' }, rules: { r: 1 }, declarationRules: { d: 1 } }
+        },
+      },
+    )
+    const ok = await handle(
+      new Request(`http://mp/v1/rooms/${room}/artifact`, { headers: gateway() }),
+    )
+    expect(ok.status).toBe(200)
+    expect(ok.headers.get('cache-control')).toBe('private, no-store')
+    expect(await ok.json()).toEqual({
+      project: { id: 'p' },
+      rules: { r: 1 },
+      declarationRules: { d: 1 },
+    })
+    expect(seen).toEqual([[USER, room]])
+    const refused = await handle(
+      new Request(`http://mp/v1/rooms/${room}/artifact`, {
+        headers: gateway({ 'x-auth-user-role': 'staff' }),
+      }),
+    )
+    expect(refused.status).toBe(403)
+    const posted = await handle(
+      new Request(`http://mp/v1/rooms/${room}/artifact`, {
+        method: 'POST',
+        headers: gateway(),
+        body: '{}',
+      }),
+    )
+    expect(posted.status).toBe(405)
+    const anonymous = gateway()
+    anonymous.delete('x-internal-token')
+    expect(
+      (await handle(new Request(`http://mp/v1/rooms/${room}/artifact`, { headers: anonymous })))
+        .status,
+    ).toBe(401)
   })
 
   test('saúde responde sem identidade; rota desconhecida e método errado não', async () => {

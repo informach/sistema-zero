@@ -37,7 +37,7 @@ dbTest(
     const results = await Promise.allSettled(
       Array.from({ length: 20 }, (_, n) =>
         services[n % 2]!.create(teamActor(), {
-          publicationId: binding.publicationId,
+          origin: { kind: 'publication', publicationId: binding.publicationId },
           idempotencyKey: key(),
         }),
       ),
@@ -58,10 +58,16 @@ dbTest('um anfitrião não abre duas salas, nem de autores diferentes', async ()
   const second = publications.register(publicationBinding())
   const rooms = roomService(r, { publications })
   const host = teamActor()
-  await rooms.create(host, { publicationId: first.publicationId, idempotencyKey: key() })
+  await rooms.create(host, {
+    origin: { kind: 'publication', publicationId: first.publicationId },
+    idempotencyKey: key(),
+  })
   expect(
     await refusalCode(
-      rooms.create(host, { publicationId: second.publicationId, idempotencyKey: key() }),
+      rooms.create(host, {
+        origin: { kind: 'publication', publicationId: second.publicationId },
+        idempotencyKey: key(),
+      }),
     ),
   ).toBe('HOST_ROOM_LIMIT')
   expect(await occupiedSlots(r, second.profileId)).toBe(0)
@@ -78,20 +84,34 @@ dbTest(
     const host = teamActor()
     const idempotencyKey = key()
     const [one, two] = await Promise.all([
-      rooms.create(host, { publicationId: binding.publicationId, idempotencyKey }),
-      rooms.create(host, { publicationId: binding.publicationId, idempotencyKey }),
+      rooms.create(host, {
+        origin: { kind: 'publication', publicationId: binding.publicationId },
+        idempotencyKey,
+      }),
+      rooms.create(host, {
+        origin: { kind: 'publication', publicationId: binding.publicationId },
+        idempotencyKey,
+      }),
     ])
     expect(two.roomId).toBe(one.roomId)
     expect(await occupiedSlots(r, binding.profileId)).toBe(1)
     expect(
-      await refusalCode(rooms.create(host, { publicationId: other.publicationId, idempotencyKey })),
+      await refusalCode(
+        rooms.create(host, {
+          origin: { kind: 'publication', publicationId: other.publicationId },
+          idempotencyKey,
+        }),
+      ),
     ).toBe('RULES_INVALID')
     // A mesma chave pedindo uma revisão é outro pedido, não o reenvio do primeiro.
     expect(
       await refusalCode(
         rooms.create(host, {
-          publicationId: binding.publicationId,
-          revision: binding.revision,
+          origin: {
+            kind: 'publication',
+            publicationId: binding.publicationId,
+            revision: binding.revision,
+          },
           idempotencyKey,
         }),
       ),
@@ -108,7 +128,7 @@ dbTest(
     const rooms = roomService(r, { publications })
     r.clock.set('2026-12-07T12:00:00.000Z')
     const room = await rooms.create(teamActor(), {
-      publicationId: binding.publicationId,
+      origin: { kind: 'publication', publicationId: binding.publicationId },
       idempotencyKey: key(),
     })
     const player = teamActor()
@@ -145,8 +165,7 @@ dbTest('só a revisão ativa abre sala, e sem fonte de publicação nenhuma sala
   expect(
     await refusalCode(
       rooms.create(teamActor(), {
-        publicationId: binding.publicationId,
-        revision: 'r1',
+        origin: { kind: 'publication', publicationId: binding.publicationId, revision: 'r1' },
         idempotencyKey: key(),
       }),
     ),
@@ -154,7 +173,10 @@ dbTest('só a revisão ativa abre sala, e sem fonte de publicação nenhuma sala
   const closed = roomService(r)
   expect(
     await refusalCode(
-      closed.create(teamActor(), { publicationId: binding.publicationId, idempotencyKey: key() }),
+      closed.create(teamActor(), {
+        origin: { kind: 'publication', publicationId: binding.publicationId },
+        idempotencyKey: key(),
+      }),
     ),
   ).toBe('PUBLICATION_HIDDEN')
 })
@@ -170,7 +192,7 @@ dbTest(
       expect(
         await refusalCode(
           rooms.create(teamActor(role), {
-            publicationId: binding.publicationId,
+            origin: { kind: 'publication', publicationId: binding.publicationId },
             idempotencyKey: key(),
           }),
         ),
@@ -178,11 +200,14 @@ dbTest(
     const delegated = { ...teamActor(), delegatedSession: true }
     expect(
       await refusalCode(
-        rooms.create(delegated, { publicationId: binding.publicationId, idempotencyKey: key() }),
+        rooms.create(delegated, {
+          origin: { kind: 'publication', publicationId: binding.publicationId },
+          idempotencyKey: key(),
+        }),
       ),
     ).toBe('HOSTING_UNAVAILABLE')
     const room = await rooms.create(teamActor(), {
-      publicationId: binding.publicationId,
+      origin: { kind: 'publication', publicationId: binding.publicationId },
       idempotencyKey: key(),
     })
     expect(
@@ -205,7 +230,7 @@ dbTest(
     const binding = publications.register(publicationBinding())
     const services = [roomService(a, { publications }), roomService(b, { publications })]
     const room = await services[0]!.create(teamActor(), {
-      publicationId: binding.publicationId,
+      origin: { kind: 'publication', publicationId: binding.publicationId },
       idempotencyKey: key(),
     })
     const results = await Promise.allSettled(
@@ -237,7 +262,7 @@ dbTest(
     const rooms = roomService(r, { publications })
     r.clock.set('2026-12-07T12:00:00.000Z')
     const room = await rooms.create(teamActor(), {
-      publicationId: binding.publicationId,
+      origin: { kind: 'publication', publicationId: binding.publicationId },
       idempotencyKey: key(),
     })
     const players = Array.from({ length: 4 }, () => teamActor())
@@ -281,7 +306,7 @@ dbTest('geração antiga e sala inexistente são recusadas sem ocupar lugar', as
   const binding = publications.register(publicationBinding())
   const rooms = roomService(r, { publications })
   const room = await rooms.create(teamActor(), {
-    publicationId: binding.publicationId,
+    origin: { kind: 'publication', publicationId: binding.publicationId },
     idempotencyKey: key(),
   })
   expect(
@@ -312,11 +337,17 @@ dbTest(
     const created = []
     for (const host of hosts)
       created.push(
-        await rooms.create(host, { publicationId: binding.publicationId, idempotencyKey: key() }),
+        await rooms.create(host, {
+          origin: { kind: 'publication', publicationId: binding.publicationId },
+          idempotencyKey: key(),
+        }),
       )
     expect(
       await refusalCode(
-        rooms.create(teamActor(), { publicationId: binding.publicationId, idempotencyKey: key() }),
+        rooms.create(teamActor(), {
+          origin: { kind: 'publication', publicationId: binding.publicationId },
+          idempotencyKey: key(),
+        }),
       ),
     ).toBe('AUTHOR_ROOM_LIMIT')
     r.clock.set('2026-12-07T12:00:31.000Z')
@@ -330,14 +361,14 @@ dbTest(
     ).toBe('STALE_GENERATION')
     // A criação seguinte do mesmo autor fecha as abandonadas antes de pedir um slot.
     const next = await rooms.create(teamActor(), {
-      publicationId: binding.publicationId,
+      origin: { kind: 'publication', publicationId: binding.publicationId },
       idempotencyKey: key(),
     })
     expect(next.authorSlot).toBeGreaterThanOrEqual(1)
     expect(await occupiedSlots(r, binding.profileId)).toBe(1)
     // O anfitrião da sala vencida pode abrir outra.
     const again = await rooms.create(hosts[0]!, {
-      publicationId: binding.publicationId,
+      origin: { kind: 'publication', publicationId: binding.publicationId },
       idempotencyKey: key(),
     })
     expect(again.roomId).not.toBe(created[0]!.roomId)
@@ -361,19 +392,22 @@ dbTest('o anfitrião preso numa sala vencida de outro autor abre a nova na hora'
   const host = teamActor()
   r.clock.set('2026-12-07T12:00:00.000Z')
   const stale = await rooms.create(host, {
-    publicationId: first.publicationId,
+    origin: { kind: 'publication', publicationId: first.publicationId },
     idempotencyKey: key(),
   })
   // Antes do prazo, a vaga do anfitrião continua ocupada.
   r.clock.set('2026-12-07T12:00:10.000Z')
   expect(
     await refusalCode(
-      rooms.create(host, { publicationId: second.publicationId, idempotencyKey: key() }),
+      rooms.create(host, {
+        origin: { kind: 'publication', publicationId: second.publicationId },
+        idempotencyKey: key(),
+      }),
     ),
   ).toBe('HOST_ROOM_LIMIT')
   r.clock.set('2026-12-07T12:00:31.000Z')
   const fresh = await rooms.create(host, {
-    publicationId: second.publicationId,
+    origin: { kind: 'publication', publicationId: second.publicationId },
     idempotencyKey: key(),
   })
   expect(fresh.roomId).not.toBe(stale.roomId)
@@ -392,10 +426,13 @@ dbTest(
     const rooms = roomService(r, { publications })
     r.clock.set('2026-12-07T12:00:00.000Z')
     const broken = await rooms.create(teamActor(), {
-      publicationId: first.publicationId,
+      origin: { kind: 'publication', publicationId: first.publicationId },
       idempotencyKey: key(),
     })
-    await rooms.create(teamActor(), { publicationId: second.publicationId, idempotencyKey: key() })
+    await rooms.create(teamActor(), {
+      origin: { kind: 'publication', publicationId: second.publicationId },
+      idempotencyKey: key(),
+    })
     // Inconsistência persistente numa delas: o slot do autor some, e fechar essa sala falha sempre.
     await r.db
       .sql`update multiplayer.author_room_slots set room_id = null, lease_until = null where room_id = ${broken.roomId}`
@@ -415,7 +452,7 @@ dbTest(
     const rooms = roomService(r, { publications })
     const host = teamActor()
     const room = await rooms.create(host, {
-      publicationId: binding.publicationId,
+      origin: { kind: 'publication', publicationId: binding.publicationId },
       idempotencyKey: key(),
     })
     await rooms.reserveSeat(host, { roomId: room.roomId, generation: room.generation })

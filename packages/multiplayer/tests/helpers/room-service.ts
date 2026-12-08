@@ -4,9 +4,9 @@ import { RoomService } from '../../src/application/rooms/room.service'
 import type { MultiplayerActor } from '../../src/domain/actor'
 import type { HostingPolicy } from '../../src/domain/ports/hosting-policy.port'
 import type {
-  PublicationResolution,
-  PublicationResolver,
-} from '../../src/domain/ports/publication-resolver.port'
+  RoomOriginResolution,
+  RoomOriginResolver,
+} from '../../src/domain/ports/room-origin-resolver.port'
 import { RoomRefusal } from '../../src/domain/room-refusal'
 import { ConstructionTeamPolicy } from '../../src/infrastructure/policy/construction-team.policy'
 import type { MultiplayerRig } from './rig'
@@ -56,18 +56,27 @@ const manifest = (() => {
  * Fonte de publicação de TESTE: devolve o vínculo cadastrado aqui, como a fonte confiável faria.
  * Não decide direito (isso é da `HostingPolicy` real) e não conta nada: limites vêm do SQL.
  */
-export class RegisteredPublications implements PublicationResolver {
+export class RegisteredPublications implements RoomOriginResolver {
   private readonly items = new Map<string, PublicationBinding>()
   register(binding: PublicationBinding) {
     this.items.set(binding.publicationId, binding)
     return binding
   }
-  async resolve(input: { publicationId: string }): Promise<PublicationResolution> {
-    const binding = this.items.get(input.publicationId)
+  async resolve(input: {
+    origin: { kind: string; publicationId?: string }
+  }): Promise<RoomOriginResolution> {
+    const binding =
+      input.origin.kind === 'publication' && input.origin.publicationId
+        ? this.items.get(input.origin.publicationId)
+        : undefined
     if (!binding) return { ok: false, reason: 'PUBLICATION_HIDDEN' }
     return {
       ok: true,
-      publication: { binding, ownershipReceiptHash: 'd'.repeat(64), manifest },
+      room: {
+        origin: { kind: 'publication', binding },
+        ownershipReceiptHash: 'd'.repeat(64),
+        manifest,
+      },
     }
   }
 }
@@ -75,7 +84,7 @@ export class RegisteredPublications implements PublicationResolver {
 export function roomService(
   rig: MultiplayerRig,
   options: {
-    publications?: PublicationResolver
+    publications?: RoomOriginResolver
     policy?: HostingPolicy
     clock?: () => Date
   } = {},
@@ -83,7 +92,7 @@ export function roomService(
   return new RoomService({
     db: rig.db.orm,
     policy: options.policy ?? new ConstructionTeamPolicy(),
-    publications: options.publications ?? new RegisteredPublications(),
+    origins: options.publications ?? new RegisteredPublications(),
     clock: options.clock ?? rig.clock.now,
     processId: randomUUID(),
   })

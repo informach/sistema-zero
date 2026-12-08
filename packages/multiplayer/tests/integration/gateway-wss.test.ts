@@ -1,7 +1,4 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
-import { createHmac } from 'node:crypto'
-import { createServer } from 'node:net'
-import { resolve } from 'node:path'
 import {
   ROOM_SERVER_MESSAGES,
   type RoomInfoMessage,
@@ -14,6 +11,13 @@ import {
 import race2d from '../../../multiplayer-sim/tests/fixtures/2d-race.json'
 import type { MultiplayerActor } from '../../src/domain/actor'
 import { jtiHash } from '../../src/infrastructure/socket/socket-admission'
+import {
+  GATEWAY_ORIGIN,
+  type GatewayProcess,
+  jwtFor,
+  memberShellProof,
+  startGateway,
+} from '../helpers/gateway-process'
 import { rawHandshake, refusedHandshake } from '../helpers/raw-handshake'
 import { key, teamActor } from '../helpers/room-service'
 import {
@@ -31,108 +35,7 @@ import {
  */
 
 const enabled = Boolean(process.env.MP_TEST_DATABASE_URL)
-const ORIGIN = 'https://kids.staging.sistemazero.test'
-const JWT_SECRET = 'segredo-hs256-de-teste-da-borda-do-multiplayer'
-const ISSUER = 'sz-mp-borda'
-const AUDIENCE = 'sz-mp-borda'
-
-async function availablePort(): Promise<number> {
-  const listener = createServer()
-  await new Promise<void>((resolve, reject) => {
-    listener.once('error', reject)
-    listener.listen(0, '127.0.0.1', () => resolve())
-  })
-  const address = listener.address()
-  await new Promise<void>((resolve) => listener.close(() => resolve()))
-  if (!address || typeof address === 'string') throw new Error('Sem porta de teste.')
-  return address.port
-}
-
-/** JWT HS256 como o Auth emite (sessão regular de conta, sem perfil, suporte ou Kids). */
-function jwtFor(actor: MultiplayerActor): string {
-  const now = Math.floor(Date.now() / 1000)
-  const header = Buffer.from(JSON.stringify({ alg: 'HS256', typ: 'JWT' })).toString('base64url')
-  const payload = Buffer.from(
-    JSON.stringify({
-      sub: actor.subjectId,
-      email: `${actor.subjectId}@equipe.test`,
-      firstName: 'Pessoa',
-      lastName: 'Teste',
-      role: actor.role,
-      status: 'active',
-      iss: ISSUER,
-      aud: AUDIENCE,
-      iat: now,
-      exp: now + 600,
-    }),
-  ).toString('base64url')
-  const signature = createHmac('sha256', JWT_SECRET)
-    .update(`${header}.${payload}`)
-    .digest('base64url')
-  return `${header}.${payload}.${signature}`
-}
-
-interface GatewayProcess {
-  url: string
-  stop(): Promise<void>
-}
-
-/**
- * Uma réplica da borda: o `api-gateway` de verdade em outro processo, com o `gateway.config.ts`
- * real e o Multiplayer ligado pelas variáveis do portão. Sai pelo SIGTERM do entrypoint.
- */
-async function startGateway(serviceEndpoint: string): Promise<GatewayProcess> {
-  const port = await availablePort()
-  const child = Bun.spawn([process.execPath, '--no-env-file', 'src/index.ts'], {
-    cwd: resolve(import.meta.dir, '../../../api-gateway'),
-    // Só o que a config real exige para subir (como o teste de boot do gateway) e o Multiplayer.
-    env: {
-      NODE_ENV: 'test',
-      GATEWAY_CONSUMER_ID: 'gateway',
-      GATEWAY_HMAC_SECRET: 'gateway-test-secret-with-32-characters',
-      FUNNEL_HMAC_SECRET: 'funnel-test-secret-with-32-characters',
-      FUNNEL_INTERNAL_TOKEN: 'funnel-test-token-with-32-characters',
-      LOG_LEVEL: 'error',
-      PORT: String(port),
-      SHUTDOWN_DRAIN_MS: '0',
-      JWT_HS256_SECRET: JWT_SECRET,
-      JWT_ALGORITHMS: 'HS256',
-      JWT_ISSUER: ISSUER,
-      JWT_AUDIENCE: AUDIENCE,
-      MULTIPLAYER_URL: serviceEndpoint,
-      MULTIPLAYER_INTERNAL_TOKEN: INTERNAL_TOKEN,
-      MULTIPLAYER_SOCKET_ORIGINS: ORIGIN,
-    },
-    stdout: 'ignore',
-    stderr: 'pipe',
-  })
-  // O texto do stderr fica pronto quando o processo termina (só é lido na falha do boot).
-  const stderrText = new Response(child.stderr).text()
-  const failure = async (message: string) => {
-    child.kill()
-    await child.exited
-    return new Error(`${message}: ${await stderrText}`)
-  }
-  const url = `http://127.0.0.1:${port}`
-  const deadline = Date.now() + 60_000
-  while (Date.now() < deadline) {
-    if (child.exitCode !== null) throw await failure(`a borda não subiu (${child.exitCode})`)
-    const ready = await fetch(`${url}/health`).then(
-      (response) => response.ok,
-      () => false,
-    )
-    if (ready) break
-    await Bun.sleep(100)
-  }
-  if (Date.now() >= deadline) throw await failure('a borda não respondeu')
-  return {
-    url,
-    async stop() {
-      child.kill('SIGTERM')
-      await child.exited
-    },
-  }
-}
+const ORIGIN = GATEWAY_ORIGIN
 
 /** Uma pessoa da equipe falando só com a borda: JWT, HTTP da borda e socket da borda. */
 class GatewayPlayer {
@@ -161,10 +64,21 @@ class GatewayPlayer {
     const manifest = manifestFor(race2d, harness.kernelHash)
     harness.artifacts.register(manifest.rulesHash, race2d)
     const binding = harness.publications.register(manifest)
+    // Criar sala é só do BFF: a prova HMAC do member-shell vai junto do JWT da pessoa.
+    const body = { origin: { kind: 'publication', publicationId: binding.publicationId } }
+    const idempotencyKey = key()
     const created = await this.post<{ room: { roomId: string; generation: number } }>(
       '/multiplayer/v1/rooms',
-      { publicationId: binding.publicationId },
-      { 'idempotency-key': key() },
+      body,
+      {
+        'idempotency-key': idempotencyKey,
+        ...memberShellProof({
+          method: 'POST',
+          path: '/multiplayer/v1/rooms',
+          body: JSON.stringify(body),
+          idempotencyKey,
+        }),
+      },
     )
     if (created.status !== 201) throw new Error(`sala recusada: ${JSON.stringify(created.body)}`)
     return created.body.room
