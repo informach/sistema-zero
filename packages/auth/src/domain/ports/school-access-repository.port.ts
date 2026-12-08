@@ -130,13 +130,15 @@ export type SchoolTicketRedeemOutcome =
       replay: boolean
     }
   | {
-      outcome:
-        | 'invalid'
-        | 'locked'
-        | 'used'
-        | 'link_conflict'
-        | 'link_unavailable'
-        | 'provisional_has_work'
+      outcome: 'invalid' | 'locked' | 'used' | 'link_conflict' | 'link_unavailable'
+    }
+  | {
+      outcome: 'provisional_has_work'
+      /**
+       * Lote M: o bilhete aberto (o código e o nascimento já conferidos), para a junção com a
+       * prévia começar fora da transação do resgate. Sem ele, o resgate só recusa.
+       */
+      ticketId?: string
     }
 
 export interface SchoolAccessRepository {

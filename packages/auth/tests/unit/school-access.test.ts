@@ -533,4 +533,60 @@ describe('SchoolAccessService sem banco (E5)', () => {
     expect(inputs.at(-1)?.provisionalHasWork).toBeNull()
     expect(asked).toEqual([])
   })
+
+  test('lote M: com a junção ligada, o provisório com trabalho abre a junção com a prévia', async () => {
+    const provisional = randomUUID()
+    const ticketId = randomUUID()
+    const redeemTicket = async (input: SchoolTicketRedeemInput) => {
+      if (input.mode === 'link_existing' && input.provisionalHasWork)
+        if (await input.provisionalHasWork(provisional))
+          return { outcome: 'provisional_has_work' as const, ticketId }
+      return { outcome: 'link_unavailable' as const }
+    }
+    const { service } = stub(
+      { redeemTicket },
+      {
+        recent: true,
+        authorize: async (request, now) => ({
+          actor: request.actor,
+          profileId: request.profileId,
+          permission: request.permission,
+          allowed: true,
+          authorizationVersion: 1,
+          validUntil: new Date(now.getTime() + 1500).toISOString(),
+        }),
+        provisionalWork: async () => true,
+      },
+    )
+    const started: { ticketId: string; targetProfileId: string }[] = []
+    const merge = { runId: randomUUID(), state: 'preview' } as never
+    service.useProfileMerges({
+      startFromTicket: async (_actor, input) => {
+        started.push(input)
+        return merge
+      },
+    })
+    const claims = adult({ app: 'familia' })
+    const target = randomUUID()
+    const answer = await service.redeemTicket(claims, {
+      code: 'K7QM-4P2X',
+      birthDate: '2016-03-14',
+      mode: 'link_existing',
+      profileId: target,
+    })
+    expect(answer).toEqual({ mode: 'link_existing', profileId: target, replay: false, merge })
+    expect(started).toEqual([{ ticketId, targetProfileId: target }])
+    // Desligada, a recusa de antes.
+    service.useProfileMerges(null)
+    expect(
+      await failure(
+        service.redeemTicket(claims, {
+          code: 'K7QM-4P2X',
+          birthDate: '2016-03-14',
+          mode: 'link_existing',
+          profileId: target,
+        }),
+      ),
+    ).toBeInstanceOf(SchoolProvisionalHasWorkError)
+  })
 })

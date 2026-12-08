@@ -1,5 +1,6 @@
 'use client'
 
+import type { ProfileMergeView } from '@sistemazero/core/profile-merge'
 import { sessionFetch as fetch } from '@sistemazero/member-shell/lib/session-fetch'
 import { Check, Info } from 'lucide-react'
 import Link from 'next/link'
@@ -19,6 +20,7 @@ import {
   ticketCodeFromHash,
   ticketErrorText,
 } from '@/lib/school-ticket'
+import { ProfileMergeFlow } from './profile-merge-flow'
 import { SchoolAgreements } from './school-agreements'
 import { SchoolSeesCards } from './school-sees'
 
@@ -120,6 +122,9 @@ export function BilheteFlow({
   const [reauth, setReauth] = useState(false)
   /** Revisão final: o perfil da escola já tem atividades; só ele pode seguir (nada se perde). */
   const [schoolHasWork, setSchoolHasWork] = useState(false)
+  // Lote M: o perfil da escola com trabalho abre a junção com a prévia (o bilhete segue aberto até o
+  // passo do vínculo).
+  const [merge, setMerge] = useState<ProfileMergeView | null>(null)
   const [done, setDone] = useState<Done | null>(null)
   const [live, setLive] = useState('')
   const headingRef = useRef<HTMLHeadingElement>(null)
@@ -276,6 +281,14 @@ export function BilheteFlow({
         return
       }
       setReauth(false)
+      if (body?.merge && typeof body.merge === 'object') {
+        setSchoolHasWork(false)
+        setMerge(body.merge as ProfileMergeView)
+        setLive(
+          `O perfil da escola já tem atividades de ${student}. Veja o que vem dele antes de juntar.`,
+        )
+        return
+      }
       setDone({
         mode: body?.mode === 'take_provisional' ? 'take_provisional' : 'link_existing',
         profileId: String(body?.profileId ?? ''),
@@ -296,6 +309,7 @@ export function BilheteFlow({
   }
 
   function another() {
+    setMerge(null)
     setStep(1)
     setCode('')
     setBirth('')
@@ -426,7 +440,17 @@ export function BilheteFlow({
                       : `Se ${student} já tem um perfil na sua família, escolha qual a escola deve usar.`}
               </p>
             </div>
-            {profiles === null ? (
+            {merge ? (
+              <ProfileMergeFlow
+                key={merge.runId}
+                initial={merge}
+                confirmNext="/minha-familia"
+                onRestart={() => {
+                  setMerge(null)
+                  void redeem()
+                }}
+              />
+            ) : profiles === null ? (
               <div className="sz-card flex flex-col items-start gap-4 p-5 sm:p-6">
                 <AuthAlert tone="error">
                   Não deu para carregar os seus filhos agora. Tente de novo.
@@ -543,7 +567,7 @@ export function BilheteFlow({
                       ]
                     : [
                         `${student} fica com um perfil só, na escola e em casa`,
-                        `O perfil que a escola criou é arquivado. Se ${student} já fez atividades nele na escola, avisamos antes e você usa o perfil da escola, para não perder nada`,
+                        `O perfil que a escola criou é arquivado. Se ${student} já fez atividades nele na escola, mostramos antes o que vem dele e você decide, sem perder nada`,
                         'Você continua responsável pelo perfil. A escola não passa a mandar nele',
                         'Cursos, conquistas e projetos de casa continuam como estão',
                       ]

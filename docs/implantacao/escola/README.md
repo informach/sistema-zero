@@ -6405,6 +6405,96 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
   token de cada par (Members, Hub e o serviço das escolas). Desligada, tudo fica como hoje:
   `SCHOOL_PROVISIONAL_HAS_WORK` no bilhete e nenhum cartão na página do filho.
 
+#### O que foi feito
+
+- **Core.** `@sistemazero/core/profile-merge`: os pares, os passos, as origens, os estados, a prévia
+  e o hash dela, as escolhas, o consentimento e o hash dele, o pedido aos pares, o propósito (com os
+  fatos de F) e o recibo.
+- **Auth (M1 e M5).** `profile_merge_runs`, o repositório das coortes, da prévia, do consentimento,
+  do propósito e dos passos do Auth (`auth_fence` e `auth_link`, com a volta), o
+  `ProfileMergeService` (a prévia dos três pares ao mesmo tempo, o trabalhador e a volta), as rotas
+  e o resgate do bilhete que começa a junção (`useProfileMerges`). `PROFILE_MERGE_ENABLED` e as duas
+  variáveis do serviço das escolas na lista do staging (`.railway/variables.ts`).
+- **Members (M2).** O motor (fatos, recompensas, singulares, criações com a cópia dos bytes, o livro
+  e a volta), as rotas privadas e a recusa tipada fora de `canonical`.
+- **Hub (M3).** `school_wall_posts` e a autoria no mural comum, com o livro e a volta.
+- **Serviço das escolas (M4).** As matrículas pela régua das vagas, as atividades e o resto, com o
+  livro só da equipe e a volta.
+- **Borda e BFF.** `profile-merge-routes.ts` e as quatro rotas do Família.
+- **Família.** A tela da junção, o cartão na página do filho e o bilhete que abre a tela.
+
+#### Refinamentos da nota de desenho (feitos no código)
+
+- O rascunho da aula que existe nos dois é um item próprio (`members:creation:<ferramenta>.<bloco>`),
+  não parte do item da aula: o rascunho e o progresso da aula podem ter escolhas diferentes.
+- Na escolha "Escola" do rascunho, a versão de F não vai para S (S continua com a dele, que foi
+  copiada): ela fica no livro (a linha inteira) e no R2, nas chaves imutáveis da revisão dela, e a
+  volta a restaura. Nos fatos de aula, no mural e nas atividades, a versão que não fica vai para S.
+- O Pinta livre (o grafo causal) e o Estúdio selado de S não são copiados neste lote: ficam em S e
+  aparecem na prévia como "fica guardado no perfil da escola".
+- As intenções de identidade (`identity_intents`) não têm id e ficam fora do serviço das escolas.
+
+#### Migrations
+
+- Auth `0058_profile_merge_runs` (gerada).
+- Members `0309_profile_merge` (gerada: o livro e a coluna `profile_merge_run_id` nas seis tabelas
+  canônicas e na fila da aula) e `0310_profile_merge_provenance` (custom: as CHECKs da proveniência
+  com `profile_merge`, NOT VALID, `lock_timeout` de 5 s). ⚠️ Outra frente (V8) pode gerar uma do
+  Members em paralelo: a que publicar depois gera de novo em cima.
+- Hub `0041_profile_merge_receipts` (gerada).
+- Serviço das escolas `0038_m_juncao_recibos` (gerada) e `0039_m_juncao_recibos_rls` (custom).
+- Nenhuma foi publicada. Ordem de deploy: Members, Hub e o serviço das escolas antes do Auth (o Auth
+  só chama os pares com a chave ligada); a chave por último, depois da V7b (a fonte em `canonical`).
+
+#### Testes
+
+- Rodados aqui (um arquivo por vez): core `profile-merge` (10); auth `profile-merge.service` (10),
+  `profile-merge-peer-gateway` (6), `school-access` (16), `migration-safety` (3), `env` (15); members
+  `profile-merge-plan` (53), `profile-merge-peer.service` (5), `migrations-journal` (3),
+  `creation-history-import-migrations` (7), `creation-source-activation-migrations` (5),
+  `learner-removal-coverage` (1), `creation-source-cut-schema` (8); hub `profile-merge-peer.service`
+  (3), `migration-safety` (3), `migrations-journal` (2); institutions `profile-merge-peer.service`
+  (3), `gateway-client` (24), `migrations-journal` (9); gateway `profile-merge-config` (3),
+  `institutions-config` (43), `family-identity-config` (5), `route-registry` (43),
+  `kids-access-policy` (21); raiz `scripts/ci/railway-config` (62).
+- Escritos para o CI (Postgres real; pulam sem a URL): auth `tests/db/profile-merge.test.ts`, members
+  `tests/db/profile-merge.test.ts`, hub `tests/db/profile-merge.test.ts` e o caso do lote M em
+  institutions `tests/db/isolation.test.ts`. O `typecheck`, as suítes inteiras e o navegador ficam
+  com o CI.
+
+#### Limites e riscos
+
+- Tudo fica escuro até a V7b: a prévia recusa com a fonte das criações fora de `canonical`, e a chave
+  do Auth nasce desligada.
+- A prévia lê S antes da cerca: se a criança grava em S entre a prévia e a aplicação, o inventário
+  muda e a junção volta com "veja de novo".
+- A cópia dos bytes confere o destino antes de gravar (o `Bun.S3Client` não manda o
+  `If-None-Match`): uma escrita de outra coisa na mesma chave de F no meio seria pega na releitura,
+  como conflito.
+- O rascunho copiado e a revisão nova da escolha "Escola" passam pela fila da aula com
+  `profile_merge`; salvar de novo esse rascunho depois da junção precisa da conferência no navegador
+  (o caminho da retirada da revisão anterior com a proveniência nova).
+- O saldo de moedas é preso em zero quando os gastos de S passariam do saldo de F; a volta devolve o
+  valor do livro (o saldo de S pode ficar diferente do de antes nesse caso).
+- A exclusão da criança com uma junção feita vai para a revisão da equipe (o histórico escolar no
+  Auth), e o livro da junção fica com a equipe.
+- O hash do inventário dos domínios (`subject-domain-inventory.ts`) muda com a coluna nova nas
+  tabelas canônicas, como na V4: uma prévia da revisão da Jornada feita antes do deploy da 0309 é
+  recusada; basta outra depois.
+- A desativação da fonte (V7a) conta a cópia da junção como escrita nativa? A impressão nativa usa
+  colunas fixas por sujeito de família; a prova SQL dela não foi rodada com uma linha
+  `profile_merge`. Conferir antes de ligar a chave em produção.
+
+#### Perguntas em aberto
+
+- A versão de F que perde na escolha "Escola" do rascunho fica no livro e no R2, não em S (S segue
+  com a dele). Serve assim, ou a Helena quer a cópia em S também?
+- O Pinta livre e o Estúdio selado de S ficam em S neste lote. Levar num lote seguinte?
+- O nascimento diferente recusa a junção (a família corrige a data no perfil da família). Serve, ou
+  a tela deve deixar seguir com um aviso?
+- Quem pode desfazer uma junção pronta: só a equipe (como está) ou também o responsável por um
+  prazo?
+
 #### Registro dos sublotes
 
 | Sublote | O quê | Commit |
@@ -6416,4 +6506,6 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
 | M-5 | Hub (M3), migration hub `0041_profile_merge_receipts` | `15c40bcd6c` |
 | M-6 | Serviço das escolas (M4), migrations institutions `0038_m_juncao_recibos` e `0039_m_juncao_recibos_rls` | `c7ff8d84e7` |
 | M-6b | Serviço das escolas: a aplicação e a volta numa transação só | `183bcb4340` |
-| M-7 | Borda e BFF do Família | (este commit) |
+| M-7 | Borda e BFF do Família | `481991c89f` |
+| M-8 | Família: a tela da junção e o cartão na página do filho | `583f586b94` |
+| M-9 | O bilhete: "Ligar o perfil que já temos" com trabalho abre a junção | (este commit) |

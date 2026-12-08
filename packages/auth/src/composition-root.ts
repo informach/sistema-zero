@@ -668,6 +668,8 @@ export async function createApplication(env: Env): Promise<Application> {
         logger,
       })
     : null
+  // Lote M: o ligar com trabalho da escola começa a junção com a prévia (o bilhete, coorte c).
+  schoolAccess.useProfileMerges(profileMerges)
   const listProfiles = new ListProfilesService(profilesRepo)
   const createProfile = new CreateProfileService(
     profilesRepo,
