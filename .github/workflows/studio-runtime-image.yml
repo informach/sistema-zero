@@ -92,6 +92,7 @@ jobs:
             .cache/studio-python-l0/source-analysis-docker/**/docker-output.json
             .cache/studio-python-l0/sdk-curation-docker/**/process.json
             .cache/studio-python-l0/sdk-curation-docker/**/result.json
+          include-hidden-files: true
           if-no-files-found: ignore
           retention-days: 3
       - uses: actions/upload-artifact@v4
