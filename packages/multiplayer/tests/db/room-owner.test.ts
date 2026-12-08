@@ -29,7 +29,7 @@ async function setup() {
   const rooms = new RoomService({
     db: rig.db.orm,
     policy: new ConstructionTeamPolicy(),
-    publications,
+    origins: publications,
     clock: rig.clock.now,
     processId,
   })

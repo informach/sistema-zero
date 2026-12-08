@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import type { RoomOrigin } from '@sistemazero/core/multiplayer/room-origin'
+import type { SavedProjectRoomRequest } from '@sistemazero/multiplayer-client/room-protocol'
 import { drizzle } from 'drizzle-orm/postgres-js'
 import postgres from 'postgres'
 import { RoomService } from '../../src/application/rooms/room.service'
@@ -21,7 +22,7 @@ function team(role = 'admin'): MultiplayerActor {
   return { subjectId: id, accountId: id, role, delegatedSession: false }
 }
 
-const savedRequest = {
+const savedRequest: SavedProjectRoomRequest = {
   kind: 'saved-project',
   projectId: '01JF8ZQ2V3X4Y5Z6A7B8C9D0EF',
   revision: 7,
@@ -36,7 +37,7 @@ const savedRequest = {
   },
   source: { storageKey: 'creations/x/studio/y/seals/n/sealed/project.gz', url: 'https://r2/x' },
   parts: [],
-} as const
+}
 
 /** Guarda o que chegou à fonte e recusa: assim a ordem das conferências fica visível. */
 class RecordingResolver implements RoomOriginResolver {

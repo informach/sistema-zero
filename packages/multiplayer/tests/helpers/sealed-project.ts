@@ -127,7 +127,7 @@ export function startSealedStorage(objects: Map<string, Uint8Array>) {
       if (url.search !== `?${SIGNATURE}`) return new Response('sem assinatura', { status: 403 })
       const bytes = objects.get(key)
       return bytes
-        ? new Response(bytes, { headers: { 'content-type': 'application/gzip' } })
+        ? new Response(new Uint8Array(bytes), { headers: { 'content-type': 'application/gzip' } })
         : new Response('ausente', { status: 404 })
     },
   })
