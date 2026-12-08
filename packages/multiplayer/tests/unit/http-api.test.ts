@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test'
 import type { RoomService } from '../../src/application/rooms/room.service'
 import { RoomRefusal } from '../../src/domain/room-refusal'
+import { ROOMS_HTTP_ROUTES } from '../../src/infrastructure/colyseus/server'
 import { loadEnv } from '../../src/infrastructure/config/env'
 import { ConstructionTeamPolicy } from '../../src/infrastructure/policy/construction-team.policy'
 import { createHttpApi, type HttpApiDeps } from '../../src/interfaces/http/api'
@@ -264,6 +265,55 @@ describe('HTTP das salas', () => {
       (await handle(new Request(`http://mp/v1/rooms/${room}/artifact`, { headers: anonymous })))
         .status,
     ).toBe(401)
+  })
+
+  test('toda rota da API está no roteador do servidor das salas, com o método dela', () => {
+    // O roteador do Colyseus só repassa o que está registrado: sem isso, a rota responde 404 no
+    // serviço de verdade, mesmo com a API pronta (achado no ponta a ponta da 6.4).
+    expect([...ROOMS_HTTP_ROUTES].sort()).toEqual(
+      [
+        ['/healthz', 'GET'],
+        ['/readyz', 'GET'],
+        ['/v1/rooms', 'POST'],
+        ['/v1/rooms/:roomId/seats', 'POST'],
+        ['/v1/rooms/:roomId/close', 'POST'],
+        ['/v1/rooms/:roomId/connect', 'POST'],
+        ['/v1/rooms/:roomId/artifact', 'GET'],
+      ].sort(),
+    )
+  })
+
+  test('corpo que para no meio, abaixo do teto, é recusado no prazo da leitura', async () => {
+    let created = 0
+    const handle = api(
+      {
+        create: async () => {
+          created++
+          throw new RoomRefusal('OWNERSHIP_UNRESOLVED')
+        },
+      },
+      { bodyDeadlineMs: 200 },
+    )
+    let sent = 0
+    const body = new ReadableStream<Uint8Array>({
+      pull(controller) {
+        if (sent >= 16 * 1024) return new Promise(() => {})
+        sent += 8 * 1024
+        controller.enqueue(new Uint8Array(8 * 1024).fill(32))
+      },
+    })
+    // O corpo em fluxo exige `duplex` (fora dos tipos do RequestInit do Bun).
+    const init: RequestInit & { duplex: 'half' } = {
+      method: 'POST',
+      headers: gateway({ 'idempotency-key': 'chave-de-teste-00001' }),
+      body,
+      duplex: 'half',
+    }
+    const started = performance.now()
+    const response = await handle(new Request('http://mp/v1/rooms', init))
+    expect(response.status).toBe(422)
+    expect(performance.now() - started).toBeLessThan(2_000)
+    expect(created).toBe(0)
   })
 
   test('saúde responde sem identidade; rota desconhecida e método errado não', async () => {
