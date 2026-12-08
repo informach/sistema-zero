@@ -10,11 +10,23 @@
  *   jogo guardado pela primeira vez depois dela, deixa as mesmas invariantes de uma escrita nativa
  *   (a revisão, a reserva, a impressão digital, o registro dos objetos e a retirada dos
  *   substituídos, conferida pelo trabalhador canônico de verdade).
- * - A restauração disputando com a exclusão da criança e com a purga da conta: sem deadlock; ou ela
- *   confirma antes e depois é apagada, ou a cerca a recusa.
+ * - A restauração disputando com a exclusão da criança e com a purga da conta: sem deadlock; com a
+ *   restauração primeiro, ela confirma e depois é apagada; com o apagamento primeiro, ela é recusada.
+ * - Revisão do lote: os contadores copiados como estão (a revisão nova nunca é a viva, e a limpeza do
+ *   Pensa nunca leva um destino canônico), o gravador nativo de verdade antes e depois da
+ *   restauração, o registro canônico da criança (apagado e de outro criador), a fonte que muda no
+ *   meio do pedido, e o adulto (as chaves do V1 corrigidas, o canônico e o namespace encerrado).
  */
 import { expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
+import {
+  STUDIO_SEALED_STORAGE_PROTOCOL,
+  type StudioSealedRequirements,
+} from '@sistemazero/core/creations/studio-sealed-storage'
+import type {
+  StudioSealedCommitProof,
+  StudioSealedTicket,
+} from '@sistemazero/core/creations/studio-sealed-writer'
 import {
   canonicalHistoryIdentityRecords,
   HistoryIdentityInspectionSchema,
@@ -24,8 +36,12 @@ import {
 import type * as P from '@sistemazero/core/pensa'
 import { sha256Hex } from '@sistemazero/core/security'
 import { and, eq, inArray, sql } from 'drizzle-orm'
-import { CreationSourceMigratingError } from '../../src/domain/creations/creation.errors'
+import {
+  CreationSourceMigratingError,
+  LearnerProfileRemovedError,
+} from '../../src/domain/creations/creation.errors'
 import type { CreationHistoryAuthorityInput } from '../../src/domain/ports/creation-history-repository.port'
+import type { LearningCreationUpload } from '../../src/domain/ports/learning-creations-repository.port'
 import { DrizzleCanonicalCreationRetirementRepository } from '../../src/infrastructure/persistence/drizzle/canonical-creation-retirement.repository'
 import {
   canonicalPensaGameKey,
@@ -33,20 +49,26 @@ import {
 } from '../../src/infrastructure/persistence/drizzle/canonical-pensa-game-writer'
 import { DrizzleCreationSourceRepository } from '../../src/infrastructure/persistence/drizzle/creation-source.repository'
 import { DrizzleLearnerRemovalPeerRepository } from '../../src/infrastructure/persistence/drizzle/learner-removal-peer.repository'
+import { DrizzleCanonicalLearningCreationsRepository } from '../../src/infrastructure/persistence/drizzle/learning-creations.repository'
 import { pensaCreationIdentity } from '../../src/infrastructure/persistence/drizzle/pensa-creation-source'
 import { pensaGameId } from '../../src/infrastructure/persistence/drizzle/pensa-project.repository'
 import {
   accountDeletionFences,
+  activityDemoPrivateOperations,
+  canonicalLearnerProfiles,
   creations,
   learningCreations,
   learningStudioSealedObjects,
   pensaCheckpoints,
+  pensaDeletionJobs,
   pensaOperations,
   pensaProjects,
 } from '../../src/infrastructure/persistence/drizzle/schema'
 import { DrizzleUserDataPurgeRepository } from '../../src/infrastructure/persistence/drizzle/user-data-purge.repository'
 import { withCreationSourceMode } from '../support/creation-source-mode-fixture'
 import { insertCreationSubjectGenerationFixture } from '../support/creation-subject-generation-fixture'
+import { insertFreeToolLicenseFixture } from '../support/free-tool-license-fixture'
+import { learningCreationContextFixture } from '../support/learning-creation-context-fixture'
 import { nativePensa } from './pensa-native-fixture'
 
 const enabled = Boolean(process.env.PENSA_TEST_DATABASE_URL)
@@ -162,17 +184,14 @@ async function v1Game(f: Fixture) {
     .where(and(eq(creations.userId, f.actor.profileId), eq(creations.itemId, item(f))))
   return row
 }
+const ownCanonical = (f: Fixture) =>
+  and(
+    eq(learningCreations.subjectKind, identityOf(f).kind),
+    eq(learningCreations.userId, f.actor.profileId),
+    eq(learningCreations.itemId, item(f)),
+  )
 async function canonicalGame(f: Fixture) {
-  const [row] = await f.conn.db
-    .select()
-    .from(learningCreations)
-    .where(
-      and(
-        eq(learningCreations.subjectKind, 'learner_profile'),
-        eq(learningCreations.userId, f.actor.profileId),
-        eq(learningCreations.itemId, item(f)),
-      ),
-    )
+  const [row] = await f.conn.db.select().from(learningCreations).where(ownCanonical(f))
   return row
 }
 async function registered(f: Fixture, keys: string[]) {
@@ -194,22 +213,132 @@ async function setV1Game(f: Fixture, parts: Part[], fingerprint: string) {
     .where(and(eq(creations.userId, f.actor.profileId), eq(creations.itemId, item(f))))
 }
 
+/** O nascimento do sujeito na fixture da geração (o contexto nativo de teste usa o mesmo). */
+const BIRTH = '2026-10-01T00:00:00.000000Z'
+
 /** A geração do sujeito e a cópia da V4: a mesma linha (id, item, revisão, reserva). */
 async function importV1Game(f: Fixture) {
+  const kind = identityOf(f).kind
   await insertCreationSubjectGenerationFixture(f.conn.db, {
     identity: identityOf(f),
-    authCreatedAtUTC6: '2026-10-01T00:00:00.000000Z',
+    authCreatedAtUTC6: BIRTH,
     acceptedAt: new Date('2026-10-01T00:00:00.000Z'),
   })
   await f.conn.db.execute(sql`insert into members.learning_creations
     (id,subject_kind,subject_id,creator_account_snapshot_id,audience,tool,item_id,name,kind,
      item_updated_at,revision,format_version,last_reserved_revision,bytes,storage_ref,parts,
      content_fingerprint,synced_at,created_at)
-    select id,'learner_profile',user_id,account_id,audience,tool,item_id,name,kind,
+    select id,${kind},user_id,account_id,audience,tool,item_id,name,kind,
      item_updated_at,revision,format_version,last_reserved_revision,bytes,
-     'subject-creations/v1/learner_profile/' || storage_ref,parts,content_fingerprint,synced_at,
+     ${`subject-creations/v1/${kind}/`} || storage_ref,parts,content_fingerprint,synced_at,
      created_at
     from members.creations where user_id=${f.actor.profileId}::uuid and item_id=${item(f)}`)
+}
+
+/** O registro canônico da criança (o ramo principal da autoridade do gravador do Pensa). */
+async function insertCanonicalProfile(f: Fixture) {
+  await f.conn.db.insert(canonicalLearnerProfiles).values({
+    profileId: f.actor.profileId,
+    creatorAccountSnapshotId: f.actor.accountId,
+    createdAt: new Date('2026-10-01T00:00:00.000Z'),
+  })
+}
+
+/**
+ * O gravador nativo de verdade (o repositório das ferramentas livres, o NativeFree), com um
+ * contexto de teste do mesmo sujeito e uma licença do Estúdio para quem paga.
+ */
+const nativeAt = new Date('2026-10-16T12:00:00.000Z'),
+  nativeClock = () => nativeAt,
+  nativeLimits = { maxItemBytes: 1000, maxTotalBytes: 2000, maxItemsPerTool: 10 }
+async function nativeWriter(f: Fixture) {
+  const payer = randomUUID(),
+    authorizer = randomUUID(),
+    familyId = randomUUID()
+  await insertFreeToolLicenseFixture(f.conn.db, { payer, ref: 'estudio-completo', at: nativeAt })
+  return {
+    repository: new DrizzleCanonicalLearningCreationsRepository(f.conn.db, nativeClock),
+    context: () =>
+      learningCreationContextFixture({
+        kind: 'learner_profile',
+        profileId: f.actor.profileId,
+        creatorAccountSnapshotId: f.actor.accountId,
+        authorizerAccountId: authorizer,
+        familyId,
+        financialOriginAccountId: payer,
+        clock: nativeClock,
+        authCreatedAtUTC6: BIRTH,
+      }),
+  }
+}
+const sealedRequirements: StudioSealedRequirements = {
+  envelopeVersion: 2,
+  projectFormat: 2,
+  materials: 'legacy',
+}
+function sealedUpload(f: Fixture, baseRevision: number): LearningCreationUpload {
+  return {
+    tool: 'studio',
+    itemId: item(f),
+    name: 'Jogo dos pares',
+    kind: 'classic',
+    itemUpdatedAt: nativeAt,
+    bytes: 20,
+    thumb: null,
+    baseRevision,
+    formatVersion: 2,
+    limits: nativeLimits,
+    parts: [{ hash: H3, bytes: 7 }],
+    studioSeal: {
+      protocol: STUDIO_SEALED_STORAGE_PROTOCOL,
+      baseGeneration: null,
+      requirements: sealedRequirements,
+    },
+  }
+}
+/** Recibo de bytes sintético: a prova é da persistência e das referências, não do R2. */
+function studioProof(ticket: StudioSealedTicket): StudioSealedCommitProof {
+  return {
+    ticket,
+    receipt: {
+      protocol: STUDIO_SEALED_STORAGE_PROTOCOL,
+      nonce: ticket.nonce,
+      requirements: ticket.requirements,
+      manifestBytes: ticket.bytes,
+      gzipSha256: 'b'.repeat(64),
+      jsonSha256: 'c'.repeat(64),
+    },
+    parts: ticket.parts.map((part) => ({
+      protocol: STUDIO_SEALED_STORAGE_PROTOCOL,
+      hash: part.hash,
+      bytes: part.bytes,
+      nonce: part.source === 'sealed' ? part.nonce : ticket.nonce,
+      gzipSha256: part.source === 'sealed' ? part.gzipSha256 : 'd'.repeat(64),
+    })),
+  }
+}
+/** Uma escrita nativa selada do jogo, sobre a revisão viva `base`. */
+async function nativeSealedWrite(f: Fixture, base: number) {
+  const native = await nativeWriter(f),
+    context = native.context()
+  const reserved = await native.repository.reserve(context, sealedUpload(f, base))
+  if (!reserved.ok || !reserved.studioSealTicket) throw new Error('O ticket do Estúdio faltou.')
+  const saved = await native.repository.commit(context, {
+    tool: 'studio',
+    itemId: item(f),
+    revision: reserved.revision,
+    limits: nativeLimits,
+    studioProof: studioProof(reserved.studioSealTicket),
+  })
+  if (!saved.ok) throw new Error('A escrita nativa do Estúdio foi recusada.')
+  return reserved.revision
+}
+/** Os prefixos que a limpeza do Pensa vai apagar. */
+async function deletionPrefixes(f: Fixture) {
+  const rows = await f.conn.db
+    .select({ prefixes: pensaDeletionJobs.prefixes })
+    .from(pensaDeletionJobs)
+  return rows.flatMap((row) => row.prefixes)
 }
 
 /** Em `canonical`: o Estúdio guarda uma revisão nova sem selo no canônico (o V1 não muda). */
@@ -223,13 +352,7 @@ async function canonicalSave(f: Fixture, revision: number, parts: Part[], finger
       parts,
       contentFingerprint: fingerprint,
     })
-    .where(
-      and(
-        eq(learningCreations.subjectKind, 'learner_profile'),
-        eq(learningCreations.userId, f.actor.profileId),
-        eq(learningCreations.itemId, item(f)),
-      ),
-    )
+    .where(ownCanonical(f))
 }
 
 const gameRef = (f: Fixture, saveRevision: number, fingerprint: string): P.PensaCreationRef => ({
@@ -663,11 +786,18 @@ for (const eraser of ['learner_removal', 'account_purge'] as const)
             for (const outcome of [restored, erased])
               if (!outcome.ok) expect(deadlocked(outcome.error)).toBe(false)
             expect(erased.ok).toBe(true)
-            // Ou a restauração confirmou antes (e foi apagada junto), ou a cerca a recusou.
-            if (!restored.ok)
-              expect(['PROJECT_GONE', 'CREATION_NOT_SAVED', 'LEARNER_PROFILE_REMOVED']).toContain(
-                String((restored.error as { code?: unknown }).code),
-              )
+            // A restauração primeiro: ela confirma e depois é apagada junto. O apagamento primeiro:
+            // ela é recusada. A purga é uma transação só, com a cerca da conta (`PROJECT_GONE`). A
+            // exclusão da criança confirma a cerca junto com o apagamento das criações na primeira
+            // etapa; a restauração que esperava acha o jogo apagado (`CREATION_NOT_SAVED`) ou, depois
+            // da etapa do Pensa, o projeto apagado (`PROJECT_GONE`).
+            if (restoreFirst) expect(restored.ok).toBe(true)
+            else {
+              expect(restored.ok).toBe(false)
+              const code = restored.ok ? '' : String((restored.error as { code?: unknown }).code)
+              if (eraser === 'account_purge') expect(code).toBe('PROJECT_GONE')
+              else expect(['CREATION_NOT_SAVED', 'PROJECT_GONE']).toContain(code)
+            }
             expect(await canonicalGame(f)).toBeUndefined()
             expect(await v1Game(f)).toBeUndefined()
             expect(
@@ -687,3 +817,286 @@ for (const eraser of ['learner_removal', 'account_purge'] as const)
       },
       180_000,
     )
+
+test.skipIf(!enabled)(
+  'canonical: com os contadores copiados como estão, a revisão nova nunca é a viva, a limpeza nunca leva um destino canônico, e o gravador nativo aceita a linha restaurada',
+  async () => {
+    const f = await nativePensa('pensa_native_canonical_counters_test')
+    try {
+      const identity = identityOf(f)
+      await f.accept()
+      await f.savedGame(1)
+      await setV1Game(f, [{ hash: H1, bytes: 4, rev: 1 }], fpA)
+      const target = await checkpoint(f, '1')
+      await importV1Game(f)
+      // O registro canônico da criança: a autoridade do gravador passa pelo ramo principal.
+      await insertCanonicalProfile(f)
+      await withCreationSourceMode(f.conn, 'canonical', async () => {
+        // A V4 copia os contadores como estão: a revisão viva (2) acima da reservada (1).
+        await f.conn.db
+          .update(learningCreations)
+          .set({
+            revision: 2,
+            lastReservedRevision: 1,
+            storageRef: canonicalPensaGameKey(identity, item(f), 2),
+            parts: [{ hash: H2, bytes: 6, rev: 2 }],
+            contentFingerprint: fpB,
+          })
+          .where(ownCanonical(f))
+        await checkpoint(f, '2')
+        const live = [
+          canonicalPensaGameKey(identity, item(f), 2),
+          canonicalPensaPartKey(identity, item(f), { hash: H2, rev: 2 }),
+        ]
+        const aborted = await prepareRestore(f, target.id, '2')
+        const reserved = [
+          canonicalPensaGameKey(identity, item(f), 3),
+          canonicalPensaPartKey(identity, item(f), { hash: H1, rev: 3 }),
+        ]
+        expect(aborted.files.map((file) => file.destination)).toEqual(reserved)
+        expect(await canonicalGame(f)).toMatchObject({ revision: 2, lastReservedRevision: 3 })
+        // A falha não põe nada canônico na limpeza do Pensa: os destinos ficam com a retirada
+        // canônica (registrados na reserva), e o objeto vivo não é tocado.
+        await protect(f, { type: 'abort', id: aborted.id })
+        const prefixes = await deletionPrefixes(f)
+        expect(prefixes.some((prefix) => prefix.startsWith('subject-creations/'))).toBe(false)
+        for (const key of live) expect(prefixes.includes(key)).toBe(false)
+        expect([...(await registered(f, reserved)).keys()].sort()).toEqual([...reserved].sort())
+        expect((await registered(f, live)).size).toBe(0)
+        // A próxima reserva fica acima da reservada e da viva.
+        const restore = await prepareRestore(f, target.id, '2')
+        expect(restore.files[0]?.destination).toBe(canonicalPensaGameKey(identity, item(f), 4))
+        await protect(f, { type: 'restore_commit', id: restore.id })
+        expect(await canonicalGame(f)).toMatchObject({
+          revision: 4,
+          lastReservedRevision: 4,
+          contentFingerprint: fpA,
+          parts: [{ hash: H1, bytes: 4, rev: 4 }],
+        })
+        // O leitor e o gravador nativos de verdade aceitam a linha restaurada.
+        const native = await nativeWriter(f)
+        expect(
+          await native.repository.get(native.context(), { tool: 'studio', itemId: item(f) }),
+        ).toMatchObject({
+          revision: 4,
+          lastReservedRevision: 4,
+          storageRef: canonicalPensaGameKey(identity, item(f), 4),
+        })
+        expect(await nativeSealedWrite(f, 4)).toBe(5)
+        const sealed = await canonicalGame(f)
+        expect(sealed).toMatchObject({
+          revision: 5,
+          lastReservedRevision: 5,
+          pendingRevision: null,
+        })
+        expect(sealed?.studioSealReceipt).not.toBeNull()
+        // O jogo selado: o Pensa recusa a cópia, como no V1.
+        expect(await rejected(checkpoint(f, '5'))).toMatchObject({ code: 'REVISION_CONFLICT' })
+      })
+    } finally {
+      await f.conn.close()
+    }
+  },
+  180_000,
+)
+
+test.skipIf(!enabled)(
+  'canonical: uma escrita nativa entre a reserva e a confirmação da restauração nunca se perde',
+  async () => {
+    const f = await nativePensa('pensa_native_canonical_lost_update_test')
+    try {
+      await f.accept()
+      await f.savedGame(1)
+      await setV1Game(f, [{ hash: H1, bytes: 4, rev: 1 }], fpA)
+      const target = await checkpoint(f, '1')
+      await importV1Game(f)
+      await withCreationSourceMode(f.conn, 'canonical', async () => {
+        await canonicalSave(f, 2, [{ hash: H2, bytes: 6, rev: 2 }], fpB)
+        await checkpoint(f, '2')
+        const before = (await f.repo.get(f.actor, f.projectId)).project.revisionNumber
+        const restore = await prepareRestore(f, target.id, '2')
+        expect(await canonicalGame(f)).toMatchObject({ revision: 2, lastReservedRevision: 3 })
+        // O Estúdio guarda no meio: a reserva nativa fica acima da do Pensa.
+        expect(await nativeSealedWrite(f, 2)).toBe(4)
+        expect(
+          await rejected(protect(f, { type: 'restore_commit', id: restore.id })),
+        ).toMatchObject({ code: 'REVISION_CONFLICT' })
+        const game = await canonicalGame(f)
+        expect(game).toMatchObject({ revision: 4, lastReservedRevision: 4 })
+        expect(game?.studioSealReceipt).not.toBeNull()
+        expect((await f.repo.get(f.actor, f.projectId)).project.revisionNumber).toBe(before)
+        await protect(f, { type: 'abort', id: restore.id })
+        expect(
+          (await deletionPrefixes(f)).some((prefix) => prefix.startsWith('subject-creations/')),
+        ).toBe(false)
+      })
+    } finally {
+      await f.conn.close()
+    }
+  },
+  180_000,
+)
+
+test.skipIf(!enabled)(
+  'canonical: a fonte que muda no meio do pedido dá a pausa; o registro canônico apagado ou de outro criador recusa a restauração',
+  async () => {
+    const f = await nativePensa('pensa_native_canonical_profile_test')
+    try {
+      await f.accept()
+      await f.savedGame(1)
+      await setV1Game(f, [{ hash: H1, bytes: 4, rev: 1 }], fpA)
+      const target = await checkpoint(f, '1')
+      // A cópia carrega o projeto em `legacy` e para na cota; a fonte vira antes da trava dela.
+      let release: () => void = () => {}
+      const released = new Promise<void>((resolve) => {
+        release = resolve
+      })
+      let holding: () => void = () => {}
+      const held = new Promise<void>((resolve) => {
+        holding = resolve
+      })
+      const blocker = f.conn.sql.begin(async (tx) => {
+        await tx`select pg_advisory_xact_lock(hashtextextended(${`creation-quota:${f.actor.profileId}`},0))`
+        holding()
+        await released
+      })
+      await held
+      let settled = false
+      const copy = protect(f, {
+        type: 'prepare',
+        id: randomUUID(),
+        baseRevisionId: await baseRevisionId(f),
+        saveRevision: '1',
+      }).then(
+        () => {
+          settled = true
+          return null
+        },
+        (error: unknown) => {
+          settled = true
+          return error
+        },
+      )
+      await lockWaiters(f, 1, () => settled)
+      await withCreationSourceMode(f.conn, 'canonical', async () => {
+        release()
+        await blocker
+        expect(await copy).toBeInstanceOf(CreationSourceMigratingError)
+      })
+
+      await importV1Game(f)
+      await insertCanonicalProfile(f)
+      await withCreationSourceMode(f.conn, 'canonical', async () => {
+        await checkpoint(f, '1')
+        const own = eq(canonicalLearnerProfiles.profileId, f.actor.profileId)
+        await f.conn.db
+          .update(canonicalLearnerProfiles)
+          .set({ deletedAt: new Date('2026-10-16T12:00:00.000Z') })
+          .where(own)
+        expect(await rejected(prepareRestore(f, target.id, '1'))).toBeInstanceOf(
+          LearnerProfileRemovedError,
+        )
+        await f.conn.db
+          .update(canonicalLearnerProfiles)
+          .set({ deletedAt: null, creatorAccountSnapshotId: randomUUID() })
+          .where(own)
+        expect(await rejected(prepareRestore(f, target.id, '1'))).toMatchObject({
+          code: 'LEARNER_PROFILE_CONFLICT',
+        })
+        expect(await canonicalGame(f)).toMatchObject({ revision: 1, lastReservedRevision: 1 })
+        // O registro vivo e do mesmo criador: a restauração passa pelo ramo principal.
+        await f.conn.db
+          .update(canonicalLearnerProfiles)
+          .set({ creatorAccountSnapshotId: f.actor.accountId })
+          .where(own)
+        const restore = await prepareRestore(f, target.id, '1')
+        await protect(f, { type: 'restore_commit', id: restore.id })
+        expect(await canonicalGame(f)).toMatchObject({ revision: 2, lastReservedRevision: 2 })
+      })
+    } finally {
+      await f.conn.close()
+    }
+  },
+  180_000,
+)
+
+test.skipIf(!enabled)(
+  'adulto: a cópia e a restauração com partes no V1 ficam em creations/adult/; no canônico, o prefixo do adulto e o namespace encerrado',
+  async () => {
+    const f = await nativePensa('pensa_native_canonical_adult_test', false, false, 'adult')
+    try {
+      const identity = identityOf(f),
+        adultKey = (tail: string) =>
+          `creations/adult/${f.actor.accountId}/studio/${item(f)}/${tail}`
+      expect(identity.kind).toBe('adult_account')
+      await f.accept()
+      await f.savedGame(1)
+      await setV1Game(f, [{ hash: H1, bytes: 4, rev: 1 }], fpA)
+      const first = await checkpoint(f, '1')
+      expect(first.files.map((file) => file.source)).toEqual([
+        adultKey('1.json.gz'),
+        adultKey(`parts/${H1}.1.gz`),
+      ])
+      await f.savedGame(2)
+      await setV1Game(f, [{ hash: H2, bytes: 6, rev: 2 }], fpB)
+      const second = await checkpoint(f, '2')
+      expect(second.files[1]?.source).toBe(adultKey(`parts/${H2}.2.gz`))
+      // A restauração no V1: o arquivo principal e as partes no prefixo do adulto.
+      const legacy = await prepareRestore(f, first.id, '2')
+      expect(legacy.files.map((file) => file.destination)).toEqual([
+        adultKey('3.json.gz'),
+        adultKey(`parts/${H1}.3.gz`),
+      ])
+      await protect(f, { type: 'restore_commit', id: legacy.id })
+      expect(await v1Game(f)).toMatchObject({
+        revision: 3,
+        storageRef: adultKey('3.json.gz'),
+        parts: [{ hash: H1, bytes: 4, rev: 3 }],
+        contentFingerprint: fpA,
+      })
+      // A V4 copia a linha corrigida; no canônico, o prefixo do adulto.
+      await importV1Game(f)
+      await withCreationSourceMode(f.conn, 'canonical', async () => {
+        const current = await checkpoint(f, '3')
+        expect(current.files.map((file) => file.source)).toEqual([
+          canonicalPensaGameKey(identity, item(f), 3),
+          canonicalPensaPartKey(identity, item(f), { hash: H1, rev: 3 }),
+        ])
+        expect(current.files[0]?.source).toBe(
+          `subject-creations/v1/adult_account/${adultKey('3.json.gz')}`,
+        )
+        const restore = await prepareRestore(f, second.id, '3')
+        expect(restore.files.map((file) => file.destination)).toEqual([
+          `subject-creations/v1/adult_account/${adultKey('4.json.gz')}`,
+          `subject-creations/v1/adult_account/${adultKey(`parts/${H2}.4.gz`)}`,
+        ])
+        await protect(f, { type: 'restore_commit', id: restore.id })
+        expect(await canonicalGame(f)).toMatchObject({
+          revision: 4,
+          lastReservedRevision: 4,
+          contentFingerprint: fpB,
+          parts: [{ hash: H2, bytes: 6, rev: 4 }],
+        })
+        // O namespace adulto encerrado recusa o gravador canônico.
+        await f.conn.db.insert(activityDemoPrivateOperations).values({
+          id: randomUUID(),
+          accountId: f.actor.accountId,
+          kind: 'adult_removal',
+          requestHash: 'a'.repeat(64),
+          manifestHash: 'b'.repeat(64),
+          manifest: [],
+          state: 'private_pending',
+          sqlRemovedAt: new Date('2026-10-16T12:00:00.000Z'),
+        })
+        await checkpoint(f, '4')
+        expect(await rejected(prepareRestore(f, first.id, '4'))).toMatchObject({
+          code: 'PROJECT_GONE',
+        })
+        expect(await canonicalGame(f)).toMatchObject({ revision: 4, lastReservedRevision: 4 })
+      })
+    } finally {
+      await f.conn.close()
+    }
+  },
+  180_000,
+)
