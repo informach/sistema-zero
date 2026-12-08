@@ -1,5 +1,19 @@
 # CLAUDE.md — @sistemazero/hub
 
+## A junção do perfil da escola no da família (lote M do Sistema Zero Escola, 08/12/2026, migration 0041)
+
+`POST /hub/internal/profile-merge/{preview,apply,revert}` (`profile-merge.routes.ts`, o token
+interno, só o Auth). `ProfileMergeHubPeerService` relê o propósito no Auth. O repositório
+(`DrizzleProfileMergeHubRepository`) move `school_wall_posts` de S para F com a revisão, a impressão
+digital, a situação e a decisão da professora; o jogo vivo no mesmo bloco nos dois é item
+(`hub:wall_post:<escola>.<bloco>`; "Escola" troca os dois de dono passando pela situação
+`substituido` dentro da transação, por causa do índice único dos vivos). A autoria no mural comum
+(`general_content_subjects`, `learning_publication_subjects`, tópicos e comentários) vai com o
+sujeito de F e o hash do sujeito recalculado (`sha256(canonicalJson(...))`). Reações, leitura,
+participação, moderação e denúncias ficam em S, contadas. O livro é `profile_merge_receipts` (0041,
+gerada). Provas: `tests/unit/profile-merge-peer.service.test.ts`; Postgres real:
+`tests/db/profile-merge.test.ts`.
+
 ## Mostra adulta pela faixa Realizador (07/12/2026, lote FA)
 
 - `getAdultCreatorState` (`GET /members/internal/adult-creator-state`) valida as capacidades pelo

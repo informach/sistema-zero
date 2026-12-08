@@ -1,5 +1,34 @@
 # CLAUDE.md — @sistemazero/auth
 
+## A junção do perfil da escola no da família (lote M do Sistema Zero Escola, 08/12/2026)
+
+Desenho e limites: `docs/implantacao/escola/README.md`, "Lote M". O Auth coordena.
+- **`profile_merge_runs`** (migration `0058_profile_merge_runs`, gerada): a junção com o estado,
+  a prévia de cada par e o hash, o consentimento (quem, a sessão, quando, o hash da prévia e a
+  escolha de cada item), os passos (`steps`: recibo e "antes" de cada um) e o arrendamento do
+  trabalhador. Uma junção viva por perfil (os dois índices únicos parciais).
+- **Coortes** (`DrizzleProfileMergeRepository`): `linked_archived` (o vínculo em `link_existing`
+  com F e S arquivado; a autoridade é a de F) e `taken_provisional` (S assumido; a autoridade nos
+  dois) pela página do filho; `school_ticket` pelo resgate do bilhete. ⚠️ O nascimento dos dois
+  precisa bater quando os dois têm; F não pode já estar ligado a outra matrícula da escola.
+- **O resgate:** `link_existing` com trabalho e a junção ligada (`SchoolAccessService.useProfileMerges`)
+  começa a junção com a prévia e devolve `{ mode, profileId, replay, merge }`; desligada, segue
+  `SCHOOL_PROVISIONAL_HAS_WORK`. O bilhete só é resgatado no passo `auth_link`. Enquanto há junção
+  viva para S, assumir o provisório responde "já usado".
+- **Passos** (`ProfileMergeService`, o trabalhador a cada 15 s e o empurrão logo depois do
+  consentimento): `auth_fence` arquiva S e encerra as sessões do crachá (`perfil_ligado`), os pares
+  pelo `createProfileMergePeerHttpGateway` (S2S direto, o token interno de cada um), `auth_link`
+  move o vínculo, o crachá e o bilhete. Recusa definitiva de um par (`PROFILE_MERGE_CHANGED`) ou cinco
+  falhas seguidas levam à volta; o passo incerto de um par entra na volta. Na volta, cinco falhas
+  deixam a junção `failed` para a equipe.
+- **Rotas:** `GET /auth/parents/profiles/:id/merge-candidates`, `POST /auth/parents/profile-merges`,
+  `GET /auth/parents/profile-merges/:runId` (só quem começou), `POST .../:runId/consent` (login
+  recente, no SQL), `POST /auth/admin/profile-merges/:runId/revert` (só o superadmin) e
+  `POST /auth/internal/profile-merge-purpose` (os pares; `requireInternalFactSource`).
+- **`PROFILE_MERGE_ENABLED`** (desligada): ligada, exige `MEMBERS_INTERNAL_TOKEN`, `HUB_BASE_URL`,
+  `HUB_INTERNAL_TOKEN`, `INSTITUTIONS_BASE_URL` e `INSTITUTIONS_INTERNAL_TOKEN` (env) e não sobe sem.
+- Provas: `tests/unit/profile-merge.service.test.ts`, `profile-merge-peer-gateway`, o caso do lote M
+  em `school-access`; Postgres real: `tests/db/profile-merge.test.ts`.
 
 ## A coorte da Jornada Kids saiu (07/12/2026, trilhas por faixa, lote FC2)
 

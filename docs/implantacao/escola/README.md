@@ -6448,7 +6448,7 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
 
 #### Testes
 
-- Rodados aqui (um arquivo por vez): core `profile-merge` (10); auth `profile-merge.service` (10),
+- Rodados aqui (um arquivo por vez; Biome nos arquivos mexidos): core `profile-merge` (10); auth `profile-merge.service` (10),
   `profile-merge-peer-gateway` (6), `school-access` (16), `migration-safety` (3), `env` (15); members
   `profile-merge-plan` (53), `profile-merge-peer.service` (5), `migrations-journal` (3),
   `creation-history-import-migrations` (7), `creation-source-activation-migrations` (5),
@@ -6456,7 +6456,13 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
   (3), `migration-safety` (3), `migrations-journal` (2); institutions `profile-merge-peer.service`
   (3), `gateway-client` (24), `migrations-journal` (9); gateway `profile-merge-config` (3),
   `institutions-config` (43), `family-identity-config` (5), `route-registry` (43),
-  `kids-access-policy` (21); raiz `scripts/ci/railway-config` (62).
+  `kids-access-policy` (21), `school-session` (9); raiz `scripts/ci/railway-config` (62). Também
+  auth `tests/integration/http-server` (155) e `migration-archive` (1); members
+  `kids-profile-admission` (15); hub `learner-removal-peer-routes` (2); institutions
+  `school-student-routes` (8); Família `profile-merge-bff` (7), `profile-merge-ticket` (1),
+  `profile-merge-screens` (7), `school-ticket` (13), `school-screens` (13), `guarded-parent-area`
+  (9), `parents-area` (14) e `copy-sem-ia` (3; a primeira rodada passou do prazo de 5 s na
+  varredura do Windows, como no lote F, e a segunda passou).
 - Escritos para o CI (Postgres real; pulam sem a URL): auth `tests/db/profile-merge.test.ts`, members
   `tests/db/profile-merge.test.ts`, hub `tests/db/profile-merge.test.ts` e o caso do lote M em
   institutions `tests/db/isolation.test.ts`. O `typecheck`, as suítes inteiras e o navegador ficam
@@ -6508,4 +6514,5 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
 | M-6b | Serviço das escolas: a aplicação e a volta numa transação só | `183bcb4340` |
 | M-7 | Borda e BFF do Família | `481991c89f` |
 | M-8 | Família: a tela da junção e o cartão na página do filho | `583f586b94` |
-| M-9 | O bilhete: "Ligar o perfil que já temos" com trabalho abre a junção | (este commit) |
+| M-9 | O bilhete: "Ligar o perfil que já temos" com trabalho abre a junção | `db0ec189d9` |
+| M-10 | Esta documentação (o README e os `CLAUDE.md` dos pacotes) | (este commit) |

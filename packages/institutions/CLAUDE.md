@@ -1,5 +1,19 @@
 # CLAUDE.md — @sistemazero/institutions
 
+## A junção do perfil da escola no da família (lote M do Sistema Zero Escola, 08/12/2026, migrations 0038 e 0039)
+
+`POST /institutions/internal/profile-merge/{preview,apply,revert}` (`profile-merge.routes.ts`):
+o Auth chama direto, com o token interno e `x-consumer-id: auth` (`requireInternalConsumer`).
+`ProfileMergeInstitutionsPeerService` relê o propósito no Auth pela borda (`profileMergePurpose` no
+cliente do gateway, rota `auth-internal-profile-merge-purpose`). O repositório
+(`DrizzleProfileMergeInstitutionsRepository`) é sempre `withStaff`. As matrículas da turma de S vão
+para F (as abertas por `registrationsChanging`, a régua das vagas do E6); as mensagens do aluno, as
+decisões de autorização, a inscrição antiga das famílias, os rascunhos e o plano das atividades e a
+agenda das oficinas também. A atividade recebida pelos dois é item
+(`institutions:activity:<atividade>`; "Escola" troca os resultados por um destinatário de passagem).
+⚠️ `profile_merge_receipts` é só da equipe: está em `TABLES` e em `STAFF_ONLY_TABLES` da bateria de
+isolamento, com as duas políticas (0039, custom) e o bloco no teste do journal.
+
 ## O ranking da turma (07/12/2026, trilhas por faixa, lote G1b)
 
 - **Rotas:** `GET /institutions/space/:id/school/classes/:classId/ranking` (app Escola, a régua das

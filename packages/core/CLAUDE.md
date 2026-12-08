@@ -1,5 +1,17 @@
 # CLAUDE.md — @sistemazero/core
 
+## A junção do perfil da escola no da família (lote M do Sistema Zero Escola, 08/12/2026)
+
+Subpath novo `@sistemazero/core/profile-merge` (não reexportado no barrel). Os pares
+(`members`, `hub`, `institutions`), os passos na ordem (`auth_fence`, `members`, `hub`,
+`auth_link`, `institutions`; a volta na ordem inversa), as origens das três coortes, a máquina de
+estados, a prévia por serviço (`moves`, `kept`, os itens que colidem e o `inventoryHash`) e o hash
+da prévia, as escolhas item por item (`profileMergeChoicesCover`, `profileMergeChoicesOf`), o
+registro e o hash do consentimento, o pedido aos pares, o propósito relido no Auth (janela de 2 s,
+com os fatos de F: a conta criadora, a família e o nascimento em UTC6) e o recibo com hash. ⚠️ O
+módulo usa o `sha256Hex` do Node: a tela do Família só importa tipos dele (`import type`). Prova:
+`tests/profile-merge.test.ts`. Desenho: `docs/implantacao/escola/README.md`, "Lote M".
+
 ## A Cena Viva saiu das extensões em construção (C7b-a, 07/12/2026)
 
 - `studio/unreleased-extensions.ts`: só o Multiplayer na lista. Com a trava da voz gravada

@@ -1,5 +1,15 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## A junção do perfil da escola no da família (lote M do Sistema Zero Escola, 08/12/2026)
+
+`src/infrastructure/config/profile-merge-routes.ts`: `profileMergeGatewayRoutes` (o responsável,
+JWT de conta ativa: `auth-profile-merge-candidates`, `-start`, `-read`, `-consent`; e
+`auth-admin-profile-merge-revert`, só o superadmin, com trilha) em `gateway.config.ts`, e
+`profileMergeInstitutionsRoutes` (`auth-internal-profile-merge-purpose`, só o HMAC do
+`institutions`) dentro das rotas do serviço das escolas, na lista do consumidor
+(`PROFILE_MERGE_CONSUMER_ROUTE_IDS`). O Kids não alcança nenhuma (o `kidsMayAccess` sem mudança).
+Prova: `tests/unit/profile-merge-config.test.ts` e a lista do consumidor em `institutions-config`.
+
 ## Borda WSS do Multiplayer (lote 6.3, MP-20, 08/12/2026)
 
 `src/infrastructure/config/multiplayer-routes.ts` (`multiplayerGatewayFromEnv`, no `gateway.config.ts`):

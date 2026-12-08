@@ -1,5 +1,37 @@
 # CLAUDE.md — @sistemazero/members
 
+## A junção do perfil da escola no da família (lote M do Sistema Zero Escola, 08/12/2026, migrations 0309 e 0310)
+
+O motor da junção (o molde da J5). Desenho e limites: `docs/implantacao/escola/README.md`, "Lote M".
+- **Rotas privadas** `POST /members/internal/profile-merge/{preview,apply,revert}`
+  (`profile-merge.routes.ts`, `INTERNAL_API_TOKEN`, só o Auth). `ProfileMergePeerService` relê o
+  propósito no Auth (`createProfileMergePurposeHttpGateway`) antes de qualquer coisa.
+- ⚠️ **Só com a fonte das criações em `canonical`:** em `legacy` ou `frozen` a prévia recusa com
+  `ProfileMergeCreationSourceRequiredError` (409 `PROFILE_MERGE_CREATION_SOURCE_REQUIRED`). F precisa
+  da âncora e da linha canônica com a conta criadora igual à do Auth (`PROFILE_MERGE_TARGET_NOT_READY`).
+- **O que move** (`domain/profile-merge/members-merge-plan.ts`: a tabela, a forma do dono e a chave
+  que colide; `tests/unit/profile-merge-plan.test.ts` confere cada uma no esquema). O repositório
+  (`profile-merge.repository.ts`) lê as colunas no `information_schema`: a coluna da conta
+  (`account_id`, `creator_account_snapshot_id` ou `creator_account_id`) recebe a conta criadora de F
+  e o `institution_origin_sha256` some (as CHECKs e a FK da 0273 exigem os dois juntos). O que F já
+  tem fica em S; a aula feita nos dois é item (`members:lesson:<aula>`; "Escola" troca as linhas de
+  chave natural por guardar, apagar e devolver na mesma transação). XP e moedas: o total de F soma o
+  que foi (`reward_adjust` no livro); o saldo nunca fica negativo.
+- **Criações:** as vivas de S nas ferramentas copiadas (`lesson-*`, `studio` sem selo e `molda`)
+  que F não tem são copiadas para as chaves de F (`provenance = 'profile_merge'`,
+  `profile_merge_run_id`, id derivado), com a fila da aula e a do Molda; o piso só quando F não tem.
+  Os bytes vão antes da transação pelo `R2ProfileMergeObjectCopier` (o R2 das criações do item 10;
+  sem ele, a prévia com criações recusa com `PROFILE_MERGE_STORAGE_UNAVAILABLE`). O rascunho da aula
+  nos dois é item (`members:creation:<ferramenta>.<bloco>`; "Escola" grava em F uma revisão nova).
+  O Pinta livre e o Estúdio selado ficam em S, contados. `assertLessonCreationObjectsPromotable`
+  aceita a parte `profile_merge` sem intenção, como a importada.
+- **Livro:** `profile_merge_runs` e `profile_merge_rows` (0309, gerada), com a linha de antes e a de
+  depois. A volta desfaz da última para a primeira só o que segue como a junção deixou; a cópia de
+  criação que F não mudou vira lápide. 0310 (custom): as sete CHECKs da proveniência aceitam
+  `profile_merge`, NOT VALID (o VALIDATE planejado na V4 segue com os mesmos nomes).
+- Provas: `tests/unit/profile-merge-plan.test.ts`, `profile-merge-peer.service`; Postgres real:
+  `tests/db/profile-merge.test.ts` (`ACCESS_RIGHTS_TEST_DATABASE_URL`).
+
 ## Virada, lote V7a: ativação da fonte canônica (código) (08/12/2026, migrations 0307 e 0308)
 
 - **O que é.** O código da ativação (V7b é a operação, depois). Nada ativa em ambiente real.

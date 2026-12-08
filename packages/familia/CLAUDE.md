@@ -1,5 +1,19 @@
 # CLAUDE.md — @sistemazero/familia
 
+## A junção do perfil da escola no da família (lote M do Sistema Zero Escola, 08/12/2026)
+
+- **Tela:** `components/familia/school/profile-merge-flow.tsx` (a prévia, o que fica no perfil da
+  escola, a escolha de cada item, o "Entendi", a confirmação com o `ConfirmIdentityForm` ali mesmo,
+  o andamento lido a cada 2 s e o resultado). Frases em `lib/profile-merge.ts` (puras, só tipos do
+  core: o módulo do core usa o crypto do Node).
+- **Entradas:** o bilhete (`BilheteFlow`: o resgate que devolve `merge` abre a tela no lugar da
+  escolha) e a página do filho (`ProfileMergeCard`, na aba Perfil, só com `organize_activities`, e
+  só quando a aba está aberta; sem par ou com a junção desligada, nada aparece).
+- **BFF:** `server/profile-merge.ts` (`GET /api/familia/children/:id/juncao`, `POST /api/familia/juncoes`,
+  `GET /api/familia/juncoes/:runId`, `POST /api/familia/juncoes/:runId/confirmar`), composto em
+  `server/school-routes.ts`; o resgate do bilhete passa a junção validada (`readProfileMerge`).
+- Provas: `profile-merge-bff`, `profile-merge-ticket` e `profile-merge-screens`.
+
 ## O padrão do ranking pela idade (07/12/2026)
 
 - Aba Limites: o `rankingDefault` que o members devolve com as chaves é pela faixa da IDADE (a turma
