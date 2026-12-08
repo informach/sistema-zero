@@ -2,7 +2,7 @@ import type { CohortCourseSource, CourseModality } from '@sistemazero/core/cours
 import type { LiveCourseSummary, LiveStudioConfig } from '@sistemazero/core/live'
 
 /** Um curso lido pelas oficinas: o resumo público + o que decide se ele pode ter turma. */
-export interface LiveCourseRecord extends LiveCourseSummary {
+export interface LiveCourseRecord extends Omit<LiveCourseSummary, 'cohortSource'> {
   status: 'draft' | 'published' | 'archived'
   modality: CourseModality
   /**
