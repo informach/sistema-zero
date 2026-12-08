@@ -101,17 +101,28 @@ export interface CreationsRoutesDeps {
  * Virada, lote V6: a leitura de agora mais a fonte do sujeito, lida junto (uma leitura curta da
  * linha de controle, sem trava). `migrating` na pausa e `canonical_subject` depois da virada: o
  * cliente troca para o transporte canônico antes de usar o que o V1 devolveu. Em `legacy`, nada.
+ *
+ * `explicit` (Multiplayer 6.4, só a baixa com `studioReader`): `legacy` também vem dito, para quem
+ * lê distinguir a cópia V1 que é a última da leitura do modo que falhou (sem fonte, e quem precisa
+ * da certeza fecha). Os outros leitores seguem como antes.
  */
 export async function withCreationSource<T>(
   source: CreationSourceModeReader | undefined,
   read: Promise<T>,
+  options: { readonly explicit?: boolean } = {},
 ): Promise<T> {
   const [result, mode] = await Promise.all([
     read,
     source ? source.mode().catch(() => null) : Promise.resolve(null),
   ])
   const creationSource =
-    mode === 'canonical' ? 'canonical_subject' : mode === 'frozen' ? 'migrating' : null
+    mode === 'canonical'
+      ? 'canonical_subject'
+      : mode === 'frozen'
+        ? 'migrating'
+        : mode === 'legacy' && options.explicit
+          ? 'legacy'
+          : null
   return creationSource && result && typeof result === 'object'
     ? ({ ...result, creationSource } as T)
     : result
@@ -215,6 +226,8 @@ export function creationsRoutes(deps: CreationsRoutesDeps) {
                 ? { reader: query.studioReader, accountId: resolveAccountId(headers) }
                 : undefined,
             ),
+            // O leitor selado de agora (o da sala online do Multiplayer) recebe a fonte sempre.
+            { explicit: query.studioReader === STUDIO_SEALED_STORAGE_READER },
           ),
         { query: CreationDownloadQuery, params: CreationItemParams },
       )
