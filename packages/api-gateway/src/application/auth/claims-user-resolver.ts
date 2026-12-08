@@ -55,8 +55,11 @@ export function createClaimsUserResolver(): UserResolver {
       if (claims.kids !== undefined && !kids) return null
       // E5: a sessão do crachá da escola é do aluno sem conta: sem e-mail, nome, `pfl` nem `act`.
       const school = kids?.kind === 'school'
+      // Suporte na área da criança: o token é da criança (sem e-mail nem nome do adulto), sempre
+      // com `pfl` e com o ator do suporte em modo leitura (conferidos abaixo).
+      const support = kids?.kind === 'support'
       if (!id || !role || !status) return null
-      if (!student && !school && (!email || !firstName || !lastName)) return null
+      if (!student && !school && !support && (!email || !firstName || !lastName)) return null
       if (school && (claims.pfl !== undefined || claims.act !== undefined)) return null
 
       // Sessão de perfil: `pfl.accountId` = conta do responsável (vira x-auth-account-id);
@@ -77,6 +80,8 @@ export function createClaimsUserResolver(): UserResolver {
         act && typeof act === 'object' ? str((act as Record<string, unknown>).sub) : undefined
       const impersonationMode =
         impersonatorId && (act as Record<string, unknown>).mode === 'write' ? 'write' : 'readonly'
+      if (support && (!accountId || !impersonatorId || impersonationMode !== 'readonly'))
+        return null
 
       // Vínculos com instituições (claim `inst`): só o que está no formato, no máximo 10. O
       // aluno também leva (o mural da escola, no lote 17, usa o vínculo da criança).

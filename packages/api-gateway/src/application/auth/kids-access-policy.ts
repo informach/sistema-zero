@@ -21,6 +21,11 @@ export function kidsMayAccess(
   // só o player comum da aula pela vaga da escola, caminho por caminho (C2).
   // O tablet (entrar, renovar, sair) usa as rotas públicas do Auth, que conferem a sessão lá.
   if (claim.kind === 'school') return schoolStudentMayAccess(pathname, method)
+  // Suporte na área da criança (08/12/2026): só LEITURA das rotas da criança. A única escrita é a
+  // saída, que volta à conta do responsável (o suporte em modo leitura também é barrado no
+  // `impersonation-write`). Os serviços conferem de novo a sessão e a autorização.
+  if (claim.kind === 'support' && method !== 'GET')
+    return method === 'POST' && pathname === SUPPORT_CHILD_VIEW_EXIT
   if (pathname.toLowerCase().startsWith('/arquipelago/equipe/')) return false
   // Rotas com nome histórico /internal que já são APIs JWT do aluno.
   // Os serviços continuam validando visibilidade, posse e direito de publicar.
@@ -92,6 +97,8 @@ export function kidsMayAccess(
   )
 }
 
+/** A saída do suporte da área da criança (Auth), de volta à sessão de suporte da conta. */
+export const SUPPORT_CHILD_VIEW_EXIT = '/auth/support/child-view/exit'
 const SCHOOL_ACTIVITY = '/institutions/school-student/activities'
 /** Trilhas por faixa (G1b): o ranking da turma do aluno (só `GET`; a turma é a da matrícula ativa). */
 const SCHOOL_CLASS_RANKING = '/institutions/school-student/class-ranking'
