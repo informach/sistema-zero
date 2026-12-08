@@ -202,10 +202,19 @@ const MORE_DELETE_STEPS: { key: string; where: (p: string) => SQL }[] = [
 
 const ACTIVE_PENSA = sql`('queued','running','waiting','failed')`
 
-/** As contas que pagam operações abertas do Pensa da criança: travadas antes do perfil. */
-async function pensaPayers(tx: Tx, profileId: string) {
+/**
+ * As contas do Pensa da criança, travadas (`ai-usage`) antes do perfil: as que pagam operações
+ * abertas, as donas dos projetos dela e as responsáveis por ela nos projetos em que entrou. A cópia
+ * e a restauração (`pensa-checkpoints` `protect`) travam `ai-usage` da conta do ator, depois a linha
+ * do projeto e por fim `creation-quota` da criança; a etapa do Pensa daqui toma `creation-quota` e
+ * depois as linhas dos projetos. Sem a conta do ator travada antes, as duas esperariam uma pela
+ * outra (40P01) mesmo sem nenhuma operação aberta.
+ */
+async function pensaAccounts(tx: Tx, profileId: string) {
   const rows = await tx.execute<{ account_id: string }>(
-    sql`select distinct account_id from ${T('pensa_operations')} where status in ${ACTIVE_PENSA} and (profile_id=${profileId}::uuid or project_id in (select id from ${T('pensa_projects')} where user_id=${profileId}::uuid))`,
+    sql`select account_id from ${T('pensa_operations')} where status in ${ACTIVE_PENSA} and (profile_id=${profileId}::uuid or project_id in (select id from ${T('pensa_projects')} where user_id=${profileId}::uuid))
+      union select account_id from ${T('pensa_projects')} where user_id=${profileId}::uuid
+      union select account_id from ${T('pensa_project_members')} where profile_id=${profileId}::uuid`,
   )
   return rows.map((row) => row.account_id).sort()
 }
@@ -696,13 +705,13 @@ export class DrizzleLearnerRemovalPeerRepository {
           .from(canonicalLearnerProfiles)
           .where(eq(canonicalLearnerProfiles.profileId, profileId))
         // A ordem única dos escritores: conta do criador → perfil → quota (`lockCanonicalSubject`).
-        // As contas (a criadora e as que pagam o Pensa dela) antes do perfil, cada uma com a trava
-        // de uso da IA, como na limpeza da conta.
+        // As contas (a criadora e as do Pensa dela, `pensaAccounts`) antes do perfil, cada uma com a
+        // trava de uso da IA, como na limpeza da conta.
         await budget()
         const accounts = [
           ...new Set([
             ...(canonical?.creatorAccountSnapshotId ? [canonical.creatorAccountSnapshotId] : []),
-            ...(await pensaPayers(tx, profileId)),
+            ...(await pensaAccounts(tx, profileId)),
           ]),
         ].sort()
         for (const account of accounts) {
@@ -717,7 +726,7 @@ export class DrizzleLearnerRemovalPeerRepository {
           await tx.execute(sql`select pg_advisory_xact_lock(hashtextextended(${key},0))`)
         }
         await budget()
-        if ((await pensaPayers(tx, profileId)).some((payer) => !accounts.includes(payer)))
+        if ((await pensaAccounts(tx, profileId)).some((payer) => !accounts.includes(payer)))
           throw new LearnerRemovalPurposeUnavailableError()
         const now = this.clock()
         const finish = async (tally: Tally) => {

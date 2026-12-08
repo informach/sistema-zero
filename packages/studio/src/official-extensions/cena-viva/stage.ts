@@ -1,4 +1,7 @@
 import { CENA_BLOCKS, cenaFieldParts, isCenaName } from './catalog'
+import { CENA_COLUMNS, CENA_DEFAULT_SCENE, CENA_ROWS } from './stageGrid'
+
+export { CENA_COLUMNS, CENA_DEFAULT_SCENE, CENA_ROWS }
 
 /**
  * Os dados do palco da Cena Viva: o que a criança arruma no palco e não está nos blocos. Ficam no
@@ -7,8 +10,6 @@ import { CENA_BLOCKS, cenaFieldParts, isCenaName } from './catalog'
  * O palco tem 6 casas de largura e 4 de altura, nos dois palcos (2D e 3D): o mesmo programa anda
  * igual nos dois. A coluna 0 é a da esquerda e a linha 0 é a de cima.
  */
-export const CENA_COLUMNS = 6
-export const CENA_ROWS = 4
 /** Teto defensivo de personagens em cena (bem acima do que uma criança da faixa usa). */
 export const CENA_MAX_CAST = 12
 
@@ -19,6 +20,14 @@ export interface CenaCastMember {
   quem: string
   coluna: number
   linha: number
+  /**
+   * O ator entrou em cena sozinho, porque um bloco o citou (a casa é a que o Estúdio deu): a casa
+   * fica guardada (reorganizar o canvas não troca ninguém de lugar), e ele sai da cena quando
+   * nenhum bloco o citar mais. Sem a marca, a casa é escolha da criança e fica mesmo sem bloco.
+   * Viaja nos dados do palco, na IR e no código (`auto: true`), para a ida e volta pela Ponte não
+   * transformar quem entrou sozinho em escolha da criança.
+   */
+  auto?: true
 }
 
 /** O palco como o programa o recebe (IR e código). */
@@ -33,13 +42,7 @@ export interface CenaStage {
 }
 
 /** Uma casa guardada: a que a criança escolheu, ou a que o Estúdio deu (`auto`). */
-export interface CenaStoredMember extends CenaCastMember {
-  /**
-   * O ator entrou em cena sozinho, porque um bloco o citou: a casa fica guardada (reorganizar o
-   * canvas não troca ninguém de lugar), e ele sai da cena quando nenhum bloco o citar mais.
-   */
-  auto?: true
-}
+export type CenaStoredMember = CenaCastMember
 
 /** O que o serializador guarda: só o que a criança arrumou (o resto se deduz dos blocos). */
 export interface CenaStageData {
@@ -50,8 +53,6 @@ export interface CenaStageData {
   /** O personagem escolhido na fileira do palco: é o que nasce nos "Quando" da paleta. */
   escolhido?: string
 }
-
-export const CENA_DEFAULT_SCENE = 'pronta:praia'
 
 export function defaultCenaStageData(): CenaStageData {
   return { palco: '2d', inicio: CENA_DEFAULT_SCENE, casas: [] }
@@ -134,14 +135,20 @@ export function actorsReferenced(
   return out
 }
 
+/** Uma casa com a marca `auto` só quando ela vale (sem `auto: undefined` no objeto). */
+function castMember(quem: string, coluna: number, linha: number, auto: boolean): CenaCastMember {
+  return { quem, coluna, linha, ...(auto ? { auto: true as const } : {}) }
+}
+
 /**
  * O palco completo: quem a criança pôs em cena, mais quem os blocos citam, cada um numa casa.
- * Determinístico: a mesma entrada dá sempre o mesmo palco (no editor, na prévia e na conferência).
+ * Quem entra aqui sem casa guardada entrou sozinho (`auto`). Determinístico: a mesma entrada dá
+ * sempre o mesmo palco (no editor, na prévia e na conferência).
  */
 export function resolveCenaStage(data: CenaStageData, referenced: readonly string[]): CenaStage {
   const elenco: CenaCastMember[] = data.casas
     .slice(0, CENA_MAX_CAST)
-    .map((m) => ({ quem: m.quem, coluna: m.coluna, linha: m.linha }))
+    .map((m) => castMember(m.quem, m.coluna, m.linha, m.auto === true))
   const taken = new Set(elenco.map((m) => `${m.coluna},${m.linha}`))
   const free = (): [number, number] | null => {
     for (const cell of DEFAULT_CELLS) if (!taken.has(cell.join(','))) return cell
@@ -155,7 +162,7 @@ export function resolveCenaStage(data: CenaStageData, referenced: readonly strin
     const cell = free()
     if (!cell) break
     taken.add(cell.join(','))
-    elenco.push({ quem, coluna: cell[0], linha: cell[1] })
+    elenco.push(castMember(quem, cell[0], cell[1], true))
   }
   return {
     palco: data.palco,
@@ -165,7 +172,10 @@ export function resolveCenaStage(data: CenaStageData, referenced: readonly strin
   }
 }
 
-/** O palco completo volta a ser só dados (todos os que estão em cena com a casa que têm). */
+/**
+ * O palco completo volta a ser só dados (todos os que estão em cena com a casa que têm, e a marca
+ * `auto` de quem entrou sozinho).
+ */
 export function cenaStageToData(stage: CenaStage): CenaStageData {
   return normalizeCenaStageData({
     palco: stage.palco,
@@ -190,7 +200,7 @@ export function settleCenaStageData(
   const stage = resolveCenaStage({ ...data, casas: kept }, referenced)
   const explicit = new Set(kept.filter((m) => !m.auto).map((m) => m.quem))
   const casas: CenaStoredMember[] = stage.elenco.map((m) =>
-    explicit.has(m.quem) ? { ...m } : { ...m, auto: true },
+    castMember(m.quem, m.coluna, m.linha, !explicit.has(m.quem)),
   )
   const settled: CenaStageData = { ...data, casas }
   return raw !== undefined &&

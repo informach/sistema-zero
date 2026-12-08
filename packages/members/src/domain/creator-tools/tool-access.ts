@@ -26,7 +26,7 @@ export interface LearnerToolsRepository {
     capabilities: readonly CreatorCapability[],
   ): Promise<void>
   /**
-   * O que a Jornada do Criador concedeu, congelado na migração 0295
+   * O que a Jornada do Criador concedeu, congelado na migração `0300_legacy_journey_tools`
    * (`learner_legacy_journey_capabilities`): a Jornada viva não libera mais nada.
    */
   legacyJourney(profileId: string): Promise<CreatorCapability[]>

@@ -14,6 +14,7 @@ import type {
 } from '@sistemazero/studio'
 import { useStudioRuntimeAuthority } from '@sistemazero/studio/runtime-authority'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { cenaVivaEditorSetup } from '../../lib/cena-viva-band'
 import { creatorStorageNamespace } from '../../lib/creator-storage-namespace'
 import {
   assertPensaJavaScriptProject,
@@ -256,6 +257,10 @@ export function StudioFullEditor({
     )
   }
 
+  // A Cena Viva da faixa (C7b-a): o jeito da Faísca (só Blocos) num projeto da Cena Viva, as
+  // palavras do Explorador. O Estúdio fixa isso na montagem; o editor remonta a cada projeto.
+  const cena = cenaVivaEditorSetup(tier.cenaViva, state.project)
+
   return (
     <div className="flex h-full min-h-0 flex-col">
       {pythonUnavailable && (
@@ -297,10 +302,16 @@ export function StudioFullEditor({
             }
             editingAccess={pythonUnavailable ? 'observer' : undefined}
             runtimeEnvironment={pythonUnavailable ? undefined : runtime.environment}
-            allowedModes={tier.allowedModes}
+            allowedModes={cena.blocksOnly ? ['blocks'] : tier.allowedModes}
             allowLevelReveal={tier.allowLevelReveal}
-            // O passeio de primeiros passos (D6) é só daqui, do Estúdio livre: aula e oficina não.
-            features={{ professional, firstStepsTour: true }}
+            // O passeio de primeiros passos (D6) é só daqui, do Estúdio livre: aula e oficina não
+            // (o jeito da Faísca o desliga sozinho, ele é todo em texto).
+            features={{
+              professional,
+              firstStepsTour: true,
+              faisca: cena.faisca,
+              blockWords: cena.blockWords,
+            }}
             onPromoteToPro={handlePromoteToPro}
             // Só com posse do Pinta e do Molda (produtos vendidos à parte): sem o adapter, sem botão.
             // Antes o "Editar o desenho" ia sempre e levava quem não tem o Pinta a uma tela bloqueada.

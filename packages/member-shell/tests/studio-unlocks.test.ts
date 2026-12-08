@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test'
+import { AGE_BAND_DEFAULT_CAPABILITIES } from '@sistemazero/core/age-bands'
 import { JOURNEY_LEVEL_SLUGS } from '@sistemazero/core/journey'
 import { isBlockTypeAllowed } from '../../studio/src/core/levels'
 import {
@@ -108,6 +109,62 @@ describe('studioTierFromTools: the Studio modes come from the band tools', () =>
     expect(studioTierFromTools(staffToolsFixture(), []).allowedExtensions).toContain(
       'jogo-de-treino',
     )
+  })
+
+  test('Cena Viva (C7b-a): inicial e no jeito da faixa só na Faísca e na Explorador, liberada pelos blocos', () => {
+    const blocks = ['sz_frame_cv_comecar', 'sz_cv_andar', 'sz_g2d_create_ship']
+    const faisca = studioTierFromTools(learnerToolsFixture(['studio'], { band: 'faisca' }), blocks)
+    expect(faisca).toMatchObject({
+      freeStudio: true,
+      hasPalette: true,
+      cenaViva: 'faisca',
+      cenaVivaOtherGames: true,
+      initialExtensions: ['cena-viva'],
+    })
+    // "Outro jogo" na Faísca: só com blocos de outros jogos (do núcleo, de outra extensão, Python).
+    const only = (extra: string[]) =>
+      studioTierFromTools(learnerToolsFixture(['studio'], { band: 'faisca' }), [
+        'sz_frame_cv_comecar',
+        'sz_cv_andar',
+        ...extra,
+      ]).cenaVivaOtherGames
+    expect(only([])).toBe(false)
+    expect(only(['sz_js_array_push'])).toBe(true)
+    expect(only(['sz_py_print'])).toBe(true)
+    expect([...faisca.allowedExtensions].sort()).toEqual(['cena-viva', 'game-2d'])
+    // Os modos seguem as ferramentas: o "só Blocos" vale no editor de um projeto da Cena Viva.
+    expect(
+      studioTierFromTools(learnerToolsFixture(['studio', 'bridge'], { band: 'faisca' }), blocks)
+        .allowedModes,
+    ).toEqual(['blocks', 'bridge'])
+    expect(
+      studioTierFromTools(learnerToolsFixture(['studio'], { band: 'explorador' }), blocks),
+    ).toMatchObject({ cenaViva: 'explorador', initialExtensions: ['cena-viva'] })
+    // Construtor em diante: a Cena Viva fica na lista (ganhou os blocos), mas não é a inicial.
+    for (const band of ['construtor', 'inventor', 'realizador'] as const) {
+      const tier = studioTierFromTools(learnerToolsFixture(['studio'], { band }), blocks)
+      expect(tier.allowedExtensions).toContain('cena-viva')
+      expect(tier.initialExtensions).toEqual([])
+      expect(tier).not.toHaveProperty('cenaViva')
+    }
+    // Sem faixa conhecida, nada de jeito de faixa.
+    expect(studioTierFromTools(learnerToolsFixture(['studio']), blocks)).not.toHaveProperty(
+      'cenaViva',
+    )
+    // Sem os blocos da Cena Viva (regra dos cursos), ela não é liberada nem inicial na Faísca.
+    const without = studioTierFromTools(learnerToolsFixture(['studio'], { band: 'faisca' }), [
+      'sz_g2d_create_ship',
+    ])
+    expect(without.allowedExtensions).toEqual(['game-2d'])
+    expect(without.initialExtensions).toEqual([])
+    expect(without).not.toHaveProperty('cenaViva')
+    // A Faísca começa pelo Estúdio pela política padrão da faixa (o `studio` está nela).
+    expect(
+      studioTierFromTools(
+        learnerToolsFixture([...AGE_BAND_DEFAULT_CAPABILITIES.faisca], { band: 'faisca' }),
+        ['sz_frame_cv_comecar'],
+      ),
+    ).toMatchObject({ freeStudio: true, hasPalette: true, cenaViva: 'faisca' })
   })
 
   test('Python course access does not grant JavaScript blocks, extensions or Pro', () => {

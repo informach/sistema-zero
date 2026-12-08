@@ -775,6 +775,21 @@ describe('Revisão do D2: o mural da escola no BFF do tablet', () => {
     ])
   })
 
+  test('proteção do menor: a voz gravada que o Members recusou chega com o código e a frase de quem só vê', async () => {
+    const h = harness(await sealedGame('python'))
+    h.answerHmac(async () => ({
+      status: 409,
+      body: { error: { code: 'SCHOOL_WALL_RECORDED_VOICE', message: 'texto do Members' } },
+    }))
+    const response = await runtimeCall(h)
+    const body = (await response.json()) as { error: { code: string; message?: string } }
+    expect([response.status, body.error.code, body.error.message]).toEqual([
+      409,
+      'SCHOOL_WALL_RECORDED_VOICE',
+      STUDIO_RECORDED_VOICE_VIEWER_REFUSAL,
+    ])
+  })
+
   test('um prazo só para a cadeia inteira do ambiente: 504 tipado antes do prazo da página', async () => {
     const { ambiente } = SCHOOL_WALL_RUNTIME_DEADLINES
     expect(ambiente.serverMs < ambiente.clientMs).toBe(true)

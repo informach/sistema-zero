@@ -8,7 +8,7 @@ import { HTMLConnectionChecker } from '../../../blockly/htmlConnectionChecker'
 import { ensureBlocklyInitialized } from '../../../blockly/setup'
 import { buildWorkspaceStateFromIR } from '../../../blockly/workspaceState'
 import { compileStatements } from '../../../generators/js'
-import { behaviorStatements } from '../../../ir'
+import { behaviorStatements, normalizeSZIR, SZIRV2Schema } from '../../../ir'
 import { requiredRuntimeExtensions } from '../../../ir/runtimeDependencies'
 import { parseJS } from '../../../parsers/js'
 import { cenaVivaExtension } from '..'
@@ -220,13 +220,93 @@ describe('blocos → IR → código → IR', () => {
       const { add } = stack(workspace, 'sz_frame_cv_comecar', { QUEM: 'pronta:gato' })
       add('sz_cv_ir_ate', { ATE: 'pronta:peixe' })
       const scene = sceneOf(workspace)
+      // Os dois entraram sozinhos (nenhum foi posto no palco pela criança): a marca `auto`.
       expect(scene.stage.elenco).toEqual([
-        { quem: 'pronta:gato', coluna: 1, linha: 2 },
-        { quem: 'pronta:peixe', coluna: 4, linha: 1 },
+        { quem: 'pronta:gato', coluna: 1, linha: 2, auto: true },
+        { quem: 'pronta:peixe', coluna: 4, linha: 1, auto: true },
       ])
     } finally {
       workspace.dispose()
     }
+  })
+})
+
+describe('Ponte: quem entrou sozinho no palco (`auto`)', () => {
+  /** O gato foi posto pela criança na casa (5, 0); o peixe só é citado pelo "ir até". */
+  function sceneWithChosenAndAuto(workspace: Blockly.Workspace) {
+    setExtensionWorkspaceData(workspace, CENA_STAGE_DATA_KEY, {
+      palco: '2d',
+      inicio: 'pronta:praia',
+      casas: [{ quem: 'pronta:gato', coluna: 5, linha: 0 }],
+    })
+    stack(workspace, 'sz_frame_cv_comecar', { QUEM: 'pronta:gato' }).add('sz_cv_ir_ate', {
+      ATE: 'pronta:peixe',
+    })
+  }
+
+  test('blocos → código → blocos preserva quem entrou sozinho e quem a criança escolheu', () => {
+    const workspace = editorWorkspace()
+    const reopened = editorWorkspace()
+    try {
+      sceneWithChosenAndAuto(workspace)
+      const scene = sceneOf(workspace)
+      expect(scene.stage.elenco).toEqual([
+        { quem: 'pronta:gato', coluna: 5, linha: 0 },
+        { quem: 'pronta:peixe', coluna: 1, linha: 2, auto: true },
+      ])
+      const code = compileStatements([scene], 0)
+      expect(code).toContain('{ quem: "pronta:gato", coluna: 5, linha: 0 },')
+      expect(code).toContain('{ quem: "pronta:peixe", coluna: 1, linha: 2, auto: true },')
+
+      // A Ponte: o código volta à IR igual (a marca passa pelo esquema da IR) e aos blocos.
+      const back = parseJS(code)
+      expect(JSON.stringify(back)).not.toContain('rawJS')
+      expect(compileStatements(back, 0)).toBe(code)
+      const ir = SZIRV2Schema.parse(
+        normalizeSZIR({ html: [], css: [], js: back, extensions: [{ extensionId: 'cena-viva' }] }),
+      )
+      expect(JSON.stringify(ir)).toContain('"auto":true')
+      Blockly.serialization.workspaces.load(buildWorkspaceStateFromIR(ir), reopened)
+      const saved = Blockly.serialization.workspaces.save(reopened) as Record<string, unknown>
+      expect(saved[CENA_STAGE_DATA_KEY]).toEqual({
+        palco: '2d',
+        inicio: 'pronta:praia',
+        casas: [
+          { quem: 'pronta:gato', coluna: 5, linha: 0 },
+          { quem: 'pronta:peixe', coluna: 1, linha: 2, auto: true },
+        ],
+      })
+      expect(compileStatements(behaviorStatements(buildIRFromWorkspace(reopened)), 0)).toContain(
+        code,
+      )
+
+      // Depois da Ponte, o peixe continua sendo de quem entrou sozinho: sai da cena quando sai dos
+      // blocos. O gato, escolhido pela criança, fica mesmo sem bloco.
+      for (const block of reopened.getAllBlocks(false))
+        if (block.type === 'sz_cv_ir_ate') block.dispose(true)
+      expect(sceneOf(reopened).stage.elenco).toEqual([{ quem: 'pronta:gato', coluna: 5, linha: 0 }])
+    } finally {
+      workspace.dispose()
+      reopened.dispose()
+    }
+  })
+
+  test('a marca só entra escrita `auto: true`; outra forma deixa a cena como código avançado', () => {
+    const scene = (member: string) =>
+      JSON.stringify(
+        parseJS(
+          `SZCenaViva.cena({ palco: "2d", inicio: "pronta:praia", elenco: [${member}], roteiros: [] });`,
+        ),
+      )
+    expect(scene('{ quem: "pronta:gato", coluna: 1, linha: 2, auto: true }')).toContain(
+      '"auto":true',
+    )
+    for (const member of [
+      '{ quem: "pronta:gato", coluna: 1, linha: 2, auto: false }',
+      '{ quem: "pronta:gato", coluna: 1, linha: 2, auto: "sim" }',
+      '{ quem: "pronta:gato", coluna: 1, linha: 2, auto: true, extra: 1 }',
+    ])
+      expect(scene(member), member).not.toContain('"cv:scene"')
   })
 })
 

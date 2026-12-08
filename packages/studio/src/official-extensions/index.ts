@@ -25,7 +25,7 @@ export const OFFICIAL_CATALOG: readonly ExtensionDefinition[] = Object.freeze([
   // Complemento (não é motor): oculto na loja até a partida online existir.
   multiplayerExtension,
   trainingGameExtension,
-  // Em construção (`unlisted`): blocos só com figura para a faixa Faísca.
+  // Blocos só com figura para as faixas Faísca e Explorador (liberada no C7b-a).
   cenaVivaExtension,
 ])
 

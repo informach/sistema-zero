@@ -83,7 +83,7 @@ function github(
       }
     if (path.startsWith('/actions/runs/10/attempts/2/jobs?'))
       return {
-        total_count: 9,
+        total_count: productionCiJobs.length,
         jobs: productionCiJobs.map((name) => ({
           name,
           run_id: 10,
@@ -125,7 +125,7 @@ describe('approved promoted source, before provider access', () => {
       sha,
       approvedHead: headSha,
       tree,
-      ci: { run: 10, attempt: 2, passedJobs: 9 },
+      ci: { run: 10, attempt: 2, passedJobs: productionCiJobs.length },
       planArtifact: { id: 20, run: 30 },
     })
     expect(fixture.calls).toContain(
@@ -190,14 +190,14 @@ describe('approved promoted source, before provider access', () => {
       ),
     ).rejects.toThrow('Limite de paginação')
   })
-  test('binds all nine jobs to one successful CI attempt and the plan to the same internal PR', async () => {
+  test('binds every required job to one successful CI attempt and the plan to the same internal PR', async () => {
     const fixture = github()
     const result = await resolveProductionSource(sha, fixture.get)
     expect(result).toMatchObject({
       sha,
       approvedHead: headSha,
       tree,
-      ci: { run: 10, attempt: 2, passedJobs: 9 },
+      ci: { run: 10, attempt: 2, passedJobs: productionCiJobs.length },
       planArtifact: { id: 20, run: 30 },
     })
     expect(fixture.calls).toContain('/actions/runs/10/attempts/2/jobs?per_page=100&page=1')
@@ -272,13 +272,8 @@ function wave(
       order.push(`REMOVED-old-${service}`)
       if (options.failAuth && service === 'auth') throw new Error('old Auth still active')
     },
-    async remote(action: string) {
-      order.push(action)
-      return action === 'migrate'
-        ? { status: 'migrated' }
-        : action === 'initialize'
-          ? { status: 'already-published', version: 1 }
-          : { status: 'published', version: 1 }
+    async verifyActive() {
+      order.push('members-active')
     },
   }
   return {
@@ -447,16 +442,21 @@ describe('one production owner and canonical V1 barrier', () => {
     expect(inspected).toContain('arquipelago-api')
     expect(fixture.order).not.toContain('POST-api-gateway')
   })
-  test('Members/Auth retire and verify V1 before any app POST', async () => {
+  test('Members then Auth retire before any app POST, with no Kids bootstrap (lote FC2)', async () => {
     const fixture = wave()
     const result = await runProductionRelease(
       { sha, services: 'members,auth,admin', plan },
       fixture.ports,
     )
     expect(result.state).toBe('PRODUCTION_WAVE_PASSED')
+    expect(result.backendBarrier).toBe('deployed')
     expect(fixture.order.indexOf('native-off')).toBeLessThan(fixture.order.indexOf('iac-readonly'))
-    expect(fixture.order.indexOf('POST-members')).toBeLessThan(fixture.order.indexOf('initialize'))
-    expect(fixture.order.indexOf('REMOVED-old-auth')).toBeLessThan(fixture.order.indexOf('verify'))
+    expect(fixture.order.indexOf('REMOVED-old-members')).toBeLessThan(
+      fixture.order.indexOf('POST-auth'),
+    )
+    expect(fixture.order.indexOf('REMOVED-old-auth')).toBeLessThan(
+      fixture.order.indexOf('BACKEND_BARRIER_PASSED'),
+    )
     expect(fixture.order.indexOf('BACKEND_BARRIER_PASSED')).toBeLessThan(
       fixture.order.indexOf('POST-admin'),
     )
@@ -496,10 +496,16 @@ describe('one production owner and canonical V1 barrier', () => {
     ).rejects.toThrow()
     expect(fixture.order).not.toContain('POST-admin')
   })
-  test('app-only wave still verifies V1 without redeploying Members/Auth', async () => {
+  test('app-only wave still passes the readonly backend preflight without redeploying Members/Auth', async () => {
     const fixture = wave()
-    await runProductionRelease({ sha, services: 'admin', plan }, fixture.ports)
-    expect(fixture.order).toContain('verify')
+    const result = await runProductionRelease({ sha, services: 'admin', plan }, fixture.ports)
+    expect(result.backendBarrier).toBe('verified')
+    expect(fixture.order.indexOf('backend-ssh')).toBeLessThan(
+      fixture.order.indexOf('members-active'),
+    )
+    expect(fixture.order.indexOf('members-active')).toBeLessThan(
+      fixture.order.indexOf('BACKEND_BARRIER_PASSED'),
+    )
     expect(fixture.order).not.toContain('POST-members')
     expect(fixture.order).not.toContain('POST-auth')
   })

@@ -8,7 +8,7 @@ import { DrizzleGamificationRepository } from '../../src/infrastructure/persiste
 import { prepareTestDatabase } from './test-database'
 
 /**
- * Prova o SQL de `listJourneyCourseState` contra Postgres real. O fake in-memory
+ * Prova o SQL de `listCourseMilestones` (os selos do curso) contra Postgres real. O fake in-memory
  * reimplementa a consulta em JS, então NENHUM teste de serviço/integração toca
  * este `where` — se ele esquecer o filtro de audiência ou o de perfil, só aqui
  * reprova. Mesma régua do `gating-block-sql`/`studio-unlock-eligibility`.
@@ -44,7 +44,7 @@ describe.skipIf(!testDatabaseUrl)('marcos de curso por curso (SQL real)', () => 
   }
 
   async function marcos(profileId: string, audience: 'kids' | 'adult' = 'kids') {
-    return (await repo.listJourneyCourseState(profileId, audience)).milestones
+    return repo.listCourseMilestones(profileId, audience)
   }
 
   beforeAll(async () => {
@@ -84,10 +84,6 @@ describe.skipIf(!testDatabaseUrl)('marcos de curso por curso (SQL real)', () => 
     await marcar(userId, soConcluido, 'course_complete')
     await marcar(userId, concluidoEPublicado, 'course_complete')
     await marcar(userId, concluidoEPublicado, 'course_showcased')
-    await conn.sql`
-      update members.xp_events
-      set source_level = 'iniciante', source_track = '2d', source_career_slot = 1
-      where user_id = ${userId} and source_id = ${concluidoEPublicado}`
     // Estado torto de propósito: publicou sem o marco de conclusão. Não deve
     // virar "concluído" na leitura — o mapa reporta o que o ledger tem.
     await marcar(userId, soPublicado, 'course_showcased')
@@ -111,17 +107,6 @@ describe.skipIf(!testDatabaseUrl)('marcos de curso por curso (SQL real)', () => 
     expect(porCurso.get(soConcluido)).toEqual({ completed: true, showcased: false })
     expect(porCurso.get(concluidoEPublicado)).toEqual({ completed: true, showcased: true })
     expect(porCurso.get(soPublicado)).toEqual({ completed: false, showcased: true })
-  })
-
-  test('lê qualificação e marcos no mesmo snapshot SQL', async () => {
-    const estado = await repo.listJourneyCourseState(userId, 'kids')
-
-    expect(estado.qualified['iniciante-2d']).toEqual([1])
-    expect(estado.milestones.get(soConcluido)).toEqual({ completed: true, showcased: false })
-    expect(estado.milestones.get(concluidoEPublicado)).toEqual({
-      completed: true,
-      showcased: true,
-    })
   })
 
   test('curso sem marco algum simplesmente não aparece no mapa', async () => {

@@ -9,13 +9,18 @@
  *   o conteúdo, a idade decide a conversa com IA. Sem data de nascimento, sem Zappy pela faixa. O que
  *   depende dele (o Pensa) sai junto. A política da faixa da idade vale sempre (numa turma de faixa
  *   menor também). O guardado chega já filtrado pela idade (o members lê só o guardado até a faixa
- *   da idade); a Jornada antiga não passa por aqui.
+ *   da idade). A Jornada antiga também passa pela idade nessas capacidades (decisão da Helena, 07/12:
+ *   "em casa, a IA segue a faixa da idade"): o Zappy e o Pensa congelados da Jornada só valem se a
+ *   faixa da idade os libera (sem idade, não valem); o resto da Jornada continua, nada mais é tirado.
+ *   Quem é Realizador pela idade (o adulto e o perfil de 18 anos ou mais) fica fora dessa régua: o
+ *   que a Jornada adulta deu nunca é retirado (lote FA), mesmo com o Realizador editado na autoria.
  * - Adulto: Realizador (a política padrão do Realizador tem tudo).
  * - `upcoming`: cada faixa à frente que acrescenta algo, com o que ela acrescenta (a primeira que
  *   traz uma ferramenta é a do "chega na faixa X").
  */
 import { z } from 'zod'
 import {
+  ADULT_AGE_BAND,
   AGE_BAND_DEFAULT_CAPABILITIES,
   AGE_BANDS,
   type AgeBand,
@@ -113,10 +118,15 @@ export function learnerToolsView(input: {
   // O que a faixa da IDADE libera vale sempre, também numa turma de faixa menor (é o que fica
   // guardado para sempre; aqui vale já na primeira leitura, sem esperar a gravação).
   const ageTools = input.ageBand === null ? [] : bandTools(input.policy, input.ageBand)
+  // O Zappy e o Pensa congelados da Jornada antiga também passam pela idade (menos no Realizador).
+  const legacyJourney =
+    input.ageBand === ADULT_AGE_BAND
+      ? input.legacyJourney
+      : input.legacyJourney.filter((capability) => !blocked.has(capability))
   const capabilities = effectiveCapabilities({
     band: [...policyTools.filter((capability) => !blocked.has(capability)), ...ageTools],
     retained: input.retained,
-    legacyJourney: input.legacyJourney,
+    legacyJourney,
   })
   // Sem faixa conhecida nada é prometido: a criança não sabe em que faixa está. O que a idade segura
   // (`blocked`) chega com a IDADE, não com a faixa seguinte da turma: só é prometido quando a faixa

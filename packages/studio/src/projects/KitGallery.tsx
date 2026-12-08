@@ -1,19 +1,16 @@
 import type { JSX } from 'react'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { ulid } from 'ulid'
-import { type BuildWorkspaceStateOptions, buildWorkspaceStateFromIR } from '#blockly'
+import type { BuildWorkspaceStateOptions } from '#blockly'
 import { t as defaultT, type ExampleExperience, type Translator } from '#core'
 import {
   type ExtensionExample,
   type ExtensionExampleDifficulty,
   loadExtensionExampleCatalogs,
 } from '#extensions'
-import { generateProjectFiles } from '#generators'
-import { assignStableIdsToIR, type SZIRV2 } from '#ir'
-import { findExtension, OFFICIAL_CATALOG } from '#official-extensions'
-import { registerBlockContracts } from '../blockly/blockContracts'
+import type { SZIRV2 } from '#ir'
+import { OFFICIAL_CATALOG } from '#official-extensions'
 import type { EditableStudioProject } from '../core/editableProject'
-import { createEmptyProject, type Project, type ProjectAsset } from '../core/project'
+import type { Project, ProjectAsset } from '../core/project'
 import { normalizeSearchText } from '../core/searchText'
 import { BIG_EXAMPLES, type BigExample } from '../examples/bigExamples'
 import {
@@ -28,6 +25,7 @@ import {
   type ProjectStorageScope,
 } from '../state/projectStorageRuntime'
 import { useT } from '../studio/i18n'
+import { buildProjectFromIR } from './projectFromIR'
 
 /**
  * Vitrine "Que jogo você quer criar?" (07/2026): a descoberta de kit deixou de
@@ -396,42 +394,18 @@ export async function buildKitGroups(t: Translator = defaultT): Promise<KitGroup
   return (await buildKitGroupsResult(t)).groups
 }
 
-/** Projeto novo persistido a partir da IR do exemplo (registro independente). */
 /**
- * Monta o projeto pelo mesmo caminho usado pelo clique da galeria. Exportado
- * apenas deste módulo para a auditoria interna; não integra a API pública.
+ * Monta o projeto pelo mesmo caminho usado pelo clique da galeria (`buildProjectFromIR`, também o
+ * da nova criação da Cena Viva). Exportado apenas deste módulo para a auditoria interna; não
+ * integra a API pública.
  */
 export function buildProjectFromKitEntry(entry: KitEntry): Project {
   const { name, ir: templateIR, assets } = entry
   if (!templateIR) throw new Error(`O exemplo ${name} ainda não foi carregado.`)
-  // The initial executable and saved blocks must use the same identities.
-  // Otherwise first hydration replaces fallback event/cooldown keys and
-  // navigates the running game during input. Keep template metadata and IDs.
-  const ir = { ...templateIR, ...assignStableIdsToIR(templateIR, 'example') }
-  // O construtor troca por código o bloco que não cabe no lugar dele, mas só conhece o lugar de
-  // um bloco de extensão pelas regras registradas, e a galeria monta os blocos antes de o editor
-  // registrar as extensões do projeto. Sem isto, um bloco fora do lugar (o "Dar corpo físico"
-  // dentro de um "para cada" no jogo E) ia para o estado e a carga inteira falhava.
-  for (const extension of ir.extensions) {
-    const definition = findExtension(extension.extensionId)
-    if (definition) registerBlockContracts(definition.blockly.blocks)
-  }
-  const project: Project = {
-    ...createEmptyProject(ulid(), name),
-    ir,
-    blocksState: buildWorkspaceStateFromIR(ir, entry.workspaceOptions),
-    files: generateProjectFiles({ ir, projectName: name }),
-    // Assets embutidos do exemplo (ex.: fundo por CSS) já nascem no projeto.
-    ...(assets && assets.length > 0 ? { assets: [...assets] } : {}),
-    installedExtensions: ir.extensions.map((ext) => ({
-      id: ext.extensionId,
-      version:
-        OFFICIAL_CATALOG.find((c) => c.manifest.id === ext.extensionId)?.manifest.version ??
-        '0.0.0',
-      installedAt: Date.now(),
-    })),
-  }
-  return project
+  return buildProjectFromIR(name, templateIR, {
+    assets,
+    workspaceOptions: entry.workspaceOptions,
+  })
 }
 
 /** Persiste um projeto montado pelo caminho único da galeria. */

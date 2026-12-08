@@ -98,7 +98,6 @@ import {
   institutionalLearningActorFixture,
 } from '../support/learning-creation-context-fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
-import { publishKidsSeedForTest } from './kids-journey-seed-fixture'
 
 /** O erro de uma promessa, ou `null` (nunca `expect(promise).rejects` com o postgres.js). */
 async function failure(work: PromiseLike<unknown>) {
@@ -177,7 +176,6 @@ describe.skipIf(!accessRightsDatabaseUrl)(
         clock,
         logger: silentLogger,
       })
-      await publishKidsSeedForTest(db)
       // A entrega do trabalho exige a fonte canônica dos recados (fixture vazia do banco novo).
       await activateEmptyConversationSourceFixture(db, () => at)
       await db.insert(courses).values({

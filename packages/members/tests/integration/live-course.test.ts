@@ -398,15 +398,6 @@ describe('Curso ao vivo — onde ele NÃO entra', () => {
     expect(
       (await request(env, '/members/studio/free-options', { headers: childHeaders })).status,
     ).toBe(403)
-    expect(await env.gamification.listQualifyingJourneySlots(CHILD, 'kids')).toEqual({
-      'primeiros-passos-2d': [],
-      'iniciante-2d': [],
-      'intermediario-2d': [],
-      'avancado-2d': [],
-      'iniciante-3d': [],
-      'intermediario-3d': [],
-      'avancado-3d': [],
-    })
   })
 
   test('curso ao vivo não se libera por matrícula manual (a vaga é na turma)', async () => {

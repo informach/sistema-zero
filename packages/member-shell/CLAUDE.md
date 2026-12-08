@@ -55,6 +55,42 @@
 - **Teste:** `tests/creation-history-import-files.test.ts` (R2 e transporte falsos). Detalhes:
   `docs/implantacao/escola/README.md`, "Virada, lote V4: motor de importação (escuro)".
 
+## A Cena Viva na faixa: Faísca e Explorador (C7b-a, 07/12/2026)
+
+- **Regra** (`lib/cena-viva-band.ts`, leve, serve a servidor e cliente): `cenaVivaModeForBand(band)`
+  dá `faisca` ou `explorador` (faixa efetiva; nas outras e sem faixa, `null`).
+  `cenaVivaEditorSetup(mode, project)` diz como o editor abre: o jeito da Faísca
+  (`features.faisca`, só Blocos: `blocksOnly`) SÓ num projeto que declara a Cena Viva; as palavras
+  do Explorador (`features.blockWords`) sempre na faixa (só os blocos com figura as mostram).
+- **Tier** (`studioTierFromTools`): com a Cena Viva em `allowedExtensions` (pelos blocos dela, a
+  regra de sempre: a lista de blocos decide a extensão) e a faixa Faísca ou Explorador,
+  `initialExtensions: ['cena-viva']` e `cenaViva` (opcional no `StudioTier`). Os modos do tier não
+  mudam: o "só Blocos" vale no editor do projeto da Cena Viva (nada liberado é retirado dos outros
+  projetos). Construtor em diante: a Cena Viva fica na loja para quem ganhou os blocos, nunca
+  inicial.
+- **Estúdio livre** (`studio-full-editor.tsx`): `features.faisca`/`blockWords` e
+  `allowedModes: ['blocks']` pelo `cenaVivaEditorSetup`. O passeio de primeiros passos segue ligado
+  pelo host; o Estúdio o desliga sozinho no jeito da Faísca. `studio-full-client.tsx` passa
+  `cenaVivaCreation={tier.cenaViva}` à lista: o "Novo projeto" escolhe o palco (o Estúdio cria).
+- **Aula** (`studio-block.tsx`): `LessonPlayerContextValue.cenaViva` (só o Kids passa) e a mesma
+  regra sobre o projeto aberto (`seed`). Testes: `tests/cena-viva-band.test.ts` e
+  `tests/studio-unlocks.test.ts`.
+- A Cena Viva saiu de `STUDIO_UNRELEASED_EXTENSION_IDS` (core): as recusas por extensão em
+  construção não valem mais para ela; a trava da voz gravada continua (ver abaixo).
+- **Revisão do C7b-a:**
+  - `StudioTier.cenaVivaOtherGames` (com `cenaViva`): blocos de outros jogos (do núcleo, de outra
+    extensão, Python, ou a equipe); a lista dá "Outro jogo" à Faísca.
+  - `authorizeJavaScriptCreation` lança `StudioCreationRefusedError` (core) no 403 e nas opções sem
+    o direito; a falha de rede ou do servidor passa como veio. A escolha do palco diz a frase de
+    cada uma. Teste: `tests/studio-javascript-creation.test.ts`.
+  - O ponto de partida publicado de uma atividade (`routes/activity-player.ts`, `kind !== 'saved'`)
+    com fala gravada é recusado com `STUDIO_RECORDED_VOICE` e a frase de quem só vê. A confirmação
+    do material no Admin não lê o conteúdo (só mede os bytes, e o material não declara que é um
+    projeto): a barreira é a entrega. Teste: `tests/activity-unreleased-extension.test.ts`.
+  - Prova da liberação: `tests/studio-wall-publish.test.ts` publica um projeto da Cena Viva sem fala
+    (200) e recusa com fala (`STUDIO_RECORDED_VOICE`), no Estúdio livre e na aula.
+
+
 ## `rankingDefault` no `/gamification/me` (proteção do menor, 07/12/2026)
 
 - `GamificationMeView.rankingDefault` (só no Kids): o padrão do ranking pela faixa da IDADE, pronto

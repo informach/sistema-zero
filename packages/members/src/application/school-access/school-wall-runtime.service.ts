@@ -1,5 +1,6 @@
 import { canonicalJson, sha256Hex } from '@sistemazero/core/creations'
 import { ValidationError } from '@sistemazero/core/errors'
+import { studioProjectHasRecordedVoice } from '@sistemazero/core/studio/recorded-voice'
 import {
   type StudioSchoolWallRuntimeDecision,
   StudioSchoolWallRuntimeDecisionSchema,
@@ -14,6 +15,7 @@ import {
 } from '../../domain/ports/school-wall-source.port'
 import type { StudioRuntimePolicy } from '../../domain/studio/runtime-policy'
 import {
+  SchoolWallRecordedVoiceError,
   SchoolWallSourceChangedError,
   SchoolWallUnreleasedExtensionError,
 } from './school-wall-source.service'
@@ -40,6 +42,14 @@ const Body = z.strictObject({
   request: StudioSchoolWallRuntimeRequestSchema,
 })
 
+/** O sujeito do pedido como chegou (antes do esquema), só para a régua da voz gravada. */
+function subjectAsSent(body: unknown): unknown {
+  if (!body || typeof body !== 'object') return null
+  const request = (body as { request?: unknown }).request
+  if (!request || typeof request !== 'object') return null
+  return (request as { subject?: unknown }).subject
+}
+
 /**
  * Revisão do D2: a rota de quem joga (`/runtime/student` para o crachá, `/runtime/staff` para a
  * equipe). A borda limita cada rota pelo campo de quem joga daquele tipo; o corpo de outro tipo é
@@ -62,6 +72,9 @@ export type SchoolWallRuntimeViewerKind = z.infer<typeof Viewer>['kind']
  *   conta da equipe. Nenhuma escrita: pedir o ambiente nunca admite nem grava.
  * - revisão do D2: o bloco cujo projeto inicial passou a usar a extensão em construção recusa com
  *   `SCHOOL_WALL_UNRELEASED_EXTENSION` (a frase da regra), não com "o jogo mudou".
+ * - proteção do menor (07/12/2026): o sujeito com fala gravada (`capture: 'microphone'`) recusa com
+ *   409 `SCHOOL_WALL_RECORDED_VOICE` e a frase de quem só vê. Limite: o Members não lê os bytes do
+ *   envio; quem confere a voz nos bytes é o BFF (`school-wall-files.ts`).
  */
 export class SchoolWallRuntimeService {
   constructor(
@@ -75,6 +88,11 @@ export class SchoolWallRuntimeService {
     route: SchoolWallRuntimeViewerKind,
   ): Promise<StudioSchoolWallRuntimeDecision> {
     const parsed = Body.safeParse(body)
+    // Proteção do menor (07/12/2026): o jogo com a voz gravada da criança não abre no mural. O BFF já
+    // recusa antes, lendo os bytes do envio; aqui é a defesa em profundidade. O sujeito do contrato
+    // não leva os materiais (o esquema estrito recusa `assets`), então a régua olha o sujeito como
+    // chegou, antes do esquema: o BFF que repassar uma fala marcada recebe a recusa da voz.
+    if (studioProjectHasRecordedVoice(subjectAsSent(body))) throw new SchoolWallRecordedVoiceError()
     if (!parsed.success || parsed.data.viewer.kind !== route)
       throw new ValidationError('Pedido do ambiente do mural inválido.')
     const { viewer, source, request } = parsed.data

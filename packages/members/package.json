@@ -16,8 +16,6 @@
     "db:migrate": "drizzle-kit migrate",
     "db:journal-preflight": "bun scripts/journal-preflight.ts",
     "db:push": "drizzle-kit push",
-    "journey:bootstrap": "bun run scripts/bootstrap-kids-journey.ts",
-    "career:finalize-first-steps": "bun run scripts/finalize-first-steps-rollout.ts",
     "entitlements:rollout-molda": "bun run scripts/rollout-molda-entitlements.ts",
     "submissions:audit-lost": "bun run scripts/audit-lost-studio-submissions.ts",
     "submissions:restore": "bun run scripts/restore-studio-submissions.ts",

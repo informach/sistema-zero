@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto'
 import { canonicalJson, sha256Hex } from '@sistemazero/core/creations'
 import { ValidationError } from '@sistemazero/core/errors'
 import type { SchoolWallSourceKey } from '@sistemazero/core/institutions'
+import { STUDIO_RECORDED_VOICE_VIEWER_REFUSAL } from '@sistemazero/core/studio/recorded-voice'
 import { studioRuntimeSubject } from '@sistemazero/core/studio/runtime-subject'
 import { STUDIO_UNRELEASED_EXTENSION_REFUSAL } from '@sistemazero/core/studio/unreleased-extensions'
 import { SchoolWallRuntimeService } from '../../src/application/school-access/school-wall-runtime.service'
@@ -197,6 +198,46 @@ describe('D2: o ambiente Python do jogo do mural no Members', () => {
     )) as { code?: string; message?: string } | null
     expect(refused?.code).toBe('SCHOOL_WALL_UNRELEASED_EXTENSION')
     expect(refused?.message).toBe(STUDIO_UNRELEASED_EXTENSION_REFUSAL)
+    expect(f.asked).toEqual([])
+  })
+
+  test('proteção do menor: o jogo com a voz gravada da criança não ganha ambiente (a frase de quem só vê)', async () => {
+    const f = await setup()
+    const base = f.body()
+    const fala = {
+      id: 'fala-1',
+      name: 'fala-1.webm',
+      kind: 'audio',
+      capture: 'microphone',
+    }
+    for (const route of ['school_student', 'school_staff'] as const) {
+      const input =
+        route === 'school_student'
+          ? base
+          : f.body({ viewer: { kind: 'school_staff', userId: randomUUID() } })
+      const refused = (await failure(
+        f.service.execute(
+          { ...input, request: { ...input.request, subject: { ...f.subject, assets: [fala] } } },
+          route,
+        ),
+      )) as { code?: string; message?: string } | null
+      expect(refused?.code).toBe('SCHOOL_WALL_RECORDED_VOICE')
+      expect(refused?.message).toBe(STUDIO_RECORDED_VOICE_VIEWER_REFUSAL)
+    }
+    // Um som enviado do computador (sem a marca do microfone) não é fala: o esquema estrito do
+    // sujeito recusa o campo a mais como pedido torto, como antes.
+    const somQualquer = { ...fala, capture: undefined }
+    expect(
+      await failure(
+        f.service.execute(
+          {
+            ...base,
+            request: { ...base.request, subject: { ...f.subject, assets: [somQualquer] } },
+          },
+          'school_student',
+        ),
+      ),
+    ).toBeInstanceOf(ValidationError)
     expect(f.asked).toEqual([])
   })
 

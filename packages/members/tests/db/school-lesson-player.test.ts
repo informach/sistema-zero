@@ -52,7 +52,6 @@ import { createLearningExecution } from '../../src/learning-execution.compositio
 import { activateEmptyConversationSourceFixture } from '../support/conversation-cutover-fixture'
 import { schoolExecutionRequestFixture } from '../support/school-execution-request-fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
-import { publishKidsSeedForTest } from './kids-journey-seed-fixture'
 
 const failure = (work: Promise<unknown>) =>
   work.then(
@@ -125,7 +124,6 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       database = await openAccessRightsDatabase(accessRightsDatabaseUrl)
       const db = database.connection.db,
         at = new Date('2026-12-05T10:00:00Z')
-      await publishKidsSeedForTest(db)
       // A entrega do trabalho exige a fonte canônica dos recados (fixture vazia do banco novo).
       await activateEmptyConversationSourceFixture(db, () => at)
       await db.insert(courses).values({

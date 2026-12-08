@@ -36,6 +36,17 @@ import { lowerPython } from './lower-python'
 import { compilerProjectHash } from './project-hash'
 import { CompilerProblem, compilerLimits, record, type StaticCall } from './source-map'
 
+/**
+ * O parser Python não respondeu (tempo, versão divergente, fonte não confirmada como compilável):
+ * é falha da análise, não das regras. Quem compila decide o que dizer; nunca vira `RULES_INVALID`.
+ */
+export class MultiplayerPythonParserFailure extends Error {
+  constructor(readonly reason: unknown) {
+    super(reason instanceof Error ? reason.message : String(reason))
+    this.name = 'MultiplayerPythonParserFailure'
+  }
+}
+
 export interface CompileInput {
   /** The existing v3 document boundary is checked again; derived visual caches never grant authority. */
   project: unknown
@@ -97,6 +108,22 @@ function sources(project: StudioProjectDocument) {
     throw new CompilerProblem('O projeto excede o limite de análise Multiplayer.')
   return selected.sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
 }
+async function parsePython(
+  parser: ServerPythonParser,
+  text: string,
+  path: string,
+  signal: AbortSignal,
+) {
+  try {
+    return await parser.parse(text, path, signal)
+  } catch (error) {
+    signal.throwIfAborted()
+    // O erro de sintaxe é do projeto e continua um diagnóstico com o lugar.
+    if (error instanceof ServerPythonSyntaxError) throw error
+    throw new MultiplayerPythonParserFailure(error)
+  }
+}
+
 /** Server-only parser/compiler. Student JavaScript/Python is data, never a callable server rule. */
 export async function compileMultiplayerProject(
   input: CompileInput,
@@ -149,7 +176,11 @@ export async function compileMultiplayerProject(
       const lowered =
         project.programmingLanguage === 'javascript'
           ? lowerJavaScript(text, path)
-          : lowerPython(await services.pythonParser.parse(text, path, signal), path, text.length)
+          : lowerPython(
+              await parsePython(services.pythonParser, text, path, signal),
+              path,
+              text.length,
+            )
       calls.push(...lowered.calls)
       sourceMap.push(...lowered.sourceMap)
     }
@@ -284,6 +315,7 @@ export async function compileMultiplayerProject(
     return result
   } catch (error) {
     services.signal?.throwIfAborted()
+    if (error instanceof MultiplayerPythonParserFailure) throw error
     if (budget.aborted)
       return {
         ok: false,

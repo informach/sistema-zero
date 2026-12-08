@@ -1,4 +1,4 @@
-import { and, eq, inArray, lte, ne } from 'drizzle-orm'
+import { and, eq, gt, inArray, isNull, lte, ne } from 'drizzle-orm'
 import { roomParticipants, roomSeats } from './schema'
 import type { RoomTransaction } from './transaction'
 
@@ -142,6 +142,96 @@ export class SeatRepository {
       .returning()
     if (!row) throw new Error('O participante ainda ocupa outro lugar desta sala.')
     return row
+  }
+
+  /**
+   * A conexão consome a reserva: o lugar passa a `connected` e a reserva some (uso único). Reserva
+   * vencida, de outra sala ou já usada não vale.
+   */
+  async consume(input: { roomId: string; reservationId: string; now: Date }) {
+    const c = this.context
+    c.assertRoom(input.roomId)
+    const [row] = await c.db
+      .update(roomParticipants)
+      .set({
+        status: 'connected',
+        reservationId: null,
+        reservationUntil: null,
+        reconnectUntil: null,
+      })
+      .where(
+        and(
+          eq(roomParticipants.roomId, input.roomId),
+          eq(roomParticipants.reservationId, input.reservationId),
+          inArray(roomParticipants.status, ['reserved', 'connected']),
+          gt(roomParticipants.reservationUntil, input.now),
+        ),
+      )
+      .returning()
+    return row ?? null
+  }
+
+  /**
+   * Queda sem consentimento: o lugar e a época ficam guardados até `reconnectUntil`. Quem já tem
+   * uma volta em andamento (reserva nova de troca de conexão) não é marcado: a volta decide.
+   */
+  async markReconnecting(input: { roomId: string; profileId: string; reconnectUntil: Date }) {
+    const c = this.context
+    c.assertRoom(input.roomId)
+    const [row] = await c.db
+      .update(roomParticipants)
+      .set({
+        status: 'reconnecting',
+        reconnectUntil: input.reconnectUntil,
+        reservationId: null,
+        reservationUntil: null,
+      })
+      .where(
+        and(
+          eq(roomParticipants.roomId, input.roomId),
+          eq(roomParticipants.profileId, input.profileId),
+          eq(roomParticipants.status, 'connected'),
+          isNull(roomParticipants.reservationId),
+        ),
+      )
+      .returning()
+    return row ?? null
+  }
+
+  /** Saída: com consentimento, ou o prazo de reconexão venceu. */
+  async leave(input: {
+    roomId: string
+    profileId: string
+    now: Date
+    /** Só sai quem ainda está reconectando e cujo prazo venceu. */
+    onlyLapsedReconnect?: boolean
+  }) {
+    const c = this.context
+    c.assertRoom(input.roomId)
+    const [row] = await c.db
+      .update(roomParticipants)
+      .set({
+        status: 'left',
+        leftAt: input.now,
+        reservedSeatEpoch: null,
+        reservationId: null,
+        reservationUntil: null,
+        reconnectUntil: null,
+      })
+      .where(
+        and(
+          eq(roomParticipants.roomId, input.roomId),
+          eq(roomParticipants.profileId, input.profileId),
+          input.onlyLapsedReconnect
+            ? and(
+                eq(roomParticipants.status, 'reconnecting'),
+                lte(roomParticipants.reconnectUntil, input.now),
+              )
+            : inArray(roomParticipants.status, ['reserved', 'connected', 'reconnecting']),
+        ),
+      )
+      .returning()
+    return row ?? null
   }
 
   /** Encerramento: todos saem; as épocas ficam na história de cada lugar. */

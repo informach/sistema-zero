@@ -12,7 +12,7 @@ import {
   LearnerProfileConflictError,
 } from '../../src/domain/learning/learner-profile.errors'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
-import type { DrizzleKidsJourneyRepository } from '../../src/infrastructure/persistence/drizzle/kids-journey.repository'
+import { DrizzleKidsJourneyRepository } from '../../src/infrastructure/persistence/drizzle/kids-journey.repository'
 import {
   accessGrants,
   accountDeletionFences,
@@ -25,7 +25,6 @@ import {
 import { DrizzleUserDataPurgeRepository } from '../../src/infrastructure/persistence/drizzle/user-data-purge.repository'
 import { learnerMaterializationV2Fixture } from '../support/learner-materialization-v2-fixture'
 import { openKidsJourneyTestDatabase } from './kids-journey-database'
-import { publishKidsSeedForTest } from './kids-journey-seed-fixture'
 
 const target = process.env.ACCESS_RIGHTS_TEST_DATABASE_URL
 if (process.env.ACCESS_RIGHTS_TEST_REQUIRED === '1' && !target)
@@ -83,7 +82,7 @@ describe.skipIf(!target)(
       created = true
       url.pathname = `/${databaseName}`
       connection = await openKidsJourneyTestDatabase(url.toString())
-      repository = await publishKidsSeedForTest(connection.db)
+      repository = new DrizzleKidsJourneyRepository(connection.db)
       service = new KidsProfileAdmissionService(repository)
     }, 60_000)
     afterAll(async () => {
@@ -218,27 +217,11 @@ describe.skipIf(!target)(
       })
     })
 
-    test('seed indisponível conserva comando e retomada completa só o primeiro checkpoint', async () => {
+    test('sem a política Kids, o primeiro pedido completa o checkpoint e a repetição o devolve', async () => {
       const input = command()
-      await current().db.update(kidsJourneyPolicy).set({ phase: 'initializing', version: 0 })
-      try {
-        expect(await materialize(input)).toBeNull()
-        expect(
-          await rejected(() =>
-            materialize({
-              ...input,
-              learner: { ...input.learner, profileId: randomUUID() },
-            }),
-          ),
-        ).toBeInstanceOf(LearnerProfileConflictError)
-        const [pending] = await current()
-          .db.select()
-          .from(learnerMaterializationOperations)
-          .where(eq(learnerMaterializationOperations.id, input.operationId))
-        expect(pending).toMatchObject({ firstPolicyVersion: null, completedAt: null })
-      } finally {
-        await current().db.update(kidsJourneyPolicy).set({ phase: 'published', version: 1 })
-      }
+      // Lote FC2: este banco nunca teve a política da Jornada Kids e a admissão não espera por ela.
+      const [policy] = await current().db.select().from(kidsJourneyPolicy)
+      expect(policy).toBeUndefined()
       expect(await materialize(input)).toMatchObject({ status: 'materialized' })
       const [completed] = await current()
         .db.select()
@@ -247,6 +230,14 @@ describe.skipIf(!target)(
       if (!completed) throw new Error('Checkpoint materializado ausente.')
       expect(completed.firstPolicyVersion).toBe(1)
       expect(completed.completedAt instanceof Date).toBe(true)
+      expect(
+        await rejected(() =>
+          materialize({
+            ...input,
+            learner: { ...input.learner, profileId: randomUUID() },
+          }),
+        ),
+      ).toBeInstanceOf(LearnerProfileConflictError)
       await materialize(input)
       expect(
         await current()
@@ -254,6 +245,37 @@ describe.skipIf(!target)(
           .from(learnerMaterializationOperations)
           .where(eq(learnerMaterializationOperations.id, input.operationId)),
       ).toEqual([completed])
+    })
+
+    test('checkpoint pendente deixado por um Members antigo é retomado e completado', async () => {
+      const input = command()
+      // O Members antigo, sem a política publicada, deixava a operação gravada e pendente (âncora e
+      // registro canônico já feitos, sem a linha do registro Kids). Reproduz esse estado.
+      await materialize(input)
+      await current()
+        .db.update(learnerMaterializationOperations)
+        .set({ firstPolicyVersion: null, completedAt: null })
+        .where(eq(learnerMaterializationOperations.id, input.operationId))
+      await current()
+        .db.delete(kidsJourneyEarned)
+        .where(eq(kidsJourneyEarned.userId, input.learner.profileId))
+      expect(await materialize(input)).toMatchObject({
+        operationId: input.operationId,
+        status: 'materialized',
+        policyVersion: 1,
+      })
+      const [resumed] = await current()
+        .db.select()
+        .from(learnerMaterializationOperations)
+        .where(eq(learnerMaterializationOperations.id, input.operationId))
+      expect(resumed?.firstPolicyVersion).toBe(1)
+      expect(resumed?.completedAt instanceof Date).toBe(true)
+      expect(
+        await current()
+          .db.select({ accountId: kidsJourneyEarned.accountId })
+          .from(kidsJourneyEarned)
+          .where(eq(kidsJourneyEarned.userId, input.learner.profileId)),
+      ).toEqual([{ accountId: input.creatorAccountSnapshotId }])
     })
 
     test('banco recusa checkpoint concluído sem versão pedagógica', async () => {
@@ -275,9 +297,11 @@ describe.skipIf(!target)(
         cleanupId = randomUUID()
       const ready = Promise.withResolvers<void>(),
         release = Promise.withResolvers<void>()
+      // Pausa a materialização no registro Kids (a trava da gamificação do perfil, lote FC2),
+      // depois das travas do sujeito que a purga precisa esperar.
       const holder = current().db.transaction(async (tx) => {
         await tx.execute(
-          sql`select pg_advisory_xact_lock(hashtextextended('kids-journey-policy',0))`,
+          sql`select pg_advisory_xact_lock(hashtextextended(${`gamification:${input.learner.profileId}`},0))`,
         )
         ready.resolve()
         await release.promise

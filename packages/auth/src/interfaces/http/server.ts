@@ -51,7 +51,6 @@ import type { ReadOwnRegularSessionService } from '../../application/internal/re
 import type { ReadPensaParticipantFactsService } from '../../application/internal/read-pensa-participant-facts.service'
 import type { ReadProfileAffiliationsService } from '../../application/internal/read-profile-affiliations.service'
 import type { ReadProfileAgeBandsService } from '../../application/internal/read-profile-age-bands.service'
-import type { ReadProfileCohortService } from '../../application/internal/read-profile-cohort.service'
 import type { ReadRankingCohortFactsService } from '../../application/internal/read-ranking-cohort-facts.service'
 import type { ReadSchoolLearningScopeService } from '../../application/internal/read-school-learning-scope.service'
 import type { ReadStaffAccessRightsAuthorityService } from '../../application/internal/read-staff-access-rights-authority.service'
@@ -139,7 +138,6 @@ import { parentReportDeliveryRoutes } from './routes/parent-report-delivery.rout
 import { parentReportGamesRoutes } from './routes/parent-report-games.routes'
 import { pensaParticipantFactsRoutes } from './routes/pensa-participant-facts.routes'
 import { profileAffiliationsRoutes } from './routes/profile-affiliations.routes'
-import { profileCohortRoutes } from './routes/profile-cohort.routes'
 import { type ProfilesRoutesDeps, profilesRoutes } from './routes/profiles.routes'
 import { rankingCohortFactsRoutes } from './routes/ranking-cohort-facts.routes'
 import { schoolAccessRoutes } from './routes/school-access.routes'
@@ -275,7 +273,6 @@ export interface HttpDeps {
   profilesRepo: ProfileRepository
   /** Faixa etária pela data de nascimento (S2S members, trilhas por faixa). */
   readProfileAgeBands: ReadProfileAgeBandsService
-  readProfileCohort: ReadProfileCohortService
   /** Gerenciamento de perfis (estilo Netflix) pelo responsável. */
   profiles: ProfilesRoutesDeps
 }
@@ -759,12 +756,6 @@ export function createServer(deps: HttpDeps) {
         resetPasswordWithOtp: deps.resetPasswordWithOtp,
         updateProfile: deps.updateProfile,
         changeMyPassword: deps.changeMyPassword,
-      }),
-    )
-    .use(
-      profileCohortRoutes({
-        read: deps.readProfileCohort,
-        internalToken: deps.env.AUTH_INTERNAL_TOKEN,
       }),
     )
     .use(

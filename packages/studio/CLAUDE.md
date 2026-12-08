@@ -6,6 +6,58 @@ A nuvem das criações desta ferramenta vem da fábrica `creationsCloudFor` do m
 (`lib/canonical-creations-cloud.ts`): em `legacy`, a nuvem V1 de sempre; com a fonte canônica, o
 transporte canônico, com as mesmas marcas. Detalhes: `docs/implantacao/escola/README.md`.
 
+## A Cena Viva liberada e a nova criação com o palco (C7b-a, 07/12/2026)
+
+- **Liberada:** sem `catalogVisibility: 'unlisted'` (e fora de `STUDIO_UNRELEASED_EXTENSION_IDS` do
+  core, paridade em `extensions/unreleasedParity.test.ts`). Aparece na loja para quem tem a extensão
+  em `allowExtensions` (quem ganhou os blocos dela). Colar blocos `sz_cv_*` num projeto sem ela
+  continua recusado (`blockClipboard.ts`).
+- **Nova criação** (`ProjectList.cenaVivaCreation?: 'faisca' | 'explorador'`, decidido pelo host):
+  com a Cena Viva em `allowedExtensions` e o JavaScript liberado, "Novo projeto" (cabeçalho e
+  cartão) abre `components/projects/CenaVivaStartDialog.tsx` (sob demanda): "No palco" ou "Na mesa
+  3D", pela figura (as artes prontas do palco) e com "Ouvir" (`core/deviceSpeech.ts`, a voz do
+  aparelho, a mesma do "segurar para ouvir"); na Faísca a pergunta é dita ao abrir e não há texto
+  de dica. O Explorador tem "Outro jogo", que abre o `NewProjectModal` de sempre. A escolha vira
+  `NewProjectCreateOptions { kind: 'cena-viva', palco }`: passa pelo `authorizeJavaScript('classic')`
+  do host e cria pelo `projectStore.createProjectFromIR` com `cena-viva/starter.ts`
+  (`cenaVivaStarterIR`: o palco nos dados `szCenaViva`, o gato pronto em cena e escolhido, nenhum
+  chapéu). O nome é o padrão da lista ("Meu projeto N").
+- **Revisão do C7b-a:**
+  - **"Outro jogo" na Faísca** quando há outro jogo liberado (nada liberado é retirado): outra
+    extensão em `allowedExtensions`, `pythonCreation` ou `ProjectList.cenaVivaOtherGames` (o host
+    sabe dos blocos do núcleo). Com figura e "Ouvir", sem dica escrita.
+  - **A pergunta é dita no toque de "Novo projeto"** (`ProjectList.openCreation` →
+    `components/projects/cenaVivaStartSpeech.ts`), não num efeito da janela: o iOS recusa a
+    primeira fala fora de um gesto. Todo texto falado tem também o "Ouvir" com toque.
+  - **A falha é dita e escrita, em duas frases:** "não está liberado" para a recusa do servidor
+    (`isStudioCreationRefusal`, `core/studio/creation-refusal`, que o host lança ao autorizar) e
+    "confira a internet" para o resto.
+  - **Janela leve:** as figuras usam `cena-viva/stageGrid.ts` (medidas, cena, gato e casa do
+    começo, sem import) e `art.ts`; `stage.ts` reexporta as medidas e `starter.ts` as usa. O teste
+    `components/projects/cenaVivaStartSpeech.test.ts` confere os imports da janela.
+- **Um caminho para "projeto a partir da IR":** `projects/projectFromIR.ts` (`buildProjectFromIR`),
+  usado pela galeria (`buildProjectFromKitEntry` delega) e pela nova criação.
+- **Jeito da Faísca:** `resolveStudioConfig` desliga o passeio de primeiros passos quando
+  `features.faisca` (é todo em texto). O host liga `faisca` só num projeto da Cena Viva, com
+  `allowedModes: ['blocks']` (`member-shell/lib/cena-viva-band.ts`).
+- Testes: `cena-viva/__tests__/starter.test.ts`, `projects/__tests__/ProjectList.cases.tsx` (a
+  escolha do palco na Faísca e no Explorador e a janela de sempre sem a Cena Viva) e
+  `studio/config.test.ts`.
+
+## Cena Viva: a Ponte guarda quem entrou sozinho no palco (C7b-b, 07/12/2026)
+
+- `CenaCastMember.auto?: true` (`cena-viva/stage.ts`) viaja nos dados do palco (`szCenaViva`), na
+  IR (`cv:scene.stage.elenco`, no esquema de `cena-viva/ir.ts`; sem ele o `z.object` apagava a
+  marca) e no código: `{ quem: "pronta:peixe", coluna: 1, linha: 2, auto: true }`. O parser só
+  aceita a marca escrita `auto: true`; qualquer outra forma deixa a cena como código avançado.
+- `resolveCenaStage` marca `auto` em quem entra sem casa guardada (citado por um bloco). Antes, a
+  ida e volta pela Ponte transformava todo o elenco em escolha da criança (e quem saía dos blocos
+  ficava em cena).
+- O código gerado passa a trazer `auto: true` nos citados (o motor ignora a chave: lê só quem,
+  coluna e linha). Código antigo, sem a marca, continua entrando pela Ponte (a casa vira escolha da
+  criança, como antes).
+- Teste: `cena-viva/__tests__/codec.test.ts` ("Ponte: quem entrou sozinho no palco").
+
 ## A marca da fala gravada (proteção do menor, 07/12/2026)
 
 - `ProjectAsset.capture?: 'microphone'`: o `SpeechRecorderDialog` grava a fala com a marca pelo
@@ -15,7 +67,8 @@ transporte canônico, com as mesmas marcas. Detalhes: `docs/implantacao/escola/R
   (`@sistemazero/core/studio/recorded-voice`): um som `fala-1` enviado do computador é um som
   qualquer.
 - ⚠️ `assertProjectContentPreserved`: um Estúdio de antes desta versão recusa abrir um projeto com a
-  marca (campo desconhecido some no saneador). Só nasce em projeto da Cena Viva, ainda em construção.
+  marca (campo desconhecido some no saneador). Só nasce em projeto da Cena Viva (liberada no C7b-a:
+  publicar o Estúdio antes dos hosts que abrem o projeto).
 - `Topbar`: com fala gravada, o Compartilhar fica inerte com a frase do core
   (`STUDIO_RECORDED_VOICE_REFUSAL`) e volta sozinho quando as falas saem do projeto.
 - Testes: `SpeechRecorderDialog.test.tsx` (marca, renomear, só em som), `projectAssets.test.ts`,
@@ -747,6 +800,12 @@ aperta a primeira tecla com zero e depois de uma janela de 2 s sem quadro acima 
 placa de vídeo, o primeiro desenho com os modelos trava os quadros por 4 a 6 s, e teclas
 apertadas ali não andavam nada. O robô de navegação 3D segura a seta nos trechos longos
 (`check-approach-3d.mjs`). Declarado no `HOST_CONTRACT` do `runtimeTypecheck` do Jogo 3D.
+
+**Mesa 3D da Cena Viva (07/12/2026, C7b-b):** a mesma espera vale quando o palco 3D da Cena Viva
+se apresentou (`SZCenaViva.__palco === '3d'`, posto por `cena-viva/runtimeStage.ts`): a vista 3D
+conta as peças do Molda no mesmo `__szModelosPendentes` (`runtimeView3D.ts`). O teste é
+`usesSharedModelLoader` em `check-models-ready.mjs`; o palco 2D da Cena Viva não espera. Mudar o
+nome ou o valor de `__palco` exige mudar o executor junto (e o perfil de validação do runtime).
 
 ## Jogo 2D: "Quando começar a encostar em algum do grupo" (29/10/2026)
 

@@ -42,7 +42,7 @@ test('a sessão de suporte, o crachá da escola e a conta sem perfil nunca grava
   expect(studioRecordedSpeechAllowed(null, on)).toBe(false)
 })
 
-test('a página da aula repassa a chave ao Estúdio da aula', async () => {
+test('a página da aula repassa a chave e a Cena Viva da faixa ao Estúdio da aula', async () => {
   // O cache de mocks do Bun é compartilhado entre arquivos da suíte: a página roda à parte.
   const child = Bun.spawn(
     [
@@ -60,7 +60,7 @@ test('a página da aula repassa a chave ao Estúdio da aula', async () => {
       new Response(child.stderr).text(),
     ])
     expect(code, stdout + stderr).toBe(0)
-    expect(stdout + stderr).toMatch(/\b1 pass\b/)
+    expect(stdout + stderr).toMatch(/\b2 pass\b/)
   } finally {
     clearTimeout(deadline)
     if (child.exitCode === null) child.kill()

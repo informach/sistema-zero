@@ -1,5 +1,7 @@
 import { parentShowsStreak } from '@sistemazero/core/parent-controls'
 import { LessonContentPreview } from '@sistemazero/member-shell/components/lesson-content-preview'
+import { cenaVivaModeForBand } from '@sistemazero/member-shell/lib/cena-viva-band'
+import { learnerToolsForSession } from '@sistemazero/member-shell/lib/learner-tools'
 import { isVoiceInputConfigured } from '@sistemazero/member-shell/server/voice-transcribe'
 import { notFound } from 'next/navigation'
 import { KidsLockedLesson } from '@/components/kids/kids-locked-lesson'
@@ -89,6 +91,13 @@ export default async function LessonPage({
       // O gravador das falas da Cena Viva no Estúdio da aula: a chave "Falas gravadas" dos pais
       // (a mesma régua do Estúdio livre). Sem a gamificação, fica desligado.
       recordedSpeech={studioRecordedSpeechAllowed(session, gam?.status === 200 ? gam.body : null)}
+      // A Cena Viva da faixa efetiva (C7b-a): Faísca e Explorador. Sem as ferramentas, o editor de
+      // sempre.
+      cenaViva={
+        cenaVivaModeForBand(
+          learnerToolsForSession(gam?.status === 200 ? gam.body : null, session)?.band,
+        ) ?? undefined
+      }
       ratingViewer={{
         name: activeProfile?.name ?? session?.activeProfile?.name ?? null,
         age: computeAgeFromBirthDate(activeProfile?.birthDate),

@@ -18,7 +18,6 @@ import {
   kidsJourneyEarned,
   parentReportPrefs,
 } from '../../src/infrastructure/persistence/drizzle/schema'
-import { publishKidsSeedForTest } from './kids-journey-seed-fixture'
 import { openOwnedKidsJourneyTestDatabase } from './owned-kids-journey-database'
 
 const configured = process.env.ACCESS_RIGHTS_TEST_DATABASE_URL
@@ -46,7 +45,6 @@ describe.skipIf(!configured)('fatos periódicos — propósito próprio e geraç
     const target = new URL(configured)
     target.pathname = '/kids_journey_parent_report_fixture'
     database = await openOwnedKidsJourneyTestDatabase(target.toString())
-    await publishKidsSeedForTest(database.db)
   }, 60_000)
   afterAll(async () => {
     await database?.close()

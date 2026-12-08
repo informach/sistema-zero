@@ -32,6 +32,8 @@ SZCenaViva.cena({
   desenho(1|2), luz(acender|apagar), falar(gravação), som(palma|sino|bicho), nota(do|mi|sol),
   repetir(2 a 4 ou "sempre", function () {…}), esperar(1 a 3), estrela, mudarCena(qual), fim.
 - O palco tem 6 casas de largura e 4 de altura. As setas são as da tela, não "virar".
+- No elenco, \`auto: true\` marca quem entrou sozinho porque um bloco o citou (sai da cena quando
+  sai dos blocos); sem a marca, a casa foi escolhida pela criança. Não mude a marca.
 - Quantidades aparecem em bolinhas; a criança não lê números. Não proponha texto para digitar.
 - Ao ajudar um adulto, sugira uma mudança por vez e o teste ("vamos ver se fez o que queríamos").
 `

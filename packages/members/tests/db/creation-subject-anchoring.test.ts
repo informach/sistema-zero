@@ -32,6 +32,7 @@ import { currentOwnedLessonCreationStore } from '../../src/infrastructure/persis
 import { DrizzleGamificationRepository } from '../../src/infrastructure/persistence/drizzle/gamification.repository'
 import { institutionalProfileProvenance } from '../../src/infrastructure/persistence/drizzle/institutional-profile-provenance'
 import { DrizzleJourneyHistoryReviewRepository } from '../../src/infrastructure/persistence/drizzle/journey-history-review.repository'
+import { DrizzleKidsJourneyRepository } from '../../src/infrastructure/persistence/drizzle/kids-journey.repository'
 import { DrizzleNativeOwnGamificationRepository } from '../../src/infrastructure/persistence/drizzle/native-own-gamification.repository'
 import { DrizzleNativeOwnPersonaRepository } from '../../src/infrastructure/persistence/drizzle/native-own-persona.repository'
 import { DrizzleParentReportFactsReader } from '../../src/infrastructure/persistence/drizzle/parent-report-facts.reader'
@@ -48,7 +49,6 @@ import { currentOwnedLessonFixture } from '../support/current-owned-lesson-fixtu
 import { learnerMaterializationV2Fixture } from '../support/learner-materialization-v2-fixture'
 import { currentLearningActorFixture } from '../support/learning-creation-context-fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
-import { publishKidsSeedForTest } from './kids-journey-seed-fixture'
 
 const clock = () => new Date()
 const birth = '2026-11-01T12:00:00.123456Z'
@@ -86,10 +86,10 @@ describe.skipIf(!accessRightsDatabaseUrl)(
   'ancoragem das criações (lote V3), PostgreSQL real',
   () => {
     let database: Awaited<ReturnType<typeof openAccessRightsDatabase>>,
-      journey: Awaited<ReturnType<typeof publishKidsSeedForTest>>
+      journey: DrizzleKidsJourneyRepository
     beforeAll(async () => {
       database = await openAccessRightsDatabase()
-      journey = await publishKidsSeedForTest(database.connection.db)
+      journey = new DrizzleKidsJourneyRepository(database.connection.db)
     }, 60000)
     afterAll(async () => {
       await database?.close()

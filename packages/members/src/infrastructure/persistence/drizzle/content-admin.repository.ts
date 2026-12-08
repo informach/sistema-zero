@@ -240,7 +240,8 @@ type DatabaseExecutor = Database | DatabaseTransaction
  * Jornada única (J6): o curso está preso à Jornada pelo mesmo critério da regra única do banco
  * (`members.sync_course_distribution()`, 0250), que o devolveria à Jornada na publicação seguinte:
  * citado na última revisão do currículo, canônico de uma equivalência provada ou gerado pelo seed
- * (sem ser um clone).
+ * (sem ser um clone). Lote FC2 (07/12/2026): o editor do currículo saiu, então a âncora é
+ * permanente e a recusa diz o caminho de hoje (faixas e trilhas decidem quem vê o curso).
  */
 async function sharedJourneyAnchor(
   tx: Pick<Database, 'execute'>,
@@ -640,7 +641,7 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
           (await sharedJourneyAnchor(tx, course.id, previous.metadata))
         )
           throw new InvalidContentCommandError(
-            'Este curso faz parte da Jornada (está no currículo publicado, foi gerado por ela ou recebeu o histórico de uma cópia antiga). Tire-o do currículo e publique a Jornada antes de mudar a origem.',
+            'Este curso é canônico (Kids, Família e Escola) e a origem dele não muda: ele está no último currículo da Jornada antiga, foi gerado por ela ou recebeu o histórico de uma cópia antiga. Para decidir quem o vê, use as faixas e as trilhas do curso.',
           )
         // Trocar a modalidade só sem turma: a turma das oficinas é feita das aulas do curso ao
         // vivo. Conferido sob a trava do curso (a turma guarda o `courseId` no documento).

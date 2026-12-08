@@ -178,7 +178,6 @@ test('creation missions do not depend on rank and propagate unavailable registra
   expect(
     [...result.weekly, ...result.monthly].some((mission) => mission.goalType === 'studio_remix'),
   ).toBe(true)
-  expect(ctx.gamification.qualifyingJourneySlotReads).toBe(0)
   ctx.kidsJourneySnapshots.unavailableProfiles.add(userId)
   await expect(service.execute(userId, accountId, 'kids')).rejects.toMatchObject({
     code: 'KIDS_JOURNEY_UNAVAILABLE',

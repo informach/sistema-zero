@@ -13,6 +13,7 @@ import { DrizzleContentAdminRepository } from '../../src/infrastructure/persiste
 import { DrizzleCourseRepository } from '../../src/infrastructure/persistence/drizzle/course.repository'
 import { createDbConnection } from '../../src/infrastructure/persistence/drizzle/db'
 import { DrizzleGamificationRepository } from '../../src/infrastructure/persistence/drizzle/gamification.repository'
+import { DrizzleKidsJourneyRepository } from '../../src/infrastructure/persistence/drizzle/kids-journey.repository'
 import { DrizzleLessonDraftRepository } from '../../src/infrastructure/persistence/drizzle/lesson-draft.repository'
 import { DrizzleLiveLessonAccessRepository } from '../../src/infrastructure/persistence/drizzle/live-lesson-access.repository'
 import {
@@ -38,7 +39,6 @@ import { eligibleStudioGrants } from '../../src/infrastructure/persistence/drizz
 import { DrizzleZappyKnowledgeRepository } from '../../src/infrastructure/persistence/drizzle/zappy-knowledge.repository'
 import { parsePublishedLessonBlock } from '../../src/interfaces/http/lesson-draft.dtos'
 import { silentLogger } from '../fakes/in-memory'
-import { publishKidsSeedForTest } from './kids-journey-seed-fixture'
 
 /**
  * Cursos AO VIVO (14/10/2026) no PostgreSQL REAL, com as migrations de verdade (inclusive a
@@ -414,7 +414,7 @@ describe.skipIf(!url)('Cursos ao vivo — PostgreSQL', () => {
       const recorded = await insertCourse()
       const userId = randomUUID()
       // Recorded milestones consume the canonical policy even in a mixed live-course batch.
-      const journey = await publishKidsSeedForTest(db)
+      const journey = new DrizzleKidsJourneyRepository(db)
       const accountId = randomUUID()
       await journey.initializeProfile({ userId, accountId })
       const award = (events: { sourceType: never; sourceId: string; amount: number }[]) =>

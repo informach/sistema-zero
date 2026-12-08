@@ -29,6 +29,9 @@ describe.skipIf(!accessRightsDatabaseUrl)('as ferramentas por faixa no Postgres'
   // Antes da 0295: uma criança com a Jornada, outra com a Jornada e o perfil apagado.
   const veterana = randomUUID()
   const apagadaComJornada = randomUUID()
+  // Antes da 0300: duas crianças com o Zappy e o Pensa congelados da Jornada (6 e 9 anos depois).
+  const seisAnosComZappy = randomUUID()
+  const noveAnosComZappy = randomUUID()
 
   beforeAll(async () => {
     database = await openAccessRightsDatabase(undefined, {
@@ -46,6 +49,13 @@ describe.skipIf(!accessRightsDatabaseUrl)('as ferramentas por faixa no Postgres'
            values ($1, $2, now(), now())`,
           [apagadaComJornada, randomUUID()],
         )
+        for (const id of [seisAnosComZappy, noveAnosComZappy])
+          await db.sql.unsafe(
+            `insert into members.kids_journey_earned
+               (user_id, account_id, level, capabilities, policy_version, updated_at)
+             values ($1, $2, 'coder', '["studio","bridge","ai","pensa"]'::jsonb, 1, now())`,
+            [id, randomUUID()],
+          )
       },
     })
     connection = database.connection
@@ -232,6 +242,34 @@ describe.skipIf(!accessRightsDatabaseUrl)('as ferramentas por faixa no Postgres'
             values (${antigo}, 'construtor', 'age', current_date)`),
     ).toBeNull()
     expect(await leitura(antigo)).not.toContain('ai')
+  })
+
+  test('em casa, a IA segue a faixa da idade: o Zappy e o Pensa da Jornada antiga também', async () => {
+    const leitura = (profileId: string) =>
+      connection.db.transaction((tx) =>
+        learnerToolCapabilitiesOn(
+          tx,
+          { kind: 'learner_profile', profileId, creatorAccountSnapshotId: randomUUID() },
+          false,
+        ),
+      )
+    expect((await tools.legacyJourney(seisAnosComZappy)).sort()).toEqual([
+      'ai',
+      'bridge',
+      'pensa',
+      'studio',
+    ])
+    // Seis anos (Faísca pela idade): sem Zappy nem Pensa; a Ponte e o Estúdio da Jornada continuam.
+    await snapshot(seisAnosComZappy, 'faisca')
+    const seis = await leitura(seisAnosComZappy)
+    expect(seis).not.toContain('ai')
+    expect(seis).not.toContain('pensa')
+    expect(seis).toEqual(expect.arrayContaining(['studio', 'bridge']))
+    // Nove anos (Construtor pela idade): continuam.
+    await snapshot(noveAnosComZappy, 'construtor')
+    expect(await leitura(noveAnosComZappy)).toEqual(
+      expect.arrayContaining(['ai', 'pensa', 'bridge']),
+    )
   })
 
   test('lote FA: o adulto na transação é Realizador ∪ o que a Jornada adulta já tinha dado', async () => {

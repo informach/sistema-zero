@@ -1,7 +1,6 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { LearningStorageContext } from '@sistemazero/core/learning-identity'
 import type { CourseAudience } from '../course/course'
-import type { QualifyingByTier } from '../gamification/levels'
 import type { MissionGoalType } from '../gamification/missions'
 
 /**
@@ -275,12 +274,6 @@ export interface CourseMilestones {
   showcased: boolean
 }
 
-/** Estado de jornada derivado de uma única leitura consistente do ledger. */
-export interface JourneyCourseState {
-  qualified: QualifyingByTier
-  milestones: Map<string, CourseMilestones>
-}
-
 export interface GamificationRepository {
   /** Remaining one-time content events in courses already accessible to this learner. */
   listContentMissionOpportunities(
@@ -331,28 +324,6 @@ export interface GamificationRepository {
     userId: string,
     audience: CourseAudience,
   ): Promise<{ badgeSlug: string; unlockedAt: Date }[]>
-  /**
-   * Cursos "qualificados" do aluno por DEGRAU (dificuldade × eixo 2D/3D) —
-   * concluídos (`course_complete`) E publicados no Mural (`course_showcased`) —
-   * para derivar o NÍVEL do aluno. É a INTERSEÇÃO dos dois marcos no ledger da
-   * vitrine. A dificuldade/eixo vêm do SNAPSHOT (`source_level`/`source_track`)
-   * com fallback no `courses.level`/`courses.track` ao vivo (linhas legadas sem
-   * snapshot; track legado sem curso → `'2d'`). Curso sem ambos os marcos não
-   * conta; degrau ausente do resultado = 0.
-   */
-  listQualifyingJourneySlots(userId: string, audience: CourseAudience): Promise<QualifyingByTier>
-  /**
-   * Qualificação e marcos por curso calculados sobre o MESMO snapshot do ledger.
-   * Os marcos vêm separados (`completed`/`showcased`) para o selo e o contador;
-   * a qualificação cruza ambos para a trava da jornada.
-   *
-   * ⚠️ A fonte é o LEDGER, não `progress`: progresso ao vivo pode regredir quando
-   * uma aula nova é publicada, mas o marco é congelado. Curso sem marco não entra
-   * no mapa; marco órfão é inofensivo porque o chamador consulta pelos cursos que
-   * já tem em mãos. Um único contrato impede duas implementações da mesma
-   * derivação e evita misturar eventos de snapshots diferentes.
-   */
-  listJourneyCourseState(userId: string, audience: CourseAudience): Promise<JourneyCourseState>
   /** Raw ledger badges only; no qualification, rank or pedagogical gate. */
   listCourseMilestones(
     userId: string,

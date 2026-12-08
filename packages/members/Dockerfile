@@ -55,12 +55,10 @@ COPY packages/molda-cenarios-motor/src ./packages/molda-cenarios-motor/src
 COPY packages/molda/package.json packages/molda/tsconfig.json ./packages/molda/
 COPY packages/molda/src ./packages/molda/src
 # Entradas operacionais existentes; não são executadas durante o build.
-COPY packages/members/scripts/bootstrap-kids-journey.ts \
-     packages/members/scripts/adopt-arquipelago-gallery.ts \
+COPY packages/members/scripts/adopt-arquipelago-gallery.ts \
      packages/members/scripts/production-schema-a.ts \
      packages/members/scripts/pensa-maintenance.ts \
      packages/members/scripts/pensa-cutover-migrations.ts \
-     packages/members/scripts/finalize-first-steps-rollout.ts \
      packages/members/scripts/rollout-molda-entitlements.ts \
      packages/members/scripts/audit-lost-studio-submissions.ts \
      packages/members/scripts/restore-studio-submissions.ts \
@@ -80,8 +78,7 @@ COPY packages/members/scripts/journal-preflight.ts packages/members/scripts/jour
      packages/members/scripts/journal-historical-lineage.ts packages/members/scripts/journal-historical-facts.ts ./packages/members/scripts/
 COPY packages/members/scripts/journal-history ./packages/members/scripts/journal-history
 COPY packages/members/scripts/lib ./packages/members/scripts/lib
-COPY scripts/release/start.mjs scripts/release/kids-journey-bootstrap.mjs \
-     scripts/release/kids-journey-targets.mjs ./scripts/release/
+COPY scripts/release/start.mjs ./scripts/release/
 
 # Documental: o app escuta em env.PORT (o Railway injeta $PORT em runtime).
 EXPOSE 3004

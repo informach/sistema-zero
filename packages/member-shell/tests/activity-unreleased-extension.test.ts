@@ -18,9 +18,13 @@ const student: SessionUser = {
   activeProfile: { accountId: randomUUID() },
 }
 
-function open(kind: 'material' | 'saved', installedExtensions: { id: string }[]) {
+function open(
+  kind: 'material' | 'saved',
+  installedExtensions: { id: string }[],
+  assets: unknown[] = [],
+) {
   const bytes = new TextEncoder().encode(
-    JSON.stringify({ formatVersion: 2, name: 'Jogo', files: {}, installedExtensions }),
+    JSON.stringify({ formatVersion: 2, name: 'Jogo', files: {}, installedExtensions, assets }),
   )
   const sha256 = createHash('sha256').update(bytes).digest('hex')
   const source =
@@ -59,5 +63,31 @@ describe('atividade com extensão ainda em construção', () => {
   test('o que a criança salvou e o ponto de partida sem a extensão abrem como antes', async () => {
     expect((await open('saved', multiplayer)).status).toBe(200)
     expect((await open('material', [{ id: 'game-2d' }])).status).toBe(200)
+  })
+})
+
+describe('atividade com a voz gravada de uma criança (proteção do menor, C7b-a)', () => {
+  const cena = [{ id: 'cena-viva' }]
+  const fala = {
+    id: 'fala-1',
+    name: 'fala-1',
+    kind: 'audio',
+    dataUrl: 'data:audio/webm;base64,AAAA',
+    capture: 'microphone',
+  }
+
+  test('o ponto de partida publicado com fala gravada é recusado com a frase neutra', async () => {
+    const response = await open('material', cena, [fala])
+    expect(response.status).toBe(409)
+    const body = (await response.json()) as { error: { code: string; message: string } }
+    expect(body.error).toEqual({
+      code: 'STUDIO_RECORDED_VOICE',
+      message: 'Este jogo não pode ser aberto aqui.',
+    })
+  })
+
+  test('a Cena Viva sem fala abre; o que a própria criança salvou com a voz dela também', async () => {
+    expect((await open('material', cena)).status).toBe(200)
+    expect((await open('saved', cena, [fala])).status).toBe(200)
   })
 })

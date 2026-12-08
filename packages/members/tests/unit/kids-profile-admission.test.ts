@@ -1,6 +1,5 @@
 import { describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
-import { initialKidsJourneyPolicy } from '@sistemazero/core/journey'
 import {
   type InstitutionalProfileAdmissionCommand,
   institutionalProfileAdmissionRequestHash,
@@ -9,10 +8,7 @@ import type { LearnerMaterializationV2Command } from '@sistemazero/core/profile-
 import { Elysia } from 'elysia'
 import { KidsProfileAdmissionService } from '../../src/application/kids-journey/kids-profile-admission.service'
 import { ProfileAdmissionInstitutionalOriginError } from '../../src/domain/kids-journey/kids-journey.errors'
-import type {
-  KidsJourneyOwner,
-  KidsJourneyPolicyRecord,
-} from '../../src/domain/ports/kids-journey-repository.port'
+import type { KidsJourneyOwner } from '../../src/domain/ports/kids-journey-repository.port'
 import type { SchoolProvisionalWorkReader } from '../../src/domain/ports/school-provisional-work.port'
 import { loadEnv } from '../../src/infrastructure/config/env'
 import { buildErrorResponse } from '../../src/interfaces/http/error-handler'
@@ -41,17 +37,10 @@ function app(
       async initializeLearner() {
         throw new Error('Fixture dedicada ao contrato legado.')
       },
-      async initializeProfile(input): Promise<KidsJourneyPolicyRecord | null> {
+      async initializeProfile(input) {
         calls.push({ ...input })
         if (accountRoute === 'school_origin') throw new ProfileAdmissionInstitutionalOriginError()
-        return published
-          ? {
-              phase: 'published',
-              version: 1,
-              policy: initialKidsJourneyPolicy(),
-              updatedAt: new Date(),
-            }
-          : null
+        return published ? { version: 1 } : null
       },
     },
     institutional === 'mounted'

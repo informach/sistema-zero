@@ -15,7 +15,6 @@ import { DrizzleShowcasePublicationRepository } from '../../src/infrastructure/p
 import { showcasePublicationReceipts } from '../../src/infrastructure/persistence/drizzle/showcase-publication-delivery.schema'
 import { showcasePublicationFixture } from '../support/showcase-publication-fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
-import { publishKidsSeedForTest } from './kids-journey-seed-fixture'
 
 describe.skipIf(!accessRightsDatabaseUrl)(
   'fato de publicação: origem institucional, atomicidade e reenvio no PostgreSQL real',
@@ -23,7 +22,6 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     let database: Awaited<ReturnType<typeof openAccessRightsDatabase>>
     beforeAll(async () => {
       database = await openAccessRightsDatabase()
-      await publishKidsSeedForTest(database.connection.db)
     }, 60000)
     afterAll(async () => {
       await database?.close()

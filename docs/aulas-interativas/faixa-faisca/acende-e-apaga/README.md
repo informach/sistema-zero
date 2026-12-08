@@ -8,6 +8,8 @@ Trilha **Criação de Jogos · Faísca**, item 6 (proposta Cena Viva de 06/12/20
 | Blocos novos | acender, Quando acender, aparecer |
 | Referência | EI03CO06, EI03CO07 |
 | Como observar (do guia) | Escolhe a ação certa para cada estado |
+| BNCC (marcações do curso) | EI03CO06, EI03CO07 |
+| Competências socioemocionais | Rever uma decisão |
 | Palco | 2D |
 
 ## O que está pronto (rascunho importável no admin)
@@ -26,4 +28,7 @@ Trilha **Criação de Jogos · Faísca**, item 6 (proposta Cena Viva de 06/12/20
 - Decisão da equipe sobre a experiência antes do conceito novo e sobre um quiz que não dependa de
   leitura (as Diretrizes pedem os dois; a faixa Faísca ainda não lê).
 - A ligação com a plataforma (C7b): a Cena Viva liberada na faixa e o editor no jeito da Faísca.
+- As marcações do curso e o lugar na trilha, em cada ambiente: `bun scripts/cursos/trilha-por-faixa.ts`
+  com `--trilha docs/aulas-interativas/faixa-faisca/trilha.json` (passos `marcar` e `trilha`; ver
+  `docs/operations/cursos-passo-a-passo.md`, "Trilha por faixa").
 - O ensaio com crianças da faixa num tablet de verdade (passo 6 da proposta).

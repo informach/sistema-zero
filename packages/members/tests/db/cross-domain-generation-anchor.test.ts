@@ -20,6 +20,7 @@ import { qualifyCreationSubjectGeneration } from '../../src/infrastructure/persi
 import { DrizzleFreeToolAccessReader } from '../../src/infrastructure/persistence/drizzle/free-tool-access.reader'
 import { DrizzleGamificationRepository } from '../../src/infrastructure/persistence/drizzle/gamification.repository'
 import { DrizzleJourneyHistoryReviewRepository } from '../../src/infrastructure/persistence/drizzle/journey-history-review.repository'
+import { DrizzleKidsJourneyRepository } from '../../src/infrastructure/persistence/drizzle/kids-journey.repository'
 import { DrizzleCanonicalLearningCreationsRepository } from '../../src/infrastructure/persistence/drizzle/learning-creations.repository'
 import { DrizzleNativeOwnGamificationRepository } from '../../src/infrastructure/persistence/drizzle/native-own-gamification.repository'
 import { DrizzleNativeOwnPersonaRepository } from '../../src/infrastructure/persistence/drizzle/native-own-persona.repository'
@@ -37,7 +38,6 @@ import { learnerMaterializationV2Fixture } from '../support/learner-materializat
 import { currentLearningActorFixture } from '../support/learning-creation-context-fixture'
 import { numberedAcceptanceFixture } from '../support/numbered-creation-intent-fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
-import { publishKidsSeedForTest } from './kids-journey-seed-fixture'
 
 const base = Date.parse('2027-04-01T12:00:00.000Z'),
   clock = () => new Date(base),
@@ -52,10 +52,10 @@ describe.skipIf(!accessRightsDatabaseUrl)(
   'âncora cruzada FREE e histórico de gamificação/persona',
   () => {
     let database: Awaited<ReturnType<typeof openAccessRightsDatabase>>,
-      journey: Awaited<ReturnType<typeof publishKidsSeedForTest>>
+      journey: DrizzleKidsJourneyRepository
     beforeAll(async () => {
       database = await openAccessRightsDatabase()
-      journey = await publishKidsSeedForTest(database.connection.db)
+      journey = new DrizzleKidsJourneyRepository(database.connection.db)
     }, 60000)
     afterAll(async () => {
       await database?.close()

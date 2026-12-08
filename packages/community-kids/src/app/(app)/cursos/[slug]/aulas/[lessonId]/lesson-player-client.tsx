@@ -16,6 +16,7 @@ import {
   creationSourceFromServer,
   lessonDraftCloudForSource,
 } from '@sistemazero/member-shell/lib/canonical-creations-cloud'
+import type { StudioCenaVivaMode } from '@sistemazero/member-shell/lib/cena-viva-band'
 import { upToDateWorkspaceIds } from '@sistemazero/member-shell/lib/lesson-draft-cloud'
 import { schoolOriginLessonDraftCloudFor } from '@sistemazero/member-shell/lib/school-lesson-draft-transport'
 import { createStudioShareWalls } from '@sistemazero/member-shell/lib/studio-publication-adapter'
@@ -73,6 +74,8 @@ interface Props {
   voiceInput?: boolean
   /** O gravador das falas da Cena Viva no Estúdio da aula (a chave dos pais, 07/12/2026). */
   recordedSpeech?: boolean
+  /** A Cena Viva da faixa no Estúdio da aula (Faísca e Explorador, C7b-a). */
+  cenaViva?: StudioCenaVivaMode
 }
 
 /**
@@ -101,6 +104,7 @@ function ResumedLessonPlayer({
   lessonDraftsEnabled = false,
   voiceInput = false,
   recordedSpeech = false,
+  cenaViva,
 }: Props) {
   const router = useRouter()
   // Junta os pedidos e espera a atividade ampliada fechar (ver `use-lesson-refresh`).
@@ -249,6 +253,7 @@ function ResumedLessonPlayer({
       viewerId,
       voiceInput,
       recordedSpeech,
+      cenaViva,
       shareWalls: SHARE_WALLS,
       // P1-14: a ajuda da criança passa pelo roteamento.
       helpRouting: true,
@@ -293,6 +298,7 @@ function ResumedLessonPlayer({
       viewerId,
       voiceInput,
       recordedSpeech,
+      cenaViva,
       refreshLesson,
       lessonDrafts,
       draftSource,

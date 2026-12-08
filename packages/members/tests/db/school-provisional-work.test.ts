@@ -8,7 +8,6 @@ import { DrizzleSchoolProvisionalWorkReader } from '../../src/infrastructure/per
 import { createSchoolLearningExecutionRequest } from '../../src/interfaces/http/school-learning-execution-request'
 import { schoolExecutionRequestFixture } from '../support/school-execution-request-fixture'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
-import { publishKidsSeedForTest } from './kids-journey-seed-fixture'
 
 /**
  * Revisão final da Escola: o trabalho da escola do perfil provisório, que o Auth pergunta antes de
@@ -25,7 +24,6 @@ describe.skipIf(!accessRightsDatabaseUrl)(
     let database: Awaited<ReturnType<typeof openAccessRightsDatabase>>
     beforeAll(async () => {
       database = await openAccessRightsDatabase(accessRightsDatabaseUrl)
-      await publishKidsSeedForTest(database.connection.db)
     }, 120_000)
     afterAll(async () => {
       await database?.close()

@@ -36,6 +36,11 @@ import { LearnerActivityContentSchema } from '@sistemazero/core/activity-library
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { createLogger } from '@sistemazero/core/logging'
 import {
+  STUDIO_RECORDED_VOICE,
+  STUDIO_RECORDED_VOICE_VIEWER_REFUSAL,
+  studioProjectHasRecordedVoice,
+} from '@sistemazero/core/studio/recorded-voice'
+import {
   STUDIO_UNRELEASED_EXTENSION_REFUSAL,
   studioProjectUsesUnreleasedExtension,
 } from '@sistemazero/core/studio/unreleased-extensions'
@@ -224,6 +229,10 @@ const storedProject = {
     // chega à criança; o que ela mesma salvou continua abrindo.
     if (source.data.kind !== 'saved' && studioProjectUsesUnreleasedExtension(project))
       return failure('STUDIO_UNRELEASED_EXTENSION', STUDIO_UNRELEASED_EXTENSION_REFUSAL, 409)
+    // Nem com a voz gravada de outra criança (proteção do menor, C7b-a): o ponto de partida
+    // publicado chega a todas as crianças da biblioteca. Quem abre só vê o jogo: a frase neutra.
+    if (source.data.kind !== 'saved' && studioProjectHasRecordedVoice(project))
+      return failure(STUDIO_RECORDED_VOICE, STUDIO_RECORDED_VOICE_VIEWER_REFUSAL, 409)
     return reply({ revision: source.data.revision, project, text })
   },
   /** Salva: o Members deriva a chave; o BFF grava os bytes e só então confirma. */

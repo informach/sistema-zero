@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test'
 import { spawnSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { stagingJourney } from '../release/kids-journey-bootstrap.mjs'
+import { stagingJourney } from '../release/kids-journey-targets.mjs'
 import {
   requireStagingNativeDisabled,
   stagingIacDefinitions,

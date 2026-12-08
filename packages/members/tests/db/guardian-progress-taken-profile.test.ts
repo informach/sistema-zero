@@ -18,7 +18,6 @@ import {
   gamificationProfiles,
   kidsJourneyEarned,
 } from '../../src/infrastructure/persistence/drizzle/schema'
-import { publishKidsSeedForTest } from './kids-journey-seed-fixture'
 import { openOwnedKidsJourneyTestDatabase } from './owned-kids-journey-database'
 
 /** Trilhas por faixa (U2): as trilhas do filho no resumo (aqui, sem trilha na faixa). */
@@ -56,7 +55,6 @@ describe.skipIf(!configured)('revisão do C3: o Progresso do Família com o perf
     const target = new URL(configured)
     target.pathname = '/kids_journey_guardian_progress_fixture'
     database = await openOwnedKidsJourneyTestDatabase(target.toString())
-    await publishKidsSeedForTest(database.db)
   }, 60_000)
   afterAll(async () => {
     await database?.close()

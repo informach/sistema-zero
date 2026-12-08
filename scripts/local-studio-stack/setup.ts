@@ -10,9 +10,10 @@ import { spawnSync } from 'node:child_process'
  *     (scram-sha-256, só 127.0.0.1:55432) e cria o banco `sistemazero`. Sem serviço do Windows.
  *  3. Migrations de auth, catalog e members (migrate.ts) e o seed canônico do catálogo.
  *  4. Studio Python local (python-local.ts), previamente validado; --without-python o omite.
- *  5. Sobe a pilha (up.ts), publica a jornada Kids inicial pelo bootstrap canônico do Members,
- *     cria as contas de QA (accounts.ts), publica o currículo mínimo e leva o cliente adulto e a
- *     criança ao Estúdio livre pelo progresso real (curriculum.ts, kids-first-course.mjs).
+ *  5. Sobe a pilha (up.ts), cria as contas de QA (accounts.ts), publica o currículo mínimo e leva
+ *     o cliente adulto e a criança ao Estúdio livre pelo progresso real (curriculum.ts,
+ *     kids-first-course.mjs). Lote FC2: a admissão Kids não depende mais da política da Jornada
+ *     (sem bootstrap).
  *
  *   bun --no-env-file scripts/local-studio-stack/setup.ts [--no-start] [--without-python]
  */
@@ -20,7 +21,6 @@ import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import { join } from 'node:path'
 import {
-  bunArgs,
   CACHE,
   childEnv,
   databaseUrl,
@@ -143,37 +143,6 @@ function migrateAndSeed() {
   })
 }
 
-function bootstrapKidsJourney() {
-  const membersScript = (...args: string[]) => {
-    const r = spawnSync(
-      process.execPath,
-      bunArgs([
-        here('members-script.ts'),
-        'bootstrap-kids-journey.ts',
-        ...args,
-        '--confirm-rollout-order',
-      ]),
-      {
-        cwd: ROOT,
-        env: childEnv({}),
-        encoding: 'utf8',
-      },
-    )
-    if (r.status !== 0)
-      throw new Error(`bootstrap-kids-journey ${args[0]}: ${r.stderr || r.stdout}`)
-    const lines = r.stdout.trim().split('\n')
-    return JSON.parse(lines[lines.length - 1])
-  }
-  const init = membersScript('initialize')
-  if (init.status === 'already-published') {
-    console.log('✓ jornada Kids já publicada')
-    return
-  }
-  membersScript('advance', '--preparation', init.preparationId, '--steps', '20')
-  const published = membersScript('publish', '--preparation', init.preparationId)
-  console.log(`✓ jornada Kids publicada (versão ${published.version})`)
-}
-
 await provisionPostgresBinaries()
 initDataDir()
 await startPostgresAndDb()
@@ -196,7 +165,6 @@ if (pythonInput) {
 
 if (!process.argv.includes('--no-start')) {
   run(process.execPath, [here('up.ts')])
-  bootstrapKidsJourney()
   run(process.execPath, [here('accounts.ts')])
   // Currículo mínimo pelas rotas do Admin + progresso real do cliente adulto e da criança.
   run(process.execPath, [here('curriculum.ts'), 'all'])

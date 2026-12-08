@@ -71,6 +71,8 @@ describe('projeção V1 periódica (serviço, sem autorização HTTP)', () => {
       now,
       privileged: false,
     })
+    // A admissão do Auth registra cada perfil na conta (lote FC2: o fake segue o registro real).
+    for (const profile of [first, second]) ctx.kidsJourneySnapshots.owners.set(profile, account)
     const response = Response.json({
       children: await ctx.legacyChildrenStats.execute(account, [first, second], {
         audience: 'kids',
@@ -143,6 +145,9 @@ describe('projeção V1 periódica (serviço, sem autorização HTTP)', () => {
       })
     }
 
+    for (const profile of [profileA, profileB])
+      ctx.kidsJourneySnapshots.owners.set(profile, account)
+    ctx.kidsJourneySnapshots.owners.set(profileC, otherAccount)
     const res = Response.json({
       children: await ctx.legacyChildrenStats.execute(account, [profileA, profileB, profileC], {
         audience: 'kids',
@@ -184,6 +189,7 @@ describe('projeção V1 periódica (serviço, sem autorização HTTP)', () => {
       now,
       privileged: false,
     })
+    ctx.kidsJourneySnapshots.owners.set(profile, account)
     const res = Response.json({
       children: await ctx.legacyChildrenStats.execute(account, [profile], { audience: 'kids' }),
     })
@@ -215,6 +221,7 @@ describe('projeção V1 periódica (serviço, sem autorização HTTP)', () => {
       now,
       privileged: false,
     })
+    ctx.kidsJourneySnapshots.owners.set(profile, account)
     const res = Response.json({
       children: await ctx.legacyChildrenStats.execute(account, [profile], { audience: 'kids' }),
     })
@@ -245,6 +252,7 @@ describe('projeção V1 periódica (serviço, sem autorização HTTP)', () => {
     })
     ctx.gamification.accountIds.set(key, account)
 
+    ctx.kidsJourneySnapshots.owners.set(profile, account)
     const res = Response.json({
       children: await ctx.legacyChildrenStats.execute(account, [profile], { audience: 'kids' }),
     })
@@ -292,6 +300,7 @@ describe('projeção V1 periódica (serviço, sem autorização HTTP)', () => {
       project: {},
       submittedAt: now,
     })
+    ctx.kidsJourneySnapshots.owners.set(profile, account)
     const res = Response.json({
       children: await ctx.legacyChildrenStats.execute(account, [profile], { audience: 'kids' }),
     })
@@ -354,6 +363,7 @@ describe('Mapa de habilidades na área dos pais (lote 6)', () => {
         payload: { results: [{ checkId: 'nave', passed }], project: { grande: true } },
       })),
     )
+    ctx.kidsJourneySnapshots.owners.set(child, account)
     const response = Response.json({
       children: await ctx.legacyChildrenStats.execute(account, [child], { audience: 'kids' }),
     })
@@ -389,6 +399,7 @@ describe('Mapa de habilidades na área dos pais (lote 6)', () => {
       now: new Date('2026-11-25T12:00:00.000Z'),
       privileged: false,
     })
+    ctx.kidsJourneySnapshots.owners.set(child, account)
     const response = Response.json({
       children: await ctx.legacyChildrenStats.execute(account, [child], { audience: 'kids' }),
     })
