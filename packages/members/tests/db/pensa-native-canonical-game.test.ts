@@ -276,7 +276,11 @@ const sealedRequirements: StudioSealedRequirements = {
   projectFormat: 2,
   materials: 'legacy',
 }
-function sealedUpload(f: Fixture, baseRevision: number): LearningCreationUpload {
+function sealedUpload(
+  f: Fixture,
+  baseRevision: number,
+  baseGeneration: string | null,
+): LearningCreationUpload {
   return {
     tool: 'studio',
     itemId: item(f),
@@ -291,7 +295,7 @@ function sealedUpload(f: Fixture, baseRevision: number): LearningCreationUpload 
     parts: [{ hash: H3, bytes: 7 }],
     studioSeal: {
       protocol: STUDIO_SEALED_STORAGE_PROTOCOL,
-      baseGeneration: null,
+      baseGeneration,
       requirements: sealedRequirements,
     },
   }
@@ -317,11 +321,21 @@ function studioProof(ticket: StudioSealedTicket): StudioSealedCommitProof {
     })),
   }
 }
-/** Uma escrita nativa selada do jogo, sobre a revisão viva `base`. */
+/**
+ * Uma escrita nativa selada do jogo, sobre a revisão viva `base`, como o Estúdio faz: lê a cabeça
+ * selada primeiro e manda a geração dela como base. Num item ainda não adotado, a geração da cabeça
+ * é o `id` da linha (`studioHead`), que a V4 e o Pensa nunca mudam; `null` só vale para um item novo.
+ */
 async function nativeSealedWrite(f: Fixture, base: number) {
   const native = await nativeWriter(f),
     context = native.context()
-  const reserved = await native.repository.reserve(context, sealedUpload(f, base))
+  const { studioHead } = await native.repository.studioHead(context, { itemId: item(f) })
+  expect(studioHead).toMatchObject({ revision: base, exists: true, adopted: false })
+  expect(studioHead.generation).toBe((await canonicalGame(f))?.id ?? null)
+  const reserved = await native.repository.reserve(
+    context,
+    sealedUpload(f, base, studioHead.generation),
+  )
   if (!reserved.ok || !reserved.studioSealTicket) throw new Error('O ticket do Estúdio faltou.')
   const saved = await native.repository.commit(context, {
     tool: 'studio',
