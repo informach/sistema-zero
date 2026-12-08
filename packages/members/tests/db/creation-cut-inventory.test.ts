@@ -301,6 +301,8 @@ describe.skipIf(!accessRightsDatabaseUrl)('inventário da virada das criações 
       erased_subjects: 1,
       same_uuid_profiles: 1,
       profiles_without_canonical_row: 5,
+      // Lote V7a: os sete donos menos o cercado e o apagado; nenhum tem a origem creations.
+      active_skipped_with_history: 5,
     })
     expect(inventory.blocked).toBe(true)
 

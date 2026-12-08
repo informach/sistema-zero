@@ -91,6 +91,13 @@ export async function readCreationCutInventoryOn(
     erased_subjects: owners.filter((o) => o.erased).length,
     same_uuid_profiles: subjects.profiles.sameUuidAsAdultOwner,
     profiles_without_canonical_row: subjects.profiles.withoutCanonicalRow,
+    // Lote V7a: o sujeito ativo (nem cercado nem apagado) com linhas V1 que a importação pula.
+    active_skipped_with_history: owners.filter(
+      (o) =>
+        taken(o) &&
+        o.v1Rows > 0 &&
+        (!o.creationsDomainOrigin || o.conflicts.length > 0 || o.sameUuidAsAdultOwner),
+    ).length,
   }
   const blockers = entries(CREATION_CUT_BLOCKERS).map(([code, label]) => ({
     code,
