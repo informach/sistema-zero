@@ -6210,6 +6210,13 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
      inteira em 2 s. Rodar a prévia do `seal` e do `activate` na staging e anotar o tempo. Se não
      cabe, o desenho precisa mudar antes de produção.
   6. O trabalhador dos bytes, até não sobrar objeto planejado (abaixo).
+  7. As linhas V1 de jogos adultos do Pensa restauradas fora de `creations/adult/<conta>/` (antes
+     da correção do V6b) ganham um mapeamento na importação. Sem ele, a importação as pula como
+     `key_unmappable` e o jogo do adulto some do canônico (ver o lote V6b).
+- **Deploy do members durante a virada.** O `db:migrate` do preDeploy roda sem `lock_timeout`.
+  A 0307 pede ACCESS EXCLUSIVE em `creation_source_operations` e `creation_source_cut_operations`,
+  e enquanto ela espera, toda inserção nas tabelas canônicas espera junto. Não publicar o members
+  com um comando do corte ou o `inventory` rodando (revisão das migrations da V7a).
 - **O trabalhador dos bytes, passo a passo.** Pré-requisitos: Bun, a CLI do Railway logada e a
   chave SSH cadastrada (os mesmos de `scripts/cursos`).
   1. Depois de cada `precopy` aplicado:
