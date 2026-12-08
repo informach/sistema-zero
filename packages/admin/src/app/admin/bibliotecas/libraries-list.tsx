@@ -1,6 +1,10 @@
 'use client'
 
 import type { ActivityLibraryView } from '@sistemazero/core/activity-library'
+import type {
+  ActivityManifest,
+  ActivityManifestApplyView,
+} from '@sistemazero/core/activity-manifests'
 import { Badge } from '@sistemazero/ui/badge'
 import { Button } from '@sistemazero/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@sistemazero/ui/card'
@@ -30,6 +34,7 @@ import {
   suggestLibrarySlug,
 } from '@/lib/activity-library'
 import { ErrorNote } from './activity-fields'
+import { ActivityManifestImport } from './activity-manifest-import'
 
 const SLUG = /^[a-z0-9]+(?:[-_][a-z0-9]+)*$/
 
@@ -43,12 +48,17 @@ export function LibrariesList({
   canWrite,
   onOpen,
   onCreated,
+  onImported,
 }: {
   libraries: readonly ActivityLibraryView[]
   hasMore: boolean
   canWrite: boolean
   onOpen: (libraryId: string) => void
   onCreated: (library: ActivityLibraryView) => void
+  onImported: (
+    result: ActivityManifestApplyView,
+    kind: ActivityManifest['kind'],
+  ) => void | Promise<void>
 }) {
   const [creating, setCreating] = useState(false)
   return (
@@ -68,6 +78,7 @@ export function LibrariesList({
           </Button>
         )
       ) : null}
+      <ActivityManifestImport targetLibraryId={null} canWrite={canWrite} onImported={onImported} />
       {libraries.length === 0 && hasMore ? (
         <p role="status" className="text-sm text-muted-foreground">
           Ainda há bibliotecas para consultar.

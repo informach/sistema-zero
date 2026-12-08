@@ -68,10 +68,22 @@ export interface LocalRoomClient {
   ): Promise<string>
 }
 
-export interface OpenLocalRoomOptions {
-  /** Só para teste: troca o Worker real por outro objeto com a mesma interface. */
-  createWorker?: () => Worker
-}
+export type OpenLocalRoomOptions =
+  | { createWorker?: undefined; faultInjectionPageDeadlines?: undefined }
+  | {
+      /** Só para teste: troca o supervisor e o Worker real por outro objeto com a mesma interface. */
+      createWorker: () => Worker
+      /**
+       * Só para os equipamentos de injeção de falhas que provam o prazo da própria página. Com
+       * `true`, cada pedido ao Worker direto tem um prazo de PAREDE na página (`kernelDeadlineMs`
+       * no passo, o de controle ou o de preparação nos outros) e a sala fecha com
+       * `RUNTIME_BUDGET_EXCEEDED` quando ele passa. Esse relógio mede a velocidade da máquina, não
+       * o kernel: sem a opção, o Worker direto segue a regra de produção e a parede só pega o
+       * transporte perdido (`ROOM_TRANSPORT_DEADLINE_MS`, `SERVICE_UNAVAILABLE`).
+       * Ver docs/qa/multiplayer/PRAZO-DO-WORKER-DIRETO-20261208.md.
+       */
+      faultInjectionPageDeadlines?: boolean
+    }
 
 export async function openLocalRoom(
   config: LocalRoomConfig,
@@ -87,6 +99,7 @@ export async function openLocalRoom(
     new Uint8Array(canonicalRulesBytes(checked.value)),
   )
   const supervised = options.createWorker === undefined
+  const pageDeadlines = !supervised && options.faultInjectionPageDeadlines === true
   const ownedWorker = options.createWorker
     ? ownDirectRoomWorker(options.createWorker())
     : createSupervisedRoomWorker()
@@ -182,12 +195,12 @@ export async function openLocalRoom(
       return Promise.reject(new LocalRoomError('DISPOSED', 'A sala de teste foi encerrada.'))
     const id = nextId++
     return new Promise((resolve, reject) => {
-      // Production execution deadlines live in the supervisor. This guard detects a lost
-      // transport; it must not measure page rendering as kernel execution. Injected direct
-      // workers keep the previous page-owned deadlines used by their fault-injection rigs.
+      // Execution deadlines live in the supervisor (measured kernel work). This guard only
+      // detects a lost transport; it must not measure page rendering or a slow machine as kernel
+      // execution. Only a fault-injection rig that asks for it keeps page-owned wall deadlines.
       const timer = setTimeout(
-        () => close(supervised ? 'SERVICE_UNAVAILABLE' : 'RUNTIME_BUDGET_EXCEEDED', true),
-        supervised ? ROOM_TRANSPORT_DEADLINE_MS : deadlineMs,
+        () => close(pageDeadlines ? 'RUNTIME_BUDGET_EXCEEDED' : 'SERVICE_UNAVAILABLE', true),
+        pageDeadlines ? deadlineMs : ROOM_TRANSPORT_DEADLINE_MS,
       )
       waiting.set(id, { resolve, reject, timer })
       worker.postMessage({ ...body, id } satisfies RoomRequest)

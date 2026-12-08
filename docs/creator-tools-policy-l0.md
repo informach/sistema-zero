@@ -79,7 +79,7 @@ a sugestão atual muda; uma referência desconhecida usa a sugestão segura conh
 a preferência guardada. O cliente nunca grava automaticamente o fallback.
 
 `learning_preferences.creator_tool_preferences` é JSONB, com envelope vazio por padrão. A
-migration `0312_creator_tool_preferences` acrescenta apenas essa coluna. A cor existente, a
+migration `0313_creator_tool_preferences` acrescenta apenas essa coluna. A cor existente, a
 data de atualização e a tabela legada `profile_preferences` são preservadas no upgrade.
 
 O endpoint existente `GET/PUT /members/preferences` retorna `{ palette, creatorTools }`. O PUT

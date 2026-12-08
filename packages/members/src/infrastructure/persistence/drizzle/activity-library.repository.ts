@@ -706,6 +706,16 @@ export class DrizzleActivityLibraryRepository {
     return this.operation(
       { requestId: command.requestId, kind: 'draft.save', actorId, command },
       async (tx, now) => {
+        const [peek] = await tx
+          .select({ activityId: activityDrafts.activityId })
+          .from(activityDrafts)
+          .where(eq(activityDrafts.id, command.draftId))
+        if (!peek) throw new ActivityLibraryNotFoundError('Não encontramos este rascunho.')
+        // Mesma ordem de publicação/importação: biblioteca → atividade → rascunho.
+        // O UPDATE da atividade ao fim não pode inverter a ordem segurando o rascunho.
+        const { library } = await this.lockActivity(tx, peek.activityId)
+        if (library.state === 'archived')
+          throw new ActivityLibraryConflictError('Esta biblioteca está arquivada.')
         const [draft] = await tx
           .select()
           .from(activityDrafts)

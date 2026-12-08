@@ -11,19 +11,16 @@ export const gameTwoDAudioRuntime = `  // ---- Áudio (Web Audio, sem assets) --
   var _activeAudioSources = new Set();
   var _audioSuspendedForPause = false;
   var _audioResumeGeneration = 0;
-  function _trackAudioSource(source) {
-    if (!source) return source;
-    _activeAudioSources.add(source);
-    var release = function () { _activeAudioSources.delete(source); };
-    if (typeof source.addEventListener === 'function') {
-      source.addEventListener('ended', release, { once: true });
-    } else {
-      source.onended = release;
-    }
-    return source;
-  }
   function _startAudioSource(source, when) {
-    _trackAudioSource(source);
+    if (source) {
+      _activeAudioSources.add(source);
+      var release = function () { _activeAudioSources.delete(source); };
+      if (typeof source.addEventListener === 'function') {
+        source.addEventListener('ended', release, { once: true });
+      } else {
+        source.onended = release;
+      }
+    }
     try {
       if (when === undefined) source.start();
       else source.start(when);
@@ -265,6 +262,7 @@ export const gameTwoDAudioRuntime = `  // ---- Áudio (Web Audio, sem assets) --
       warnOnce('audio-pause', 'o navegador não deixou pausar o áudio desta partida.');
     }
   }
+  function _resumeFailed() { warnOnce('audio-resume', 'o navegador não deixou continuar o áudio desta partida. Interaja com o jogo para tentar de novo.'); }
   function _resumeAudio() {
     _resumeClips();
     var ctx = audioCtx;
@@ -280,15 +278,11 @@ export const gameTwoDAudioRuntime = `  // ---- Áudio (Web Audio, sem assets) --
       if (pending && typeof pending.then === 'function') {
         pending.then(function () {
           if (!_paused && generation === _audioResumeGeneration) _resumeMusic();
-        }, function () {
-          warnOnce('audio-resume', 'o navegador não deixou continuar o áudio desta partida. Interaja com o jogo para tentar de novo.');
-        });
+        }, _resumeFailed);
         return;
       }
       _resumeMusic();
-    } catch (error) {
-      warnOnce('audio-resume', 'o navegador não deixou continuar o áudio desta partida. Interaja com o jogo para tentar de novo.');
-    }
+    } catch (error) { _resumeFailed(); }
   }
   function stopMusic() {
     _musicStop = true;

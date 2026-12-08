@@ -75,7 +75,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
 
     beforeAll(async () => {
       database = await openAccessRightsDatabase(undefined, {
-        beforeTag: '0312_creator_tool_preferences',
+        beforeTag: '0313_creator_tool_preferences',
         run: async (connection) => {
           // A linha foi escrita por um cliente que só conhecia palette: a coluna ainda não existe.
           await connection.sql`insert into members.learning_preferences

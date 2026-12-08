@@ -1,5 +1,5 @@
 {
-  "id": "bb488fd1-bab3-4b93-9e0b-35c040275b3c",
+  "id": "dc2bd89a-f18c-4a44-97b8-9f135e684f65",
   "prevId": "97bc951d-4965-4edf-ae53-7e4229d5b746",
   "version": "7",
   "dialect": "postgresql",
@@ -2625,6 +2625,254 @@
         "activity_library_operations_fingerprint_check": {
           "name": "activity_library_operations_fingerprint_check",
           "value": "\"members\".\"activity_library_operations\".\"fingerprint\" ~ '^[a-f0-9]{64}$'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "members.activity_manifest_activities": {
+      "name": "activity_manifest_activities",
+      "schema": "members",
+      "columns": {
+        "library_id": {
+          "name": "library_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source_namespace": {
+          "name": "source_namespace",
+          "type": "varchar(160)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source_key": {
+          "name": "source_key",
+          "type": "varchar(160)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "activity_id": {
+          "name": "activity_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "content_version": {
+          "name": "content_version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "last_imported_sha256": {
+          "name": "last_imported_sha256",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "id_map": {
+          "name": "id_map",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "activity_manifest_activities_library_id_activity_libraries_id_fk": {
+          "name": "activity_manifest_activities_library_id_activity_libraries_id_fk",
+          "tableFrom": "activity_manifest_activities",
+          "tableTo": "activity_libraries",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "library_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        },
+        "activity_manifest_activities_activity_id_activities_id_fk": {
+          "name": "activity_manifest_activities_activity_id_activities_id_fk",
+          "tableFrom": "activity_manifest_activities",
+          "tableTo": "activities",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "activity_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "activity_manifest_activities_library_id_source_namespace_source_key_pk": {
+          "name": "activity_manifest_activities_library_id_source_namespace_source_key_pk",
+          "columns": [
+            "library_id",
+            "source_namespace",
+            "source_key"
+          ]
+        }
+      },
+      "uniqueConstraints": {
+        "activity_manifest_activities_activity_id_unique": {
+          "name": "activity_manifest_activities_activity_id_unique",
+          "nullsNotDistinct": false,
+          "columns": [
+            "activity_id"
+          ]
+        }
+      },
+      "policies": {},
+      "checkConstraints": {
+        "activity_manifest_activities_version_ck": {
+          "name": "activity_manifest_activities_version_ck",
+          "value": "\"members\".\"activity_manifest_activities\".\"content_version\" >= 1 and \"members\".\"activity_manifest_activities\".\"version\" >= 1"
+        },
+        "activity_manifest_activities_hash_ck": {
+          "name": "activity_manifest_activities_hash_ck",
+          "value": "\"members\".\"activity_manifest_activities\".\"last_imported_sha256\" is null or \"members\".\"activity_manifest_activities\".\"last_imported_sha256\" ~ '^[a-f0-9]{64}$'"
+        },
+        "activity_manifest_activities_ids_ck": {
+          "name": "activity_manifest_activities_ids_ck",
+          "value": "jsonb_typeof(\"members\".\"activity_manifest_activities\".\"id_map\") = 'object' and octet_length(\"members\".\"activity_manifest_activities\".\"id_map\"::text) <= 1048576"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "members.activity_manifest_libraries": {
+      "name": "activity_manifest_libraries",
+      "schema": "members",
+      "columns": {
+        "library_id": {
+          "name": "library_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source_namespace": {
+          "name": "source_namespace",
+          "type": "varchar(160)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "source_key": {
+          "name": "source_key",
+          "type": "varchar(160)",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "content_version": {
+          "name": "content_version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "version": {
+          "name": "version",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "last_imported_sha256": {
+          "name": "last_imported_sha256",
+          "type": "varchar(64)",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "activity_manifest_libraries_origin_idx": {
+          "name": "activity_manifest_libraries_origin_idx",
+          "columns": [
+            {
+              "expression": "source_namespace",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "source_key",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "activity_manifest_libraries_library_id_activity_libraries_id_fk": {
+          "name": "activity_manifest_libraries_library_id_activity_libraries_id_fk",
+          "tableFrom": "activity_manifest_libraries",
+          "tableTo": "activity_libraries",
+          "schemaTo": "members",
+          "columnsFrom": [
+            "library_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {
+        "activity_manifest_libraries_library_id_source_namespace_source_key_pk": {
+          "name": "activity_manifest_libraries_library_id_source_namespace_source_key_pk",
+          "columns": [
+            "library_id",
+            "source_namespace",
+            "source_key"
+          ]
+        }
+      },
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "activity_manifest_libraries_version_ck": {
+          "name": "activity_manifest_libraries_version_ck",
+          "value": "\"members\".\"activity_manifest_libraries\".\"content_version\" >= 1 and \"members\".\"activity_manifest_libraries\".\"version\" >= 1"
+        },
+        "activity_manifest_libraries_hash_ck": {
+          "name": "activity_manifest_libraries_hash_ck",
+          "value": "\"members\".\"activity_manifest_libraries\".\"last_imported_sha256\" is null or \"members\".\"activity_manifest_libraries\".\"last_imported_sha256\" ~ '^[a-f0-9]{64}$'"
         }
       },
       "isRLSEnabled": false
@@ -21289,13 +21537,6 @@
           "type": "varchar(32)",
           "primaryKey": false,
           "notNull": false
-        },
-        "creator_tool_preferences": {
-          "name": "creator_tool_preferences",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "'{\"version\":1,\"tools\":{}}'::jsonb"
         },
         "updated_at": {
           "name": "updated_at",

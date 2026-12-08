@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "kind": "activity",
+  "sourceNamespace": "informach.missao-saber",
+  "key": "missao-saber-inventor-maquina-instrucoes",
+  "contentVersion": 1,
+  "content": {
+    "title": "Máquina de instruções",
+    "description": "Acompanhe uma entrada passando por duas operações e preveja uma nova saída.",
+    "objectives": [
+      {
+        "key": "objetivo-principal",
+        "observableResult": "Aplicar uma sequência de operações e discutir o efeito de trocar sua ordem.",
+        "criterionKeys": ["resolver-desafio"]
+      }
+    ],
+    "criteria": [
+      {
+        "key": "resolver-desafio",
+        "statement": "Aplicar uma sequência de operações e discutir o efeito de trocar sua ordem.",
+        "verification": "interactive_check",
+        "scope": "creator_action",
+        "requiresAuthorialChange": false,
+        "ruleRef": "interactive-response-v1"
+      }
+    ],
+    "skillsPracticed": ["passos", "testar"],
+    "curricularReferences": [],
+    "startingInstructions": "A máquina soma 3 à entrada e depois multiplica o resultado por 2. Qual é a saída quando entra o número 4? Use as dicas se precisar. Você pode salvar e continuar depois.",
+    "playtestProcedure": [],
+    "homeGuide": null,
+    "professionalGuide": null,
+    "homeGuidance": [
+      "Peça que a criança mostre a saída de cada etapa. Um rascunho ajuda a separar a entrada original do resultado intermediário.",
+      "Conversa opcional: O que mudaria se a máquina multiplicasse por 2 antes de somar 3?",
+      "Para criar depois, se quiser: Represente uma máquina com duas operações usando blocos, um desenho ou cartões."
+    ],
+    "professionalGuidance": [
+      "Compare a execução das duas ordens depois da resposta. Use a conversa opcional para conhecer a explicação da criança, sem correção automática por tamanho ou palavras-chave.",
+      "Conversa opcional: O que mudaria se a máquina multiplicasse por 2 antes de somar 3?",
+      "Extensão de criação: Represente uma máquina com duas operações usando blocos, um desenho ou cartões."
+    ],
+    "variants": [
+      {
+        "key": "familia",
+        "title": "Explorar em família",
+        "modality": "interactive",
+        "audience": "home",
+        "devices": ["desktop", "tablet", "phone"],
+        "format": "solve",
+        "authorialContribution": "A criança constrói sua resposta, testa e revisa sua estratégia.",
+        "requiredChanges": [],
+        "baseline": null,
+        "solution": null,
+        "estimatedMinutes": 8,
+        "prerequisites": [],
+        "supports": [
+          "Ler o enunciado em voz alta quando necessário.",
+          "A segunda operação recebe o resultado da primeira.",
+          "Escreva o valor intermediário antes de multiplicar.",
+          "Confira a ordem das operações usando um dos exemplos mostrados."
+        ],
+        "alternatives": [
+          "Fazer uma pausa e continuar a mesma tentativa.",
+          "Explicar o raciocínio em voz alta, sem exigir texto escrito."
+        ],
+        "steps": [
+          {
+            "key": "resolver",
+            "title": "Encontre a regra",
+            "learnerDocument": null,
+            "workspace": {
+              "kind": "interactive",
+              "interaction": {
+                "version": 1,
+                "prompt": "A máquina soma 3 à entrada e depois multiplica o resultado por 2. Qual é a saída quando entra o número 4?",
+                "hints": [
+                  "A segunda operação recebe o resultado da primeira.",
+                  "Escreva o valor intermediário antes de multiplicar.",
+                  "Confira a ordem das operações usando um dos exemplos mostrados."
+                ],
+                "kind": "pattern",
+                "config": {
+                  "representation": "machine",
+                  "ruleDescription": "Primeiro some 3. Depois multiplique o resultado por 2.",
+                  "terms": [
+                    {
+                      "input": 1,
+                      "value": "8"
+                    },
+                    {
+                      "input": 2,
+                      "value": "10"
+                    },
+                    {
+                      "input": 3,
+                      "value": "12"
+                    }
+                  ],
+                  "targetInput": 4,
+                  "answerLabel": "Saída da máquina para a entrada 4",
+                  "answerKind": "integer",
+                  "choices": []
+                },
+                "solution": {
+                  "mode": "machine",
+                  "multiplier": 2,
+                  "addition": 3,
+                  "multiplyFirst": false,
+                  "explanation": "A entrada 4 vira 7 depois de somar 3. Multiplicar esse resultado por 2 produz 14. Trocar a ordem muda o cálculo."
+                },
+                "provenance": {
+                  "repository": "informach/informach-apps",
+                  "commit": "452dc1c4644c39fc21a70f7d888966c7e4bc1b79",
+                  "path": "apps/missao-saber/src/features/labs/runtime/algebra/sequences.ts",
+                  "sourceActivityId": "L09.maquina-de-instrucoes",
+                  "sourceVersion": 1,
+                  "adaptationVersion": 1
+                }
+              }
+            },
+            "criterionKeys": ["resolver-desafio"],
+            "assets": []
+          }
+        ]
+      },
+      {
+        "key": "profissional",
+        "title": "Explorar com mediação",
+        "modality": "interactive",
+        "audience": "professional",
+        "devices": ["desktop", "tablet", "phone"],
+        "format": "solve",
+        "authorialContribution": "A criança constrói sua resposta, testa e revisa sua estratégia.",
+        "requiredChanges": [],
+        "baseline": null,
+        "solution": null,
+        "estimatedMinutes": 8,
+        "prerequisites": [],
+        "supports": [
+          "Ler o enunciado em voz alta quando necessário.",
+          "A segunda operação recebe o resultado da primeira.",
+          "Escreva o valor intermediário antes de multiplicar.",
+          "Confira a ordem das operações usando um dos exemplos mostrados."
+        ],
+        "alternatives": [
+          "Fazer uma pausa e continuar a mesma tentativa.",
+          "Explicar o raciocínio em voz alta, sem exigir texto escrito."
+        ],
+        "steps": [
+          {
+            "key": "resolver",
+            "title": "Encontre a regra",
+            "learnerDocument": null,
+            "workspace": {
+              "kind": "interactive",
+              "interaction": {
+                "version": 1,
+                "prompt": "A máquina soma 3 à entrada e depois multiplica o resultado por 2. Qual é a saída quando entra o número 4?",
+                "hints": [
+                  "A segunda operação recebe o resultado da primeira.",
+                  "Escreva o valor intermediário antes de multiplicar.",
+                  "Confira a ordem das operações usando um dos exemplos mostrados."
+                ],
+                "kind": "pattern",
+                "config": {
+                  "representation": "machine",
+                  "ruleDescription": "Primeiro some 3. Depois multiplique o resultado por 2.",
+                  "terms": [
+                    {
+                      "input": 1,
+                      "value": "8"
+                    },
+                    {
+                      "input": 2,
+                      "value": "10"
+                    },
+                    {
+                      "input": 3,
+                      "value": "12"
+                    }
+                  ],
+                  "targetInput": 4,
+                  "answerLabel": "Saída da máquina para a entrada 4",
+                  "answerKind": "integer",
+                  "choices": []
+                },
+                "solution": {
+                  "mode": "machine",
+                  "multiplier": 2,
+                  "addition": 3,
+                  "multiplyFirst": false,
+                  "explanation": "A entrada 4 vira 7 depois de somar 3. Multiplicar esse resultado por 2 produz 14. Trocar a ordem muda o cálculo."
+                },
+                "provenance": {
+                  "repository": "informach/informach-apps",
+                  "commit": "452dc1c4644c39fc21a70f7d888966c7e4bc1b79",
+                  "path": "apps/missao-saber/src/features/labs/runtime/algebra/sequences.ts",
+                  "sourceActivityId": "L09.maquina-de-instrucoes",
+                  "sourceVersion": 1,
+                  "adaptationVersion": 1
+                }
+              }
+            },
+            "criterionKeys": ["resolver-desafio"],
+            "assets": []
+          }
+        ]
+      }
+    ],
+    "record": {
+      "levels": {
+        "from": 5,
+        "to": 6
+      },
+      "suggestedAges": {
+        "from": 11,
+        "to": 12
+      },
+      "primaryArea": "pc-codigos-maquinas",
+      "secondaryAreas": ["ma-operacoes-calculo"],
+      "ageBand": "inventor"
+    }
+  }
+}

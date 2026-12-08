@@ -21,6 +21,7 @@ import { SCHOLARSHIP_ERROR_STATUS } from '@sistemazero/core/scholarships'
 import { HELP_ERROR_STATUS } from '@sistemazero/core/support-routing'
 import {
   ACTIVITY_LIBRARY_ERROR_STATUS,
+  ActivityManifestError,
   ActivityPublicationRefusedError,
 } from '../../domain/activity-library/errors'
 import { BAND_AUTHORING_ERROR_STATUS } from '../../domain/band-authoring/band-authoring'
@@ -321,6 +322,7 @@ export function buildErrorResponse(input: {
       | { digests: string[] }
       | { familias: string[] }
       | { issues: readonly ActivityPublicationIssue[] }
+      | { issues: readonly Readonly<{ path: readonly (string | number)[]; message: string }>[] }
       | { creationSource: CreationSourceHint }
   }
   /** Cabeçalhos da resposta de erro (hoje só o `retry-after` da fonte das criações pausada). */
@@ -394,7 +396,7 @@ export function buildErrorResponse(input: {
     }
   }
   // Recusa da autoria de atividades: o Admin aponta cada falta pelo caminho no conteúdo.
-  if (error instanceof ActivityPublicationRefusedError) {
+  if (error instanceof ActivityPublicationRefusedError || error instanceof ActivityManifestError) {
     return {
       status: DOMAIN_STATUS[error.code] ?? 422,
       body: {

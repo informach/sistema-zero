@@ -1,4 +1,5 @@
 import { swagger } from '@elysiajs/swagger'
+import { ACTIVITY_MANIFEST_COMMAND_MAX_BYTES } from '@sistemazero/core/activity-manifests'
 import {
   type AccountDeletionFence,
   assertAccountMutationAllowed,
@@ -46,6 +47,10 @@ import {
   activityLibraryAdminRoutes,
   activityLibraryInternalRoutes,
 } from './routes/activity-library.routes'
+import {
+  ACTIVITY_MANIFEST_COMMAND_PATH,
+  activityManifestRoutes,
+} from './routes/activity-manifests.routes'
 import { activityPlayerRoutes } from './routes/activity-player.routes'
 import { type AdminRoutesDeps, adminRoutes } from './routes/admin.routes'
 import { adminGamificationBandsRoutes } from './routes/admin-gamification-bands.routes'
@@ -81,7 +86,10 @@ import {
   coursePublicationRoutes,
 } from './routes/course-publication.routes'
 import { creationCleanupRoutes } from './routes/creation-cleanup.routes'
-import { creationSourceCutAdminRoutes } from './routes/creation-source-cut-admin.routes'
+import {
+  CREATION_CUT_ADMIN_APPLY_BODY_BYTES,
+  creationSourceCutAdminRoutes,
+} from './routes/creation-source-cut-admin.routes'
 import {
   type CreationSourceCutObjectsRoutesDeps,
   creationSourceCutObjectsRoutes,
@@ -213,6 +221,7 @@ export interface HttpDeps {
   conversations?: Parameters<typeof canonicalConversationRoutes>[0]
   activityLibraryAdmin?: Parameters<typeof activityLibraryAdminRoutes>[0]
   activityLibraryInternal?: Parameters<typeof activityLibraryInternalRoutes>[0]
+  activityManifests?: Parameters<typeof activityManifestRoutes>[0]
   profileCapacity?: Parameters<typeof profileCapacityRoutes>[0]
   arquipelagoCoins?: Parameters<typeof arquipelagoCoinsRoutes>[0]
   arquipelagoInternal?: Parameters<typeof arquipelagoInternalRoutes>[0]
@@ -400,6 +409,7 @@ function bodyLimitForPath(pathname: string, env: Env): number {
   // Rascunho inteiro e revisão com todas as observações de critério (P1-10).
   if (ACTIVITY_DRAFT_SAVE_PATH.test(pathname)) return ACTIVITY_DRAFT_BODY_BYTES
   if (ACTIVITY_REVIEW_PATH.test(pathname)) return ACTIVITY_REVIEW_BODY_BYTES
+  if (ACTIVITY_MANIFEST_COMMAND_PATH.test(pathname)) return ACTIVITY_MANIFEST_COMMAND_MAX_BYTES
   // Uma definição fixada/restauração pode conter o documento inteiro, limitado a 8 MiB.
   if (
     /^\/members\/cenarios\/cenarios\/[^/]+\/lotes$/.test(pathname) ||
@@ -409,6 +419,10 @@ function bodyLimitForPath(pathname: string, env: Env): number {
   )
     return CENARIOS_DOCUMENTO_BODY_BYTES
   if (/^\/members\/(?:adult\/)?pensa\/projects\/[^/]+\/draft$/.test(pathname)) return 512 * 1024
+  // Virada das criações (V7b-admin): o selo da prévia leva o arquivo inteiro do passo (as chaves da
+  // classificação e da importação); o mesmo teto da rota do gateway e do esquema da rota.
+  if (/^\/members\/admin\/creation-source-cut\/steps\/[a-z]+\/apply$/.test(pathname))
+    return CREATION_CUT_ADMIN_APPLY_BODY_BYTES
   return env.MAX_REQUEST_BODY_BYTES
 }
 
@@ -428,6 +442,7 @@ export function createServer(deps: HttpDeps) {
     deps.env.MAX_REQUEST_BODY_BYTES,
     deps.env.MAX_STUDIO_BODY_BYTES,
     CREATION_PROOF_BODY_BYTES,
+    CREATION_CUT_ADMIN_APPLY_BODY_BYTES,
     1024 * 1024,
   )
   const app = new Elysia({
@@ -752,6 +767,7 @@ export function createServer(deps: HttpDeps) {
       ? activityLibraryInternalRoutes(deps.activityLibraryInternal)
       : new Elysia(),
   )
+  app.use(deps.activityManifests ? activityManifestRoutes(deps.activityManifests) : new Elysia())
   app.use(helpRoutes(deps.help))
   app.use(deps.adultHelp ? helpRoutes(deps.adultHelp, 'adult') : new Elysia())
   app.use(deps.live ? liveRoutes(deps.live) : new Elysia())
