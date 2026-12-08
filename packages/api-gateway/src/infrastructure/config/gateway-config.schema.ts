@@ -1,5 +1,10 @@
 import { z } from 'zod'
-import { AUTH_STRATEGY_KINDS, HTTP_METHODS, LB_STRATEGIES } from '../../domain/routing/route'
+import {
+  AUTH_STRATEGY_KINDS,
+  HTTP_METHODS,
+  LB_STRATEGIES,
+  SOCKET_ROUTE_KINDS,
+} from '../../domain/routing/route'
 
 /**
  * Schema declarativo do gateway (fonte única dos tipos de config). Validado no
@@ -193,6 +198,72 @@ export const consumerConfigSchema = z.object({
   isActive: z.boolean().default(true),
 })
 
+/** Origem exata (`https://host[:porta]`), sem caminho, curinga ou `null`. Loopback aceita `http`. */
+const exactOrigin = z.string().refine(
+  (value) => {
+    try {
+      const url = new URL(value)
+      const loopback = ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)
+      return (
+        url.origin === value &&
+        (url.protocol === 'https:' || (loopback && url.protocol === 'http:'))
+      )
+    } catch {
+      return false
+    }
+  },
+  { message: 'origem exata https (sem caminho, curinga ou barra final)' },
+)
+
+/**
+ * Rota de WebSocket (MP-20): upgrade real no Bun.serve, fora do pipeline HTTP. O caminho é
+ * `<pathPrefix>/:nodeBinding/:roomId`; o destino é sempre o upstream do serviço (o visitante nunca
+ * escolhe host, porta ou URL). A autorização é o bilhete curto assinado pelo serviço; a borda
+ * repassa só a prova interna, nunca credencial ou identidade vinda de fora.
+ */
+export const socketRouteConfigSchema = z.strictObject({
+  id: z.string().min(1),
+  kind: z.enum(SOCKET_ROUTE_KINDS),
+  pathPrefix: z.string().regex(/^(\/[a-z0-9-]+)+$/),
+  service: z.string(),
+  upstreamGroup: z.string().default('default'),
+  origins: z.array(exactOrigin).min(1),
+  /** O `INTERNAL_API_TOKEN` do serviço: assina o bilhete (serviço) e a prova (borda). */
+  internalToken: z.string().trim().min(16),
+  limits: z
+    .strictObject({
+      /** Teto de um quadro do cliente. Acima disso o Bun fecha com 1009. */
+      maxFrameBytes: z
+        .number()
+        .int()
+        .positive()
+        .max(64 * 1024)
+        .default(4 * 1024),
+      messagesPerSecond: z.number().int().positive().default(60),
+      messageBurst: z.number().int().positive().default(60),
+      upgradesPerMinutePerSubject: z.number().int().positive().default(30),
+      upgradesPerMinutePerIp: z.number().int().positive().default(120),
+      /** Sockets abertos da mesma pessoa nesta réplica (o atual e a troca de conexão). */
+      maxSocketsPerSubject: z.number().int().positive().default(2),
+      /** Fila de envio para o cliente (e para o processo dono) antes de fechar por lentidão. */
+      backpressureBytes: z
+        .number()
+        .int()
+        .positive()
+        .default(256 * 1024),
+      /** O que o cliente pode mandar antes de o processo dono aceitar o socket. */
+      pendingBytes: z
+        .number()
+        .int()
+        .positive()
+        .default(16 * 1024),
+      upstreamOpenTimeoutMs: z.number().int().positive().default(5_000),
+      /** Sem bytes nem pong por este tempo, o Bun fecha (com ping automático no meio). */
+      idleTimeoutSeconds: z.number().int().min(10).max(960).default(60),
+    })
+    .prefault({}),
+})
+
 export const gatewayConfigSchema = z.object({
   defaultVersion: z.string().default('v1'),
   versionHeaders: z
@@ -206,6 +277,7 @@ export const gatewayConfigSchema = z.object({
   consumers: z.array(consumerConfigSchema).default([]),
   services: z.record(z.string(), serviceConfigSchema),
   routes: z.array(routeConfigSchema),
+  sockets: z.array(socketRouteConfigSchema).default([]),
 })
 
 export type UpstreamConfig = z.infer<typeof upstreamConfigSchema>
@@ -222,5 +294,6 @@ export type VersionMapping = z.infer<typeof versionMappingSchema>
 export type RouteConfig = z.infer<typeof routeConfigSchema>
 export type ServiceConfig = z.infer<typeof serviceConfigSchema>
 export type ConsumerConfig = z.infer<typeof consumerConfigSchema>
+export type SocketRouteConfig = z.infer<typeof socketRouteConfigSchema>
 export type GatewayConfig = z.infer<typeof gatewayConfigSchema>
 export type GatewayConfigInput = z.input<typeof gatewayConfigSchema>

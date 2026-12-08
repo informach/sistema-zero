@@ -4,6 +4,10 @@ import { createClaimsUserResolver } from './application/auth/claims-user-resolve
 import { createHmacStrategy } from './application/auth/hmac.strategy'
 import { createJwtStrategy } from './application/auth/jwt.strategy'
 import { createSessionStrategy } from './application/auth/session.strategy'
+import {
+  createSocketSlots,
+  createUpgradeAuthorizer,
+} from './application/multiplayer/authorize-upgrade'
 import { createPipeline, type Pipeline } from './application/pipeline/pipeline'
 import { createAuditStage } from './application/pipeline/stages/audit.stage'
 import { createAuthStage } from './application/pipeline/stages/auth.stage'
@@ -25,6 +29,7 @@ import { defaultTransformerRegistry } from './application/transform/transformers
 import type { LoadBalancer, UpstreamTarget } from './domain/load-balancing/load-balancer.port'
 import type { GatewayStore } from './domain/ports/gateway-store.port'
 import type { Forwarder } from './domain/proxy/forwarder.port'
+import { SOCKET_CLOSE_CODES } from './domain/ws/socket-transport.port'
 import { createHttpAuditEmitter } from './infrastructure/audit/http-audit-emitter'
 import type { Env } from './infrastructure/config/env'
 import type { ServiceConfig } from './infrastructure/config/gateway-config.schema'
@@ -46,6 +51,7 @@ import { RouteRegistry } from './infrastructure/routing/route-registry'
 import { createInMemoryStore } from './infrastructure/store/in-memory-store'
 import { createRedisStore } from './infrastructure/store/redis-store'
 import { createResigner, type Resigner } from './infrastructure/upstream/resign.transformer'
+import { createMultiplayerSocketTransport } from './infrastructure/ws/multiplayer-tunnel'
 import { createGatewayApp } from './interfaces/http/gateway-plugin'
 
 export interface Application {
@@ -62,6 +68,8 @@ export interface CreateApplicationOptions {
   store?: GatewayStore
   /** Forwarder sobrescrito (testes — stub do upstream). */
   forwarder?: Forwarder
+  /** Logger sobrescrito (testes — conferir o que vai para o log). */
+  logger?: Logger
 }
 
 /**
@@ -75,9 +83,9 @@ export async function createApplication(
   // Espelho do Sentry: logs ERROR viram evento alertável — com a política da
   // BORDA p/ o access log (502/503/504 = sinal único do gateway; 500 = dup do
   // upstream/pipeline, não espelha). No-op sem SENTRY_DSN.
-  const logger = withSentryMirror(
-    createLogger({ level: env.LOG_LEVEL, pretty: env.NODE_ENV !== 'production' }),
-  )
+  const logger =
+    opts.logger ??
+    withSentryMirror(createLogger({ level: env.LOG_LEVEL, pretty: env.NODE_ENV !== 'production' }))
   const config = await loadGatewayConfig(env, opts.rawConfig, {
     validTransformTypes: Object.keys(defaultTransformerRegistry),
   })
@@ -264,6 +272,14 @@ export async function createApplication(
     ...config.routes.map((r) => r.timeoutMs ?? 0),
   )
 
+  // MP-20: upgrade WebSocket real (Multiplayer), fora do pipeline HTTP e do Forwarder.
+  const socketSlots = createSocketSlots()
+  const socketTransport = createMultiplayerSocketTransport({
+    authorize: createUpgradeAuthorizer({ rateLimiter, reserveSocket: socketSlots.reserve }),
+    getTargets,
+    logger,
+  })
+
   const lifecycle = { draining: false }
   const app = createGatewayApp({
     env,
@@ -281,6 +297,7 @@ export async function createApplication(
     targetIds: allTargetIds,
     getDraining: () => lifecycle.draining,
     maxUpstreamTimeoutMs,
+    sockets: { routes: config.sockets, transport: socketTransport },
   })
 
   const probe = new ActiveHealthProbe(probeTargets, health, env.HEALTH_PROBE_INTERVAL_MS, logger)
@@ -296,6 +313,7 @@ export async function createApplication(
         port: env.PORT,
         services: Object.keys(config.services).length,
         routes: config.routes.length,
+        sockets: config.sockets.length,
         stateBackend: env.STATE_BACKEND,
       })
     },
@@ -304,16 +322,17 @@ export async function createApplication(
       // grace para as requisições em voo terminarem antes de parar o servidor.
       lifecycle.draining = true
       if (env.SHUTDOWN_DRAIN_MS > 0) await Bun.sleep(env.SHUTDOWN_DRAIN_MS)
+      // Os túneis abertos fecham dos dois lados (o processo dono vê a queda e guarda o lugar).
+      socketTransport.closeAll(SOCKET_CLOSE_CODES.unavailable)
       probe.stop()
       // Só para o servidor se ele chegou a escutar (app.handle em testes não escuta).
-      if (app.server) {
-        try {
-          await app.stop()
-        } catch (error) {
-          logger.debug('gateway.stop_skipped', {
-            error: error instanceof Error ? error.message : String(error),
-          })
-        }
+      const server = app.server
+      if (server) {
+        // O `stop()` fecha a escuta na hora, mas no Bun 1.3.11 a promessa dele nunca resolve
+        // depois de um WebSocket (o `pendingWebSockets` não volta a zero nem com o socket fechado
+        // e coletado). Os túneis já fecharam acima; aqui só se espera o HTTP em voo terminar.
+        void server.stop()
+        while (server.pendingRequests > 0) await Bun.sleep(25)
       }
       await store.kill()
     },

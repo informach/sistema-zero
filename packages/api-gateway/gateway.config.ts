@@ -45,6 +45,7 @@ import type { GatewayConfigInput } from './src/infrastructure/config/gateway-con
 import { guardianshipPolicyGatewayRoutes } from './src/infrastructure/config/guardianship-policy-routes'
 import { institutionsGatewayFromEnv } from './src/infrastructure/config/institutions-routes'
 import { learningHistoryGatewayRoutes } from './src/infrastructure/config/learning-history-routes'
+import { multiplayerGatewayFromEnv } from './src/infrastructure/config/multiplayer-routes'
 import {
   PARENT_REPORT_SOURCE_ROUTE_ID,
   parentReportGatewayRoutes,
@@ -6389,6 +6390,18 @@ const ai = aiGatewayFromEnv(process.env, sharedResilience, console.warn)
 if (ai) {
   config.services.ai = ai.service
   config.routes.push(...ai.routes)
+}
+
+// Multiplayer (@sistemazero/multiplayer), lote 6.3 (MP-20). SEM default: sem MULTIPLAYER_URL o
+// serviço, as rotas e o socket não existem (o portão RAILWAY_MULTIPLAYER_SERVICE_ID fecha o
+// serviço; a produção não tem a variável). Durante a construção, só a equipe alcança. O token
+// interno DEVE bater com o INTERNAL_API_TOKEN do serviço; MULTIPLAYER_SOCKET_ORIGINS são as
+// origens https exatas que podem abrir o socket.
+const multiplayer = multiplayerGatewayFromEnv(process.env, sharedResilience, console.warn)
+if (multiplayer) {
+  config.services.multiplayer = multiplayer.service
+  config.routes.push(...multiplayer.routes)
+  config.sockets = [...(config.sockets ?? []), multiplayer.socket]
 }
 
 // O Helpdesk compartilha suporte e casos de privacidade/segurança nas mesmas rotas.
