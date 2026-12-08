@@ -66,6 +66,8 @@ export const STUDIO_PRO_ENGINE_COPIES: StudioProEngineInventory = {
       '7cfe84d839fd8a656d98ae6456c33a929ea00fb1da8638f52fd7954405d5b385',
       'ca3b23fdfc2135002c6a5e89d8fc06a24ff11d2e9555d72b4c9fec2d68784a43',
       '8fd925644cf78d0fb4ab21ff6727cd981ccee3d73f9e1ff6008209f96f612f28',
+      '33d8b9719341ad741516458eba2c0fbf1fb01d8949aba54fb3b8d9bd089d7e47',
+      '5b908f4189f671d1234f529f277f43cf763ad5b5528b7debf8f11dc212097683',
     ],
     'sem-cenario-pinta': [
       'c359a40c6b02bb98a72ed8173cd3e084954f71440b76e93c1900255e175d2830',
@@ -80,6 +82,7 @@ export const STUDIO_PRO_ENGINE_COPIES: StudioProEngineInventory = {
       '8a9bccb260de8ffc03200e48c182cd2060c0540fcfbd0df5826d4df1e4162987',
       '510717a6c6fce9778ec9ef3fa73168640fdb463aaf507f2c3d5decec7692fc3f',
       '85085ef0b2163d2103b47cdaf2b21741641f7d892dd14d4dd654d94ad1d59f2a',
+      '1f6e5bb8ca17bfa842a928f98750ba3399246cbadb90d0c39730daa0fef03f37',
     ],
   },
   'game-2d-advanced': {

@@ -147,7 +147,7 @@ export const gameTwoDArcadeSpaceRuntime = `  // ---- Kit "Nave & Asteroides" (v0
     var ctx = ensureAudio();
     if (!ctx) return;
     try {
-      if (!_tryResumeAudio()) return;
+      if (!_resumeCtx()) return;
       var osc = ctx.createOscillator(), gain = ctx.createGain();
       osc.type = 'square';
       var t = ctx.currentTime;
@@ -164,7 +164,7 @@ export const gameTwoDArcadeSpaceRuntime = `  // ---- Kit "Nave & Asteroides" (v0
     var ctx = ensureAudio();
     if (!ctx) return;
     try {
-      if (!_tryResumeAudio()) return;
+      if (!_resumeCtx()) return;
       var dur = 0.3;
       var rate = ctx.sampleRate || 44100;
       var len = Math.floor(rate * dur);

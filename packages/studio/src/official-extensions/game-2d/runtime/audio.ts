@@ -1,3 +1,11 @@
+/**
+ * Retomada do áudio: só a indisponibilidade esperada é recuperável; preserve outros erros.
+ * O dispositivo pode recusar a retomada depois que o gesto terminou (WebKit).
+ * Observe a promessa sem desativar o contexto: outro gesto/efeito pode tentar de novo.
+ * O retorno false impede criar fontes após uma recusa síncrona. A mesma classificação
+ * assíncrona mantém um erro inesperado visível, fora dos catch genéricos dos efeitos.
+ * Esta explicação fica fora da string para não aumentar o runtime distribuído.
+ */
 export const gameTwoDAudioRuntime = `  // ---- Áudio (Web Audio, sem assets) ----
   var audioCtx = null;
   var _activeAudioSources = new Set();
@@ -47,16 +55,20 @@ export const gameTwoDAudioRuntime = `  // ---- Áudio (Web Audio, sem assets) --
     } catch (e) {}
     return audioCtx;
   }
-  function _tryResumeAudio() {
+  function _audioFailed(error) {
+    if (!error || (error.name !== 'InvalidStateError' && error.name !== 'NotAllowedError')) throw error;
+    warnOnce('audio-start', 'o navegador não conseguiu iniciar o som. Interaja com o jogo para tentar de novo.');
+  }
+  function _resumeCtx() {
     var ctx = audioCtx;
     if (_paused || !ctx) return false;
     if (ctx.state !== 'suspended' || typeof ctx.resume !== 'function') return true;
     try {
-      // O dispositivo pode recusar a retomada depois que o gesto terminou (WebKit).
-      // Observe a promessa sem desativar o contexto: outro gesto/efeito pode tentar de novo.
-      var pending = ctx.resume();
-      if (pending && typeof pending.catch === 'function') pending.catch(function () {});
-    } catch (error) { return false; }
+      Promise.resolve(ctx.resume()).catch(_audioFailed);
+    } catch (error) {
+      Promise.reject(error).catch(_audioFailed);
+      return false;
+    }
     return true;
   }
   function unlockAudio() {
@@ -66,7 +78,7 @@ export const gameTwoDAudioRuntime = `  // ---- Áudio (Web Audio, sem assets) --
     _releaseClips();
     if (_paused) return;
     var ctx = ensureAudio();
-    _tryResumeAudio();
+    _resumeCtx();
     if (ctx && !_musicStop && _musicState && !_paused && _musicTimer === null) _musicNext();
   }
   if (window.addEventListener) {
@@ -79,7 +91,7 @@ export const gameTwoDAudioRuntime = `  // ---- Áudio (Web Audio, sem assets) --
     var ctx = ensureAudio();
     if (!ctx) return;
     try {
-      if (!_tryResumeAudio()) return;
+      if (!_resumeCtx()) return;
       var osc = ctx.createOscillator();
       var gain = ctx.createGain();
       osc.type = 'square';
@@ -101,7 +113,7 @@ export const gameTwoDAudioRuntime = `  // ---- Áudio (Web Audio, sem assets) --
     var ctx = ensureAudio();
     if (!ctx) return;
     try {
-      if (!_tryResumeAudio()) return;
+      if (!_resumeCtx()) return;
       var osc = ctx.createOscillator(), gain = ctx.createGain();
       var t = ctx.currentTime;
       osc.type = type || 'square';
@@ -123,7 +135,7 @@ export const gameTwoDAudioRuntime = `  // ---- Áudio (Web Audio, sem assets) --
     var ctx = ensureAudio();
     if (!ctx) return;
     try {
-      if (!_tryResumeAudio()) return;
+      if (!_resumeCtx()) return;
       var t0 = ctx.currentTime;
       var pk = _finiteNumber(peak, 0.1);
       for (var i = 0; i < notes.length; i++) {
