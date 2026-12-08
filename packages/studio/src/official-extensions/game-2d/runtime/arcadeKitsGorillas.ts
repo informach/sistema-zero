@@ -408,7 +408,7 @@ export const gameTwoDArcadeGorillasRuntime = `  // ---- Kit gorilas: batalha de 
     var ctx = ensureAudio();
     if (!ctx) return;
     try {
-      if (!_tryResumeAudioContext()) return;
+      if (!_resumeCtx()) return;
       var o = ctx.createOscillator(), g = ctx.createGain();
       o.type = 'sine';
       var t = ctx.currentTime;

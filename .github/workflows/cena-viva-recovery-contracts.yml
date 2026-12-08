@@ -1,0 +1,63 @@
+name: Cena Viva — contratos da recuperação
+on:
+  push:
+    branches: [qa/cena-viva-recovery-contracts-338]
+permissions:
+  contents: read
+concurrency:
+  group: cena-viva-recovery-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      NODE_OPTIONS: --max-old-space-size=8192
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: bun install --frozen-lockfile
+      - name: Gerar inventário compatível e perfil pelo caminho oficial
+        run: |
+          bun run --cwd packages/studio gen:pro-engine-copies
+          bun run --cwd packages/studio-runtime gen:validation-profile
+          bun run --cwd packages/studio check:pro-engine-copies
+          bun run --cwd packages/studio-runtime check:validation-profile
+      - name: Registrar arquivos gerados
+        run: |
+          node --input-type=module <<'JS'
+          import { readFileSync } from 'node:fs'
+          for (const path of ['packages/core/src/studio/pro-engine-copies.generated.ts', 'packages/studio-runtime/runtime/validation-profile.json']) {
+            console.log('GENERATED_FILE ' + JSON.stringify({path,content:readFileSync(path,'utf8')}))
+          }
+          JS
+          git diff --stat
+      - name: Contratos da Cena Viva e recuperação do áudio
+        working-directory: packages/studio
+        run: |
+          bun --no-env-file test ./src/official-extensions/cena-viva
+          bun --no-env-file test ./src/official-extensions/game-2d/__tests__/engine.test.ts
+          bun --no-env-file test ./src/blockly/__tests__/cenaVivaExpansion.integration.test.ts
+      - name: Preservar orçamento de carregamento
+        working-directory: packages/studio
+        env:
+          STUDIO_BUNDLE_BENCH_OUTPUT: ${{ runner.temp }}/cena-viva-recovery-bundle.json
+        run: bun --no-env-file test src/projects/__tests__/initialBundleBudget.test.ts
+      - name: Tipos do Estúdio
+        run: bun run --filter @sistemazero/studio typecheck
+      - name: Guardar gerados e medida
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cena-viva-recovery-generated
+          path: |
+            packages/core/src/studio/pro-engine-copies.generated.ts
+            packages/studio-runtime/runtime/validation-profile.json
+            ${{ runner.temp }}/cena-viva-recovery-bundle.json
+          if-no-files-found: warn
+          retention-days: 7
