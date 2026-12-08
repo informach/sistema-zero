@@ -2,14 +2,26 @@ import { randomUUID } from 'node:crypto'
 import * as P from '@sistemazero/core/pensa'
 import { and, count, desc, eq, isNull, ne, or, sql } from 'drizzle-orm'
 import { z } from 'zod'
-import {
-  CREATION_LIMITS,
-  creationPartStorageKey,
-  creationStorageKey,
-  hasStudioSealedStorage,
-} from '../../../domain/creations/creation'
+import { CREATION_LIMITS, hasStudioSealedStorage } from '../../../domain/creations/creation'
+import { CreationSourceMigratingError } from '../../../domain/creations/creation.errors'
 import { pensaError } from '../../../domain/pensa/project.errors'
+import {
+  canonicalPensaNextRevision,
+  canonicalPensaRestoreReady,
+  canonicalPensaUsedBytes,
+  lockCanonicalPensaGame,
+  publishCanonicalPensaRestore,
+  reserveCanonicalPensaRestore,
+} from './canonical-pensa-game-writer'
 import { withLegacyCreationMutation } from './creation-source-control'
+import {
+  lockPensaCreationSource,
+  pensaCreationIdentity,
+  pensaCreationStore,
+  pensaDeletionPrefixes,
+  pensaGameObjectKeys,
+  selectPensaCreation,
+} from './pensa-creation-source'
 import {
   type DrizzlePensaProjectRepository,
   type PensaTransaction,
@@ -35,6 +47,8 @@ const savedSchema = z.strictObject({
   contentFingerprint: z.string().nullable(),
   parts: z.array(z.strictObject({ hash: z.string(), bytes: z.number(), rev: z.number() })),
 })
+/** Virada, lote V6b: as partes de um jogo sem selo (o único que o Pensa copia). */
+const gamePartsSchema = savedSchema.shape.parts
 const snapshotSchema = z.strictObject({
   revision: P.PensaProjectRevisionSchema,
   progress: z.array(P.PensaMissionProgressSchema),
@@ -114,13 +128,16 @@ export class DrizzlePensaCheckpointsRepository {
     actor: P.PensaActor,
     files: Array<{ destination: string }>,
     now: Date,
-  ) {
+  ): Promise<string | null> {
+    // Lote V6b: os destinos canônicos ficam com a retirada canônica (registrados na reserva).
+    const prefixes = pensaDeletionPrefixes(files.map((f) => f.destination))
+    if (!prefixes.length) return null
     const id = randomUUID()
     await tx.insert(pensaDeletionJobs).values({
       id,
       accountId: actor.accountId,
       profileId: actor.profileId,
-      prefixes: files.map((f) => f.destination),
+      prefixes,
       notBefore: new Date(now.getTime() + 600_000),
       createdAt: now,
       updatedAt: now,
@@ -194,20 +211,25 @@ export class DrizzlePensaCheckpointsRepository {
       await tx.execute(
         sql`select pg_advisory_xact_lock(hashtextextended(${`creation-quota:${actor.profileId}`}, 0))`,
       )
-      const [creation] = await tx
-        .select()
-        .from(creations)
-        .where(
-          and(
-            eq(creations.userId, actor.profileId),
-            eq(creations.audience, actor.audience ?? 'kids'),
-            eq(creations.accountId, actor.accountId),
-            eq(creations.tool, 'studio'),
-            eq(creations.itemId, pensaGameId(projectId)),
-            isNull(creations.deletedAt),
-          ),
-        )
-        .for('update')
+      // Virada, lote V6b: o modo da fonte sob a trava compartilhada (depois da cota, como os
+      // gravadores), conferido com o que a carga do projeto leu. `legacy`: o V1, como sempre.
+      // `frozen`: o V1 só para ler; a restauração recebe o 503 da pausa no ponto em que gravaria.
+      // `canonical`: o jogo e a restauração no armazenamento canônico, com a trava do item antes da
+      // linha, como a reserva nativa.
+      const creationSourceMode = await lockPensaCreationSource(tx, state.creationSourceMode)
+      const store = pensaCreationStore(creationSourceMode)
+      const identity = pensaCreationIdentity(actor)
+      const gameItem = { tool: 'studio' as const, itemId: pensaGameId(projectId) }
+      // Os endereços com o público, nos dois armazenamentos (o adulto em `creations/adult/<conta>/`).
+      const keys = pensaGameObjectKeys(store, actor, gameItem.itemId)
+      if (store.kind === 'canonical') await lockCanonicalPensaGame(tx, identity, gameItem.itemId)
+      const creation = await selectPensaCreation(
+        tx,
+        store,
+        { userId: actor.profileId, audience: actor.audience ?? 'kids', accountId: actor.accountId },
+        gameItem,
+        'update',
+      )
       if (creation && hasStudioSealedStorage(creation))
         pensaError('REVISION_CONFLICT', 'O Pensa ainda não pode copiar esta revisão do Estúdio.')
       if (!creation?.storageRef || creation.pendingRevision)
@@ -260,16 +282,12 @@ export class DrizzlePensaCheckpointsRepository {
           .array(z.strictObject({ hash: z.string(), bytes: z.number(), rev: z.number() }))
           .parse(creation.parts)
         const prefix = `creations/${actor.profileId}/pensa/${projectId}/checkpoints/${action.id}`
+        // As cópias guardadas ficam na pasta do Pensa (fora do índice das criações) em qualquer
+        // modo; só a origem segue o armazenamento da fonte.
         const files = [
           { source: creation.storageRef, destination: `${prefix}/game.json.gz` },
           ...parts.map((p) => ({
-            source: creationPartStorageKey(
-              actor.profileId,
-              'studio',
-              creation.itemId,
-              p.hash,
-              p.rev,
-            ),
+            source: keys.part(p.hash, p.rev),
             destination: `${prefix}/${p.hash}.gz`,
           })),
         ]
@@ -423,19 +441,20 @@ export class DrizzlePensaCheckpointsRepository {
             'QUOTA_EXCEEDED',
             'Há muitas ideias guardadas para reunir nesta restauração. Organize-as antes de continuar.',
           )
-        const nextSaveRevision = creation.lastReservedRevision + 1
+        // No canônico, acima da reservada, da viva e da pendente (a V4 copia os contadores como
+        // estão); no V1, como sempre.
+        const nextSaveRevision =
+          store.kind === 'canonical'
+            ? canonicalPensaNextRevision(creation)
+            : creation.lastReservedRevision + 1
+        // A origem é a cópia guardada na pasta do Pensa (também a de antes da ativação, que nunca
+        // muda); o destino é o endereço da revisão reservada no armazenamento da fonte.
         const files = manifest.files.map((f, i) => ({
           source: f.destination,
           destination:
             i === 0
-              ? creationStorageKey(actor.profileId, 'studio', creation.itemId, nextSaveRevision)
-              : creationPartStorageKey(
-                  actor.profileId,
-                  'studio',
-                  creation.itemId,
-                  snapshot.creation.parts[i - 1]!.hash,
-                  nextSaveRevision,
-                ),
+              ? keys.main(nextSaveRevision)
+              : keys.part(snapshot.creation.parts[i - 1]!.hash, nextSaveRevision),
         }))
         const impact = P.analyzePensaChange(state.revision, { ...snapshot.revision, technical })
         const affected = new Set([
@@ -459,10 +478,21 @@ export class DrizzlePensaCheckpointsRepository {
               .map((p) => [p.missionId, p.progressRevision]),
           ),
         }
-        await tx
-          .update(creations)
-          .set({ lastReservedRevision: nextSaveRevision })
-          .where(eq(creations.id, creation.id))
+        // A pausa recusa aqui, onde o gatilho 0219 recusaria o UPDATE do V1: o mesmo 503.
+        if (creationSourceMode === 'frozen') throw new CreationSourceMigratingError()
+        if (store.kind === 'canonical')
+          await reserveCanonicalPensaRestore(tx, identity, {
+            creationId: creation.id,
+            itemId: creation.itemId,
+            revision: nextSaveRevision,
+            parts: snapshot.creation.parts,
+            at: now,
+          })
+        else
+          await tx
+            .update(creations)
+            .set({ lastReservedRevision: nextSaveRevision })
+            .where(eq(creations.id, creation.id))
         await tx.insert(pensaOperations).values({
           id: action.id,
           projectId,
@@ -541,16 +571,40 @@ export class DrizzlePensaCheckpointsRepository {
         await this.orphan(tx, actor, output.files, now)
         return { conflict: true }
       }
-      const [usage] = await tx
-        .select({ bytes: sql<number>`coalesce(sum(${creations.bytes}),0)` })
-        .from(creations)
-        .where(
-          and(
-            eq(creations.userId, actor.profileId),
-            eq(creations.audience, actor.audience ?? 'kids'),
-            isNull(creations.deletedAt),
-          ),
-        )
+      // Virada, lote V6b: os destinos precisam ser os do armazenamento de agora. Uma restauração
+      // preparada do outro lado da ativação (os destinos do V1 no canônico, ou o contrário) falha
+      // como "o projeto mudou durante a cópia", e o Pensa começa outra. No canônico, os objetos
+      // ainda precisam estar registrados e sem retirada.
+      if (
+        store.kind === 'canonical'
+          ? !(await canonicalPensaRestoreReady(tx, identity, {
+              itemId: creation.itemId,
+              revision: output.nextSaveRevision,
+              parts: snapshot.creation.parts,
+              files: output.files,
+            }))
+          : output.files.some((file) => file.destination.startsWith('subject-creations/'))
+      ) {
+        await tx
+          .update(pensaOperations)
+          .set({ status: 'failed', error: 'O projeto mudou durante a cópia.' })
+          .where(eq(pensaOperations.id, operation.id))
+        await this.orphan(tx, actor, output.files, now)
+        return { conflict: true }
+      }
+      const [usage] =
+        store.kind === 'canonical'
+          ? [{ bytes: await canonicalPensaUsedBytes(tx, identity) }]
+          : await tx
+              .select({ bytes: sql<number>`coalesce(sum(${creations.bytes}),0)` })
+              .from(creations)
+              .where(
+                and(
+                  eq(creations.userId, actor.profileId),
+                  eq(creations.audience, actor.audience ?? 'kids'),
+                  isNull(creations.deletedAt),
+                ),
+              )
       if (
         Number(usage?.bytes ?? 0) - creation.bytes + snapshot.creation.bytes >
         CREATION_LIMITS.maxTotalBytes
@@ -599,17 +653,13 @@ export class DrizzlePensaCheckpointsRepository {
         for (const delivery of p.deliveries) {
           if (delivery.creation.tool === 'studio') continue
           const ref = delivery.creation
-          const [saved] = await tx
-            .select()
-            .from(creations)
-            .where(
-              and(
-                eq(creations.userId, ref.profileId),
-                eq(creations.tool, ref.tool),
-                eq(creations.itemId, ref.creationId),
-                isNull(creations.deletedAt),
-              ),
-            )
+          const saved = await selectPensaCreation(
+            tx,
+            store,
+            { userId: ref.profileId, audience: state.project.audience, anyLegacyAudience: true },
+            { tool: ref.tool, itemId: ref.creationId },
+            null,
+          )
           if (
             !state.team.people.some((person) => person.profileId === ref.profileId) ||
             !saved?.storageRef ||
@@ -668,21 +718,39 @@ export class DrizzlePensaCheckpointsRepository {
           now,
         )
       }
-      await tx
-        .update(creations)
-        .set({
+      // A pausa recusa aqui, onde o gatilho 0219 recusaria o UPDATE do V1: o mesmo 503, e a
+      // transação inteira volta.
+      if (creationSourceMode === 'frozen') throw new CreationSourceMigratingError()
+      if (store.kind === 'canonical')
+        await publishCanonicalPensaRestore(tx, identity, {
+          current: {
+            id: creation.id,
+            storageRef: creation.storageRef,
+            parts: gamePartsSchema.parse(creation.parts),
+          },
+          itemId: creation.itemId,
+          baseRevision: output.baseSaveRevision,
           revision: output.nextSaveRevision,
           storageRef: output.files[0]!.destination,
-          name: snapshot.creation.name,
-          kind: snapshot.creation.kind,
-          bytes: snapshot.creation.bytes,
-          formatVersion: snapshot.creation.formatVersion,
-          contentFingerprint: snapshot.creation.contentFingerprint,
-          parts: snapshot.creation.parts.map((p) => ({ ...p, rev: output.nextSaveRevision })),
-          itemUpdatedAt: now,
-          syncedAt: now,
+          creation: snapshot.creation,
+          at: now,
         })
-        .where(eq(creations.id, creation.id))
+      else
+        await tx
+          .update(creations)
+          .set({
+            revision: output.nextSaveRevision,
+            storageRef: output.files[0]!.destination,
+            name: snapshot.creation.name,
+            kind: snapshot.creation.kind,
+            bytes: snapshot.creation.bytes,
+            formatVersion: snapshot.creation.formatVersion,
+            contentFingerprint: snapshot.creation.contentFingerprint,
+            parts: snapshot.creation.parts.map((p) => ({ ...p, rev: output.nextSaveRevision })),
+            itemUpdatedAt: now,
+            syncedAt: now,
+          })
+          .where(eq(creations.id, creation.id))
       await tx
         .update(pensaProjects)
         .set({

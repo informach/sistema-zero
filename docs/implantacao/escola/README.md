@@ -5815,6 +5815,198 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
   projeção fixa do core). Uma linha canônica com o principal fora do prefixo recusa a cópia.
 - Sem migration.
 
+### Virada, lote V6b: o Pensa no armazenamento canônico (commit local)
+
+#### Nota de desenho (antes do código)
+
+- **O problema.** As tabelas do Pensa (`pensa_*`) ficam fora da fonte das criações. Mas o jogo do
+  Pensa é uma criação do Estúdio (`tool = studio`, `item_id = pensa-<projeto>`, `pensaGameId`), e o
+  Pensa lia e gravava a linha V1 dele direto. Depois da ativação, o Estúdio da V6 guarda o jogo no
+  canônico (o mesmo `id`, item e revisão da V4) e a linha V1 congela:
+  - a cópia e as missões veriam uma revisão velha (`REVISION_CONFLICT`);
+  - o jogo guardado só depois da ativação não existiria no V1 (`CREATION_NOT_SAVED`);
+  - a restauração seria recusada pelo gatilho 0219.
+- **Os caminhos e o que cada modo faz.**
+
+  | Caminho | `legacy` | `frozen` | `canonical` |
+  | --- | --- | --- | --- |
+  | Carga do projeto (programador, `codeLocked`, `gameCreation`) | V1 | V1 | canônico |
+  | Cópia protegida (`prepare` e `commit`) | V1 | V1 (não grava criação) | canônico |
+  | Missões (entregas) e artes do plano | V1 | V1 | canônico |
+  | Restauração (`restore_prepare` e `restore_commit`) | V1 | 503 da pausa | gravador canônico |
+  | `abort` | não toca a criação | igual | igual |
+  | Contexto da equipe (a IA, as listas de arte, a baixa da arte entregue) | V1 | V1 | canônico |
+  | Limpezas do Pensa (`pensa_deletion_jobs`) | iguais | iguais | sem destinos canônicos |
+  | Histórico do Pensa (`pensa-history-*`) | só `pensa_*` | igual | igual |
+
+- **Como a linha é achada.** Pelo sujeito (o perfil, com a conta dele no Pensa, ou a conta adulta)
+  e pelo `item_id`, com a regra de `subjectCreationReadSelection`: o V1 em `legacy` e `frozen`, o
+  canônico em `canonical`.
+- **O modo, num leitor só.** `readPensaCreationSourceMode` (`pensa-creation-source.ts`):
+  - a carga do projeto lê a linha de controle na fotografia, sem trava;
+  - quem grava (a cópia, a restauração, as missões e as artes) toma a trava compartilhada
+    `creation-source:creations` e lê a linha de controle `FOR SHARE`, como os gravadores;
+  - se a fotografia e a trava discordam, a fonte mudou no meio do pedido: 503 da pausa, com o
+    `retry-after`.
+  Ele lê só a linha de controle, como a régua da V5 e da V6. Quando a V7a trouxer o leitor
+  versionado da ativação, a troca é nessa função.
+- **As travas (o que vale de fato; corrigido na revisão).** O Pensa toma `ai-usage` da conta de
+  quem pede → a linha do projeto (`FOR UPDATE`, na carga) → `creation-quota` do perfil → a fonte
+  (compartilhada) → o item (só no canônico, como a reserva nativa) → a linha da criação
+  (`FOR UPDATE`). O lote só acrescentou a fonte e o item, os dois depois de `creation-quota`, como
+  nos gravadores. Não acrescentou `members-account` nem `learner-profile`. Com quem apaga:
+  - a purga da conta toma `members-account` e `ai-usage` da conta e dos pagadores do Pensa antes de
+    tudo. Ela encontra o Pensa em `ai-usage`, sem ciclo;
+  - a exclusão da criança, em cada etapa, toma `members-account` e `ai-usage` só da conta criadora
+    do registro canônico e das contas que pagam operações abertas do Pensa; depois
+    `learner-profile` e `creation-quota`; e, na etapa do Pensa, as linhas dos projetos
+    (`FOR UPDATE`). Quando a conta de quem pede está nessa lista (com uma restauração em espera,
+    por exemplo), as duas se encontram em `ai-usage`, sem ciclo. Quando não está (uma cópia sem
+    operação aberta e sem registro canônico), o Pensa segura a linha do projeto e espera
+    `creation-quota`, e a etapa do Pensa da exclusão segura `creation-quota` e espera a linha do
+    projeto. É um ciclo antigo, de antes deste lote: a carga trava o projeto antes da cota desde
+    sempre. O PostgreSQL desfaz um dos dois (40P01). A correção é na exclusão da criança
+    (`learner-removal-peer.repository.ts`, frente Família), por exemplo travando `ai-usage` da
+    conta dona de cada projeto do perfil antes de `creation-quota`.
+- **O gravador canônico** (`canonical-pensa-game-writer.ts`). Roda dentro da transação do Pensa.
+  O caminho do store (`CreationSqlStore`, NativeFree) não serve, por três motivos:
+  1. no canônico, o Estúdio não tem caminho de revisão sem selo: o commit exige objetos
+     registrados, e só o selado e o numerado registram. A cópia do Pensa é sem selo;
+  2. o escopo do sujeito exige o contexto do Auth (o ator da sessão, a janela de 2 s e a licença
+     para reservar). O Pensa não recebe esse contexto, e a licença mudaria o legado;
+  3. o store abre a própria transação e toma `members-account` primeiro: partiria a restauração
+     atômica (revisão, progresso e jogo) e inverteria as travas.
+  O resto vem das funções do store: `trackCanonicalNumberedReservation` (os objetos novos),
+  `assertCanonicalCreationObjectsPromotable`, a cota por `usageWith` com a seleção canônica e
+  `retireCanonicalCreationReferences` (os objetos substituídos). Só duas escritas em
+  `learning_creations` são à mão, com o motivo no código: a reserva (só
+  `last_reserved_revision`, como o V1) e a publicação (as colunas da restauração do V1).
+  Revisão do lote:
+  - a revisão da restauração no canônico é `max(reservada, viva, pendente) + 1` (a V4 copia os
+    contadores como estão, e `reservada + 1` poderia ser a chave da revisão viva). A reserva repete
+    essa régua na condição do `UPDATE`;
+  - a publicação só grava com a reserva ainda valendo (`last_reserved_revision >= R`), nada pendente
+    e a revisão viva igual à base (defesa em profundidade); fora disso, o conflito de sempre;
+  - os destinos canônicos nunca entram em `pensa_deletion_jobs` (o abort, os conflitos, o
+    cancelamento e a exclusão do projeto). A reserva já os registrou para a retirada canônica, que
+    confere as referências vivas antes de apagar.
+- **A autoridade.** A mesma do V1: o `PensaActor` assinado pelo BFF (HMAC). Mais os fatos do banco,
+  sob `creation-quota`: a cerca da conta, o namespace adulto aberto, o registro canônico da criança
+  vivo e do mesmo criador (ou, sem registro, sem `learner_profile_erasure_fences`) e
+  `assertCanonicalCreationProvenance`. Sem licença nova e sem piso de formato novo.
+- **As cópias guardadas.** Ficam na pasta do Pensa (`creations/<perfil>/pensa/<projeto>/checkpoints/`),
+  fora do índice das criações, em qualquer modo. A cópia de antes da ativação é restaurada copiando
+  da pasta do Pensa para os endereços canônicos da revisão reservada. Os bytes do V1 e da pasta do
+  Pensa nunca mudam. Uma restauração preparada de um lado da ativação e confirmada do outro falha
+  como "o projeto mudou durante a cópia", e o Pensa começa outra.
+- **Apagamento (conferido).** A exclusão da criança e a purga da conta (V2) apagam as linhas
+  canônicas e agendam as pastas canônicas (`eraseCanonicalSubjectCreationsOn`). `erasePensaOn`,
+  `deleteData` e a purga apagam as cópias guardadas e agendam a pasta do Pensa; a varredura de
+  `creations/<perfil>/` leva os bytes delas. Os destinos de uma restauração canônica moram na pasta
+  canônica do sujeito.
+
+#### O que foi feito
+
+- `pensa-creation-source.ts`: o leitor do modo, a conferência sob a trava, o armazenamento do jogo
+  (`pensaCreationStore`), o sujeito (`pensaCreationIdentity`) e a leitura de uma criação viva.
+- `pensa-project.repository.ts`: a carga lê o jogo pela fonte e guarda o modo da fotografia
+  (`creationSourceMode`); as missões e as artes conferem o modo sob a trava antes da primeira
+  leitura travada.
+- `pensa-checkpoints.repository.ts`: a cópia e a restauração pela fonte. Em `frozen`, o 503 no ponto
+  em que o gatilho 0219 recusaria. Em `canonical`, o gravador canônico.
+- `canonical-pensa-game-writer.ts`: os endereços canônicos, a trava do item, a autoridade, a reserva,
+  a conferência antes de publicar, a cota e a publicação com a retirada.
+- `pensa-canonical-creations.reader.ts` e `pensa-team.repository.ts`: em `canonical`, o contexto da
+  IA, as listas de Pinta e Molda, o jogo (`projectCreationDownload` com os endereços canônicos) e a
+  baixa da arte entregue. Revisão: com o criador no filtro
+  (`creator_account_snapshot_id` = a conta do sujeito, a mesma condição de `pensaCreationWhere`);
+  um perfil de origem escolar assumido em casa (criador nulo) não mostra nada, como no V1.
+- Sem migration. Nada mudou no member-shell, no gateway nem no Pensa (o app).
+
+#### Por que `legacy` não muda (e a única mudança, do errado para o certo)
+
+- As consultas do V1 são as mesmas, com as mesmas condições e a mesma ordem. As escritas do V1
+  também (o `UPDATE` da reserva e o da publicação).
+- **A mudança (decisão da revisão):** as chaves do jogo no V1 levam o público. Para a criança nada
+  muda. Para o adulto, a cópia e a restauração usam `creations/adult/<conta>/...` (o arquivo
+  principal e as partes) em vez de `creations/<conta>/...`. Os leitores do V1 seguem o
+  `storage_ref`, então as linhas novas funcionam.
+- O que entra em `legacy`, sem efeito na resposta:
+  - a carga lê a linha de controle (uma leitura curta, sem trava);
+  - a cópia, a restauração, as missões e as artes tomam a trava compartilhada da fonte e leem a
+    linha de controle `FOR SHARE` (o gatilho 0219 já tomava a mesma trava na escrita);
+  - as leituras travadas do jogo ganham `limit 1` (a chave é única);
+  - a restauração recusa um destino canônico (só acontece se ela foi preparada em `canonical`).
+- As suítes `pensa-native-*` de antes não mudaram e seguem no CI.
+
+#### Limites legados conhecidos (para uma correção à parte)
+
+- **O adulto (corrigido na revisão, com uma pendência).** A cópia e a restauração do V1 montavam
+  as chaves do jogo sem o `adult/`: as partes (a cópia falhava com `COPY_NOT_CONFIRMED`) e também o
+  arquivo principal da restauração, gravado fora de `creations/adult/<conta>/`. Agora as duas levam
+  o público. **Pendência (bloqueia a V7b):** as linhas V1 de jogos adultos do Pensa já restauradas
+  antes desta correção têm o `storage_ref` fora do prefixo do adulto. A importação da V4 não as
+  mapeia (`key_unmappable`), então o jogo do adulto sumiria depois da ativação. Elas precisam de um
+  mapeamento na importação (a frente da importação) antes da V7b.
+- **O jogo selado não ganha cópia.** O Estúdio grava selado sempre que o navegador sabe calcular o
+  hash, e o Pensa recusa copiar um jogo selado ("O Pensa ainda não pode copiar esta revisão do
+  Estúdio."). Na prática, a cópia e a restauração só servem aos jogos sem selo, nos dois modos. A
+  carga e as missões servem aos dois tipos.
+- **O jogo selado no contexto da equipe.** O contexto pede o bilhete do jogo sem a opção de leitor
+  selado (`studioRead`), e a projeção recusa um jogo selado (`STUDIO_STORAGE_PROTOCOL_REQUIRED`): o
+  contexto falha, nos dois modos. Passar a opção não basta: o BFF (`inspectPensaGame`) lê só o
+  documento inteiro do projeto e não monta o envelope selado com as partes. A correção precisa do
+  leitor selado no BFF; fica para um lote próprio.
+
+#### Testes
+
+- Members: `pensa-canonical-game` (22, unidade, com a transação falsa: o leitor do modo nos dois
+  acessos, o 503 quando a fonte muda, o V1 e o canônico pela fonte, os endereços com o público (o
+  adulto corrigido no V1), a trava do item, a autoridade, a revisão nova acima da viva, a limpeza
+  sem destinos canônicos, a reserva e a publicação com as condições da troca, a conferência antes
+  de publicar, a retirada, a cota e o contexto canônico filtrando o criador). Também passaram
+  `pensa-team-staff-preview` (7), `pensa-immutable-records` (3) e `learner-removal-coverage` (1).
+- **No Postgres real (escritos, rodam no CI):** `pensa-native-canonical-game` (11; as 7 primeiras
+  passaram no CI focado):
+  - `frozen` pelo freeze de verdade: a restauração em espera e a nova recebem a pausa sem gravar, o
+    abort segue, e a carga, a missão e a cópia leem o V1;
+  - `canonical` pela `withCreationSourceMode`: a restauração preparada antes da ativação falha como
+    conflito; a carga, as missões e a cópia leem o canônico; a cópia de antes e a de depois da
+    ativação restauram com a revisão, a reserva, a impressão digital, o registro dos objetos novos
+    e a retirada dos substituídos, e o trabalhador canônico de verdade retira as revisões velhas e
+    nunca a viva; o V1 e a cópia de antes ficam iguais;
+  - o jogo guardado pela primeira vez depois da ativação: a carga, o contexto da equipe (as listas,
+    o bilhete do jogo nos endereços canônicos), a missão, a cópia e a restauração;
+  - a restauração disputando com a exclusão da criança e com a purga da conta, nas duas ordens: sem
+    deadlock; com a restauração primeiro, ela confirma e é apagada junto; com o apagamento
+    primeiro, ela é recusada (`PROJECT_GONE` na purga; na exclusão, `CREATION_NOT_SAVED` ou
+    `PROJECT_GONE`, conforme a etapa);
+  - revisão: os contadores copiados como estão (a revisão nova nunca é a viva, o abort não põe nada
+    canônico na limpeza do Pensa), e o leitor e o gravador nativos de verdade aceitam a linha
+    restaurada (uma escrita selada por cima);
+  - revisão: uma escrita nativa selada entre a reserva e a confirmação da restauração nunca se perde;
+  - revisão: a fonte que muda entre a carga e a trava dá a pausa; o registro canônico da criança
+    apagado ou de outro criador recusa a restauração, e o vivo passa pelo ramo principal;
+  - revisão: o adulto, com a cópia e a restauração com partes no V1 em `creations/adult/`, o
+    prefixo do adulto no canônico e o namespace encerrado recusando o gravador.
+
+#### Riscos em aberto para a V7b
+
+- **Bloqueante:** os jogos adultos do Pensa restaurados no V1 antes da correção das chaves precisam
+  de um mapeamento na importação da V4 (ver "Limites legados conhecidos").
+- O ciclo antigo de travas entre o Pensa (a cópia sem operação aberta) e a exclusão da criança
+  segue até a correção na frente Família (ver "As travas").
+- O leitor do modo do Pensa lê só a linha de controle, como a régua da V6. Quando a V7a trocar o
+  leitor da fonte e a fixture de ativação, conferir esta função e as provas de banco do lote.
+- O Pensa grava num item importado com proveniência `history_import`. A prova da desativação conta
+  isso como escrita nativa, como qualquer gravação do NativeFree depois da ativação.
+- A restauração canônica não confere o piso de formato nem a licença (paridade com o V1). Uma versão
+  antiga restaurada pode ter formato menor que o atual, como no V1.
+- Uma restauração parada mais de 30 minutos entre a reserva e a confirmação perde os objetos para a
+  retirada canônica e falha como conflito; o Pensa começa outra.
+- O BFF do Pensa copia para o destino que o Members devolve, sem conferir o formato da chave. Os
+  endereços canônicos dependem só do Members (as funções fixas do core).
+
 ### Virada, lote V7a: ativação (código) (commit local)
 
 #### Nota de desenho

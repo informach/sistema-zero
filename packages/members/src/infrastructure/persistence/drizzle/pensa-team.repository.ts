@@ -20,8 +20,10 @@ import type {
   PensaTeamFacts,
   PensaTeamRepository,
 } from '../../../domain/ports/pensa-team-repository.port'
+import { DrizzlePensaCanonicalCreations } from './pensa-canonical-creations.reader'
+import { pensaCreationIdentity } from './pensa-creation-source'
 import type { DrizzlePensaProjectCommands } from './pensa-project.commands'
-import { pensaGameId, pensaRequestHash } from './pensa-project.repository'
+import { type PensaProjectState, pensaGameId, pensaRequestHash } from './pensa-project.repository'
 import { lockPensaAccount } from './pensa-reservations'
 import {
   accountDeletionFences,
@@ -52,6 +54,19 @@ export class DrizzlePensaTeamRepository implements PensaTeamRepository {
   constructor(readonly deps: DrizzlePensaTeamRepositoryDeps) {}
   get store() {
     return this.deps.projects.repo
+  }
+
+  /**
+   * Virada, lote V6b: com a fonte das criações em `canonical` (a fotografia da carga do projeto), o
+   * contexto da IA, as listas de artes, o jogo e a baixa de uma arte entregue vêm do armazenamento
+   * canônico de cada pessoa. Em `legacy` e `frozen`, `null`: as leituras V1 de sempre.
+   */
+  private canonicalLibrary(state: PensaProjectState) {
+    if (state.creationSourceMode !== 'canonical') return null
+    const reader = new DrizzlePensaCanonicalCreations(this.store.db)
+    const identity = (profileId: string, accountId: string) =>
+      pensaCreationIdentity({ profileId, accountId, audience: state.project.audience })
+    return { reader, identity }
   }
 
   async team(actor: P.PensaActor, id: string) {
@@ -179,17 +194,28 @@ export class DrizzlePensaTeamRepository implements PensaTeamRepository {
     const programmer = state.team.programmerProfileId
     const programmerAccount = accountOf(programmer)
     if (!programmerAccount) pensaError('RESOURCES_CHANGED', 'Esta pessoa saiu da equipe.')
+    const canonical = this.canonicalLibrary(state),
+      programmerIdentity = canonical?.identity(programmer, programmerAccount)
     const [code, blocks, pinta, molda, art] = await Promise.all([
       info(programmer),
       this.deps.studioUnlocks.execute(programmer, state.project.audience, programmerAccount),
-      creations.list(programmer, 'pinta'),
-      creations.list(programmer, 'molda'),
+      canonical && programmerIdentity
+        ? canonical.reader.list(programmerIdentity, 'pinta')
+        : creations.list(programmer, 'pinta'),
+      canonical && programmerIdentity
+        ? canonical.reader.list(programmerIdentity, 'molda')
+        : creations.list(programmer, 'molda'),
       Promise.all(state.team.artistProfileIds.map(info)),
     ])
-    const game = await creations.get(programmer, 'studio', pensaGameId(id))
+    const game =
+      canonical && programmerIdentity
+        ? await canonical.reader.get(programmerIdentity, 'studio', pensaGameId(id))
+        : await creations.get(programmer, 'studio', pensaGameId(id))
     const gameTicket =
       game && !game.deletedAt && game.storageRef && !game.pending
-        ? await download.execute(programmer, 'studio', pensaGameId(id))
+        ? canonical && programmerIdentity
+          ? await canonical.reader.download(programmerIdentity, 'studio', pensaGameId(id))
+          : await download.execute(programmer, 'studio', pensaGameId(id))
         : null
     const base: PensaProjectBase = {
       ...this.deps.projects.base(state),
@@ -446,7 +472,10 @@ export class DrizzlePensaTeamRepository implements PensaTeamRepository {
   }
 
   async art(actor: P.PensaActor, id: string): Promise<{ items: P.PensaTeamArtItem[] }> {
-    const state = await this.store.get(actor, id)
+    return { items: this.artItems(await this.store.get(actor, id)) }
+  }
+
+  private artItems(state: PensaProjectState): P.PensaTeamArtItem[] {
     const items: P.PensaTeamArtItem[] = []
     for (const progress of state.progress) {
       const mission = state.revision?.plan.missions.find((m) => m.id === progress.missionId)
@@ -470,22 +499,35 @@ export class DrizzlePensaTeamRepository implements PensaTeamRepository {
           })
       }
     }
-    return { items }
+    return items
   }
 
   async artDownload(actor: P.PensaActor, id: string, missionId: string, slotId: string) {
-    const item = (await this.art(actor, id)).items.find(
-      (i) => i.missionId === missionId && i.slot.id === slotId,
-    )
+    const state = await this.store.get(actor, id)
+    const item = this.artItems(state).find((i) => i.missionId === missionId && i.slot.id === slotId)
     if (!item) pensaError('PROJECT_GONE', 'Esta arte não está disponível na equipe.')
     const download =
       actor.audience === 'adult' ? this.deps.adultCreationDownload : this.deps.creationDownload
     if (!download) pensaError('RESOURCES_UNAVAILABLE', 'A biblioteca adulta está indisponível.')
-    const current = await download.execute(
-      item.creation.profileId,
-      item.creation.tool,
-      item.creation.creationId,
-    )
+    const canonical = this.canonicalLibrary(state)
+    const artistAccount =
+      item.creation.profileId === state.project.userId
+        ? state.project.accountId
+        : state.members.find((m) => m.profileId === item.creation.profileId)?.accountId
+    if (canonical && !artistAccount)
+      pensaError('PROJECT_GONE', 'Esta arte não está disponível na equipe.')
+    const current =
+      canonical && artistAccount
+        ? await canonical.reader.download(
+            canonical.identity(item.creation.profileId, artistAccount),
+            item.creation.tool,
+            item.creation.creationId,
+          )
+        : await download.execute(
+            item.creation.profileId,
+            item.creation.tool,
+            item.creation.creationId,
+          )
     if (String(current.revision) !== item.creation.saveRevision)
       pensaError('CREATION_CHANGED', 'A arte mudou. Peça para a colega conferir a nova versão.')
     return current

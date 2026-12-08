@@ -29,6 +29,7 @@ O painel e a sessão de missão das oficinas são compartilhados: `@sistemazero/
 - Progresso, entregas, anotações, equipe e checkpoints ficam no servidor. O browser guarda apenas texto não enviado por perfil/jogo/conversa e preferências visuais.
 - Não remonte o editor ao atualizar progresso. Confira identidade de perfil, missão e revisão após operações assíncronas antes de aplicar uma resposta.
 - Checkpoints usam a criação real do jogo e sua revisão salva. A restauração conservadora é coordenada pelo host com `restoredSaveRevision` fornecido pelo servidor.
+- O Members lê e restaura o jogo no armazenamento da fonte das criações (o antigo ou o canônico; virada, lote V6b). Nada muda no app nem no contrato. Na pausa da virada, a restauração recebe 503 com `retry-after`. Ver a seção "Virada, lote V6b" em `docs/implantacao/escola/README.md`.
 - Narração referencia conteúdo por identidade e revisão canônicas. Texto de ajuda aceita apenas links internos permitidos via `PensaMessageText`, sem HTML arbitrário.
 
 ## Interface

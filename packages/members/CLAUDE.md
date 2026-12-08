@@ -730,7 +730,8 @@ vira e acrescenta a cerca do perfil removido.
 - **Quem passa por ele:** `CreationSqlStore` com o store V1 (`guarded`: o escopo legado e o rascunho
   da aula do adulto, `currentOwnedLessonCreationStore`), que cobre reservar, confirmar, lixeira,
   paleta, Estúdio selado, Molda e os rascunhos da aula; o Pinta causal legado (`withPintaSqlStore`);
-  a cópia e a restauração do Pensa (`DrizzlePensaCheckpointsRepository.protect`). Não gravam V1: as
+  a cópia e a restauração do Pensa (`DrizzlePensaCheckpointsRepository.protect`; desde o lote V6b
+  ela grava no canônico com a fonte em `canonical`, ver a seção do Pensa). Não gravam V1: as
   intenções numeradas e da aula (canônicas) e `gallery_copy_attempts` (registro dos dois caminhos,
   sem os gatilhos). A purga e os crons de retirada: ver o lote V2, acima. A remoção adulta não
   grava no V1.
@@ -4688,6 +4689,18 @@ Preparação recomenda extensões oficiais; cursos e tutor ensinam a implementa�
   recusar corrida; exclusão de plano preserva criações independentes e dados financeiros.
 - Checkpoints usam prepare/copy/commit/abort e restore com CAS. Cópia falha ocupa cota
   até o job cleanupId do manifesto ser confirmado; tentar novamente exige novo pedido.
+- **O jogo segue a fonte das criações (virada, lote V6b).** A carga, a cópia, as missões, as artes
+  e o contexto da equipe leem o V1 em `legacy` e `frozen` e o canônico em `canonical`; a
+  restauração grava no V1, recebe a pausa em `frozen` e usa `canonical-pensa-game-writer.ts` em
+  `canonical`. O modo sai de um leitor só (`readPensaCreationSourceMode`, a troca pelo leitor
+  versionado da V7a é ali). ⚠️ As travas do Pensa: `ai-usage` → projeto → `creation-quota` → fonte
+  → item → linha; o lote não acrescentou `members-account` nem `learner-profile`. Há um ciclo
+  antigo com a exclusão da criança (o projeto antes da cota no Pensa, a cota antes dos projetos na
+  etapa do Pensa da exclusão, quando a conta de quem pede não está entre as travadas); a correção é
+  na exclusão (frente Família). No canônico, a revisão da restauração é `max(reservada, viva,
+  pendente) + 1` e os destinos canônicos nunca vão para `pensa_deletion_jobs`. No V1, as chaves do
+  jogo levam o público (o adulto em `creations/adult/`). Detalhes, limites e riscos: seção "Virada,
+  lote V6b" em `docs/implantacao/escola/README.md`.
 - Operação falha SEM orçamento (`pensaOperationRetryable`, `domain/pensa/operation-budget.ts`)
   sai com `retryable: false` e o app esconde "Tentar de novo"; o retry dela responde
   `QUOTA_EXCEEDED`. ⚠️ O campo só é emitido quando é `false` (26/10/2026): o Kids valida a view
