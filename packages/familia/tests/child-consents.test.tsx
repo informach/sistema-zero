@@ -82,8 +82,9 @@ describe('autorizações da criança', () => {
   test('lista as finalidades sem ler o Auth antes de abrir', () => {
     const calls = serve(() => Response.json({}))
     render(<ChildConsents profileId={PERFIL} name="Gabriel" />)
-    expect(screen.getAllByRole('listitem').length).toBe(9)
+    expect(screen.getAllByRole('listitem').length).toBe(10)
     expect(screen.getByText('Conversa com o Zappy')).toBeTruthy()
+    expect(screen.getByText('Ajuda do suporte na área da criança')).toBeTruthy()
     expect(calls.length).toBe(0)
   })
 
