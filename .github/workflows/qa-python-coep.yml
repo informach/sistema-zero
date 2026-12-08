@@ -1,0 +1,49 @@
+name: QA — Python sob o COEP do Pro (somente QA)
+on:
+  push:
+    branches: ['qa/python-firefox-coep-medida-*']
+jobs:
+  medida:
+    name: medida-${{ matrix.coep }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        coep: [atual]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Preparar fontes Ubuntu
+        run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+      - name: Instalar dependências
+        run: bun install --frozen-lockfile
+      - name: Variante do COEP dos documentos de quadro (só QA)
+        env:
+          COEP: ${{ matrix.coep }}
+        run: |
+          file=packages/studio-runtime/src/python-distributions.ts
+          if [ "$COEP" != atual ]; then
+            grep -q "'Cross-Origin-Embedder-Policy': 'require-corp'" "$file"
+            sed -i "s/'Cross-Origin-Embedder-Policy': 'require-corp'/'Cross-Origin-Embedder-Policy': '$COEP'/" "$file"
+          fi
+          grep -n "Cross-Origin-Embedder-Policy" "$file" || echo "sem COEP nos documentos de quadro"
+      - name: Instalar os três navegadores
+        working-directory: packages/studio
+        run: node node_modules/@playwright/test/cli.js install --with-deps chromium firefox webkit
+      - name: Python sob os cabeçalhos do Estúdio e do Pro
+        working-directory: packages/studio
+        run: node node_modules/@playwright/test/cli.js test --config playwright.python-pro-host-embedder.config.ts
+      - name: Preservar evidências
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: medida-${{ matrix.coep }}
+          include-hidden-files: true
+          if-no-files-found: ignore
+          path: .cache/python-pro-host-embedder-browser
