@@ -1,5 +1,19 @@
 # CLAUDE.md — @sistemazero/admin
 
+## A virada das criações (08/12/2026, lote V7b-admin)
+
+- **Aba "Virada das criações"** em Configuração, Transição (`/admin/virada-das-criacoes`, só
+  superadmin e admin, `TRANSICAO_TABS` e `RESTRICTED_PATHS` em `components/admin/nav.ts`). Cliente
+  `app/admin/virada-das-criacoes/creation-cut-client.tsx`, textos em `lib/creation-cut.ts`, BFF
+  `server/creation-cut.ts` e `app/api/creation-cut/*` (só repassa ao Gateway, com o corpo refeito
+  por um esquema estrito). ⚠️ O navegador nunca monta a prévia: ela volta como um selo opaco do
+  Members e vai de volta igual.
+- **Confirmar a identidade** (`server/session-step-up.ts`, `app/api/session/step-up`): o mesmo
+  `POST /auth/session/step-up` do Família; os tokens novos viram os cookies do painel. Use para outra
+  ação que peça login recente.
+- Testes: `tests/creation-cut-bff.test.ts`, `tests/creation-cut-ui.test.tsx`, `tests/nav.test.ts`.
+  Detalhes: `docs/implantacao/escola/README.md`, "Virada, lote V7b-admin".
+
 ## O padrão do ranking pela idade no placar e na ficha (07/12/2026)
 
 - O placar da faixa (`lib/band-scoreboard.ts`) recebe `rankingDefault` POR CRIANÇA em cada item (saiu

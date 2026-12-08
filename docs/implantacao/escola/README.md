@@ -6239,7 +6239,20 @@ fonte segue em `legacy` até a V7b.
      investigar antes do selo. `unavailable` é o Members fora do alcance: conferir a rede privada.
   4. O `status` do corte e a prévia do `activate` (`objects_unmeasured` e `objects_unequal` em zero)
      confirmam.
-- **Como rodar cada passo no serviço `members` da staging.** A imagem não leva `scripts/`.
+- **O caminho principal: a página "Virada das criações" do Admin (lote V7b-admin).** Configuração,
+  Transição, aba "Virada das criações" (`/admin/virada-das-criacoes`), só superadmin e admin. A
+  sessão da administradora vai sozinha pelo Gateway (o Members confere a sessão viva no Auth em
+  cada passo), sem colar id de sessão. A página mostra o estado, o inventário e um cartão por passo,
+  na ordem abaixo: "Ver prévia" (só contagens), a palavra do passo e "Aplicar". Os passos que mudam
+  a fonte (pausar, ativar, desativar, abortar e voltar) pedem login recente: se a página pedir,
+  confirme a identidade (senha ou código por e-mail) e aplique de novo. Um passo longo que não
+  terminou (ancorar, pré-copiar, classificar, importar) pede para aplicar de novo: continua de onde
+  parou. Todos os passos da página usam a mesma rodada; depois de uma desativação, "Começar uma
+  rodada nova". O trabalhador dos bytes segue fora da página (o passo a passo acima), e a página
+  mostra os arquivos planejados e medidos.
+- **O CLI fica como reserva.** Se a página não estiver disponível, os mesmos passos rodam pelo CLI
+  (o mesmo executor e as mesmas palavras), como abaixo.
+- **Como rodar cada passo no serviço `members` da staging (reserva).** A imagem não leva `scripts/`.
   Empacotar o CLI num arquivo só:
   `bun build packages/members/scripts/criacoes-corte.ts --target bun --outfile criacoes-corte.mjs`.
   Mandar pelo `railway ssh` do serviço `members` (o padrão de `scripts/cursos/lib/railway.ts`: o
@@ -6249,8 +6262,8 @@ fonte segue em `legacy` até a V7b.
   `--expect-environment staging` (confere `RAILWAY_ENVIRONMENT_NAME`). Os arquivos de prévia e de
   resultado ficam no contêiner: trazer de volta por um `railway ssh ... cat <arquivo>` redirecionado
   para um arquivo local (os ids nunca vão para a tela).
-- **A ordem.** Uma `--operacao` (UUID) por rodada; cada passo com `--previa` e depois `--aplicar`
-  com a palavra:
+- **A ordem** (a mesma na página e no CLI). No CLI, uma `--operacao` (UUID) por rodada; cada passo
+  com `--previa` e depois `--aplicar` com a palavra:
   1. `inventory` (sem bloqueio; os avisos lidos e resolvidos);
   2. `qualify` (`ANCORAR`);
   3. `precopy` (`PRECOPIAR`) com o legado vivo, e o trabalhador dos bytes;
@@ -6313,6 +6326,13 @@ fonte segue em `legacy` até a V7b.
   também não abre essa parte; na importação, o trabalhador conta o objeto em `missing` e a chave
   fica bloqueada. Investigar caso a caso, se aparecer.
 
+- **Correção do CI.** A pré-cópia gravava a coluna `tool` lendo o terceiro pedaço da chave quando o
+  sujeito é adulto; a chave fora do lugar tem a forma Kids, então o banco recusava o enum. Agora a
+  ferramenta sai da forma da própria chave (`creationHistoryImportSourceTool`).
+- **Observabilidade.** `withPrivateLearningStorage` e `withCreationHistoryAuthority` guardam a falha
+  original em `cause` ao trocá-la por "indisponível" (só no processo: a resposta HTTP leva o código
+  e a mensagem de sempre). O Bun mostra a cadeia na falha de um teste.
+
 #### O impasse (40P01) como falha de tente de novo
 
 - A frente Família notou que `transientSqlFailure` não tinha o 40P01: um impasse virava
@@ -6334,3 +6354,60 @@ fonte segue em `legacy` até a V7b.
   admissão com os recibos e a linha canônica na chave do adulto) e `creation-subject-erasure` (a
   limpeza do Pensa agendada para o jogo fora do lugar; nada para o bem guardado nem para o item com
   linha Kids do mesmo UUID; repetir não agenda de novo).
+
+### Virada, lote V7b-admin: a página "Virada das criações" (commit local)
+
+A decisão (08/12/2026): a V7b é conduzida por uma página do Admin, não pelo CLI. A autoridade do
+corte pede a sessão VIVA da administradora (`readCurrentStaffSession` no Auth); pelo CLI seria
+preciso colar o id da sessão. Pela página, a sessão vai sozinha pelo Gateway. Era o plano original
+("rotas de administração, nunca o banco direto").
+
+#### O que foi feito
+
+- **Members.** O executor dos passos saiu dos scripts para
+  `src/application/creations/creation-cut-steps.ts` (o CLI e as rotas usam o mesmo, com as mesmas
+  conferências e palavras). Rotas em `/members/admin/creation-source-cut`
+  (`creation-source-cut-admin.routes.ts` e `CreationCutAdminService`): o inventário, o estado e
+  a prévia e a aplicação de qualify, precopy, freeze, capture, classify, import, seal, activate,
+  deactivate, abort e unfreeze.
+  - O ator (usuário e sessão) sai só dos cabeçalhos do Gateway: a sessão própria e regular de
+    superadmin ou admin. O corpo é estrito; um ator no corpo recusa.
+  - A prévia volta como um selo opaco: o arquivo inteiro da prévia, com os ids, cifrado e
+    autenticado (AES-256-GCM) com uma chave derivada do token interno do Members, preso ao passo, à
+    administradora, ao ambiente e a 6 horas. A tela recebe só contagens. A aplicação abre o selo e o
+    executor confere a prévia de novo contra o banco de agora (o passo, a rodada, o ambiente e a
+    impressão do banco; o selo pelos pulados, a revisão e a cadeia; a ativação pelo comando).
+  - A palavra de cada passo; a segunda palavra da ativação com pulados (`ACEITAR-PULADOS`, só na
+    staging) e a da volta forçada (`FORCAR-VOLTA`). Pausar, ativar, desativar, abortar e voltar
+    pedem login recente: 15 minutos pela hora do login que o Gateway repassa
+    (`x-auth-session-auth-time`), a mesma régua do Auth para o responsável.
+  - Os passos longos (pré-cópia, classificação, importação e ancoragem) têm 60 s por chamada; o
+    relatório volta com `partial` e aplicar de novo continua (a mesma rodada é idempotente; a
+    ancoragem retoma pelos lotes já aplicados, no selo).
+  - Só na staging e no banco local (pelo `RAILWAY_ENVIRONMENT_NAME`); em produção a rota recusa até
+    um lote próprio.
+- **Gateway.** `creation-source-cut-admin-routes.ts`, importado no `gateway.config.ts`: só
+  `TEAM_ADMIN_ROLES`, sessão ativa, limite por pessoa, auditoria nas escritas, 120 s de prazo e
+  4 MiB no corpo da aplicação. A sessão do Kids não alcança (a política fecha `/admin/`). A rota
+  privada dos bytes segue fora da borda.
+- **Admin.** A aba "Virada das criações" em Configuração, Transição (só a administração, no menu e no
+  gate do proxy): o estado e o inventário em texto, um cartão por passo com a prévia, a palavra, o
+  resultado e o que vem depois, o cartão do trabalhador dos bytes com os arquivos planejados e
+  medidos, e "Confirme a sua identidade" (senha ou código) pelo mesmo `POST /auth/session/step-up` do
+  Família, com os tokens novos nos cookies do painel. O BFF refaz cada corpo por um esquema estrito.
+
+#### Migrations
+
+- Nenhuma.
+
+#### Testes
+
+- Members: `creation-cut-admin` (9: o ator só dos cabeçalhos, o ator forjado no corpo, o selo
+  preso ao passo, à pessoa, ao ambiente e ao prazo, as palavras, o login recente, o ambiente),
+  `criacoes-corte-cli` (17), `criacoes-corte-activation-steps` (4), `creation-subject-anchoring`
+  (17), `creation-source-cut-objects-routes` (3).
+- Gateway: `creation-source-cut-admin-routes-config` (2: só a administração, ausente do Kids, a rota
+  dos bytes fora da borda), `creation-source-cut-objects-config` (1).
+- Admin: `creation-cut-bff` (4), `creation-cut-ui` (3, happy-dom), `nav` (23).
+- **No Postgres real (escrito, roda no CI):** `creation-cut-admin`: do legado à fonte virada só
+  pelas rotas, com a prévia e a palavra em cada passo.

@@ -1,5 +1,18 @@
 # CLAUDE.md — @sistemazero/members
 
+## Virada, lote V7b-admin: a página "Virada das criações" (08/12/2026, sem migration)
+
+- **Rotas** `/members/admin/creation-source-cut` (`creation-source-cut-admin.routes.ts`,
+  `CreationCutAdminService`, `creation-cut-admin.composition.ts`): inventário, estado e prévia e
+  aplicação de cada passo. O executor dos passos é `application/creations/creation-cut-steps.ts`
+  (o CLI re-exporta). ⚠️ Passo novo do corte: no executor, para valer no CLI e na página.
+- ⚠️ O ator sai só dos cabeçalhos do Gateway (`creationCutAdminActor`); a prévia é um selo cifrado
+  com o token interno (nunca confiar numa prévia montada pelo navegador); pausar, ativar, desativar,
+  abortar e voltar pedem login recente (15 min). Só staging e local.
+- Os passos longos aceitam `budgetMs` (o serviço do corte e a ancoragem): `partial` e repetir.
+- ⚠️ As falhas trocadas por "indisponível" levam a original em `cause` (nunca na resposta HTTP).
+- Detalhes: `docs/implantacao/escola/README.md`, "Virada, lote V7b-admin".
+
 ## Virada, lote V7a2: portões da V7b (08/12/2026, sem migration)
 
 - **Jogo do Pensa do adulto fora do lugar** (`creations/<conta>/studio/pensa-<projeto>/`, da restauração
