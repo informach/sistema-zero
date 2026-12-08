@@ -18,6 +18,7 @@ import { isSchoolOriginLearningStorageContext } from '../../src/domain/learning/
 import type { LearningSubmissionDeliveryCommand } from '../../src/domain/ports/learning-submission-delivery-repository.port'
 import { assertLearningSubmissionSource } from '../../src/infrastructure/persistence/drizzle/learning-submission-source'
 import {
+  creationSourceControls,
   creations,
   learningCreations,
   lessonBlocks,
@@ -93,17 +94,31 @@ function family(identity: LearnerStorageIdentity): LearningStorageContext {
   })
 }
 
-/** Records the table each branch locks and finds nothing: every branch then refuses (409). */
-function recordingTransaction() {
+/**
+ * Records the table each branch locks and finds nothing: every branch then refuses (409). Lote V6:
+ * the source control row answers `mode` (absent = no row, the old reader's legacy V1).
+ */
+function recordingTransaction(mode?: 'legacy' | 'frozen' | 'canonical') {
   const tables: unknown[] = []
+  let current: unknown = null
   const chain = {
     from(table: unknown) {
       tables.push(table)
+      current = table
       return chain
     },
     where: () => chain,
     for: async () => [],
-    limit: async () => [],
+    limit: async () =>
+      current === creationSourceControls && mode
+        ? [
+            {
+              mode,
+              version: mode === 'legacy' ? 0 : mode === 'frozen' ? 1 : 2,
+              operationId: mode === 'legacy' ? null : randomUUID(),
+            },
+          ]
+        : [],
   }
   return { tx: { select: () => chain } as never, tables }
 }
@@ -139,8 +154,9 @@ function pintaDelivery() {
 async function lockedTables(
   context: LearningStorageContext,
   command: LearningSubmissionDeliveryCommand = pintaDelivery(),
+  mode?: 'legacy' | 'frozen' | 'canonical',
 ) {
-  const { tx, tables } = recordingTransaction()
+  const { tx, tables } = recordingTransaction(mode)
   let error: unknown = null
   try {
     await assertLearningSubmissionSource(tx, context, command)
@@ -167,11 +183,21 @@ describe('fonte da entrega do desenho da aula (revisão do C2b)', () => {
     }
   })
 
-  test('o perfil criado pela família segue na fonte V1 em casa', async () => {
-    const result = await lockedTables(family(familyProfile))
+  test('o perfil criado pela família segue na fonte V1 em casa (em legacy e na pausa)', async () => {
+    for (const mode of [undefined, 'legacy', 'frozen'] as const) {
+      const result = await lockedTables(family(familyProfile), pintaDelivery(), mode)
+      expect(result.conflict).toBe(true)
+      // Lote V6: a linha de controle da fonte, lida na mesma fotografia, e depois o V1.
+      expect(result.tables.length).toBe(2)
+      expect(result.tables[0] === creationSourceControls).toBe(true)
+      expect(result.tables[1] === creations).toBe(true)
+    }
+  })
+
+  test('virada, lote V6: com a fonte em canonical, a família entrega do gêmeo canônico', async () => {
+    const result = await lockedTables(family(familyProfile), pintaDelivery(), 'canonical')
     expect(result.conflict).toBe(true)
-    expect(result.tables.length).toBe(1)
-    expect(result.tables[0] === creations).toBe(true)
+    expect(result.tables).toEqual([creationSourceControls, learningCreations])
   })
 
   test('revisão do C3b: em casa, a sessão do perfil de origem institucional lê só o objeto canônico da aula', async () => {
@@ -219,6 +245,10 @@ describe('fonte da entrega do desenho da aula (revisão do C2b)', () => {
     // O perfil criado pela família em casa segue na galeria V1 de sempre.
     const v1 = await lockedTables(family(familyProfile), gallery)
     expect(v1.conflict).toBe(true)
-    expect(v1.tables).toEqual([creations])
+    expect(v1.tables).toEqual([creationSourceControls, creations])
+    // Lote V6: com a fonte em canonical, a galeria da família trava as linhas canônicas.
+    const canonical = await lockedTables(family(familyProfile), gallery, 'canonical')
+    expect(canonical.conflict).toBe(true)
+    expect(canonical.tables).toEqual([creationSourceControls, learningCreations])
   })
 })

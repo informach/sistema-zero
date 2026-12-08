@@ -12,6 +12,10 @@ import {
   useLessonLearning,
 } from '@sistemazero/member-shell/components/lesson-sections'
 import { LessonOutlineContent } from '@sistemazero/member-shell/components/lesson-ui/outline'
+import {
+  creationSourceFromServer,
+  lessonDraftCloudForSource,
+} from '@sistemazero/member-shell/lib/canonical-creations-cloud'
 import type { StudioCenaVivaMode } from '@sistemazero/member-shell/lib/cena-viva-band'
 import { upToDateWorkspaceIds } from '@sistemazero/member-shell/lib/lesson-draft-cloud'
 import { schoolOriginLessonDraftCloudFor } from '@sistemazero/member-shell/lib/school-lesson-draft-transport'
@@ -36,7 +40,6 @@ import { apiSend } from '@/lib/api'
 import { cn } from '@/lib/cn'
 import { kidsLessonCompletionMessage } from '@/lib/lesson-completion-message'
 import { conclusaoRecusada } from '@/lib/lesson-copy'
-import { lessonDraftCloudFor } from '@/lib/lesson-draft-cloud'
 import type { PosicaoNaAula } from '@/lib/lesson-progress'
 import { schoolOriginLessonPlayer } from '@/lib/school-origin-lesson'
 import type {
@@ -122,7 +125,12 @@ function ResumedLessonPlayer({
       draftSource !== 'school_origin_preparing'
         ? draftSource === 'canonical'
           ? schoolOriginLessonDraftCloudFor({ lessonId: lesson.id, viewerId })
-          : lessonDraftCloudFor(viewerId)
+          : // Virada, lote V6: `canonical_subject` (o transporte de todo sujeito), `migrating` (a
+            // nuvem da pausa) ou nada (a nuvem V1 de sempre, `lessonDraftCloudFor`).
+            lessonDraftCloudForSource(creationSourceFromServer(draftSource), {
+              lessonId: lesson.id,
+              viewerId,
+            })
         : null,
     [lessonDraftsEnabled, viewerId, draftSource, lesson.id],
   )
@@ -259,6 +267,10 @@ function ResumedLessonPlayer({
       // C3b: em casa, o perfil assumido da escola envia o desenho do Pinta pelo objeto canônico
       // (revisão do C3b) e a galeria segue fechada; antes da admissão, o editor não abre.
       ...schoolOriginLessonPlayer(draftSource),
+      // Virada, lote V6: o seletor da galeria lista do armazenamento que a leitura da aula indicou.
+      ...(creationSourceFromServer(draftSource) === 'legacy'
+        ? {}
+        : { creationSource: creationSourceFromServer(draftSource) }),
       renderActionEvidence: (result) => <LessonActionEvidence result={result} />,
       // O Zappy do aviso "Primeiro, assista ao vídeo" (curso com a opção ligada). Mudo: é um
       // estado que fica na tela, não um acontecimento.

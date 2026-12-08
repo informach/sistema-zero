@@ -84,6 +84,8 @@ export default async function EstudioProPage({
       // Num quadro por cima do jogo (lacunas, 01/11/2026): ao sair, avisa o jogo.
       incorporadoNoArquipelago={query?.embed === 'arquipelago'}
       pintaOwned={res.body?.access?.pinta === true}
+      // Virada, lote V6: onde as criações moram (a leitura de acesso diz só fora do legacy).
+      creationSource={res.body?.creationSource}
       moldaOwned={res.body?.access?.molda === true}
       // A mesma view canônica já lida para Pro fornece a capacidade de IA,
       // separada das ferramentas e do currículo.

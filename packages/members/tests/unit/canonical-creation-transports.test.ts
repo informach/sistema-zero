@@ -113,7 +113,13 @@ describe('NativeFree montado e escuro', () => {
         input: { ...list, catalogAudience: audience },
       })
       expect(response.status).toBe(409)
-      expect(await code(response)).toBe('CREATION_REOPEN_REQUIRED')
+      const body = (await response.json()) as {
+        error: { code: string }
+        details?: { creationSource?: string }
+      }
+      expect(body.error.code).toBe('CREATION_REOPEN_REQUIRED')
+      // Lote V6: o cliente volta ao V1 pela recusa (`legacy`).
+      expect(body.details?.creationSource).toBe('legacy')
       expect(response.headers.get('retry-after')).toBeNull()
     }
     const inspect = await post(f.app, '/members/internal/free-creations/learner/inspect', {
@@ -521,13 +527,13 @@ describe('lessonDraftSource para todo sujeito', () => {
     expect('lessonDraftSource' in adult.view).toBe(false)
   })
 
-  test('canonical também sem o campo (o cliente de hoje levaria ao transporte da escola); frozen: `migrating`', async () => {
+  test('canonical: `canonical_subject` (lote V6, distinto do `canonical` da escola); frozen: `migrating`', async () => {
     for (const input of [
       { creator: accountId, mode: 'canonical' as const },
       { creator: null, kind: 'adult_account' as const, mode: 'canonical' as const },
     ]) {
       const opened = await open(input)
-      expect('lessonDraftSource' in opened.view).toBe(false)
+      expect(opened.view.lessonDraftSource).toBe('canonical_subject')
       expect(opened.reads).toEqual(['mode'])
     }
     expect(

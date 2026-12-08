@@ -1,5 +1,11 @@
 # @sistemazero/studio
 
+## Virada, lote V6 (07/12/2026)
+
+A nuvem das criações desta ferramenta vem da fábrica `creationsCloudFor` do member-shell
+(`lib/canonical-creations-cloud.ts`): em `legacy`, a nuvem V1 de sempre; com a fonte canônica, o
+transporte canônico, com as mesmas marcas. Detalhes: `docs/implantacao/escola/README.md`.
+
 ## A Cena Viva liberada e a nova criação com o palco (C7b-a, 07/12/2026)
 
 - **Liberada:** sem `catalogVisibility: 'unlisted'` (e fora de `STUDIO_UNRELEASED_EXTENSION_IDS` do
@@ -51,7 +57,6 @@
   coluna e linha). Código antigo, sem a marca, continua entrando pela Ponte (a casa vira escolha da
   criança, como antes).
 - Teste: `cena-viva/__tests__/codec.test.ts` ("Ponte: quem entrou sozinho no palco").
-
 
 ## A marca da fala gravada (proteção do menor, 07/12/2026)
 

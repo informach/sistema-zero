@@ -249,6 +249,7 @@ import {
 } from './infrastructure/persistence/drizzle/course-reminders.repository'
 import { DrizzleCreationCleanupRepository } from './infrastructure/persistence/drizzle/creation-cleanup.repository'
 import { DrizzleCreationSourceModeReader } from './infrastructure/persistence/drizzle/creation-source-control'
+import { DrizzleCreationSourceGateReader } from './infrastructure/persistence/drizzle/creation-source-gate'
 import { DrizzleCreationsRepository } from './infrastructure/persistence/drizzle/creations.repository'
 import { createDbConnection, type DbConnection } from './infrastructure/persistence/drizzle/db'
 import { DrizzleEntitlementRepository } from './infrastructure/persistence/drizzle/entitlement.repository'
@@ -2081,6 +2082,8 @@ export async function createApplication(env: Env): Promise<Application> {
     accountDeletionFence: userDataPurgeRepository,
     readiness,
     members: {
+      // Virada, lote V6: a leitura de acesso das páginas de ferramenta diz a fonte fora do `legacy`.
+      creationSource: new DrizzleCreationSourceGateReader(db),
       // Jornada única (J7): a cópia `-adulto` leva ao canônico depois da conversão do histórico.
       journeyCopies: new DrizzleCourseEquivalenceRepository(db),
       schoolLearningRequest,
@@ -2239,6 +2242,8 @@ export async function createApplication(env: Env): Promise<Application> {
       remove: deleteCreation,
       compactTombstones: compactCreationTombstones,
       internalToken: env.INTERNAL_API_TOKEN,
+      // Virada, lote V6: a lista e a baixa V1 dizem a fonte fora do `legacy`.
+      source: new DrizzleCreationSourceGateReader(db),
     },
     webhooks: {
       showcasePublication: new ApplyShowcasePublicationService({

@@ -549,3 +549,42 @@ describe('rascunho da aula no tablet da escola', () => {
     expect(cloud.unsaved()).toBe(true)
   })
 })
+
+describe('virada, lote V6 (revisão): a fila do tablet não fica presa', () => {
+  test('um confirm no meio da espera de uma nova tentativa não trava a fila: a subida acontece', async () => {
+    const server = fakeServer()
+    let failures = 1
+    server.answer((call) => {
+      if (call.url.endsWith('/reservar') && failures > 0) {
+        failures -= 1
+        return Response.json({ error: { code: 'SERVICE_UNAVAILABLE' } }, { status: 503 })
+      }
+      return undefined
+    })
+    const marks = {
+      studio: createMemorySyncedMarks(),
+      pinta: createMemorySyncedMarks(),
+      molda: createMemorySyncedMarks(),
+    }
+    const cloud = createSchoolLessonDraftCloud({
+      lessonId: LESSON,
+      sessionId: SESSION,
+      fetch: server.fetch,
+      marks,
+      gzip: async (text) => new Uint8Array(gzipSync(text)),
+      gunzip: async (bytes) => gunzipSync(bytes).toString('utf8'),
+      idleMs: 0,
+      // A nova tentativa espera 300 ms: o confirm chega no meio da espera.
+      retryMs: [300],
+    })
+    cloud.molda?.enqueue(BLOCK, molda(1000))
+    await new Promise((resolve) => setTimeout(resolve, 60))
+    expect(cloud.molda?.getState(BLOCK).status).toBe('saving')
+    // Antes da correção, este confirm deixava `running` preso e a nova tentativa nunca rodava.
+    await cloud.molda?.confirm(BLOCK, 3000)
+    expect(server.calls.filter((call) => call.url.endsWith('/reservar'))).toHaveLength(2)
+    expect(marks.molda.revision(BLOCK)).toBe(1)
+    expect(cloud.molda?.getState(BLOCK)).toEqual({ status: 'saved', message: null })
+    await cloud.dispose()
+  })
+})

@@ -1088,6 +1088,36 @@ jobs:
         working-directory: packages/marketing-desktop
         run: bun test
 
+  virada-browser:
+    name: virada-browser
+    runs-on: ubuntu-24.04
+    # Virada, lote V6: as provas de navegador da porta dos clientes (Kids e Família), num job
+    # próprio para não apertar o limite do community-kids-e2e. Dois builds de fixture e duas
+    # páginas; a pausa espera 1 s nos dublês.
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+
+      - name: Preparar fontes Ubuntu assinadas antes das instalações
+        run: sudo "$(command -v bun)" --no-env-file scripts/ci/configure-ubuntu-apt.mjs
+
+      - name: Instalar dependências (lockfile congelado)
+        run: bun install --frozen-lockfile
+
+      # Os executores das provas abrem o `playwright-core` do Estúdio (1.65.1); o `bunx` dentro
+      # do Kids instala a revisão do `@playwright/test` dele, que não é a mesma (CI 47956485749).
+      - name: Instalar Chromium do playwright-core do Estúdio
+        run: node packages/studio/node_modules/playwright-core/cli.js install --with-deps chromium
+
+      - name: Virada, lote V6, a porta dos clientes na aula (Kids e Família)
+        run: |
+          node packages/community-kids/tests/virada-v6-aula-browser.mjs
+          node packages/familia/tests/virada-v6-aula-browser.mjs
+
   community-kids-e2e:
     name: community-kids-e2e
     runs-on: ubuntu-24.04
@@ -1486,7 +1516,7 @@ jobs:
 
   deploy-staging:
     name: deploy-staging
-    needs: [ci, arquipelago, studio-python-extensions, desktop-windows, studio-storage-macos, community-kids-e2e, studio-e2e-chromium, studio-e2e-firefox, studio-e2e-webkit, multiplayer-kernel, members-image, molda-cenarios-e2e]
+    needs: [ci, arquipelago, studio-python-extensions, desktop-windows, studio-storage-macos, community-kids-e2e, virada-browser, studio-e2e-chromium, studio-e2e-firefox, studio-e2e-webkit, multiplayer-kernel, members-image, molda-cenarios-e2e]
     # Só push na staging (ou dispatch manual) — PR para a main NUNCA deploya.
     if: github.ref == 'refs/heads/staging' && (github.event_name == 'workflow_dispatch' || github.event_name == 'push')
     runs-on: ubuntu-24.04

@@ -27,6 +27,7 @@ export default async function AdultProPage({
   const services = await getAdultCreatorServices()
   return (
     <StudioProClient
+      creationSource={state.creationSource}
       audience="adult"
       {...services}
       viewerId={state.session.id}

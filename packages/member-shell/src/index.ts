@@ -45,6 +45,7 @@ import { createStudioSealedWrites } from './routes/studio-sealed-writes'
 import { createStudioZappyRoutes } from './routes/studio-zappy'
 import { createStudyAccessRoutes } from './routes/study-access'
 import { createVoiceRoutes } from './routes/voice'
+import { createCanonicalPintaCausalDoor } from './server/canonical-pinta-causal-door'
 import {
   createAuthClient,
   createHubClient,
@@ -57,9 +58,27 @@ import { createFamilyLearnerList } from './server/family-learner-list'
 import { createFamilyPlanAccountReads } from './server/family-plan-reads'
 import { createGatewayModule } from './server/gateway'
 import { createMediaModule } from './server/media'
+import { r2CreateObjectUgc, r2GetObjectUgc, r2PresignGetUgc, r2PresignPutUgc } from './server/r2'
 import { createSchoolTabletModule } from './server/school-tablet'
 import { createSessionModule } from './server/session'
 import { createStudyAccessClient } from './server/study-access'
+
+/** Virada, lote V6: as rotas causais da porta canônica, com nomes próprios no shell. */
+function canonicalPintaCausalRoutes(routes: ReturnType<typeof createPintaCausalRoutes>) {
+  return {
+    canonicalPintaCausalGraph: routes.pintaCausalGraph,
+    canonicalPintaCausalGraphItem: routes.pintaCausalGraphItem,
+    canonicalPintaCausalArchive: routes.pintaCausalArchive,
+    canonicalPintaCausalGallery: routes.pintaCausalGallery,
+    canonicalPintaCausalArchiveItem: routes.pintaCausalArchiveItem,
+    canonicalPintaCausalReserve: routes.pintaCausalReserve,
+    canonicalPintaCausalStatus: routes.pintaCausalStatus,
+    canonicalPintaCausalVerify: routes.pintaCausalVerify,
+    canonicalPintaCausalCommit: routes.pintaCausalCommit,
+    canonicalPintaCausalAbort: routes.pintaCausalAbort,
+    canonicalPintaCausalBackfill: routes.pintaCausalBackfill,
+  }
+}
 
 export interface ShellConfig {
   /**
@@ -213,6 +232,25 @@ export function createShell(cfg: ShellConfig) {
       }),
     }),
     ...createPintaCausalRoutes({ gateway, session }),
+    // Virada, lote V6: as mesmas rotas causais sobre o grafo canônico do sujeito
+    // (`/api/criacoes/livres/pinta/causal/*`), escuras antes da V7.
+    ...canonicalPintaCausalRoutes(
+      createPintaCausalRoutes({
+        gateway,
+        session,
+        door: createCanonicalPintaCausalDoor({
+          session,
+          refresh: gateway,
+          gateway,
+          storage: {
+            open: r2GetObjectUgc,
+            create: r2CreateObjectUgc,
+            presignPut: r2PresignPutUgc,
+            presignGet: r2PresignGetUgc,
+          },
+        }),
+      }),
+    ),
     ...createStudioSealedWrites({ gateway, session }),
     ...createPintaRecoveryHelpRoutes({ gateway, session }),
     ...createCenariosRoutes({ gateway, session }),
