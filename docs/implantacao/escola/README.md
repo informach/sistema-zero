@@ -6292,7 +6292,10 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
     que prova que S é o provisório daquela matrícula. A página do filho só oferece quando S tem
     trabalho (a mesma leitura do Members de hoje, `school-provisional-work`).
   - (b) `taken_provisional`: o vínculo está em `take_provisional` (S virou filho da conta) e a
-    família tem F, outro perfil da mesma criança. A autoridade: `organize_activities` em S e em F.
+    família tem F, outro perfil da mesma criança. A autoridade: `organize_activities` em S e em F,
+    S e F da mesma conta (e da mesma família quando os dois têm) e quem junta é o dono de S (a conta
+    dona no perfil legado, a guarda principal no da família), no começo e no consentimento (revisão
+    do lote M, H1: um responsável companheiro nunca leva o perfil para outra família).
   - (c) `school_ticket`: o bilhete aberto, "Ligar o perfil que já temos" com F e S com trabalho. O
     resgate confere o código e o nascimento como hoje e, em vez de recusar, abre a junção já com a
     prévia. A autoridade: o bilhete conferido e `organize_activities` em F. O bilhete só é
@@ -6300,13 +6303,15 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
   - Para as três: S e F diferentes; F ativo, pronto, filho de família (nunca provisório); o mesmo
     nascimento quando os dois têm (senão `PROFILE_MERGE_NOT_ALLOWED`, e a tela pede para corrigir a
     data no perfil da família); F ainda não ligado a outra matrícula da mesma escola; nenhuma
-    exclusão viva de F; uma junção viva por perfil (índices únicos parciais).
+    exclusão viva de F; uma junção que prende o perfil por vez, nos dois papéis (os índices únicos
+    parciais e o gatilho `profile_merge_runs_one_live`); S já juntado não junta de novo.
 - **Os estados (`profile_merge_runs`, Auth).** `previewing` → `preview` (ou `unavailable`, com o
   motivo) → `consented` → `running` → `done`. Um passo que falha leva a `reverting` (a volta
   sozinha, do passo mais novo para o mais antigo) e a `reverted`; `failed` só quando a volta também
-  não termina (a equipe confere). A prévia vence em 30 minutos (`expired`). A equipe pode desfazer
-  uma junção `done` (`reverting` → `reverted`) pela rota do superadmin; o Família não oferece
-  desfazer.
+  não termina (a equipe confere; `failed` prende o par até ela pedir a volta de novo pela mesma
+  rota). A prévia vence em 30 minutos (`expired`); a `previewing` parada há mais de 2 minutos fecha
+  como `unavailable` (`peer_unavailable`). A equipe pode desfazer uma junção `done` (`reverting` →
+  `reverted`) pela rota do superadmin; o Família não oferece desfazer.
 - **Os passos, nesta ordem.** `auth_fence` (S arquivado e as sessões dele encerradas: a cerca,
   ninguém grava mais em S), `members`, `hub`, `auth_link` (o vínculo em `link_existing` com F, o
   crachá vai para F, o bilhete resgatado na coorte c) e `institutions` (as matrículas, as
@@ -6380,8 +6385,11 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
   situação e a decisão da professora como estão. O jogo vivo no mesmo bloco nos dois é um item: a
   escolha "Escola" troca os dois de dono (o de F vai para S), "Família" deixa o de S em S. A autoria
   no mural comum (tópicos, comentários, anexos e as tabelas de sujeito) passa para F com o sujeito
-  de F (conta criadora, nascimento, hash do sujeito recalculado); reações, leitura e participação
-  vão quando F não tem a mesma; denúncias e decisões de moderação ficam como evidência.
+  de F (conta criadora, nascimento, hash do sujeito recalculado). Correção da revisão: só os tópicos
+  e os comentários (com as linhas de sujeito `thread` e `comment`) passam para F; anexos,
+  denúncias, recursos e as reservas de publicação ficam em S com o sujeito deles (o dono do anexo
+  segue S, e a leitura do anexo confere o dono). Reações, leitura, silêncios, participação no mural
+  e moderação vista ficam em S, só contados na prévia (`kept`).
 - **M4, serviço das escolas.** As matrículas da turma (abertas, pela régua das vagas do E6, e as
   encerradas), os destinatários e os resultados das atividades, as mensagens do aluno, os rascunhos
   e o plano das atividades, as decisões de autorização e as intenções de identidade vão para F. A
@@ -6450,7 +6458,9 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
 
 #### Migrations
 
-- Auth `0058_profile_merge_runs` (gerada).
+- Auth `0058_profile_merge_runs` (gerada de novo na revisão: `lease_token`, `failed` nos índices
+  únicos, `consented` no índice da fila) e `0059_profile_merge_runs_one_live` (custom: o gatilho de
+  uma junção que prende o perfil nos dois papéis, com as travas do código).
 - Members `0309_profile_merge` (gerada: o livro e a coluna `profile_merge_run_id` nas seis tabelas
   canônicas e na fila da aula) e `0310_profile_merge_provenance` (custom: as CHECKs da proveniência
   com `profile_merge`, NOT VALID, `lock_timeout` de 5 s). ⚠️ Outra frente (V8) pode gerar uma do
@@ -6521,6 +6531,48 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
 - Só a equipe desfaz uma junção pronta.
 - O Pinta livre e o Estúdio selado de S vão para F (feito no sublote M-11, abaixo).
 
+#### Revisão (08/12/2026, pacotes auth, hub, institutions, familia e a borda)
+
+A revisão do intervalo `b868240077..da254dd9cf` (H1 a H8 e os médios e baixos). O Members foi
+corrigido em outra frente. O que mudou aqui:
+
+- **H1 (segurança), Auth.** Na coorte b, S e F da mesma conta (e da mesma família quando os dois
+  têm) e quem junta é o dono de S, no começo e de novo no consentimento; a guarda de agora em S é
+  conferida também no consentimento. As coortes a e c já amarram o par pelo vínculo ou pelo bilhete
+  (S sem conta). Os candidatos só mostram o par da coorte b ao dono de S.
+- **H2.** Nenhum `Date` cru no SQL: `${d.toISOString()}::timestamptz` no Hub e no serviço das
+  escolas; no Auth, a espera da falha é calculada no serviço.
+- **H4, Auth.** A cerca e o vínculo (e as voltas deles) gravam o passo na mesma transação da
+  mudança, lendo o "antes" do banco.
+- **H5.** O Auth sorteia um token a cada pegada; o arrendamento (5 min) é renovado a cada passo, e o
+  registro do passo, o fim, o começo da volta e a falha só gravam com o token e o estado. A volta
+  relê os passos do banco. O empurrão do consentimento entra na fila da volta periódica. O Hub e o
+  serviço das escolas travam a junção e releem o recibo dentro da transação: a repetição devolve o
+  recibo gravado (nunca "mudou").
+- **H6, Auth.** A exclusão da criança vai à revisão com uma junção que prende o perfil e apaga as
+  terminadas antes do perfil; a cascata da conta legada recusa com junção que prende e apaga as
+  terminadas. O Hub apaga o livro da junção na exclusão da criança e na purga da conta. O serviço
+  das escolas não tem caminho de exclusão (o Auth leva à revisão quem tem histórico escolar): a
+  volta deixa o livro enxuto (só o que a régua das vagas precisa); a junção pronta guarda o livro
+  inteiro para a volta da equipe.
+- **H8, Hub.** Só tópicos e comentários passam para F (ver M3).
+- **Médios.** A prévia abandonada solta o par e o bilhete; `failed` prende; a volta do Hub por
+  entidade, comparando e restaurando só as colunas de dono; a troca "Escola" do mural volta inteira
+  ou fica (ponto de salvamento); a troca dos resultados do serviço das escolas só volta com o recibo
+  travado e conferido. Família: a frase do bilhete com a chave desligada é a de antes (a conferência
+  diz `profileMergeAvailable` só com a junção ligada), a tela consulta a `previewing`, o começo e o
+  resgate respondem em até cerca de 8 s (o Auth espera a prévia e segue sozinho; a borda dá 30 s ao
+  resgate), o motivo real do nascimento diferente e do conflito, "Voltar" e a conferência limpam a
+  junção e o `unavailable` do bilhete oferece usar o perfil da escola.
+- **Baixos.** O gatilho de uma junção que prende o perfil nos dois papéis; a cerca toma as travas do
+  par antes da linha; a volta da cerca só reativa S com lugar no teto de perfis da conta; o Hub e o
+  serviço das escolas recusam com `too_many_items` em vez de cortar em 200; as vagas do E6 na
+  repetição; o texto do passo pendente, os erros do andamento, a volta depois do consentimento que
+  não conferiu, a frase do rascunho e o cartão sem saída do responsável companheiro.
+- **Fica aberto.** O access JWT do Kids de S (até 900 s) continua assinado depois da cerca: o Auth
+  não tem lista de revogação; fechar essa janela cabe ao Members (recusar o perfil arquivado). O
+  `typecheck`, as suítes inteiras e os testes de banco ficam com o CI.
+
 #### Registro dos sublotes
 
 | Sublote | O quê | Commit |
@@ -6536,4 +6588,10 @@ fechada ao crachá (`SCHOOL_GALLERY_DELIVERY_CLOSED`) e a esse perfil em casa
 | M-8 | Família: a tela da junção e o cartão na página do filho | `583f586b94` |
 | M-9 | O bilhete: "Ligar o perfil que já temos" com trabalho abre a junção | `db0ec189d9` |
 | M-10 | Esta documentação (o README e os `CLAUDE.md` dos pacotes) | `da254dd9cf` |
-| M-11 | Members: o Pinta livre e o Estúdio selado de S vão para F; a cópia conta como escrita nativa; a importação certa do `CREATION_LIMITS` | (este commit) |
+| M-11 | Members: o Pinta livre e o Estúdio selado de S vão para F; a cópia conta como escrita nativa; a importação certa do `CREATION_LIMITS` | `108c917617` |
+| M-R1 | Revisão, Família: a frase de antes com a chave desligada, a prévia em `previewing`, os erros do andamento, o motivo real, a volta do `unavailable`, o rascunho, o cartão do responsável companheiro | `bdb35dbd64` |
+| M-R2 | Revisão, Hub: Date no SQL, a repetição dentro da transação, só tópicos e comentários, a volta por entidade nas colunas de dono, a troca do mural atômica, o livro na exclusão, sem cortar em 200 | `dc4ac0fa2a` |
+| M-R3 | Revisão, serviço das escolas: Date no SQL, a repetição dentro da transação, a troca dos resultados travada, as vagas do E6 na repetição, o livro enxuto na volta, sem cortar em 200 | `50e6abc4e2` |
+| M-R4 | Revisão, Auth: H1, H2, H4, H5, H6, `failed` prende, a prévia abandonada, a espera da prévia, a ordem das travas, o teto na volta da cerca, migrations `0058` (de novo) e `0059` | `686b4b6730` |
+| M-R5 | Revisão, borda: o resgate do bilhete com 30 s | `e5e619be37` |
+| M-R6 | Esta seção da revisão | (este commit) |
