@@ -1807,8 +1807,12 @@ export interface LessonDetailView {
    * Revisão do C3b: `school_origin_preparing`: o perfil veio da escola e ainda não foi admitido;
    * nenhum escritor guardaria (o canônico nunca admite e o V1 recusa), então o editor não abre.
    * Ausente = a nuvem de sempre (V1).
+   * Virada, lote V5: a família e o adulto recebem só `migrating`, na pausa da virada (esta leitura
+   * trata como a nuvem de sempre; o V1 recusa com 503 e a fila guarda). Em `legacy` e em
+   * `canonical`, ausente: o valor do transporte de todo sujeito vem com a V6, distinto de
+   * `canonical` (que aqui leva ao transporte da casa da escola).
    */
-  lessonDraftSource?: 'canonical' | 'school_origin_preparing'
+  lessonDraftSource?: 'canonical' | 'school_origin_preparing' | 'migrating'
   blocks: LessonBlockView[]
   attachments: LessonAttachmentView[]
 }

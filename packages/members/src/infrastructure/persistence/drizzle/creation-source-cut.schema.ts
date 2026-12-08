@@ -374,7 +374,8 @@ export const creationSourceImportObjects = members.table(
       name: 'creation_import_objects_pk',
       columns: [t.admissionId, t.sourceKeyHash, t.targetKeyHash],
     }),
-    unique('creation_import_objects_target_uq').on(t.targetStorageKey),
+    // Virada, lote V4: a mesma chave de destino volta num corte novo depois de um corte abortado.
+    unique('creation_import_objects_cut_target_uq').on(t.cutId, t.targetStorageKey),
     index('creation_import_objects_cut_idx').on(t.cutId, t.state),
     foreignKey({
       name: 'creation_import_objects_admission_fk',

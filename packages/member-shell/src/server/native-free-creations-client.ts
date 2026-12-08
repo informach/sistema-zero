@@ -17,6 +17,11 @@ import { awaitWithSignal } from '@sistemazero/core/http'
 import { z } from 'zod'
 import { learningDeliveryActor } from '../lib/learning-delivery-actor'
 import type { SessionUser } from '../lib/types'
+import {
+  creationSourceRetryAfterSeconds,
+  isCreationSourceMigrating,
+  upstreamRetryAfter,
+} from './creation-source-migrating'
 import { captureFreeToolAccessRead } from './free-tool-access-read'
 import type { GatewayModule, GatewayResponse } from './gateway'
 import {
@@ -36,6 +41,8 @@ export class NativeFreeClientError extends Error {
       paletteHead?: PintaPaletteHead
       studioHead?: StudioSealedHead
       reason?: 'head-changed' | 'ticket-invalid' | 'protocol-required' | 'account-deleting'
+      /** Virada, lote V5: o `retry-after` da pausa da fonte (503 `CREATION_SOURCE_MIGRATING`). */
+      retryAfter?: string
     }>,
   ) {
     super('Não foi possível concluir esta operação da criação.')
@@ -154,6 +161,11 @@ const knownErrors: Readonly<Record<string, number>> = {
   CREATION_SUBJECT_GENERATION_CONFLICT: 409,
   CREATION_OBJECT_NOT_PROMOTABLE: 409,
   TOO_MANY_REQUESTS: 429,
+  // Virada, lote V5: a régua da fonte nos transportes canônicos (escuros antes da V7). `legacy`
+  // pede para reabrir pelo V1; `frozen` é a pausa; o perfil removido não grava.
+  CREATION_REOPEN_REQUIRED: 409,
+  CREATION_SOURCE_MIGRATING: 503,
+  LEARNER_PROFILE_REMOVED: 410,
 }
 function remoteError(response: GatewayResponse): never {
   const parsed = errorBody.safeParse(response.body)
@@ -162,6 +174,11 @@ function remoteError(response: GatewayResponse): never {
       ...parsed.data.details,
       ...(parsed.data.studioHead ? { studioHead: parsed.data.studioHead } : {}),
       ...(parsed.data.reason ? { reason: parsed.data.reason } : {}),
+      ...(isCreationSourceMigrating(response)
+        ? {
+            retryAfter: String(creationSourceRetryAfterSeconds(upstreamRetryAfter(response))),
+          }
+        : {}),
     })
   throw new NativeFreeClientUnavailableError()
 }

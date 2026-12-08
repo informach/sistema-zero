@@ -1,12 +1,20 @@
 import type { AccessShadowService } from './application/access-rights/access-shadow.service'
+import { CanonicalPintaCausalService } from './application/creations/canonical-pinta-causal.service'
 import { FreeToolAccessService } from './application/creations/free-tool-access.service'
 import { NativeFreeCreationsService } from './application/creations/native-free-creations.service'
 import { createCurrentLearningActorHttpGateway } from './infrastructure/gateways/current-learning-actor-http.gateway'
+import { DrizzleCreationSourceGateReader } from './infrastructure/persistence/drizzle/creation-source-gate'
 import type { Database } from './infrastructure/persistence/drizzle/db'
 import { DrizzleFreeToolAccessReader } from './infrastructure/persistence/drizzle/free-tool-access.reader'
 import { DrizzleCanonicalLearningCreationsRepository } from './infrastructure/persistence/drizzle/learning-creations.repository'
+import { DrizzleLearningPintaCausalRepository } from './infrastructure/persistence/drizzle/learning-pinta-causal.repository'
 
-/** Prepared composition; the source cutover and route mounting remain explicit. */
+/**
+ * Virada, lote V5: as ferramentas livres no armazenamento canônico (NativeFree: Estúdio, Pinta e
+ * Molda, as intenções numeradas, a paleta e o Estúdio selado) e o grafo causal canônico do Pinta,
+ * montados no composition root e escuros antes da V7: as rotas recusam fora de `canonical`
+ * (`source`) e os gravadores conferem de novo sob a trava.
+ */
 export function createNativeFreeCreations(input: {
   db: Database
   clock: () => Date
@@ -19,6 +27,7 @@ export function createNativeFreeCreations(input: {
 }) {
   const { db, clock, env, shadow } = input,
     reader = new DrizzleFreeToolAccessReader(db, clock),
+    source = new DrizzleCreationSourceGateReader(db),
     access = new FreeToolAccessService({
       actors: createCurrentLearningActorHttpGateway({
         baseUrl: env.AUTH_BASE_URL,
@@ -34,10 +43,19 @@ export function createNativeFreeCreations(input: {
     httpDeps: {
       nativeFreeCreations: {
         internalToken: env.INTERNAL_API_TOKEN,
+        source,
         access,
         creations: new NativeFreeCreationsService({
           access,
           creations: new DrizzleCanonicalLearningCreationsRepository(db, clock),
+        }),
+      },
+      canonicalPintaCausal: {
+        internalToken: env.INTERNAL_API_TOKEN,
+        source,
+        causal: new CanonicalPintaCausalService({
+          access,
+          causal: new DrizzleLearningPintaCausalRepository(db, clock),
         }),
       },
     },

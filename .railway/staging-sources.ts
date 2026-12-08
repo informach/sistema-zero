@@ -9,15 +9,19 @@ import type { SourceConfig } from 'railway/iac'
 // criar a variável de repositório: o plano não pode mudar a origem.
 // O serviço de IA (05/12/2026) nasceu sem origem e entra igual: sem branch, sem autodeploy nativo
 // (quem publica é o CI, pelo sha validado).
+// O Multiplayer (lote 6.1, 07/12/2026) nasce no mesmo molde do Escola: criado no painel, toggle
+// nativo desligado e só na IaC com `MULTIPLAYER_SERVICE_ID` (`staging-gates.mjs`).
 export const STAGING_QUALIFIED_GITHUB_SOURCES = Object.freeze({
   institutions: Object.freeze({ type: 'github', repo: 'informach/sistema-zero' }),
   escola: Object.freeze({ type: 'github', repo: 'informach/sistema-zero' }),
   ai: Object.freeze({ type: 'github', repo: 'informach/sistema-zero' }),
-} satisfies Record<'institutions' | 'escola' | 'ai', SourceConfig>)
+  multiplayer: Object.freeze({ type: 'github', repo: 'informach/sistema-zero' }),
+} satisfies Record<'institutions' | 'escola' | 'ai' | 'multiplayer', SourceConfig>)
 
 export function qualifiedStagingSource(name: string): SourceConfig | undefined {
   if (name === 'institutions') return STAGING_QUALIFIED_GITHUB_SOURCES.institutions
   if (name === 'escola') return STAGING_QUALIFIED_GITHUB_SOURCES.escola
   if (name === 'ai') return STAGING_QUALIFIED_GITHUB_SOURCES.ai
+  if (name === 'multiplayer') return STAGING_QUALIFIED_GITHUB_SOURCES.multiplayer
   return undefined
 }

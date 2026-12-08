@@ -1,5 +1,42 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Transportes canônicos de todo sujeito, no escuro (virada, lote V5, 07/12/2026)
+
+- `routes/native-creations.ts` (`createNativeCreationRoutes`, no `createShell`): os rascunhos da aula
+  no armazenamento canônico para todo sujeito (`createCanonicalLessonCreationRoutes`, a mesma família
+  do C1 e do C3b, com o `subjectId` da sessão) e as ferramentas livres canônicas (listar, baixar,
+  apagar e o envio numerado de Pinta e Molda, sobre os `server/native-*`). Atalhos
+  `src/app/api/criacoes/**` no Kids, no Família e no Escola.
+- A sessão de agora: o perfil do Kids (de qualquer origem) ou a conta adulta, com `x-sz-session` e
+  `x-sz-viewer`. Escuras antes da V7: o Members recusa fora de `canonical` (409
+  `CREATION_REOPEN_REQUIRED`; a pausa 503 `CREATION_SOURCE_MIGRATING` com `retry-after`, que o BFF
+  repassa). O cliente privado do NativeFree agora passa esses códigos e o `LEARNER_PROFILE_REMOVED`.
+- `LessonDraftSubject` aceita `{ accountId }` (o espaço `creations/adult/`).
+- ⚠️ **`lessonDraftSource` da família e do adulto:** só `migrating` (a pausa), que o player de hoje
+  trata como a nuvem de sempre. Em `legacy` e em `canonical` o servidor não manda nada: o player de
+  hoje leva `canonical` ao transporte da casa da escola (`schoolOriginLessonDraftCloudFor`,
+  `schoolOriginLessonPlayer`), o que quebraria os rascunhos e as entregas de toda criança da
+  família. A V6 traz um valor distinto (`canonical_subject`) junto com o cliente.
+- Nenhum cliente chama estas rotas ainda: a V6 porta os clientes. Detalhes:
+  `docs/implantacao/escola/README.md`, "Virada, lote V5: transportes canônicos (escuro)".
+- Teste: `tests/native-creations-routes.test.ts`.
+
+## Virada, lote V4: os bytes da importação do histórico, no escuro (07/12/2026)
+
+- **`server/creation-history-import-files.ts`** (`copyCreationHistoryImportObjects`). Pega os
+  objetos planejados da pré-cópia no Members (`/members/internal/creation-source-cut/objects/claim`,
+  contrato em `@sistemazero/core/creations/creation-history-import-wire`), copia a chave V1 para a
+  canônica, lê o destino, abre o gzip, confere o JSON e manda a medida (`/measure`, com o
+  `planHash` da entrada). O Members só aceita bytes idênticos. Nunca apaga nada.
+- ⚠️ **Nunca sobrescreve, nem numa corrida.** Grava com `r2CreateObjectUgc` (`If-None-Match: *`:
+  o R2 recusa com 412). Destino igual: só mede; diferente (uma chave reaproveitada com a cópia da
+  linha antiga): conta em `conflicts` e não mede. O Members pula o sujeito cercado ou apagado no
+  claim e na medida.
+- **Transporte privado.** A rota fica fora do gateway público (token interno). Nada vivo chama o
+  módulo: a V7 liga o trabalhador na rede privada para o ensaio na staging.
+- **Teste:** `tests/creation-history-import-files.test.ts` (R2 e transporte falsos). Detalhes:
+  `docs/implantacao/escola/README.md`, "Virada, lote V4: motor de importação (escuro)".
+
 ## `rankingDefault` no `/gamification/me` (proteção do menor, 07/12/2026)
 
 - `GamificationMeView.rankingDefault` (só no Kids): o padrão do ranking pela faixa da IDADE, pronto

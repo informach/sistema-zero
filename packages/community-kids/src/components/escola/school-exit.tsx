@@ -48,18 +48,22 @@ function settled(limitMs: number): Promise<void> {
  * estado em texto, e a criança volta para terminar ou sai mesmo assim. Com tudo salvo, encerra a
  * sessão do crachá no Auth, mostra o que ficou guardado e devolve o tablet para o próximo colega
  * (a página carrega de novo, sem nada da vez anterior na memória).
+ *
+ * `now` (o relógio do prazo) e `navigate` existem para o teste; a página usa os de sempre.
  */
 export function SchoolExit({
   nickname,
   institutionName,
   deviceLabel,
   waitMs = 5_000,
+  now = Date.now,
   navigate = (href: string) => window.location.replace(href),
 }: {
   nickname: string
   institutionName: string | null
   deviceLabel: string | null
   waitMs?: number
+  now?: () => number
   navigate?: (href: string) => void
 }) {
   const { call } = useSchoolApi()
@@ -103,15 +107,15 @@ export function SchoolExit({
     started.current = true
     // C2: o rascunho do editor da aula sobe antes de conferir. Revisão: um prazo só para subir e
     // para esperar as gravações em andamento (nunca o dobro).
-    const deadline = Date.now() + waitMs
+    const deadline = now() + waitMs
     void flushSchoolWork(waitMs)
-      .then(() => settled(Math.max(0, deadline - Date.now())))
+      .then(() => settled(Math.max(0, deadline - now())))
       .then(() => {
         const pending = pendingSchoolWork()
         if (pending.length) setState({ kind: 'pending', items: pending })
         else void leave()
       })
-  }, [leave, waitMs])
+  }, [leave, now, waitMs])
 
   return (
     <SchoolFullFrame institutionName={institutionName} deviceLabel={deviceLabel}>

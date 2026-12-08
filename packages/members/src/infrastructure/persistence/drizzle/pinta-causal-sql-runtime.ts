@@ -14,7 +14,10 @@ import {
 } from './learning-storage-context'
 import { learningAudience, learningSubjectCoordinates } from './learning-subject-coordinates'
 import { assertLegacyCreationProfileOrigin } from './legacy-creation-profile-origin'
-import { assertCanonicalCreationWrite } from './lesson-creation-sql-context'
+import {
+  assertCanonicalCreationRead,
+  assertCanonicalCreationWrite,
+} from './lesson-creation-sql-context'
 import type { PintaCausalActor } from './pinta-causal-scope'
 import { withPrivateLearningStorage } from './private-learning-storage'
 import { accountDeletionFences } from './schema'
@@ -81,9 +84,11 @@ export async function withPintaSqlStore<T>(
       }
     }
     await qualifyCreationSubjectGeneration(tx, context, write, budget)
-    // Virada, lote V1 (Bloqueio A): o grafo canônico da família e do adulto não grava com a fonte
-    // global em `frozen`; o perfil institucional segue a regra de sempre (volta sem ler).
+    // Virada, lotes V1 e V5 (Bloqueio A): o grafo canônico da família e do adulto só grava e só lê
+    // com a fonte global em `canonical`; o perfil institucional segue a regra de sempre (volta sem
+    // ler).
     if (write) await assertCanonicalCreationWrite(tx, budget, context)
+    else await assertCanonicalCreationRead(tx, budget, context)
     await budget()
     await assertCanonicalCreationProvenance(tx, selection.identity)
     if (write) {

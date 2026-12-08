@@ -24,6 +24,7 @@ import type { SchoolSeatAuthority } from './domain/ports/school-student-lessons.
 import type { StaffLearningPreviewAuthority } from './domain/ports/staff-learning-preview-authority.port'
 import type { StudioRuntimePolicy } from './domain/studio/runtime-policy'
 import { DrizzleCreationSourceModeReader } from './infrastructure/persistence/drizzle/creation-source-control'
+import { DrizzleCreationSourceGateReader } from './infrastructure/persistence/drizzle/creation-source-gate'
 import type { Database } from './infrastructure/persistence/drizzle/db'
 import { DrizzleLearningActivityRepository } from './infrastructure/persistence/drizzle/learning-activity.repository'
 import { DrizzleLearningCertificateRepository } from './infrastructure/persistence/drizzle/learning-certificate.repository'
@@ -79,6 +80,8 @@ export function createLearningExecution(input: {
     creationSource: new DrizzleCreationSourceModeReader(db),
     // Revisão do C3b: em casa, o perfil assumido da escola só recebe o escritor canônico já admitido.
     schoolOriginAdmission: new DrizzleSchoolOriginAdmissionReader(db, clock),
+    // Virada, lote V5: a família e o adulto dizem onde guardam os rascunhos da aula pela fonte.
+    creationSourceGate: new DrizzleCreationSourceGateReader(db),
     authorization: new LearningLessonAuthorization({
       own: new LearningOwnIdentityService({ regular: input.regular, clock }),
       courses: input.courses,

@@ -20,6 +20,7 @@ import {
 import type {
   CreationHistoryAuthorityInput,
   CreationHistoryClassificationRepository,
+  CreationHistoryClassifyOptions,
 } from '../../../domain/ports/creation-history-repository.port'
 import { canonicalJson } from '../../../domain/shared/stable-json'
 import { assertAdultNamespaceOpen } from './adult-namespace-lifecycle'
@@ -52,8 +53,16 @@ function sameKey(key: CreationHistoryKey) {
     eq(heads.scopeRef, key.scopeRef),
   )
 }
-/** O operador escolhe o namespace; esta função apenas recusa seleção incompatível com fatos atuais. */
-function qualifySelection(identity: LearningStorageIdentity, facts: HistoryIdentityRecord) {
+/**
+ * O operador escolhe o namespace; esta função apenas recusa seleção incompatível com fatos atuais.
+ * Virada, lote V4: o classificador automático aceita o perfil arquivado (decisão de 06/12), por
+ * opção explícita; sem ela, só o perfil ativo, como antes.
+ */
+function qualifySelection(
+  identity: LearningStorageIdentity,
+  facts: HistoryIdentityRecord,
+  options: CreationHistoryClassifyOptions = {},
+) {
   if (identity.kind === 'adult_account') {
     if (
       facts.account?.status !== 'active' ||
@@ -62,7 +71,9 @@ function qualifySelection(identity: LearningStorageIdentity, facts: HistoryIdent
     )
       throw new CreationHistoryConflictError()
   } else if (
-    facts.profile?.status !== 'active' ||
+    !facts.profile ||
+    (facts.profile.status !== 'active' &&
+      !(options.archivedProfiles === 'allow' && facts.profile.status === 'archived')) ||
     facts.profile.id !== identity.profileId ||
     facts.profile.recordCreatorAccountId !== identity.creatorAccountSnapshotId ||
     (facts.creation && facts.creation.creatorAccountId !== identity.creatorAccountSnapshotId)
@@ -78,7 +89,11 @@ export class DrizzleCreationHistoryClassificationRepository
     private readonly db: Database,
     private readonly clock: () => Date,
   ) {}
-  classify(authority: CreationHistoryAuthorityInput, input: ClassifyCreationHistory) {
+  classify(
+    authority: CreationHistoryAuthorityInput,
+    input: ClassifyCreationHistory,
+    options: CreationHistoryClassifyOptions = {},
+  ) {
     const command = ClassifyCreationHistorySchema.parse(input),
       ids = HistoryIdentityInspectionRequestSchema.parse(authority.expectedRequest).ids
     if (ids.length !== 1 || ids[0] !== command.key.userId) throw new CreationHistoryConflictError()
@@ -122,7 +137,7 @@ export class DrizzleCreationHistoryClassificationRepository
           throw new CreationHistoryConflictError()
         const identity = command.decision.kind === 'assign' ? command.decision.subject : null
         if (identity) {
-          qualifySelection(identity, facts)
+          qualifySelection(identity, facts, options)
           const origin =
             identity.kind === 'adult_account'
               ? identity.accountId

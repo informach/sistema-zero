@@ -17,6 +17,7 @@ import { createHelpdeskRoutes } from './routes/helpdesk'
 import { createHubRoutes } from './routes/hub'
 import { createLearnerProfileRoutes } from './routes/learner-profile'
 import { createLiveRoutes } from './routes/live'
+import { createNativeCreationRoutes } from './routes/native-creations'
 import { createPensaRoutes } from './routes/pensa'
 import { createPintaCausalRoutes } from './routes/pinta-causal'
 import { createPintaPaletteWrites } from './routes/pinta-palette-writes'
@@ -152,6 +153,10 @@ export function createShell(cfg: ShellConfig) {
     ...createSchoolLessonCreationRoutes({ tablet: schoolTablet, gateway }),
     // C3b: os rascunhos da aula em casa do perfil assumido da escola (o mesmo escritor canônico).
     ...createSchoolOriginLessonCreationRoutes({ session, refresh: gateway, gateway }),
+    // Virada, lote V5: os transportes canônicos de todo sujeito (os rascunhos da aula e as
+    // ferramentas livres), escuros antes da V7: o Members recusa fora de `canonical` (o perfil da
+    // escola segue a regra dele nos rascunhos da aula).
+    ...createNativeCreationRoutes({ session, refresh: gateway, gateway }),
     // Revisão do C3b: a entrega do desenho do Pinta em casa desse perfil, do objeto canônico.
     ...createSchoolOriginPintaDeliveryRoutes({ session, refresh: gateway, gateway }),
     // D3: a galeria da aula em casa desse perfil, com os trabalhos da própria aula.

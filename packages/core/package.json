@@ -101,6 +101,7 @@
     "./creations/current-owned-lesson": "./src/creations/current-owned-lesson.ts",
     "./creations/creation-history-key": "./src/creations/creation-history-key.ts",
     "./creations/creation-source-cut": "./src/creations/creation-source-cut.ts",
+    "./creations/creation-history-import-wire": "./src/creations/creation-history-import-wire.ts",
     "./creations/free-tool-access": "./src/creations/free-tool-access.ts",
     "./creations/storage-namespace": "./src/creations/storage-namespace.ts",
     "./creations/molda-content-fingerprint": "./src/creations/molda-content-fingerprint.ts",
