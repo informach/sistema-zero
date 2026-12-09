@@ -758,3 +758,114 @@ isso não é qualificação de todos os pins históricos nem de objetos/injeçõ
 julgamento ou desempenho integral. Não houve integração/deploy deste motor, mudança de
 catálogo, critérios ou dados de alunos. A continuação é o serviço privado hospedado,
 seguido dos consumidores/fluxos/caminhos e demais gates já listados no plano.
+
+
+### Serviço privado de curadoria do SDK — 09/12/2026
+
+Fonte de código: `5aaa39d0cba93dec07576b43a2bf59ffb24fcd32`.
+Implementados o protocolo `python-sdk-service`, cliente `curateStudioPythonSdk`,
+`PythonSdkCurationJob`, ledger SQLite, ingresso S2S e executor/driver de produção.
+O pedido vincula contexto, metadados/revisão do alvo, SDK original, imports e SHA da
+fonte canônica do curador. A finalidade `python-sdk-namespace` é distinta da
+compilação; nenhum recibo vira grant/nota nem relatório de um compilador novo é
+reclassificado como execução do SDK antigo.
+
+O cliente reconfere a autorização antes/depois das operações, atesta o mesmo digest
+antes de devolver e expõe atestação/retirada. Os consumidores ainda devem manter o
+lease válido ao julgar e retirar ao final. Cancelamento do solicitante/retirada de
+permissão não impede a confirmação independente de limpeza. Resposta de admissão
+perdida é retirada por dono/nonce. Atestação detecta alteração de contexto, geração,
+SDK, inventário ou curador; SDK/recibos enviados por navegador não são autoridade.
+
+O ingresso exige token antes de ler o corpo e não oferece upload. Só metadados do
+original entram. Materializam-se o SDK admitido e uma fonte técnica controlada;
+não há porta para ler fonte/asset original. A operação sdk-curation reutiliza a
+materialização verificada sem exigir a capacidade do compilador novo. O driver
+canônico de produção usa um navegador/worker para todas as páginas, valida a parada
+e seu relatório; o host verifica novamente. O arquivo do relatório mantém modo0600.
+
+`PythonSdkCurationJob` possui finalidade/namespace próprios, não mistura arquivos
+com o serviço de compilação e não usa armazenamento público de projetos/prévias.
+O helper de metadados SQL é compartilhado; os ledgers e tabelas permanecem distintos.
+Payload em blocos64KiB é apagado na MESMA transação da retirada/resultado. Só o
+comprovante mínimo permanece até expirar. SDKs active/retired admitidos pelo catálogo
+podem ser usados; revogados não são readmitidos. Configuração/bindings/token/revisão
+permanecem cercados entre etapas assíncronas. A limpeza independe de readmitir o SDK.
+
+Prazos:referência15min, execução120s, driver105s, destruição5s, retirada do cliente10s
+e tombstone até60s após a expiração. Alarmes são persistidos antes da alocação; o
+estado mais recente reconcilia o único alarme após admissão repetida/intercalada,
+sem alongar o deadline de uma execução. Reinício/resposta de limpeza perdida não
+transforma SDK pendente em sucesso. Referências da infraestrutura:
+[alarmes](https://developers.cloudflare.com/durable-objects/api/alarms/) e
+[SQL transacional](https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/).
+
+Focal [48368624340](https://github.com/informach/sistema-zero/actions/runs/48368624340)
+APROVADO na fonte final:38 testes de contratos/cliente/ingresso/isolamento (incluindo
+as regressões do serviço de fontes), tipos Core/runtime e tipos dos testes do executor.
+Duas provas Bun executam RPC/SQLite REAL em workerd no GitHub:5 cenários já existentes
+de fontes e7 cenários da curadoria. Os cenários internos NÃO são somados como testes
+Bun independentes. A curadoria cobre:
+
+1. Admissão idempotente, payload acima de64KiB, geração errada, sucesso com limpeza,
+   reinício, atestação persistida, recusa de regressão da limpeza e retirada/purge.
+2. Cancelamento antes da abertura, impedindo admissão tardia.
+3. Falha de destruição, ausência de recibo e retomada por alarme após reinício.
+4. Resposta de destruição perdida e recuperação sem fixar uma promessa expirada.
+5. Cancelamento durante execução; resposta tardia não é aceita. Abertura repetida não
+   adia o alarme/deadline da execução ativa.
+6. SDK revogado entre abertura e execução, recusado antes de executar.
+7. Expiração de execução, retirada persistida e encerramento sem comprovante.
+
+O harness também envia JSON inválido sem token ao handler REAL do Worker e exige401.
+O SDK desse harness é um transporte controlado, não prova de execução Python. A prova
+com os SDKs reais vem da imagem abaixo, sem mocks do produtor ou do adaptador.
+
+Matriz [48368971134](https://github.com/informach/sistema-zero/actions/runs/48368971134)
+APROVADA:1060 funcionais/25 grupos,5 PostgreSQL reais,3 inventário,10 observador/
+navegador/lifecycle e tipos Core/Studio/Members/Admin/runtime, incluindo testes.
+Os7 internos CDP não são somados novamente. Inventário150 manifestos/1974 objetivos,
+zero falhas; não significa que esses objetivos já foram migrados/aceitos individualmente.
+
+Imagem [48370073732](https://github.com/informach/sistema-zero/actions/runs/48370073732)
+APROVADA: todos os smokes anteriores, as10 sondas por instância com cálculo certo/errado,
+análise privada, Three/Pro/regiões/isolamento e os5 casos do curador. Agora também roda
+o ADAPTADOR E DRIVER DE PRODUÇÃO em stdlib, Turtle, Pygame Zero e Raylib2D/3D: em cada
+caso o inventário coincide com a captura direta, parada/destruição são confirmadas e
+o programa original com raise sentinela permanece sem execução/materialização.
+
+O primeiro ensaio48367546626 não é aceite: bloqueou no primeiro arquivo da porta de
+escrita de QA, antes de executar o produtor. A correção5aaa39d0cb usa a mesma escrita
+em fluxo verificada pela análise privada, sem aumentar deadlines. Tipos das fixtures
+(Request de entrada/sobrecarga de escrita) também foram corrigidos nas fronteiras,
+sem casts/supressões. A porta Docker lê o relatório protegido pelo contêiner;
+[Docker cp](https://docs.docker.com/reference/cli/docker/container/cp/) preserva a
+permissão e cria a cópia com o dono do destino, sem trocar o UID do processo testado.
+Nenhuma permissão do arquivo de produção foi relaxada.
+
+SDK candidato oficial permanece único,131 arquivos, incluindo Pinta:
+`2685ec7d638cf4ae39137abd5872ab0a64f141ca5f11a86d596273bbab64a6d2`.
+Perfil gerado em48366430868, reconferido no CI final:
+`0ab1ce91bb8c712988f55ea13d92eb1b163d437b1ecfdb285738a16a304c6d7f`.
+Artefato `studio-runtime-image-5aaa39d0cba93dec07576b43a2bf59ffb24fcd32`,510988770 bytes.
+Digest do artefato GitHub (não ID Docker):
+`sha256:b1e7967e464fb29dc3afe3dfc6aa1e3cc68e629bb39fbbe37b2734c6fda029db`.
+A imagem grande NÃO foi baixada. Apenas contratos/recibos pequenos no D:, Biome/diff
+locais leves. Nenhum teste, compilação, contêiner, geração ou processo pesado local.
+
+Limites que continuam abertos: consumidor Members com seleção/união correta dos
+imports SDK dos snapshots (distinguindo módulos próprios e preloads), caminhos de
+objetos/sprites e injeções tardias, matching/fluxos/conceitos JS/Python, julgamento
+em todos os destinos, migração com backup/CAS e medição integral/meta15s. O serviço
+não é ativação do motor, admissão de todos os SDKs históricos nem aceite hospedado
+após integração. Sem integração/deploy, catálogo/critério/projeto/progresso/recompensa
+alterados. A implantação e o aceite da fonte integrada seguem sendo gates futuros.
+
+
+Reconferência nativa Python na mesma fonte:
+[48372379476](https://github.com/informach/sistema-zero/actions/runs/48372379476) APROVADA.
+Mantidas as provas nativas de vínculos/namespace/projeção,18 casos internos do curador,
+7 contratos de preparação/projeção,28 casos de registro de módulos e os controles
+anteriores de execução/resultado errado. Não recontar os testes internos como casos
+Bun adicionais. Todos os quatro gates finais estão concluídos com sucesso na mesma
+fonte; rodadas anteriores com falha/cancelamento não substituem esses aceites.

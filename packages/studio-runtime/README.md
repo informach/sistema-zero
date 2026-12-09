@@ -17,6 +17,47 @@ mutação) e `bun docs/aulas-interativas-tecnico/qa/jardim-browser.ts 3d <cenár
 `jeffrey`, `guardado` e `regador:x,z`. Mudou o runtime: `bun run gen:validation-profile` e deploy do
 Worker (staging e produção) para chegar às aulas.
 
+## Curadoria privada do SDK Python — candidata sem implantação (09/12)
+
+`PythonSdkCurationJob` tem finalidade, nonce/geração, SQLite e sandbox exclusivos.
+O SDK original é admitido pelo catálogo atual (`STUDIO_PYTHON_DISTRIBUTIONS_SHA256`),
+com a capacidade `project-missions-v1`. Não troca o SDK do projeto pelo compilador
+novo. Não recebe código de aluno, inicial, solução nem respostas esperadas; só
+materializa o programa canônico de curadoria e os bytes verificados do SDK original.
+O driver de produção (`runtime/python-sdk-curation.mjs`) e o host verificam o relatório
+separadamente, exigindo a revisão técnica, o SDK correto e a parada confirmada.
+
+Todas as operações exigem S2S ANTES da leitura do corpo. Não há rota de upload:
+
+| Operação | Resultado |
+|---|---|
+| `POST /v1/python/sdk-curations` | Admite metadados/contexto/imports/curador e escopo do servidor; devolve referência |
+| `POST .../curate` | Uma execução SDK-only; devolve inventário e comprovante após limpeza confirmada |
+| `POST .../receipt` | Atesta o mesmo comprovante ainda vigente no coordenador |
+| `POST .../remove` | Retira pelo dono/nonce, mesmo sem resposta de admissão, e confirma limpeza |
+
+`curateStudioPythonSdk` recebe uma autorização atual do chamador, a reconfere entre
+etapas, atesta antes de devolver e fornece `attest`/`retire`. O consumidor precisa
+atestar antes de usar a evidência e retirar o lease ao terminar; uma falha de limpeza
+é propagada. A retirada tem prazo independente do cancelamento do solicitante.
+O digest do comprovante não é assinatura, grant ou nota: a autoridade vem do
+coordenador S2S vigente e da autorização contextual do consumidor. O recibo vincula
+dono, nonce, geração, contexto, alvo/revisão, SDK, fonte canônica do curador e inventário.
+
+Metadados em blocos de64KiB ficam no SQLite do job, sem fontes nem inventário em R2.
+Ao terminar/retirar, o payload é apagado na mesma transação da mudança de estado;
+só o comprovante mínimo fica até expirar. A referência dura15min, a execução120s,
+o processo105s e cada confirmação de destruição5s. Alarmes persistidos antes da
+alocação retomam a limpeza após reinício, erro ou resposta perdida; o tombstone
+permanece até60s após expirar. Mudança de catálogo/bindings/token impede aceitar o
+resultado. Retirada e limpeza continuam disponíveis sem readmitir o SDK revogado.
+
+O inventário inicial cobre APIs/aliases; não prova saúde do programa, correção de
+objetivo nem ausência de valores criados depois (como screen no Pygame Zero).
+Objetos/sprites, injeções tardias, matching e consumidores continuam no plano.
+A classe/binding e a migration estão declarados para futura integração; nenhuma
+implantação ou ativação deste serviço foi realizada por este lote.
+
 ## Análise privada de fontes Python — candidata sem implantação (07/12)
 
 O motor semântico em `feat/objectives-complete-20261206` inclui um serviço complementar de
