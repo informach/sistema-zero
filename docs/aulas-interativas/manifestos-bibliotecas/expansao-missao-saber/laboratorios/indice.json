@@ -11,8 +11,8 @@
   "files": [
     {
       "path": "bibliotecas/missao-saber-laboratorios-explorador-01.json",
-      "bytes": 400159,
-      "sha256": "8375499aa5ea143755ab6b07ca1aaf5cc8aedda71b91ea3e6ea9b342f9fdffca",
+      "bytes": 437311,
+      "sha256": "f575a1bfa78326577744babfee2a7bc521cf3206eb16af838809df8b0b9e8c63",
       "activityKeys": [
         "laboratorio.l01.dezenas-ate-cem",
         "laboratorio.l01.mais-menos",
@@ -41,8 +41,8 @@
     },
     {
       "path": "bibliotecas/missao-saber-laboratorios-construtor-01.json",
-      "bytes": 667532,
-      "sha256": "bc7a9d338ae16b20bfcd06b64e32d51d6fa2f5b4e6bde6549da6169723c5b543",
+      "bytes": 728212,
+      "sha256": "48646cfc438190bfc654819dd5145985adc4665df115bef1e430c502bc7e2cde",
       "activityKeys": [
         "laboratorio.l01.agrupar-e-contar",
         "laboratorio.l01.repartir-com-sobras",
@@ -86,8 +86,8 @@
     },
     {
       "path": "bibliotecas/missao-saber-laboratorios-inventor-01.json",
-      "bytes": 922902,
-      "sha256": "095237cb71a2954fb8cebd4c2364fa5109f6d4d9bc7ebb2b5f8bda10ea33c26a",
+      "bytes": 1003058,
+      "sha256": "96bb3f4a93d6899dda04e1bf13289c0edeab56f45ea3d919484b5e9f8917db96",
       "activityKeys": [
         "laboratorio.l02.fracao-de-quantidade",
         "laboratorio.l02.recuperar-inteiro",
@@ -143,8 +143,8 @@
     },
     {
       "path": "bibliotecas/missao-saber-laboratorios-inventor-02.json",
-      "bytes": 559583,
-      "sha256": "f943ba1fc09bdf82b44bdde5fa109b43a960a559fa867855b883a0738c750a3e",
+      "bytes": 614293,
+      "sha256": "f7effe68917d91a011805e85723fc28966c55992b2e28ce7a9ca8d1974c482ec",
       "activityKeys": [
         "laboratorio.l12.listar-sem-repetir",
         "laboratorio.l12.casos-e-complementar",
@@ -184,8 +184,8 @@
     },
     {
       "path": "bibliotecas/missao-saber-laboratorios-arquiteto-01.json",
-      "bytes": 891483,
-      "sha256": "5a6900db3e5f4cd03e773ac769961f31f6bcbcf17088f5d51ecb3e36710f22df",
+      "bytes": 971913,
+      "sha256": "3f7785d9a1c8c84249742b6c67cf3271507f55c1e4ee22db60f9c721b704df67",
       "activityKeys": [
         "laboratorio.l03.taxa-de-variacao",
         "laboratorio.l03.pontos-percentuais",
@@ -241,8 +241,8 @@
     },
     {
       "path": "bibliotecas/missao-saber-laboratorios-arquiteto-02.json",
-      "bytes": 900789,
-      "sha256": "833c87d6381b855cea93089fec831cb3dfea1d12a4975a06e2d36851706fd4d2",
+      "bytes": 983388,
+      "sha256": "a9ac98a422796e1d4170d1467441c331464109c0a3a3f9355e84b56179dd975b",
       "activityKeys": [
         "laboratorio.l12.senhas-e-restricoes",
         "laboratorio.l12.filas-com-bloco",
@@ -298,8 +298,8 @@
     },
     {
       "path": "bibliotecas/missao-saber-laboratorios-arquiteto-03.json",
-      "bytes": 111471,
-      "sha256": "2cdcd3e227fbf039ce762fd1bc12aa131a97205c1577947448e8ab1139dc60d0",
+      "bytes": 121825,
+      "sha256": "970359bd6334d7b073dafe1f3f94460fd9b906024eb84816e4f3a803bec89983",
       "activityKeys": [
         "laboratorio.l18.classificar-distancias",
         "laboratorio.l18.alturas-e-projecoes",
@@ -311,8 +311,8 @@
     },
     {
       "path": "bibliotecas/missao-saber-laboratorios-visionario-01.json",
-      "bytes": 909687,
-      "sha256": "cf7fea9bb0cfbe6e3b336a31553e7d6bbfbc3e41513d6e666994daa52648b919",
+      "bytes": 993844,
+      "sha256": "86bf762f20e3a3baf16cb199c310b2423df717579be8b902590a42dce1442856",
       "activityKeys": [
         "laboratorio.l05.cobertura-por-triminos",
         "laboratorio.l05.cortar-completar-area",
@@ -368,8 +368,8 @@
     },
     {
       "path": "bibliotecas/missao-saber-laboratorios-visionario-02.json",
-      "bytes": 900175,
-      "sha256": "6dd228e04b24f88440ba8eb8fe9fc5036d9ce05dd386f6b3d136a7e6c506eb47",
+      "bytes": 985510,
+      "sha256": "11191ce1a76115bf0d1adc1218e6d0dd58d221666e82fcc194d5c7e901f93505",
       "activityKeys": [
         "laboratorio.l11.vertice-e-extremos",
         "laboratorio.l11.relacoes-e-funcoes",
@@ -425,8 +425,8 @@
     },
     {
       "path": "bibliotecas/missao-saber-laboratorios-visionario-03.json",
-      "bytes": 578943,
-      "sha256": "aa94937efe9ac5f0524f6e543a679a627d8ede5bd8c289257cef93f0c53b42c3",
+      "bytes": 626547,
+      "sha256": "512d071b66290a8541443555c0fc225fb95d6e4bf37b9d39aa8f4c20de507f79",
       "activityKeys": [
         "laboratorio.l17.prazo-carencia-liquidez",
         "laboratorio.l17.impostos-taxas-liquido",

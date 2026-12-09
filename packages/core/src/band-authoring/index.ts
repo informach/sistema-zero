@@ -22,6 +22,10 @@ import { CreatorCapabilitySchema } from '../creator-tools/capabilities'
 import { IdentityUuidSchema } from '../identity'
 import { INSTITUTION_GRADES, type InstitutionGrade } from '../institutions'
 import {
+  type PedagogicalClassifications,
+  PedagogicalClassificationsSchema,
+} from '../learning-difficulty'
+import {
   SOCIOEMOTIONAL_SKILL_DEFINITIONS,
   SOCIOEMOTIONAL_SKILLS,
   type SocioemotionalSkill,
@@ -278,6 +282,8 @@ export const CatalogBnccCodeSchema = z
   .refine((code) => findBnccSkill(code) !== null, 'Habilidade fora do catálogo da BNCC.')
 
 export const CourseBandMarkingsSchema = z.strictObject({
+  /** Ausente preserva a classificação existente; vazio remove a marcação, sem inferir nível. */
+  pedagogicalClassifications: PedagogicalClassificationsSchema.optional(),
   /** A faixa do curso; `null` = ainda sem faixa (não aparece em trilha para as crianças). */
   ageBand: AgeBandSchema.nullable(),
   /** Aparece em "Para todas as idades" de qualquer faixa e pode entrar em qualquer trilha. */
@@ -311,6 +317,7 @@ export interface CourseBnccRefView {
 
 export interface CourseBandMarkingsView {
   readonly courseId: string
+  readonly pedagogicalClassifications?: PedagogicalClassifications
   readonly ageBand: AgeBand | null
   readonly allAges: boolean
   readonly primaryArea: LearningAreaSlug | null

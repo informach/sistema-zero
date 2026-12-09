@@ -22,8 +22,8 @@ describe('volta da página do curso', () => {
     })
   })
 
-  it('origem desconhecida, torta ou ausente volta para Trilhas', () => {
+  it('origem desconhecida, torta ou ausente volta para Aprender', () => {
     for (const from of [undefined, '', 'trilha-', 'trilha-../../admin', 'https://x.com', 'mapa'])
-      expect(resolveCourseBack(from)).toEqual({ href: '/trilhas', label: 'Voltar às trilhas' })
+      expect(resolveCourseBack(from)).toEqual({ href: '/trilhas', label: 'Voltar para Aprender' })
   })
 })

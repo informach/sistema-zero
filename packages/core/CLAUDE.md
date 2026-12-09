@@ -1,5 +1,42 @@
 # CLAUDE.md — @sistemazero/core
 
+## Classificação completa de dificuldade e BNCC (09/12/2026)
+
+- `src/missao-saber/classification-data/` contém a revisão editorial explícita das 896 atividades
+  versionadas, incluindo 28 bancos e suas 336 questões. `pedagogical-review.ts` valida o catálogo;
+  consultas exigem namespace + key e devolvem cópias. Não reexportar no barrel público/infantil.
+- `pedagogical-review-catalog.ts` compartilha as regras sem importar dados. O Admin usa
+  `pilot-pedagogical-review.ts`, recortado da mesma fonte `piloto-pecas.json`, para classificar os
+  nove modelos. Nunca puxar o catálogo completo ou os bancos reservados pelo módulo do piloto.
+  `missao-saber-pilot-review.test.ts` confere paridade e a separação dos bundles de autoria/aluno.
+- Cada vínculo BNCC tem código válido, evidência e chaves de etapas reais. São vínculos parciais;
+  `bncc: []` com justificativa expressa ausência de correspondência direta, nunca pendência oculta.
+  Não atribuir códigos pelo título, pelo ano, pelo motor ou por uma operação auxiliar isolada.
+- `reviewedContentSha256` congela o conteúdo examinado, incluindo variantes, soluções e faixa.
+  `scripts/missao-saber/review-content.ts` exclui só os metadados BNCC/classificações acrescentados
+  pela própria revisão. Os geradores nunca renovam os hashes: mudança exige nova leitura editorial.
+- O inventário e as quatro tabelas em `expansao-missao-saber/` são determinísticos; gerar e conferir
+  com `generate-review-queue.ts` e `generate-classification-tables.ts`. O inventário falha diante
+  de item sem revisão, revisão órfã, conteúdo alterado ou evidência/código/questão inconsistente.
+- `MISSAO_SABER_CLASSIFICATION_REVISION = 2`; acervo usa fonte×100 + adaptação1 + editorial2,
+  e piloto/laboratórios/peças usam versão3. Preservar snapshots, identidades, políticas e soluções.
+  Atualizar manifestos não importa, não publica e não executa consolidação de banco da plataforma.
+
+## Dificuldade relativa à faixa e ao tema (09/12/2026)
+
+- Subpath `learning-difficulty`: básico/intermediário/avançado, intervalo ordenado e marcação
+  `pedagogicalClassifications` por `ageBand + topic`. `rubricVersion: 1`; `proposed` é proposta,
+  `reviewed` é revisão editorial, nunca validação com estudantes, domínio ou publicação.
+- Campo opcional em `ActivityRecord`/rascunho e `CourseBandMarkings`. Ausente/vazio é pendente;
+  não derivar do `record.levels` (referência curricular 0–12), de `courses.level` (legado global),
+  da idade, da duração, da interface ou dos apoios. Não materializar defaults em revisões antigas.
+- A projeção pública usa `toLearnerPedagogicalClassifications`: apenas `reviewed` da faixa explícita,
+  sem a justificativa privada da curadoria. Faixa nula não escolhe outra. Sem marcação aplicável,
+  omite o campo novo no DTO. No catálogo/player, a faixa é a referência do conteúdo; nas trilhas,
+  é a faixa efetiva da sessão. Exibir a faixa junto à dificuldade evita apresentar nível da pessoa.
+- A dificuldade não modifica `challenge` das trilhas (que continua referência à faixa seguinte),
+  autorização, repertório, apoios ou conclusão. Testes: `tests/learning-difficulty.test.ts`.
+
 ## Catálogo autoral completo em manifestos (08/12/2026, lote 3)
 
 - `src/missao-saber/` é conteúdo editorial privado, sem export no entrypoint público.

@@ -140,8 +140,9 @@ test('cada faixa mostra três modelos e mudar a atividade atualiza a proposta se
     expect(document.body.textContent?.includes(last.objective)).toBe(true)
   }
   expect(
-    document.body.textContent?.includes('Complete as referências curriculares antes de publicar.'),
+    document.body.textContent?.includes('Confira os vínculos já preenchidos antes de publicar.'),
   ).toBe(true)
+  expect(document.body.textContent?.includes('A dificuldade dentro da faixa')).toBe(true)
   expect(sent).toEqual([])
 })
 
@@ -166,6 +167,10 @@ test('preparar envia POST e PUT válidos do modelo escolhido e abre somente o ra
   expect(save.draftId).toBe(DRAFT)
   expect(save.requestId).not.toBe(create.requestId)
   expect(save.content.record?.ageBand).toBe('inventor')
+  expect(save.content.curricularReferences.length).toBeGreaterThan(0)
+  expect(
+    save.content.record?.pedagogicalClassifications?.every((entry) => entry.status === 'reviewed'),
+  ).toBe(true)
   const workspace = save.content.variants[0]?.steps[0]?.workspace
   expect(workspace?.kind).toBe('interactive')
   if (workspace?.kind !== 'interactive') throw new Error('Modelo não contém o desafio')

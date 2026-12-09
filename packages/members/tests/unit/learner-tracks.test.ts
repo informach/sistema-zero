@@ -8,6 +8,7 @@ import {
   type OpenableTrackItem,
   type PublishedBandTrack,
 } from '../../src/domain/band-tracks/band-tracks'
+import { pedagogicalClassification } from '../support/pedagogical-classification'
 
 const ANA = '00000000-0000-4000-8000-000000000001'
 const CONTA = '00000000-0000-4000-8000-0000000000aa'
@@ -72,7 +73,7 @@ const CONSTRUTOR = trilha('construtor', 'construtor', [
   }),
 ])
 
-function montar(band: AgeBand | null) {
+function montar(band: AgeBand | null, overrides: Partial<LearnerTrackReader> = {}) {
   const pedidos: { ids: readonly string[]; viewer: BandTrackAudience }[] = []
   const audiences: BandTrackAudience[] = []
   const reader: LearnerTrackReader = {
@@ -98,6 +99,7 @@ function montar(band: AgeBand | null) {
     async courseLessons(_user, _audience, ids) {
       return new Map(ids.map((id) => [id, { done: id === 'farol' ? 3 : 0, total: 3 }]))
     },
+    ...overrides,
   }
   const view: LearnerAgeBandView = { band, source: 'age', classEndsOn: null, stale: false }
   const service = new LearnerTracksService({
@@ -121,6 +123,42 @@ function montar(band: AgeBand | null) {
 }
 
 describe('o que quem aprende vê (T6b)', () => {
+  test('curso e atividade mostram só a classificação revisada da faixa atual, sem mudar progresso', async () => {
+    const entries = [
+      pedagogicalClassification(),
+      pedagogicalClassification({ topic: 'Caminhos', status: 'reviewed' }),
+      pedagogicalClassification({ ageBand: 'construtor', status: 'reviewed' }),
+    ]
+    const { service } = montar('explorador', {
+      published: async () => [
+        trilha('mista', 'explorador', [
+          item('farol', { pedagogicalClassifications: entries }),
+          item('placar', {
+            kind: 'activity',
+            pedagogicalClassifications: entries,
+            activity: { libraryId: 'biblioteca', revisionId: 'revisao' },
+          }),
+        ]),
+      ],
+    })
+    const view = await service.forLearner(CRIANCA, KIDS)
+    expect(
+      view.official[0]?.items.map((entry) =>
+        entry.pedagogicalClassifications?.map((classification) => classification.topic),
+      ),
+    ).toEqual([['Caminhos'], ['Caminhos']])
+    expect(view.official[0]?.done).toBe(2)
+    expect(view.challenges).toBeNull()
+    expect(JSON.stringify(view)).not.toContain('rationale')
+    expect(JSON.stringify(view)).not.toContain('"status":"proposed"')
+    const unknown = montar(null, {
+      allAgesCourses: async () => [item('livre', { pedagogicalClassifications: entries })],
+    })
+    expect(
+      (await unknown.service.forLearner(CRIANCA, KIDS)).allAges[0]?.pedagogicalClassifications,
+    ).toBeUndefined()
+  })
+
   test('a criança do Explorador: oficial, desafio, livre, todas as idades e para relembrar', async () => {
     const { service, pedidos } = montar('explorador')
     const view = await service.forLearner(CRIANCA, KIDS)

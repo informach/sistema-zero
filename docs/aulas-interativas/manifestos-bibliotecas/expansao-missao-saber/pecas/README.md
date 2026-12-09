@@ -5,6 +5,10 @@ Este lote contém os 15 desafios de peças da revisão
 de bibliotecas do Sistema Zero. A importação cria rascunhos para revisão editorial; os arquivos
 não publicam atividades para os alunos.
 
+Os 15 desafios têm [classificação editorial de dificuldade e BNCC](../CLASSIFICACAO-COMPLETA.md).
+Os vínculos consideram as ações exigidas da criança: cálculos de área e volume executados pelo
+motor para conferir encaixes não são automaticamente habilidades curriculares trabalhadas.
+
 ## Importação e edição
 
 - Biblioteca completa: `bibliotecas/missao-saber-pecas.json`.

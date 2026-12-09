@@ -3,6 +3,7 @@ import { ActivityLevelRangeSchema } from '../activity-library/record'
 import { AgeBandSchema } from '../age-bands'
 import { LearningAreaSlugSchema } from '../band-authoring/area-slug'
 import { IdentityUuidSchema } from '../identity'
+import { LearnerPedagogicalClassificationsSchema } from '../learning-difficulty'
 
 export const ACTIVITY_CATALOGUE_PAGE_LIMIT = 20
 /** Exact PG timestamp, never rounded through JavaScript Date for keyset pagination. */
@@ -61,7 +62,7 @@ export const ActivityCatalogueItemSchema = z.strictObject({
   variants: z
     .array(z.strictObject({ id: IdentityUuidSchema, title: z.string().min(1).max(200) }))
     .max(100),
-  /** Nível da ficha (a criança vê o número); `null` na revisão sem ficha. Nunca trava. */
+  /** Referência curricular histórica; `null` na revisão sem ficha. Não é dificuldade nem trava. */
   levels: ActivityLevelRangeSchema.nullable(),
   /**
    * Trilhas por faixa (U2, "Sugerir atividade pela faixa"): a faixa e a área da trilha, da ficha;
@@ -70,6 +71,7 @@ export const ActivityCatalogueItemSchema = z.strictObject({
    */
   ageBand: AgeBandSchema.nullable().optional(),
   learningArea: LearningAreaSlugSchema.nullable().optional(),
+  pedagogicalClassifications: LearnerPedagogicalClassificationsSchema.optional(),
 })
 export const ActivityCataloguePageSchema = activityCataloguePageSchema(ActivityCatalogueItemSchema)
 export const GuardianCataloguePageSchema = z.discriminatedUnion('kind', [

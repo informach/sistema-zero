@@ -19,7 +19,7 @@ on:
   pull_request:
     branches: [main]
   push:
-    branches: [staging, qa/bibliotecas-acervo-missao-saber]
+    branches: [staging, qa/bibliotecas-acervo-missao-saber, qa/dificuldade-faixa-acervo]
   workflow_dispatch:
     inputs:
       services:

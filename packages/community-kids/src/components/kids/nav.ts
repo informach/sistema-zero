@@ -60,26 +60,14 @@ export interface NavItem {
 /** Stable destinations across desktop and mobile, regardless of earned tools. */
 export const NAV_ITEMS: NavItem[] = [
   { href: '/', label: 'Início', icon: Home, backLabel: 'Voltar ao início' },
-  // Trilhas por faixa (U1, 07/12/2026): "Trilhas" no lugar de "Cursos" (o mapa da Jornada saiu). As
-  // páginas de curso e das bibliotecas continuam acendendo este item (`navMatch`).
-  { href: '/trilhas', label: 'Trilhas', icon: Route, backLabel: 'Voltar às trilhas' },
+  // Aprender reúne as trilhas, seus cursos e as atividades. O endereço das trilhas é preservado.
+  { href: '/trilhas', label: 'Aprender', icon: Route, backLabel: 'Voltar para Aprender' },
   // As Oficinas ao vivo vêm logo depois de Cursos (a regra da frente das Oficinas).
   {
     href: '/oficinas',
     label: 'Oficinas',
     icon: CalendarDays,
     backLabel: 'Voltar às oficinas',
-    desktopOnly: true,
-  },
-  // Lote K (Sistema Zero Escola, K7): Para fazer, Minhas bibliotecas e Continuar numa parte só, com
-  // o "Da escola" separado. No celular fica fora da barra de baixo (as bibliotecas seguem em Trilhas).
-  // Fica depois das Oficinas (junção de 06/12): o canvas do K7 a punha antes, e a ordem das
-  // Oficinas, já testada pela outra frente, ficou.
-  {
-    href: '/atividades',
-    label: 'Atividades',
-    icon: ListChecks,
-    backLabel: 'Voltar às atividades',
     desktopOnly: true,
   },
   {
@@ -173,7 +161,7 @@ export function navMatch(item: NavItem): string[] {
   return [
     ...(item.children ?? []).map((child) => child.href).filter((href) => href !== item.href),
     // Os cursos e as bibliotecas de atividades (P1-11) abrem a partir das trilhas.
-    ...(item.href === '/trilhas' ? ['/cursos', '/maestrias', '/bibliotecas'] : []),
+    ...(item.href === '/trilhas' ? ['/cursos', '/maestrias', '/bibliotecas', '/atividades'] : []),
   ]
 }
 

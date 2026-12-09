@@ -25,7 +25,14 @@ export const skillLabelsPath = resolve(
 function formatMissaoSaberSource(source: string, path: string): string {
   const result = spawnSync(
     resolve(repositoryRoot, 'node_modules/.bin/biome'),
-    ['format', '--stdin-file-path', path],
+    [
+      'format',
+      '--stdin-file-path',
+      path,
+      // O inventário editorial completo é maior que um manifesto importável de 2 MiB.
+      // Formatar este input intencional não muda os limites de importação ou do lint global.
+      `--files-max-size=${Math.max(2 * 1024 * 1024, Buffer.byteLength(source, 'utf8') + 1)}`,
+    ],
     {
       cwd: repositoryRoot,
       input: source,
@@ -33,7 +40,8 @@ function formatMissaoSaberSource(source: string, path: string): string {
       maxBuffer: 8 * 1024 * 1024,
     },
   )
-  if (result.status !== 0) throw new Error(`Não foi possível formatar ${path}: ${result.stderr}`)
+  if (result.status !== 0 || !result.stdout?.trim())
+    throw new Error(`Não foi possível formatar ${path}: ${result.stderr}`)
   return result.stdout
 }
 

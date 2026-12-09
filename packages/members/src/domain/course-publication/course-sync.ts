@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto'
 import { type LessonDraftDocument, remapStudioExampleContent } from '@sistemazero/core/learning'
+import { withoutCoursePedagogicalClassifications } from '@sistemazero/core/learning-difficulty'
 import type { Course, Lesson, Module } from '../course/course'
 import { remapBlockAttachmentIds } from '../course/lesson-block'
 import { canonicalJson } from '../shared/stable-json'
@@ -385,7 +386,11 @@ export function planCourseSync(snapshot: Snapshot, media?: MediaProof) {
       .filter((l) => !lessonPlans.some((d) => d.row.id === l.row.id))
       .map((l) => l.row.id),
   }
-  const metadata = structuredClone(source.course.metadata ?? {})
+  // Uma captura externa também pode trazer marcações locais. Não as copia nem para um
+  // destino novo; o escritor preserva a revisão atual quando o destino já existe.
+  const metadata = structuredClone(
+    withoutCoursePedagogicalClassifications(source.course.metadata) ?? {},
+  )
   delete metadata.contentMirror
   delete metadata.clonedFrom
   const url =
@@ -415,8 +420,10 @@ export function planCourseSync(snapshot: Snapshot, media?: MediaProof) {
     createdAt: target.course.createdAt,
     metadata,
   }
-  const courseComparable = ({ version: _v, updatedAt: _u, createdAt: _c, ...rest }: CourseRow) =>
-    rest
+  const courseComparable = ({ version: _v, updatedAt: _u, createdAt: _c, ...rest }: CourseRow) => ({
+    ...rest,
+    metadata: withoutCoursePedagogicalClassifications(rest.metadata),
+  })
   const moduleComparable = ({ createdAt: _c, updatedAt: _u, ...rest }: ModuleRow) => rest
   const changed =
     retirements.modules.length > 0 ||

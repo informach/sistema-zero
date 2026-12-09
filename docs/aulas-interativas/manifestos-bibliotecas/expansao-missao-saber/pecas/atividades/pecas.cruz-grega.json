@@ -3,7 +3,7 @@
   "kind": "activity",
   "sourceNamespace": "informach.missao-saber.pecas",
   "key": "pecas.cruz-grega",
-  "contentVersion": 1,
+  "contentVersion": 3,
   "content": {
     "title": "A cruz de quatro peças iguais",
     "description": "Junte as quatro peças iguais para formar a cruz.",
@@ -25,7 +25,14 @@
       }
     ],
     "skillsPracticed": ["planejar", "testar"],
-    "curricularReferences": [],
+    "curricularReferences": [
+      {
+        "framework": "BNCC",
+        "code": "EF08MA18",
+        "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+        "practice": "playing"
+      }
+    ],
     "startingInstructions": "Junte as quatro peças iguais para formar a cruz.\n\nEscolha uma peça e use os botões ou o teclado para movê-la e girá-la. Você também pode arrastar. Salve a montagem para continuar depois; use Conferir quando quiser testar o encaixe.",
     "playtestProcedure": [],
     "homeGuide": null,
@@ -506,6 +513,30 @@
       "primaryArea": "ma-formas-transformacoes",
       "secondaryAreas": [],
       "ageBand": "arquiteto",
+      "pedagogicalClassifications": [
+        {
+          "ageBand": "arquiteto",
+          "topic": "Composição de figuras planas",
+          "difficulty": {
+            "from": "intermediate",
+            "to": "intermediate"
+          },
+          "status": "reviewed",
+          "rationale": "Reconhecer correspondências entre recortes e orientar peças congruentes permite completar o alvo. A relação repetida entre as quatro partes sustenta uma estratégia, sem exigir otimização contínua.",
+          "objective": "Formar uma cruz por reposicionamento e rotação de quatro peças iguais.",
+          "prerequisites": [
+            "Distinguir peça, alvo, espaço vazio e sobreposição.",
+            "Conhecer os controles de mover e girar; seu uso pode ser ensinado e apoiado antes da montagem."
+          ],
+          "supports": [
+            "Usar botões ou teclado como alternativa ao arrasto.",
+            "Uma pessoa pode ler o objetivo e apoiar a operação sem decidir os encaixes.",
+            "Usar vistas alternativas nos sólidos, ou materiais equivalentes quando disponíveis.",
+            "Salvar a montagem e fazer pausas."
+          ],
+          "rubricVersion": 1
+        }
+      ],
       "learningArea": "matematica"
     },
     "learning": {

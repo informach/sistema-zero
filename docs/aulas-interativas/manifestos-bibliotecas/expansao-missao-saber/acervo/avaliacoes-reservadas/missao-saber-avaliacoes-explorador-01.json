@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.missao-saber.acervo",
   "key": "missao-saber-avaliacoes-explorador",
-  "contentVersion": 1,
+  "contentVersion": 3,
   "library": {
     "slug": "missao-saber-avaliacoes-explorador",
     "title": "Percursos de avaliação · Explorador",
@@ -14,7 +14,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.diagnostic.mirim-1",
-      "contentVersion": 201,
+      "contentVersion": 203,
       "content": {
         "title": "Diagnóstico · Contar e explicar",
         "description": "Mapear estratégias de entrada sem conceder domínio antecipado.",
@@ -137,7 +137,62 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03MA15",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03MA24",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "As atividades deste percurso são autorais, reservadas e não reproduzem uma edição oficial.\n\nResponda no seu ritmo. A devolutiva ficará disponível depois de encerrar o percurso.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1635,6 +1690,103 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Contagem e comparação",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Item 1: Compor um número natural a partir de dezenas agrupadas e unidades soltas. Item 6: Comparar duas coleções e determinar quantos elementos há a mais. Item 11: Determinar a quantidade restante depois de uma retirada de objetos.",
+              "objective": "Resolver as questões deste recorte de contagem e comparação, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "explorador",
+              "topic": "Formas e posições",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 2: Relacionar quantidades de quadrados e triângulos com seus números de lados e agregar os dois totais. Item 7: Combinar deslocamentos em sentidos opostos e registrar a posição relativa final.",
+              "objective": "Resolver as questões deste recorte de formas e posições, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "explorador",
+              "topic": "Sequências iniciais",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 3: Determinar o termo ausente na sequência sob a regra aditiva simples sugerida pelos exemplos. Item 8: Determinar quantos blocos completos de um colar cabem no total e associar uma conta dourada a cada bloco.",
+              "objective": "Resolver as questões deste recorte de sequências iniciais, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "explorador",
+              "topic": "Medidas e valores",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Item 4: Calcular o troco numa situação de compra e pagamento em reais. Item 9: Somar parcelas iguais de comprimento por uma multiplicação simples.",
+              "objective": "Resolver as questões deste recorte de medidas e valores, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "explorador",
+              "topic": "Operações em situações concretas",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 5: Contar objetos organizados em grupos iguais por multiplicação ou adição repetida. Item 10: Resolver repartição equitativa com resto, reconhecendo a restrição de não dividir os objetos. Item 12: Encontrar quantos grupos de palitos de tamanho informado podem ser formados.",
+              "objective": "Resolver as questões deste recorte de operações em situações concretas, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -1661,7 +1813,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.exam.mirim-1",
-      "contentVersion": 301,
+      "contentVersion": 303,
       "content": {
         "title": "Avaliação formativa · Contar e explicar",
         "description": "Observar transferência para problemas inéditos depois do percurso.",
@@ -1784,7 +1936,62 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03MA15",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03MA24",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "As atividades deste percurso são autorais, reservadas e não reproduzem uma edição oficial.\n\nResponda no seu ritmo. A devolutiva ficará disponível depois de encerrar o percurso.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3282,6 +3489,103 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Contagem e comparação",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Item 1: Compor um número natural a partir de dezenas agrupadas e unidades soltas. Item 6: Comparar duas coleções e determinar quantos elementos há a mais. Item 11: Determinar a quantidade restante depois de uma retirada de objetos.",
+              "objective": "Resolver as questões deste recorte de contagem e comparação, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "explorador",
+              "topic": "Formas e posições",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 2: Relacionar quantidades de quadrados e triângulos com seus números de lados e agregar os dois totais. Item 7: Combinar deslocamentos em sentidos opostos e registrar a posição relativa final.",
+              "objective": "Resolver as questões deste recorte de formas e posições, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "explorador",
+              "topic": "Sequências iniciais",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 3: Determinar o termo ausente na sequência sob a regra aditiva simples sugerida pelos exemplos. Item 8: Determinar quantos blocos completos de um colar cabem no total e associar uma conta dourada a cada bloco.",
+              "objective": "Resolver as questões deste recorte de sequências iniciais, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "explorador",
+              "topic": "Medidas e valores",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Item 4: Calcular o troco numa situação de compra e pagamento em reais. Item 9: Somar parcelas iguais de comprimento por uma multiplicação simples.",
+              "objective": "Resolver as questões deste recorte de medidas e valores, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "explorador",
+              "topic": "Operações em situações concretas",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 5: Contar objetos organizados em grupos iguais por multiplicação ou adição repetida. Item 10: Resolver repartição equitativa com resto, reconhecendo a restrição de não dividir os objetos. Item 12: Encontrar quantos grupos de palitos de tamanho informado podem ser formados.",
+              "objective": "Resolver as questões deste recorte de operações em situações concretas, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {

@@ -207,7 +207,7 @@ describe('portable interactive content', () => {
     expect(workspace.interaction.solution).toBeDefined()
     expect(exported.homeGuidance).toEqual(portable.homeGuidance)
     expect(exported.record).toEqual(portable.record)
-    expect(exported.curricularReferences).toEqual([])
+    expect(exported.curricularReferences.map((reference) => reference.code)).toEqual(['EF01CO03'])
   })
 })
 

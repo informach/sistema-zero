@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.missao-saber.laboratorios",
   "key": "missao-saber-laboratorios-arquiteto",
-  "contentVersion": 1,
+  "contentVersion": 3,
   "library": {
     "slug": "missao-saber-laboratorios-arquiteto",
     "title": "Missão Saber · Laboratórios · Arquiteto",
@@ -14,7 +14,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l18.classificar-distancias",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Construir e medir triângulos",
         "description": "Geometria plana e trigonometria. Construa um triângulo com lados a, b e c. Ele é acutângulo, retângulo ou obtusângulo? Compare o quadrado do maior lado com a soma dos quadrados dos outros dois. Para resultados irracionais, use 3 casas decimais.",
@@ -36,7 +36,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA14",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Construa um triângulo com lados a, b e c. Ele é acutângulo, retângulo ou obtusângulo? Compare o quadrado do maior lado com a soma dos quadrados dos outros dois. Para resultados irracionais, use 3 casas decimais.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -329,6 +342,26 @@
           "primaryArea": "ma-medidas",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Classificação métrica de triângulos",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Identifica o maior lado e relaciona a comparação entre quadrados à classificação dos ângulos.",
+              "objective": "Investigar a situação proposta: Construa um triângulo com lados a, b e c. Ele é acutângulo, retângulo ou obtusângulo? Compare o quadrado do maior lado com a soma dos quadrados dos outros dois. Para resultados irracionais, use 3 casas decimais.",
+              "prerequisites": ["Reconhecer lados e ângulos e distinguir comprimento de área."],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -349,7 +382,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l18.alturas-e-projecoes",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "A altura encontra a hipotenusa",
         "description": "Geometria plana e trigonometria. Mova o pé da altura alterando p e q. Os três triângulos retângulos são semelhantes. Responda a medida selecionada: altura, cateto esquerdo, cateto direito ou hipotenusa. Relacione as projeções com h²=pq e cateto²=projeção·hipotenusa.",
@@ -371,7 +404,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA13",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mova o pé da altura alterando p e q. Os três triângulos retângulos são semelhantes. Responda a medida selecionada: altura, cateto esquerdo, cateto direito ou hipotenusa. Relacione as projeções com h²=pq e cateto²=projeção·hipotenusa.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -644,6 +684,26 @@
           "primaryArea": "ma-medidas",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Relações métricas no triângulo retângulo",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena projeções, altura e hipotenusa e escolhe a relação correspondente à medida solicitada.",
+              "objective": "Investigar a situação proposta: Mova o pé da altura alterando p e q. Os três triângulos retângulos são semelhantes. Responda a medida selecionada: altura, cateto esquerdo, cateto direito ou hipotenusa. Relacione as projeções com h²=pq e cateto²=projeção·hipotenusa.",
+              "prerequisites": ["Reconhecer lados e ângulos e distinguir comprimento de área."],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -664,7 +724,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l18.quadrilateros-e-alturas",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Descobrir a altura antes da área",
         "description": "Geometria plana e trigonometria. Escolha losango ou trapézio. Trace as perpendiculares e use Pitágoras nos triângulos formados. Responda a medida selecionada. No trapézio isósceles, a diferença entre bases é dividida em duas projeções iguais; no retângulo, fica toda em um lado. No losango, cada cateto é metade de uma diagonal.",
@@ -686,7 +746,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA14",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Escolha losango ou trapézio. Trace as perpendiculares e use Pitágoras nos triângulos formados. Responda a medida selecionada. No trapézio isósceles, a diferença entre bases é dividida em duas projeções iguais; no retângulo, fica toda em um lado. No losango, cada cateto é metade de uma diagonal.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -979,6 +1052,26 @@
           "primaryArea": "ma-medidas",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Decomposição de quadriláteros",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Constrói triângulos auxiliares e distingue como diagonais ou diferenças entre bases determinam as projeções.",
+              "objective": "Investigar a situação proposta: Escolha losango ou trapézio. Trace as perpendiculares e use Pitágoras nos triângulos formados. Responda a medida selecionada. No trapézio isósceles, a diferença entre bases é dividida em duas projeções iguais; no retângulo, fica toda em um lado. No losango, cada cateto é metade de uma diagonal.",
+              "prerequisites": ["Reconhecer lados e ângulos e distinguir comprimento de área."],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -999,7 +1092,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l19.diagonal-espacial",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "De um vértice ao oposto",
         "description": "Sólidos, vistas e planificações. Ajuste as três dimensões do bloco retangular. Calcule primeiro a diagonal da base e depois a diagonal espacial. Quanto mede a diagonal espacial?",
@@ -1021,7 +1114,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA14",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Ajuste as três dimensões do bloco retangular. Calcule primeiro a diagonal da base e depois a diagonal espacial. Quanto mede a diagonal espacial?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1346,6 +1446,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Pitágoras no espaço",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Encadeia dois triângulos retângulos, usando primeiro a diagonal da base para obter a diagonal espacial.",
+              "objective": "Investigar a situação proposta: Ajuste as três dimensões do bloco retangular. Calcule primeiro a diagonal da base e depois a diagonal espacial. Quanto mede a diagonal espacial?",
+              "prerequisites": [
+                "Reconhecer as dimensões e partes do sólido e distinguir representação plana de construção espacial."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -1366,7 +1488,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l19.poliedros-euler",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Vértices, arestas e faces",
         "description": "Sólidos, vistas e planificações. Escolha um poliedro convexo e observe suas faces. Conte vértices V, arestas A e faces F. Qual é o valor de V − A + F? Esta investigação usa apenas poliedros convexos.",
@@ -1388,7 +1510,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA17",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Escolha um poliedro convexo e observe suas faces. Conte vértices V, arestas A e faces F. Qual é o valor de V − A + F? Esta investigação usa apenas poliedros convexos.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1709,6 +1838,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Relações entre faces, arestas e vértices",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena três contagens e compara uma expressão invariável em diferentes poliedros convexos.",
+              "objective": "Investigar a situação proposta: Escolha um poliedro convexo e observe suas faces. Conte vértices V, arestas A e faces F. Qual é o valor de V − A + F? Esta investigação usa apenas poliedros convexos.",
+              "prerequisites": [
+                "Reconhecer as dimensões e partes do sólido e distinguir representação plana de construção espacial."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -1729,7 +1880,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l19.cortes-vistas-projecoes",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Cortar paralelamente à base",
         "description": "Sólidos, vistas e planificações. Mova o plano de corte paralelo à base. No cone, na pirâmide e no tetraedro, a porcentagem mede a distância do vértice até o plano, como parte da altura. Na esfera, mede a distância do centro ao plano, como parte do raio. Qual é a área da seção?",
@@ -1751,7 +1902,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA14",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mova o plano de corte paralelo à base. No cone, na pirâmide e no tetraedro, a porcentagem mede a distância do vértice até o plano, como parte da altura. Na esfera, mede a distância do centro ao plano, como parte do raio. Qual é a área da seção?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2076,6 +2240,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Seções e proporcionalidade espacial",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena a referência da distância do corte, semelhança e medida de área, diferenciando modelos de sólidos distintos.",
+              "objective": "Investigar a situação proposta: Mova o plano de corte paralelo à base. No cone, na pirâmide e no tetraedro, a porcentagem mede a distância do vértice até o plano, como parte da altura. Na esfera, mede a distância do centro ao plano, como parte do raio. Qual é a área da seção?",
+              "prerequisites": [
+                "Reconhecer as dimensões e partes do sólido e distinguir representação plana de construção espacial."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {

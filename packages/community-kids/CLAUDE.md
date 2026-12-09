@@ -1,5 +1,25 @@
 # CLAUDE.md — @sistemazero/community-kids
 
+## Aprender e dificuldade por faixa (09/12/2026)
+
+- O menu familiar chama `/trilhas` de **Aprender**. Cursos, bibliotecas e `/atividades` pertencem
+  a essa parte; Atividades não é mais um destino concorrente no menu familiar. As rotas existentes
+  continuam válidas. O menu próprio do tablet escolar conserva Atividades.
+- Aprender apresenta as trilhas mistas já existentes e dá acesso secundário às bibliotecas e à
+  continuidade das atividades. Não usar `/cursos` como catálogo avulso: ele redireciona às trilhas.
+- `PedagogicalDifficultyBadges` mostra somente classificações editorialmente revisadas, sempre
+  com tema e faixa explícitos. Catálogo/ficha usam a faixa de referência do conteúdo; os itens de
+  trilha usam a faixa efetiva do contexto. Ausência, proposta ou faixa incompatível não recebem
+  fallback. O nível curricular numérico deixou de ser badge da ficha e do catálogo.
+- Ser conteúdo de outra faixa não significa ser mais difícil. Os convites existentes continuam,
+  sem essa equivalência na copy. A classificação não libera ferramentas nem altera progresso.
+- A origem `?de=trilha-<uuid>` atravessa ficha, início, retomada e recomeço da atividade. O botão
+  de retorno abre a mesma trilha; sem origem válida conserva o fluxo da biblioteca. A allowlist
+  de `lib/activity-return.ts` aceita somente trilha UUID, Início e Desafios, nunca caminhos livres.
+- Provas dirigidas: `pedagogical-difficulty-badges.test.tsx`, `nav-back.test.ts`,
+  `school-nav.test.tsx`, `course-return.test.ts`, `activity-return.test.ts`, `band-tracks.test.ts`
+  e as guardas de navegação existentes.
+
 ## Galeria da aula em casa (09/12/2026)
 
 - Em casa, o perfil que a família assumiu da escola vê a galeria de sempre quando a leitura da aula

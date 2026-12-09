@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.missao-saber.acervo",
   "key": "missao-saber-acervo-arquiteto",
-  "contentVersion": 1,
+  "contentVersion": 3,
   "library": {
     "slug": "missao-saber-acervo-arquiteto",
     "title": "Missão Saber · Arquiteto",
@@ -14,7 +14,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "proporcao-1",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Razões que comparam",
         "description": "Ler e simplificar razões, distinguindo parte com parte de parte com todo.",
@@ -101,7 +101,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Uma razão compara duas quantidades pela divisão. Antes de calcular, pergunte: o que está sendo comparado com o quê?\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1075,6 +1094,28 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Razão e proporcionalidade",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena razão parte-parte, parte-todo, taxa unitária e mudança de unidade em escalas, escolhendo a base correta em cada caso. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Ler e simplificar razões, distinguindo parte com parte de parte com todo.",
+              "prerequisites": [
+                "Reconhecer a ordem das grandezas em uma razão e representar multiplicação e divisão de quantidades."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -1095,7 +1136,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "proporcao-2",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Grandezas que caminham juntas",
         "description": "Reconhecer proporcionalidade direta e usar a taxa unitária.",
@@ -1182,7 +1223,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA13",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Duas grandezas são diretamente proporcionais quando dobrar uma dobra a outra. A taxa unitária, quanto vale uma unidade, resolve quase tudo.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2138,6 +2192,28 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Razão e proporcionalidade",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Aplica uma taxa constante explícita para obter valores proporcionais e distingue um caso cotidiano que não mantém essa relação. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Reconhecer proporcionalidade direta e usar a taxa unitária.",
+              "prerequisites": [
+                "Reconhecer a ordem das grandezas em uma razão e representar multiplicação e divisão de quantidades."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -2158,7 +2234,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "proporcao-3",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Escala, velocidade e densidade",
         "description": "Aplicar razões com unidades: escalas, velocidade média e densidade.",
@@ -2263,7 +2339,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Toda taxa tem duas unidades. Escreva a razão com as unidades certas e converta antes de dividir.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3435,6 +3530,28 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Razão e proporcionalidade",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena razões com conversões de tempo, comprimento e área e explica por que razões diferentes podem ser equivalentes. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Aplicar razões com unidades: escalas, velocidade média e densidade.",
+              "prerequisites": [
+                "Reconhecer a ordem das grandezas em uma razão e representar multiplicação e divisão de quantidades."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -3455,7 +3572,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "proporcao-4",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Quando uma cresce e a outra diminui",
         "description": "Reconhecer proporcionalidade inversa e usar o produto constante.",
@@ -3560,7 +3677,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA13",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Na proporção inversa, dobrar uma grandeza reduz a outra à metade: o produto das duas não muda. Antes de calcular, decida o sentido.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4750,6 +4880,28 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Razão e proporcionalidade",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Escolhe entre conservar uma razão ou um produto, inclui situações diretas entre as inversas e corrige uma interpretação errada do trabalho conjunto. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Reconhecer proporcionalidade inversa e usar o produto constante.",
+              "prerequisites": [
+                "Reconhecer a ordem das grandezas em uma razão e representar multiplicação e divisão de quantidades."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -4770,7 +4922,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "proporcao-5",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Proporções encadeadas",
         "description": "Dividir em partes proporcionais e combinar mais de duas grandezas.",
@@ -4875,7 +5027,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Quando há três grandezas ou uma divisão em partes, reduza tudo a uma unidade (por pessoa, por dia, por parte) e só então recomponha.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -6065,6 +6230,28 @@
           "primaryArea": "ma-fracoes-decimais",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Razão e proporcionalidade",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Combina mais de duas grandezas, divisões proporcionais e conversões; ao final, constrói exemplos para distinguir relações diretas, inversas e não proporcionais. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Dividir em partes proporcionais e combinar mais de duas grandezas.",
+              "prerequisites": [
+                "Reconhecer a ordem das grandezas em uma razão e representar multiplicação e divisão de quantidades."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -6085,7 +6272,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "equacoes-1",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Da frase à igualdade",
         "description": "Traduzir enunciados em expressões e equações com uma incógnita.",
@@ -6172,7 +6359,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA18",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA13",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Uma equação é uma balança: os dois lados valem o mesmo. O primeiro passo é nomear o que não se sabe e escrever a igualdade que a história descreve.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -7146,6 +7346,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Equações e sistemas lineares",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Traduz relações simples em uma incógnita e aplica operações inversas a igualdades explícitas, sem precisar escolher entre modelos concorrentes. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Traduzir enunciados em expressões e equações com uma incógnita.",
+              "prerequisites": [
+                "Interpretar igualdade e operações inversas; representar uma quantidade desconhecida por letra."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -7166,7 +7388,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "equacoes-2",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Mantendo o equilíbrio",
         "description": "Resolver equações com a incógnita nos dois lados e com parênteses.",
@@ -7253,7 +7475,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA18",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "O que se faz de um lado, faz-se do outro. Reúna os termos com incógnita de um lado e os números do outro, um passo por vez.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -8209,6 +8438,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Equações e sistemas lineares",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena distributividade e igualdade com incógnita nos dois membros, confere soluções e identifica um caso sem solução. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Resolver equações com a incógnita nos dois lados e com parênteses.",
+              "prerequisites": [
+                "Interpretar igualdade e operações inversas; representar uma quantidade desconhecida por letra."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -8229,7 +8480,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "equacoes-3",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Problemas que viram equações",
         "description": "Modelar situações com uma incógnita e interpretar a solução.",
@@ -8334,7 +8585,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA18",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Escolha a incógnita com cuidado, escreva as outras quantidades em função dela e só então monte a igualdade. No fim, volte ao problema para ver se a resposta faz sentido.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -9506,6 +9764,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Equações e sistemas lineares",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Transforma condições de idade, perímetro, pontuação e preço em uma equação e interpreta se a solução cabe no contexto; justifica a conservação da igualdade. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Modelar situações com uma incógnita e interpretar a solução.",
+              "prerequisites": [
+                "Interpretar igualdade e operações inversas; representar uma quantidade desconhecida por letra."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -9526,7 +9806,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "equacoes-4",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Duas incógnitas, duas condições",
         "description": "Resolver sistemas simples por substituição ou soma.",
@@ -9631,7 +9911,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA18",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Com duas incógnitas são necessárias duas condições. Escolha o método que elimina uma delas com menos conta: substituir quando uma já está isolada, somar quando os coeficientes se cancelam.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -10821,6 +11114,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Equações e sistemas lineares",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena duas condições simultâneas e escolhe substituição, eliminação ou comparação para encontrar as duas quantidades, corrigindo também uma distributividade incorreta. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Resolver sistemas simples por substituição ou soma.",
+              "prerequisites": [
+                "Interpretar igualdade e operações inversas; representar uma quantidade desconhecida por letra."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -10841,7 +11156,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "equacoes-5",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Equações que argumentam",
         "description": "Usar equações para provar afirmações numéricas e resolver problemas de várias etapas.",
@@ -10946,7 +11261,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA18",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Uma equação bem montada também prova: se a igualdade só vale para um valor, esse valor é a única resposta. Escreva a condição geral e depois decida.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -12118,6 +12446,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Equações e sistemas lineares",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Modela problemas encadeados e analisa a existência de soluções segundo parâmetros; produz exemplos de sistemas com uma, nenhuma ou infinitas soluções. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Usar equações para provar afirmações numéricas e resolver problemas de várias etapas.",
+              "prerequisites": [
+                "Interpretar igualdade e operações inversas; representar uma quantidade desconhecida por letra."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -12138,7 +12488,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "semelhanca-1",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Figuras com a mesma forma",
         "description": "Reconhecer figuras semelhantes e a razão de semelhança.",
@@ -12225,7 +12575,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Duas figuras são semelhantes quando têm a mesma forma: os ângulos são iguais e todos os lados correspondentes guardam a mesma razão. Somar a mesma quantidade a cada lado não preserva a forma.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -13199,6 +13562,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Semelhança e escala",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena correspondência entre lados, igualdade de ângulos e razão constante, distinguindo ampliação multiplicativa de acréscimo fixo e convertendo escala. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Reconhecer figuras semelhantes e a razão de semelhança.",
+              "prerequisites": [
+                "Relacionar lados correspondentes, razão e unidades de comprimento; reconhecer ângulos iguais."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -13219,7 +13604,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "semelhanca-2",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Razão de semelhança e medidas",
         "description": "Calcular medidas desconhecidas por proporção entre lados correspondentes.",
@@ -13306,7 +13691,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Emparelhe os lados correspondentes antes de escrever a proporção. Perímetros e alturas seguem a mesma razão dos lados.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -14262,6 +14654,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Semelhança e escala",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona lados, perímetros, alturas e sombras para decidir qual medida corresponde a cada outra antes de aplicar a proporção. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Calcular medidas desconhecidas por proporção entre lados correspondentes.",
+              "prerequisites": [
+                "Relacionar lados correspondentes, razão e unidades de comprimento; reconhecer ângulos iguais."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -14282,7 +14696,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "semelhanca-3",
-      "contentVersion": 201,
+      "contentVersion": 203,
       "content": {
         "title": "Triângulos que se repetem",
         "description": "Usar retas paralelas e o teorema de Tales para achar segmentos.",
@@ -14387,7 +14801,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA14",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Uma reta paralela a um lado do triângulo recorta um triângulo menor semelhante ao grande. Os segmentos que ela determina nos outros lados são proporcionais.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -15559,6 +15992,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Semelhança e escala",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Reconstrói triângulos e segmentos correspondentes, distinguindo parte de todo; conclui com uma justificativa geral sobre semelhança de quadrados e retângulos. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Usar retas paralelas e o teorema de Tales para achar segmentos.",
+              "prerequisites": [
+                "Relacionar lados correspondentes, razão e unidades de comprimento; reconhecer ângulos iguais."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -15579,7 +16034,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "semelhanca-4",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Áreas de figuras semelhantes",
         "description": "Relacionar razão de semelhança e razão entre áreas.",
@@ -15684,7 +16139,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA29",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Se os lados ficam k vezes maiores, a área fica k² vezes maior: ela cresce nas duas direções. Sempre pergunte se a razão pedida é de comprimento ou de área.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -16874,6 +17342,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Semelhança e escala",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena a razão linear e seu quadrado, converte unidades de área e explica com exemplo por que dobrar lados não dobra a área. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Relacionar razão de semelhança e razão entre áreas.",
+              "prerequisites": [
+                "Relacionar lados correspondentes, razão e unidades de comprimento; reconhecer ângulos iguais."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -16894,7 +17384,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "semelhanca-5",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Semelhança para argumentar",
         "description": "Combinar critérios de semelhança, escalas e áreas em problemas de várias etapas.",
@@ -16999,7 +17489,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Antes de calcular, diga por que as figuras são semelhantes (quais ângulos coincidem). Depois escolha a razão certa: linear para comprimentos, ao quadrado para áreas.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -18189,6 +18698,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Semelhança e escala",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Escolhe condições suficientes de semelhança, combina escalas lineares e áreas e explicita a condição que torna válida uma medição por sombras. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Combinar critérios de semelhança, escalas e áreas em problemas de várias etapas.",
+              "prerequisites": [
+                "Relacionar lados correspondentes, razão e unidades de comprimento; reconhecer ângulos iguais."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -18209,7 +18740,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "pitagoras-1",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "O triângulo retângulo",
         "description": "Identificar catetos e hipotenusa e usar a relação a² + b² = c².",
@@ -18296,7 +18827,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA14",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA01",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "No triângulo retângulo, os dois lados que formam o ângulo reto são os catetos, e o lado oposto a ele é a hipotenusa. A soma dos quadrados dos catetos é o quadrado da hipotenusa.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -19270,6 +19814,28 @@
           "primaryArea": "ma-medidas",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Pitágoras e distâncias",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Identifica os lados do triângulo retângulo e aplica diretamente uma relação dada, incluindo sua verificação em trios de medidas. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Identificar catetos e hipotenusa e usar a relação a² + b² = c².",
+              "prerequisites": [
+                "Reconhecer ângulo reto, calcular quadrados e raízes e distinguir comprimento de área."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -19290,7 +19856,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "pitagoras-2",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Achar um cateto",
         "description": "Calcular um cateto conhecendo a hipotenusa e o outro cateto.",
@@ -19377,7 +19943,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA14",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Quando o lado desconhecido é um cateto, o quadrado dele é a diferença entre o quadrado da hipotenusa e o quadrado do outro cateto. A hipotenusa nunca fica menor que um cateto.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -20333,6 +20912,28 @@
           "primaryArea": "ma-medidas",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Pitágoras e distâncias",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Identifica o triângulo dentro de escadas, rampas, retângulos e losangos e combina a medida obtida com área, perímetro ou estimativa. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Calcular um cateto conhecendo a hipotenusa e o outro cateto.",
+              "prerequisites": [
+                "Reconhecer ângulo reto, calcular quadrados e raízes e distinguir comprimento de área."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -20353,7 +20954,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "pitagoras-3",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Pitágoras nas figuras",
         "description": "Achar alturas e diagonais em triângulos, retângulos, losangos e trapézios.",
@@ -20458,7 +21059,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA14",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA13",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Procure o triângulo retângulo escondido na figura: uma altura, uma diagonal ou metade de uma diagonal costumam criá-lo. Desenhe antes de calcular.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -21630,6 +22244,28 @@
           "primaryArea": "ma-medidas",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Pitágoras e distâncias",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Decompõe figuras para localizar triângulos retângulos e coordena metades de bases ou diagonais com a relação métrica; explica o papel da hipotenusa. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Achar alturas e diagonais em triângulos, retângulos, losangos e trapézios.",
+              "prerequisites": [
+                "Reconhecer ângulo reto, calcular quadrados e raízes e distinguir comprimento de área."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -21650,7 +22286,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "pitagoras-4",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Áreas com Pitágoras",
         "description": "Calcular áreas em que a altura precisa ser descoberta pelo teorema.",
@@ -21755,7 +22391,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA14",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Quase sempre falta uma altura. Ache o triângulo retângulo que a contém, calcule-a e só então use a fórmula da área.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -22927,6 +23576,28 @@
           "primaryArea": "ma-medidas",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Pitágoras e distâncias",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Escolhe uma decomposição, obtém a altura ou diagonal ausente e usa a fórmula de área; distingue desigualdade triangular de condição de ângulo reto. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Calcular áreas em que a altura precisa ser descoberta pelo teorema.",
+              "prerequisites": [
+                "Reconhecer ângulo reto, calcular quadrados e raízes e distinguir comprimento de área."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -22947,7 +23618,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "pitagoras-5",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Pitágoras para argumentar",
         "description": "Classificar triângulos, medir distâncias e resolver problemas em várias etapas.",
@@ -23052,7 +23723,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA14",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA16",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "A relação também funciona ao contrário: se a soma dos quadrados dos dois menores lados é o quadrado do maior, o ângulo é reto; se é menor, o ângulo é obtuso; se é maior, agudo.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -24242,6 +24932,28 @@
           "primaryArea": "ma-medidas",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Pitágoras e distâncias",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Combina aplicações em plano e espaço, interpreta a recíproca da relação e coordena duas etapas de distância ou área em figuras distintas. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Classificar triângulos, medir distâncias e resolver problemas em várias etapas.",
+              "prerequisites": [
+                "Reconhecer ângulo reto, calcular quadrados e raízes e distinguir comprimento de área."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -24262,7 +24974,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "restos-1",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "O que o resto conta",
         "description": "Interpretar quociente e resto em situações de agrupamento.",
@@ -24349,7 +25061,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Dividir é agrupar: o quociente diz quantos grupos completos cabem e o resto diz o que sobra. O resto é sempre menor que o divisor.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -25305,6 +26024,28 @@
           "primaryArea": "ma-operacoes-calculo",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Restos e divisibilidade",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Aplica a divisão inteira a agrupamentos e ciclos explícitos, interpretando se o resto representa sobra, posição ou necessidade de outro grupo. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Interpretar quociente e resto em situações de agrupamento.",
+              "prerequisites": [
+                "Interpretar divisão inteira com quociente e resto; reconhecer múltiplos e operações com inteiros."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -25325,7 +26066,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "restos-2",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Critérios que economizam contas",
         "description": "Aplicar critérios de divisibilidade por 2, 3, 4, 5, 6, 8, 9 e 10.",
@@ -25412,7 +26153,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA01",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Os critérios olham para algarismos finais ou para a soma dos algarismos. Saber por que funcionam evita decorar: 10 é múltiplo de 2 e de 5, e 9 divide 10 − 1.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -26386,6 +27140,28 @@
           "primaryArea": "ma-operacoes-calculo",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Restos e divisibilidade",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Combina critérios de divisibilidade, valores de algarismos e condições simultâneas, indo além de uma divisão isolada. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Aplicar critérios de divisibilidade por 2, 3, 4, 5, 6, 8, 9 e 10.",
+              "prerequisites": [
+                "Interpretar divisão inteira com quociente e resto; reconhecer múltiplos e operações com inteiros."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -26406,7 +27182,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "restos-3",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Restos que se somam e se multiplicam",
         "description": "Operar com restos: soma, produto e potências módulo um divisor.",
@@ -26511,7 +27287,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "O resto de uma soma é o resto da soma dos restos; o mesmo vale para o produto. Isso permite achar o resto de números enormes sem calculá-los.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -27683,6 +28472,28 @@
           "primaryArea": "ma-operacoes-calculo",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Restos e divisibilidade",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Usa ciclos e operações com restos para tratar potências muito grandes e formular um procedimento que evita expandir o número, justificando o limite do resto. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Operar com restos: soma, produto e potências módulo um divisor.",
+              "prerequisites": [
+                "Interpretar divisão inteira com quociente e resto; reconhecer múltiplos e operações com inteiros."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -27703,7 +28514,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "restos-4",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Problemas que só o resto resolve",
         "description": "Modelar situações com múltiplos e restos e encontrar todos os valores possíveis.",
@@ -27808,7 +28619,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA01",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Muitos problemas dizem 'sobra' ou 'de tantos em tantos'. Escreva o número como divisor × quociente + resto e procure o que satisfaz todas as condições.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -28980,6 +29804,28 @@
           "primaryArea": "ma-operacoes-calculo",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Restos e divisibilidade",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Cruza condições de restos, intervalos e múltiplos, organizando candidatos e eliminando repetições ou valores incompatíveis. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Modelar situações com múltiplos e restos e encontrar todos os valores possíveis.",
+              "prerequisites": [
+                "Interpretar divisão inteira com quociente e resto; reconhecer múltiplos e operações com inteiros."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -29000,7 +29846,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "restos-5",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Restos para provar",
         "description": "Usar paridade e restos para justificar que algo é impossível ou sempre verdadeiro.",
@@ -29105,7 +29951,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Um resto que nunca muda é uma prova: se um processo preserva o resto e o alvo tem outro resto, o alvo é inatingível. Escreva a condição antes de concluir.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -30295,6 +31154,28 @@
           "primaryArea": "ma-operacoes-calculo",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Restos e divisibilidade",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Identifica invariantes de paridade e divisibilidade e produz uma justificativa válida para inteiros quaisquer sem se limitar a testar exemplos. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Usar paridade e restos para justificar que algo é impossível ou sempre verdadeiro.",
+              "prerequisites": [
+                "Interpretar divisão inteira com quociente e resto; reconhecer múltiplos e operações com inteiros."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -30315,7 +31196,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "contagem-casos-1",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Multiplicar possibilidades",
         "description": "Usar o princípio multiplicativo em escolhas sucessivas.",
@@ -30402,7 +31283,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Quando uma escolha é feita em etapas independentes, o total é o produto das opções de cada etapa. A pergunta certa é: quantas opções sobram em cada etapa?\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -31358,6 +32246,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Contagem por casos e restrições",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Determina fatores diferentes conforme posição, repetição, ordem e paridade, antes de aplicar o princípio multiplicativo. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Usar o princípio multiplicativo em escolhas sucessivas.",
+              "prerequisites": [
+                "Distinguir escolhas sucessivas, repetição de elementos e quando a ordem muda uma possibilidade."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -31378,7 +32288,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "contagem-casos-2",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Separar em casos",
         "description": "Contar dividindo em casos que não se misturam e usando o complementar.",
@@ -31465,7 +32375,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT310",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Quando as possibilidades não seguem um padrão único, separe em casos que não têm sobreposição e some. Às vezes é mais fácil contar o que não serve e tirar do total.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -32421,6 +33338,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Contagem por casos e restrições",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Separa casos, identifica interseções e usa o complementar, incluindo figuras de tamanhos diferentes e restrições de triângulos. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Contar dividindo em casos que não se misturam e usando o complementar.",
+              "prerequisites": [
+                "Distinguir escolhas sucessivas, repetição de elementos e quando a ordem muda uma possibilidade."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -32441,7 +33380,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "contagem-casos-3",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Arranjos e ordem",
         "description": "Contar filas e anagramas, com e sem restrições.",
@@ -32546,7 +33485,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT310",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Quando a ordem importa, cada posição é uma etapa. Com restrição, comece pela posição mais limitada; com elementos que precisam ficar juntos, trate-os como um bloco.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -33718,6 +34664,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Contagem por casos e restrições",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Muda a unidade contada ao agrupar pessoas, desconta repetições e justifica por que mudar a ordem pode ou não produzir uma nova possibilidade. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Contar filas e anagramas, com e sem restrições.",
+              "prerequisites": [
+                "Distinguir escolhas sucessivas, repetição de elementos e quando a ordem muda uma possibilidade."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -33738,7 +34706,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "contagem-casos-4",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Escolher sem ordem",
         "description": "Contar escolhas em que a ordem não importa.",
@@ -33843,7 +34811,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT310",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Quando a ordem não importa, contar como se importasse repete cada grupo várias vezes. Divida pelo número de ordens de cada grupo, ou pense em pares: n × (n − 1) ÷ 2.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -35015,6 +35990,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Contagem por casos e restrições",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena formação de pares ou trios com eliminação de recontagens e distingue restrições de algarismos de escolhas sem ordem. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Contar escolhas em que a ordem não importa.",
+              "prerequisites": [
+                "Distinguir escolhas sucessivas, repetição de elementos e quando a ordem muda uma possibilidade."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -35035,7 +36032,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "contagem-casos-5",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Contagem para argumentar",
         "description": "Combinar princípios de contagem em problemas de várias etapas.",
@@ -35140,7 +36137,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT310",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA01",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Nos problemas maiores, decida primeiro se a ordem importa, depois se há casos ou restrições. Confira sempre em um exemplo pequeno que dá para listar à mão.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -36330,6 +37340,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Contagem por casos e restrições",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Escolhe modelos distintos para caminhos, complementares, arranjos circulares, paridade e objetos idênticos, justificando interseções e equivalências. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Combinar princípios de contagem em problemas de várias etapas.",
+              "prerequisites": [
+                "Distinguir escolhas sucessivas, repetição de elementos e quando a ordem muda uma possibilidade."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -36350,7 +37382,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "invariantes-1",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "O que não muda",
         "description": "Reconhecer uma quantidade que se mantém ao longo de um processo.",
@@ -36437,7 +37469,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Em muitos jogos e processos alguma coisa não muda: a soma, a paridade, o número de peças de uma cor. Achar essa quantidade é o primeiro passo para prever o fim.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -37411,6 +38456,28 @@
           "primaryArea": "pc-logica-decisoes",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Invariantes e argumentos",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Compara estados possíveis e escolhe soma, diferença, resto ou paridade como quantidade preservada, evitando simular todas as jogadas. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Reconhecer uma quantidade que se mantém ao longo de um processo.",
+              "prerequisites": [
+                "Representar estados de um processo e comparar quantidades, diferenças e paridade antes e depois de uma ação."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -37431,7 +38498,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "invariantes-2",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Colorir para provar",
         "description": "Usar colorações e paridade de casas para mostrar que uma cobertura é impossível.",
@@ -37518,7 +38585,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT505",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Pintar o tabuleiro como um xadrez transforma uma pergunta sobre peças em uma pergunta sobre contagem: se cada peça cobre uma casa de cada cor, o número de casas de cada cor precisa bater.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -38492,6 +39572,28 @@
           "primaryArea": "pc-logica-decisoes",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Invariantes e argumentos",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Combina a coloração de tabuleiros com o efeito de cada peça ou salto e compara as quantidades de cada cor para concluir sobre uma cobertura. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Usar colorações e paridade de casas para mostrar que uma cobertura é impossível.",
+              "prerequisites": [
+                "Representar estados de um processo e comparar quantidades, diferenças e paridade antes e depois de uma ação."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -38512,7 +39614,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "invariantes-3",
-      "contentVersion": 101,
+      "contentVersion": 103,
       "content": {
         "title": "Casos extremos",
         "description": "Argumentar olhando para o maior, o menor, o primeiro ou o último.",
@@ -38617,7 +39719,26 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07CO04",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT505",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Quando não dá para testar tudo, olhe para um extremo: o maior número, a pessoa mais velha, a primeira jogada. O extremo obedece a uma restrição que resolve o problema.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -39807,6 +40928,28 @@
           "primaryArea": "pc-logica-decisoes",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Invariantes e argumentos",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Escolhe casos extremos, contradições e partições para obter limites garantidos e explicar impossibilidades para qualquer configuração admissível. A referência é a exigência desta tarefa dentro da faixa e do tema; leitura, duração e apoio para operar não determinam o nível.",
+              "objective": "Argumentar olhando para o maior, o menor, o primeiro ou o último.",
+              "prerequisites": [
+                "Representar estados de um processo e comparar quantidades, diferenças e paridade antes e depois de uma ação."
+              ],
+              "supports": [
+                "Ler ou ouvir os enunciados e registrar oralmente a estratégia com ajuda de um adulto.",
+                "Usar papel, desenhos e representações equivalentes para organizar as relações, mantendo as decisões com quem aprende.",
+                "Salvar, fazer uma pausa e retomar a mesma atividade."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -39815,1303 +40958,6 @@
           "sourceKind": "mission",
           "skillKeys": ["invariantes"],
           "prerequisiteKeys": ["invariantes-2"],
-          "trackKeys": ["obmep-n2"],
-          "stage": "practice",
-          "gradeRange": {
-            "from": 8,
-            "to": 9
-          }
-        }
-      }
-    },
-    {
-      "sourceNamespace": "informach.missao-saber.acervo",
-      "key": "invariantes-4",
-      "contentVersion": 101,
-      "content": {
-        "title": "Contar de dois jeitos",
-        "description": "Obter igualdades contando a mesma coisa por dois caminhos.",
-        "objectives": [
-          {
-            "key": "objetivo-principal",
-            "observableResult": "Obter igualdades contando a mesma coisa por dois caminhos.",
-            "criterionKeys": [
-              "resposta.invariantes-4-1",
-              "resposta.invariantes-4-2",
-              "resposta.invariantes-4-3",
-              "resposta.invariantes-4-4",
-              "resposta.invariantes-4-5",
-              "resposta.invariantes-4-6",
-              "resposta.invariantes-4-7",
-              "resposta.invariantes-4-8",
-              "resposta.invariantes-4-9",
-              "resposta.invariantes-4-10"
-            ]
-          }
-        ],
-        "criteria": [
-          {
-            "key": "resposta.invariantes-4-1",
-            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
-            "verification": "interactive_check",
-            "scope": "creator_action",
-            "requiresAuthorialChange": false,
-            "ruleRef": "interactive-response-v1"
-          },
-          {
-            "key": "resposta.invariantes-4-2",
-            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
-            "verification": "interactive_check",
-            "scope": "creator_action",
-            "requiresAuthorialChange": false,
-            "ruleRef": "interactive-response-v1"
-          },
-          {
-            "key": "resposta.invariantes-4-3",
-            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
-            "verification": "interactive_check",
-            "scope": "creator_action",
-            "requiresAuthorialChange": false,
-            "ruleRef": "interactive-response-v1"
-          },
-          {
-            "key": "resposta.invariantes-4-4",
-            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
-            "verification": "interactive_check",
-            "scope": "creator_action",
-            "requiresAuthorialChange": false,
-            "ruleRef": "interactive-response-v1"
-          },
-          {
-            "key": "resposta.invariantes-4-5",
-            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
-            "verification": "interactive_check",
-            "scope": "creator_action",
-            "requiresAuthorialChange": false,
-            "ruleRef": "interactive-response-v1"
-          },
-          {
-            "key": "resposta.invariantes-4-6",
-            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
-            "verification": "interactive_check",
-            "scope": "creator_action",
-            "requiresAuthorialChange": false,
-            "ruleRef": "interactive-response-v1"
-          },
-          {
-            "key": "resposta.invariantes-4-7",
-            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
-            "verification": "interactive_check",
-            "scope": "creator_action",
-            "requiresAuthorialChange": false,
-            "ruleRef": "interactive-response-v1"
-          },
-          {
-            "key": "resposta.invariantes-4-8",
-            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
-            "verification": "interactive_check",
-            "scope": "creator_action",
-            "requiresAuthorialChange": false,
-            "ruleRef": "interactive-response-v1"
-          },
-          {
-            "key": "resposta.invariantes-4-9",
-            "statement": "Registrar a resposta e observar a devolutiva para revisar a estratégia.",
-            "verification": "interactive_check",
-            "scope": "creator_action",
-            "requiresAuthorialChange": false,
-            "ruleRef": "interactive-response-v1"
-          },
-          {
-            "key": "resposta.invariantes-4-10",
-            "statement": "Registrar uma explicação própria e comparar com os critérios de revisão.",
-            "verification": "interactive_check",
-            "scope": "creator_action",
-            "requiresAuthorialChange": false,
-            "ruleRef": "interactive-response-v1"
-          }
-        ],
-        "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
-        "startingInstructions": "Se você conta as mesmas coisas por linhas e por colunas, os totais são iguais. Essa igualdade costuma revelar um número que parecia escondido.\n\nVocê pode salvar, fazer uma pausa e continuar depois. As explicações abertas ficam registradas para revisão; não recebem acerto automático.",
-        "playtestProcedure": [],
-        "homeGuide": null,
-        "professionalGuide": null,
-        "homeGuidance": [
-          "Ajude na leitura quando necessário e convide a pessoa a explicar a estratégia. O apoio pode ser registrado sem reduzir o valor da participação.",
-          "Com moedas viradas na mesa, combinem uma regra de virar duas por vez e perguntem se dá para chegar em todas com a mesma face, antes de tentar.",
-          "Ao guardar louça ou brinquedos em pares, perguntem o que acontece quando sobra um e por que a sobra não some trocando a ordem de guardar.",
-          "Depois de investigar, proponha uma variação do problema para criar, desenhar ou testar com materiais da casa."
-        ],
-        "professionalGuidance": [
-          "Habilidade de referência: Invariantes e argumentos. Obter igualdades contando a mesma coisa por dois caminhos.",
-          "Observe a estratégia e a variedade de situações; concluir a missão não equivale a dominar automaticamente a habilidade.",
-          "A classificação por faixa e área é uma proposta editorial inicial. Ajuste linguagem, mediação e referências curriculares antes de publicar."
-        ],
-        "variants": [
-          {
-            "key": "familia",
-            "title": "Explorar em família",
-            "modality": "interactive",
-            "interactionPolicy": {
-              "mode": "practice"
-            },
-            "audience": "home",
-            "devices": ["desktop", "tablet", "phone"],
-            "format": "solve",
-            "authorialContribution": "Construir uma resposta, explicar decisões e revisar a própria estratégia.",
-            "requiredChanges": [],
-            "baseline": null,
-            "solution": null,
-            "estimatedMinutes": 15,
-            "prerequisites": ["Missão anterior: invariantes-3."],
-            "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
-            ],
-            "alternatives": [
-              "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
-            ],
-            "steps": [
-              {
-                "key": "invariantes-4-1",
-                "title": "1. Encontre o valor",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Em uma turma, cada um dos 20 estudantes participa de exatamente 3 clubes, e cada clube tem exatamente 5 estudantes. Quantos clubes existem?",
-                    "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Retome a ideia da missão. Se você conta as mesmas coisas por linhas e por colunas, os totais são iguais.",
-                      "Confira cada etapa. Contando pares (estudante, clube): 20 × 3 = 60 = 5 × clubes, então há 12 clubes."
-                    ],
-                    "kind": "numeric",
-                    "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal"]
-                    },
-                    "solution": {
-                      "value": 12,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 4,
-                          "feedback": "Dividiu 20 por 5 e esqueceu que cada estudante está em 3 clubes."
-                        }
-                      ],
-                      "explanation": "Contando pares (estudante, clube): 20 × 3 = 60 = 5 × clubes, então há 12 clubes."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "invariantes-4-1",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "invariantes",
-                  "problemFamilyKey": "invariantes:learn:contagem-dupla",
-                  "purpose": "discovery",
-                  "domain": "obmep",
-                  "sourceItemId": "invariantes-4-1"
-                },
-                "criterionKeys": ["resposta.invariantes-4-1"],
-                "assets": []
-              },
-              {
-                "key": "invariantes-4-2",
-                "title": "2. Escolha e confira",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Em um poliedro, cada face é um triângulo e há 20 faces. Quantas arestas ele tem?",
-                    "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Retome a ideia da missão. Se você conta as mesmas coisas por linhas e por colunas, os totais são iguais.",
-                      "Confira cada etapa. Cada face tem 3 arestas e cada aresta pertence a 2 faces: 20 × 3 ÷ 2 = 30."
-                    ],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-f5ca38f748a1d6eaf726b8a4",
-                          "label": "20"
-                        },
-                        {
-                          "id": "opcao-39fa9ec190eee7b6f4dff110",
-                          "label": "60"
-                        },
-                        {
-                          "id": "opcao-624b60c58c9d8bfb6ff1886c",
-                          "label": "30"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "opcao-624b60c58c9d8bfb6ff1886c",
-                      "feedbackByChoiceId": {
-                        "opcao-f5ca38f748a1d6eaf726b8a4": "20 é o número de faces, não de arestas. Cada face tem 3 arestas e cada aresta pertence a 2 faces: 20 × 3 ÷ 2 = 30.",
-                        "opcao-39fa9ec190eee7b6f4dff110": "60 conta cada aresta duas vezes. Cada face tem 3 arestas e cada aresta pertence a 2 faces: 20 × 3 ÷ 2 = 30."
-                      },
-                      "explanation": "Cada face tem 3 arestas e cada aresta pertence a 2 faces: 20 × 3 ÷ 2 = 30."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "invariantes-4-2",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "invariantes",
-                  "problemFamilyKey": "invariantes:learn:contagem-dupla",
-                  "purpose": "discovery",
-                  "domain": "obmep",
-                  "sourceItemId": "invariantes-4-2"
-                },
-                "criterionKeys": ["resposta.invariantes-4-2"],
-                "assets": []
-              },
-              {
-                "key": "invariantes-4-3",
-                "title": "3. Encontre o valor",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Em um encontro, cada pessoa apertou a mão de exatamente 4 outras. Se houve 30 apertos de mão, quantas pessoas estavam no encontro?",
-                    "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Retome a ideia da missão. Se você conta as mesmas coisas por linhas e por colunas, os totais são iguais.",
-                      "Confira cada etapa. Cada aperto envolve 2 pessoas: pessoas × 4 = 2 × 30, então 15 pessoas."
-                    ],
-                    "kind": "numeric",
-                    "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal"]
-                    },
-                    "solution": {
-                      "value": 15,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 7.5,
-                          "feedback": "Dividiu 30 por 4 sem lembrar que cada aperto conta para duas pessoas."
-                        }
-                      ],
-                      "explanation": "Cada aperto envolve 2 pessoas: pessoas × 4 = 2 × 30, então 15 pessoas."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "invariantes-4-3",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "invariantes",
-                  "problemFamilyKey": "invariantes:learn:contagem-dupla",
-                  "purpose": "guided-practice",
-                  "domain": "obmep",
-                  "sourceItemId": "invariantes-4-3"
-                },
-                "criterionKeys": ["resposta.invariantes-4-3"],
-                "assets": []
-              },
-              {
-                "key": "invariantes-4-4",
-                "title": "4. Escolha e confira",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Em um grupo, o número de pessoas que apertaram a mão de um número ímpar de pessoas é sempre:",
-                    "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Retome a ideia da missão. Se você conta as mesmas coisas por linhas e por colunas, os totais são iguais.",
-                      "Confira cada etapa. A soma de todos os números de apertos por pessoa é o dobro do total de apertos, portanto par; uma soma par tem um número par de parcelas ímpares."
-                    ],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-a71c336442ce61fb5da9bffe",
-                          "label": "Igual ao número de apertos"
-                        },
-                        {
-                          "id": "opcao-aa3b5ce4f50986f274ff7a0d",
-                          "label": "Ímpar"
-                        },
-                        {
-                          "id": "opcao-de993602f6e152e9c5e8a150",
-                          "label": "Par"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "opcao-de993602f6e152e9c5e8a150",
-                      "feedbackByChoiceId": {
-                        "opcao-a71c336442ce61fb5da9bffe": "O número de apertos não coincide com a quantidade dessas pessoas. A soma de todos os números de apertos por pessoa é o dobro do total de apertos, portanto par; uma soma par tem um número par de parcelas ímpares.",
-                        "opcao-aa3b5ce4f50986f274ff7a0d": "Se fosse ímpar, a soma total seria ímpar, mas ela é o dobro do número de apertos. A soma de todos os números de apertos por pessoa é o dobro do total de apertos, portanto par; uma soma par tem um número par de parcelas ímpares."
-                      },
-                      "explanation": "A soma de todos os números de apertos por pessoa é o dobro do total de apertos, portanto par; uma soma par tem um número par de parcelas ímpares."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "invariantes-4-4",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "invariantes",
-                  "problemFamilyKey": "invariantes:learn:contagem-dupla",
-                  "purpose": "guided-practice",
-                  "domain": "obmep",
-                  "sourceItemId": "invariantes-4-4"
-                },
-                "criterionKeys": ["resposta.invariantes-4-4"],
-                "assets": []
-              },
-              {
-                "key": "invariantes-4-5",
-                "title": "5. Encontre o valor",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Em uma tabela 6 × 8 preenchida com 0 e 1, cada linha tem exatamente quatro 1s. Quantos 1s há na tabela?",
-                    "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Retome a ideia da missão. Se você conta as mesmas coisas por linhas e por colunas, os totais são iguais.",
-                      "Confira cada etapa. 6 linhas × 4 = 24; contando por colunas daria o mesmo total."
-                    ],
-                    "kind": "numeric",
-                    "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal"]
-                    },
-                    "solution": {
-                      "value": 24,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 32,
-                          "feedback": "Usou 8 linhas; a tabela tem 6 linhas e 8 colunas."
-                        }
-                      ],
-                      "explanation": "6 linhas × 4 = 24; contando por colunas daria o mesmo total."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "invariantes-4-5",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "invariantes",
-                  "problemFamilyKey": "invariantes:learn:contagem-dupla",
-                  "purpose": "guided-practice",
-                  "domain": "obmep",
-                  "sourceItemId": "invariantes-4-5"
-                },
-                "criterionKeys": ["resposta.invariantes-4-5"],
-                "assets": []
-              },
-              {
-                "key": "invariantes-4-6",
-                "title": "6. Escolha e confira",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Um cubo tem 8 vértices e de cada vértice saem 3 arestas. O número de arestas do cubo é:",
-                    "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Retome a ideia da missão. Se você conta as mesmas coisas por linhas e por colunas, os totais são iguais.",
-                      "Confira cada etapa. 8 × 3 = 24 conta cada aresta pelas duas pontas: 24 ÷ 2 = 12."
-                    ],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-6b51d431df5d7f141cbececc",
-                          "label": "12"
-                        },
-                        {
-                          "id": "opcao-2c624232cdd221771294dfbb",
-                          "label": "8"
-                        },
-                        {
-                          "id": "opcao-c2356069e9d1e79ca9243781",
-                          "label": "24"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "opcao-6b51d431df5d7f141cbececc",
-                      "feedbackByChoiceId": {
-                        "opcao-2c624232cdd221771294dfbb": "8 é o número de vértices. 8 × 3 = 24 conta cada aresta pelas duas pontas: 24 ÷ 2 = 12.",
-                        "opcao-c2356069e9d1e79ca9243781": "24 conta cada aresta duas vezes. 8 × 3 = 24 conta cada aresta pelas duas pontas: 24 ÷ 2 = 12."
-                      },
-                      "explanation": "8 × 3 = 24 conta cada aresta pelas duas pontas: 24 ÷ 2 = 12."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "invariantes-4-6",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "invariantes",
-                  "problemFamilyKey": "invariantes:learn:contagem-dupla",
-                  "purpose": "guided-practice",
-                  "domain": "obmep",
-                  "sourceItemId": "invariantes-4-6"
-                },
-                "criterionKeys": ["resposta.invariantes-4-6"],
-                "assets": []
-              },
-              {
-                "key": "invariantes-4-7",
-                "title": "7. Encontre o valor",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Em um campeonato de futebol com 12 times, cada time jogou 11 partidas. Quantas partidas foram disputadas?",
-                    "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Retome a ideia da missão. Se você conta as mesmas coisas por linhas e por colunas, os totais são iguais.",
-                      "Confira cada etapa. 12 × 11 conta cada partida duas vezes: 132 ÷ 2 = 66."
-                    ],
-                    "kind": "numeric",
-                    "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal"]
-                    },
-                    "solution": {
-                      "value": 66,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 132,
-                          "feedback": "Cada partida tem dois times; contou em dobro."
-                        }
-                      ],
-                      "explanation": "12 × 11 conta cada partida duas vezes: 132 ÷ 2 = 66."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "invariantes-4-7",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "invariantes",
-                  "problemFamilyKey": "invariantes:learn:contagem-dupla",
-                  "purpose": "independent-practice",
-                  "domain": "obmep",
-                  "sourceItemId": "invariantes-4-7"
-                },
-                "criterionKeys": ["resposta.invariantes-4-7"],
-                "assets": []
-              },
-              {
-                "key": "invariantes-4-8",
-                "title": "8. Escolha e confira",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Em uma escola, cada professor dá aula para 4 turmas e cada turma tem 6 professores. Se há 18 turmas, o número de professores é:",
-                    "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Retome a ideia da missão. Se você conta as mesmas coisas por linhas e por colunas, os totais são iguais.",
-                      "Confira cada etapa. Pares (professor, turma): professores × 4 = 18 × 6 = 108, então 27 professores."
-                    ],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-6b51d431df5d7f141cbececc",
-                          "label": "12"
-                        },
-                        {
-                          "id": "opcao-8722616204217eddb39e7df9",
-                          "label": "72"
-                        },
-                        {
-                          "id": "opcao-670671cd97404156226e5079",
-                          "label": "27"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "opcao-670671cd97404156226e5079",
-                      "feedbackByChoiceId": {
-                        "opcao-6b51d431df5d7f141cbececc": "12 divide 72 por 6 sem montar a igualdade certa. Pares (professor, turma): professores × 4 = 18 × 6 = 108, então 27 professores.",
-                        "opcao-8722616204217eddb39e7df9": "72 é 18 × 4, misturando os dados. Pares (professor, turma): professores × 4 = 18 × 6 = 108, então 27 professores."
-                      },
-                      "explanation": "Pares (professor, turma): professores × 4 = 18 × 6 = 108, então 27 professores."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "invariantes-4-8",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "invariantes",
-                  "problemFamilyKey": "invariantes:learn:contagem-dupla",
-                  "purpose": "independent-practice",
-                  "domain": "obmep",
-                  "sourceItemId": "invariantes-4-8"
-                },
-                "criterionKeys": ["resposta.invariantes-4-8"],
-                "assets": []
-              },
-              {
-                "key": "invariantes-4-9",
-                "title": "9. Organize o raciocínio",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Depois de resolver uma atividade da missão “Contar de dois jeitos”, coloque em ordem os passos para conferir a resposta.",
-                    "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A conferência termina olhando a resposta de novo.",
-                      "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
-                    ],
-                    "kind": "ordering",
-                    "config": {
-                      "steps": [
-                        {
-                          "id": "solve",
-                          "label": "Recalcular e testar um caso simples"
-                        },
-                        {
-                          "id": "verify",
-                          "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
-                        },
-                        {
-                          "id": "understand",
-                          "label": "Retomar a pergunta e a unidade esperada"
-                        },
-                        {
-                          "id": "represent",
-                          "label": "Refazer a relação usada na solução"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "invariantes-4-9",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "invariantes",
-                  "problemFamilyKey": "invariantes:learn:verificacao-de-solucao",
-                  "purpose": "guided-practice",
-                  "domain": "obmep",
-                  "sourceItemId": "invariantes-4-9"
-                },
-                "criterionKeys": ["resposta.invariantes-4-9"],
-                "assets": []
-              },
-              {
-                "key": "invariantes-4-10",
-                "title": "10. Conte como pensou",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Um colega diz que, em um grupo de pessoas, o número de apertos de mão pode ser qualquer inteiro se cada pessoa apertar a mão de 3 outras. Explique o que está errado e qual condição precisa valer.",
-                    "hints": [
-                      "Declare primeiro a relação que você vai usar.",
-                      "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
-                      "Conclua retomando exatamente o que precisava ser explicado."
-                    ],
-                    "kind": "justification",
-                    "config": {
-                      "answerLabel": "Escreva sua justificativa",
-                      "maxLength": 800
-                    },
-                    "solution": {
-                      "sampleResponse": "Contando os apertos por pessoa, a soma é 3 vezes o número de pessoas. Mas essa soma também é o dobro do número de apertos, porque cada aperto conta para duas pessoas. Então 3n é par, o que exige n par: com 5 pessoas, por exemplo, é impossível cada uma apertar a mão de exatamente 3.",
-                      "rubric": [
-                        "Usa com correção a ideia central: a quantidade que se mantém em cada passo do processo.",
-                        "Conecta a relação ao caso ou afirmação da atividade.",
-                        "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
-                      ],
-                      "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "invariantes-4-10",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "invariantes",
-                  "problemFamilyKey": "invariantes:learn:argumentacao-2",
-                  "purpose": "independent-practice",
-                  "domain": "obmep",
-                  "sourceItemId": "invariantes-4-10"
-                },
-                "criterionKeys": ["resposta.invariantes-4-10"],
-                "assets": []
-              }
-            ]
-          },
-          {
-            "key": "profissional",
-            "title": "Explorar com mediação",
-            "modality": "interactive",
-            "interactionPolicy": {
-              "mode": "practice"
-            },
-            "audience": "professional",
-            "devices": ["desktop", "tablet", "phone"],
-            "format": "solve",
-            "authorialContribution": "Construir uma resposta, explicar decisões e revisar a própria estratégia.",
-            "requiredChanges": [],
-            "baseline": null,
-            "solution": null,
-            "estimatedMinutes": 15,
-            "prerequisites": ["Missão anterior: invariantes-3."],
-            "supports": [
-              "Ler o enunciado em voz alta quando necessário.",
-              "Usar papel, desenhos ou materiais de apoio para organizar o raciocínio."
-            ],
-            "alternatives": [
-              "Fazer uma pausa e continuar a mesma tentativa.",
-              "Explicar oralmente com alguém registrando fielmente as próprias palavras."
-            ],
-            "steps": [
-              {
-                "key": "invariantes-4-1",
-                "title": "1. Encontre o valor",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Em uma turma, cada um dos 20 estudantes participa de exatamente 3 clubes, e cada clube tem exatamente 5 estudantes. Quantos clubes existem?",
-                    "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Retome a ideia da missão. Se você conta as mesmas coisas por linhas e por colunas, os totais são iguais.",
-                      "Confira cada etapa. Contando pares (estudante, clube): 20 × 3 = 60 = 5 × clubes, então há 12 clubes."
-                    ],
-                    "kind": "numeric",
-                    "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal"]
-                    },
-                    "solution": {
-                      "value": 12,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 4,
-                          "feedback": "Dividiu 20 por 5 e esqueceu que cada estudante está em 3 clubes."
-                        }
-                      ],
-                      "explanation": "Contando pares (estudante, clube): 20 × 3 = 60 = 5 × clubes, então há 12 clubes."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "invariantes-4-1",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "invariantes",
-                  "problemFamilyKey": "invariantes:learn:contagem-dupla",
-                  "purpose": "discovery",
-                  "domain": "obmep",
-                  "sourceItemId": "invariantes-4-1"
-                },
-                "criterionKeys": ["resposta.invariantes-4-1"],
-                "assets": []
-              },
-              {
-                "key": "invariantes-4-2",
-                "title": "2. Escolha e confira",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Em um poliedro, cada face é um triângulo e há 20 faces. Quantas arestas ele tem?",
-                    "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Retome a ideia da missão. Se você conta as mesmas coisas por linhas e por colunas, os totais são iguais.",
-                      "Confira cada etapa. Cada face tem 3 arestas e cada aresta pertence a 2 faces: 20 × 3 ÷ 2 = 30."
-                    ],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-f5ca38f748a1d6eaf726b8a4",
-                          "label": "20"
-                        },
-                        {
-                          "id": "opcao-39fa9ec190eee7b6f4dff110",
-                          "label": "60"
-                        },
-                        {
-                          "id": "opcao-624b60c58c9d8bfb6ff1886c",
-                          "label": "30"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "opcao-624b60c58c9d8bfb6ff1886c",
-                      "feedbackByChoiceId": {
-                        "opcao-f5ca38f748a1d6eaf726b8a4": "20 é o número de faces, não de arestas. Cada face tem 3 arestas e cada aresta pertence a 2 faces: 20 × 3 ÷ 2 = 30.",
-                        "opcao-39fa9ec190eee7b6f4dff110": "60 conta cada aresta duas vezes. Cada face tem 3 arestas e cada aresta pertence a 2 faces: 20 × 3 ÷ 2 = 30."
-                      },
-                      "explanation": "Cada face tem 3 arestas e cada aresta pertence a 2 faces: 20 × 3 ÷ 2 = 30."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "invariantes-4-2",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "invariantes",
-                  "problemFamilyKey": "invariantes:learn:contagem-dupla",
-                  "purpose": "discovery",
-                  "domain": "obmep",
-                  "sourceItemId": "invariantes-4-2"
-                },
-                "criterionKeys": ["resposta.invariantes-4-2"],
-                "assets": []
-              },
-              {
-                "key": "invariantes-4-3",
-                "title": "3. Encontre o valor",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Em um encontro, cada pessoa apertou a mão de exatamente 4 outras. Se houve 30 apertos de mão, quantas pessoas estavam no encontro?",
-                    "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Retome a ideia da missão. Se você conta as mesmas coisas por linhas e por colunas, os totais são iguais.",
-                      "Confira cada etapa. Cada aperto envolve 2 pessoas: pessoas × 4 = 2 × 30, então 15 pessoas."
-                    ],
-                    "kind": "numeric",
-                    "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal"]
-                    },
-                    "solution": {
-                      "value": 15,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 7.5,
-                          "feedback": "Dividiu 30 por 4 sem lembrar que cada aperto conta para duas pessoas."
-                        }
-                      ],
-                      "explanation": "Cada aperto envolve 2 pessoas: pessoas × 4 = 2 × 30, então 15 pessoas."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "invariantes-4-3",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "invariantes",
-                  "problemFamilyKey": "invariantes:learn:contagem-dupla",
-                  "purpose": "guided-practice",
-                  "domain": "obmep",
-                  "sourceItemId": "invariantes-4-3"
-                },
-                "criterionKeys": ["resposta.invariantes-4-3"],
-                "assets": []
-              },
-              {
-                "key": "invariantes-4-4",
-                "title": "4. Escolha e confira",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Em um grupo, o número de pessoas que apertaram a mão de um número ímpar de pessoas é sempre:",
-                    "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Retome a ideia da missão. Se você conta as mesmas coisas por linhas e por colunas, os totais são iguais.",
-                      "Confira cada etapa. A soma de todos os números de apertos por pessoa é o dobro do total de apertos, portanto par; uma soma par tem um número par de parcelas ímpares."
-                    ],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-a71c336442ce61fb5da9bffe",
-                          "label": "Igual ao número de apertos"
-                        },
-                        {
-                          "id": "opcao-aa3b5ce4f50986f274ff7a0d",
-                          "label": "Ímpar"
-                        },
-                        {
-                          "id": "opcao-de993602f6e152e9c5e8a150",
-                          "label": "Par"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "opcao-de993602f6e152e9c5e8a150",
-                      "feedbackByChoiceId": {
-                        "opcao-a71c336442ce61fb5da9bffe": "O número de apertos não coincide com a quantidade dessas pessoas. A soma de todos os números de apertos por pessoa é o dobro do total de apertos, portanto par; uma soma par tem um número par de parcelas ímpares.",
-                        "opcao-aa3b5ce4f50986f274ff7a0d": "Se fosse ímpar, a soma total seria ímpar, mas ela é o dobro do número de apertos. A soma de todos os números de apertos por pessoa é o dobro do total de apertos, portanto par; uma soma par tem um número par de parcelas ímpares."
-                      },
-                      "explanation": "A soma de todos os números de apertos por pessoa é o dobro do total de apertos, portanto par; uma soma par tem um número par de parcelas ímpares."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "invariantes-4-4",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "invariantes",
-                  "problemFamilyKey": "invariantes:learn:contagem-dupla",
-                  "purpose": "guided-practice",
-                  "domain": "obmep",
-                  "sourceItemId": "invariantes-4-4"
-                },
-                "criterionKeys": ["resposta.invariantes-4-4"],
-                "assets": []
-              },
-              {
-                "key": "invariantes-4-5",
-                "title": "5. Encontre o valor",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Em uma tabela 6 × 8 preenchida com 0 e 1, cada linha tem exatamente quatro 1s. Quantos 1s há na tabela?",
-                    "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Retome a ideia da missão. Se você conta as mesmas coisas por linhas e por colunas, os totais são iguais.",
-                      "Confira cada etapa. 6 linhas × 4 = 24; contando por colunas daria o mesmo total."
-                    ],
-                    "kind": "numeric",
-                    "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal"]
-                    },
-                    "solution": {
-                      "value": 24,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 32,
-                          "feedback": "Usou 8 linhas; a tabela tem 6 linhas e 8 colunas."
-                        }
-                      ],
-                      "explanation": "6 linhas × 4 = 24; contando por colunas daria o mesmo total."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "invariantes-4-5",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "invariantes",
-                  "problemFamilyKey": "invariantes:learn:contagem-dupla",
-                  "purpose": "guided-practice",
-                  "domain": "obmep",
-                  "sourceItemId": "invariantes-4-5"
-                },
-                "criterionKeys": ["resposta.invariantes-4-5"],
-                "assets": []
-              },
-              {
-                "key": "invariantes-4-6",
-                "title": "6. Escolha e confira",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Um cubo tem 8 vértices e de cada vértice saem 3 arestas. O número de arestas do cubo é:",
-                    "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Retome a ideia da missão. Se você conta as mesmas coisas por linhas e por colunas, os totais são iguais.",
-                      "Confira cada etapa. 8 × 3 = 24 conta cada aresta pelas duas pontas: 24 ÷ 2 = 12."
-                    ],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-6b51d431df5d7f141cbececc",
-                          "label": "12"
-                        },
-                        {
-                          "id": "opcao-2c624232cdd221771294dfbb",
-                          "label": "8"
-                        },
-                        {
-                          "id": "opcao-c2356069e9d1e79ca9243781",
-                          "label": "24"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "opcao-6b51d431df5d7f141cbececc",
-                      "feedbackByChoiceId": {
-                        "opcao-2c624232cdd221771294dfbb": "8 é o número de vértices. 8 × 3 = 24 conta cada aresta pelas duas pontas: 24 ÷ 2 = 12.",
-                        "opcao-c2356069e9d1e79ca9243781": "24 conta cada aresta duas vezes. 8 × 3 = 24 conta cada aresta pelas duas pontas: 24 ÷ 2 = 12."
-                      },
-                      "explanation": "8 × 3 = 24 conta cada aresta pelas duas pontas: 24 ÷ 2 = 12."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "invariantes-4-6",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "invariantes",
-                  "problemFamilyKey": "invariantes:learn:contagem-dupla",
-                  "purpose": "guided-practice",
-                  "domain": "obmep",
-                  "sourceItemId": "invariantes-4-6"
-                },
-                "criterionKeys": ["resposta.invariantes-4-6"],
-                "assets": []
-              },
-              {
-                "key": "invariantes-4-7",
-                "title": "7. Encontre o valor",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Em um campeonato de futebol com 12 times, cada time jogou 11 partidas. Quantas partidas foram disputadas?",
-                    "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Retome a ideia da missão. Se você conta as mesmas coisas por linhas e por colunas, os totais são iguais.",
-                      "Confira cada etapa. 12 × 11 conta cada partida duas vezes: 132 ÷ 2 = 66."
-                    ],
-                    "kind": "numeric",
-                    "config": {
-                      "answerLabel": "Sua resposta",
-                      "acceptedForms": ["integer", "decimal"]
-                    },
-                    "solution": {
-                      "value": 66,
-                      "tolerance": 0,
-                      "misreads": [
-                        {
-                          "value": 132,
-                          "feedback": "Cada partida tem dois times; contou em dobro."
-                        }
-                      ],
-                      "explanation": "12 × 11 conta cada partida duas vezes: 132 ÷ 2 = 66."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "invariantes-4-7",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "invariantes",
-                  "problemFamilyKey": "invariantes:learn:contagem-dupla",
-                  "purpose": "independent-practice",
-                  "domain": "obmep",
-                  "sourceItemId": "invariantes-4-7"
-                },
-                "criterionKeys": ["resposta.invariantes-4-7"],
-                "assets": []
-              },
-              {
-                "key": "invariantes-4-8",
-                "title": "8. Escolha e confira",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Em uma escola, cada professor dá aula para 4 turmas e cada turma tem 6 professores. Se há 18 turmas, o número de professores é:",
-                    "hints": [
-                      "Separe os dados da pergunta antes de calcular.",
-                      "Retome a ideia da missão. Se você conta as mesmas coisas por linhas e por colunas, os totais são iguais.",
-                      "Confira cada etapa. Pares (professor, turma): professores × 4 = 18 × 6 = 108, então 27 professores."
-                    ],
-                    "kind": "choice",
-                    "config": {
-                      "choices": [
-                        {
-                          "id": "opcao-6b51d431df5d7f141cbececc",
-                          "label": "12"
-                        },
-                        {
-                          "id": "opcao-8722616204217eddb39e7df9",
-                          "label": "72"
-                        },
-                        {
-                          "id": "opcao-670671cd97404156226e5079",
-                          "label": "27"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "answerId": "opcao-670671cd97404156226e5079",
-                      "feedbackByChoiceId": {
-                        "opcao-6b51d431df5d7f141cbececc": "12 divide 72 por 6 sem montar a igualdade certa. Pares (professor, turma): professores × 4 = 18 × 6 = 108, então 27 professores.",
-                        "opcao-8722616204217eddb39e7df9": "72 é 18 × 4, misturando os dados. Pares (professor, turma): professores × 4 = 18 × 6 = 108, então 27 professores."
-                      },
-                      "explanation": "Pares (professor, turma): professores × 4 = 18 × 6 = 108, então 27 professores."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "invariantes-4-8",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "invariantes",
-                  "problemFamilyKey": "invariantes:learn:contagem-dupla",
-                  "purpose": "independent-practice",
-                  "domain": "obmep",
-                  "sourceItemId": "invariantes-4-8"
-                },
-                "criterionKeys": ["resposta.invariantes-4-8"],
-                "assets": []
-              },
-              {
-                "key": "invariantes-4-9",
-                "title": "9. Organize o raciocínio",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Depois de resolver uma atividade da missão “Contar de dois jeitos”, coloque em ordem os passos para conferir a resposta.",
-                    "hints": [
-                      "O que precisa vir primeiro, antes de fazer qualquer conta?",
-                      "A conferência termina olhando a resposta de novo.",
-                      "A ordem completa é: retomar a pergunta e a unidade esperada, depois refazer a relação usada na solução, depois recalcular e testar um caso simples, depois comparar com a primeira resposta e corrigir a etapa que diverge."
-                    ],
-                    "kind": "ordering",
-                    "config": {
-                      "steps": [
-                        {
-                          "id": "solve",
-                          "label": "Recalcular e testar um caso simples"
-                        },
-                        {
-                          "id": "verify",
-                          "label": "Comparar com a primeira resposta e corrigir a etapa que diverge"
-                        },
-                        {
-                          "id": "understand",
-                          "label": "Retomar a pergunta e a unidade esperada"
-                        },
-                        {
-                          "id": "represent",
-                          "label": "Refazer a relação usada na solução"
-                        }
-                      ]
-                    },
-                    "solution": {
-                      "mode": "exact",
-                      "order": ["understand", "represent", "solve", "verify"],
-                      "explanation": "Conferir é voltar à pergunta, refazer o caminho e ver se a resposta combina com o que foi pedido."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "invariantes-4-9",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "invariantes",
-                  "problemFamilyKey": "invariantes:learn:verificacao-de-solucao",
-                  "purpose": "guided-practice",
-                  "domain": "obmep",
-                  "sourceItemId": "invariantes-4-9"
-                },
-                "criterionKeys": ["resposta.invariantes-4-9"],
-                "assets": []
-              },
-              {
-                "key": "invariantes-4-10",
-                "title": "10. Conte como pensou",
-                "learnerDocument": null,
-                "workspace": {
-                  "kind": "interactive",
-                  "interaction": {
-                    "version": 1,
-                    "prompt": "Um colega diz que, em um grupo de pessoas, o número de apertos de mão pode ser qualquer inteiro se cada pessoa apertar a mão de 3 outras. Explique o que está errado e qual condição precisa valer.",
-                    "hints": [
-                      "Declare primeiro a relação que você vai usar.",
-                      "Inclua um exemplo, cálculo ou caso que sustente essa relação.",
-                      "Conclua retomando exatamente o que precisava ser explicado."
-                    ],
-                    "kind": "justification",
-                    "config": {
-                      "answerLabel": "Escreva sua justificativa",
-                      "maxLength": 800
-                    },
-                    "solution": {
-                      "sampleResponse": "Contando os apertos por pessoa, a soma é 3 vezes o número de pessoas. Mas essa soma também é o dobro do número de apertos, porque cada aperto conta para duas pessoas. Então 3n é par, o que exige n par: com 5 pessoas, por exemplo, é impossível cada uma apertar a mão de exatamente 3.",
-                      "rubric": [
-                        "Usa com correção a ideia central: a quantidade que se mantém em cada passo do processo.",
-                        "Conecta a relação ao caso ou afirmação da atividade.",
-                        "Chega a uma conclusão explícita sem depender de autoridade ou opinião."
-                      ],
-                      "explanation": "Uma boa justificativa declara a relação usada, mostra um caso ou cálculo que a sustenta e termina respondendo exatamente ao que foi perguntado."
-                    },
-                    "provenance": {
-                      "repository": "informach/informach-apps",
-                      "commit": "e26917c48774e10cd3587b060056de831790f597",
-                      "path": "apps/missao-saber/src/features/content/catalog.ts",
-                      "sourceActivityId": "invariantes-4-10",
-                      "sourceVersion": 1,
-                      "adaptationVersion": 1
-                    }
-                  }
-                },
-                "learning": {
-                  "skillKey": "invariantes",
-                  "problemFamilyKey": "invariantes:learn:argumentacao-2",
-                  "purpose": "independent-practice",
-                  "domain": "obmep",
-                  "sourceItemId": "invariantes-4-10"
-                },
-                "criterionKeys": ["resposta.invariantes-4-10"],
-                "assets": []
-              }
-            ]
-          }
-        ],
-        "record": {
-          "levels": {
-            "from": 8,
-            "to": 9
-          },
-          "suggestedAges": {
-            "from": 13,
-            "to": 14
-          },
-          "primaryArea": "pc-logica-decisoes",
-          "secondaryAreas": [],
-          "ageBand": "arquiteto",
-          "learningArea": "matematica"
-        },
-        "learning": {
-          "sourceNamespace": "informach.missao-saber.acervo",
-          "sourceKey": "invariantes-4",
-          "sourceKind": "mission",
-          "skillKeys": ["invariantes"],
-          "prerequisiteKeys": ["invariantes-3"],
           "trackKeys": ["obmep-n2"],
           "stage": "practice",
           "gradeRange": {

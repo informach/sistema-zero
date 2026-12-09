@@ -3,7 +3,7 @@
   "kind": "activity",
   "sourceNamespace": "informach.missao-saber",
   "key": "missao-saber-construtor-tentar-voltar",
-  "contentVersion": 1,
+  "contentVersion": 3,
   "content": {
     "title": "Tentar, voltar e encontrar",
     "description": "Encontre uma rota com bloqueios e revise só a parte que precisa mudar.",
@@ -25,7 +25,20 @@
       }
     ],
     "skillsPracticed": ["passos", "testar"],
-    "curricularReferences": [],
+    "curricularReferences": [
+      {
+        "framework": "BNCC",
+        "code": "EF01CO03",
+        "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+        "practice": "playing"
+      },
+      {
+        "framework": "BNCC",
+        "code": "EF04MA16",
+        "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+        "practice": "playing"
+      }
+    ],
     "startingInstructions": "Encontre uma passagem de A até B sem atravessar os bloqueios. Teste, desfaça e tente outra direção. Use as dicas se precisar. Você pode salvar e continuar depois.",
     "playtestProcedure": [],
     "homeGuide": null,
@@ -233,7 +246,30 @@
       },
       "primaryArea": "pc-programacao-depuracao",
       "secondaryAreas": ["ma-localizacao-caminhos"],
-      "ageBand": "construtor"
+      "ageBand": "construtor",
+      "pedagogicalClassifications": [
+        {
+          "ageBand": "construtor",
+          "topic": "Algoritmos com restrições",
+          "difficulty": {
+            "from": "intermediate",
+            "to": "intermediate"
+          },
+          "status": "reviewed",
+          "rationale": "É necessário coordenar o destino, a posição atual e restrições do mapa, escolhendo e revendo uma rota. Não se exige uma solução ótima nem um algoritmo geral para todos os mapas.",
+          "objective": "Produzir, testar e revisar uma sequência de deslocamentos que contorne bloqueios até o destino.",
+          "prerequisites": [
+            "Ler comandos direcionais numa malha.",
+            "Reconhecer que casas bloqueadas não podem ser atravessadas."
+          ],
+          "supports": [
+            "Uma pessoa pode ler as instruções e os nomes dos comandos sem escolher a resposta.",
+            "Usar apontamento, desenho ou objetos para representar as relações quando adequado.",
+            "Fazer pausas e continuar a mesma tentativa."
+          ],
+          "rubricVersion": 1
+        }
+      ]
     }
   }
 }

@@ -11,6 +11,7 @@ import type {
   BandTrackView,
 } from '@sistemazero/core/band-tracks'
 import type { CourseDestination, CourseOrigin } from '@sistemazero/core/course/distribution'
+import type { PedagogicalClassifications } from '@sistemazero/core/learning-difficulty'
 import { DomainError } from '../shared/errors'
 
 /** Trilhas por faixa (T6): a autoria das trilhas por área e faixa. */
@@ -118,6 +119,7 @@ export interface BandTrackRepository {
 /** Um item que o público pode abrir (curso no ar e do app; atividade no ar, só no Kids). */
 export interface OpenableTrackItem {
   readonly kind: BandTrackItemKind
+  readonly pedagogicalClassifications?: PedagogicalClassifications
   readonly id: string
   /**
    * A distribuição do curso, para a regra de quem a sessão serve (`courseServesSession`: o app,

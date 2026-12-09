@@ -15,6 +15,11 @@ import {
 } from '../activity-manifests/schemas'
 import { AGE_BAND_DEFINITIONS } from '../age-bands'
 import { missaoSaberBandForGrades } from '../missao-saber/markings'
+import {
+  MISSAO_SABER_CLASSIFICATION_REVISION,
+  missaoSaberCurricularReferences,
+  missaoSaberPedagogicalClassifications,
+} from '../missao-saber/pedagogical-review'
 import { ACTIVITY_LAB_CATALOG } from './catalog'
 import { createActivityLabInteraction } from './editorial'
 import { ACTIVITY_LAB_SOURCE_CONTEXTS, type ActivityLabSourceContexts } from './source-contexts'
@@ -66,11 +71,15 @@ export function createActivityLabManifestEntry(
   if (!catalogFamily) throw new Error('Família de laboratório desconhecida.')
   const age = AGE_BAND_DEFINITIONS[band]
   const key = `laboratorio.${family.toLowerCase()}.${mode}`
+  const classifications = missaoSaberPedagogicalClassifications(
+    ACTIVITY_LAB_MANIFEST_NAMESPACE,
+    key,
+  )
   const levels = { from: Math.min(...context.grades), to: Math.max(...context.grades) }
   return {
     sourceNamespace: ACTIVITY_LAB_MANIFEST_NAMESPACE,
     key,
-    contentVersion: 1,
+    contentVersion: classifications.length ? 1 + MISSAO_SABER_CLASSIFICATION_REVISION : 1,
     content: PortableActivityContentSchema.parse({
       title: interaction.config.activity.title,
       description: `${catalogFamily.label}. ${interaction.config.activity.prompt}`,
@@ -94,7 +103,7 @@ export function createActivityLabManifestEntry(
         },
       ],
       skillsPracticed: ['planejar', 'testar'],
-      curricularReferences: [],
+      curricularReferences: missaoSaberCurricularReferences(ACTIVITY_LAB_MANIFEST_NAMESPACE, key),
       startingInstructions: `${interaction.config.activity.prompt}\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.`,
       playtestProcedure: [],
       homeGuide: null,
@@ -117,6 +126,7 @@ export function createActivityLabManifestEntry(
         primaryArea: areas[family],
         secondaryAreas: [],
         learningArea: 'matematica',
+        ...(classifications.length ? { pedagogicalClassifications: classifications } : {}),
       },
       learning: {
         sourceNamespace: 'informach.missao-saber.acervo',
@@ -190,7 +200,7 @@ export function createActivityLabManifestFiles(): readonly ManifestFile[] {
       kind: 'library',
       sourceNamespace: ACTIVITY_LAB_MANIFEST_NAMESPACE,
       key: libraryKey,
-      contentVersion: 1,
+      contentVersion: 1 + MISSAO_SABER_CLASSIFICATION_REVISION,
       library: {
         slug: libraryKey,
         title: `Missão Saber · Laboratórios · ${AGE_BAND_DEFINITIONS[band].defaultName}`,

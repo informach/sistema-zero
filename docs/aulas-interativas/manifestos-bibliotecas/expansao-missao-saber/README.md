@@ -10,10 +10,27 @@ fluxo editorial existente.
 
 | Conjunto | Atividades | Bibliotecas | Arquivos de biblioteca | Guia |
 | --- | ---: | ---: | ---: | --- |
-| Missões, retomadas, investigações e avaliações reservadas | 493 | 10 | 18 | [Acervo](acervo/README.md) |
+| Missões, retomadas, investigações, nove recortes integrados e avaliações reservadas | 502 | 10 | 18 | [Acervo](acervo/README.md) |
 | Laboratórios básicos e avançados | 379 | 5 | 10 | [Laboratórios](laboratorios/README.md) |
 | Desafios de peças no plano e no espaço | 15 | 1 | 1 | [Peças](pecas/README.md) |
-| **Total de atividades distintas** | **887** | **16** | **29** | |
+| **Total de atividades distintas** | **896** | **16** | **29** | |
+
+Os nove recortes do antigo piloto pertencem às bibliotecas canônicas de Explorador, Construtor
+e Inventor; mantêm suas origens, chaves e áreas. Os arquivos de compatibilidade da pasta superior
+identificam essas mesmas bibliotecas, sem acrescentar três coleções separadas.
+
+A [classificação completa](CLASSIFICACAO-COMPLETA.md) registra **896 atividades revisadas
+editorialmente**, em 16 bibliotecas: 868 práticas e 28 bancos reservados. A dificuldade é relativa
+à faixa e ao assunto; os vínculos BNCC têm evidências por etapa. Os bancos também têm as
+**336 questões classificadas individualmente**. A régua e os quatro exemplos iniciais permanecem
+na [revisão pedagógica](REVISAO-PEDAGOGICA.md). Revisão editorial não significa validação com
+aprendizes, domínio de uma habilidade ou aprovação de publicação.
+
+As tabelas completas são [atividades](classificacao-atividades.csv),
+[vínculos BNCC](classificacao-bncc-vinculos.csv),
+[questões reservadas](classificacao-questoes-reservadas.csv) e
+[habilidades utilizadas](habilidades-bncc-utilizadas.csv). O inventário reproduzível é
+`revisao-pedagogica.json`.
 
 Os 15 manifestos avulsos em `pecas/atividades/` são uma alternativa à biblioteca completa de
 peças. Eles usam as mesmas identidades; não representam 15 atividades adicionais. Os arquivos
@@ -73,3 +90,11 @@ privados, as soluções e as rubricas não pertencem à projeção do aluno.
 O [plano](PLANO.md) identifica os testes executados e as pendências reais. O CI completo é
 obrigatório antes da integração desta alteração ampla em Core. A branch do PR #337 também
 dispara o workflow canônico; o job de deploy permanece restrito a `staging`.
+
+## Conferência da revisão pedagógica
+
+Depois de regenerar os manifestos, execute `bun --no-env-file scripts/missao-saber/generate-review-queue.ts`.
+O mesmo comando com `--check` confere o inventário. Ele exige revisão para toda identidade,
+confere o hash do conteúdo examinado, as faixas, os códigos e as etapas de evidência, e mantém
+avaliações reservadas separadas da prática. `generate-classification-tables.ts` gera as quatro
+tabelas; `--check` confere seus bytes. Nenhum gerador infere dificuldade pela idade ou pelo ano.

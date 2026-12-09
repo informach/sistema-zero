@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.missao-saber.acervo",
   "key": "missao-saber-avaliacoes-construtor",
-  "contentVersion": 1,
+  "contentVersion": 3,
   "library": {
     "slug": "missao-saber-avaliacoes-construtor",
     "title": "Percursos de avaliação · Construtor",
@@ -14,7 +14,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.diagnostic.canguru-p",
-      "contentVersion": 201,
+      "contentVersion": 203,
       "content": {
         "title": "Diagnóstico · Descobrir brincando",
         "description": "Mapear estratégias de entrada sem conceder domínio antecipado.",
@@ -137,7 +137,68 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA16",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA22",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA15",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "As atividades deste percurso são autorais, reservadas e não reproduzem uma edição oficial.\n\nResponda no seu ritmo. A devolutiva ficará disponível depois de encerrar o percurso.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1635,6 +1696,141 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Agrupamentos e contagem",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Item 1: Determinar quociente e resto de uma distribuição em grupos de tamanho informado. Item 8: Contar agrupamentos possíveis ao combinar uma camiseta com uma bermuda.",
+              "objective": "Resolver as questões deste recorte de agrupamentos e contagem, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "construtor",
+              "topic": "Padrões e posições",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 2: Relacionar a posição pedida com a quantidade de incrementos constantes, distinguindo posição de número de saltos. Item 9: Localizar um elemento distante de um bloco repetitivo usando a posição no ciclo e o resto da divisão.",
+              "objective": "Resolver as questões deste recorte de padrões e posições, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "construtor",
+              "topic": "Orientação espacial",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 3: Aplicar deslocamentos horizontais e verticais a uma posição identificada na malha. Item 10: Compor quartos de volta e reconhecer a orientação final, descontando voltas completas quando houver.",
+              "objective": "Resolver as questões deste recorte de orientação espacial, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "construtor",
+              "topic": "Composição e medida de figuras",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 4: Calcular o contorno do retângulo a partir das medidas dos lados; não há comparação de áreas. Item 11: Combinar o total de casas da configuração retangular com a divisão pelo tamanho de cada dominó.",
+              "objective": "Resolver as questões deste recorte de composição e medida de figuras, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "construtor",
+              "topic": "Tempo e medidas",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 5: Relacionar início e duração e reagrupar minutos em horas para obter o horário de término. Item 12: Converter metros em centímetros antes de determinar quantos pedaços de comprimento fixo cabem na fita.",
+              "objective": "Resolver as questões deste recorte de tempo e medidas, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "construtor",
+              "topic": "Igualdade e valores desconhecidos",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 6: Determinar o peso desconhecido de caixas iguais a partir de uma igualdade com parcela fixa.",
+              "objective": "Resolver as questões deste recorte de igualdade e valores desconhecidos, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "construtor",
+              "topic": "Contagem de caminhos",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Item 7: Combinar cada escolha de um primeiro trecho com cada escolha de um segundo trecho pelo princípio multiplicativo.",
+              "objective": "Resolver as questões deste recorte de contagem de caminhos, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -1663,7 +1859,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.exam.canguru-p",
-      "contentVersion": 301,
+      "contentVersion": 303,
       "content": {
         "title": "Avaliação formativa · Descobrir brincando",
         "description": "Observar transferência para problemas inéditos depois do percurso.",
@@ -1786,7 +1982,68 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA16",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA22",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA15",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "As atividades deste percurso são autorais, reservadas e não reproduzem uma edição oficial.\n\nResponda no seu ritmo. A devolutiva ficará disponível depois de encerrar o percurso.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3284,6 +3541,141 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Agrupamentos e contagem",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Item 1: Determinar quociente e resto de uma distribuição em grupos de tamanho informado. Item 8: Contar agrupamentos possíveis ao combinar uma camiseta com uma bermuda.",
+              "objective": "Resolver as questões deste recorte de agrupamentos e contagem, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "construtor",
+              "topic": "Padrões e posições",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 2: Relacionar a posição pedida com a quantidade de incrementos constantes, distinguindo posição de número de saltos. Item 9: Localizar um elemento distante de um bloco repetitivo usando a posição no ciclo e o resto da divisão.",
+              "objective": "Resolver as questões deste recorte de padrões e posições, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "construtor",
+              "topic": "Orientação espacial",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 3: Aplicar deslocamentos horizontais e verticais a uma posição identificada na malha. Item 10: Compor quartos de volta e reconhecer a orientação final, descontando voltas completas quando houver.",
+              "objective": "Resolver as questões deste recorte de orientação espacial, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "construtor",
+              "topic": "Composição e medida de figuras",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 4: Calcular o contorno do retângulo a partir das medidas dos lados; não há comparação de áreas. Item 11: Combinar o total de casas da configuração retangular com a divisão pelo tamanho de cada dominó.",
+              "objective": "Resolver as questões deste recorte de composição e medida de figuras, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "construtor",
+              "topic": "Tempo e medidas",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 5: Relacionar início e duração e reagrupar minutos em horas para obter o horário de término. Item 12: Converter metros em centímetros antes de determinar quantos pedaços de comprimento fixo cabem na fita.",
+              "objective": "Resolver as questões deste recorte de tempo e medidas, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "construtor",
+              "topic": "Igualdade e valores desconhecidos",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 6: Determinar o peso desconhecido de caixas iguais a partir de uma igualdade com parcela fixa.",
+              "objective": "Resolver as questões deste recorte de igualdade e valores desconhecidos, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "construtor",
+              "topic": "Contagem de caminhos",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Item 7: Combinar cada escolha de um primeiro trecho com cada escolha de um segundo trecho pelo princípio multiplicativo.",
+              "objective": "Resolver as questões deste recorte de contagem de caminhos, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -3312,7 +3704,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.diagnostic.mirim-2",
-      "contentVersion": 201,
+      "contentVersion": 203,
       "content": {
         "title": "Diagnóstico · Pensar com desenho",
         "description": "Mapear estratégias de entrada sem conceder domínio antecipado.",
@@ -3435,7 +3827,80 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA16",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA22",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05MA24",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "As atividades deste percurso são autorais, reservadas e não reproduzem uma edição oficial.\n\nResponda no seu ritmo. A devolutiva ficará disponível depois de encerrar o percurso.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4933,6 +5398,122 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Agrupamentos e contagem",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Item 1: Determinar quociente e resto de uma distribuição em grupos de tamanho informado. Item 7: Contar agrupamentos possíveis ao combinar uma camiseta com uma bermuda.",
+              "objective": "Resolver as questões deste recorte de agrupamentos e contagem, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "construtor",
+              "topic": "Composição e medida de figuras",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 2: Calcular o contorno do retângulo a partir das medidas dos lados; não há comparação de áreas. Item 8: Combinar o total de casas da configuração retangular com a divisão pelo tamanho de cada dominó.",
+              "objective": "Resolver as questões deste recorte de composição e medida de figuras, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "construtor",
+              "topic": "Orientação espacial",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 3: Aplicar deslocamentos horizontais e verticais a uma posição identificada na malha. Item 9: Compor quartos de volta e reconhecer a orientação final, descontando voltas completas quando houver.",
+              "objective": "Resolver as questões deste recorte de orientação espacial, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "construtor",
+              "topic": "Padrões e posições",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 4: Relacionar a posição pedida com a quantidade de incrementos constantes, distinguindo posição de número de saltos. Item 10: Localizar um elemento distante de um bloco repetitivo usando a posição no ciclo e o resto da divisão.",
+              "objective": "Resolver as questões deste recorte de padrões e posições, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "construtor",
+              "topic": "Tempo e medidas",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 5: Relacionar início e duração e reagrupar minutos em horas para obter o horário de término. Item 11: Converter metros em centímetros antes de determinar quantos pedaços de comprimento fixo cabem na fita.",
+              "objective": "Resolver as questões deste recorte de tempo e medidas, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "construtor",
+              "topic": "Leitura de dados",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 6: Interpretar dois registros por barraca, agregar as vendas e comparar os totais. Item 12: Interpretar os registros por mês e encontrar a quantidade ausente a partir do total informado.",
+              "objective": "Resolver as questões deste recorte de leitura de dados, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -4960,7 +5541,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.exam.mirim-2",
-      "contentVersion": 301,
+      "contentVersion": 303,
       "content": {
         "title": "Avaliação formativa · Pensar com desenho",
         "description": "Observar transferência para problemas inéditos depois do percurso.",
@@ -5083,7 +5664,80 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA16",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF03MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA22",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05MA24",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "As atividades deste percurso são autorais, reservadas e não reproduzem uma edição oficial.\n\nResponda no seu ritmo. A devolutiva ficará disponível depois de encerrar o percurso.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -6581,6 +7235,122 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Agrupamentos e contagem",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Item 1: Determinar quociente e resto de uma distribuição em grupos de tamanho informado. Item 7: Contar agrupamentos possíveis ao combinar uma camiseta com uma bermuda.",
+              "objective": "Resolver as questões deste recorte de agrupamentos e contagem, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "construtor",
+              "topic": "Composição e medida de figuras",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 2: Calcular o contorno do retângulo a partir das medidas dos lados; não há comparação de áreas. Item 8: Combinar o total de casas da configuração retangular com a divisão pelo tamanho de cada dominó.",
+              "objective": "Resolver as questões deste recorte de composição e medida de figuras, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "construtor",
+              "topic": "Orientação espacial",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 3: Aplicar deslocamentos horizontais e verticais a uma posição identificada na malha. Item 9: Compor quartos de volta e reconhecer a orientação final, descontando voltas completas quando houver.",
+              "objective": "Resolver as questões deste recorte de orientação espacial, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "construtor",
+              "topic": "Padrões e posições",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 4: Relacionar a posição pedida com a quantidade de incrementos constantes, distinguindo posição de número de saltos. Item 10: Localizar um elemento distante de um bloco repetitivo usando a posição no ciclo e o resto da divisão.",
+              "objective": "Resolver as questões deste recorte de padrões e posições, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "construtor",
+              "topic": "Tempo e medidas",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 5: Relacionar início e duração e reagrupar minutos em horas para obter o horário de término. Item 11: Converter metros em centímetros antes de determinar quantos pedaços de comprimento fixo cabem na fita.",
+              "objective": "Resolver as questões deste recorte de tempo e medidas, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "construtor",
+              "topic": "Leitura de dados",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 6: Interpretar dois registros por barraca, agregar as vendas e comparar os totais. Item 12: Interpretar os registros por mês e encontrar a quantidade ausente a partir do total informado.",
+              "objective": "Resolver as questões deste recorte de leitura de dados, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {

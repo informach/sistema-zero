@@ -1,6 +1,7 @@
 import type { AgeBand } from '@sistemazero/core/age-bands'
 import type { BandTrackAudience, BandTrackItemKind } from '@sistemazero/core/band-tracks'
 import type { CourseDestination, CourseOrigin } from '@sistemazero/core/course/distribution'
+import { coursePedagogicalClassifications } from '@sistemazero/core/learning-difficulty'
 import { and, eq, inArray, isNotNull, type SQL, sql } from 'drizzle-orm'
 import type {
   LearnerTrackReader,
@@ -41,6 +42,7 @@ type ItemRow = {
   subtitle: string | null
   cover_image_url: string | null
   age_band: AgeBand | null
+  pedagogical_classifications?: unknown
   challenge: boolean
   library_id: string | null
   revision_id: string | null
@@ -64,6 +66,9 @@ function item(row: ItemRow): OpenableTrackItem {
     subtitle: row.subtitle,
     coverImageUrl: row.cover_image_url,
     ageBand: row.age_band,
+    pedagogicalClassifications: coursePedagogicalClassifications({
+      pedagogicalClassifications: row.pedagogical_classifications,
+    }),
     challenge: row.challenge,
     activity:
       row.kind === 'activity' && row.library_id && row.revision_id
@@ -99,6 +104,8 @@ export class DrizzleLearnerTrackReader implements LearnerTrackReader {
       select i.track_id, i.kind, coalesce(i.course_id, i.activity_id) as id,
         c.origin, c.destination, c.audience::text as audience, c.learner, c.slug, coalesce(c.title, r.title, '') as title, c.subtitle, c.cover_image_url,
         coalesce(c.age_band, r.content -> 'record' ->> 'ageBand') as age_band, i.challenge,
+        case when i.kind = 'course' then c.metadata -> 'pedagogicalClassifications'
+          else r.content -> 'record' -> 'pedagogicalClassifications' end as pedagogical_classifications,
         a.library_id, r.id as revision_id
       from members.editorial_track_items i
       left join members.courses c on c.id = i.course_id
@@ -142,6 +149,7 @@ export class DrizzleLearnerTrackReader implements LearnerTrackReader {
       select null as track_id, 'course' as kind, c.id, c.origin, c.destination,
         c.audience::text as audience, c.learner, c.slug, c.title, c.subtitle, c.cover_image_url,
         c.age_band, false as challenge, null as library_id, null as revision_id
+        , c.metadata -> 'pedagogicalClassifications' as pedagogical_classifications
       from members.courses c
       where c.all_ages and ${courseOpenable(audience)}
       order by c.title, c.id`)

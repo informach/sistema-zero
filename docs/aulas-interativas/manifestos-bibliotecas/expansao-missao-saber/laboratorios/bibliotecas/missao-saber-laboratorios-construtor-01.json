@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.missao-saber.laboratorios",
   "key": "missao-saber-laboratorios-construtor",
-  "contentVersion": 1,
+  "contentVersion": 3,
   "library": {
     "slug": "missao-saber-laboratorios-construtor",
     "title": "Missão Saber · Laboratórios · Construtor",
@@ -14,7 +14,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l01.agrupar-e-contar",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Organize para contar",
         "description": "Contar, agrupar e desenhar. Separe as fichas em grupos do mesmo tamanho. Quantos grupos completos você fez? Confira o total contando grupos e sobras.",
@@ -36,7 +36,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Separe as fichas em grupos do mesmo tamanho. Quantos grupos completos você fez? Confira o total contando grupos e sobras.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -317,6 +324,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Agrupamentos e divisão",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "A regra de agrupamento está dada; forma grupos iguais, identifica os completos e confere o resto.",
+              "objective": "Investigar a situação proposta: Separe as fichas em grupos do mesmo tamanho. Quantos grupos completos você fez? Confira o total contando grupos e sobras.",
+              "prerequisites": [
+                "Contar objetos e associar cada objeto a um registro ou apontamento."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -337,7 +366,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l01.repartir-com-sobras",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Quem ficou de fora?",
         "description": "Contar, agrupar e desenhar. Reparta as fichas em grupos iguais. Quantas fichas sobram fora dos grupos completos?",
@@ -359,7 +388,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Reparta as fichas em grupos iguais. Quantas fichas sobram fora dos grupos completos?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -640,6 +676,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Divisão e resto",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Mantém grupos de tamanho conhecido e identifica os elementos que não completam outro grupo.",
+              "objective": "Investigar a situação proposta: Reparta as fichas em grupos iguais. Quantas fichas sobram fora dos grupos completos?",
+              "prerequisites": [
+                "Contar objetos e associar cada objeto a um registro ou apontamento."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -660,7 +718,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l01.problemas-de-contagem",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Caixas completas",
         "description": "Contar, agrupar e desenhar. Cada caixa recebe a quantidade indicada. Monte as caixas. Quantas ficam completas? As fichas que sobram não completam outra caixa.",
@@ -682,7 +740,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Cada caixa recebe a quantidade indicada. Monte as caixas. Quantas ficam completas? As fichas que sobram não completam outra caixa.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -963,6 +1028,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Divisão por agrupamento",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "A capacidade de cada caixa é dada; é preciso contar grupos completos sem incluir a sobra como nova caixa.",
+              "objective": "Investigar a situação proposta: Cada caixa recebe a quantidade indicada. Monte as caixas. Quantas ficam completas? As fichas que sobram não completam outra caixa.",
+              "prerequisites": [
+                "Contar objetos e associar cada objeto a um registro ou apontamento."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -983,7 +1070,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l01.pulos-na-reta",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Pulos do mesmo tamanho",
         "description": "Contar, agrupar e desenhar. Escolha onde começar e faça pulos iguais na reta. Em qual número você chega?",
@@ -1005,7 +1092,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF03MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Escolha onde começar e faça pulos iguais na reta. Em qual número você chega?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1286,6 +1386,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Deslocamentos na reta numérica",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Segue um ponto inicial e pulos de tamanho fixo, aplicando repetidamente a mesma adição.",
+              "objective": "Investigar a situação proposta: Escolha onde começar e faça pulos iguais na reta. Em qual número você chega?",
+              "prerequisites": [
+                "Contar objetos e associar cada objeto a um registro ou apontamento."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -1306,7 +1428,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l01.partilha",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Repartir sem perder",
         "description": "Contar, agrupar e desenhar. Reparta as fichas igualmente entre as pessoas indicadas. Quantas fichas inteiras cada pessoa recebe? Se sobrarem fichas, deixe-as separadas e confira o total.",
@@ -1328,7 +1450,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Reparta as fichas igualmente entre as pessoas indicadas. Quantas fichas inteiras cada pessoa recebe? Se sobrarem fichas, deixe-as separadas e confira o total.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1609,6 +1738,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Divisão por partilha",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Aplica repartição igualitária com número de pessoas conhecido, separando as sobras e conferindo o total.",
+              "objective": "Investigar a situação proposta: Reparta as fichas igualmente entre as pessoas indicadas. Quantas fichas inteiras cada pessoa recebe? Se sobrarem fichas, deixe-as separadas e confira o total.",
+              "prerequisites": [
+                "Contar objetos e associar cada objeto a um registro ou apontamento."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -1629,7 +1780,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l04.relogio-e-duracao",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Quanto tempo passou?",
         "description": "Medidas e tempo. Ajuste o relógio de saída e o de chegada. Use a linha do tempo para atravessar a hora. Quantos minutos se passaram? Marque dia seguinte se atravessar a meia-noite.",
@@ -1651,7 +1802,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA22",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Ajuste o relógio de saída e o de chegada. Use a linha do tempo para atravessar a hora. Quantos minutos se passaram? Marque dia seguinte se atravessar a meia-noite.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1952,6 +2110,26 @@
           "primaryArea": "ma-medidas",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Duração e passagem de dia",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena horas e minutos e usa a linha do tempo para tratar mudanças de hora e de dia.",
+              "objective": "Investigar a situação proposta: Ajuste o relógio de saída e o de chegada. Use a linha do tempo para atravessar a hora. Quantos minutos se passaram? Marque dia seguinte se atravessar a meia-noite.",
+              "prerequisites": ["Identificar os dados da situação e a unidade de medida indicada."],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -1972,7 +2150,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l04.calendario",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Passeio pelo calendário",
         "description": "Medidas e tempo. O primeiro calendário é outubro de 2026. Escolha um dia e avance a quantidade indicada. Em que dia do mês você chega? Observe quando passa para novembro.",
@@ -1994,7 +2172,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02MA18",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "O primeiro calendário é outubro de 2026. Escolha um dia e avance a quantidade indicada. Em que dia do mês você chega? Observe quando passa para novembro.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2295,6 +2480,26 @@
           "primaryArea": "ma-medidas",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Calendário e intervalos",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena dias transcorridos com o limite de um mês e interpreta a passagem para o mês seguinte.",
+              "objective": "Investigar a situação proposta: O primeiro calendário é outubro de 2026. Escolha um dia e avance a quantidade indicada. Em que dia do mês você chega? Observe quando passa para novembro.",
+              "prerequisites": ["Identificar os dados da situação e a unidade de medida indicada."],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -2315,7 +2520,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l04.regua-e-comprimentos",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Medir começando fora do zero",
         "description": "Medidas e tempo. Mova as duas pontas do segmento sobre a régua. O comprimento é a distância entre elas, mesmo quando o começo não está no zero. Quanto ele mede em centímetros?",
@@ -2337,7 +2542,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA20",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mova as duas pontas do segmento sobre a régua. O comprimento é a distância entre elas, mesmo quando o começo não está no zero. Quanto ele mede em centímetros?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2638,6 +2850,26 @@
           "primaryArea": "ma-medidas",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Comprimento e origem da régua",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Distingue posição final e comprimento, usando a diferença entre as pontas quando a origem do segmento não coincide com zero.",
+              "objective": "Investigar a situação proposta: Mova as duas pontas do segmento sobre a régua. O comprimento é a distância entre elas, mesmo quando o começo não está no zero. Quanto ele mede em centímetros?",
+              "prerequisites": ["Identificar os dados da situação e a unidade de medida indicada."],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -2658,7 +2890,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l04.massas-capacidades",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Gramas e quilogramas",
         "description": "Medidas e tempo. A balança informa a massa em gramas. Troque a unidade de leitura entre g e kg sem alterar a massa. Qual é o valor na unidade escolhida?",
@@ -2680,7 +2912,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF05MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "A balança informa a massa em gramas. Troque a unidade de leitura entre g e kg sem alterar a massa. Qual é o valor na unidade escolhida?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2981,6 +3220,26 @@
           "primaryArea": "ma-medidas",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Conversão de massas",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "A massa permanece a mesma; aplica a relação explícita entre gramas e quilogramas.",
+              "objective": "Investigar a situação proposta: A balança informa a massa em gramas. Troque a unidade de leitura entre g e kg sem alterar a massa. Qual é o valor na unidade escolhida?",
+              "prerequisites": ["Identificar os dados da situação e a unidade de medida indicada."],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -3001,7 +3260,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l04.escolher-unidade",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Uma unidade adequada",
         "description": "Medidas e tempo. Vamos medir o comprimento de uma sala. Escolha a unidade mais prática entre as opções. A pergunta é sobre comprimento, e não sobre massa ou capacidade.",
@@ -3023,7 +3282,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF03MA18",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Vamos medir o comprimento de uma sala. Escolha a unidade mais prática entre as opções. A pergunta é sobre comprimento, e não sobre massa ou capacidade.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3320,6 +3586,26 @@
           "primaryArea": "ma-medidas",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Unidades de medida",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Seleciona a unidade adequada a uma grandeza e contexto explícitos, sem precisar construir uma medição composta.",
+              "objective": "Investigar a situação proposta: Vamos medir o comprimento de uma sala. Escolha a unidade mais prática entre as opções. A pergunta é sobre comprimento, e não sobre massa ou capacidade.",
+              "prerequisites": ["Identificar os dados da situação e a unidade de medida indicada."],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -3340,7 +3626,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l04.capacidade",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Encher com copos iguais",
         "description": "Medidas e tempo. Cada copo tem a capacidade indicada em mililitros. Encha a quantidade de copos escolhida. Qual é a capacidade total, em litros?",
@@ -3362,7 +3648,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF05MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Cada copo tem a capacidade indicada em mililitros. Encha a quantidade de copos escolhida. Qual é a capacidade total, em litros?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3663,6 +3956,26 @@
           "primaryArea": "ma-medidas",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Capacidade e conversão de unidades",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Combina a repetição de copos com a transformação de mililitros para litros.",
+              "objective": "Investigar a situação proposta: Cada copo tem a capacidade indicada em mililitros. Encha a quantidade de copos escolhida. Qual é a capacidade total, em litros?",
+              "prerequisites": ["Identificar os dados da situação e a unidade de medida indicada."],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -3683,7 +3996,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l05.contar-quadrados",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Os quadrados dentro do quadrado",
         "description": "Construção de figuras e áreas. Monte uma região preenchida na malha. Conte todos os quadrados que ela contém, de todos os tamanhos, com lados sobre as linhas da malha. Um quadrado de lado 2 contém quatro pequenos e também conta como um quadrado maior.",
@@ -3705,7 +4018,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF05MA17",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Monte uma região preenchida na malha. Conte todos os quadrados que ela contém, de todos os tamanhos, com lados sobre as linhas da malha. Um quadrado de lado 2 contém quatro pequenos e também conta como um quadrado maior.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4198,6 +4518,26 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Contagem organizada de figuras",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Precisa organizar a enumeração por tamanhos e posições para não omitir quadrados compostos nem repetir casos.",
+              "objective": "Investigar a situação proposta: Monte uma região preenchida na malha. Conte todos os quadrados que ela contém, de todos os tamanhos, com lados sobre as linhas da malha. Um quadrado de lado 2 contém quatro pequenos e também conta como um quadrado maior.",
+              "prerequisites": ["Reconhecer quadrados e acompanhar posições numa malha."],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -4218,7 +4558,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l05.montar-com-pecas",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Monte uma figura",
         "description": "Construção de figuras e áreas. Toque nos quadradinhos para montar uma figura. Cada peça vale uma unidade quadrada. Quantas peças você usou?",
@@ -4240,7 +4580,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA21",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Toque nos quadradinhos para montar uma figura. Cada peça vale uma unidade quadrada. Quantas peças você usou?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4733,6 +5080,26 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Área por unidades quadradas",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Cada peça corresponde explicitamente a uma unidade de área; mede a figura pela contagem dessas unidades.",
+              "objective": "Investigar a situação proposta: Toque nos quadradinhos para montar uma figura. Cada peça vale uma unidade quadrada. Quantas peças você usou?",
+              "prerequisites": ["Reconhecer quadrados e acompanhar posições numa malha."],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -4753,7 +5120,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l06.dobrar-cortar-abrir",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Um corte, duas marcas",
         "description": "Transformações e semelhança. Imagine o papel dobrado no eixo do espelho. Faça uma marca fora da dobra e abra o papel. Quantas marcas diferentes aparecem? Se a marca estiver sobre a dobra, ela não se duplica.",
@@ -4775,7 +5142,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Imagine o papel dobrado no eixo do espelho. Faça uma marca fora da dobra e abra o papel. Quantas marcas diferentes aparecem? Se a marca estiver sobre a dobra, ela não se duplica.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -5088,6 +5462,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Simetria de reflexão",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona dobra e espelhamento e distingue os casos em que a marca está fora do eixo ou sobre ele.",
+              "objective": "Investigar a situação proposta: Imagine o papel dobrado no eixo do espelho. Faça uma marca fora da dobra e abra o papel. Quantas marcas diferentes aparecem? Se a marca estiver sobre a dobra, ela não se duplica.",
+              "prerequisites": [
+                "Reconhecer a figura original e sua imagem e identificar o eixo ou centro indicado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -5108,7 +5504,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l06.girar-ou-refletir",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Girar a peça",
         "description": "Transformações e semelhança. Gire a peça em quartos de volta no sentido da seta. Compare a marca antes e depois. Quantos quartos de volta formam o giro que você fez? Dois quartos formam meia volta.",
@@ -5130,7 +5526,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA21",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Gire a peça em quartos de volta no sentido da seta. Compare a marca antes e depois. Quantos quartos de volta formam o giro que você fez? Dois quartos formam meia volta.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -5443,6 +5846,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Giros e quartos de volta",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "O sentido e a unidade de giro são explícitos; conta quartos de volta e relaciona dois quartos à meia volta.",
+              "objective": "Investigar a situação proposta: Gire a peça em quartos de volta no sentido da seta. Compare a marca antes e depois. Quantos quartos de volta formam o giro que você fez? Dois quartos formam meia volta.",
+              "prerequisites": [
+                "Reconhecer a figura original e sua imagem e identificar o eixo ou centro indicado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -5463,7 +5888,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l07.posicoes",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Onde está o ponto?",
         "description": "Caminhos e coordenadas. Olhe as colunas numeradas do mapa. Mova o ponto de partida. Em qual coluna ele está?",
@@ -5485,7 +5910,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF05MA14",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Olhe as colunas numeradas do mapa. Mova o ponto de partida. Em qual coluna ele está?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -5798,6 +6230,28 @@
           "primaryArea": "ma-localizacao-caminhos",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Coordenadas e localização",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "A coluna numerada é uma referência explícita; localiza o ponto e lê a coordenada horizontal.",
+              "objective": "Investigar a situação proposta: Olhe as colunas numeradas do mapa. Mova o ponto de partida. Em qual coluna ele está?",
+              "prerequisites": [
+                "Reconhecer os pontos de partida e chegada e as direções do plano apresentado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -5818,7 +6272,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l07.instrucoes-malha",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Dê as instruções",
         "description": "Caminhos e coordenadas. Use os comandos para sair de A e chegar a B. Cada comando de movimento avança uma casa. Ao chegar, conte quantos passos usou.",
@@ -5840,7 +6294,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF01CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA16",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Use os comandos para sair de A e chegar a B. Cada comando de movimento avança uma casa. Ao chegar, conte quantos passos usou.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -6153,6 +6620,28 @@
           "primaryArea": "ma-localizacao-caminhos",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Algoritmos de deslocamento",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Planeja uma sequência de comandos, executa-a e confere simultaneamente destino e quantidade de passos.",
+              "objective": "Investigar a situação proposta: Use os comandos para sair de A e chegar a B. Cada comando de movimento avança uma casa. Ao chegar, conte quantos passos usou.",
+              "prerequisites": [
+                "Reconhecer os pontos de partida e chegada e as direções do plano apresentado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -6173,7 +6662,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l07.distancia-total",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Some os trechos",
         "description": "Caminhos e coordenadas. Monte um percurso até B. Some todos os trechos, inclusive quando voltar por um lugar já visitado. Qual é a distância percorrida em metros?",
@@ -6195,7 +6684,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA20",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Monte um percurso até B. Some todos os trechos, inclusive quando voltar por um lugar já visitado. Qual é a distância percorrida em metros?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -6508,6 +7004,28 @@
           "primaryArea": "ma-localizacao-caminhos",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Comprimento de percursos",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Constrói a rota e relaciona todos os trechos à escala, incluindo trechos repetidos em um retorno.",
+              "objective": "Investigar a situação proposta: Monte um percurso até B. Some todos os trechos, inclusive quando voltar por um lugar já visitado. Qual é a distância percorrida em metros?",
+              "prerequisites": [
+                "Reconhecer os pontos de partida e chegada e as direções do plano apresentado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -6528,7 +7046,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l07.restricoes",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Desvie do bloqueio",
         "description": "Caminhos e coordenadas. Chegue a B sem entrar nas casas bloqueadas. Construa um caminho com o menor número de passos. Quantos passos ele tem?",
@@ -6550,7 +7068,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF15CO02",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA16",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Chegue a B sem entrar nas casas bloqueadas. Construa um caminho com o menor número de passos. Quantos passos ele tem?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -6899,6 +7430,28 @@
           "primaryArea": "ma-localizacao-caminhos",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Caminho mínimo com obstáculos",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Precisa satisfazer duas condições: evitar bloqueios e justificar uma rota com a menor quantidade de passos.",
+              "objective": "Investigar a situação proposta: Chegue a B sem entrar nas casas bloqueadas. Construa um caminho com o menor número de passos. Quantos passos ele tem?",
+              "prerequisites": [
+                "Reconhecer os pontos de partida e chegada e as direções do plano apresentado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -6919,7 +7472,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l07.labirinto-e-retrocesso",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Tentar, voltar e encontrar",
         "description": "Caminhos e coordenadas. Encontre uma passagem de A até B. Você pode desfazer o último comando e tentar outra direção. Conte os passos da rota que ficou registrada.",
@@ -6941,7 +7494,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF15CO02",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA16",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Encontre uma passagem de A até B. Você pode desfazer o último comando e tentar outra direção. Conte os passos da rota que ficou registrada.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -7290,6 +7856,28 @@
           "primaryArea": "ma-localizacao-caminhos",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Busca de caminhos",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Testa e revê uma sequência quando encontra obstáculo, preservando apenas a rota final registrada.",
+              "objective": "Investigar a situação proposta: Encontre uma passagem de A até B. Você pode desfazer o último comando e tentar outra direção. Conte os passos da rota que ficou registrada.",
+              "prerequisites": [
+                "Reconhecer os pontos de partida e chegada e as direções do plano apresentado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -7310,7 +7898,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l07.multiplos-criterios",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Distância e esforço",
         "description": "Caminhos e coordenadas. Chegue a B. Cada passo horizontal custa 1 ponto de esforço e cada passo vertical custa 2. Qual é o custo total da sua rota? Compare caminhos de mesma distância.",
@@ -7332,7 +7920,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Chegue a B. Cada passo horizontal custa 1 ponto de esforço e cada passo vertical custa 2. Qual é o custo total da sua rota? Compare caminhos de mesma distância.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -7645,6 +8246,28 @@
           "primaryArea": "ma-localizacao-caminhos",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Custo de percursos",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena dois custos de movimento e compara rotas cuja distância pode ser igual, mas cujo esforço é diferente.",
+              "objective": "Investigar a situação proposta: Chegue a B. Cada passo horizontal custa 1 ponto de esforço e cada passo vertical custa 2. Qual é o custo total da sua rota? Compare caminhos de mesma distância.",
+              "prerequisites": [
+                "Reconhecer os pontos de partida e chegada e as direções do plano apresentado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -7665,7 +8288,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l08.comparar-pratos",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Qual prato pesa mais?",
         "description": "Balanças e álgebra. Cada caixa azul tem a massa indicada no controle. Monte os dois pratos. Qual prato tem maior massa na montagem atual?",
@@ -7687,7 +8310,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA20",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Cada caixa azul tem a massa indicada no controle. Monte os dois pratos. Qual prato tem maior massa na montagem atual?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -7988,6 +8618,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Comparação de massas",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Combina quantidades de caixas com massas informadas e compara os dois totais representados.",
+              "objective": "Investigar a situação proposta: Cada caixa azul tem a massa indicada no controle. Monte os dois pratos. Qual prato tem maior massa na montagem atual?",
+              "prerequisites": [
+                "Relacionar as quantidades representadas e reconhecer os sinais de comparação ou igualdade usados no roteiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -8008,7 +8660,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l08.ordenar-pesos",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Do mais leve ao mais pesado",
         "description": "Balanças e álgebra. Compare a caixa A (massa p), a caixa B (massa q) e a caixa C (massa d). Qual é a mais pesada? Se duas ou mais empatarem na maior massa, escolha “empate”.",
@@ -8030,7 +8682,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA20",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Compare a caixa A (massa p), a caixa B (massa q) e a caixa C (massa d). Qual é a mais pesada? Se duas ou mais empatarem na maior massa, escolha “empate”.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -8331,6 +8990,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Ordenação de massas",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Compara três medidas fornecidas e trata o empate, aplicando um único critério de ordenação.",
+              "objective": "Investigar a situação proposta: Compare a caixa A (massa p), a caixa B (massa q) e a caixa C (massa d). Qual é a mais pesada? Se duas ou mais empatarem na maior massa, escolha “empate”.",
+              "prerequisites": [
+                "Relacionar as quantidades representadas e reconhecer os sinais de comparação ou igualdade usados no roteiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -8351,7 +9032,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l08.peso-desconhecido",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Quanto pesa a caixa?",
         "description": "Balanças e álgebra. Descubra x para que os dois lados tenham o mesmo valor. Use a mesma adição ou divisão nos dois lados e confira por substituição. Se a igualdade valer sempre, escreva “todos”; se for impossível, escreva “nenhuma”.",
@@ -8373,7 +9054,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF05MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA15",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Descubra x para que os dois lados tenham o mesmo valor. Use a mesma adição ou divisão nos dois lados e confira por substituição. Se a igualdade valer sempre, escreva “todos”; se for impossível, escreva “nenhuma”.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -8674,6 +9368,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Igualdade e valor desconhecido",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona massa desconhecida, composição dos pratos e operações que preservam o equilíbrio.",
+              "objective": "Investigar a situação proposta: Descubra x para que os dois lados tenham o mesmo valor. Use a mesma adição ou divisão nos dois lados e confira por substituição. Se a igualdade valer sempre, escreva “todos”; se for impossível, escreva “nenhuma”.",
+              "prerequisites": [
+                "Relacionar as quantidades representadas e reconhecer os sinais de comparação ou igualdade usados no roteiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -8694,7 +9410,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l08.numero-escondido",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "O número dentro da caixa",
         "description": "Balanças e álgebra. Descubra x para que os dois lados tenham o mesmo valor. Use a mesma adição ou divisão nos dois lados e confira por substituição. Se a igualdade valer sempre, escreva “todos”; se for impossível, escreva “nenhuma”.",
@@ -8716,7 +9432,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF05MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA15",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Descubra x para que os dois lados tenham o mesmo valor. Use a mesma adição ou divisão nos dois lados e confira por substituição. Se a igualdade valer sempre, escreva “todos”; se for impossível, escreva “nenhuma”.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -9017,6 +9746,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Igualdade e valor desconhecido",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena a balança com operações inversas, confere o resultado e considera igualdades sem solução ou sempre verdadeiras.",
+              "objective": "Investigar a situação proposta: Descubra x para que os dois lados tenham o mesmo valor. Use a mesma adição ou divisão nos dois lados e confira por substituição. Se a igualdade valer sempre, escreva “todos”; se for impossível, escreva “nenhuma”.",
+              "prerequisites": [
+                "Relacionar as quantidades representadas e reconhecer os sinais de comparação ou igualdade usados no roteiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -9037,7 +9788,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l09.posicao-e-quantidade",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Posições, regras e termos",
         "description": "Padrões e sequências. Comece com a quantidade indicada e faça sempre a mesma mudança. Qual quantidade aparece na posição escolhida? A primeira posição mostra o começo; para chegar à segunda, faça uma mudança.",
@@ -9059,7 +9810,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF03MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Comece com a quantidade indicada e faça sempre a mesma mudança. Qual quantidade aparece na posição escolhida? A primeira posição mostra o começo; para chegar à segunda, faça uma mudança.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -9356,6 +10114,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Sequências aditivas",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Distingue número da posição de quantidade representada e acompanha as mudanças desde a primeira posição.",
+              "objective": "Investigar a situação proposta: Comece com a quantidade indicada e faça sempre a mesma mudança. Qual quantidade aparece na posição escolhida? A primeira posição mostra o começo; para chegar à segunda, faça uma mudança.",
+              "prerequisites": [
+                "Acompanhar a posição inicial e a regra declarada para produzir um novo termo ou estado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -9376,7 +10156,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l09.repetir-e-crescer",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Posições, regras e termos",
         "description": "Padrões e sequências. Comece com a quantidade indicada e faça sempre a mesma mudança. Qual quantidade aparece na posição escolhida? A primeira posição mostra o começo; para chegar à segunda, faça uma mudança.",
@@ -9398,7 +10178,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF03MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Comece com a quantidade indicada e faça sempre a mesma mudança. Qual quantidade aparece na posição escolhida? A primeira posição mostra o começo; para chegar à segunda, faça uma mudança.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -9695,6 +10482,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Sequências aditivas",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona posição e quantidade de incrementos para distinguir repetir a ação de repetir o mesmo valor.",
+              "objective": "Investigar a situação proposta: Comece com a quantidade indicada e faça sempre a mesma mudança. Qual quantidade aparece na posição escolhida? A primeira posição mostra o começo; para chegar à segunda, faça uma mudança.",
+              "prerequisites": [
+                "Acompanhar a posição inicial e a regra declarada para produzir um novo termo ou estado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -9715,7 +10524,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l09.posicao-distante",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "O bloco que se repete",
         "description": "Padrões e sequências. A sequência repete o bloco de figuras. Qual figura ocupará a posição indicada no controle? Conte as posições a partir de 1. Mude o comprimento do bloco e faça outra previsão.",
@@ -9737,7 +10546,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "A sequência repete o bloco de figuras. Qual figura ocupará a posição indicada no controle? Conte as posições a partir de 1. Mude o comprimento do bloco e faça outra previsão.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -10034,6 +10856,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Padrões de repetição",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona posição e tamanho do bloco sem confundir um ciclo completo com o início do seguinte.",
+              "objective": "Investigar a situação proposta: A sequência repete o bloco de figuras. Qual figura ocupará a posição indicada no controle? Conte as posições a partir de 1. Mude o comprimento do bloco e faça outra previsão.",
+              "prerequisites": [
+                "Acompanhar a posição inicial e a regra declarada para produzir um novo termo ou estado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -10054,7 +10898,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l09.ciclos",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "O bloco que se repete",
         "description": "Padrões e sequências. A sequência repete o bloco de figuras. Qual figura ocupará a posição indicada no controle? Conte as posições a partir de 1. Mude o comprimento do bloco e faça outra previsão.",
@@ -10076,7 +10920,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF02MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "A sequência repete o bloco de figuras. Qual figura ocupará a posição indicada no controle? Conte as posições a partir de 1. Mude o comprimento do bloco e faça outra previsão.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -10373,6 +11230,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Padrões de repetição",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena comprimento do bloco e posição, altera a condição e explica a nova previsão.",
+              "objective": "Investigar a situação proposta: A sequência repete o bloco de figuras. Qual figura ocupará a posição indicada no controle? Conte as posições a partir de 1. Mude o comprimento do bloco e faça outra previsão.",
+              "prerequisites": [
+                "Acompanhar a posição inicial e a regra declarada para produzir um novo termo ou estado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -10393,7 +11272,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l09.quadros-e-figuras",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Figuras que crescem",
         "description": "Padrões e sequências. A figura da posição n tem um quadrado de n por n peças, mais as peças fixas. Quantas peças tem a figura da posição indicada? Compare as diferenças entre figuras vizinhas.",
@@ -10415,7 +11294,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF02MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "A figura da posição n tem um quadrado de n por n peças, mais as peças fixas. Quantas peças tem a figura da posição indicada? Compare as diferenças entre figuras vizinhas.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -10712,6 +11604,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Padrões quadráticos em figuras",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena a posição com a disposição quadrada e a quantidade fixa, comparando diferenças sucessivas.",
+              "objective": "Investigar a situação proposta: A figura da posição n tem um quadrado de n por n peças, mais as peças fixas. Quantas peças tem a figura da posição indicada? Compare as diferenças entre figuras vizinhas.",
+              "prerequisites": [
+                "Acompanhar a posição inicial e a regra declarada para produzir um novo termo ou estado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -10732,7 +11646,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l09.prever-e-explicar",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Posições, regras e termos",
         "description": "Padrões e sequências. Comece com a quantidade indicada e faça sempre a mesma mudança. Qual quantidade aparece na posição escolhida? A primeira posição mostra o começo; para chegar à segunda, faça uma mudança.",
@@ -10754,7 +11668,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF03MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Comece com a quantidade indicada e faça sempre a mesma mudança. Qual quantidade aparece na posição escolhida? A primeira posição mostra o começo; para chegar à segunda, faça uma mudança.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -11051,6 +11972,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Sequências aditivas",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona o início, a diferença e a posição para prever e explicar um termo em dois casos.",
+              "objective": "Investigar a situação proposta: Comece com a quantidade indicada e faça sempre a mesma mudança. Qual quantidade aparece na posição escolhida? A primeira posição mostra o começo; para chegar à segunda, faça uma mudança.",
+              "prerequisites": [
+                "Acompanhar a posição inicial e a regra declarada para produzir um novo termo ou estado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -11071,7 +12014,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l09.crescer-diminuir",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Posições, regras e termos",
         "description": "Padrões e sequências. Comece com a quantidade indicada e faça sempre a mesma mudança. Qual quantidade aparece na posição escolhida? A primeira posição mostra o começo; para chegar à segunda, faça uma mudança.",
@@ -11093,7 +12036,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF03MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Comece com a quantidade indicada e faça sempre a mesma mudança. Qual quantidade aparece na posição escolhida? A primeira posição mostra o começo; para chegar à segunda, faça uma mudança.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -11390,6 +12340,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Sequências aditivas",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona valor inicial, número de mudanças e posição, distinguindo posição de quantidade de operações.",
+              "objective": "Investigar a situação proposta: Comece com a quantidade indicada e faça sempre a mesma mudança. Qual quantidade aparece na posição escolhida? A primeira posição mostra o começo; para chegar à segunda, faça uma mudança.",
+              "prerequisites": [
+                "Acompanhar a posição inicial e a regra declarada para produzir um novo termo ou estado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -11410,7 +12382,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l14.linha-coluna",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "O encontro da linha com a coluna",
         "description": "Tabelas e dados. Escolha uma linha e uma coluna. Quantos livros há exatamente nessa célula? Compare o valor com as células vizinhas.",
@@ -11432,7 +12404,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA27",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Escolha uma linha e uma coluna. Quantos livros há exatamente nessa célula? Compare o valor com as células vizinhas.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -11705,6 +12684,28 @@
           "primaryArea": "ma-dados-graficos",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Leitura de tabelas",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "A linha e a coluna são fornecidas; localiza a interseção e lê o valor da célula.",
+              "objective": "Investigar a situação proposta: Escolha uma linha e uma coluna. Quantos livros há exatamente nessa célula? Compare o valor com as células vizinhas.",
+              "prerequisites": [
+                "Localizar linhas e colunas e associar os valores à legenda da tabela."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -11725,7 +12726,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l14.tabela-barras",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "A tabela vira um gráfico",
         "description": "Tabelas e dados. Mude os dados e acompanhe as barras. Qual é o total de livros na linha selecionada, somando as duas colunas?",
@@ -11747,7 +12748,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA27",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mude os dados e acompanhe as barras. Qual é o total de livros na linha selecionada, somando as duas colunas?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -12020,6 +13034,28 @@
           "primaryArea": "ma-dados-graficos",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Tabelas e gráficos de barras",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona duas representações dos mesmos dados e combina colunas para obter um total de linha.",
+              "objective": "Investigar a situação proposta: Mude os dados e acompanhe as barras. Qual é o total de livros na linha selecionada, somando as duas colunas?",
+              "prerequisites": [
+                "Localizar linhas e colunas e associar os valores à legenda da tabela."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -12040,7 +13076,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l14.completar-valores",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Uma lacuna com total conhecido",
         "description": "Tabelas e dados. Complete a célula marcada para que a primeira linha tenha o total informado. As demais linhas são dados de comparação. Total da primeira linha: 20 livros.",
@@ -12062,7 +13098,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA27",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA15",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Complete a célula marcada para que a primeira linha tenha o total informado. As demais linhas são dados de comparação. Total da primeira linha: 20 livros.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -12335,6 +13384,28 @@
           "primaryArea": "ma-dados-graficos",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Tabelas e valor desconhecido",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona uma célula desconhecida ao total da linha, selecionando dados relevantes entre linhas de comparação.",
+              "objective": "Investigar a situação proposta: Complete a célula marcada para que a primeira linha tenha o total informado. As demais linhas são dados de comparação. Total da primeira linha: 20 livros.",
+              "prerequisites": [
+                "Localizar linhas e colunas e associar os valores à legenda da tabela."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -12355,7 +13426,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l14.cruzar-e-julgar",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "O que os dados permitem dizer?",
         "description": "Tabelas e dados. A tabela mostra somente três dias. Podemos concluir que a coluna com maior total terá mais empréstimos em TODOS os próximos dias?",
@@ -12377,7 +13448,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA27",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "A tabela mostra somente três dias. Podemos concluir que a coluna com maior total terá mais empréstimos em TODOS os próximos dias?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -12654,6 +13732,28 @@
           "primaryArea": "ma-dados-graficos",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Limites de conclusões com dados",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Distingue a descrição de três dias de uma previsão universal e justifica o limite da evidência disponível.",
+              "objective": "Investigar a situação proposta: A tabela mostra somente três dias. Podemos concluir que a coluna com maior total terá mais empréstimos em TODOS os próximos dias?",
+              "prerequisites": [
+                "Localizar linhas e colunas e associar os valores à legenda da tabela."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -12674,7 +13774,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l19.pecas-e-faces-ocultas",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Cubinhos escondidos",
         "description": "Sólidos, vistas e planificações. Construa pilhas de cubinhos. Cada casa do chão mostra quantos cubos há naquela pilha. Gire e compare as vistas. Quantos cubinhos formam a construção inteira, incluindo os escondidos?",
@@ -12696,7 +13796,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF05MA21",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Construa pilhas de cubinhos. Cada casa do chão mostra quantos cubos há naquela pilha. Gire e compare as vistas. Quantos cubinhos formam a construção inteira, incluindo os escondidos?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -13017,6 +14124,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Volume por contagem de cubos",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena alturas das pilhas e vistas para incluir cubos ocultos na contagem da construção.",
+              "objective": "Investigar a situação proposta: Construa pilhas de cubinhos. Cada casa do chão mostra quantos cubos há naquela pilha. Gire e compare as vistas. Quantos cubinhos formam a construção inteira, incluindo os escondidos?",
+              "prerequisites": [
+                "Reconhecer as dimensões e partes do sólido e distinguir representação plana de construção espacial."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -13037,7 +14166,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l19.vistas",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Olhar de outro lado",
         "description": "Sólidos, vistas e planificações. Monte pilhas e escolha uma vista: frente, lado ou cima. Quantos quadradinhos aparecem nessa vista? Cubos alinhados podem esconder uns aos outros.",
@@ -13059,7 +14188,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA17",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Monte pilhas e escolha uma vista: frente, lado ou cima. Quantos quadradinhos aparecem nessa vista? Cubos alinhados podem esconder uns aos outros.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -13380,6 +14516,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "construtor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "construtor",
+              "topic": "Vistas de construções espaciais",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona uma construção tridimensional a sua projeção e considera sobreposição que oculta cubos.",
+              "objective": "Investigar a situação proposta: Monte pilhas e escolha uma vista: frente, lado ou cima. Quantos quadradinhos aparecem nessa vista? Cubos alinhados podem esconder uns aos outros.",
+              "prerequisites": [
+                "Reconhecer as dimensões e partes do sólido e distinguir representação plana de construção espacial."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {

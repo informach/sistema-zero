@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { Thumb } from '@/components/kids/band-tracks/track-parts'
 import { KidsBand } from '@/components/kids/kids-band'
+import { PedagogicalDifficultyBadges } from '@/components/kids/pedagogical-difficulty-badges'
 import { areaName, challengeGroups, itemHref, itemStatus } from '@/lib/band-tracks'
 import { FROM_CHALLENGES } from '@/lib/course-return'
 import { ageBandsReadonly, bandTracksReadonly } from '@/server/members'
@@ -37,15 +38,15 @@ export default async function DesafioPage({
     <KidsBand tone="creme" innerClassName="flex flex-col gap-6">
       <header className="flex min-w-0 flex-col gap-2">
         <Link href="/trilhas" className="font-bold text-muted-foreground text-sm">
-          ‹ Trilhas
+          ‹ Aprender
         </Link>
         <span className="w-fit rounded-full bg-(--sz-kids-amarelo) px-3 py-0.5 font-extrabold text-sm">
           Desafio · {area}
         </span>
         <h1 className="sz-display text-[2.5rem] leading-none">Para quem quer ir além</h1>
         <p className="m-0 text-[1.1875rem] text-muted-foreground">
-          Estes desafios vêm da próxima faixa. São um pouco mais difíceis, e tudo bem tentar, parar
-          e voltar outro dia.
+          Estes desafios foram selecionados de outra faixa. Você pode experimentar com os apoios de
+          que precisar, parar e voltar outro dia.
         </p>
       </header>
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
@@ -68,6 +69,10 @@ export default async function DesafioPage({
                   />
                   <span className="flex min-w-0 flex-1 flex-col gap-1">
                     <span className="font-extrabold text-lg">{item.title}</span>
+                    <PedagogicalDifficultyBadges
+                      classifications={item.pedagogicalClassifications}
+                      ageBand={view.band.band}
+                    />
                     <span className="text-muted-foreground text-sm">
                       {status.line}
                       {item.subtitle ? ` · ${item.subtitle}` : ''}

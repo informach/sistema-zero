@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.missao-saber.laboratorios",
   "key": "missao-saber-laboratorios-visionario",
-  "contentVersion": 1,
+  "contentVersion": 3,
   "library": {
     "slug": "missao-saber-laboratorios-visionario",
     "title": "Missão Saber · Laboratórios · Visionário",
@@ -14,7 +14,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l05.cobertura-por-triminos",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Um buraco e quatro tabuleiros menores",
         "description": "Construção de figuras e áreas. Escolha um tabuleiro de lado 2, 4 ou 8 e remova uma casa. Construa a cobertura com peças L: a primeira peça deixa um buraco em cada um dos quatro quadrantes. Repita a ideia nos quadrantes. Complete a montagem e diga quantas peças foram usadas. Os exemplos apoiam a conjectura; a prova por indução exige justificar o passo para qualquer tamanho 2^n.",
@@ -36,7 +36,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT505",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13CO01",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Escolha um tabuleiro de lado 2, 4 ou 8 e remova uma casa. Construa a cobertura com peças L: a primeira peça deixa um buraco em cada um dos quatro quadrantes. Repita a ideia nos quadrantes. Complete a montagem e diga quantas peças foram usadas. Os exemplos apoiam a conjectura; a prova por indução exige justificar o passo para qualquer tamanho 2^n.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -529,6 +542,26 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Ladrilhamento recursivo",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Repete uma decomposição em quadrantes, coordena buracos e peças e distingue a montagem de casos da justificação para qualquer tamanho.",
+              "objective": "Investigar a situação proposta: Escolha um tabuleiro de lado 2, 4 ou 8 e remova uma casa. Construa a cobertura com peças L: a primeira peça deixa um buraco em cada um dos quatro quadrantes. Repita a ideia nos quadrantes. Complete a montagem e diga quantas peças foram usadas. Os exemplos apoiam a conjectura; a prova por indução exige justificar o passo para qualquer tamanho 2^n.",
+              "prerequisites": ["Reconhecer quadrados e acompanhar posições numa malha."],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -549,7 +582,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l05.cortar-completar-area",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Reorganizar uma área",
         "description": "Construção de figuras e áreas. Construa uma figura composta e mova peças para completar linhas. A área se conserva quando apenas movemos peças. Qual é a área atual em cm²?",
@@ -571,7 +604,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT307",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Construa uma figura composta e mova peças para completar linhas. A área se conserva quando apenas movemos peças. Qual é a área atual em cm²?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1064,6 +1104,26 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Conservação de área",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "A conservação por deslocamento é fornecida; aplica a contagem de unidades para calcular a área da montagem.",
+              "objective": "Investigar a situação proposta: Construa uma figura composta e mova peças para completar linhas. A área se conserva quando apenas movemos peças. Qual é a área atual em cm²?",
+              "prerequisites": ["Reconhecer quadrados e acompanhar posições numa malha."],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -1084,7 +1144,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l06.correspondencia-de-lados",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Qual lado corresponde?",
         "description": "Transformações e semelhança. As marcas A e B identificam os lados correspondentes dos dois retângulos. Qual é a medida do lado A no segundo retângulo? Compare sempre A com A.",
@@ -1106,7 +1166,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF05MA18",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "As marcas A e B identificam os lados correspondentes dos dois retângulos. Qual é a medida do lado A no segundo retângulo? Compare sempre A com A.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1419,6 +1486,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Semelhança e lados correspondentes",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "As correspondências são identificadas e o fator é fornecido; obtém diretamente o lado homólogo.",
+              "objective": "Investigar a situação proposta: As marcas A e B identificam os lados correspondentes dos dois retângulos. Qual é a medida do lado A no segundo retângulo? Compare sempre A com A.",
+              "prerequisites": [
+                "Reconhecer a figura original e sua imagem e identificar o eixo ou centro indicado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -1439,7 +1528,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l06.tales",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Duas retas paralelas",
         "description": "Transformações e semelhança. As duas retas horizontais são paralelas e cortam os mesmos raios. Conhecemos a distância entre os raios na paralela mais próxima. Qual é essa distância na paralela mais afastada?",
@@ -1461,7 +1550,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA14",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "As duas retas horizontais são paralelas e cortam os mesmos raios. Conhecemos a distância entre os raios na paralela mais próxima. Qual é essa distância na paralela mais afastada?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1774,6 +1870,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Proporcionalidade em retas paralelas",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona distâncias correspondentes em raios cortados por paralelas para obter uma medida desconhecida.",
+              "objective": "Investigar a situação proposta: As duas retas horizontais são paralelas e cortam os mesmos raios. Conhecemos a distância entre os raios na paralela mais próxima. Qual é essa distância na paralela mais afastada?",
+              "prerequisites": [
+                "Reconhecer a figura original e sua imagem e identificar o eixo ou centro indicado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -1794,7 +1912,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l06.semelhanca",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Semelhança e área",
         "description": "Transformações e semelhança. Construa retângulos semelhantes. Multiplique cada comprimento pelo mesmo fator. Qual é a área da imagem? Justifique por que a razão das áreas é o quadrado do fator.",
@@ -1816,7 +1934,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT105",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT307",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Construa retângulos semelhantes. Multiplique cada comprimento pelo mesmo fator. Qual é a área da imagem? Justifique por que a razão das áreas é o quadrado do fator.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2129,6 +2260,28 @@
           "primaryArea": "ma-formas-transformacoes",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Semelhança e razão de áreas",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Além de calcular a imagem, exige justificar a razão quadrática de áreas a partir do fator dos lados.",
+              "objective": "Investigar a situação proposta: Construa retângulos semelhantes. Multiplique cada comprimento pelo mesmo fator. Qual é a área da imagem? Justifique por que a razão das áreas é o quadrado do fator.",
+              "prerequisites": [
+                "Reconhecer a figura original e sua imagem e identificar o eixo ou centro indicado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -2149,7 +2302,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l07.distancia-ponto-medio",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "No meio de dois pontos",
         "description": "Caminhos e coordenadas. Ajuste A e B e localize o ponto médio do segmento. Qual é a coordenada x do ponto médio? Observe também sua coordenada y e a distância aos extremos.",
@@ -2171,7 +2324,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA16",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Ajuste A e B e localize o ponto médio do segmento. Qual é a coordenada x do ponto médio? Observe também sua coordenada y e a distância aos extremos.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2484,6 +2644,28 @@
           "primaryArea": "ma-localizacao-caminhos",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Ponto médio",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Os extremos são conhecidos; localiza o meio e verifica a igualdade das distâncias aos extremos.",
+              "objective": "Investigar a situação proposta: Ajuste A e B e localize o ponto médio do segmento. Qual é a coordenada x do ponto médio? Observe também sua coordenada y e a distância aos extremos.",
+              "prerequisites": [
+                "Reconhecer os pontos de partida e chegada e as direções do plano apresentado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -2504,7 +2686,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l07.coordenadas",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Distância em coordenadas",
         "description": "Caminhos e coordenadas. Escolha A e B. Compare a distância em linha reta com um caminho paralelo aos eixos. Qual é a distância direta entre A e B? Use Pitágoras e arredonde para 4 casas decimais se precisar.",
@@ -2526,7 +2708,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA14",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA16",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Escolha A e B. Compare a distância em linha reta com um caminho paralelo aos eixos. Qual é a distância direta entre A e B? Use Pitágoras e arredonde para 4 casas decimais se precisar.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2839,6 +3034,28 @@
           "primaryArea": "ma-localizacao-caminhos",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Distância no plano cartesiano",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena diferenças horizontal e vertical e distingue percurso em eixos da distância direta obtida por Pitágoras.",
+              "objective": "Investigar a situação proposta: Escolha A e B. Compare a distância em linha reta com um caminho paralelo aos eixos. Qual é a distância direta entre A e B? Use Pitágoras e arredonde para 4 casas decimais se precisar.",
+              "prerequisites": [
+                "Reconhecer os pontos de partida e chegada e as direções do plano apresentado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -2859,7 +3076,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l08.termos-grau-coeficientes",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "As peças de um polinômio",
         "description": "Balanças e álgebra. Altere os coeficientes das peças a·x² + b·x + c. Qual é o grau do polinômio atual? O polinômio nulo tem grau indefinido.",
@@ -3182,6 +3399,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Grau e coeficientes de polinômios",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Aplica a definição do maior expoente com coeficiente não nulo e trata explicitamente o polinômio nulo.",
+              "objective": "Investigar a situação proposta: Altere os coeficientes das peças a·x² + b·x + c. Qual é o grau do polinômio atual? O polinômio nulo tem grau indefinido.",
+              "prerequisites": [
+                "Reconhecer coeficientes, potências de uma variável e o significado de coeficiente zero."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -3202,7 +3441,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l08.fatoracao-raizes",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Produto, fatores e raízes",
         "description": "Balanças e álgebra. Construa (x − p)(x − q). Quais são as raízes reais distintas? Separe duas raízes por ponto e vírgula; se forem iguais, escreva apenas uma.",
@@ -3224,7 +3463,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Construa (x − p)(x − q). Quais são as raízes reais distintas? Separe duas raízes por ponto e vírgula; se forem iguais, escreva apenas uma.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3529,6 +3775,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Fatoração e raízes quadráticas",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Os fatores são explícitos; aplica a propriedade do produto nulo e distingue raízes iguais de raízes distintas.",
+              "objective": "Investigar a situação proposta: Construa (x − p)(x − q). Quais são as raízes reais distintas? Separe duas raízes por ponto e vírgula; se forem iguais, escreva apenas uma.",
+              "prerequisites": [
+                "Relacionar as quantidades representadas e reconhecer os sinais de comparação ou igualdade usados no roteiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -3549,7 +3817,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l08.divisao-e-resto",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Dividir por x − r",
         "description": "Balanças e álgebra. Divida a·x² + b·x + c por x − p. Qual é o resto? Compare a divisão com a substituição de x por p.",
@@ -3571,7 +3839,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Divida a·x² + b·x + c por x − p. Qual é o resto? Compare a divisão com a substituição de x por p.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3872,6 +4147,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Polinômios e substituição",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona o resto de uma divisão polinomial à avaliação do polinômio na raiz do divisor e confere os dois procedimentos.",
+              "objective": "Investigar a situação proposta: Divida a·x² + b·x + c por x − p. Qual é o resto? Compare a divisão com a substituição de x por p.",
+              "prerequisites": [
+                "Relacionar as quantidades representadas e reconhecer os sinais de comparação ou igualdade usados no roteiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -3892,7 +4189,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l08.girard",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Raízes e coeficientes",
         "description": "Balanças e álgebra. No polinômio (x − p)(x − q), qual é a soma das raízes, contando a multiplicidade? Compare com o coeficiente de x.",
@@ -3914,7 +4211,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "No polinômio (x − p)(x − q), qual é a soma das raízes, contando a multiplicidade? Compare com o coeficiente de x.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4215,6 +4519,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Raízes e coeficientes",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona raízes, multiplicidades e coeficientes de um produto de fatores quadráticos.",
+              "objective": "Investigar a situação proposta: No polinômio (x − p)(x − q), qual é a soma das raízes, contando a multiplicidade? Compare com o coeficiente de x.",
+              "prerequisites": [
+                "Relacionar as quantidades representadas e reconhecer os sinais de comparação ou igualdade usados no roteiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -4235,7 +4561,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l08.identidades",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Um quadrado de lado x + p",
         "description": "Balanças e álgebra. Monte as quatro regiões de (x + p)²: x², dois retângulos e p². Qual é o coeficiente de x depois de juntar os termos? Se p for negativo, interprete como identidade algébrica, sem área física negativa.",
@@ -4257,7 +4583,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Monte as quatro regiões de (x + p)²: x², dois retângulos e p². Qual é o coeficiente de x depois de juntar os termos? Se p for negativo, interprete como identidade algébrica, sem área física negativa.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4558,6 +4891,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Produtos notáveis",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena decomposição de área e identidade algébrica e separa o caso geométrico da interpretação com parâmetros negativos.",
+              "objective": "Investigar a situação proposta: Monte as quatro regiões de (x + p)²: x², dois retângulos e p². Qual é o coeficiente de x depois de juntar os termos? Se p for negativo, interprete como identidade algébrica, sem área física negativa.",
+              "prerequisites": [
+                "Relacionar as quantidades representadas e reconhecer os sinais de comparação ou igualdade usados no roteiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -4578,7 +4933,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l08.quadraticas-e-substituicao",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Encontre todas as raízes reais",
         "description": "Balanças e álgebra. Resolva a·x² + b·x + c = 0 nos reais. Separe raízes distintas por ponto e vírgula; use “nenhuma”, “todos” ou uma única raiz quando necessário. Para raízes irracionais, use 3 casas decimais.",
@@ -4600,7 +4955,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Resolva a·x² + b·x + c = 0 nos reais. Separe raízes distintas por ponto e vírgula; use “nenhuma”, “todos” ou uma única raiz quando necessário. Para raízes irracionais, use 3 casas decimais.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4905,6 +5267,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Equações quadráticas",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Determina todas as raízes reais e confere quantidade de soluções, multiplicidades e aproximações quando necessário.",
+              "objective": "Investigar a situação proposta: Resolva a·x² + b·x + c = 0 nos reais. Separe raízes distintas por ponto e vírgula; use “nenhuma”, “todos” ou uma única raiz quando necessário. Para raízes irracionais, use 3 casas decimais.",
+              "prerequisites": [
+                "Relacionar as quantidades representadas e reconhecer os sinais de comparação ou igualdade usados no roteiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -4925,7 +5309,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l08.sistemas",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Interseção de duas condições",
         "description": "Balanças e álgebra. As duas linhas impõem condições a x e y. Descubra o par que serve nas duas. Escreva x; y, nessa ordem. Se não houver solução única, responda “nenhuma” ou “infinitas”.",
@@ -4947,7 +5331,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT301",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "As duas linhas impõem condições a x e y. Descubra o par que serve nas duas. Escreva x; y, nessa ordem. Se não houver solução única, responda “nenhuma” ou “infinitas”.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -5252,6 +5643,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Sistemas de equações lineares",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena duas condições simultâneas e verifica a existência e unicidade do par solução.",
+              "objective": "Investigar a situação proposta: As duas linhas impõem condições a x e y. Descubra o par que serve nas duas. Escreva x; y, nessa ordem. Se não houver solução única, responda “nenhuma” ou “infinitas”.",
+              "prerequisites": [
+                "Relacionar as quantidades representadas e reconhecer os sinais de comparação ou igualdade usados no roteiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -5272,7 +5685,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l08.modulo-radicais-e-dominio",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Elevar ao quadrado exige conferir",
         "description": "Balanças e álgebra. Escolha √(x + a) = b ou |x + a| = b. Resolva nos reais. Raiz e módulo nunca são negativos; se b for negativo, escreva “nenhuma”. No módulo podem existir duas soluções: separe valores distintos por ponto e vírgula. Confira candidatos na equação original, sem ignorar o domínio.",
@@ -5294,7 +5707,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Escolha √(x + a) = b ou |x + a| = b. Resolva nos reais. Raiz e módulo nunca são negativos; se b for negativo, escreva “nenhuma”. No módulo podem existir duas soluções: separe valores distintos por ponto e vírgula. Confira candidatos na equação original, sem ignorar o domínio.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -5595,6 +6015,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Equações com domínio restrito",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Gera candidatos, verifica sinais e domínio e distingue transformações algébricas de soluções que satisfazem a equação original.",
+              "objective": "Investigar a situação proposta: Escolha √(x + a) = b ou |x + a| = b. Resolva nos reais. Raiz e módulo nunca são negativos; se b for negativo, escreva “nenhuma”. No módulo podem existir duas soluções: separe valores distintos por ponto e vírgula. Confira candidatos na equação original, sem ignorar o domínio.",
+              "prerequisites": [
+                "Relacionar as quantidades representadas e reconhecer os sinais de comparação ou igualdade usados no roteiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -5615,7 +6057,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l08.exponenciais-logaritmos",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Potência e logaritmo se correspondem",
         "description": "Balanças e álgebra. Resolva aˣ = b. Observe que x = logₐ(b). Experimente bases e alvos positivos. Dê o expoente com até 3 casas decimais quando necessário.",
@@ -5637,7 +6079,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT305",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Resolva aˣ = b. Observe que x = logₐ(b). Experimente bases e alvos positivos. Dê o expoente com até 3 casas decimais quando necessário.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -5938,6 +6387,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Equações exponenciais e logaritmos",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona a operação exponencial à sua inversa e identifica o expoente que produz um valor dado.",
+              "objective": "Investigar a situação proposta: Resolva aˣ = b. Observe que x = logₐ(b). Experimente bases e alvos positivos. Dê o expoente com até 3 casas decimais quando necessário.",
+              "prerequisites": [
+                "Relacionar as quantidades representadas e reconhecer os sinais de comparação ou igualdade usados no roteiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -5958,7 +6429,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l08.inequacoes",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "A desigualdade pode mudar de sentido",
         "description": "Balanças e álgebra. Resolva a·x + b < c. Use “x < valor” ou “x > valor”. Ao dividir por um número negativo, o sentido se inverte. O ponto da fronteira não pertence à solução.",
@@ -5980,7 +6451,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Resolva a·x + b < c. Use “x < valor” ou “x > valor”. Ao dividir por um número negativo, o sentido se inverte. O ponto da fronteira não pertence à solução.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -6281,6 +6759,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Inequações lineares",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena transformações algébricas com o sentido da desigualdade e interpreta a fronteira excluída.",
+              "objective": "Investigar a situação proposta: Resolva a·x + b < c. Use “x < valor” ou “x > valor”. Ao dividir por um número negativo, o sentido se inverte. O ponto da fronteira não pertence à solução.",
+              "prerequisites": [
+                "Relacionar as quantidades representadas e reconhecer os sinais de comparação ou igualdade usados no roteiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -6301,7 +6801,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l08.polinomios-gerais",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Grau, substituição e divisão",
         "description": "Balanças e álgebra. Monte um polinômio de grau até 5 e escolha a tarefa. Para P(x), Q(x) e R(x), responda o valor na entrada marcada; para grau, responda um inteiro ou “indefinido”. O quadro de divisão mostra coeficientes em ordem crescente. Para candidatos a raízes racionais, liste todos por ponto e vírgula: candidato não é raiz confirmada.",
@@ -6323,7 +6823,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Monte um polinômio de grau até 5 e escolha a tarefa. Para P(x), Q(x) e R(x), responda o valor na entrada marcada; para grau, responda um inteiro ou “indefinido”. O quadro de divisão mostra coeficientes em ordem crescente. Para candidatos a raízes racionais, liste todos por ponto e vírgula: candidato não é raiz confirmada.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -6604,6 +7111,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Operações e raízes de polinômios",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena coeficientes, divisão, avaliação e distinção entre candidatos e raízes confirmadas em polinômios de até grau cinco.",
+              "objective": "Investigar a situação proposta: Monte um polinômio de grau até 5 e escolha a tarefa. Para P(x), Q(x) e R(x), responda o valor na entrada marcada; para grau, responda um inteiro ou “indefinido”. O quadro de divisão mostra coeficientes em ordem crescente. Para candidatos a raízes racionais, liste todos por ponto e vírgula: candidato não é raiz confirmada.",
+              "prerequisites": [
+                "Relacionar as quantidades representadas e reconhecer os sinais de comparação ou igualdade usados no roteiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -6624,7 +7153,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l08.raizes-e-relacoes",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Raízes, multiplicidades e Girard",
         "description": "Balanças e álgebra. Mova as raízes e observe os fatores e coeficientes. Responda a tarefa escolhida. Somas e produtos contam multiplicidades; a lista de soluções inclui cada raiz distinta uma vez. Na soma de produtos dois a dois, cada par de posições entra uma única vez.",
@@ -6646,7 +7175,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mova as raízes e observe os fatores e coeficientes. Responda a tarefa escolhida. Somas e produtos contam multiplicidades; a lista de soluções inclui cada raiz distinta uma vez. Na soma de produtos dois a dois, cada par de posições entra uma única vez.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -6923,6 +7459,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Raízes, multiplicidade e coeficientes",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena fatores, somas e produtos de raízes e distingue multiplicidade de lista de soluções distintas.",
+              "objective": "Investigar a situação proposta: Mova as raízes e observe os fatores e coeficientes. Responda a tarefa escolhida. Somas e produtos contam multiplicidades; a lista de soluções inclui cada raiz distinta uma vez. Na soma de produtos dois a dois, cada par de posições entra uma única vez.",
+              "prerequisites": [
+                "Relacionar as quantidades representadas e reconhecer os sinais de comparação ou igualdade usados no roteiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -6943,7 +7501,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l08.potencias-e-restos-polinomiais",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Uma potência grande, um resto exato",
         "description": "Balanças e álgebra. Qual é o resto da divisão de P(x) por x−r? Substitua x por r; observe o papel da paridade do expoente quando r é negativo. Escreva o inteiro completo, sem separadores. Os cálculos usam inteiros exatos.",
@@ -6965,7 +7523,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA01",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Qual é o resto da divisão de P(x) por x−r? Substitua x por r; observe o papel da paridade do expoente quando r é negativo. Escreva o inteiro completo, sem separadores. Os cálculos usam inteiros exatos.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -7242,6 +7813,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Potências e avaliação polinomial",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona substituição à determinação de um resto e usa paridade do expoente para tratar bases negativas.",
+              "objective": "Investigar a situação proposta: Qual é o resto da divisão de P(x) por x−r? Substitua x por r; observe o papel da paridade do expoente quando r é negativo. Escreva o inteiro completo, sem separadores. Os cálculos usam inteiros exatos.",
+              "prerequisites": [
+                "Relacionar as quantidades representadas e reconhecer os sinais de comparação ou igualdade usados no roteiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -7262,7 +7855,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l08.identidades-simetricas",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Calcular sem descobrir cada número",
         "description": "Balanças e álgebra. Escolha a identidade investigada. Quando você conhece a+b e ab, calcule a expressão selecionada sem precisar descobrir a e b separadamente. Compare com diferença de quadrados, que transforma subtração em produto.",
@@ -7284,7 +7877,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Escolha a identidade investigada. Quando você conhece a+b e ab, calcule a expressão selecionada sem precisar descobrir a e b separadamente. Compare com diferença de quadrados, que transforma subtração em produto.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -7565,6 +8165,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Identidades e expressões simétricas",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Escolhe uma transformação algébrica para obter uma expressão sem calcular cada variável, coordenando soma e produto conhecidos.",
+              "objective": "Investigar a situação proposta: Escolha a identidade investigada. Quando você conhece a+b e ab, calcule a expressão selecionada sem precisar descobrir a e b separadamente. Compare com diferença de quadrados, que transforma subtração em produto.",
+              "prerequisites": [
+                "Relacionar as quantidades representadas e reconhecer os sinais de comparação ou igualdade usados no roteiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -7585,7 +8207,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l08.radical-com-incognita",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Candidatos que precisam voltar à equação",
         "description": "Balanças e álgebra. Resolva a equação com raiz e incógnita nos dois lados. Liste todas as soluções reais por ponto e vírgula ou “nenhuma”. Eleve ao quadrado e confira cada candidato no domínio e na equação original; use até 3 casas decimais.",
@@ -7607,7 +8229,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Resolva a equação com raiz e incógnita nos dois lados. Liste todas as soluções reais por ponto e vírgula ou “nenhuma”. Eleve ao quadrado e confira cada candidato no domínio e na equação original; use até 3 casas decimais.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -7884,6 +8519,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Equações com radicais",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena transformação por potenciação, restrição de domínio e verificação individual de possíveis raízes estranhas.",
+              "objective": "Investigar a situação proposta: Resolva a equação com raiz e incógnita nos dois lados. Liste todas as soluções reais por ponto e vírgula ou “nenhuma”. Eleve ao quadrado e confira cada candidato no domínio e na equação original; use até 3 casas decimais.",
+              "prerequisites": [
+                "Resolver equações quadráticas e interpretar raiz quadrada nos números reais."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -7904,7 +8561,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l08.substituicoes-quadraticas",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Uma incógnita temporária",
         "description": "Balanças e álgebra. Substitua x²+kx por t e resolva a equação em t. Depois retorne a x: alguns t não produzem x real, e cada t pode produzir duas soluções. Liste todas as raízes reais distintas por ponto e vírgula ou “nenhuma”; use até 3 casas decimais.",
@@ -7926,7 +8583,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Substitua x²+kx por t e resolva a equação em t. Depois retorne a x: alguns t não produzem x real, e cada t pode produzir duas soluções. Liste todas as raízes reais distintas por ponto e vírgula ou “nenhuma”; use até 3 casas decimais.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -8203,6 +8867,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Substituição em equações",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Usa uma incógnita temporária e retorna à variável original, verificando domínio e múltiplas soluções em duas etapas.",
+              "objective": "Investigar a situação proposta: Substitua x²+kx por t e resolva a equação em t. Depois retorne a x: alguns t não produzem x real, e cada t pode produzir duas soluções. Liste todas as raízes reais distintas por ponto e vírgula ou “nenhuma”; use até 3 casas decimais.",
+              "prerequisites": [
+                "Resolver equações quadráticas e distinguir a variável original de uma variável auxiliar."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -8223,7 +8909,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l08.modulo-distancias",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Módulo como distância",
         "description": "Balanças e álgebra. Escolha equação, inequação ou soma de distâncias. Na equação, liste as soluções; na inequação, use [a; b] para incluir as pontas ou ]a; b[ para excluí-las, ou “vazio”. Na soma de distâncias, informe o menor valor possível ao mover x. Valores de fronteira são mostrados na reta.",
@@ -8245,7 +8931,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA10",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Escolha equação, inequação ou soma de distâncias. Na equação, liste as soluções; na inequação, use [a; b] para incluir as pontas ou ]a; b[ para excluí-las, ou “vazio”. Na soma de distâncias, informe o menor valor possível ao mover x. Valores de fronteira são mostrados na reta.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -8534,6 +9227,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Módulo, distância e intervalos",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Alterna entre equação, inequação e soma de distâncias, considerando fronteiras, extremos e existência de soluções.",
+              "objective": "Investigar a situação proposta: Escolha equação, inequação ou soma de distâncias. Na equação, liste as soluções; na inequação, use [a; b] para incluir as pontas ou ]a; b[ para excluí-las, ou “vazio”. Na soma de distâncias, informe o menor valor possível ao mover x. Valores de fronteira são mostrados na reta.",
+              "prerequisites": [
+                "Relacionar as quantidades representadas e reconhecer os sinais de comparação ou igualdade usados no roteiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -8554,7 +9269,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l08.sistemas-nao-lineares",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Duas condições, uma interseção",
         "description": "Balanças e álgebra. Escolha um sistema e investigue quantos pares reais satisfazem as duas condições. Na tarefa “pares”, escreva x; y e separe pares por |, por exemplo 2; 3 | 3; 2. Se não houver, escreva “nenhuma”. Use até 3 casas decimais; pontos de tangência contam uma vez.",
@@ -8576,7 +9291,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Escolha um sistema e investigue quantos pares reais satisfazem as duas condições. Na tarefa “pares”, escreva x; y e separe pares por |, por exemplo 2; 3 | 3; 2. Se não houver, escreva “nenhuma”. Use até 3 casas decimais; pontos de tangência contam uma vez.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -8873,6 +9595,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Sistemas não lineares",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona duas condições, conta interseções e trata tangência e soluções distintas, além de resolver equações resultantes.",
+              "objective": "Investigar a situação proposta: Escolha um sistema e investigue quantos pares reais satisfazem as duas condições. Na tarefa “pares”, escreva x; y e separe pares por |, por exemplo 2; 3 | 3; 2. Se não houver, escreva “nenhuma”. Use até 3 casas decimais; pontos de tangência contam uma vez.",
+              "prerequisites": [
+                "Relacionar as quantidades representadas e reconhecer os sinais de comparação ou igualdade usados no roteiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -8893,7 +9637,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l09.pg-termo-soma",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Posições, regras e termos",
         "description": "Padrões e sequências. Nesta PG, cada termo é multiplicado pela razão. Escolha “termo” ou “soma” no painel; calcule o termo da posição indicada ou a soma até ela. Investigue também a razão 1.",
@@ -8915,7 +9659,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT508",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Nesta PG, cada termo é multiplicado pela razão. Escolha “termo” ou “soma” no painel; calcule o termo da posição indicada ou a soma até ela. Investigue também a razão 1.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -9212,6 +9963,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Termo e soma de progressão geométrica",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Distingue termo e soma, relaciona posição e razão e trata o caso particular da razão um.",
+              "objective": "Investigar a situação proposta: Nesta PG, cada termo é multiplicado pela razão. Escolha “termo” ou “soma” no painel; calcule o termo da posição indicada ou a soma até ela. Investigue também a razão 1.",
+              "prerequisites": [
+                "Acompanhar a posição inicial e a regra declarada para produzir um novo termo ou estado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -9232,7 +10005,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l09.recorrencia",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Posições, regras e termos",
         "description": "Padrões e sequências. Cada termo, a partir do terceiro, soma os dois anteriores. Qual é o termo da posição indicada? Modifique uma das duas sementes e acompanhe como a mudança se propaga.",
@@ -9254,7 +10027,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA14",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Cada termo, a partir do terceiro, soma os dois anteriores. Qual é o termo da posição indicada? Modifique uma das duas sementes e acompanhe como a mudança se propaga.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -9551,6 +10331,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Sequências recursivas",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Aplica a dependência de dois termos anteriores e compara os efeitos de mudar uma semente.",
+              "objective": "Investigar a situação proposta: Cada termo, a partir do terceiro, soma os dois anteriores. Qual é o termo da posição indicada? Modifique uma das duas sementes e acompanhe como a mudança se propaga.",
+              "prerequisites": [
+                "Acompanhar a posição inicial e a regra declarada para produzir um novo termo ou estado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -9571,7 +10373,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l09.modelos-crescimento",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Posições, regras e termos",
         "description": "Padrões e sequências. A quantidade cresce pelo mesmo fator em cada etapa. Qual é o valor na posição indicada? Compare dobrar a quantidade com somar sempre uma quantidade fixa.",
@@ -9593,7 +10395,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT508",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "A quantidade cresce pelo mesmo fator em cada etapa. Qual é o valor na posição indicada? Compare dobrar a quantidade com somar sempre uma quantidade fixa.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -9890,6 +10699,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Crescimento multiplicativo",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena posição e fator constante e compara crescimento por multiplicação com incremento aditivo.",
+              "objective": "Investigar a situação proposta: A quantidade cresce pelo mesmo fator em cada etapa. Qual é o valor na posição indicada? Compare dobrar a quantidade com somar sempre uma quantidade fixa.",
+              "prerequisites": [
+                "Acompanhar a posição inicial e a regra declarada para produzir um novo termo ou estado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -9910,7 +10741,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l09.casos-e-conjecturas",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Os exemplos não escolhem uma única regra",
         "description": "Padrões e sequências. Duas regras coincidem nas três primeiras posições. Qual será o valor da regra B na posição indicada? Um número finito de exemplos não determina uma única regra; investigue onde elas deixam de coincidir.",
@@ -9932,7 +10763,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA16",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Duas regras coincidem nas três primeiras posições. Qual será o valor da regra B na posição indicada? Um número finito de exemplos não determina uma única regra; investigue onde elas deixam de coincidir.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -10229,6 +11067,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Conjecturas e regras de sequências",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Compara regras que coincidem inicialmente e exige justificar por que exemplos finitos não garantem igualdade geral.",
+              "objective": "Investigar a situação proposta: Duas regras coincidem nas três primeiras posições. Qual será o valor da regra B na posição indicada? Um número finito de exemplos não determina uma única regra; investigue onde elas deixam de coincidir.",
+              "prerequisites": [
+                "Acompanhar a posição inicial e a regra declarada para produzir um novo termo ou estado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -10249,7 +11109,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l09.processos",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Posições, regras e termos",
         "description": "Padrões e sequências. Cada termo, a partir do terceiro, soma os dois anteriores. Qual é o termo da posição indicada? Modifique uma das duas sementes e acompanhe como a mudança se propaga.",
@@ -10271,7 +11131,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA14",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Cada termo, a partir do terceiro, soma os dois anteriores. Qual é o termo da posição indicada? Modifique uma das duas sementes e acompanhe como a mudança se propaga.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -10568,6 +11435,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Sequências recursivas",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena duas sementes e observa como alterações iniciais afetam os termos seguintes do processo.",
+              "objective": "Investigar a situação proposta: Cada termo, a partir do terceiro, soma os dois anteriores. Qual é o termo da posição indicada? Modifique uma das duas sementes e acompanhe como a mudança se propaga.",
+              "prerequisites": [
+                "Acompanhar a posição inicial e a regra declarada para produzir um novo termo ou estado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -10588,7 +11477,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l09.torres-de-hanoi",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Uma torre, dois subproblemas",
         "description": "Padrões e sequências. Mova a torre da haste 1 para a 3: um disco por vez e nunca um maior sobre um menor. Qual é o número mínimo de movimentos? Antes de mover o maior, é preciso liberar os menores; depois, reconstruí-los sobre ele.",
@@ -10610,7 +11499,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13CO01",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mova a torre da haste 1 para a 3: um disco por vez e nunca um maior sobre um menor. Qual é o número mínimo de movimentos? Antes de mover o maior, é preciso liberar os menores; depois, reconstruí-los sobre ele.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -10879,6 +11775,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Decomposição recursiva",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena restrições dos movimentos, decomposição em duas torres menores e a justificativa do número mínimo.",
+              "objective": "Investigar a situação proposta: Mova a torre da haste 1 para a 3: um disco por vez e nunca um maior sobre um menor. Qual é o número mínimo de movimentos? Antes de mover o maior, é preciso liberar os menores; depois, reconstruí-los sobre ele.",
+              "prerequisites": [
+                "Acompanhar a posição inicial e a regra declarada para produzir um novo termo ou estado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -10899,7 +11817,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l09.somas-por-termos",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "O que muda de S(n) para S(n+1)?",
         "description": "Padrões e sequências. Escolha uma família de termos e some até n. Qual é S(n)? Acompanhe as parcelas e a nova camada. Para justificar uma fórmula por indução, além da base, mostre que acrescentar o termo n+1 produz a fórmula seguinte.",
@@ -10921,7 +11839,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA15",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Escolha uma família de termos e some até n. Qual é S(n)? Acompanhe as parcelas e a nova camada. Para justificar uma fórmula por indução, além da base, mostre que acrescentar o termo n+1 produz a fórmula seguinte.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -11194,6 +12125,28 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Somas e indução",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona a soma atual ao próximo termo e exige justificar o passo geral da fórmula, além da conferência de casos.",
+              "objective": "Investigar a situação proposta: Escolha uma família de termos e some até n. Qual é S(n)? Acompanhe as parcelas e a nova camada. Para justificar uma fórmula por indução, além da base, mostre que acrescentar o termo n+1 produz a fórmula seguinte.",
+              "prerequisites": [
+                "Acompanhar a posição inicial e a regra declarada para produzir um novo termo ou estado."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -11214,7 +12167,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l10.divisibilidade",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Grupos e relógio de restos",
         "description": "Números, divisores e restos. A quantidade n pode ser repartida em grupos completos do divisor escolhido, sem sobrar nada? Responda “sim” ou “não”.",
@@ -11236,7 +12189,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "A quantidade n pode ser repartida em grupos completos do divisor escolhido, sem sobrar nada? Responda “sim” ou “não”.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -11537,6 +12497,28 @@
           "primaryArea": "ma-operacoes-calculo",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Divisibilidade",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Usa a relação direta entre agrupamento completo e resto zero, explicitando o critério que vale em qualquer divisão.",
+              "objective": "Investigar a situação proposta: A quantidade n pode ser repartida em grupos completos do divisor escolhido, sem sobrar nada? Responda “sim” ou “não”.",
+              "prerequisites": [
+                "Relacionar agrupamentos, multiplicação e divisão de números inteiros."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -11557,7 +12539,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l10.primos-divisores",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Fatores, divisores e múltiplos",
         "description": "Números, divisores e restos. Monte a fatoração prima de n e observe os divisores positivos. Quantos divisores positivos diferentes n tem? Lembre que 1 tem exatamente um divisor e não é primo.",
@@ -11579,7 +12561,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Monte a fatoração prima de n e observe os divisores positivos. Quantos divisores positivos diferentes n tem? Lembre que 1 tem exatamente um divisor e não é primo.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -11880,6 +12869,28 @@
           "primaryArea": "ma-operacoes-calculo",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Fatores primos e divisores",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona fatoração prima às escolhas de fatores que formam divisores e trata a unidade como caso particular.",
+              "objective": "Investigar a situação proposta: Monte a fatoração prima de n e observe os divisores positivos. Quantos divisores positivos diferentes n tem? Lembre que 1 tem exatamente um divisor e não é primo.",
+              "prerequisites": [
+                "Relacionar agrupamentos, multiplicação e divisão de números inteiros."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -11900,7 +12911,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l10.mdc-mmc",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Fatores, divisores e múltiplos",
         "description": "Números, divisores e restos. Escolha investigar o MDC ou o MMC dos dois números. Qual é o valor solicitado? Compare fatores comuns e fatores necessários para um múltiplo comum.",
@@ -11922,7 +12933,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA01",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Escolha investigar o MDC ou o MMC dos dois números. Qual é o valor solicitado? Compare fatores comuns e fatores necessários para um múltiplo comum.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -12223,6 +13241,28 @@
           "primaryArea": "ma-operacoes-calculo",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Divisores e múltiplos comuns",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Compara fatores comuns e fatores necessários, distinguindo as perguntas respondidas pelo MDC e pelo MMC.",
+              "objective": "Investigar a situação proposta: Escolha investigar o MDC ou o MMC dos dois números. Qual é o valor solicitado? Compare fatores comuns e fatores necessários para um múltiplo comum.",
+              "prerequisites": [
+                "Relacionar agrupamentos, multiplicação e divisão de números inteiros."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -12243,7 +13283,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l10.modulo-potencias",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Grupos e relógio de restos",
         "description": "Números, divisores e restos. Calcule o resto de n elevado ao expoente indicado, usando o módulo escolhido. Acompanhe os restos das potências; não é necessário calcular uma potência enorme. Módulo 10 revela o algarismo das unidades.",
@@ -12265,7 +13305,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA01",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Calcule o resto de n elevado ao expoente indicado, usando o módulo escolhido. Acompanhe os restos das potências; não é necessário calcular uma potência enorme. Módulo 10 revela o algarismo das unidades.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -12566,6 +13619,28 @@
           "primaryArea": "ma-operacoes-calculo",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Ciclos de restos de potências",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona periodicidade e expoente para reduzir uma potência e justificar o resto sem expandir todo o cálculo.",
+              "objective": "Investigar a situação proposta: Calcule o resto de n elevado ao expoente indicado, usando o módulo escolhido. Acompanhe os restos das potências; não é necessário calcular uma potência enorme. Módulo 10 revela o algarismo das unidades.",
+              "prerequisites": [
+                "Relacionar agrupamentos, multiplicação e divisão de números inteiros."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -12586,7 +13661,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l10.digitos-bases",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Agrupar em outras bases",
         "description": "Números, divisores e restos. Reagrupe o número decimal n na base escolhida. Escreva sua representação nessa base, sem prefixo. Em bases maiores que 10, use A=10, B=11, ..., F=15.",
@@ -12608,7 +13683,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA02",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Reagrupe o número decimal n na base escolhida. Escreva sua representação nessa base, sem prefixo. Em bases maiores que 10, use A=10, B=11, ..., F=15.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -12909,6 +13991,28 @@
           "primaryArea": "ma-operacoes-calculo",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Sistemas de numeração e bases",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Reorganiza a quantidade segundo outra base e relaciona posições, agrupamentos e símbolos de algarismos.",
+              "objective": "Investigar a situação proposta: Reagrupe o número decimal n na base escolhida. Escreva sua representação nessa base, sem prefixo. Em bases maiores que 10, use A=10, B=11, ..., F=15.",
+              "prerequisites": [
+                "Relacionar agrupamentos, multiplicação e divisão de números inteiros."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -12929,7 +14033,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l10.inteiros",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "O resto que o processo conserva",
         "description": "Números, divisores e restos. Um processo começa em n e permite somar ou subtrair exatamente o passo escolhido, qualquer número inteiro de vezes. É possível chegar ao alvo indicado em “outro número”? Responda “sim” ou “não” e explique o resto que se conserva. A sequência de exemplos ajuda a investigar, mas não substitui o argumento geral.",
@@ -12951,7 +14055,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Um processo começa em n e permite somar ou subtrair exatamente o passo escolhido, qualquer número inteiro de vezes. É possível chegar ao alvo indicado em “outro número”? Responda “sim” ou “não” e explique o resto que se conserva. A sequência de exemplos ajuda a investigar, mas não substitui o argumento geral.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -13252,6 +14369,28 @@
           "primaryArea": "ma-operacoes-calculo",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Invariantes de resto",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Precisa justificar alcançabilidade por uma propriedade preservada em qualquer número de passos, além de testar exemplos.",
+              "objective": "Investigar a situação proposta: Um processo começa em n e permite somar ou subtrair exatamente o passo escolhido, qualquer número inteiro de vezes. É possível chegar ao alvo indicado em “outro número”? Responda “sim” ou “não” e explique o resto que se conserva. A sequência de exemplos ajuda a investigar, mas não substitui o argumento geral.",
+              "prerequisites": [
+                "Relacionar agrupamentos, multiplicação e divisão de números inteiros."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -13272,7 +14411,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l10.invariantes",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "O resto que o processo conserva",
         "description": "Números, divisores e restos. Um processo começa em n e permite somar ou subtrair exatamente o passo escolhido, qualquer número inteiro de vezes. É possível chegar ao alvo indicado em “outro número”? Responda “sim” ou “não” e explique o resto que se conserva. A sequência de exemplos ajuda a investigar, mas não substitui o argumento geral.",
@@ -13294,7 +14433,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Um processo começa em n e permite somar ou subtrair exatamente o passo escolhido, qualquer número inteiro de vezes. É possível chegar ao alvo indicado em “outro número”? Responda “sim” ou “não” e explique o resto que se conserva. A sequência de exemplos ajuda a investigar, mas não substitui o argumento geral.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -13595,6 +14747,28 @@
           "primaryArea": "ma-operacoes-calculo",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Invariantes de resto",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Constrói argumento geral sobre a preservação do resto e usa esse argumento para decidir se o alvo é alcançável.",
+              "objective": "Investigar a situação proposta: Um processo começa em n e permite somar ou subtrair exatamente o passo escolhido, qualquer número inteiro de vezes. É possível chegar ao alvo indicado em “outro número”? Responda “sim” ou “não” e explique o resto que se conserva. A sequência de exemplos ajuda a investigar, mas não substitui o argumento geral.",
+              "prerequisites": [
+                "Relacionar agrupamentos, multiplicação e divisão de números inteiros."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -13615,7 +14789,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l11.relacao-dominio-imagem",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Máquina, tabela e domínio",
         "description": "Funções e gráficos. Mude a entrada e os parâmetros. Qual é f(x) na entrada indicada? O intervalo escolhido e as restrições da expressão precisam permitir a entrada; se não permitirem, responda “fora do domínio”. Se um cálculo superar o limite numérico de 10¹² da ferramenta, responda “fora dos limites”: isso não significa que a função esteja fora do domínio matemático.",
@@ -13637,7 +14811,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mude a entrada e os parâmetros. Qual é f(x) na entrada indicada? O intervalo escolhido e as restrições da expressão precisam permitir a entrada; se não permitirem, responda “fora do domínio”. Se um cálculo superar o limite numérico de 10¹² da ferramenta, responda “fora dos limites”: isso não significa que a função esteja fora do domínio matemático.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -13946,6 +15127,28 @@
           "primaryArea": "ma-dados-graficos",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Domínio e imagem de funções",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona máquina, tabela e gráfico e decide se uma entrada é admissível antes de calcular sua saída.",
+              "objective": "Investigar a situação proposta: Mude a entrada e os parâmetros. Qual é f(x) na entrada indicada? O intervalo escolhido e as restrições da expressão precisam permitir a entrada; se não permitirem, responda “fora do domínio”. Se um cálculo superar o limite numérico de 10¹² da ferramenta, responda “fora dos limites”: isso não significa que a função esteja fora do domínio matemático.",
+              "prerequisites": [
+                "Interpretar pares de coordenadas e distinguir entrada e saída de uma relação."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -13966,7 +15169,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l11.afim",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "A expressão vira gráfico",
         "description": "Funções e gráficos. Mude a entrada e os parâmetros. Qual é f(x) na entrada indicada? O intervalo escolhido e as restrições da expressão precisam permitir a entrada; se não permitirem, responda “fora do domínio”. Se um cálculo superar o limite numérico de 10¹² da ferramenta, responda “fora dos limites”: isso não significa que a função esteja fora do domínio matemático.",
@@ -13988,7 +15191,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT401",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mude a entrada e os parâmetros. Qual é f(x) na entrada indicada? O intervalo escolhido e as restrições da expressão precisam permitir a entrada; se não permitirem, responda “fora do domínio”. Se um cálculo superar o limite numérico de 10¹² da ferramenta, responda “fora dos limites”: isso não significa que a função esteja fora do domínio matemático.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -14297,6 +15513,28 @@
           "primaryArea": "ma-dados-graficos",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Função afim e domínio",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona expressão, entrada e gráfico e verifica a validade da entrada no domínio, distinguindo restrição matemática de limite da ferramenta.",
+              "objective": "Investigar a situação proposta: Mude a entrada e os parâmetros. Qual é f(x) na entrada indicada? O intervalo escolhido e as restrições da expressão precisam permitir a entrada; se não permitirem, responda “fora do domínio”. Se um cálculo superar o limite numérico de 10¹² da ferramenta, responda “fora dos limites”: isso não significa que a função esteja fora do domínio matemático.",
+              "prerequisites": [
+                "Interpretar pares de coordenadas e distinguir entrada e saída de uma relação."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -14317,7 +15555,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l11.quadratica",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "A expressão vira gráfico",
         "description": "Funções e gráficos. Encontre todas as raízes reais distintas de f dentro do domínio escolhido. Separe os valores por ponto e vírgula, ou escreva “nenhuma” ou “todos”. Use até 3 casas decimais. Uma tangência ao eixo também é uma raiz.",
@@ -14339,7 +15577,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT402",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Encontre todas as raízes reais distintas de f dentro do domínio escolhido. Separe os valores por ponto e vírgula, ou escreva “nenhuma” ou “todos”. Use até 3 casas decimais. Uma tangência ao eixo também é uma raiz.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -14648,6 +15899,28 @@
           "primaryArea": "ma-dados-graficos",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Raízes de função quadrática",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona zeros algébricos e encontros com o eixo, trata tangência e restringe soluções ao domínio.",
+              "objective": "Investigar a situação proposta: Encontre todas as raízes reais distintas de f dentro do domínio escolhido. Separe os valores por ponto e vírgula, ou escreva “nenhuma” ou “todos”. Use até 3 casas decimais. Uma tangência ao eixo também é uma raiz.",
+              "prerequisites": [
+                "Interpretar pares de coordenadas e distinguir entrada e saída de uma relação."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -14668,7 +15941,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l11.ler-transformar-graficos",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "A expressão vira gráfico",
         "description": "Funções e gráficos. Mude a entrada e os parâmetros. Qual é f(x) na entrada indicada? O intervalo escolhido e as restrições da expressão precisam permitir a entrada; se não permitirem, responda “fora do domínio”. Se um cálculo superar o limite numérico de 10¹² da ferramenta, responda “fora dos limites”: isso não significa que a função esteja fora do domínio matemático.",
@@ -14690,7 +15963,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT402",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mude a entrada e os parâmetros. Qual é f(x) na entrada indicada? O intervalo escolhido e as restrições da expressão precisam permitir a entrada; se não permitirem, responda “fora do domínio”. Se um cálculo superar o limite numérico de 10¹² da ferramenta, responda “fora dos limites”: isso não significa que a função esteja fora do domínio matemático.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -14999,6 +16285,28 @@
           "primaryArea": "ma-dados-graficos",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Parâmetros e gráficos de funções",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona mudança de parâmetros, representação gráfica e valor da saída com restrições de domínio.",
+              "objective": "Investigar a situação proposta: Mude a entrada e os parâmetros. Qual é f(x) na entrada indicada? O intervalo escolhido e as restrições da expressão precisam permitir a entrada; se não permitirem, responda “fora do domínio”. Se um cálculo superar o limite numérico de 10¹² da ferramenta, responda “fora dos limites”: isso não significa que a função esteja fora do domínio matemático.",
+              "prerequisites": [
+                "Interpretar pares de coordenadas e distinguir entrada e saída de uma relação."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -15019,7 +16327,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l11.modelar-compor-inverter",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "A expressão vira gráfico",
         "description": "Funções e gráficos. Escolha composição f(g(x)) ou inversa f⁻¹(x). Qual é o resultado na entrada indicada? Confira as etapas e o domínio. Uma função constante não tem inversa: nesse caso, escreva “sem inversa”; se a entrada ou resultado exigido não pertencer ao domínio, escreva “fora do domínio”.",
@@ -15041,7 +16349,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Escolha composição f(g(x)) ou inversa f⁻¹(x). Qual é o resultado na entrada indicada? Confira as etapas e o domínio. Uma função constante não tem inversa: nesse caso, escreva “sem inversa”; se a entrada ou resultado exigido não pertencer ao domínio, escreva “fora do domínio”.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -15350,6 +16665,28 @@
           "primaryArea": "ma-dados-graficos",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Composição e inversa de funções",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena duas aplicações ou uma inversão e analisa condições de existência e domínio, incluindo funções constantes.",
+              "objective": "Investigar a situação proposta: Escolha composição f(g(x)) ou inversa f⁻¹(x). Qual é o resultado na entrada indicada? Confira as etapas e o domínio. Uma função constante não tem inversa: nesse caso, escreva “sem inversa”; se a entrada ou resultado exigido não pertencer ao domínio, escreva “fora do domínio”.",
+              "prerequisites": [
+                "Interpretar pares de coordenadas e distinguir entrada e saída de uma relação."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -15370,7 +16707,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l11.raizes-graficas",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "A expressão vira gráfico",
         "description": "Funções e gráficos. Encontre todas as raízes reais distintas de f dentro do domínio escolhido. Separe os valores por ponto e vírgula, ou escreva “nenhuma” ou “todos”. Use até 3 casas decimais. Uma tangência ao eixo também é uma raiz.",
@@ -15392,7 +16729,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT402",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Encontre todas as raízes reais distintas de f dentro do domínio escolhido. Separe os valores por ponto e vírgula, ou escreva “nenhuma” ou “todos”. Use até 3 casas decimais. Uma tangência ao eixo também é uma raiz.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -15701,6 +17051,28 @@
           "primaryArea": "ma-dados-graficos",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Raízes e representação gráfica",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena valor zero, interseção ou tangência com o eixo e validade no domínio escolhido.",
+              "objective": "Investigar a situação proposta: Encontre todas as raízes reais distintas de f dentro do domínio escolhido. Separe os valores por ponto e vírgula, ou escreva “nenhuma” ou “todos”. Use até 3 casas decimais. Uma tangência ao eixo também é uma raiz.",
+              "prerequisites": [
+                "Interpretar pares de coordenadas e distinguir entrada e saída de uma relação."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -15721,7 +17093,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l11.retas-inclinacao",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "A expressão vira gráfico",
         "description": "Funções e gráficos. Observe a reta e dois pontos separados por uma unidade na horizontal. Qual é a inclinação Δy/Δx? Compare retas crescentes, decrescentes e horizontais.",
@@ -15743,7 +17115,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT401",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Observe a reta e dois pontos separados por uma unidade na horizontal. Qual é a inclinação Δy/Δx? Compare retas crescentes, decrescentes e horizontais.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -16052,6 +17431,28 @@
           "primaryArea": "ma-dados-graficos",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Inclinação de retas",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Usa uma variação horizontal unitária explícita e interpreta a razão entre variações em retas crescentes, decrescentes ou horizontais.",
+              "objective": "Investigar a situação proposta: Observe a reta e dois pontos separados por uma unidade na horizontal. Qual é a inclinação Δy/Δx? Compare retas crescentes, decrescentes e horizontais.",
+              "prerequisites": [
+                "Interpretar pares de coordenadas e distinguir entrada e saída de uma relação."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -16072,7 +17473,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l11.intersecoes-sistemas",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "A expressão vira gráfico",
         "description": "Funções e gráficos. Onde as duas curvas se encontram dentro do domínio escolhido? Escreva os valores de x distintos separados por ponto e vírgula. Use “nenhuma” ou “todos” quando necessário.",
@@ -16094,7 +17495,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT301",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT401",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Onde as duas curvas se encontram dentro do domínio escolhido? Escreva os valores de x distintos separados por ponto e vírgula. Use “nenhuma” ou “todos” quando necessário.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -16403,6 +17817,28 @@
           "primaryArea": "ma-dados-graficos",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Interseção de gráficos",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona a solução algébrica simultânea ao encontro das curvas e filtra soluções pelo domínio.",
+              "objective": "Investigar a situação proposta: Onde as duas curvas se encontram dentro do domínio escolhido? Escreva os valores de x distintos separados por ponto e vírgula. Use “nenhuma” ou “todos” quando necessário.",
+              "prerequisites": [
+                "Interpretar pares de coordenadas e distinguir entrada e saída de uma relação."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -16423,7 +17859,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l11.circunferencia",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Circunferência no plano",
         "description": "Funções e gráficos. Mova o centro, o raio e o ponto de teste. O ponto está dentro, sobre ou fora da circunferência? Compare a distância ao centro com o raio. Uma circunferência inteira não é o gráfico de uma única função y=f(x).",
@@ -16445,7 +17881,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA22",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA16",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mova o centro, o raio e o ponto de teste. O ponto está dentro, sobre ou fora da circunferência? Compare a distância ao centro com o raio. Uma circunferência inteira não é o gráfico de uma única função y=f(x).\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -16754,6 +18203,28 @@
           "primaryArea": "ma-dados-graficos",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Circunferência como lugar geométrico",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena centro, raio e distância do ponto e distingue a circunferência de um gráfico de função unívoca.",
+              "objective": "Investigar a situação proposta: Mova o centro, o raio e o ponto de teste. O ponto está dentro, sobre ou fora da circunferência? Compare a distância ao centro com o raio. Uma circunferência inteira não é o gráfico de uma única função y=f(x).",
+              "prerequisites": [
+                "Interpretar pares de coordenadas e distinguir entrada e saída de uma relação."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -16774,7 +18245,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l11.intersecoes",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "A expressão vira gráfico",
         "description": "Funções e gráficos. Onde as duas curvas se encontram dentro do domínio escolhido? Escreva os valores de x distintos separados por ponto e vírgula. Use “nenhuma” ou “todos” quando necessário.",
@@ -16796,7 +18267,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT402",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Onde as duas curvas se encontram dentro do domínio escolhido? Escreva os valores de x distintos separados por ponto e vírgula. Use “nenhuma” ou “todos” quando necessário.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -17105,6 +18589,28 @@
           "primaryArea": "ma-dados-graficos",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Interseção de gráficos",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena duas curvas e o domínio restrito para determinar todos os valores de entrada compartilhados.",
+              "objective": "Investigar a situação proposta: Onde as duas curvas se encontram dentro do domínio escolhido? Escreva os valores de x distintos separados por ponto e vírgula. Use “nenhuma” ou “todos” quando necessário.",
+              "prerequisites": [
+                "Interpretar pares de coordenadas e distinguir entrada e saída de uma relação."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -17125,7 +18631,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l11.intervalos-sinais",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "A expressão vira gráfico",
         "description": "Funções e gráficos. A raiz separa intervalos de sinal, mas o sinal pode permanecer igual ao atravessar uma raiz dupla. Na entrada indicada, f(x) é positiva, negativa ou zero? Se a entrada estiver excluída, escolha “fora do domínio”.",
@@ -17147,7 +18653,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT402",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "A raiz separa intervalos de sinal, mas o sinal pode permanecer igual ao atravessar uma raiz dupla. Na entrada indicada, f(x) é positiva, negativa ou zero? Se a entrada estiver excluída, escolha “fora do domínio”.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -17456,6 +18969,28 @@
           "primaryArea": "ma-dados-graficos",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Sinal e domínio de funções",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Distingue raiz e sinal em um ponto, verifica domínio e considera que uma raiz dupla pode não trocar o sinal.",
+              "objective": "Investigar a situação proposta: A raiz separa intervalos de sinal, mas o sinal pode permanecer igual ao atravessar uma raiz dupla. Na entrada indicada, f(x) é positiva, negativa ou zero? Se a entrada estiver excluída, escolha “fora do domínio”.",
+              "prerequisites": [
+                "Interpretar pares de coordenadas e distinguir entrada e saída de uma relação."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {

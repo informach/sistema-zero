@@ -27,6 +27,7 @@ import {
 } from '../../src/domain/course-publication/transfer'
 import type { PublicationWorkTask } from '../../src/domain/ports/course-publication.port'
 import { canonicalJson, stableJson } from '../../src/domain/shared/stable-json'
+import { pedagogicalClassification } from '../support/pedagogical-classification'
 
 describe('promoção do Kids staging para produção', () => {
   test('a impressão não depende do idioma do servidor e mantém as identidades já derivadas', () => {
@@ -340,6 +341,51 @@ describe('sincronizar curso publicado entre públicos', () => {
     const again = planCourseSync(snapshot, proof(snapshot))
     expect(again.changed).toBe(false)
     expect(again.lessons.map((l) => l.row.id)).toEqual(plan.lessons.map((l) => l.row.id))
+  })
+  test('capturas externas não transferem a classificação e a revisão própria do destino não cria diferenças', () => {
+    for (const operation of ['copy-adult', 'promote-kids'] as const) {
+      const snapshot = fixture()
+      snapshot.source.course.metadata = {
+        ...snapshot.source.course.metadata,
+        pedagogicalClassifications: [pedagogicalClassification({ status: 'reviewed' })],
+      }
+      snapshot.operation = operation
+      if (operation === 'promote-kids') {
+        snapshot.environment = 'production'
+        snapshot.sourceEnvironment = 'staging'
+        snapshot.target = missingKidsTarget(snapshot.source.course, 'busca', 'production')
+      } else {
+        snapshot.target = missingAdultTarget(snapshot.source.course, 'busca-adulto', 'local')
+      }
+      const before = hash(snapshot.source)
+      const plan = planCourseSync(snapshot)
+      expect(plan.course.metadata?.pedagogicalClassifications).toBeUndefined()
+      snapshot.target = {
+        course: {
+          ...plan.course,
+          metadata: {
+            ...plan.course.metadata,
+            pedagogicalClassifications: [
+              pedagogicalClassification({
+                ageBand: 'inventor',
+                difficulty: { from: 'advanced', to: 'advanced' },
+                status: 'reviewed',
+              }),
+            ],
+          },
+        },
+        modules: plan.modules,
+        lessons: plan.lessons.map((lesson) => ({
+          row: lesson.row,
+          published: lesson.document,
+          publishedRevision: 'next',
+          draft: { revision: randomUUID(), document: lesson.document },
+        })),
+      }
+      expect(planCourseSync(snapshot).changed).toBe(false)
+      expect(hash(snapshot.source)).toBe(before)
+      expect(sourceHash(snapshot)).toBe(plan.sourceHash)
+    }
   })
   test('recusa edição não publicada, curso e aulas não publicados', () => {
     const snapshot = fixture()

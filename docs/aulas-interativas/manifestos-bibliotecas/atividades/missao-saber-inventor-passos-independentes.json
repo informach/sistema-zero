@@ -3,7 +3,7 @@
   "kind": "activity",
   "sourceNamespace": "informach.missao-saber",
   "key": "missao-saber-inventor-passos-independentes",
-  "contentVersion": 1,
+  "contentVersion": 3,
   "content": {
     "title": "Contar caminhos com passos independentes",
     "description": "Organize uma solução respeitando as dependências entre os passos.",
@@ -25,7 +25,14 @@
       }
     ],
     "skillsPracticed": ["dividir", "planejar"],
-    "curricularReferences": [],
+    "curricularReferences": [
+      {
+        "framework": "BNCC",
+        "code": "EF01CO03",
+        "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+        "practice": "playing"
+      }
+    ],
     "startingInstructions": "Você vai contar caminhos que passam por um ponto do meio. Organize os passos. Alguns podem trocar de lugar. Use as dicas se precisar. Você pode salvar e continuar depois.",
     "playtestProcedure": [],
     "homeGuide": null,
@@ -219,7 +226,30 @@
       },
       "primaryArea": "pc-decomposicao-reuso",
       "secondaryAreas": ["ma-localizacao-caminhos"],
-      "ageBand": "inventor"
+      "ageBand": "inventor",
+      "pedagogicalClassifications": [
+        {
+          "ageBand": "inventor",
+          "topic": "Decomposição e dependência de passos",
+          "difficulty": {
+            "from": "intermediate",
+            "to": "intermediate"
+          },
+          "status": "reviewed",
+          "rationale": "Há mais de uma ordem válida: as duas contagens independentes podem trocar de posição, mas a multiplicação depende de ambas. Reconhecer esse conjunto de precedências vai além de reproduzir uma única lista.",
+          "objective": "Organizar um método de contagem distinguindo etapas independentes e etapas que precisam dos dois resultados anteriores.",
+          "prerequisites": [
+            "Distinguir trechos de um percurso.",
+            "Compreender que combinar escolhas pode usar multiplicação."
+          ],
+          "supports": [
+            "Uma pessoa pode ler as instruções e os nomes dos comandos sem escolher a resposta.",
+            "Usar apontamento, desenho ou objetos para representar as relações quando adequado.",
+            "Fazer pausas e continuar a mesma tentativa."
+          ],
+          "rubricVersion": 1
+        }
+      ]
     }
   }
 }
