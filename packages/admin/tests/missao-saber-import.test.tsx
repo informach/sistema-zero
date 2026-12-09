@@ -28,12 +28,34 @@ test('o importador prepara rascunhos e retoma falhas sem duplicar em UI isolada'
   })
 }, 30_000)
 
-test('os nove modelos conservam o portão curricular e a revisão de cada variante', () => {
+test('os nove modelos incluem a curadoria e conservam o portão curricular e a revisão de cada variante', () => {
   for (const template of MISSAO_SABER_PILOT_ACTIVITIES) {
     const draft = createMissaoSaberDraft(template.id, () => crypto.randomUUID())
+    expect(draft.curricularReferences.length).toBeGreaterThan(0)
+    expect(draft.curricularReferences.every((reference) => reference.framework === 'BNCC')).toBe(
+      true,
+    )
+    const classifications = draft.record?.pedagogicalClassifications ?? []
+    expect(classifications.length).toBeGreaterThan(0)
+    expect(
+      classifications.every(
+        (entry) => entry.status === 'reviewed' && entry.ageBand === template.recommendedAgeBand,
+      ),
+    ).toBe(true)
     const curriculumCheck = diagnoseActivityDraft(draft, { curriculumFramework: 'BNCC' })
     expect(
       curriculumCheck.issues.some((issue) => issue.code === 'CURRICULAR_REFERENCE_REQUIRED'),
+    ).toBe(false)
+    const withoutReferences = diagnoseActivityDraft(
+      { ...draft, curricularReferences: [] },
+      { curriculumFramework: 'BNCC' },
+    )
+    expect(
+      withoutReferences.issues.some((issue) => issue.code === 'CURRICULAR_REFERENCE_REQUIRED'),
+    ).toBe(true)
+    const otherCurriculum = diagnoseActivityDraft(draft, { curriculumFramework: 'Currículo local' })
+    expect(
+      otherCurriculum.issues.some((issue) => issue.code === 'CURRICULAR_REFERENCE_REQUIRED'),
     ).toBe(true)
 
     const content = ActivityPublicationContentSchema.parse(draft)

@@ -6201,12 +6201,6 @@
         "curricularReferences": [
           {
             "framework": "BNCC",
-            "code": "EF04MA14",
-            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
-            "practice": "playing"
-          },
-          {
-            "framework": "BNCC",
             "code": "EF07MA04",
             "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
             "practice": "playing"

@@ -150,13 +150,15 @@ export function MissaoSaberImport({
         ) : null}
         <p className="text-sm text-muted-foreground">
           O rascunho inclui desafio, conferência, orientações para a família e uma proposta de
-          criação. Faixa e níveis são sugestões para revisão pedagógica. A publicação segue a prévia
-          e a revisão da equipe.
+          criação. A dificuldade dentro da faixa e as referências da BNCC já estão preenchidas pela
+          curadoria. Confira a adequação à turma e cada variante antes de publicar.
         </p>
         {curriculumFramework ? (
           <p className="text-sm">
-            Esta biblioteca usa {curriculumFramework}. Complete as referências curriculares antes de
-            publicar.
+            Esta biblioteca usa {curriculumFramework}.{' '}
+            {curriculumFramework === 'BNCC'
+              ? 'Confira os vínculos já preenchidos antes de publicar.'
+              : 'Complete as referências desse currículo antes de publicar.'}
           </p>
         ) : null}
         {error ? (

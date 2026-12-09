@@ -1787,15 +1787,14 @@
           "coordenadas-em-5-1",
           "coordenadas-em-5-2",
           "coordenadas-em-5-3",
-          "coordenadas-em-5-4",
           "coordenadas-em-5-6",
           "coordenadas-em-5-10"
         ]
       },
       {
         "code": "EF08MA17",
-        "evidence": "Aplica perpendicularidade e mediatriz a problemas de proximidade e equidistância.",
-        "stepKeys": ["coordenadas-em-5-5", "coordenadas-em-5-7"]
+        "evidence": "Aplica a mediatriz como lugar geométrico dos pontos equidistantes de dois pontos dados.",
+        "stepKeys": ["coordenadas-em-5-7"]
       },
       {
         "code": "EM13LP02",
@@ -1805,7 +1804,8 @@
     ],
     "bnccNote": "Vínculos parciais sustentados pelas ações das etapas indicadas; não afirmam domínio nem cobertura integral da habilidade. Códigos de outros anos mantêm sua referência curricular e não definem dificuldade.",
     "contentNotes": [
-      "Usar letras permite expressar casos gerais quando as hipóteses e restrições são preservadas; a presença de letras, por si só, não torna qualquer argumento uma prova."
+      "Usar letras permite expressar casos gerais quando as hipóteses e restrições são preservadas; a presença de letras, por si só, não torna qualquer argumento uma prova.",
+      "A etapa 4 calcula a coordenada do baricentro de três vértices, sem determinar um ponto médio ou uma distância entre dois pontos; não é usada como evidência de EF09MA16. A etapa 5 usa o pé da perpendicular para minimizar uma distância, sem mobilizar mediatriz ou bissetriz como lugar geométrico; não é usada como evidência de EF08MA17."
     ],
     "reviewedContentSha256": "84aeb1661b4dd541a619dbf470d6533fac69f29d05ee26bd60e052f14a131e57"
   },
@@ -11944,8 +11944,8 @@
     "bncc": [
       {
         "code": "EF06MA29",
-        "evidence": "Analisa a diferença entre ampliação dos lados e da área de figuras retangulares e quadradas.",
-        "stepKeys": ["semelhanca-4-1", "semelhanca-4-5", "semelhanca-4-7"]
+        "evidence": "Relaciona a duplicação dos lados de um quadrado ao fator de crescimento de sua área.",
+        "stepKeys": ["semelhanca-4-1"]
       },
       {
         "code": "EF08MA19",
@@ -11955,13 +11955,16 @@
           "semelhanca-4-3",
           "semelhanca-4-4",
           "semelhanca-4-6",
+          "semelhanca-4-7",
           "semelhanca-4-8",
           "semelhanca-4-10"
         ]
       }
     ],
     "bnccNote": "Vínculos parciais sustentados pelas ações das etapas indicadas; não afirmam domínio nem cobertura integral da habilidade. Códigos de outros anos mantêm sua referência curricular e não definem dificuldade.",
-    "contentNotes": [],
+    "contentNotes": [
+      "O vínculo EF06MA29 fica restrito ao quadrado da etapa 1. A figura da etapa 5 não é especificada e a foto da etapa 7 é retangular; comparar as áreas dessa foto mobiliza EF08MA19, sem transformar o objeto exigido por EF06MA29 em qualquer figura plana."
+    ],
     "reviewedContentSha256": "610213f0af08b5479eda0a6bfed3b16a7daa33d4c11ab2e7ba29c9c2eea078dd"
   },
   {

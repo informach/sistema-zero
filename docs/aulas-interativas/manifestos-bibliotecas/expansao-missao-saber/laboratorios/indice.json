@@ -12,7 +12,7 @@
     {
       "path": "bibliotecas/missao-saber-laboratorios-explorador-01.json",
       "bytes": 437311,
-      "sha256": "edeb784e24f11d09ada002578d7f2840b59856f89dd2472f79fefb1633d44481",
+      "sha256": "f575a1bfa78326577744babfee2a7bc521cf3206eb16af838809df8b0b9e8c63",
       "activityKeys": [
         "laboratorio.l01.dezenas-ate-cem",
         "laboratorio.l01.mais-menos",
@@ -87,7 +87,7 @@
     {
       "path": "bibliotecas/missao-saber-laboratorios-inventor-01.json",
       "bytes": 1003058,
-      "sha256": "5bd604a8b4ece78bb3b05c9a478c200d925cef8ac13fcad384facc2bfd215767",
+      "sha256": "96bb3f4a93d6899dda04e1bf13289c0edeab56f45ea3d919484b5e9f8917db96",
       "activityKeys": [
         "laboratorio.l02.fracao-de-quantidade",
         "laboratorio.l02.recuperar-inteiro",
@@ -241,8 +241,8 @@
     },
     {
       "path": "bibliotecas/missao-saber-laboratorios-arquiteto-02.json",
-      "bytes": 983643,
-      "sha256": "1b496459fad008eb72d0a511ca9f5b29ae1732587a4704b877deb71315319ff2",
+      "bytes": 983388,
+      "sha256": "a9ac98a422796e1d4170d1467441c331464109c0a3a3f9355e84b56179dd975b",
       "activityKeys": [
         "laboratorio.l12.senhas-e-restricoes",
         "laboratorio.l12.filas-com-bloco",

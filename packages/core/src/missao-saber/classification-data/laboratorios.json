@@ -5073,8 +5073,8 @@
     ],
     "bncc": [
       {
-        "code": "EF03MA07",
-        "evidence": "Relaciona disposição retangular de peças à multiplicação.",
+        "code": "EF04MA06",
+        "evidence": "Relaciona a disposição retangular de n linhas por n peças à multiplicação, inclusive nos casos de seis e sete peças por lado, e combina a parcela fixa.",
         "stepKeys": ["investigacao"]
       },
       {
@@ -5085,7 +5085,8 @@
     ],
     "bnccNote": "Os códigos descrevem recortes efetivamente mobilizados nesta investigação. A marcação não afirma cobertura integral, domínio do estudante ou equivalência entre ano escolar e dificuldade.",
     "contentNotes": [
-      "Na faixa Explorador, o roteiro combina n por n, parcela fixa e comparação de diferenças. A classificação avançada registra essa demanda; convém conferir a preparação e a mediação antes do uso."
+      "Na faixa Explorador, o roteiro combina n por n, parcela fixa e comparação de diferenças. A classificação avançada registra essa demanda; convém conferir a preparação e a mediação antes do uso.",
+      "Os casos iniciais usam multiplicações 6×6 e 7×7. O vínculo é EF04MA06; EF03MA07 limita o recorte a multiplicações por 2, 3, 4, 5 e 10 e não cobre esses casos."
     ],
     "reviewedContentSha256": "5b6bcfe57b1888c7e60f8d31a34a4ff548f0878efc57d9a720a58eb0654075ba"
   },
@@ -5193,8 +5194,8 @@
     ],
     "bncc": [
       {
-        "code": "EF07MA05",
-        "evidence": "Resolve e compara procedimentos com diferentes ordens de operações para a mesma entrada.",
+        "code": "EF08MA06",
+        "evidence": "Calcula o valor de saída ao substituir a entrada n na expressão representada pela máquina de adição e multiplicação, comparando o efeito da ordem das operações.",
         "stepKeys": ["investigacao"]
       },
       {
@@ -5204,7 +5205,9 @@
       }
     ],
     "bnccNote": "Os códigos descrevem recortes efetivamente mobilizados nesta investigação. A marcação não afirma cobertura integral, domínio do estudante ou equivalência entre ano escolar e dificuldade.",
-    "contentNotes": [],
+    "contentNotes": [
+      "Trocar a ordem de somar e multiplicar muda a regra da máquina e pode mudar a saída. Não foi atribuído EF07MA05: comparar essas duas regras não é resolver um mesmo problema por algoritmos equivalentes."
+    ],
     "reviewedContentSha256": "b2fb2482a04703db0601e10375afe3fe15e5c7684c2bed416713ac6835d664c3"
   },
   {
@@ -10292,18 +10295,15 @@
     ],
     "bncc": [
       {
-        "code": "EF04MA14",
-        "evidence": "Investiga a conservação de uma relação ao subtrair a mesma quantidade dos dois termos.",
-        "stepKeys": ["investigacao"]
-      },
-      {
         "code": "EF07MA04",
         "evidence": "Relaciona as subtrações simultâneas à diferença preservada.",
         "stepKeys": ["investigacao"]
       }
     ],
     "bnccNote": "Os códigos descrevem recortes efetivamente mobilizados nesta investigação. A marcação não afirma cobertura integral, domínio do estudante ou equivalência entre ano escolar e dificuldade.",
-    "contentNotes": [],
+    "contentNotes": [
+      "As pilhas começam com quantidades diferentes (7 e 4; depois 9 e 5). Retirar uma ficha de cada uma preserva a diferença, mas não demonstra a preservação de uma igualdade inicial exigida por EF04MA14."
+    ],
     "reviewedContentSha256": "962f666f90e6c344daef91382f644560bad68bd9c3e0e9ea3d10a64fe114d6ee"
   },
   {

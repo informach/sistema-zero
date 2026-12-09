@@ -15,7 +15,7 @@ importação, consolidação ou publicação no banco de staging ou produção. 
 | Arquivo | Conteúdo |
 | --- | --- |
 | [classificacao-atividades.csv](classificacao-atividades.csv) | Uma linha por atividade: biblioteca, faixa, assunto, dificuldade, justificativa, objetivos, pré-requisitos, apoios, códigos, evidências, limites e observações. |
-| [classificacao-bncc-vinculos.csv](classificacao-bncc-vinculos.csv) | Uma linha por vínculo atividade–código: **1.810 vínculos**, com etapas, evidência e fonte. |
+| [classificacao-bncc-vinculos.csv](classificacao-bncc-vinculos.csv) | Uma linha por vínculo atividade–código: **1.808 vínculos**, com etapas, evidência e fonte. |
 | [classificacao-questoes-reservadas.csv](classificacao-questoes-reservadas.csv) | As **336 questões** dos bancos, com dificuldade e códigos próprios. |
 | [habilidades-bncc-utilizadas.csv](habilidades-bncc-utilizadas.csv) | Os **194 códigos distintos** utilizados, com texto da habilidade, página impressa e documento de referência. |
 | [revisao-pedagogica.json](revisao-pedagogica.json) | Inventário estruturado completo, incluindo a assinatura do conteúdo examinado. |
@@ -123,8 +123,8 @@ um vínculo novo; isso precisa de nova análise.
 
 ## Achados para revisão de conteúdo
 
-Foram registradas **169 observações em 151 atividades**, incluindo notas operacionais dos bancos
-reservados. Não são 169 erros matemáticos: há condições implícitas, limites de alinhamento e
+Foram registradas **176 observações em 156 atividades**, incluindo notas operacionais dos bancos
+reservados. Não são 176 erros matemáticos: há condições implícitas, limites de alinhamento e
 diferenças entre título, descrição e tarefa, além de problemas que merecem correção posterior.
 As observações estão nas tabelas e no inventário, sem alterar silenciosamente as perguntas.
 
@@ -133,6 +133,9 @@ Entre os achados concretos:
 - Sequências finitas podem sugerir uma regra sem determinar matematicamente uma continuação única.
 - Certas construções geométricas precisam explicitar regularidade, orientação ou não colinearidade.
 - A conferência final retirou evidências de poliedros genéricos de EF06MA17, restrito a prismas e pirâmides, e separou vistas ortogonais de cortes e faces vistas em perspectiva em EF09MA17. As notas identificam as etapas afetadas.
+- A revisão de continuidade restringiu EF04MA14 à preservação de uma igualdade, sem estendê-la à diferença entre quantidades desiguais; e EF06MA29 à ampliação ou redução de quadrados, sem incluir qualquer figura por similaridade de tema.
+- Baricentro e pé de perpendicular não foram mantidos como evidências de habilidades específicas de ponto médio, distância, mediatriz ou bissetriz. Os vínculos das outras etapas dessas atividades foram preservados.
+- No laboratório de figuras crescentes, os casos 6×6 e 7×7 usam EF04MA06; o piloto que pede 4×4 continua com EF03MA07. Na máquina de instruções, calcular a saída de expressões diferentes sustenta EF08MA06, sem afirmar que são algoritmos equivalentes para um mesmo problema.
 - Em medidas trigonométricas reais, altura do instrumento e diferença de nível podem importar.
 - Recuperar um inteiro a partir de uma fração unitária pode ser básico, enquanto reconstruí-lo
   a partir de cinco sétimos exige coordenar duas operações.
@@ -146,8 +149,22 @@ Entre os achados concretos:
 
 As cinco fontes de curadoria em `packages/core/src/missao-saber/classification-data/` distinguem
 acervo inicial, acervo final, laboratórios, piloto/peças e avaliações. `pedagogical-review.ts`
-valida os campos, códigos e identidades e fornece cópias para os conversores. As fichas recebem
-as classificações e os códigos; os manifestos foram regenerados para bibliotecas e avulsos.
+reúne o catálogo completo; `pedagogical-review-catalog.ts` valida os campos, códigos e identidades
+e fornece cópias para os conversores. As fichas recebem as classificações e os códigos; os
+manifestos foram regenerados para bibliotecas e avulsos.
+
+O Admin consulta `pilot-pedagogical-review.ts`, que deriva os nove modelos da mesma fonte de
+curadoria sem importar o acervo completo ou os bancos reservados para o navegador. O teste de
+paridade compara esse recorte com o catálogo integral e a prova de bundle verifica os limites
+entre autoria e projeção do aluno. A interface informa que dificuldade e BNCC já estão preenchidas;
+a publicação continua exigindo conferência de cada variante e referências do currículo escolhido.
+
+A continuação no PR #339 acrescentou uma conferência estrutural independente das 896 atividades
+e das 336 questões, além de uma revisão semântica adicional dos resumos dos 379 laboratórios,
+das 24 fichas de piloto/peças, de 118 combinações representativas de questões e de uma amostra
+focada de 34 unidades completas do acervo. Essa segunda revisão não foi uma nova leitura integral
+de todas as tarefas. Sete atividades receberam refinamentos de vínculos ou evidências; as
+dificuldades e os hashes do conteúdo permaneceram iguais.
 
 As identidades, os enunciados, as soluções e as políticas são preservados. O campo
 `reviewedContentSha256` fixa o conteúdo examinado, incluindo variantes e faixa, excluindo apenas

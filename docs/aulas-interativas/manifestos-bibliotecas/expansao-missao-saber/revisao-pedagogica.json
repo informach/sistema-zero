@@ -16,7 +16,7 @@
     "reserved": 28,
     "bnccMapped": 893,
     "bnccWithoutDirectMatch": 3,
-    "bnccLinks": 1810,
+    "bnccLinks": 1808,
     "questionsReviewed": 336,
     "questionsWithoutDirectMatch": 9
   },
@@ -1366,8 +1366,8 @@
       "bncc": [
         {
           "code": "EF04MA14",
-          "evidence": "Analisa a preservação da igualdade ou da diferença ao retirar ou acrescentar a mesma massa.",
-          "stepKeys": ["balancas-1-3", "balancas-1-8"],
+          "evidence": "Reconhece que retirar a mesma massa dos dois pratos de uma balança equilibrada preserva a igualdade.",
+          "stepKeys": ["balancas-1-3"],
           "document": "bncc",
           "printedPage": 291,
           "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
@@ -1393,7 +1393,9 @@
         }
       ],
       "bnccNote": "Vínculos parciais sustentados pelas etapas indicadas. A atividade não comprova cobertura integral nem domínio da habilidade; o ano do código não determina a dificuldade.",
-      "contentNotes": [],
+      "contentNotes": [
+        "A etapa 8 parte de uma balança desequilibrada e conserva uma desigualdade; ela não é evidência de EF04MA14, que trata da preservação de uma igualdade já existente."
+      ],
       "reviewedContentSha256": "1b92033db948f40e4c1c0fe3d0c4ea00be35a1b5b2226644e52602c09623511d"
     },
     {
@@ -17732,7 +17734,6 @@
             "coordenadas-em-5-1",
             "coordenadas-em-5-2",
             "coordenadas-em-5-3",
-            "coordenadas-em-5-4",
             "coordenadas-em-5-6",
             "coordenadas-em-5-10"
           ],
@@ -17743,8 +17744,8 @@
         },
         {
           "code": "EF08MA17",
-          "evidence": "Aplica perpendicularidade e mediatriz a problemas de proximidade e equidistância.",
-          "stepKeys": ["coordenadas-em-5-5", "coordenadas-em-5-7"],
+          "evidence": "Aplica a mediatriz como lugar geométrico dos pontos equidistantes de dois pontos dados.",
+          "stepKeys": ["coordenadas-em-5-7"],
           "document": "bncc",
           "printedPage": 315,
           "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
@@ -17762,7 +17763,8 @@
       ],
       "bnccNote": "Vínculos parciais sustentados pelas ações das etapas indicadas; não afirmam domínio nem cobertura integral da habilidade. Códigos de outros anos mantêm sua referência curricular e não definem dificuldade.",
       "contentNotes": [
-        "Usar letras permite expressar casos gerais quando as hipóteses e restrições são preservadas; a presença de letras, por si só, não torna qualquer argumento uma prova."
+        "Usar letras permite expressar casos gerais quando as hipóteses e restrições são preservadas; a presença de letras, por si só, não torna qualquer argumento uma prova.",
+        "A etapa 4 calcula a coordenada do baricentro de três vértices, sem determinar um ponto médio ou uma distância entre dois pontos; não é usada como evidência de EF09MA16. A etapa 5 usa o pé da perpendicular para minimizar uma distância, sem mobilizar mediatriz ou bissetriz como lugar geométrico; não é usada como evidência de EF08MA17."
       ],
       "reviewedContentSha256": "84aeb1661b4dd541a619dbf470d6533fac69f29d05ee26bd60e052f14a131e57"
     },
@@ -34214,12 +34216,6 @@
           "code": "EF07MA32",
           "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
           "practice": "playing"
-        },
-        {
-          "framework": "BNCC",
-          "code": "EF06MA29",
-          "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
-          "practice": "playing"
         }
       ],
       "bnccState": "mapped",
@@ -34249,19 +34245,12 @@
           "printedPage": 309,
           "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
           "coverage": "partial"
-        },
-        {
-          "code": "EF06MA29",
-          "evidence": "Explica que escala de comprimento e escala de área não têm o mesmo fator.",
-          "stepKeys": ["medidas-5-10"],
-          "document": "bncc",
-          "printedPage": 303,
-          "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
-          "coverage": "partial"
         }
       ],
       "bnccNote": "Vínculos parciais sustentados pelas etapas indicadas. A atividade não comprova cobertura integral nem domínio da habilidade; o ano do código não determina a dificuldade.",
-      "contentNotes": [],
+      "contentNotes": [
+        "A justificativa de escala da etapa 10 não fixa a forma geométrica. EF06MA29 exige analisar a ampliação ou redução de um quadrado; esse recorte não é atribuído antecipadamente a uma explicação que pode usar outra figura."
+      ],
       "reviewedContentSha256": "7596ab54bcf32bc545cae0eeb852e48f9422358daebb9951b4ee49ffe2d919fe"
     },
     {
@@ -47668,8 +47657,8 @@
       "bncc": [
         {
           "code": "EF06MA29",
-          "evidence": "Analisa a diferença entre ampliação dos lados e da área de figuras retangulares e quadradas.",
-          "stepKeys": ["semelhanca-4-1", "semelhanca-4-5", "semelhanca-4-7"],
+          "evidence": "Relaciona a duplicação dos lados de um quadrado ao fator de crescimento de sua área.",
+          "stepKeys": ["semelhanca-4-1"],
           "document": "bncc",
           "printedPage": 303,
           "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
@@ -47683,6 +47672,7 @@
             "semelhanca-4-3",
             "semelhanca-4-4",
             "semelhanca-4-6",
+            "semelhanca-4-7",
             "semelhanca-4-8",
             "semelhanca-4-10"
           ],
@@ -47693,7 +47683,9 @@
         }
       ],
       "bnccNote": "Vínculos parciais sustentados pelas ações das etapas indicadas; não afirmam domínio nem cobertura integral da habilidade. Códigos de outros anos mantêm sua referência curricular e não definem dificuldade.",
-      "contentNotes": [],
+      "contentNotes": [
+        "O vínculo EF06MA29 fica restrito ao quadrado da etapa 1. A figura da etapa 5 não é especificada e a foto da etapa 7 é retangular; comparar as áreas dessa foto mobiliza EF08MA19, sem transformar o objeto exigido por EF06MA29 em qualquer figura plana."
+      ],
       "reviewedContentSha256": "610213f0af08b5479eda0a6bfed3b16a7daa33d4c11ab2e7ba29c9c2eea078dd"
     },
     {
@@ -59952,7 +59944,7 @@
       "curricularReferences": [
         {
           "framework": "BNCC",
-          "code": "EF03MA07",
+          "code": "EF04MA06",
           "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
           "practice": "playing"
         },
@@ -59966,11 +59958,11 @@
       "bnccState": "mapped",
       "bncc": [
         {
-          "code": "EF03MA07",
-          "evidence": "Relaciona disposição retangular de peças à multiplicação.",
+          "code": "EF04MA06",
+          "evidence": "Relaciona a disposição retangular de n linhas por n peças à multiplicação, inclusive nos casos de seis e sete peças por lado, e combina a parcela fixa.",
           "stepKeys": ["investigacao"],
           "document": "bncc",
-          "printedPage": 287,
+          "printedPage": 291,
           "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
           "coverage": "partial"
         },
@@ -59986,7 +59978,8 @@
       ],
       "bnccNote": "Os códigos descrevem recortes efetivamente mobilizados nesta investigação. A marcação não afirma cobertura integral, domínio do estudante ou equivalência entre ano escolar e dificuldade.",
       "contentNotes": [
-        "Na faixa Explorador, o roteiro combina n por n, parcela fixa e comparação de diferenças. A classificação avançada registra essa demanda; convém conferir a preparação e a mediação antes do uso."
+        "Na faixa Explorador, o roteiro combina n por n, parcela fixa e comparação de diferenças. A classificação avançada registra essa demanda; convém conferir a preparação e a mediação antes do uso.",
+        "Os casos iniciais usam multiplicações 6×6 e 7×7. O vínculo é EF04MA06; EF03MA07 limita o recorte a multiplicações por 2, 3, 4, 5 e 10 e não cobre esses casos."
       ],
       "reviewedContentSha256": "5b6bcfe57b1888c7e60f8d31a34a4ff548f0878efc57d9a720a58eb0654075ba"
     },
@@ -60173,7 +60166,7 @@
       "curricularReferences": [
         {
           "framework": "BNCC",
-          "code": "EF07MA05",
+          "code": "EF08MA06",
           "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
           "practice": "playing"
         },
@@ -60187,11 +60180,11 @@
       "bnccState": "mapped",
       "bncc": [
         {
-          "code": "EF07MA05",
-          "evidence": "Resolve e compara procedimentos com diferentes ordens de operações para a mesma entrada.",
+          "code": "EF08MA06",
+          "evidence": "Calcula o valor de saída ao substituir a entrada n na expressão representada pela máquina de adição e multiplicação, comparando o efeito da ordem das operações.",
           "stepKeys": ["investigacao"],
           "document": "bncc",
-          "printedPage": 307,
+          "printedPage": 313,
           "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
           "coverage": "partial"
         },
@@ -60206,7 +60199,9 @@
         }
       ],
       "bnccNote": "Os códigos descrevem recortes efetivamente mobilizados nesta investigação. A marcação não afirma cobertura integral, domínio do estudante ou equivalência entre ano escolar e dificuldade.",
-      "contentNotes": [],
+      "contentNotes": [
+        "Trocar a ordem de somar e multiplicar muda a regra da máquina e pode mudar a saída. Não foi atribuído EF07MA05: comparar essas duas regras não é resolver um mesmo problema por algoritmos equivalentes."
+      ],
       "reviewedContentSha256": "b2fb2482a04703db0601e10375afe3fe15e5c7684c2bed416713ac6835d664c3"
     },
     {
@@ -69537,12 +69532,6 @@
       "curricularReferences": [
         {
           "framework": "BNCC",
-          "code": "EF04MA14",
-          "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
-          "practice": "playing"
-        },
-        {
-          "framework": "BNCC",
           "code": "EF07MA04",
           "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
           "practice": "playing"
@@ -69550,15 +69539,6 @@
       ],
       "bnccState": "mapped",
       "bncc": [
-        {
-          "code": "EF04MA14",
-          "evidence": "Investiga a conservação de uma relação ao subtrair a mesma quantidade dos dois termos.",
-          "stepKeys": ["investigacao"],
-          "document": "bncc",
-          "printedPage": 291,
-          "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
-          "coverage": "partial"
-        },
         {
           "code": "EF07MA04",
           "evidence": "Relaciona as subtrações simultâneas à diferença preservada.",
@@ -69570,7 +69550,9 @@
         }
       ],
       "bnccNote": "Os códigos descrevem recortes efetivamente mobilizados nesta investigação. A marcação não afirma cobertura integral, domínio do estudante ou equivalência entre ano escolar e dificuldade.",
-      "contentNotes": [],
+      "contentNotes": [
+        "As pilhas começam com quantidades diferentes (7 e 4; depois 9 e 5). Retirar uma ficha de cada uma preserva a diferença, mas não demonstra a preservação de uma igualdade inicial exigida por EF04MA14."
+      ],
       "reviewedContentSha256": "962f666f90e6c344daef91382f644560bad68bd9c3e0e9ea3d10a64fe114d6ee"
     },
     {

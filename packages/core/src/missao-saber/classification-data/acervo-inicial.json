@@ -27,8 +27,8 @@
     "bncc": [
       {
         "code": "EF04MA14",
-        "evidence": "Analisa a preservação da igualdade ou da diferença ao retirar ou acrescentar a mesma massa.",
-        "stepKeys": ["balancas-1-3", "balancas-1-8"]
+        "evidence": "Reconhece que retirar a mesma massa dos dois pratos de uma balança equilibrada preserva a igualdade.",
+        "stepKeys": ["balancas-1-3"]
       },
       {
         "code": "EF04MA15",
@@ -42,7 +42,9 @@
       }
     ],
     "bnccNote": "Vínculos parciais sustentados pelas etapas indicadas. A atividade não comprova cobertura integral nem domínio da habilidade; o ano do código não determina a dificuldade.",
-    "contentNotes": [],
+    "contentNotes": [
+      "A etapa 8 parte de uma balança desequilibrada e conserva uma desigualdade; ela não é evidência de EF04MA14, que trata da preservação de uma igualdade já existente."
+    ],
     "reviewedContentSha256": "1b92033db948f40e4c1c0fe3d0c4ea00be35a1b5b2226644e52602c09623511d"
   },
   {
@@ -4516,15 +4518,12 @@
         "code": "EF07MA32",
         "evidence": "Calcula uma área recortada por decomposição e subtração.",
         "stepKeys": ["medidas-5-3", "medidas-5-9"]
-      },
-      {
-        "code": "EF06MA29",
-        "evidence": "Explica que escala de comprimento e escala de área não têm o mesmo fator.",
-        "stepKeys": ["medidas-5-10"]
       }
     ],
     "bnccNote": "Vínculos parciais sustentados pelas etapas indicadas. A atividade não comprova cobertura integral nem domínio da habilidade; o ano do código não determina a dificuldade.",
-    "contentNotes": [],
+    "contentNotes": [
+      "A justificativa de escala da etapa 10 não fixa a forma geométrica. EF06MA29 exige analisar a ampliação ou redução de um quadrado; esse recorte não é atribuído antecipadamente a uma explicação que pode usar outra figura."
+    ],
     "reviewedContentSha256": "7596ab54bcf32bc545cae0eeb852e48f9422358daebb9951b4ee49ffe2d919fe"
   },
   {

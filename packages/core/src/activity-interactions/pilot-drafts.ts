@@ -2,9 +2,9 @@ import { INTERACTIVE_CRITERION_RULE_REF } from '../activity-library/criteria'
 import { type ActivityDraftContent, ActivityDraftContentSchema } from '../activity-library/drafts'
 import type { ActivityAreaId } from '../activity-library/record'
 import {
-  missaoSaberCurricularReferences,
-  missaoSaberPedagogicalClassifications,
-} from '../missao-saber/pedagogical-review'
+  missaoSaberPilotCurricularReferences,
+  missaoSaberPilotPedagogicalClassifications,
+} from '../missao-saber/pilot-pedagogical-review'
 import type { SkillId } from '../skills'
 import { findMissaoSaberPilotActivity } from './pilot'
 
@@ -75,10 +75,7 @@ export function createMissaoSaberDraft(
   const marking = markings[templateId]
   if (!template || !marking) throw new Error('Modelo do Missão Saber não encontrado.')
   const criterionId = newId()
-  const classifications = missaoSaberPedagogicalClassifications(
-    'informach.missao-saber',
-    templateId,
-  )
+  const classifications = missaoSaberPilotPedagogicalClassifications(templateId)
   return ActivityDraftContentSchema.parse({
     title: template.title,
     description: template.summary,
@@ -96,7 +93,7 @@ export function createMissaoSaberDraft(
       },
     ],
     skillsPracticed: marking.skills,
-    curricularReferences: missaoSaberCurricularReferences('informach.missao-saber', templateId),
+    curricularReferences: missaoSaberPilotCurricularReferences(templateId),
     startingInstructions: `${template.interaction.prompt} Use as dicas se precisar. Você pode salvar e continuar depois.`,
     playtestProcedure: [],
     homeGuide: null,

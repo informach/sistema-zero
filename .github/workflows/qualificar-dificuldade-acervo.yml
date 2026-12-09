@@ -27,6 +27,7 @@ jobs:
           packages/core/tests/missao-saber-converter.test.ts
           packages/core/tests/missao-saber-unified-catalogue.test.ts
           packages/core/tests/missao-saber-pedagogical-review.test.ts
+          packages/core/tests/missao-saber-pilot-review.test.ts
           packages/core/tests/activity-manifests.test.ts
           packages/core/tests/activity-manifests-generated.test.ts
           packages/core/tests/activity-interactions.test.ts
@@ -50,6 +51,7 @@ jobs:
           packages/admin/tests/activity-record-editor.test.tsx
           packages/admin/tests/course-band-panel-ui.test.tsx
           packages/admin/tests/journey-tier-conformance.test.ts
+          packages/admin/tests/missao-saber-import.test.tsx
       - name: Aprender, bibliotecas e retorno à trilha
         working-directory: packages/community-kids
         run: >-

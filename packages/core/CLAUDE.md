@@ -5,6 +5,10 @@
 - `src/missao-saber/classification-data/` contém a revisão editorial explícita das 896 atividades
   versionadas, incluindo 28 bancos e suas 336 questões. `pedagogical-review.ts` valida o catálogo;
   consultas exigem namespace + key e devolvem cópias. Não reexportar no barrel público/infantil.
+- `pedagogical-review-catalog.ts` compartilha as regras sem importar dados. O Admin usa
+  `pilot-pedagogical-review.ts`, recortado da mesma fonte `piloto-pecas.json`, para classificar os
+  nove modelos. Nunca puxar o catálogo completo ou os bancos reservados pelo módulo do piloto.
+  `missao-saber-pilot-review.test.ts` confere paridade e a separação dos bundles de autoria/aluno.
 - Cada vínculo BNCC tem código válido, evidência e chaves de etapas reais. São vínculos parciais;
   `bncc: []` com justificativa expressa ausência de correspondência direta, nunca pendência oculta.
   Não atribuir códigos pelo título, pelo ano, pelo motor ou por uma operação auxiliar isolada.
