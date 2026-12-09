@@ -7,6 +7,7 @@ import {
 import type { Logger } from '@sistemazero/core/logging'
 import { Elysia } from 'elysia'
 import type { Env } from '../../infrastructure/config/env'
+import { assertSupportReadOnly } from './auth'
 import { buildErrorResponse } from './error-handler'
 import { isOversizeBody, markOversizeBody, setRawBody } from './raw-body'
 import { accountDeletionRoutes } from './routes/account-deletion.routes'
@@ -105,6 +106,11 @@ export function createServer(deps: HttpDeps) {
       set.status = status
       return body
     })
+    // Suporte na área da criança (09/12/2026): a sessão de suporte só lê no Hub. No `onRequest`,
+    // antes da leitura e da validação do corpo: a recusa vem sempre primeiro.
+    .onRequest(({ request }) =>
+      assertSupportReadOnly(request.method, Object.fromEntries(request.headers)),
+    )
     .onBeforeHandle({ as: 'global' }, ({ request, headers }) =>
       assertAccountMutationAllowed({
         method: request.method,
