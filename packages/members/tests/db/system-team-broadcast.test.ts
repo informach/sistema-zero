@@ -186,13 +186,14 @@ describe.skipIf(!source)('envios duráveis por perfil no PostgreSQL real', () =>
             }
           }),
           replyRequest = eventOperationDrift ? { ...request, operationId: randomUUID() } : request
+        const checkedAt = clock()
         return Response.json(
           LearningEventDeliveryLifecycleSchema.parse({
             source: 'auth-learning-event-delivery-lifecycle-v1',
             request: replyRequest,
             records,
-            checkedAt: clock().toISOString(),
-            validUntil: new Date(clock().getTime() + eventLifetime).toISOString(),
+            checkedAt: checkedAt.toISOString(),
+            validUntil: new Date(checkedAt.getTime() + eventLifetime).toISOString(),
             snapshotHash: sha256Hex(
               canonicalLearningEventDeliveryLifecycle({ request: replyRequest, records }),
             ),
@@ -252,14 +253,17 @@ describe.skipIf(!source)('envios duráveis por perfil no PostgreSQL real', () =>
       )
     const proof = (
       action: ResolvedStaffConversationAuthorization['request']['action'] = 'manage',
-    ): ResolvedStaffConversationAuthorization => ({
-      state: 'resolved',
-      request: { actor, action },
-      role: 'staff',
-      userVersion: 0,
-      checkedAt: clock().toISOString(),
-      validUntil: new Date(clock().getTime() + 2000).toISOString(),
-    })
+    ): ResolvedStaffConversationAuthorization => {
+      const checkedAt = clock()
+      return {
+        state: 'resolved',
+        request: { actor, action },
+        role: 'staff',
+        userVersion: 0,
+        checkedAt: checkedAt.toISOString(),
+        validUntil: new Date(checkedAt.getTime() + 2000).toISOString(),
+      }
+    }
     const directory = (selected = profiles): StaffRecipientDirectory => {
       const records: StaffRecipientDirectoryRecord[] = selected.map((profile) => ({
           profileId: profile.profileId,
@@ -313,16 +317,19 @@ describe.skipIf(!source)('envios duráveis por perfil no PostgreSQL real', () =>
       })),
       req = request,
       lifetime = 2000,
-    ) => ({
-      source: 'auth-conversation-delivery-lifecycle-v1' as const,
-      request: structuredClone(req),
-      records: selected,
-      checkedAt: clock().toISOString(),
-      validUntil: new Date(clock().getTime() + lifetime).toISOString(),
-      snapshotHash: sha256Hex(
-        canonicalConversationDeliveryLifecycle({ request: req, records: selected }),
-      ),
-    })
+    ) => {
+      const checkedAt = clock()
+      return {
+        source: 'auth-conversation-delivery-lifecycle-v1' as const,
+        request: structuredClone(req),
+        records: selected,
+        checkedAt: checkedAt.toISOString(),
+        validUntil: new Date(checkedAt.getTime() + lifetime).toISOString(),
+        snapshotHash: sha256Hex(
+          canonicalConversationDeliveryLifecycle({ request: req, records: selected }),
+        ),
+      }
+    }
     const confirm = async () => {
       const preview = await repo.preview(proof('read'), command.id),
         confirmation = {
