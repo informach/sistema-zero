@@ -6714,6 +6714,130 @@ fechada para esse perfil (a regra da V8): em `legacy` e `frozen` nada muda.
   banco (a composição da entrega com bytes do BFF), o mesmo limite da V8. Sem migration; a borda e o
   member-shell (fora o tipo da leitura da aula) não mudaram.
 
+### Ancoragem depois da virada: quem tem histórico e nenhuma criação V1 (09/12/2026)
+
+- **O defeito (achado por outra frente na staging, com a fonte em `canonical` desde 08/12).** O
+  perfil convertido que tem, no Members, só a linha `kids_journey_earned` (nenhuma criação V1, nenhum
+  XP, nenhuma âncora, nenhuma origem, nenhuma linha canônica) recusava toda leitura que qualifica o
+  sujeito, em qualquer sessão: `/gamification/me` e `/missions/me` com 409
+  `LEARNING_SUBJECT_CLASSIFICATION_REQUIRED`; `/avatar`, `/room` e `/house` com 409
+  `CREATION_SUBJECT_GENERATION_CONFLICT`. Contagem só leitura na staging: 21 perfis com histórico;
+  15 sem âncora, todos sem nenhuma linha V1; 12 desses só com `kids_journey_earned`.
+- **A causa.** `hasUnanchoredSubjectHistoryOn` conta `kids_journey_earned` (e controles dos pais,
+  uso, gamificação, Jornada adulta...) como histórico sem âncora, então a âncora do primeiro acesso
+  (`qualifyCreationSubjectGeneration`) recusa. A ancoragem revisada do lote V3 só selecionava os donos
+  V1 (o inventário do corte) e recusava `canonical`. Antes da virada, o avatar e o quarto iam pelos
+  caminhos V1, que não pediam a âncora; depois da V8, os caminhos canônicos pedem.
+- **O que não mudou (de propósito).** `hasUnanchoredSubjectHistoryOn` e a recusa do primeiro acesso
+  ficam iguais: elas impedem adotar o histórico de outro sujeito (o adulto e o perfil com o mesmo
+  UUID). A correção é o caminho revisado (fatos do Auth, recibo e origem por domínio).
+
+#### O que foi feito
+
+- **A seleção do qualify** (`creation-subject-anchoring.ts`, `creationAnchoringHistoryOnlySql`). Além
+  dos donos V1 (a mesma `creationAnchoringSelectionSql`, que a importação também usa e que não mudou),
+  os sujeitos com histórico sem âncora e sem nenhuma linha V1 no próprio público
+  (`unanchoredHistoryWithoutV1Sql`, em `creation-cut-inventory.ts`): os candidatos saem das mesmas
+  fontes de `hasUnanchoredSubjectHistoryOn` (os perfis com as fontes do perfil, os adultos com as da
+  Jornada adulta) e a condição final é a mesma por linha (`unanchoredSubjectHistoryByRowSql`). O teste
+  de unidade compara as tabelas com o SQL do guarda. A revisão é a de sempre: a inspeção do Auth (o
+  criador e o nascimento), os quatro domínios (`creations` e os da Jornada sem origem), os recibos e
+  a origem `historical_review`; nunca cria a linha canônica do perfil. Os pulos pelo banco, na mesma
+  ordem: cercado, apagado, origem escola (o marcador institucional, a linha canônica sem criador ou a
+  Jornada e a gamificação sem conta), conflito (mais de uma conta entre a Jornada Kids, o perfil de
+  gamificação e a linha canônica; o adulto com outra conta) e o mesmo UUID (o outro tipo com
+  histórico sem âncora, com âncora ou com linhas V1). Quem a revisão recusa fica em "não ancorados",
+  com o motivo, como antes. A prévia ganhou a contagem `historyOnly` (perfis e adultos).
+- **Em `canonical`, só quem não tem nenhuma linha V1.**
+  - `creationAnchoringModeRefusal` deixa `canonical` começar a rodada (o corte ativado é de outro
+    freeze e não fecha nada); `frozen` com corte começado e a falta da linha de controle seguem
+    recusando a rodada inteira.
+  - A seleção pula o dono V1 sem a origem creations com o motivo `canonical_v1_history`: a importação
+    já passou, e a âncora agora deixaria o V1 dele de fora do canônico para sempre.
+  - A transação de cada sujeito confere de novo, sob as mesmas travas da ancoragem
+    (`assertSourceOn`, que agora recebe o sujeito): depois das travas de conta, perfil, cota e
+    gamificação, da trava compartilhada da fonte e da linha de controle em FOR SHARE, lê as seis
+    tabelas V1 do sujeito no público dele. Com alguma linha, recusa só ele com
+    `CreationAnchoringSubjectRefusedError` (código `CREATION_ANCHORING_SUBJECT_REFUSED`, motivo tipado
+    `canonical_v1_history`): o resultado diz `needs_review` com o motivo, e a rodada segue. A fonte não
+    sai de `canonical` sem a trava exclusiva (a desativação) e o gatilho 0219 recusa gravar no V1 fora
+    do legado, então nenhuma linha V1 aparece até o fim da transação; depois vêm as tabelas em SHARE e
+    o snapshot de `creations` (que conta as seis tabelas V1) ainda tem de ser o da prévia.
+  - A âncora, os recibos e as origens não entram na impressão nativa da desativação (só as tabelas
+    canônicas das criações): ancorar depois da ativação não fecha a volta.
+- **A página e o CLI.** O mesmo cartão "Ancorar os sujeitos" (Admin, Transição, "Virada das
+  criações") e o mesmo `criacoes-corte.ts qualify`: prévia, a palavra `ANCORAR` e a aplicação, sem
+  login recente (como antes da virada), com o prazo de 60 s por chamada e a retomada pelo selo. Com
+  a fonte virada, o cartão explica que agora liga as crianças e os adultos com histórico e nenhuma
+  criação antiga (`afterVirada` em `lib/creation-cut.ts`); a prévia mostra "Com histórico e sem âncora,
+  sem criações antigas, por tipo" e os pulados por motivo.
+- **Antes de uma virada de produção (nada some calado).**
+  - O inventário ganha o aviso `unanchored_history_without_v1` ("Sujeitos com histórico e sem âncora
+    (sem V1)"): os ativos (nem cercados nem apagados, a régua do selo) fora da origem escola.
+  - A ativação conta cada um deles em `active_skipped_subjects`, com o motivo `unanchored_history`
+    (`activeUnanchoredHistoryWithoutV1Sql`), na mesma lista da raiz `acceptedSkipsRoot`. Sem a
+    aceitação, recusa. Em produção: ancorar antes (o qualify de agora os seleciona); nunca aceitar.
+    O motivo fica fora do livro do selo (`creation_source_cut_skips` segue com os mesmos motivos e a
+    mesma CHECK): `CreationActiveSkipReason` é o tipo da lista da ativação.
+  - A staging já está virada: isso só vale para uma ativação nova.
+
+#### Por que `legacy` não muda (e o que muda)
+
+- As respostas dos leitores e dos gravadores são as mesmas em todo modo. Muda só o que o operador vê:
+  a prévia do qualify também planeja quem tem histórico sem âncora e sem V1 (em `legacy` e `frozen`
+  antes da captura), o inventário tem um aviso a mais e a prévia da ativação pode contar mais pulados
+  ativos.
+
+#### Na staging (o passo do operador)
+
+- Na página "Virada das criações", cartão "Ancorar os sujeitos": "Ver prévia" (a fonte virada; o
+  número "Com histórico e sem âncora" deve mostrar os 15 perfis, menos os cercados, apagados e da
+  escola, que aparecem nos pulados), digitar `ANCORAR` e "Aplicar" até não ficar "Ainda falta".
+- Conferir: o aviso `unanchored_history_without_v1` do inventário cai para os que ficaram de fora
+  (com o motivo no resultado); a criança abre a área dela e vê o avatar, o quarto, a casa e as missões.
+
+#### Migrations
+
+- Nenhuma.
+
+#### Testes
+
+- **Locais, um arquivo por vez:** Members `creation-subject-anchoring` (18: o modo e a régua por
+  sujeito; a prévia em `canonical` planejando os sem V1, a transação recusando só o sujeito com V1
+  como `needs_review` e a rodada seguindo; o sujeito chegando à régua da fonte),
+  `creation-cut-inventory` (5: as fontes do histórico sem âncora iguais às do guarda, sem a âncora e
+  sem as seis tabelas V1; os ativos; a seleção dos donos V1 sem mudança), `creation-cut-admin` (11: a
+  ancoragem em `canonical` pela página, com a prévia, `ANCORAR`, sem login recente e sem ids na tela),
+  `criacoes-corte-cli` (18) e `criacoes-corte-activation-steps` (4); Admin `creation-cut-ui` (6: o
+  cartão com o texto de depois da virada, a prévia, `ANCORAR` e a aplicação; no legado, o texto de
+  antes).
+- **No Postgres real (escritos, rodam no CI; não rodaram aqui):**
+  `tests/db/creation-anchoring-after-virada.test.ts` (2: em `canonical`, o perfil só com a Jornada Kids
+  e o adulto só com a Jornada adulta recusam como na staging, o qualify os ancora com os quatro
+  domínios e a gamificação, as missões e a persona respondem, a repetição e o V1 igual; o dono V1
+  pulado na prévia e recusado na transação, sem âncora nem recibo; a ativação contando o ativo com
+  histórico sem âncora e sem V1, sem o cercado, o da escola e o ancorado antes, recusando sem a
+  aceitação e gravando a aceitação; o qualify em `canonical` zerando o aviso do inventário).
+  Mudaram: `creation-subject-anchoring` (a fonte virada: o dono V1 pulado na prévia e recusado na
+  transação com o motivo novo), `creation-cut-inventory` (o aviso novo, zero no conjunto) e
+  `creation-cut-admin` (depois da ativação, a criança só com a Jornada Kids ancorada pela página).
+  `typecheck` e as suítes inteiras também só no CI.
+
+#### Limites e riscos
+
+- Enquanto a transação de um sujeito segura as tabelas dos domínios em SHARE (até cerca de 150 ms
+  por sujeito, como no lote V3), os salvamentos canônicos, as preferências e o XP de todos esperam.
+  A espera curta (300 ms) e a pausa entre sujeitos (200 ms) seguem: quem desiste é a ancoragem.
+- A prévia da ativação agora lê as fontes do histórico inteiras (uma união por tabela) dentro da
+  janela de 2 s da autoridade. Na staging é pouco; em produção, medir com a prévia do `activate`
+  (portão c da V7b) antes da virada.
+- O perfil da escola sem âncora com histórico fica fora da contagem da ativação e do inventário (a
+  âncora dele só vem pela admissão, e a casa dele recusa sem ela em qualquer modo). A admissão desse
+  perfil recusa com histórico sem âncora (`LearnerProfileConflictError`), um limite de antes, à parte.
+- O sujeito já ancorado com recibo de outra revisão e sem a origem `creations` (com histórico e sem
+  V1) não entra na seleção nova (ela é de quem não tem âncora); se aparecer, a leitura de criações
+  dele recusa por falta da origem, como antes.
+
 ### Lote M. A junção do perfil da escola no perfil da família (na staging)
 
 #### Nota de desenho (antes do código)

@@ -72,6 +72,11 @@
     da recusa (`STEP_UP_PROOF_REFUSAL_CODES`, `lib/session-step-up.ts`), e qualquer outro 401 como
     `UNAUTHENTICATED`. O painel chama `apiSend(..., { refusalCodesOn401 })` e mostra o recado; sem a
     lista, todo 401 vai ao login. Outra tela de confirmação declara os mesmos códigos.
+- **Depois da virada (09/12/2026):** o cartão "Ancorar os sujeitos" roda também com a fonte em
+  `canonical` (a mesma prévia, `ANCORAR` e sem login recente) e liga quem tem histórico e nenhuma
+  criação antiga. O texto do cartão troca pelo `afterVirada` de `CREATION_CUT_FLOW` quando o estado
+  diz `canonical` (`StepCard` recebe `sourceMode`). A prévia traz `historyOnly`. Detalhes:
+  `docs/implantacao/escola/README.md`, "Ancoragem depois da virada".
 - Testes: `tests/creation-cut-bff.test.ts`, `tests/creation-cut-ui.test.tsx`, `tests/nav.test.ts`,
   `tests/session-step-up-no-retry.test.ts`, `tests/api-step-up-refusal.test.ts`.
   Detalhes: `docs/implantacao/escola/README.md`, "Virada, lote V7b-admin".
