@@ -3,6 +3,7 @@ import { mkdir } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { pythonSourceFixture } from '../../core/tests/fixtures/python-source'
 import { pythonDistributionFixture } from './python-distribution-fixture'
+import { runPythonNativeProof } from './python-native-proof'
 
 test('real workerd RPC and SQLite preserve private source lifecycle, cancellation, receipts and cleanup alarms across reset', async () => {
   const directory = resolve(
@@ -55,40 +56,14 @@ test('real workerd RPC and SQLite preserve private source lifecycle, cancellatio
       migrations: [{ new_sqlite_classes: ['SourceJobProbe'], tag: 'v1' }],
     }),
   )
-  const child = Bun.spawn(
-    [
-      process.env.STUDIO_PYTHON_TEST_NODE ?? 'node',
-      resolve(import.meta.dirname, 'fixtures/python-source-job-workerd.cjs'),
-      worker,
-      seed,
-      config,
-    ],
-    {
-      cwd: resolve(import.meta.dirname, '..'),
-      windowsHide: true,
-      stdout: 'pipe',
-      stderr: 'pipe',
-      env: {
-        ...process.env,
-        WRANGLER_SEND_METRICS: 'false',
-        WRANGLER_LOG_PATH: resolve(directory, 'wrangler.log'),
-      },
-    },
-  )
-  const timer = setTimeout(() => child.kill(), 45000)
-  try {
-    const [exit, stdout, stderr] = await Promise.all([
-      child.exited,
-      Bun.readableStreamToText(child.stdout),
-      Bun.readableStreamToText(child.stderr),
-    ])
-    await Bun.write(resolve(directory, 'result.json'), JSON.stringify({ exit, stdout, stderr }))
-    if (exit !== 0) throw new Error(`Private source lifecycle proof failed: ${stdout}${stderr}`)
-    expect(stdout).toContain('"verified":true')
-    expect(stdout).toContain('"resetPreserved":true')
-    expect(stdout).toContain('"cleanupRetry":true')
-  } finally {
-    clearTimeout(timer)
-    if (child.exitCode === null) child.kill()
-  }
+  const stdout = await runPythonNativeProof({
+    directory,
+    worker,
+    seed,
+    config,
+    driver: resolve(import.meta.dirname, 'fixtures/python-source-job-workerd.cjs'),
+  })
+  expect(stdout).toContain('"verified":true')
+  expect(stdout).toContain('"resetPreserved":true')
+  expect(stdout).toContain('"cleanupRetry":true')
 }, 50000)

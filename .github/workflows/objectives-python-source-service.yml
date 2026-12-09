@@ -12,6 +12,9 @@ on:
       - packages/studio-runtime/tests/python-sdk-*
       - packages/studio-runtime/tests/python-distribution-fixture.ts
       - packages/studio-runtime/tests/fixtures/python-source-*
+      - packages/studio-runtime/tests/fixtures/python-sdk-*
+      - packages/studio-runtime/tests/fixtures/python-native-*
+      - packages/studio-runtime/tests/python-native-proof.ts
       - .github/workflows/objectives-python-source-service.yml
   workflow_dispatch:
 permissions:
@@ -51,12 +54,15 @@ jobs:
         with:
           node-version: '24'
       - run: bun install --frozen-lockfile
-      - run: bun --no-env-file test --cwd packages/studio-runtime tests/python-source-job.test.ts
+      - run: bun --no-env-file test --cwd packages/studio-runtime tests/python-source-job.test.ts tests/python-sdk-job.test.ts
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: private-python-source-native-lifecycle
-          path: .cache/studio-python-l0/source-job/**/result.json
+          path: |
+            .cache/studio-python-l0/source-job/**/result.json
+            .cache/studio-python-l0/sdk-job/**/result.json
+          include-hidden-files: true
           if-no-files-found: warn
           retention-days: 3
   types:
