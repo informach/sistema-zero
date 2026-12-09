@@ -1,13 +1,10 @@
 import { randomUUID } from 'node:crypto'
-import { readFileSync } from 'node:fs'
-import path from 'node:path'
-import { readMigrationFiles } from 'drizzle-orm/migrator'
-import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import postgres from 'postgres'
 import {
   createDbConnection,
   type DbConnection,
 } from '../../src/infrastructure/persistence/drizzle/db'
+import { migrateMembersTestDatabase } from './members-test-migrations'
 
 /**
  * Banco descartável para as provas de direitos (P1-03): conexão local identificada, banco novo
@@ -62,44 +59,7 @@ export async function openAccessRightsDatabase(
     }
   }
   try {
-    const options = {
-      migrationsFolder: path.join(
-        import.meta.dir,
-        '../../src/infrastructure/persistence/drizzle/migrations',
-      ),
-      migrationsTable: 'members_migrations',
-      migrationsSchema: 'drizzle',
-    }
-    await connection.sql`create schema drizzle`
-    await connection.sql`create table drizzle.members_migrations (id serial primary key, hash text not null, created_at bigint)`
-    const history = readMigrationFiles(options)
-    const apply = async (migrations: typeof history) => {
-      for (const migration of migrations)
-        await connection.sql.begin(async (tx) => {
-          for (const statement of migration.sql) if (statement.trim()) await tx.unsafe(statement)
-          await tx`insert into drizzle.members_migrations (hash, created_at) values (${migration.hash}, ${migration.folderMillis})`
-        })
-    }
-    const boundary = history.findIndex((migration) =>
-      migration.sql.some((statement) =>
-        statement.includes('CREATE TABLE "members"."access_grants"'),
-      ),
-    )
-    if (boundary < 0) throw new Error('Migration de concessões não encontrada.')
-    await apply(history.slice(0, boundary))
-    if (upgrade) {
-      // readMigrationFiles segue a ordem do journal: o índice da tag é o da migration no histórico.
-      const journal = JSON.parse(
-        readFileSync(path.join(options.migrationsFolder, 'meta/_journal.json'), 'utf8'),
-      ) as { entries: { tag: string }[] }
-      const target = journal.entries.findIndex((entry) => entry.tag === upgrade.beforeTag)
-      if (target < boundary || journal.entries.length !== history.length)
-        throw new Error(`Migration ${upgrade.beforeTag} fora do histórico da prova de upgrade.`)
-      await apply(history.slice(boundary, target))
-      await upgrade.run(connection)
-    }
-    await migrate(connection.db, options)
-    await migrate(connection.db, options)
+    await migrateMembersTestDatabase(connection, upgrade)
   } catch (error) {
     await close()
     throw error

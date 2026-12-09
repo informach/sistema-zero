@@ -4,7 +4,6 @@ import { CourseTransferPendingError } from '@sistemazero/core/course/publication
 import { defaultLessonSection, type LessonDraftDocument } from '@sistemazero/core/learning'
 import { chaveDeVoz } from '@sistemazero/core/learning/scene'
 import { eq } from 'drizzle-orm'
-import { migrate } from 'drizzle-orm/postgres-js/migrator'
 import { Elysia } from 'elysia'
 import { CoursePromotionProcessor } from '../../src/application/course-publication/course-promotion.processor'
 import {
@@ -56,6 +55,7 @@ import {
 import { coursePublicationRoutes } from '../../src/interfaces/http/routes/course-publication.routes'
 import { silentLogger } from '../fakes/in-memory'
 import { pedagogicalClassification } from '../support/pedagogical-classification'
+import { migrateMembersTestDatabase } from './members-test-migrations'
 
 const executeCourseSync = (
   db: Parameters<typeof executeWithDependencies>[0],
@@ -85,13 +85,7 @@ async function rejected(operation: Promise<unknown>): Promise<unknown> {
 describe.skipIf(!conn)('sincronização transacional de curso no Postgres', () => {
   beforeAll(async () => {
     if (!conn) throw new Error('Banco local ausente')
-    await migrate(conn.db, {
-      migrationsFolder: new URL(
-        '../../src/infrastructure/persistence/drizzle/migrations',
-        import.meta.url,
-      ).pathname.replace(/^\/([A-Z]:)/, '$1'),
-      migrationsTable: 'members_migrations',
-    })
+    await migrateMembersTestDatabase(conn)
     // This URL is guarded above and belongs only to the disposable course publication tests.
     await conn.db.delete(coursePublicationJobs)
   }, 120_000)
