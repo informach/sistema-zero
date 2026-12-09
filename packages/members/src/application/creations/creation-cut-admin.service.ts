@@ -438,10 +438,15 @@ async function refusals<T>(work: () => Promise<T>): Promise<T> {
   }
 }
 
-/** Só contagens: os ids da prévia ficam no selo, nunca na tela. */
+/**
+ * Só contagens: os ids da prévia ficam no selo, nunca na tela. Depois da virada, a mesma prévia em
+ * `canonical` planeja só quem tem histórico sem âncora e sem V1 (`historyOnly`); o dono V1 sem a
+ * origem creations aparece nos pulados (`canonical_v1_history`).
+ */
 function qualifyPreviewSummary(preview: CreationAnchoringPreview): Summary {
   return {
     owners: { ...preview.owners },
+    historyOnly: { ...preview.historyOnly },
     alreadyAnchored: { ...preview.alreadyAnchored },
     planned: preview.batches.reduce((sum, batch) => sum + batch.length, 0),
     batches: preview.batches.length,

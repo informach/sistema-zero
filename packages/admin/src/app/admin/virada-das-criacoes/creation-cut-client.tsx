@@ -222,6 +222,7 @@ export function CreationCutClient() {
             info={info}
             index={index + 1}
             operation={operation}
+            sourceMode={status?.sourceMode ?? null}
             onApplied={afterApply}
             onStepUp={() => setStepUp(true)}
           />
@@ -294,12 +295,15 @@ function StepCard({
   info,
   index,
   operation,
+  sourceMode = null,
   onApplied,
   onStepUp,
 }: {
   info: CreationCutStepInfo
   index?: number
   operation: string
+  /** A fonte de agora: com ela virada, a ancoragem mostra os textos de depois da virada. */
+  sourceMode?: string | null
   onApplied: () => void
   onStepUp: () => void
 }) {
@@ -311,6 +315,7 @@ function StepCard({
     [busy, setBusy] = useState<'preview' | 'apply' | null>(null),
     [error, setError] = useState<string | null>(null)
   const title = index ? `${index}. ${info.title}` : info.title
+  const texts = sourceMode === 'canonical' && info.afterVirada ? info.afterVirada : info
 
   async function loadPreview() {
     setBusy('preview')
@@ -374,7 +379,9 @@ function StepCard({
         <h3 className="font-semibold">{title}</h3>
         {preview?.requires.recentLogin ? <Badge variant="outline">Pede login recente</Badge> : null}
       </div>
-      <p className="text-sm">{info.what}</p>
+      <p className="text-sm" data-step-what>
+        {texts.what}
+      </p>
       <Button variant="outline" onClick={() => void loadPreview()} disabled={busy !== null}>
         {busy === 'preview' ? 'Lendo a prévia...' : 'Ver prévia'}
       </Button>
@@ -444,7 +451,7 @@ function StepCard({
               : 'Aplicado.'}
           </p>
           <SummaryList summary={result.summary} />
-          {result.partial ? null : <p className="text-sm">{info.next}</p>}
+          {result.partial ? null : <p className="text-sm">{texts.next}</p>}
         </div>
       ) : null}
     </Card>

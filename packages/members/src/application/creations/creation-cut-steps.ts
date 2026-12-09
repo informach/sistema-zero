@@ -54,7 +54,11 @@ export const CREATION_CUT_UNFREEZE_FORCE_CONFIRMATION = 'FORCAR-VOLTA'
  * ativação aplicada). Aceita a lista da prévia (a raiz dela); só na staging.
  */
 export const CREATION_CUT_ACCEPT_SKIPS_CONFIRMATION = 'ACEITAR-PULADOS'
-/** A palavra da ancoragem (lote V3). */
+/**
+ * A palavra da ancoragem (lote V3), a mesma em qualquer modo. Depois da virada (`canonical`), a
+ * ancoragem roda pela mesma prévia e aplicação (`CreationSubjectAnchoringService`) só para quem tem
+ * histórico sem âncora e nenhuma linha V1; sem login recente, como antes da virada.
+ */
 export const CREATION_CUT_QUALIFY_CONFIRMATION = 'ANCORAR'
 
 /**

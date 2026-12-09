@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, mock, test } from 'bun:test'
 import { GlobalRegistrator } from '@happy-dom/global-registrator'
 import {
+  CREATION_CUT_FLOW,
   creationCutDrainText,
   creationCutErrorMessage,
   creationCutProgressText,
@@ -63,7 +64,7 @@ const freezePreview = {
 }
 
 type Call = { url: string; method: string; body: unknown }
-function server(apply: (call: Call) => Response) {
+function server(apply: (call: Call) => Response, current: typeof status = status) {
   const calls: Call[] = []
   globalThis.fetch = (async (input: string | URL | Request, init?: RequestInit) => {
     const call = {
@@ -72,7 +73,7 @@ function server(apply: (call: Call) => Response) {
       body: init?.body ? JSON.parse(String(init.body)) : undefined,
     }
     calls.push(call)
-    if (call.url.endsWith('/api/creation-cut/status')) return Response.json(status)
+    if (call.url.endsWith('/api/creation-cut/status')) return Response.json(current)
     if (call.url.endsWith('/api/creation-cut/inventory')) return Response.json(inventory)
     if (call.url.endsWith('/steps/freeze/preview')) return Response.json(freezePreview)
     return apply(call)
@@ -216,6 +217,103 @@ describe('a página "Virada das criações"', () => {
     } finally {
       await page.close()
       happyDOM.setURL(originalUrl)
+    }
+  })
+})
+
+describe('depois da virada: ancorar quem tem histórico e nenhuma criação antiga', () => {
+  const canonicalStatus = { ...status, sourceMode: 'canonical' }
+  const qualifyPreview = {
+    step: 'qualify',
+    operation: '3d1c2f5e-7b8a-4c9d-8e0f-1a2b3c4d5e6f',
+    token: 'q'.repeat(40),
+    expiresAt: '2026-12-09T18:00:00.000Z',
+    takenAt: '2026-12-09T12:00:00.000000Z',
+    sourceMode: 'canonical',
+    summary: {
+      owners: { learnerProfile: 7, adultAccount: 1 },
+      historyOnly: { learnerProfile: 15, adultAccount: 0 },
+      alreadyAnchored: { learnerProfile: 6, adultAccount: 1 },
+      planned: 15,
+      batches: 1,
+      skipped: { canonical_v1_history: 1 },
+      needsReview: 0,
+    },
+    drainReadyAt: null,
+    requires: { confirmation: 'ANCORAR', acceptSkips: null, force: null, recentLogin: false },
+  }
+  const qualifyInfo = CREATION_CUT_FLOW.find((info) => info.card === 'qualify')
+
+  test('o cartão "Ancorar os sujeitos" explica a ancoragem depois da virada; a prévia, ANCORAR e a aplicação, sem login recente', async () => {
+    const calls = server(
+      (call) =>
+        call.url.endsWith('/steps/qualify/preview')
+          ? Response.json(qualifyPreview)
+          : Response.json({
+              step: 'qualify',
+              operation: qualifyPreview.operation,
+              sourceMode: 'canonical',
+              summary: {
+                planned: 15,
+                handledBefore: 0,
+                handledNow: 15,
+                outcomes: { applied: 15 },
+                partial: 0,
+              },
+              partial: false,
+              token: null,
+            }),
+      canonicalStatus,
+    )
+    const page = await open()
+    try {
+      expect(qualifyInfo?.afterVirada).toBeDefined()
+      expect(page.container.querySelector('[data-source]')?.textContent).toBe(
+        creationCutSourceText('canonical'),
+      )
+      const qualify = card(page.container, 'qualify')
+      expect(qualify.querySelector('[data-step-what]')?.textContent).toBe(
+        qualifyInfo?.afterVirada?.what,
+      )
+      expect(qualify.textContent).toContain('nenhuma criação antiga')
+      await click(button(qualify, 'Ver prévia'))
+      expect(qualify.querySelector('[data-preview]') !== null).toBe(true)
+      expect(qualify.textContent).toContain('Para aplicar, digite ANCORAR')
+      // Ancorar não pede login recente, antes ou depois da virada.
+      expect(qualify.textContent).not.toContain('Pede login recente')
+      expect(qualify.textContent).toContain(
+        `${creationCutSummaryLabel('historyOnly')}: learnerProfile 15, adultAccount 0`,
+      )
+      expect(qualify.textContent).toContain(
+        `${creationCutSummaryLabel('skipped')}: canonical_v1_history 1`,
+      )
+      const apply = button(qualify, 'Aplicar')
+      expect(apply.disabled).toBe(true)
+      await type(qualify.querySelector('input') as HTMLInputElement, 'ANCORAR')
+      expect(apply.disabled).toBe(false)
+      await click(apply)
+      const sent = calls.find((call) => call.url.endsWith('/steps/qualify/apply'))
+      expect(sent?.method).toBe('POST')
+      expect(sent?.body).toEqual({ token: qualifyPreview.token, confirmation: 'ANCORAR' })
+      const result = qualify.querySelector('[data-result]') as HTMLElement | null
+      expect(result !== null).toBe(true)
+      expect(result?.textContent).toContain('Aplicado.')
+      expect(result?.textContent).toContain(`${creationCutSummaryLabel('outcomes')}: applied 15`)
+      expect(result?.textContent).toContain(qualifyInfo?.afterVirada?.next ?? '-')
+      expect(page.container.querySelector('[data-step-up]') !== null).toBe(false)
+    } finally {
+      await page.close()
+    }
+  })
+
+  test('no legado, o mesmo cartão mostra o texto de antes da virada', async () => {
+    server(() => Response.json({}))
+    const page = await open()
+    try {
+      const qualify = card(page.container, 'qualify')
+      expect(qualify.querySelector('[data-step-what]')?.textContent).toBe(qualifyInfo?.what)
+    } finally {
+      await page.close()
     }
   })
 })

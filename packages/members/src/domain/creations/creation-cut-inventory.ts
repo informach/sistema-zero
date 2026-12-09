@@ -71,6 +71,11 @@ export const CREATION_CUT_NOTICES = {
   // já nativo no canônico. Na staging, resolver ou aceitar; em produção, sempre resolver antes.
   active_skipped_with_history:
     'Sujeitos ativos com histórico V1 que a importação pula (o V1 some depois da ativação)',
+  // Depois da virada (09/12/2026): o histórico (XP, Jornada, avatar, controles, uso) sem âncora e
+  // sem V1. O primeiro acesso recusa; o qualify os ancora em qualquer modo. A ativação conta cada
+  // um como pulado ativo: em produção, ancorar antes; nunca aceitar.
+  unanchored_history_without_v1:
+    'Sujeitos com histórico e sem âncora (sem V1): ancorar antes da ativação (qualify)',
 } as const
 export type CreationCutNotice = keyof typeof CREATION_CUT_NOTICES
 

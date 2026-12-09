@@ -303,6 +303,8 @@ describe.skipIf(!accessRightsDatabaseUrl)('inventário da virada das criações 
       profiles_without_canonical_row: 5,
       // Lote V7a: os sete donos menos o cercado e o apagado; nenhum tem a origem creations.
       active_skipped_with_history: 5,
+      // Depois da virada: todo histórico do conjunto é de dono V1 ou de sujeito ancorado.
+      unanchored_history_without_v1: 0,
     })
     expect(inventory.blocked).toBe(true)
 

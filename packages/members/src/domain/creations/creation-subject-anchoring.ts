@@ -14,6 +14,10 @@ import { deterministicSourceId } from '../gamification/source-id'
  * `creations` e de cada domínio da Jornada (gamification, curriculum, persona) que ainda não tem
  * origem. Assim a regra entre domínios do qualify (uma revisão exige a origem de cada domínio lido)
  * não muda nada do que o sujeito vê hoje. Nada é importado, copiado, congelado ou ativado.
+ *
+ * Depois da virada (09/12/2026): a seleção também traz quem tem histórico sem âncora (as fontes de
+ * `hasUnanchoredSubjectHistoryOn`) e nenhuma linha V1, e a ancoragem roda em `canonical` só para o
+ * sujeito sem nenhuma linha V1 (não há o que importar, então a âncora não deixa trabalho V1 de fora).
  */
 export const CREATION_ANCHORING_VERSION = 'creation-subject-anchoring-v1'
 /** O teto de ids de uma inspeção do Auth (`HistoryIdentityInspectionRequestSchema`). */
@@ -64,6 +68,8 @@ export const CREATION_ANCHORING_SKIPS = {
   conflicting_origin:
     'conflito de origem no banco (outra conta nas linhas, na âncora ou na Jornada)',
   same_uuid: 'mesmo UUID de conta adulta e de perfil (resolver à parte)',
+  canonical_v1_history:
+    'a fonte já virou e o sujeito tem linhas V1 (sem importação, a âncora deixaria o V1 de fora)',
 } as const
 export type CreationAnchoringSkip = keyof typeof CREATION_ANCHORING_SKIPS
 
@@ -86,6 +92,8 @@ export const CREATION_ANCHORING_REVIEW_REASONS = {
   inventory_limit: 'mais de 10 mil linhas numa fonte do inventário',
   integrity_failure: 'âncora, recibo ou origem que não confere o próprio hash (a rodada parou)',
   review_refused: 'a revisão recusou (repetição divergente ou âncora)',
+  canonical_v1_history:
+    'a fonte já virou e o sujeito tem linhas V1 (conferido sob as travas da ancoragem)',
 } as const
 export type CreationAnchoringReviewReason = keyof typeof CREATION_ANCHORING_REVIEW_REASONS
 const ReviewReasonSchema = z.enum(
@@ -99,26 +107,27 @@ const SkipSchema = z.enum(
 )
 
 // ---------------------------------------------------------------------------------------------
-// A regra do modo da fonte: antes ou durante a pausa, nunca depois da ativação.
+// A regra do modo da fonte: `legacy`, `frozen` antes da captura e `canonical` sujeito a sujeito.
 // ---------------------------------------------------------------------------------------------
 export const CREATION_ANCHORING_MODE_MESSAGES = {
   source_missing:
     'Não há a linha de controle da fonte das criações. Nada foi feito. Confira as migrations.',
-  source_canonical:
-    'A fonte das criações já virou (canonical). A ancoragem só roda antes da ativação. Nada foi feito.',
   cut_started:
     'A fonte está pausada e um corte já começou a captura. A ancoragem só roda antes da captura. Nada foi feito.',
 } as const
 export type CreationAnchoringModeRefusal = keyof typeof CREATION_ANCHORING_MODE_MESSAGES
 
-/** `legacy` sempre; `frozen` só sem corte em captura (ou além); `canonical` e sem linha, nunca. */
+/**
+ * `legacy` sempre; `frozen` só sem corte em captura (ou além); sem linha, nunca. `canonical` passa
+ * aqui e vale sujeito a sujeito (`creationAnchoringSubjectRefusal`, sob as travas da ancoragem):
+ * depois da ativação não há corte capaz de admitir, e o corte ativado é de outro freeze.
+ */
 export function creationAnchoringModeRefusal(
   mode: string | null,
   startedCuts: number,
 ): CreationAnchoringModeRefusal | null {
-  if (mode === 'legacy') return null
+  if (mode === 'legacy' || mode === 'canonical') return null
   if (mode === 'frozen') return startedCuts > 0 ? 'cut_started' : null
-  if (mode === 'canonical') return 'source_canonical'
   return 'source_missing'
 }
 
@@ -126,6 +135,32 @@ export class CreationAnchoringSourceClosedError extends DomainError {
   readonly code = 'CREATION_ANCHORING_SOURCE_CLOSED'
   constructor(readonly refusal: CreationAnchoringModeRefusal) {
     super(CREATION_ANCHORING_MODE_MESSAGES[refusal])
+  }
+}
+
+/**
+ * A recusa por sujeito depois da ativação: em `canonical`, só ancora quem não tem nenhuma linha V1
+ * das criações (as seis tabelas V1, no público do sujeito). Com V1, a importação já passou e a
+ * âncora nova deixaria esse V1 de fora do canônico para sempre.
+ */
+export const CREATION_ANCHORING_SUBJECT_MESSAGES = {
+  canonical_v1_history:
+    'A fonte das criações já virou (canonical) e este sujeito tem linhas V1. A ancoragem depois da virada é só para quem não tem nenhuma linha V1. Nada foi feito para ele.',
+} as const
+export type CreationAnchoringSubjectRefusal = keyof typeof CREATION_ANCHORING_SUBJECT_MESSAGES
+
+export function creationAnchoringSubjectRefusal(
+  mode: string | null,
+  hasV1Rows: boolean,
+): CreationAnchoringSubjectRefusal | null {
+  return mode === 'canonical' && hasV1Rows ? 'canonical_v1_history' : null
+}
+
+/** Só este sujeito fica de fora (`needs_review` com o motivo); a rodada segue. */
+export class CreationAnchoringSubjectRefusedError extends DomainError {
+  readonly code = 'CREATION_ANCHORING_SUBJECT_REFUSED'
+  constructor(readonly refusal: CreationAnchoringSubjectRefusal) {
+    super(CREATION_ANCHORING_SUBJECT_MESSAGES[refusal])
   }
 }
 
@@ -169,7 +204,13 @@ export const CreationAnchoringSelectionSchema = z.strictObject({
   databaseFingerprint: Sha256,
   takenAt: z.iso.datetime({ precision: 6 }),
   sourceMode: z.enum(['legacy', 'frozen', 'canonical']).nullable(),
+  /** Os donos V1 (as seis tabelas V1 das criações). */
   owners: Split,
+  /**
+   * Os sujeitos com histórico sem âncora (as fontes de `hasUnanchoredSubjectHistoryOn`) e sem
+   * nenhuma linha V1: o primeiro acesso recusa e o corte não os vê. Contados antes dos pulos.
+   */
+  historyOnly: Split,
   alreadyAnchored: Split,
   candidates: z.array(CreationAnchoringCandidateSchema),
   skipped: z.array(z.strictObject({ subject: LearningSubjectSchema, reason: SkipSchema })),
@@ -207,9 +248,10 @@ export const CreationAnchoringPreviewSchema = z.strictObject({
   database: z.string().min(1),
   databaseFingerprint: Sha256,
   takenAt: z.iso.datetime({ precision: 6 }),
-  sourceMode: z.enum(['legacy', 'frozen']),
+  sourceMode: z.enum(['legacy', 'frozen', 'canonical']),
   policy: z.strictObject({ archivedProfiles: z.literal('convert') }),
   owners: Split,
+  historyOnly: Split,
   alreadyAnchored: Split,
   skipped: z.array(z.strictObject({ subject: LearningSubjectSchema, reason: SkipSchema })),
   needsReview: z.array(ReviewEntry),

@@ -31,6 +31,8 @@ export interface CreationCutStepInfo {
   title: string
   what: string
   next: string
+  /** Os textos do cartão com a fonte já virada (só a ancoragem roda depois da virada). */
+  afterVirada?: { what: string; next: string }
 }
 
 /** A ordem da V7b, cartão por cartão. */
@@ -39,8 +41,12 @@ export const CREATION_CUT_FLOW: readonly CreationCutStepInfo[] = [
     card: 'qualify',
     step: 'qualify',
     title: 'Ancorar os sujeitos',
-    what: 'Liga cada perfil e cada adulto com criações antigas ao registro novo, pela revisão da Jornada. Quem não tem os fatos do Auth fica de fora, com o motivo.',
+    what: 'Liga ao registro novo, pela revisão da Jornada, cada perfil e cada adulto com criações antigas e também quem tem histórico (Jornada, XP, avatar) sem nenhuma criação antiga. Quem não tem os fatos do Auth fica de fora, com o motivo.',
     next: 'Depois, faça a pré-cópia dos arquivos.',
+    afterVirada: {
+      what: 'A virada já foi feita. Este passo agora liga ao registro novo as crianças e os adultos que têm histórico (Jornada, XP, avatar) e nenhuma criação antiga: sem ele, a gamificação, as missões e o avatar deles não abrem. Quem tem criações antigas fica de fora, com o motivo.',
+      next: 'Pronto. Peça para a criança abrir de novo a área dela e conferir o avatar e as missões.',
+    },
   },
   {
     card: 'precopy',
@@ -193,6 +199,7 @@ export const CREATION_CUT_SUMMARY_LABELS: Readonly<Record<string, string>> = {
   purged: 'Apagadas, por tabela',
   forced: 'Volta forçada',
   owners: 'Donos, por tipo',
+  historyOnly: 'Com histórico e sem âncora, sem criações antigas, por tipo',
   alreadyAnchored: 'Já ancorados, por tipo',
   batches: 'Lotes',
   needsReview: 'Precisam de revisão',

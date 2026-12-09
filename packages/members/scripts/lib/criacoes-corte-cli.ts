@@ -39,6 +39,8 @@ export const CRIACOES_CORTE_USAGE = [
   '',
   'qualify (lote V3) ancora os sujeitos V1 das criações pela revisão da Jornada: a prévia só lê',
   'e grava a seleção e os hashes esperados; a aplicação grava âncora, recibo e origem por sujeito.',
+  'Também ancora quem tem histórico sem âncora e nenhuma linha V1; depois da virada (canonical),',
+  'só esses: o dono V1 sem a origem creations fica pulado (canonical_v1_history).',
   'CRIACOES_CORTE_SESSAO é a sessão atual do operador (--actor), conferida pelo Auth.',
   '',
   '  ... <precopy|freeze|capture|classify|import|abort|unfreeze|seal|activate|deactivate> \\',
@@ -479,6 +481,7 @@ export function formatCreationAnchoringPreviewSummary(
     'Prévia da ancoragem das criações (lote V3, nada foi gravado)',
     `Banco: ${preview.database} · fotografia ${preview.takenAt} · fonte ${preview.sourceMode}`,
     `Sujeitos V1 (perfis | adultos): ${pair(preview.owners)} · já com origem creations ${pair(preview.alreadyAnchored)}`,
+    `Com histórico e sem âncora, sem V1 (perfis | adultos): ${pair(preview.historyOnly)}`,
     `Para ancorar: ${pair(splitByKind(planned.map((item) => item.subject)))} em ${preview.batches.length} lote(s) de até 200`,
     `  domínios a revisar: creations ${domainCount('creations')} · gamification ${domainCount('gamification')} · curriculum ${domainCount('curriculum')} · persona ${domainCount('persona')}`,
   ]

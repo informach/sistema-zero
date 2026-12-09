@@ -541,6 +541,7 @@ describe('criacoes-corte.ts qualify: resumos sem ids', () => {
     sourceMode: 'legacy',
     policy: { archivedProfiles: 'convert' },
     owners: { learnerProfile: 4, adultAccount: 2 },
+    historyOnly: { learnerProfile: 3, adultAccount: 1 },
     alreadyAnchored: { learnerProfile: 1, adultAccount: 0 },
     skipped: [{ subject: { kind: 'learner_profile', profileId: randomUUID() }, reason: 'fenced' }],
     needsReview: [
@@ -559,6 +560,7 @@ describe('criacoes-corte.ts qualify: resumos sem ids', () => {
     const text = formatCreationAnchoringPreviewSummary(preview, 'previa.json')
     expect(text.split('\n')[0]).toBe('Prévia da ancoragem das criações (lote V3, nada foi gravado)')
     expect(text).toContain('Sujeitos V1 (perfis | adultos): 4 | 2 · já com origem creations 1 | 0')
+    expect(text).toContain('Com histórico e sem âncora, sem V1 (perfis | adultos): 3 | 1')
     expect(text).toContain('Para ancorar: 1 | 1 em 1 lote(s) de até 200')
     expect(text).toContain(
       'domínios a revisar: creations 2 · gamification 1 · curriculum 1 · persona 1',

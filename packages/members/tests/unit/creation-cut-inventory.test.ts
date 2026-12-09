@@ -6,9 +6,16 @@ import {
   CREATION_CUT_NOTICES,
 } from '../../src/domain/creations/creation-cut-inventory'
 import {
+  activeUnanchoredHistoryWithoutV1Sql,
+  unanchoredHistoryWithoutV1Sql,
   unanchoredSubjectHistoryByRowSql,
   withCreationCutInventoryTransaction,
 } from '../../src/infrastructure/persistence/drizzle/creation-cut-inventory'
+import {
+  CREATION_ANCHORING_V1_TABLES,
+  creationAnchoringHistoryOnlySql,
+  creationAnchoringSelectionSql,
+} from '../../src/infrastructure/persistence/drizzle/creation-subject-anchoring'
 import type { Database } from '../../src/infrastructure/persistence/drizzle/db'
 import { hasUnanchoredSubjectHistoryOn } from '../../src/infrastructure/persistence/drizzle/unanchored-subject-history'
 
@@ -53,6 +60,79 @@ describe('inventário da virada (V0)', () => {
         expect(byRow.indexOf(`members."${table}"`)).toBeGreaterThan(
           byRow.indexOf(`o.subject_kind='learner_profile' and`),
         )
+  })
+
+  test('depois da virada: o histórico sem âncora e sem V1 sai das mesmas fontes do guarda, sem a âncora e sem as seis tabelas V1', async () => {
+    const profile = await guardSql({
+      kind: 'learner_profile',
+      profileId: '11111111-1111-4111-8111-111111111111',
+      creatorAccountSnapshotId: '22222222-2222-4222-8222-222222222222',
+    })
+    const adult = await guardSql({
+      kind: 'adult_account',
+      accountId: '22222222-2222-4222-8222-222222222222',
+    })
+    const guard = new Set([...tables(profile), ...tables(adult)])
+    const candidates = dialect.sqlToQuery(unanchoredHistoryWithoutV1Sql()).sql
+    // A lista de candidatos (antes da condição por linha) lê cada fonte do guarda.
+    const enumeration = candidates.slice(0, candidates.indexOf(') f where'))
+    expect([...tables(enumeration)].sort()).toEqual([...guard].sort())
+    // E o resto: a âncora, as seis tabelas V1 do próprio público e a condição por linha.
+    expect([...tables(candidates)].sort()).toEqual(
+      [
+        ...new Set([...guard, 'creation_subject_generations', ...CREATION_ANCHORING_V1_TABLES]),
+      ].sort(),
+    )
+    expect(candidates).toContain('not exists(select 1 from members.creation_subject_generations g')
+    expect(candidates).toContain('v.audience::text=o.audience')
+    expect(candidates).toContain(dialect.sqlToQuery(unanchoredSubjectHistoryByRowSql()).sql)
+    // Os perfis só do Kids, os adultos só do adulto.
+    expect(candidates).toContain(
+      `select "user_id" as user_id, 'kids' as audience from members."kids_journey_earned"`,
+    )
+    expect(candidates).toContain(
+      `select "learner_id" as user_id, 'kids' as audience from members."live_enrollments"`,
+    )
+    expect(candidates).toContain(
+      `select "user_id" as user_id, 'adult' as audience from members."adult_journey_grants"`,
+    )
+    // Os ativos (ativação e inventário): sem a origem escola e sem o sujeito fechado.
+    const active = dialect.sqlToQuery(activeUnanchoredHistoryWithoutV1Sql()).sql
+    expect(active).toContain('creation_profile_origins')
+    expect(active).toContain('members.learner_profile_creations_closed(h.user_id)')
+    expect(active).toContain('creation_subject_erasures')
+    expect(active).toContain('account_deletion_fences')
+    expect(active).toContain('order by h.subject_kind, h.user_id')
+    expect(active).not.toContain('collate')
+  })
+
+  test('a seleção do qualify: os donos V1 como antes e, à parte, o histórico sem âncora e sem V1', () => {
+    const owners = dialect.sqlToQuery(creationAnchoringSelectionSql()).sql
+    // A seleção dos donos V1 é a mesma da importação: nada de histórico sem V1 nela.
+    expect(owners).not.toContain('kids_journey_earned" where')
+    expect(owners).not.toContain('adult_journey_grants')
+    const history = dialect.sqlToQuery(creationAnchoringHistoryOnlySql()).sql
+    expect(history).toContain(dialect.sqlToQuery(unanchoredHistoryWithoutV1Sql()).sql)
+    for (const column of [
+      'as subject_id',
+      'as kind',
+      'as creations_origin',
+      'as journey_origins',
+      'false as anchored',
+      'as anchor_creator',
+      'as anchor_birth',
+      'as fenced',
+      'as erased',
+      'as school_origin',
+      'as canonical_profile',
+      'as conflicting',
+      'as same_uuid',
+    ])
+      expect(history).toContain(column)
+    // O mesmo UUID olha as linhas V1 do outro público, nunca as do próprio.
+    for (const table of CREATION_ANCHORING_V1_TABLES)
+      expect(history).toContain(`members."${table}" v
+        where v.user_id=h.user_id and v.audience::text<>h.audience`)
   })
 
   test('a transação do inventário é READ ONLY em REPEATABLE READ e acerta o fuso', async () => {

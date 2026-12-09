@@ -16,6 +16,7 @@ import {
 } from '../../../domain/creations/creation-cut-inventory'
 import { adultNamespaceClosed } from './adult-namespace-lifecycle'
 import { CREATION_HISTORY_CANONICAL_TABLES } from './creation-history-import-conversion'
+import { subjectClosedSql } from './creation-history-import-skips'
 import { creationHistoryAllKeysSql } from './creation-history-source-sql'
 import type { Database } from './db'
 
@@ -70,6 +71,10 @@ export async function readCreationCutInventoryOn(
   const history = await readHistory(tx)
   const cut = await readCut(tx)
   const subjects = summarizeSubjects(owners)
+  const [historyOnly] = await rows(
+    tx,
+    sql`select count(*)::bigint as n from (${activeUnanchoredHistoryWithoutV1Sql()}) h`,
+  )
 
   const taken = (owner: OwnerState) => !owner.fenced && !owner.erased
   const v1Flight = v1
@@ -102,6 +107,9 @@ export async function readCreationCutInventoryOn(
           o.sameUuidAsAdultOwner ||
           o.nativeCanonical),
     ).length,
+    // Depois da virada (09/12/2026): o histórico sem âncora e sem nenhuma linha V1. O corte não os
+    // vê; a ativação conta cada um (`active_skipped_subjects`) e o qualify os ancora.
+    unanchored_history_without_v1: number(historyOnly?.n),
   }
   const blockers = entries(CREATION_CUT_BLOCKERS).map(([code, label]) => ({
     code,
@@ -533,6 +541,82 @@ const V1_OWNER_TABLES = [
   'pinta_causal_units',
   'pinta_causal_objects',
 ] as const
+
+/**
+ * Depois da virada (09/12/2026): os sujeitos com histórico nas fontes de
+ * `hasUnanchoredSubjectHistoryOn` que não têm âncora nem nenhuma linha V1 das criações no próprio
+ * público (as seis tabelas V1). O primeiro acesso deles recusa e o corte não os vê (não têm chave
+ * V1). Colunas: `user_id` (uuid), `audience` (texto) e `subject_kind` (texto). A lista de
+ * candidatos sai das mesmas fontes, e a condição final é a mesma por linha
+ * (`unanchoredSubjectHistoryByRowSql`): tabela nova no guarda entra aqui (o teste de unidade compara).
+ */
+export function unanchoredHistoryWithoutV1Sql(): SQL {
+  const from = (table: string, user: string, audience: SQL) =>
+    sql`select ${sql.identifier(user)} as user_id, ${audience} as audience from members.${sql.identifier(table)}`
+  const facts = sql.join(
+    [
+      ...UNANCHORED_AUDIENCE_FACTS.map((table) => from(table, 'user_id', sql`audience::text`)),
+      ...(['learning_lesson_subjects', ...UNANCHORED_CANONICAL_FACTS] as const).map((table) =>
+        from(
+          table,
+          'subject_id',
+          sql`case when subject_kind='adult_account' then 'adult' else 'kids' end`,
+        ),
+      ),
+      ...UNANCHORED_PROFILE_FACTS.map(([table, column]) => from(table, column, sql`'kids'`)),
+      ...UNANCHORED_ADULT_FACTS.map(([table, column]) => from(table, column, sql`'adult'`)),
+    ],
+    sql` union `,
+  )
+  const v1 = sql.join(
+    V1_OWNER_TABLES.map(
+      (table) => sql`exists(select 1 from members.${sql.identifier(table)} v
+        where v.user_id=o.user_id and v.audience::text=o.audience)`,
+    ),
+    sql` or `,
+  )
+  return sql`select o.user_id, o.audience, o.subject_kind from (
+      select f.user_id, f.audience,
+        case when f.audience='adult' then 'adult_account' else 'learner_profile' end as subject_kind
+      from (${facts}) f where f.user_id is not null
+    ) o
+    where not exists(select 1 from members.creation_subject_generations g
+        where g.subject_kind=o.subject_kind and g.subject_id=o.user_id)
+      and not (${v1})
+      and ${unanchoredSubjectHistoryByRowSql()}`
+}
+
+/**
+ * O perfil da escola (sem conta criadora) entre os sujeitos com histórico sem âncora: o marcador
+ * institucional, a linha canônica sem criador ou a Jornada e a gamificação sem conta. A âncora dele
+ * só vem pela admissão; a casa dele recusa sem ela em qualquer modo, então a ativação não muda nada.
+ */
+export function historySchoolOriginSql(alias: string): SQL {
+  const id = sql.raw(`${alias}.user_id`),
+    kind = sql.raw(`${alias}.subject_kind`)
+  return sql`(${kind}='learner_profile' and (
+    exists(select 1 from members.creation_profile_origins po where po.profile_id=${id} and po.origin='institutional')
+    or exists(select 1 from members.canonical_learner_profiles cp where cp.profile_id=${id} and cp.creator_account_snapshot_id is null)
+    or exists(select 1 from members.kids_journey_earned kj where kj.user_id=${id} and kj.account_id is null)
+    or exists(select 1 from members.gamification_profiles gp where gp.user_id=${id} and gp.audience='kids' and gp.account_id is null)))`
+}
+
+/**
+ * Os de `unanchoredHistoryWithoutV1Sql` que a ativação quebra: nem cercados nem apagados (a mesma
+ * régua do selo, `subjectClosedSql`, com a conta criadora pela linha canônica ou pela Jornada) e
+ * fora da origem escola. Colunas: `kind` e `id` (texto), na ordem do tipo e do UUID. O inventário
+ * conta (`unanchored_history_without_v1`) e a ativação lista (`active_skipped_subjects`).
+ */
+export function activeUnanchoredHistoryWithoutV1Sql(): SQL {
+  const creator = sql`coalesce(
+    (select cp.creator_account_snapshot_id from members.canonical_learner_profiles cp where cp.profile_id=h.user_id),
+    (select kj.account_id from members.kids_journey_earned kj where kj.user_id=h.user_id))`
+  return sql`select h.subject_kind as kind, h.user_id::text as id
+    from (${unanchoredHistoryWithoutV1Sql()}) h
+    where not ${historySchoolOriginSql('h')}
+      and not ${subjectClosedSql(sql.raw('h.subject_kind'), sql.raw('h.user_id'), creator)}
+    order by h.subject_kind, h.user_id`
+}
 
 interface OwnerState {
   kind: 'learner_profile' | 'adult_account'

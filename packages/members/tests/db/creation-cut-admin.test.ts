@@ -234,6 +234,26 @@ describe.skipIf(!accessRightsDatabaseUrl)(
       expect([403, 409]).toContain(stranger.status)
       await run('activate')
       expect((await page.call('/status')).body).toMatchObject({ sourceMode: 'canonical' })
+
+      // Depois da virada (09/12/2026): a criança só com a Jornada Kids (sem V1, sem âncora) ancora
+      // pelo mesmo cartão, com a prévia e a palavra ANCORAR; os donos V1 já ancorados não voltam.
+      const historyKid = randomUUID(),
+        historyParent = randomUUID()
+      await database.connection
+        .sql`insert into members.kids_journey_earned (user_id,account_id,level,capabilities,policy_version,updated_at)
+        values (${historyKid},${historyParent},'coder','[]'::jsonb,1,now())`
+      seeded.auth.add({ kind: 'profile', id: historyKid, creator: historyParent, createdAt: birth })
+      const afterVirada = await run('qualify')
+      expect(afterVirada.preview.body).toMatchObject({
+        sourceMode: 'canonical',
+        requires: { confirmation: 'ANCORAR', recentLogin: false },
+        summary: { historyOnly: { learnerProfile: 1, adultAccount: 0 }, planned: 1 },
+      })
+      expect(afterVirada.applied.body.summary).toMatchObject({ outcomes: { applied: 1 } })
+      const [anchor] = await database.connection.sql<{ n: number }[]>`
+        select count(*)::int as n from members.creation_subject_generations
+        where subject_kind='learner_profile' and subject_id=${historyKid}`
+      expect(anchor?.n).toBe(1)
     }, 240000)
   },
 )
