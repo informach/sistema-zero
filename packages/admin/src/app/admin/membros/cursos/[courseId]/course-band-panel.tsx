@@ -23,6 +23,7 @@ import { TriangleAlert, X } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
 import { toast } from 'sonner'
 import { LoadError } from '@/components/admin/empty-state'
+import { PedagogicalClassificationsEditor } from '@/components/admin/pedagogical-classifications-editor'
 import { ReadOnlyNotice } from '@/components/admin/read-only-notice'
 import { type ApiError, apiGet, apiSend } from '@/lib/api'
 import { cn } from '@/lib/cn'
@@ -55,6 +56,9 @@ export function markingsDraft(view: CourseBandMarkingsView): CourseBandMarkings 
     supportCourseId: view.supportCourse?.id ?? null,
     bnccCodes: view.bncc.filter((ref) => ref.from === 'course').map((ref) => ref.code),
     socioSkills: [...view.socioSkills],
+    ...(view.pedagogicalClassifications === undefined
+      ? {}
+      : { pedagogicalClassifications: structuredClone(view.pedagogicalClassifications) }),
   }
 }
 
@@ -256,6 +260,15 @@ export function CourseBandPanel({
               ))}
             </Select>
           </Field>
+        </Card>
+
+        <Card className="p-6">
+          <PedagogicalClassificationsEditor
+            value={draft.pedagogicalClassifications}
+            allowRange
+            disabled={!canWrite || saving}
+            onChange={(pedagogicalClassifications) => set({ pedagogicalClassifications })}
+          />
         </Card>
 
         <Card className="flex flex-col gap-4 p-6">

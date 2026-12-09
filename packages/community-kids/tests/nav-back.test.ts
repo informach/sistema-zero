@@ -22,8 +22,10 @@ describe('backToSection', () => {
     ['/quarto', '/perfil', 'Voltar ao Meu espaço'],
     ['/meu-avatar', '/perfil', 'Voltar ao Meu espaço'],
     // Trilhas por faixa (U1): os cursos abrem a partir das trilhas.
-    ['/trilhas/2f0edb77-053e-4ec2-9f9e-eb9d74a286a3', '/trilhas', 'Voltar às trilhas'],
-    ['/cursos/desafio-do-primeiro-jogo', '/trilhas', 'Voltar às trilhas'],
+    ['/trilhas/2f0edb77-053e-4ec2-9f9e-eb9d74a286a3', '/trilhas', 'Voltar para Aprender'],
+    ['/cursos/desafio-do-primeiro-jogo', '/trilhas', 'Voltar para Aprender'],
+    ['/atividades', '/trilhas', 'Voltar para Aprender'],
+    ['/bibliotecas/uma-biblioteca', '/trilhas', 'Voltar para Aprender'],
     // O "Como fazer" fica FORA das cinco seções (atalho no rodapé), mas a volta é pelo mapa.
     ['/como-fazer/pinta-camada', '/como-fazer', 'Voltar ao Como fazer'],
     ['/como-fazer/colecao/pinta', '/como-fazer', 'Voltar ao Como fazer'],
@@ -45,8 +47,7 @@ describe('backToSection', () => {
   it('toda seção com página interna devolve a própria frase de voltar', () => {
     // O Início não tem páginas internas (a raiz só casa exata), então fica de fora.
     const secoes = NAV_ITEMS.filter((item) => item.href !== '/')
-    // Lote K: Atividades (K7) entrou depois de Trilhas (antes Cursos) e Oficinas.
-    expect(secoes.length).toBe(8) // Trilhas, Oficinas, Atividades, Arquipélago, Criar, Comunidade, Ranking, Meu espaço
+    expect(secoes.length).toBe(7) // Aprender, Oficinas, Arquipélago, Criar, Comunidade, Ranking, Meu espaço
     for (const item of secoes) {
       expect(backToSection(`${item.href}/interna`)).toEqual({
         href: item.href,

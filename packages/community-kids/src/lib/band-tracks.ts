@@ -6,6 +6,7 @@ import type {
   LearnerTracksView,
   LearnerTrackView,
 } from '@sistemazero/core/band-tracks'
+import { activityOrigin } from './activity-return'
 
 /**
  * Trilhas por faixa (U1): como as telas do Kids mostram as trilhas (proposta de 06/12/2026, telas
@@ -47,6 +48,8 @@ export function itemHref(item: LearnerTrackItemView, from?: string): string | nu
     revisao: item.activity.revisionId,
     biblioteca: item.activity.libraryId,
   })
+  const origin = activityOrigin(from)
+  if (origin) query.set('de', origin)
   return `/bibliotecas/atividade/${item.id}?${query.toString()}`
 }
 

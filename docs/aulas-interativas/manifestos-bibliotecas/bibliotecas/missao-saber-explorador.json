@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "kind": "library",
-  "sourceNamespace": "informach.missao-saber",
-  "key": "missao-saber-explorador",
-  "contentVersion": 1,
+  "sourceNamespace": "informach.missao-saber.acervo",
+  "key": "missao-saber-acervo-explorador",
+  "contentVersion": 2,
   "library": {
-    "slug": "missao-saber-explorador",
+    "slug": "missao-saber-acervo-explorador",
     "title": "Missão Saber · Explorador",
-    "description": "Três desafios de passos, caminhos e padrões para a faixa Explorador, com mediação da família ou de um profissional. Faixa e níveis iniciais para revisão pedagógica; referências BNCC aguardam curadoria.",
+    "description": "Missões, retomadas e investigações autorais de Matemática e Pensamento Computacional para a faixa Explorador, com orientação para a família e mediação profissional. Faixa, referências curriculares e dificuldade passam pela revisão editorial do Sistema Zero.",
     "curriculumFramework": null
   },
   "activities": [
@@ -440,7 +440,7 @@
     {
       "sourceNamespace": "informach.missao-saber",
       "key": "missao-saber-explorador-bloco-repete",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "O bloco que se repete",
         "description": "Observe um bloco de figuras e descubra a figura de uma nova posição.",
@@ -692,7 +692,30 @@
           },
           "primaryArea": "pc-repeticao",
           "secondaryAreas": ["ma-padroes-igualdade"],
-          "ageBand": "explorador"
+          "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Padrões de repetição",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "proposed",
+              "rationale": "Aplica uma única relação explícita: continuar um bloco de duas figuras numa posição próxima. A escolha é delimitada; leitura, quantidade de cliques e ajuda para operar não definem o nível.",
+              "objective": "Identificar o bloco que recomeça e prever a figura de uma nova posição seguindo a regra declarada.",
+              "prerequisites": [
+                "Reconhecer as figuras usadas ou combinar seus nomes antes de começar.",
+                "Acompanhar as posições a partir de um, com apontamento ou contagem quando necessário."
+              ],
+              "supports": [
+                "Um adulto pode ler o enunciado e os nomes das figuras.",
+                "Apontar as posições e repetir oralmente o bloco, preservando a escolha da criança.",
+                "Fazer uma pausa e continuar a mesma tentativa."
+              ],
+              "rubricVersion": 1
+            }
+          ]
         }
       }
     }

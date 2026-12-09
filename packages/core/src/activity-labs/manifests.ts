@@ -15,6 +15,7 @@ import {
 } from '../activity-manifests/schemas'
 import { AGE_BAND_DEFINITIONS } from '../age-bands'
 import { missaoSaberBandForGrades } from '../missao-saber/markings'
+import { missaoSaberPedagogicalClassification } from '../missao-saber/pedagogical-review'
 import { ACTIVITY_LAB_CATALOG } from './catalog'
 import { createActivityLabInteraction } from './editorial'
 import { ACTIVITY_LAB_SOURCE_CONTEXTS, type ActivityLabSourceContexts } from './source-contexts'
@@ -66,11 +67,12 @@ export function createActivityLabManifestEntry(
   if (!catalogFamily) throw new Error('Família de laboratório desconhecida.')
   const age = AGE_BAND_DEFINITIONS[band]
   const key = `laboratorio.${family.toLowerCase()}.${mode}`
+  const classification = missaoSaberPedagogicalClassification(ACTIVITY_LAB_MANIFEST_NAMESPACE, key)
   const levels = { from: Math.min(...context.grades), to: Math.max(...context.grades) }
   return {
     sourceNamespace: ACTIVITY_LAB_MANIFEST_NAMESPACE,
     key,
-    contentVersion: 1,
+    contentVersion: classification ? 2 : 1,
     content: PortableActivityContentSchema.parse({
       title: interaction.config.activity.title,
       description: `${catalogFamily.label}. ${interaction.config.activity.prompt}`,
@@ -117,6 +119,7 @@ export function createActivityLabManifestEntry(
         primaryArea: areas[family],
         secondaryAreas: [],
         learningArea: 'matematica',
+        ...(classification ? { pedagogicalClassifications: [classification] } : {}),
       },
       learning: {
         sourceNamespace: 'informach.missao-saber.acervo',

@@ -11,8 +11,8 @@
   "files": [
     {
       "path": "bibliotecas/missao-saber-laboratorios-explorador-01.json",
-      "bytes": 400159,
-      "sha256": "8375499aa5ea143755ab6b07ca1aaf5cc8aedda71b91ea3e6ea9b342f9fdffca",
+      "bytes": 401549,
+      "sha256": "2c3696639b9156ba5d9f08037382be0db64429c6fad54de787d455d23cf13149",
       "activityKeys": [
         "laboratorio.l01.dezenas-ate-cem",
         "laboratorio.l01.mais-menos",

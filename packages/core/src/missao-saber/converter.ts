@@ -9,6 +9,7 @@ import {
   ACTIVITY_MANIFEST_ACTIVITIES_MAX,
   ACTIVITY_MANIFEST_MAX_BYTES,
 } from '../activity-manifests/limits'
+import { createMissaoSaberManifestEntries } from '../activity-manifests/pilot'
 import {
   type ActivityManifest,
   type ActivityManifestEntry,
@@ -20,6 +21,7 @@ import {
 import { AGE_BAND_DEFINITIONS, type AgeBand } from '../age-bands'
 import { canonicalJson } from '../creations/content-fingerprint'
 import { missaoSaberBandForGrades, missaoSaberMarkings } from './markings'
+import { missaoSaberPedagogicalClassification } from './pedagogical-review'
 import {
   auditMissaoSaberSnapshot,
   MISSAO_SABER_ADAPTATION_VERSION,
@@ -39,7 +41,7 @@ export type MissaoSaberManifestFile = Readonly<{
 }>
 export type MissaoSaberConvertedActivity = Readonly<{
   sourceId: string
-  sourceKind: 'mission' | 'recovery' | 'assessment-bank' | 'deep-challenge'
+  sourceKind: 'mission' | 'recovery' | 'assessment-bank' | 'deep-challenge' | 'curated'
   band: AgeBand
   reserved: boolean
   itemIds: readonly string[]
@@ -186,6 +188,10 @@ function commonContent(
   }))
   const grades = course?.grades ?? skill.grades
   const record = missaoSaberMarkings(skill)
+  const classification = missaoSaberPedagogicalClassification(
+    MISSAO_SABER_NAMESPACE,
+    missaoSaberManifestKey(sourceId),
+  )
   if (course) {
     const band = missaoSaberBandForGrades(grades)
     const definition = AGE_BAND_DEFINITIONS[band]
@@ -228,7 +234,10 @@ function commonContent(
         : 'Observe a estratégia e a variedade de situações; concluir a missão não equivale a dominar automaticamente a habilidade.',
       'A classificação por faixa e área é uma proposta editorial inicial. Ajuste linguagem, mediação e referências curriculares antes de publicar.',
     ],
-    record,
+    record: {
+      ...record,
+      ...(classification ? { pedagogicalClassifications: [classification] } : {}),
+    },
     learning: {
       sourceNamespace: MISSAO_SABER_NAMESPACE,
       sourceKey: sourceId,
@@ -324,7 +333,10 @@ export function convertMissaoSaberLesson(
     entry: {
       sourceNamespace: MISSAO_SABER_NAMESPACE,
       key: missaoSaberManifestKey(unit.id),
-      contentVersion: unit.version * 100 + MISSAO_SABER_ADAPTATION_VERSION,
+      contentVersion:
+        unit.version * 100 +
+        MISSAO_SABER_ADAPTATION_VERSION +
+        (content.record?.pedagogicalClassifications?.length ? 1 : 0),
       content,
     },
   }
@@ -389,7 +401,10 @@ export function convertMissaoSaberDeepChallenge(
     entry: {
       sourceNamespace: MISSAO_SABER_NAMESPACE,
       key: missaoSaberManifestKey(sourceId),
-      contentVersion: 100 + MISSAO_SABER_ADAPTATION_VERSION,
+      contentVersion:
+        100 +
+        MISSAO_SABER_ADAPTATION_VERSION +
+        (content.record?.pedagogicalClassifications?.length ? 1 : 0),
       content,
     },
   }
@@ -402,18 +417,21 @@ function libraryManifest(
 ): Extract<ActivityManifest, { kind: 'library' }> {
   const key = `missao-saber-${reserved ? 'avaliacoes' : 'acervo'}-${band}`
   const name = AGE_BAND_DEFINITIONS[band].defaultName
+  const includesCurated = !reserved && ['explorador', 'construtor', 'inventor'].includes(band)
   return {
     schemaVersion: 1,
     kind: 'library',
     sourceNamespace: MISSAO_SABER_NAMESPACE,
     key,
-    contentVersion: MISSAO_SABER_ADAPTATION_VERSION,
+    contentVersion: includesCurated ? 2 : MISSAO_SABER_ADAPTATION_VERSION,
     library: {
       slug: key,
       title: `${reserved ? 'Percursos de avaliação' : 'Missão Saber'} · ${name}`,
       description: reserved
         ? `Diagnósticos pedagógicos e simulados autorais das trilhas olímpicas para a faixa ${name}. Itens reservados, com devolutiva após encerrar. Importação cria rascunhos para revisão; não publica nem amplia acesso.`
-        : `Missões, retomadas e investigações autorais de Matemática para a faixa ${name}, com orientação para a família e mediação profissional. Faixa e referências curriculares passam pela revisão editorial do Sistema Zero.`,
+        : includesCurated
+          ? `Missões, retomadas e investigações autorais de Matemática e Pensamento Computacional para a faixa ${name}, com orientação para a família e mediação profissional. Faixa, referências curriculares e dificuldade passam pela revisão editorial do Sistema Zero.`
+          : `Missões, retomadas e investigações autorais de Matemática para a faixa ${name}, com orientação para a família e mediação profissional. Faixa e referências curriculares passam pela revisão editorial do Sistema Zero.`,
       curriculumFramework: null,
     },
     activities,
@@ -478,19 +496,37 @@ function splitLibraries(
 
 export function createMissaoSaberConversionBundle(
   snapshot: MissaoSaberSnapshot,
+  options: { includeCurated?: boolean } = {},
 ): MissaoSaberConversionBundle {
   const audit = auditMissaoSaberSnapshot(snapshot)
   if (!audit.valid)
     throw new Error(
       `O acervo não passou na conferência de integridade: ${JSON.stringify(audit.errors)}`,
     )
-  const activities = [
+  const activities: MissaoSaberConvertedActivity[] = [
     ...snapshot.lessons.map((unit) => convertMissaoSaberLesson(snapshot, unit)),
     ...snapshot.recoveryLessons.map((unit) => convertMissaoSaberLesson(snapshot, unit)),
     ...snapshot.skills.map(convertMissaoSaberDeepChallenge),
     ...snapshot.assessmentBanks.map((unit) => convertMissaoSaberLesson(snapshot, unit)),
   ]
-  if (new Set(activities.map((activity) => activity.entry.key)).size !== activities.length)
+  if (options.includeCurated !== false) {
+    for (const entry of createMissaoSaberManifestEntries()) {
+      const band = entry.content.record?.ageBand
+      if (!band) throw new Error(`Atividade curada sem faixa de referência: ${entry.key}`)
+      activities.push({
+        sourceId: entry.key,
+        sourceKind: 'curated',
+        band,
+        reserved: false,
+        itemIds: [],
+        entry,
+      })
+    }
+  }
+  if (
+    new Set(activities.map(({ entry }) => `${entry.sourceNamespace}:${entry.key}`)).size !==
+    activities.length
+  )
     throw new Error('A conversão produziu chaves de atividade repetidas.')
   return { source: MISSAO_SABER_SOURCE, activities, files: splitLibraries(activities), audit }
 }
@@ -510,6 +546,8 @@ export function missaoSaberConversionIndex(bundle: MissaoSaberConversionBundle) 
     counts: {
       ...bundle.audit.counts,
       convertedActivities: bundle.activities.length,
+      curatedActivities: bundle.activities.filter((activity) => activity.sourceKind === 'curated')
+        .length,
       generatedLibraries: new Set(bundle.files.map((file) => file.manifest.key)).size,
       files: bundle.files.length,
     },
@@ -525,6 +563,7 @@ export function missaoSaberConversionIndex(bundle: MissaoSaberConversionBundle) 
       sourceId: activity.sourceId,
       sourceKind: activity.sourceKind,
       key: activity.entry.key,
+      sourceNamespace: activity.entry.sourceNamespace,
       contentVersion: activity.entry.contentVersion,
       band: activity.band,
       reserved: activity.reserved,
@@ -533,10 +572,15 @@ export function missaoSaberConversionIndex(bundle: MissaoSaberConversionBundle) 
       file: bundle.files.find(
         (file) =>
           file.manifest.kind === 'library' &&
-          file.manifest.activities.some((entry) => entry.key === activity.entry.key),
+          file.manifest.activities.some(
+            (entry) =>
+              entry.key === activity.entry.key &&
+              entry.sourceNamespace === activity.entry.sourceNamespace,
+          ),
       )?.path,
     })),
     adaptations: [
+      'Os nove recortes do antigo piloto pertencem às bibliotecas do acervo da mesma faixa; cada atividade conserva origem, chave e assunto. Arquivos avulsos são alternativas, não novas atividades.',
       'Faixa sugerida usa o ano central superior dos anos de referência da habilidade; não limita acesso nem certifica alinhamento BNCC.',
       'Missões e retomadas usam conclusão por participação válida; justificativas e investigações abertas registram a resposta sem declarar acerto.',
       'Bancos de diagnóstico e simulado ficam separados, em política de avaliação com devolutiva ao encerrar.',

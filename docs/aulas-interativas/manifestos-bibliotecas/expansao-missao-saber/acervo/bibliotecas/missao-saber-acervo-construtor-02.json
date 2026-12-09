@@ -3,11 +3,11 @@
   "kind": "library",
   "sourceNamespace": "informach.missao-saber.acervo",
   "key": "missao-saber-acervo-construtor",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "library": {
     "slug": "missao-saber-acervo-construtor",
     "title": "Missão Saber · Construtor",
-    "description": "Missões, retomadas e investigações autorais de Matemática para a faixa Construtor, com orientação para a família e mediação profissional. Faixa e referências curriculares passam pela revisão editorial do Sistema Zero.",
+    "description": "Missões, retomadas e investigações autorais de Matemática e Pensamento Computacional para a faixa Construtor, com orientação para a família e mediação profissional. Faixa, referências curriculares e dificuldade passam pela revisão editorial do Sistema Zero.",
     "curriculumFramework": null
   },
   "activities": [
@@ -17430,6 +17430,677 @@
             "from": 4,
             "to": 5
           }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.missao-saber",
+      "key": "missao-saber-construtor-conferir-regra",
+      "contentVersion": 1,
+      "content": {
+        "title": "Descobrir e conferir a regra",
+        "description": "Organize um método para investigar uma sequência e verificar sua previsão.",
+        "objectives": [
+          {
+            "key": "objetivo-principal",
+            "observableResult": "Organizar observação, representação de regra, previsão e conferência.",
+            "criterionKeys": ["resolver-desafio"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resolver-desafio",
+            "statement": "Organizar observação, representação de regra, previsão e conferência.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Organize os passos de um método para descobrir um termo distante de uma sequência. Use as dicas se precisar. Você pode salvar e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça que a criança explique por que colocou um cartão antes do outro. Uma dica pode apoiar a revisão, sem apagar a tentativa.",
+          "Conversa opcional: Por que vale conferir a regra com um exemplo que você já conhece?",
+          "Para criar depois, se quiser: Crie uma sequência com uma regra escrita e convide alguém a investigar um novo caso."
+        ],
+        "professionalGuidance": [
+          "Use a ordem como apoio para discutir o método. Uma ordenação correta não prova que a criança aplica a estratégia em todos os problemas.",
+          "Conversa opcional: Por que vale conferir a regra com um exemplo que você já conhece?",
+          "Extensão de criação: Crie uma sequência com uma regra escrita e convide alguém a investigar um novo caso."
+        ],
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Explorar em família",
+            "modality": "interactive",
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "A criança constrói sua resposta, testa e revisa sua estratégia.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 7,
+            "prerequisites": [],
+            "supports": [
+              "Ler o enunciado em voz alta quando necessário.",
+              "Observe os exemplos antes de escrever uma regra.",
+              "Para calcular uma posição distante, você precisa saber a regra e a quantidade de passos.",
+              "Uma conferência com um exemplo conhecido ajuda a encontrar erros."
+            ],
+            "alternatives": [
+              "Fazer uma pausa e continuar a mesma tentativa.",
+              "Explicar o raciocínio em voz alta, sem exigir texto escrito."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Organize os passos",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Organize os passos de um método para descobrir um termo distante de uma sequência.",
+                    "hints": [
+                      "Observe os exemplos antes de escrever uma regra.",
+                      "Para calcular uma posição distante, você precisa saber a regra e a quantidade de passos.",
+                      "Uma conferência com um exemplo conhecido ajuda a encontrar erros."
+                    ],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "aplicar",
+                          "label": "Aplicar a regra e conferir com um termo conhecido"
+                        },
+                        {
+                          "id": "regra",
+                          "label": "Escrever a regra da sequência"
+                        },
+                        {
+                          "id": "observar",
+                          "label": "Olhar os primeiros termos e ver o que muda"
+                        },
+                        {
+                          "id": "passos",
+                          "label": "Contar quantos passos faltam até a posição pedida"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": ["observar", "regra", "passos", "aplicar"],
+                      "explanation": "Neste método, a observação ajuda a propor uma regra. Depois você calcula a posição e confere com um termo conhecido."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "452dc1c4644c39fc21a70f7d888966c7e4bc1b79",
+                      "path": "apps/missao-saber/src/features/content/skills/padroes-iniciais.ts",
+                      "sourceActivityId": "padroes-iniciais-3-9",
+                      "sourceVersion": 1,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "criterionKeys": ["resolver-desafio"],
+                "assets": []
+              }
+            ]
+          },
+          {
+            "key": "profissional",
+            "title": "Explorar com mediação",
+            "modality": "interactive",
+            "audience": "professional",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "A criança constrói sua resposta, testa e revisa sua estratégia.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 7,
+            "prerequisites": [],
+            "supports": [
+              "Ler o enunciado em voz alta quando necessário.",
+              "Observe os exemplos antes de escrever uma regra.",
+              "Para calcular uma posição distante, você precisa saber a regra e a quantidade de passos.",
+              "Uma conferência com um exemplo conhecido ajuda a encontrar erros."
+            ],
+            "alternatives": [
+              "Fazer uma pausa e continuar a mesma tentativa.",
+              "Explicar o raciocínio em voz alta, sem exigir texto escrito."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Organize os passos",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Organize os passos de um método para descobrir um termo distante de uma sequência.",
+                    "hints": [
+                      "Observe os exemplos antes de escrever uma regra.",
+                      "Para calcular uma posição distante, você precisa saber a regra e a quantidade de passos.",
+                      "Uma conferência com um exemplo conhecido ajuda a encontrar erros."
+                    ],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "aplicar",
+                          "label": "Aplicar a regra e conferir com um termo conhecido"
+                        },
+                        {
+                          "id": "regra",
+                          "label": "Escrever a regra da sequência"
+                        },
+                        {
+                          "id": "observar",
+                          "label": "Olhar os primeiros termos e ver o que muda"
+                        },
+                        {
+                          "id": "passos",
+                          "label": "Contar quantos passos faltam até a posição pedida"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "exact",
+                      "order": ["observar", "regra", "passos", "aplicar"],
+                      "explanation": "Neste método, a observação ajuda a propor uma regra. Depois você calcula a posição e confere com um termo conhecido."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "452dc1c4644c39fc21a70f7d888966c7e4bc1b79",
+                      "path": "apps/missao-saber/src/features/content/skills/padroes-iniciais.ts",
+                      "sourceActivityId": "padroes-iniciais-3-9",
+                      "sourceVersion": 1,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "criterionKeys": ["resolver-desafio"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 3,
+            "to": 5
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "primaryArea": "pc-algoritmos-sequencia",
+          "secondaryAreas": ["ma-padroes-igualdade"],
+          "ageBand": "construtor"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.missao-saber",
+      "key": "missao-saber-construtor-tentar-voltar",
+      "contentVersion": 1,
+      "content": {
+        "title": "Tentar, voltar e encontrar",
+        "description": "Encontre uma rota com bloqueios e revise só a parte que precisa mudar.",
+        "objectives": [
+          {
+            "key": "objetivo-principal",
+            "observableResult": "Testar uma sequência, localizar um bloqueio e revisar comandos para alcançar o destino.",
+            "criterionKeys": ["resolver-desafio"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resolver-desafio",
+            "statement": "Testar uma sequência, localizar um bloqueio e revisar comandos para alcançar o destino.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["passos", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Encontre uma passagem de A até B sem atravessar os bloqueios. Teste, desfaça e tente outra direção. Use as dicas se precisar. Você pode salvar e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Quando houver um bloqueio, pergunte qual comando encontrou o problema. Incentive a criança a desfazer só o trecho necessário.",
+          "Conversa opcional: Qual parte você mudou depois de encontrar um bloqueio?",
+          "Para criar depois, se quiser: Desenhe um pequeno labirinto e explique uma pista que ajude alguém sem entregar o caminho."
+        ],
+        "professionalGuidance": [
+          "Observe se a revisão se apoia no resultado da tentativa. Não penalize o uso de desfazer; ele é parte do processo de depuração.",
+          "Conversa opcional: Qual parte você mudou depois de encontrar um bloqueio?",
+          "Extensão de criação: Desenhe um pequeno labirinto e explique uma pista que ajude alguém sem entregar o caminho."
+        ],
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Explorar em família",
+            "modality": "interactive",
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "A criança constrói sua resposta, testa e revisa sua estratégia.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": [
+              "Ler o enunciado em voz alta quando necessário.",
+              "As casas bloqueadas não podem fazer parte da rota.",
+              "Observe o ponto em que a sequência encontrou o problema.",
+              "Você pode manter a parte que funcionou e refazer só o restante."
+            ],
+            "alternatives": [
+              "Fazer uma pausa e continuar a mesma tentativa.",
+              "Explicar o raciocínio em voz alta, sem exigir texto escrito."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Monte o caminho",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Encontre uma passagem de A até B sem atravessar os bloqueios. Teste, desfaça e tente outra direção.",
+                    "hints": [
+                      "As casas bloqueadas não podem fazer parte da rota.",
+                      "Observe o ponto em que a sequência encontrou o problema.",
+                      "Você pode manter a parte que funcionou e refazer só o restante."
+                    ],
+                    "kind": "grid_path",
+                    "config": {
+                      "bounds": {
+                        "minX": 0,
+                        "maxX": 4,
+                        "minY": 0,
+                        "maxY": 4
+                      },
+                      "start": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "target": {
+                        "x": 3,
+                        "y": 2
+                      },
+                      "obstacles": [
+                        {
+                          "x": 1,
+                          "y": 0
+                        },
+                        {
+                          "x": 1,
+                          "y": 1
+                        },
+                        {
+                          "x": 2,
+                          "y": 3
+                        }
+                      ],
+                      "allowedCommands": ["N", "E", "S", "W"],
+                      "maxCommands": 24
+                    },
+                    "solution": {
+                      "goal": "reach",
+                      "explanation": "Você encontrou uma passagem válida. Guardar o trecho que funciona ajuda a revisar uma sequência sem começar tudo de novo."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "452dc1c4644c39fc21a70f7d888966c7e4bc1b79",
+                      "path": "apps/missao-saber/src/features/labs/runtime/elementary/routes.ts",
+                      "sourceActivityId": "L07.labirinto-e-retrocesso",
+                      "sourceVersion": 1,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "criterionKeys": ["resolver-desafio"],
+                "assets": []
+              }
+            ]
+          },
+          {
+            "key": "profissional",
+            "title": "Explorar com mediação",
+            "modality": "interactive",
+            "audience": "professional",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "A criança constrói sua resposta, testa e revisa sua estratégia.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": [
+              "Ler o enunciado em voz alta quando necessário.",
+              "As casas bloqueadas não podem fazer parte da rota.",
+              "Observe o ponto em que a sequência encontrou o problema.",
+              "Você pode manter a parte que funcionou e refazer só o restante."
+            ],
+            "alternatives": [
+              "Fazer uma pausa e continuar a mesma tentativa.",
+              "Explicar o raciocínio em voz alta, sem exigir texto escrito."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Monte o caminho",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Encontre uma passagem de A até B sem atravessar os bloqueios. Teste, desfaça e tente outra direção.",
+                    "hints": [
+                      "As casas bloqueadas não podem fazer parte da rota.",
+                      "Observe o ponto em que a sequência encontrou o problema.",
+                      "Você pode manter a parte que funcionou e refazer só o restante."
+                    ],
+                    "kind": "grid_path",
+                    "config": {
+                      "bounds": {
+                        "minX": 0,
+                        "maxX": 4,
+                        "minY": 0,
+                        "maxY": 4
+                      },
+                      "start": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "target": {
+                        "x": 3,
+                        "y": 2
+                      },
+                      "obstacles": [
+                        {
+                          "x": 1,
+                          "y": 0
+                        },
+                        {
+                          "x": 1,
+                          "y": 1
+                        },
+                        {
+                          "x": 2,
+                          "y": 3
+                        }
+                      ],
+                      "allowedCommands": ["N", "E", "S", "W"],
+                      "maxCommands": 24
+                    },
+                    "solution": {
+                      "goal": "reach",
+                      "explanation": "Você encontrou uma passagem válida. Guardar o trecho que funciona ajuda a revisar uma sequência sem começar tudo de novo."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "452dc1c4644c39fc21a70f7d888966c7e4bc1b79",
+                      "path": "apps/missao-saber/src/features/labs/runtime/elementary/routes.ts",
+                      "sourceActivityId": "L07.labirinto-e-retrocesso",
+                      "sourceVersion": 1,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "criterionKeys": ["resolver-desafio"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 3,
+            "to": 5
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "primaryArea": "pc-programacao-depuracao",
+          "secondaryAreas": ["ma-localizacao-caminhos"],
+          "ageBand": "construtor"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.missao-saber",
+      "key": "missao-saber-construtor-figuras-crescem",
+      "contentVersion": 1,
+      "content": {
+        "title": "Figuras que crescem",
+        "description": "Relacione a posição da figura ao número de quadradinhos que a formam.",
+        "objectives": [
+          {
+            "key": "objetivo-principal",
+            "observableResult": "Aplicar uma regra visual de crescimento a uma figura que ainda não foi mostrada.",
+            "criterionKeys": ["resolver-desafio"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resolver-desafio",
+            "statement": "Aplicar uma regra visual de crescimento a uma figura que ainda não foi mostrada.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["dividir", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Na posição n, a figura tem n linhas com n quadradinhos em cada linha. Quantos quadradinhos há na posição 4? Use as dicas se precisar. Você pode salvar e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Convide a criança a desenhar ou agrupar os quadradinhos, se isso ajudar. A resposta pode ser construída com apoio visual.",
+          "Conversa opcional: Como você contou sem precisar apontar um quadradinho de cada vez?",
+          "Para criar depois, se quiser: Desenhe duas figuras novas dessa família no Pinta ou em papel e mostre como cresce cada lado."
+        ],
+        "professionalGuidance": [
+          "A regra n por n está explícita. Observe como a criança relaciona lados e quantidade de quadradinhos, em vez de apenas memorizar os valores.",
+          "Conversa opcional: Como você contou sem precisar apontar um quadradinho de cada vez?",
+          "Extensão de criação: Desenhe duas figuras novas dessa família no Pinta ou em papel e mostre como cresce cada lado."
+        ],
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Explorar em família",
+            "modality": "interactive",
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "A criança constrói sua resposta, testa e revisa sua estratégia.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 7,
+            "prerequisites": [],
+            "supports": [
+              "Ler o enunciado em voz alta quando necessário.",
+              "Compare a quantidade de linhas e de quadradinhos em cada linha.",
+              "Você pode desenhar a próxima figura antes de responder.",
+              "Conte por linhas, mantendo a mesma quantidade em cada uma."
+            ],
+            "alternatives": [
+              "Fazer uma pausa e continuar a mesma tentativa.",
+              "Explicar o raciocínio em voz alta, sem exigir texto escrito."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Encontre a regra",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Na posição n, a figura tem n linhas com n quadradinhos em cada linha. Quantos quadradinhos há na posição 4?",
+                    "hints": [
+                      "Compare a quantidade de linhas e de quadradinhos em cada linha.",
+                      "Você pode desenhar a próxima figura antes de responder.",
+                      "Conte por linhas, mantendo a mesma quantidade em cada uma."
+                    ],
+                    "kind": "pattern",
+                    "config": {
+                      "representation": "squares",
+                      "ruleDescription": "Cada figura é um quadrado com o número da posição em cada lado.",
+                      "terms": [
+                        {
+                          "input": 1,
+                          "value": "1"
+                        },
+                        {
+                          "input": 2,
+                          "value": "4"
+                        },
+                        {
+                          "input": 3,
+                          "value": "9"
+                        }
+                      ],
+                      "targetInput": 4,
+                      "answerLabel": "Quantidade de quadradinhos na posição 4",
+                      "answerKind": "integer",
+                      "choices": []
+                    },
+                    "solution": {
+                      "mode": "squares",
+                      "fixedPieces": 0,
+                      "explanation": "Quatro linhas com quatro quadradinhos em cada linha formam 16. A posição determina o tamanho de cada lado."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "452dc1c4644c39fc21a70f7d888966c7e4bc1b79",
+                      "path": "apps/missao-saber/src/features/labs/runtime/algebra/sequences.ts",
+                      "sourceActivityId": "L09.figuras-crescentes",
+                      "sourceVersion": 1,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "criterionKeys": ["resolver-desafio"],
+                "assets": []
+              }
+            ]
+          },
+          {
+            "key": "profissional",
+            "title": "Explorar com mediação",
+            "modality": "interactive",
+            "audience": "professional",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "A criança constrói sua resposta, testa e revisa sua estratégia.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 7,
+            "prerequisites": [],
+            "supports": [
+              "Ler o enunciado em voz alta quando necessário.",
+              "Compare a quantidade de linhas e de quadradinhos em cada linha.",
+              "Você pode desenhar a próxima figura antes de responder.",
+              "Conte por linhas, mantendo a mesma quantidade em cada uma."
+            ],
+            "alternatives": [
+              "Fazer uma pausa e continuar a mesma tentativa.",
+              "Explicar o raciocínio em voz alta, sem exigir texto escrito."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Encontre a regra",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Na posição n, a figura tem n linhas com n quadradinhos em cada linha. Quantos quadradinhos há na posição 4?",
+                    "hints": [
+                      "Compare a quantidade de linhas e de quadradinhos em cada linha.",
+                      "Você pode desenhar a próxima figura antes de responder.",
+                      "Conte por linhas, mantendo a mesma quantidade em cada uma."
+                    ],
+                    "kind": "pattern",
+                    "config": {
+                      "representation": "squares",
+                      "ruleDescription": "Cada figura é um quadrado com o número da posição em cada lado.",
+                      "terms": [
+                        {
+                          "input": 1,
+                          "value": "1"
+                        },
+                        {
+                          "input": 2,
+                          "value": "4"
+                        },
+                        {
+                          "input": 3,
+                          "value": "9"
+                        }
+                      ],
+                      "targetInput": 4,
+                      "answerLabel": "Quantidade de quadradinhos na posição 4",
+                      "answerKind": "integer",
+                      "choices": []
+                    },
+                    "solution": {
+                      "mode": "squares",
+                      "fixedPieces": 0,
+                      "explanation": "Quatro linhas com quatro quadradinhos em cada linha formam 16. A posição determina o tamanho de cada lado."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "452dc1c4644c39fc21a70f7d888966c7e4bc1b79",
+                      "path": "apps/missao-saber/src/features/labs/runtime/algebra/sequences.ts",
+                      "sourceActivityId": "L09.figuras-crescentes",
+                      "sourceVersion": 1,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "criterionKeys": ["resolver-desafio"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 4,
+            "to": 5
+          },
+          "suggestedAges": {
+            "from": 9,
+            "to": 10
+          },
+          "primaryArea": "ma-padroes-igualdade",
+          "secondaryAreas": ["ma-formas-transformacoes"],
+          "ageBand": "construtor"
         }
       }
     }

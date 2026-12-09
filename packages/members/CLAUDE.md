@@ -1,5 +1,24 @@
 # CLAUDE.md — @sistemazero/members
 
+## Dificuldade dentro de cada faixa (09/12/2026, sem migration)
+
+- `BandAuthoringRepository` grava a marcação opcional `pedagogicalClassifications` em
+  `courses.metadata` com `jsonb_set`, preservando outras chaves e clientes que omitem o campo.
+  Array vazio retira a marcação; `courses.level` continua histórico, sem fallback para o novo modelo.
+- O formulário geral de curso preserva essa chave sob a trava da linha; só `band-markings` a muda.
+  Clone e snapshot de sincronização não levam a revisão de faixa; update do destino a preserva.
+  O planejador também retira a chave de capturas externas antes de criar um destino e não compara
+  a revisão própria do destino com a origem. Dado futuro/fora do contrato é omitido no editor,
+  nunca convertido em array vazio; salvar outras marcações não apaga seus bytes.
+- O leitor de trilhas combina cursos/atividades existentes e projeta somente marcações `reviewed`
+  da faixa efetiva. Catálogo/player mostram a marcação da faixa de referência explícita do conteúdo.
+  `proposed` e `rationale` não chegam ao aluno. Sem marcação aplicável, o campo público é omitido.
+  Nenhum campo altera acesso, tentativa, apoio, progresso ou a semântica antiga de `challenge`.
+- Testes: `tests/unit/band-authoring.test.ts`, `tests/unit/learner-tracks.test.ts` e, no PostgreSQL
+  real, `tests/db/band-authoring.test.ts` (metadados concorrentes, edição antiga, clone e contrato
+  futuro). `tests/unit/course-audience-sync.test.ts` e `tests/db/course-audience-sync.test.ts`
+  cobrem a sincronização sem transferir ou apagar revisões editoriais de faixa.
+
 ## Prática, justificativas e avaliações de biblioteca (08/12/2026, migration 0313)
 
 - Respostas interativas guardam `submitted?` e `review?` no payload versionado existente.

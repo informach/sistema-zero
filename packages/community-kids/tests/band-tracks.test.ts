@@ -131,6 +131,12 @@ describe('trilhas no Kids', () => {
     expect(itemHref(atividade('d', false))).toBe(
       '/bibliotecas/atividade/d?revisao=rev&biblioteca=lib',
     )
+    expect(itemHref(atividade('d', false), fromTrack(TRACK))).toBe(
+      `/bibliotecas/atividade/d?revisao=rev&biblioteca=lib&de=trilha-${TRACK}`,
+    )
+    expect(itemHref(atividade('d', false), 'https://fora.test')).toBe(
+      '/bibliotecas/atividade/d?revisao=rev&biblioteca=lib',
+    )
     expect(itemHref({ ...atividade('d', false), activity: null })).toBeNull()
   })
 

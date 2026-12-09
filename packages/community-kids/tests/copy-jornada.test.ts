@@ -52,25 +52,23 @@ describe('copy do kids — a palavra é jornada, não carreira', () => {
       (caminho) => relative(SRC, caminho).replaceAll('\\', '/') === 'components/kids/nav.ts',
     )
     expect(nav).toBeTruthy()
-    expect(readFileSync(nav as string, 'utf8')).toContain("label: 'Trilhas'")
+    expect(readFileSync(nav as string, 'utf8')).toContain("label: 'Aprender'")
   })
 })
 
-describe('o menu: Trilhas ao lado de Criar', () => {
-  test('Trilhas por faixa (U1): o item Trilhas no lugar de Cursos', async () => {
+describe('o menu: Aprender ao lado de Criar', () => {
+  test('Aprender reúne trilhas e atividades na mesma parte', async () => {
     const { NAV_ITEMS } = await import('../src/components/kids/nav')
-    // Lote K (K7): "Atividades" em casa, depois de Trilhas e Oficinas (fora da barra do celular).
     expect(NAV_ITEMS.map((item) => item.label)).toEqual([
       'Início',
-      'Trilhas',
+      'Aprender',
       'Oficinas',
-      'Atividades',
       'Arquipélago',
       'Criar',
       'Comunidade',
       'Ranking',
       'Meu espaço',
     ])
-    expect(NAV_ITEMS.find((item) => item.label === 'Trilhas')?.href).toBe('/trilhas')
+    expect(NAV_ITEMS.find((item) => item.label === 'Aprender')?.href).toBe('/trilhas')
   })
 })

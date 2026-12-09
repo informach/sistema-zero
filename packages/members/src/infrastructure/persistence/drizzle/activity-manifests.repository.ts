@@ -26,7 +26,7 @@ import {
 } from '@sistemazero/core/activity-manifests'
 import { IdentityUuidSchema } from '@sistemazero/core/identity'
 import { sha256Hex } from '@sistemazero/core/security'
-import { and, asc, eq, sql } from 'drizzle-orm'
+import { and, asc, eq, inArray, ne, sql } from 'drizzle-orm'
 import type { ActivityManifestRepository } from '../../../domain/activity-library/activity-manifest-repository'
 import {
   ActivityLibraryNotFoundError,
@@ -82,6 +82,30 @@ type Plan = {
 }
 
 const MANUAL_NAMESPACE = 'sistema-zero.manual'
+const PILOT_NAMESPACE = 'informach.missao-saber'
+const PILOT_KEYS = [
+  'missao-saber-explorador-explicar-caminho',
+  'missao-saber-explorador-de-as-instrucoes',
+  'missao-saber-explorador-bloco-repete',
+  'missao-saber-construtor-conferir-regra',
+  'missao-saber-construtor-tentar-voltar',
+  'missao-saber-construtor-figuras-crescem',
+  'missao-saber-inventor-passos-independentes',
+  'missao-saber-inventor-desvie-bloqueio',
+  'missao-saber-inventor-maquina-instrucoes',
+] as const
+const isPilotEntry = (entry: ActivityManifestEntry) =>
+  entry.sourceNamespace === PILOT_NAMESPACE && PILOT_KEYS.some((key) => key === entry.key)
+const isUnifiedMissaoSaber = (manifest: ActivityManifest) =>
+  manifest.kind === 'library' &&
+  manifest.sourceNamespace === 'informach.missao-saber.acervo' &&
+  ['explorador', 'construtor', 'inventor'].some(
+    (band) => manifest.key === `missao-saber-acervo-${band}`,
+  )
+const isLegacyMissaoSaber = (manifest: ActivityManifest) =>
+  manifest.kind === 'library' &&
+  manifest.sourceNamespace === PILOT_NAMESPACE &&
+  ['explorador', 'construtor', 'inventor'].some((band) => manifest.key === `missao-saber-${band}`)
 // O snapshot contém Dates do driver. Converte para JSON antes do selo portátil.
 const hash = (value: unknown) =>
   sha256Hex(canonicalActivityManifestValue(JSON.parse(JSON.stringify(value))))
@@ -382,6 +406,33 @@ export class DrizzleActivityManifestRepository implements ActivityManifestReposi
           )
       : []
     const entries = manifest.kind === 'library' ? manifest.activities : [manifest]
+    // Os recortes já importados não podem reaparecer como novas atividades na união.
+    // A consolidação preserva os UUIDs e vínculos; não se resolve esse conflito com "replace".
+    const unifiedDestination =
+      isUnifiedMissaoSaber(manifest) ||
+      libraryBindings.some(
+        (binding) =>
+          binding.sourceNamespace === 'informach.missao-saber.acervo' &&
+          ['explorador', 'construtor', 'inventor'].some(
+            (band) => binding.sourceKey === `missao-saber-acervo-${band}`,
+          ),
+      )
+    const externalPilotBindings = unifiedDestination
+      ? await tx
+          .select()
+          .from(activityManifestActivities)
+          .where(
+            and(
+              eq(activityManifestActivities.sourceNamespace, PILOT_NAMESPACE),
+              inArray(activityManifestActivities.sourceKey, [...PILOT_KEYS]),
+              ne(activityManifestActivities.libraryId, libraryId),
+            ),
+          )
+          .orderBy(
+            asc(activityManifestActivities.libraryId),
+            asc(activityManifestActivities.sourceKey),
+          )
+      : []
     const plans: EntryPlan[] = []
     let comparisonBytes = 0
     for (const entry of entries) {
@@ -493,6 +544,15 @@ export class DrizzleActivityManifestRepository implements ActivityManifestReposi
         reason =
           'Esta atividade já está vinculada a outra origem. Exporte a atividade atual para preservar suas chaves antes de reimportar.'
       }
+      if (
+        isPilotEntry(entry) &&
+        externalPilotBindings.some((binding) => binding.sourceKey === entry.key)
+      ) {
+        status = 'conflict'
+        allowedActions = []
+        reason =
+          'Esta atividade do acervo já existe em outra biblioteca. Consolide a biblioteca de origem antes de importar esta parte; criar uma cópia perderia a continuidade da identidade existente.'
+      }
       let currentContent: PortableActivityContent | null = null
       if (currentDraft && !lock) {
         try {
@@ -543,6 +603,7 @@ export class DrizzleActivityManifestRepository implements ActivityManifestReposi
         libraryBindings,
         inventory,
         bindingInventory,
+        externalPilotBindings,
       }),
     }
   }
@@ -605,6 +666,17 @@ export class DrizzleActivityManifestRepository implements ActivityManifestReposi
           return ActivityManifestApplyViewSchema.parse(previous.result)
         }
         const source = command.manifest
+        const sourceEntries = source.kind === 'library' ? source.activities : [source]
+        if (
+          sourceEntries.some(isPilotEntry) ||
+          isLegacyMissaoSaber(source) ||
+          isUnifiedMissaoSaber(source)
+        ) {
+          // Mesma ordem de trava do comando operacional de consolidação.
+          await tx.execute(
+            sql`select pg_advisory_xact_lock(hashtextextended('missao-saber-pilot-consolidation', 0))`,
+          )
+        }
         const scope =
           source.kind === 'library'
             ? `library:${source.sourceNamespace}:${source.key}`

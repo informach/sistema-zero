@@ -3,11 +3,11 @@
   "kind": "library",
   "sourceNamespace": "informach.missao-saber.acervo",
   "key": "missao-saber-acervo-inventor",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "library": {
     "slug": "missao-saber-acervo-inventor",
     "title": "Missão Saber · Inventor",
-    "description": "Missões, retomadas e investigações autorais de Matemática para a faixa Inventor, com orientação para a família e mediação profissional. Faixa e referências curriculares passam pela revisão editorial do Sistema Zero.",
+    "description": "Missões, retomadas e investigações autorais de Matemática e Pensamento Computacional para a faixa Inventor, com orientação para a família e mediação profissional. Faixa, referências curriculares e dificuldade passam pela revisão editorial do Sistema Zero.",
     "curriculumFramework": null
   },
   "activities": [

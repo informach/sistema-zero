@@ -3,7 +3,12 @@ import {
   LearnerActivityInteractionSchema,
   toLearnerActivityInteraction,
 } from '../activity-interactions'
+import { AgeBandSchema } from '../age-bands'
 import { IdentityUuidSchema } from '../identity'
+import {
+  LearnerPedagogicalClassificationsSchema,
+  toLearnerPedagogicalClassifications,
+} from '../learning-difficulty'
 import {
   ActivityModalitySchema,
   ActivityPublicationContentSchema,
@@ -41,8 +46,11 @@ export const LearnerActivityContentSchema = z
     devices: variant.devices,
     format: variant.format,
     estimatedMinutes: variant.estimatedMinutes,
-    /** Nível da ficha, só o número (sem idade): nunca trava nem decide começo. */
+    /** Referência curricular histórica, mantida para clientes anteriores; não é dificuldade. */
     levels: ActivityLevelRangeSchema.nullable(),
+    /** A faixa de referência do conteúdo; não descreve a faixa ou a capacidade da pessoa. */
+    ageBand: AgeBandSchema.nullable().optional(),
+    pedagogicalClassifications: LearnerPedagogicalClassificationsSchema.optional(),
     startingInstructions: z.string().trim().min(1).max(4_000),
     objectives: z
       .array(
@@ -98,6 +106,10 @@ export function toLearnerActivityContent(
     selectedId = IdentityUuidSchema.parse(variantId)
   const selected = content.variants.find((item) => item.id === selectedId)
   if (!selected) return null
+  const classifications = toLearnerPedagogicalClassifications(
+    content.record?.pedagogicalClassifications,
+    content.record?.ageBand ?? null,
+  )
   return LearnerActivityContentSchema.parse({
     title: content.title,
     variantId: selected.id,
@@ -108,6 +120,12 @@ export function toLearnerActivityContent(
     format: selected.format,
     estimatedMinutes: selected.estimatedMinutes,
     levels: content.record?.levels ?? null,
+    ...(classifications.length > 0
+      ? {
+          ageBand: content.record?.ageBand ?? null,
+          pedagogicalClassifications: classifications,
+        }
+      : {}),
     startingInstructions: content.startingInstructions,
     objectives: content.objectives.map(({ id, observableResult }) => ({ id, observableResult })),
     criteria: content.criteria.map(({ id, statement }) => ({ id, statement })),

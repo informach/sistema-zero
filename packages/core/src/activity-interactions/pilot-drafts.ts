@@ -1,6 +1,7 @@
 import { INTERACTIVE_CRITERION_RULE_REF } from '../activity-library/criteria'
 import { type ActivityDraftContent, ActivityDraftContentSchema } from '../activity-library/drafts'
 import type { ActivityAreaId } from '../activity-library/record'
+import { missaoSaberPedagogicalClassification } from '../missao-saber/pedagogical-review'
 import type { SkillId } from '../skills'
 import { findMissaoSaberPilotActivity } from './pilot'
 
@@ -71,6 +72,7 @@ export function createMissaoSaberDraft(
   const marking = markings[templateId]
   if (!template || !marking) throw new Error('Modelo do Missão Saber não encontrado.')
   const criterionId = newId()
+  const classification = missaoSaberPedagogicalClassification('informach.missao-saber', templateId)
   return ActivityDraftContentSchema.parse({
     title: template.title,
     description: template.summary,
@@ -109,6 +111,7 @@ export function createMissaoSaberDraft(
       ageBand: template.recommendedAgeBand,
       primaryArea: marking.primaryArea,
       secondaryAreas: marking.secondaryAreas,
+      ...(classification ? { pedagogicalClassifications: [classification] } : {}),
     },
     variants: (['home', 'professional'] as const).map((audience) => ({
       id: newId(),

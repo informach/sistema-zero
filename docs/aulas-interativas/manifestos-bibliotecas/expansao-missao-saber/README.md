@@ -10,10 +10,19 @@ fluxo editorial existente.
 
 | Conjunto | Atividades | Bibliotecas | Arquivos de biblioteca | Guia |
 | --- | ---: | ---: | ---: | --- |
-| Missões, retomadas, investigações e avaliações reservadas | 493 | 10 | 18 | [Acervo](acervo/README.md) |
+| Missões, retomadas, investigações, nove recortes integrados e avaliações reservadas | 502 | 10 | 18 | [Acervo](acervo/README.md) |
 | Laboratórios básicos e avançados | 379 | 5 | 10 | [Laboratórios](laboratorios/README.md) |
 | Desafios de peças no plano e no espaço | 15 | 1 | 1 | [Peças](pecas/README.md) |
-| **Total de atividades distintas** | **887** | **16** | **29** | |
+| **Total de atividades distintas** | **896** | **16** | **29** | |
+
+Os nove recortes do antigo piloto pertencem às bibliotecas canônicas de Explorador, Construtor
+e Inventor; mantêm suas origens, chaves e áreas. Os arquivos de compatibilidade da pasta superior
+identificam essas mesmas bibliotecas, sem acrescentar três coleções separadas.
+
+A [revisão pedagógica](REVISAO-PEDAGOGICA.md) registra o primeiro lote de quatro propostas de
+padrões de repetição para Explorador. O inventário `revisao-pedagogica.json` tem **896 atividades,
+quatro propostas e 892 pendências**, em 16 bibliotecas. Nenhuma proposta está marcada como
+revisada; testes de software não validam dificuldade no uso com aprendizes.
 
 Os 15 manifestos avulsos em `pecas/atividades/` são uma alternativa à biblioteca completa de
 peças. Eles usam as mesmas identidades; não representam 15 atividades adicionais. Os arquivos
@@ -73,3 +82,9 @@ privados, as soluções e as rubricas não pertencem à projeção do aluno.
 O [plano](PLANO.md) identifica os testes executados e as pendências reais. O CI completo é
 obrigatório antes da integração desta alteração ampla em Core. A branch do PR #337 também
 dispara o workflow canônico; o job de deploy permanece restrito a `staging`.
+
+## Conferência da revisão pedagógica
+
+Depois de regenerar os manifestos, execute `bun --no-env-file scripts/missao-saber/generate-review-queue.ts`.
+O mesmo comando com `--check` confere o inventário. Ele distingue prática, avaliações reservadas,
+propostas e pendências; nunca preenche dificuldade pela idade ou pelo ano escolar.

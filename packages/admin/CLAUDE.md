@@ -1,5 +1,24 @@
 # CLAUDE.md — @sistemazero/admin
 
+## Dificuldade dentro da faixa (09/12/2026)
+
+- `PedagogicalClassificationsEditor` é compartilhado pela ficha da atividade e pela aba Faixa e
+  marcações do curso. A inclusão exige faixa, tema e dificuldade escolhidos explicitamente;
+  ausência é **a revisar**, sem inferência de básico a partir de idade, ano ou nível legado.
+- `pedagogicalClassifications` conserva objetivo, justificativa, conhecimentos necessários e
+  apoios. Proposta e revisão editorial são estados distintos; revisão editorial não declara
+  validação com estudantes. Cursos admitem intervalo de dificuldade. Um intervalo já cadastrado
+  é preservado ao editar uma atividade.
+- Os campos `levels` da ficha continuam sendo referências curriculares (0–12), com esse rótulo.
+  Os nomes e os números históricos do contrato não são convertidos em dificuldade pedagógica.
+- No formulário geral do curso, o seletor legado `level + track` diz Configuração das ferramentas
+  e tipo de jogo. As opções e os valores continuam iguais; a orientação leva a dificuldade
+  pedagógica à aba Faixa e marcações, sem alterar os contratos do Estúdio.
+- O formulário do curso preserva o campo opcional e permite limpeza explícita por lista vazia;
+  uma resposta antiga sem o campo não acrescenta classificação nem a remove silenciosamente.
+- Provas dirigidas: `pedagogical-classifications-editor.test.tsx`,
+  `course-band-panel-ui.test.tsx` e regressões da ficha. A validação do contrato é do Core/Members.
+
 ## Manifestos de bibliotecas e atividades (08/12/2026)
 
 - `ActivityManifestImport` aparece na lista de bibliotecas e dentro de cada biblioteca. A lista

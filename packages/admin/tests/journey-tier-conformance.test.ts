@@ -11,7 +11,7 @@ import { COURSE_TIER_OPTIONS } from '../src/lib/types'
 // o members valida, então o seletor segue o catálogo do core.
 describe('conformance admin×core — o nível do curso segue os degraus do core', () => {
   test('COURSE_TIER_OPTIONS ≡ JOURNEY_COURSE_TIERS (conjunto E ORDEM)', () => {
-    // A ORDEM é a do seletor "Nível do curso" (1ª opção = Primeiros Passos 2D).
+    // A ordem do seletor de configuração é preservada (1ª opção = Primeiros Passos 2D).
     expect(COURSE_TIER_OPTIONS.map((o) => `${o.level}-${o.track}`)).toEqual([
       ...JOURNEY_COURSE_TIERS,
     ])

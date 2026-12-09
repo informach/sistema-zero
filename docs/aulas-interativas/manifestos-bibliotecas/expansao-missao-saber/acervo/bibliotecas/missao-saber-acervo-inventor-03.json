@@ -3,11 +3,11 @@
   "kind": "library",
   "sourceNamespace": "informach.missao-saber.acervo",
   "key": "missao-saber-acervo-inventor",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "library": {
     "slug": "missao-saber-acervo-inventor",
     "title": "Missão Saber · Inventor",
-    "description": "Missões, retomadas e investigações autorais de Matemática para a faixa Inventor, com orientação para a família e mediação profissional. Faixa e referências curriculares passam pela revisão editorial do Sistema Zero.",
+    "description": "Missões, retomadas e investigações autorais de Matemática e Pensamento Computacional para a faixa Inventor, com orientação para a família e mediação profissional. Faixa, referências curriculares e dificuldade passam pela revisão editorial do Sistema Zero.",
     "curriculumFramework": null
   },
   "activities": [
@@ -4474,6 +4474,697 @@
             "from": 5,
             "to": 8
           }
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.missao-saber",
+      "key": "missao-saber-inventor-passos-independentes",
+      "contentVersion": 1,
+      "content": {
+        "title": "Contar caminhos com passos independentes",
+        "description": "Organize uma solução respeitando as dependências entre os passos.",
+        "objectives": [
+          {
+            "key": "objetivo-principal",
+            "observableResult": "Distinguir passos independentes de passos que dependem de resultados anteriores.",
+            "criterionKeys": ["resolver-desafio"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resolver-desafio",
+            "statement": "Distinguir passos independentes de passos que dependem de resultados anteriores.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["dividir", "planejar"],
+        "curricularReferences": [],
+        "startingInstructions": "Você vai contar caminhos que passam por um ponto do meio. Organize os passos. Alguns podem trocar de lugar. Use as dicas se precisar. Você pode salvar e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Mais de uma ordem está correta. Peça uma justificativa para as dependências, sem impor uma sequência única.",
+          "Conversa opcional: Quais dois passos podem trocar de lugar sem mudar o método? Por quê?",
+          "Para criar depois, se quiser: Planeje uma pequena criação e encontre duas partes que podem ser preparadas em qualquer ordem."
+        ],
+        "professionalGuidance": [
+          "As contagens dos dois trechos são independentes. A multiplicação depende das duas, e a conferência vem depois. Preserve essa flexibilidade na discussão.",
+          "Conversa opcional: Quais dois passos podem trocar de lugar sem mudar o método? Por quê?",
+          "Extensão de criação: Planeje uma pequena criação e encontre duas partes que podem ser preparadas em qualquer ordem."
+        ],
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Explorar em família",
+            "modality": "interactive",
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "A criança constrói sua resposta, testa e revisa sua estratégia.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": [
+              "Ler o enunciado em voz alta quando necessário.",
+              "Para multiplicar as contagens, as duas precisam estar prontas.",
+              "Contar o primeiro trecho não depende de contar o segundo.",
+              "A conferência compara exemplos com o total calculado."
+            ],
+            "alternatives": [
+              "Fazer uma pausa e continuar a mesma tentativa.",
+              "Explicar o raciocínio em voz alta, sem exigir texto escrito."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Organize os passos",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Você vai contar caminhos que passam por um ponto do meio. Organize os passos. Alguns podem trocar de lugar.",
+                    "hints": [
+                      "Para multiplicar as contagens, as duas precisam estar prontas.",
+                      "Contar o primeiro trecho não depende de contar o segundo.",
+                      "A conferência compara exemplos com o total calculado."
+                    ],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "multiplicar",
+                          "label": "Multiplicar as duas contagens"
+                        },
+                        {
+                          "id": "fim",
+                          "label": "Contar os caminhos do ponto do meio até o fim"
+                        },
+                        {
+                          "id": "conferir",
+                          "label": "Conferir listando alguns caminhos"
+                        },
+                        {
+                          "id": "comeco",
+                          "label": "Contar os caminhos do começo até o ponto do meio"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "precedence",
+                      "constraints": [
+                        ["comeco", "multiplicar"],
+                        ["fim", "multiplicar"],
+                        ["multiplicar", "conferir"]
+                      ],
+                      "explanation": "As duas contagens podem trocar de lugar. A multiplicação precisa de ambas, e a lista de conferência ajuda a encontrar caminhos esquecidos ou repetidos."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "452dc1c4644c39fc21a70f7d888966c7e4bc1b79",
+                      "path": "apps/missao-saber/src/features/content/skills/caminhos.ts",
+                      "sourceActivityId": "caminhos-3-9",
+                      "sourceVersion": 2,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "criterionKeys": ["resolver-desafio"],
+                "assets": []
+              }
+            ]
+          },
+          {
+            "key": "profissional",
+            "title": "Explorar com mediação",
+            "modality": "interactive",
+            "audience": "professional",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "A criança constrói sua resposta, testa e revisa sua estratégia.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": [
+              "Ler o enunciado em voz alta quando necessário.",
+              "Para multiplicar as contagens, as duas precisam estar prontas.",
+              "Contar o primeiro trecho não depende de contar o segundo.",
+              "A conferência compara exemplos com o total calculado."
+            ],
+            "alternatives": [
+              "Fazer uma pausa e continuar a mesma tentativa.",
+              "Explicar o raciocínio em voz alta, sem exigir texto escrito."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Organize os passos",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Você vai contar caminhos que passam por um ponto do meio. Organize os passos. Alguns podem trocar de lugar.",
+                    "hints": [
+                      "Para multiplicar as contagens, as duas precisam estar prontas.",
+                      "Contar o primeiro trecho não depende de contar o segundo.",
+                      "A conferência compara exemplos com o total calculado."
+                    ],
+                    "kind": "ordering",
+                    "config": {
+                      "steps": [
+                        {
+                          "id": "multiplicar",
+                          "label": "Multiplicar as duas contagens"
+                        },
+                        {
+                          "id": "fim",
+                          "label": "Contar os caminhos do ponto do meio até o fim"
+                        },
+                        {
+                          "id": "conferir",
+                          "label": "Conferir listando alguns caminhos"
+                        },
+                        {
+                          "id": "comeco",
+                          "label": "Contar os caminhos do começo até o ponto do meio"
+                        }
+                      ]
+                    },
+                    "solution": {
+                      "mode": "precedence",
+                      "constraints": [
+                        ["comeco", "multiplicar"],
+                        ["fim", "multiplicar"],
+                        ["multiplicar", "conferir"]
+                      ],
+                      "explanation": "As duas contagens podem trocar de lugar. A multiplicação precisa de ambas, e a lista de conferência ajuda a encontrar caminhos esquecidos ou repetidos."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "452dc1c4644c39fc21a70f7d888966c7e4bc1b79",
+                      "path": "apps/missao-saber/src/features/content/skills/caminhos.ts",
+                      "sourceActivityId": "caminhos-3-9",
+                      "sourceVersion": 2,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "criterionKeys": ["resolver-desafio"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 4,
+            "to": 6
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "pc-decomposicao-reuso",
+          "secondaryAreas": ["ma-localizacao-caminhos"],
+          "ageBand": "inventor"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.missao-saber",
+      "key": "missao-saber-inventor-desvie-bloqueio",
+      "contentVersion": 1,
+      "content": {
+        "title": "Desvie do bloqueio",
+        "description": "Compare rotas e procure uma solução que chegue ao destino com menos passos.",
+        "objectives": [
+          {
+            "key": "objetivo-principal",
+            "observableResult": "Comparar soluções válidas usando o número de movimentos como critério da tarefa.",
+            "criterionKeys": ["resolver-desafio"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resolver-desafio",
+            "statement": "Comparar soluções válidas usando o número de movimentos como critério da tarefa.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["planejar", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "Chegue de A até B sem atravessar os bloqueios. Procure uma rota com o menor número de passos. Use as dicas se precisar. Você pode salvar e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Valorize primeiro uma rota que chega. Depois compare os desvios. Não use o tempo que a criança leva como critério de sucesso.",
+          "Conversa opcional: Como você percebeu que não havia um caminho mais curto?",
+          "Para criar depois, se quiser: Crie duas rotas para um personagem e explique qual critério usaria para escolher entre elas."
+        ],
+        "professionalGuidance": [
+          "O número de passos é uma propriedade da solução, não uma medida de rapidez da criança. Diferencie chegar ao destino de otimizar a rota.",
+          "Conversa opcional: Como você percebeu que não havia um caminho mais curto?",
+          "Extensão de criação: Crie duas rotas para um personagem e explique qual critério usaria para escolher entre elas."
+        ],
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Explorar em família",
+            "modality": "interactive",
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "A criança constrói sua resposta, testa e revisa sua estratégia.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Ler o enunciado em voz alta quando necessário.",
+              "Primeiro encontre uma rota que chega ao destino.",
+              "Compare os trechos que vão e voltam sem ajudar no desvio.",
+              "Alguns bloqueios obrigam a sair da linha direta antes de voltar ao destino."
+            ],
+            "alternatives": [
+              "Fazer uma pausa e continuar a mesma tentativa.",
+              "Explicar o raciocínio em voz alta, sem exigir texto escrito."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Monte o caminho",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Chegue de A até B sem atravessar os bloqueios. Procure uma rota com o menor número de passos.",
+                    "hints": [
+                      "Primeiro encontre uma rota que chega ao destino.",
+                      "Compare os trechos que vão e voltam sem ajudar no desvio.",
+                      "Alguns bloqueios obrigam a sair da linha direta antes de voltar ao destino."
+                    ],
+                    "kind": "grid_path",
+                    "config": {
+                      "bounds": {
+                        "minX": 0,
+                        "maxX": 5,
+                        "minY": 0,
+                        "maxY": 5
+                      },
+                      "start": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "target": {
+                        "x": 4,
+                        "y": 3
+                      },
+                      "obstacles": [
+                        {
+                          "x": 1,
+                          "y": 0
+                        },
+                        {
+                          "x": 1,
+                          "y": 1
+                        },
+                        {
+                          "x": 1,
+                          "y": 2
+                        },
+                        {
+                          "x": 3,
+                          "y": 3
+                        }
+                      ],
+                      "allowedCommands": ["N", "E", "S", "W"],
+                      "maxCommands": 40
+                    },
+                    "solution": {
+                      "goal": "shortest",
+                      "explanation": "Sua rota chega ao destino com o menor número de movimentos neste mapa. Outra rota pode empatar usando a mesma quantidade de passos."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "452dc1c4644c39fc21a70f7d888966c7e4bc1b79",
+                      "path": "apps/missao-saber/src/features/labs/runtime/elementary/routes.ts",
+                      "sourceActivityId": "L07.restricoes",
+                      "sourceVersion": 1,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "criterionKeys": ["resolver-desafio"],
+                "assets": []
+              }
+            ]
+          },
+          {
+            "key": "profissional",
+            "title": "Explorar com mediação",
+            "modality": "interactive",
+            "audience": "professional",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "A criança constrói sua resposta, testa e revisa sua estratégia.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 10,
+            "prerequisites": [],
+            "supports": [
+              "Ler o enunciado em voz alta quando necessário.",
+              "Primeiro encontre uma rota que chega ao destino.",
+              "Compare os trechos que vão e voltam sem ajudar no desvio.",
+              "Alguns bloqueios obrigam a sair da linha direta antes de voltar ao destino."
+            ],
+            "alternatives": [
+              "Fazer uma pausa e continuar a mesma tentativa.",
+              "Explicar o raciocínio em voz alta, sem exigir texto escrito."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Monte o caminho",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "Chegue de A até B sem atravessar os bloqueios. Procure uma rota com o menor número de passos.",
+                    "hints": [
+                      "Primeiro encontre uma rota que chega ao destino.",
+                      "Compare os trechos que vão e voltam sem ajudar no desvio.",
+                      "Alguns bloqueios obrigam a sair da linha direta antes de voltar ao destino."
+                    ],
+                    "kind": "grid_path",
+                    "config": {
+                      "bounds": {
+                        "minX": 0,
+                        "maxX": 5,
+                        "minY": 0,
+                        "maxY": 5
+                      },
+                      "start": {
+                        "x": 0,
+                        "y": 0
+                      },
+                      "target": {
+                        "x": 4,
+                        "y": 3
+                      },
+                      "obstacles": [
+                        {
+                          "x": 1,
+                          "y": 0
+                        },
+                        {
+                          "x": 1,
+                          "y": 1
+                        },
+                        {
+                          "x": 1,
+                          "y": 2
+                        },
+                        {
+                          "x": 3,
+                          "y": 3
+                        }
+                      ],
+                      "allowedCommands": ["N", "E", "S", "W"],
+                      "maxCommands": 40
+                    },
+                    "solution": {
+                      "goal": "shortest",
+                      "explanation": "Sua rota chega ao destino com o menor número de movimentos neste mapa. Outra rota pode empatar usando a mesma quantidade de passos."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "452dc1c4644c39fc21a70f7d888966c7e4bc1b79",
+                      "path": "apps/missao-saber/src/features/labs/runtime/elementary/routes.ts",
+                      "sourceActivityId": "L07.restricoes",
+                      "sourceVersion": 1,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "criterionKeys": ["resolver-desafio"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 4,
+            "to": 6
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "pc-programacao-depuracao",
+          "secondaryAreas": ["ma-localizacao-caminhos"],
+          "ageBand": "inventor"
+        }
+      }
+    },
+    {
+      "sourceNamespace": "informach.missao-saber",
+      "key": "missao-saber-inventor-maquina-instrucoes",
+      "contentVersion": 1,
+      "content": {
+        "title": "Máquina de instruções",
+        "description": "Acompanhe uma entrada passando por duas operações e preveja uma nova saída.",
+        "objectives": [
+          {
+            "key": "objetivo-principal",
+            "observableResult": "Aplicar uma sequência de operações e discutir o efeito de trocar sua ordem.",
+            "criterionKeys": ["resolver-desafio"]
+          }
+        ],
+        "criteria": [
+          {
+            "key": "resolver-desafio",
+            "statement": "Aplicar uma sequência de operações e discutir o efeito de trocar sua ordem.",
+            "verification": "interactive_check",
+            "scope": "creator_action",
+            "requiresAuthorialChange": false,
+            "ruleRef": "interactive-response-v1"
+          }
+        ],
+        "skillsPracticed": ["passos", "testar"],
+        "curricularReferences": [],
+        "startingInstructions": "A máquina soma 3 à entrada e depois multiplica o resultado por 2. Qual é a saída quando entra o número 4? Use as dicas se precisar. Você pode salvar e continuar depois.",
+        "playtestProcedure": [],
+        "homeGuide": null,
+        "professionalGuide": null,
+        "homeGuidance": [
+          "Peça que a criança mostre a saída de cada etapa. Um rascunho ajuda a separar a entrada original do resultado intermediário.",
+          "Conversa opcional: O que mudaria se a máquina multiplicasse por 2 antes de somar 3?",
+          "Para criar depois, se quiser: Represente uma máquina com duas operações usando blocos, um desenho ou cartões."
+        ],
+        "professionalGuidance": [
+          "Compare a execução das duas ordens depois da resposta. Use a conversa opcional para conhecer a explicação da criança, sem correção automática por tamanho ou palavras-chave.",
+          "Conversa opcional: O que mudaria se a máquina multiplicasse por 2 antes de somar 3?",
+          "Extensão de criação: Represente uma máquina com duas operações usando blocos, um desenho ou cartões."
+        ],
+        "variants": [
+          {
+            "key": "familia",
+            "title": "Explorar em família",
+            "modality": "interactive",
+            "audience": "home",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "A criança constrói sua resposta, testa e revisa sua estratégia.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": [
+              "Ler o enunciado em voz alta quando necessário.",
+              "A segunda operação recebe o resultado da primeira.",
+              "Escreva o valor intermediário antes de multiplicar.",
+              "Confira a ordem das operações usando um dos exemplos mostrados."
+            ],
+            "alternatives": [
+              "Fazer uma pausa e continuar a mesma tentativa.",
+              "Explicar o raciocínio em voz alta, sem exigir texto escrito."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Encontre a regra",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A máquina soma 3 à entrada e depois multiplica o resultado por 2. Qual é a saída quando entra o número 4?",
+                    "hints": [
+                      "A segunda operação recebe o resultado da primeira.",
+                      "Escreva o valor intermediário antes de multiplicar.",
+                      "Confira a ordem das operações usando um dos exemplos mostrados."
+                    ],
+                    "kind": "pattern",
+                    "config": {
+                      "representation": "machine",
+                      "ruleDescription": "Primeiro some 3. Depois multiplique o resultado por 2.",
+                      "terms": [
+                        {
+                          "input": 1,
+                          "value": "8"
+                        },
+                        {
+                          "input": 2,
+                          "value": "10"
+                        },
+                        {
+                          "input": 3,
+                          "value": "12"
+                        }
+                      ],
+                      "targetInput": 4,
+                      "answerLabel": "Saída da máquina para a entrada 4",
+                      "answerKind": "integer",
+                      "choices": []
+                    },
+                    "solution": {
+                      "mode": "machine",
+                      "multiplier": 2,
+                      "addition": 3,
+                      "multiplyFirst": false,
+                      "explanation": "A entrada 4 vira 7 depois de somar 3. Multiplicar esse resultado por 2 produz 14. Trocar a ordem muda o cálculo."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "452dc1c4644c39fc21a70f7d888966c7e4bc1b79",
+                      "path": "apps/missao-saber/src/features/labs/runtime/algebra/sequences.ts",
+                      "sourceActivityId": "L09.maquina-de-instrucoes",
+                      "sourceVersion": 1,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "criterionKeys": ["resolver-desafio"],
+                "assets": []
+              }
+            ]
+          },
+          {
+            "key": "profissional",
+            "title": "Explorar com mediação",
+            "modality": "interactive",
+            "audience": "professional",
+            "devices": ["desktop", "tablet", "phone"],
+            "format": "solve",
+            "authorialContribution": "A criança constrói sua resposta, testa e revisa sua estratégia.",
+            "requiredChanges": [],
+            "baseline": null,
+            "solution": null,
+            "estimatedMinutes": 8,
+            "prerequisites": [],
+            "supports": [
+              "Ler o enunciado em voz alta quando necessário.",
+              "A segunda operação recebe o resultado da primeira.",
+              "Escreva o valor intermediário antes de multiplicar.",
+              "Confira a ordem das operações usando um dos exemplos mostrados."
+            ],
+            "alternatives": [
+              "Fazer uma pausa e continuar a mesma tentativa.",
+              "Explicar o raciocínio em voz alta, sem exigir texto escrito."
+            ],
+            "steps": [
+              {
+                "key": "resolver",
+                "title": "Encontre a regra",
+                "learnerDocument": null,
+                "workspace": {
+                  "kind": "interactive",
+                  "interaction": {
+                    "version": 1,
+                    "prompt": "A máquina soma 3 à entrada e depois multiplica o resultado por 2. Qual é a saída quando entra o número 4?",
+                    "hints": [
+                      "A segunda operação recebe o resultado da primeira.",
+                      "Escreva o valor intermediário antes de multiplicar.",
+                      "Confira a ordem das operações usando um dos exemplos mostrados."
+                    ],
+                    "kind": "pattern",
+                    "config": {
+                      "representation": "machine",
+                      "ruleDescription": "Primeiro some 3. Depois multiplique o resultado por 2.",
+                      "terms": [
+                        {
+                          "input": 1,
+                          "value": "8"
+                        },
+                        {
+                          "input": 2,
+                          "value": "10"
+                        },
+                        {
+                          "input": 3,
+                          "value": "12"
+                        }
+                      ],
+                      "targetInput": 4,
+                      "answerLabel": "Saída da máquina para a entrada 4",
+                      "answerKind": "integer",
+                      "choices": []
+                    },
+                    "solution": {
+                      "mode": "machine",
+                      "multiplier": 2,
+                      "addition": 3,
+                      "multiplyFirst": false,
+                      "explanation": "A entrada 4 vira 7 depois de somar 3. Multiplicar esse resultado por 2 produz 14. Trocar a ordem muda o cálculo."
+                    },
+                    "provenance": {
+                      "repository": "informach/informach-apps",
+                      "commit": "452dc1c4644c39fc21a70f7d888966c7e4bc1b79",
+                      "path": "apps/missao-saber/src/features/labs/runtime/algebra/sequences.ts",
+                      "sourceActivityId": "L09.maquina-de-instrucoes",
+                      "sourceVersion": 1,
+                      "adaptationVersion": 1
+                    }
+                  }
+                },
+                "criterionKeys": ["resolver-desafio"],
+                "assets": []
+              }
+            ]
+          }
+        ],
+        "record": {
+          "levels": {
+            "from": 5,
+            "to": 6
+          },
+          "suggestedAges": {
+            "from": 11,
+            "to": 12
+          },
+          "primaryArea": "pc-codigos-maquinas",
+          "secondaryAreas": ["ma-operacoes-calculo"],
+          "ageBand": "inventor"
         }
       }
     }

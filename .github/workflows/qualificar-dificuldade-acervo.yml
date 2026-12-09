@@ -1,0 +1,96 @@
+name: Dificuldade por faixa e acervo
+
+on:
+  push:
+    branches: [qa/dificuldade-faixa-acervo]
+  workflow_dispatch:
+
+concurrency:
+  group: dificuldade-acervo-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  contratos-e-interface:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - name: Dependências do lockfile
+        run: bun install --frozen-lockfile
+      - name: Contratos, identidades e primeiro lote
+        run: >-
+          bun --no-env-file test
+          packages/core/tests/learning-difficulty.test.ts
+          packages/core/tests/missao-saber-converter.test.ts
+          packages/core/tests/missao-saber-unified-catalogue.test.ts
+          packages/core/tests/missao-saber-pedagogical-review.test.ts
+          packages/core/tests/activity-manifests.test.ts
+          packages/core/tests/activity-manifests-generated.test.ts
+          packages/members/tests/unit/band-authoring.test.ts
+          packages/members/tests/unit/learner-tracks.test.ts
+      - name: Geradores sem diferenças
+        run: |
+          bun --no-env-file docs/aulas-interativas/manifestos-bibliotecas/generate.ts --check
+          bun --no-env-file scripts/missao-saber/generate.ts --check
+          bun --no-env-file scripts/missao-saber/generate-labs.ts --check
+          bun --no-env-file scripts/missao-saber/generate-review-queue.ts --check
+      - name: Autoria
+        run: >-
+          bun --no-env-file test
+          packages/admin/tests/pedagogical-classifications-editor.test.tsx
+          packages/admin/tests/activity-record-editor.test.tsx
+          packages/admin/tests/course-band-panel-ui.test.tsx
+          packages/admin/tests/journey-tier-conformance.test.ts
+      - name: Aprender, bibliotecas e retorno à trilha
+        working-directory: packages/community-kids
+        run: >-
+          bun --no-env-file test
+          tests/pedagogical-difficulty-badges.test.tsx
+          tests/activity-return.test.ts
+          tests/band-tracks.test.ts
+          tests/nav-back.test.ts
+          tests/course-return.test.ts
+          tests/copy-jornada.test.ts
+          tests/school-nav.test.tsx
+          tests/live-navigation.test.ts
+          tests/nav-menu.test.ts
+          tests/activity-sheet-preferred-variant.test.tsx
+          tests/activity-preferred-variant-page.test.ts
+          tests/activity-catalogue-pagination.test.tsx
+
+  postgres:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: sistemazero
+        ports:
+          - 55432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d sistemazero"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      ACCESS_RIGHTS_TEST_DATABASE_URL: postgres://postgres:postgres@localhost:55432/sistemazero
+      ACCESS_RIGHTS_TEST_REQUIRED: '1'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.3.11'
+      - name: Dependências do lockfile
+        run: bun install --frozen-lockfile
+      - name: Persistência, concorrência e consolidação em banco descartável
+        run: >-
+          bun --no-env-file test
+          packages/members/tests/db/band-authoring.test.ts
+          packages/members/tests/db/course-audience-sync.test.ts
+          packages/members/tests/db/activity-pilot-consolidation-guard.test.ts
+          packages/members/tests/db/missao-saber-consolidation.test.ts

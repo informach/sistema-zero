@@ -10,6 +10,10 @@ import {
   lessonStudioProjectExampleIssues,
   remapStudioExampleContent,
 } from '@sistemazero/core/learning'
+import {
+  preserveCoursePedagogicalClassifications,
+  withoutCoursePedagogicalClassifications,
+} from '@sistemazero/core/learning-difficulty'
 import { and, asc, count, eq, inArray, isNull, ne, or, type SQL, sql } from 'drizzle-orm'
 import { blockRevisionFingerprint } from '../../../domain/course/block-revision'
 import type {
@@ -401,7 +405,10 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
       // planejadas não são mais conferidas e o clone, com `clonedFrom`, nunca foi da Jornada.
       const { creatorSeed: _creatorSeed, ...sourceMetadata } =
         (src.metadata as Record<string, unknown> | null) ?? {}
-      const metadata: Record<string, unknown> = { ...sourceMetadata, clonedFrom: src.slug }
+      const metadata: Record<string, unknown> = {
+        ...withoutCoursePedagogicalClassifications(sourceMetadata),
+        clonedFrom: src.slug,
+      }
 
       const row = {
         id: randomUUID(),
@@ -705,7 +712,12 @@ export class DrizzleContentAdminRepository implements ContentAdminRepository {
                 journeyRole: 'reward',
                 modality: course.modality,
                 learner: course.learner,
-                metadata: course.metadata,
+                // A classificação por faixa só muda na rota band-markings. O valor atual,
+                // relido sob a trava, prevalece sobre o retrato antigo do formulário geral.
+                metadata: preserveCoursePedagogicalClassifications(
+                  course.metadata,
+                  previous?.metadata,
+                ),
                 ...(distribution ? distributionFromChoice(distribution) : {}),
                 updatedAt: new Date(),
                 version: expectedVersion + 1,

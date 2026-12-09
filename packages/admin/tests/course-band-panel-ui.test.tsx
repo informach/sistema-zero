@@ -113,6 +113,30 @@ describe('Faixa e marcações do curso (U4)', () => {
     expect(bnccOrigin({ from: 'course', lessons: [] })).toBe('curso todo')
   })
 
+  test('o formulário preserva as classificações por faixa e permite limpar explicitamente', () => {
+    const classifications = [
+      {
+        ageBand: 'explorador' as const,
+        topic: 'Sequências',
+        difficulty: { from: 'basic' as const, to: 'intermediate' as const },
+        status: 'proposed' as const,
+        objective: 'Prever e testar a ordem das ações.',
+        rationale: 'Combinar relações conhecidas e revisar uma previsão.',
+        prerequisites: ['Reconhecer as ações dos cartões.'],
+        supports: ['Leitura acompanhada.'],
+        rubricVersion: 1 as const,
+      },
+    ]
+    expect(
+      markingsDraft({ ...view, pedagogicalClassifications: classifications })
+        .pedagogicalClassifications,
+    ).toEqual(classifications)
+    expect(
+      markingsDraft({ ...view, pedagogicalClassifications: [] }).pedagogicalClassifications,
+    ).toEqual([])
+    expect(markingsDraft(view).pedagogicalClassifications).toBeUndefined()
+  })
+
   test('mostra a faixa, a área, o apoio, a BNCC do curso e das aulas e as competências', async () => {
     serve()
     const { container, root } = await montar()

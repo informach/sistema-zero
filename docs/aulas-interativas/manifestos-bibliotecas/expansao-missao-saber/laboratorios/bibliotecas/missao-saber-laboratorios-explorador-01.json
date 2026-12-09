@@ -5750,7 +5750,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l09.padrao-repetido",
-      "contentVersion": 1,
+      "contentVersion": 2,
       "content": {
         "title": "O bloco que se repete",
         "description": "Padrões e sequências. A sequência repete o bloco de figuras. Qual figura ocupará a posição indicada no controle? Conte as posições a partir de 1. Mude o comprimento do bloco e faça outra previsão.",
@@ -6069,6 +6069,30 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "explorador",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "explorador",
+              "topic": "Padrões de repetição",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "proposed",
+              "rationale": "Articula comprimento do bloco e posição: pede previsão, alteração de uma condição e comparação com outro caso. O formato de laboratório e a existência de dois casos não tornam a atividade avançada por si sós.",
+              "objective": "Prever uma figura, alterar o comprimento do bloco e explicar como a mudança afeta a previsão em dois casos.",
+              "prerequisites": [
+                "Reconhecer a unidade de repetição e contar posições a partir de um.",
+                "Conhecer o efeito dos controles usados; a operação pode ser ensinada antes da investigação."
+              ],
+              "supports": [
+                "Uma pessoa pode ler as perguntas e registrar fielmente a explicação ditada.",
+                "Usar os botões e o teclado para alterar a montagem.",
+                "Experimentar com materiais da casa quando houver uma representação equivalente.",
+                "Salvar a investigação e continuar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {

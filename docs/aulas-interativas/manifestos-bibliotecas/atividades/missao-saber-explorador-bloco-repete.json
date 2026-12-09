@@ -3,7 +3,7 @@
   "kind": "activity",
   "sourceNamespace": "informach.missao-saber",
   "key": "missao-saber-explorador-bloco-repete",
-  "contentVersion": 1,
+  "contentVersion": 2,
   "content": {
     "title": "O bloco que se repete",
     "description": "Observe um bloco de figuras e descubra a figura de uma nova posição.",
@@ -255,7 +255,30 @@
       },
       "primaryArea": "pc-repeticao",
       "secondaryAreas": ["ma-padroes-igualdade"],
-      "ageBand": "explorador"
+      "ageBand": "explorador",
+      "pedagogicalClassifications": [
+        {
+          "ageBand": "explorador",
+          "topic": "Padrões de repetição",
+          "difficulty": {
+            "from": "basic",
+            "to": "basic"
+          },
+          "status": "proposed",
+          "rationale": "Aplica uma única relação explícita: continuar um bloco de duas figuras numa posição próxima. A escolha é delimitada; leitura, quantidade de cliques e ajuda para operar não definem o nível.",
+          "objective": "Identificar o bloco que recomeça e prever a figura de uma nova posição seguindo a regra declarada.",
+          "prerequisites": [
+            "Reconhecer as figuras usadas ou combinar seus nomes antes de começar.",
+            "Acompanhar as posições a partir de um, com apontamento ou contagem quando necessário."
+          ],
+          "supports": [
+            "Um adulto pode ler o enunciado e os nomes das figuras.",
+            "Apontar as posições e repetir oralmente o bloco, preservando a escolha da criança.",
+            "Fazer uma pausa e continuar a mesma tentativa."
+          ],
+          "rubricVersion": 1
+        }
+      ]
     }
   }
 }

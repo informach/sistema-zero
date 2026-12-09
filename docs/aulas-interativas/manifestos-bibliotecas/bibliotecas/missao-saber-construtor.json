@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "kind": "library",
-  "sourceNamespace": "informach.missao-saber",
-  "key": "missao-saber-construtor",
-  "contentVersion": 1,
+  "sourceNamespace": "informach.missao-saber.acervo",
+  "key": "missao-saber-acervo-construtor",
+  "contentVersion": 2,
   "library": {
-    "slug": "missao-saber-construtor",
+    "slug": "missao-saber-acervo-construtor",
     "title": "Missão Saber · Construtor",
-    "description": "Três desafios de passos, caminhos e padrões para a faixa Construtor, com mediação da família ou de um profissional. Faixa e níveis iniciais para revisão pedagógica; referências BNCC aguardam curadoria.",
+    "description": "Missões, retomadas e investigações autorais de Matemática e Pensamento Computacional para a faixa Construtor, com orientação para a família e mediação profissional. Faixa, referências curriculares e dificuldade passam pela revisão editorial do Sistema Zero.",
     "curriculumFramework": null
   },
   "activities": [

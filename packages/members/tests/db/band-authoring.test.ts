@@ -2,7 +2,10 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test'
 import { randomUUID } from 'node:crypto'
 import { DEFAULT_LEARNING_AREAS } from '@sistemazero/core/band-authoring'
 import { DrizzleBandAuthoringRepository } from '../../src/infrastructure/persistence/drizzle/band-authoring.repository'
+import { DrizzleContentAdminRepository } from '../../src/infrastructure/persistence/drizzle/content-admin.repository'
+import { DrizzleCourseRepository } from '../../src/infrastructure/persistence/drizzle/course.repository'
 import type { DbConnection } from '../../src/infrastructure/persistence/drizzle/db'
+import { pedagogicalClassification } from '../support/pedagogical-classification'
 import { accessRightsDatabaseUrl, openAccessRightsDatabase } from './access-rights-database'
 
 /**
@@ -33,6 +36,128 @@ describe.skipIf(!accessRightsDatabaseUrl)('a autoria das faixas no Postgres', ()
     )
     return id
   }
+
+  test('dificuldade por faixa preserva metadados e omissão, sem reescrever o nível legado', async () => {
+    const id = await curso('Classificação relativa à faixa')
+    await connection.sql.unsafe(
+      `update members.courses set level='avancado', metadata=$2::jsonb where id=$1`,
+      [id, JSON.stringify({ liveCohortEligible: true, future: { version: 2 } })],
+    )
+    const markings = {
+      ageBand: 'explorador' as const,
+      allAges: false,
+      primaryArea: 'criacao-de-jogos',
+      supportCourseId: null,
+      bnccCodes: [],
+      socioSkills: [],
+    }
+    const entries = [pedagogicalClassification()]
+    await Promise.all([
+      repository.saveCourseMarkings(id, { ...markings, pedagogicalClassifications: entries }),
+      connection.sql.unsafe(
+        `update members.courses set metadata=jsonb_set(coalesce(metadata,'{}'::jsonb),'{parallel}', 'true'::jsonb) where id=$1`,
+        [id],
+      ),
+    ])
+    await repository.saveCourseMarkings(id, markings)
+    const [row] = await connection.sql.unsafe(
+      `select level,metadata from members.courses where id=$1`,
+      [id],
+    )
+    expect(row?.level).toBe('avancado')
+    expect(row?.metadata).toEqual({
+      liveCohortEligible: true,
+      future: { version: 2 },
+      parallel: true,
+      pedagogicalClassifications: entries,
+    })
+    expect((await repository.courseMarkings(id))?.pedagogicalClassifications).toEqual(entries)
+    await repository.saveCourseMarkings(id, { ...markings, pedagogicalClassifications: [] })
+    const [cleared] = await connection.sql.unsafe(
+      `select metadata from members.courses where id=$1`,
+      [id],
+    )
+    expect(cleared?.metadata).toEqual({
+      liveCohortEligible: true,
+      future: { version: 2 },
+      parallel: true,
+      pedagogicalClassifications: [],
+    })
+  })
+
+  test('formulário anterior à classificação não a apaga e clone nasce sem a revisão de faixa', async () => {
+    const id = await curso('Curso com revisão de faixa')
+    const reader = new DrizzleCourseRepository(connection.db)
+    const admin = new DrizzleContentAdminRepository(connection.db)
+    const stale = await reader.findCourseById(id)
+    if (!stale) throw new Error('Curso de teste ausente.')
+    const entries = [pedagogicalClassification({ status: 'reviewed' })]
+    await repository.saveCourseMarkings(id, {
+      ageBand: 'explorador',
+      allAges: false,
+      primaryArea: 'criacao-de-jogos',
+      supportCourseId: null,
+      bnccCodes: [],
+      socioSkills: [],
+      pedagogicalClassifications: entries,
+    })
+    expect(
+      await admin.updateCourse({
+        ...stale,
+        title: 'Título novo',
+        metadata: { salesPageUrl: 'https://example.test/curso' },
+      }),
+    ).toBe(true)
+    const current = await reader.findCourseById(id)
+    expect(current?.metadata).toEqual({
+      salesPageUrl: 'https://example.test/curso',
+      pedagogicalClassifications: entries,
+    })
+    if (!current) throw new Error('Curso de teste ausente.')
+    const clone = await admin.cloneCourseTree(id, {
+      expectedSourceVersion: current.version,
+      expectedSourceAudience: 'kids',
+      audience: 'adult',
+      modality: 'recorded',
+      learner: 'child',
+      slug: `clone-${id}`,
+      title: 'Clone sem marcação',
+    })
+    expect(clone?.metadata).toEqual({
+      salesPageUrl: 'https://example.test/curso',
+      clonedFrom: current.slug,
+    })
+    expect((await repository.courseMarkings(clone!.id))?.pedagogicalClassifications).toBeUndefined()
+  })
+
+  test('contrato futuro fica fora do editor e sobrevive a alterações em outras marcações', async () => {
+    const id = await curso('Contrato de uma revisão futura')
+    const future = [{ ...pedagogicalClassification(), rubricVersion: 2, future: true }]
+    await connection.sql.unsafe(`update members.courses set metadata=$2::jsonb where id=$1`, [
+      id,
+      JSON.stringify({ pedagogicalClassifications: future, liveCohortEligible: true }),
+    ])
+    const viewed = await repository.courseMarkings(id)
+    expect(viewed?.pedagogicalClassifications).toBeUndefined()
+    await repository.saveCourseMarkings(id, {
+      ageBand: 'explorador',
+      allAges: false,
+      primaryArea: 'criacao-de-jogos',
+      supportCourseId: null,
+      bnccCodes: [],
+      socioSkills: [],
+      ...(viewed?.pedagogicalClassifications !== undefined
+        ? { pedagogicalClassifications: viewed.pedagogicalClassifications }
+        : {}),
+    })
+    const [row] = await connection.sql.unsafe(`select metadata from members.courses where id=$1`, [
+      id,
+    ])
+    expect(row?.metadata).toEqual({
+      pedagogicalClassifications: future,
+      liveCohortEligible: true,
+    })
+  })
 
   test('a migração grava as áreas padrão; criar repetido não grava; arquivar e desarquivar', async () => {
     const areas = await repository.listAreas()

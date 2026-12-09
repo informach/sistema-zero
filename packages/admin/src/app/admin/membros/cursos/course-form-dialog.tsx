@@ -583,9 +583,10 @@ export function CourseFormDialog({
           </Field>
         )}
         <Field
-          label="Nível do curso"
+          label="Configuração das ferramentas e tipo de jogo"
           htmlFor="clevel"
-          tooltip="A dificuldade (Iniciante, Intermediário, Avançado) e o tipo de jogo (2D ou 3D) do curso. A faixa etária e as marcações ficam na aba Faixa e marcações do curso."
+          tooltip="Configuração histórica do Estúdio e tipo de jogo (2D ou 3D). Os nomes das opções são preservados para manter a compatibilidade dos cursos e das ferramentas."
+          hint="A dificuldade pedagógica por tema e faixa fica na aba Faixa e marcações do curso."
         >
           {/* UM select que escreve os DOIS campos (level + track). */}
           <Select
@@ -602,7 +603,7 @@ export function CourseFormDialog({
               </option>
             ))}
             {/* `lenda` continua no enum do members (cursos antigos), fora de COURSE_TIER_OPTIONS:
-                a opção existe para o curso classificado assim abrir e salvar sem perder o nível. */}
+                a opção existe para o curso antigo abrir e salvar sem perder a configuração. */}
             <option value="lenda:2d">Lenda (classificação histórica)</option>
           </Select>
         </Field>

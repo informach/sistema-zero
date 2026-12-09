@@ -142,6 +142,9 @@ export class BandAuthoringService {
       : null
     return {
       courseId: stored.course.id,
+      ...(stored.pedagogicalClassifications
+        ? { pedagogicalClassifications: stored.pedagogicalClassifications }
+        : {}),
       ageBand: stored.course.ageBand,
       allAges: stored.allAges,
       primaryArea: stored.primaryArea,

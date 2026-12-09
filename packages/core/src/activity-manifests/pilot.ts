@@ -53,25 +53,30 @@ function pilotContent(templateId: string) {
 }
 
 /** Regenerável a partir do mesmo catálogo curado que abastece a autoria do piloto. */
-export function createMissaoSaberManifestFiles(): readonly ActivityManifestPilotFile[] {
-  const entries = MISSAO_SABER_PILOT_ACTIVITIES.map((activity) => ({
+export function createMissaoSaberManifestEntries() {
+  return MISSAO_SABER_PILOT_ACTIVITIES.map((activity) => ({
     sourceNamespace: MISSAO_SABER_MANIFEST_NAMESPACE,
     key: activity.id,
-    contentVersion: 1,
+    contentVersion: activity.id === 'missao-saber-explorador-bloco-repete' ? 2 : 1,
     content: pilotContent(activity.id),
   }))
+}
+
+/** Arquivos antigos continuam importáveis como partes das MESMAS bibliotecas do acervo. */
+export function createMissaoSaberManifestFiles(): readonly ActivityManifestPilotFile[] {
+  const entries = createMissaoSaberManifestEntries()
   const files: ActivityManifestPilotFile[] = bands.map((band) => ({
     path: `bibliotecas/missao-saber-${band.key}.json`,
     manifest: ActivityManifestSchema.parse({
       schemaVersion: 1,
       kind: 'library',
-      sourceNamespace: MISSAO_SABER_MANIFEST_NAMESPACE,
-      key: `missao-saber-${band.key}`,
-      contentVersion: 1,
+      sourceNamespace: 'informach.missao-saber.acervo',
+      key: `missao-saber-acervo-${band.key}`,
+      contentVersion: 2,
       library: {
-        slug: `missao-saber-${band.key}`,
+        slug: `missao-saber-acervo-${band.key}`,
         title: `Missão Saber · ${band.name}`,
-        description: `Três desafios de passos, caminhos e padrões para a faixa ${band.name}, com mediação da família ou de um profissional. Faixa e níveis iniciais para revisão pedagógica; referências BNCC aguardam curadoria.`,
+        description: `Missões, retomadas e investigações autorais de Matemática e Pensamento Computacional para a faixa ${band.name}, com orientação para a família e mediação profissional. Faixa, referências curriculares e dificuldade passam pela revisão editorial do Sistema Zero.`,
         curriculumFramework: null,
       },
       activities: entries.filter(

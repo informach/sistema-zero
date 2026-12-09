@@ -11,7 +11,7 @@ export interface CourseBackTarget {
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
-const TRILHAS: CourseBackTarget = { href: '/trilhas', label: 'Voltar às trilhas' }
+const TRILHAS: CourseBackTarget = { href: '/trilhas', label: 'Voltar para Aprender' }
 
 /** O `?de=` dos itens da trilha desafio (eles moram nas trilhas da faixa seguinte). */
 export const FROM_CHALLENGES = 'desafio'
