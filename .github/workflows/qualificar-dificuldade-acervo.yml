@@ -101,5 +101,6 @@ jobs:
           bun --no-env-file test
           packages/members/tests/db/band-authoring.test.ts
           packages/members/tests/db/course-audience-sync.test.ts
+          packages/members/tests/db/activity-manifests.test.ts
           packages/members/tests/db/activity-pilot-consolidation-guard.test.ts
           packages/members/tests/db/missao-saber-consolidation.test.ts
