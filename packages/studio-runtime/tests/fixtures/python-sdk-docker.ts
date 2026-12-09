@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { chmod, mkdir, readFile } from 'node:fs/promises'
 import path from 'node:path'
 import type { PythonInspectionSandbox } from '../../src/python-inspection'
+import { writePrivatePythonFile } from './python-private-files'
 
 /** Remote QA port for the production adapter. A create reservation is awaited by
  * cleanup so a late Docker creation cannot escape an earlier cancellation. */
@@ -41,7 +42,7 @@ export async function pythonSdkDockerSandbox(directory: string, image: string) {
     },
     async writeFile(input, data) {
       check()
-      await Bun.write(target(input), typeof data === 'string' ? data : new Response(data))
+      await writePrivatePythonFile(target(input), data)
       check()
     },
     async readFile(input) {

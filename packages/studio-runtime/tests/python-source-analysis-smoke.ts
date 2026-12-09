@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { chmod, copyFile, mkdir, open, readFile, stat, writeFile } from 'node:fs/promises'
+import { chmod, copyFile, mkdir, readFile, stat, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { studioPythonExecutionRevision } from '@sistemazero/core/studio/python-execution-content'
 import { prepareStudioPythonNamespace } from '@sistemazero/core/studio/python-namespace'
@@ -26,6 +26,7 @@ import {
 import { sha256 } from '../src/artifacts'
 import type { PythonInspectionSandbox } from '../src/python-inspection'
 import { runIsolatedPythonSourceAnalysis } from '../src/python-source-isolation'
+import { writePrivatePythonFile } from './fixtures/python-private-files'
 
 assert.equal(process.env.GITHUB_ACTIONS, 'true', 'Heavy exact-SDK proof runs in GitHub only.')
 const root = path.resolve(import.meta.dirname, '../../..')
@@ -285,26 +286,7 @@ for (const scenario of [
         await mkdir(target(input), { recursive: true })
       },
       async writeFile(input, body) {
-        if (typeof body === 'string') {
-          await writeFile(target(input), body, 'utf8')
-          return
-        }
-        const output = await open(target(input), 'w'),
-          reader = body.getReader()
-        try {
-          for (;;) {
-            const next = await reader.read()
-            if (next.done) break
-            let offset = 0
-            while (offset < next.value.byteLength) {
-              const result = await output.write(next.value, offset, next.value.byteLength - offset)
-              offset += result.bytesWritten
-            }
-          }
-        } finally {
-          reader.releaseLock()
-          await output.close()
-        }
+        await writePrivatePythonFile(target(input), body)
       },
       async readFile(input) {
         return { content: await readFile(target(input), 'utf8') }
