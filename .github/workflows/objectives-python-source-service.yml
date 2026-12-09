@@ -4,9 +4,12 @@ on:
     branches: [feat/objectives-complete-20261206]
     paths:
       - packages/core/src/studio/python-source-*
+      - packages/core/src/studio/python-sdk-*
+      - packages/core/tests/fixtures/python-sdk.ts
       - packages/core/tests/fixtures/python-source.ts
       - packages/studio-runtime/src/**
       - packages/studio-runtime/tests/python-source-*
+      - packages/studio-runtime/tests/python-sdk-*
       - packages/studio-runtime/tests/python-distribution-fixture.ts
       - packages/studio-runtime/tests/fixtures/python-source-*
       - .github/workflows/objectives-python-source-service.yml
@@ -30,8 +33,8 @@ jobs:
         with:
           bun-version: '1.3.11'
       - run: bun install --frozen-lockfile
-      - run: bun --no-env-file test --cwd packages/core src/studio/python-source-service.test.ts src/studio/python-source-client.test.ts
-      - run: bun --no-env-file test --cwd packages/studio-runtime tests/python-source-isolation.test.ts tests/python-source-requests.test.ts
+      - run: bun --no-env-file test --cwd packages/core src/studio/python-source-service.test.ts src/studio/python-source-client.test.ts src/studio/python-sdk-service.test.ts
+      - run: bun --no-env-file test --cwd packages/studio-runtime tests/python-source-isolation.test.ts tests/python-source-requests.test.ts tests/python-sdk-isolation.test.ts
   native-lifecycle:
     runs-on: ubuntu-24.04
     timeout-minutes: 10

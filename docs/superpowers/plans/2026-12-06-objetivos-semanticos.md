@@ -1473,3 +1473,27 @@ por instância. Distribuição a3f50e1f867d4bc90f9f57509950a3089dd4073f19d3e2d1f
 A curadoria usou project-missions-v1, sem reconstruir o SDK nem executar o modelo;
 a compilação declarativa foi feita separadamente pelo compilador nativo de QA.
 Total desta prova:5 ambientes em3 distribuições, sem admissão automática de outros pins.
+
+
+#### Lote em execução — serviço privado de curadoria (09/12/2026)
+
+Continuação autorizada do desenho já aprovado; execução inline, sem agentes. A
+curadoria tem dono/nonce/geração e finalidade próprios: não reaproveita um recibo de
+compilação como prova do SDK original. Não recebe fonte de aluno/inicial/solução.
+O runtime original é admitido pelo catálogo atual. Snapshot, imports, contexto e
+fonte canônica do curador entram no digest; autorização permanece responsabilidade
+do chamador e é reconferida entre etapas. Retirada exige limpeza confirmada.
+
+- [ ] Core: pedido/referência/comprovante próprios, cercas de contexto/revisão/SDK,
+  curador e digest; não criar grants nem aceitar evidência enviada pelo aluno.
+- [ ] Executor: driver de produção com contrato canônico, execução SDK-only limitada,
+  leitura independente no host, parada confirmada e destruição em todos os caminhos.
+  Reutilizar materialização verificada sem exigir capacidades novas no SDK antigo.
+- [ ] Coordenador: namespace SQLite exclusivo, admissão S2S, nonce, persistência antes
+  de alocar o sandbox, cancelamento anterior à abertura, revogação/configuração,
+  alarmes e retomada da limpeza, recibo sem inventário/fonte após o término.
+- [ ] Cliente/ingresso: autorização atual entre etapas, leitura limitada, sem upload
+  de fontes e sem rota pública de aluno; atestar antes de consumir e retirar ao final.
+- [ ] QA remoto: fronteiras positivas/negativas, ciclo SQL/RPC real, execução do
+  adaptador no SDK real, regressões e tipos; contratos/perfil gerados no GitHub.
+  Continuam separados matching, objetos/injeções tardias e migração dos critérios.

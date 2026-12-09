@@ -32,7 +32,7 @@ export const PYTHON_SDK_CURATION_LIMITS = Object.freeze({
   pages: 4096,
   pageUnits: 768,
 })
-const rootsSchema = z
+export const StudioPythonSdkImportsSchema = z
   .array(StudioPythonModuleNameSchema)
   .max(32)
   .refine((roots) => new Set(roots).size === roots.length)
@@ -93,7 +93,7 @@ export async function prepareStudioPythonSdkCuration(input: {
   const target = await verifyStudioPythonExecutionMetadata(
     copyStudioProjectJson(input.target, { nodes: 10000, textChars: 2 * 1024 * 1024, depth: 32 }),
   )
-  const imports = rootsSchema.parse(input.imports)
+  const imports = StudioPythonSdkImportsSchema.parse(input.imports)
   const features = StudioPythonRuntimeFeaturesSchema.parse(input.runtimeFeatures)
   if (
     !features.includes(PYTHON_PROJECT_MISSION_FEATURE) ||

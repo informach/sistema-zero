@@ -9,6 +9,7 @@ import {
 } from '@sistemazero/core/studio/python-source-service'
 import { z } from 'zod'
 import { PythonInputError } from './python-inputs'
+import { createPythonPrivateMetadata } from './python-private-metadata'
 
 export type PythonSourceStorage = Pick<DurableObjectStorage, 'sql' | 'transactionSync'>
 const changesSchema = z.strictObject({
@@ -28,8 +29,10 @@ export function createPythonSourceStore(storage: PythonSourceStorage) {
   sql.exec(
     'CREATE TABLE IF NOT EXISTS source_job (slot INTEGER PRIMARY KEY CHECK(slot=1), version INTEGER NOT NULL, state TEXT NOT NULL)',
   )
-  sql.exec(
-    'CREATE TABLE IF NOT EXISTS source_metadata (part INTEGER PRIMARY KEY, body BLOB NOT NULL)',
+  const metadataStore = createPythonPrivateMetadata(
+    sql,
+    'source',
+    STUDIO_PYTHON_SOURCE_ANALYSIS_LIMITS.requestBytes + 1024,
   )
   sql.exec('CREATE TABLE IF NOT EXISTS source_files (sha TEXT PRIMARY KEY, body BLOB NOT NULL)')
   const read = () => {
@@ -63,9 +66,6 @@ export function createPythonSourceStore(storage: PythonSourceStorage) {
   function claim(raw: StudioPythonSourceJobState, batch?: unknown) {
     const state = StudioPythonSourceJobStateSchema.parse(raw)
     if (state.stateVersion !== 1) throw new Error('A admissão privada exige a versão inicial.')
-    const bytes = batch === undefined ? undefined : new TextEncoder().encode(JSON.stringify(batch))
-    if (bytes && bytes.byteLength > STUDIO_PYTHON_SOURCE_ANALYSIS_LIMITS.requestBytes + 1024)
-      throw new PythonInputError(413, 'Metadados excessivos na análise privada.')
     return storage.transactionSync(() => {
       const inserted =
         sql
@@ -76,18 +76,7 @@ export function createPythonSourceStore(storage: PythonSourceStorage) {
           )
           .toArray().length > 0
       if (!inserted) return false
-      if (bytes)
-        for (
-          let offset = 0, part = 0;
-          offset < bytes.byteLength;
-          offset += PYTHON_SOURCE_SERVICE_LIMITS.metadataChunkBytes, part++
-        ) {
-          const chunk = bytes.slice(
-            offset,
-            offset + PYTHON_SOURCE_SERVICE_LIMITS.metadataChunkBytes,
-          )
-          sql.exec('INSERT INTO source_metadata(part,body) VALUES(?,?)', part, chunk.buffer)
-        }
+      if (batch !== undefined) metadataStore.write(batch)
       return true
     })
   }
@@ -141,7 +130,7 @@ export function createPythonSourceStore(storage: PythonSourceStorage) {
   }
   const eraseData = () => {
     sql.exec('DELETE FROM source_files')
-    sql.exec('DELETE FROM source_metadata')
+    metadataStore.erase()
   }
   function retire(expected: StudioPythonSourceJobState) {
     return storage.transactionSync(() => {
@@ -158,29 +147,7 @@ export function createPythonSourceStore(storage: PythonSourceStorage) {
   }
   function metadata(reference: StudioPythonSourceReference): unknown {
     requireState(reference, ['uploading', 'running'])
-    const rows = sql
-      .exec<{ part: number; body: ArrayBuffer }>(
-        'SELECT part,body FROM source_metadata ORDER BY part',
-      )
-      .toArray()
-    let total = 0
-    for (const [index, row] of rows.entries()) {
-      if (
-        row.part !== index ||
-        row.body.byteLength > PYTHON_SOURCE_SERVICE_LIMITS.metadataChunkBytes
-      )
-        throw new Error('Metadados privados incompletos.')
-      total += row.body.byteLength
-    }
-    if (!rows.length || total > STUDIO_PYTHON_SOURCE_ANALYSIS_LIMITS.requestBytes + 1024)
-      throw new Error('Metadados privados inválidos.')
-    const bytes = new Uint8Array(total)
-    let offset = 0
-    for (const row of rows) {
-      bytes.set(new Uint8Array(row.body), offset)
-      offset += row.body.byteLength
-    }
-    return JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes))
+    return metadataStore.read()
   }
   function putFile(
     reference: StudioPythonSourceReference,
