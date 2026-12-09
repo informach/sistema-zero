@@ -43,11 +43,11 @@ export default async function TrilhasPage() {
     <KidsBand tone="creme" innerClassName="flex flex-col gap-8">
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex min-w-0 flex-col gap-2">
-          <h1 className="sz-display text-[2.75rem] leading-none">Trilhas</h1>
+          <h1 className="sz-display text-[2.75rem] leading-none">Aprender</h1>
           <p className="m-0 text-[1.1875rem] text-muted-foreground">
             {band
-              ? `Você está na faixa ${bandName(band, catalog)}. Escolha uma trilha e vá no seu ritmo.`
-              : 'Escolha uma trilha e vá no seu ritmo.'}
+              ? `Trilhas da faixa ${bandName(band, catalog)}, com cursos e atividades. Escolha e vá no seu ritmo.`
+              : 'Trilhas com cursos e atividades. Escolha e vá no seu ritmo.'}
           </p>
         </div>
         {band ? <BandChip band={band} catalog={catalog} large /> : null}
@@ -110,8 +110,8 @@ export default async function TrilhasPage() {
             </span>
           </div>
           <p className="m-0 text-muted-foreground">
-            Coisas um pouco mais difíceis, que vêm da próxima faixa. Pode tentar, parar e voltar
-            depois.
+            Uma seleção de outra faixa para experimentar quando quiser. Pode tentar, pedir ajuda,
+            parar e voltar depois.
           </p>
           <div className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,21.25rem),1fr))]">
             {challenges.map((group) => (
@@ -167,6 +167,23 @@ export default async function TrilhasPage() {
           ) : null}
         </div>
       ) : null}
+
+      <section aria-labelledby="explorar-atividades" className="kids-carta flex flex-col gap-3 p-6">
+        <h2 id="explorar-atividades" className="sz-display text-[1.375rem]">
+          Explorar atividades
+        </h2>
+        <p className="m-0 text-muted-foreground">
+          Abra uma biblioteca, escolha uma atividade ou retome o que já começou.
+        </p>
+        <div className="flex flex-wrap gap-3">
+          <Link href="/bibliotecas" className="sz-btn-gradient min-h-11 px-5">
+            Ver minhas bibliotecas
+          </Link>
+          <Link href="/atividades" className="sz-btn-gradient sz-btn-contorno min-h-11 px-5">
+            Para fazer e continuar
+          </Link>
+        </div>
+      </section>
     </KidsBand>
   )
 }

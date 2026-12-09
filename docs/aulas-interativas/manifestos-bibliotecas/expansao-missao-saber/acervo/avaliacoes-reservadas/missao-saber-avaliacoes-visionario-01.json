@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.missao-saber.acervo",
   "key": "missao-saber-avaliacoes-visionario",
-  "contentVersion": 1,
+  "contentVersion": 3,
   "library": {
     "slug": "missao-saber-avaliacoes-visionario",
     "title": "Percursos de avaliação · Visionário",
@@ -14,7 +14,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.diagnostic.obmep-n3",
-      "contentVersion": 201,
+      "contentVersion": 203,
       "content": {
         "title": "Diagnóstico · Estruturas e demonstrações",
         "description": "Mapear estratégias de entrada sem conceder domínio antecipado.",
@@ -137,7 +137,62 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT302",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT507",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT310",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA24",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05MA23",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT503",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT308",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "As atividades deste percurso são autorais, reservadas e não reproduzem uma edição oficial.\n\nResponda no seu ritmo. A devolutiva ficará disponível depois de encerrar o percurso.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1635,6 +1690,141 @@
           "primaryArea": "ma-dados-graficos",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Funções afins e quadráticas",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 1: Reconstruir o modelo de função afim a partir de dois pares de valores e determinar o termo independente. Item 8: Identificar a abscissa do vértice de uma parábola usando a simetria entre duas raízes dadas. É uma parte da investigação de extremos, sem contexto de otimização.",
+              "objective": "Resolver as questões deste recorte de funções afins e quadráticas, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "visionario",
+              "topic": "Progressões aritméticas",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 2: Relacionar índice, termo inicial e razão de uma progressão aritmética para calcular um termo distante; associação formal com função afim não é exigida. Item 9: Relacionar o termo final, a quantidade de termos e o emparelhamento dos extremos para somar uma progressão aritmética.",
+              "objective": "Resolver as questões deste recorte de progressões aritméticas, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "visionario",
+              "topic": "Estruturas numéricas e divisibilidade",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Item 3: Relacionar fatores primos à contagem de divisores positivos por escolhas dos expoentes. Item 10: Identificar a periodicidade dos restos de potências e usar a posição no ciclo para determinar um resto distante. Não se exige escrever o fluxograma previsto na habilidade de sequências.",
+              "objective": "Resolver as questões deste recorte de estruturas numéricas e divisibilidade, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "visionario",
+              "topic": "Relações geométricas",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 4: Usar a soma dos ângulos internos de um triângulo para determinar o ângulo faltante; a construção do triângulo não é exigida. Item 11: Aplicar a semelhança de triângulos para relacionar o fator linear com a razão entre áreas.",
+              "objective": "Resolver as questões deste recorte de relações geométricas, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "visionario",
+              "topic": "Agrupamentos e contagem",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 5: Contar agrupamentos não ordenados de pessoas, distinguindo comissão sem cargos de escolhas ordenadas. Item 12: Contar sequências com ao menos uma ocorrência por diferença entre o total e o caso complementar.",
+              "objective": "Resolver as questões deste recorte de agrupamentos e contagem, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "visionario",
+              "topic": "Probabilidades e eventos",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Item 6: Calcular a razão entre resultados favoráveis e o total de resultados equiprováveis de uma única retirada ou giro.",
+              "objective": "Resolver as questões deste recorte de probabilidades e eventos, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "visionario",
+              "topic": "Garantias e argumentação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Item 7: Determinar uma garantia mínima pelo pior caso e uma unidade adicional. O princípio das gavetas não tem código específico diretamente evidenciado por este enunciado; não atribuir um código apenas por haver multiplicação auxiliar.",
+              "objective": "Resolver as questões deste recorte de garantias e argumentação, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -1663,7 +1853,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.exam.obmep-n3",
-      "contentVersion": 301,
+      "contentVersion": 303,
       "content": {
         "title": "Avaliação formativa · Estruturas e demonstrações",
         "description": "Observar transferência para problemas inéditos depois do percurso.",
@@ -1786,7 +1976,62 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT302",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT507",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT310",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA24",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05MA23",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT503",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA11",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT308",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "As atividades deste percurso são autorais, reservadas e não reproduzem uma edição oficial.\n\nResponda no seu ritmo. A devolutiva ficará disponível depois de encerrar o percurso.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3284,6 +3529,141 @@
           "primaryArea": "ma-dados-graficos",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Funções afins e quadráticas",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 1: Reconstruir o modelo de função afim a partir de dois pares de valores e determinar o termo independente. Item 8: Identificar a abscissa do vértice de uma parábola usando a simetria entre duas raízes dadas. É uma parte da investigação de extremos, sem contexto de otimização.",
+              "objective": "Resolver as questões deste recorte de funções afins e quadráticas, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "visionario",
+              "topic": "Progressões aritméticas",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 2: Relacionar índice, termo inicial e razão de uma progressão aritmética para calcular um termo distante; associação formal com função afim não é exigida. Item 9: Relacionar o termo final, a quantidade de termos e o emparelhamento dos extremos para somar uma progressão aritmética.",
+              "objective": "Resolver as questões deste recorte de progressões aritméticas, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "visionario",
+              "topic": "Estruturas numéricas e divisibilidade",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Item 3: Relacionar fatores primos à contagem de divisores positivos por escolhas dos expoentes. Item 10: Identificar a periodicidade dos restos de potências e usar a posição no ciclo para determinar um resto distante. Não se exige escrever o fluxograma previsto na habilidade de sequências.",
+              "objective": "Resolver as questões deste recorte de estruturas numéricas e divisibilidade, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "visionario",
+              "topic": "Relações geométricas",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 4: Usar a soma dos ângulos internos de um triângulo para determinar o ângulo faltante; a construção do triângulo não é exigida. Item 11: Aplicar a semelhança de triângulos para relacionar o fator linear com a razão entre áreas.",
+              "objective": "Resolver as questões deste recorte de relações geométricas, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "visionario",
+              "topic": "Agrupamentos e contagem",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 5: Contar agrupamentos não ordenados de pessoas, distinguindo comissão sem cargos de escolhas ordenadas. Item 12: Contar sequências com ao menos uma ocorrência por diferença entre o total e o caso complementar.",
+              "objective": "Resolver as questões deste recorte de agrupamentos e contagem, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "visionario",
+              "topic": "Probabilidades e eventos",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Item 6: Calcular a razão entre resultados favoráveis e o total de resultados equiprováveis de uma única retirada ou giro.",
+              "objective": "Resolver as questões deste recorte de probabilidades e eventos, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "visionario",
+              "topic": "Garantias e argumentação",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Item 7: Determinar uma garantia mínima pelo pior caso e uma unidade adicional. O princípio das gavetas não tem código específico diretamente evidenciado por este enunciado; não atribuir um código apenas por haver multiplicação auxiliar.",
+              "objective": "Resolver as questões deste recorte de garantias e argumentação, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -3312,7 +3692,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.diagnostic.canguru-j",
-      "contentVersion": 201,
+      "contentVersion": 203,
       "content": {
         "title": "Diagnóstico · Relacionar e comparar",
         "description": "Mapear estratégias de entrada sem conceder domínio antecipado.",
@@ -3435,7 +3815,62 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT302",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT507",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT310",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA24",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA16",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT503",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT308",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "As atividades deste percurso são autorais, reservadas e não reproduzem uma edição oficial.\n\nResponda no seu ritmo. A devolutiva ficará disponível depois de encerrar o percurso.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4933,6 +5368,141 @@
           "primaryArea": "ma-dados-graficos",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Funções afins e quadráticas",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 1: Reconstruir o modelo de função afim a partir de dois pares de valores e determinar o termo independente. Item 8: Identificar a abscissa do vértice de uma parábola usando a simetria entre duas raízes dadas. É uma parte da investigação de extremos, sem contexto de otimização.",
+              "objective": "Resolver as questões deste recorte de funções afins e quadráticas, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "visionario",
+              "topic": "Progressões aritméticas",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 2: Relacionar índice, termo inicial e razão de uma progressão aritmética para calcular um termo distante; associação formal com função afim não é exigida. Item 9: Relacionar o termo final, a quantidade de termos e o emparelhamento dos extremos para somar uma progressão aritmética.",
+              "objective": "Resolver as questões deste recorte de progressões aritméticas, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "visionario",
+              "topic": "Agrupamentos e contagem",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 3: Contar agrupamentos não ordenados de pessoas, distinguindo comissão sem cargos de escolhas ordenadas. Item 10: Contar sequências com ao menos uma ocorrência por diferença entre o total e o caso complementar.",
+              "objective": "Resolver as questões deste recorte de agrupamentos e contagem, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "visionario",
+              "topic": "Relações geométricas",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 4: Usar a soma dos ângulos internos de um triângulo para determinar o ângulo faltante; a construção do triângulo não é exigida. Item 11: Aplicar a semelhança de triângulos para relacionar o fator linear com a razão entre áreas.",
+              "objective": "Resolver as questões deste recorte de relações geométricas, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "visionario",
+              "topic": "Polinômios e expressões algébricas",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 5: Calcular o valor numérico de uma expressão polinomial como parte da aplicação do teorema do resto. O teorema da divisão de polinômios não é coberto integralmente por este código. Item 12: Relacionar soma e produto de raízes a uma identidade algébrica para calcular uma expressão sem determinar cada raiz separadamente.",
+              "objective": "Resolver as questões deste recorte de polinômios e expressões algébricas, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "visionario",
+              "topic": "Aplicação de fórmula de soma",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Item 6: Substituir a quantidade de termos na fórmula n² já fornecida. A questão não exige produzir uma prova por indução.",
+              "objective": "Resolver as questões deste recorte de aplicação de fórmula de soma, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "visionario",
+              "topic": "Distâncias no plano cartesiano",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 7: Determinar distância entre pontos a partir das diferenças de coordenadas e do triângulo retângulo formado.",
+              "objective": "Resolver as questões deste recorte de distâncias no plano cartesiano, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -4961,7 +5531,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.exam.canguru-j",
-      "contentVersion": 301,
+      "contentVersion": 303,
       "content": {
         "title": "Avaliação formativa · Relacionar e comparar",
         "description": "Observar transferência para problemas inéditos depois do percurso.",
@@ -5084,7 +5654,62 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT302",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT507",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT310",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA24",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA16",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT503",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT308",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "As atividades deste percurso são autorais, reservadas e não reproduzem uma edição oficial.\n\nResponda no seu ritmo. A devolutiva ficará disponível depois de encerrar o percurso.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -6582,6 +7207,141 @@
           "primaryArea": "ma-dados-graficos",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Funções afins e quadráticas",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 1: Reconstruir o modelo de função afim a partir de dois pares de valores e determinar o termo independente. Item 8: Identificar a abscissa do vértice de uma parábola usando a simetria entre duas raízes dadas. É uma parte da investigação de extremos, sem contexto de otimização.",
+              "objective": "Resolver as questões deste recorte de funções afins e quadráticas, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "visionario",
+              "topic": "Progressões aritméticas",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 2: Relacionar índice, termo inicial e razão de uma progressão aritmética para calcular um termo distante; associação formal com função afim não é exigida. Item 9: Relacionar o termo final, a quantidade de termos e o emparelhamento dos extremos para somar uma progressão aritmética.",
+              "objective": "Resolver as questões deste recorte de progressões aritméticas, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "visionario",
+              "topic": "Agrupamentos e contagem",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 3: Contar agrupamentos não ordenados de pessoas, distinguindo comissão sem cargos de escolhas ordenadas. Item 10: Contar sequências com ao menos uma ocorrência por diferença entre o total e o caso complementar.",
+              "objective": "Resolver as questões deste recorte de agrupamentos e contagem, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "visionario",
+              "topic": "Relações geométricas",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 4: Usar a soma dos ângulos internos de um triângulo para determinar o ângulo faltante; a construção do triângulo não é exigida. Item 11: Aplicar a semelhança de triângulos para relacionar o fator linear com a razão entre áreas.",
+              "objective": "Resolver as questões deste recorte de relações geométricas, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "visionario",
+              "topic": "Polinômios e expressões algébricas",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 5: Calcular o valor numérico de uma expressão polinomial como parte da aplicação do teorema do resto. O teorema da divisão de polinômios não é coberto integralmente por este código. Item 12: Relacionar soma e produto de raízes a uma identidade algébrica para calcular uma expressão sem determinar cada raiz separadamente.",
+              "objective": "Resolver as questões deste recorte de polinômios e expressões algébricas, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "visionario",
+              "topic": "Aplicação de fórmula de soma",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Item 6: Substituir a quantidade de termos na fórmula n² já fornecida. A questão não exige produzir uma prova por indução.",
+              "objective": "Resolver as questões deste recorte de aplicação de fórmula de soma, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "visionario",
+              "topic": "Distâncias no plano cartesiano",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 7: Determinar distância entre pontos a partir das diferenças de coordenadas e do triângulo retângulo formado.",
+              "objective": "Resolver as questões deste recorte de distâncias no plano cartesiano, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -6610,7 +7370,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.diagnostic.canguru-s",
-      "contentVersion": 301,
+      "contentVersion": 303,
       "content": {
         "title": "Diagnóstico · Integrar e explicar",
         "description": "Mapear estratégias de entrada sem conceder domínio antecipado.",
@@ -6733,7 +7493,50 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT308",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT310",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05MA23",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT304",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT309",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT312",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "As atividades deste percurso são autorais, reservadas e não reproduzem uma edição oficial.\n\nResponda no seu ritmo. A devolutiva ficará disponível depois de encerrar o percurso.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -8231,6 +9034,122 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Equações quadráticas e exponenciais",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Item 1: Determinar raízes de uma equação quadrática por fatoração ou relações entre coeficientes e escolher a maior. Item 7: Resolver a igualdade entre potências de mesma base para encontrar a entrada. É mobilização algébrica parcial, sem estudo de variação contextual.",
+              "objective": "Resolver as questões deste recorte de equações quadráticas e exponenciais, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "visionario",
+              "topic": "Relações trigonométricas",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Item 2: Aplicar uma relação trigonométrica num triângulo retângulo com ângulo e hipotenusa conhecidos. Item 8: Aplicar diretamente a expressão da área de um triângulo a partir de dois lados e do ângulo compreendido.",
+              "objective": "Resolver as questões deste recorte de relações trigonométricas, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "visionario",
+              "topic": "Poliedros e volumes",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Item 3: Determinar o número de arestas pela aplicação direta da relação de Euler, com os números de vértices e faces informados. Item 9: Calcular o volume de um cone com raio e altura informados, expressando o resultado em função de π.",
+              "objective": "Resolver as questões deste recorte de poliedros e volumes, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "visionario",
+              "topic": "Agrupamentos e contagem",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 4: Contar agrupamentos não ordenados de pessoas, distinguindo comissão sem cargos de escolhas ordenadas. Item 10: Contar sequências com ao menos uma ocorrência por diferença entre o total e o caso complementar.",
+              "objective": "Resolver as questões deste recorte de agrupamentos e contagem, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "visionario",
+              "topic": "Probabilidades e eventos",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 5: Calcular a razão entre resultados favoráveis e o total de resultados equiprováveis de uma única retirada ou giro. Item 11: Combinar tentativas independentes e usar o evento complementar para calcular ao menos um sucesso.",
+              "objective": "Resolver as questões deste recorte de probabilidades e eventos, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "visionario",
+              "topic": "Conjuntos e combinações lógicas",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 6: Contar a interseção mínima de dois grupos por limites para a união, evitando contagem duplicada de elementos. Item 12: Contar combinações de dois valores possíveis por proposição. A tarefa conta linhas, sem pedir avaliação de conectivos lógicos.",
+              "objective": "Resolver as questões deste recorte de conjuntos e combinações lógicas, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -8258,7 +9177,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.exam.canguru-s",
-      "contentVersion": 401,
+      "contentVersion": 403,
       "content": {
         "title": "Avaliação formativa · Integrar e explicar",
         "description": "Observar transferência para problemas inéditos depois do percurso.",
@@ -8381,7 +9300,56 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT308",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06MA17",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT310",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05MA23",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT304",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT309",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT312",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "As atividades deste percurso são autorais, reservadas e não reproduzem uma edição oficial.\n\nResponda no seu ritmo. A devolutiva ficará disponível depois de encerrar o percurso.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -9879,6 +10847,122 @@
           "primaryArea": "ma-padroes-igualdade",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Equações quadráticas e exponenciais",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Item 1: Determinar raízes de uma equação quadrática por fatoração ou relações entre coeficientes e escolher a maior. Item 7: Resolver a igualdade entre potências de mesma base para encontrar a entrada. É mobilização algébrica parcial, sem estudo de variação contextual.",
+              "objective": "Resolver as questões deste recorte de equações quadráticas e exponenciais, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "visionario",
+              "topic": "Relações trigonométricas",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Item 2: Aplicar uma relação trigonométrica num triângulo retângulo com ângulo e hipotenusa conhecidos. Item 8: Aplicar diretamente a expressão da área de um triângulo a partir de dois lados e do ângulo compreendido.",
+              "objective": "Resolver as questões deste recorte de relações trigonométricas, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "visionario",
+              "topic": "Poliedros e volumes",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Item 3: Determinar o número de arestas pela aplicação direta da relação de Euler, com os números de vértices e faces informados. Item 9: Calcular o volume de um cone com raio e altura informados, expressando o resultado em função de π.",
+              "objective": "Resolver as questões deste recorte de poliedros e volumes, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "visionario",
+              "topic": "Agrupamentos e contagem",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 4: Contar agrupamentos não ordenados de pessoas, distinguindo comissão sem cargos de escolhas ordenadas. Item 10: Contar sequências com ao menos uma ocorrência por diferença entre o total e o caso complementar.",
+              "objective": "Resolver as questões deste recorte de agrupamentos e contagem, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "visionario",
+              "topic": "Probabilidades e eventos",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 5: Calcular a razão entre resultados favoráveis e o total de resultados equiprováveis de uma única retirada ou giro. Item 11: Combinar tentativas independentes e usar o evento complementar para calcular ao menos um sucesso.",
+              "objective": "Resolver as questões deste recorte de probabilidades e eventos, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "visionario",
+              "topic": "Conjuntos e combinações lógicas",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 6: Contar a interseção mínima de dois grupos por limites para a união, evitando contagem duplicada de elementos. Item 12: Contar combinações de dois valores possíveis por proposição. A tarefa conta linhas, sem pedir avaliação de conectivos lógicos.",
+              "objective": "Resolver as questões deste recorte de conjuntos e combinações lógicas, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -9906,7 +10990,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.diagnostic.olitef-n3",
-      "contentVersion": 201,
+      "contentVersion": 203,
       "content": {
         "title": "Diagnóstico · Analisar com premissas",
         "description": "Mapear estratégias de entrada sem conceder domínio antecipado.",
@@ -10029,7 +11113,44 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA02",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT302",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT304",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "As atividades deste percurso são autorais, reservadas e não reproduzem uma edição oficial.\n\nResponda no seu ritmo. A devolutiva ficará disponível depois de encerrar o percurso.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -11527,6 +12648,103 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Modelos de custo e capitalização",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 1: Calcular acréscimo percentual sobre capital constante e adicionar os juros ao capital para obter o montante. Item 6: Construir e comparar duas funções afins de custo, distinguindo o ponto de empate do primeiro inteiro de vantagem. Item 11: Relacionar crescimento composto por período e taxa equivalente acumulada, distinguindo composição de soma de taxas.",
+              "objective": "Resolver as questões deste recorte de modelos de custo e capitalização, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "visionario",
+              "topic": "Valores em diferentes momentos",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 2: Inverter o fator de crescimento de um período para comparar um valor futuro com seu equivalente atual. Item 7: Comparar o total nominal parcelado com o preço à vista e expressar a diferença como taxa percentual. Item 12: Aplicar um modelo exponencial de capitalização com taxa e número de períodos dados para obter o montante.",
+              "objective": "Resolver as questões deste recorte de valores em diferentes momentos, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "visionario",
+              "topic": "Rendimento líquido",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 3: Aplicar uma taxa de imposto somente ao rendimento e comparar as taxas líquidas de duas aplicações. Item 8: Separar capital, rendimento bruto e imposto sobre o rendimento para obter o capital final líquido.",
+              "objective": "Resolver as questões deste recorte de rendimento líquido, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "visionario",
+              "topic": "Variações e composição de carteira",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 4: Compor fatores de aumento e desconto sucessivos, distinguindo-os da soma direta das taxas. Item 9: Combinar pesos da carteira com variações positivas e negativas para determinar a taxa total ponderada.",
+              "objective": "Resolver as questões deste recorte de variações e composição de carteira, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "visionario",
+              "topic": "Cenários de renda e custo",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 5: Atualizar a renda por uma queda percentual e confrontar o resultado com despesas mantidas para determinar saldo ou déficit. Item 10: Modelar receita de contribuição e custo fixo após mudança de margem e obter a menor quantidade inteira sem prejuízo.",
+              "objective": "Resolver as questões deste recorte de cenários de renda e custo, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -11553,7 +12771,7 @@
     {
       "sourceNamespace": "informach.missao-saber.acervo",
       "key": "bank.exam.olitef-n3",
-      "contentVersion": 301,
+      "contentVersion": 303,
       "content": {
         "title": "Avaliação formativa · Analisar com premissas",
         "description": "Observar transferência para problemas inéditos depois do percurso.",
@@ -11676,7 +12894,44 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA02",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT302",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT304",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "As atividades deste percurso são autorais, reservadas e não reproduzem uma edição oficial.\n\nResponda no seu ritmo. A devolutiva ficará disponível depois de encerrar o percurso.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -13174,6 +14429,103 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "visionario",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "visionario",
+              "topic": "Modelos de custo e capitalização",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 1: Calcular acréscimo percentual sobre capital constante e adicionar os juros ao capital para obter o montante. Item 6: Construir e comparar duas funções afins de custo, distinguindo o ponto de empate do primeiro inteiro de vantagem. Item 11: Relacionar crescimento composto por período e taxa equivalente acumulada, distinguindo composição de soma de taxas.",
+              "objective": "Resolver as questões deste recorte de modelos de custo e capitalização, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "visionario",
+              "topic": "Valores em diferentes momentos",
+              "difficulty": {
+                "from": "basic",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 2: Inverter o fator de crescimento de um período para comparar um valor futuro com seu equivalente atual. Item 7: Comparar o total nominal parcelado com o preço à vista e expressar a diferença como taxa percentual. Item 12: Aplicar um modelo exponencial de capitalização com taxa e número de períodos dados para obter o montante.",
+              "objective": "Resolver as questões deste recorte de valores em diferentes momentos, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "visionario",
+              "topic": "Rendimento líquido",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 3: Aplicar uma taxa de imposto somente ao rendimento e comparar as taxas líquidas de duas aplicações. Item 8: Separar capital, rendimento bruto e imposto sobre o rendimento para obter o capital final líquido.",
+              "objective": "Resolver as questões deste recorte de rendimento líquido, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "visionario",
+              "topic": "Variações e composição de carteira",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 4: Compor fatores de aumento e desconto sucessivos, distinguindo-os da soma direta das taxas. Item 9: Combinar pesos da carteira com variações positivas e negativas para determinar a taxa total ponderada.",
+              "objective": "Resolver as questões deste recorte de variações e composição de carteira, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            },
+            {
+              "ageBand": "visionario",
+              "topic": "Cenários de renda e custo",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Item 5: Atualizar a renda por uma queda percentual e confrontar o resultado com despesas mantidas para determinar saldo ou déficit. Item 10: Modelar receita de contribuição e custo fixo após mudança de margem e obter a menor quantidade inteira sem prejuízo.",
+              "objective": "Resolver as questões deste recorte de cenários de renda e custo, registrando a resposta e observando a devolutiva após encerrar o banco.",
+              "prerequisites": [
+                "Reconhecer as representações e operações presentes nos enunciados deste recorte; a necessidade de apoio deve ser observada sem definir um nível da pessoa."
+              ],
+              "supports": [
+                "Uma pessoa pode ler o enunciado e registrar fielmente a resposta ditada, sem indicar estratégias de solução.",
+                "Usar recursos de acesso e fazer pausas conforme a proposta de aplicação, registrando as condições."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {

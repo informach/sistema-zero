@@ -451,6 +451,10 @@ function qualifyPreviewSummary(preview: CreationAnchoringPreview): Summary {
     planned: preview.batches.reduce((sum, batch) => sum + batch.length, 0),
     batches: preview.batches.length,
     skipped: countBy(preview.skipped.map((entry) => entry.reason)) as Record<string, number>,
-    needsReview: preview.needsReview.length,
+    // Por motivo (sem ids): a revisão recusada se diagnostica pela tela, sem o arquivo do CLI.
+    needsReview: countBy(preview.needsReview.map((entry) => entry.reason)) as Record<
+      string,
+      number
+    >,
   }
 }

@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
 import { BandChip, Thumb, TrackProgressBar } from '@/components/kids/band-tracks/track-parts'
 import { KidsBand } from '@/components/kids/kids-band'
+import { PedagogicalDifficultyBadges } from '@/components/kids/pedagogical-difficulty-badges'
 import {
   alsoIn,
   areaName,
@@ -55,7 +56,7 @@ export default async function TrilhaPage({ params }: { params: Promise<{ id: str
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex min-w-0 flex-col gap-2">
           <Link href="/trilhas" className="font-bold text-muted-foreground text-sm">
-            ‹ Trilhas
+            ‹ Aprender
           </Link>
           <h1 className="sz-display text-[2.5rem] leading-none">{track.name}</h1>
           <p className="m-0 text-[1.1875rem] text-muted-foreground">
@@ -116,6 +117,10 @@ export default async function TrilhaPage({ params }: { params: Promise<{ id: str
                   />
                   <span className="flex min-w-0 flex-1 flex-col gap-1">
                     <span className="font-extrabold">{item.title}</span>
+                    <PedagogicalDifficultyBadges
+                      classifications={item.pedagogicalClassifications}
+                      ageBand={view?.band.band}
+                    />
                     <span className="text-muted-foreground text-sm">
                       {status.line}
                       {extra ? ` · ${extra}` : ''}

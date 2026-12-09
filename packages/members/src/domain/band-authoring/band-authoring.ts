@@ -8,6 +8,7 @@ import type {
   LearningAreaView,
 } from '@sistemazero/core/band-authoring'
 import type { CourseLearner } from '@sistemazero/core/course/learner'
+import type { PedagogicalClassifications } from '@sistemazero/core/learning-difficulty'
 import type { SocioemotionalSkill } from '@sistemazero/core/socioemotional'
 import { DomainError } from '../shared/errors'
 
@@ -50,6 +51,7 @@ export interface BandCourseBrief {
 
 export interface StoredCourseBandMarkings {
   readonly course: BandCourseBrief
+  readonly pedagogicalClassifications?: PedagogicalClassifications
   readonly allAges: boolean
   readonly primaryArea: LearningAreaSlug | null
   readonly supportCourseId: string | null

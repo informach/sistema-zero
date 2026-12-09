@@ -21,6 +21,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@sist
 import { Field } from '@sistemazero/ui/label'
 import { Select } from '@sistemazero/ui/select'
 import { useEffect, useState } from 'react'
+import { PedagogicalClassificationsEditor } from '@/components/admin/pedagogical-classifications-editor'
 import { type EditableDraft, type EditableRecord, newActivityRecord } from '@/lib/activity-library'
 import { apiGet } from '@/lib/api'
 import { cn } from '@/lib/cn'
@@ -83,10 +84,8 @@ function AreaOptions() {
 }
 
 /**
- * Ficha da atividade (estudo "Jogos que a criança constrói", seção 6): nível preso à BNCC, idade
- * SUGERIDA e áreas; desde as trilhas por faixa (U4), a faixa, a área da trilha e as competências
- * socioemocionais. A criança vê só o número do nível; o guia dos adultos mostra o resto. Nada
- * aqui trava a criança: a ficha orienta a escolha.
+ * Ficha da atividade: referência curricular, idade sugerida, faixa e dificuldade são dimensões
+ * independentes. A classificação editorial orienta a escolha; não concede acesso nem mede o aluno.
  */
 export function ActivityRecordEditor({
   record,
@@ -116,8 +115,9 @@ export function ActivityRecordEditor({
       <CardHeader>
         <CardTitle>Ficha</CardTitle>
         <CardDescription>
-          Nível pela BNCC (0 é a Educação Infantil; 1 a 9, os anos do Fundamental), idade sugerida e
-          áreas. A criança vê só o número do nível. Nenhum nível trava e a idade é sugestão.
+          Referência curricular (0 é a Educação Infantil; 1 a 9, os anos do Fundamental; 10 a 12, os
+          anos do Ensino Médio), idade sugerida e áreas. A dificuldade é revisada separadamente
+          dentro de cada faixa.
         </CardDescription>
       </CardHeader>
       <CardContent className="grid gap-4">
@@ -134,7 +134,7 @@ export function ActivityRecordEditor({
         {record ? (
           <>
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field label="Nível inicial" htmlFor="record-level-from">
+              <Field label="Referência curricular inicial" htmlFor="record-level-from">
                 <Select
                   id="record-level-from"
                   value={String(record.levels.from)}
@@ -154,7 +154,7 @@ export function ActivityRecordEditor({
                   ))}
                 </Select>
               </Field>
-              <Field label="Nível final" htmlFor="record-level-to">
+              <Field label="Referência curricular final" htmlFor="record-level-to">
                 <Select
                   id="record-level-to"
                   value={String(record.levels.to)}
@@ -311,6 +311,21 @@ export function ActivityRecordEditor({
                 </Field>
               ) : null}
             </div>
+            <PedagogicalClassificationsEditor
+              value={record.pedagogicalClassifications}
+              allowedBands={ACTIVITY_BANDS}
+              disabled={disabled}
+              onChange={(classifications) =>
+                change((next) => {
+                  next.pedagogicalClassifications = classifications.map((entry) => ({
+                    ...entry,
+                    difficulty: { ...entry.difficulty },
+                    prerequisites: [...entry.prerequisites],
+                    supports: [...entry.supports],
+                  }))
+                })
+              }
+            />
             <fieldset className="grid gap-2">
               <legend className="mb-1 font-medium text-sm">Competências socioemocionais</legend>
               <div className="flex flex-wrap gap-2">

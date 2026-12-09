@@ -20,6 +20,10 @@ import {
 } from '../age-bands'
 import { LearningAreaSlugSchema } from '../band-authoring/area-slug'
 import { IdentityUuidSchema } from '../identity'
+import {
+  type LearnerPedagogicalClassification,
+  LearnerPedagogicalClassificationsSchema,
+} from '../learning-difficulty'
 
 export const BAND_TRACK_AUDIENCES = ['kids', 'adult'] as const
 export type BandTrackAudience = (typeof BAND_TRACK_AUDIENCES)[number]
@@ -266,6 +270,7 @@ export function bandTrackCourseAudience(course: {
 /** Um item como quem aprende o vê: só os que ela pode abrir (no ar, do app dela). */
 export interface LearnerTrackItemView {
   readonly kind: BandTrackItemKind
+  readonly pedagogicalClassifications?: readonly LearnerPedagogicalClassification[]
   readonly id: string
   /** O endereço do curso (`null` na atividade, que abre pelo id). */
   readonly slug: string | null
@@ -322,6 +327,7 @@ export interface LearnerTracksView {
 
 const LearnerTrackItemViewSchema = z.strictObject({
   kind: z.enum(BAND_TRACK_ITEM_KINDS),
+  pedagogicalClassifications: LearnerPedagogicalClassificationsSchema.optional(),
   id: z.string(),
   slug: z.string().nullable(),
   title: z.string(),

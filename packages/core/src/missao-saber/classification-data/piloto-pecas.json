@@ -1,0 +1,962 @@
+[
+  {
+    "sourceNamespace": "informach.missao-saber",
+    "key": "missao-saber-construtor-conferir-regra",
+    "classifications": [
+      {
+        "ageBand": "construtor",
+        "topic": "Métodos para investigar sequências",
+        "difficulty": {
+          "from": "basic",
+          "to": "basic"
+        },
+        "status": "reviewed",
+        "rationale": "A tarefa efetiva é ordenar quatro cartões de um método já escrito. O tema envolve termos distantes, mas nenhum termo precisa ser calculado nem a regra precisa ser criada pela pessoa nesta atividade.",
+        "objective": "Organizar observação, representação da regra, contagem de passos e conferência de uma previsão.",
+        "prerequisites": ["Reconhecer que uma regra precisa ser identificada antes de ser usada."],
+        "supports": [
+          "Uma pessoa pode ler as instruções e os nomes dos comandos sem escolher a resposta.",
+          "Usar apontamento, desenho ou objetos para representar as relações quando adequado.",
+          "Fazer pausas e continuar a mesma tentativa."
+        ],
+        "rubricVersion": 1
+      }
+    ],
+    "bncc": [
+      {
+        "code": "EF01CO03",
+        "evidence": "Reorganiza uma sequência de passos que descreve um procedimento de resolução. Não atribuir códigos de generalização algébrica apenas porque os cartões mencionam uma regra.",
+        "stepKeys": ["resolver"]
+      }
+    ],
+    "bnccNote": "Vínculos parciais com as ações exigidas no desafio. Extensões opcionais de conversa ou criação não foram usadas para atribuir habilidades obrigatórias. Códigos de anos anteriores podem representar retomada nesta faixa.",
+    "contentNotes": [
+      "O avaliador aceita a ordem exata do método apresentado. Não interpreta todas as possíveis estratégias de investigação como inválidas fora deste recorte."
+    ],
+    "reviewedContentSha256": "89e1734e73a4c0fbdc689dbd0f40c2c5877a0ee5d9cc34b821b1cccb44b0c1ef"
+  },
+  {
+    "sourceNamespace": "informach.missao-saber",
+    "key": "missao-saber-construtor-figuras-crescem",
+    "classifications": [
+      {
+        "ageBand": "construtor",
+        "topic": "Crescimento de figuras",
+        "difficulty": {
+          "from": "basic",
+          "to": "basic"
+        },
+        "status": "reviewed",
+        "rationale": "A regra n linhas com n quadradinhos já é dada e a posição pedida é próxima. Basta aplicá-la à configuração retangular; não se exige deduzir a expressão geral n².",
+        "objective": "Determinar a quantidade de quadradinhos de uma figura quadrada a partir de uma regra explícita de linhas e colunas.",
+        "prerequisites": ["Relacionar linhas e colunas à contagem de uma configuração retangular."],
+        "supports": [
+          "Uma pessoa pode ler as instruções e os nomes dos comandos sem escolher a resposta.",
+          "Usar apontamento, desenho ou objetos para representar as relações quando adequado.",
+          "Fazer pausas e continuar a mesma tentativa."
+        ],
+        "rubricVersion": 1
+      }
+    ],
+    "bncc": [
+      {
+        "code": "EF03MA07",
+        "evidence": "Resolve a multiplicação de quatro linhas por quatro quadradinhos, usando uma disposição retangular. A atividade não exige investigar funções quadráticas.",
+        "stepKeys": ["resolver"]
+      }
+    ],
+    "bnccNote": "Vínculos parciais com as ações exigidas no desafio. Extensões opcionais de conversa ou criação não foram usadas para atribuir habilidades obrigatórias. Códigos de anos anteriores podem representar retomada nesta faixa.",
+    "contentNotes": [],
+    "reviewedContentSha256": "2b17c0e7c670925efbbf70575705b8714fbf2f9bb036bf585013564b24690683"
+  },
+  {
+    "sourceNamespace": "informach.missao-saber",
+    "key": "missao-saber-construtor-tentar-voltar",
+    "classifications": [
+      {
+        "ageBand": "construtor",
+        "topic": "Algoritmos com restrições",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "É necessário coordenar o destino, a posição atual e restrições do mapa, escolhendo e revendo uma rota. Não se exige uma solução ótima nem um algoritmo geral para todos os mapas.",
+        "objective": "Produzir, testar e revisar uma sequência de deslocamentos que contorne bloqueios até o destino.",
+        "prerequisites": [
+          "Ler comandos direcionais numa malha.",
+          "Reconhecer que casas bloqueadas não podem ser atravessadas."
+        ],
+        "supports": [
+          "Uma pessoa pode ler as instruções e os nomes dos comandos sem escolher a resposta.",
+          "Usar apontamento, desenho ou objetos para representar as relações quando adequado.",
+          "Fazer pausas e continuar a mesma tentativa."
+        ],
+        "rubricVersion": 1
+      }
+    ],
+    "bncc": [
+      {
+        "code": "EF01CO03",
+        "evidence": "Cria e reorganiza uma sequência de setas que executa um percurso, revendo as instruções para respeitar os obstáculos. O vínculo não afirma programação com laços ou condicionais formais.",
+        "stepKeys": ["resolver"]
+      },
+      {
+        "code": "EF04MA16",
+        "evidence": "Representa deslocamentos na malha e altera direção para respeitar os obstáculos.",
+        "stepKeys": ["resolver"]
+      }
+    ],
+    "bnccNote": "Vínculos parciais com as ações exigidas no desafio. Extensões opcionais de conversa ou criação não foram usadas para atribuir habilidades obrigatórias. Códigos de anos anteriores podem representar retomada nesta faixa.",
+    "contentNotes": [],
+    "reviewedContentSha256": "49bfa2f060f3991902837c3352818579805fa14030fb5489c0f0657e8b26b755"
+  },
+  {
+    "sourceNamespace": "informach.missao-saber",
+    "key": "missao-saber-explorador-bloco-repete",
+    "classifications": [
+      {
+        "ageBand": "explorador",
+        "topic": "Padrões de repetição",
+        "difficulty": {
+          "from": "basic",
+          "to": "basic"
+        },
+        "status": "reviewed",
+        "rationale": "Aplica uma relação explícita: continuar um bloco de duas figuras numa posição próxima. A escolha é delimitada; leitura, cliques e apoio para operar não definem o nível.",
+        "objective": "Identificar o bloco que recomeça e prever a figura de uma nova posição seguindo a regra declarada.",
+        "prerequisites": [
+          "Reconhecer as figuras ou combinar seus nomes antes de começar.",
+          "Acompanhar as posições a partir de um."
+        ],
+        "supports": [
+          "Uma pessoa pode ler as instruções e os nomes dos comandos sem escolher a resposta.",
+          "Usar apontamento, desenho ou objetos para representar as relações quando adequado.",
+          "Fazer pausas e continuar a mesma tentativa."
+        ],
+        "rubricVersion": 1
+      }
+    ],
+    "bncc": [
+      {
+        "code": "EF02MA11",
+        "evidence": "Determina a figura ausente de uma sequência repetitiva cuja unidade de repetição é declarada. Não se pede criar um algoritmo com laço, portanto não recebe EF02CO02 automaticamente.",
+        "stepKeys": ["resolver"]
+      }
+    ],
+    "bnccNote": "Vínculos parciais com as ações exigidas no desafio. Extensões opcionais de conversa ou criação não foram usadas para atribuir habilidades obrigatórias. Códigos de anos anteriores podem representar retomada nesta faixa.",
+    "contentNotes": [
+      "O desafio pede previsão de uma figura; o rótulo de área pc-repeticao não basta para afirmar criação de algoritmos com repetição."
+    ],
+    "reviewedContentSha256": "8c34cf4ab7e363e2c17371036f36dd248d04851799e88a5bd1aaedb4c29e6c8c"
+  },
+  {
+    "sourceNamespace": "informach.missao-saber",
+    "key": "missao-saber-explorador-de-as-instrucoes",
+    "classifications": [
+      {
+        "ageBand": "explorador",
+        "topic": "Algoritmos e orientação",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Coordena deslocamento em duas direções, posição atual e destino ao produzir a própria sequência. Poder desfazer é apoio ao teste, não um fator que diminui a dificuldade.",
+        "objective": "Construir e executar uma sequência de setas que leve do início ao destino numa malha sem obstáculos.",
+        "prerequisites": [
+          "Relacionar cada seta a um deslocamento de uma casa.",
+          "Distinguir posição inicial e destino na malha."
+        ],
+        "supports": [
+          "Uma pessoa pode ler as instruções e os nomes dos comandos sem escolher a resposta.",
+          "Usar apontamento, desenho ou objetos para representar as relações quando adequado.",
+          "Fazer pausas e continuar a mesma tentativa."
+        ],
+        "rubricVersion": 1
+      }
+    ],
+    "bncc": [
+      {
+        "code": "EF01CO03",
+        "evidence": "Cria e reorganiza uma sequência de setas e observa sua execução para chegar ao alvo.",
+        "stepKeys": ["resolver"]
+      },
+      {
+        "code": "EF02MA12",
+        "evidence": "Registra deslocamentos por comandos direcionais, relacionando posição inicial e destino na malha.",
+        "stepKeys": ["resolver"]
+      }
+    ],
+    "bnccNote": "Vínculos parciais com as ações exigidas no desafio. Extensões opcionais de conversa ou criação não foram usadas para atribuir habilidades obrigatórias. Códigos de anos anteriores podem representar retomada nesta faixa.",
+    "contentNotes": [],
+    "reviewedContentSha256": "da73aaa7e9b6a263ec162521e949f96639f0baf550f1f89e91811d2202f84cae"
+  },
+  {
+    "sourceNamespace": "informach.missao-saber",
+    "key": "missao-saber-explorador-explicar-caminho",
+    "classifications": [
+      {
+        "ageBand": "explorador",
+        "topic": "Algoritmos e orientação",
+        "difficulty": {
+          "from": "basic",
+          "to": "basic"
+        },
+        "status": "reviewed",
+        "rationale": "A pessoa organiza instruções já formuladas segundo uma dependência cotidiana explícita. Não precisa criar o trajeto nem comparar algoritmos.",
+        "objective": "Ordenar cartões fornecidos em uma sequência linear de orientação: começo, percurso, viradas e chegada.",
+        "prerequisites": [
+          "Reconhecer começo, direção, trecho e chegada, com leitura em voz alta se necessário."
+        ],
+        "supports": [
+          "Uma pessoa pode ler as instruções e os nomes dos comandos sem escolher a resposta.",
+          "Usar apontamento, desenho ou objetos para representar as relações quando adequado.",
+          "Fazer pausas e continuar a mesma tentativa."
+        ],
+        "rubricVersion": 1
+      }
+    ],
+    "bncc": [
+      {
+        "code": "EF01CO03",
+        "evidence": "Reorganiza cartões que representam uma sequência de instruções para orientar um deslocamento. O vínculo cobre a organização sequencial; a palavra algoritmo não é exigida na resposta.",
+        "stepKeys": ["resolver"]
+      }
+    ],
+    "bnccNote": "Vínculos parciais com as ações exigidas no desafio. Extensões opcionais de conversa ou criação não foram usadas para atribuir habilidades obrigatórias. Códigos de anos anteriores podem representar retomada nesta faixa.",
+    "contentNotes": [],
+    "reviewedContentSha256": "7b26cf297c03e11ebe5b456cc081e75f638b7a77d4e60419908db34a38c947a0"
+  },
+  {
+    "sourceNamespace": "informach.missao-saber",
+    "key": "missao-saber-inventor-desvie-bloqueio",
+    "classifications": [
+      {
+        "ageBand": "inventor",
+        "topic": "Algoritmos com restrições",
+        "difficulty": {
+          "from": "advanced",
+          "to": "advanced"
+        },
+        "status": "reviewed",
+        "rationale": "Além de alcançar o destino, a solução precisa atender a um critério de otimização: escolher desvios e eliminar percursos excedentes, comparando a rota com alternativas válidas. A restrição de menor percurso, e não o tamanho visual da malha, fundamenta o nível.",
+        "objective": "Construir uma rota válida e com o menor número de movimentos num mapa com bloqueios.",
+        "prerequisites": [
+          "Construir e revisar rotas que respeitem bloqueios.",
+          "Contar movimentos e comparar comprimentos de sequências."
+        ],
+        "supports": [
+          "Uma pessoa pode ler as instruções e os nomes dos comandos sem escolher a resposta.",
+          "Usar apontamento, desenho ou objetos para representar as relações quando adequado.",
+          "Fazer pausas e continuar a mesma tentativa."
+        ],
+        "rubricVersion": 1
+      }
+    ],
+    "bncc": [
+      {
+        "code": "EF01CO03",
+        "evidence": "Cria e reorganiza uma sequência de setas que executa um percurso, revendo as instruções para respeitar os obstáculos. O vínculo não afirma programação com laços ou condicionais formais.",
+        "stepKeys": ["resolver"]
+      },
+      {
+        "code": "EF04MA16",
+        "evidence": "Representa e compara deslocamentos na malha com mudanças de direção e restrições de passagem.",
+        "stepKeys": ["resolver"]
+      }
+    ],
+    "bnccNote": "Vínculos parciais com as ações exigidas no desafio. Extensões opcionais de conversa ou criação não foram usadas para atribuir habilidades obrigatórias. Códigos de anos anteriores podem representar retomada nesta faixa.",
+    "contentNotes": [],
+    "reviewedContentSha256": "2530e8e11c0e900c70fe146e4e2a965b20dea9ed6e7ef534533334ddc7db05b5"
+  },
+  {
+    "sourceNamespace": "informach.missao-saber",
+    "key": "missao-saber-inventor-maquina-instrucoes",
+    "classifications": [
+      {
+        "ageBand": "inventor",
+        "topic": "Sequências de operações",
+        "difficulty": {
+          "from": "basic",
+          "to": "basic"
+        },
+        "status": "reviewed",
+        "rationale": "A entrada e as duas operações estão explícitas. Calcular o valor intermediário e a saída não exige descobrir a regra nem generalizá-la. A discussão sobre trocar a ordem é uma extensão, não a exigência de conclusão.",
+        "objective": "Aplicar, na ordem declarada, uma adição e uma multiplicação à entrada de uma máquina.",
+        "prerequisites": [
+          "Somar e multiplicar pequenos números naturais.",
+          "Compreender que uma operação usa o resultado da anterior."
+        ],
+        "supports": [
+          "Uma pessoa pode ler as instruções e os nomes dos comandos sem escolher a resposta.",
+          "Usar apontamento, desenho ou objetos para representar as relações quando adequado.",
+          "Fazer pausas e continuar a mesma tentativa."
+        ],
+        "rubricVersion": 1
+      }
+    ],
+    "bncc": [
+      {
+        "code": "EF06MA03",
+        "evidence": "Resolve um cálculo com números naturais respeitando a ordem de um procedimento dado. Não atribuir programação ou hardware apenas pelo uso da metáfora de máquina.",
+        "stepKeys": ["resolver"]
+      }
+    ],
+    "bnccNote": "Vínculos parciais com as ações exigidas no desafio. Extensões opcionais de conversa ou criação não foram usadas para atribuir habilidades obrigatórias. Códigos de anos anteriores podem representar retomada nesta faixa.",
+    "contentNotes": [],
+    "reviewedContentSha256": "3f5fb4feee725e8626fef516b2b083ba5dccf6b21c5b50bf350d5fcf5e4c3860"
+  },
+  {
+    "sourceNamespace": "informach.missao-saber",
+    "key": "missao-saber-inventor-passos-independentes",
+    "classifications": [
+      {
+        "ageBand": "inventor",
+        "topic": "Decomposição e dependência de passos",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Há mais de uma ordem válida: as duas contagens independentes podem trocar de posição, mas a multiplicação depende de ambas. Reconhecer esse conjunto de precedências vai além de reproduzir uma única lista.",
+        "objective": "Organizar um método de contagem distinguindo etapas independentes e etapas que precisam dos dois resultados anteriores.",
+        "prerequisites": [
+          "Distinguir trechos de um percurso.",
+          "Compreender que combinar escolhas pode usar multiplicação."
+        ],
+        "supports": [
+          "Uma pessoa pode ler as instruções e os nomes dos comandos sem escolher a resposta.",
+          "Usar apontamento, desenho ou objetos para representar as relações quando adequado.",
+          "Fazer pausas e continuar a mesma tentativa."
+        ],
+        "rubricVersion": 1
+      }
+    ],
+    "bncc": [
+      {
+        "code": "EF01CO03",
+        "evidence": "Reorganiza passos de um procedimento respeitando precedências, admitindo duas ordens corretas para etapas independentes.",
+        "stepKeys": ["resolver"]
+      }
+    ],
+    "bnccNote": "Vínculos parciais com as ações exigidas no desafio. Extensões opcionais de conversa ou criação não foram usadas para atribuir habilidades obrigatórias. Códigos de anos anteriores podem representar retomada nesta faixa. A decomposição já vem nos cartões: a ação exigida é reconhecer precedências, não decompor e resolver um novo problema.",
+    "contentNotes": [],
+    "reviewedContentSha256": "3853078eecc63d77c10c15defb5f9f0d36fc10e9c52792b128ca3fc71d0b2cff"
+  },
+  {
+    "sourceNamespace": "informach.missao-saber.pecas",
+    "key": "pecas.katamino-5x3",
+    "classifications": [
+      {
+        "ageBand": "explorador",
+        "topic": "Composição de figuras planas",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "A posição de uma peça restringe os encaixes seguintes; é necessário relacionar cantos, orientação e espaço restante. Não basta reconhecer isoladamente uma forma.",
+        "objective": "Coordenar contornos de três pentominós por rotações e encaixes num retângulo.",
+        "prerequisites": [
+          "Distinguir peça, alvo, espaço vazio e sobreposição.",
+          "Conhecer os controles de mover e girar; seu uso pode ser ensinado e apoiado antes da montagem."
+        ],
+        "supports": [
+          "Usar botões ou teclado como alternativa ao arrasto.",
+          "Uma pessoa pode ler o objetivo e apoiar a operação sem decidir os encaixes.",
+          "Usar vistas alternativas nos sólidos, ou materiais equivalentes quando disponíveis.",
+          "Salvar a montagem e fazer pausas."
+        ],
+        "rubricVersion": 1
+      }
+    ],
+    "bncc": [
+      {
+        "code": "EF03MA16",
+        "evidence": "Sobrepõe e gira peças na malha para reconhecer correspondência de contornos entre a peça e o espaço que ela ocupa. O recorte é congruência por sobreposição, sem medir área formalmente.",
+        "stepKeys": ["montagem"]
+      }
+    ],
+    "bnccNote": "Vínculo parcial com ações geométricas da montagem. Não foram atribuídos códigos de cálculo, demonstração, planificação ou programação sem uma exigência correspondente. Um código de outra referência escolar não altera a faixa nem a dificuldade.",
+    "contentNotes": [
+      "A conclusão registra uma montagem válida. Não comprova verbalização de conceitos nem domínio integral das habilidades associadas."
+    ],
+    "reviewedContentSha256": "cf1b974f913aa57105ff71cb519f1227b8aa65fd5dffb9405a8689d907e0615a"
+  },
+  {
+    "sourceNamespace": "informach.missao-saber.pecas",
+    "key": "pecas.cubo-2",
+    "classifications": [
+      {
+        "ageBand": "explorador",
+        "topic": "Composição de sólidos",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Coordena encaixes entre duas camadas e relaciona orientação com o espaço que falta. Essa combinação de relações fundamenta o intermediário; a existência de uma vista 3D não torna a tarefa avançada.",
+        "objective": "Compor um cubo em duas camadas usando duas cantoneiras e uma peça dupla.",
+        "prerequisites": [
+          "Distinguir peça, alvo, espaço vazio e sobreposição.",
+          "Conhecer os controles de mover e girar; seu uso pode ser ensinado e apoiado antes da montagem."
+        ],
+        "supports": [
+          "Usar botões ou teclado como alternativa ao arrasto.",
+          "Uma pessoa pode ler o objetivo e apoiar a operação sem decidir os encaixes.",
+          "Usar vistas alternativas nos sólidos, ou materiais equivalentes quando disponíveis.",
+          "Salvar a montagem e fazer pausas."
+        ],
+        "rubricVersion": 1
+      }
+    ],
+    "bncc": [
+      {
+        "code": "EF02MA14",
+        "evidence": "Reconhece o cubo como forma espacial e suas características de contorno ao compô-lo com blocos. A atividade não pede contagem de faces nem fórmula de volume.",
+        "stepKeys": ["montagem"]
+      }
+    ],
+    "bnccNote": "Vínculo parcial com ações geométricas da montagem. Não foram atribuídos códigos de cálculo, demonstração, planificação ou programação sem uma exigência correspondente. Um código de outra referência escolar não altera a faixa nem a dificuldade.",
+    "contentNotes": [
+      "A conclusão registra uma montagem válida. Não comprova verbalização de conceitos nem domínio integral das habilidades associadas."
+    ],
+    "reviewedContentSha256": "0520c79bcbd15245f2d7d594d587185655ea1945daacdb81699806f84874cc7d"
+  },
+  {
+    "sourceNamespace": "informach.missao-saber.pecas",
+    "key": "pecas.katamino-5x4",
+    "classifications": [
+      {
+        "ageBand": "construtor",
+        "topic": "Composição de figuras planas",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "É preciso escolher orientações e revisar o espaço restante, articulando bordas e possíveis encaixes. Não é requerida uma prova de unicidade ou um método geral de pavimentação.",
+        "objective": "Combinar pentominós de contornos diferentes para completar um retângulo.",
+        "prerequisites": [
+          "Distinguir peça, alvo, espaço vazio e sobreposição.",
+          "Conhecer os controles de mover e girar; seu uso pode ser ensinado e apoiado antes da montagem."
+        ],
+        "supports": [
+          "Usar botões ou teclado como alternativa ao arrasto.",
+          "Uma pessoa pode ler o objetivo e apoiar a operação sem decidir os encaixes.",
+          "Usar vistas alternativas nos sólidos, ou materiais equivalentes quando disponíveis.",
+          "Salvar a montagem e fazer pausas."
+        ],
+        "rubricVersion": 1
+      }
+    ],
+    "bncc": [
+      {
+        "code": "EF03MA16",
+        "evidence": "Usa sobreposição e rotações na malha para conferir a coincidência dos contornos das peças com regiões do alvo.",
+        "stepKeys": ["montagem"]
+      }
+    ],
+    "bnccNote": "Vínculo parcial com ações geométricas da montagem. Não foram atribuídos códigos de cálculo, demonstração, planificação ou programação sem uma exigência correspondente. Um código de outra referência escolar não altera a faixa nem a dificuldade.",
+    "contentNotes": [
+      "A conclusão registra uma montagem válida. Não comprova verbalização de conceitos nem domínio integral das habilidades associadas."
+    ],
+    "reviewedContentSha256": "fc8a580cc10ab2529ad267cd3ff051ef031bb069d21df423a2a2d754be622369"
+  },
+  {
+    "sourceNamespace": "informach.missao-saber.pecas",
+    "key": "pecas.quatro-ts-quadrado",
+    "classifications": [
+      {
+        "ageBand": "construtor",
+        "topic": "Composição de figuras planas",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Relacionar o mesmo contorno em orientações diferentes permite construir um arranjo global. O desafio exige coordenação dos encaixes, mas não generalização para todos os tabuleiros.",
+        "objective": "Compor um quadrado por encaixes e giros de quatro peças congruentes em T.",
+        "prerequisites": [
+          "Distinguir peça, alvo, espaço vazio e sobreposição.",
+          "Conhecer os controles de mover e girar; seu uso pode ser ensinado e apoiado antes da montagem."
+        ],
+        "supports": [
+          "Usar botões ou teclado como alternativa ao arrasto.",
+          "Uma pessoa pode ler o objetivo e apoiar a operação sem decidir os encaixes.",
+          "Usar vistas alternativas nos sólidos, ou materiais equivalentes quando disponíveis.",
+          "Salvar a montagem e fazer pausas."
+        ],
+        "rubricVersion": 1
+      }
+    ],
+    "bncc": [
+      {
+        "code": "EF03MA16",
+        "evidence": "Reconhece peças congruentes e constrói uma figura mediante translações e rotações sucessivas. A composição de transformações é mobilizada visualmente, sem formalização por coordenadas.",
+        "stepKeys": ["montagem"]
+      },
+      {
+        "code": "EF08MA18",
+        "evidence": "Reconhece peças congruentes e constrói uma figura mediante translações e rotações sucessivas. A composição de transformações é mobilizada visualmente, sem formalização por coordenadas.",
+        "stepKeys": ["montagem"]
+      }
+    ],
+    "bnccNote": "Vínculo parcial com ações geométricas da montagem. Não foram atribuídos códigos de cálculo, demonstração, planificação ou programação sem uma exigência correspondente. Um código de outra referência escolar não altera a faixa nem a dificuldade.",
+    "contentNotes": [
+      "A conclusão registra uma montagem válida. Não comprova verbalização de conceitos nem domínio integral das habilidades associadas."
+    ],
+    "reviewedContentSha256": "f6b2be91ab16cc69f5a33039630580cc6c41d463a631c3ab6a039af1802d2b61"
+  },
+  {
+    "sourceNamespace": "informach.missao-saber.pecas",
+    "key": "pecas.soma",
+    "classifications": [
+      {
+        "ageBand": "construtor",
+        "topic": "Composição de sólidos",
+        "difficulty": {
+          "from": "advanced",
+          "to": "advanced"
+        },
+        "status": "reviewed",
+        "rationale": "Requer planejar a ocupação do interior e revisar decisões que afetam várias camadas, combinando peças de orientações espaciais distintas. O total de sete peças não é o critério isolado.",
+        "objective": "Compor um cubo com peças planas e espaciais, respeitando o volume ocupado e os encaixes entre camadas.",
+        "prerequisites": [
+          "Distinguir peça, alvo, espaço vazio e sobreposição.",
+          "Conhecer os controles de mover e girar; seu uso pode ser ensinado e apoiado antes da montagem."
+        ],
+        "supports": [
+          "Usar botões ou teclado como alternativa ao arrasto.",
+          "Uma pessoa pode ler o objetivo e apoiar a operação sem decidir os encaixes.",
+          "Usar vistas alternativas nos sólidos, ou materiais equivalentes quando disponíveis.",
+          "Salvar a montagem e fazer pausas."
+        ],
+        "rubricVersion": 1
+      }
+    ],
+    "bncc": [
+      {
+        "code": "EF02MA14",
+        "evidence": "Reconhece o contorno e a organização espacial de um cubo ao compô-lo por blocos em diferentes orientações. O vínculo é parcial: não se exige nomear todas as características, medir volume nem usar sua fórmula.",
+        "stepKeys": ["montagem"]
+      }
+    ],
+    "bnccNote": "Vínculo parcial com ações geométricas da montagem. Não foram atribuídos códigos de cálculo, demonstração, planificação ou programação sem uma exigência correspondente. Um código de outra referência escolar não altera a faixa nem a dificuldade.",
+    "contentNotes": [
+      "A conclusão registra uma montagem válida. Não comprova verbalização de conceitos nem domínio integral das habilidades associadas."
+    ],
+    "reviewedContentSha256": "c2c86959c5235fcf35e8a7c5f0b491d034ac1711d0b66f7d0d161ffd648d46d7"
+  },
+  {
+    "sourceNamespace": "informach.missao-saber.pecas",
+    "key": "pecas.katamino-5x6",
+    "classifications": [
+      {
+        "ageBand": "inventor",
+        "topic": "Composição de figuras planas",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "A relação central continua sendo encaixe por contorno e orientação, com revisão das regiões deixadas livres. Não há regra nova a generalizar nem condição adicional de otimização.",
+        "objective": "Cobrir um retângulo por pentominós, coordenando bordas e espaços restantes.",
+        "prerequisites": [
+          "Distinguir peça, alvo, espaço vazio e sobreposição.",
+          "Conhecer os controles de mover e girar; seu uso pode ser ensinado e apoiado antes da montagem."
+        ],
+        "supports": [
+          "Usar botões ou teclado como alternativa ao arrasto.",
+          "Uma pessoa pode ler o objetivo e apoiar a operação sem decidir os encaixes.",
+          "Usar vistas alternativas nos sólidos, ou materiais equivalentes quando disponíveis.",
+          "Salvar a montagem e fazer pausas."
+        ],
+        "rubricVersion": 1
+      }
+    ],
+    "bncc": [
+      {
+        "code": "EF03MA16",
+        "evidence": "Confere congruência por sobreposição na malha e constrói o preenchimento por translações e rotações dos polígonos.",
+        "stepKeys": ["montagem"]
+      },
+      {
+        "code": "EF08MA18",
+        "evidence": "Confere congruência por sobreposição na malha e constrói o preenchimento por translações e rotações dos polígonos.",
+        "stepKeys": ["montagem"]
+      }
+    ],
+    "bnccNote": "Vínculo parcial com ações geométricas da montagem. Não foram atribuídos códigos de cálculo, demonstração, planificação ou programação sem uma exigência correspondente. Um código de outra referência escolar não altera a faixa nem a dificuldade.",
+    "contentNotes": [
+      "A conclusão registra uma montagem válida. Não comprova verbalização de conceitos nem domínio integral das habilidades associadas."
+    ],
+    "reviewedContentSha256": "5be692605235f51bca3a31b9ee5eaeb569965bd13e9d6d1ef3e6dd4926d17518"
+  },
+  {
+    "sourceNamespace": "informach.missao-saber.pecas",
+    "key": "pecas.cruz-de-pentominos",
+    "classifications": [
+      {
+        "ageBand": "inventor",
+        "topic": "Composição de figuras planas",
+        "difficulty": {
+          "from": "advanced",
+          "to": "advanced"
+        },
+        "status": "reviewed",
+        "rationale": "As escolhas locais nas pontas afetam a cobertura do centro e dos demais braços. A forma não convexa exige coordenar restrições globais e revisar a estratégia quando surge um vazio incompatível.",
+        "objective": "Planejar uma cobertura da cruz, compatibilizando os braços estreitos e a região central.",
+        "prerequisites": [
+          "Distinguir peça, alvo, espaço vazio e sobreposição.",
+          "Conhecer os controles de mover e girar; seu uso pode ser ensinado e apoiado antes da montagem."
+        ],
+        "supports": [
+          "Usar botões ou teclado como alternativa ao arrasto.",
+          "Uma pessoa pode ler o objetivo e apoiar a operação sem decidir os encaixes.",
+          "Usar vistas alternativas nos sólidos, ou materiais equivalentes quando disponíveis.",
+          "Salvar a montagem e fazer pausas."
+        ],
+        "rubricVersion": 1
+      }
+    ],
+    "bncc": [
+      {
+        "code": "EF08MA18",
+        "evidence": "Constrói a figura composta por translações e rotações de polígonos, respeitando seu contorno não convexo. Não é exigida generalização de ladrilhamentos.",
+        "stepKeys": ["montagem"]
+      }
+    ],
+    "bnccNote": "Vínculo parcial com ações geométricas da montagem. Não foram atribuídos códigos de cálculo, demonstração, planificação ou programação sem uma exigência correspondente. Um código de outra referência escolar não altera a faixa nem a dificuldade.",
+    "contentNotes": [
+      "A conclusão registra uma montagem válida. Não comprova verbalização de conceitos nem domínio integral das habilidades associadas."
+    ],
+    "reviewedContentSha256": "7f8937a7fd5e75ab4af29c2c88467f948c035e089f9935fcca6d4d1c58c87fdc"
+  },
+  {
+    "sourceNamespace": "informach.missao-saber.pecas",
+    "key": "pecas.pentominos-8x8",
+    "classifications": [
+      {
+        "ageBand": "inventor",
+        "topic": "Composição de figuras planas",
+        "difficulty": {
+          "from": "advanced",
+          "to": "advanced"
+        },
+        "status": "reviewed",
+        "rationale": "Além de combinar contornos e orientações, cada decisão deve preservar a restrição do furo central e a possibilidade de cobrir todas as regiões restantes. A demanda é coordenar restrições, não apenas manipular muitas peças.",
+        "objective": "Cobrir a região do tabuleiro preservando o vazio central e sem deixar outras lacunas.",
+        "prerequisites": [
+          "Distinguir peça, alvo, espaço vazio e sobreposição.",
+          "Conhecer os controles de mover e girar; seu uso pode ser ensinado e apoiado antes da montagem."
+        ],
+        "supports": [
+          "Usar botões ou teclado como alternativa ao arrasto.",
+          "Uma pessoa pode ler o objetivo e apoiar a operação sem decidir os encaixes.",
+          "Usar vistas alternativas nos sólidos, ou materiais equivalentes quando disponíveis.",
+          "Salvar a montagem e fazer pausas."
+        ],
+        "rubricVersion": 1
+      }
+    ],
+    "bncc": [
+      {
+        "code": "EF08MA18",
+        "evidence": "Constrói uma composição geométrica por isometrias das peças, respeitando uma região excluída. Não se atribui prova algébrica de área ou generalização de pavimentações.",
+        "stepKeys": ["montagem"]
+      }
+    ],
+    "bnccNote": "Vínculo parcial com ações geométricas da montagem. Não foram atribuídos códigos de cálculo, demonstração, planificação ou programação sem uma exigência correspondente. Um código de outra referência escolar não altera a faixa nem a dificuldade.",
+    "contentNotes": [
+      "A conclusão registra uma montagem válida. Não comprova verbalização de conceitos nem domínio integral das habilidades associadas."
+    ],
+    "reviewedContentSha256": "611f13406d2a922182201173ce112d988b154f490bfc954906c815865922b477"
+  },
+  {
+    "sourceNamespace": "informach.missao-saber.pecas",
+    "key": "pecas.slothouber",
+    "classifications": [
+      {
+        "ageBand": "inventor",
+        "topic": "Composição de sólidos",
+        "difficulty": {
+          "from": "advanced",
+          "to": "advanced"
+        },
+        "status": "reviewed",
+        "rationale": "Os blocos limitam mutuamente suas orientações e os espaços dos cubinhos. Antecipar a ocupação interna e reorganizar o conjunto é uma tarefa espacial não rotineira.",
+        "objective": "Montar um cubo com blocos planos e cubinhos, coordenando suas posições em diferentes camadas.",
+        "prerequisites": [
+          "Distinguir peça, alvo, espaço vazio e sobreposição.",
+          "Conhecer os controles de mover e girar; seu uso pode ser ensinado e apoiado antes da montagem."
+        ],
+        "supports": [
+          "Usar botões ou teclado como alternativa ao arrasto.",
+          "Uma pessoa pode ler o objetivo e apoiar a operação sem decidir os encaixes.",
+          "Usar vistas alternativas nos sólidos, ou materiais equivalentes quando disponíveis.",
+          "Salvar a montagem e fazer pausas."
+        ],
+        "rubricVersion": 1
+      }
+    ],
+    "bncc": [
+      {
+        "code": "EF02MA14",
+        "evidence": "Reconhece o contorno e a organização espacial de um cubo ao compô-lo por blocos em diferentes orientações. O vínculo é parcial: não se exige nomear todas as características, medir volume nem usar sua fórmula.",
+        "stepKeys": ["montagem"]
+      }
+    ],
+    "bnccNote": "Vínculo parcial com ações geométricas da montagem. Não foram atribuídos códigos de cálculo, demonstração, planificação ou programação sem uma exigência correspondente. Um código de outra referência escolar não altera a faixa nem a dificuldade.",
+    "contentNotes": [
+      "A conclusão registra uma montagem válida. Não comprova verbalização de conceitos nem domínio integral das habilidades associadas."
+    ],
+    "reviewedContentSha256": "6cf225dfd2afe08d87618588b19f5afc445715912c693eeb8987bb8a8a4f8bd0"
+  },
+  {
+    "sourceNamespace": "informach.missao-saber.pecas",
+    "key": "pecas.pentominos-6x10",
+    "classifications": [
+      {
+        "ageBand": "arquiteto",
+        "topic": "Composição de figuras planas",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Coordena contornos e orientações para cobrir um retângulo dado, revisando lacunas e posições. O enunciado não acrescenta prova, otimização ou generalização; o aumento do número de peças não basta para atribuir avançado.",
+        "objective": "Construir uma cobertura completa do retângulo sem produzir regiões impossíveis de preencher com as peças restantes.",
+        "prerequisites": [
+          "Distinguir peça, alvo, espaço vazio e sobreposição.",
+          "Conhecer os controles de mover e girar; seu uso pode ser ensinado e apoiado antes da montagem."
+        ],
+        "supports": [
+          "Usar botões ou teclado como alternativa ao arrasto.",
+          "Uma pessoa pode ler o objetivo e apoiar a operação sem decidir os encaixes.",
+          "Usar vistas alternativas nos sólidos, ou materiais equivalentes quando disponíveis.",
+          "Salvar a montagem e fazer pausas."
+        ],
+        "rubricVersion": 1
+      }
+    ],
+    "bncc": [
+      {
+        "code": "EF08MA18",
+        "evidence": "Constrói uma figura por composições de translações e rotações de polígonos em malha. O vínculo não afirma que a pessoa demonstrou um teorema de ladrilhamento.",
+        "stepKeys": ["montagem"]
+      }
+    ],
+    "bnccNote": "Vínculo parcial com ações geométricas da montagem. Não foram atribuídos códigos de cálculo, demonstração, planificação ou programação sem uma exigência correspondente. Um código de outra referência escolar não altera a faixa nem a dificuldade.",
+    "contentNotes": [
+      "A conclusão registra uma montagem válida. Não comprova verbalização de conceitos nem domínio integral das habilidades associadas."
+    ],
+    "reviewedContentSha256": "c7f69b2a96dc9b0de020f895361395eb1539bb44c49212c51df5a1bb898e9613"
+  },
+  {
+    "sourceNamespace": "informach.missao-saber.pecas",
+    "key": "pecas.tangram",
+    "classifications": [
+      {
+        "ageBand": "explorador",
+        "topic": "Composição de figuras planas",
+        "difficulty": {
+          "from": "advanced",
+          "to": "advanced"
+        },
+        "status": "reviewed",
+        "rationale": "É preciso decompor o alvo em regiões que não estão indicadas e combinar peças de formas e tamanhos diferentes. A coordenação parte-todo e os encaixes oblíquos fundamentam o nível.",
+        "objective": "Recompor um quadrado com triângulos, um quadrado e um paralelogramo, escolhendo orientações e posições.",
+        "prerequisites": [
+          "Distinguir peça, alvo, espaço vazio e sobreposição.",
+          "Conhecer os controles de mover e girar; seu uso pode ser ensinado e apoiado antes da montagem."
+        ],
+        "supports": [
+          "Usar botões ou teclado como alternativa ao arrasto.",
+          "Uma pessoa pode ler o objetivo e apoiar a operação sem decidir os encaixes.",
+          "Usar vistas alternativas nos sólidos, ou materiais equivalentes quando disponíveis.",
+          "Salvar a montagem e fazer pausas."
+        ],
+        "rubricVersion": 1
+      }
+    ],
+    "bncc": [
+      {
+        "code": "EF03MA16",
+        "evidence": "Reconhece correspondências por sobreposição e compõe a figura com translações, rotações e eventual reflexão das peças. Mobilização visual parcial, sem exigir nomes formais de todas as transformações.",
+        "stepKeys": ["montagem"]
+      },
+      {
+        "code": "EF08MA18",
+        "evidence": "Reconhece correspondências por sobreposição e compõe a figura com translações, rotações e eventual reflexão das peças. Mobilização visual parcial, sem exigir nomes formais de todas as transformações.",
+        "stepKeys": ["montagem"]
+      }
+    ],
+    "bnccNote": "Vínculo parcial com ações geométricas da montagem. Não foram atribuídos códigos de cálculo, demonstração, planificação ou programação sem uma exigência correspondente. Um código de outra referência escolar não altera a faixa nem a dificuldade.",
+    "contentNotes": [
+      "A conclusão registra uma montagem válida. Não comprova verbalização de conceitos nem domínio integral das habilidades associadas."
+    ],
+    "reviewedContentSha256": "912e89f5206203549e91ce0fc9d572b2f3c067c2905490aea93fcd7b1fe0e25d"
+  },
+  {
+    "sourceNamespace": "informach.missao-saber.pecas",
+    "key": "pecas.piramide-de-duas",
+    "classifications": [
+      {
+        "ageBand": "construtor",
+        "topic": "Composição de sólidos",
+        "difficulty": {
+          "from": "advanced",
+          "to": "advanced"
+        },
+        "status": "reviewed",
+        "rationale": "Mesmo com duas peças, a solução exige relacionar faces internas, inversão espacial e rotação relativa. O encaixe depende de uma reorganização espacial não evidente, e não da quantidade de objetos.",
+        "objective": "Compor uma pirâmide triangular pela união de duas metades congruentes em orientações distintas.",
+        "prerequisites": [
+          "Distinguir peça, alvo, espaço vazio e sobreposição.",
+          "Conhecer os controles de mover e girar; seu uso pode ser ensinado e apoiado antes da montagem."
+        ],
+        "supports": [
+          "Usar botões ou teclado como alternativa ao arrasto.",
+          "Uma pessoa pode ler o objetivo e apoiar a operação sem decidir os encaixes.",
+          "Usar vistas alternativas nos sólidos, ou materiais equivalentes quando disponíveis.",
+          "Salvar a montagem e fazer pausas."
+        ],
+        "rubricVersion": 1
+      }
+    ],
+    "bncc": [
+      {
+        "code": "EF02MA14",
+        "evidence": "Reconhece características espaciais da pirâmide ao alinhar as duas metades para reproduzir seu contorno. Não se exige planificação nem cálculo de volume.",
+        "stepKeys": ["montagem"]
+      }
+    ],
+    "bnccNote": "Vínculo parcial com ações geométricas da montagem. Não foram atribuídos códigos de cálculo, demonstração, planificação ou programação sem uma exigência correspondente. Um código de outra referência escolar não altera a faixa nem a dificuldade.",
+    "contentNotes": [
+      "A conclusão registra uma montagem válida. Não comprova verbalização de conceitos nem domínio integral das habilidades associadas."
+    ],
+    "reviewedContentSha256": "179d02994ca2da906707cebf3edb8c9022a26cf55864b80ec03fa42d55c8baf7"
+  },
+  {
+    "sourceNamespace": "informach.missao-saber.pecas",
+    "key": "pecas.t-de-quatro",
+    "classifications": [
+      {
+        "ageBand": "inventor",
+        "topic": "Composição de figuras planas",
+        "difficulty": {
+          "from": "advanced",
+          "to": "advanced"
+        },
+        "status": "reviewed",
+        "rationale": "A aparência da peça recortada sugere um encaixe que precisa ser revisto; coordenar inclinação, concavidade e continuidade do contorno pede reestruturação da montagem.",
+        "objective": "Compor um T por peças de contornos oblíquos e uma peça com recorte.",
+        "prerequisites": [
+          "Distinguir peça, alvo, espaço vazio e sobreposição.",
+          "Conhecer os controles de mover e girar; seu uso pode ser ensinado e apoiado antes da montagem."
+        ],
+        "supports": [
+          "Usar botões ou teclado como alternativa ao arrasto.",
+          "Uma pessoa pode ler o objetivo e apoiar a operação sem decidir os encaixes.",
+          "Usar vistas alternativas nos sólidos, ou materiais equivalentes quando disponíveis.",
+          "Salvar a montagem e fazer pausas."
+        ],
+        "rubricVersion": 1
+      }
+    ],
+    "bncc": [
+      {
+        "code": "EF08MA18",
+        "evidence": "Compõe a figura em T por translações, rotações e reflexão permitida dos polígonos, preservando formas e medidas.",
+        "stepKeys": ["montagem"]
+      }
+    ],
+    "bnccNote": "Vínculo parcial com ações geométricas da montagem. Não foram atribuídos códigos de cálculo, demonstração, planificação ou programação sem uma exigência correspondente. Um código de outra referência escolar não altera a faixa nem a dificuldade.",
+    "contentNotes": [
+      "A conclusão registra uma montagem válida. Não comprova verbalização de conceitos nem domínio integral das habilidades associadas."
+    ],
+    "reviewedContentSha256": "14649c2dd943d14a94ae17dcf132754e70c237afc179602e77a4e6c609df12d1"
+  },
+  {
+    "sourceNamespace": "informach.missao-saber.pecas",
+    "key": "pecas.cruz-grega",
+    "classifications": [
+      {
+        "ageBand": "arquiteto",
+        "topic": "Composição de figuras planas",
+        "difficulty": {
+          "from": "intermediate",
+          "to": "intermediate"
+        },
+        "status": "reviewed",
+        "rationale": "Reconhecer correspondências entre recortes e orientar peças congruentes permite completar o alvo. A relação repetida entre as quatro partes sustenta uma estratégia, sem exigir otimização contínua.",
+        "objective": "Formar uma cruz por reposicionamento e rotação de quatro peças iguais.",
+        "prerequisites": [
+          "Distinguir peça, alvo, espaço vazio e sobreposição.",
+          "Conhecer os controles de mover e girar; seu uso pode ser ensinado e apoiado antes da montagem."
+        ],
+        "supports": [
+          "Usar botões ou teclado como alternativa ao arrasto.",
+          "Uma pessoa pode ler o objetivo e apoiar a operação sem decidir os encaixes.",
+          "Usar vistas alternativas nos sólidos, ou materiais equivalentes quando disponíveis.",
+          "Salvar a montagem e fazer pausas."
+        ],
+        "rubricVersion": 1
+      }
+    ],
+    "bncc": [
+      {
+        "code": "EF08MA18",
+        "evidence": "Constrói uma cruz por composições de rotações e translações de figuras congruentes, conservando os contornos.",
+        "stepKeys": ["montagem"]
+      }
+    ],
+    "bnccNote": "Vínculo parcial com ações geométricas da montagem. Não foram atribuídos códigos de cálculo, demonstração, planificação ou programação sem uma exigência correspondente. Um código de outra referência escolar não altera a faixa nem a dificuldade.",
+    "contentNotes": [
+      "A conclusão registra uma montagem válida. Não comprova verbalização de conceitos nem domínio integral das habilidades associadas."
+    ],
+    "reviewedContentSha256": "1dbd1527d8a8532b7f6611d5e5aba23351adba94c04f23f874b57f5f85ee4dd9"
+  },
+  {
+    "sourceNamespace": "informach.missao-saber.pecas",
+    "key": "pecas.quatro-ts-na-caixa",
+    "classifications": [
+      {
+        "ageBand": "arquiteto",
+        "topic": "Composição de figuras planas",
+        "difficulty": {
+          "from": "advanced",
+          "to": "advanced"
+        },
+        "status": "reviewed",
+        "rationale": "A tarefa exige superar o alinhamento às bordas e coordenar ângulos de todas as peças para atender simultaneamente às restrições de caber e não sobrepor. Não é obrigatório cobrir toda a área da caixa.",
+        "objective": "Posicionar quatro peças em T dentro de uma caixa, usando orientações oblíquas sem sobreposição.",
+        "prerequisites": [
+          "Distinguir peça, alvo, espaço vazio e sobreposição.",
+          "Conhecer os controles de mover e girar; seu uso pode ser ensinado e apoiado antes da montagem."
+        ],
+        "supports": [
+          "Usar botões ou teclado como alternativa ao arrasto.",
+          "Uma pessoa pode ler o objetivo e apoiar a operação sem decidir os encaixes.",
+          "Usar vistas alternativas nos sólidos, ou materiais equivalentes quando disponíveis.",
+          "Salvar a montagem e fazer pausas."
+        ],
+        "rubricVersion": 1
+      }
+    ],
+    "bncc": [
+      {
+        "code": "EF08MA18",
+        "evidence": "Constrói um arranjo por composições de rotações e translações, explorando orientações oblíquas. Não se atribui cálculo de área apenas porque as peças precisam caber.",
+        "stepKeys": ["montagem"]
+      }
+    ],
+    "bnccNote": "Vínculo parcial com ações geométricas da montagem. Não foram atribuídos códigos de cálculo, demonstração, planificação ou programação sem uma exigência correspondente. Um código de outra referência escolar não altera a faixa nem a dificuldade.",
+    "contentNotes": [
+      "A conclusão registra uma montagem válida. Não comprova verbalização de conceitos nem domínio integral das habilidades associadas."
+    ],
+    "reviewedContentSha256": "c92fd617457469a9968c1d53d29c5bc38cce447639000f3dbb15c63f2b960ef7"
+  }
+]

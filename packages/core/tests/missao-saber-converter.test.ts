@@ -82,8 +82,8 @@ describe('acervo autoral do Missão Saber', () => {
   })
 
   test('mantém todas as missões, os itens, a ordem, os objetivos e as identidades na conversão', () => {
-    expect(bundle.activities.length).toBe(493)
-    expect(new Set(bundle.activities.map((activity) => activity.entry.key)).size).toBe(493)
+    expect(bundle.activities.length).toBe(502)
+    expect(new Set(bundle.activities.map((activity) => activity.entry.key)).size).toBe(502)
     for (const unit of units) {
       const activity = bundle.activities.find((entry) => entry.sourceId === unit.id)
       if (!activity) throw new Error(`Unidade perdida: ${unit.id}`)
@@ -252,10 +252,17 @@ describe('acervo autoral do Missão Saber', () => {
         expect(seen.has(activity.key)).toBe(false)
         seen.add(activity.key)
         for (const variant of activity.content.variants)
-          expect(variant.interactionPolicy?.mode).toBe(file.reserved ? 'assessment' : 'practice')
+          expect(variant.interactionPolicy?.mode).toBe(
+            // Reunir o recorte antigo não muda sua regra de conclusão legada.
+            activity.sourceNamespace === 'informach.missao-saber'
+              ? undefined
+              : file.reserved
+                ? 'assessment'
+                : 'practice',
+          )
       }
     }
-    expect(seen.size).toBe(493)
+    expect(seen.size).toBe(502)
     expect(bundle.activities.filter((activity) => activity.reserved).length).toBe(28)
     expect(new Set(bundle.files.map((file) => file.manifest.key)).size).toBe(10)
   })
@@ -298,7 +305,7 @@ describe('acervo autoral do Missão Saber', () => {
         audit: { reviewed: 90, missing: [], changed: [], orphaned: [] },
       },
     }
-    const converted = createMissaoSaberConversionBundle(large)
+    const converted = createMissaoSaberConversionBundle(large, { includeCurated: false })
     expect(converted.activities.length).toBe(4)
     expect(converted.files.length > 1).toBe(true)
     const keys = []

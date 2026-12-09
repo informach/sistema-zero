@@ -16,6 +16,7 @@ import {
   type BandCourseBrief,
   type LearningAreaRecord,
 } from '../../src/domain/band-authoring/band-authoring'
+import { pedagogicalClassification } from '../support/pedagogical-classification'
 
 const EQUIPE = { userId: '00000000-0000-4000-8000-0000000000ee' }
 function curso(id: string, title: string, ageBand: AgeBand | null): BandCourseBrief {
@@ -124,11 +125,17 @@ class MemoryBandAuthoring implements BandAuthoringRepository {
       supportCourseId: marked?.supportCourseId ?? null,
       courseCodes: marked?.bnccCodes ?? [],
       socioSkills: marked?.socioSkills ?? [],
+      pedagogicalClassifications: marked?.pedagogicalClassifications,
       lessonRefs: [{ code: 'EF03CO02', text: 'Algoritmos com repetição', lessonPosition: 2 }],
     }
   }
   async saveCourseMarkings(id: string, markings: CourseBandMarkings) {
-    this.markings.set(id, markings)
+    this.markings.set(id, {
+      ...markings,
+      ...(markings.pedagogicalClassifications === undefined && this.markings.has(id)
+        ? { pedagogicalClassifications: this.markings.get(id)?.pedagogicalClassifications }
+        : {}),
+    })
     const course = this.courses.get(id)
     if (course)
       this.courses.set(id, {
@@ -163,6 +170,37 @@ const marcacoes = (extra: Partial<CourseBandMarkings> = {}): CourseBandMarkings 
 })
 
 describe('a autoria das faixas (T5)', () => {
+  test('a classificação relativa à faixa é explícita, sobrevive ao cliente antigo e aceita retirar', async () => {
+    const repo = new MemoryBandAuthoring()
+    const service = new BandAuthoringService(repo)
+    const entries = [pedagogicalClassification()]
+    const saved = await service.updateCourseMarkings(
+      FAROL,
+      marcacoes({ pedagogicalClassifications: entries }),
+    )
+    expect(saved.pedagogicalClassifications).toEqual(entries)
+    expect(
+      (await service.updateCourseMarkings(FAROL, marcacoes())).pedagogicalClassifications,
+    ).toEqual(entries)
+    expect(
+      await recusa(() =>
+        service.updateCourseMarkings(
+          FAROL,
+          marcacoes({
+            pedagogicalClassifications: [
+              pedagogicalClassification({ difficulty: { from: 'advanced', to: 'basic' } }),
+            ],
+          }),
+        ),
+      ),
+    ).toStartWith('BAND_AUTHORING_INVALID')
+    expect(repo.markings.get(FAROL)?.pedagogicalClassifications).toEqual(entries)
+    expect(
+      (await service.updateCourseMarkings(FAROL, marcacoes({ pedagogicalClassifications: [] })))
+        .pedagogicalClassifications,
+    ).toEqual([])
+  })
+
   test('as faixas: o padrão do core e só o que mudou; o guia precisa existir', async () => {
     const repo = new MemoryBandAuthoring()
     const service = new BandAuthoringService(repo)

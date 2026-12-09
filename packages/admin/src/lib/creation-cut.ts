@@ -202,7 +202,7 @@ export const CREATION_CUT_SUMMARY_LABELS: Readonly<Record<string, string>> = {
   historyOnly: 'Com histórico e sem âncora, sem criações antigas, por tipo',
   alreadyAnchored: 'Já ancorados, por tipo',
   batches: 'Lotes',
-  needsReview: 'Precisam de revisão',
+  needsReview: 'Precisam de revisão, por motivo',
   handledBefore: 'Já tratados antes',
   handledNow: 'Tratados agora',
   outcomes: 'Resultado, por estado',

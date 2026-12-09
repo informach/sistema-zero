@@ -3,7 +3,7 @@
   "kind": "activity",
   "sourceNamespace": "informach.missao-saber.pecas",
   "key": "pecas.pentominos-6x10",
-  "contentVersion": 1,
+  "contentVersion": 3,
   "content": {
     "title": "Retângulo 6 × 10",
     "description": "Cubra o retângulo com as doze peças, sem sobrar nenhuma casa.",
@@ -25,7 +25,14 @@
       }
     ],
     "skillsPracticed": ["planejar", "testar"],
-    "curricularReferences": [],
+    "curricularReferences": [
+      {
+        "framework": "BNCC",
+        "code": "EF08MA18",
+        "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+        "practice": "playing"
+      }
+    ],
     "startingInstructions": "Cubra o retângulo com as doze peças, sem sobrar nenhuma casa.\n\nEscolha uma peça e use os botões ou o teclado para movê-la e girá-la. Você também pode arrastar. Salve a montagem para continuar depois; use Conferir quando quiser testar o encaixe.",
     "playtestProcedure": [],
     "homeGuide": null,
@@ -778,6 +785,30 @@
       "primaryArea": "ma-formas-transformacoes",
       "secondaryAreas": [],
       "ageBand": "arquiteto",
+      "pedagogicalClassifications": [
+        {
+          "ageBand": "arquiteto",
+          "topic": "Composição de figuras planas",
+          "difficulty": {
+            "from": "intermediate",
+            "to": "intermediate"
+          },
+          "status": "reviewed",
+          "rationale": "Coordena contornos e orientações para cobrir um retângulo dado, revisando lacunas e posições. O enunciado não acrescenta prova, otimização ou generalização; o aumento do número de peças não basta para atribuir avançado.",
+          "objective": "Construir uma cobertura completa do retângulo sem produzir regiões impossíveis de preencher com as peças restantes.",
+          "prerequisites": [
+            "Distinguir peça, alvo, espaço vazio e sobreposição.",
+            "Conhecer os controles de mover e girar; seu uso pode ser ensinado e apoiado antes da montagem."
+          ],
+          "supports": [
+            "Usar botões ou teclado como alternativa ao arrasto.",
+            "Uma pessoa pode ler o objetivo e apoiar a operação sem decidir os encaixes.",
+            "Usar vistas alternativas nos sólidos, ou materiais equivalentes quando disponíveis.",
+            "Salvar a montagem e fazer pausas."
+          ],
+          "rubricVersion": 1
+        }
+      ],
       "learningArea": "matematica"
     },
     "learning": {

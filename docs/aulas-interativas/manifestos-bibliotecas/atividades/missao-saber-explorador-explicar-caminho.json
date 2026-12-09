@@ -3,7 +3,7 @@
   "kind": "activity",
   "sourceNamespace": "informach.missao-saber",
   "key": "missao-saber-explorador-explicar-caminho",
-  "contentVersion": 1,
+  "contentVersion": 3,
   "content": {
     "title": "Como explicar um caminho",
     "description": "Organize quatro cartões para ensinar alguém a chegar a um lugar.",
@@ -25,7 +25,14 @@
       }
     ],
     "skillsPracticed": ["planejar", "passos"],
-    "curricularReferences": [],
+    "curricularReferences": [
+      {
+        "framework": "BNCC",
+        "code": "EF01CO03",
+        "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+        "practice": "playing"
+      }
+    ],
     "startingInstructions": "Como você ensinaria alguém a chegar a um lugar? Coloque os cartões na ordem. Use as dicas se precisar. Você pode salvar e continuar depois.",
     "playtestProcedure": [],
     "homeGuide": null,
@@ -211,7 +218,29 @@
       },
       "primaryArea": "pc-algoritmos-sequencia",
       "secondaryAreas": ["ma-localizacao-caminhos"],
-      "ageBand": "explorador"
+      "ageBand": "explorador",
+      "pedagogicalClassifications": [
+        {
+          "ageBand": "explorador",
+          "topic": "Algoritmos e orientação",
+          "difficulty": {
+            "from": "basic",
+            "to": "basic"
+          },
+          "status": "reviewed",
+          "rationale": "A pessoa organiza instruções já formuladas segundo uma dependência cotidiana explícita. Não precisa criar o trajeto nem comparar algoritmos.",
+          "objective": "Ordenar cartões fornecidos em uma sequência linear de orientação: começo, percurso, viradas e chegada.",
+          "prerequisites": [
+            "Reconhecer começo, direção, trecho e chegada, com leitura em voz alta se necessário."
+          ],
+          "supports": [
+            "Uma pessoa pode ler as instruções e os nomes dos comandos sem escolher a resposta.",
+            "Usar apontamento, desenho ou objetos para representar as relações quando adequado.",
+            "Fazer pausas e continuar a mesma tentativa."
+          ],
+          "rubricVersion": 1
+        }
+      ]
     }
   }
 }

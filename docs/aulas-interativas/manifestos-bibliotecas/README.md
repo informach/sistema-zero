@@ -5,19 +5,26 @@ Ele serve para preparar rascunhos no Admin, levar uma coleção para outro ambie
 versão da mesma atividade. Depois da importação, o conteúdo continua editável no editor normal.
 
 Esta pasta, `docs/aulas-interativas/manifestos-bibliotecas/`, reúne os manifestos de bibliotecas.
-Os arquivos completos ficam em `bibliotecas/`; os de uma única atividade ficam em `atividades/`.
+O acervo canônico fica em `expansao-missao-saber/`. Os recortes de compatibilidade ficam em
+`bibliotecas/`; os de uma única atividade ficam em `atividades/`.
 
 O V1 contempla os desafios interativos de organizar passos, construir caminhos e investigar
 padrões, com instruções, dicas, soluções editoriais e orientações para os adultos. Reflexões podem
 acompanhar os desafios. Projetos e anexos exigem um formato portátil próprio e são recusados
 explicitamente nesta versão.
 
-## Arquivos completos do piloto
+## Acervo unificado e recortes de compatibilidade
 
-Cada biblioteca contém três atividades, com variantes para família e profissional. Os arquivos
-individuais contêm a mesma atividade que aparece na biblioteca correspondente.
+Os nove conteúdos do antigo piloto integram as bibliotecas do acervo da mesma faixa.
+Não são três bibliotecas adicionais. Para importar o conjunto completo, use o
+[guia do acervo unificado](expansao-missao-saber/README.md).
 
-| Biblioteca | Arquivo completo |
+Os três arquivos abaixo foram preservados como recortes de compatibilidade: cada um tem três
+atividades, mas o cabeçalho usa a mesma origem e chave da biblioteca canônica correspondente.
+Importar o recorte e a parte completa reconhece as mesmas atividades, sem acrescentar cópias.
+Os arquivos individuais também conservam a origem e a chave de cada atividade.
+
+| Biblioteca canônica | Recorte de compatibilidade |
 | --- | --- |
 | Missão Saber · Explorador | [missao-saber-explorador.json](bibliotecas/missao-saber-explorador.json) |
 | Missão Saber · Construtor | [missao-saber-construtor.json](bibliotecas/missao-saber-construtor.json) |
@@ -35,14 +42,19 @@ individuais contêm a mesma atividade que aparece na biblioteca correspondente.
 | Inventor | [Desvie do bloqueio](atividades/missao-saber-inventor-desvie-bloqueio.json) |
 | Inventor | [Máquina de instruções](atividades/missao-saber-inventor-maquina-instrucoes.json) |
 
-Faixa e níveis são pontos de partida para revisão pedagógica. Os níveis foram definidos por
-conceito, separadamente das idades sugeridas. Os arquivos mantêm referências curriculares vazias
-até a curadoria: importar um arquivo não comprova alinhamento BNCC. A política curricular da
-biblioteca de destino continua sendo conferida na publicação.
+Faixa e referência curricular são pontos de partida para revisão pedagógica. O campo histórico
+`levels` representa anos/referências curriculares. A dificuldade usa `pedagogicalClassifications`,
+com faixa, tema, básico/intermediário/avançado e estado editorial próprios. O acervo tem
+[classificação editorial completa](expansao-missao-saber/CLASSIFICACAO-COMPLETA.md), com códigos
+BNCC sustentados por evidências por etapa e registro explícito dos casos sem vínculo direto.
+Esses vínculos são parciais; não comprovam domínio nem aprovação de publicação. A política
+curricular da biblioteca de destino continua sendo conferida na publicação.
 
 ## Como usar
 
-1. Escolha o arquivo da biblioteca completa ou de uma atividade individual.
+1. Escolha uma parte do acervo canônico ou uma atividade individual. Se o antigo piloto já foi
+   importado, confira a consolidação antes de importar em outro destino; a prévia bloqueia cópias
+   dos mesmos recortes em bibliotecas diferentes.
 2. Abra a importação de manifestos nas bibliotecas do Admin. Uma atividade individual precisa de
    uma biblioteca de destino; o arquivo completo também pode preparar uma nova biblioteca.
 3. Leia a prévia: ela mostra o que será criado, atualizado, mantido e o que conflita com uma
@@ -74,7 +86,8 @@ Os arquivos ligados nas tabelas trazem exemplos válidos com todo o conteúdo, s
 | `activities` | Entradas com origem, chave, versão e conteúdo próprios | Ausente |
 | `content` | Em cada entrada de `activities` | Conteúdo completo da atividade |
 
-O namespace do piloto é `informach.missao-saber`. A identidade de cada atividade é o par
+As bibliotecas canônicas usam `informach.missao-saber.acervo`; os nove recortes conservam
+`informach.missao-saber` nas entradas. A identidade de cada atividade é o par
 `sourceNamespace + key`, dentro da biblioteca de destino. Uma biblioteca pode conter atividades de
 origens diferentes; por isso cada entrada conserva seu namespace, mesmo quando ele coincide com o
 do cabeçalho.

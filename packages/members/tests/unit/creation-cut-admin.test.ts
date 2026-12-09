@@ -360,7 +360,7 @@ describe('virada das criações pela administração: o serviço', () => {
       planned: 1,
       batches: 1,
       skipped: { canonical_v1_history: 1 },
-      needsReview: 0,
+      needsReview: {},
     })
     // Nenhum id na tela: os sujeitos ficam no selo.
     const visible = JSON.stringify({ ...preview, token: '' })

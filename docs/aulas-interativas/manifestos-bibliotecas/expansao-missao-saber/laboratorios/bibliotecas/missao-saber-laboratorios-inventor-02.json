@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.missao-saber.laboratorios",
   "key": "missao-saber-laboratorios-inventor",
-  "contentVersion": 1,
+  "contentVersion": 3,
   "library": {
     "slug": "missao-saber-laboratorios-inventor",
     "title": "Missão Saber · Laboratórios · Inventor",
@@ -14,7 +14,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l12.listar-sem-repetir",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Uma lista sem duplicatas",
         "description": "Casos, combinações e gavetas. Registre todos os pares da primeira e da segunda listas. Como sabe que nenhum par ficou de fora?",
@@ -36,7 +36,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF05MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Registre todos os pares da primeira e da segunda listas. Como sabe que nenhum par ficou de fora?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -301,6 +308,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Enumeração de pares",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Precisa construir uma lista exaustiva e justificar um procedimento que não repete nem omite pares.",
+              "objective": "Investigar a situação proposta: Registre todos os pares da primeira e da segunda listas. Como sabe que nenhum par ficou de fora?",
+              "prerequisites": [
+                "Distinguir um resultado da escolha de outro e registrar os casos já considerados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -321,7 +350,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l12.casos-e-complementar",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Conte e retire os proibidos",
         "description": "Casos, combinações e gavetas. Use um número de cada lista, mas os dois números não podem ser iguais. Conte os pares permitidos.",
@@ -343,7 +372,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT310",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Use um número de cada lista, mas os dois números não podem ser iguais. Conte os pares permitidos.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -608,6 +644,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Contagem pelo complementar",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona o total de pares à exclusão dos proibidos, justificando a ausência de repetições.",
+              "objective": "Investigar a situação proposta: Use um número de cada lista, mas os dois números não podem ser iguais. Conte os pares permitidos.",
+              "prerequisites": [
+                "Distinguir um resultado da escolha de outro e registrar os casos já considerados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -628,7 +686,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l12.restricoes-e-exaustao",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Todos os casos permitidos",
         "description": "Casos, combinações e gavetas. Um par é permitido quando pelo menos um dos números é 1. Liste sem contar (1,1) duas vezes.",
@@ -650,7 +708,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT310",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Um par é permitido quando pelo menos um dos números é 1. Liste sem contar (1,1) duas vezes.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -915,6 +980,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Contagem com interseção",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Organiza pares que satisfazem uma condição alternativa e corrige o caso contado nos dois grupos.",
+              "objective": "Investigar a situação proposta: Um par é permitido quando pelo menos um dos números é 1. Liste sem contar (1,1) duas vezes.",
+              "prerequisites": [
+                "Distinguir um resultado da escolha de outro e registrar os casos já considerados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -935,7 +1022,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l12.possivel-ou-garantido",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Pode acontecer ou precisa acontecer?",
         "description": "Casos, combinações e gavetas. Experimente distribuir as fichas. Qual é o menor total de fichas que garante uma caixa com pelo menos duas, em qualquer distribuição?",
@@ -957,7 +1044,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Experimente distribuir as fichas. Qual é o menor total de fichas que garante uma caixa com pelo menos duas, em qualquer distribuição?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1218,6 +1312,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Possibilidade e garantia",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Distingue uma distribuição possível de uma conclusão necessária e constrói a fronteira em que a repetição é inevitável.",
+              "objective": "Investigar a situação proposta: Experimente distribuir as fichas. Qual é o menor total de fichas que garante uma caixa com pelo menos duas, em qualquer distribuição?",
+              "prerequisites": [
+                "Distinguir um resultado da escolha de outro e registrar os casos já considerados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -1238,7 +1354,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l12.primeira-repeticao",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Adie a primeira repetição",
         "description": "Casos, combinações e gavetas. Tente colocar uma ficha em cada caixa antes de repetir. Com quantas fichas a primeira repetição se torna inevitável?",
@@ -1260,7 +1376,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Tente colocar uma ficha em cada caixa antes de repetir. Com quantas fichas a primeira repetição se torna inevitável?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1521,6 +1644,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Garantia de repetição",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona uma ficha por caixa ao limite de uma distribuição sem repetição e explica a primeira quebra desse limite.",
+              "objective": "Investigar a situação proposta: Tente colocar uma ficha em cada caixa antes de repetir. Com quantas fichas a primeira repetição se torna inevitável?",
+              "prerequisites": [
+                "Distinguir um resultado da escolha de outro e registrar os casos já considerados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -1541,7 +1686,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l12.pior-caso",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "O melhor jeito de adiar",
         "description": "Casos, combinações e gavetas. Distribua as fichas para reduzir ao máximo a caixa mais cheia. Mesmo nessa distribuição, qual quantidade mínima precisa estar em alguma caixa?",
@@ -1563,7 +1708,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Distribua as fichas para reduzir ao máximo a caixa mais cheia. Mesmo nessa distribuição, qual quantidade mínima precisa estar em alguma caixa?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1824,6 +1976,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Distribuições e garantias",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Otimiza a ocupação da caixa mais cheia e demonstra que nenhuma distribuição pode reduzir mais essa cota.",
+              "objective": "Investigar a situação proposta: Distribua as fichas para reduzir ao máximo a caixa mais cheia. Mesmo nessa distribuição, qual quantidade mínima precisa estar em alguma caixa?",
+              "prerequisites": [
+                "Distinguir um resultado da escolha de outro e registrar os casos já considerados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -1844,7 +2018,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l12.permutacoes",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Todos os objetos em uma fila",
         "description": "Casos, combinações e gavetas. Todos os objetos são diferentes e todos precisam participar. Quantas filas distintas existem? A ordem importa e nenhum objeto se repete.",
@@ -1866,7 +2040,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT310",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Todos os objetos são diferentes e todos precisam participar. Quantas filas distintas existem? A ordem importa e nenhum objeto se repete.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2123,6 +2304,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Permutações de elementos distintos",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena escolhas sucessivas sem reposição e organiza todas as ordens possíveis dos objetos.",
+              "objective": "Investigar a situação proposta: Todos os objetos são diferentes e todos precisam participar. Quantas filas distintas existem? A ordem importa e nenhum objeto se repete.",
+              "prerequisites": [
+                "Distinguir um resultado da escolha de outro e registrar os casos já considerados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -2143,7 +2346,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l12.subconjuntos",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Incluir ou não cada elemento",
         "description": "Casos, combinações e gavetas. Cada adesivo pode ser incluído ou deixado de fora, independentemente dos demais. Quantas seleções diferentes existem, incluindo a vazia? Marque todas as seleções para organizar a lista.",
@@ -2165,7 +2368,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Cada adesivo pode ser incluído ou deixado de fora, independentemente dos demais. Quantas seleções diferentes existem, incluindo a vazia? Marque todas as seleções para organizar a lista.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2426,6 +2636,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Contagem de subconjuntos",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena decisões independentes de incluir ou excluir e considera a seleção vazia como resultado válido.",
+              "objective": "Investigar a situação proposta: Cada adesivo pode ser incluído ou deixado de fora, independentemente dos demais. Quantas seleções diferentes existem, incluindo a vazia? Marque todas as seleções para organizar a lista.",
+              "prerequisites": [
+                "Distinguir um resultado da escolha de outro e registrar os casos já considerados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -2446,7 +2678,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l12.produto-tres-etapas",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Uma árvore de três decisões",
         "description": "Casos, combinações e gavetas. Um caminho escolhe uma ponte, uma trilha e uma saída. Quantos percursos completos existem? Uma escolha em cada etapa é obrigatória.",
@@ -2468,7 +2700,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Um caminho escolhe uma ponte, uma trilha e uma saída. Quantos percursos completos existem? Uma escolha em cada etapa é obrigatória.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2733,6 +2972,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Princípio multiplicativo",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena três escolhas obrigatórias em sequência para obter todos os percursos completos.",
+              "objective": "Investigar a situação proposta: Um caminho escolhe uma ponte, uma trilha e uma saída. Quantos percursos completos existem? Uma escolha em cada etapa é obrigatória.",
+              "prerequisites": [
+                "Distinguir um resultado da escolha de outro e registrar os casos já considerados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -2753,7 +3014,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l13.favoraveis-e-possiveis",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Veja cada ficha possível",
         "description": "Probabilidade e simulação. Uma ficha é retirada ao acaso. Todas as fichas físicas têm a mesma chance. Qual é a probabilidade de sair uma ficha R?",
@@ -2775,7 +3036,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF05MA23",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Uma ficha é retirada ao acaso. Todas as fichas físicas têm a mesma chance. Qual é a probabilidade de sair uma ficha R?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3060,6 +3328,28 @@
           "primaryArea": "ma-acaso-chances",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Probabilidade equiprovável",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "A equiprobabilidade das fichas é explícita; conta favoráveis e total para formar a razão.",
+              "objective": "Investigar a situação proposta: Uma ficha é retirada ao acaso. Todas as fichas físicas têm a mesma chance. Qual é a probabilidade de sair uma ficha R?",
+              "prerequisites": [
+                "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -3080,7 +3370,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l13.comparar-chances",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Mais fichas não é a mesma coisa que mais chance",
         "description": "Probabilidade e simulação. Mude as quantidades das duas cores e compare a razão R/total. Qual é a chance de uma R na urna atual?",
@@ -3102,7 +3392,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA30",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mude as quantidades das duas cores e compare a razão R/total. Qual é a chance de uma R na urna atual?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3387,6 +3684,28 @@
           "primaryArea": "ma-acaso-chances",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Razão e probabilidade",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Compara proporções em urnas com totais diferentes, distinguindo quantidade favorável de chance.",
+              "objective": "Investigar a situação proposta: Mude as quantidades das duas cores e compare a razão R/total. Qual é a chance de uma R na urna atual?",
+              "prerequisites": [
+                "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -3407,7 +3726,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l13.reposicao-e-ordem",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "A segunda retirada depende da primeira?",
         "description": "Probabilidade e simulação. Qual é a probabilidade de duas R seguidas? Compare retirar com reposição e sem reposição. As fichas são distinguidas por número.",
@@ -3429,7 +3748,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA20",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Qual é a probabilidade de duas R seguidas? Compare retirar com reposição e sem reposição. As fichas são distinguidas por número.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3714,6 +4040,28 @@
           "primaryArea": "ma-acaso-chances",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Dependência entre retiradas",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena a primeira e a segunda retirada e compara a mudança do denominador com ou sem reposição.",
+              "objective": "Investigar a situação proposta: Qual é a probabilidade de duas R seguidas? Compare retirar com reposição e sem reposição. As fichas são distinguidas por número.",
+              "prerequisites": [
+                "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -3734,7 +4082,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l13.arvore-com-sem-reposicao",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Uma árvore de duas retiradas",
         "description": "Probabilidade e simulação. Qual é a probabilidade de exatamente uma R em duas retiradas? Una os caminhos R–A e A–R sem esquecer a regra de reposição.",
@@ -3756,7 +4104,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA20",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT312",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Qual é a probabilidade de exatamente uma R em duas retiradas? Una os caminhos R–A e A–R sem esquecer a regra de reposição.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4041,6 +4402,28 @@
           "primaryArea": "ma-acaso-chances",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Probabilidade em duas retiradas",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena caminhos alternativos e alteração do espaço amostral com ou sem reposição, evitando duplicações.",
+              "objective": "Investigar a situação proposta: Qual é a probabilidade de exatamente uma R em duas retiradas? Una os caminhos R–A e A–R sem esquecer a regra de reposição.",
+              "prerequisites": [
+                "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -4061,7 +4444,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l13.frequencia-e-teoria",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Uma amostra não é uma promessa",
         "description": "Probabilidade e simulação. Simule várias retiradas e compare a frequência observada com o modelo. Informe a probabilidade teórica de R; a amostra não precisa coincidir com ela.",
@@ -4083,7 +4466,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA30",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA34",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Simule várias retiradas e compare a frequência observada com o modelo. Informe a probabilidade teórica de R; a amostra não precisa coincidir com ela.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4368,6 +4764,28 @@
           "primaryArea": "ma-acaso-chances",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Probabilidade e frequência",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Compara um modelo teórico a resultados simulados sem confundir variação da amostra com mudança da chance.",
+              "objective": "Investigar a situação proposta: Simule várias retiradas e compare a frequência observada com o modelo. Informe a probabilidade teórica de R; a amostra não precisa coincidir com ela.",
+              "prerequisites": [
+                "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -4388,7 +4806,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l13.eventos-complementares",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Contar o que não acontece",
         "description": "Probabilidade e simulação. Qual é a probabilidade de NÃO obter a soma indicada em dois dados? Compare contar diretamente com subtrair a chance do evento de 1.",
@@ -4410,7 +4828,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA22",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Qual é a probabilidade de NÃO obter a soma indicada em dois dados? Compare contar diretamente com subtrair a chance do evento de 1.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4687,6 +5112,28 @@
           "primaryArea": "ma-acaso-chances",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Probabilidade do complementar",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona o evento e seu complementar e compara contagem direta com subtração de um.",
+              "objective": "Investigar a situação proposta: Qual é a probabilidade de NÃO obter a soma indicada em dois dados? Compare contar diretamente com subtrair a chance do evento de 1.",
+              "prerequisites": [
+                "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -4707,7 +5154,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l13.frequencia-relativa",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "O que a amostra realmente mostrou",
         "description": "Probabilidade e simulação. Nesta amostra salva, qual é a frequência relativa da soma indicada? Divida ocorrências observadas por rodadas; aqui a pergunta é sobre a amostra, não a probabilidade teórica.",
@@ -4729,7 +5176,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA34",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Nesta amostra salva, qual é a frequência relativa da soma indicada? Divida ocorrências observadas por rodadas; aqui a pergunta é sobre a amostra, não a probabilidade teórica.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -5006,6 +5460,28 @@
           "primaryArea": "ma-acaso-chances",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Frequência relativa",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Os dados observados estão fixados; obtém uma razão direta entre ocorrências e rodadas e a identifica como frequência.",
+              "objective": "Investigar a situação proposta: Nesta amostra salva, qual é a frequência relativa da soma indicada? Divida ocorrências observadas por rodadas; aqui a pergunta é sobre a amostra, não a probabilidade teórica.",
+              "prerequisites": [
+                "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -5026,7 +5502,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l13.ocorrencias-esperadas",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Quantidade esperada não é garantia",
         "description": "Probabilidade e simulação. No número de rodadas indicado, quantas ocorrências da soma são esperadas em média pelo modelo? O valor esperado pode não ser inteiro e não precisa coincidir com a amostra.",
@@ -5048,7 +5524,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA30",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "No número de rodadas indicado, quantas ocorrências da soma são esperadas em média pelo modelo? O valor esperado pode não ser inteiro e não precisa coincidir com a amostra.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -5325,6 +5808,28 @@
           "primaryArea": "ma-acaso-chances",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Quantidade esperada e acaso",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona número de ensaios e probabilidade teórica e distingue expectativa média de resultado garantido.",
+              "objective": "Investigar a situação proposta: No número de rodadas indicado, quantas ocorrências da soma são esperadas em média pelo modelo? O valor esperado pode não ser inteiro e não precisa coincidir com a amostra.",
+              "prerequisites": [
+                "Distinguir um resultado possível de um evento e interpretar razão entre quantidades."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -5345,7 +5850,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l15.contraexemplos-primos",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Uma exceção entre primos e ímpares",
         "description": "Lógica, argumentos e provas. Encontre um contraexemplo da afirmação indicada e informe n. Confira tanto a hipótese quanto a conclusão; um caso fora da hipótese não é contraexemplo. Afirmação: todo inteiro positivo ímpar é primo.",
@@ -5367,7 +5872,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Encontre um contraexemplo da afirmação indicada e informe n. Confira tanto a hipótese quanto a conclusão; um caso fora da hipótese não é contraexemplo. Afirmação: todo inteiro positivo ímpar é primo.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -5624,6 +6136,28 @@
           "primaryArea": "pc-logica-decisoes",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Primos, paridade e contraexemplo",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena hipótese e conclusão para selecionar uma exceção válida, sem usar casos fora do domínio da afirmação.",
+              "objective": "Investigar a situação proposta: Encontre um contraexemplo da afirmação indicada e informe n. Confira tanto a hipótese quanto a conclusão; um caso fora da hipótese não é contraexemplo. Afirmação: todo inteiro positivo ímpar é primo.",
+              "prerequisites": [
+                "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -5644,7 +6178,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l15.pistas-com-desenho",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Quem vem antes?",
         "description": "Lógica, argumentos e provas. Troque os bichos de lugar até a fila respeitar todas as pistas. Quem fica no meio?",
@@ -5666,7 +6200,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF03CO01",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF01MA01",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Troque os bichos de lugar até a fila respeitar todas as pistas. Quem fica no meio?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -5931,6 +6478,28 @@
           "primaryArea": "pc-logica-decisoes",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Dedução por ordenação",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Combina pistas de posição e ajusta uma fila para satisfazê-las simultaneamente.",
+              "objective": "Investigar a situação proposta: Troque os bichos de lugar até a fila respeitar todas as pistas. Quem fica no meio?",
+              "prerequisites": [
+                "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -5951,7 +6520,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l15.pistas-e-eliminacao",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Eliminar com uma razão",
         "description": "Lógica, argumentos e provas. Use as pistas para eliminar filas impossíveis. Monte uma fila que satisfaça todas elas e indique quem fica no meio.",
@@ -5973,7 +6542,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF03CO01",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Use as pistas para eliminar filas impossíveis. Monte uma fila que satisfaça todas elas e indique quem fica no meio.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -6238,6 +6814,28 @@
           "primaryArea": "pc-logica-decisoes",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Dedução por restrições",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Associa cada exclusão a uma pista e mantém a coerência do conjunto antes de concluir uma posição.",
+              "objective": "Investigar a situação proposta: Use as pistas para eliminar filas impossíveis. Monte uma fila que satisfaça todas elas e indique quem fica no meio.",
+              "prerequisites": [
+                "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -6258,7 +6856,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l15.necessario-ou-possivel",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Toda solução ou somente uma?",
         "description": "Lógica, argumentos e provas. Pela única pista Gato antes de Raposa, como classificar a afirmação “Panda está no meio”?",
@@ -6280,7 +6878,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF03CO01",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Pela única pista Gato antes de Raposa, como classificar a afirmação “Panda está no meio”?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -6545,6 +7150,28 @@
           "primaryArea": "pc-logica-decisoes",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Possibilidade e necessidade lógica",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Compara todas as configurações compatíveis com uma pista e distingue uma afirmação possível de uma necessária.",
+              "objective": "Investigar a situação proposta: Pela única pista Gato antes de Raposa, como classificar a afirmação “Panda está no meio”?",
+              "prerequisites": [
+                "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -6565,7 +7192,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l15.implicacoes",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Quando uma implicação falha?",
         "description": "Lógica, argumentos e provas. P significa “o número é múltiplo de 4” e Q “o número é par”. Na linha selecionada, a frase lógica P → Q é verdadeira ou falsa? A tabela estuda a forma da frase; algumas linhas não correspondem a um inteiro real com essas propriedades.",
@@ -6587,7 +7214,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF03CO01",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "P significa “o número é múltiplo de 4” e Q “o número é par”. Na linha selecionada, a frase lógica P → Q é verdadeira ou falsa? A tabela estuda a forma da frase; algumas linhas não correspondem a um inteiro real com essas propriedades.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -6856,6 +7490,28 @@
           "primaryArea": "pc-logica-decisoes",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Implicação e valores de verdade",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Distingue a forma lógica de uma afirmação das combinações que podem ocorrer no contexto numérico.",
+              "objective": "Investigar a situação proposta: P significa “o número é múltiplo de 4” e Q “o número é par”. Na linha selecionada, a frase lógica P → Q é verdadeira ou falsa? A tabela estuda a forma da frase; algumas linhas não correspondem a um inteiro real com essas propriedades.",
+              "prerequisites": [
+                "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -6876,7 +7532,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l15.tabela-logica",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "E, ou e negação",
         "description": "Lógica, argumentos e provas. Na linha selecionada, qual é o valor de (P ou Q) e não (P e Q)? O “ou” simples é inclusivo; aqui a expressão exige exatamente uma verdadeira.",
@@ -6898,7 +7554,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF05CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Na linha selecionada, qual é o valor de (P ou Q) e não (P e Q)? O “ou” simples é inclusivo; aqui a expressão exige exatamente uma verdadeira.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -7167,6 +7830,28 @@
           "primaryArea": "pc-logica-decisoes",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Operações lógicas compostas",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena disjunção inclusiva, conjunção e negação para distinguir exatamente uma proposição verdadeira.",
+              "objective": "Investigar a situação proposta: Na linha selecionada, qual é o valor de (P ou Q) e não (P e Q)? O “ou” simples é inclusivo; aqui a expressão exige exatamente uma verdadeira.",
+              "prerequisites": [
+                "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -7187,7 +7872,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l15.negacao-e-contraexemplo",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Negar com uma testemunha",
         "description": "Lógica, argumentos e provas. Afirmação: “Todo natural par é múltiplo de 4”. Encontre um par que não é múltiplo de 4 e informe esse número.",
@@ -7209,7 +7894,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Afirmação: “Todo natural par é múltiplo de 4”. Encontre um par que não é múltiplo de 4 e informe esse número.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -7466,6 +8164,28 @@
           "primaryArea": "pc-logica-decisoes",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Negação de afirmação universal",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Produz uma testemunha que satisfaz a hipótese e viola a conclusão, coordenando duas condições numéricas.",
+              "objective": "Investigar a situação proposta: Afirmação: “Todo natural par é múltiplo de 4”. Encontre um par que não é múltiplo de 4 e informe esse número.",
+              "prerequisites": [
+                "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -7486,7 +8206,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l16.preco-unitario",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Compare a mesma unidade",
         "description": "Compras e orçamento. As quantidades dos pacotes são dadas em gramas. Qual é o preço de 1 kg na oferta A, antes de frete e perdas? O pacote mais barato nem sempre tem o menor preço por kg.",
@@ -7508,7 +8228,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "As quantidades dos pacotes são dadas em gramas. Qual é o preço de 1 kg na oferta A, antes de frete e perdas? O pacote mais barato nem sempre tem o menor preço por kg.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -7833,6 +8566,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Preço por unidade de massa",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena conversão de gramas para quilogramas e razão entre preço e quantidade, distinguindo preço do pacote e preço unitário.",
+              "objective": "Investigar a situação proposta: As quantidades dos pacotes são dadas em gramas. Qual é o preço de 1 kg na oferta A, antes de frete e perdas? O pacote mais barato nem sempre tem o menor preço por kg.",
+              "prerequisites": [
+                "Reconhecer valores monetários e distinguir quantidade, preço e período de referência."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -7853,7 +8608,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l16.pacotes-sobras-e-total",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Só vendem pacotes inteiros",
         "description": "Compras e orçamento. Ajuste a quantidade de pacotes A para atender à necessidade com o menor número de pacotes. Qual é o custo total dessa compra, incluindo o frete uma única vez?",
@@ -7875,7 +8630,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Ajuste a quantidade de pacotes A para atender à necessidade com o menor número de pacotes. Qual é o custo total dessa compra, incluindo o frete uma única vez?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -8200,6 +8968,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Compras em pacotes inteiros",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona necessidade e tamanho do pacote, arredonda para cima e acrescenta o frete uma única vez.",
+              "objective": "Investigar a situação proposta: Ajuste a quantidade de pacotes A para atender à necessidade com o menor número de pacotes. Qual é o custo total dessa compra, incluindo o frete uma única vez?",
+              "prerequisites": [
+                "Reconhecer valores monetários e distinguir quantidade, preço e período de referência."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -8220,7 +9010,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l16.unidade-comum",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Gramas e quilogramas na mesma base",
         "description": "Compras e orçamento. Compare o preço por kg das ofertas A e B, sem frete e perdas. Qual tem o menor preço unitário? A quantidade mostrada em kg representa exatamente os mesmos gramas do campo.",
@@ -8242,7 +9032,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA07",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF05MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Compare o preço por kg das ofertas A e B, sem frete e perdas. Qual tem o menor preço unitário? A quantidade mostrada em kg representa exatamente os mesmos gramas do campo.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -8567,6 +9370,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Comparação de preços unitários",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Converte quantidades para a mesma unidade e compara razões de preço sem confundir embalagem e custo por quilograma.",
+              "objective": "Investigar a situação proposta: Compare o preço por kg das ofertas A e B, sem frete e perdas. Qual tem o menor preço unitário? A quantidade mostrada em kg representa exatamente os mesmos gramas do campo.",
+              "prerequisites": [
+                "Reconhecer valores monetários e distinguir quantidade, preço e período de referência."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -8587,7 +9412,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l16.frete-perdas-e-condicoes",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "O que chega e o que você paga",
         "description": "Compras e orçamento. Compre só de uma oferta, em pacotes inteiros, para atender à quantidade útil necessária. Qual custa menos após considerar perdas e frete por pedido?",
@@ -8609,7 +9434,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Compre só de uma oferta, em pacotes inteiros, para atender à quantidade útil necessária. Qual custa menos após considerar perdas e frete por pedido?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -8934,6 +9772,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Comparação de ofertas com restrições",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Precisa coordenar perdas, pacotes inteiros, necessidade e frete único para selecionar a alternativa de menor custo.",
+              "objective": "Investigar a situação proposta: Compre só de uma oferta, em pacotes inteiros, para atender à quantidade útil necessária. Qual custa menos após considerar perdas e frete por pedido?",
+              "prerequisites": [
+                "Reconhecer valores monetários e distinguir quantidade, preço e período de referência."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -8954,7 +9814,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l16.quantidade-util-e-frequencia",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Uma compra recorrente",
         "description": "Compras e orçamento. Cada compra precisa atender à mesma quantidade útil. Qual é o custo total de usar a oferta A no número de compras indicado? Cada pedido paga seu próprio frete; sobras não passam ao pedido seguinte neste cenário.",
@@ -8976,7 +9836,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Cada compra precisa atender à mesma quantidade útil. Qual é o custo total de usar a oferta A no número de compras indicado? Cada pedido paga seu próprio frete; sobras não passam ao pedido seguinte neste cenário.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -9301,6 +10174,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Custo de compras recorrentes",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena perdas, pacotes inteiros, frete por pedido e repetição de compras sem transferir sobras entre pedidos.",
+              "objective": "Investigar a situação proposta: Cada compra precisa atender à mesma quantidade útil. Qual é o custo total de usar a oferta A no número de compras indicado? Cada pedido paga seu próprio frete; sobras não passam ao pedido seguinte neste cenário.",
+              "prerequisites": [
+                "Reconhecer valores monetários e distinguir quantidade, preço e período de referência."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -9321,7 +10216,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l16.entradas-e-saidas",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Quanto entra, quanto sai",
         "description": "Compras e orçamento. Organize as entradas e saídas do mês. Qual é o saldo mensal depois de despesas e contribuição para a meta? Valores negativos indicam que o plano precisa mudar.",
@@ -9343,7 +10238,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT203",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Organize as entradas e saídas do mês. Qual é o saldo mensal depois de despesas e contribuição para a meta? Valores negativos indicam que o plano precisa mudar.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -9648,6 +10550,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Orçamento e saldo",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena entradas, saídas e contribuição para meta e interpreta o significado de saldo negativo.",
+              "objective": "Investigar a situação proposta: Organize as entradas e saídas do mês. Qual é o saldo mensal depois de despesas e contribuição para a meta? Valores negativos indicam que o plano precisa mudar.",
+              "prerequisites": [
+                "Reconhecer valores monetários e distinguir quantidade, preço e período de referência."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -9668,7 +10592,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l16.periodos-e-condicoes",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Compare o mesmo período",
         "description": "Compras e orçamento. Converta as despesas para um mês deste cenário: 4 semanas de gastos semanais e 1/12 da despesa anual. Qual é o saldo mensal depois de todas as reservas?",
@@ -9690,7 +10614,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT203",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Converta as despesas para um mês deste cenário: 4 semanas de gastos semanais e 1/12 da despesa anual. Qual é o saldo mensal depois de todas as reservas?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -9995,6 +10932,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Orçamento e períodos equivalentes",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Converte gastos semanais e anuais para a base mensal do cenário antes de calcular o saldo.",
+              "objective": "Investigar a situação proposta: Converta as despesas para um mês deste cenário: 4 semanas de gastos semanais e 1/12 da despesa anual. Qual é o saldo mensal depois de todas as reservas?",
+              "prerequisites": [
+                "Reconhecer valores monetários e distinguir quantidade, preço e período de referência."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -10015,7 +10974,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l16.imprevistos-e-margem",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Quanto imprevisto cabe?",
         "description": "Compras e orçamento. Qual é o maior imprevisto que cabe no orçamento sem ficar negativo, mantendo as despesas e a contribuição? A margem é calculada antes do imprevisto atual. Se o plano já estiver negativo, responda “não existe”.",
@@ -10037,7 +10996,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT203",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Qual é o maior imprevisto que cabe no orçamento sem ficar negativo, mantendo as despesas e a contribuição? A margem é calculada antes do imprevisto atual. Se o plano já estiver negativo, responda “não existe”.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -10342,6 +11308,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Margem de orçamento",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona saldo e limite de gasto imprevisto e distingue margem nula de plano já inviável.",
+              "objective": "Investigar a situação proposta: Qual é o maior imprevisto que cabe no orçamento sem ficar negativo, mantendo as despesas e a contribuição? A margem é calculada antes do imprevisto atual. Se o plano já estiver negativo, responda “não existe”.",
+              "prerequisites": [
+                "Reconhecer valores monetários e distinguir quantidade, preço e período de referência."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -10362,7 +11350,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l16.custo-por-uso",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "O preço de cada utilização",
         "description": "Compras e orçamento. Um passe tem o preço fixo indicado e é usado a quantidade informada. Qual é o custo médio por uso? O custo por uso depende de quantas vezes o passe realmente é utilizado.",
@@ -10384,7 +11372,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Um passe tem o preço fixo indicado e é usado a quantidade informada. Qual é o custo médio por uso? O custo por uso depende de quantas vezes o passe realmente é utilizado.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -10669,6 +11664,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Preço unitário e uso",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "O preço total e a quantidade de utilizações são fornecidos; aplica diretamente a divisão para obter o custo por uso.",
+              "objective": "Investigar a situação proposta: Um passe tem o preço fixo indicado e é usado a quantidade informada. Qual é o custo médio por uso? O custo por uso depende de quantas vezes o passe realmente é utilizado.",
+              "prerequisites": [
+                "Reconhecer valores monetários e distinguir quantidade, preço e período de referência."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -10689,7 +11706,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l16.economia-por-quantidade",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Economia de uma unidade e economia total",
         "description": "Compras e orçamento. O preço original e o preço alternativo são por unidade. Quanto se economiza na quantidade necessária? Se a alternativa for mais cara, use um número negativo.",
@@ -10711,7 +11728,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "O preço original e o preço alternativo são por unidade. Quanto se economiza na quantidade necessária? Se a alternativa for mais cara, use um número negativo.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -10996,6 +12020,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "inventor",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "inventor",
+              "topic": "Comparação de preços",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena diferença de preço por unidade e quantidade necessária e interpreta economia negativa.",
+              "objective": "Investigar a situação proposta: O preço original e o preço alternativo são por unidade. Quanto se economiza na quantidade necessária? Se a alternativa for mais cara, use um número negativo.",
+              "prerequisites": [
+                "Reconhecer valores monetários e distinguir quantidade, preço e período de referência."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {

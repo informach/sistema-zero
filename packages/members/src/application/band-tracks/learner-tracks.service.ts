@@ -12,6 +12,7 @@ import {
   type LearnerTrackView,
   learnerTrackSections,
 } from '@sistemazero/core/band-tracks'
+import { toLearnerPedagogicalClassifications } from '@sistemazero/core/learning-difficulty'
 import type { LearningDeliveryActor } from '@sistemazero/core/learning-identity'
 import type { CurrentLearningActorContext } from '@sistemazero/core/learning-identity/current-actor'
 import {
@@ -180,18 +181,25 @@ export class LearnerTracksService {
       ...allAges,
     ])
     assertCurrent()
-    const itemView = (item: OpenableTrackItem): LearnerTrackItemView => ({
-      kind: item.kind,
-      id: item.id,
-      slug: item.slug,
-      title: item.title,
-      subtitle: item.subtitle,
-      coverImageUrl: item.coverImageUrl,
-      ageBand: item.ageBand,
-      done: isDone(item),
-      lessons: lessonsOf(item),
-      activity: item.activity,
-    })
+    const itemView = (item: OpenableTrackItem): LearnerTrackItemView => {
+      const classifications = toLearnerPedagogicalClassifications(
+        item.pedagogicalClassifications,
+        band.band,
+      )
+      return {
+        kind: item.kind,
+        id: item.id,
+        slug: item.slug,
+        title: item.title,
+        subtitle: item.subtitle,
+        coverImageUrl: item.coverImageUrl,
+        ageBand: item.ageBand,
+        ...(classifications.length > 0 ? { pedagogicalClassifications: classifications } : {}),
+        done: isDone(item),
+        lessons: lessonsOf(item),
+        activity: item.activity,
+      }
+    }
     const trackView = (track: PublishedBandTrack): LearnerTrackView => {
       const items = track.items.map(itemView)
       return {

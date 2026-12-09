@@ -5,6 +5,10 @@ import type {
   CourseBandMarkings,
   LearningAreaView,
 } from '@sistemazero/core/band-authoring'
+import {
+  COURSE_PEDAGOGICAL_CLASSIFICATIONS_KEY,
+  PedagogicalClassificationsSchema,
+} from '@sistemazero/core/learning-difficulty'
 import { and, asc, eq, isNotNull, isNull, sql } from 'drizzle-orm'
 import type {
   BandAuthoringRepository,
@@ -225,6 +229,7 @@ export class DrizzleBandAuthoringRepository implements BandAuthoringRepository {
         ...BRIEF,
         allAges: courses.allAges,
         supportCourseId: courses.supportCourseId,
+        metadata: courses.metadata,
       })
       .from(courses)
       .where(eq(courses.id, courseId))
@@ -263,6 +268,9 @@ export class DrizzleBandAuthoringRepository implements BandAuthoringRepository {
           asc(lessonCurriculumRefs.position),
         ),
     ])
+    const classifications = PedagogicalClassificationsSchema.safeParse(
+      course.metadata?.[COURSE_PEDAGOGICAL_CLASSIFICATIONS_KEY],
+    )
     return {
       course: {
         id: course.id,
@@ -274,6 +282,8 @@ export class DrizzleBandAuthoringRepository implements BandAuthoringRepository {
         primaryArea: course.primaryArea,
       },
       allAges: course.allAges,
+      // Um editor desta versão não pode devolver [] e apagar um contrato que não entende.
+      ...(classifications.success ? { pedagogicalClassifications: classifications.data } : {}),
       primaryArea: course.primaryArea,
       supportCourseId: course.supportCourseId,
       courseCodes: codes.map((row) => row.code),
@@ -304,6 +314,12 @@ export class DrizzleBandAuthoringRepository implements BandAuthoringRepository {
           allAges: markings.allAges,
           primaryAreaSlug: markings.primaryArea,
           supportCourseId: markings.supportCourseId,
+          ...(markings.pedagogicalClassifications !== undefined
+            ? {
+                // A expressão lê o JSONB atual sob a trava do UPDATE, sem desfazer outras chaves.
+                metadata: sql`jsonb_set(coalesce(${courses.metadata}, '{}'::jsonb), ARRAY[${COURSE_PEDAGOGICAL_CLASSIFICATIONS_KEY}]::text[], ${JSON.stringify(markings.pedagogicalClassifications)}::jsonb, true)`,
+              }
+            : {}),
         })
         .where(eq(courses.id, courseId))
       await tx.delete(courseCurriculumRefs).where(eq(courseCurriculumRefs.courseId, courseId))

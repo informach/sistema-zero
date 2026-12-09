@@ -1,15 +1,21 @@
 import { z } from 'zod'
 import { AgeBandSchema } from '../age-bands'
 import { LearningAreaSlugSchema } from '../band-authoring/area-slug'
+import {
+  LearnerPedagogicalClassificationsSchema,
+  PedagogicalClassificationsSchema,
+  toLearnerPedagogicalClassifications,
+} from '../learning-difficulty'
 import { SocioemotionalSkillSchema } from '../socioemotional'
 
 /**
  * Ficha da atividade (proposta Família, Etapa 3; estudo "Jogos que a criança constrói", seção 6).
  *
- * A autoria permite níveis, faixa etária sugerida e áreas. O nível é preso ao conceito da BNCC,
- * não à idade: 0 é a Educação Infantil, 1 a 9 são os anos do Ensino Fundamental e 10 a 12 os anos do Ensino Médio. A criança vê o
- * número; responsáveis e professores também veem a referência ("2º ano") e os códigos.
- * Nenhum nível trava e a idade é só sugestão: nada aqui decide acesso, licença ou começo.
+ * `levels` é a referência curricular histórica: 0 é a Educação Infantil, 1 a 9 são os anos do
+ * Ensino Fundamental e 10 a 12 os do Ensino Médio. Não é dificuldade. O campo permanece para
+ * preservar revisões, manifestos e clientes antigos. A dificuldade relativa à faixa e ao tema
+ * mora em `pedagogicalClassifications`, sem derivação do ano, da idade ou dos apoios.
+ * Nenhuma das marcações decide acesso, licença, promoção da pessoa ou começo.
  *
  * ⚠️ Revisões publicadas guardam os ids das áreas: o catálogo só cresce, nunca retira nem
  * renomeia um id (a revisão antiga deixaria de ser lida).
@@ -129,6 +135,7 @@ export const ACTIVITY_SECONDARY_AREAS_MAX = 2
  */
 const ActivityBandFields = {
   ageBand: AgeBandSchema.optional(),
+  pedagogicalClassifications: PedagogicalClassificationsSchema.optional(),
   learningArea: LearningAreaSlugSchema.optional(),
   socioSkills: z
     .array(SocioemotionalSkillSchema)
@@ -198,7 +205,7 @@ export function activityLevelReference(level: ActivityLevel) {
   return entry.bnccReference
 }
 
-/** "Nível 2" ou "Níveis 0 a 1": o que a criança e o adulto leem. */
+/** Rótulo histórico para leitores legados; telas novas usam referência curricular ou dificuldade. */
 export function activityLevelsLabel(range: ActivityLevelRange) {
   return range.from === range.to ? `Nível ${range.from}` : `Níveis ${range.from} a ${range.to}`
 }
@@ -219,6 +226,7 @@ export function activitySuggestedAgesLabel(ages: ActivitySuggestedAges) {
  * sugestão e as áreas pelo nome. Nada que decida acesso.
  */
 export const ActivityRecordViewSchema = z.strictObject({
+  pedagogicalClassifications: LearnerPedagogicalClassificationsSchema.optional(),
   levels: z.strictObject({
     from: ActivityLevelSchema,
     to: ActivityLevelSchema,
@@ -242,6 +250,10 @@ export const ActivityRecordViewSchema = z.strictObject({
 export type ActivityRecordView = z.infer<typeof ActivityRecordViewSchema>
 
 export function toActivityRecordView(record: ActivityRecord): ActivityRecordView {
+  const classifications = toLearnerPedagogicalClassifications(
+    record.pedagogicalClassifications,
+    record.ageBand ?? null,
+  )
   const area = (id: ActivityAreaId, primary: boolean) => {
     const item = activityArea(id)
     return {
@@ -253,6 +265,7 @@ export function toActivityRecordView(record: ActivityRecord): ActivityRecordView
     }
   }
   return ActivityRecordViewSchema.parse({
+    ...(classifications.length > 0 ? { pedagogicalClassifications: classifications } : {}),
     levels: {
       from: record.levels.from,
       to: record.levels.to,

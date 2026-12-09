@@ -6,7 +6,12 @@ import {
   ActivityCataloguePageSchema,
   type ActivityCatalogueQuery,
 } from '@sistemazero/core/activity-attempts'
+import { AgeBandSchema } from '@sistemazero/core/age-bands'
 import { ValidationError } from '@sistemazero/core/errors'
+import {
+  coursePedagogicalClassifications,
+  toLearnerPedagogicalClassifications,
+} from '@sistemazero/core/learning-difficulty'
 import { type SQL, sql } from 'drizzle-orm'
 import { CurrentActivityLearner } from '../../../domain/activity-attempts/activity-operation-context'
 import { ParentAuthorityUnavailableError } from '../../../domain/parent-controls/errors'
@@ -31,6 +36,7 @@ type ActivityRow = {
   levels: { from: number; to: number } | null
   ageBand: string | null
   learningArea: string | null
+  pedagogicalClassifications?: unknown
   createdAt: string
 }
 const exact = (column: SQL) =>
@@ -198,6 +204,7 @@ export class DrizzleActivityCatalogueReader implements ActivityCatalogueReader {
           ${exact(sql`a.created_at`)} as "createdAt",coalesce((select jsonb_agg(jsonb_build_object('id',v->>'id','title',v->>'title'))
             from jsonb_array_elements(r.content->'variants') v where v->>'audience'='home'),'[]'::jsonb) as variants,
           r.content->'record'->'levels' as levels,
+          r.content->'record'->'pedagogicalClassifications' as "pedagogicalClassifications",
           r.content->'record'->>'ageBand' as "ageBand",r.content->'record'->>'learningArea' as "learningArea"
         from members.activities a join members.activity_libraries l on l.id=a.library_id
         join members.activity_revisions r on r.id=a.current_revision_id
@@ -208,7 +215,17 @@ export class DrizzleActivityCatalogueReader implements ActivityCatalogueReader {
         last = items.at(-1),
         hasMore = rows.length > query.limit
       return ActivityCataloguePageSchema.parse({
-        items: items.map(({ createdAt: _at, ...item }) => item),
+        items: items.map(({ createdAt: _at, pedagogicalClassifications, ...item }) => {
+          const referenceBand = AgeBandSchema.safeParse(band?.band ?? item.ageBand)
+          const classifications = toLearnerPedagogicalClassifications(
+            coursePedagogicalClassifications({ pedagogicalClassifications }),
+            referenceBand.success ? referenceBand.data : null,
+          )
+          return {
+            ...item,
+            ...(classifications.length > 0 ? { pedagogicalClassifications: classifications } : {}),
+          }
+        }),
         hasMore,
         nextCursor:
           hasMore && last

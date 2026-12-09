@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import { withoutCoursePedagogicalClassifications } from '@sistemazero/core/learning-difficulty'
 import { and, asc, eq, inArray, isNull, sql } from 'drizzle-orm'
 import { appSpecificDistribution } from '../../../domain/course/course-distribution'
 import { curriculumParkingPositions } from '../../../domain/course/curriculum-order'
@@ -55,6 +56,7 @@ function withoutDistribution<T extends object>(row: T): T {
     // Lote FC1: a posição antiga na Jornada fica no banco como histórico e não viaja.
     careerSlot: _careerSlot,
     journeyRole: _journeyRole,
+    metadata,
     ...content
   } = row as T & {
     origin?: unknown
@@ -65,8 +67,14 @@ function withoutDistribution<T extends object>(row: T): T {
     supportCourseId?: unknown
     careerSlot?: unknown
     journeyRole?: unknown
+    metadata?: Record<string, unknown> | null
   }
-  return content as T
+  return {
+    ...content,
+    ...(metadata !== undefined
+      ? { metadata: withoutCoursePedagogicalClassifications(metadata) }
+      : {}),
+  } as T
 }
 
 /** Current published tree, with archived identities retained only for matching/history. */

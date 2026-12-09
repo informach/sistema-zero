@@ -5,6 +5,11 @@ import {
   ActivityManifestSchema,
   PortableActivityContentSchema,
 } from '../activity-manifests/schemas'
+import {
+  MISSAO_SABER_CLASSIFICATION_REVISION,
+  missaoSaberCurricularReferences,
+  missaoSaberPedagogicalClassifications,
+} from '../missao-saber/pedagogical-review'
 import { ACTIVITY_PIECES_CATALOG, createActivityPiecesInteraction } from './editorial'
 import type { Faixa } from './tipos'
 
@@ -22,10 +27,15 @@ export function createActivityPiecesManifestEntry(challengeId: string) {
   const band = bands[challenge.faixa]
   const spatial = challenge.tipo === 'malha-espaco' || challenge.tipo === 'livre-espaco'
   const skill = spatial ? 'espaco' : 'composicao-de-figuras'
+  const key = `pecas.${challenge.id}`
+  const classifications = missaoSaberPedagogicalClassifications(
+    ACTIVITY_PIECES_MANIFEST_NAMESPACE,
+    key,
+  )
   return {
     sourceNamespace: ACTIVITY_PIECES_MANIFEST_NAMESPACE,
-    key: `pecas.${challenge.id}`,
-    contentVersion: 1,
+    key,
+    contentVersion: 1 + MISSAO_SABER_CLASSIFICATION_REVISION,
     content: PortableActivityContentSchema.parse({
       title: challenge.nome,
       description: challenge.objetivo,
@@ -48,7 +58,10 @@ export function createActivityPiecesManifestEntry(challengeId: string) {
         },
       ],
       skillsPracticed: ['planejar', 'testar'],
-      curricularReferences: [],
+      curricularReferences: missaoSaberCurricularReferences(
+        ACTIVITY_PIECES_MANIFEST_NAMESPACE,
+        key,
+      ),
       startingInstructions: `${challenge.objetivo}\n\nEscolha uma peça e use os botões ou o teclado para movê-la e girá-la. Você também pode arrastar. Salve a montagem para continuar depois; use Conferir quando quiser testar o encaixe.`,
       playtestProcedure: [],
       homeGuide: null,
@@ -65,6 +78,7 @@ export function createActivityPiecesManifestEntry(challengeId: string) {
       ],
       record: {
         ...band,
+        ...(classifications.length ? { pedagogicalClassifications: classifications } : {}),
         primaryArea: 'ma-formas-transformacoes',
         secondaryAreas: [],
         learningArea: 'matematica',
@@ -136,7 +150,7 @@ export function createActivityPiecesManifestFiles(): readonly {
         kind: 'library',
         sourceNamespace: ACTIVITY_PIECES_MANIFEST_NAMESPACE,
         key: 'missao-saber-pecas',
-        contentVersion: 1,
+        contentVersion: 1 + MISSAO_SABER_CLASSIFICATION_REVISION,
         library: {
           slug: 'missao-saber-pecas',
           title: 'Missão Saber · Montagem de peças',

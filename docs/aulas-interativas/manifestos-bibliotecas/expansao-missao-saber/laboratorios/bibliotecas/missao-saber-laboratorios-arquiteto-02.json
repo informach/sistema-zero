@@ -3,7 +3,7 @@
   "kind": "library",
   "sourceNamespace": "informach.missao-saber.laboratorios",
   "key": "missao-saber-laboratorios-arquiteto",
-  "contentVersion": 1,
+  "contentVersion": 3,
   "library": {
     "slug": "missao-saber-laboratorios-arquiteto",
     "title": "Missão Saber · Laboratórios · Arquiteto",
@@ -14,7 +14,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l12.senhas-e-restricoes",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Senhas, repetição e complementar",
         "description": "Casos, combinações e gavetas. Uma senha admite zero à esquerda. Conte as senhas que respeitam as condições selecionadas. Compare exigir um algarismo com excluir todas as senhas que não o contêm.",
@@ -36,7 +36,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT310",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Uma senha admite zero à esquerda. Conte as senhas que respeitam as condições selecionadas. Compare exigir um algarismo com excluir todas as senhas que não o contêm.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -317,6 +324,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Contagem pelo complementar",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena restrições de algarismos e compara contagem direta com exclusão do conjunto que não contém o símbolo exigido.",
+              "objective": "Investigar a situação proposta: Uma senha admite zero à esquerda. Conte as senhas que respeitam as condições selecionadas. Compare exigir um algarismo com excluir todas as senhas que não o contêm.",
+              "prerequisites": [
+                "Distinguir um resultado da escolha de outro e registrar os casos já considerados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -337,7 +366,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l12.filas-com-bloco",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Duas pessoas precisam ficar juntas",
         "description": "Casos, combinações e gavetas. Organize todas as filas sem repetição em que A e B estão lado a lado. Conte o bloco e não esqueça que A–B e B–A são ordens diferentes.",
@@ -359,7 +388,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT310",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Organize todas as filas sem repetição em que A e B estão lado a lado. Conte o bloco e não esqueça que A–B e B–A são ordens diferentes.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -616,6 +652,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Permutações com restrição",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena a ordem dos blocos e a ordem interna de duas pessoas obrigatoriamente vizinhas.",
+              "objective": "Investigar a situação proposta: Organize todas as filas sem repetição em que A e B estão lado a lado. Conte o bloco e não esqueça que A–B e B–A são ordens diferentes.",
+              "prerequisites": [
+                "Distinguir um resultado da escolha de outro e registrar os casos já considerados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -636,7 +694,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l12.mesa-redonda",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Girar a mesa não cria outra ordem",
         "description": "Casos, combinações e gavetas. Quantas ordens circulares existem? Fixe A como referência para não contar rotações novamente. Reflexões ainda são ordens diferentes.",
@@ -658,7 +716,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT310",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Quantas ordens circulares existem? Fixe A como referência para não contar rotações novamente. Reflexões ainda são ordens diferentes.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -915,6 +980,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Permutações circulares",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Define uma referência para identificar rotações equivalentes e distingue essas equivalências das reflexões.",
+              "objective": "Investigar a situação proposta: Quantas ordens circulares existem? Fixe A como referência para não contar rotações novamente. Reflexões ainda são ordens diferentes.",
+              "prerequisites": [
+                "Distinguir um resultado da escolha de outro e registrar os casos já considerados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -935,7 +1022,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l12.anagramas-com-repeticao",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Letras iguais não criam novas palavras",
         "description": "Casos, combinações e gavetas. Troque as posições das letras sem mudar suas quantidades. Marque todas as palavras distintas e conte quantas existem. Não conte novamente uma palavra só porque duas letras iguais trocaram de lugar.",
@@ -957,7 +1044,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT310",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Troque as posições das letras sem mudar suas quantidades. Marque todas as palavras distintas e conte quantas existem. Não conte novamente uma palavra só porque duas letras iguais trocaram de lugar.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1218,6 +1312,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Permutações com repetição",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Distingue letras iguais de posições diferentes e organiza a contagem de palavras sem duplicatas.",
+              "objective": "Investigar a situação proposta: Troque as posições das letras sem mudar suas quantidades. Marque todas as palavras distintas e conte quantas existem. Não conte novamente uma palavra só porque duas letras iguais trocaram de lugar.",
+              "prerequisites": [
+                "Distinguir um resultado da escolha de outro e registrar os casos já considerados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -1238,7 +1354,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l12.relacoes-contagem-dupla",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Contar vínculos por linha ou coluna",
         "description": "Casos, combinações e gavetas. Marque quais estudantes participam de quais clubes. Quantos vínculos estudante–clube existem? Conte por estudante e depois por clube; ambas as somas precisam contar os mesmos vínculos.",
@@ -1260,7 +1376,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04CO01",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Marque quais estudantes participam de quais clubes. Quantos vínculos estudante–clube existem? Conte por estudante e depois por clube; ambas as somas precisam contar os mesmos vínculos.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1569,6 +1698,28 @@
           "primaryArea": "ma-contagem-numeracao",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Contagem por linhas e colunas",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona duas formas de somar a mesma rede de vínculos e justifica a igualdade dos totais.",
+              "objective": "Investigar a situação proposta: Marque quais estudantes participam de quais clubes. Quantos vínculos estudante–clube existem? Conte por estudante e depois por clube; ambas as somas precisam contar os mesmos vínculos.",
+              "prerequisites": [
+                "Distinguir um resultado da escolha de outro e registrar os casos já considerados."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -1589,7 +1740,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l14.totais-diferencas",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Somar colunas e comparar totais",
         "description": "Tabelas e dados. Quantos livros a coluna 2 tem a mais que a coluna 1? Some todas as linhas; se houver menos livros, use um número negativo.",
@@ -1611,7 +1762,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA27",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Quantos livros a coluna 2 tem a mais que a coluna 1? Some todas as linhas; se houver menos livros, use um número negativo.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -1884,6 +2048,28 @@
           "primaryArea": "ma-dados-graficos",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Totais e diferenças em tabelas",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Agrega valores de todas as linhas e calcula uma diferença orientada entre os totais.",
+              "objective": "Investigar a situação proposta: Quantos livros a coluna 2 tem a mais que a coluna 1? Some todas as linhas; se houver menos livros, use um número negativo.",
+              "prerequisites": [
+                "Localizar linhas e colunas e associar os valores à legenda da tabela."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -1904,7 +2090,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l14.percentuais-em-dados",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Qual é a base do percentual?",
         "description": "Tabelas e dados. Na linha selecionada, qual percentual dos livros está na coluna 1? O denominador é o total daquela linha, não o total da tabela.",
@@ -1926,7 +2112,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA27",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Na linha selecionada, qual percentual dos livros está na coluna 1? O denominador é o total daquela linha, não o total da tabela.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2199,6 +2398,28 @@
           "primaryArea": "ma-dados-graficos",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Porcentagens em tabelas",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Seleciona o total da linha como base e distingue esse denominador do total geral da tabela.",
+              "objective": "Investigar a situação proposta: Na linha selecionada, qual percentual dos livros está na coluna 1? O denominador é o total daquela linha, não o total da tabela.",
+              "prerequisites": [
+                "Localizar linhas e colunas e associar os valores à legenda da tabela."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -2219,7 +2440,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l14.graficos",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Escala, valores e leitura crítica",
         "description": "Tabelas e dados. Compare o eixo começando em zero e em cinco. Qual é a diferença real entre as duas colunas da linha selecionada (coluna 2 menos coluna 1)? O recorte do eixo não muda os dados.",
@@ -2241,7 +2462,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA21",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Compare o eixo começando em zero e em cinco. Qual é a diferença real entre as duas colunas da linha selecionada (coluna 2 menos coluna 1)? O recorte do eixo não muda os dados.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2514,6 +2742,28 @@
           "primaryArea": "ma-dados-graficos",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Leitura crítica de escalas",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona valores numéricos e representação visual e identifica o efeito de um eixo truncado sem alterar os dados.",
+              "objective": "Investigar a situação proposta: Compare o eixo começando em zero e em cinco. Qual é a diferença real entre as duas colunas da linha selecionada (coluna 2 menos coluna 1)? O recorte do eixo não muda os dados.",
+              "prerequisites": [
+                "Localizar linhas e colunas e associar os valores à legenda da tabela."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -2534,7 +2784,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l15.encadear-implicacoes",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Duas setas em sequência",
         "description": "Lógica, argumentos e provas. Na linha escolhida, avalie ((P → Q) e (Q → R)) → (P → R). Compare todas as linhas para examinar a validade dessa forma lógica.",
@@ -2556,7 +2806,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF05CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Na linha escolhida, avalie ((P → Q) e (Q → R)) → (P → R). Compare todas as linhas para examinar a validade dessa forma lógica.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -2825,6 +3082,28 @@
           "primaryArea": "pc-logica-decisoes",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Validade de argumentos lógicos",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena três proposições e compara todas as atribuições para avaliar uma forma de encadeamento lógico.",
+              "objective": "Investigar a situação proposta: Na linha escolhida, avalie ((P → Q) e (Q → R)) → (P → R). Compare todas as linhas para examinar a validade dessa forma lógica.",
+              "prerequisites": [
+                "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -2845,7 +3124,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l15.implicacao-reciproca-contrapositiva",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Recíproca e contrapositiva",
         "description": "Lógica, argumentos e provas. A implicação P → Q tem sempre o mesmo valor que não Q → não P? Na linha selecionada, responda se essas duas expressões têm o mesmo valor. Compare também com Q → P.",
@@ -2867,7 +3146,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF05CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "A implicação P → Q tem sempre o mesmo valor que não Q → não P? Na linha selecionada, responda se essas duas expressões têm o mesmo valor. Compare também com Q → P.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3136,6 +3422,28 @@
           "primaryArea": "pc-logica-decisoes",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Implicação e contraposição",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Compara três formas lógicas e distingue equivalência da contrapositiva de uma recíproca que pode falhar.",
+              "objective": "Investigar a situação proposta: A implicação P → Q tem sempre o mesmo valor que não Q → não P? Na linha selecionada, responda se essas duas expressões têm o mesmo valor. Compare também com Q → P.",
+              "prerequisites": [
+                "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -3156,7 +3464,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l15.contraexemplos",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Um caso que derruba o “todo”",
         "description": "Lógica, argumentos e provas. Afirmação: “Para todo inteiro n ≥ 0, n² > n”. Encontre um contraexemplo no controle e informe esse n. Testar vários casos favoráveis não provaria a afirmação.",
@@ -3178,7 +3486,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Afirmação: “Para todo inteiro n ≥ 0, n² > n”. Encontre um contraexemplo no controle e informe esse n. Testar vários casos favoráveis não provaria a afirmação.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3435,6 +3750,28 @@
           "primaryArea": "pc-logica-decisoes",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Refutação por contraexemplo",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Seleciona um valor no domínio que viola uma conclusão universal e explica por que um caso basta para refutá-la.",
+              "objective": "Investigar a situação proposta: Afirmação: “Para todo inteiro n ≥ 0, n² > n”. Encontre um contraexemplo no controle e informe esse n. Testar vários casos favoráveis não provaria a afirmação.",
+              "prerequisites": [
+                "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -3455,7 +3792,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l15.quantificadores",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Todo ou existe?",
         "description": "Lógica, argumentos e provas. Qual frase nega corretamente “Todos os alunos resolveram pelo menos um problema”?",
@@ -3477,7 +3814,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF05CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Qual frase nega corretamente “Todos os alunos resolveram pelo menos um problema”?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -3758,6 +4102,28 @@
           "primaryArea": "pc-logica-decisoes",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Negação e quantificadores",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Interpreta a ordem de duas quantificações e identifica uma negação que refute exatamente a afirmação.",
+              "objective": "Investigar a situação proposta: Qual frase nega corretamente “Todos os alunos resolveram pelo menos um problema”?",
+              "prerequisites": [
+                "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -3778,7 +4144,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l15.quantificadores-negacao",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Negar dois quantificadores",
         "description": "Lógica, argumentos e provas. Qual frase nega “Existe um aluno que resolveu todos os problemas”? O universo de alunos e de problemas não é vazio.",
@@ -3800,7 +4166,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF05CO03",
+            "sourceDocument": "https://basenacionalcomum.mec.gov.br/images/historico/anexo_parecer_cneceb_n_2_2022_bncc_computacao.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Qual frase nega “Existe um aluno que resolveu todos os problemas”? O universo de alunos e de problemas não é vazio.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4081,6 +4454,28 @@
           "primaryArea": "pc-logica-decisoes",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Negação e quantificadores",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena quantificadores existencial e universal e mantém a ordem correta ao construir a negação.",
+              "objective": "Investigar a situação proposta: Qual frase nega “Existe um aluno que resolveu todos os problemas”? O universo de alunos e de problemas não é vazio.",
+              "prerequisites": [
+                "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -4101,7 +4496,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l15.conjectura-ou-teorema",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Muitos exemplos ainda não são prova",
         "description": "Lógica, argumentos e provas. Investigue a expressão indicada. Os primeiros valores parecem primos. Encontre um valor que dê um número composto e informe n. Isso refuta a afirmação universal. Expressão: n² + n + 41.",
@@ -4123,7 +4518,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Investigue a expressão indicada. Os primeiros valores parecem primos. Encontre um valor que dê um número composto e informe n. Isso refuta a afirmação universal. Expressão: n² + n + 41.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4380,6 +4788,28 @@
           "primaryArea": "pc-logica-decisoes",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Contraexemplo e conjectura",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Busca um contraexemplo à afirmação universal e verifica que o resultado é composto, distinguindo exemplos de prova.",
+              "objective": "Investigar a situação proposta: Investigue a expressão indicada. Os primeiros valores parecem primos. Encontre um valor que dê um número composto e informe n. Isso refuta a afirmação universal. Expressão: n² + n + 41.",
+              "prerequisites": [
+                "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -4400,7 +4830,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l15.impossibilidade",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Uma propriedade que não muda",
         "description": "Lógica, argumentos e provas. Organize um argumento de impossibilidade. Diferencie uma propriedade preservada de uma lista de tentativas que falharam. Partindo de 2 e somando ou subtraindo 2 a cada passo, é impossível chegar a 7.",
@@ -4422,7 +4852,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Organize um argumento de impossibilidade. Diferencie uma propriedade preservada de uma lista de tentativas que falharam. Partindo de 2 e somando ou subtraindo 2 a cada passo, é impossível chegar a 7.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4683,6 +5126,28 @@
           "primaryArea": "pc-logica-decisoes",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Invariantes e impossibilidade",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Demonstra uma propriedade preservada em toda operação e a compara com o alvo para provar impossibilidade.",
+              "objective": "Investigar a situação proposta: Organize um argumento de impossibilidade. Diferencie uma propriedade preservada de uma lista de tentativas que falharam. Partindo de 2 e somando ou subtraindo 2 a cada passo, é impossível chegar a 7.",
+              "prerequisites": [
+                "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -4703,7 +5168,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l15.extremos",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Escolha um caso extremo",
         "description": "Lógica, argumentos e provas. Use um elemento de valor mínimo para construir um argumento que não dependa de testar todos os exemplos. Em qualquer conjunto finito não vazio de inteiros positivos, um dos números não pode ser a soma de dois números do próprio conjunto.",
@@ -4725,7 +5190,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA03",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Use um elemento de valor mínimo para construir um argumento que não dependa de testar todos os exemplos. Em qualquer conjunto finito não vazio de inteiros positivos, um dos números não pode ser a soma de dois números do próprio conjunto.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -4986,6 +5464,28 @@
           "primaryArea": "pc-logica-decisoes",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Argumentação por elemento mínimo",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Escolhe um elemento extremo e usa positividade e finitude para justificar uma propriedade de todo o conjunto.",
+              "objective": "Investigar a situação proposta: Use um elemento de valor mínimo para construir um argumento que não dependa de testar todos os exemplos. Em qualquer conjunto finito não vazio de inteiros positivos, um dos números não pode ser a soma de dois números do próprio conjunto.",
+              "prerequisites": [
+                "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -5006,7 +5506,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l15.provas",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Uma prova sobre inteiros",
         "description": "Lógica, argumentos e provas. Passe de exemplos a uma razão que vale para qualquer inteiro. Organize as etapas e escreva a prova. O produto de dois inteiros consecutivos é sempre par.",
@@ -5028,7 +5528,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA06",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Passe de exemplos a uma razão que vale para qualquer inteiro. Organize as etapas e escreva a prova. O produto de dois inteiros consecutivos é sempre par.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -5289,6 +5802,28 @@
           "primaryArea": "pc-logica-decisoes",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Prova de propriedades de paridade",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Organiza casos e expressões para provar uma propriedade para todo inteiro, distinguindo prova de experimentação.",
+              "objective": "Investigar a situação proposta: Passe de exemplos a uma razão que vale para qualquer inteiro. Organize as etapas e escreva a prova. O produto de dois inteiros consecutivos é sempre par.",
+              "prerequisites": [
+                "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -5309,7 +5844,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l15.processo-soma",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Apagar dois e escrever a soma",
         "description": "Lógica, argumentos e provas. Escolha dois números e substitua-os pela soma. Investigue o que não muda e preveja o último número. Estado inicial: 1, 2, 3, 4.",
@@ -5331,7 +5866,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Escolha dois números e substitua-os pela soma. Investigue o que não muda e preveja o último número. Estado inicial: 1, 2, 3, 4.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -5592,6 +6134,28 @@
           "primaryArea": "pc-logica-decisoes",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Conservação da soma",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Passa da simulação para um argumento de que cada substituição conserva o total e determina o último número.",
+              "objective": "Investigar a situação proposta: Escolha dois números e substitua-os pela soma. Investigue o que não muda e preveja o último número. Estado inicial: 1, 2, 3, 4.",
+              "prerequisites": [
+                "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -5612,7 +6176,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l15.processo-diferenca",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Retirar uma ficha de cada pilha",
         "description": "Lógica, argumentos e provas. Retire exatamente uma ficha de cada pilha por jogada. Preveja o que resta quando uma pilha acaba. Estado inicial: 7, 4.",
@@ -5634,7 +6198,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Retire exatamente uma ficha de cada pilha por jogada. Preveja o que resta quando uma pilha acaba. Estado inicial: 7, 4.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -5895,6 +6466,28 @@
           "primaryArea": "pc-logica-decisoes",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Conservação da diferença",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Justifica uma propriedade que permanece em cada retirada e usa essa propriedade para prever o estado final.",
+              "objective": "Investigar a situação proposta: Retire exatamente uma ficha de cada pilha por jogada. Preveja o que resta quando uma pilha acaba. Estado inicial: 7, 4.",
+              "prerequisites": [
+                "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -5915,7 +6508,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l15.processo-copos",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Virar exatamente dois copos",
         "description": "Lógica, argumentos e provas. Escolha dois copos distintos e vire ambos. Investigue se é possível deixar todos para baixo. Compare a quantidade para cima e sua paridade. Estado inicial: 1, 1, 0, 0, 0, 0.",
@@ -5937,7 +6530,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Escolha dois copos distintos e vire ambos. Investigue se é possível deixar todos para baixo. Compare a quantidade para cima e sua paridade. Estado inicial: 1, 1, 0, 0, 0, 0.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -6198,6 +6804,28 @@
           "primaryArea": "pc-logica-decisoes",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Invariantes de paridade",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Considera todos os efeitos de virar dois copos e usa a paridade para comparar estado inicial e alvo.",
+              "objective": "Investigar a situação proposta: Escolha dois copos distintos e vire ambos. Investigue se é possível deixar todos para baixo. Compare a quantidade para cima e sua paridade. Estado inicial: 1, 1, 0, 0, 0, 0.",
+              "prerequisites": [
+                "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -6218,7 +6846,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l15.processo-camaleoes",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Encontros que trocam as duas cores",
         "description": "Lógica, argumentos e provas. Escolha duas cores diferentes que ainda tenham camaleões. Um de cada cor passa para a terceira cor. Investigue a possibilidade de terminar com uma só cor. Estado inicial: 2, 3, 4.",
@@ -6240,7 +6868,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF04MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Escolha duas cores diferentes que ainda tenham camaleões. Um de cada cor passa para a terceira cor. Investigue a possibilidade de terminar com uma só cor. Estado inicial: 2, 3, 4.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -6501,6 +7142,28 @@
           "primaryArea": "pc-logica-decisoes",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Invariantes de restos",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena três quantidades e prova a conservação de diferenças módulo três para decidir a possibilidade do alvo.",
+              "objective": "Investigar a situação proposta: Escolha duas cores diferentes que ainda tenham camaleões. Um de cada cor passa para a terceira cor. Investigue a possibilidade de terminar com uma só cor. Estado inicial: 2, 3, 4.",
+              "prerequisites": [
+                "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -6521,7 +7184,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l15.processo-sinais",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Trocar dois sinais pelo seu produto",
         "description": "Lógica, argumentos e provas. Escolha dois sinais. Iguais viram + e diferentes viram −. Preveja o último sinal e explique por que a ordem das escolhas não o altera. Estado inicial: -1, -1, 1, 1, 1.",
@@ -6543,7 +7206,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Escolha dois sinais. Iguais viram + e diferentes viram −. Preveja o último sinal e explique por que a ordem das escolhas não o altera. Estado inicial: -1, -1, 1, 1, 1.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -6804,6 +7474,28 @@
           "primaryArea": "pc-logica-decisoes",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Invariantes de produto",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Justifica por que as substituições preservam o produto dos sinais e tornam o resultado independente da ordem.",
+              "objective": "Investigar a situação proposta: Escolha dois sinais. Iguais viram + e diferentes viram −. Preveja o último sinal e explique por que a ordem das escolhas não o altera. Estado inicial: -1, -1, 1, 1, 1.",
+              "prerequisites": [
+                "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -6824,7 +7516,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l15.processo-bolas",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Duas bolas entram, uma volta",
         "description": "Lógica, argumentos e provas. Escolha duas bolas: cores iguais voltam como uma branca; cores diferentes voltam como uma preta. Preveja a cor da última bola. Estado inicial: -1, -1, 1, 1, 1.",
@@ -6846,7 +7538,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF06MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Escolha duas bolas: cores iguais voltam como uma branca; cores diferentes voltam como uma preta. Preveja a cor da última bola. Estado inicial: -1, -1, 1, 1, 1.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -7107,6 +7806,28 @@
           "primaryArea": "pc-logica-decisoes",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Invariantes de paridade",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Analisa todos os tipos de retirada e prova a preservação da paridade que determina a última cor.",
+              "objective": "Investigar a situação proposta: Escolha duas bolas: cores iguais voltam como uma branca; cores diferentes voltam como uma preta. Preveja a cor da última bola. Estado inicial: -1, -1, 1, 1, 1.",
+              "prerequisites": [
+                "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -7127,7 +7848,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l15.processo-diferenca-absoluta",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Dois números viram sua diferença",
         "description": "Lógica, argumentos e provas. Substitua dois números pelo valor absoluto de sua diferença. Investigue a paridade do número final, sem confundir isso com preservar a soma exata. Estado inicial: 1, 2, 3, 4.",
@@ -7149,7 +7870,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF06MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Substitua dois números pelo valor absoluto de sua diferença. Investigue a paridade do número final, sem confundir isso com preservar a soma exata. Estado inicial: 1, 2, 3, 4.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -7410,6 +8144,28 @@
           "primaryArea": "pc-logica-decisoes",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Invariantes de paridade",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Distingue a soma que muda de sua paridade preservada e demonstra isso para cada substituição.",
+              "objective": "Investigar a situação proposta: Substitua dois números pelo valor absoluto de sua diferença. Investigue a paridade do número final, sem confundir isso com preservar a soma exata. Estado inicial: 1, 2, 3, 4.",
+              "prerequisites": [
+                "Compreender as pistas ou hipóteses fornecidas e distinguir uma afirmação de sua negação."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -7430,7 +8186,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l16.ofertas",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "O menor percentual pode não ganhar",
         "description": "Compras e orçamento. Compare os preços finais informados nas duas ofertas e as quantidades que realmente serão usadas. Qual compra atende à necessidade pelo menor total com frete e perdas?",
@@ -7452,7 +8208,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA08",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Compare os preços finais informados nas duas ofertas e as quantidades que realmente serão usadas. Qual compra atende à necessidade pelo menor total com frete e perdas?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -7777,6 +8546,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Comparação de ofertas com restrições",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Integra preço, quantidade útil, perdas e frete e escolhe a compra que atende à necessidade pelo menor total.",
+              "objective": "Investigar a situação proposta: Compare os preços finais informados nas duas ofertas e as quantidades que realmente serão usadas. Qual compra atende à necessidade pelo menor total com frete e perdas?",
+              "prerequisites": [
+                "Reconhecer valores monetários e distinguir quantidade, preço e período de referência."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -7797,7 +8588,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l16.categorias-sem-duplicar",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Cada saída aparece uma vez",
         "description": "Compras e orçamento. As linhas representam gastos distintos. A reserva anual é um valor separado dos gastos fixos: não some novamente um subtotal. Qual é o saldo deste orçamento?",
@@ -7819,7 +8610,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT203",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "As linhas representam gastos distintos. A reserva anual é um valor separado dos gastos fixos: não some novamente um subtotal. Qual é o saldo deste orçamento?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -8124,6 +8922,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Orçamento e categorias",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena categorias e periodicidades e evita duplicar subtotais ao apurar o saldo.",
+              "objective": "Investigar a situação proposta: As linhas representam gastos distintos. A reserva anual é um valor separado dos gastos fixos: não some novamente um subtotal. Qual é o saldo deste orçamento?",
+              "prerequisites": [
+                "Reconhecer valores monetários e distinguir quantidade, preço e período de referência."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -8144,7 +8964,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l16.meta-prazo-contribuicao",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Uma meta com data",
         "description": "Compras e orçamento. Sem rendimentos, qual é a menor contribuição mensal em reais para alcançar a meta no prazo, considerando o que já está guardado? Arredonde para cima ao centavo para não faltar dinheiro.",
@@ -8166,7 +8986,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT203",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Sem rendimentos, qual é a menor contribuição mensal em reais para alcançar a meta no prazo, considerando o que já está guardado? Arredonde para cima ao centavo para não faltar dinheiro.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -8471,6 +9304,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Meta e contribuição mensal",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena valor já guardado, diferença até a meta e prazo, tratando o arredondamento para garantir suficiência.",
+              "objective": "Investigar a situação proposta: Sem rendimentos, qual é a menor contribuição mensal em reais para alcançar a meta no prazo, considerando o que já está guardado? Arredonde para cima ao centavo para não faltar dinheiro.",
+              "prerequisites": [
+                "Reconhecer valores monetários e distinguir quantidade, preço e período de referência."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -8491,7 +9346,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l16.receitas-despesas-saldo",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Um orçamento que fecha",
         "description": "Compras e orçamento. Mude uma entrada ou uma despesa e observe o fluxo. Qual é o saldo mensal depois da contribuição para a meta?",
@@ -8513,7 +9368,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT203",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Mude uma entrada ou uma despesa e observe o fluxo. Qual é o saldo mensal depois da contribuição para a meta?\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -8818,6 +9680,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Orçamento e saldo",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona variações de uma entrada ou despesa ao saldo total e mantém a contribuição para a meta no cálculo.",
+              "objective": "Investigar a situação proposta: Mude uma entrada ou uma despesa e observe o fluxo. Qual é o saldo mensal depois da contribuição para a meta?",
+              "prerequisites": [
+                "Reconhecer valores monetários e distinguir quantidade, preço e período de referência."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -8838,7 +9722,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l16.custo-oportunidade",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Escolher uma coisa adia outra",
         "description": "Compras e orçamento. Se o gasto mensal com lazer for direcionado à meta, quanto dinheiro adicional seria guardado ao longo do prazo? O cenário considera esse mesmo gasto em cada mês, sem rendimentos.",
@@ -8860,7 +9744,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT203",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Se o gasto mensal com lazer for direcionado à meta, quanto dinheiro adicional seria guardado ao longo do prazo? O cenário considera esse mesmo gasto em cada mês, sem rendimentos.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -9165,6 +10056,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Metas e custo de oportunidade",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona uma despesa recorrente à alternativa de poupança e ao prazo da meta, sem supor rendimentos.",
+              "objective": "Investigar a situação proposta: Se o gasto mensal com lazer for direcionado à meta, quanto dinheiro adicional seria guardado ao longo do prazo? O cenário considera esse mesmo gasto em cada mês, sem rendimentos.",
+              "prerequisites": [
+                "Reconhecer valores monetários e distinguir quantidade, preço e período de referência."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -9185,7 +10098,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l16.limites-e-prioridades",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Prioridades dentro do limite",
         "description": "Compras e orçamento. Ajuste lazer, contribuição e imprevisto para montar um plano que caiba na renda. Justifique quais despesas manteve e qual efeito sua decisão tem na meta.",
@@ -9207,7 +10120,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT203",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Ajuste lazer, contribuição e imprevisto para montar um plano que caiba na renda. Justifique quais despesas manteve e qual efeito sua decisão tem na meta.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -9508,6 +10428,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Orçamento sob restrições",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Constrói um plano viável, escolhe prioridades e explica como decisões de gasto afetam a meta.",
+              "objective": "Investigar a situação proposta: Ajuste lazer, contribuição e imprevisto para montar um plano que caiba na renda. Justifique quais despesas manteve e qual efeito sua decisão tem na meta.",
+              "prerequisites": [
+                "Reconhecer valores monetários e distinguir quantidade, preço e período de referência."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -9528,7 +10470,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l16.metas-e-imprevistos",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Uma meta que resiste a mudanças",
         "description": "Compras e orçamento. Calcule a contribuição mensal necessária para a meta. Depois confira se ela cabe no orçamento com o imprevisto; precisar de um valor não significa poder guardá-lo.",
@@ -9550,7 +10492,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT203",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Calcule a contribuição mensal necessária para a meta. Depois confira se ela cabe no orçamento com o imprevisto; precisar de um valor não significa poder guardá-lo.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -9855,6 +10804,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Meta e viabilidade orçamentária",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Distingue contribuição necessária de contribuição viável e confronta simultaneamente a meta e o orçamento.",
+              "objective": "Investigar a situação proposta: Calcule a contribuição mensal necessária para a meta. Depois confira se ela cabe no orçamento com o imprevisto; precisar de um valor não significa poder guardá-lo.",
+              "prerequisites": [
+                "Reconhecer valores monetários e distinguir quantidade, preço e período de referência."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -9875,7 +10846,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l16.justificar-replanejamento",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Replanejar com critérios",
         "description": "Compras e orçamento. Compare o orçamento e a meta. Replaneje prazo, contribuição ou gasto opcional e explique o benefício e o custo de cada mudança.",
@@ -9897,7 +10868,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT203",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Compare o orçamento e a meta. Replaneje prazo, contribuição ou gasto opcional e explique o benefício e o custo de cada mudança.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -10198,6 +11176,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Replanejamento financeiro",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Compara mudanças em prazo, contribuição e gasto e justifica benefícios e custos da solução escolhida.",
+              "objective": "Investigar a situação proposta: Compare o orçamento e a meta. Replaneje prazo, contribuição ou gasto opcional e explique o benefício e o custo de cada mudança.",
+              "prerequisites": [
+                "Reconhecer valores monetários e distinguir quantidade, preço e período de referência."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -10218,7 +11218,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l16.leve-pague",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Levar mais e pagar menos unidades",
         "description": "Compras e orçamento. A promoção vale somente para grupos completos: leve L e pague P. Qual é o preço efetivo de cada unidade levada em um grupo? Compare preço da etiqueta, total pago e unidades recebidas.",
@@ -10240,7 +11240,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA09",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA25",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "A promoção vale somente para grupos completos: leve L e pague P. Qual é o preço efetivo de cada unidade levada em um grupo? Compare preço da etiqueta, total pago e unidades recebidas.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -10525,6 +11538,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Preço efetivo em promoções",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Distingue unidades pagas e recebidas e calcula o preço por unidade sob a condição de grupos completos.",
+              "objective": "Investigar a situação proposta: A promoção vale somente para grupos completos: leve L e pague P. Qual é o preço efetivo de cada unidade levada em um grupo? Compare preço da etiqueta, total pago e unidades recebidas.",
+              "prerequisites": [
+                "Reconhecer valores monetários e distinguir quantidade, preço e período de referência."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -10545,7 +11580,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l16.passe-ou-avulso",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Pagar cada uso ou comprar um passe",
         "description": "Compras e orçamento. Para a quantidade de usos indicada, o passe de preço fixo ou os bilhetes avulsos custam menos? Compare totais para a mesma necessidade.",
@@ -10567,7 +11602,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF05MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF04MA25",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Para a quantidade de usos indicada, o passe de preço fixo ou os bilhetes avulsos custam menos? Compare totais para a mesma necessidade.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -10856,6 +11904,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Comparação de formas de pagamento",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Compara um custo fixo com outro proporcional ao uso, mantendo a mesma necessidade nas duas alternativas.",
+              "objective": "Investigar a situação proposta: Para a quantidade de usos indicada, o passe de preço fixo ou os bilhetes avulsos custam menos? Compare totais para a mesma necessidade.",
+              "prerequisites": [
+                "Reconhecer valores monetários e distinguir quantidade, preço e período de referência."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -10876,7 +11946,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l17.juros-simples",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Juros sempre sobre o capital inicial",
         "description": "Dinheiro no tempo e cenários. Qual é o montante no final do prazo, com juros simples mensais? Observe que o acréscimo de cada mês é constante.",
@@ -10898,7 +11968,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT303",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF07MA02",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Qual é o montante no final do prazo, com juros simples mensais? Observe que o acréscimo de cada mês é constante.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -11319,6 +12402,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Juros simples",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "A base inicial e o acréscimo constante são explícitos; calcula o montante por repetição de um incremento fixo.",
+              "objective": "Investigar a situação proposta: Qual é o montante no final do prazo, com juros simples mensais? Observe que o acréscimo de cada mês é constante.",
+              "prerequisites": [
+                "Identificar as datas, valores e hipóteses explícitas do cenário financeiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -11339,7 +12444,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l17.entrada-e-parcelas",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "O total pago inclui a entrada",
         "description": "Dinheiro no tempo e cenários. Qual é o total nominal pago pela compra, somando a entrada no mês zero e todas as parcelas mensais iguais? Compare-o com o preço à vista. O total nominal não desconta datas diferentes.",
@@ -11361,7 +12466,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF07MA12",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Qual é o total nominal pago pela compra, somando a entrada no mês zero e todas as parcelas mensais iguais? Compare-o com o preço à vista. O total nominal não desconta datas diferentes.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -11782,6 +12894,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Total nominal de pagamentos",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "As quantidades e valores são explícitos; soma entrada e parcelas, mantendo a distinção entre soma nominal e equivalência temporal.",
+              "objective": "Investigar a situação proposta: Qual é o total nominal pago pela compra, somando a entrada no mês zero e todas as parcelas mensais iguais? Compare-o com o preço à vista. O total nominal não desconta datas diferentes.",
+              "prerequisites": [
+                "Identificar as datas, valores e hipóteses explícitas do cenário financeiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -11802,7 +12936,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l17.comparar-creditos",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Preço à vista e valor presente das parcelas",
         "description": "Dinheiro no tempo e cenários. Pela taxa mensal informada, qual é o valor presente da entrada e das parcelas? A entrada ocorre hoje e a primeira parcela no final do primeiro mês. Compare depois com o preço à vista.",
@@ -11824,7 +12958,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT304",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT203",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Pela taxa mensal informada, qual é o valor presente da entrada e das parcelas? A entrada ocorre hoje e a primeira parcela no final do primeiro mês. Compare depois com o preço à vista.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -12245,6 +13392,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Valor presente de pagamentos",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena entrada no presente, parcelas futuras e taxa comum para comparar custos na mesma data.",
+              "objective": "Investigar a situação proposta: Pela taxa mensal informada, qual é o valor presente da entrada e das parcelas? A entrada ocorre hoje e a primeira parcela no final do primeiro mês. Compare depois com o preço à vista.",
+              "prerequisites": [
+                "Identificar as datas, valores e hipóteses explícitas do cenário financeiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -12265,7 +13434,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l17.cesta-e-poder-compra",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "A mesma cesta, novos preços",
         "description": "Dinheiro no tempo e cenários. A cesta inicial tem os pesos indicados para os grupos A e B. Qual é a variação percentual do custo da mesma cesta após os reajustes? As quantidades compradas permanecem iguais.",
@@ -12287,7 +13456,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT104",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "A cesta inicial tem os pesos indicados para os grupos A e B. Qual é a variação percentual do custo da mesma cesta após os reajustes? As quantidades compradas permanecem iguais.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -12708,6 +13884,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Índice de preços ponderado",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona pesos iniciais e reajustes de grupos para obter a variação de uma cesta com quantidades fixas.",
+              "objective": "Investigar a situação proposta: A cesta inicial tem os pesos indicados para os grupos A e B. Qual é a variação percentual do custo da mesma cesta após os reajustes? As quantidades compradas permanecem iguais.",
+              "prerequisites": [
+                "Identificar as datas, valores e hipóteses explícitas do cenário financeiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -12728,7 +13926,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l17.nominal-real",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "O saldo cresce mais que os preços?",
         "description": "Dinheiro no tempo e cenários. Qual é a variação real percentual do poder de compra no prazo? Use o fator do rendimento nominal dividido pelo fator da inflação acumulada; subtrair taxas é apenas aproximação.",
@@ -12750,7 +13948,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT104",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA05",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Qual é a variação real percentual do poder de compra no prazo? Use o fator do rendimento nominal dividido pelo fator da inflação acumulada; subtrair taxas é apenas aproximação.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -13171,6 +14382,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Inflação e rendimento real",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena fatores acumulados de rendimento e inflação e distingue razão exata de aproximação por diferença de taxas.",
+              "objective": "Investigar a situação proposta: Qual é a variação real percentual do poder de compra no prazo? Use o fator do rendimento nominal dividido pelo fator da inflação acumulada; subtrair taxas é apenas aproximação.",
+              "prerequisites": [
+                "Identificar as datas, valores e hipóteses explícitas do cenário financeiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -13191,7 +14424,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l17.indice-ponderado",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Itens diferentes têm pesos diferentes",
         "description": "Dinheiro no tempo e cenários. Calcule o índice percentual de reajuste da cesta de quantidades fixas. Use a participação inicial de cada grupo no custo total.",
@@ -13213,7 +14446,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT104",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Calcule o índice percentual de reajuste da cesta de quantidades fixas. Use a participação inicial de cada grupo no custo total.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -13634,6 +14874,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Índice de preços ponderado",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona pesos no custo inicial e reajustes distintos para compor uma taxa total coerente.",
+              "objective": "Investigar a situação proposta: Calcule o índice percentual de reajuste da cesta de quantidades fixas. Use a participação inicial de cada grupo no custo total.",
+              "prerequisites": [
+                "Identificar as datas, valores e hipóteses explícitas do cenário financeiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -13654,7 +14916,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l17.valores-no-tempo",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Um gráfico em reais de hoje",
         "description": "Dinheiro no tempo e cenários. Qual é a variação real percentual no prazo? Compare a curva nominal com a curva corrigida pela inflação mensal informada.",
@@ -13676,7 +14938,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT104",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT101",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Qual é a variação real percentual no prazo? Compare a curva nominal com a curva corrigida pela inflação mensal informada.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -14097,6 +15372,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Inflação e rendimento real",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona curvas nominal e corrigida à variação de poder de compra no mesmo período.",
+              "objective": "Investigar a situação proposta: Qual é a variação real percentual no prazo? Compare a curva nominal com a curva corrigida pela inflação mensal informada.",
+              "prerequisites": [
+                "Identificar as datas, valores e hipóteses explícitas do cenário financeiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -14117,7 +15414,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l17.analisar-afirmacoes",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Crescer em reais basta para enriquecer?",
         "description": "Dinheiro no tempo e cenários. Use as curvas nominal e real para avaliar a frase “se o saldo aumentou em reais, o poder de compra aumentou”. Declare em quais condições ela é verdadeira ou falsa.",
@@ -14139,7 +15436,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT104",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT101",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Use as curvas nominal e real para avaliar a frase “se o saldo aumentou em reais, o poder de compra aumentou”. Declare em quais condições ela é verdadeira ou falsa.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -14560,6 +15870,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Rendimento nominal e poder de compra",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Avalia uma afirmação geral, relaciona dois fatores acumulados e explicita as condições de validade da conclusão.",
+              "objective": "Investigar a situação proposta: Use as curvas nominal e real para avaliar a frase “se o saldo aumentou em reais, o poder de compra aumentou”. Declare em quais condições ela é verdadeira ou falsa.",
+              "prerequisites": [
+                "Identificar as datas, valores e hipóteses explícitas do cenário financeiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -14580,7 +15912,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l17.rendimento-e-premissas",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Uma projeção depende das hipóteses",
         "description": "Dinheiro no tempo e cenários. Qual é o montante projetado sob taxa mensal constante e capitalização composta? Identifique a hipótese que permite prolongar a curva.",
@@ -14602,7 +15934,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT304",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Qual é o montante projetado sob taxa mensal constante e capitalização composta? Identifique a hipótese que permite prolongar a curva.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -15023,6 +16362,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Projeção de juros compostos",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Calcula o montante e vincula a extensão da curva à hipótese de taxa constante.",
+              "objective": "Investigar a situação proposta: Qual é o montante projetado sob taxa mensal constante e capitalização composta? Identifique a hipótese que permite prolongar a curva.",
+              "prerequisites": [
+                "Identificar as datas, valores e hipóteses explícitas do cenário financeiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -15043,7 +16404,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l17.risco-liquidez-prazo",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "O dinheiro estará disponível a tempo?",
         "description": "Dinheiro no tempo e cenários. O recurso fica disponível no fim da carência indicada. Ele atende à data da necessidade? Esta comparação de datas não elimina o risco de perda.",
@@ -15065,7 +16426,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT203",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "O recurso fica disponível no fim da carência indicada. Ele atende à data da necessidade? Esta comparação de datas não elimina o risco de perda.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -15490,6 +16858,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Prazos e disponibilidade",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "Compara dois marcos temporais e mantém explícita a diferença entre disponibilidade e risco de perda.",
+              "objective": "Investigar a situação proposta: O recurso fica disponível no fim da carência indicada. Ele atende à data da necessidade? Esta comparação de datas não elimina o risco de perda.",
+              "prerequisites": [
+                "Identificar as datas, valores e hipóteses explícitas do cenário financeiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -15510,7 +16900,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l17.diversificacao",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Distribuir sem prometer ausência de risco",
         "description": "Dinheiro no tempo e cenários. Compare carteiras com pesos diferentes nos dois ativos do cenário. Explique como perdas simultâneas podem atingir até uma carteira diversificada.",
@@ -15532,7 +16922,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT203",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA04",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Compare carteiras com pesos diferentes nos dois ativos do cenário. Explique como perdas simultâneas podem atingir até uma carteira diversificada.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -15953,6 +17356,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Diversificação e risco",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Compara pesos e cenários simultâneos de perdas e explica os limites de uma estratégia de distribuição.",
+              "objective": "Investigar a situação proposta: Compare carteiras com pesos diferentes nos dois ativos do cenário. Explique como perdas simultâneas podem atingir até uma carteira diversificada.",
+              "prerequisites": [
+                "Identificar as datas, valores e hipóteses explícitas do cenário financeiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -15973,7 +17398,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l17.objetivos-custos-cenarios",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "O objetivo muda a comparação",
         "description": "Dinheiro no tempo e cenários. Compare montante líquido, prazo de disponibilidade e cenários de retorno. Justifique uma escolha para o objetivo informado, indicando o que mudaria sua conclusão.",
@@ -15995,7 +17420,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EM13MAT203",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Compare montante líquido, prazo de disponibilidade e cenários de retorno. Justifique uma escolha para o objetivo informado, indicando o que mudaria sua conclusão.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -16416,6 +17848,28 @@
           "primaryArea": "ma-tempo-dinheiro",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Decisão financeira condicionada",
+              "difficulty": {
+                "from": "advanced",
+                "to": "advanced"
+              },
+              "status": "reviewed",
+              "rationale": "Integra valor líquido, prazo e cenários e identifica mudanças que poderiam alterar a escolha.",
+              "objective": "Investigar a situação proposta: Compare montante líquido, prazo de disponibilidade e cenários de retorno. Justifique uma escolha para o objetivo informado, indicando o que mudaria sua conclusão.",
+              "prerequisites": [
+                "Identificar as datas, valores e hipóteses explícitas do cenário financeiro."
+              ],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -16436,7 +17890,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l18.catetos-hipotenusa-e-quadrados",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Construir e medir triângulos",
         "description": "Geometria plana e trigonometria. Os lados a e b são catetos de um triângulo retângulo. Construa um quadrado em cada lado. Qual é a hipotenusa? Compare a² + b² com a área do quadrado maior. Para resultados irracionais, use 3 casas decimais.",
@@ -16458,7 +17912,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA13",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF09MA14",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Os lados a e b são catetos de um triângulo retângulo. Construa um quadrado em cada lado. Qual é a hipotenusa? Compare a² + b² com a área do quadrado maior. Para resultados irracionais, use 3 casas decimais.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -16751,6 +18218,26 @@
           "primaryArea": "ma-medidas",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Pitágoras e áreas de quadrados",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Coordena comprimentos e áreas dos quadrados para interpretar e calcular a hipotenusa.",
+              "objective": "Investigar a situação proposta: Os lados a e b são catetos de um triângulo retângulo. Construa um quadrado em cada lado. Qual é a hipotenusa? Compare a² + b² com a área do quadrado maior. Para resultados irracionais, use 3 casas decimais.",
+              "prerequisites": ["Reconhecer lados e ângulos e distinguir comprimento de área."],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -16771,7 +18258,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l18.cateto-desconhecido",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Construir e medir triângulos",
         "description": "Geometria plana e trigonometria. A hipotenusa c e um cateto a são conhecidos. Qual é o outro cateto? A hipotenusa é sempre maior que cada cateto; aqui c deve permanecer maior que a. Para resultados irracionais, use 3 casas decimais.",
@@ -16793,7 +18280,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA14",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "A hipotenusa c e um cateto a são conhecidos. Qual é o outro cateto? A hipotenusa é sempre maior que cada cateto; aqui c deve permanecer maior que a. Para resultados irracionais, use 3 casas decimais.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -17086,6 +18580,26 @@
           "primaryArea": "ma-medidas",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Teorema de Pitágoras",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Reorganiza a relação entre quadrados para obter o cateto e confere a condição de hipotenusa maior.",
+              "objective": "Investigar a situação proposta: A hipotenusa c e um cateto a são conhecidos. Qual é o outro cateto? A hipotenusa é sempre maior que cada cateto; aqui c deve permanecer maior que a. Para resultados irracionais, use 3 casas decimais.",
+              "prerequisites": ["Reconhecer lados e ângulos e distinguir comprimento de área."],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -17106,7 +18620,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l18.alturas-diagonais",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Construir e medir triângulos",
         "description": "Geometria plana e trigonometria. Um retângulo tem lados a e b. A diagonal forma dois triângulos retângulos. Qual é o comprimento dessa diagonal? Para resultados irracionais, use 3 casas decimais.",
@@ -17128,7 +18642,14 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA14",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Um retângulo tem lados a e b. A diagonal forma dois triângulos retângulos. Qual é o comprimento dessa diagonal? Para resultados irracionais, use 3 casas decimais.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -17421,6 +18942,26 @@
           "primaryArea": "ma-medidas",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Teorema de Pitágoras",
+              "difficulty": {
+                "from": "basic",
+                "to": "basic"
+              },
+              "status": "reviewed",
+              "rationale": "A decomposição em triângulos retângulos é explicitada; aplica a relação entre catetos e hipotenusa.",
+              "objective": "Investigar a situação proposta: Um retângulo tem lados a e b. A diagonal forma dois triângulos retângulos. Qual é o comprimento dessa diagonal? Para resultados irracionais, use 3 casas decimais.",
+              "prerequisites": ["Reconhecer lados e ângulos e distinguir comprimento de área."],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {
@@ -17441,7 +18982,7 @@
     {
       "sourceNamespace": "informach.missao-saber.laboratorios",
       "key": "laboratorio.l18.altura-para-area",
-      "contentVersion": 1,
+      "contentVersion": 3,
       "content": {
         "title": "Construir e medir triângulos",
         "description": "Geometria plana e trigonometria. Um triângulo isósceles tem base 2a e lados iguais c. A altura divide a base ao meio. Qual é a área? Primeiro encontre a altura perpendicular; o lado inclinado não é a altura. Para resultados irracionais, use 3 casas decimais.",
@@ -17463,7 +19004,20 @@
           }
         ],
         "skillsPracticed": ["planejar", "testar"],
-        "curricularReferences": [],
+        "curricularReferences": [
+          {
+            "framework": "BNCC",
+            "code": "EF09MA14",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          },
+          {
+            "framework": "BNCC",
+            "code": "EF08MA19",
+            "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+            "practice": "playing"
+          }
+        ],
         "startingInstructions": "Um triângulo isósceles tem base 2a e lados iguais c. A altura divide a base ao meio. Qual é a área? Primeiro encontre a altura perpendicular; o lado inclinado não é a altura. Para resultados irracionais, use 3 casas decimais.\n\nComece contando o que imagina que vai acontecer. Depois experimente, observe e explique suas escolhas. No novo caso, confira se a mesma ideia continua funcionando. Você pode salvar, fazer uma pausa e retomar.",
         "playtestProcedure": [],
         "homeGuide": null,
@@ -17756,6 +19310,26 @@
           "primaryArea": "ma-medidas",
           "secondaryAreas": [],
           "ageBand": "arquiteto",
+          "pedagogicalClassifications": [
+            {
+              "ageBand": "arquiteto",
+              "topic": "Altura e área de triângulos",
+              "difficulty": {
+                "from": "intermediate",
+                "to": "intermediate"
+              },
+              "status": "reviewed",
+              "rationale": "Relaciona a metade da base ao triângulo retângulo auxiliar e usa a altura perpendicular para obter a área.",
+              "objective": "Investigar a situação proposta: Um triângulo isósceles tem base 2a e lados iguais c. A altura divide a base ao meio. Qual é a área? Primeiro encontre a altura perpendicular; o lado inclinado não é a altura. Para resultados irracionais, use 3 casas decimais.",
+              "prerequisites": ["Reconhecer lados e ângulos e distinguir comprimento de área."],
+              "supports": [
+                "Ler ou ouvir o enunciado com apoio, mantendo as decisões matemáticas com quem aprende.",
+                "Registrar a explicação oralmente com transcrição fiel, desenho ou texto, conforme os recursos da atividade.",
+                "Usar materiais ou registros de apoio para organizar o raciocínio e salvar para retomar depois."
+              ],
+              "rubricVersion": 1
+            }
+          ],
           "learningArea": "matematica"
         },
         "learning": {

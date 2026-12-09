@@ -3,7 +3,7 @@
   "kind": "activity",
   "sourceNamespace": "informach.missao-saber",
   "key": "missao-saber-construtor-figuras-crescem",
-  "contentVersion": 1,
+  "contentVersion": 3,
   "content": {
     "title": "Figuras que crescem",
     "description": "Relacione a posição da figura ao número de quadradinhos que a formam.",
@@ -25,7 +25,14 @@
       }
     ],
     "skillsPracticed": ["dividir", "testar"],
-    "curricularReferences": [],
+    "curricularReferences": [
+      {
+        "framework": "BNCC",
+        "code": "EF03MA07",
+        "sourceDocument": "https://cdn.mec.gov.br/basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf",
+        "practice": "playing"
+      }
+    ],
     "startingInstructions": "Na posição n, a figura tem n linhas com n quadradinhos em cada linha. Quantos quadradinhos há na posição 4? Use as dicas se precisar. Você pode salvar e continuar depois.",
     "playtestProcedure": [],
     "homeGuide": null,
@@ -215,7 +222,29 @@
       },
       "primaryArea": "ma-padroes-igualdade",
       "secondaryAreas": ["ma-formas-transformacoes"],
-      "ageBand": "construtor"
+      "ageBand": "construtor",
+      "pedagogicalClassifications": [
+        {
+          "ageBand": "construtor",
+          "topic": "Crescimento de figuras",
+          "difficulty": {
+            "from": "basic",
+            "to": "basic"
+          },
+          "status": "reviewed",
+          "rationale": "A regra n linhas com n quadradinhos já é dada e a posição pedida é próxima. Basta aplicá-la à configuração retangular; não se exige deduzir a expressão geral n².",
+          "objective": "Determinar a quantidade de quadradinhos de uma figura quadrada a partir de uma regra explícita de linhas e colunas.",
+          "prerequisites": [
+            "Relacionar linhas e colunas à contagem de uma configuração retangular."
+          ],
+          "supports": [
+            "Uma pessoa pode ler as instruções e os nomes dos comandos sem escolher a resposta.",
+            "Usar apontamento, desenho ou objetos para representar as relações quando adequado.",
+            "Fazer pausas e continuar a mesma tentativa."
+          ],
+          "rubricVersion": 1
+        }
+      ]
     }
   }
 }

@@ -78,7 +78,11 @@ test('o ano sugerido vem das referências curriculares; modos avançados não us
   const entry = createActivityLabManifestEntry(context.family, context.mode)
   expect(entry.content.record?.ageBand).toBe('visionario')
   expect(entry.content.homeGuidance).toContain(selected.primarySkill.homeSupport[0] ?? '')
-  expect(entry.content.curricularReferences).toEqual([])
+  expect(entry.content.curricularReferences.map((reference) => reference.code)).toEqual([
+    'EF07MA15',
+    'EF08MA01',
+    'EF08MA06',
+  ])
 })
 
 test('cada modo suporta atividade avulsa e ciclo de materialização/exportação sem perder texto, montagens ou rubricas', () => {

@@ -2,6 +2,7 @@ import { Puzzle } from 'lucide-react'
 import { notFound, redirect } from 'next/navigation'
 import { KidsBand } from '@/components/kids/kids-band'
 import { KidsPageHeader } from '@/components/kids/kids-page-header'
+import { activityBackTarget, activityOrigin } from '@/lib/activity-return'
 import { getSession } from '@/server/session'
 import { ActivitySheet } from './activity-sheet'
 
@@ -13,12 +14,12 @@ export default async function AtividadePage({
   searchParams,
 }: {
   params: Promise<{ activityId: string }>
-  searchParams: Promise<{ revisao?: string; biblioteca?: string; variante?: string }>
+  searchParams: Promise<{ revisao?: string; biblioteca?: string; variante?: string; de?: string }>
 }) {
   const session = await getSession()
   if (!session) redirect('/login')
   const { activityId } = await params
-  const { revisao, biblioteca, variante } = await searchParams
+  const { revisao, biblioteca, variante, de } = await searchParams
   if (
     !UUID.test(activityId) ||
     !revisao ||
@@ -28,11 +29,12 @@ export default async function AtividadePage({
     (variante !== undefined && !UUID.test(variante))
   )
     notFound()
+  const origin = activityOrigin(de)
   return (
     <>
       <KidsBand tone="creme">
         <KidsPageHeader
-          back={{ href: `/bibliotecas/${biblioteca}`, label: 'Atividades' }}
+          back={activityBackTarget(biblioteca, origin)}
           eyebrow="Bibliotecas"
           eyebrowIcon={Puzzle}
           title="Atividade"
@@ -46,6 +48,7 @@ export default async function AtividadePage({
           revisionId={revisao}
           libraryId={biblioteca}
           initialVariantId={variante ?? null}
+          from={origin}
         />
       </KidsBand>
     </>

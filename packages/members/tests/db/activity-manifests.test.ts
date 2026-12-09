@@ -51,6 +51,10 @@ function fresh(): LibraryManifest {
     sourceNamespace: 'tests.manifests',
     key,
     library: { ...seed.library, slug: key },
+    activities: seed.activities.map((entry) => ({
+      ...entry,
+      sourceNamespace: 'tests.manifests',
+    })),
   }) as LibraryManifest
 }
 const titleChange = (manifest: LibraryManifest, title: string): LibraryManifest => ({

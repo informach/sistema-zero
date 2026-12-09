@@ -19,7 +19,8 @@ da origem não são usados como aprovação automática da adaptação.
 | Total do catálogo de itens | 435 | 3.308 |
 | Investigações abertas | 58 | 174 novos passos de registro, preservando os três passos de cada investigação |
 
-São **493 atividades**, distribuídas em **10 bibliotecas** e **18 arquivos de manifesto**. Há cinco
+As 493 atividades da captura foram reunidas com os nove recortes do antigo piloto, conservando
+as identidades e as regras de conclusão de cada origem. São **502 atividades**, distribuídas em **10 bibliotecas** e **18 arquivos de manifesto**. Há cinco
 bibliotecas de prática e cinco bibliotecas de avaliação reservada, uma de cada grupo por faixa.
 As 116 propostas de apoio em casa aparecem nos guias familiares das habilidades correspondentes.
 As 14 trilhas mantêm 432 referências a missões, sem converter essas referências em cópias de
@@ -37,11 +38,13 @@ Faixa sugerida usa o ano central superior dos anos de referência de cada habili
 originais permanecem nos metadados, inclusive 10–12 para os três anos do Ensino Médio. O Ensino
 Médio fica em Visionário, de 15 a 17 anos. Esta captura não possui conteúdo específico suficiente
 para gerar bibliotecas Faísca ou Realizador. A classificação é editorial e ajustável; ela não decide
-acesso, não é diagnóstico e não inventa correspondências BNCC.
+acesso e não é diagnóstico. A [curadoria completa](../CLASSIFICACAO-COMPLETA.md) acrescenta
+dificuldade dentro da faixa e códigos BNCC com evidências por etapa, sem derivá-los dos anos.
 
 ## Arquivos e importação
 
-- `bibliotecas/`: prática, retomada e investigação; política de conclusão por envio válido.
+- `bibliotecas/`: prática, retomada, investigação e recortes do antigo piloto. As missões da
+  expansão usam envio válido; os recortes preservam sua política original, sem reescrever o histórico.
 - `avaliacoes-reservadas/`: bancos de diagnóstico e simulado; política de avaliação com devolutiva
   após o encerramento.
 - `indice.json`: inventário, chaves, caminhos, hashes canônicos, separação dos bancos e decisões de
@@ -120,7 +123,10 @@ O modo sem `--check` regenera a captura. O script só carrega módulos autorais 
 sessões de estudantes, credenciais nem serviços da aplicação. O snapshot e o conversor não fazem
 parte do bundle do player.
 
-`contentVersion` é `versãoDaFonte × 100 + versãoDaAdaptação`. A primeira adaptação usa `1`.
+Para a captura, `contentVersion` usa `versãoDaFonte × 100 + versãoDaAdaptação + revisãoEditorial`.
+A adaptação usa `1` e a classificação completa usa revisão editorial `2`: entradas de origem v1
+ficam em `103`, e de origem v2 em `203`. Piloto, laboratórios e peças usam `3`. A versão de origem
+continua explícita na proveniência; estes incrementos representam os novos metadados de curadoria.
 Mudanças futuras na transformação exigem aumentar a versão de adaptação e conferir novamente o
 acervo; a versão de origem continua explícita na proveniência. Os hashes originais são conferidos
 antes de converter, e uma lacuna, alteração não revisada ou mistura de famílias reservadas impede
