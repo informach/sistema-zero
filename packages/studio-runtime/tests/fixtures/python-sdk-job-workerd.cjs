@@ -27,7 +27,7 @@ async function main() {
     }
   }
   try {
-    const unauthorized = await fetch(`${origin}/unauthorized`, {
+    const unauthorized = await fetch(`${origin}/v1/python/sdk-curations`, {
       method: 'POST',
       body: 'INVALID PRIVATE JSON',
     })

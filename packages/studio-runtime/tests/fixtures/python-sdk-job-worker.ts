@@ -136,17 +136,11 @@ interface FixtureEnv extends Env {
   PythonSdkCurationJobs: DurableObjectNamespace<SdkJobProbe>
 }
 export default {
-  async fetch(request: Request, env: FixtureEnv, context: ExecutionContext) {
+  async fetch(request, env: FixtureEnv, context: ExecutionContext) {
     const url = new URL(request.url)
-    if (url.pathname === '/unauthorized') {
-      return runtimeWorker.fetch(
-        new Request('https://runtime.test/v1/python/sdk-curations', {
-          method: 'POST',
-          body: request.body,
-        }),
-        env,
-        context,
-      )
+    if (url.pathname === '/v1/python/sdk-curations') {
+      if (!runtimeWorker.fetch) throw new Error('Runtime handler absent')
+      return runtimeWorker.fetch(request, env, context)
     }
     const name = url.searchParams.get('job')
     if (!name) return Response.json({ error: 'missing job' }, { status: 400 })
