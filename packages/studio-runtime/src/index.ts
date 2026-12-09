@@ -304,7 +304,13 @@ export function createStudioRuntimeHandler(
             configuration = env.STUDIO_PYTHON_DISTRIBUTIONS_SHA256,
             bucket = env.PRO_ARTIFACTS
           if (!jobs || !upload || !context)
-            return json({ ok: false, code: 'PYTHON_SDK_CURATION_UNAVAILABLE' }, 503)
+            return Response.json(
+              { ok: false, code: 'PYTHON_SDK_CURATION_UNAVAILABLE' },
+              {
+                status: 503,
+                headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' },
+              },
+            )
           return handlePythonSdkRequest(request, {
             jobs,
             assertCurrent() {

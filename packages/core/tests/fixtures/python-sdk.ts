@@ -9,6 +9,8 @@ import {
   PYTHON_SDK_SERVICE_LIMITS as limits,
   type StudioPythonSdkRequest,
   studioPythonSdkJobId,
+  verifyStudioPythonSdkOpen,
+  verifyStudioPythonSdkReference,
 } from '../../src/studio/python-sdk-service'
 import { pythonSourceFixture } from './python-source'
 
@@ -59,13 +61,13 @@ export async function pythonSdkFixture(
     requestSha256: request.requestSha256,
     runtimeSelection: selection,
   }
-  const reference = {
+  const reference = await verifyStudioPythonSdkReference({
     version: 1,
     kind: 'python-sdk-curation',
     jobId: await studioPythonSdkJobId(scope),
     generation: crypto.randomUUID(),
     scope,
-  }
+  })
   const raw = await pythonSdkTestObservation(request, 'controlled_sdk_bootstrap')
   const plan = await prepareStudioPythonSdkCuration({
     target,
@@ -88,7 +90,15 @@ export async function pythonSdkFixture(
     },
     sdkSha256: await sha256Hex(canonicalJson(sdk)),
   })
-  return { request, scope, reference, open: { version: 1, scope, request }, sdk, receipt, raw }
+  return {
+    request,
+    scope,
+    reference,
+    open: await verifyStudioPythonSdkOpen({ version: 1, scope, request }),
+    sdk,
+    receipt,
+    raw,
+  }
 }
 export async function pythonSdkTestObservation(
   request: StudioPythonSdkRequest,
@@ -118,8 +128,8 @@ export async function pythonSdkTestObservation(
     builtins: [],
     bootstrapImports: [],
   })
-  const sha = await sha256Hex(text),
-    chunks = []
+  const sha = await sha256Hex(text)
+  const chunks: string[] = []
   for (let first = 0; first < text.length; first += 768) chunks.push(text.slice(first, first + 768))
   const manifest = {
     version: 1,

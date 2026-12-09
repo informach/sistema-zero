@@ -44,6 +44,11 @@ export async function createStudioPythonSdkRequest(raw: unknown): Promise<Studio
   )
   if (content.curatorSha256 !== (await sha256Hex(STUDIO_PYTHON_SDK_CURATION_SOURCE)))
     throw new Error('O curador privado mudou.')
+  if (
+    new TextEncoder().encode(JSON.stringify(content)).byteLength >
+    PYTHON_SDK_SERVICE_LIMITS.requestBytes
+  )
+    throw new Error('Pedido SDK excessivo.')
   await verifyStudioPythonExecutionMetadata(content.target)
   return { ...content, requestSha256: await sha256Hex(canonicalJson(content)) }
 }
@@ -154,11 +159,14 @@ export async function verifyStudioPythonSdkReceipt(
   sdkInput?: unknown,
 ) {
   const parsed = StudioPythonSdkReceiptSchema.parse(raw)
+  const sdk = sdkInput === undefined ? undefined : StudioPythonNamespaceSdkSchema.parse(sdkInput)
   const { receiptSha256, ...content } = parsed
-  const expected = await createStudioPythonSdkReceipt(content)
+  const [expected, request] = await Promise.all([
+    createStudioPythonSdkReceipt(content),
+    requestInput ? verifyStudioPythonSdkRequest(requestInput) : undefined,
+  ])
   if (expected.receiptSha256 !== receiptSha256) throw new Error('O comprovante SDK foi alterado.')
-  if (requestInput) {
-    const request = await verifyStudioPythonSdkRequest(requestInput)
+  if (request) {
     if (
       parsed.reference.scope.requestSha256 !== request.requestSha256 ||
       parsed.contextSha256 !== request.contextSha256 ||
@@ -168,8 +176,7 @@ export async function verifyStudioPythonSdkReceipt(
     )
       throw new Error('O comprovante pertence a outro alvo/contexto.')
   }
-  if (sdkInput !== undefined) {
-    const sdk = StudioPythonNamespaceSdkSchema.parse(sdkInput)
+  if (sdk) {
     if (
       sdk.projectRevision !== parsed.target.revision ||
       sdk.runtimeManifestSha256 !== parsed.target.runtimeManifestSha256 ||
