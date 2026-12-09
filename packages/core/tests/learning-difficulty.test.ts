@@ -9,7 +9,7 @@ import {
   exportActivityManifestContent,
   materializeActivityManifestContent,
 } from '../src/activity-manifests'
-import { CourseBandMarkingsSchema } from '../src/band-authoring'
+import { type CourseBandMarkings, CourseBandMarkingsSchema } from '../src/band-authoring'
 import {
   coursePedagogicalClassifications,
   LearnerPedagogicalClassificationsSchema,
@@ -138,7 +138,7 @@ describe('dificuldade relativa à faixa e ao tema', () => {
   })
 
   test('curso antigo continua válido sem adicionar campo; metadata desconhecido não vira básico', () => {
-    const legacy = {
+    const legacy: CourseBandMarkings = {
       ageBand: 'explorador',
       allAges: false,
       primaryArea: null,
