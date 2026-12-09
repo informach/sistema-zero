@@ -689,6 +689,11 @@ test('saved-factory room restarts revoke old transports and retain exactly four 
       }),
     )
   page.on('close', () => report('ROOM_RESTART_PAGE_CLOSED'))
+  // O supervisor diz qual limite encerrou a sala, em que operação e com que durações medidas.
+  const deadlines: string[] = []
+  page.on('console', (message) => {
+    if (message.text().startsWith('[multiplayer-simulator] prazo')) deadlines.push(message.text())
+  })
   for (let cycle = 1; cycle <= totalCycles; cycle++) {
     progress.cycle = cycle
     try {
@@ -741,7 +746,7 @@ test('saved-factory room restarts revoke old transports and retain exactly four 
         .getByLabel('Dados públicos da prova')
         .textContent({ timeout: 2_000 })
         .catch(() => 'indisponível')
-      console.log('ROOM_RESTART_LIVE', JSON.stringify({ cycle, live, room }))
+      console.log('ROOM_RESTART_LIVE', JSON.stringify({ cycle, live, deadlines, room }))
       report('ROOM_RESTART_FAILURE')
       throw new Error(`Recomeço ${cycle} (${progress.phase}): ${String(error).slice(0, 240)}`)
     }

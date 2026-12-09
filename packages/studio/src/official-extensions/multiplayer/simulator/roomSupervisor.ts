@@ -4,6 +4,7 @@ import {
   ROOM_CONTROL_DEADLINE_MS,
   ROOM_KERNEL_SETUP_OPERATIONS,
   ROOM_SETUP_DEADLINE_MS,
+  type RoomBudgetDiagnostic,
   type RoomKernelEvent,
   type RoomWorkerFailure,
 } from './roomDeadlines'
@@ -19,12 +20,15 @@ export interface RoomKernelWorker {
 }
 export interface RoomSupervisorClock {
   after(milliseconds: number, callback: () => void): () => void
+  /** Wall clock for the failure diagnostic only; never decides a deadline. */
+  now?(): number
 }
 const clock: RoomSupervisorClock = {
   after(milliseconds, callback) {
     const timer = setTimeout(callback, milliseconds)
     return () => clearTimeout(timer)
   },
+  now: () => performance.now(),
 }
 
 /**
@@ -42,8 +46,15 @@ export function createRoomSupervisor(
   scheduler: RoomSupervisorClock = clock,
 ) {
   const pending: RoomRequest[] = []
-  let active: { request: RoomRequest; cancel(): void } | null = null
-  let kernel: { callId: number; limitMs: number; cancel(): void } | null = null
+  const now = scheduler.now ?? (() => performance.now())
+  let active: { request: RoomRequest; startedAt: number; cancel(): void } | null = null
+  let kernel: {
+    callId: number
+    operation: string
+    limitMs: number
+    startedAt: number
+    cancel(): void
+  } | null = null
   let ended = false,
     lastId = 0,
     lastKernelId = 0
@@ -59,10 +70,32 @@ export function createRoomSupervisor(
     worker.onerror = null
     worker.terminate()
   }
-  function fail(reason: RoomWorkerFailure['reason']) {
+  /** Snapshot of the clocks at the moment a deadline ends the room, before disposal clears them. */
+  function budgetDiagnostic(
+    clock: RoomBudgetDiagnostic['clock'],
+    limitMs: number,
+    workMs: number | null = null,
+  ): RoomBudgetDiagnostic {
+    const at = now()
+    return {
+      clock,
+      method: active?.request.method ?? null,
+      operation: kernel?.operation ?? null,
+      callId: kernel?.callId ?? null,
+      limitMs,
+      workMs,
+      wallMs: at - (kernel?.startedAt ?? active?.startedAt ?? at),
+      requestWallMs: active ? at - active.startedAt : null,
+    }
+  }
+  function fail(reason: RoomWorkerFailure['reason'], diagnostic?: RoomBudgetDiagnostic) {
     if (ended) return
     dispose()
-    emit({ type: 'room-worker-failed', reason })
+    emit(
+      diagnostic
+        ? { type: 'room-worker-failed', reason, diagnostic }
+        : { type: 'room-worker-failed', reason },
+    )
   }
   function dispatch() {
     if (ended || active) return
@@ -71,10 +104,12 @@ export function createRoomSupervisor(
     const duration = ['open', 'start', 'reset'].includes(request.method)
       ? ROOM_SETUP_DEADLINE_MS
       : ROOM_CONTROL_DEADLINE_MS
-    const entry = { request, cancel() {} }
+    const entry = { request, startedAt: now(), cancel() {} }
     active = entry
     entry.cancel = scheduler.after(duration, () => {
-      if (active === entry) fail(kernel ? 'RUNTIME_BUDGET_EXCEEDED' : 'SERVICE_UNAVAILABLE')
+      if (active !== entry) return
+      if (kernel) fail('RUNTIME_BUDGET_EXCEEDED', budgetDiagnostic('request-wall', duration))
+      else fail('SERVICE_UNAVAILABLE')
     })
     try {
       worker.postMessage(request)
@@ -98,18 +133,19 @@ export function createRoomSupervisor(
         }
         lastKernelId = message.callId
         const setup = ROOM_KERNEL_SETUP_OPERATIONS.has(message.operation)
+        const wallLimitMs = setup ? ROOM_SETUP_DEADLINE_MS : ROOM_CONTROL_DEADLINE_MS
         const entry = {
           callId: message.callId,
+          operation: message.operation,
           limitMs: setup ? ROOM_SETUP_DEADLINE_MS : MULTIPLAYER_LIMITS_V1.kernelDeadlineMs,
+          startedAt: now(),
           cancel() {},
         }
         kernel = entry
-        entry.cancel = scheduler.after(
-          setup ? ROOM_SETUP_DEADLINE_MS : ROOM_CONTROL_DEADLINE_MS,
-          () => {
-            if (kernel === entry) fail('RUNTIME_BUDGET_EXCEEDED')
-          },
-        )
+        entry.cancel = scheduler.after(wallLimitMs, () => {
+          if (kernel === entry)
+            fail('RUNTIME_BUDGET_EXCEEDED', budgetDiagnostic('kernel-wall', wallLimitMs))
+        })
       } else if (message.type === 'room-kernel-finished') {
         if (
           !kernel ||
@@ -121,7 +157,10 @@ export function createRoomSupervisor(
           return
         }
         if (message.durationMs > kernel.limitMs) {
-          fail('RUNTIME_BUDGET_EXCEEDED')
+          fail(
+            'RUNTIME_BUDGET_EXCEEDED',
+            budgetDiagnostic('kernel-work', kernel.limitMs, message.durationMs),
+          )
           return
         }
         kernel.cancel()

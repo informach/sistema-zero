@@ -69,6 +69,24 @@ function rig() {
   }
 }
 const budget = MULTIPLAYER_LIMITS_V1.kernelDeadlineMs
+/** The failure names the clock, the request, the kernel operation and the measured durations. */
+const budgetDiagnostic = (
+  clock: string,
+  method: string,
+  operation: string,
+  callId: number,
+  limitMs: number,
+  workMs: number | null,
+) => ({
+  clock,
+  method,
+  operation,
+  callId,
+  limitMs,
+  workMs,
+  wallMs: expect.any(Number),
+  requestWallMs: expect.any(Number),
+})
 
 test('one bounded room operation can contain several individually supervised kernel calls', () => {
   const r = rig()
@@ -97,7 +115,20 @@ test('a hung kernel is physically stopped before notifying failure and late resu
   r.begin(1)
   const late = r.worker.onmessage
   r.expire(ROOM_CONTROL_DEADLINE_MS)
-  expect(r.emitted).toEqual([{ type: 'room-worker-failed', reason: 'RUNTIME_BUDGET_EXCEEDED' }])
+  expect(r.emitted).toEqual([
+    {
+      type: 'room-worker-failed',
+      reason: 'RUNTIME_BUDGET_EXCEEDED',
+      diagnostic: budgetDiagnostic(
+        'request-wall',
+        'step',
+        'sz_step',
+        1,
+        ROOM_CONTROL_DEADLINE_MS,
+        null,
+      ),
+    },
+  ])
   expect(r.deadlines.size).toBe(0)
   late?.(
     new MessageEvent('message', {
@@ -113,7 +144,13 @@ test('a slow result is rejected even if the external timer has not yet run', () 
   r.supervisor.submit({ id: 1, method: 'step', ticks: 1 })
   r.begin(1)
   r.end(1, budget + 1)
-  expect(r.emitted).toEqual([{ type: 'room-worker-failed', reason: 'RUNTIME_BUDGET_EXCEEDED' }])
+  expect(r.emitted).toEqual([
+    {
+      type: 'room-worker-failed',
+      reason: 'RUNTIME_BUDGET_EXCEEDED',
+      diagnostic: budgetDiagnostic('kernel-work', 'step', 'sz_step', 1, budget, budget + 1),
+    },
+  ])
   expect(r.terminations()).toBe(1)
 })
 test('validation and recipient projection do not spend the single-call kernel deadline', () => {
@@ -233,6 +270,7 @@ test('a browser pause is not a slow kernel: only the measured work ends a game s
   expect(r.emitted.at(-1)).toEqual({
     type: 'room-worker-failed',
     reason: 'RUNTIME_BUDGET_EXCEEDED',
+    diagnostic: budgetDiagnostic('kernel-work', 'step', 'sz_step', 2, budget, budget + 1),
   })
 })
 test('setup operations of the kernel have the preparation deadline, not the game step limit', () => {
@@ -246,7 +284,20 @@ test('setup operations of the kernel have the preparation deadline, not the game
   expect(r.terminations()).toBe(0)
   r.begin(3, 'sz_restore')
   r.end(3, ROOM_SETUP_DEADLINE_MS + 1)
-  expect(r.emitted).toEqual([{ type: 'room-worker-failed', reason: 'RUNTIME_BUDGET_EXCEEDED' }])
+  expect(r.emitted).toEqual([
+    {
+      type: 'room-worker-failed',
+      reason: 'RUNTIME_BUDGET_EXCEEDED',
+      diagnostic: budgetDiagnostic(
+        'kernel-work',
+        'start',
+        'sz_restore',
+        3,
+        ROOM_SETUP_DEADLINE_MS,
+        ROOM_SETUP_DEADLINE_MS + 1,
+      ),
+    },
+  ])
 })
 test('an unknown kernel operation is a game step; a malformed name fails closed', () => {
   const unknown = rig()
@@ -254,7 +305,11 @@ test('an unknown kernel operation is a game step; a malformed name fails closed'
   unknown.begin(1, 'sz_future_call')
   unknown.end(1, budget + 1)
   expect(unknown.emitted).toEqual([
-    { type: 'room-worker-failed', reason: 'RUNTIME_BUDGET_EXCEEDED' },
+    {
+      type: 'room-worker-failed',
+      reason: 'RUNTIME_BUDGET_EXCEEDED',
+      diagnostic: budgetDiagnostic('kernel-work', 'start', 'sz_future_call', 1, budget, budget + 1),
+    },
   ])
   for (const operation of ['', 'step', 'sz_INIT', `sz_${'a'.repeat(41)}`]) {
     const r = rig()
@@ -262,4 +317,24 @@ test('an unknown kernel operation is a game step; a malformed name fails closed'
     r.begin(1, operation)
     expect(r.emitted).toEqual([{ type: 'room-worker-failed', reason: 'SERVICE_UNAVAILABLE' }])
   }
+})
+test('a kernel call that never returns names its own wall clock, not the request', () => {
+  const r = rig()
+  r.supervisor.submit({ id: 1, method: 'start' })
+  r.begin(1, 'sz_step')
+  r.expire(ROOM_CONTROL_DEADLINE_MS)
+  expect(r.emitted).toEqual([
+    {
+      type: 'room-worker-failed',
+      reason: 'RUNTIME_BUDGET_EXCEEDED',
+      diagnostic: budgetDiagnostic(
+        'kernel-wall',
+        'start',
+        'sz_step',
+        1,
+        ROOM_CONTROL_DEADLINE_MS,
+        null,
+      ),
+    },
+  ])
 })

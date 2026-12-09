@@ -158,7 +158,15 @@ export async function openLocalRoom(
   worker.onmessage = (event: MessageEvent<RoomResponse | RoomWorkerFailure | RoomKernelEvent>) => {
     const response = event.data
     if ('type' in response) {
-      if (response.type === 'room-worker-failed') close(response.reason, true)
+      if (response.type === 'room-worker-failed') {
+        // Diagnóstico do prazo vencido (limite, operação e durações medidas); não muda a decisão.
+        if (response.diagnostic)
+          console.error(
+            '[multiplayer-simulator] prazo da sala local',
+            JSON.stringify({ reason: response.reason, ...response.diagnostic }),
+          )
+        close(response.reason, true)
+      }
       return // Direct fault-injection workers also emit private ABI lifecycle events.
     }
     if (!('id' in response)) return

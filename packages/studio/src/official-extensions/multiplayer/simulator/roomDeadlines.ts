@@ -7,6 +7,25 @@ export const ROOM_TRANSPORT_DEADLINE_MS = ROOM_SETUP_DEADLINE_MS + ROOM_CONTROL_
 export interface RoomWorkerFailure {
   type: 'room-worker-failed'
   reason: 'RUNTIME_BUDGET_EXCEEDED' | 'SERVICE_UNAVAILABLE'
+  /** Só dado de diagnóstico de um prazo vencido; nenhuma decisão da sala o lê. */
+  diagnostic?: RoomBudgetDiagnostic
+}
+
+/**
+ * Qual limite encerrou a sala e em que chamada: `kernel-work` é o trabalho medido pelo calculador
+ * acima de `limitMs`; `kernel-wall` é a chamada do kernel que não voltou no prazo de parede;
+ * `request-wall` é o pedido da sala que não voltou com uma chamada do kernel aberta. `wallMs` é o
+ * relógio de parede do supervisor desde o início da chamada (ou do pedido, sem chamada aberta).
+ */
+export interface RoomBudgetDiagnostic {
+  clock: 'kernel-work' | 'kernel-wall' | 'request-wall'
+  method: string | null
+  operation: string | null
+  callId: number | null
+  limitMs: number
+  workMs: number | null
+  wallMs: number
+  requestWallMs: number | null
 }
 export interface RoomWorkerStopped {
   type: 'room-worker-stopped'
