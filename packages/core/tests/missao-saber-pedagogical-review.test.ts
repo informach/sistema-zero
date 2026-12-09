@@ -118,9 +118,9 @@ describe('revisão editorial completa de dificuldade e BNCC do Missão Saber', (
     ] as const
     for (const [sourceNamespace, key, codes] of cases) {
       const review = missaoSaberPedagogicalReview(sourceNamespace, key)
-      expect(review?.bncc.map((link) => link.code)).toEqual(codes)
+      expect(review?.bncc.map((link) => link.code)).toEqual([...codes])
       const references = missaoSaberCurricularReferences(sourceNamespace, key)
-      expect(references.map((reference) => reference.code)).toEqual(codes)
+      expect(references.map((reference) => reference.code)).toEqual([...codes])
       for (const reference of references) {
         expect(reference.framework).toBe('BNCC')
         expect(reference.sourceDocument).toMatch(/^https:\/\//)
