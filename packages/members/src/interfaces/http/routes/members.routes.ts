@@ -148,7 +148,7 @@ import {
   nativeLearningExecutionRequest,
   type SchoolLearningRequestFactory,
 } from '../learning-execution-request'
-import { ownPersonaActor } from '../own-persona-actor'
+import { ownPersonaActor, ownPersonaReadActor } from '../own-persona-actor'
 import { resolveParentActor as parentActor } from '../parent-actor'
 import { withCreationSource } from './creations.routes'
 
@@ -306,9 +306,11 @@ export function membersRoutes(deps: MembersRoutesDeps) {
   const gamificationActor = (
     headers: Record<string, string | undefined>,
     audience?: 'kids' | 'adult',
+    /** Só as leituras aceitam a sessão de suporte na área da criança (`ownPersonaReadActor`). */
+    use: 'read' | 'write' = 'write',
   ) => {
     resolveUserId(headers)
-    const actor = ownPersonaActor(headers)
+    const actor = use === 'read' ? ownPersonaReadActor(headers) : ownPersonaActor(headers)
     if (actor.kind === 'learner_profile' && audience === 'adult')
       throw new AccessDeniedError('Use a gamificação do perfil de estudo.')
     return actor
@@ -730,7 +732,7 @@ export function membersRoutes(deps: MembersRoutesDeps) {
         async ({ headers, query, set }) => {
           set.headers['cache-control'] = 'private, no-store'
           return ownGamification().me(
-            gamificationActor(headers, query.audience),
+            gamificationActor(headers, query.audience, 'read'),
             query.audience,
             query.ranking === 'true',
           )
@@ -812,7 +814,7 @@ export function membersRoutes(deps: MembersRoutesDeps) {
         async ({ headers, query, set }) => {
           set.headers['cache-control'] = 'private, no-store'
           return ownGamification().missions(
-            gamificationActor(headers, query.audience),
+            gamificationActor(headers, query.audience, 'read'),
             query.audience,
           )
         },
@@ -937,7 +939,8 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       // Estado: equipado + catálogo (owned/locked/price) + saldo Zappy (a lojinha).
       .get(
         '/avatar',
-        async ({ headers, query }) => ownPersona().avatar(ownPersonaActor(headers), query.audience),
+        async ({ headers, query }) =>
+          ownPersona().avatar(ownPersonaReadActor(headers), query.audience),
         { query: AudienceQuery },
       )
       // Compra uma peça PAGA com moedas (idempotente; já possuída → no-op; sem saldo → 402).
@@ -1029,7 +1032,8 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       )
       .get(
         '/house',
-        async ({ headers, query }) => ownPersona().house(ownPersonaActor(headers), query.audience),
+        async ({ headers, query }) =>
+          ownPersona().house(ownPersonaReadActor(headers), query.audience),
         { query: AudienceQuery },
       )
       .put(
@@ -1081,7 +1085,8 @@ export function membersRoutes(deps: MembersRoutesDeps) {
       // ── Quarto virtual (decore-do-seu-jeito) — recurso do PRÓPRIO perfil ────
       .get(
         '/room',
-        async ({ headers, query }) => ownPersona().room(ownPersonaActor(headers), query.audience),
+        async ({ headers, query }) =>
+          ownPersona().room(ownPersonaReadActor(headers), query.audience),
         { query: AudienceQuery },
       )
       // Salva o quarto montado (canonicalizado contra o inventário; só itens possuídos).

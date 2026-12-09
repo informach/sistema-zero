@@ -5,7 +5,7 @@ import type { BandTrackService } from '../../../application/band-tracks/band-tra
 import type { LearnerTracksService } from '../../../application/band-tracks/learner-tracks.service'
 import type { ToolAccessService } from '../../../application/creator-tools/tool-access.service'
 import { assertInternalCaller, resolveCourseSession, resolveUserId } from '../auth'
-import { ownPersonaActor } from '../own-persona-actor'
+import { ownPersonaReadActor } from '../own-persona-actor'
 import { editorialActor, type Headers } from './editorial.routes'
 
 export interface BandAuthoringRoutesDeps {
@@ -149,11 +149,12 @@ export function bandAuthoringRoutes(deps: BandAuthoringRoutesDeps) {
       // Trilhas por faixa (T6b): as trilhas de quem está na sessão (a criança pelo perfil; o adulto
       // pela conta) e uma trilha que aparece para ela.
       // A sessão própria (`ownPersonaActor` recusa responsável, crachá e atendimento em nome de
-      // outra pessoa); a autoridade confere a sessão no serviço.
+      // outra pessoa); a autoridade confere a sessão no serviço. Só leitura: aceita também a
+      // sessão de suporte na área da criança (`ownPersonaReadActor`, 09/12/2026).
       .get('/members/band-tracks', ({ headers }) => {
         resolveUserId(headers)
         return deps.learnerTracks.forLearner(
-          ownPersonaActor(headers),
+          ownPersonaReadActor(headers),
           resolveCourseSession(headers),
         )
       })
@@ -162,7 +163,7 @@ export function bandAuthoringRoutes(deps: BandAuthoringRoutesDeps) {
         ({ headers, params }) => {
           resolveUserId(headers)
           return deps.learnerTracks.track(
-            ownPersonaActor(headers),
+            ownPersonaReadActor(headers),
             resolveCourseSession(headers),
             params.id,
           )

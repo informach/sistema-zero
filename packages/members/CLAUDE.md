@@ -1,5 +1,21 @@
 # CLAUDE.md — @sistemazero/members
 
+## Suporte na área da criança: o progresso só para olhar (09/12/2026, sem migration)
+
+- As LEITURAS do progresso da criança aceitam a sessão de suporte (`x-auth-kids-context: support`,
+  com o operador e fora do modo escrita): `GET /gamification/me`, `/gamification/missions/me`,
+  `/avatar`, `/house`, `/room`, `/members/band-tracks` e `/members/band-tracks/:id`, pelo
+  `ownPersonaReadActor` (`interfaces/http/own-persona-actor.ts`). Quem confirma a sessão, a guarda e
+  a autorização `support_access` é o Auth (a autoridade do serviço; o caso de suporte vem em
+  `verifiedActor.supportCaseId`). ⚠️ Escrita nova fica no `ownPersonaActor`, que recusa qualquer
+  sessão de suporte; a borda também só deixa o suporte fazer GET.
+- ⚠️ Leitura que grava algo da criança precisa conferir o suporte pelo contexto atestado
+  (`source.frames.study.verifiedActor.supportCaseId !== null`), nunca por cabeçalho: o `/gamification/me`
+  não chama o `celebrateBand` na visita do suporte (a comemoração e as moedas da faixa nova ficam
+  para a criança). Os retratos derivados (faixa e ferramentas guardadas) seguem como em qualquer
+  leitura.
+- Teste: `tests/unit/support-child-progress.test.ts` (a fixture do ator aceita `supportCase: true`).
+
 ## Prática, justificativas e avaliações de biblioteca (08/12/2026, migration 0313)
 
 - Respostas interativas guardam `submitted?` e `review?` no payload versionado existente.
