@@ -105,7 +105,29 @@ export const CENA_ICONS = {
   esperar: stroke(
     '<path d="M14 6h20M14 42h20"/><path d="M16 6c0 10 16 10 16 18S16 32 16 42M32 42c0-10-16-10-16-18"/>',
   ),
+  se: stroke('<path d="M24 5l13 13-13 13-13-13zM24 31v11M37 18h7M38 12l6 6-6 6"/>'),
+  repetirAte: stroke(
+    '<path d="M34 13a15 15 0 1 0 5 17M35 5v10H25"/><path d="M34 25l8 8-8 8-8-8z" fill="#e0701a"/>',
+  ),
   // Cena
+  iniciarEstrelas: stroke(
+    `<path d="M8 42V6h20l-4 6 4 6H8"/><g transform="translate(20 21) scale(.5)"><path d="${STAR_PATH}" fill="#ffd34d"/></g>`,
+  ),
+  acrescentarEstrelas: stroke(
+    `<g transform="translate(0 6) scale(.7)"><path d="${STAR_PATH}" fill="#ffd34d"/></g><path d="M37 24v16M29 32h16"/>`,
+  ),
+  retirarEstrelas: stroke(
+    `<g transform="translate(0 6) scale(.7)"><path d="${STAR_PATH}" fill="#ffd34d"/></g><path d="M29 32h16"/>`,
+  ),
+  reiniciarEstrelas: stroke(
+    `<path d="M10 16a17 17 0 1 1-1 18M8 6v12h12"/><g transform="translate(14 15) scale(.45)"><path d="${STAR_PATH}" fill="#ffd34d"/></g>`,
+  ),
+  enviarSinal: stroke(
+    '<rect x="5" y="18" width="18" height="23" rx="3"/><path d="M14 31l24-24M27 7h11v11M25 33h8v8"/>',
+  ),
+  receberSinal: stroke(
+    '<rect x="5" y="18" width="18" height="23" rx="3"/><path d="M38 7L14 31M14 20v11h11M25 33h8v8"/>',
+  ),
   fim: stroke(
     '<path d="M14 8h20v8a10 10 0 0 1-20 0z"/><path d="M14 11H8a6 6 0 0 0 6 7M34 11h6a6 6 0 0 1-6 7"/><path d="M24 26v8M16 40h16"/>',
   ),
@@ -131,6 +153,34 @@ export const CENA_DOTS: Readonly<Record<1 | 2 | 3 | 4, string>> = {
   3: dots(3),
   4: dots(4),
 }
+
+/** O mesmo placar concreto de três estrelas: preenchidas e vazias, inclusive no zero. */
+function starCount(count: number): string {
+  return filled(
+    [0, 1, 2]
+      .map(
+        (index) =>
+          `<g transform="translate(${index * 16} 16) scale(.32)"><path d="${STAR_PATH}" fill="${index < count ? '#ffd34d' : 'none'}" stroke="#ffffff" stroke-width="4"/></g>`,
+      )
+      .join(''),
+  )
+}
+
+export const CENA_STAR_COUNTS: Readonly<Record<0 | 1 | 2 | 3, string>> = {
+  0: starCount(0),
+  1: starCount(1),
+  2: starCount(2),
+  3: starCount(3),
+}
+
+/** Sinais fechados: cada escolha tem forma própria, além da cor. */
+export const CENA_SIGNAL_ICONS = {
+  sol: stroke(
+    '<circle cx="24" cy="24" r="10" fill="#ffd34d"/><path d="M24 3v5M24 40v5M3 24h5M40 24h5M9 9l4 4M35 35l4 4M9 39l4-4M35 13l4-4"/>',
+  ),
+  lua: stroke('<path d="M31 5a19 19 0 1 0 12 27A18 18 0 0 1 31 5z" fill="#c4b0ff"/>'),
+  coracao: stroke('<path d="M24 41L7 24a11 11 0 0 1 17-14 11 11 0 0 1 17 14z" fill="#ff8cb8"/>'),
+} as const
 
 /** Sino de cor: cada nota tem a sua (a cor ajuda, mas a altura do som é o que muda). */
 const bell = (colour: string) =>

@@ -6,6 +6,7 @@ import type { EditableStudioProject as Project } from '../core/editableProject'
 import type { StudioPersistence } from '../persistence/types'
 import type { StudioLimits } from '../state/projectStore'
 import type { StudioFeatures } from './config'
+import type { StudioExtensionPresentation } from './extension-presentation'
 import type { StudioMoldaLibraryAdapter } from './molda-library'
 import type { StudioMultiplayerOnline } from './multiplayer-online'
 import type { StudioPintaLibraryAdapter } from './pinta-library'
@@ -321,6 +322,8 @@ export interface StudioLearningProps {
   grantedBlockIds?: readonly string[]
   /** IDs de extensões que a jornada/aula permite oferecer para instalação. */
   allowExtensions?: readonly string[]
+  /** Oferta de novas escolhas JavaScript; não restringe abrir/importar o projeto atual. */
+  extensionPresentation?: StudioExtensionPresentation
   /** Nomes de categoria sempre visíveis, independente do nível. */
   allowCategories?: readonly string[]
   /**

@@ -155,17 +155,17 @@ function blockOf(entry: CenaBlockEntry): BlockDefinition {
   return {
     ...base,
     type: cenaBlockType(entry),
-    // O encaixe do Repetir fica numa linha própria (`message1`): ao lado da figura, o Blockly
+    // O corpo fica numa linha própria (`message1`): ao lado da figura, o Blockly
     // desenha um C enorme (achado do protótipo).
     ...(entry.body
       ? {
           message1: '%1',
           args1: [{ type: 'input_statement', name: 'FAZER', check: CENA_COMMAND_CHECK }],
-          // O motor grava o corpo na hora, chamando a função uma vez (`eu.repetir(n, function…)`).
+          // O motor grava o corpo na hora; a condição é consultada depois, ao executar.
           bodyExecution: 'sync-callback' as const,
         }
       : {}),
-    // Os comandos só encaixam embaixo de um "Quando" ou dentro do Repetir (`CVCommand`); fora
+    // Os comandos só encaixam embaixo de um "Quando" ou num corpo da Cena Viva (`CVCommand`); fora
     // disso a checagem de posição (`placement` sem raiz) os recusa, e soltos são rascunho.
     placement: { root: [], nested: [], role: 'command' },
     previousStatement: CENA_COMMAND_CHECK,

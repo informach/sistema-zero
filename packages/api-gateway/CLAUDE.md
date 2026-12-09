@@ -1,5 +1,14 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## L0: preferências do perfil na sessão de crachá (08/12/2026)
+
+O ramo escolar de `kidsMayAccess` permite apenas GET/PUT de `/members/preferences`, na rota JWT
+existente, com status ativo, introspecção do crachá no Auth, identidade injetada e limite por
+principal preservados. O Members seleciona a fonte escolar e confere o sujeito de novo.
+Essa abertura de transporte guarda somente a cor/apresentação; não concede recursos, IA,
+licenças ou direitos. Outros métodos, sufixos e recursos continuam negados. A sessão de suporte
+continua apenas em leitura. Prova focal: `tests/unit/school-preferences-routes.test.ts`.
+
 ## A junção do perfil da escola no da família (lote M do Sistema Zero Escola, 08/12/2026)
 
 `src/infrastructure/config/profile-merge-routes.ts`: `profileMergeGatewayRoutes` (o responsável,

@@ -151,10 +151,16 @@ describe('platform actions as section criteria', () => {
     expect(await (await ctx.verify()).json()).toMatchObject({ passed: false })
     expect((await ctx.request('/preferences', 'PUT', { palette: 'green' })).status).toBe(200)
     expect(await (await ctx.verify()).json()).toMatchObject({ passed: true, palette: 'green' })
-    expect(await (await ctx.ownAccountRequest()).json()).toEqual({ palette: 'pink' })
+    expect(await (await ctx.ownAccountRequest()).json()).toEqual({
+      palette: 'pink',
+      creatorTools: { version: 1, tools: {} },
+    })
     expect((await ctx.request('/preferences', 'PUT', { palette: null })).status).toBe(200)
     expect(await (await ctx.verify()).json()).toMatchObject({ passed: false })
-    expect(await (await ctx.ownAccountRequest()).json()).toEqual({ palette: 'pink' })
+    expect(await (await ctx.ownAccountRequest()).json()).toEqual({
+      palette: 'pink',
+      creatorTools: { version: 1, tools: {} },
+    })
   })
   test('a different current authorizer does not move the child preference or reset the lesson criterion', async () => {
     const ctx = setup('change-theme'),
@@ -165,7 +171,10 @@ describe('platform actions as section criteria', () => {
     // O acesso ao curso confere o registro do perfil na conta da sessão (lote FC1, como o currículo
     // da Jornada conferia antes): a fixture o mantém alinhado à conta que autoriza agora.
     ctx.kidsJourneySnapshots.owners.set(ctx.owner.userId, nextAuthorizer)
-    expect(await (await ctx.request('/preferences')).json()).toEqual({ palette: 'teal' })
+    expect(await (await ctx.request('/preferences')).json()).toEqual({
+      palette: 'teal',
+      creatorTools: { version: 1, tools: {} },
+    })
     expect(await (await ctx.verify()).json()).toMatchObject({ passed: true, palette: 'teal' })
   })
   test.each([
@@ -180,7 +189,10 @@ describe('platform actions as section criteria', () => {
     expect((await ctx.verify()).status).toBe(status)
     expect(await ctx.learningRepository.listEvidence(ctx.owner, ctx.lessonId)).toEqual([])
     ctx.setIdentityState('resolved')
-    expect(await (await ctx.request('/preferences')).json()).toEqual({ palette: 'green' })
+    expect(await (await ctx.request('/preferences')).json()).toEqual({
+      palette: 'green',
+      creatorTools: { version: 1, tools: {} },
+    })
   })
   test('the drawn avatar does not pass, even saved by the swap; a choice the child saved passes', async () => {
     const ctx = setup('customize-avatar')
@@ -294,7 +306,10 @@ describe('platform actions as section criteria', () => {
     // silencio: a regua e "escolheu uma cor", nunca "escolheu a cor X".
     for (const palette of PALETTES) {
       expect((await ctx.request('/preferences', 'PUT', { palette })).status).toBe(200)
-      expect(await (await ctx.request('/preferences')).json()).toEqual({ palette })
+      expect(await (await ctx.request('/preferences')).json()).toEqual({
+        palette,
+        creatorTools: { version: 1, tools: {} },
+      })
       expect(await (await ctx.verify()).json()).toMatchObject({ passed: true, palette })
     }
     // E voltar para "nunca escolhi" reprova de novo.

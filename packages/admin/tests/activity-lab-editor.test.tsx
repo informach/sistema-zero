@@ -10,6 +10,7 @@ if (typeof document === 'undefined') GlobalRegistrator.register()
 ;(globalThis as Record<string, unknown>).IS_REACT_ACT_ENVIRONMENT = true
 const { act } = await import('react')
 const { createRoot } = await import('react-dom/client')
+const { waitFor } = await import('@testing-library/react')
 const { ActivityLabEditor } = await import('../src/app/admin/bibliotecas/activity-lab-editor')
 
 async function editor(disabled = false) {
@@ -124,8 +125,10 @@ test('a prévia permite editar a montagem inicial com os mesmos controles do alu
       details.open = true
       details.dispatchEvent(new Event('toggle'))
     })
-    await act(async () => {
-      await new Promise((resolve) => setTimeout(resolve, 0))
+    await waitFor(() => {
+      expect(
+        ui.container.querySelector('button[aria-label="Aumentar Fichas em cada grupo"]') !== null,
+      ).toBe(true)
     })
     const increase = ui.container.querySelector<HTMLButtonElement>(
       'button[aria-label="Aumentar Fichas em cada grupo"]',

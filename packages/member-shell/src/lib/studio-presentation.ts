@@ -1,0 +1,27 @@
+import {
+  type CreatorPresentationResolution,
+  type CreatorToolPreference,
+  resolveStudioExtensionPresentation,
+} from '@sistemazero/core/creator-tools'
+import type { StudioTier } from './studio-tier'
+
+/**
+ * O servidor já cruzou capacidades e repertório pelo catálogo. Esta projeção só organiza
+ * a oferta JavaScript; não participa da autorização, do remix nem da leitura de arquivos.
+ * Hosts anteriores e a equipe mantêm a apresentação existente. Python tem seu próprio contrato.
+ */
+export function studioPresentationForTier(
+  tier: StudioTier,
+  preference?: CreatorToolPreference | null,
+  projectRequiredExtensionIds?: readonly string[],
+): CreatorPresentationResolution | undefined {
+  const policy = tier.presentationPolicy
+  if (!policy || policy.catalog === 'all') return undefined
+  return resolveStudioExtensionPresentation({
+    band: policy.band,
+    authorizedExtensionIds: tier.allowedExtensions,
+    earnedExtensionIds: tier.allowedExtensions,
+    ...(preference ? { preference } : {}),
+    ...(projectRequiredExtensionIds ? { projectRequiredExtensionIds } : {}),
+  })
+}

@@ -327,6 +327,8 @@ const CENA_FIELD_LABELS: Readonly<Record<string, string>> = {
   VEZES: 'Vezes',
   T: 'Espera',
   CENA: 'Cena',
+  COND: 'Condição visual',
+  SINAL: 'Sinal',
 }
 
 /**

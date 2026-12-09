@@ -1154,6 +1154,42 @@ export const EXAMPLE_QA_CONTRACTS = [
     interactions: ['click'],
   },
   {
+    key: 'cena-viva:Pula com a luz',
+    name: 'Pula com a luz',
+    experience: 'game',
+    promise: 'Fazer o gato pular somente quando a luz corresponde à condição escolhida.',
+    scenario:
+      'Tocar no gato no escuro e com a luz acesa; trocar a condição para comparar as respostas.',
+    interactions: ['click'],
+  },
+  {
+    key: 'cena-viva:A luz manda parar',
+    name: 'A luz manda parar',
+    experience: 'game',
+    promise: 'Repetir uma ação até a luz acender e então continuar a sequência.',
+    scenario:
+      'Acender a lâmpada enquanto o gato pula; testar outra ação e começar com a condição satisfeita.',
+    interactions: ['click'],
+  },
+  {
+    key: 'cena-viva:Monte seu céu',
+    name: 'Monte seu céu',
+    experience: 'game',
+    promise: 'Escolher o começo do placar, acrescentar e retirar estrelas e voltar ao início.',
+    scenario:
+      'Tocar no gato para acrescentar, no peixe para retirar e na estrela para reiniciar o placar.',
+    interactions: ['click'],
+  },
+  {
+    key: 'cena-viva:Chame o amigo',
+    name: 'Chame o amigo',
+    experience: 'game',
+    promise: 'Fazer um personagem reagir ao sinal enviado por outro na mesa 3D.',
+    scenario:
+      'Tocar no gato; combinar os sinais e depois trocar só um para descobrir qual personagem reage.',
+    interactions: ['click'],
+  },
+  {
     key: 'world-3d:Meu Mundo',
     name: 'Meu Mundo',
     experience: 'exploration',
