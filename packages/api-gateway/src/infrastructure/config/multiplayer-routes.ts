@@ -8,6 +8,11 @@ type Socket = NonNullable<GatewayConfigInput['sockets']>[number]
 const MIN_TOKEN_LENGTH = 16
 /** O serviço lê no máximo 4 KiB de corpo (`packages/multiplayer/src/interfaces/http/api.ts`). */
 const BODY_BYTES = 4 * 1024
+/**
+ * A criação leva a cópia assinada do projeto salvo (recibo, chaves e até 128 endereços de partes),
+ * montada pelo BFF; nunca regras. O serviço lê até o mesmo teto.
+ */
+const CREATE_BODY_BYTES = 256 * 1024
 
 /** O caminho público do socket: `<prefixo>/:nodeBinding/:roomId?ticket=…`. */
 export const MULTIPLAYER_SOCKET_PATH_PREFIX = '/multiplayer/v1/socket'
@@ -110,6 +115,15 @@ export function multiplayerGatewayFromEnv(
         ...room,
         id: 'multiplayer-room-create',
         pathPattern: '/multiplayer/v1/rooms',
+        // Só o BFF cria (a prova HMAC do member-shell), falando pela pessoa (o JWT dela): é ele
+        // que obtém do Members a cópia selada de quem pede e assina os endereços.
+        auth: {
+          required: true,
+          mode: 'all',
+          strategies: ['jwt', 'hmac'],
+          allowedConsumers: ['member-shell'],
+        },
+        maxBodyBytes: CREATE_BODY_BYTES,
         rateLimit: { max: 10, windowMs: 60_000, by: 'principal' },
       },
       {
@@ -128,6 +142,14 @@ export function multiplayerGatewayFromEnv(
         ...room,
         id: 'multiplayer-room-close',
         pathPattern: '/multiplayer/v1/rooms/:roomId/close',
+        rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
+      },
+      {
+        // O jogo da sala (o projeto conferido e as regras do servidor), só para quem tem lugar.
+        ...room,
+        id: 'multiplayer-room-artifact',
+        methods: ['GET'],
+        pathPattern: '/multiplayer/v1/rooms/:roomId/artifact',
         rateLimit: { max: 30, windowMs: 60_000, by: 'principal' },
       },
     ],

@@ -19,6 +19,7 @@ import { sha256Hex } from '@sistemazero/core/security'
 import { and, eq, type SQL, sql } from 'drizzle-orm'
 import type { PgTable } from 'drizzle-orm/pg-core'
 import { AdultRemovalPeerService } from '../../src/application/account-removal/adult-removal-peer.service'
+import type { LearningPreferences } from '../../src/domain/ports/learning-preferences-repository.port'
 import { createAdultRemovalPurposeHttpGateway } from '../../src/infrastructure/gateways/adult-removal-purpose-http.gateway'
 import { DrizzleAdultProfileRepository } from '../../src/infrastructure/persistence/drizzle/adult-profile.repository'
 import { DrizzleAdultRemovalPeerRepository } from '../../src/infrastructure/persistence/drizzle/adult-removal-peer.repository'
@@ -553,7 +554,7 @@ describe.skipIf(!accessRightsDatabaseUrl)(
           expectedPurposeHash: '1'.repeat(64),
         }),
       )
-      let writer: Promise<Outcome<void>> | undefined
+      let writer: Promise<Outcome<LearningPreferences>> | undefined
       try {
         await waitForDatabaseLock('adult_profiles')
         writer = outcome(

@@ -32,8 +32,10 @@ function error(status: number, code: string, message?: string) {
  * - Só a sessão do perfil do Kids (nunca o responsável, o suporte ou o crachá), com a prova da
  *   página (`x-sz-session` igual à sessão do perfil) e o perfil da aba (`x-sz-viewer`).
  * - A sessão que falha ao ser lida vira 503 `SESSION_UNAVAILABLE` em JSON, sem cache.
- * - O player só chama esta rota quando a leitura da aula diz `lessonDraftSource: 'canonical'`; o
- *   perfil criado pela família segue na galeria de sempre.
+ * - O player só chama esta rota quando a leitura da aula diz `lessonDraftSource: 'canonical'` sem
+ *   `creationSource` (galeria da aula em casa, 09/12/2026: com a fonte em `canonical` o player usa a
+ *   galeria de sempre; a rota segue aceitando, em qualquer modo); o perfil criado pela família segue
+ *   na galeria de sempre.
  */
 export function createSchoolOriginGalleryDeliveryRoutes(deps: {
   session: Pick<SessionModule, 'getSession' | 'verifyAccessToken'>

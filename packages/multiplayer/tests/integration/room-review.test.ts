@@ -37,7 +37,7 @@ async function openRoom(harness: RoomsHarness, host = new Player(harness)) {
     harness,
     '/v1/rooms',
     host.actor,
-    { publicationId: binding.publicationId },
+    { origin: { kind: 'publication', publicationId: binding.publicationId } },
     { 'idempotency-key': key() },
   )
   return { host, roomId: created.body.room.roomId, generation: created.body.room.generation }
@@ -281,7 +281,8 @@ dbTest(
     let sent = 0
     const body = new ReadableStream<Uint8Array>({
       pull(controller) {
-        if (sent >= 64 * 1024) return new Promise(() => {})
+        // Acima do teto da criação (256 KiB, a cópia assinada do projeto salvo), depois para.
+        if (sent >= 512 * 1024) return new Promise(() => {})
         sent += 8 * 1024
         controller.enqueue(new Uint8Array(8 * 1024).fill(32))
       },

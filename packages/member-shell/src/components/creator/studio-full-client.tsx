@@ -23,6 +23,7 @@ import type { CreationsCloud } from '../../lib/creations-cloud'
 import { createStoredSyncedMarks } from '../../lib/creations-sync'
 import { creatorStorageNamespace } from '../../lib/creator-storage-namespace'
 import type { EmbeddedCreationControl } from '../../lib/embedded-creation-control'
+import { createMultiplayerOnlineAdapter } from '../../lib/multiplayer-online'
 import { editorExitPath, linkStudioMission } from '../../lib/pensa-mission-link'
 import {
   clearPensaRestore,
@@ -41,10 +42,13 @@ import { resumeExistingCreation } from '../../lib/resume-creation'
 import { createStudioCloudSync } from '../../lib/studio-cloud'
 import { createStudioCloudTransport } from '../../lib/studio-cloud-transport'
 import { authorizeJavaScriptCreation } from '../../lib/studio-javascript-creation'
+import { studioPresentationForTier } from '../../lib/studio-presentation'
 import { ArquipelagoProFrame } from '../arquipelago-pro-frame'
+import { CreatorToolPreferencePicker } from './creator-tool-preference-picker'
 import { EMBEDDED_STUDIO_FRAME, EmbeddedAppLoadingBody } from './embedded-app-loading'
 import { PensaMissionBlocked } from './pensa-mission-blocked'
 import { StudioFullEditor } from './studio-full-editor'
+import { useCreatorToolPreference } from './use-creator-tool-preference'
 import { HostChromeAnnouncer, useHostChrome } from './use-host-chrome'
 import {
   canOpenPensaMission,
@@ -96,6 +100,7 @@ export function StudioFullClient({
   recordedSpeechAllowed = false,
   onCompletionControlChange,
   embeddedInArquipelago = false,
+  preferencesReadOnly = false,
 }: {
   viewerId: string | null
   /** Virada, lote V6: onde as criações moram, pela leitura de acesso da página (o servidor decide). */
@@ -156,9 +161,21 @@ export function StudioFullClient({
   recordedSpeechAllowed?: boolean
   onCompletionControlChange?: (control: EmbeddedCreationControl | null) => void
   embeddedInArquipelago?: boolean
+  /** Sessão de suporte em leitura: conserva a escolha, sem oferecer gravação. */
+  preferencesReadOnly?: boolean
 }) {
   const localNamespace = creatorStorageNamespace(viewerId, audience)
   const router = useRouter()
+  const curatedPresentation = tier.presentationPolicy?.catalog === 'earned'
+  const presentationPreference = useCreatorToolPreference({
+    viewerId: curatedPresentation ? viewerId : null,
+    tool: 'studio',
+    readOnly: preferencesReadOnly,
+  })
+  const extensionPresentation = useMemo(
+    () => studioPresentationForTier(tier, presentationPreference.preference),
+    [tier, presentationPreference.preference],
+  )
   const [mod, setMod] = useState<StudioModule | null>(null)
   const [loadError, setLoadError] = useState(false)
   const [view, setView] = useState<View>({ name: 'list' })
@@ -591,6 +608,11 @@ export function StudioFullClient({
   })
 
   // No Kids a descrição com o Zappy vale sem o posto, mas some com a conversa desligada pelos pais.
+  // Sala online do laboratório (Etapa 6.4): só junto do laboratório, que só a equipe recebe.
+  const multiplayerOnline = useMemo(
+    () => (multiplayerLab ? createMultiplayerOnlineAdapter() : undefined),
+    [multiplayerLab],
+  )
   const share = useStudioShare(
     challenge,
     audience === 'kids' ? !aiChatOff : zappyEnabled,
@@ -820,6 +842,16 @@ export function StudioFullClient({
           <HostChromeAnnouncer text={announcement} />
           {view.name === 'list' ? (
             <div className="flex h-full min-h-0 flex-col">
+              {curatedPresentation &&
+                (tier.allowBlocks === undefined || tier.allowBlocks.length > 0) && (
+                  <div className="shrink-0 px-3 py-2">
+                    <CreatorToolPreferencePicker
+                      controller={presentationPreference}
+                      tool="studio"
+                      band={tier.presentationPolicy?.band ?? null}
+                    />
+                  </div>
+                )}
               {pythonCreationVisible &&
                 (freeOptions.loading || freeOptions.error || freeOptions.unavailable) && (
                   <div
@@ -858,6 +890,8 @@ export function StudioFullClient({
                   cenaVivaCreation={tier.cenaViva}
                   cenaVivaOtherGames={tier.cenaVivaOtherGames === true}
                   allowedExtensions={tier.allowedExtensions}
+                  extensionPresentation={extensionPresentation}
+                  grantedBlockIds={tier.allowBlocks}
                   showExamples={showExamples}
                   exampleFilesBaseUrl={exampleFilesBaseUrl}
                   sections={projectSections}
@@ -898,8 +932,10 @@ export function StudioFullClient({
               tutor={tutor}
               theme={studioTheme}
               tier={tier}
+              extensionPresentation={extensionPresentation}
               showExamples={showExamples}
               multiplayerLab={multiplayerLab}
+              multiplayerOnline={multiplayerOnline}
               recordedSpeechAllowed={recordedSpeechAllowed}
               professional={proAvailable && tier.canPromoteToPro}
               taskSession={taskSession}

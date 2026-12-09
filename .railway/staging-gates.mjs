@@ -32,7 +32,8 @@ export const STAGING_GATED_SERVICES = Object.freeze({
   // Serviço Multiplayer (salas das partidas, lote 6.1, 07/12/2026). Lote 6.3 (MP-20): a borda no
   // api-gateway ganha o endereço do serviço, o token interno (o `INTERNAL_API_TOKEN` do serviço,
   // por referência no painel) e as origens https exatas que podem abrir o socket. Criar as três
-  // no painel do api-gateway na ativação, antes da variável de repositório.
+  // no painel do api-gateway na ativação, antes da variável de repositório. Etapa 6.4: o
+  // `MULTIPLAYER_SOCKET_URL` (a URL pública do api-gateway) no community-kids e no community.
   multiplayer: Object.freeze({
     env: 'MULTIPLAYER_SERVICE_ID',
     repositoryVariable: 'RAILWAY_MULTIPLAYER_SERVICE_ID',
@@ -42,6 +43,10 @@ export const STAGING_GATED_SERVICES = Object.freeze({
         'MULTIPLAYER_SOCKET_ORIGINS',
         'MULTIPLAYER_URL',
       ]),
+      // Etapa 6.4: o endereço público da borda onde o navegador abre o socket da sala online do
+      // laboratório, nos apps que hospedam o Estúdio (Kids e Família, o serviço `community`).
+      'community-kids': Object.freeze(['MULTIPLAYER_SOCKET_URL']),
+      community: Object.freeze(['MULTIPLAYER_SOCKET_URL']),
     }),
   }),
 })

@@ -20,6 +20,19 @@
   `school-nav.test.tsx`, `course-return.test.ts`, `activity-return.test.ts`, `band-tracks.test.ts`
   e as guardas de navegação existentes.
 
+## Galeria da aula em casa (09/12/2026)
+
+- Em casa, o perfil que a família assumiu da escola vê a galeria de sempre quando a leitura da aula
+  traz `creationSource: 'canonical_subject'` (o Members só diz a esse perfil, com a fonte em
+  `canonical`): `schoolOriginLessonPlayer(lessonDraftSource, creationSource)` em
+  `lib/school-origin-lesson.ts` tira o `lessonGallery` e passa `creationSource: 'canonical'`. Sem o
+  campo (`legacy`, `frozen`, a produção por semanas), a galeria da aula do D3, como antes. Os
+  rascunhos e o envio do desenho seguem pelo C3b. A aula gravada e a oficina ao vivo passam
+  `lesson.creationSource`. O tablet (`school-lesson-player.tsx`) segue no D3 e não lê o campo.
+- Testes: `school-origin-lesson-player` (os três casos), `school-lesson-player` (o tablet com o
+  campo) e a fase `?fonte=canonical_subject` de `escola-casa-browser.mjs`. Detalhes:
+  `docs/implantacao/escola/README.md`, "Galeria da aula em casa".
+
 ## Bibliotecas: resolver desafios no player nativo (08/12/2026)
 
 - O `ActivityPlayer` do member-shell abre a modalidade `interactive` com ordenação, caminhos e
@@ -167,7 +180,8 @@ crachá (o caminho de sempre da aula, que o documento desvia). Com o perfil da f
 (atalho `/api/aulas/[lessonId]/entregas/galeria/[blockId]`, `shell.routes.schoolOriginGalleryDelivery`);
 o texto da galeria fica só para `school_origin_preparing`. Provas: `school-lesson-gallery.test.tsx`,
 `school-lesson-player`, `school-origin-lesson-player`, `escola-aula-browser.mjs` (a galeria do tablet
-abre a lista desta aula) e `escola-casa-browser.mjs` (a entrega da galeria pelo BFF de casa).
+abre a lista desta aula) e `escola-casa-browser.mjs` (a entrega da galeria pelo BFF de casa). Desde
+09/12, em casa com a fonte em `canonical` a galeria é a de sempre (seção "Galeria da aula em casa").
 
 ## Python e Pro no mural da escola (06/12/2026, lote D2)
 

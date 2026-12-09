@@ -1,11 +1,13 @@
 'use client'
 
+import type { CreatorPresentationResolution } from '@sistemazero/core/creator-tools'
 import { useFreeStudioRuntime } from '@sistemazero/member-shell/components/studio/use-free-runtime'
 import type { StudioTier } from '@sistemazero/member-shell/lib/studio-tier'
 import type {
   EditableStudioProject as Project,
   StudioHandle,
   StudioMoldaLibraryAdapter,
+  StudioMultiplayerOnline,
   StudioPintaLibraryAdapter,
   StudioShareAdapter,
   StudioTaskSession,
@@ -45,8 +47,10 @@ export function StudioFullEditor({
   tutor,
   theme,
   tier,
+  extensionPresentation,
   showExamples,
   multiplayerLab,
+  multiplayerOnline,
   recordedSpeechAllowed = false,
   professional,
   taskSession,
@@ -66,8 +70,14 @@ export function StudioFullEditor({
   tutor: StudioTutorConfig | undefined
   theme: 'light' | 'dark'
   tier: StudioTier
+  extensionPresentation?: Pick<
+    CreatorPresentationResolution,
+    'offeredIds' | 'initialIds' | 'detail'
+  >
   showExamples: boolean
   multiplayerLab?: boolean
+  /** A sala online do laboratório (só com `multiplayerLab`): as rotas do BFF deste app. */
+  multiplayerOnline?: StudioMultiplayerOnline
   /** O gravador das falas da Cena Viva (a chave dos pais, decidida no servidor do host). */
   recordedSpeechAllowed?: boolean
   professional: boolean
@@ -300,6 +310,9 @@ export function StudioFullEditor({
                 ? pythonAllowedExtensions
                 : tier.allowedExtensions
             }
+            extensionPresentation={
+              state.project.programmingLanguage === 'python' ? undefined : extensionPresentation
+            }
             editingAccess={pythonUnavailable ? 'observer' : undefined}
             runtimeEnvironment={pythonUnavailable ? undefined : runtime.environment}
             allowedModes={cena.blocksOnly ? ['blocks'] : tier.allowedModes}
@@ -322,6 +335,7 @@ export function StudioFullEditor({
             teamLibrary={teamLibrary}
             showExamples={showExamples}
             multiplayerLab={multiplayerLab}
+            multiplayerOnline={multiplayerOnline}
             recordedSpeechAllowed={recordedSpeechAllowed}
             taskSession={taskSession}
           />

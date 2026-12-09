@@ -800,25 +800,49 @@ describe('MP-20: configuração da borda do Multiplayer', () => {
     expect(multiplayer.service.retry?.maxRetries).toBe(0)
     expect(multiplayer.routes.map((route) => route.pathPattern).sort()).toEqual([
       '/multiplayer/v1/rooms',
+      '/multiplayer/v1/rooms/:roomId/artifact',
       '/multiplayer/v1/rooms/:roomId/close',
       '/multiplayer/v1/rooms/:roomId/connect',
       '/multiplayer/v1/rooms/:roomId/seats',
     ])
     for (const route of multiplayer.routes) {
-      expect(route.methods).toEqual(['POST'])
-      expect(route.auth).toEqual({ required: true, mode: 'any', strategies: ['jwt'] })
       expect(route.authorize).toEqual({
         roles: ['superadmin', 'admin', 'staff'],
         statuses: ['active'],
       })
       expect(route.retries).toBe(0)
-      expect(route.maxBodyBytes).toBe(4096)
       expect(route.rateLimit?.by).toBe('principal')
       expect(route.transforms).toContainEqual({
         type: 'header-inject',
         options: { headers: { 'x-internal-token': TOKEN } },
       })
     }
+    const byPath = new Map(multiplayer.routes.map((route) => [route.pathPattern, route]))
+    // Criar a sala do projeto salvo: só o BFF (prova HMAC do member-shell) falando pela pessoa (JWT),
+    // com a cópia assinada no corpo. As regras nunca passam por aqui.
+    const create = byPath.get('/multiplayer/v1/rooms')
+    expect(create?.methods).toEqual(['POST'])
+    expect(create?.auth).toEqual({
+      required: true,
+      mode: 'all',
+      strategies: ['jwt', 'hmac'],
+      allowedConsumers: ['member-shell'],
+    })
+    expect(create?.maxBodyBytes).toBe(256 * 1024)
+    for (const path of [
+      '/multiplayer/v1/rooms/:roomId/seats',
+      '/multiplayer/v1/rooms/:roomId/connect',
+      '/multiplayer/v1/rooms/:roomId/close',
+    ]) {
+      const route = byPath.get(path)
+      expect(route?.methods).toEqual(['POST'])
+      expect(route?.auth).toEqual({ required: true, mode: 'any', strategies: ['jwt'] })
+      expect(route?.maxBodyBytes).toBe(4096)
+    }
+    // O jogo da sala (projeto conferido e regras do servidor) só por GET, sem corpo.
+    const artifact = byPath.get('/multiplayer/v1/rooms/:roomId/artifact')
+    expect(artifact?.methods).toEqual(['GET'])
+    expect(artifact?.auth).toEqual({ required: true, mode: 'any', strategies: ['jwt'] })
     expect(multiplayer.socket.origins).toEqual([ORIGIN, 'https://admin.staging.sistemazero.test'])
     expect(multiplayer.socket.pathPrefix).toBe(MULTIPLAYER_SOCKET_PATH_PREFIX)
   })
@@ -841,6 +865,7 @@ describe('MP-20: configuração da borda do Multiplayer', () => {
         `/multiplayer/v1/rooms/${room}/seats`,
         `/multiplayer/v1/rooms/${room}/connect`,
         `/multiplayer/v1/rooms/${room}/close`,
+        `/multiplayer/v1/rooms/${room}/artifact`,
         `${MULTIPLAYER_SOCKET_PATH_PREFIX}/${NODE}/${room}`,
       ])
         for (const method of ['GET', 'POST'])

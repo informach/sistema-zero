@@ -116,7 +116,7 @@ export function cenaScriptFromHat(
   return validCenaScript(script) ? script : undefined
 }
 
-/** Quem os programas citam, na ordem: quem faz, com quem encosta, até quem vai. */
+/** Quem os programas citam, inclusive dentro de Se e repetições: quem faz, encosta ou é alvo. */
 export function cenaActorsInScripts(scripts: readonly CenaScript[]): string[] {
   const out: string[] = []
   const add = (name: string) => {
@@ -414,7 +414,11 @@ function readScene(args: unknown[], tools: CenaParserTools): CenaScene | null {
   return buildCenaScene(scripts, data)
 }
 
-/** `SZCenaViva.cena({…})`, ou `eu.<comando>(…)` dentro de um programa; undefined quando não é. */
+/**
+ * `SZCenaViva.cena({…})`, ou `eu.<comando>(…)` dentro de um programa; undefined quando não é.
+ * O catálogo também rege Se/Repetir até: condição literal fechada e exatamente um callback,
+ * sem aceitar uma expressão JavaScript no lugar da escolha pictórica.
+ */
 export function cenaCallToIR(
   node: unknown,
   tools: CenaParserTools,

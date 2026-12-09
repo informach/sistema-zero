@@ -36,7 +36,7 @@ async function openRoom(harness: RoomsHarness, rules: unknown, host = new Player
     harness,
     '/v1/rooms',
     host.actor,
-    { publicationId: binding.publicationId },
+    { origin: { kind: 'publication', publicationId: binding.publicationId } },
     { 'idempotency-key': key() },
   )
   if (created.status !== 201) throw new Error(`sala recusada: ${created.body.error?.code}`)
@@ -291,7 +291,7 @@ dbTest(
       harness,
       '/v1/rooms',
       host.actor,
-      { publicationId: binding.publicationId },
+      { origin: { kind: 'publication', publicationId: binding.publicationId } },
       { 'idempotency-key': key() },
     )
     const seat = await host.reserve(created.body.room.roomId, created.body.room.generation)
@@ -318,7 +318,7 @@ dbTest(
       harness,
       '/v1/rooms',
       other.actor,
-      { publicationId: second.publicationId },
+      { origin: { kind: 'publication', publicationId: second.publicationId } },
       { 'idempotency-key': key() },
     )
     const otherSeat = await other.reserve(room.body.room.roomId, room.body.room.generation)
@@ -349,7 +349,7 @@ dbTest(
       harness,
       '/v1/rooms',
       host.actor,
-      { publicationId: binding.publicationId },
+      { origin: { kind: 'publication', publicationId: binding.publicationId } },
       { 'idempotency-key': key() },
     )
     const seat = await host.reserve(created.body.room.roomId, created.body.room.generation)

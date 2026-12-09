@@ -24,6 +24,8 @@ type Input = Common &
         authorizerAccountId: string
         familyId: string
         financialOriginAccountId: string | null
+        /** Suporte na área da criança: o Auth atesta o caso de suporte igual à própria sessão. */
+        supportCase?: true
       }
   )
 /** Frames sintéticos de contrato, validados pelo capturador real. Não é emissão ou autorização Auth real. */
@@ -136,7 +138,7 @@ export function currentLearningActorFixture(input: Input) {
             sessionId,
             effectiveProfileId: input.profileId,
             familyId: input.familyId,
-            supportCaseId: null,
+            supportCaseId: input.supportCase ? sessionId : null,
             authorizationVersion: 1,
           },
         },

@@ -1,15 +1,27 @@
 import { createHash, randomUUID } from 'node:crypto'
-import { MULTIPLAYER_LIMITS_V1, type PublicationBinding } from '@sistemazero/core/multiplayer'
-import { and, asc, eq, inArray, lte } from 'drizzle-orm'
+import { MULTIPLAYER_LIMITS_V1 } from '@sistemazero/core/multiplayer'
+import { type RoomOrigin, roomOriginAuthor } from '@sistemazero/core/multiplayer/room-origin'
+import { and, asc, eq, inArray, lte, ne } from 'drizzle-orm'
 import { z } from 'zod'
 import type { MultiplayerActor } from '../../domain/actor'
 import type { HostingPolicy } from '../../domain/ports/hosting-policy.port'
-import type { PublicationResolver } from '../../domain/ports/publication-resolver.port'
+import type {
+  ResolvedRoomOrigin,
+  RoomOriginResolver,
+} from '../../domain/ports/room-origin-resolver.port'
 import { RoomRefusal } from '../../domain/room-refusal'
 import { EventRepository } from '../../infrastructure/persistence/drizzle/event.repository'
 import { IdempotencyRepository } from '../../infrastructure/persistence/drizzle/idempotency.repository'
 import { RoomRepository } from '../../infrastructure/persistence/drizzle/room.repository'
-import { hostRoomLeases, rooms } from '../../infrastructure/persistence/drizzle/schema'
+import {
+  roomOriginColumns,
+  roomOriginOf,
+} from '../../infrastructure/persistence/drizzle/room-origin'
+import {
+  hostRoomLeases,
+  roomParticipants,
+  rooms,
+} from '../../infrastructure/persistence/drizzle/schema'
 import { SeatRepository } from '../../infrastructure/persistence/drizzle/seat.repository'
 import { SlotRepository } from '../../infrastructure/persistence/drizzle/slot.repository'
 import {
@@ -18,6 +30,7 @@ import {
   withRoomTransaction,
 } from '../../infrastructure/persistence/drizzle/transaction'
 import { closeLockedRoom } from './close-room'
+import { RoomOriginRequestSchema } from './room-origin-request'
 
 type Room = typeof rooms.$inferSelect
 
@@ -37,15 +50,18 @@ export interface SeatGrant {
 
 const uuid = z.uuid()
 const CreateRoomInputSchema = z.strictObject({
-  publicationId: uuid,
-  revision: z.string().min(1).max(160).optional(),
+  origin: RoomOriginRequestSchema,
   idempotencyKey: z.string().regex(/^[A-Za-z0-9_-]{16,128}$/),
 })
 const SeatInputSchema = z.strictObject({
   roomId: uuid,
   generation: z.number().int().min(1).max(4294967295),
 })
-export type CreateRoomInput = z.input<typeof CreateRoomInputSchema>
+/** A origem chega crua da borda e só ganha forma depois da conferência. */
+export interface CreateRoomInput {
+  origin: unknown
+  idempotencyKey: string
+}
 export type SeatInput = z.input<typeof SeatInputSchema>
 
 const CREATE_OPERATION = 'room.create'
@@ -60,19 +76,31 @@ const refuse = (code: ConstructorParameters<typeof RoomRefusal>[0]): never => {
   throw new RoomRefusal(code)
 }
 
-function bindingOf(room: Room): PublicationBinding {
-  return {
-    publicationId: room.publicationId,
-    revision: room.revision,
-    accountId: room.authorAccountId,
-    profileId: room.authorProfileId,
-    audience: room.audience,
-    ownershipVersion: room.ownershipVersion,
-    space:
-      room.spaceKind === 'public'
-        ? { kind: 'public', id: null }
-        : { kind: room.spaceKind, id: room.spaceId as string },
-  }
+/**
+ * O lugar ainda é da pessoa: quem joga (`connected`), a reserva no prazo e a volta no prazo. A
+ * regra é a de `SeatRepository.expireLapsed`, que só grava `left` na próxima reserva da sala.
+ */
+function seatStillHeld(
+  seat: {
+    status: (typeof roomParticipants.$inferSelect)['status']
+    reservationUntil: Date | null
+    reconnectUntil: Date | null
+  },
+  now: Date,
+): boolean {
+  if (seat.status === 'connected') return true
+  if (seat.status === 'reserved')
+    return seat.reservationUntil !== null && seat.reservationUntil > now
+  if (seat.status === 'reconnecting')
+    return seat.reconnectUntil !== null && seat.reconnectUntil > now
+  return false
+}
+
+/** O que identifica o pedido para a idempotência: a origem pedida, sem os endereços assinados. */
+function originRequestKey(origin: z.infer<typeof RoomOriginRequestSchema>): unknown[] {
+  return origin.kind === 'saved-project'
+    ? [origin.kind, origin.projectId, origin.revision, origin.audience]
+    : [origin.kind, origin.publicationId, origin.revision ?? null]
 }
 
 /**
@@ -86,46 +114,93 @@ export class RoomService {
     private readonly deps: {
       db: MultiplayerDatabase
       policy: HostingPolicy
-      publications: PublicationResolver
+      origins: RoomOriginResolver
       clock: () => Date
       processId: string
     },
   ) {}
 
-  async create(actor: MultiplayerActor, raw: CreateRoomInput): Promise<CreatedRoom> {
+  /**
+   * Cria a sala. O `signal` é o de quem pediu (a borda): cancelado antes do fim da transação, nada
+   * fica (a transação volta) e a reserva da origem é solta. Cancelado depois do commit, a repetição
+   * com a mesma chave devolve a mesma sala.
+   */
+  async create(
+    actor: MultiplayerActor,
+    raw: CreateRoomInput,
+    options: { readonly signal?: AbortSignal } = {},
+  ): Promise<CreatedRoom> {
     const parsed = CreateRoomInputSchema.safeParse(raw)
     if (!parsed.success) return refuse('RULES_INVALID')
     const input = parsed.data
     const now = this.deps.clock()
-    const resolution = await this.deps.publications.resolve({
+    const { signal } = options
+    const resolution = await this.deps.origins.resolve({
       actor,
-      publicationId: input.publicationId,
+      origin: input.origin,
       now,
+      ...(signal ? { signal } : {}),
     })
     if (!resolution.ok) return refuse(resolution.reason)
-    const { binding, manifest, ownershipReceiptHash } = resolution.publication
+    const { hold } = resolution.room
+    try {
+      const created = await this.createResolved(actor, input, resolution.room, now, signal)
+      // A sala nasceu (ou já existia, na repetição): as regras dela ficam no processo.
+      hold?.commit(this.deps.clock())
+      return created
+    } finally {
+      hold?.release()
+    }
+  }
+
+  private async createResolved(
+    actor: MultiplayerActor,
+    input: z.infer<typeof CreateRoomInputSchema>,
+    resolved: ResolvedRoomOrigin,
+    now: Date,
+    signal: AbortSignal | undefined,
+  ): Promise<CreatedRoom> {
+    const { origin, manifest, ownershipReceiptHash } = resolved
     // Só a revisão ativa abre sala: pedido de revisão antiga não escolhe o que o servidor roda.
-    if (input.revision !== undefined && input.revision !== binding.revision)
+    if (
+      input.origin.kind === 'publication' &&
+      (origin.kind !== 'publication' ||
+        (input.origin.revision !== undefined && input.origin.revision !== origin.binding.revision))
+    )
       return refuse('PROTOCOL_MISMATCH')
-    const decision = await this.deps.policy.authorizeRoom({ actor, binding, now })
+    // Projeto salvo: a origem é a cópia que a fonte conferiu contra os bytes (o hash do recibo). A
+    // revisão é a que o Members indicou ao BFF: nem o recibo nem o manifesto selados a carregam,
+    // então o serviço não a prova sozinho (ponto em aberto no recibo da 6.4).
+    if (
+      input.origin.kind === 'saved-project' &&
+      (origin.kind !== 'saved-project' ||
+        origin.projectId !== input.origin.projectId ||
+        origin.sourceHash !== input.origin.receipt.jsonSha256 ||
+        origin.revision !== input.origin.revision)
+    )
+      return refuse('PROTOCOL_MISMATCH')
+    const decision = await this.deps.policy.authorizeRoom({ actor, origin, now })
     if (!decision.allowed) return refuse(decision.reason)
+    const author = roomOriginAuthor(origin)
 
     const keyHash = sha256(input.idempotencyKey)
     const payloadHash = sha256(
-      JSON.stringify([CREATE_OPERATION, input.publicationId, input.revision ?? null]),
+      JSON.stringify([CREATE_OPERATION, ...originRequestKey(input.origin)]),
     )
     const host = actor.subjectId.toLowerCase()
+    // Quem pediu já desistiu (a borda respondeu 504 ou o navegador cancelou): nenhuma vaga é presa.
+    if (signal?.aborted) return refuse('SERVICE_UNAVAILABLE')
     // A vaga de anfitrião presa numa sala vencida de OUTRO autor sai antes, na transação do autor
     // dela: os locks de dois autores nunca são tomados juntos, então não há ordem a quebrar.
-    const blocking = await this.hostAbandonedRoom(host, binding.profileId, now)
+    const blocking = await this.hostAbandonedRoom(host, author.profileId, now)
     if (blocking) await this.closeIfAbandoned(blocking)
     // Leitura sem lock só para conhecer os anfitriões das salas abandonadas do autor; dentro da
     // transação tudo é conferido de novo sob os locks.
-    const abandoned = await this.abandonedRooms(binding.profileId, now)
+    const abandoned = await this.abandonedRooms(author.profileId, now)
     const hosts = [host, ...abandoned.map((room) => room.hostProfileId)]
     return withRoomTransaction(
       this.deps.db,
-      { authorProfileId: binding.profileId, hostProfileIds: [...new Set(hosts)].slice(0, 4) },
+      { authorProfileId: author.profileId, hostProfileIds: [...new Set(hosts)].slice(0, 4) },
       async (context) => {
         const idempotency = new IdempotencyRepository(context)
         const previous = await idempotency.lookup({
@@ -155,16 +230,11 @@ export class RoomService {
         const reservedUntil = new Date(now.getTime() + ROOM_RESERVATION_MS)
         const room = await new RoomRepository(context).insert({
           id: randomUUID(),
-          publicationId: binding.publicationId,
-          revision: binding.revision,
-          authorAccountId: binding.accountId,
-          authorProfileId: binding.profileId,
+          ...roomOriginColumns(origin, ownershipReceiptHash),
+          authorAccountId: author.accountId,
+          authorProfileId: author.profileId,
           authorSlot: slot.slot,
-          audience: binding.audience,
-          ownershipVersion: binding.ownershipVersion,
-          ownershipReceiptHash,
-          spaceKind: binding.space.kind,
-          spaceId: binding.space.id,
+          audience: author.audience,
           hostProfileId: host,
           status: 'reserved',
           generation: 1,
@@ -205,6 +275,9 @@ export class RoomService {
           now,
           expiresAt: new Date(now.getTime() + IDEMPOTENCY_TTL_MS),
         })
+        // A última conferência antes do commit: desistiu no meio, a transação volta inteira (sala,
+        // slot do autor, vaga de anfitrião e a chave). Depois daqui, a mesma chave reaproveita.
+        if (signal?.aborted) return refuse('SERVICE_UNAVAILABLE')
         return createdView(room)
       },
     )
@@ -232,7 +305,7 @@ export class RoomService {
           return refuse('STALE_GENERATION')
         const decision = await this.deps.policy.authorizeSeat({
           actor,
-          room: { roomId: room.id, binding: bindingOf(room), hostProfileId: room.hostProfileId },
+          room: { roomId: room.id, origin: roomOriginOf(room), hostProfileId: room.hostProfileId },
           now,
         })
         if (!decision.allowed) return refuse(decision.reason)
@@ -269,6 +342,65 @@ export class RoomService {
         return grantView(slot, reservationId, reservationUntil)
       },
     )
+  }
+
+  /**
+   * A origem da sala para quem tem lugar nela (o jogo da sala: projeto e regras conferidos pelo
+   * servidor). Sem lugar ativo, sala fechada ou sem direito pela `HostingPolicy`, nada sai.
+   */
+  async seatedOrigin(actor: MultiplayerActor, rawRoomId: string): Promise<RoomOrigin> {
+    const parsed = uuid.safeParse(rawRoomId)
+    if (!parsed.success) return refuse('RULES_INVALID')
+    const roomId = parsed.data.toLowerCase()
+    const [room] = await this.deps.db.select().from(rooms).where(eq(rooms.id, roomId))
+    if (!room) return refuse('INVITE_INVALID')
+    const now = this.deps.clock()
+    if (
+      room.status === 'closed' ||
+      room.status === 'draining' ||
+      (room.status === 'reserved' && room.leaseUntil <= now)
+    )
+      return refuse('STALE_GENERATION')
+    const [seat] = await this.deps.db
+      .select({
+        status: roomParticipants.status,
+        reservationUntil: roomParticipants.reservationUntil,
+        reconnectUntil: roomParticipants.reconnectUntil,
+      })
+      .from(roomParticipants)
+      .where(
+        and(
+          eq(roomParticipants.roomId, roomId),
+          eq(roomParticipants.profileId, actor.subjectId.toLowerCase()),
+          ne(roomParticipants.status, 'left'),
+        ),
+      )
+    // O mesmo prazo que `SeatRepository.expireLapsed` aplica (preguiçoso, só na próxima reserva):
+    // reserva ou volta vencida já não é lugar, mesmo que a linha ainda não diga `left`.
+    if (!seat || !seatStillHeld(seat, now)) return refuse('SPACE_FORBIDDEN')
+    const origin = roomOriginOf(room)
+    const decision = await this.deps.policy.authorizeSeat({
+      actor,
+      room: { roomId, origin, hostProfileId: room.hostProfileId },
+      now,
+    })
+    if (!decision.allowed) return refuse(decision.reason)
+    return origin
+  }
+
+  /** As origens "projeto salvo" das salas abertas deste processo (as regras que ficam na memória). */
+  async openSavedProjectOrigins(): Promise<RoomOrigin[]> {
+    const open = await this.deps.db
+      .select()
+      .from(rooms)
+      .where(
+        and(
+          eq(rooms.originKind, 'saved-project'),
+          eq(rooms.processId, this.deps.processId),
+          ne(rooms.status, 'closed'),
+        ),
+      )
+    return open.map(roomOriginOf)
   }
 
   /** Quem hospeda encerra a própria sala; o slot do autor e a vaga de anfitrião voltam juntos. */

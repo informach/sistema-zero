@@ -72,6 +72,13 @@ export class NativeOwnGamificationService {
   ) {}
 
   private async current(input: LearningDeliveryActor, presentation?: CourseAudience) {
+    return (await this.currentView(input, presentation)).context
+  }
+  /**
+   * O contexto e se a sessão é o suporte na área da criança (09/12/2026), pelo caso de suporte
+   * que o Auth atesta (`verifiedActor.supportCaseId`), nunca por cabeçalho.
+   */
+  private async currentView(input: LearningDeliveryActor, presentation?: CourseAudience) {
     const actor = LearningDeliveryActorSchema.parse(input),
       source = await this.deps.actors.resolve(actor)
     source.assertCurrent()
@@ -79,10 +86,15 @@ export class NativeOwnGamificationService {
       throw new NativeOwnGamificationUnavailableError()
     if (source.kind === 'learner_profile' && presentation === 'adult')
       throw new AccessDeniedError('Use a gamificação do seu perfil de estudo.')
-    return LearningCreationContext.capture(source, this.deps.clock)
+    return {
+      context: LearningCreationContext.capture(source, this.deps.clock),
+      supportView:
+        source.frames.kind === 'learner_profile' &&
+        source.frames.study.verifiedActor.supportCaseId !== null,
+    }
   }
   async me(actor: LearningDeliveryActor, presentation?: CourseAudience, withRanking = false) {
-    const context = await this.current(actor, presentation)
+    const { context, supportView } = await this.currentView(actor, presentation)
     // A faixa não pode passar da janela da sessão: com as fontes lentas, vale o retrato guardado.
     // AbortController + clearTimeout (o `AbortSignal.timeout` de fábrica pendura o `bun test`).
     const remaining = Math.floor(Date.parse(context.validUntil) - context.assertCurrent())
@@ -95,9 +107,10 @@ export class NativeOwnGamificationService {
       this.deps.bands.readingOf(context.identity, deadline.signal),
     ]).finally(() => clearTimeout(timer))
     const tools = await this.deps.tools.forSession(context.identity, reading, staff)
-    // A faixa nova sai do retrato que a leitura acima acabou de gravar.
+    // A faixa nova sai do retrato que a leitura acima acabou de gravar. O suporte só olha: a
+    // comemoração e o presente da faixa nova ficam para a própria criança.
     const celebration =
-      context.identity.kind === 'learner_profile'
+      context.identity.kind === 'learner_profile' && !supportView
         ? await this.deps.store.celebrateBand(context)
         : { view: null, coinsGranted: 0 }
     context.assertCurrent()

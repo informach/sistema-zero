@@ -214,6 +214,29 @@ test('D3: a galeria da aula no tablet escolhe entre os trabalhos desta aula, nun
   expect(calls.some((call) => call.url.startsWith('/api/creations'))).toBe(false)
 })
 
+test('galeria da aula em casa: o tablet segue no D3 mesmo com a fonte das criações em canonical', async () => {
+  // O Members nunca diz `creationSource` ao crachá; mesmo que viesse, o tablet não troca a galeria.
+  mount({
+    ...lesson,
+    creationSource: 'canonical_subject',
+    blocks: [
+      {
+        id: 'c1c1c1c1-c1c1-4c1c-8c1c-c1c1c1c1c1c1',
+        kind: 'pinta',
+        sortOrder: 1,
+        blockRevision: 'g'.repeat(32),
+        content: { kind: 'pinta', initialAsset: null, gallery: { minItems: 1, maxItems: 1 } },
+      },
+    ],
+  })
+  await waitFor(() =>
+    expect(screen.queryAllByRole('button', { name: 'Escolher nesta aula' }).length).toBe(1),
+  )
+  expect(screen.queryAllByRole('button', { name: /Escolher no/ }).length).toBe(0)
+  expect(calls.some((call) => call.url.startsWith('/api/criacoes/'))).toBe(false)
+  expect(calls.some((call) => call.url.endsWith('/gallery-delivery'))).toBe(false)
+})
+
 test('C3: com o perfil da família, o Estúdio, o Pinta e o Molda da aula mostram o texto no lugar do editor', async () => {
   const editor = (id: string, kind: string, extra: Record<string, unknown> = {}) => ({
     id,

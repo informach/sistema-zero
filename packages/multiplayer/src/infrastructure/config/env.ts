@@ -14,6 +14,12 @@ const EnvSchema = z
     MP_DATABASE_URL: z.string().min(1, 'MP_DATABASE_URL é obrigatória'),
     DATABASE_POOL_MAX: z.coerce.number().int().positive().max(50).default(10),
     INTERNAL_API_TOKEN: z.string().trim().min(16).optional(),
+    /**
+     * A base dos endereços assinados das cópias seladas dos projetos salvos (o bucket UGC do R2
+     * atrás do BFF; a mesma origem do `STUDIO_GALLERY_STORAGE_BASE_URL` do Members). Sem ela, a
+     * origem "projeto salvo" fica recusada. https; http só em loopback fora da produção.
+     */
+    MP_SAVED_PROJECT_STORAGE_BASE_URL: z.string().url().max(2048).optional(),
   })
   .refine((env) => env.NODE_ENV !== 'production' || Boolean(env.INTERNAL_API_TOKEN), {
     message: 'Em produção é obrigatório: INTERNAL_API_TOKEN',

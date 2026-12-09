@@ -136,7 +136,12 @@ function fixture(school?: ReturnType<typeof schoolExecutionRequestFixture>) {
       },
       actions: { find: unexpected, save: unexpected },
       appearance: { avatar: unexpected, room: unexpected },
-      preferences: { getPalette: unexpected, setPalette: unexpected },
+      preferences: {
+        getPreferences: unexpected,
+        getPalette: unexpected,
+        setPalette: unexpected,
+        setCreatorToolPreference: unexpected,
+      },
       clock,
     }),
     service = new LessonCreationAccessService({

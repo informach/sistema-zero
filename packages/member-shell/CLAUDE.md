@@ -1,5 +1,81 @@
 # CLAUDE.md — @sistemazero/member-shell
 
+## Sala online do laboratório do Multiplayer (Etapa 6.4, 08/12/2026)
+
+- `routes/multiplayer.ts` (`shell.routes.multiplayer`): só a equipe (`isPrivilegedRole`; os outros
+  veem 404 sem borda). Criar pede ao Members o bilhete da cópia selada de QUEM PEDE
+  (`getCreationDownload('studio', id, STUDIO_SEALED_STORAGE_READER)`), confere com
+  `signCreationDownload`, assina os endereços e chama `gatewayFetchDual` (JWT + prova HMAC). As
+  regras nunca passam pelo BFF. Entrar devolve lugar, bilhete e `MULTIPLAYER_SOCKET_URL` (sem ela,
+  503).
+- **Fonte canônica (6.4b, 08/12/2026).** Com `creationSource: canonical_subject` na baixa V1, ou
+  com o V1 respondendo 404 (projeto criado depois da virada), o BFF lê a revisão selada de agora
+  pelo transporte canônico do sujeito da sessão (`createNativeFreeCreationsClient(...).download`
+  com `STUDIO_SEALED_STORAGE_READER`, a mesma leitura do editor) e confere com
+  `signNativeCreationDownload` (recibo da leitura, chaves `subject-creations/v1/<tipo>/` do
+  sujeito atestado, recibo selado). A origem vai com o `audience` do sujeito (`adult` para a conta
+  adulta, `kids` para o perfil), não o do app. Fonte incerta fecha: o canônico que recusa
+  (`CREATION_REOPEN_REQUIRED`, `CREATION_SOURCE_MIGRATING`, fora do ar) depois do aviso
+  `canonical_subject` dá 503, nunca a cópia V1; depois do 404 do V1, vale o 404. Sessão sem ator
+  da entrega (suporte, crachá) não lê o canônico (403). `SAVED_PROJECT_SOURCE_PENDING` não sai
+  mais. `NativeCreationReferenceError` (`server/native-creation-download.ts`) distingue a cópia
+  que não confere (409) da leitura que expirou (503).
+- `CallOpts.headers` (só a `idempotency-key` hoje) entra na assinatura HMAC, como a borda confere.
+- A sessão da criança não alcança `/api/multiplayer/*` (`kids-bff-policy.ts`).
+- `lib/multiplayer-online.ts`: o adaptador do Estúdio (`multiplayerOnline`), criado pelo
+  `studio-full-client` só com `multiplayerLab`. A `idempotency-key` é a do PEDIDO, que o Estúdio
+  repete depois de uma falha; nunca sorteie uma por tentativa.
+- Revisão da 6.4: o BFF só abre a cópia V1 com `creationSource` explícito `legacy` ou `migrating`
+  (o Members diz a fonte sempre na baixa com `STUDIO_SEALED_STORAGE_READER`); sem a fonte, 503. A
+  chave da borda é a do pedido presa à cópia (`creationKey`: revisão e selo). O corpo é lido em
+  pedaços até 4 KiB.
+
+## L0: transporte das preferências de apresentação (08/12/2026)
+
+- `routes/profile-preferences.ts` mantém GET/PUT e o endereço existente. Resposta completa:
+  `{palette, creatorTools}`, onde `creatorTools` é o envelope v1 do Core, com mapa parcial por
+  ferramenta. O PUT é união estrita `{palette}` ou `{tool, preference}`; null remove só o tool.
+  Não enviar o documento inteiro, perfil, idade, capacidades ou autorização no corpo.
+- Sessão ativa, `x-sz-viewer`, bloqueio de readonly e a proteção de origem do PUT continuam
+  obrigatórios. O schema compartilhado recusa campos extras e apoios inválidos antes do gateway.
+  A preferência não concede IA, som ou outro recurso; o host aplica a autorização atual.
+- O cookie da cor continua refletindo somente o snapshot confirmado pelo Members, inclusive
+  quando a escrita foi de ferramenta. Não inferir cor nula da preferência solicitada.
+  `tests/profile-preferences-route.test.ts` cobre os dois comandos, o espelho e os mesmos gates.
+- No crachá, usar explicitamente `/api/escola/membros/preferences` (GET/PUT), com `viewerId` igual
+  ao SID escolar e `sessionFetch`: **ambos** `x-sz-viewer` e `x-sz-session` devem repetir o SID.
+  A fábrica `createSchoolProfilePreferencesRoutes` usa apenas `schoolTablet`, sem fallback para
+  sessão familiar e sem tocar seu cookie de cor. O atalho é próprio; o catchall escolar não muda.
+  O host mantém `readOnly` nos previews/atividades somente-leitura. A sessão válida de crachá pode
+  guardar sua própria apresentação, sem ganhar recursos, licenças ou permissões.
+
+## L0: escolha de apresentação no cliente (08/12/2026)
+
+- `components/creator/use-creator-tool-preference.tsx`: uma preferência confirmada por pessoa e
+  ferramenta (`studio`, `pinta`, `molda`, `molda-cenarios`, `pensa`). Lê ao montar; só `save()`
+  escreve. Nunca grava defaults automaticamente, nem converte falha de leitura em escolha vazia
+  persistida. `preference` muda somente com o snapshot válido do GET ou com PUT 200 confirmado.
+- Transporte em `lib/creator-tool-preferences-client.ts`: `sessionFetch`, `x-sz-viewer` e
+  `cache: no-store`. O caminho padrão é `/api/members/preferences`. O host de uma sessão escolar
+  autorizada pode passar explicitamente `/api/escola/membros/preferences`; nesse contexto,
+  `viewerId` é o id da sessão do crachá e a meta do documento fornece o mesmo `x-sz-session`.
+  Não detectar escola por erro e não alternar endpoints como tentativa de recuperação.
+- Perfil, ferramenta, modo somente leitura e endpoint compõem o escopo. A troca cancela pedidos
+  e descarta respostas antigas, inclusive A → B → A. O valor da pessoa anterior não aparece no
+  primeiro render do novo escopo. Formato futuro recusado ou sessão trocada exige atualizar a
+  página; resposta PUT sem confirmação exige nova leitura, mantendo o último valor confirmado.
+- `creator-tool-preference-picker.tsx`: rascunho local, controles nativos e confirmação explícita.
+  Ampliar opções preserva `presetRef` e apoios. Referência anterior não é regravada; desconhecida
+  conserva a escolha guardada e informa o fallback. `readOnly` bloqueia escrita também no hook.
+- **Limite deste lote:** o contrato e a persistência cobrem as cinco ferramentas; a curadoria de
+  motores é do Estúdio. Pinta, Molda, Cenários e Pensa não ganham seletores sem efeito. `allowTools`,
+  `toolAccess` e `ferramentas` são autorizações/curadorias existentes, não preferências de detalhe.
+  Recortes de famílias e novos controles de apoio ficam nos lotes L1/L2. Narração, entrada por
+  voz e IA continuam subordinadas aos gates atuais; uma preferência nunca os concede.
+- Teste isolado: `tests/creator-tool-preferences-client.test.ts`, com a fixture de navegador em
+  `tests/fixtures/creator-tool-preferences.fixture.tsx`. Cobre os cinco tools, confirmação, erros,
+  reset, respostas tardias, troca de perfil, sessão escolar explícita e ausência de fallback.
+
 ## Virada, lote V8: o V1 selado em `canonical` (08/12/2026, nada mudou aqui)
 
 - Com a fonte em `canonical`, toda escrita V1 do Members recusa com 409 `CREATION_REOPEN_REQUIRED` e
@@ -10,8 +86,12 @@
   (`creationsCloudFor`, a fila causal, o Estúdio selado) passa ao transporte canônico. ⚠️ Rota V1
   nova no BFF repassa o corpo da recusa (`details`) sem trocar o código.
 - O recado `CREATION_PROFILE_SCHOOL_ORIGIN` só aparece fora de `canonical`. A galeria de sempre do
-  perfil de origem da escola abre no Members em `canonical`, mas o player do Kids segue com a
-  galeria da aula (D3) para ele. Detalhes: `docs/implantacao/escola/README.md`, "Virada, lote V8".
+  perfil de origem da escola abre no Members em `canonical`. Desde 09/12 ("Galeria da aula em
+  casa"), a leitura da aula dele em casa traz `creationSource: 'canonical_subject'` nesse modo
+  (`LessonDetailView.creationSource` em `lib/types.ts`) e o player de casa do Kids troca a galeria
+  da aula (D3) pela galeria de sempre (sem `lessonGallery`, com `creationSource: 'canonical'` no
+  contexto). O tablet segue no D3. Nenhum componente do member-shell mudou. Detalhes:
+  `docs/implantacao/escola/README.md`, "Virada, lote V8" e "Galeria da aula em casa".
 
 ## Virada, lote V6: a porta dos clientes (07/12/2026)
 
@@ -21,7 +101,9 @@
   criações; `createCreationsCloud` direto ignora a fonte.
 - A fonte vem do servidor: `lessonDraftSource` na leitura da aula (`canonical_subject`,
   `migrating`), `creationSource` em `/members/access`, na lista e na baixa V1, e
-  `details.creationSource` na recusa `CREATION_REOPEN_REQUIRED`. Em `legacy`, nada muda.
+  `details.creationSource` na recusa `CREATION_REOPEN_REQUIRED`. Em `legacy`, nada muda. O perfil de
+  origem da escola em casa recebe também `creationSource` na leitura da aula (só em `canonical`,
+  09/12), porque o `lessonDraftSource: 'canonical'` dele não diz o modo.
 - BFF novo: `/api/criacoes/livres/studio/:id/seal/:op`, a paleta nos endereços do item reservado e
   `/api/criacoes/livres/pinta/causal/*` (a porta canônica de `routes/pinta-causal.ts`).
 - As marcas `sz:creations-synced:*` são as mesmas nos dois lados. Detalhes, testes e riscos:

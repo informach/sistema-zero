@@ -12,10 +12,14 @@ import { createGalleryDeliveryRoutes } from './gallery-delivery'
 import { createLearningRoutes } from './learning'
 import { createMoradaFileRoutes } from './morada-files'
 import { createMoradaBuyRoutes, createMoradaHouseRoutes } from './morada-house'
+import { createMultiplayerRoutes } from './multiplayer'
 import { createParentChildrenStatsRoute } from './parent-children-stats'
 import { createPintaLessonDeliveryRoutes } from './pinta-lesson-delivery'
 import { createPintaLessonModelReadRoute, createPintaLessonReadRoutes } from './pinta-lesson-read'
-import { createProfilePreferencesRoutes } from './profile-preferences'
+import {
+  createProfilePreferencesRoutes,
+  createSchoolProfilePreferencesRoutes,
+} from './profile-preferences'
 import { replaceSessionLogin } from './session-login'
 import { createStudioFreeRuntimeRoutes } from './studio-free-runtime'
 import { createStudioLessonRuntimeRoutes } from './studio-lesson-runtime'
@@ -30,6 +34,7 @@ import {
   resolveDownloadMedia,
   WATERMARK_MAX_BYTES,
 } from '../lib/download-mime'
+import { getEnv } from '../lib/env'
 import { documentMatchesParentSession, parentSessionOf } from '../lib/parent-session'
 import { redactProfilesForProfileSession } from '../lib/profile-redaction'
 import { IMPERSONATION_MODES } from '../lib/types'
@@ -53,7 +58,9 @@ import {
   r2GetObjectPrivate,
   r2HeadObjectPrivate,
   r2PresignGetPrivate,
+  r2PresignGetUgc,
 } from '../server/r2'
+import type { SchoolTabletModule } from '../server/school-tablet'
 import type { SessionModule } from '../server/session'
 import { watermarkImage } from '../server/watermark'
 import { WatermarkUnavailableError } from '../server/watermark-error'
@@ -116,6 +123,8 @@ export interface ShellRoutesDeps {
   media: MediaModule
   /** Nome do cookie que espelha a cor escolhida (ver `lib/palette-cookie`). */
   paletteCookie: string
+  /** Só a composição Kids fornece o transporte próprio da sessão de crachá. */
+  schoolTablet?: Pick<SchoolTabletModule, 'readSession' | 'gatewayFetch'>
 }
 
 export type ShellRoutes = ReturnType<typeof createShellRoutes>
@@ -2187,6 +2196,7 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     learningActionCheck,
     learningProgress,
     profilePreferences: createProfilePreferencesRoutes(session, gateway, paletteCookie),
+    schoolProfilePreferences: createSchoolProfilePreferencesRoutes(deps.schoolTablet),
     galleryDelivery: createGalleryDeliveryRoutes(session, gateway),
     pintaLessonDelivery: createPintaLessonDeliveryRoutes(session, gateway),
     learningAttempt,
@@ -2196,6 +2206,14 @@ export function createShellRoutes(deps: ShellRoutesDeps) {
     studioContext,
     studioRuntime: createStudioLessonRuntimeRoutes(members),
     studioFree: createStudioFreeRuntimeRoutes(members, session.audience),
+    // Sala online do laboratório da equipe (Etapa 6.4): o projeto salvo pela borda.
+    multiplayer: createMultiplayerRoutes({
+      session,
+      gateway,
+      members,
+      presignGet: r2PresignGetUgc,
+      socketUrl: () => getEnv().MULTIPLAYER_SOCKET_URL,
+    }),
     studioSubmissionGet,
     pintaSubmit,
     pintaSubmissionGet,

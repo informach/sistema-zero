@@ -50,7 +50,7 @@ async function playing(harness: RoomsHarness) {
     harness,
     '/v1/rooms',
     host.actor,
-    { publicationId: binding.publicationId },
+    { origin: { kind: 'publication', publicationId: binding.publicationId } },
     { 'idempotency-key': key() },
   )
   const { roomId, generation } = created.body.room

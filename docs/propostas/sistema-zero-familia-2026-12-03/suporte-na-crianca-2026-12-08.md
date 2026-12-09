@@ -133,3 +133,7 @@ respondem recusa ou erro, porque só aceitam a sessão do aluno. Ficam para a co
   avatar, o quarto e as trilhas da faixa (`ownPersonaActor` do Members recusa toda sessão de
   suporte) e os murais da criança no Hub (`/hub/my-walls`, `KIDS_ONLY`). Abrir essas leituras ao
   suporte é decisão à parte.
+- **09/12, decisão da Helena (abrir só para olhar):** o Members passou a aceitar o suporte nas
+  leituras de pontos, missões, avatar, casa, quarto e trilhas (`ownPersonaReadActor`); a visita do
+  suporte não gasta a comemoração da faixa nova. Os murais do Hub ficam para o passo seguinte: abrir
+  pede o ator de leitura em todas as rotas de leitura do Hub.

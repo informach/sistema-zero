@@ -59,6 +59,37 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
 - **Códigos de fechamento** moram em `@sistemazero/multiplayer-client/room-protocol` (41xx da sala,
   4429/4503 da borda): 4000-4010 são do Colyseus e o SDK reage a eles.
 
+- **Origem da sala (6.4).** O pedido de criação diz a origem por tipo explícito
+  (`origin: { kind }`, `@sistemazero/core/multiplayer/room-origin`): `saved-project` (a cópia
+  selada do "Guardado na sua conta") ou `publication` (o `PublicationBinding`, sem fonte até a
+  MP-27). Quem resolve é a porta `RoomOriginResolver` (`RoomOriginRouter` por tipo). No banco,
+  `origin_kind` + os campos de cada tipo (`rooms_origin_shape`); a origem entra no vínculo
+  imutável da guarda (0007). Nunca derive um id de publicação para o projeto salvo.
+- **Projeto salvo.** `SavedProjectResolver` lê nos endereços que o BFF assinou (base
+  `MP_SAVED_PROJECT_STORAGE_BASE_URL`, caminho exato da chave), só a cópia do perfil da borda
+  (chave física ou `subject-creations/v1/<tipo>/`), confere o recibo (bytes, manifesto, cada
+  parte) e compila com `@sistemazero/studio/multiplayer-saved-project`. As regras e o projeto
+  conferidos ficam em `SavedProjectArtifacts` (memória do processo; saem sem sala aberta). A cópia
+  canônica (Virada, 6.4b) é o mesmo selo imutável no prefixo do sujeito, com o `audience` do
+  sujeito (`adult` → `adult_account`, `kids` → `learner_profile`); a origem não muda. O jogo
+  da sala sai por `GET /v1/rooms/:id/artifact` só para quem tem lugar. A criação lê até 256 KiB;
+  o resto, 4 KiB. A `ConstructionTeamPolicy` só deixa o próprio autor abrir a sala do projeto
+  salvo.
+- **Regras na memória só com sala (revisão da 6.4).** O resolvedor só RESERVA o espaço
+  (`RoomOriginHold`); o `RoomService.create` confirma depois da transação (também na repetição
+  idempotente) e solta em qualquer outro desfecho. Nada sai para dar lugar a outra origem: sem
+  espaço (32 entradas, 256 MiB de JSON conferido, reservas pendentes contando), `CAPACITY_REACHED`.
+  Só a varredura (`retainOnly`) solta o que nenhuma sala aberta usa. Nunca guarde no resolvedor.
+- **Prazo da criação.** A conferência da cópia tem `SAVED_PROJECT_RESOLVE_TIMEOUT_MS` (7 s), dentro
+  dos 10 s da borda (teste de contrato em `saved-project-origin.test.ts`). O sinal do pedido vai da
+  API ao resolvedor e à transação: cancelado antes do commit, nada fica. Depois do commit, a mesma
+  chave de idempotência (o BFF a prende à cópia) devolve a mesma sala. Mudou um prazo, mude o outro.
+- **O jogo da sala** (`seatedOrigin`) confere o prazo do lugar como o `expireLapsed` (que é
+  preguiçoso): reserva ou volta vencida não é lugar, mesmo antes de a linha dizer `left`.
+- ⚠️ **A revisão do projeto salvo não é provada pelo serviço**: vem do Members pelo BFF, e nem o
+  recibo nem o manifesto selados a carregam. O serviço prova a cópia (`sourceHash`). Ver o recibo da
+  6.4 (ponto em aberto).
+
 ## Testes
 
 - `bun run test`: unitários, sem banco nem `.env`. Os de banco (`tests/db/`) e a qualificação usam
@@ -75,8 +106,9 @@ Serviço de salas das partidas (porta 3019). Visão geral e deploy no [README](R
   transacionais de `infrastructure/persistence`, porque as invariantes são os locks e as restrições
   do Postgres. A 6.2 não precisou de outra implementação; as portas de unidade de trabalho ficam
   para quando precisar.
-- Publicação resolvida de verdade (6.4), journal e checkpoint duráveis (6.5) e várias réplicas com
-  Redis (6.6). Até a 6.6, a sala roda no processo que criou a reserva, e a borda manda o socket
+- Journal e checkpoint duráveis (6.5) e várias réplicas com Redis (6.6). A origem `publication`
+  continua sem fonte (MP-27). As regras do projeto salvo moram na memória do processo que criou a
+  sala: perder o processo perde a sala (a recuperação é a 6.5). Até a 6.6, a sala roda no processo que criou a reserva, e a borda manda o socket
   para o único upstream do serviço (o `nodeBinding` ainda não escolhe réplica).
 - O prazo do bilhete ainda não é limitado pelo fim conhecido do direito (`access_end`): entra com
   os direitos pela `HostingPolicy`.

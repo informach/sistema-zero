@@ -81,3 +81,12 @@ export const HOME_LESSON = {
     },
   ],
 }
+
+/**
+ * Galeria da aula em casa (09/12/2026): a mesma aula com a fonte global das criações em
+ * `canonical`. O Members diz `creationSource: 'canonical_subject'` ao perfil da escola em casa, e o
+ * player mostra a galeria de sempre (as criações livres do canônico, `/api/criacoes/livres/pinta`)
+ * no lugar da galeria da aula do D3. Os rascunhos e o envio do desenho seguem pelo C3b.
+ * @type {import('../../src/lib/types').LessonDetailView}
+ */
+export const HOME_LESSON_CANONICAL = { ...HOME_LESSON, creationSource: 'canonical_subject' }

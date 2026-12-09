@@ -1,6 +1,7 @@
 import type { ExtensionExample } from '#extensions'
 import { normalizeSZIR, SZIRV2Schema } from '../../ir'
 import { parseJS } from '../../parsers/js'
+import { CENA_STATE_EXAMPLE_SOURCES } from './stateExamples'
 
 /**
  * Exemplos da vitrine da Cena Viva. O primeiro é o programa fotografado no editor real para a
@@ -8,7 +9,7 @@ import { parseJS } from '../../parsers/js'
  * partir do código abaixo, como a Ponte faria; `__tests__/examples.test.ts` garante que cada um
  * lê sem código avançado, abre nos chapéus e volta igual.
  */
-interface CenaExampleSource {
+export interface CenaExampleSource {
   name: string
   description: string
   difficulty: 'beginner' | 'intermediate' | 'advanced'
@@ -211,9 +212,9 @@ const EXAMPLE_SOURCES: readonly CenaExampleSource[] = [
   },
 ]
 
-export const CENA_EXAMPLE_SOURCES = EXAMPLE_SOURCES
+export const CENA_EXAMPLE_SOURCES = [...EXAMPLE_SOURCES, ...CENA_STATE_EXAMPLE_SOURCES]
 
-export const cenaVivaExamples: readonly ExtensionExample[] = EXAMPLE_SOURCES.map(
+export const cenaVivaExamples: readonly ExtensionExample[] = CENA_EXAMPLE_SOURCES.map(
   (example, index) => ({
     name: example.name,
     experience: 'game',

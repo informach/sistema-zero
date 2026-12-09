@@ -1,0 +1,118 @@
+import { describe, expect, test } from 'bun:test'
+import type { AgeBand } from '@sistemazero/core/age-bands'
+import type { CreatorToolPreference } from '@sistemazero/core/creator-tools'
+import { SERVER_BLOCK_CATALOG } from '@sistemazero/studio/server-catalog'
+import { studioPresentationForTier } from '../src/lib/studio-presentation'
+import { studioTierCoversRemix } from '../src/lib/studio-tier'
+import { studioTierFromTools } from '../src/server/studio-unlocks'
+import { learnerToolsFixture, staffToolsFixture } from './fixtures/learner-tools'
+
+function blockFor(extension: string): string {
+  const entry = SERVER_BLOCK_CATALOG.find((block) => block.extension === extension)
+  if (!entry) throw new Error(`Extensão não encontrada no catálogo: ${extension}`)
+  return entry.type
+}
+
+function tierFor(band: AgeBand, extensions: readonly string[]) {
+  return studioTierFromTools(
+    learnerToolsFixture(['studio', 'bridge'], { band }),
+    extensions.map(blockFor),
+  )
+}
+
+const advanced: CreatorToolPreference = {
+  presetRef: { id: 'studio-inventor-advanced', version: 1 },
+  detail: 'initial',
+}
+
+describe('Estúdio L0: oferta, direitos e projetos são camadas separadas', () => {
+  test('a faixa reduz a oferta, mas preserva a conquista e o direito de retomar/remixar', () => {
+    const tier = tierFor('faisca', ['cena-viva', 'game-2d', 'game-2d-advanced'])
+    const before = JSON.stringify(tier)
+    const presentation = studioPresentationForTier(tier)!
+    expect(tier.presentationPolicy).toEqual({ band: 'faisca', catalog: 'earned' })
+    expect(presentation.offeredIds).toEqual(['cena-viva'])
+    expect(presentation.initialIds).toEqual(['cena-viva'])
+    expect(tier.allowedExtensions).toContain('game-2d-advanced')
+    expect(studioTierCoversRemix(tier, { pro: false, extensions: ['game-2d-advanced'] })).toBe(true)
+    const projectRequirements = Object.freeze(['game-2d-advanced'])
+    const reopened = studioPresentationForTier(tier, null, projectRequirements)!
+    expect(reopened.visibleIds).toContain('game-2d-advanced')
+    expect(reopened.offeredIds).not.toContain('game-2d-advanced')
+    expect(reopened.requiredButDeniedIds).toEqual([])
+    expect(projectRequirements).toEqual(['game-2d-advanced'])
+    expect(JSON.stringify(tier)).toBe(before)
+  })
+
+  test('conquista sem oferta e oferta sem conquista nunca criam uma autorização', () => {
+    const onlyHidden = tierFor('faisca', ['game-3d-advanced'])
+    expect(studioPresentationForTier(onlyHidden)?.offeredIds).toEqual([])
+    const none = tierFor('inventor', [])
+    const presentation = studioPresentationForTier(none, advanced, ['game-2d-advanced'])!
+    expect(presentation.offeredIds).toEqual([])
+    expect(presentation.visibleIds).toEqual([])
+    expect(presentation.requiredButDeniedIds).toEqual(['game-2d-advanced'])
+    expect(none.hasPalette).toBe(false)
+    expect(studioTierCoversRemix(none, { pro: false, extensions: ['game-2d-advanced'] })).toBe(
+      false,
+    )
+  })
+
+  test('ampliar as opções não escolhe o motor avançado; a escolha explícita muda só os destaques', () => {
+    const tier = tierFor('inventor', ['game-2d', 'game-3d', 'game-2d-advanced', 'game-3d-advanced'])
+    const expanded = studioPresentationForTier(tier, {
+      presetRef: { id: 'studio-inventor-entry', version: 1 },
+      detail: 'expanded',
+    })!
+    expect(expanded.initialIds).toEqual(['game-2d', 'game-3d'])
+    expect(expanded.visibleIds).toHaveLength(4)
+    const promoted = studioPresentationForTier(tier, advanced)!
+    expect(promoted.initialIds).toEqual(['game-2d-advanced', 'game-3d-advanced'])
+    expect(promoted.moreIds).toEqual(['game-2d', 'game-3d'])
+    expect(promoted.authorizedIds).toEqual(expanded.authorizedIds)
+  })
+
+  test('sugestão de aprofundar sem conquista mantém a entrada disponível', () => {
+    const tier = tierFor('inventor', ['game-2d'])
+    expect(studioPresentationForTier(tier, advanced)?.initialIds).toEqual(['game-2d'])
+  })
+
+  test('referência antiga fica fixada e versão desconhecida cai na sugestão sem ser regravada', () => {
+    const tier = tierFor('inventor', ['cena-viva', 'game-2d', 'game-3d'])
+    const previous: CreatorToolPreference = {
+      presetRef: { id: 'studio-faisca-entry', version: 1 },
+      detail: 'initial',
+    }
+    expect(studioPresentationForTier(tier, previous)?.initialIds).toEqual(['cena-viva'])
+    const future: CreatorToolPreference = {
+      ...previous,
+      presetRef: { ...previous.presetRef, version: 99 },
+    }
+    const fallback = studioPresentationForTier(tier, future)!
+    expect(fallback.usedFallback).toBe(true)
+    expect(fallback.initialIds).toEqual(['game-2d', 'game-3d'])
+    expect(future.presetRef.version).toBe(99)
+  })
+
+  test('equipe e hosts legados conservam a apresentação anterior sem bypass de capacidades', () => {
+    expect(studioPresentationForTier(studioTierFromTools(staffToolsFixture(), []))).toBeUndefined()
+    const { presentationPolicy: _policy, ...legacy } = tierFor('construtor', ['game-2d'])
+    expect(studioPresentationForTier(legacy)).toBeUndefined()
+    const denied = studioTierFromTools(learnerToolsFixture([], { band: 'inventor' }), [
+      blockFor('game-2d'),
+    ])
+    studioPresentationForTier(denied, advanced)
+    expect(denied.freeStudio).toBe(false)
+    expect(denied.bridge).toBe(false)
+    expect(denied.pro).toBe(false)
+  })
+
+  test('conquistas Python não entram na matriz de extensões JavaScript', () => {
+    const tier = studioTierFromTools(learnerToolsFixture(['studio'], { band: 'explorador' }), [
+      'sz_py_print',
+    ])
+    expect(tier.hasPalette).toBe(true)
+    expect(tier.allowBlocks).toEqual([])
+    expect(studioPresentationForTier(tier)?.offeredIds).toEqual([])
+  })
+})

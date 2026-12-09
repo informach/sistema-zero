@@ -194,7 +194,7 @@
             "installedExtensions": [
               {
                 "id": "cena-viva",
-                "version": "0.1.0",
+                "version": "0.2.0",
                 "installedAt": 1796644800000
               }
             ]
@@ -346,7 +346,7 @@
           "installedExtensions": [
             {
               "id": "cena-viva",
-              "version": "0.1.0",
+              "version": "0.2.0",
               "installedAt": 1796644800000
             }
           ]
@@ -463,7 +463,7 @@
               "installedExtensions": [
                 {
                   "id": "cena-viva",
-                  "version": "0.1.0",
+                  "version": "0.2.0",
                   "installedAt": 1796644800000
                 }
               ]
@@ -636,7 +636,7 @@
               "installedExtensions": [
                 {
                   "id": "cena-viva",
-                  "version": "0.1.0",
+                  "version": "0.2.0",
                   "installedAt": 1796644800000
                 }
               ]

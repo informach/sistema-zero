@@ -1820,6 +1820,15 @@ export interface LessonDetailView {
    * `canonical`, que leva ao transporte da casa da escola. Em `legacy`, ausente (a nuvem V1).
    */
   lessonDraftSource?: 'canonical' | 'school_origin_preparing' | 'migrating' | 'canonical_subject'
+  /**
+   * Galeria da aula em casa (09/12/2026): só na leitura da aula da sessão do perfil de origem da
+   * escola em casa, com a fonte global em `canonical` (a mesma régua que abre a galeria de sempre
+   * dele no Members, lote V8). Com o campo, o player de casa mostra a galeria de sempre, listando
+   * do canônico, no lugar da galeria da aula do D3; os rascunhos e o envio do desenho seguem pelo
+   * caminho do C3b (`lessonDraftSource: 'canonical'`). Ausente em `legacy` e `frozen`, no crachá
+   * e para os outros sujeitos (para eles, `lessonDraftSource` já diz a fonte).
+   */
+  creationSource?: 'canonical_subject'
   blocks: LessonBlockView[]
   attachments: LessonAttachmentView[]
 }

@@ -1,3 +1,7 @@
+import type {
+  StudioSealedPartRef,
+  StudioSealedReceipt,
+} from '@sistemazero/core/creations/studio-sealed-storage'
 import {
   type ConfirmedSnapshot,
   MULTIPLAYER_LIMITS_V1 as limits,
@@ -53,6 +57,36 @@ export const GATEWAY_CLOSE_CODES = Object.freeze({
  * do erro é o código do contrato (`MultiplayerErrorCode`), nunca texto interno.
  */
 export const ROOM_JOIN_REFUSED_CODE = 4900
+
+/**
+ * O pedido de criação de sala (o corpo de `POST /v1/rooms`): a origem do jogo por um tipo
+ * explícito (`@sistemazero/core/multiplayer/room-origin`). O navegador escolhe só o projeto; quem
+ * monta este pedido é o BFF, com o recibo do Members e os endereços que ele assinou. As regras
+ * nunca vão no pedido: o serviço compila a cópia que ele mesmo leu.
+ */
+export interface SavedProjectRoomRequest {
+  kind: 'saved-project'
+  projectId: string
+  /** A revisão da cópia na conta (o contador do "Guardado na sua conta"). */
+  revision: number
+  audience: 'kids' | 'adult'
+  receipt: StudioSealedReceipt
+  source: { storageKey: string; url: string }
+  parts: { ref: StudioSealedPartRef; storageKey: string; url: string }[]
+}
+export interface PublicationRoomRequest {
+  kind: 'publication'
+  publicationId: string
+  revision?: string
+}
+export type RoomOriginRequest = SavedProjectRoomRequest | PublicationRoomRequest
+
+/** O jogo da sala para quem tem lugar: o projeto conferido e as regras do servidor. */
+export interface RoomArtifactResponse {
+  project: unknown
+  rules: unknown
+  declarationRules: unknown
+}
 
 export const ROOM_CLIENT_MESSAGES = Object.freeze({
   input: 'mp.input',

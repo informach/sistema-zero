@@ -29,6 +29,7 @@ export function roomFixture(
   const now = new Date()
   return {
     id: randomUUID(),
+    originKind: 'publication',
     publicationId: publication.publicationId,
     revision: publication.revision,
     authorAccountId: randomUUID(),

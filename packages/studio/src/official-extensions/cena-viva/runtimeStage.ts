@@ -1,3 +1,6 @@
+import { CENA_ICONS, CENA_SIGNAL_ICONS, CENA_STAR_COUNTS } from './icons'
+import { CENA_MAX_STARS } from './stateVocabulary'
+
 /**
  * A casca dos dois palcos da Cena Viva (pranchas P1 e P2): tudo o que não é desenho. A barra de
  * cima com Rodar e Parar grandes e o placar de três estrelas; embaixo, a fileira de personagens
@@ -35,6 +38,7 @@ export const cenaStageShellSource = `
   var READY = /*__SZ_CENA_READY_ART__*/ {};
   var READY2 = /*__SZ_CENA_READY_ART_2__*/ {};
   var FACES = /*__SZ_CENA_FACES__*/ {};
+  var STATE_ICONS = /*__SZ_CENA_STATE_ICONS__*/ {};
   var ASSETS = window.__SZGAME_ASSETS || {};
   var META = window.__SZGAME_ASSET_META || {};
   var SOUNDS = window.__SZGAME_SOUNDS || {};
@@ -63,7 +67,7 @@ export const cenaStageShellSource = `
   }
   function clock() { return (window.performance && performance.now) ? performance.now() : Date.now(); }
   /** O tempo das animações: parado durante a pausa de quem hospeda. */
-  function now() { return P && P.pausedAt ? P.pausedAt : clock(); }
+  function now() { return P && P.pausedAt !== null ? P.pausedAt : clock(); }
   function ease(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
   /** Onde o personagem está agora: a casa (fracionária durante o passo) e a altura do pulo (0 a 1). */
   function actorCell(a, t) {
@@ -123,6 +127,8 @@ export const cenaStageShellSource = `
 
   function mount(info) {
     if (!P) build();
+    if (P.pausedAt !== null && typeof G.resumeGame === 'function') G.resumeGame();
+    P.pausedAt = null;
     P.info = info;
     P.scene = info.scene;
     P.light = info.light !== false;
@@ -136,13 +142,17 @@ export const cenaStageShellSource = `
     P.parado = info.parado === true;
     stopSounds();
     P.celebrate = 0;
-    setStars(info.stars || 0);
+    clearObservations();
+    setStars(info.stars || 0, info.counterControls ? info.initialStars : undefined);
+    if (info.condition) showCondition(info.condition.id, info.condition.resultado);
+    if (info.notice) showNotice(info.notice);
+    if (info.signal) showSignal(info.signal);
     renderStrip();
     return 0;
   }
 
   function build() {
-    P = { actors: {}, order: [], drag: null, parado: false, celebrate: 0 };
+    P = { actors: {}, order: [], drag: null, parado: false, celebrate: 0, pausedAt: null, drawReset: null };
     document.body.style.cssText = 'margin:0;background:#121a30;font-family:' + FONT + ';height:100vh;overflow:hidden';
     var root = el('div', 'display:flex;flex-direction:column;height:100vh;background:#121a30', document.body);
     root.setAttribute('data-sz-cena-viva', VIEW.kind);
@@ -162,6 +172,9 @@ export const cenaStageShellSource = `
     title.textContent = VIEW.title;
     P.placar = el('div', 'display:flex;gap:8px', bar);
     P.placar.setAttribute('role', 'img');
+    // Só aparece quando um recurso novo é usado; os projetos anteriores conservam o palco.
+    P.observations = el('div', 'display:none;align-items:center;gap:10px;flex-wrap:wrap;padding:0 20px 12px;color:#fff;font-size:14px;font-weight:800', root);
+    P.observations.setAttribute('data-sz-cena-observations', '');
     var stageBox = el('div', 'position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;background:#0d1426', root);
     P.surface = viewBuild(stageBox);
     P.strip = el('div', 'display:flex;gap:12px;align-items:center;padding:12px 18px;flex-wrap:wrap', root);
@@ -169,7 +182,20 @@ export const cenaStageShellSource = `
     window.addEventListener('pointermove', onPointerMove);
     window.addEventListener('pointerup', onPointerUp);
     window.addEventListener('pointercancel', onPointerUp);
-    P.stopLoop = G.gameLoop(function () { if (P) viewDraw(now()); }, '__sz-cena-viva-palco');
+    P.stopLoop = G.gameLoop(function () {
+      if (!P || P.drawReset !== null) return;
+      // O motor pode recuperar vários passos em um único quadro do navegador. A vista
+      // interpola pelo relógio e só precisa pintar uma vez; o desenho permanece no
+      // callback protegido do motor. Esta liberação é agendada antes do próximo tick.
+      P.drawReset = requestAnimationFrame(function () { if (P) P.drawReset = null; });
+      viewDraw(now());
+    }, '__sz-cena-viva-palco');
+  }
+
+  function cancelDrawReset() {
+    if (!P || P.drawReset === null) return;
+    cancelAnimationFrame(P.drawReset);
+    P.drawReset = null;
   }
 
   /**
@@ -189,13 +215,86 @@ export const cenaStageShellSource = `
     stopSounds();
   }
 
-  function setStars(count) {
+  function setStars(count, initial) {
     if (!P) return 0;
-    P.stars = count;
-    var html = '';
-    for (var i = 0; i < 3; i++) html += starSvg(i < count);
-    P.placar.innerHTML = html;
-    P.placar.setAttribute('aria-label', 'Placar: ' + count + ' de 3 estrelas');
+    if (P.stars !== count) {
+      P.stars = count;
+      var html = '';
+      for (var i = 0; i < STATE_ICONS.maxStars; i++) html += starSvg(i < count);
+      P.placar.innerHTML = html;
+      P.placar.setAttribute('aria-label', 'Placar: ' + count + ' de ' + STATE_ICONS.maxStars + ' estrelas');
+    }
+    if (typeof initial === 'number') {
+      var chip = observation('initial', 'Começou com');
+      if (P.initialCount !== initial) {
+        P.initialCount = initial;
+        chip.image.src = STATE_ICONS.counts[initial];
+        chip.node.setAttribute('aria-label', 'Início da contagem: ' + initial + ' estrelas');
+      }
+    }
+    return 0;
+  }
+
+  /** Um elemento por observação: repetir uma pergunta não recria o DOM a cada passo. */
+  function observation(kind, label) {
+    if (P.chips[kind]) return P.chips[kind];
+    P.observations.style.display = 'flex';
+    var node = el('div', 'display:flex;align-items:center;gap:6px;min-height:44px;padding:4px 10px;border-radius:12px;background:#1b2540;box-sizing:border-box;max-width:100%', P.observations);
+    node.setAttribute('data-sz-cena-observation', kind);
+    node.setAttribute('role', 'img');
+    var text = el('span', '', node);
+    text.textContent = label;
+    var image = el('img', 'width:44px;height:44px;object-fit:contain', node);
+    image.alt = '';
+    var result = el('span', 'font-size:24px;line-height:1', node);
+    result.setAttribute('aria-hidden', 'true');
+    P.chips[kind] = { node: node, image: image, result: result };
+    return P.chips[kind];
+  }
+  function clearObservations() {
+    P.chips = {};
+    P.initialCount = null;
+    P.lastCondition = '';
+    P.lastResult = null;
+    P.lastSignal = '';
+    P.lastNotice = '';
+    P.noticeNode = null;
+    P.observations.innerHTML = '';
+    P.observations.style.display = 'none';
+  }
+  function showCondition(condition, result) {
+    if (!P || (P.lastCondition === condition && P.lastResult === result)) return 0;
+    var light = condition === 'luz-acesa' || condition === 'luz-apagada';
+    var count = light ? 0 : Number(condition.slice(9));
+    var picture = light ? STATE_ICONS[condition] : STATE_ICONS.counts[count];
+    if (!picture) return 0;
+    P.lastCondition = condition;
+    P.lastResult = result;
+    var chip = observation('condition', 'Último teste');
+    chip.image.src = picture;
+    chip.result.textContent = result ? '✓' : '✕';
+    chip.result.style.color = result ? '#6ee7a5' : '#ffb4a9';
+    chip.node.setAttribute('aria-label', 'Último teste: ' + (light ? (condition === 'luz-acesa' ? 'luz acesa' : 'luz apagada') : count + ' estrelas') + '? ' + (result ? 'Sim.' : 'Não.'));
+    return 0;
+  }
+  function showNotice(message) {
+    if (!P || !message || P.lastNotice === message) return 0;
+    P.lastNotice = message;
+    if (!P.noticeNode) {
+      P.observations.style.display = 'flex';
+      P.noticeNode = el('div', 'flex-basis:100%;padding:10px 12px;border-radius:12px;background:#5c3514;color:#fff0d1;line-height:1.4', P.observations);
+      P.noticeNode.setAttribute('role', 'status');
+      P.noticeNode.setAttribute('data-sz-cena-notice', '');
+    }
+    P.noticeNode.textContent = message;
+    return 0;
+  }
+  function showSignal(token) {
+    if (!P || !STATE_ICONS.signals[token] || P.lastSignal === token) return 0;
+    P.lastSignal = token;
+    var chip = observation('signal', 'Sinal enviado');
+    chip.image.src = STATE_ICONS.signals[token];
+    chip.node.setAttribute('aria-label', 'Sinal enviado: ' + (token === 'coracao' ? 'coração' : token));
     return 0;
   }
 
@@ -327,6 +426,9 @@ export const cenaStageShellSource = `
     light: function (on) { if (P) P.light = !!on; return 0; },
     scene: function (name) { if (P) P.scene = name; return 0; },
     stars: setStars,
+    condition: showCondition,
+    notice: showNotice,
+    signal: showSignal,
     sound: function (name, kind) {
       if (kind === 'palma') G.playFx('punch');
       else if (kind === 'sino') G.playFx('gem');
@@ -344,23 +446,25 @@ export const cenaStageShellSource = `
     },
     stop: function () { stopSounds(); return 0; },
     pause: function () {
-      if (P && !P.pausedAt) P.pausedAt = clock();
+      if (P && P.pausedAt === null) P.pausedAt = clock();
+      cancelDrawReset();
       // A pausa de quem hospeda congela também o laço de quadros e o som do Jogo 2D.
       if (typeof G.pauseGame === 'function') G.pauseGame();
       Object.keys(recordings).forEach(function (name) { try { recordings[name].audio.pause(); } catch (e) { /* sem áudio */ } });
       return 0;
     },
     resume: function () {
-      if (!P || !P.pausedAt) return 0;
+      if (!P || P.pausedAt === null) return 0;
       if (typeof G.resumeGame === 'function') G.resumeGame();
       var delta = clock() - P.pausedAt;
-      P.pausedAt = 0;
+      P.pausedAt = null;
       P.order.forEach(function (name) { var a = P.actors[name]; a.t0 += delta; a.jump0 += delta; });
       if (P.celebrate) P.celebrate += delta;
       return 0;
     },
     dispose: function () {
       if (!P) return 0;
+      cancelDrawReset();
       if (typeof P.stopLoop === 'function') P.stopLoop();
       viewDispose();
       return 0;
@@ -369,4 +473,12 @@ export const cenaStageShellSource = `
   CV.__palco = VIEW.kind;
   CV.usarPalco(stage);
 })();
-`
+`.replace('/*__SZ_CENA_STATE_ICONS__*/ {}', () =>
+  JSON.stringify({
+    maxStars: CENA_MAX_STARS,
+    counts: CENA_STAR_COUNTS,
+    signals: CENA_SIGNAL_ICONS,
+    'luz-acesa': CENA_ICONS.luzAcesa,
+    'luz-apagada': CENA_ICONS.luzApagada,
+  }),
+)

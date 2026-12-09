@@ -798,4 +798,29 @@ describe('serviço Multiplayer só no staging, atrás do portão (lote 6.1)', ()
     ).toEqual(gatewayMultiplayer)
     expect(gatedStagingVariables('api-gateway', { MULTIPLAYER_SERVICE_ID: '' })).toEqual([])
   })
+
+  // Etapa 6.4: o endereço público do socket nos apps que hospedam o Estúdio (Kids e Família, o
+  // serviço `community`) e a base das cópias seladas no serviço. Só com o portão aberto.
+  test('6.4: o socket nos apps do Estúdio só com o portão; a base das cópias no serviço', async () => {
+    const envOf = async (
+      environment: 'staging' | 'production',
+      id: string | undefined,
+      name: string,
+    ) =>
+      Object.keys((await servicesOf(environment, id)).find((item) => item.name === name)?.env ?? {})
+    for (const app of ['community-kids', 'community']) {
+      for (const id of [undefined, ''])
+        expect(await envOf('staging', id, app)).not.toContain('MULTIPLAYER_SOCKET_URL')
+      expect(await envOf('staging', multiplayerId, app)).toContain('MULTIPLAYER_SOCKET_URL')
+      expect(await envOf('production', multiplayerId, app)).not.toContain('MULTIPLAYER_SOCKET_URL')
+    }
+    expect(await envOf('staging', multiplayerId, 'multiplayer')).toContain(
+      'MP_SAVED_PROJECT_STORAGE_BASE_URL',
+    )
+    const { gatedStagingVariables } = await import('../../.railway/staging-gates.mjs')
+    for (const app of ['community-kids', 'community'])
+      expect(gatedStagingVariables(app, { MULTIPLAYER_SERVICE_ID: multiplayerId })).toEqual([
+        'MULTIPLAYER_SOCKET_URL',
+      ])
+  })
 })

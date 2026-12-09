@@ -18,11 +18,11 @@ import { signUpgradeProof } from '../../../api-gateway/src/application/multiplay
 import type { RoomRuntimeStore } from '../../src/application/rooms/room-runtime.store'
 import { createApplication, type MultiplayerApplication } from '../../src/composition-root'
 import type { MultiplayerActor } from '../../src/domain/actor'
-import type {
-  PublicationResolution,
-  PublicationResolver,
-} from '../../src/domain/ports/publication-resolver.port'
 import type { RoomArtifactSource } from '../../src/domain/ports/room-artifact-source.port'
+import type {
+  RoomOriginResolution,
+  RoomOriginResolver,
+} from '../../src/domain/ports/room-origin-resolver.port'
 import { loadCommittedKernel } from '../../src/infrastructure/simulation/committed-kernel'
 import { UPGRADE_PROOF_HEADERS } from '../../src/infrastructure/socket/socket-admission'
 import { createMultiplayerRig, type MultiplayerRig } from './rig'
@@ -90,7 +90,7 @@ export function manifestFor(
 }
 
 /** Publicações de TESTE com manifesto próprio (a fonte confiável de verdade chega na 6.4). */
-export class ManifestPublications implements PublicationResolver {
+export class ManifestPublications implements RoomOriginResolver {
   readonly #items = new Map<
     string,
     { binding: PublicationBinding; manifest: MultiplayerManifest }
@@ -100,13 +100,18 @@ export class ManifestPublications implements PublicationResolver {
     this.#items.set(binding.publicationId, { binding, manifest })
     return binding
   }
-  async resolve(input: { publicationId: string }): Promise<PublicationResolution> {
-    const item = this.#items.get(input.publicationId)
+  async resolve(input: {
+    origin: { kind: string; publicationId?: string }
+  }): Promise<RoomOriginResolution> {
+    const item =
+      input.origin.kind === 'publication' && input.origin.publicationId
+        ? this.#items.get(input.origin.publicationId)
+        : undefined
     if (!item) return { ok: false, reason: 'PUBLICATION_HIDDEN' }
     return {
       ok: true,
-      publication: {
-        binding: item.binding,
+      room: {
+        origin: { kind: 'publication', binding: item.binding },
         ownershipReceiptHash: 'd'.repeat(64),
         manifest: item.manifest,
       },
@@ -152,6 +157,13 @@ export interface RoomsHarness {
 export async function startRooms(
   options: {
     artifacts?: RoomArtifactSource | null
+    /** A fonte da origem (o padrão são as publicações de teste deste ajudante). */
+    origins?: RoomOriginResolver
+    /**
+     * Liga a fonte real do projeto salvo (a cópia selada atrás dos endereços assinados), como a
+     * composição de produção: sem as publicações e regras de teste deste ajudante.
+     */
+    savedProjectStorageBaseUrl?: string
     wrapRuntimeStore?: (store: RoomRuntimeStore) => RoomRuntimeStore
     kernel?: { maxProcesses?: number; maxRoomsPerProcess?: number }
   } = {},
@@ -169,10 +181,17 @@ export async function startRooms(
       MP_DATABASE_URL: rig.db.databaseUrl,
       DATABASE_POOL_MAX: 4,
       INTERNAL_API_TOKEN: INTERNAL_TOKEN,
+      ...(options.savedProjectStorageBaseUrl
+        ? { MP_SAVED_PROJECT_STORAGE_BASE_URL: options.savedProjectStorageBaseUrl }
+        : {}),
     },
     {
-      publications,
-      artifacts: options.artifacts === null ? undefined : (options.artifacts ?? artifacts),
+      ...(options.savedProjectStorageBaseUrl
+        ? {}
+        : {
+            origins: options.origins ?? publications,
+            artifacts: options.artifacts === null ? undefined : (options.artifacts ?? artifacts),
+          }),
       clock: rig.clock.now,
       wrapRuntimeStore: options.wrapRuntimeStore,
       kernel: options.kernel,

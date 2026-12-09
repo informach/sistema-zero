@@ -6,6 +6,7 @@
       "/packages/multiplayer/**",
       "/packages/multiplayer-client/**",
       "/packages/multiplayer-sim/**",
+      "/packages/studio/**",
       "/packages/core/**",
       "/bun.lock",
       "/package.json",

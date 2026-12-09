@@ -30,7 +30,7 @@ async function openedRoomWithTwoSeats() {
   const rooms = new RoomService({
     db: rig.db.orm,
     policy: new ConstructionTeamPolicy(),
-    publications,
+    origins: publications,
     clock: rig.clock.now,
     processId,
   })
@@ -40,7 +40,7 @@ async function openedRoomWithTwoSeats() {
   const guest = teamActor()
   const binding = publications.register(manifestFor(race2d, kernel.hash))
   const created = await rooms.create(host, {
-    publicationId: binding.publicationId,
+    origin: { kind: 'publication', publicationId: binding.publicationId },
     idempotencyKey: key(),
   })
   await store(processId).open(created.roomId)

@@ -1,21 +1,26 @@
+/**
+ * Retomada do áudio: só a indisponibilidade esperada é recuperável; preserve outros erros.
+ * O dispositivo pode recusar a retomada depois que o gesto terminou (WebKit).
+ * Observe a promessa sem desativar o contexto: outro gesto/efeito pode tentar de novo.
+ * O retorno false impede criar fontes após uma recusa síncrona. A mesma classificação
+ * assíncrona mantém um erro inesperado visível, fora dos catch genéricos dos efeitos.
+ * Esta explicação fica fora da string para não aumentar o runtime distribuído.
+ */
 export const gameTwoDAudioRuntime = `  // ---- Áudio (Web Audio, sem assets) ----
   var audioCtx = null;
   var _activeAudioSources = new Set();
   var _audioSuspendedForPause = false;
   var _audioResumeGeneration = 0;
-  function _trackAudioSource(source) {
-    if (!source) return source;
-    _activeAudioSources.add(source);
-    var release = function () { _activeAudioSources.delete(source); };
-    if (typeof source.addEventListener === 'function') {
-      source.addEventListener('ended', release, { once: true });
-    } else {
-      source.onended = release;
-    }
-    return source;
-  }
   function _startAudioSource(source, when) {
-    _trackAudioSource(source);
+    if (source) {
+      _activeAudioSources.add(source);
+      var release = function () { _activeAudioSources.delete(source); };
+      if (typeof source.addEventListener === 'function') {
+        source.addEventListener('ended', release, { once: true });
+      } else {
+        source.onended = release;
+      }
+    }
     try {
       if (when === undefined) source.start();
       else source.start(when);
@@ -47,6 +52,22 @@ export const gameTwoDAudioRuntime = `  // ---- Áudio (Web Audio, sem assets) --
     } catch (e) {}
     return audioCtx;
   }
+  function _audioFailed(error) {
+    if (!error || (error.name !== 'InvalidStateError' && error.name !== 'NotAllowedError')) throw error;
+    warnOnce('audio-start', 'o navegador não conseguiu iniciar o som. Interaja com o jogo para tentar de novo.');
+  }
+  function _resumeCtx() {
+    var ctx = audioCtx;
+    if (_paused || !ctx) return false;
+    if (ctx.state !== 'suspended' || typeof ctx.resume !== 'function') return true;
+    try {
+      Promise.resolve(ctx.resume()).catch(_audioFailed);
+    } catch (error) {
+      Promise.reject(error).catch(_audioFailed);
+      return false;
+    }
+    return true;
+  }
   function unlockAudio() {
     audioGestureSeen = true;
     // Solta os sons de ARQUIVO que ficaram esperando o gesto (o guard de _paused
@@ -54,9 +75,7 @@ export const gameTwoDAudioRuntime = `  // ---- Áudio (Web Audio, sem assets) --
     _releaseClips();
     if (_paused) return;
     var ctx = ensureAudio();
-    try {
-      if (ctx && ctx.state === 'suspended' && ctx.resume) ctx.resume();
-    } catch (e) {}
+    _resumeCtx();
     if (ctx && !_musicStop && _musicState && !_paused && _musicTimer === null) _musicNext();
   }
   if (window.addEventListener) {
@@ -69,7 +88,7 @@ export const gameTwoDAudioRuntime = `  // ---- Áudio (Web Audio, sem assets) --
     var ctx = ensureAudio();
     if (!ctx) return;
     try {
-      if (ctx.state === 'suspended' && ctx.resume) ctx.resume();
+      if (!_resumeCtx()) return;
       var osc = ctx.createOscillator();
       var gain = ctx.createGain();
       osc.type = 'square';
@@ -91,7 +110,7 @@ export const gameTwoDAudioRuntime = `  // ---- Áudio (Web Audio, sem assets) --
     var ctx = ensureAudio();
     if (!ctx) return;
     try {
-      if (ctx.state === 'suspended' && ctx.resume) ctx.resume();
+      if (!_resumeCtx()) return;
       var osc = ctx.createOscillator(), gain = ctx.createGain();
       var t = ctx.currentTime;
       osc.type = type || 'square';
@@ -113,7 +132,7 @@ export const gameTwoDAudioRuntime = `  // ---- Áudio (Web Audio, sem assets) --
     var ctx = ensureAudio();
     if (!ctx) return;
     try {
-      if (ctx.state === 'suspended' && ctx.resume) ctx.resume();
+      if (!_resumeCtx()) return;
       var t0 = ctx.currentTime;
       var pk = _finiteNumber(peak, 0.1);
       for (var i = 0; i < notes.length; i++) {
@@ -243,6 +262,7 @@ export const gameTwoDAudioRuntime = `  // ---- Áudio (Web Audio, sem assets) --
       warnOnce('audio-pause', 'o navegador não deixou pausar o áudio desta partida.');
     }
   }
+  function _resumeFailed() { warnOnce('audio-resume', 'o navegador não deixou continuar o áudio desta partida. Interaja com o jogo para tentar de novo.'); }
   function _resumeAudio() {
     _resumeClips();
     var ctx = audioCtx;
@@ -258,15 +278,11 @@ export const gameTwoDAudioRuntime = `  // ---- Áudio (Web Audio, sem assets) --
       if (pending && typeof pending.then === 'function') {
         pending.then(function () {
           if (!_paused && generation === _audioResumeGeneration) _resumeMusic();
-        }, function () {
-          warnOnce('audio-resume', 'o navegador não deixou continuar o áudio desta partida. Interaja com o jogo para tentar de novo.');
-        });
+        }, _resumeFailed);
         return;
       }
       _resumeMusic();
-    } catch (error) {
-      warnOnce('audio-resume', 'o navegador não deixou continuar o áudio desta partida. Interaja com o jogo para tentar de novo.');
-    }
+    } catch (error) { _resumeFailed(); }
   }
   function stopMusic() {
     _musicStop = true;

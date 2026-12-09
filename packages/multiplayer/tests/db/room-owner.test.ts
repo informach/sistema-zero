@@ -29,14 +29,14 @@ async function setup() {
   const rooms = new RoomService({
     db: rig.db.orm,
     policy: new ConstructionTeamPolicy(),
-    publications,
+    origins: publications,
     clock: rig.clock.now,
     processId,
   })
   const store = new RoomRuntimeStore({ db: rig.db.orm, clock: rig.clock.now, processId })
   const binding = publications.register(manifestFor(race2d, kernel.hash))
   const created = await rooms.create(teamActor(), {
-    publicationId: binding.publicationId,
+    origin: { kind: 'publication', publicationId: binding.publicationId },
     idempotencyKey: key(),
   })
   return { rig, kernel, rooms, store, created }
@@ -56,8 +56,11 @@ dbTest(
     await store.open(created.roomId)
     expect((await status(rig, created.roomId))?.status).toBe('lobby')
     rig.clock.set(new Date(rig.clock.now().getTime() + limits.processLeaseMs + 1_000).toISOString())
+    // O banco dos testes é compartilhado: a varredura também fecha salas abandonadas por outros
+    // testes. A prova é sobre a sala deste teste (logo abaixo), não sobre a contagem global.
     const swept = await rooms.sweepAbandoned()
-    expect(swept.closed).toBe(1)
+    expect(swept.failed).toBe(0)
+    expect(swept.closed).toBeGreaterThanOrEqual(1)
     expect(await status(rig, created.roomId)).toEqual({
       status: 'closed',
       close_reason: 'owner-lost',

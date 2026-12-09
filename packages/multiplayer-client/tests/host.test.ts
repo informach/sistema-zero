@@ -1,0 +1,315 @@
+import { describe, expect, test } from 'bun:test'
+import { createHostSession, HostAdmissionError, type HostSessionConfig } from '../src/host'
+import {
+  ROOM_CLIENT_MESSAGES,
+  ROOM_CLOSE_CODES,
+  ROOM_SERVER_MESSAGES,
+  type RoomInfoMessage,
+} from '../src/room-protocol'
+import { RoomJoinError } from '../src/transport'
+import { admissionNumber, confirmedSnapshot, FakeRoomConnection } from './support/host-fixture'
+
+const info: RoomInfoMessage = {
+  version: 1,
+  status: 'running',
+  round: 1,
+  minimumPlayers: 2,
+  players: [1, 2],
+  ready: [1, 2],
+  hostSlot: 1,
+  you: { slot: 1, seatEpoch: 1 },
+}
+
+/** O host com conexões de mentira, pedidos de admissão contados e espera controlada. */
+function rig(
+  overrides: Partial<HostSessionConfig> & { refuse?: (attempt: number) => Error | null } = {},
+) {
+  const connections: FakeRoomConnection[] = []
+  const admissions: number[] = []
+  const waits: number[] = []
+  let attempt = 0
+  const config: HostSessionConfig = {
+    async admit() {
+      attempt++
+      admissions.push(attempt)
+      const refusal = overrides.refuse?.(attempt)
+      if (refusal) throw refusal
+      return admissionNumber(attempt)
+    },
+    async join(admission) {
+      const connection = new FakeRoomConnection()
+      connection.emit('ignored', admission.upgradeTicket)
+      connections.push(connection)
+      return connection
+    },
+    reconnectDelaysMs: [10, 20, 40],
+    sleep: async (ms) => {
+      waits.push(ms)
+    },
+    ...overrides,
+  }
+  return { config, connections, admissions, waits }
+}
+
+const settle = () => new Promise((resolve) => setTimeout(resolve, 0))
+
+describe('host do navegador (MP-21): a sala online pela borda', () => {
+  test('sem estado confirmado não manda controle nem ação; com ele, a sequência e o tick vêm da sala', async () => {
+    const r = rig()
+    const session = await createHostSession(r.config)
+    const room = r.connections[0]!
+    expect(session.bridge.sendInput({ action: 'move', values: [1, 0] })).toBe(false)
+    expect(await session.bridge.sendAction({ action: 'collect', values: [] })).toBe(false)
+    expect(room.ofType(ROOM_CLIENT_MESSAGES.input)).toEqual([])
+    room.emit(ROOM_SERVER_MESSAGES.snapshot, confirmedSnapshot({ tick: 42, revision: 9 }))
+    expect(session.bridge.sendInput({ action: 'move', values: [1, 0] })).toBe(true)
+    expect(session.bridge.sendInput({ action: 'move', values: [0, 1] })).toBe(true)
+    expect(room.ofType(ROOM_CLIENT_MESSAGES.input)).toEqual([
+      { seq: 1, tick: 42, action: 'move', values: [1, 0] },
+      { seq: 2, tick: 42, action: 'move', values: [0, 1] },
+    ])
+    expect(await session.bridge.sendAction({ action: 'collect', values: [3] })).toBe(true)
+    const [command] = room.ofType(ROOM_CLIENT_MESSAGES.command) as {
+      operationId: string
+      expectedRevision: number
+      entityId: null
+      values: number[]
+      viewTick: number
+      action: string
+    }[]
+    expect(command?.operationId).toMatch(
+      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/,
+    )
+    expect(command).toMatchObject({
+      expectedRevision: 9,
+      entityId: null,
+      values: [3],
+      viewTick: 42,
+      action: 'collect',
+    })
+    await session.close()
+  })
+
+  test('a queda pede admissão NOVA, conserva a sequência acima da confirmada e descarta o que chega no meio', async () => {
+    const r = rig()
+    const session = await createHostSession(r.config)
+    r.connections[0]!.emit(
+      ROOM_SERVER_MESSAGES.snapshot,
+      confirmedSnapshot({ tick: 5, lastInputSeq: 30 }),
+    )
+    expect(session.bridge.sendInput({ action: 'move', values: [1, 0] })).toBe(true)
+    r.connections[0]!.drop(1006)
+    expect(session.status).toBe('reconnecting')
+    expect(session.bridge.sendInput({ action: 'move', values: [1, 0] })).toBe(false)
+    await settle()
+    expect(r.admissions).toEqual([1, 2])
+    expect(r.connections).toHaveLength(2)
+    expect(session.status).toBe('connected')
+    const second = r.connections[1]!
+    second.emit(ROOM_SERVER_MESSAGES.snapshot, confirmedSnapshot({ tick: 9, lastInputSeq: 31 }))
+    expect(session.bridge.sendInput({ action: 'move', values: [0, 1] })).toBe(true)
+    // O kernel recusa sequência repetida: a volta continua acima da última confirmada.
+    expect(second.ofType(ROOM_CLIENT_MESSAGES.input)).toEqual([
+      { seq: 32, tick: 9, action: 'move', values: [0, 1] },
+    ])
+    await session.close()
+  })
+
+  test('bilhete recusado ou borda fora pedem outra admissão; sem direito, a sessão acaba sem insistir', async () => {
+    const r = rig({
+      refuse: (attempt) =>
+        attempt === 2
+          ? new RoomJoinError('TICKET_INVALID')
+          : attempt === 3
+            ? new HostAdmissionError('SPACE_FORBIDDEN')
+            : null,
+    })
+    const session = await createHostSession(r.config)
+    r.connections[0]!.drop(4503)
+    expect(await session.closed).toBe('access-ended')
+    expect(r.admissions).toEqual([1, 2, 3])
+    expect(session.status).toBe('closed')
+    expect(session.bridge.sendInput({ action: 'move', values: [1, 0] })).toBe(false)
+  })
+
+  test('a recusa do adaptador do BFF (outra classe, o mesmo formato) também acaba o direito sem insistir', async () => {
+    // O adaptador real (`MultiplayerOnlineError` do member-shell) não é `HostAdmissionError`: o host
+    // lê o código pela forma (`Error` com `code`), não pela classe.
+    class AdapterRefusal extends Error {
+      constructor(readonly code: string) {
+        super(code)
+        this.name = 'AdapterRefusal'
+      }
+    }
+    for (const code of [
+      'SPACE_FORBIDDEN',
+      'HOSTING_UNAVAILABLE',
+      'ACCESS_ENDED',
+      // O BFF responde 404 para quem saiu da equipe; a borda, 401/403 sem o código do contrato.
+      'NOT_FOUND',
+      'FORBIDDEN',
+      'UNAUTHENTICATED',
+      'HTTP_401',
+      'HTTP_403',
+      'HTTP_404',
+    ]) {
+      const r = rig({ refuse: (attempt) => (attempt > 1 ? new AdapterRefusal(code) : null) })
+      const session = await createHostSession(r.config)
+      r.connections[0]!.drop(1006)
+      expect({ code, reason: await session.closed }).toEqual({ code, reason: 'access-ended' })
+      expect({ code, admissions: r.admissions }).toEqual({ code, admissions: [1, 2] })
+    }
+  })
+
+  test('falha passageira do adaptador (rede, 5xx, limite) tenta de novo; recusa desconhecida encerra sem insistir', async () => {
+    class AdapterRefusal extends Error {
+      constructor(readonly code: string) {
+        super(code)
+      }
+    }
+    for (const failure of [
+      new TypeError('Failed to fetch'),
+      new AdapterRefusal('SERVICE_UNAVAILABLE'),
+      new AdapterRefusal('UPSTREAM_TIMEOUT'),
+      new AdapterRefusal('HTTP_502'),
+      new AdapterRefusal('HTTP_429'),
+    ]) {
+      const r = rig({ refuse: (attempt) => (attempt > 1 ? failure : null) })
+      const session = await createHostSession(r.config)
+      r.connections[0]!.drop(1006)
+      expect({ failure: String(failure), reason: await session.closed }).toEqual({
+        failure: String(failure),
+        reason: 'transport',
+      })
+      expect(r.admissions).toEqual([1, 2, 3, 4])
+    }
+    const r = rig({
+      refuse: (attempt) => (attempt > 1 ? new AdapterRefusal('UPSTREAM_INCOMPATIBLE') : null),
+    })
+    const session = await createHostSession(r.config)
+    r.connections[0]!.drop(1006)
+    expect(await session.closed).toBe('ended')
+    expect(r.admissions).toEqual([1, 2])
+  })
+
+  test('tentativas esgotadas acabam como falha de transporte', async () => {
+    const r = rig({
+      refuse: (attempt) => (attempt > 1 ? new RoomJoinError('TICKET_INVALID') : null),
+    })
+    const session = await createHostSession(r.config)
+    r.connections[0]!.drop(1006)
+    expect(await session.closed).toBe('transport')
+    expect(r.waits).toEqual([10, 20, 40])
+  })
+
+  test('a sala que encerra, troca a conexão ou recusa o protocolo não volta sozinha', async () => {
+    for (const [code, reason] of [
+      [ROOM_CLOSE_CODES.ended, 'ended'],
+      [ROOM_CLOSE_CODES.fenced, 'ended'],
+      [ROOM_CLOSE_CODES.replaced, 'replaced'],
+      [ROOM_CLOSE_CODES.protocol, 'protocol'],
+      [ROOM_CLOSE_CODES.failed, 'failed'],
+    ] as const) {
+      const r = rig()
+      const session = await createHostSession(r.config)
+      r.connections[0]!.drop(code)
+      expect(await session.closed).toBe(reason)
+      expect(r.admissions).toEqual([1])
+    }
+  })
+
+  test('sair é consentido, avisa a sala e não reconecta', async () => {
+    const r = rig()
+    const session = await createHostSession(r.config)
+    await session.close()
+    expect(r.connections[0]!.ofType(ROOM_CLIENT_MESSAGES.leave)).toEqual([{}])
+    expect(r.connections[0]!.leftConsented).toBe(true)
+    expect(await session.closed).toBe('left')
+    expect(r.admissions).toEqual([1])
+  })
+
+  test('a saída que a sala não confirma no prazo encerra o socket e a sessão (falha fechada)', async () => {
+    const stuck = new FakeRoomConnection()
+    stuck.leave = () => new Promise<void>(() => {})
+    const r = rig({ join: async () => stuck, leaveTimeoutMs: 5 })
+    const session = await createHostSession(r.config)
+    const outcome = await Promise.race([
+      session.close().then(() => 'fechou'),
+      new Promise((resolve) => setTimeout(() => resolve('pendurou'), 500)),
+    ])
+    expect(outcome).toBe('fechou')
+    expect(stuck.ofType(ROOM_CLIENT_MESSAGES.leave)).toEqual([{}])
+    expect(stuck.terminated).toBe(1)
+    expect(await session.closed).toBe('left')
+    expect(session.control('start')).toBe(false)
+  })
+
+  test('a saída que falha também encerra o socket', async () => {
+    const broken = new FakeRoomConnection()
+    broken.leave = async () => {
+      throw new Error('socket já caiu')
+    }
+    const r = rig({ join: async () => broken })
+    const session = await createHostSession(r.config)
+    await session.close()
+    expect(broken.terminated).toBe(1)
+    expect(await session.closed).toBe('left')
+  })
+
+  test('o sinal de quem hospeda encerra a sessão como saída', async () => {
+    const controller = new AbortController()
+    const r = rig({ signal: controller.signal })
+    const session = await createHostSession(r.config)
+    controller.abort()
+    expect(await session.closed).toBe('left')
+    expect(r.connections[0]!.leftConsented).toBe(true)
+  })
+
+  test('a primeira admissão recusada falha a abertura, sem sessão pendurada', async () => {
+    const r = rig({ refuse: () => new HostAdmissionError('HOSTING_UNAVAILABLE') })
+    await expect(createHostSession(r.config)).rejects.toMatchObject({ code: 'HOSTING_UNAVAILABLE' })
+    expect(r.connections).toHaveLength(0)
+  })
+
+  test('estado, sala e recusas chegam a quem assina; os controles da sala vão pelo protocolo', async () => {
+    const r = rig()
+    const session = await createHostSession(r.config)
+    const room = r.connections[0]!
+    const states: number[] = []
+    const stop = session.bridge.subscribeState((snapshot) => states.push(snapshot.publicState.tick))
+    let changes = 0
+    session.subscribe(() => changes++)
+    room.emit(ROOM_SERVER_MESSAGES.room, info)
+    room.emit(ROOM_SERVER_MESSAGES.snapshot, confirmedSnapshot({ tick: 1 }))
+    room.emit(ROOM_SERVER_MESSAGES.refused, { code: 'ADMISSION_PENDING', operationId: null })
+    stop()
+    room.emit(ROOM_SERVER_MESSAGES.snapshot, confirmedSnapshot({ tick: 2 }))
+    expect(states).toEqual([1])
+    expect(session.info).toEqual(info)
+    expect(session.latest?.publicState.tick).toBe(2)
+    expect(session.lastRefusal).toEqual({ code: 'ADMISSION_PENDING', operationId: null })
+    expect(changes).toBeGreaterThanOrEqual(3)
+    for (const type of ['ready', 'start', 'pause', 'resume', 'restart'] as const)
+      expect(session.control(type)).toBe(true)
+    expect(room.sent.slice(-5).map((message) => message.type)).toEqual([
+      ROOM_CLIENT_MESSAGES.ready,
+      ROOM_CLIENT_MESSAGES.start,
+      ROOM_CLIENT_MESSAGES.pause,
+      ROOM_CLIENT_MESSAGES.resume,
+      ROOM_CLIENT_MESSAGES.restart,
+    ])
+    await session.close()
+    expect(session.control('start')).toBe(false)
+  })
+
+  test('mensagem fora do formato da sala é ignorada, sem virar estado', async () => {
+    const r = rig()
+    const session = await createHostSession(r.config)
+    const room = r.connections[0]!
+    room.emit(ROOM_SERVER_MESSAGES.snapshot, { version: 1, publicState: 'x' })
+    room.emit(ROOM_SERVER_MESSAGES.room, { version: 2 })
+    expect(session.latest).toBeNull()
+    expect(session.info).toBeNull()
+    await session.close()
+  })
+})

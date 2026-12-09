@@ -25,6 +25,20 @@ describe('permissões Kids na borda local', () => {
   })
 })
 
+describe('a sala online do laboratório (Etapa 6.4) fica fora da sessão da criança', () => {
+  test('nenhuma rota do Multiplayer alcança o aluno, como na borda', () => {
+    for (const path of [
+      '/api/multiplayer/salas',
+      '/api/multiplayer/salas/a0000000-0000-4000-8000-0000000000aa/entrada',
+      '/api/multiplayer/salas/a0000000-0000-4000-8000-0000000000aa/jogo',
+      '/api/multiplayer/salas/a0000000-0000-4000-8000-0000000000aa/fim',
+    ])
+      for (const method of ['GET', 'POST'])
+        expect(kidsMayUseBff(child, path, method, 'child')).toBe(false)
+    expect(kidsMayUseBff(child, '/api/multiplayer-extra', 'GET', 'child')).toBe(true)
+  })
+})
+
 describe('blocos comerciais ficam fora do Kids', () => {
   test.each([
     '/api/commerce',

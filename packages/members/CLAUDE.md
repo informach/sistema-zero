@@ -19,6 +19,44 @@
   futuro). `tests/unit/course-audience-sync.test.ts` e `tests/db/course-audience-sync.test.ts`
   cobrem a sincronização sem transferir ou apagar revisões editoriais de faixa.
 
+## Suporte na área da criança: o progresso só para olhar (09/12/2026, sem migration)
+
+- As LEITURAS do progresso da criança aceitam a sessão de suporte (`x-auth-kids-context: support`,
+  com o operador e fora do modo escrita): `GET /gamification/me`, `/gamification/missions/me`,
+  `/avatar`, `/house`, `/room`, `/members/band-tracks` e `/members/band-tracks/:id`, pelo
+  `ownPersonaReadActor` (`interfaces/http/own-persona-actor.ts`). Quem confirma a sessão, a guarda e
+  a autorização `support_access` é o Auth (a autoridade do serviço; o caso de suporte vem em
+  `verifiedActor.supportCaseId`). ⚠️ Escrita nova fica no `ownPersonaActor`, que recusa qualquer
+  sessão de suporte; a borda também só deixa o suporte fazer GET.
+- ⚠️ Leitura que grava algo da criança precisa conferir o suporte pelo contexto atestado
+  (`source.frames.study.verifiedActor.supportCaseId !== null`), nunca por cabeçalho: o `/gamification/me`
+  não chama o `celebrateBand` na visita do suporte (a comemoração e as moedas da faixa nova ficam
+  para a criança). Os retratos derivados (faixa e ferramentas guardadas) seguem como em qualquer
+  leitura.
+- Teste: `tests/unit/support-child-progress.test.ts` (a fixture do ator aceita `supportCase: true`).
+
+## L0: preferências de apresentação por ferramenta (08/12/2026, migration 0314)
+
+- `learning_preferences.creator_tool_preferences` é JSONB versionado, no mesmo sujeito
+  `(subject_kind, subject_id)` da cor. Não guarda idade, habilidade, concessões ou permissões.
+  A tabela legada `profile_preferences` não é copiada nem reinterpretada.
+- `GET /members/preferences` e as duas formas de `PUT` devolvem `{palette, creatorTools}`.
+  O PUT aceita **ou** `{palette}` **ou** `{tool, preference}`, conforme o schema estrito do Core.
+  `preference: null` remove somente a escolha daquela ferramenta. O corpo nunca escolhe o dono.
+- As escritas retornam o snapshot na mesma instrução SQL. Palette não regrava o JSON; o patch
+  JSONB altera uma ferramenta, preservando irmãos e campos futuros no envelope, item, preset e
+  apoios. O leitor tolerante projeta apenas campos conhecidos e não grava defaults no GET.
+  Envelope desconhecido/inválido recusa alteração de ferramenta com 409
+  `INVALID_STATE_TRANSITION`; mudar a cor ainda preserva integralmente esse JSON.
+- `presetRef` identifica a versão exata; `detail: expanded` não troca motor nem concede recurso.
+  Preferências de apoio são desejos de apresentação. Autorizações continuam no host.
+- A sessão de crachá é despachada para `schoolLearningRequest` antes do leitor de conta. A mesma
+  fonte escolar existente confere principal, instituição, SID, proveniência e prazo no Auth;
+  ausência/recusa da fonte falha fechada. Nunca se fabrica uma conta adulta para guardar a escolha.
+- `tests/unit/learning-preferences.test.ts` cobre contrato/isolamento e o teste DB homônimo cobre
+  upgrade, concorrência, chaves futuras e sujeito escolar com o harness de migrations reais.
+  O DB exige `ACCESS_RIGHTS_TEST_DATABASE_URL` local descartável; skip não qualifica SQL.
+
 ## Prática, justificativas e avaliações de biblioteca (08/12/2026, migration 0313)
 
 - Respostas interativas guardam `submitted?` e `review?` no payload versionado existente.
@@ -184,12 +222,24 @@ O motor da junção (o molde da J5). Desenho e limites: `docs/implantacao/escola
   legado de `withPintaSqlStore`: em `canonical`, 409 `CREATION_REOPEN_REQUIRED` com
   `canonical_subject` antes de qualquer resposta antecipada (base vencida, cota, partes). ⚠️
   Gravador V1 novo passa por um desses dois pontos. A leitura V1 segue (só leitura).
+- **A baixa com o leitor selado do Estúdio diz a fonte sempre** (revisão da 6.4 do Multiplayer):
+  com `studioReader=STUDIO_SEALED_STORAGE_READER`, `withCreationSource(..., { explicit: true })` põe
+  `creationSource: 'legacy'` também; a falha da leitura do modo continua sem fonte, e quem precisa da
+  certeza (o BFF da sala online) fecha. A lista, a baixa sem leitor e o leitor legado não mudaram.
 - **Perfil de origem da escola:** `assertLegacyCreationProfileOrigin` não recusa em `canonical`; as
   ferramentas livres dele no canônico usam `nativeFreeToolCreationContext` (nunca admite).
 - **Galeria de sempre em casa desse perfil:** abre em `canonical` (`LearnerGalleryDeliveryService`
   com `creationSource`); `subjectCreationReadSelection` sem a opção trata o perfil da escola como
   todo perfil; `assertLearningSubmissionSource` manda a galeria sem a impressão (a de sempre) à
   conferência de todo perfil. A galeria do D3 leva sempre a impressão.
+- **Galeria da aula em casa (09/12/2026):** `LearningExecutionService.open` diz
+  `creationSource: 'canonical_subject'` na sessão de casa do perfil de origem da escola, só em
+  `canonical` (`schoolOriginCreationSource`, com o mesmo `DrizzleCreationSourceModeReader` da galeria
+  de sempre, a porta `creationSource` do serviço); o player de casa do Kids troca então o D3 pela
+  galeria de sempre. Em `legacy`/`frozen`, sem a porta, com a leitura falhando, no crachá e para a
+  família e o adulto, sem o campo (resposta de antes). ⚠️ Mudou a régua da galeria de sempre desse
+  perfil? Mude as duas juntas: o player só oferece o que o serviço aceita. Testes:
+  `tests/unit/school-origin-home-gallery.test.ts` e o caso novo de `tests/db/creation-source-client-door.test.ts`.
 - **Perfil da família no tablet:** já abria em `canonical` desde a revisão do C3 (prova nova).
 - **Compactação canônica:** `DrizzleCanonicalCreationTombstonesRepository`, chamada por
   `CompactCreationTombstonesService` quando o V1 recusa com o 409 (só em `canonical`); a mesma

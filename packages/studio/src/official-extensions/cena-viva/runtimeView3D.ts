@@ -17,7 +17,7 @@
 export const cenaView3DSource = `
   var W = 1180, H = 600;
   var VIEW = { kind: '3d', title: 'Cena Viva · palco 3D', addLabel: 'Trazer do Molda', addAction: 'trazer-molda', scenes: false };
-  var V = { renderer: null, scene: null, camera: null, board: null, tiles: [], items: {}, ring: null, overlay: null, octx: null, particles: [], disposed: false, sceneKey: '', lightKey: '' };
+  var V = { renderer: null, scene: null, camera: null, board: null, tiles: [], items: {}, ring: null, overlay: null, octx: null, particles: [], disposed: false, cancelRecovery: null, sceneKey: '', lightKey: '' };
   var warned = {};
   function warn(message) { try { console.warn('[Cena Viva] ' + message); } catch (e) { /* sem console */ } }
   function warnOnce(key, message) { if (warned[key]) return; warned[key] = true; warn(message || key); }
@@ -50,6 +50,63 @@ export const cenaView3DSource = `
   };
   var FIELD = { sky: 0xbfe6ff, a: 0x8fd27a, b: 0x7bc566, edge: 0x5aa84a };
 
+  function createViewRenderer(canvas) {
+    // O Three registra a restauração antes de inicializar a GPU. Se o contexto se perder no
+    // construtor, não existe renderer para descartar: seus listeners parciais precisam sair.
+    // Só observamos este canvas durante a construção síncrona; no sucesso eles ficam intactos.
+    var listeners = [], add = canvas.addEventListener;
+    var ownAdd = Object.getOwnPropertyDescriptor(canvas, 'addEventListener');
+    canvas.addEventListener = function (type, listener, options) {
+      listeners.push([type, listener, options]);
+      return add.call(canvas, type, listener, options);
+    };
+    try {
+      return new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+    } catch (error) {
+      listeners.forEach(function (entry) { canvas.removeEventListener(entry[0], entry[1], entry[2]); });
+      throw error;
+    } finally {
+      if (ownAdd) Object.defineProperty(canvas, 'addEventListener', ownAdd);
+      else delete canvas.addEventListener;
+    }
+  }
+
+  function viewContextLost(canvas) {
+    try {
+      var context = canvas.getContext('webgl2');
+      return !!(context && context.isContextLost());
+    } catch (e) { return false; }
+  }
+  // Uma restauração real, por até três segundos, autoriza UMA nova construção no mesmo canvas.
+  // O próximo turno evita inscrever callbacks novos no evento que encerrou a tentativa anterior.
+  function waitForViewContext(canvas, restored, failed) {
+    var active = true, retry = null, deadline = null;
+    function cancel() {
+      if (!active) return;
+      active = false;
+      clearTimeout(deadline);
+      if (retry !== null) clearTimeout(retry);
+      canvas.removeEventListener('webglcontextlost', lost);
+      canvas.removeEventListener('webglcontextrestored', restore);
+      if (V.cancelRecovery === cancel) V.cancelRecovery = null;
+    }
+    function lost(event) { if (active) event.preventDefault(); }
+    function restore() {
+      if (!active || retry !== null) return;
+      clearTimeout(deadline);
+      canvas.removeEventListener('webglcontextrestored', restore);
+      retry = setTimeout(function () {
+        if (!active || V.disposed) return;
+        cancel();
+        restored();
+      }, 0);
+    }
+    canvas.addEventListener('webglcontextlost', lost);
+    canvas.addEventListener('webglcontextrestored', restore);
+    deadline = setTimeout(function () { cancel(); if (!V.disposed) failed(); }, 3000);
+    V.cancelRecovery = cancel;
+  }
+
   function viewBuild(box) {
     var canvas = el('canvas', 'display:block;max-width:100%;max-height:100%;aspect-ratio:1180/600;touch-action:none', box);
     canvas.id = 'tela';
@@ -62,16 +119,31 @@ export const cenaView3DSource = `
     V.overlay.height = H / 2;
     V.octx = V.overlay.getContext('2d');
     V.octx.setTransform(0.5, 0, 0, 0.5, 0, 0);
-    try {
-      V.renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
-    } catch (e) {
-      warn('este aparelho não desenha 3D: ' + e);
+    var unavailable = false;
+    function showUnavailable(error) {
+      if (V.disposed || unavailable) return;
+      unavailable = true;
+      warn('este aparelho não desenha 3D: ' + error);
       // Sem WebGL: um aviso para o adulto, em vez de um palco escuro e calado.
       var notice = el('div', 'position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#cbd4e8;font-weight:800;font-size:18px;text-align:center;padding:24px', box);
       notice.setAttribute('role', 'alert');
       notice.textContent = 'Este aparelho não mostra a mesa 3D. O programa continua o mesmo no palco 2D.';
-      return canvas;
     }
+    function construct(retrying) {
+      if (V.disposed) return;
+      try { V.renderer = createViewRenderer(canvas); }
+      catch (error) {
+        if (!retrying && viewContextLost(canvas)) {
+          waitForViewContext(canvas, function () { construct(true); }, function () { showUnavailable(error); });
+        } else showUnavailable(error);
+        return;
+      }
+      finishViewBuild(canvas, box);
+    }
+    construct(false);
+    return canvas;
+  }
+  function finishViewBuild(canvas, box) {
     V.renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
     V.renderer.setSize(W, H, false);
     V.scene = new THREE.Scene();
@@ -109,7 +181,6 @@ export const cenaView3DSource = `
       V.observer.observe(box);
     }
     window.addEventListener('resize', placeOverlay);
-    return canvas;
   }
   function placeOverlay() {
     if (!V.renderer || !V.overlay) return;
@@ -401,6 +472,7 @@ export const cenaView3DSource = `
   function viewDispose() {
     if (V.disposed) return;
     V.disposed = true;
+    if (V.cancelRecovery) V.cancelRecovery();
     window.removeEventListener('resize', placeOverlay);
     if (V.observer) V.observer.disconnect();
     try { models.cancelAll(); models.disposeAll(); } catch (e) { /* já descartado */ }

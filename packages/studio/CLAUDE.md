@@ -1,5 +1,73 @@
 # @sistemazero/studio
 
+## Sala online do laboratório do Multiplayer (Etapa 6.4, 08/12/2026)
+
+- Prop `multiplayerOnline` (`studio/multiplayer-online.ts`), latchada e só com `multiplayerLab`. Sem
+  ela, a aba "Quatro jogadores" fica só com a sala local.
+- `labOnline`: a criação leva a `idempotencyKey` do PEDIDO (a mesma em cada repetição até chegar uma
+  sala; outro projeto, chave nova), e a entrada nova aborta a abertura que ainda estava pendente.
+- `editorHost/labOnline.ts` + `OnlineRoomSection.tsx`: abrir a sala do projeto salvo, entrar com o
+  código (`<sala>.<geração>`), pronto/começar, revogar ao trocar de projeto ou fontes, ao entrar
+  noutra sala, ao perder o direito e ao sair. A tela usa `buildSavedMultiplayerDocument` com o
+  projeto que o servidor conferiu e a execução online (`bridge/onlineExecution.ts`, a mesma
+  interface de `localExecution.ts`). O bootstrap do iframe não mudou.
+- `@sistemazero/studio/multiplayer-saved-project`: as regras do projeto salvo compiladas no
+  servidor (o mesmo compilador, descritor e kernel do laboratório; sem DOM; só JavaScript).
+
+## Oferta de extensões JavaScript (L0, 08/12/2026)
+
+- `extensionPresentation` em `StudioProps`, `LearningConfig` e `ProjectListProps` só organiza
+  **novas escolhas**: `offeredIds`, `initialIds` (até dois) e `detail: initial | expanded`.
+  Ausente conserva a vitrine anterior; `offeredIds: []` oferece nenhuma extensão. Python mantém
+  seu catálogo verificado. `allowExtensions`/`allowedExtensions` continuam sendo os direitos
+  de abrir, executar e importar; nunca usar a oferta para filtrar um documento salvo.
+- A janela nova e o painel de extensões mostram as escolhas adicionais em **Mais criações**.
+  Uma criação instala só o motor escolhido. Extensões já instaladas permanecem visíveis para
+  continuidade, inclusive fora da oferta. Se a preferência chega com a janela aberta, a escolha
+  atual permanece visível; se o direito ou a oferta a retiram, a pessoa precisa escolher de novo.
+- `starter-blocks.ts` confere os blocos materializados de um modelo contra o repertório e o
+  catálogo, antes de gravar. As áreas estruturais e sombras literais de fábrica conservam a
+  semântica da paleta; conquistar um comando não autoriza os demais comandos do modelo.
+  A conferência nunca saneia ou recorta blocos de projetos existentes. Os sete pontos de partida
+  iniciam sem programas prontos; Cena Viva também prepara palco e elenco nos dados do projeto.
+
+## Cena Viva: estados visuais e sinais (CV1–CV4, 08/12/2026)
+
+- A extensão `cena-viva` 0.2.0 acrescenta oito blocos aos 23 anteriores, nas mesmas seis
+  gavetas. Os tipos, campos e argumentos antigos continuam iguais. A gaveta com id `repetir`
+  passa a se chamar "Repetir e decidir"; o id e a cor não mudam.
+- **Vocabulário fechado:** `stateVocabulary.ts` concentra seis condições (`luz-acesa`,
+  `luz-apagada`, `estrelas-0` a `estrelas-3`), três sinais (`sol`, `lua`, `coracao`) e os limites
+  operacionais. Não há variáveis livres, expressão booleana, `senão` nem sinal com texto livre.
+- **Decisão e término:** `eu.se(condição, function () { ... })` e
+  `eu.repetirAte(condição, function () { ... })` usam o campo pictórico `COND` e o corpo `FAZER`.
+  Consultam o estado na execução; estrelas significam quantidade **exata**. Repetir até testa
+  antes da primeira volta (pode executar zero vezes), cede a interface e encerra somente a
+  sequência responsável ao atingir 1.000 voltas ou 60 segundos ativos. A pausa não conta; uma
+  guarda não executa a continuação nem uma comemoração.
+- **Contagem:** `iniciarEstrelas(0..3)` define o valor atual e seu começo;
+  `acrescentarEstrelas(1..3)` / `retirarEstrelas(1..3)` saturam no placar de zero a três;
+  `reiniciarEstrelas()` restaura o começo escolhido (zero por padrão). O antigo `estrela()`
+  permanece. `Quando juntar` reage somente a um acréscimo que muda o total para o alvo.
+- **Comunicação:** `enviarSinal(sinal)` e o chapéu `sz_frame_cv_sinal` (`QUEM`, `SINAL`) usam a
+  mesma figura. A entrega cede um quadro e não espera a conclusão do receptor. A trilha causal
+  e o orçamento compartilhado limitam ciclos entre programas, inclusive por eventos de luz,
+  estrelas, contato e troca de cena. Parar/reiniciar/descartar cancelam as entregas pendentes.
+- **Uma semântica nos dois palcos:** o motor e a barra observável são comuns ao 2D e à mesa 3D.
+  O início da contagem, o último teste e o sinal enviado aparecem quando usados. O placar atual
+  permanece visível; o painel adicional não aparece em projetos que só usam os blocos antigos.
+- **Persistência e aulas:** o catálogo continua sendo a fonte de tipos, validação de argumentos,
+  importação, níveis, IR e Ponte. Os comandos novos usam o `cv:command` existente e seu corpo;
+  não se amplia a união principal de `JSStatement`. A avaliação de objetivos visita esse corpo.
+  O host continua responsável pelo repertório de blocos e pela extensão permitida.
+- Quatro exemplos novos, um conceito por criação: "Pula com a luz", "A luz manda parar",
+  "Monte seu céu" e "Chame o amigo". Os quatro exemplos anteriores permanecem. Ao alterar os
+  exemplos, atualizar os contratos QA e regenerar o índice com `bun run gen:server-examples`.
+- Provas: `cena-viva/__tests__/stateCodec.test.ts`, `runtimeStates.test.ts`, `stateWords.test.ts`,
+  regressões em `codec.test.ts` / `runtime.test.ts`,
+  `blockly/__tests__/cenaVivaExpansion.integration.test.ts` e
+  `e2e/cena-viva-expansion.spec.ts` (Chromium, Firefox e WebKit).
+
 ## Virada, lote V6 (07/12/2026)
 
 A nuvem das criações desta ferramenta vem da fábrica `creationsCloudFor` do member-shell

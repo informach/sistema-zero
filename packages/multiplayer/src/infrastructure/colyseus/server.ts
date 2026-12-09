@@ -131,6 +131,20 @@ export class RoomGateway {
 }
 
 /**
+ * As rotas HTTP do serviço que o roteador do Colyseus repassa à API (`interfaces/http/api.ts`).
+ * O roteador só repassa o que está aqui: rota nova na API entra nesta tabela também.
+ */
+export const ROOMS_HTTP_ROUTES: readonly (readonly [string, 'GET' | 'POST'])[] = Object.freeze([
+  ['/healthz', 'GET'],
+  ['/readyz', 'GET'],
+  ['/v1/rooms', 'POST'],
+  ['/v1/rooms/:roomId/seats', 'POST'],
+  ['/v1/rooms/:roomId/close', 'POST'],
+  ['/v1/rooms/:roomId/connect', 'POST'],
+  ['/v1/rooms/:roomId/artifact', 'GET'],
+] as const)
+
+/**
  * O servidor do serviço de salas: um único Bun.serve com o Colyseus (sockets das salas) e as rotas
  * HTTP do serviço montadas no roteador dele. Sem CORS aberto: quem fala com o serviço é a borda.
  */
@@ -158,14 +172,11 @@ export async function createRoomsServer(deps: {
     createEndpoint(path, { method, disableBody: true }, async (ctx) =>
       deps.http(ctx.request as Request),
     )
-  server.router = createRouter({
-    healthz: forward('/healthz', 'GET'),
-    readyz: forward('/readyz', 'GET'),
-    create: forward('/v1/rooms', 'POST'),
-    seats: forward('/v1/rooms/:roomId/seats', 'POST'),
-    close: forward('/v1/rooms/:roomId/close', 'POST'),
-    connect: forward('/v1/rooms/:roomId/connect', 'POST'),
-  }) as unknown as typeof server.router
+  server.router = createRouter(
+    Object.fromEntries(
+      ROOMS_HTTP_ROUTES.map(([path, method]) => [`${method} ${path}`, forward(path, method)]),
+    ),
+  ) as unknown as typeof server.router
   server.define(
     AUTHORITATIVE_ROOM_NAME,
     createAuthoritativeRoomClass({

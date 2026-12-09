@@ -1,5 +1,14 @@
 # @sistemazero/api-gateway — Guia do Agente
 
+## L0: preferências do perfil na sessão de crachá (08/12/2026)
+
+O ramo escolar de `kidsMayAccess` permite apenas GET/PUT de `/members/preferences`, na rota JWT
+existente, com status ativo, introspecção do crachá no Auth, identidade injetada e limite por
+principal preservados. O Members seleciona a fonte escolar e confere o sujeito de novo.
+Essa abertura de transporte guarda somente a cor/apresentação; não concede recursos, IA,
+licenças ou direitos. Outros métodos, sufixos e recursos continuam negados. A sessão de suporte
+continua apenas em leitura. Prova focal: `tests/unit/school-preferences-routes.test.ts`.
+
 ## A junção do perfil da escola no da família (lote M do Sistema Zero Escola, 08/12/2026)
 
 `src/infrastructure/config/profile-merge-routes.ts`: `profileMergeGatewayRoutes` (o responsável,
@@ -30,6 +39,8 @@ api-gateway moram em `.railway/staging-gates.mjs`). Sem `MULTIPLAYER_INTERNAL_TO
 `INTERNAL_API_TOKEN` do serviço) ou sem `MULTIPLAYER_SOCKET_ORIGINS` (origens https exatas, vírgula),
 a borda inteira do Multiplayer fica desligada com aviso.
 - **HTTP:** `POST /multiplayer/v1/rooms`, `…/rooms/:roomId/{seats,connect,close}` → `/v1/...` do serviço.
+  Desde a 6.4, criar exige o JWT E a prova HMAC do `member-shell` (`mode: 'all'`), com corpo até
+  256 KiB (a cópia assinada do projeto salvo); `GET …/rooms/:roomId/artifact` é o jogo da sala.
   JWT + `authorize.roles = TEAM_ROLES` (trava da CONSTRUÇÃO, decisão de 07/12: só a equipe, só na
   staging; a regra de quem joga é só a `HostingPolicy` do serviço), token interno, `retries: 0`,
   corpo ≤ 4 KiB. O `kidsMayAccess` já nega `/multiplayer/*` (não está na lista do aluno nem do crachá).

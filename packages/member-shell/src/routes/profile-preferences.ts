@@ -1,3 +1,4 @@
+import { CreatorToolPreferencePatchSchema } from '@sistemazero/core/creator-tools'
 import { PALETTES, readPalette } from '@sistemazero/core/palette'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
@@ -5,10 +6,29 @@ import { isReadonlyImpersonation } from '../lib/act'
 import { isProd } from '../lib/env'
 import { encodePaletteCookie, PALETTE_COOKIE_MAX_AGE } from '../lib/palette-cookie'
 import type { GatewayModule } from '../server/gateway'
-import type { SessionModule } from '../server/session'
+import type { SchoolTabletModule } from '../server/school-tablet'
+import type { SchoolTabletClaims, SessionModule } from '../server/session'
 
 /** Derivado do catálogo, nunca reescrito: cor nova entra no core e esta borda a aceita sozinha. */
 const PaletteBody = z.object({ palette: z.union([z.enum(PALETTES), z.null()]) }).strict()
+const PreferencesBody = z.union([PaletteBody, CreatorToolPreferencePatchSchema])
+
+async function readPreferenceInput(req: Request) {
+  const raw = await req.text().catch(() => null)
+  if (raw === null || raw.length > 1000) return null
+  try {
+    const parsed = PreferencesBody.safeParse(JSON.parse(raw))
+    return parsed.success ? parsed.data : null
+  } catch {
+    return null
+  }
+}
+function invalidPreference() {
+  return NextResponse.json(
+    { error: { code: 'VALIDATION_ERROR', message: 'Preferência inválida.' } },
+    { status: 400, headers: { 'Cache-Control': 'private, no-store' } },
+  )
+}
 
 export function createProfilePreferencesRoutes(
   session: Pick<SessionModule, 'getSession'>,
@@ -36,27 +56,11 @@ export function createProfilePreferencesRoutes(
         { status: 409 },
       )
 
-    let input: { palette: string | null } | undefined
+    let input: z.infer<typeof PreferencesBody> | undefined
     if (req.method === 'PUT') {
-      const raw = await req.text()
-      if (raw.length > 1000)
-        return NextResponse.json(
-          { error: { code: 'VALIDATION_ERROR', message: 'Cor inválida.' } },
-          { status: 400 },
-        )
-      let value: unknown
-      try {
-        value = JSON.parse(raw)
-      } catch {
-        value = null
-      }
-      const parsed = PaletteBody.safeParse(value)
-      if (!parsed.success)
-        return NextResponse.json(
-          { error: { code: 'VALIDATION_ERROR', message: 'Cor inválida.' } },
-          { status: 400 },
-        )
-      input = parsed.data
+      const parsed = await readPreferenceInput(req)
+      if (!parsed) return invalidPreference()
+      input = parsed
     }
 
     const { status, body } = await gateway.gatewayFetch<{ palette?: unknown }>(
@@ -81,6 +85,48 @@ export function createProfilePreferencesRoutes(
       })
     }
     return res
+  }
+  return { GET: handle, PUT: handle }
+}
+
+/**
+ * O endpoint escolar é explícito e usa somente o cookie do crachá. O viewer do player escolar
+ * é o SID, sem expor o profileId. Não lê sessão familiar nem grava seu espelho de cor.
+ */
+export function createSchoolProfilePreferencesRoutes(
+  tablet?: Pick<SchoolTabletModule, 'readSession' | 'gatewayFetch'>,
+) {
+  const error = (status: number, code: string) =>
+    NextResponse.json(
+      { error: { code } },
+      { status, headers: { 'Cache-Control': 'private, no-store' } },
+    )
+  async function handle(req: Request) {
+    if (!tablet) return error(401, 'SCHOOL_SESSION_REQUIRED')
+    let session: SchoolTabletClaims | null
+    try {
+      session = await tablet.readSession()
+    } catch {
+      return error(503, 'SCHOOL_SESSION_UNAVAILABLE')
+    }
+    if (!session) return error(401, 'SCHOOL_SESSION_REQUIRED')
+    if (
+      req.headers.get('x-sz-session') !== session.sessionId ||
+      req.headers.get('x-sz-viewer') !== session.sessionId
+    )
+      return error(409, 'SESSION_CHANGED')
+    let input: z.infer<typeof PreferencesBody> | undefined
+    if (req.method === 'PUT') {
+      const parsed = await readPreferenceInput(req)
+      if (!parsed) return invalidPreference()
+      input = parsed
+    }
+    const { status, body } = await tablet.gatewayFetch('/members/preferences', {
+      method: req.method === 'PUT' ? 'PUT' : 'GET',
+      ...(input ? { body: input } : {}),
+      signal: req.signal,
+    })
+    return NextResponse.json(body, { status, headers: { 'Cache-Control': 'private, no-store' } })
   }
   return { GET: handle, PUT: handle }
 }

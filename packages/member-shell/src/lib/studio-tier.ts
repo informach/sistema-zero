@@ -1,3 +1,4 @@
+import type { LearnerToolsView } from '@sistemazero/core/creator-tools'
 import {
   type StudioRuntimeSelection,
   StudioRuntimeSelectionSchema,
@@ -17,6 +18,8 @@ export interface StudioTier {
    */
   allowBlocks?: readonly string[]
   allowedExtensions: readonly string[]
+  /** Oferta/apresentação L0; nunca substitui os direitos em allowedExtensions. */
+  presentationPolicy?: Pick<LearnerToolsView, 'band' | 'catalog'>
   /** Há bloco para a criança usar? Sem nenhum curso concluído, o Estúdio livre fica trancado. */
   hasPalette: boolean
   initialExtensions: readonly string[]

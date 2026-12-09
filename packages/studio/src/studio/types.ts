@@ -6,7 +6,9 @@ import type { EditableStudioProject as Project } from '../core/editableProject'
 import type { StudioPersistence } from '../persistence/types'
 import type { StudioLimits } from '../state/projectStore'
 import type { StudioFeatures } from './config'
+import type { StudioExtensionPresentation } from './extension-presentation'
 import type { StudioMoldaLibraryAdapter } from './molda-library'
+import type { StudioMultiplayerOnline } from './multiplayer-online'
 import type { StudioPintaLibraryAdapter } from './pinta-library'
 import type { PrepareProDependencies, StudioProRuntimeAdapter } from './pro-runtime'
 import type { StudioShareAdapter } from './share'
@@ -267,6 +269,12 @@ export interface StudioCommonProps {
    */
   multiplayerLab?: boolean
   /**
+   * Sala ONLINE do laboratório (Etapa 6.4): as rotas do BFF do host para abrir a sala do projeto
+   * salvo e entrar com o código. Só vale com `multiplayerLab`; latchado por instância. Sem ele, a
+   * aba "Quatro jogadores" fica só com a sala local. Ver {@link useStudioMultiplayerOnline}.
+   */
+  multiplayerOnline?: StudioMultiplayerOnline
+  /**
    * Falas gravadas da Cena Viva: a criança grava a própria voz para o bloco "falar" (o som fica no
    * projeto e só toca no palco). É a escolha dos pais, que a plataforma guarda; default `false`
    * (o gravador não aparece). Não latchado. Ver {@link useStudioRecordedSpeech}.
@@ -314,6 +322,8 @@ export interface StudioLearningProps {
   grantedBlockIds?: readonly string[]
   /** IDs de extensões que a jornada/aula permite oferecer para instalação. */
   allowExtensions?: readonly string[]
+  /** Oferta de novas escolhas JavaScript; não restringe abrir/importar o projeto atual. */
+  extensionPresentation?: StudioExtensionPresentation
   /** Nomes de categoria sempre visíveis, independente do nível. */
   allowCategories?: readonly string[]
   /**
