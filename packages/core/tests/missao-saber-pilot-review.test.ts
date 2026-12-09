@@ -27,26 +27,26 @@ test('os nove modelos usam a mesma revisão e as mesmas fontes do catálogo comp
 })
 
 test('os bundles separam os modelos do Admin, a curadoria completa e o conteúdo do aluno', async () => {
-  const built = await Bun.build({
-    entrypoints: [
-      fileURLToPath(new URL('../src/activity-interactions/pilot.ts', import.meta.url)),
-      fileURLToPath(new URL('../src/activity-library/learner.ts', import.meta.url)),
+  // O build real não compartilha módulos ou fixtures carregados pelas outras suítes do runner.
+  const child = Bun.spawn({
+    cmd: [
+      process.execPath,
+      '--no-env-file',
+      fileURLToPath(new URL('./fixtures/missao-saber-bundles.ts', import.meta.url)),
     ],
-    target: 'browser',
-    minify: true,
+    stdout: 'pipe',
+    stderr: 'pipe',
   })
-  if (!built.success) throw new Error(built.logs.map(String).join('\n'))
-  expect(built.outputs).toHaveLength(2)
-  const pilot = built.outputs.find((output) => output.path.endsWith('/pilot.js'))
-  const learner = built.outputs.find((output) => output.path.endsWith('/learner.js'))
-  if (!pilot || !learner) throw new Error('Um dos bundles de autoria e aluno não foi gerado.')
-  const editorialBundle = await pilot.text()
-  expect(editorialBundle.includes('missao-saber-explorador-bloco-repete')).toBe(true)
-  expect(editorialBundle.includes('informach.missao-saber.acervo')).toBe(false)
-  expect(editorialBundle.includes('informach.missao-saber.laboratorios')).toBe(false)
-  expect(editorialBundle.includes('bank.diagnostic.canguru-s-3')).toBe(false)
-  const learnerBundle = await learner.text()
-  expect(learnerBundle.includes('missao-saber-explorador-bloco-repete')).toBe(false)
-  expect(learnerBundle.includes('bank.diagnostic.canguru-s-3')).toBe(false)
-  expect(learnerBundle.includes('reviewedContentSha256')).toBe(false)
+  const [exitCode, stdout, stderr] = await Promise.all([
+    child.exited,
+    new Response(child.stdout).text(),
+    new Response(child.stderr).text(),
+  ])
+  expect({ exitCode, output: exitCode === 0 ? '' : stdout + stderr }).toEqual({
+    exitCode: 0,
+    output: '',
+  })
+  const sizes = JSON.parse(stdout)
+  expect(sizes.pilotBytes).toBeGreaterThan(0)
+  expect(sizes.learnerBytes).toBeGreaterThan(0)
 })
