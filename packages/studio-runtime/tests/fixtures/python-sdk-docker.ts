@@ -46,7 +46,18 @@ export async function pythonSdkDockerSandbox(directory: string, image: string) {
     },
     async readFile(input) {
       check()
-      return { content: await readFile(target(input), 'utf8') }
+      const relative = path.relative(directory, target(input)).split(path.sep).join('/')
+      const copied = path.join(directory, `.rpc-read-${crypto.randomUUID()}.json`)
+      // Preserve mode 0600 and model an SDK byte RPC, rather than changing UID or permissions.
+      const result = await command([
+        'docker',
+        'cp',
+        `${name}:/workspace/sdk-service/${relative}`,
+        copied,
+      ])
+      assert.equal(result.exitCode, 0, result.stderr)
+      check()
+      return { content: await readFile(copied, 'utf8') }
     },
     async exec(input, options) {
       check()
@@ -89,6 +100,7 @@ export async function pythonSdkDockerSandbox(directory: string, image: string) {
       check()
       const started = await command(['docker', 'start', '--attach', name])
       check()
+      await Bun.write(path.join(directory, 'process.json'), JSON.stringify(started))
       const inspected = await command([
         'docker',
         'inspect',
